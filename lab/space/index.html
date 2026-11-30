@@ -84,7 +84,38 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: max(34px, env(safe-area-inset-top)) 24px 0;
+      padding: 0 24px 0;
+    }
+
+    /* The live homepage's body figure + stats, drawn straight onto the sky (no banner behind it).
+       Same SVG and the same /assets/js/hero.js; the title sits over the empty top of its canvas. */
+    .hero-box {
+      position: relative;
+      width: min(100vw, 640px);
+      margin-left: calc((100% - min(100vw, 640px)) / 2);
+      aspect-ratio: 640 / 480;
+    }
+    .hero-stage { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+    .hero-stage text { font-family: "Jersey 10", "VT323", monospace; letter-spacing: 3px; }
+    .hero-stage .hs-l { fill: #b9aef0; font-size: 21px; }
+    .hero-stage .hs-v { fill: #e6e1f5; font-size: 32px; }
+    .hero-stage .hs-u { font-size: 19px; fill: #b8b3cc; }
+    .hero-stage .hl { fill: none; stroke: #b9aef0; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7; opacity: .72; }
+    .hero-stage .hlm { fill: none; stroke: #fff; stroke-width: 10; }
+    .hero-stage .hd circle { fill: #d6ccff; }
+    .hero-stage .hd .hd-glow { fill: #9d91be; opacity: .35; }
+    .hero-stage .hd-dots { opacity: .8; }
+    .hero-stage .hm-fig { fill: #07070b; stroke: #c9c1ee; stroke-width: 1px; stroke-linejoin: round; opacity: .78; }
+    @media (max-width: 640px) {
+      .hero-box { aspect-ratio: 640 / 635; }   /* hero.js switches to the taller phone layout here */
+      .hero-stage .hs-l { font-size: 27px; }
+      .hero-stage .hs-v { font-size: 42px; }
+      .hero-stage .hs-u { font-size: 24px; }
+    }
+    .hero-box .brand { position: relative; z-index: 2; padding-top: max(20px, env(safe-area-inset-top)); }
+    @media (max-width: 640px) {
+      .hero-box .brand { padding-top: max(10px, env(safe-area-inset-top)); }
+      .hero-box .brand p { margin-top: 9px; }
     }
 
     .brand { text-align: center; }
@@ -108,7 +139,7 @@
     }
 
     .panel {
-      margin-top: 44px;
+      margin-top: 6px;
       background: var(--panel);
       border: 1px solid var(--panel-edge);
       border-radius: 18px;
@@ -248,14 +279,27 @@
     .site-footer .by-arrow { font-size: 15px; }
   </style>
   <script>/* fade in once the pixel font is ready (max 1.5s) */
-  (function(h){h.classList.add("loading");var done=function(){h.classList.remove("loading")};setTimeout(done,1500);if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('22px "VT323"'),document.fonts.load('22px "Jersey 10"')]).then(done,done)}})(document.documentElement);</script>
+  (function(h){h.classList.add("loading");var fired=0,done=function(){if(fired)return;fired=1;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(done,1500);if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('22px "VT323"'),document.fonts.load('22px "Jersey 10"')]).then(done,done)}})(document.documentElement);</script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <main>
-    <header class="brand">
-      <h1><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span data-clear>bodymath<span class="io">.io</span></span></h1>
-      <p><span data-clear>the math your body runs on.</span></p>
+    <header class="hero-box">
+      <svg class="hero-stage" viewBox="0 0 640 480" aria-hidden="true">
+        <defs>
+          <g id="hero-body"><polygon vector-effect="non-scaling-stroke" points="0,64 27.5,64 52.5,90 54,152.5 40,170 37.5,185 12.5,209 0,209 -12.5,209 -37.5,185 -40,170 -54,152.5 -52.5,90 -27.5,64"/><polygon vector-effect="non-scaling-stroke" points="0,209 12.5,209 34,191 34,222.5 12.5,269 0,281 -12.5,269 -34,222.5 -34,191 -12.5,209"/><polygon vector-effect="non-scaling-stroke" points="34,222.5 112.5,262.5 92.5,272.5 12.5,269"/><polygon vector-effect="non-scaling-stroke" points="-34,222.5 -112.5,262.5 -92.5,272.5 -12.5,269"/><polygon vector-effect="non-scaling-stroke" points="92.5,272.5 112.5,262.5 150,266 177.5,300 175,357.5 127.5,331"/><polygon vector-effect="non-scaling-stroke" points="-92.5,272.5 -112.5,262.5 -150,266 -177.5,300 -175,357.5 -127.5,331"/><polygon vector-effect="non-scaling-stroke" points="0,281 12.5,269 92.5,272.5 127.5,331 112.5,364 74,394 45,394 0,380"/><polygon vector-effect="non-scaling-stroke" points="0,281 -12.5,269 -92.5,272.5 -127.5,331 -112.5,364 -74,394 -45,394 0,380"/><polygon vector-effect="non-scaling-stroke" points="127.5,331 160,350 177.5,450 172.5,469 147.5,464 120,410 112.5,364"/><polygon vector-effect="non-scaling-stroke" points="-127.5,331 -160,350 -177.5,450 -172.5,469 -147.5,464 -120,410 -112.5,364"/><polygon vector-effect="non-scaling-stroke" points="160,350 175,357.5 189,384 187.5,435 177.5,450"/><polygon vector-effect="non-scaling-stroke" points="-160,350 -175,357.5 -189,384 -187.5,435 -177.5,450"/><polygon vector-effect="non-scaling-stroke" points="147.5,464 172.5,469 187.5,435 205,464 207,560 203,585 203,625 175,625 172.5,577 162.5,560 147.5,515"/><polygon vector-effect="non-scaling-stroke" points="-147.5,464 -172.5,469 -187.5,435 -205,464 -207,560 -203,585 -203,625 -175,625 -172.5,577 -162.5,560 -147.5,515"/><polygon vector-effect="non-scaling-stroke" points="175,625 203,625 205,680 186,695 160,695 159,642.5"/><polygon vector-effect="non-scaling-stroke" points="-175,625 -203,625 -205,680 -186,695 -160,695 -159,642.5"/><polygon vector-effect="non-scaling-stroke" points="0,380 45,394 74,394 61,432.5 32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" points="0,380 -45,394 -74,394 -61,432.5 -32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" points="0,432.5 32.5,437.5 61,432.5 61,467.5 50,481 32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" points="0,432.5 -32.5,437.5 -61,432.5 -61,467.5 -50,481 -32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" points="0,477.5 32.5,485 50,481 50,500 39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" points="0,477.5 -32.5,485 -50,481 -50,500 -39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" points="74,394 112.5,364 82.5,454 61,467.5 61,432.5"/><polygon vector-effect="non-scaling-stroke" points="-74,394 -112.5,364 -82.5,454 -61,467.5 -61,432.5"/><polygon vector-effect="non-scaling-stroke" points="61,467.5 82.5,454 82.5,517.5 39,542.5 50,500 50,481"/><polygon vector-effect="non-scaling-stroke" points="-61,467.5 -82.5,454 -82.5,517.5 -39,542.5 -50,500 -50,481"/><polygon vector-effect="non-scaling-stroke" points="0,542.5 39,542.5 82.5,517.5 95,550 70,572.5 50,587.5 14,640 0,641 -14,640 -50,587.5 -70,572.5 -95,550 -82.5,517.5 -39,542.5"/><polygon vector-effect="non-scaling-stroke" points="70,572.5 95,550 102.5,560 120,610 120,730 112.5,745 97.5,810 75,787.5 102.5,655"/><polygon vector-effect="non-scaling-stroke" points="-70,572.5 -95,550 -102.5,560 -120,610 -120,730 -112.5,745 -97.5,810 -75,787.5 -102.5,655"/><polygon vector-effect="non-scaling-stroke" points="14,640 50,587.5 70,572.5 102.5,655 75,787.5 40,810 27.5,745 20,730"/><polygon vector-effect="non-scaling-stroke" points="-14,640 -50,587.5 -70,572.5 -102.5,655 -75,787.5 -40,810 -27.5,745 -20,730"/><polygon vector-effect="non-scaling-stroke" points="40,810 75,787.5 97.5,810 95,840 85,832.5 60,832.5 50,842.5"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -75,787.5 -97.5,810 -95,840 -85,832.5 -60,832.5 -50,842.5"/><polygon vector-effect="non-scaling-stroke" points="50,842.5 60,832.5 85,832.5 95,840 96,860 85,872.5 60,872.5 52.5,865"/><polygon vector-effect="non-scaling-stroke" points="-50,842.5 -60,832.5 -85,832.5 -95,840 -96,860 -85,872.5 -60,872.5 -52.5,865"/><polygon vector-effect="non-scaling-stroke" points="40,810 50,842.5 52.5,865 44,858"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -50,842.5 -52.5,865 -44,858"/><polygon vector-effect="non-scaling-stroke" points="97.5,810 95,840 96,860 99,835"/><polygon vector-effect="non-scaling-stroke" points="-97.5,810 -95,840 -96,860 -99,835"/><polygon vector-effect="non-scaling-stroke" points="52.5,865 60,872.5 85,872.5 96,860 115,887.5 115,960 107,980 95,1040 91,1100 59,1100 57.5,1045 47.5,975 39,957.5 40,890"/><polygon vector-effect="non-scaling-stroke" points="-52.5,865 -60,872.5 -85,872.5 -96,860 -115,887.5 -115,960 -107,980 -95,1040 -91,1100 -59,1100 -57.5,1045 -47.5,975 -39,957.5 -40,890"/><polygon vector-effect="non-scaling-stroke" points="59,1100 91,1100 93,1122 136,1152 136,1168 50,1168 50,1108"/><polygon vector-effect="non-scaling-stroke" points="-59,1100 -91,1100 -93,1122 -136,1152 -136,1168 -50,1168 -50,1108"/></g>
+          <filter id="hero-glow" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b1"/><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feFlood flood-color="#bdb0ff" flood-opacity=".45"/><feComposite operator="in" in2="b1" result="g1"/><feFlood flood-color="#9d91be" flood-opacity=".22"/><feComposite operator="in" in2="b2" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <defs><mask id="hl-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><path class="hlm" d="M306.5,213.4 L250,190 L228,190"/></mask><mask id="hl-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><path class="hlm" d="M301.1,275.5 L250,281 L228,281"/></mask><mask id="hl-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><path class="hlm" d="M297.1,367.3 L250,372 L228,372"/></mask><mask id="hl-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><path class="hlm" d="M332.1,213.4 L392,235 L416,235"/></mask><mask id="hl-m4" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><path class="hlm" d="M367.2,275.5 L392,326 L416,326"/></mask></defs>
+        <g class="hm-fig" filter="url(#hero-glow)"><use href="#hero-body" transform="translate(320 140) scale(.27) translate(0 -58)"/></g>
+        <g class="hl-lines"><path class="hl" d="M306.5,213.4 L250,190 L228,190" mask="url(#hl-m0)"/><path class="hl" d="M301.1,275.5 L250,281 L228,281" mask="url(#hl-m1)"/><path class="hl" d="M297.1,367.3 L250,372 L228,372" mask="url(#hl-m2)"/><path class="hl" d="M332.1,213.4 L392,235 L416,235" mask="url(#hl-m3)"/><path class="hl" d="M367.2,275.5 L392,326 L416,326" mask="url(#hl-m4)"/></g>
+        <g class="hd-dots"><g class="hd"><circle class="hd-glow" cx="306.5" cy="213.4" r="7"/><circle cx="306.5" cy="213.4" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="301.1" cy="275.5" r="7"/><circle cx="301.1" cy="275.5" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="297.1" cy="367.3" r="7"/><circle cx="297.1" cy="367.3" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="332.1" cy="213.4" r="7"/><circle cx="332.1" cy="213.4" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="367.2" cy="275.5" r="7"/><circle cx="367.2" cy="275.5" r="3.4"/></g></g>
+        <g class="hs"><text class="hs-l" x="218" y="181" text-anchor="end">TDEE</text><text class="hs-v" x="218" y="214" text-anchor="end">2,640<tspan class="hs-u" dx="5">CAL</tspan></text></g><g class="hs"><text class="hs-l" x="218" y="272" text-anchor="end">BODY FAT</text><text class="hs-v" x="218" y="305" text-anchor="end">12%</text></g><g class="hs"><text class="hs-l" x="218" y="363" text-anchor="end">1RM SQUAT</text><text class="hs-v" x="218" y="396" text-anchor="end">315<tspan class="hs-u" dx="5">LB</tspan></text></g><g class="hs"><text class="hs-l" x="426" y="226" text-anchor="start">VO2 MAX</text><text class="hs-v" x="426" y="259" text-anchor="start">46.2</text></g><g class="hs"><text class="hs-l" x="426" y="317" text-anchor="start">PROTEIN</text><text class="hs-v" x="426" y="350" text-anchor="start">140<tspan class="hs-u" dx="5">G</tspan></text></g>
+      </svg>
+      <div class="brand">
+        <h1><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span data-clear>bodymath<span class="io">.io</span></span></h1>
+        <p><span data-clear>the math your body runs on.</span></p>
+      </div>
     </header>
 
     <section class="panel" aria-labelledby="pick">
@@ -418,7 +462,7 @@
     var clears = [], holes = [], dirty = true;
     function measure() {
       var sy = window.scrollY || 0;
-      clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap"), function (el) {
+      clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs"), function (el) {
         var r = el.getBoundingClientRect();
         return [r.left, r.top + sy, r.right, r.bottom + sy];
       });
@@ -494,5 +538,6 @@
   })();
   </script>
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/hero.js"></script>
 </body>
 </html>
