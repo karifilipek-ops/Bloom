@@ -332,8 +332,9 @@
     var cx = cv.getContext("2d", { alpha: false });
     var P = 2;                     // CSS px per art pixel
     var TW = 1100, TH = 900;       // the star field repeats every TW x TH art pixels (2200 x 1800 CSS px)
-    var BG = [16, 8, 20];
-    var GRID = [12, 6, 15];
+    var SKY = {"bg":[16,8,20],"grid":[12,6,15],"bright":[[244,241,248],[236,172,198],[247,228,170],[150,186,236]],"dim":[[110,130,168],[124,88,116],[100,94,118],[80,70,98]],"n":[1500,850,420],"spark":[[255,247,226],[214,228,255],[255,222,236]],"sparks":[22,16],"arcs":null,"planet":null};
+    var BG = SKY.bg;
+    var GRID = SKY.grid;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     var seed = 1127;
@@ -348,17 +349,14 @@
     }
     function shades(c) { return [mix(c, 1), mix(c, .62), mix(c, .34), mix(c, .16)]; }
 
-    // star colours sampled from the reference: white, pale pink, pale yellow, ice blue, blue grey, dusty mauve, grey
-    var BRIGHT = [[244, 241, 248], [236, 172, 198], [247, 228, 170], [150, 186, 236]];
-    var DIM = [[110, 130, 168], [124, 88, 116], [100, 94, 118], [80, 70, 98]];
-    var B = BRIGHT.map(shades), D = DIM.map(shades);
+    var B = SKY.bright.map(shades), D = SKY.dim.map(shades);
     function pick(arr, w) { var r = rnd() * w.reduce(function (a, b) { return a + b; }), i = 0; while ((r -= w[i]) > 0) i++; return arr[i]; }
 
     // three layers: far (many dim stars, barely move), mid, near (brighter, sparkles)
     var LAYERS = [
-      { speed: .08, n: 1500, bright: .14 },
-      { speed: .2,  n: 850,  bright: .45 },
-      { speed: .38, n: 420,  bright: .8  }
+      { speed: .08, n: SKY.n[0], bright: .14 },
+      { speed: .2,  n: SKY.n[1], bright: .45 },
+      { speed: .38, n: SKY.n[2], bright: .8  }
     ];
     LAYERS.forEach(function (L) {
       L.stars = [];
@@ -378,9 +376,9 @@
       L.sparks = [];
     });
     // plus-shaped sparkles live on the mid and near layers
-    var SPARK = [[255, 247, 226], [214, 228, 255], [255, 222, 236]];
+    var SPARK = SKY.spark;
     [1, 2].forEach(function (li) {
-      for (var i = 0; i < (li === 1 ? 22 : 16); i++) {
+      for (var i = 0; i < SKY.sparks[li - 1]; i++) {
         var col = SPARK[Math.floor(rnd() * SPARK.length)];
         LAYERS[li].sparks.push({
           x: 3 + Math.floor(rnd() * (TW - 6)),
@@ -423,7 +421,7 @@
       // faint pixel grid like the reference (only where a cell is at least 4 device px)
       gridPat = null;
       var c = Math.round(cell);
-      if (c >= 4 && Math.abs(c - cell) < .01) {
+      if (GRID && c >= 4 && Math.abs(c - cell) < .01) {
         var g = document.createElement("canvas"); g.width = g.height = c;
         var gx = g.getContext("2d");
         gx.fillStyle = "rgb(" + BG + ")"; gx.fillRect(0, 0, c, c);
@@ -495,6 +493,46 @@
             }
             cx.fillStyle = k.s[st[1]]; px(x, y);
           }
+        }
+        if (li === 0 && SKY.arcs) drawArcs(t, oy);
+      }
+      if (SKY.planet) drawPlanet(sy);
+    }
+
+    // Daylight sky: a couple of long, gently curved dotted orbit lines; the dots slowly march along them.
+    // Each is [x0, y0, x1, y1, bend] as fractions of the screen (bend > 0 bows it up and left).
+    function drawArcs(t, oy) {
+      cx.fillStyle = mix(SKY.arcs.color, 1);
+      var vh = cv.clientHeight / P, gap = SKY.arcs.gap;
+      var march = still ? 0 : (t / 300) % gap;
+      SKY.arcs.list.forEach(function (a) {
+        var x0 = a[0] * cols, y0 = a[1] * vh - oy, x1 = a[2] * cols, y1 = a[3] * vh - oy;
+        var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
+        var qx = (x0 + x1) / 2 + dy * a[4], qy = (y0 + y1) / 2 - dx * a[4];   // control point, bowed off the chord
+        var n = Math.ceil(len * 1.1 / gap);
+        for (var i = 0; i <= n; i++) {
+          var u = (i + march / gap) / n; if (u > 1) continue;
+          var v = 1 - u;
+          var x = Math.round(v * v * x0 + 2 * v * u * qx + u * u * x1), y = Math.round(v * v * y0 + 2 * v * u * qy + u * u * y1);
+          if (x < 0 || y < 0 || x >= cols || y >= rows || blocked(x, y)) continue;
+          px(x, y);
+        }
+      });
+    }
+    // Daylight sky: the curve of a big pale planet along the very bottom of the page.
+    function drawPlanet(sy) {
+      var docH = document.documentElement.scrollHeight, viewH = cv.clientHeight;
+      var base = (docH - sy) / P;                                   // page bottom, in art px from the top of the screen
+      if (base - SKY.planet.h > rows) return;
+      var mid = cols / 2, a = cols * .78, b = SKY.planet.depth;
+      for (var x = 0; x < cols; x++) {
+        var u = (x - mid) / a;
+        if (Math.abs(u) >= 1) continue;
+        var top = Math.round(base - SKY.planet.h + b - b * Math.sqrt(1 - u * u));
+        for (var y = Math.max(0, top); y < Math.min(rows, base + 1); y++) {
+          var d = y - top;
+          cx.fillStyle = d < 2 ? SKY.planet.rim : d < 9 ? SKY.planet.band : SKY.planet.body;
+          px(x, y);
         }
       }
     }
