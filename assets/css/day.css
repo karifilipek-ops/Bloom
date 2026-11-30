@@ -97,10 +97,10 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .hero.sm .px.ico-dumbbell { height: 38px; margin: 8px auto 20px; }
 .hero.sm .px.ico-bars { height: 44px; margin: 6px auto 16px; }
 .hero.sm h1 {
-  font-family: var(--vt); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: 0;
+  font-family: var(--vt); font-weight: 400; font-size: 37.5px; line-height: 1; letter-spacing: 0;
   text-transform: none; text-shadow: none; margin: 0; color: var(--text);
 }
-@media (max-width: 560px) { .hero.sm h1 { font-size: 40px; letter-spacing: 0; margin-right: 0; } }
+@media (max-width: 560px) { .hero.sm h1 { font-size: 33.333px; letter-spacing: 0; margin-right: 0; } }   /* smaller than the bodymath.io title above it */
 .lede { color: var(--ink-soft); font-size: 22px; letter-spacing: 0; }
 .lede-sub { color: var(--muted); }
 .section-title { font-family: var(--vt); text-transform: none; letter-spacing: 0; }
@@ -307,6 +307,21 @@ hr.rule { border-top-color: var(--panel-edge); }
   display: grid; place-items: center; font-family: "Jersey 10", var(--vt); font-size: 16px; line-height: 1; color: var(--accent-ink);
   background: var(--lav-soft); border: 1px solid var(--accent-edge); box-shadow: 0 2px 0 var(--accent-lip);
 }
+.faq .body p.tldr {
+  margin: 0 0 12px; padding: 10px 12px 11px; border-radius: 10px; background: var(--lav-soft);
+  border: 1px solid var(--accent-edge); box-shadow: 0 2px 0 var(--accent-lip); color: var(--text); font-size: 15px; line-height: 1.5;
+}
+.faq .body .tldr-k {
+  display: inline-block; margin: 0 8px 0 0; padding: 2px 7px 1px; border-radius: 6px; vertical-align: 1px;
+  font-family: "Jersey 10", var(--vt); font-size: 14px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--accent); color: var(--accent-ink);
+}
+.faq .body .foods { margin: 10px 0 2px; }
+.faq .body .food { border-radius: 12px; }
+.faq .body .food-h { font-size: 15px; padding: 7px 12px; }
+.faq .body .food ul { padding: 10px 12px; margin: 0; }
+.faq .body .food li { padding: 4px 8px 3px; margin: 0; font-family: var(--vt); font-size: 17px; line-height: 1; color: var(--text); background: var(--tile); }
+.faq .body .food li::before { content: none; }
 @keyframes bm-open { from { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 560px) {
   .faq summary, .method summary { grid-template-columns: 26px minmax(0, 1fr) 24px; gap: 10px; font-size: 21px; padding: 12px 12px; }
@@ -362,20 +377,17 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .hero-box .hero-stage .hd-dots { opacity: .8; }
 .hero-box .hero-stage .hm-fig { fill: var(--bg); stroke: #3d3974; stroke-width: 1.3px; stroke-linejoin: round; filter: none; }
 
-/* the tagline types itself out once the stat lines have finished */
-.typed-line .tl-off { visibility: hidden; }
-.typed-line .tl-on { position: relative; }
-.typed-line.typing .tl-on::after {
-  content: ""; position: absolute; left: 100%; bottom: .1em; width: .42em; height: .82em; margin-left: 1px;
-  background: currentColor; animation: tl-blink 1s steps(1) infinite;
-}
-@keyframes tl-blink { 50% { opacity: 0; } }
-.typed-lede .tl-off { visibility: hidden; }
-.typed-lede .tl-caret { position: relative; }
-.typed-lede.typing .tl-caret::after {
-  content: ""; position: absolute; left: 1px; top: .12em; width: .42em; height: .8em;
-  background: currentColor; animation: tl-blink 1s steps(1) infinite;
-}
+/* Typing (home tagline, calculator subtitles): a terminal-style block cursor sitting on the next letter.
+   The cursor is that letter's own cell (letter hidden, cell filled), so it always lines up exactly and the
+   line never reflows; at the very end it becomes a zero-width block after the last letter. */
+.typer { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }   /* VT323's "fi" ligature would type the i early and swallow the cursor */
+.typer .tl-off { visibility: hidden; }
+.typer .tl-cur { color: transparent; }
+.typer.caret .tl-cur { background: linear-gradient(var(--caret, var(--muted)), var(--caret, var(--muted))) 0 62% / 100% 74% no-repeat; }
+.typer.caret.idle .tl-cur { animation: tl-blink 1.05s steps(1) infinite; }
+.typer.end .tl-cur { display: inline-block; width: .5em; height: 1em; margin-right: -.5em; vertical-align: -.16em; }
+.typer:not(.caret) .tl-cur { background: none; }
+@keyframes tl-blink { 50% { background-size: 0 0; } }
 
 .panel {
   margin-top: var(--gap); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px;

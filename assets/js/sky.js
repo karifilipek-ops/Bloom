@@ -279,6 +279,7 @@
   }
   size();
   measure();
+  window.bmSkyMeasure = measure;                     // other scripts can ask for a re-measure after moving text
   draw(still ? 0 : Math.floor(clock() / (SKY.arcs ? 40 : 110)) * (SKY.arcs ? 40 : 110));   // paint once right away, before the first frame
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("load", measure);
@@ -286,40 +287,55 @@
   requestAnimationFrame(frame);
 })();
 
+// Typing, shared by the home tagline and the calculator subtitles. The line is split into what's typed,
+// a cursor cell, and the rest: the full text is always in place (the rest just invisible), so nothing
+// reflows, and the cursor is simply the next letter's own cell filled in, so it can't drift (iPhone
+// Safari didn't keep a separately positioned cursor in step with the text).
+window.bmTyper = function (el) {
+  var full = el.textContent;
+  el.innerHTML = '<span class="tl-on"></span><span class="tl-cur"></span><span class="tl-off"></span>';
+  var on = el.children[0], cur = el.children[1], off = el.children[2];
+  el.classList.add("typer");
+  function show(n) {
+    on.textContent = full.slice(0, n); cur.textContent = full.charAt(n); off.textContent = full.slice(n + 1);
+    el.classList.toggle("end", n >= full.length);
+  }
+  show(0);
+  return {
+    caret: function (visible, blinking) { el.classList.toggle("caret", !!visible); el.classList.toggle("idle", !!blinking); },
+    type: function (delay, done) {
+      var n = 0;
+      el.classList.add("caret"); el.classList.remove("idle");   // a steady cursor while typing...
+      (function next() {
+        show(++n);
+        if (n >= full.length) { el.classList.add("idle"); if (done) done(); return; }   // ...blinking once it stops
+        setTimeout(next, delay(full.charAt(n - 1)));
+      })();
+    }
+  };
+};
+
 // Calculator pages: the first time you land on a page (per visit to the site), its subtitle types itself
-// out once the page has appeared, then the "(...)" aside under it. The untyped rest of each line is kept
-// (invisible) so the text never reflows; the blinking cursor is a zero-width inline, so it can't either.
+// out once the page has appeared, then the "(...)" aside under it.
 (function () {
   var lines = Array.prototype.filter.call(document.querySelectorAll("main .lede, main .lede-sub"), function (el) { return !el.children.length; });
   if (!lines.length || !window.requestAnimationFrame) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var key = "bmTyped:" + location.pathname;
   try { if (sessionStorage.getItem(key)) return; } catch (e) {}
-  var parts = lines.map(function (el) {
-    var full = el.textContent;
-    el.innerHTML = '<span class="tl-on"></span><span class="tl-caret"></span><span class="tl-off"></span>';
-    el.lastChild.textContent = full;
-    el.classList.add("typed-lede");
-    return { el: el, full: full, on: el.firstChild, off: el.lastChild };
-  });
-  parts[0].el.classList.add("typing");                // the cursor waits at the start of the first line
-  function typeLine(i) {
-    if (i >= parts.length) {
+  var typers = lines.map(window.bmTyper);
+  typers[0].caret(true, true);                        // the cursor waits, blinking, at the start of the first line
+  function speed(c) { return c === "." || c === "?" ? 200 : c === "," ? 110 : c === " " ? 38 : 18 + Math.random() * 16; }
+  function line(i) {
+    if (i >= typers.length) {
       try { sessionStorage.setItem(key, "1"); } catch (e) {}
-      setTimeout(function () { parts[parts.length - 1].el.classList.remove("typing"); }, 1400);
+      setTimeout(function () { typers[typers.length - 1].caret(false); }, 1500);
       return;
     }
-    var pt = parts[i], n = 0;
-    if (i) { parts[i - 1].el.classList.remove("typing"); pt.el.classList.add("typing"); }
-    (function next() {
-      n++;
-      pt.on.textContent = pt.full.slice(0, n); pt.off.textContent = pt.full.slice(n);
-      if (n >= pt.full.length) return setTimeout(function () { typeLine(i + 1); }, 320);
-      var c = pt.full[n - 1];
-      setTimeout(next, c === "." || c === "?" ? 200 : c === "," ? 110 : c === " " ? 38 : 18 + Math.random() * 16);
-    })();
+    if (i) typers[i - 1].caret(false);
+    typers[i].type(speed, function () { setTimeout(function () { line(i + 1); }, 320); });
   }
-  function go() { typeLine(0); }
+  function go() { line(0); }
   if (document.documentElement.classList.contains("loading")) {
     document.addEventListener("bloom:shown", function () { setTimeout(go, 500); }, { once: true });
   } else setTimeout(go, 650);                         // arriving through a page transition: let it rise in first
