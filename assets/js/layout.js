@@ -25,12 +25,22 @@
 
     var header = document.createElement("header");
     header.className = "site-header";
-    header.innerHTML =
-      '<div class="bar">' +
-      '<nav class="nav" aria-label="Calculators">' +
-      '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
-      '<ul class="nav-menu" id="nav-menu">' + items + "</ul>" +
-      "</nav></div>";
+    // Daylight pages (they have the pixel sky): the "✦ bodymath.io" title, linking home, sits exactly where
+    // it does on the home page, with a small "calculators" menu under it. Other pages: the old dark bar.
+    var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
+      '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/>' +
+      '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+    header.innerHTML = document.getElementById("sky")
+      ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
+        '<nav class="nav" aria-label="Calculators">' +
+        '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">calculators</button>' +
+        '<ul class="nav-menu" id="nav-menu">' + items + "</ul></nav>"
+      : '<div class="bar">' +
+        '<nav class="nav" aria-label="Calculators">' +
+        '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
+        '<ul class="nav-menu" id="nav-menu">' + items + "</ul>" +
+        "</nav></div>";
     document.body.insertBefore(header, document.body.firstChild);
 
     var nav = header.querySelector(".nav");
@@ -542,7 +552,7 @@
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.
   // A seeded random keeps the layout the same on every visit.
-  var hero = document.querySelector(".hero.sm, .hero-art");
+  var hero = document.getElementById("sky") ? null : document.querySelector(".hero.sm, .hero-art");   // daylight pages have the shared sky instead
   var wide = hero && hero.classList.contains("hero-art");
   var count = wide ? Math.max(30, Math.min(56, Math.round(hero.clientWidth / 20))) : 40;   // home banner: scale to its width
   if (hero) {

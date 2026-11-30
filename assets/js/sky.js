@@ -1,0 +1,279 @@
+// Daylight sky (shared by the home page and every calculator page).
+//
+// Pixel starfield. Every star sits on a 2px art grid; stars twinkle by stepping
+// between a few fixed brightness levels (no smooth glow), a few "+" sparkles
+// grow and shrink their arms, and three depth layers drift at different speeds
+// when you scroll, so the sky reads as one continuous place behind the page.
+(function () {
+  var cv = document.getElementById("sky");
+  var cx = cv.getContext("2d", { alpha: false });
+  var P = 2;                     // CSS px per art pixel
+  var TW = 1100, TH = 900;       // the star field repeats every TW x TH art pixels (2200 x 1800 CSS px)
+  var SKY = {"bg":[231,235,248],"grid":null,"bright":[[112,106,214],[146,138,232],[120,150,222],[132,126,206]],"dim":[[178,182,228],[190,184,234],[170,188,230],[196,200,232]],"n":[330,200,100],"spark":[[255,255,255],[255,255,255],[150,144,230]],"sparks":[60,40],"drift":2,"moreTwinkle":0.35,"arcs":{"color":[184,189,226],"gap":5,"comet":[110,102,220],"speed":0.025,"tail":16,"wait":2200,"list":[[-0.02,0.3,0.48,-0.01,0.16,0,0],[-0.02,0.8,1.02,0.38,0.1,0,4300],[0.5,-8,1.02,-46,0.12,1,1500]]},"planet":{"h":26,"depth":60,"rim":"rgb(208,214,248)","band":"rgb(190,198,242)","body":"rgb(180,190,238)"}};
+  var BG = SKY.bg;
+  var GRID = SKY.grid;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // One continuous sky across pages: the clock and the star scroll carry over from the page you came
+  // from (sessionStorage), so moving between the home page and a calculator never restarts or jumps it.
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  var EPOCH = +store.get("bmSkyEpoch");
+  if (!EPOCH || EPOCH > Date.now()) { EPOCH = Date.now(); store.set("bmSkyEpoch", EPOCH); }
+  var CARRY = +store.get("bmSkyY") || 0;               // star scroll offset handed over by the last page
+  // Page transitions: name this page's content after its path, so leaving one page and arriving on another
+  // are separate exit / entry animations (see day.css) rather than one box morphing between them.
+  var main = document.querySelector("main");
+  if (main) main.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home");
+  function clock() { return Date.now() - EPOCH; }
+  function handOff() { store.set("bmSkyY", CARRY + (window.scrollY || 0)); }
+  window.addEventListener("pageswap", handOff);          // fires before the next page starts (where supported)
+  window.addEventListener("pagehide", handOff);
+  // Links within the site: tell the next page it can skip its font-loading fade (fonts are already here),
+  // so the page transition shows it straight away.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (a && a.origin === location.origin && !a.hasAttribute("download") && a.target !== "_blank") { store.set("bmNav", "1"); handOff(); }
+  }, true);
+
+  var seed = 1127;
+  function rnd() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  function mix(c, k) { // blend colour c toward the background, k = 1 full colour
+    return "rgb(" + Math.round(BG[0] + (c[0] - BG[0]) * k) + "," + Math.round(BG[1] + (c[1] - BG[1]) * k) + "," + Math.round(BG[2] + (c[2] - BG[2]) * k) + ")";
+  }
+  function shades(c) { return [mix(c, 1), mix(c, .62), mix(c, .34), mix(c, .16)]; }
+
+  var B = SKY.bright.map(shades), D = SKY.dim.map(shades);
+  function pick(arr, w) { var r = rnd() * w.reduce(function (a, b) { return a + b; }), i = 0; while ((r -= w[i]) > 0) i++; return arr[i]; }
+
+  // three layers: far (many dim stars, barely move), mid, near (brighter, sparkles)
+  var LAYERS = [
+    { speed: .08, n: SKY.n[0], bright: .14 },
+    { speed: .2,  n: SKY.n[1], bright: .45 },
+    { speed: .38, n: SKY.n[2], bright: .8  }
+  ];
+  LAYERS.forEach(function (L) {
+    L.stars = [];
+    for (var i = 0; i < L.n; i++) {
+      var br = rnd() < L.bright;
+      var s = {
+        x: Math.floor(rnd() * TW),
+        y: Math.floor(rnd() * TH),
+        c: br ? pick(B, [5, 2, 2, 3]) : pick(D, [3, 2, 3, 3]),
+        tw: rnd() < (br ? .55 : .3) ? 2400 + rnd() * 5200 : 0,
+        ph: rnd() * 8000,
+        base: br ? 0 : (rnd() < .5 ? 1 : 0)
+      };
+      if (br && rnd() < .1) s.d = pick(B, [2, 3, 1, 2]); // a few side-by-side double stars
+      if (SKY.drift) {                                   // daylight: each star drifts on its own tiny slow loop
+        s.dr = 1 + Math.floor(rnd() * SKY.drift);
+        s.dp = 9000 + rnd() * 9000; s.dph = rnd() * 20000;
+        if (!s.tw && rnd() < SKY.moreTwinkle) s.tw = 2000 + rnd() * 4000;
+      }
+      L.stars.push(s);
+    }
+    L.sparks = [];
+  });
+  // plus-shaped sparkles live on the mid and near layers
+  var SPARK = SKY.spark;
+  [1, 2].forEach(function (li) {
+    for (var i = 0; i < SKY.sparks[li - 1]; i++) {
+      var col = SPARK[Math.floor(rnd() * SPARK.length)];
+      LAYERS[li].sparks.push({
+        x: 3 + Math.floor(rnd() * (TW - 6)),
+        y: 3 + Math.floor(rnd() * (TH - 6)),
+        s: shades(col),
+        per: 3200 + rnd() * 4200,
+        ph: rnd() * 7000,
+        big: li === 2 && rnd() < .6
+      });
+    }
+  });
+
+  // brightness level for a twinkling star: mostly full, with a short stepped dip
+  function level(s, t) {
+    if (!s.tw || still) return s.base;
+    var u = ((t + s.ph) % s.tw) / s.tw;
+    if (u < .05) return Math.min(3, s.base + 1);
+    if (u < .11) return Math.min(3, s.base + 2);
+    if (u < .16) return Math.min(3, s.base + 1);
+    return s.base;
+  }
+  // arm length + centre shade for a sparkle over its cycle
+  var ARM = [1, 2, 2, 2, 1];
+  function sparkState(k, t) {
+    if (still) return [1, 0];
+    var u = ((t + k.ph) % k.per) / k.per;
+    if (u < .25) { var a = ARM[Math.floor(u / .05)]; return [k.big ? a : Math.min(a, 1), 0]; }
+    return [k.big ? 1 : 0, u > .6 ? 1 : 0];
+  }
+
+  var W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cell = 2, gridPat = null;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var w = cv.clientWidth, h = cv.clientHeight;
+    var nw = Math.round(w * dpr), nh = Math.round(h * dpr);
+    if (nw === W && nh === H) return false;
+    W = cv.width = nw; H = cv.height = nh;
+    cell = P * dpr;
+    cols = Math.ceil(w / P) + 1; rows = Math.ceil(h / P) + 1;
+    // faint pixel grid like the reference (only where a cell is at least 4 device px)
+    gridPat = null;
+    var c = Math.round(cell);
+    if (GRID && c >= 4 && Math.abs(c - cell) < .01) {
+      var g = document.createElement("canvas"); g.width = g.height = c;
+      var gx = g.getContext("2d");
+      gx.fillStyle = "rgb(" + BG + ")"; gx.fillRect(0, 0, c, c);
+      gx.fillStyle = "rgb(" + GRID + ")"; gx.fillRect(c - 1, 0, 1, c); gx.fillRect(0, c - 1, c, 1);
+      gridPat = cx.createPattern(g, "repeat");
+    }
+    return true;
+  }
+  function px(x, y) { // art pixel -> device rect, snapped so neighbours never gap or overlap
+    var x0 = Math.round(x * cell), y0 = Math.round(y * cell);
+    cx.fillRect(x0, y0, Math.round((x + 1) * cell) - x0, Math.round((y + 1) * cell) - y0);
+  }
+  function mod(a, n) { return ((a % n) + n) % n; }
+
+  // keep stars out from behind the title + tagline so none lands on a letter or reads as punctuation
+  var clears = [], holes = [], dirty = true;
+  function measure() {
+    var sy = window.scrollY || 0;
+    clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
+      var r = el.getBoundingClientRect();
+      return [r.left, r.top + sy, r.right, r.bottom + sy];
+    });
+    dirty = true;
+  }
+  function blocked(x, y) {
+    for (var i = 0; i < holes.length; i++) {
+      var h = holes[i];
+      if (x >= h[0] && x <= h[2] && y >= h[1] && y <= h[3]) return true;
+    }
+    return false;
+  }
+
+  function draw(t) {
+    cx.fillStyle = gridPat || "rgb(" + BG + ")";
+    cx.fillRect(0, 0, W, H);
+    var sy = window.scrollY || 0;
+    holes = clears.map(function (c) {
+      return [Math.floor(c[0] / P) - 2, Math.floor((c[1] - sy) / P) - 1, Math.ceil(c[2] / P) + 1, Math.ceil((c[3] - sy) / P)];
+    });
+    for (var li = 0; li < LAYERS.length; li++) {
+      var L = LAYERS[li];
+      var oy = Math.round((sy + CARRY) * L.speed / P);
+      var i, s, x, y, k;
+      for (i = 0; i < L.stars.length; i++) {
+        s = L.stars[i];
+        var lv = -1, ddx = 0, ddy = 0;
+        if (s.dr && !still) {
+          var ang = 2 * Math.PI * ((t + s.dph) % s.dp) / s.dp;
+          ddx = Math.round(s.dr * Math.cos(ang)); ddy = Math.round(s.dr * .6 * Math.sin(ang));
+        }
+        for (x = s.x, k = 0; x < cols; x += TW, k++) {
+          y = mod(s.y - oy + k * 377, TH) + ddy;   // copies past 2200px wide shift down so they never line up
+          if (y >= rows || blocked(x + ddx, y)) continue;
+          if (lv < 0) lv = level(s, t);
+          cx.fillStyle = s.c[lv]; px(x + ddx, y);
+          if (s.d) { cx.fillStyle = s.d[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
+        }
+      }
+      for (i = 0; i < L.sparks.length; i++) {
+        k = L.sparks[i];
+        y = mod(k.y - oy, TH);
+        if (y >= rows + 3) continue;
+        var st = sparkState(k, t), arm = st[0];
+        for (x = k.x; x < cols + 3; x += TW) {
+          if (blocked(x - 2, y) || blocked(x + 2, y) || blocked(x, y - 2) || blocked(x, y + 2)) continue;
+          if (arm >= 1) {
+            cx.fillStyle = k.s[arm >= 2 ? 1 : 2];
+            px(x - 1, y); px(x + 1, y); px(x, y - 1); px(x, y + 1);
+          }
+          if (arm >= 2) {
+            cx.fillStyle = k.s[3];
+            px(x - 2, y); px(x + 2, y); px(x, y - 2); px(x, y + 2);
+          }
+          cx.fillStyle = k.s[st[1]]; px(x, y);
+        }
+      }
+      if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy);   // the lines carry over too (wrapping after a very long way)
+    }
+    if (SKY.planet) drawPlanet(sy);
+  }
+
+  // Daylight sky: long, gently curved dotted orbit lines whose dots slowly march along them, each with a
+  // little shooting star that glides along it now and then (bright head, fading tail), like the reference.
+  // Each line is [x0, y0, x1, y1, bend, anchor, delay]: x as fractions of the screen width; y as fractions
+  // of the screen height (anchor 0, drifting with the far stars) or art px above the page bottom (anchor 1).
+  function drawArcs(t, oy, sy) {
+    var vh = cv.clientHeight / P, gap = SKY.arcs.gap, A = SKY.arcs;
+    var march = still ? 0 : (t / 300) % gap;
+    var pageBottom = (document.documentElement.scrollHeight - sy) / P;
+    A.list.forEach(function (a) {
+      var x0 = a[0] * cols, x1 = a[2] * cols, y0, y1;
+      if (a[5]) { y0 = pageBottom + a[1]; y1 = pageBottom + a[3]; } else { y0 = a[1] * vh - oy; y1 = a[3] * vh - oy; }
+      if (Math.max(y0, y1) < -20 || Math.min(y0, y1) > rows + 20) return;
+      var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
+      var qx = (x0 + x1) / 2 + dy * a[4], qy = (y0 + y1) / 2 - dx * a[4];   // control point, bowed off the chord
+      function at(u) { var v = 1 - u; return [Math.round(v * v * x0 + 2 * v * u * qx + u * u * x1), Math.round(v * v * y0 + 2 * v * u * qy + u * u * y1)]; }
+      function put(q) { if (q[0] >= 0 && q[1] >= 0 && q[0] < cols && q[1] < rows && !blocked(q[0], q[1])) px(q[0], q[1]); }
+      var L = len * 1.08, n = Math.ceil(L / gap), i;
+      cx.fillStyle = mix(A.color, 1);
+      for (i = 0; i <= n; i++) { var u = (i + march / gap) / n; if (u <= 1) put(at(u)); }
+      if (still) return;
+      var travel = L / A.speed, cycle = travel + A.wait;                 // glide the whole line, then rest
+      var head = ((t + a[6]) % cycle) * A.speed;                         // art px along the line
+      for (i = A.tail - 1; i >= 0; i--) {
+        var s = head - i;
+        if (s < 0 || s > L) continue;
+        var k = 1 - i / A.tail;
+        cx.fillStyle = mix(A.comet, .15 + .85 * k * k);
+        var q = at(s / L); put(q);
+        if (i < 4) { cx.fillStyle = mix(A.comet, .45 * k); put([q[0], q[1] - 1]); }   // a slightly thicker head
+      }
+    });
+  }
+  // Daylight sky: the curve of a big pale planet along the very bottom of the page.
+  function drawPlanet(sy) {
+    var docH = document.documentElement.scrollHeight, viewH = cv.clientHeight;
+    var base = (docH - sy) / P;                                   // page bottom, in art px from the top of the screen
+    if (base - SKY.planet.h > rows) return;
+    var mid = cols / 2, a = cols * .78, b = SKY.planet.depth;
+    for (var x = 0; x < cols; x++) {
+      var u = (x - mid) / a;
+      if (Math.abs(u) >= 1) continue;
+      var top = Math.round(base - SKY.planet.h + b - b * Math.sqrt(1 - u * u));
+      for (var y = Math.max(0, top); y < Math.min(rows, base + 1); y++) {
+        var d = y - top;
+        cx.fillStyle = d < 2 ? SKY.planet.rim : d < 9 ? SKY.planet.band : SKY.planet.body;
+        px(x, y);
+      }
+    }
+  }
+
+  var lastStep = -1, lastY = -1;
+  function frame() {
+    var now = clock();
+    var STEP = SKY.arcs ? 40 : 110;                  // twinkles step ~9x a second; shooting stars need ~25 frames a second
+    var step = still ? 0 : Math.floor(now / STEP);
+    var y = window.scrollY || 0;
+    if (dirty || step !== lastStep || y !== lastY) {
+      lastStep = step; lastY = y; dirty = false;
+      draw(step * STEP);
+    }
+    requestAnimationFrame(frame);
+  }
+  size();
+  measure();
+  draw(still ? 0 : Math.floor(clock() / (SKY.arcs ? 40 : 110)) * (SKY.arcs ? 40 : 110));   // paint once right away, before the first frame
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener("load", measure);
+  window.addEventListener("resize", function () { size(); measure(); });
+  requestAnimationFrame(frame);
+})();
