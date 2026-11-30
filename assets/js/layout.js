@@ -90,6 +90,34 @@
     : '<div class="by-wrap"><i class="peek-hole" aria-hidden="true"></i><div class="peek-clip" aria-hidden="true"><div class="peek"></div></div><i class="peek-shadow" aria-hidden="true"></i><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
   document.body.appendChild(footer);
 
+  // Pixel sprites stay crisp only when each sprite pixel covers a whole number of screen pixels. Otherwise
+  // a 1-pixel feature (like an eye) comes out 3 screen pixels wide on one side and 4 on the other.
+  // crisp(s): the nearest scale to s that is a whole number of screen pixels per sprite pixel.
+  var DPR = window.devicePixelRatio || 1;
+  function crisp(s) { return Math.max(1, Math.round(s * DPR)) / DPR; }
+  // Lay a sprite out at its native size (whole CSS px, so its frames step by whole pixels) and enlarge it
+  // with an exact CSS scale: layout units can't hold sizes like 4/3 px exactly, a scale can.
+  function sprite(el, w, h, sc) {
+    el.style.width = w + "px"; el.style.height = h + "px";
+    el.style.transformOrigin = "0 0"; el.style.scale = String(sc); el.dataset.sc = sc;
+  }
+  // ...and the sprites have to start on a screen pixel: nudge the footer text block onto the pixel grid and
+  // pin sprites that hang off its right edge by their left instead, rounded to a whole screen pixel.
+  function gridAlign() {
+    var wrap = footer.querySelector(".by-wrap");
+    if (!wrap || footer.querySelector(".peek")) return;     // the pop-up guy snaps himself
+    wrap.style.transform = "";
+    var r = wrap.getBoundingClientRect(), y = r.top + (window.scrollY || 0);
+    var dx = Math.round(r.left * DPR) / DPR - r.left, dy = Math.round(y * DPR) / DPR - y;
+    if (dx || dy) wrap.style.transform = "translate(" + dx + "px," + dy + "px)";
+    Array.prototype.forEach.call(wrap.querySelectorAll(".tm, .tm-guy, .sp, .cr, .cr-props, .dl, .vo, .rk, .rk-meter"), function (el) {
+      if (el.dataset.right == null) { var cr = getComputedStyle(el).right; el.dataset.right = cr === "auto" ? "" : parseFloat(cr); }
+      if (el.dataset.right === "") return;
+      el.style.right = "auto";
+      el.style.left = Math.round((wrap.clientWidth - el.offsetWidth * (+el.dataset.sc || 1) - +el.dataset.right) * DPR) / DPR + "px";
+    });
+  }
+
   // TDEE page: pixel me and a treadmill beside the text. The first time the footer comes into view he's
   // standing on the ground next to it: he hops on, presses start (the screen lights up), and runs for a
   // few seconds, then slows down, stops and bends over to catch his breath, wipes his brow, and starts
@@ -194,9 +222,9 @@
       var top = base - c.measureText("B").actualBoundingBoxAscent;
       // A bit smaller than 2x: the scale is picked so each sprite pixel is a whole number of screen
       // pixels (5 on most phones, 3 on most laptops), so he stays crisp.
-      var dpr = window.devicePixelRatio || 1, sc = Math.max(1, Math.round(dpr * 1.6)) / dpr * 0.9;
+      var dpr = DPR, sc = crisp(1.45);
       var W = 41 * sc, H = 31 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-      dn.style.width = W + "px"; dn.style.height = H + "px";
+      sprite(dn, 41, 31, sc);
       var nr = name.getBoundingClientRect();
       dn.style.top = snap(top - H) + "px";
       dn.style.left = snap(nr.right - w.left - W - 6) + "px";     // over the right end of the words
@@ -234,9 +262,9 @@
       c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       var top = base - c.measureText("B").actualBoundingBoxAscent;
       // 1.35 CSS px per sprite pixel, snapped to whole screen pixels where it can be
-      var dpr = window.devicePixelRatio || 1, sc = 1.35;
+      var dpr = DPR, sc = crisp(1.35);
       var snap = function (v) { return Math.round(v * dpr) / dpr; };
-      mo.style.width = 23 * sc + "px"; mo.style.height = 38 * sc + "px";
+      sprite(mo, 23, 38, sc);
       var nr = name.getBoundingClientRect();
       mo.style.top = snap(top - 30 * sc) + "px";                       // his seat (sprite row 30) on the letter tops
       mo.style.left = snap(nr.right - w.left - 8 * sc + sc) + "px";      // legs (from sprite column 8) just past the word
@@ -262,9 +290,9 @@
   if (CREATINE) (function () {
     var cr = footer.querySelector(".cr"), props = footer.querySelector(".cr-props");
     var wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = window.devicePixelRatio || 1, sc = 1.3;           // CSS px per sprite pixel
+    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
     var W = 64 * sc, H = 63 * sc, FLOOR = 62 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    cr.style.width = props.style.width = W + "px"; cr.style.height = props.style.height = H + "px";
+    sprite(cr, 64, 63, sc); sprite(props, 64, 63, sc);
     wrap.style.paddingRight = Math.ceil(W + 6) + "px";
     footer.style.overflowX = "clip";                     // so running off the side never makes the page scroll
     function frame(n) { cr.style.backgroundPosition = ((n - 1) * 100 / 29) + "% 0"; }
@@ -291,10 +319,10 @@
     var k = 0, run = 0, x = 0;
     function sprint() {                                  // he keeps running, right off the side of the screen
       frame(22 + run % 3); run++;
-      x += 14 * sc; cr.style.transform = "translateX(" + snap(x) + "px)";
+      x += 14 * sc; cr.style.translate = snap(x) + "px 0";
       if (cr.getBoundingClientRect().left < window.innerWidth + 10) return setTimeout(sprint, 75);
       setTimeout(function () {                           // gone; a beat later he's back, tiny again
-        cr.style.transform = ""; x = 0; run = 0; k = 0; step();
+        cr.style.translate = ""; x = 0; run = 0; k = 0; step();
       }, 1500);
     }
     function step() {
@@ -313,9 +341,9 @@
   if (RANKUP) (function () {
     var rk = footer.querySelector(".rk"), meter = footer.querySelector(".rk-meter"), segs = meter.querySelectorAll("i");
     var wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = window.devicePixelRatio || 1, sc = 1.3;           // CSS px per sprite pixel
+    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
     var W = 80 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    rk.style.width = W + "px"; rk.style.height = H + "px";
+    sprite(rk, 80, 40, sc);
     meter.style.right = "0px"; rk.style.right = "18px";
     wrap.style.paddingRight = Math.ceil(W + 18 + 10) + "px";
     function frame(n) { rk.style.backgroundPosition = ((n - 1) * 100 / 58) + "% 0"; }
@@ -366,9 +394,9 @@
   // his head (that last part loops). One clean barbell is drawn into every frame so it never changes shape.
   if (DEADLIFT) (function () {
     var dl = footer.querySelector(".dl"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = window.devicePixelRatio || 1, sc = 1.3;           // CSS px per sprite pixel
+    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
     var W = 42 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    dl.style.width = W + "px"; dl.style.height = H + "px";
+    sprite(dl, 42, 40, sc);
     wrap.style.paddingRight = Math.ceil(W + 12) + "px";
     function frame(n) { dl.style.backgroundPosition = ((n - 1) * 100 / 30) + "% 0"; }
     function place() {                                   // the plates rest on the baseline of "@trainbloom"
@@ -408,9 +436,9 @@
   // frame (so it never shifts); he's drawn on top.
   if (VO2) (function () {
     var vo = footer.querySelector(".vo"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = window.devicePixelRatio || 1, sc = 1.3;          // CSS px per sprite pixel
+    var dpr = DPR, sc = crisp(1.3);          // CSS px per sprite pixel
     var W = 44 * sc, H = 41 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    vo.style.width = W + "px"; vo.style.height = H + "px";
+    sprite(vo, 44, 41, sc);
     wrap.style.paddingRight = Math.ceil(W + 12) + "px";
     function frame(n) { vo.style.backgroundPosition = ((n - 1) * 100 / 28) + "% 0"; }
     function place() {                                   // wheels on the baseline of "@trainbloom"
@@ -548,6 +576,11 @@
       io.observe(footer);
     } else setTimeout(run, 1000);
   })();
+
+  gridAlign();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gridAlign);
+  window.addEventListener("resize", gridAlign);
+  window.addEventListener("load", gridAlign);
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.

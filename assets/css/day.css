@@ -345,7 +345,7 @@ hr.rule { border-top-color: var(--panel-edge); }
 .bf-guide summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tab-lip); }
 
 /* ---------- Home page ---------- */
-main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, env(safe-area-inset-top)) 24px 0; --gap: 34px; }
+main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, env(safe-area-inset-top)) 24px 44px; --gap: 34px; }
 .hero-box {
   position: relative; width: min(100vw, 560px);
   margin: var(--gap) 0 0 calc((100% - min(100vw, 560px)) / 2); aspect-ratio: 640 / 294;
@@ -370,6 +370,12 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
   background: currentColor; animation: tl-blink 1s steps(1) infinite;
 }
 @keyframes tl-blink { 50% { opacity: 0; } }
+.typed-lede .tl-off { visibility: hidden; }
+.typed-lede .tl-caret { position: relative; }
+.typed-lede.typing .tl-caret::after {
+  content: ""; position: absolute; left: 1px; top: .12em; width: .42em; height: .8em;
+  background: currentColor; animation: tl-blink 1s steps(1) infinite;
+}
 
 .panel {
   margin-top: var(--gap); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px;
@@ -409,7 +415,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 /* ---------- Footer: same as before, on the sky; room for the planet curve under it ---------- */
 .site-footer { padding-bottom: 96px; }
 .site-footer .by-name { color: var(--text); }
-.site-footer .by-ig { color: var(--lav-dark); }
+.site-footer .by-ig { color: #6f69d4; }                 /* the handle (and its little arrow) stays light purple */
 .site-footer .by-ig:hover { color: var(--text); }
 
 /* ---------- Page transitions (browsers with cross-document view transitions) ---------- */

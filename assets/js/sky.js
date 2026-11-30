@@ -142,11 +142,19 @@
 
   // keep stars out from behind the title + tagline so none lands on a letter or reads as punctuation
   var clears = [], holes = [], dirty = true;
+  // Where an element sits on the page, ignoring any transform: the fade-up when a page first appears moves
+  // things for a moment, and measuring mid-animation would leave stars peeking through the text.
+  function pageBox(el) {
+    var x = 0, y = 0, e = el;
+    while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return [x, y, x + el.offsetWidth, y + el.offsetHeight];
+  }
   function measure() {
-    var sy = window.scrollY || 0;
     clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
-      var r = el.getBoundingClientRect();
-      return [r.left, r.top + sy, r.right, r.bottom + sy];
+      if (el.offsetParent !== undefined && !(el instanceof SVGElement)) return pageBox(el);
+      // SVG pieces (the home page stats): their place within the SVG, plus where the SVG sits on the page
+      var svg = el.ownerSVGElement, r = el.getBoundingClientRect(), sr = svg.getBoundingClientRect(), b = pageBox(svg);
+      return [b[0] + r.left - sr.left, b[1] + r.top - sr.top, b[0] + r.right - sr.left, b[1] + r.bottom - sr.top];
     });
     dirty = true;
   }
@@ -276,4 +284,43 @@
   window.addEventListener("load", measure);
   window.addEventListener("resize", function () { size(); measure(); });
   requestAnimationFrame(frame);
+})();
+
+// Calculator pages: the first time you land on a page (per visit to the site), its subtitle types itself
+// out once the page has appeared, then the "(...)" aside under it. The untyped rest of each line is kept
+// (invisible) so the text never reflows; the blinking cursor is a zero-width inline, so it can't either.
+(function () {
+  var lines = Array.prototype.filter.call(document.querySelectorAll("main .lede, main .lede-sub"), function (el) { return !el.children.length; });
+  if (!lines.length || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var key = "bmTyped:" + location.pathname;
+  try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+  var parts = lines.map(function (el) {
+    var full = el.textContent;
+    el.innerHTML = '<span class="tl-on"></span><span class="tl-caret"></span><span class="tl-off"></span>';
+    el.lastChild.textContent = full;
+    el.classList.add("typed-lede");
+    return { el: el, full: full, on: el.firstChild, off: el.lastChild };
+  });
+  parts[0].el.classList.add("typing");                // the cursor waits at the start of the first line
+  function typeLine(i) {
+    if (i >= parts.length) {
+      try { sessionStorage.setItem(key, "1"); } catch (e) {}
+      setTimeout(function () { parts[parts.length - 1].el.classList.remove("typing"); }, 1400);
+      return;
+    }
+    var pt = parts[i], n = 0;
+    if (i) { parts[i - 1].el.classList.remove("typing"); pt.el.classList.add("typing"); }
+    (function next() {
+      n++;
+      pt.on.textContent = pt.full.slice(0, n); pt.off.textContent = pt.full.slice(n);
+      if (n >= pt.full.length) return setTimeout(function () { typeLine(i + 1); }, 320);
+      var c = pt.full[n - 1];
+      setTimeout(next, c === "." || c === "?" ? 200 : c === "," ? 110 : c === " " ? 38 : 18 + Math.random() * 16);
+    })();
+  }
+  function go() { typeLine(0); }
+  if (document.documentElement.classList.contains("loading")) {
+    document.addEventListener("bloom:shown", function () { setTimeout(go, 500); }, { once: true });
+  } else setTimeout(go, 650);                         // arriving through a page transition: let it rise in first
 })();
