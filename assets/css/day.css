@@ -117,17 +117,17 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 }
 @media (max-width: 560px) { .calc h2 { font-size: 28px; letter-spacing: 0; line-height: 1.1; } }
 
-/* small pixel labels: lavender caps, like the stat labels on the home page */
+/* small pixel labels and section titles: dark caps, like the titles on the home page */
 .field label, .field .label, .goal-k, .calc .sub-h, .big .k, .stat .k, .goal-target .k, .goal-target .u,
 .lift-head .k, .part-name, .learn-k, .meter-labels, .gauge-tick, .tl-y, .tl-done, .method summary,
 .test-info .t-name, table.tbl th, .next-k {
   letter-spacing: .1em; text-shadow: none;
 }
-.field label, .field .label { font-size: 18px; color: var(--lav-dark); }
-.label-row > span:last-child { color: var(--text); letter-spacing: .04em; }
+.field label, .field .label { font-size: 18px; color: var(--text); }
+.label-row > span:last-child, #bf-out, #steps-out { color: var(--text); letter-spacing: .04em; }
 @media (max-width: 560px) { .field .label-row { font-size: 17px; letter-spacing: .08em; } }
-.big .k, .stat .k, .goal-target .k, .lift-head .k { color: var(--lav-dark); }
-.goal-k, .calc .sub-h, .learn-k { color: var(--lav-dark); }
+.big .k, .stat .k, .goal-target .k, .lift-head .k { color: var(--text); }
+.goal-k, .calc .sub-h, .learn-k { color: var(--text); }
 @media (max-width: 560px) { .goal-k { font-size: 21px; letter-spacing: .1em; } .calc .sub-h { font-size: 19px; letter-spacing: .1em; } }
 .field .hint, .goal-hint, .goal-foot, .note, .range-ends, .goal-ticks span { color: var(--muted); }
 
@@ -194,7 +194,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 
 /* tables */
 .tbl-wrap { overflow-x: auto; }
-table.tbl th { background: var(--lav-soft); color: var(--lav-dark); border-color: var(--line); font-size: 16px; }
+table.tbl th { background: var(--lav-soft); color: var(--text); border-color: var(--line); font-size: 16px; }
 table.tbl th, table.tbl td { border-color: var(--line); }
 table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }
 
@@ -240,8 +240,8 @@ table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }
 .faq .body { padding-left: 16px; }
 .faq details[open] summary { border-bottom-color: var(--line); }
 .food { background: var(--tile); }
-.food-h { background: var(--lav-soft); color: var(--lav-dark); text-shadow: none; letter-spacing: .1em; }
-.food-h i { border-color: var(--lav-dark); }
+.food-h { background: var(--lav-soft); color: var(--text); text-shadow: none; letter-spacing: .1em; }
+.food-h i { border-color: var(--text); }
 .food li { border-color: var(--lav-line); }
 hr.rule { border-top-color: var(--panel-edge); }
 /* body fat guide: white photo cards on the soft track instead of the dark slab */
