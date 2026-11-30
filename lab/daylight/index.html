@@ -318,7 +318,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main>
     <header class="brand">
-      <h1><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span data-clear>bodymath<span class="io">.io</span></span></h1>
+      <h1 data-clear><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span>bodymath<span class="io">.io</span></span></h1>
       <p><span data-clear class="typed-line">the math your body runs on.</span></p>
     </header>
 
@@ -376,7 +376,7 @@
     var cx = cv.getContext("2d", { alpha: false });
     var P = 2;                     // CSS px per art pixel
     var TW = 1100, TH = 900;       // the star field repeats every TW x TH art pixels (2200 x 1800 CSS px)
-    var SKY = {"bg":[231,235,248],"grid":null,"bright":[[112,106,214],[146,138,232],[120,150,222],[132,126,206]],"dim":[[178,182,228],[190,184,234],[170,188,230],[196,200,232]],"n":[330,200,100],"spark":[[255,255,255],[255,255,255],[150,144,230]],"sparks":[60,40],"arcs":{"color":[184,189,226],"gap":5,"comet":[110,102,220],"speed":0.025,"tail":16,"wait":2200,"list":[[-0.02,0.3,0.48,-0.01,0.16,0,0],[-0.02,0.8,1.02,0.38,0.1,0,4300],[0.5,-8,1.02,-46,0.12,1,1500]]},"planet":{"h":26,"depth":60,"rim":"rgb(208,214,248)","band":"rgb(190,198,242)","body":"rgb(180,190,238)"}};
+    var SKY = {"bg":[231,235,248],"grid":null,"bright":[[112,106,214],[146,138,232],[120,150,222],[132,126,206]],"dim":[[178,182,228],[190,184,234],[170,188,230],[196,200,232]],"n":[330,200,100],"spark":[[255,255,255],[255,255,255],[150,144,230]],"sparks":[60,40],"drift":2,"moreTwinkle":0.35,"arcs":{"color":[184,189,226],"gap":5,"comet":[110,102,220],"speed":0.025,"tail":16,"wait":2200,"list":[[-0.02,0.3,0.48,-0.01,0.16,0,0],[-0.02,0.8,1.02,0.38,0.1,0,4300],[0.5,-8,1.02,-46,0.12,1,1500]]},"planet":{"h":26,"depth":60,"rim":"rgb(208,214,248)","band":"rgb(190,198,242)","body":"rgb(180,190,238)"}};
     var BG = SKY.bg;
     var GRID = SKY.grid;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -415,6 +415,11 @@
           base: br ? 0 : (rnd() < .5 ? 1 : 0)
         };
         if (br && rnd() < .1) s.d = pick(B, [2, 3, 1, 2]); // a few side-by-side double stars
+        if (SKY.drift) {                                   // daylight: each star drifts on its own tiny slow loop
+          s.dr = 1 + Math.floor(rnd() * SKY.drift);
+          s.dp = 9000 + rnd() * 9000; s.dph = rnd() * 20000;
+          if (!s.tw && rnd() < SKY.moreTwinkle) s.tw = 2000 + rnd() * 4000;
+        }
         L.stars.push(s);
       }
       L.sparks = [];
@@ -511,13 +516,17 @@
         var i, s, x, y, k;
         for (i = 0; i < L.stars.length; i++) {
           s = L.stars[i];
-          var lv = -1;
+          var lv = -1, ddx = 0, ddy = 0;
+          if (s.dr && !still) {
+            var ang = 2 * Math.PI * ((t + s.dph) % s.dp) / s.dp;
+            ddx = Math.round(s.dr * Math.cos(ang)); ddy = Math.round(s.dr * .6 * Math.sin(ang));
+          }
           for (x = s.x, k = 0; x < cols; x += TW, k++) {
-            y = mod(s.y - oy + k * 377, TH);   // copies past 2200px wide shift down so they never line up
-            if (y >= rows || blocked(x, y)) continue;
+            y = mod(s.y - oy + k * 377, TH) + ddy;   // copies past 2200px wide shift down so they never line up
+            if (y >= rows || blocked(x + ddx, y)) continue;
             if (lv < 0) lv = level(s, t);
-            cx.fillStyle = s.c[lv]; px(x, y);
-            if (s.d) { cx.fillStyle = s.d[Math.min(3, lv + 1)]; px(x + 1, y); }
+            cx.fillStyle = s.c[lv]; px(x + ddx, y);
+            if (s.d) { cx.fillStyle = s.d[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
           }
         }
         for (i = 0; i < L.sparks.length; i++) {
