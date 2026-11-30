@@ -6,13 +6,13 @@
 :root {
   --bg: #e7ebf8;                 /* the sky */
   --text: #1d1b2e;
-  --ink: #3d3974;                /* outlines on meters, pins and figures (indigo, not black) */
+  --ink: #242424;                /* icons and the outlines on meters, bars and pins: near-black, as before */
   --ink-soft: #4d5170;
   --muted: #6c7090;
   --dim: #8d91ab;
   --line: #e1e4f3;
   --lav: #bcb2f6;
-  --lav-dark: #6f69d4;
+  --lav-dark: #1d1b2e;           /* no light-purple text anywhere: every "accent" text is the dark text colour */
   --lav-line: #d5d8ee;
   --lav-soft: #eeedfc;
   --card: #f7f8fd;
@@ -190,7 +190,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .info { border: 1px solid var(--tile-edge); background: var(--lav-soft); color: var(--lav-dark); box-shadow: 0 2px 0 var(--tile-lip); }
 .info:hover, .info[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
 .info-pop { background: var(--text); color: #f1eff8; box-shadow: 0 4px 0 var(--accent-lip); border-radius: 10px; }
-.info-pop b { color: var(--lav); }
+.info-pop b { color: #ffffff; }
 
 /* tables */
 .tbl-wrap { overflow-x: auto; }
@@ -244,6 +244,8 @@ table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }
 .food-h i { border-color: var(--text); }
 .food li { border-color: var(--lav-line); }
 hr.rule { border-top-color: var(--panel-edge); }
+.callout-tip { border-left-color: var(--accent-lip); }
+@keyframes rk-max { from { background: var(--lav); } to { background: var(--accent-lip); } }   /* strength footer meter flashing at max */
 /* body fat guide: white photo cards on the soft track instead of the dark slab */
 .bf-cards:has(.bf-card.photo) { background: var(--tabs); border-radius: 14px; }
 .bf-card.photo { background: var(--tile); border: 1px solid var(--tile-edge); box-shadow: 0 3px 0 var(--tile-lip); }
@@ -262,7 +264,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 }
 .hero-box .hero-stage { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
 .hero-box .hero-stage text { font-family: "Jersey 10", "VT323", monospace; letter-spacing: 2px; }
-.hero-box .hero-stage .hs-l { fill: #6f69d4; font-size: 26px; }
+.hero-box .hero-stage .hs-l { fill: var(--text); font-size: 26px; }
 .hero-box .hero-stage .hs-v { fill: var(--text); font-size: 40px; }
 .hero-box .hero-stage .hs-u { fill: var(--muted); font-size: 22px; }
 .hero-box .hero-stage .hl { fill: none; stroke: #2b2942; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7; opacity: .55; }
@@ -270,7 +272,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .hero-box .hero-stage .hd circle { fill: #8a85e0; }
 .hero-box .hero-stage .hd .hd-glow { fill: #b9b4f2; opacity: .45; }
 .hero-box .hero-stage .hd-dots { opacity: .8; }
-.hero-box .hero-stage .hm-fig { fill: var(--bg); stroke: var(--ink); stroke-width: 1.3px; stroke-linejoin: round; filter: none; }
+.hero-box .hero-stage .hm-fig { fill: var(--bg); stroke: #3d3974; stroke-width: 1.3px; stroke-linejoin: round; filter: none; }
 
 /* the tagline types itself out once the stat lines have finished */
 .typed-line .tl-off { visibility: hidden; }
