@@ -63,16 +63,16 @@
 
   var footer = document.createElement("footer");
   footer.className = "site-footer";
-  var TREADMILL = here === "/calorie-calculator-tdee/";   // the TDEE page gets me on a treadmill instead
+  var TREADMILL = here === "/vo2-max-calculator/";      // VO2 max page: me running on a treadmill
   var SHAKE = here === "/protein-calculator-1/";          // the protein page: me with a protein shake
-  var DONUT = here === "/how-long-should-i-diet-calculator/";   // diet length page: me lying on the text eating a donut
+  var DONUT = here === "/calorie-calculator-tdee/";      // TDEE page: me sitting on "Built by Tony" eating donuts
   var DEADLIFT = here === "/1-rep-max-calculator/";       // 1RM page: me pulling a 1 rep max deadlift
   var RANKUP = here === "/strength-standards-calculator/"; // strength standards: me ranking up on a strength meter
   var CREATINE = here === "/creatine-calculator/";        // creatine page: me taking creatine and hulking out
   var MONSTER = here === "/muscle-gain-potential-calculator/"; // muscle gain page: me sitting on the text sipping a white Monster
-  var VO2 = here === "/vo2-max-calculator/";              // VO2 max page: me doing a VO2 max test on a treadmill
-  footer.innerHTML = VO2
-    ? '<div class="by-wrap vo-wrap"><div class="vo" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
+  var HOURGLASS = here === "/how-long-should-i-diet-calculator/";   // diet length page: me and an hourglass running out
+  footer.innerHTML = HOURGLASS
+    ? '<div class="by-wrap hg-wrap"><div class="hg" aria-hidden="true"></div><div class="hg-me" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
     : MONSTER
     ? '<div class="by-wrap mo-wrap"><div class="mo" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
     : CREATINE
@@ -82,7 +82,7 @@
     : DEADLIFT
     ? '<div class="by-wrap dl-wrap"><div class="dl" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
     : DONUT
-    ? '<div class="by-wrap dn-wrap"><div class="dn" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
+    ? '<div class="by-wrap mo-wrap"><div class="ds" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
     : SHAKE
     ? '<div class="by-wrap sp-wrap"><div class="sp" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
     : TREADMILL
@@ -118,7 +118,7 @@
     });
   }
 
-  // TDEE page: pixel me and a treadmill beside the text. The first time the footer comes into view he's
+  // VO2 max page: pixel me and a treadmill beside the text. The first time the footer comes into view he's
   // standing on the ground next to it: he hops on, presses start (the screen lights up), and runs for a
   // few seconds, then slows down, stops and bends over to catch his breath, wipes his brow, and starts
   // running again, on a loop. He and the treadmill are separate sprites (35x35 frames drawn at 2x) and he
@@ -204,14 +204,15 @@
     } else step();
   })();
 
-  // Diet length page: pixel me lying on top of "Built by Tony", taking his time with a donut. His body
-  // stays still; only his arm and the donut move (resting, half way up, at his mouth), with a blink now
-  // and then while he rests.
+  // TDEE page: pixel me sitting on the right end of "Built by Tony" (same seat as the Monster guy), eating a
+  // donut: he lifts it, takes a bite with his eyes shut, chews, finishes it in a second bite, sits back
+  // happy, and a little later there's another one in his hand.
   if (DONUT) (function () {
-    var dn = footer.querySelector(".dn"), wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name");
-    var REST = 0, BLINK = 1, MID = 2, UP = 3;
-    function frame(n) { dn.style.backgroundPosition = (n * 100 / 3) + "% 0"; }
-    function place() {                                   // lying right on top of the letters of "Built by Tony"
+    var ds = footer.querySelector(".ds"), wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name");
+    var REST = 0, BLINK = 1, MID = 2, UP = 3, BITE = 4, MID_B = 5, CHEW_A = 6, CHEW_B = 7, REST_B = 8, BLINK_B = 9,
+      UP_B = 10, BITE2 = 11, CHEW2_A = 12, CHEW2_B = 13, DONE = 14, BLINK_E = 15;
+    function frame(n) { ds.style.backgroundPosition = (n * 100 / 15) + "% 0"; }
+    function place() {
       var mark = document.createElement("span");
       mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
       name.insertBefore(mark, name.firstChild);
@@ -220,30 +221,80 @@
       var cs = getComputedStyle(name), c = document.createElement("canvas").getContext("2d");
       c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       var top = base - c.measureText("B").actualBoundingBoxAscent;
-      // A bit smaller than 2x: the scale is picked so each sprite pixel is a whole number of screen
-      // pixels (5 on most phones, 3 on most laptops), so he stays crisp.
-      var dpr = DPR, sc = crisp(1.45);
-      var W = 41 * sc, H = 31 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-      sprite(dn, 41, 31, sc);
+      var dpr = DPR, sc = crisp(1.35), snap = function (v) { return Math.round(v * dpr) / dpr; };
+      sprite(ds, 22, 38, sc);
       var nr = name.getBoundingClientRect();
-      dn.style.top = snap(top - H) + "px";
-      dn.style.left = snap(nr.right - w.left - W - 6) + "px";     // over the right end of the words
+      ds.style.top = snap(top - 30 * sc) + "px";                       // his seat (sprite row 30) on the letter tops
+      ds.style.left = snap(nr.right - w.left - 8 * sc + sc) + "px";      // legs (from sprite column 8) just past the word
     }
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener("resize", place);
     frame(REST);
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var SEQ = [[MID, 180], [UP, 650], [MID, 180], [REST, 900], [BLINK, 140], [REST, 1400], [MID, 180], [UP, 650], [MID, 180],
-      [REST, 2200], [BLINK, 140], [REST, 1200]];
+    var SEQ = [[REST, 1300], [BLINK, 140], [REST, 800], [MID, 180], [UP, 380], [BITE, 520], [MID_B, 180],
+      [CHEW_B, 240], [CHEW_A, 240], [CHEW_B, 240], [CHEW_A, 240], [REST_B, 1300], [BLINK_B, 140], [REST_B, 700],
+      [UP_B, 380], [BITE2, 520], [CHEW2_B, 240], [CHEW2_A, 240], [CHEW2_B, 240], [CHEW2_A, 600], [DONE, 1200],
+      [BLINK_E, 140], [DONE, 1400]];
     var k = 0;
     function step() { var s = SEQ[k]; frame(s[0]); k = (k + 1) % SEQ.length; setTimeout(step, s[1]); }
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 400); } }, { threshold: 0.6 });
-      io.observe(dn);
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
+      io.observe(ds);
     } else step();
   })();
 
+  // Diet length page: pixel me standing beside the text with an hourglass draining next to him. He stands
+  // there blinking, then notices it, turns his eyes to it and looks it up and down (the sand left on top,
+  // the pile below), then back at you. When it runs out it's turned over and it all goes again.
+  if (HOURGLASS) (function () {
+    var hg = footer.querySelector(".hg"), me = footer.querySelector(".hg-me");
+    var wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name"), ig = footer.querySelector(".by-ig");
+    var FRONT = 0, BLINK = 1, LOOK = 2, UP = 3, DOWN = 4;
+    var dpr = DPR, sc = crisp(1.3), snap = function (v) { return Math.round(v * dpr) / dpr; };
+    sprite(me, 22, 27, sc); sprite(hg, 13, 21, sc);
+    var GAP = 8, BETWEEN = 3 * sc;
+    wrap.style.paddingRight = Math.ceil(GAP + 22 * sc + BETWEEN + 13 * sc + 4) + "px";
+    function face(n) { me.style.backgroundPosition = (n * 100 / 4) + "% 0"; }
+    function glass(level, phase) { hg.style.backgroundPosition = ((level * 2 + phase) * 100 / 15) + "% 0"; }
+    function place() {                                   // both standing on the baseline of "@trainbloom"
+      var mark = document.createElement("span");
+      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      ig.insertBefore(mark, ig.firstChild);
+      var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
+      ig.removeChild(mark);
+      var right = Math.max(name.getBoundingClientRect().right, ig.getBoundingClientRect().right) - w.left;
+      me.style.left = snap(right + GAP) + "px";
+      hg.style.left = snap(right + GAP + 22 * sc + BETWEEN) + "px";
+      me.style.top = snap(base - 27 * sc) + "px";
+      hg.style.top = snap(base - 21 * sc) + "px";
+    }
+    place();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener("resize", place);
+    face(FRONT); glass(0, 0);
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { glass(3, 0); return; }
+    // one turn of the hourglass: 8 sand levels ~1.1s apart, then a pause with it empty. [ms from the start, face]
+    var TICK = 160, LEVEL = 1100, CYCLE = 8 * LEVEL + 1800;
+    var FACES = [[0, FRONT], [900, BLINK], [1060, FRONT], [2300, LOOK], [2950, UP], [3550, DOWN], [4150, UP],
+      [4700, DOWN], [5250, LOOK], [5900, FRONT], [7300, BLINK], [7460, FRONT], [8900, LOOK], [9500, DOWN],
+      [10100, LOOK], [10500, FRONT]];
+    var t = 0, phase = 0;
+    function step() {
+      var level = Math.min(7, Math.floor(t / LEVEL));
+      phase ^= 1;
+      glass(level, level < 7 ? phase : 0);
+      var f = FRONT;
+      for (var i = 0; i < FACES.length && FACES[i][0] <= t; i++) f = FACES[i][1];
+      face(f);
+      t += TICK; if (t >= CYCLE) t = 0;                  // turned over: full again
+      setTimeout(step, TICK);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 400); } }, { threshold: 0.6 });
+      io.observe(me);
+    } else step();
+  })();
 
   // Muscle gain page: pixel me sitting on the right end of "Built by Tony", legs hanging off past the end of
   // the word, sipping a white Monster. His body stays still; only the can and his arm move (resting on
@@ -430,49 +481,7 @@
     } else step();
   })();
 
-  // VO2 max page: pixel me on a treadmill beside the text doing a VO2 max test. Once he's on screen he
-  // picks up the mask, straps it on, runs, stops, takes the mask off and hangs it on the console, bends
-  // over to catch his breath, then grabs the mask again and repeats. One shared treadmill under every
-  // frame (so it never shifts); he's drawn on top.
-  if (VO2) (function () {
-    var vo = footer.querySelector(".vo"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = DPR, sc = crisp(1.3);          // CSS px per sprite pixel
-    var W = 44 * sc, H = 41 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(vo, 44, 41, sc);
-    wrap.style.paddingRight = Math.ceil(W + 12) + "px";
-    function frame(n) { vo.style.backgroundPosition = ((n - 1) * 100 / 28) + "% 0"; }
-    function place() {                                   // wheels on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      vo.style.top = snap(base - H) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(1);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var RUN = [[6, 100], [7, 100], [8, 100], [9, 100], [10, 100], [11, 100], [12, 100], [13, 100]];
-    // 20-27: after the test he straightens up, sways, stumbles back and collapses onto the belt;
-    // 28 is him flat out with X eyes, 29 the same with his chest heaving up. He stays there breathing hard.
-    var SEQ = [[2, 260], [3, 260], [4, 300], [5, 500]].concat(RUN, RUN, RUN, RUN,
-      [[14, 400], [15, 300], [16, 300], [17, 380], [18, 300], [19, 300],
-       [20, 280], [21, 300], [22, 180], [23, 160], [24, 150], [25, 150], [26, 200], [27, 450], [28, 700]]);
-    var BREATHE = [[29, 330], [28, 330]];
-    var k = 0;
-    function step() {
-      var s = k < SEQ.length ? SEQ[k] : BREATHE[(k - SEQ.length) % 2];
-      frame(s[0]); k++; setTimeout(step, s[1]);
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(vo);
-    } else step();
-  })();
-
-  if (!TREADMILL && !SHAKE && !DONUT && !DEADLIFT && !VO2 && !RANKUP && !CREATINE && !MONSTER) (function () {
+  if (!TREADMILL && !SHAKE && !DONUT && !DEADLIFT && !HOURGLASS && !RANKUP && !CREATINE && !MONSTER) (function () {
     var clip = footer.querySelector(".peek-clip"), peek = footer.querySelector(".peek");
     var wrap = footer.querySelector(".by-wrap"), shadow = footer.querySelector(".peek-shadow");
     var hole = footer.querySelector(".peek-hole");
