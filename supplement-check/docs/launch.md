@@ -1,6 +1,7 @@
 # Launching Supplement Check publicly
 
-Supplement Check is live at `/supplement-check/` in **private preview**. Anyone with the exact address can open it,
+Supplement Check is live at `/supplement-check/` in **private preview**
+(https://trainbloom-calculators.vercel.app/supplement-check/; www.trainbloom.com still points to Wix, not Vercel). Anyone with the exact address can open it,
 but nothing on the site links to it and search engines are told not to index it. To launch:
 
 1. `assets/js/layout.js`: add `["/supplement-check/", "Supplement Check"]` to the `CALCULATORS` menu list.
@@ -13,3 +14,6 @@ but nothing on the site links to it and search engines are told not to index it.
 5. `vercel.json`: delete the `X-Robots-Tag` block for `/supplement-check/(.*)`.
 6. `sitemap.xml`: add `https://www.trainbloom.com/supplement-check/` and `.../supplement-check/methodology/`.
    `robots.txt`: add `Sitemap: https://www.trainbloom.com/supplement-check/sitemap.xml`.
+7. Domain: point your main domain at the Vercel project. If it's not www.trainbloom.com, update the
+   `canonical` / `og:url` tags in `supplement-check/index.html` and `methodology/index.html`, `SITE` in
+   `assets/js/sc/app.mjs`, and set `SC_SITE_ORIGIN` for the pipeline (it writes the sitemap).

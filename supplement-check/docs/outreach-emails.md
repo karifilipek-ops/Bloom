@@ -155,4 +155,5 @@ You're hoping for five things. Ask for any that are missing in your reply.
 
 **If they say "no, just link to us":** that already works. Every product page links to their search.
 **Watch out for:** paying per listing, affiliate requirements, or them wanting final say over what you display. Those conflict with "neutral, no paid placements". Negotiate or decline.
-**If they ask for a call:** say yes. Have the preview link ready: https://www.trainbloom.com/supplement-check/
+**If they ask for a call:** say yes. Have the preview link ready: https://trainbloom-calculators.vercel.app/supplement-check/
+(or yourdomain/supplement-check/ once your main domain points to Vercel; www.trainbloom.com still points to Wix).
