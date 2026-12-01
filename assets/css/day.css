@@ -442,14 +442,44 @@ main { view-transition-class: content; }   /* each page's main gets its own name
 ::view-transition-new(sky) { animation: none; }
 ::view-transition-old(brand) { animation: none; opacity: 0; }
 ::view-transition-new(brand) { animation: none; }
-::view-transition-old(*.content) { animation: bm-drop-out .3s cubic-bezier(.4, 0, 1, 1) both; }
-::view-transition-new(*.content) { animation: bm-rise-in .55s cubic-bezier(.22, 1, .36, 1) .16s both; }
-::view-transition-old(root) { animation: bm-fade-out .25s ease both; }
-::view-transition-new(root) { animation: bm-fade-in .4s ease .15s both; }
-@keyframes bm-drop-out { to { opacity: 0; transform: translateY(22px); } }
+::view-transition-old(*.content) { animation: bm-drop-out .4s cubic-bezier(.4, 0, 1, 1) both; }
+/* The new page's content isn't moved as one block: its snapshot is live, so the pieces inside it rise in
+   one after another (the html.nav-in rules below) while the old page is still clearing. */
+::view-transition-new(*.content) { animation: none; }
+::view-transition-old(root) { animation: bm-fade-out .35s ease both; }
+::view-transition-new(root) { animation: bm-fade-in .5s ease .3s both; }
+@keyframes bm-drop-out { to { opacity: 0; transform: translateY(14px); } }
 @keyframes bm-rise-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes bm-fade-out { to { opacity: 0; } }
 @keyframes bm-fade-in { from { opacity: 0; } }
+
+/* Arriving from another page of the site (the <head> script adds .nav-in): once the old page has gone,
+   icon, title, description and the calculator panel each fade up a few px in quick succession.
+   Same in browsers without view transitions (there the old page just vanishes). The sky isn't touched. */
+html.nav-in {
+  --in-ease: cubic-bezier(.22, 1, .36, 1);
+  --in-dur: .7s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.nav-in main.wrap > *,
+  html.nav-in .hero.sm > *,
+  html.nav-in main.home > .brand > p,
+  html.nav-in main.home > .hero-box,
+  html.nav-in main.home > .panel {
+    animation: bm-step-in var(--in-dur) var(--in-ease) var(--in-at, .9s) backwards;
+  }
+}
+html.nav-in main.wrap > .hero.sm { animation: none; }            /* its icon and title go separately */
+html.nav-in .hero.sm > img       { --in-at: .34s; }
+html.nav-in .hero.sm > h1        { --in-at: .46s; }
+html.nav-in main.wrap > .lede    { --in-at: .58s; }
+html.nav-in main.wrap > .lede-sub { --in-at: .66s; }
+html.nav-in main.wrap > .calc    { --in-at: .74s; }
+html.nav-in main.home > .brand > p { --in-at: .34s; }            /* home: the title stays put; tagline, figures, panel */
+html.nav-in main.home > .hero-box  { --in-at: .46s; }
+html.nav-in main.home > .panel     { --in-at: .6s; }
+@keyframes bm-step-in { from { opacity: 0; translate: 0 16px; } }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

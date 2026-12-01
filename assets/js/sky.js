@@ -339,5 +339,5 @@ window.bmTyper = function (el) {
   function go() { line(0); }
   if (document.documentElement.classList.contains("loading")) {
     document.addEventListener("bloom:shown", function () { setTimeout(go, 500); }, { once: true });
-  } else setTimeout(go, 650);                         // arriving through a page transition: let it rise in first
+  } else setTimeout(go, 1150);                        // arriving from another page: let it rise in first (day.css, nav-in)
 })();
