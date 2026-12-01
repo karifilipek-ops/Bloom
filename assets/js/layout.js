@@ -1,5 +1,11 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
+  // Analytics on every page (see assets/js/analytics.js).
+  var an = document.createElement("script");
+  an.src = "/assets/js/analytics.js";
+  an.async = true;
+  document.head.appendChild(an);
+
   var CALCULATORS = [
     ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],

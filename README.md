@@ -65,3 +65,19 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 `tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
 its rules (`tools/tiny/README.md`) and the master reference sheet. All Tiny art and motion comes from there; never
 redraw him. `tools/` isn't deployed (`.vercelignore`).
+
+## Analytics (PostHog)
+
+`assets/js/analytics.js` is loaded on every page by `layout.js`. It sends page views, clicks and these custom events to PostHog (US):
+
+| Event | When |
+|---|---|
+| `calculator_used` | Calculate pressed and a result shown; properties `calculator` plus every input as `in_<name>` |
+| `calculator_error` | Calculate pressed but the form asked for a fix; includes the message |
+| `outbound_click` | A link that leaves the site (Instagram, TikTok, email...) |
+| `bodyfat_guide_opened` | The body fat picture guide opened |
+
+- Requests go through `/ingest` on this domain (rewrites in `vercel.json`) so ad blockers don't hide visitors.
+- No cookies: the anonymous visitor id lives in local storage. See `/privacy/`.
+- `/lab/` and `/tools/` pages aren't tracked, and nothing is sent from localhost.
+- Exclude your own browser: open any page with `?notrack=1` once (`?track=1` undoes it).
