@@ -434,6 +434,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 @view-transition { navigation: auto; }
 #sky { view-transition-name: sky; }
 .brand h1, .brand-mark { view-transition-name: brand; }
+.site-header .nav { view-transition-name: navtab; }
 main { view-transition-class: content; }   /* each page's main gets its own name (sky.js), so the old page's
                                                content fades out right where it was and the new one rises in place */
 ::view-transition-group(sky) { animation-duration: 0s; }
@@ -441,6 +442,12 @@ main { view-transition-class: content; }   /* each page's main gets its own name
 ::view-transition-old(sky) { animation: bm-fade-out .25s ease both; }
 ::view-transition-new(sky) { animation: none; }
 ::view-transition-old(brand) { animation: none; opacity: 0; }
+/* The "calculators" tab: calculator to calculator it stays put like the title; coming from the home page
+   it rises in first (html.from-home below); going home it leaves with the page. */
+::view-transition-group(navtab) { animation-duration: .5s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(navtab) { animation: none; opacity: 0; }
+::view-transition-new(navtab) { animation: none; }
+::view-transition-old(navtab):only-child { animation: bm-drop-out .4s cubic-bezier(.4, 0, 1, 1) both; opacity: 1; }
 ::view-transition-new(brand) { animation: none; }
 ::view-transition-old(*.content) { animation: bm-drop-out .4s cubic-bezier(.4, 0, 1, 1) both; }
 /* The new page's content isn't moved as one block: its snapshot is live, so the pieces inside it rise in
@@ -465,16 +472,18 @@ html.nav-in {
   html.nav-in .hero.sm > *,
   html.nav-in main.home > .brand > p,
   html.nav-in main.home > .hero-box,
-  html.nav-in main.home > .panel {
+  html.nav-in main.home > .panel,
+  html.from-home .site-header .nav {
     animation: bm-step-in var(--in-dur) var(--in-ease) var(--in-at, .9s) backwards;
   }
 }
 html.nav-in main.wrap > .hero.sm { animation: none; }            /* its icon and title go separately */
-html.nav-in .hero.sm > img       { --in-at: .34s; }
-html.nav-in .hero.sm > h1        { --in-at: .46s; }
-html.nav-in main.wrap > .lede    { --in-at: .58s; }
-html.nav-in main.wrap > .lede-sub { --in-at: .66s; }
-html.nav-in main.wrap > .calc    { --in-at: .74s; }
+html.from-home .site-header .nav { --in-at: .34s; }             /* the tab under the title leads the sequence */
+html.nav-in .hero.sm > img       { --in-at: .44s; }
+html.nav-in .hero.sm > h1        { --in-at: .54s; }
+html.nav-in main.wrap > .lede    { --in-at: .64s; }
+html.nav-in main.wrap > .lede-sub { --in-at: .72s; }
+html.nav-in main.wrap > .calc    { --in-at: .8s; }
 html.nav-in main.home > .brand > p { --in-at: .34s; }            /* home: the title stays put; tagline, figures, panel */
 html.nav-in main.home > .hero-box  { --in-at: .46s; }
 html.nav-in main.home > .panel     { --in-at: .6s; }

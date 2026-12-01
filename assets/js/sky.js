@@ -33,7 +33,7 @@
   // so the page transition shows it straight away.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
-    if (a && a.origin === location.origin && !a.hasAttribute("download") && a.target !== "_blank") { store.set("bmNav", "1"); handOff(); }
+    if (a && a.origin === location.origin && !a.hasAttribute("download") && a.target !== "_blank") { store.set("bmNav", location.pathname === "/" ? "home" : "page"); handOff(); }
   }, true);
 
   var seed = 1127;
