@@ -21,7 +21,7 @@ import { classify, CATEGORY_LABELS, MACRO } from "./classify.mjs";
 import { tokens, normText, normBrand, slugify, detailBucket, upcBucket, normLot } from "../../../assets/js/sc/normalize.mjs";
 import { computeStatus, STATUS_CODE, STATUS_META, combineScope } from "../../../assets/js/sc/status.mjs";
 
-export const SITE_ORIGIN = process.env.SC_SITE_ORIGIN || "https://www.trainbloom.com";
+export const SITE_ORIGIN = process.env.SC_SITE_ORIGIN || "https://www.bodymath.io";
 const MAX_SHARD_DOCS = 900;    // split a prefix shard further once it would list more products than this
 const MAX_DEPTH = 8;           // longest shard prefix
 const TOKEN_CAP = 800;         // a word on more products than this ("calcium", "extract") indexes only its top 800 by evidence

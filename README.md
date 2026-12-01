@@ -1,6 +1,6 @@
 # Trainbloom
 
-Static rebuild of [trainbloom.com](https://www.trainbloom.com) — free fitness calculators. Plain HTML, CSS and JavaScript: no build step, no dependencies.
+[Bodymath.io](https://www.bodymath.io): free fitness calculators. Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Structure
 
@@ -37,7 +37,7 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, then move the `trainbloom.com` domain over from Wix.
+Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, The live domain is www.bodymath.io (bodymath.io redirects to it).
 
 ## Workout tracker
 
@@ -81,3 +81,10 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 - No cookies: the anonymous visitor id lives in local storage. See `/privacy/`.
 - `/lab/` and `/tools/` pages aren't tracked, and nothing is sent from localhost.
 - Exclude your own browser: open any page with `?notrack=1` once (`?track=1` undoes it).
+
+## SEO
+
+- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The `trainbloom-calculators.vercel.app` address is marked noindex (vercel.json) so it never competes with the real domain.
+- Each calculator has its own title, description, share image (`assets/img/og/<page>.png`, 1200x630) and WebApplication + breadcrumb structured data in `<head>`.
+- Pages with an FAQ section (`section.faq`) get FAQPage structured data built from the visible questions by `assets/js/seo-faq.js`, so it always matches the page.
+- Every calculator's results end with a "Next up" card linking to a related calculator.

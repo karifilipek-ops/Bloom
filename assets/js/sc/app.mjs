@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id);
 const view = $("sc-view");
 const input = $("sc-q");
 const listbox = $("sc-suggest");
-const SITE = "https://www.trainbloom.com";
+const SITE = "https://www.bodymath.io";
 const PAGE = "/supplement-check/";
 const NIH_API = "https://api.ods.od.nih.gov/dsld/v9/label/";
 const NIH_LABEL = "https://dsld.od.nih.gov/label/";

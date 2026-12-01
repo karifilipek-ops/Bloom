@@ -5,6 +5,13 @@
   an.src = "/assets/js/analytics.js";
   an.async = true;
   document.head.appendChild(an);
+  // FAQ structured data on pages with an FAQ section (see assets/js/seo-faq.js).
+  if (document.querySelector("section.faq > details")) {
+    var faq = document.createElement("script");
+    faq.src = "/assets/js/seo-faq.js";
+    faq.async = true;
+    document.head.appendChild(faq);
+  }
 
   var CALCULATORS = [
     ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
