@@ -59,3 +59,9 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Tiny (character artwork & animation)
+
+`tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
+its rules (`tools/tiny/README.md`) and the master reference sheet. All Tiny art and motion comes from there; never
+redraw him. `tools/` isn't deployed (`.vercelignore`).
