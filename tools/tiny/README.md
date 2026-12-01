@@ -40,6 +40,7 @@ Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.v
 On the website: `assets/js/tiny/tiny-data.js` (TINY_DATA, image data unchanged) and `assets/js/tiny/tiny.js` (runtime,
 unchanged) are copied from the lab; `assets/js/tiny/tiny-site.js` draws him at whole device pixels and adds two
 site motions built from existing parts and fields (`shaker-hold`, `shaker-shake`). `assets/js/layout.js` loads them
-for the footers that use Tiny: the pop-up footer (home and most pages), protein (shake + drink) and diet length
-(hourglass). Other footers still use the older sprite art: they need actions Tiny doesn't have yet (sitting,
-deadlift, bench press, the creatine transformation) or props drawn at his scale (the treadmill).
+for the footers that use Tiny: protein (shake + drink) and diet length (hourglass). The other footers keep the
+older sprite art on purpose: the pop-up footer (home and most pages) was reverted to the original at the user's
+request (Tiny's version there read as his head popping off and an odd wave), and the treadmill, sitting, lifting and
+creatine footers stay as they are. Tiny is for new work going forward.

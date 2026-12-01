@@ -510,7 +510,9 @@
       hole.style.display = n ? "block" : "none";
       if (n) hole.style.backgroundPosition = ((n - 1) * 50) + "% 0";
     }
-    var tiny = null;                                     // Tiny, drawn by his own runtime (/assets/js/tiny/)
+    peek.innerHTML = '<div class="peek-guy"></div>';
+    var guy = peek.firstChild;
+    var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
     var PAD = 50, H = 54, TICK = 1000 / 15;
     // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
     // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
@@ -534,20 +536,40 @@
       DROP = 0;
       shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
     }
+    function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
     var bx = 0, by = 0;
     function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
     function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
     function measure() { peek.style.transform = "none"; var r = peek.getBoundingClientRect(); bx = r.left; by = r.top; }
     var textW = function () { return wrap.offsetWidth - PAD; };
 
+    function idle() {                                    // breathe in/out; now and then a blink
+      var n = 0, nextBlink = 6 + Math.floor(Math.random() * 6);
+      (function step() {
+        n++;
+        if (n === nextBlink) { frame(BLINK); nextBlink = n + 6 + Math.floor(Math.random() * 6); setTimeout(function () { frame(STAND); }, 140); }
+        else frame(n % 2 ? BREATHE : STAND);
+        setTimeout(step, 520);
+      })();
+    }
+    function wave() {                                    // arm up, wiggle the hand twice, arm down
+      var seq = [WAVE_A, WAVE_B, WAVE_A, WAVE_B, WAVE_A, STAND], i = 0;
+      (function next() {
+        frame(seq[i]);
+        if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
+      })();
+    }
     function land(x2, quick) {
       clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-      if (quick) { tiny.hold("idle", 0, { facing: "left" }); return; }
-      tiny.play("jump", { from: 1.12 })                  // the end of his jump: knees soak up the landing
-        .then(function () { tiny.play("idle"); return BloomTiny.wait(700); })
-        .then(function () { return tiny.play("wave", { duration: 1.6 }); })                  // a little hello
-        .then(function () { return tiny.play("turn", { duration: 0.5, fromFacing: "front", toFacing: "left", fullTurn: false }); })
-        .then(function () { tiny.play("idle", { facing: "left" }); });                       // face the text; breathe, blink
+      if (quick) { guy.classList.add("flip"); idle(); return; }
+      frame(CROUCH);
+      setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
+      setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
+      setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
+      setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
+    }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
     }
     function run() {
       geometry(); measure();
@@ -558,10 +580,7 @@
       // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
       // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
       var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
-      // In the air he holds his own mid-jump pose (arms up). That pose lifts his body by its rootY, so the box
-      // moves down by the same amount: his feet follow the path exactly.
-      var lift = -Math.round(Tiny.pose("jump", 0.7).rootY) * TINY_PX;
-      tiny.hold("jump", 0.7);
+      frame(STAND);
       pose(x2, H + 4);                                   // park him out of sight below the ground first
       // (measure() clears his transform, which would otherwise flash him at the left edge of the text)
       // A hole opens in the ground, he shoots up out of it, and it closes behind him while he's in the air.
@@ -575,21 +594,17 @@
         var pt = path[f++];
         peek.style.opacity = 1;
         if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground
-        pose(pt[0], pt[1] + lift);
+        pose(pt[0], pt[1]);
         setTimeout(step, TICK);
       })();
     }
     pose(0, H + 2);
-    loadTiny().then(function () {
-      tiny = BloomTiny.actor(peek, 22, 54);              // his floor anchor at the bottom centre of the 44 x 54 box
-      if (REDUCED) { geometry(); measure(); land(textW() + 4, true); return; }
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (en) {
-          if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
-        });
-        io.observe(footer);
-      } else setTimeout(run, 1000);
-    });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
+      });
+      io.observe(footer);
+    } else setTimeout(run, 1000);
   })();
 
   gridAlign();
