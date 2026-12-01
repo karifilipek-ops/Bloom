@@ -1,0 +1,321 @@
+{
+  "_about": "Methodology registry. One entry per certification or testing program. Each scope row says what the program's own published documentation establishes, with the page and a short quote. 'covered' = documented as part of the program; 'not_covered' = the program publishes a closed list of what it tests and this is not on it; 'unknown' = not stated or only stated loosely. Unknown never means failed. Re-review when a program changes its published methodology, and update 'reviewed'.",
+  "_version": 1,
+  "orgs": {
+    "nsf": { "name": "NSF", "url": "https://www.nsf.org/" },
+    "lgc": { "name": "LGC (Informed)", "url": "https://sport.wetestyoutrust.com/" },
+    "usp": { "name": "U.S. Pharmacopeia (USP)", "url": "https://www.usp.org/" },
+    "bscg": { "name": "BSCG (Banned Substances Control Group)", "url": "https://www.bscg.org/" },
+    "nutrasource": { "name": "SGS Nutrasource", "url": "https://certifications.nutrasource.ca/" },
+    "consumerlab": { "name": "ConsumerLab", "url": "https://www.consumerlab.com/" },
+    "labdoor": { "name": "Labdoor", "url": "https://labdoor.com/" }
+  },
+  "programs": {
+    "nsf-certified-for-sport": {
+      "org": "nsf", "name": "NSF Certified for Sport®", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Testing by NSF of the finished product, GMP facility audits, formulation and label review, and banned-substance testing of production lots.",
+      "batchModel": "Production lots are tested for banned substances before the mark is used; tested lots are listed on nsfsport.com.",
+      "sources": [{ "url": "https://www.nsfsport.com/get-certified.php", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "covered", "quote": "test the finished product to verify that it ... meets the claims and contents shown on the product label" },
+        "label_accuracy": { "state": "covered", "quote": "Label content verification" },
+        "potency": { "state": "covered", "quote": "Label content verification" },
+        "heavy_metals": { "state": "covered", "quote": "Contaminants / Microbiological and heavy metals" },
+        "microbial": { "state": "covered", "quote": "Contaminants / Microbiological and heavy metals" },
+        "other_contaminants": { "state": "covered", "quote": "Residual solvents / Pesticides/herbicides" },
+        "prohibited_substances": { "state": "covered", "quote": "production lots are then tested to ensure they are free from 290 banned substances" },
+        "manufacturing_quality": { "state": "covered", "quote": "Good Manufacturing Practice (GMP) certification verifies that the product is manufactured, packaged and stored in a facility that is audited annually, or bi-annually" },
+        "dissolution": { "state": "covered", "quote": "Dietary supplement specific testing (not inclusive): ... Disintegration testing" },
+        "oxidation": { "state": "unknown" },
+        "batch_specific": { "state": "covered", "note": "Banned-substance screen on production lots; label-content and contaminant testing is annual.", "quote": "Lots tested will be listed online at nsfsport.com" }
+      },
+      "means": ["The specific product (and listed lots) passed NSF's banned-substance screen.", "NSF verified label contents and screened for contaminants as part of the underlying NSF/ANSI 173 certification."],
+      "doesNotMean": ["It does not show the product is effective.", "Other products from the same brand are not covered unless listed.", "Label-content and contaminant testing is annual, not on every lot."]
+    },
+    "nsf-contents-certified": {
+      "org": "nsf", "name": "NSF Contents Certified (NSF/ANSI 173)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "NSF evaluates product contents and tests the finished product, with GMP certification as a prerequisite and ongoing annual testing and audits.",
+      "batchModel": "Annual testing; not lot-by-lot.",
+      "sources": [{ "url": "https://www.nsfsport.com/get-certified.php", "retrieved": "2026-12-01", "section": "Step 2 – Contents Tested & Certified Certification" }],
+      "scope": {
+        "identity": { "state": "covered", "quote": "meets the claims and contents shown on the product label" },
+        "label_accuracy": { "state": "covered", "quote": "Label content verification" },
+        "potency": { "state": "covered", "quote": "Label content verification" },
+        "heavy_metals": { "state": "covered", "quote": "Microbiological and heavy metals" },
+        "microbial": { "state": "covered", "quote": "Microbiological and heavy metals" },
+        "other_contaminants": { "state": "covered", "quote": "Residual solvents / Pesticides/herbicides" },
+        "prohibited_substances": { "state": "not_covered", "note": "Banned-substance screening is the separate Certified for Sport step." },
+        "manufacturing_quality": { "state": "covered", "quote": "Step 1 – GMP Certification" },
+        "dissolution": { "state": "covered", "quote": "Disintegration testing" },
+        "oxidation": { "state": "unknown" },
+        "batch_specific": { "state": "not_covered", "quote": "Annual Laboratory Testing/Verification" }
+      },
+      "means": ["NSF verified that the product's contents match its label and screened it for contaminants."],
+      "doesNotMean": ["It is not a banned-substance certification.", "It is not lot-by-lot testing."]
+    },
+    "nsf-gmp-registration": {
+      "org": "nsf", "name": "NSF GMP Registration (facility)", "level": "facility", "countsAsCertification": false,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Audit of a manufacturing facility's practices.",
+      "sources": [{ "url": "https://www.nsfsport.com/get-certified.php", "retrieved": "2026-12-01", "section": "Step 1 – GMP Certification" }],
+      "scope": { "manufacturing_quality": { "state": "covered", "quote": "Audits of all production facilities" } },
+      "means": ["A facility was audited for good manufacturing practices."],
+      "doesNotMean": ["It is not a test or certification of any specific finished product."]
+    },
+    "informed-sport": {
+      "org": "lgc", "name": "Informed Sport", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "LGC's ISO 17025-accredited prohibited-substance screen on every batch, plus blind samples bought at retail and facility reviews.",
+      "batchModel": "Every batch (including every flavour variant) is tested before release; tested batches are listed online.",
+      "sources": [{ "url": "https://sport.wetestyoutrust.com/about/certification-process", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "not_covered" },
+        "label_accuracy": { "state": "not_covered" },
+        "potency": { "state": "not_covered" },
+        "heavy_metals": { "state": "not_covered" },
+        "microbial": { "state": "not_covered" },
+        "other_contaminants": { "state": "not_covered" },
+        "prohibited_substances": { "state": "covered", "quote": "every batch of a product has been tested for more than 285 substances prohibited in sport" },
+        "manufacturing_quality": { "state": "covered", "note": "Facility and quality-system review, not described as a GMP certification.", "quote": "made in an environment with quality systems appropriate for the stringent demands of sports nutrition manufacturing" },
+        "dissolution": { "state": "not_covered" },
+        "oxidation": { "state": "not_covered" },
+        "batch_specific": { "state": "covered", "quote": "EVERY product batch (including all flavour variants) must be submitted ... for testing" }
+      },
+      "means": ["Each listed batch was screened for 285+ substances prohibited in sport."],
+      "doesNotMean": ["It does not test label accuracy, potency or heavy metals.", "A batch that isn't listed hasn't been confirmed by this program."]
+    },
+    "informed-choice": {
+      "org": "lgc", "name": "Informed Choice", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Pre-certification testing of samples from three production runs, then monthly blind samples bought at retail, using LGC's prohibited-substance screen.",
+      "batchModel": "Recurring blind retail sampling; not every batch.",
+      "sources": [{ "url": "https://choice.wetestyoutrust.com/about/certification-process", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "not_covered" },
+        "label_accuracy": { "state": "not_covered" },
+        "potency": { "state": "not_covered" },
+        "heavy_metals": { "state": "not_covered" },
+        "microbial": { "state": "not_covered" },
+        "other_contaminants": { "state": "not_covered" },
+        "prohibited_substances": { "state": "covered", "quote": "each product must undergo monthly blind testing" },
+        "manufacturing_quality": { "state": "covered", "note": "Facility and quality-system review.", "quote": "made in an environment with quality systems appropriate for the stringent demands of dietary supplements" },
+        "dissolution": { "state": "not_covered" },
+        "oxidation": { "state": "not_covered" },
+        "batch_specific": { "state": "not_covered", "note": "Monthly blind retail sampling instead of every-batch testing." }
+      },
+      "means": ["The product is regularly sampled from shops and screened for prohibited substances."],
+      "doesNotMean": ["Not every batch is tested (unlike Informed Sport).", "It does not test label accuracy, potency or heavy metals."]
+    },
+    "informed-protein": {
+      "org": "lgc", "name": "Informed Protein", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "not_reviewed", "reviewed": null,
+      "verificationMethod": "Not yet reviewed against LGC's official program documentation.",
+      "sources": [{ "url": "https://protein.wetestyoutrust.com/", "retrieved": null }],
+      "scope": {},
+      "means": [], "doesNotMean": ["BodyMath has not yet reviewed this program's methodology; its scope is shown as unknown."]
+    },
+    "usp-verified": {
+      "org": "usp", "name": "USP Verified", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "USP audits manufacturing facilities, reviews quality-control and manufacturing documentation, and tests product samples, with annual surveillance testing.",
+      "batchModel": "Annual market-surveillance testing; not lot-by-lot.",
+      "sources": [
+        { "url": "https://www.usp.org/services-and-solutions/verification-services/dietary-supplements-verification-program", "retrieved": "2026-12-01" }
+      ],
+      "scope": {
+        "identity": { "state": "covered", "quote": "Contains the ingredients listed on the label in the declared strength and amounts" },
+        "label_accuracy": { "state": "covered", "quote": "in the declared strength and amounts" },
+        "potency": { "state": "covered", "quote": "in the declared strength and amounts" },
+        "heavy_metals": { "state": "covered", "quote": "Does not contain harmful levels of specified contaminants, such as heavy metals and pesticides" },
+        "microbial": { "state": "unknown" },
+        "other_contaminants": { "state": "covered", "quote": "specified contaminants, such as heavy metals and pesticides" },
+        "prohibited_substances": { "state": "not_covered" },
+        "manufacturing_quality": { "state": "covered", "quote": "GMP Audit / facility audits" },
+        "dissolution": { "state": "covered", "quote": "Will break down and dissolve within a specified amount of time" },
+        "oxidation": { "state": "unknown" },
+        "batch_specific": { "state": "not_covered" }
+      },
+      "means": ["USP confirmed the product contains what its label declares, in the declared amounts, within limits for specified contaminants."],
+      "doesNotMean": ["A label that says \"USP grade\" or \"meets USP standards\" is a manufacturer statement, not USP Verified.", "It is not a banned-substance screen.", "USP states the program does not address efficacy."]
+    },
+    "bscg-certified-drug-free": {
+      "org": "bscg", "name": "BSCG Certified Drug Free®", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Independent lab testing of every lot for 450+ drugs (including 400 on the WADA Prohibited List), plus label-claim and contaminant verification and GMP compliance.",
+      "batchModel": "Every lot is tested for banned substances; BSCG's database keeps four years of lot data.",
+      "sources": [
+        { "url": "https://www.bscg.org/certified-drug-free-database", "retrieved": "2026-12-01" },
+        { "url": "https://www.bscg.org/certified-drug-free-certification-and-testing-for-banned-substances", "retrieved": "2026-12-01" }
+      ],
+      "scope": {
+        "identity": { "state": "unknown" },
+        "label_accuracy": { "state": "covered", "quote": "combines banned substance screening, label claim and contaminant testing verification, and GMP compliance" },
+        "potency": { "state": "unknown" },
+        "heavy_metals": { "state": "unknown", "note": "Contaminant testing is stated; the specific analytes are not listed on the pages reviewed." },
+        "microbial": { "state": "unknown" },
+        "other_contaminants": { "state": "covered", "note": "Analytes not listed on the pages reviewed.", "quote": "label claim and contaminant testing verification" },
+        "prohibited_substances": { "state": "covered", "quote": "Certified Drug Free and Certified CBD test every lot for banned substances" },
+        "manufacturing_quality": { "state": "covered", "quote": "GMP compliance" },
+        "dissolution": { "state": "unknown" },
+        "oxidation": { "state": "unknown" },
+        "batch_specific": { "state": "covered", "quote": "If a lot is not listed it has not been tested." }
+      },
+      "means": ["Listed lots were screened for 450+ drugs, including those on the WADA Prohibited List."],
+      "doesNotMean": ["A lot that isn't listed in BSCG's database has not been tested by BSCG.", "Ingredient or facility certification from BSCG is not a finished-product certification."]
+    },
+    "bscg-certified-quality": {
+      "org": "bscg", "name": "BSCG Certified Quality", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Annual testing of one batch for identity, label claims (one or two nutrient markers), environmental contaminants and 450+ banned substances in ISO/IEC 17025 labs, with GMP audits every two years.",
+      "batchModel": "One batch per year.",
+      "sources": [{ "url": "https://www.bscg.org/bscg-certified-quality-identity-and-label-claim-certification-for-dietary-supplements-and-natural-products", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "covered", "quote": "verifies ingredient identity and label claims" },
+        "label_accuracy": { "state": "covered", "note": "One or two nutrient markers unless more are added.", "quote": "Label claim testing includes verification of one or two nutrient markers." },
+        "potency": { "state": "covered", "note": "One or two nutrient markers.", "quote": "verification of one or two nutrient markers" },
+        "heavy_metals": { "state": "covered", "note": "Environmental contaminants; methods listed include ICH Q3D (elemental impurities) and ICP-MS.", "quote": "screens for environmental contaminants" },
+        "microbial": { "state": "unknown" },
+        "other_contaminants": { "state": "covered", "quote": "screens for environmental contaminants" },
+        "prohibited_substances": { "state": "covered", "quote": "our industry leading list of 450+ banned substances in sport and pharmaceutical drugs" },
+        "manufacturing_quality": { "state": "covered", "quote": "Manufacturer(s) must be audited for GMP by BSCG or another qualified third-party every two years" },
+        "dissolution": { "state": "unknown" },
+        "oxidation": { "state": "unknown" },
+        "batch_specific": { "state": "not_covered", "quote": "One batch of each participating product or ingredient must be tested annually." }
+      },
+      "means": ["One batch a year is tested for identity, one or two label-claim markers, contaminants and banned substances."],
+      "doesNotMean": ["Not every lot is tested.", "Label-claim testing covers one or two markers, not every ingredient."]
+    },
+    "bscg-certified-gmp": {
+      "org": "bscg", "name": "BSCG Certified GMP", "level": "facility", "countsAsCertification": false,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "On-site GMP audits (21 C.F.R. 111) every two years of the facilities that make a product.",
+      "sources": [{ "url": "https://www.bscg.org/bscg-certified-gmp-certification-compliance-and-auditing", "retrieved": "2026-12-01" }],
+      "scope": { "manufacturing_quality": { "state": "covered", "quote": "verifies that the facilities involved in the production comply with the requirements as set forth in 21 C.F.R. 111" } },
+      "means": ["The facilities making the product were audited for GMP compliance."],
+      "doesNotMean": ["The finished product itself is not lab-tested under this program."]
+    },
+    "ifos": {
+      "org": "nutrasource", "name": "IFOS™ (International Fish Oil Standards)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Analytical testing against IFOS standards; results are published in certified product reports.",
+      "batchModel": "Results are published per tested lot; whether every lot is tested is not stated on the page reviewed.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-certifications-work/IFOS", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "unknown" },
+        "label_accuracy": { "state": "covered", "quote": "Does the product contain the amount and specific types of omega-3s the label says it should?" },
+        "potency": { "state": "covered", "quote": "Active Ingredient Content" },
+        "heavy_metals": { "state": "unknown", "note": "Covered under 'contaminants'; analytes and limits are listed in individual product reports." },
+        "microbial": { "state": "not_covered" },
+        "other_contaminants": { "state": "covered", "quote": "Contaminants – Does the product contain unsafe levels of harmful chemicals?" },
+        "prohibited_substances": { "state": "not_covered" },
+        "manufacturing_quality": { "state": "not_covered" },
+        "dissolution": { "state": "not_covered" },
+        "oxidation": { "state": "covered", "quote": "Stability – Is the product as fresh as possible, or has it gone bad (oxidized)?" },
+        "batch_specific": { "state": "unknown" }
+      },
+      "means": ["A tested lot met IFOS limits for omega-3 content, contaminants and oxidation."],
+      "doesNotMean": ["It is not a banned-substance screen."]
+    },
+    "ikos": {
+      "org": "nutrasource", "name": "IKOS™ (International Krill Oil Standards)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Lot testing by direct analysis for omega-3 and astaxanthin content, contaminants and freshness.",
+      "batchModel": "Products are tested by lot.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-certifications-work/IKOS", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "unknown" },
+        "label_accuracy": { "state": "covered", "quote": "tests products by lot, using direct analysis, for omega-3 and astaxanthin content" },
+        "potency": { "state": "covered", "quote": "omega-3 and astaxanthin content" },
+        "heavy_metals": { "state": "unknown", "note": "Covered under 'contaminants'; analytes are listed in individual product reports." },
+        "microbial": { "state": "not_covered" },
+        "other_contaminants": { "state": "covered", "quote": "contaminants" },
+        "prohibited_substances": { "state": "not_covered" },
+        "manufacturing_quality": { "state": "not_covered" },
+        "dissolution": { "state": "not_covered" },
+        "oxidation": { "state": "covered", "quote": "freshness" },
+        "batch_specific": { "state": "unknown", "note": "Testing is by lot; whether every lot is tested is not stated." }
+      },
+      "means": ["A tested lot met IKOS limits for content, contaminants and freshness."],
+      "doesNotMean": ["It is not a banned-substance screen."]
+    },
+    "iaos": {
+      "org": "nutrasource", "name": "IAOS™ (International Algal Oil Standards)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "partial", "reviewed": "2026-12-01",
+      "verificationMethod": "Laboratory-based testing and certification of algal oil products. The specific criteria were not stated on the program page reviewed.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-certifications-work/IAOS", "retrieved": "2026-12-01" }],
+      "scope": {},
+      "means": ["The product was certified under SGS Nutrasource's algal oil standard."],
+      "doesNotMean": ["BodyMath has not confirmed which criteria IAOS tests; its scope is shown as unknown."]
+    },
+    "ipro": {
+      "org": "nutrasource", "name": "IPRO™ (International Probiotic Standards)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Products are tested by IPRO-approved laboratories; SGS Nutrasource reviews the results, label, quality-system records and facility accreditations against IPRO standards.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-certifications-work/IPRO", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "unknown" },
+        "label_accuracy": { "state": "unknown" },
+        "potency": { "state": "covered", "quote": "total probiotic count" },
+        "heavy_metals": { "state": "covered", "quote": "heavy metal count" },
+        "microbial": { "state": "covered", "quote": "IPRO™ tests for microbes" },
+        "other_contaminants": { "state": "not_covered" },
+        "prohibited_substances": { "state": "not_covered" },
+        "manufacturing_quality": { "state": "covered", "note": "Document review of quality-system records and facility accreditations.", "quote": "We review the testing documentation, product label, quality system records, and facility accreditations" },
+        "dissolution": { "state": "covered", "quote": "disintegration for capsules" },
+        "oxidation": { "state": "not_covered" },
+        "batch_specific": { "state": "unknown" }
+      },
+      "means": ["Approved-lab results for microbes, heavy metals, disintegration and probiotic count were reviewed against IPRO standards."],
+      "doesNotMean": ["SGS Nutrasource reviews results from approved labs rather than testing every product itself."]
+    },
+    "nutrastrong": {
+      "org": "nutrasource", "name": "NutraStrong™ Verified", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "partial", "reviewed": "2026-12-01",
+      "verificationMethod": "Category-specific verification standards, including review of certificates of analysis and, for prebiotic and collagen programs, the supporting scientific evidence.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-certifications-work/Nutrastrong", "retrieved": "2026-12-01" }],
+      "scope": {},
+      "means": ["The product met SGS Nutrasource's verification standard for its category."],
+      "doesNotMean": ["The program page doesn't list a fixed testing panel; scope is shown as unknown.", "Evidence review is not proof that a product works for you."]
+    },
+    "nutrasource-creatine": {
+      "org": "nutrasource", "name": "Creatine Verification Program (I.C.O.N. standard)", "level": "finished_product", "countsAsCertification": true,
+      "reviewStatus": "reviewed", "reviewed": "2026-12-01",
+      "verificationMethod": "Every lot is verified against the I.C.O.N. creatine standard and results are published in consumer-accessible reports.",
+      "batchModel": "Every lot.",
+      "sources": [{ "url": "https://certifications.nutrasource.ca/about/how-our-programs-work/creatine-verification-program", "retrieved": "2026-12-01" }],
+      "scope": {
+        "identity": { "state": "covered", "quote": "Confirms the creatine content is high quality and matches what’s claimed on the label." },
+        "label_accuracy": { "state": "covered", "quote": "matches what’s claimed on the label" },
+        "potency": { "state": "covered", "quote": "matches what’s claimed on the label" },
+        "heavy_metals": { "state": "covered", "quote": "Tests for toxic metals like mercury, lead, arsenic, and cadmium" },
+        "microbial": { "state": "covered", "quote": "Checks for harmful bacteria (like E. coli and Salmonella)" },
+        "other_contaminants": { "state": "covered", "quote": "Screens for unwanted byproducts from manufacturing, such as dicyandiamide, creatinine" },
+        "prohibited_substances": { "state": "not_covered" },
+        "manufacturing_quality": { "state": "unknown" },
+        "dissolution": { "state": "not_covered" },
+        "oxidation": { "state": "not_covered" },
+        "batch_specific": { "state": "covered", "quote": "every lot undergoes a rigorous verification process" }
+      },
+      "means": ["Each lot's creatine content, manufacturing byproducts, heavy metals and microbes were tested against the I.C.O.N. standard."],
+      "doesNotMean": ["It is not a banned-substance screen."]
+    },
+    "consumerlab-review": {
+      "org": "consumerlab", "name": "ConsumerLab product reviews / CL Approved", "level": "commercial_review", "countsAsCertification": false,
+      "reviewStatus": "not_reviewed", "reviewed": null,
+      "verificationMethod": "Subscription-based product testing and reviews; separate voluntary Quality Certification Program. Not reviewed by BodyMath.",
+      "sources": [{ "url": "https://www.consumerlab.com/about/", "retrieved": "2026-12-01" }],
+      "scope": {},
+      "means": [], "doesNotMean": ["Not treated as certification by BodyMath. A specific ConsumerLab test result could be added as a lab report only with permission and review."]
+    },
+    "labdoor-ranking": {
+      "org": "labdoor", "name": "Labdoor rankings", "level": "commercial_review", "countsAsCertification": false,
+      "reviewStatus": "not_reviewed", "reviewed": null,
+      "verificationMethod": "Commercial lab testing and grading; funded by product sales on its site. Not reviewed by BodyMath.",
+      "sources": [{ "url": "https://labdoor.com/about/business-model", "retrieved": "2026-12-01" }],
+      "scope": {},
+      "means": [], "doesNotMean": ["Rankings and grades are not certifications."]
+    }
+  }
+}

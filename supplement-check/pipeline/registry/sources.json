@@ -1,0 +1,209 @@
+{
+  "_about": "Every data source Supplement Check knows about. 'integration.status' is the truth about what is connected: integrated = data flows in through an authorized route; not_integrated = nothing is imported (the page links users to the official registry instead). Flip a source to integrated only after an authorized feed or approved manual import exists, never because its website is reachable. Findings dated 2026-12-01.",
+  "_version": 1,
+  "sources": {
+    "nih-dsld": {
+      "name": "NIH Dietary Supplement Label Database (DSLD)",
+      "org": "NIH Office of Dietary Supplements",
+      "role": "catalog",
+      "certificationSource": false,
+      "homeUrl": "https://dsld.od.nih.gov/",
+      "integration": { "status": "integrated", "method": "bulk_download", "adapter": "dsld" },
+      "access": {
+        "api": "Yes: https://api.ods.od.nih.gov/dsld/v9 (search-filter, label/{id}, brand-products, browse-*). CORS-enabled (Access-Control-Allow-Origin: *).",
+        "downloads": "Full database as CSV (≈93 MB zip), JSON (≈584 MB zip) and XLSX at https://api.ods.od.nih.gov/dsld/s3/data/DSLD-full-database-{CSV,JSON,XLSX}.zip",
+        "automatedAccess": "Public API and downloads; no key required for the downloads.",
+        "license": "CC0 1.0 Universal (public domain).",
+        "terms": "Use of the NIH logo is not allowed. Use must not suggest endorsement by NIH or ODS. Some linked documents may be copyrighted.",
+        "attribution": "Product label data from the NIH Office of Dietary Supplements' Dietary Supplement Label Database (dsld.od.nih.gov). No endorsement implied.",
+        "contact": "ODScomments@mail.nih.gov"
+      },
+      "data": { "productLevel": true, "batchLevel": false, "upc": true, "notes": "214,780 labels (121,959 on market) in the January 2026 export; label statements include seals/symbols printed on labels." },
+      "refresh": { "expectedDays": 30, "staleAfterDays": 120, "hardLimitDays": 400, "schedule": "Weekly ETag check; re-import only when the file changes (it changed 2026-01-16)." }
+    },
+
+    "nsf-sport": {
+      "name": "NSF Certified for Sport®",
+      "org": "nsf",
+      "programs": ["nsf-certified-for-sport"],
+      "certificationSource": true,
+      "homeUrl": "https://www.nsfsport.com/certified-products/",
+      "searchUrl": "https://www.nsfsport.com/certified-products/search-results.php?keyword={q}",
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found.",
+        "downloads": "A 'printable list' PDF is linked (info.nsf.org/Certified/NFL/DS-ABS_contacts.pdf) but was last modified 2020-12-18, so it is out of date. The live directory (≈2,693 listings) is HTML; a mobile app exists.",
+        "automatedAccess": "robots.txt disallows /search; the directory page loads reCAPTCHA.",
+        "license": "None. 'These materials may not be copied for commercial use or distribution, nor may these materials be modified or reposted to other sites, without the prior express written permission of NSF International.'",
+        "termsUrl": "https://www.nsfsport.com/about-us/privacy.php",
+        "contact": "certifiedforsport@nsf.org"
+      },
+      "data": { "productLevel": true, "batchLevel": true, "flavors": true, "markets": true, "notes": "Listings show brand, product, flavor, form, package size, country of sale and tested lot numbers." },
+      "refresh": { "expectedDays": 7, "staleAfterDays": 21, "hardLimitDays": 90 }
+    },
+
+    "nsf-dietary": {
+      "name": "NSF Contents Certified (NSF/ANSI 173) listings",
+      "org": "nsf",
+      "programs": ["nsf-contents-certified", "nsf-gmp-registration"],
+      "certificationSource": true,
+      "homeUrl": "https://info.nsf.org/Certified/Dietary/",
+      "searchUrl": "https://info.nsf.org/Certified/Dietary/Listings.asp?TradeName={q}",
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found.",
+        "downloads": "None. HTML search that separates 'Finished Products' from 'Raw Ingredients'. GMP facility registrations are a separate listing (info.nsf.org/Certified/GMP/).",
+        "automatedAccess": "Public HTML listings.",
+        "license": "Same NSF copyright notice: prior written permission required.",
+        "termsUrl": "https://www.nsfsport.com/about-us/privacy.php",
+        "contact": "certifiedforsport@nsf.org (route to the dietary supplements program)"
+      },
+      "data": { "productLevel": true, "batchLevel": false, "notes": "Raw-ingredient and facility (GMP) listings must never be attached to a finished product." },
+      "refresh": { "expectedDays": 14, "staleAfterDays": 30, "hardLimitDays": 120 }
+    },
+
+    "informed-sport": {
+      "name": "Informed Sport",
+      "org": "lgc",
+      "programs": ["informed-sport"],
+      "certificationSource": true,
+      "homeUrl": "https://sport.wetestyoutrust.com/certified-brands",
+      "searchUrl": "https://sport.wetestyoutrust.com/supplement-search?search={q}",
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found.",
+        "downloads": "None found. Brand list is HTML (≈511 brands).",
+        "automatedAccess": "Product search pages return a Cloudflare challenge (cf-mitigated: challenge) to automated clients. Not bypassed.",
+        "license": "No data licence published; the legal page is a privacy notice. Treat as all rights reserved.",
+        "termsUrl": "https://sport.wetestyoutrust.com/privacy-policy-legal",
+        "contact": "https://sport.wetestyoutrust.com/contact-us (form)"
+      },
+      "data": { "productLevel": true, "batchLevel": true, "flavors": true, "markets": true, "notes": "Search by brand, product or batch number; every batch tested is listed." },
+      "refresh": { "expectedDays": 7, "staleAfterDays": 21, "hardLimitDays": 90 }
+    },
+
+    "informed-choice": {
+      "name": "Informed Choice",
+      "org": "lgc",
+      "programs": ["informed-choice"],
+      "certificationSource": true,
+      "homeUrl": "https://choice.wetestyoutrust.com/",
+      "searchUrl": "https://choice.wetestyoutrust.com/supplement-search?search={q}",
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found.",
+        "downloads": "None found.",
+        "automatedAccess": "Same LGC platform and Cloudflare protection as Informed Sport.",
+        "license": "No data licence published.",
+        "contact": "https://choice.wetestyoutrust.com/contact-us (form)"
+      },
+      "data": { "productLevel": true, "batchLevel": true, "notes": "Batches listed are the ones tested (blind retail samples), not every batch produced." },
+      "refresh": { "expectedDays": 7, "staleAfterDays": 21, "hardLimitDays": 90 }
+    },
+
+    "usp": {
+      "name": "USP Verified",
+      "org": "usp",
+      "programs": ["usp-verified"],
+      "certificationSource": true,
+      "homeUrl": "https://www.quality-supplements.org/usp_verified_products",
+      "searchUrl": null,
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found.",
+        "downloads": "None found. USP reported more than 160 verified dietary supplements (Nov 2025).",
+        "automatedAccess": "quality-supplements.org returned Akamai 'Access Denied' (403) to automated requests. Not bypassed.",
+        "license": "Not established; permission required.",
+        "contact": "USPVerified@USP.org"
+      },
+      "data": { "productLevel": true, "batchLevel": false },
+      "refresh": { "expectedDays": 30, "staleAfterDays": 60, "hardLimitDays": 180 }
+    },
+
+    "bscg": {
+      "name": "BSCG Certified Drug Free / Certified Quality",
+      "org": "bscg",
+      "programs": ["bscg-certified-drug-free", "bscg-certified-quality", "bscg-certified-gmp"],
+      "certificationSource": true,
+      "homeUrl": "https://www.bscg.org/certified-drug-free-database",
+      "searchUrl": "https://www.bscg.org/certified-drug-free-database?pro={q}",
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None found (database loads via the site's own AJAX).",
+        "downloads": "None found.",
+        "automatedAccess": "robots.txt allows crawling; site is behind Sucuri. Allowed crawling is not a licence to republish.",
+        "license": "'BSCG LLC 2026 / All rights reserved'.",
+        "contact": "info@bscg.org, +1-800-920-6605"
+      },
+      "data": { "productLevel": true, "batchLevel": true, "notes": "Filters by program (Drug Free, Quality, GMP, CBD, Animal) and sample type; keeps four years of lot data. Ingredient and facility entries must not be attached to finished products." },
+      "refresh": { "expectedDays": 7, "staleAfterDays": 21, "hardLimitDays": 90 }
+    },
+
+    "nutrasource": {
+      "name": "SGS Nutrasource certifications (IFOS, IKOS, IAOS, IPRO, NutraStrong, Creatine Verification)",
+      "org": "nutrasource",
+      "programs": ["ifos", "ikos", "iaos", "ipro", "nutrastrong", "nutrasource-creatine"],
+      "certificationSource": true,
+      "homeUrl": "https://certifications.nutrasource.ca/certified-products",
+      "searchUrl": null,
+      "integration": { "status": "not_integrated", "reason": "permission_required", "method": "authorized_feed", "adapter": "feed" },
+      "access": {
+        "api": "None published (the search page loads data dynamically).",
+        "downloads": "Per-product 'Certified Product Reports' with measured values and limits; no bulk export found.",
+        "automatedAccess": "Public pages; no robots.txt (404).",
+        "license": "'© 2026 Nutrasource'. No data licence published.",
+        "contact": "https://info.nutrasource.ca/certifications-get-certified (form); ask for the certifications team"
+      },
+      "data": { "productLevel": true, "batchLevel": true, "labValues": true, "notes": "Lot-number search; reports include measured values, which could feed the lab-results view if licensed." },
+      "refresh": { "expectedDays": 14, "staleAfterDays": 30, "hardLimitDays": 120 }
+    },
+
+    "consumerlab": {
+      "name": "ConsumerLab",
+      "org": "consumerlab",
+      "programs": ["consumerlab-review"],
+      "certificationSource": false,
+      "homeUrl": "https://www.consumerlab.com/",
+      "integration": { "status": "not_integrated", "reason": "paywalled_commercial", "method": "manual_import", "adapter": "lab-reports" },
+      "access": {
+        "api": "None.",
+        "downloads": "Results are behind a paid subscription.",
+        "automatedAccess": "Not attempted beyond public pages; paywalled content must not be scraped.",
+        "license": "Commercial; permission required.",
+        "contact": "https://www.consumerlab.com/about/"
+      },
+      "data": { "productLevel": true, "batchLevel": "sometimes", "notes": "Commercial reviews are not treated as certification." },
+      "refresh": { "expectedDays": 30, "staleAfterDays": 90, "hardLimitDays": 365 }
+    },
+
+    "labdoor": {
+      "name": "Labdoor",
+      "org": "labdoor",
+      "programs": ["labdoor-ranking"],
+      "certificationSource": false,
+      "homeUrl": "https://labdoor.com/",
+      "integration": { "status": "not_integrated", "reason": "terms_prohibit_commercial_use", "method": "manual_import", "adapter": "lab-reports" },
+      "access": {
+        "api": "Terms mention APIs and data services; none public.",
+        "downloads": "None.",
+        "automatedAccess": "Not attempted.",
+        "license": "'The content on Labdoor is for your personal, individual use only, and not for commercial or external use.'",
+        "termsUrl": "https://labdoor.com/about/legal/terms-of-use",
+        "contact": "https://labdoor.com/about"
+      },
+      "data": { "productLevel": true, "batchLevel": "sometimes", "notes": "Funded by product sales on its own site ('verified commerce'); rankings are not certification." },
+      "refresh": { "expectedDays": 30, "staleAfterDays": 90, "hardLimitDays": 365 }
+    },
+
+    "bodymath-lab-reports": {
+      "name": "Lab reports reviewed by BodyMath",
+      "org": "bodymath",
+      "programs": [],
+      "certificationSource": false,
+      "integration": { "status": "integrated", "method": "manual_import", "adapter": "lab-reports" },
+      "access": { "notes": "Certificates of analysis that BodyMath has authenticated with the issuing ISO/IEC 17025 lab. Stored in pipeline/state/lab-reports/." },
+      "data": { "productLevel": true, "batchLevel": true, "labValues": true },
+      "refresh": { "expectedDays": null, "staleAfterDays": null, "hardLimitDays": null }
+    }
+  }
+}

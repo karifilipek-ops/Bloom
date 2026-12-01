@@ -3,20 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1 REP MAX CALCULATOR | Trainbloom</title>
+  <title>1 REP MAX CALCULATOR | Bodymath.io</title>
   <meta name="description" content="Estimate your one-rep max from any set of 1–12 reps, plus a rep max and percentage table to program your training.">
   <link rel="canonical" href="https://www.trainbloom.com/1-rep-max-calculator/">
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/1rm.png" alt="" height="64">
+      <img class="px ico-dumbbell" src="/assets/icons/1rm-bar.png" alt="" height="44">
       <h1>1-Rep Max<br>Calculator</h1>
     </header>
     <p class="lede">Use the calculator below to estimate your one-rep max.</p>
@@ -55,11 +63,19 @@
             <tbody id="r-table"></tbody>
           </table>
         </div>
+        <a class="next-card" href="/strength-standards-calculator/">
+          <div class="next-k">Next up</div>
+          <div class="next-h">See how you stack up</div>
+          <p>Compare your lifts to strength standards for your bodyweight, age and sex with my Strength Standards calculator.</p>
+          <span class="btn next-btn">Check my strength level &#9656;</span>
+        </a>
       </div>
     </form>
   </main>
 
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
   <script>
     (function () {

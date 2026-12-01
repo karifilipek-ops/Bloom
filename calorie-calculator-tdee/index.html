@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TDEE/CALORIE CALCULATOR | Trainbloom</title>
+  <title>TDEE/CALORIE CALCULATOR | Bodymath.io</title>
   <meta name="description" content="Estimate how many calories you actually burn in a day, based on your lean body mass, training and daily steps. Plus calorie targets for fat loss.">
   <link rel="canonical" href="https://www.trainbloom.com/calorie-calculator-tdee/">
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px" src="/assets/icons/tdee.png" alt="" height="64">
       <h1>TDEE / Calorie<br>Calculator</h1>
     </header>
-    <p class="lede">Use the calculator below to estimate how many calories you actually burn in a day. Probably more than your smartwatch says and less than you hope.</p>
+    <p class="lede">Use this calculator to estimate how many total calories you burn in a day, then find your daily calorie target to lose, maintain, or gain weight.</p>
 
     <form class="calc" id="form" novalidate>
       <h2>Your stats</h2>
@@ -47,134 +55,357 @@
           <input type="range" id="bf" min="5" max="60" step="1" value="20">
           <div class="range-ends"><span>5%</span><span>60%</span></div>
           <details class="bf-guide">
-            <summary>Not sure? Use the body fat guide</summary>
+            <summary>Not sure? See examples</summary>
             <p class="hint">Tap the one that looks most like you. Close enough is fine.</p>
             <div class="bf-cards" id="bf-cards"></div>
           </details>
         </div>
-        <div class="field full">
-          <span class="label">How many hours do you work out each week?</span>
-          <div class="seg multi" data-name="hours">
-            <button data-value="1" aria-pressed="true">0–1</button>
-            <button data-value="1.125">1–3</button>
-            <button data-value="1.25">3–5</button>
-            <button data-value="1.375">6–8</button>
-            <button data-value="1.5">8+</button>
+        <div class="field full has-info">
+          <label for="hours" class="label-row"><span>Weekly workout hours <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span><span id="hours-out">1 hr</span></label>
+          <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Walking goes in steps.</div>
+          <div class="gym" aria-hidden="true">
+            <svg class="gym-icon" viewBox="0 0 22 11" shape-rendering="crispEdges"><rect x="0" y="2" width="2" height="7"/><rect x="3" y="0" width="3" height="11"/><rect x="6" y="4" width="10" height="3"/><rect x="16" y="0" width="3" height="11"/><rect x="20" y="2" width="2" height="7"/></svg>
+            <div class="gym-bar"><i class="gym-fill" id="gym-fill"></i></div>
           </div>
+          <input type="range" id="hours" min="0" max="8" step="0.01" value="1">
+          <div class="range-ends"><span>0</span><span>8+</span></div>
         </div>
         <div class="field full">
-          <span class="label">How many steps do you average each day?</span>
-          <div class="seg multi" data-name="steps">
-            <button data-value="150" aria-pressed="true">3,000–5,000</button>
-            <button data-value="240">5,000–7,000</button>
-            <button data-value="330">7,000–9,000</button>
-            <button data-value="420">9,000–11,000</button>
-            <button data-value="510">11,000–13,000</button>
-            <button data-value="600">13,000+</button>
+          <label for="steps">Average daily steps: <span id="steps-out">7,000</span></label>
+          <div class="trail">
+            <svg class="trail-shoe" id="trail-shoe" viewBox="0 0 28 15" shape-rendering="crispEdges" aria-hidden="true"></svg>
+            <div class="trail-prints" id="trail-prints" aria-hidden="true"></div>
           </div>
-        </div>
-        <div class="field full">
-          <span class="label">Age range</span>
-          <div class="seg" data-name="age">
-            <button data-value="1" aria-pressed="true">Under 60</button>
-            <button data-value="0.9">61+</button>
-          </div>
+          <input type="range" id="steps" min="1000" max="20000" step="500" value="7000">
+          <div class="range-ends"><span>1,000</span><span>20,000+</span></div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
 
       <div class="results" id="results" hidden aria-live="polite">
+        <h2>Your stats</h2>
         <div class="stats">
-          <div class="stat"><div class="k">LBM</div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
-          <div class="stat"><div class="k">BMR</div><div class="v" id="r-bmr"></div><div class="s">Calories burned at complete rest</div></div>
+          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
+          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Calories burned at complete rest</div></div>
         </div>
         <div class="big" style="background:var(--pink)">
-          <div class="k">Estimated TDEE</div>
+          <div class="k">Estimated TDEE <button class="info" type="button" aria-expanded="false" aria-controls="i-tdee" aria-label="What is TDEE?">?</button><div class="info-pop" id="i-tdee" role="note" hidden><b>Total daily energy expenditure.</b> Everything you burn in a day: your BMR plus walking, exercise and digesting food. Eat this much and your weight stays about the same.</div></div>
           <div class="v"><span id="r-tdee"></span> <small>cal</small></div>
           <div class="s">Your estimated maintenance calories per day</div>
         </div>
 
-        <div style="font-family:var(--pixel);font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin-top:20px">Where your calories go</div>
+        <div class="sub-h">Where your calories go</div>
         <div class="stack" id="r-stack"></div>
-        <div class="legend" id="r-legend"></div>
+        <div class="legend" id="r-legend" style="flex-direction:column;align-items:flex-start"></div>
 
-        <h2 style="margin-top:24px">&#11015; Calories to lose weight</h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>% of body weight change per week</th><th>Calorie intake</th></tr></thead>
-            <tbody id="r-cut"></tbody>
-          </table>
+        <h2 style="margin-top:28px">Find your daily target</h2>
+        <div class="seg goal-tabs" data-name="goal">
+          <button data-value="cut" aria-pressed="true">Lose weight</button>
+          <button data-value="bulk">Bulk</button>
+          <button data-value="recomp">Recomp</button>
         </div>
-
-        <div class="callout">
-          <strong style="font-weight:600">Important note:</strong> Our calculator offers an estimate based off standard formula, please remember extreme calorie restriction can do much more harm than good. For some smaller, less active individuals the suggested intake may calculate to below 1,200 calories. Intake lower than this likely won't provide essential nutrients your body needs, risk of muscle loss, other health concerns, and is not recommended. Always consult a registered dietitian before making major dietary adjustments.
+        <div class="goal">
+          <div class="goal-pace">
+            <div class="goal-k">Set your pace</div>
+            <p class="goal-hint">Drag the slider to update your target.</p>
+            <div class="goal-rate" id="g-rate"></div>
+            <div class="goal-sub" id="g-sub"></div>
+            <input type="range" id="g-slider" aria-label="Pace">
+            <div class="goal-ticks" id="g-ticks"></div>
+          </div>
+          <div class="goal-target">
+            <div class="k">Daily target</div>
+            <div class="v" id="g-cal"></div>
+            <div class="u">cal / day</div>
+            <div class="goal-diff" id="g-diff"></div>
+          </div>
         </div>
-        <h2 style="margin-top:28px">&#11014; Calories to gain weight</h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Type</th><th>Calorie intake</th></tr></thead>
-            <tbody id="r-bulk"></tbody>
-          </table>
-        </div>
-
-        <h2 style="margin-top:28px">&#128260; Calories to recomp</h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Type</th><th>Calorie intake</th></tr></thead>
-            <tbody id="r-recomp"></tbody>
-          </table>
+        <p class="goal-foot">Estimates based on your TDEE.</p>
+        <div class="callout callout-tip" id="g-tip" hidden></div>
+        <div class="callout" id="g-note" hidden>
+          <strong style="font-weight:600">Important note:</strong> My calculator offers an estimate based off standard formula, please remember extreme calorie restriction can do much more harm than good. For some smaller, less active individuals the suggested intake may calculate to below 1,200 calories. Intake lower than this likely won't provide essential nutrients your body needs, risk of muscle loss, other health concerns, and is not recommended. Always consult a registered dietitian before making major dietary adjustments.
         </div>
 
         <h2 style="margin-top:28px">TDEE if&hellip;</h2>
-        <p style="font-size:14px;margin:0 0 8px">This section is looking at different scenarios of what your TDEE <strong style="font-weight:600"><em>could be</em></strong>... based on different lifestyle changes. This can give you different ideas on how you approach your goal, like whether or not it's worth adding a short walk after each meal if it allowed you to have an extra nighttime snack while dieting.</p>
+        <p class="sec-p">Your TDEE at five different activity levels. The highlighted row is the closest match to what you entered.</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>TDEE if you&hellip;</th><th>Potential</th></tr></thead>
+            <thead><tr><th>Activity level</th><th>TDEE</th></tr></thead>
             <tbody id="r-ifs"></tbody>
           </table>
         </div>
       </div>
     </form>
 
-    <hr class="rule">
+    <section class="learn" aria-labelledby="learn-h">
+      <h2 class="learn-h" id="learn-h">What is TDEE?</h2>
+      <p class="learn-sub">TDEE = Total Daily Energy Expenditure<br>(aka where you burn calories in a day)</p>
 
-    <article class="article">
-      <h2>What is TDEE?</h2>
-      <figure><img src="/assets/img/podcast-metabolism.webp" alt="Understanding your metabolism podcast cover" loading="lazy"></figure>
-      <hr class="rule">
-      <h2>TDEE = Total Daily Energy Expenditure</h2>
-      <p class="subtle">(aka where you burn calories in a day)</p>
-      <h3>It's made up of 4 parts:</h3>
-      <ol>
-        <li><strong>Basal metabolic rate (BMR):</strong> Your BMR is the number of calories your body burns at complete rest. The energy needed to keep your heart beating, lungs breathing, your brain thinking, your temperature regulated, and just about every other conscious bodily function that’s running 24/7. It accounts for about 70% of the total calories you burn in a day. This is the part that is subject to being suppressed with certain metabolic diseases (like Hypothyroidism which can down regulate the BMR by 5-15%).</li>
-        <li><strong>Non-exercise activity thermogenesis (NEAT):</strong> NEAT is the number of calories you burn from any physical activity that isn’t formal exercise (the calories you burn going about daily activities, basically). This includes your daily step count, fidgeting, standing vs. sitting throughout the day, etc. Depending on the lifestyle this can either make up the smallest chunk, or the second largest and is one of the best sections to focus on for burning more calories throughout the day (but more on that later)</li>
-        <li><strong>Thermic effect of food (TEF):</strong> TEF is the number of calories you burn by digesting food. Yeah, you burn the 3rd most calories per day just simply digesting the food you eat, pretty cool huh? On average, TEF can account for about 10-15% of your TDEE, but it can vary depending on the types of food you eat. For instance, protein has the highest TEF of all foods at around 20-30%, meaning if you eat 100 calories of protein, you burn 20-30 calories just digesting it. Where fats for example have a TEF of 0-3%, meaning if you eat 100 calories of fat, you only burn about 0-3 calories digesting it.</li>
-        <li><strong>Exercise activity thermogenesis (EAT):</strong> EAT is the number of calories you burn doing formal exercise. Shockingly, for most people, EAT is the smallest section and contributes about 5% to TDEE.</li>
-      </ol>
-      <h3>But at the end of the day, even the best calculation is still just a calculation.</h3>
-      <div class="closing">
-        <p>A calculation takes several metrics into account when in reality countless things influence how many calories you burn in a day (your sleep, hormone health, dietary intake, etc.)</p>
-        <p>If you want to learn more about how to dial in your metabolism, and how to use TDEE in your dietary approach for losing fat, building lean muscle, or a combination of the two…</p>
-        <p>Listen to my podcast <a href="https://podcasters.spotify.com/pod/show/fitnessstuff/episodes/87--Understanding-Metabolism-The-Truth-About-Boosting-Your-Metabolism-e29nkg9" target="_blank" rel="noopener">Episode 87: Understanding Your Metabolism</a> and let me know if you have any questions afterward.</p>
+      <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 70%, NEAT about 15%, TEF about 10%, exercise about 5%.">
+        <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#9d91be;color:#242424">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e9e6f3;color:#242424">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e2e2e8;color:#242424">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#242424;color:#fff">EAT</span></div>
+        <div class="tf-bar"><div style="flex:70;background:#9d91be;color:#242424"><b>BMR</b><span>&asymp;70%</span></div><div style="flex:15;background:#e9e6f3;color:#242424"><b>NEAT</b><span>&asymp;15%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>&asymp;10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>&asymp;5%</span></div></div>
+        <p class="tf-cap">A typical day. Your own split is in your results above.</p>
       </div>
-    </article>
+
+      <div class="learn-k">It&rsquo;s made up of 4 parts</div>
+      <div class="parts">
+        <div class="part">
+          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">&asymp;70%</span></div>
+          <div class="part-name">Basal metabolic rate</div>
+          <p>Your BMR is the number of calories your body burns at complete rest. The energy needed to keep your heart beating, lungs breathing, your brain thinking, your temperature regulated, and just about every other conscious bodily function that&rsquo;s running 24/7. It accounts for about 70% of the total calories you burn in a day. This is the part that is subject to being suppressed with certain metabolic diseases (like Hypothyroidism which can down regulate the BMR by 5-15%).</p>
+        </div>
+        <div class="part">
+          <div class="part-top"><i style="background:#e9e6f3"></i><span class="part-k">NEAT</span><span class="part-share">Varies</span></div>
+          <div class="part-name">Non-exercise activity thermogenesis</div>
+          <p>NEAT is the number of calories you burn from any physical activity that isn&rsquo;t formal exercise (the calories you burn going about daily activities, basically). This includes your daily step count, fidgeting, standing vs. sitting throughout the day, etc. Depending on the lifestyle this can either make up the smallest chunk, or the second largest and is one of the best sections to focus on for burning more calories throughout the day (but more on that later)</p>
+        </div>
+        <div class="part">
+          <div class="part-top"><i style="background:#e2e2e8"></i><span class="part-k">TEF</span><span class="part-share">10&ndash;15%</span></div>
+          <div class="part-name">Thermic effect of food</div>
+          <p>TEF is the number of calories you burn by digesting food. Yeah, you burn the 3rd most calories per day just simply digesting the food you eat, pretty cool huh? On average, TEF can account for about 10-15% of your TDEE, but it can vary depending on the types of food you eat. For instance, protein has the highest TEF of all foods at around 20-30%, meaning if you eat 100 calories of protein, you burn 20-30 calories just digesting it. Where fats for example have a TEF of 0-3%, meaning if you eat 100 calories of fat, you only burn about 0-3 calories digesting it.</p>
+        </div>
+        <div class="part">
+          <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">&asymp;5%</span></div>
+          <div class="part-name">Exercise activity thermogenesis</div>
+          <p>EAT is the number of calories you burn doing formal exercise. Shockingly, for most people, EAT is the smallest section and contributes about 5% to TDEE.</p>
+        </div>
+      </div>
+
+      <div class="learn-end">
+        <div class="learn-end-body">
+          <h3>But at the end of the day, even the best calculation is still just a calculation.</h3>
+          <p>A calculation takes several metrics into account when in reality countless things influence how many calories you burn in a day (your sleep, hormone health, dietary intake, etc.)</p>
+          <p>If you want to learn more about how to dial in your metabolism, and how to use TDEE in your dietary approach for losing fat, building lean muscle, or a combination of the two&hellip;</p>
+          <p>Listen to my podcast and let me know if you have any questions afterward.</p>
+          <a class="btn learn-btn" href="https://podcasters.spotify.com/pod/show/fitnessstuff/episodes/87--Understanding-Metabolism-The-Truth-About-Boosting-Your-Metabolism-e29nkg9" target="_blank" rel="noopener">&#9654; Ep. 87: Understanding Your Metabolism</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
   <script>
     (function () {
       var B = Bloom;
       var bodyFat = B.bodyFat();
-      var units = B.unitSystem();
+      var units = B.unitSystem(function () { if (shoe) renderSteps(); });
       var sex = B.seg("sex", bodyFat.render);
-      var hours = B.seg("hours");
-      var steps = B.seg("steps");
-      var age = B.seg("age");
+      // Workout hours slider (0-8+). Activity multiplier rises 0.0625 per weekly hour:
+      // 1.0 at 0 hrs up to 1.5 at 8+, matching the original buckets at 0, 2, 4 and 8 hours.
+      var hoursEl = document.getElementById("hours"), gymFill = document.getElementById("gym-fill");
+      function hrs() { return Math.round(+hoursEl.value); }   // whole hours for the label and the math
+      function hours() { return 1 + 0.0625 * hrs(); }
+      function renderHours() {
+        var h = hrs();
+        document.getElementById("hours-out").textContent = h >= 8 ? "8+ hrs" : h + (h === 1 ? " hr" : " hrs");
+        gymFill.style.width = (+hoursEl.value / 8 * 100) + "%";               // fill follows the thumb smoothly
+      }
+      hoursEl.addEventListener("input", renderHours);
+      // arrow keys still move a whole hour at a time
+      hoursEl.addEventListener("keydown", function (e) {
+        var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        hoursEl.value = Math.max(0, Math.min(8, hrs() + d));
+        renderHours();
+      });
+      // let go of the slider: settle on the nearest whole hour
+      hoursEl.addEventListener("change", function () { hoursEl.value = hrs(); gymFill.classList.add("snap"); renderHours(); setTimeout(function () { gymFill.classList.remove("snap"); }, 200); });
+      renderHours();
+      var stepsEl = document.getElementById("steps");
+      // Calories from walking scale with body weight: ~0.0005 cal per kg per step
+      // (about 0.04 cal/step at 175 lb, so ~400 cal for 10,000 steps).
+      function stepCals(n, kgs) { return n * 0.0005 * kgs; }
+
+      // Sneaker trail: a pair of pixel sneakers stands at the start and the
+      // footprints march out to the right as the step count goes up.
+      var SHOE = [
+        "....OOOOO...........",
+        "...OWWWWWO..........",
+        "...OWWOWWWO.........",
+        "...OWWWWOWWO........",
+        "..OWWWWWWWOWOOO.....",
+        ".OWWWWWWWWWWWWWOO...",
+        "OWLLLWWWWWWWWWWWWOO.",
+        "OWLLLWWWWWWWWWWWWWWO",
+        "OWWWWWWWWWWWWWWWWWWO",
+        "OLLLLLLLLLLLLLLLLLLO",
+        ".OOOOOOOOOOOOOOOOOO."];
+      function drawShoe(dx, dy, fill) {
+        return SHOE.map(function (row, y) {
+          return row.split("").map(function (ch, x) {
+            return fill[ch] ? '<rect x="' + (x + dx) + '" y="' + (y + dy) + '" width="1.02" height="1.02" fill="' + fill[ch] + '"/>' : "";
+          }).join("");
+        }).join("");
+      }
+      var shoe = document.getElementById("trail-shoe");
+      shoe.innerHTML = drawShoe(0, 0, { O: "#6f6496", W: "#9d91be", L: "#6f6496" }) +     // back shoe
+                       drawShoe(8, 4, { O: "#242424", W: "#fff", L: "#9d91be" });         // front shoe
+      // Pixel sneaker sole print (heel + forefoot), toes pointing right. Left foot has
+      // its arch cut-out on the bottom; the right foot is the mirror image.
+      var SOLE = [
+        "..XXXX...XXXXXX...",
+        ".XXXXXX.XXXXXXXXX.",
+        ".XXXXXX.XXXXXXXXXX",
+        ".XXXXXX.XXXXXXXXXX",
+        ".XXXXXX..XXXXXXXX.",
+        "..XXXX.....XXXXX.."];
+      function soleSvg(rows, w, h) {
+        return '<svg viewBox="0 0 ' + (w || 18) + " " + (h || 6) + '" shape-rendering="crispEdges">' + rows.map(function (row, y) {
+          return row.split("").map(function (ch, x) {
+            return ch === "X" ? '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>' : "";
+          }).join("");
+        }).join("") + "</svg>";
+      }
+      // Smaller sole for phones, so a narrow box still fits a proper trail.
+      var SOLE_SM = [
+        "..XX..XXXXX.",
+        ".XXXX.XXXXXX",
+        ".XXXX.XXXXXX",
+        "..XX...XXXX."];
+      var PRINT_L = soleSvg(SOLE), PRINT_R = soleSvg(SOLE.slice().reverse());
+      var PRINT_SM_L = soleSvg(SOLE_SM, 12, 4), PRINT_SM_R = soleSvg(SOLE_SM.slice().reverse(), 12, 4);
+      var printsEl = document.getElementById("trail-prints"), MIN = +stepsEl.min, MAX = +stepsEl.max;
+      var prints = [], per = 0;
+      // Prints sit one stride apart (about two foot-lengths, like a real walk), alternating left
+      // and right with a small sideways gap. However many strides fit the box share 1,000-20,000.
+      // Phones scale the whole scene down (smaller sneakers, prints and stride) so the trail
+      // keeps the same walking rhythm with more prints.
+      var trail = printsEl.parentNode, small = null;
+      function buildPrints() {
+        var sm = trail.clientWidth < 420;
+        if (sm !== small) { small = sm; trail.classList.toggle("small", sm); per = 0; }
+        var foot = sm ? 12 : 18, stride = sm ? 20 : 38;
+        var n = Math.max(4, Math.floor((printsEl.clientWidth - foot) / stride) + 1);
+        if (n === per) return;
+        per = n; printsEl.innerHTML = ""; prints = [];
+        for (var k = 1; k <= n; k++) {
+          var el = document.createElement("i");
+          el.className = k % 2 ? "up" : "down";
+          el.innerHTML = sm ? (k % 2 ? PRINT_SM_L : PRINT_SM_R) : (k % 2 ? PRINT_L : PRINT_R);
+          el.dataset.at = MIN + (MAX - MIN) * k / n;
+          printsEl.appendChild(el); prints.push(el);
+        }
+      }
+      function layoutPrints() {
+        var room = printsEl.clientWidth - (prints[0] ? prints[0].offsetWidth : 18);
+        prints.forEach(function (el, n) { el.style.left = n / Math.max(1, prints.length - 1) * room + "px"; });
+      }
+
+      // 8-bit blip on every change (follows the device volume/mute): square wave,
+      // pitch climbs a major scale as steps go up.
+      var ctx = null, lastBlip = 0;
+      var SCALE = [0, 2, 4, 5, 7, 9, 11];
+      function blip(v) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var now = performance.now();
+        if (now - lastBlip < 45) return;                      // don't machine-gun while dragging fast
+        lastBlip = now;
+        try {
+          ctx = ctx || new AC();
+          if (ctx.state === "suspended") ctx.resume();
+          // one note per 1,000 steps: C4 up the major scale (~2.5 octaves, tops out near 1.4 kHz)
+          var i = Math.floor((v - MIN) / 1000);
+          var f = 262 * Math.pow(2, (12 * Math.floor(i / 7) + SCALE[i % 7]) / 12);
+          var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "square";
+          o.frequency.setValueAtTime(f, t);
+          o.frequency.setValueAtTime(f * 1.5, t + 0.03);       // little two-note "bip-bip"
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.06, t + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.1);
+        } catch (e) { /* audio is a nice-to-have */ }
+      }
+
+      function renderSteps() {
+        buildPrints(); layoutPrints();
+        var v = +stepsEl.value;
+        document.getElementById("steps-out").textContent = B.fmt(v) + (v >= MAX ? "+" : "");
+        prints.forEach(function (el) { el.classList.toggle("on", +el.dataset.at <= v); });
+      }
+      stepsEl.addEventListener("input", function () { blip(+stepsEl.value); });
+      window.addEventListener("resize", renderSteps);
+      stepsEl.addEventListener("input", renderSteps);
+      renderSteps();
       var form = document.getElementById("form");
 
-      // Option values from the original calculator
-      var GENDER = { m: 5, f: -161 };
+      // Goal picker. Lose weight: 0.5-1% of body weight a week (3,500 cal per lb).
+      // Bulk and recomp: three stops, each a multiple of TDEE (from the original calculator).
+      var GOALS = {
+        cut: { min: 0.5, max: 1, step: 0.05, start: 0.5, ticks: [["&minus;0.5%", "per week"], ["&minus;0.75%", "per week"], ["&minus;1.0%", "per week"]] },
+        bulk: { stops: [["Lean bulk", 1.08, "Minimum fat gain"], ["Standard bulk", 1.15, "Slight fat gain"], ["Dirty bulk", 1.3, "Moderate fat gain"]], start: 0,
+          ticks: [["Lean", "Least fat"], ["Standard", ""], ["Dirty", "Fastest"]] },
+        recomp: { stops: [["Fat loss focus", 0.92, "Slightly below maintenance"], ["Standard recomp", 1, "Eat at maintenance"], ["Muscle gain focus", 1.08, "Slightly above maintenance"]], start: 1,
+          ticks: [["Fat loss", "Lean out"], ["Standard", ""], ["Muscle", "Build"]] }
+      };
+      var goalState = null, shown = null, anim = null;
+      // Show/hide with a short slide-in when something newly appears.
+      function reveal(el, on) {
+        if (on && el.hidden) { el.hidden = false; el.classList.remove("pop-in"); void el.offsetWidth; el.classList.add("pop-in"); }
+        else if (!on) el.hidden = true;
+      }
+      var slider = document.getElementById("g-slider");
+      var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists
+      function setupGoal() {
+        var g = GOALS[goal()];
+        if (g.stops) { slider.min = 0; slider.max = g.stops.length - 1; slider.step = 1; }
+        else { slider.min = g.min; slider.max = g.max; slider.step = g.step; }
+        slider.value = g.start;
+        document.getElementById("g-ticks").innerHTML = g.ticks.map(function (t) {
+          return "<span><b>" + t[0] + "</b>" + (t[1] ? "<i>" + t[1] + "</i>" : "") + "</span>";
+        }).join("");
+        renderGoal(true);
+      }
+      function renderGoal(animate) {
+        if (!goalState) return;
+        var g = GOALS[goal()], v = +slider.value, T = goalState.tdee, cals, rate, sub;
+        if (g.stops) {
+          var st = g.stops[Math.round(v)];
+          cals = T * st[1]; rate = st[0];
+          var pct = Math.round((st[1] - 1) * 100);
+          sub = (pct ? (pct > 0 ? "+" : "") + pct + "% vs maintenance &middot; " : "") + st[2];
+        } else {
+          var perWk = goalState.lbs * v / 100;                          // lb per week
+          cals = T - perWk * 3500 / 7;
+          rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
+          sub = "About &minus;" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + " per week";
+        }
+        document.getElementById("g-rate").textContent = rate;
+        document.getElementById("g-sub").innerHTML = sub;
+        var d = Math.round(cals - T);
+        document.getElementById("g-diff").textContent = d === 0 ? "At maintenance" : B.fmt(Math.abs(d)) + (d < 0 ? " below" : " above") + " maintenance";
+        document.querySelector(".goal-target").classList.toggle("low", cals < 1200);
+        // Low targets: under 1,500 (while eating below maintenance) suggest moving more first;
+        // under 1,200 also show the full warning.
+        var tip = document.getElementById("g-tip"), more = stepCals(3000, goalState.kgs) + goalState.bmr * 0.125; // +3,000 steps/day and +2 workout hrs/week
+        var tipOn = cals < 1500 && cals < T;                      // only when eating below maintenance
+        reveal(tip, tipOn);
+        reveal(document.getElementById("g-note"), cals < 1200);
+        if (tipOn) tip.innerHTML = "<strong>Try moving more first.</strong> Your target is on the low side. If you can, add movement before cutting more food. An extra 3,000 steps a day (about a 30-minute walk) plus 2 more hours of workouts a week burns roughly " +
+          B.fmt(Math.round(more / 10) * 10) + " more calories a day for you, so you could eat that much more and still lose at the same pace.";
+        countTo(cals, animate);
+      }
+      // Ease the big number to its new value rather than jumping.
+      function countTo(target, animate) {
+        var el = document.getElementById("g-cal"), from = shown == null || !animate ? target : shown, t0 = null;
+        if (anim) cancelAnimationFrame(anim);
+        function step(now) {
+          if (t0 == null) t0 = now;
+          var k = Math.min(1, (now - t0) / 320), e = 1 - Math.pow(1 - k, 3);
+          shown = from + (target - from) * e;
+          el.textContent = B.fmt(shown);
+          if (k < 1) anim = requestAnimationFrame(step);
+        }
+        anim = requestAnimationFrame(step);
+      }
+      slider.addEventListener("input", function () { renderGoal(true); });
+      setupGoal();
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -184,14 +415,17 @@
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;
-        var bmr = (370 + lbmCoef * lbm + GENDER[sex()]) * parseFloat(age());
-        var tdee = bmr * parseFloat(hours()) + parseFloat(steps());
+        // Katch-McArdle: BMR from lean body mass alone (no sex term; lean mass already accounts for it)
+        var bmr = 370 + lbmCoef * lbm;
         var lbs = u === "metric" ? w * B.LB_PER_KG : w;
+        var kgs = lbs / B.LB_PER_KG;
+        var neat = stepCals(+stepsEl.value, kgs);                        // NEAT from steps
+        var tdee = bmr * parseFloat(hours()) + neat;
 
         // Breakdown: BMR, NEAT (steps), EAT (exercise multiplier), TEF.
         // The formula has no separate TEF term, so TEF is set at 10% of TDEE
         // and the other three share the remaining 90% in proportion.
-        var neat = parseFloat(steps()), eat = bmr * (parseFloat(hours()) - 1);
+        var eat = bmr * (parseFloat(hours()) - 1);
         var parts = [["BMR", bmr, "#9d91be", "#242424"], ["NEAT", neat, "#e9e6f3", "#242424"], ["EAT", eat, "#242424", "#e9e6f3"]];
         var base = bmr + neat + eat;
         parts = parts.map(function (p) { return [p[0], p[1] / base * 90, p[2], p[3]]; });
@@ -200,8 +434,8 @@
         parts[0][1] += 100 - parts.reduce(function (t, p) { return t + p[1]; }, 0);   // keep total at 100%
         var NAMES = { BMR: "Basal metabolic rate", NEAT: "Non-exercise activity (steps)", TEF: "Digesting food", EAT: "Exercise" };
         document.getElementById("r-stack").innerHTML = parts.filter(function (p) { return p[1] > 0.05; }).map(function (p) {
-          return '<div style="flex:' + p[1] + ';background:' + p[2] + ';color:' + p[3] + '" title="' + p[0] + ': ' + Math.round(p[1]) + '%">' +
-            (p[1] >= 7 ? Math.round(p[1]) + "%" : "") + "</div>";
+          return '<div style="flex:' + p[1] + ' 1 0;min-width:max-content;padding:0 6px;background:' + p[2] + ';color:' + p[3] + '" title="' + p[0] + ': ' + Math.round(p[1]) + '%">' +
+            Math.round(p[1]) + "%</div>";
         }).join("");
         document.getElementById("r-legend").innerHTML = parts.map(function (p) {
           return '<span><i style="background:' + p[2] + '"></i><strong style="font-weight:600">' + p[0] + " " + Math.round(p[1]) + "%</strong> · " + NAMES[p[0]] + "</span>";
@@ -210,31 +444,21 @@
         document.getElementById("r-lbm").textContent = B.fmt(lbm) + (u === "metric" ? " kg" : " lbs");
         document.getElementById("r-bmr").textContent = B.fmt(bmr) + " cal";
         document.getElementById("r-tdee").textContent = B.fmt(tdee);
-        document.getElementById("r-cut").innerHTML = [[0.005, "0.5%/wk (slow)"], [0.0075, "0.75%/wk (moderate)"], [0.01, "1%/wk (fast)"]]
-          .map(function (r) {
-            var cals = tdee - (lbs * r[0] * 3500) / 7;                    // 3,500 cal per lb of fat
-            return "<tr><td>&darr; " + r[1] + "</td><td>" + B.fmt(cals) + " cal</td></tr>";
-          }).join("");
-
-        var rows = function (list) {
-          return list.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + B.fmt(r[1]) + " cal</td></tr>"; }).join("");
-        };
-        document.getElementById("r-bulk").innerHTML = rows([
-          ["Lean Bulk (minimum fat gain)", tdee * 1.08],
-          ["Standard Bulk (slight fat gain)", tdee * 1.15],
-          ["Dirty Bulk (moderate fat gain)", tdee * 1.3]
-        ]);
-        document.getElementById("r-recomp").innerHTML = rows([
-          ["Standard Recomp", tdee],
-          ["Fat Loss Focus", tdee * 0.92],
-          ["Muscle Gain Focus", tdee * 1.08]
-        ]);
-        document.getElementById("r-ifs").innerHTML = rows([
-          ["Added a 10-minute walk after each meal...", tdee + 210],
-          ["Stood +3 hours a day instead of sitting...", tdee + 385],
-          ["MAXED out active lifestyle (steps+exercise)...", bmr * 1.5 + 600],
-          ["Had the least active lifestyle...", bmr * 1 + 150]
-        ]);
+        goalState = { tdee: tdee, bmr: bmr, lbs: lbs, kgs: kgs, metric: u === "metric" };
+        renderGoal(false);
+        // TDEE at five activity levels (steps a day + workout hours a week), same formula as above.
+        var LEVELS = [
+          ["No activity", 3000, 0, "&asymp;3,000 steps &middot; no workouts"],
+          ["A little activity", 6000, 2, "&asymp;6,000 steps &middot; 2 hrs working out a week"],
+          ["Some activity", 9000, 4, "&asymp;9,000 steps &middot; 4 hrs working out a week"],
+          ["A lot of activity", 12000, 6, "&asymp;12,000 steps &middot; 6 hrs working out a week"],
+          ["A TON of activity", 15000, 8, "15,000+ steps &middot; 8+ hrs working out a week"]
+        ].map(function (l) { return { name: l[0], sub: l[3], cal: bmr * (1 + 0.0625 * l[2]) + stepCals(l[1], kgs) }; });
+        var near = 0;
+        LEVELS.forEach(function (l, i) { if (Math.abs(l.cal - tdee) < Math.abs(LEVELS[near].cal - tdee)) near = i; });
+        document.getElementById("r-ifs").innerHTML = LEVELS.map(function (l, i) {
+          return '<tr' + (i === near ? ' class="hl"' : "") + '><td>' + l.name + '<small class="lvl-sub">' + l.sub + '</small></td><td>' + B.fmt(l.cal) + " cal</td></tr>";
+        }).join("");
 
         B.show(document.getElementById("results"));
       });

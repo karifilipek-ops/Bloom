@@ -3,20 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STRENGTH STANDARDS CALCULATOR | Trainbloom</title>
-  <meta name="description" content="Compare your squat, bench, deadlift and overhead press against common strength standards and see where you fall, from beginner to elite.">
+  <title>STRENGTH STANDARDS CALCULATOR | Bodymath.io</title>
+  <meta name="description" content="Compare your squat, bench and deadlift against common strength standards and see where you fall, from beginner to elite.">
   <link rel="canonical" href="https://www.trainbloom.com/strength-standards-calculator/">
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/strength.png" alt="" height="64">
+      <img class="px ico-bars" src="/assets/icons/strength-bars.png" alt="" height="50">
       <h1>Strength<br>Standards</h1>
     </header>
     <p class="lede">Use the table below to compare your lifts against common strength standards and see where you fall. From beginner to elite.</p>
@@ -56,7 +64,7 @@
       </div>
 
       <h2 style="margin-top:26px">Your lifts</h2>
-      <p class="hint" style="margin:-8px 0 14px;font-size:13px;color:var(--muted)">Enter your best recent set for any lift: the weight and how many reps (1–12). Leave a lift blank to skip it.</p>
+      <p class="hint sec-p" style="margin:-8px 0 14px;color:var(--muted)">Enter your best recent set for any lift: the weight and how many reps (1–12). Leave a lift blank to skip it.</p>
       <div class="fields">
         <div class="field full lift-row">
           <span class="label">Squat</span>
@@ -79,13 +87,6 @@
             <div class="unit-wrap"><input type="number" id="r-deadlift" inputmode="numeric" min="1" max="12" placeholder="1" aria-label="Deadlift reps"><span class="u">reps</span></div>
           </div>
         </div>
-        <div class="field full lift-row">
-          <span class="label">Overhead press</span>
-          <div class="row">
-            <div class="unit-wrap"><input type="number" id="w-ohp" inputmode="decimal" min="0" aria-label="Overhead press weight"><span class="u" data-wu>lb</span></div>
-            <div class="unit-wrap"><input type="number" id="r-ohp" inputmode="numeric" min="1" max="12" placeholder="1" aria-label="Overhead press reps"><span class="u">reps</span></div>
-          </div>
-        </div>
       </div>
       <div class="actions"><button class="btn" type="submit">See my level</button></div>
 
@@ -100,7 +101,7 @@
         <h2>Standards for your bodyweight</h2>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>Lift</th><th>Beginner</th><th>Novice</th><th>Intermediate</th><th>Advanced</th><th>Elite</th></tr></thead>
+            <thead><tr><th>Lift</th><th><span class="full">Beginner</span><span class="abbr">Beg</span></th><th><span class="full">Novice</span><span class="abbr">Nov</span></th><th><span class="full">Intermediate</span><span class="abbr">Int</span></th><th><span class="full">Advanced</span><span class="abbr">Adv</span></th><th>Elite</th></tr></thead>
             <tbody id="r-table"></tbody>
           </table>
         </div>
@@ -119,6 +120,8 @@
   </main>
 
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
   <script>
     (function () {
@@ -128,14 +131,14 @@
       var form = document.getElementById("form");
 
       var LEVELS = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"];
-      var LIFTS = [["squat", "Squat"], ["bench", "Bench press"], ["deadlift", "Deadlift"], ["ohp", "Overhead press"]];
+      var LIFTS = [["squat", "Squat"], ["bench", "Bench press"], ["deadlift", "Deadlift"]];
 
       // 1RM as a multiple of bodyweight AT THE REFERENCE BODYWEIGHT (80 kg men, 60 kg women).
       // Advanced ≈ median drug-free competitive lifter; Elite ≈ 90th percentile of competitors aged 18–35.
       var REF_KG = { m: 80, f: 60 };
       var RATIOS = {
-        m: { squat: [0.75, 1.25, 1.75, 2.25, 2.75], bench: [0.5, 0.75, 1.25, 1.5, 2.0], deadlift: [1.0, 1.5, 2.0, 2.5, 3.0], ohp: [0.4, 0.55, 0.8, 1.05, 1.35] },
-        f: { squat: [0.5, 0.75, 1.25, 1.75, 2.25], bench: [0.25, 0.5, 0.75, 1.0, 1.35], deadlift: [0.75, 1.0, 1.5, 2.0, 2.6], ohp: [0.2, 0.35, 0.5, 0.75, 0.9] }
+        m: { squat: [0.75, 1.25, 1.75, 2.25, 2.75], bench: [0.5, 0.75, 1.25, 1.5, 2.0], deadlift: [1.0, 1.5, 2.0, 2.5, 3.0] },
+        f: { squat: [0.5, 0.75, 1.25, 1.75, 2.25], bench: [0.25, 0.5, 0.75, 1.0, 1.35], deadlift: [0.75, 1.0, 1.5, 2.0, 2.6] }
       };
       var EXPONENT = 0.67;                                              // allometric scaling: strength ∝ bodyweight^0.67
 
@@ -163,13 +166,16 @@
             std.forEach(function (t, i) { if (orm >= t) reached = i; });
             // position on a 0–5 scale: whole levels plus progress toward the next
             var lo = reached < 0 ? 0 : std[reached], hi = reached < 4 ? std[reached + 1] : std[4] * 1.15;
-            var score = Math.min(5, (reached + 1) + Math.max(0, Math.min(1, (orm - lo) / (hi - lo))));
+            var prog = Math.max(0, Math.min(1, (orm - lo) / (hi - lo)));    // progress toward the next level
+            var score = Math.min(5, (reached + 1) + prog);
+            // arrow sits inside the reached level's segment, moved along by progress (never on a dividing line)
+            var pin = reached < 0 ? 0 : (reached + 0.06 + 0.88 * prog) / 5;
             scores.push(score);
             var next = reached < 4 ? "<strong>" + show(std[reached + 1] - orm) + unit + "</strong> to " + LEVELS[reached + 1] : "Top level reached";
             cards += '<div class="lift-card"><div class="lift-head"><span class="k">' + l[1] + '</span><span class="lvl">' + (reached < 0 ? "Untrained" : LEVELS[reached]) + "</span></div>" +
-              '<div class="lift-sub">Est. 1RM ' + show(orm) + unit + " · " + (orm / bwKg).toFixed(2) + "× bodyweight · " + next + "</div>" +
+              '<div class="lift-sub">Est. 1RM ' + show(orm) + unit + " · " + next + "</div>" +
               '<div class="lvl-track">' + LEVELS.map(function (n, i) { return '<span class="' + (i <= reached ? "on" : "") + '"></span>'; }).join("") +
-              '<i class="meter-pin" style="left:' + (score / 5 * 100) + '%"></i></div>' +
+              '<i class="meter-pin" style="left:' + (pin * 100) + '%"></i></div>' +
               '<div class="meter-labels"><span>Beg</span><span>Nov</span><span>Int</span><span>Adv</span><span>Elite</span></div></div>';
           }
           return "<tr><td>" + l[1] + "</td>" + std.map(function (t, i) {

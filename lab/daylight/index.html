@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bodymath.io | lab: daylight</title>
+  <!-- Test page only: not linked from the site, kept out of search. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Jersey 10";
+      src: url(/assets/fonts/jersey10-400.woff2) format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "VT323";
+      src: url(/assets/fonts/vt323-400.woff2) format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    :root {
+      --bg: #100814;            /* the sky */
+      --text: #f4f4f5;
+      --muted: #9a9b9f;
+      --dim: #77787c;
+      --panel: #17191a;         /* neutral greys for the menu, so it isn't purple on purple */
+      --panel-edge: #434547;
+      --panel-lip: #050709;
+      --track: #0e1011;
+      --tab: #34363a;
+      --tab-lip: #0a0b0c;
+      --tile: #27292d;
+      --tile-edge: #37393d;
+      --tile-hover: #4b4d52;
+      --tile-lip: #0c0c0c;
+      --arrow: #818183;
+      --icon: #c2c2c4;
+      --accent: #b9a9ee;
+      --accent-edge: #cdbffa;
+      --accent-lip: #8d76bd;
+      --accent-ink: #0d0614;
+      --fs-xs: 16.667px;
+      --fs-s: 20px;
+      --fs-m: 22px;
+      --fs-l: 25px;
+      --fs-xl: 41.667px;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "VT323", "Courier New", monospace;
+      font-size: var(--fs-m);
+      line-height: 1.1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.loading body { opacity: 0; }
+    body { transition: opacity .35s ease; }
+
+    #sky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100lvh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: max(30px, env(safe-area-inset-top)) 24px 0;
+      --gap: 34px;                      /* the same space between title, figures and menu */
+    }
+
+    /* His and her body frames with five stats, drawn straight onto the sky (no banner behind them). */
+    .hero-box {
+      position: relative;
+      width: min(100vw, 560px);
+      margin: var(--gap) 0 0 calc((100% - min(100vw, 560px)) / 2);
+      aspect-ratio: 640 / 294;
+    }
+    .hero-stage { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+    .hero-stage text { font-family: "Jersey 10", "VT323", monospace; letter-spacing: 2px; }
+    .hero-stage .hs-l { fill: #b9aef0; font-size: 26px; }
+    .hero-stage .hs-v { fill: #e6e1f5; font-size: 40px; }
+    .hero-stage .hs-u { font-size: 22px; fill: #b8b3cc; }
+    .hero-stage .hl { fill: none; stroke: #b9aef0; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7; opacity: .72; }
+    .hero-stage .hlm { fill: none; stroke: #fff; stroke-width: 10; }
+    .hero-stage .hd circle { fill: #d6ccff; }
+    .hero-stage .hd .hd-glow { fill: #9d91be; opacity: .35; }
+    .hero-stage .hd-dots { opacity: .8; }
+    .hero-stage .hm-fig { fill: #07070b; stroke: #c9c1ee; stroke-width: 1px; stroke-linejoin: round; opacity: .78; }
+
+    .brand { text-align: center; }
+    .brand h1 {
+      margin: 0;
+      font-size: var(--fs-xl);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 svg { flex: none; display: block; margin-top: -2px; }
+    .brand .io { color: var(--muted); }
+    /* the tagline types itself out once the stat lines have finished */
+    .typed-line .tl-off { visibility: hidden; }
+    .typed-line .tl-on { position: relative; }
+    .typed-line.typing .tl-on::after {
+      content: ""; position: absolute; left: 100%; bottom: .1em; width: .42em; height: .82em; margin-left: 1px;
+      background: currentColor; animation: tl-blink 1s steps(1) infinite;
+    }
+    @keyframes tl-blink { 50% { opacity: 0; } }
+    .brand p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: var(--fs-s);
+      line-height: 1;
+    }
+
+    .panel {
+      margin-top: var(--gap);
+      background: var(--panel);
+      border: 1px solid var(--panel-edge);
+      border-radius: 18px;
+      padding: 22px 18px 20px;
+      box-shadow: 0 5px 0 var(--panel-lip);
+    }
+    .ph {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .ph h2 {
+      margin: 0;
+      font-size: var(--fs-l);
+      font-weight: 400;
+      line-height: 1;
+    }
+    .sq {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--accent-lip);
+      margin: -4px 3px 0 0;
+      flex: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin: 16px 0 16px;
+      padding: 4px;
+      background: var(--track);
+      border-radius: 11px;
+    }
+    .tab {
+      flex: 1 1 0;
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 7px 2px 6px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: var(--fs-s);
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color .15s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab[aria-selected="true"] {
+      background: var(--tab);
+      color: var(--text);
+      box-shadow: 0 3px 0 var(--tab-lip);
+    }
+    .tab:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 1fr;              /* every tile the same height */
+      gap: 10px;
+      padding-bottom: 4px;
+      container-type: inline-size;
+    }
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 11px 12px;
+      border-radius: 12px;
+      background: var(--tile);
+      border: 1px solid var(--tile-edge);
+      box-shadow: 0 4px 0 var(--tile-lip);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 20px;
+      /* sized so the longest line ("How Long Should", 15 characters) fits one tile width */
+      font-size: min(var(--fs-m), calc(((100cqw - 10px) / 2 - 25px) / 6));
+      line-height: 1.02;
+      transition: transform .08s ease, box-shadow .08s ease, border-color .15s;
+    }
+    .tile .ar { position: absolute; top: 12px; left: 12px; color: var(--arrow); display: block; }
+    /* the live site's icons (black pixel art), turned light grey for the dark tiles */
+    .tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; filter: invert(1) brightness(.76); }
+    .tile:hover { border-color: var(--tile-hover); }
+    .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tile-lip); }
+    .tile.hot {
+      background: var(--accent);
+      border-color: var(--accent-edge);
+      box-shadow: 0 4px 0 var(--accent-lip);
+      color: var(--accent-ink);
+    }
+    .tile.hot .ar { color: var(--accent-ink); }
+    .tile.hot .ic { filter: none; }
+    .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
+    .tile[hidden] { display: none; }
+
+    .foot {
+      margin: 18px 0 0;
+      text-align: center;
+      color: var(--dim);
+      font-size: var(--fs-xs);
+      line-height: 1;
+    }
+    .foot i {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin: 0 8px;
+      vertical-align: 2px;
+      background: var(--dim);
+    }
+
+    /* Shared footer with pixel me (built by /assets/js/layout.js). Same geometry as site.css, night colours. */
+    .site-footer { position: relative; z-index: 1; text-align: center; padding: 34px 16px 40px; }
+    .site-footer p { margin: 2px 0; }
+    .site-footer .by-wrap { position: relative; display: inline-block; padding-right: 50px; }
+    .site-footer .peek-clip { position: absolute; left: 0; right: -60px; bottom: calc(100% - 11px); height: 140px; overflow: hidden; pointer-events: none; }
+    .site-footer .peek-clip.free { overflow: visible; }
+    .site-footer .peek-hole { position: absolute; display: none; width: 44px; height: 14px; background: url(/assets/img/peek-hole.png) 0 0 / 300% 100% no-repeat; image-rendering: pixelated; }
+    .site-footer .peek { position: absolute; left: 0; bottom: -1px; width: 44px; height: 54px; opacity: 0; }
+    .site-footer .peek-guy { width: 44px; height: 54px; background: url(/assets/img/peek-me.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; }
+    .site-footer .peek-guy.flip { transform: scaleX(-1); }
+    .site-footer .peek-shadow {
+      position: absolute; right: 12px; bottom: calc(100% - 25px); width: 24px; height: 3px; border-radius: 50%;
+      background: rgba(0, 0, 0, .55); transform: scaleX(0); transition: transform .2s ease-out;
+    }
+    .site-footer .peek-shadow.on { transform: scaleX(1); }
+    .site-footer .by { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; margin: 0; font-family: "Jersey 10", "VT323", monospace; line-height: 1.15; text-align: left; }
+    .site-footer .by-name { font-size: 22px; letter-spacing: .08em; color: var(--text); }
+    .site-footer .by-ig { font-size: 19px; letter-spacing: .08em; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .site-footer .by-ig:hover { color: var(--text); }
+    .site-footer .by-arrow { font-size: 15px; }
+
+    /* ---------- Daylight: same layout, light colours ---------- */
+    :root {
+      --bg: #e7ebf8;
+      --text: #1d1b2e;
+      --muted: #6c7090;
+      --dim: #8d91ab;
+      --panel: #f7f8fd;
+      --panel-edge: #cdd1ea;
+      --panel-lip: #bfc4e4;
+      --track: #e3e6f4;
+      --tab: #ffffff;
+      --tab-lip: #c6cae6;
+      --tile: #ffffff;
+      --tile-edge: #d5d8ee;
+      --tile-hover: #aeb3dc;
+      --tile-lip: #c8cce8;
+      --arrow: #9a9eba;
+      --accent: #bcb2f6;
+      --accent-edge: #aa9ff0;
+      --accent-lip: #8c80dc;
+      --accent-ink: #1d1b2e;
+    }
+    .tile .ic { filter: none; opacity: .82; }
+    .tile.hot .ic { opacity: .9; }
+    .hero-stage .hm-fig { fill: var(--bg); stroke: #3d3974; stroke-width: 1.3px; filter: none; }   /* same shade as the sky */
+    .hero-stage .hl { stroke: #2b2942; opacity: .55; }
+    .hero-stage .hd circle { fill: #8a85e0; }
+    .hero-stage .hd .hd-glow { fill: #b9b4f2; opacity: .45; }
+    .hero-stage .hs-l { fill: #6f69d4; }
+    .hero-stage .hs-v { fill: #1d1b2e; }
+    .hero-stage .hs-u { fill: #6c7090; }
+    .site-footer { padding-bottom: 96px; }                 /* room for the planet curve under the footer */
+    .site-footer .by-ig { color: #6f69d4; }
+    .site-footer .by-ig:hover { color: var(--text); }
+    .site-footer .peek-shadow { background: rgba(30, 26, 40, .16); }
+  </style>
+  <script>/* fade in once the pixel font is ready (max 1.5s) */
+  (function(h){h.classList.add("loading");var fired=0,done=function(){if(fired)return;fired=1;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(done,1500);if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('22px "VT323"'),document.fonts.load('22px "Jersey 10"')]).then(done,done)}})(document.documentElement);</script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <header class="brand">
+      <h1 data-clear><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span>bodymath<span class="io">.io</span></span></h1>
+      <p><span data-clear class="typed-line">the math your body runs on.</span></p>
+    </header>
+
+    <div class="hero-box">
+      <svg class="hero-stage duo" viewBox="0 0 640 294" aria-hidden="true"><defs><g id="hero-body"><polygon vector-effect="non-scaling-stroke" points="0,64 27.5,64 52.5,90 54,152.5 40,170 37.5,185 12.5,209 0,209 -12.5,209 -37.5,185 -40,170 -54,152.5 -52.5,90 -27.5,64"/><polygon vector-effect="non-scaling-stroke" points="0,209 12.5,209 34,191 34,222.5 12.5,269 0,281 -12.5,269 -34,222.5 -34,191 -12.5,209"/><polygon vector-effect="non-scaling-stroke" class="r" points="34,222.5 112.5,262.5 92.5,272.5 12.5,269"/><polygon vector-effect="non-scaling-stroke" points="-34,222.5 -112.5,262.5 -92.5,272.5 -12.5,269"/><polygon vector-effect="non-scaling-stroke" class="r" points="92.5,272.5 112.5,262.5 150,266 177.5,300 175,357.5 127.5,331"/><polygon vector-effect="non-scaling-stroke" points="-92.5,272.5 -112.5,262.5 -150,266 -177.5,300 -175,357.5 -127.5,331"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,281 12.5,269 92.5,272.5 127.5,331 112.5,364 74,394 45,394 0,380"/><polygon vector-effect="non-scaling-stroke" points="0,281 -12.5,269 -92.5,272.5 -127.5,331 -112.5,364 -74,394 -45,394 0,380"/><polygon vector-effect="non-scaling-stroke" class="r" points="127.5,331 160,350 177.5,450 172.5,469 147.5,464 120,410 112.5,364"/><polygon vector-effect="non-scaling-stroke" points="-127.5,331 -160,350 -177.5,450 -172.5,469 -147.5,464 -120,410 -112.5,364"/><polygon vector-effect="non-scaling-stroke" class="r" points="160,350 175,357.5 189,384 187.5,435 177.5,450"/><polygon vector-effect="non-scaling-stroke" points="-160,350 -175,357.5 -189,384 -187.5,435 -177.5,450"/><polygon vector-effect="non-scaling-stroke" class="r" points="147.5,464 172.5,469 187.5,435 205,464 207,560 203,585 203,625 175,625 172.5,577 162.5,560 147.5,515"/><polygon vector-effect="non-scaling-stroke" points="-147.5,464 -172.5,469 -187.5,435 -205,464 -207,560 -203,585 -203,625 -175,625 -172.5,577 -162.5,560 -147.5,515"/><polygon vector-effect="non-scaling-stroke" class="r" points="175,625 203,625 205,680 186,695 160,695 159,642.5"/><polygon vector-effect="non-scaling-stroke" points="-175,625 -203,625 -205,680 -186,695 -160,695 -159,642.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,380 45,394 74,394 61,432.5 32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" points="0,380 -45,394 -74,394 -61,432.5 -32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,432.5 32.5,437.5 61,432.5 61,467.5 50,481 32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" points="0,432.5 -32.5,437.5 -61,432.5 -61,467.5 -50,481 -32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,477.5 32.5,485 50,481 50,500 39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" points="0,477.5 -32.5,485 -50,481 -50,500 -39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="74,394 112.5,364 82.5,454 61,467.5 61,432.5"/><polygon vector-effect="non-scaling-stroke" points="-74,394 -112.5,364 -82.5,454 -61,467.5 -61,432.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="61,467.5 82.5,454 82.5,517.5 39,542.5 50,500 50,481"/><polygon vector-effect="non-scaling-stroke" points="-61,467.5 -82.5,454 -82.5,517.5 -39,542.5 -50,500 -50,481"/><polygon vector-effect="non-scaling-stroke" points="0,542.5 39,542.5 82.5,517.5 95,550 70,572.5 50,587.5 14,640 0,641 -14,640 -50,587.5 -70,572.5 -95,550 -82.5,517.5 -39,542.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="70,572.5 95,550 102.5,560 120,610 120,730 112.5,745 97.5,810 75,787.5 102.5,655"/><polygon vector-effect="non-scaling-stroke" points="-70,572.5 -95,550 -102.5,560 -120,610 -120,730 -112.5,745 -97.5,810 -75,787.5 -102.5,655"/><polygon vector-effect="non-scaling-stroke" class="r" points="14,640 50,587.5 70,572.5 102.5,655 75,787.5 40,810 27.5,745 20,730"/><polygon vector-effect="non-scaling-stroke" points="-14,640 -50,587.5 -70,572.5 -102.5,655 -75,787.5 -40,810 -27.5,745 -20,730"/><polygon vector-effect="non-scaling-stroke" class="r" points="40,810 75,787.5 97.5,810 95,840 85,832.5 60,832.5 50,842.5"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -75,787.5 -97.5,810 -95,840 -85,832.5 -60,832.5 -50,842.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="50,842.5 60,832.5 85,832.5 95,840 96,860 85,872.5 60,872.5 52.5,865"/><polygon vector-effect="non-scaling-stroke" points="-50,842.5 -60,832.5 -85,832.5 -95,840 -96,860 -85,872.5 -60,872.5 -52.5,865"/><polygon vector-effect="non-scaling-stroke" class="r" points="40,810 50,842.5 52.5,865 44,858"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -50,842.5 -52.5,865 -44,858"/><polygon vector-effect="non-scaling-stroke" class="r" points="97.5,810 95,840 96,860 99,835"/><polygon vector-effect="non-scaling-stroke" points="-97.5,810 -95,840 -96,860 -99,835"/><polygon vector-effect="non-scaling-stroke" class="r" points="52.5,865 60,872.5 85,872.5 96,860 115,887.5 115,960 107,980 95,1040 91,1100 59,1100 57.5,1045 47.5,975 39,957.5 40,890"/><polygon vector-effect="non-scaling-stroke" points="-52.5,865 -60,872.5 -85,872.5 -96,860 -115,887.5 -115,960 -107,980 -95,1040 -91,1100 -59,1100 -57.5,1045 -47.5,975 -39,957.5 -40,890"/><polygon vector-effect="non-scaling-stroke" class="r" points="59,1100 91,1100 93,1122 136,1152 136,1168 50,1168 50,1108"/><polygon vector-effect="non-scaling-stroke" points="-59,1100 -91,1100 -93,1122 -136,1152 -136,1168 -50,1168 -50,1108"/></g><g id="hero-body-f"><polygon vector-effect="non-scaling-stroke" points="0,114 27.5,114 52.5,139 54,199 37.5,216 35,232.5 11,252.5 0,252.5 -11,252.5 -35,232.5 -37.5,216 -54,199 -52.5,139 -27.5,114"/><polygon vector-effect="non-scaling-stroke" points="0,252.5 11,252.5 26.5,238 26.5,275 9,312.5 0,320 -9,312.5 -26.5,275 -26.5,238 -11,252.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="26.5,275 80,304 65,312.5 9,312.5"/><polygon vector-effect="non-scaling-stroke" points="-26.5,275 -80,304 -65,312.5 -9,312.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="65,312.5 80,304 112.5,307.5 136,335 135,382.5 97.5,360"/><polygon vector-effect="non-scaling-stroke" points="-65,312.5 -80,304 -112.5,307.5 -136,335 -135,382.5 -97.5,360"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,320 9,312.5 65,312.5 97.5,360 82.5,392.5 52.5,412.5 20,409 0,402.5"/><polygon vector-effect="non-scaling-stroke" points="0,320 -9,312.5 -65,312.5 -97.5,360 -82.5,392.5 -52.5,412.5 -20,409 0,402.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="97.5,360 122.5,375 142.5,472.5 137.5,482.5 120,482.5 95,440 82.5,392.5"/><polygon vector-effect="non-scaling-stroke" points="-97.5,360 -122.5,375 -142.5,472.5 -137.5,482.5 -120,482.5 -95,440 -82.5,392.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="122.5,375 135,382.5 147.5,405 149,462.5 142.5,472.5"/><polygon vector-effect="non-scaling-stroke" points="-122.5,375 -135,382.5 -147.5,405 -149,462.5 -142.5,472.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="120,482.5 137.5,482.5 142.5,472.5 149,462.5 165,490 167.5,590 170,632.5 150,632.5 140,587.5 130,560 120,527.5"/><polygon vector-effect="non-scaling-stroke" points="-120,482.5 -137.5,482.5 -142.5,472.5 -149,462.5 -165,490 -167.5,590 -170,632.5 -150,632.5 -140,587.5 -130,560 -120,527.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="150,634 170,634 172.5,680 157.5,694 140,694 139,649"/><polygon vector-effect="non-scaling-stroke" points="-150,634 -170,634 -172.5,680 -157.5,694 -140,694 -139,649"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,402.5 20,409 52.5,412.5 47.5,447.5 25,452.5 0,446"/><polygon vector-effect="non-scaling-stroke" points="0,402.5 -20,409 -52.5,412.5 -47.5,447.5 -25,452.5 0,446"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,446 25,452.5 47.5,447.5 47.5,477.5 40,494 20,496 0,491"/><polygon vector-effect="non-scaling-stroke" points="0,446 -25,452.5 -47.5,447.5 -47.5,477.5 -40,494 -20,496 0,491"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,491 20,496 40,494 41,515 35,555 0,555"/><polygon vector-effect="non-scaling-stroke" points="0,491 -20,496 -40,494 -41,515 -35,555 0,555"/><polygon vector-effect="non-scaling-stroke" class="r" points="52.5,412.5 82.5,392.5 55,477.5 47.5,477.5 47.5,447.5"/><polygon vector-effect="non-scaling-stroke" points="-52.5,412.5 -82.5,392.5 -55,477.5 -47.5,477.5 -47.5,447.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="47.5,477.5 55,477.5 77.5,532.5 35,555 41,515 40,494"/><polygon vector-effect="non-scaling-stroke" points="-47.5,477.5 -55,477.5 -77.5,532.5 -35,555 -41,515 -40,494"/><polygon vector-effect="non-scaling-stroke" points="0,555 35,555 77.5,532.5 90,557.5 67.5,580 45,592.5 10,637.5 0,640 -10,637.5 -45,592.5 -67.5,580 -90,557.5 -77.5,532.5 -35,555"/><polygon vector-effect="non-scaling-stroke" class="r" points="67.5,580 90,557.5 100,585 115,620 116,702.5 107.5,740 90,812.5 67.5,787.5 97.5,655"/><polygon vector-effect="non-scaling-stroke" points="-67.5,580 -90,557.5 -100,585 -115,620 -116,702.5 -107.5,740 -90,812.5 -67.5,787.5 -97.5,655"/><polygon vector-effect="non-scaling-stroke" class="r" points="10,637.5 45,592.5 67.5,580 97.5,655 67.5,787.5 36,812.5 20,720 12.5,702.5"/><polygon vector-effect="non-scaling-stroke" points="-10,637.5 -45,592.5 -67.5,580 -97.5,655 -67.5,787.5 -36,812.5 -20,720 -12.5,702.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="36,812.5 67.5,787.5 90,812.5 89,837.5 80,835 55,835 44,842.5"/><polygon vector-effect="non-scaling-stroke" points="-36,812.5 -67.5,787.5 -90,812.5 -89,837.5 -80,835 -55,835 -44,842.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="44,842.5 55,835 80,835 89,840 90,865 80,874 55,874 47.5,867.5"/><polygon vector-effect="non-scaling-stroke" points="-44,842.5 -55,835 -80,835 -89,840 -90,865 -80,874 -55,874 -47.5,867.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="36,812.5 44,842.5 47.5,867.5 39,850"/><polygon vector-effect="non-scaling-stroke" points="-36,812.5 -44,842.5 -47.5,867.5 -39,850"/><polygon vector-effect="non-scaling-stroke" class="r" points="90,812.5 89,837.5 90,865 92,838"/><polygon vector-effect="non-scaling-stroke" points="-90,812.5 -89,837.5 -90,865 -92,838"/><polygon vector-effect="non-scaling-stroke" class="r" points="47.5,867.5 55,874 80,874 90,865 106,892.5 106,962.5 97.5,982.5 87.5,1060 85,1101 56,1101 52.5,1060 42.5,980 35,960 35,897.5"/><polygon vector-effect="non-scaling-stroke" points="-47.5,867.5 -55,874 -80,874 -90,865 -106,892.5 -106,962.5 -97.5,982.5 -87.5,1060 -85,1101 -56,1101 -52.5,1060 -42.5,980 -35,960 -35,897.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="56,1101 85,1101 86,1122.5 131,1155 131,1166 49,1166 49,1112.5"/><polygon vector-effect="non-scaling-stroke" points="-56,1101 -85,1101 -86,1122.5 -131,1155 -131,1166 -49,1166 -49,1112.5"/></g><filter id="hero-glow" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b1"/><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feFlood flood-color="#bdb0ff" flood-opacity=".45"/><feComposite operator="in" in2="b1" result="g1"/><feFlood flood-color="#9d91be" flood-opacity=".22"/><feComposite operator="in" in2="b2" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><defs><mask id="dl-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M251.5,76.0 L206,56 L190,56"/></mask><mask id="dl-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M246.5,133.5 L206,156 L190,156"/></mask><mask id="dl-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M242.8,218.5 L206,256 L190,256"/></mask><mask id="dl-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M387.2,76.0 L434,106 L450,106"/></mask><mask id="dl-m4" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M414.0,143.5 L434,206 L450,206"/></mask></defs><g class="hm-fig" filter="url(#hero-glow)"><use href="#hero-body" transform="translate(264 8) scale(0.25) translate(0 -58)"/></g><g class="hm-fig" filter="url(#hero-glow)"><use href="#hero-body-f" transform="translate(376 8) scale(0.25) translate(0 -58)"/></g><g class="hl-lines"><path class="hl" d="M251.5,76.0 L206,56 L190,56" mask="url(#dl-m0)"/><path class="hl" d="M246.5,133.5 L206,156 L190,156" mask="url(#dl-m1)"/><path class="hl" d="M242.8,218.5 L206,256 L190,256" mask="url(#dl-m2)"/><path class="hl" d="M387.2,76.0 L434,106 L450,106" mask="url(#dl-m3)"/><path class="hl" d="M414.0,143.5 L434,206 L450,206" mask="url(#dl-m4)"/></g><g class="hd-dots"><g class="hd"><circle class="hd-glow" cx="251.5" cy="76.0" r="7"/><circle cx="251.5" cy="76.0" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="246.5" cy="133.5" r="7"/><circle cx="246.5" cy="133.5" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="242.8" cy="218.5" r="7"/><circle cx="242.8" cy="218.5" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="387.2" cy="76.0" r="7"/><circle cx="387.2" cy="76.0" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="414.0" cy="143.5" r="7"/><circle cx="414.0" cy="143.5" r="3.4"/></g></g><g class="hs" data-side="m"><text class="hs-l" x="180" y="44" text-anchor="end">TDEE</text><text class="hs-v" x="180" y="86" text-anchor="end">2,640<tspan class="hs-u" dx="5">CAL</tspan></text></g><g class="hs" data-side="m"><text class="hs-l" x="180" y="144" text-anchor="end">BODY FAT</text><text class="hs-v" x="180" y="186" text-anchor="end">12%</text></g><g class="hs" data-side="m"><text class="hs-l" x="180" y="244" text-anchor="end">1RM SQUAT</text><text class="hs-v" x="180" y="286" text-anchor="end">315<tspan class="hs-u" dx="5">LB</tspan></text></g><g class="hs" data-side="f"><text class="hs-l" x="460" y="94" text-anchor="start">VO2 MAX</text><text class="hs-v" x="460" y="136" text-anchor="start">41.5</text></g><g class="hs" data-side="f"><text class="hs-l" x="460" y="194" text-anchor="start">PROTEIN</text><text class="hs-v" x="460" y="236" text-anchor="start">115<tspan class="hs-u" dx="5">G</tspan></text></g></svg>
+    </div>
+
+    <section class="panel" aria-labelledby="pick">
+      <div class="ph">
+        <h2 id="pick">choose a calculator</h2>
+        <span class="sq" aria-hidden="true"></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filter calculators">
+        <button class="tab" role="tab" aria-selected="true" data-f="all">all tools</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="nutrition">nutrition</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="training">training</button>
+      </div>
+
+      <nav class="tiles" aria-label="Calculators">
+        <a class="tile hot" data-c="nutrition" href="/calorie-calculator-tdee/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/tdee.png" alt="">TDEE / Calorie<br>Calculator</a>
+        <a class="tile" data-c="nutrition" href="/protein-calculator-1/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/protein.png" alt="">Protein<br>Calculator</a>
+        <a class="tile" data-c="training" href="/1-rep-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/1rm.png" alt="">1-Rep Max<br>Calculator</a>
+        <a class="tile" data-c="training" href="/vo2-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/vo2.png" alt="">VO2-Max<br>Calculator</a>
+        <a class="tile" data-c="training" href="/strength-standards-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/strength.png" alt="">Strength<br>Standards</a>
+        <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
+        <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
+        <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+      </nav>
+
+      <p class="foot">always free<i></i>no sign-up</p>
+    </section>
+  </main>
+
+  <script>
+  // Tabs: filter the tiles.
+  (function () {
+    var tabs = document.querySelectorAll(".tab");
+    var tiles = document.querySelectorAll(".tile");
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var f = t.getAttribute("data-f");
+        tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        tiles.forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
+      });
+    });
+  })();
+
+  // Pixel starfield. Every star sits on a 2px art grid; stars twinkle by stepping
+  // between a few fixed brightness levels (no smooth glow), a few "+" sparkles
+  // grow and shrink their arms, and three depth layers drift at different speeds
+  // when you scroll, so the sky reads as one continuous place behind the page.
+  (function () {
+    var cv = document.getElementById("sky");
+    var cx = cv.getContext("2d", { alpha: false });
+    var P = 2;                     // CSS px per art pixel
+    var TW = 1100, TH = 900;       // the star field repeats every TW x TH art pixels (2200 x 1800 CSS px)
+    var SKY = {"bg":[231,235,248],"grid":null,"bright":[[112,106,214],[146,138,232],[120,150,222],[132,126,206]],"dim":[[178,182,228],[190,184,234],[170,188,230],[196,200,232]],"n":[330,200,100],"spark":[[255,255,255],[255,255,255],[150,144,230]],"sparks":[60,40],"drift":2,"moreTwinkle":0.35,"arcs":{"color":[184,189,226],"gap":5,"comet":[110,102,220],"speed":0.025,"tail":16,"wait":2200,"list":[[-0.02,0.3,0.48,-0.01,0.16,0,0],[-0.02,0.8,1.02,0.38,0.1,0,4300],[0.5,-8,1.02,-46,0.12,1,1500]]},"planet":{"h":26,"depth":60,"rim":"rgb(208,214,248)","band":"rgb(190,198,242)","body":"rgb(180,190,238)"}};
+    var BG = SKY.bg;
+    var GRID = SKY.grid;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var seed = 1127;
+    function rnd() {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+    function mix(c, k) { // blend colour c toward the background, k = 1 full colour
+      return "rgb(" + Math.round(BG[0] + (c[0] - BG[0]) * k) + "," + Math.round(BG[1] + (c[1] - BG[1]) * k) + "," + Math.round(BG[2] + (c[2] - BG[2]) * k) + ")";
+    }
+    function shades(c) { return [mix(c, 1), mix(c, .62), mix(c, .34), mix(c, .16)]; }
+
+    var B = SKY.bright.map(shades), D = SKY.dim.map(shades);
+    function pick(arr, w) { var r = rnd() * w.reduce(function (a, b) { return a + b; }), i = 0; while ((r -= w[i]) > 0) i++; return arr[i]; }
+
+    // three layers: far (many dim stars, barely move), mid, near (brighter, sparkles)
+    var LAYERS = [
+      { speed: .08, n: SKY.n[0], bright: .14 },
+      { speed: .2,  n: SKY.n[1], bright: .45 },
+      { speed: .38, n: SKY.n[2], bright: .8  }
+    ];
+    LAYERS.forEach(function (L) {
+      L.stars = [];
+      for (var i = 0; i < L.n; i++) {
+        var br = rnd() < L.bright;
+        var s = {
+          x: Math.floor(rnd() * TW),
+          y: Math.floor(rnd() * TH),
+          c: br ? pick(B, [5, 2, 2, 3]) : pick(D, [3, 2, 3, 3]),
+          tw: rnd() < (br ? .55 : .3) ? 2400 + rnd() * 5200 : 0,
+          ph: rnd() * 8000,
+          base: br ? 0 : (rnd() < .5 ? 1 : 0)
+        };
+        if (br && rnd() < .1) s.d = pick(B, [2, 3, 1, 2]); // a few side-by-side double stars
+        if (SKY.drift) {                                   // daylight: each star drifts on its own tiny slow loop
+          s.dr = 1 + Math.floor(rnd() * SKY.drift);
+          s.dp = 9000 + rnd() * 9000; s.dph = rnd() * 20000;
+          if (!s.tw && rnd() < SKY.moreTwinkle) s.tw = 2000 + rnd() * 4000;
+        }
+        L.stars.push(s);
+      }
+      L.sparks = [];
+    });
+    // plus-shaped sparkles live on the mid and near layers
+    var SPARK = SKY.spark;
+    [1, 2].forEach(function (li) {
+      for (var i = 0; i < SKY.sparks[li - 1]; i++) {
+        var col = SPARK[Math.floor(rnd() * SPARK.length)];
+        LAYERS[li].sparks.push({
+          x: 3 + Math.floor(rnd() * (TW - 6)),
+          y: 3 + Math.floor(rnd() * (TH - 6)),
+          s: shades(col),
+          per: 3200 + rnd() * 4200,
+          ph: rnd() * 7000,
+          big: li === 2 && rnd() < .6
+        });
+      }
+    });
+
+    // brightness level for a twinkling star: mostly full, with a short stepped dip
+    function level(s, t) {
+      if (!s.tw || still) return s.base;
+      var u = ((t + s.ph) % s.tw) / s.tw;
+      if (u < .05) return Math.min(3, s.base + 1);
+      if (u < .11) return Math.min(3, s.base + 2);
+      if (u < .16) return Math.min(3, s.base + 1);
+      return s.base;
+    }
+    // arm length + centre shade for a sparkle over its cycle
+    var ARM = [1, 2, 2, 2, 1];
+    function sparkState(k, t) {
+      if (still) return [1, 0];
+      var u = ((t + k.ph) % k.per) / k.per;
+      if (u < .25) { var a = ARM[Math.floor(u / .05)]; return [k.big ? a : Math.min(a, 1), 0]; }
+      return [k.big ? 1 : 0, u > .6 ? 1 : 0];
+    }
+
+    var W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cell = 2, gridPat = null;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      var w = cv.clientWidth, h = cv.clientHeight;
+      var nw = Math.round(w * dpr), nh = Math.round(h * dpr);
+      if (nw === W && nh === H) return false;
+      W = cv.width = nw; H = cv.height = nh;
+      cell = P * dpr;
+      cols = Math.ceil(w / P) + 1; rows = Math.ceil(h / P) + 1;
+      // faint pixel grid like the reference (only where a cell is at least 4 device px)
+      gridPat = null;
+      var c = Math.round(cell);
+      if (GRID && c >= 4 && Math.abs(c - cell) < .01) {
+        var g = document.createElement("canvas"); g.width = g.height = c;
+        var gx = g.getContext("2d");
+        gx.fillStyle = "rgb(" + BG + ")"; gx.fillRect(0, 0, c, c);
+        gx.fillStyle = "rgb(" + GRID + ")"; gx.fillRect(c - 1, 0, 1, c); gx.fillRect(0, c - 1, c, 1);
+        gridPat = cx.createPattern(g, "repeat");
+      }
+      return true;
+    }
+    function px(x, y) { // art pixel -> device rect, snapped so neighbours never gap or overlap
+      var x0 = Math.round(x * cell), y0 = Math.round(y * cell);
+      cx.fillRect(x0, y0, Math.round((x + 1) * cell) - x0, Math.round((y + 1) * cell) - y0);
+    }
+    function mod(a, n) { return ((a % n) + n) % n; }
+
+    // keep stars out from behind the title + tagline so none lands on a letter or reads as punctuation
+    var clears = [], holes = [], dirty = true;
+    function measure() {
+      var sy = window.scrollY || 0;
+      clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs"), function (el) {
+        var r = el.getBoundingClientRect();
+        return [r.left, r.top + sy, r.right, r.bottom + sy];
+      });
+      dirty = true;
+    }
+    function blocked(x, y) {
+      for (var i = 0; i < holes.length; i++) {
+        var h = holes[i];
+        if (x >= h[0] && x <= h[2] && y >= h[1] && y <= h[3]) return true;
+      }
+      return false;
+    }
+
+    function draw(t) {
+      cx.fillStyle = gridPat || "rgb(" + BG + ")";
+      cx.fillRect(0, 0, W, H);
+      var sy = window.scrollY || 0;
+      holes = clears.map(function (c) {
+        return [Math.floor(c[0] / P) - 2, Math.floor((c[1] - sy) / P) - 1, Math.ceil(c[2] / P) + 1, Math.ceil((c[3] - sy) / P)];
+      });
+      for (var li = 0; li < LAYERS.length; li++) {
+        var L = LAYERS[li];
+        var oy = Math.round(sy * L.speed / P);
+        var i, s, x, y, k;
+        for (i = 0; i < L.stars.length; i++) {
+          s = L.stars[i];
+          var lv = -1, ddx = 0, ddy = 0;
+          if (s.dr && !still) {
+            var ang = 2 * Math.PI * ((t + s.dph) % s.dp) / s.dp;
+            ddx = Math.round(s.dr * Math.cos(ang)); ddy = Math.round(s.dr * .6 * Math.sin(ang));
+          }
+          for (x = s.x, k = 0; x < cols; x += TW, k++) {
+            y = mod(s.y - oy + k * 377, TH) + ddy;   // copies past 2200px wide shift down so they never line up
+            if (y >= rows || blocked(x + ddx, y)) continue;
+            if (lv < 0) lv = level(s, t);
+            cx.fillStyle = s.c[lv]; px(x + ddx, y);
+            if (s.d) { cx.fillStyle = s.d[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
+          }
+        }
+        for (i = 0; i < L.sparks.length; i++) {
+          k = L.sparks[i];
+          y = mod(k.y - oy, TH);
+          if (y >= rows + 3) continue;
+          var st = sparkState(k, t), arm = st[0];
+          for (x = k.x; x < cols + 3; x += TW) {
+            if (blocked(x - 2, y) || blocked(x + 2, y) || blocked(x, y - 2) || blocked(x, y + 2)) continue;
+            if (arm >= 1) {
+              cx.fillStyle = k.s[arm >= 2 ? 1 : 2];
+              px(x - 1, y); px(x + 1, y); px(x, y - 1); px(x, y + 1);
+            }
+            if (arm >= 2) {
+              cx.fillStyle = k.s[3];
+              px(x - 2, y); px(x + 2, y); px(x, y - 2); px(x, y + 2);
+            }
+            cx.fillStyle = k.s[st[1]]; px(x, y);
+          }
+        }
+        if (li === 0 && SKY.arcs) drawArcs(t, oy, sy);
+      }
+      if (SKY.planet) drawPlanet(sy);
+    }
+
+    // Daylight sky: long, gently curved dotted orbit lines whose dots slowly march along them, each with a
+    // little shooting star that glides along it now and then (bright head, fading tail), like the reference.
+    // Each line is [x0, y0, x1, y1, bend, anchor, delay]: x as fractions of the screen width; y as fractions
+    // of the screen height (anchor 0, drifting with the far stars) or art px above the page bottom (anchor 1).
+    function drawArcs(t, oy, sy) {
+      var vh = cv.clientHeight / P, gap = SKY.arcs.gap, A = SKY.arcs;
+      var march = still ? 0 : (t / 300) % gap;
+      var pageBottom = (document.documentElement.scrollHeight - sy) / P;
+      A.list.forEach(function (a) {
+        var x0 = a[0] * cols, x1 = a[2] * cols, y0, y1;
+        if (a[5]) { y0 = pageBottom + a[1]; y1 = pageBottom + a[3]; } else { y0 = a[1] * vh - oy; y1 = a[3] * vh - oy; }
+        if (Math.max(y0, y1) < -20 || Math.min(y0, y1) > rows + 20) return;
+        var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
+        var qx = (x0 + x1) / 2 + dy * a[4], qy = (y0 + y1) / 2 - dx * a[4];   // control point, bowed off the chord
+        function at(u) { var v = 1 - u; return [Math.round(v * v * x0 + 2 * v * u * qx + u * u * x1), Math.round(v * v * y0 + 2 * v * u * qy + u * u * y1)]; }
+        function put(q) { if (q[0] >= 0 && q[1] >= 0 && q[0] < cols && q[1] < rows && !blocked(q[0], q[1])) px(q[0], q[1]); }
+        var L = len * 1.08, n = Math.ceil(L / gap), i;
+        cx.fillStyle = mix(A.color, 1);
+        for (i = 0; i <= n; i++) { var u = (i + march / gap) / n; if (u <= 1) put(at(u)); }
+        if (still) return;
+        var travel = L / A.speed, cycle = travel + A.wait;                 // glide the whole line, then rest
+        var head = ((t + a[6]) % cycle) * A.speed;                         // art px along the line
+        for (i = A.tail - 1; i >= 0; i--) {
+          var s = head - i;
+          if (s < 0 || s > L) continue;
+          var k = 1 - i / A.tail;
+          cx.fillStyle = mix(A.comet, .15 + .85 * k * k);
+          var q = at(s / L); put(q);
+          if (i < 4) { cx.fillStyle = mix(A.comet, .45 * k); put([q[0], q[1] - 1]); }   // a slightly thicker head
+        }
+      });
+    }
+    // Daylight sky: the curve of a big pale planet along the very bottom of the page.
+    function drawPlanet(sy) {
+      var docH = document.documentElement.scrollHeight, viewH = cv.clientHeight;
+      var base = (docH - sy) / P;                                   // page bottom, in art px from the top of the screen
+      if (base - SKY.planet.h > rows) return;
+      var mid = cols / 2, a = cols * .78, b = SKY.planet.depth;
+      for (var x = 0; x < cols; x++) {
+        var u = (x - mid) / a;
+        if (Math.abs(u) >= 1) continue;
+        var top = Math.round(base - SKY.planet.h + b - b * Math.sqrt(1 - u * u));
+        for (var y = Math.max(0, top); y < Math.min(rows, base + 1); y++) {
+          var d = y - top;
+          cx.fillStyle = d < 2 ? SKY.planet.rim : d < 9 ? SKY.planet.band : SKY.planet.body;
+          px(x, y);
+        }
+      }
+    }
+
+    var lastStep = -1, lastY = -1;
+    function frame(now) {
+      var STEP = SKY.arcs ? 40 : 110;                  // twinkles step ~9x a second; shooting stars need ~25 frames a second
+      var step = still ? 0 : Math.floor(now / STEP);
+      var y = window.scrollY || 0;
+      if (dirty || step !== lastStep || y !== lastY) {
+        lastStep = step; lastY = y; dirty = false;
+        draw(step * STEP);
+      }
+      requestAnimationFrame(frame);
+    }
+    size();
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener("load", measure);
+    window.addEventListener("resize", function () { size(); measure(); });
+    requestAnimationFrame(frame);
+  })();
+  </script>
+  <script src="/assets/js/layout.js"></script>
+  <script>
+  // Tagline: a blinking cursor waits while the stats draw in, then the line types itself out.
+  (function () {
+    var el = document.querySelector(".typed-line");
+    if (!el || !window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var full = el.textContent;
+    el.innerHTML = '<span class="tl-on"></span><span class="tl-off"></span>';
+    var on = el.firstChild, off = el.lastChild;
+    off.textContent = full;                 // the untyped rest holds the line's width, so nothing shifts
+    el.classList.add("typing");
+    function type() {
+      var i = 0;
+      (function next() {
+        i++;
+        on.textContent = full.slice(0, i); off.textContent = full.slice(i);
+        if (i < full.length) setTimeout(next, full[i - 1] === " " ? 90 : 45 + Math.random() * 35);
+        else setTimeout(function () { el.classList.remove("typing"); }, 1800);
+      })();
+    }
+    document.addEventListener("bm:stats-done", function () { setTimeout(type, 200); }, { once: true });
+  })();
+
+  // Two figures, his and hers: both fade in, then the five stats light up one at a time, zig-zagging down:
+  // a dot on the body, a dotted line drawing out to the side, the number counting up. Then it all holds.
+  (function () {
+    var svg = document.querySelector(".hero-stage.duo");
+    if (!svg) return;
+    var figs = svg.querySelectorAll(".hm-fig"), masks = svg.querySelectorAll(".hlm");
+    var dots = svg.querySelectorAll(".hd"), stats = svg.querySelectorAll(".hs");
+    var nums = Array.prototype.map.call(stats, function (g) {
+      var v = g.querySelector(".hs-v"), node = v.firstChild, raw = node.nodeValue;
+      var dec = (raw.split(".")[1] || "").replace(/\D/g, "").length;
+      return { node: node, to: parseFloat(raw.replace(/[^\d.]/g, "")), dec: dec, pct: /%/.test(raw), raw: raw, v: v };
+    });
+    function fmt(n, x) {
+      var s = n.dec ? x.toFixed(n.dec) : Math.round(x).toLocaleString("en-US");
+      return s + (n.pct ? "%" : "");
+    }
+    // Right column: pin each unit where it ends up so it doesn't creep sideways while the digits count.
+    function pinUnits() {
+      nums.forEach(function (n) {
+        var u = n.v.querySelector(".hs-u");
+        if (!u || n.v.getAttribute("text-anchor") !== "start") return;
+        var keep = n.node.nodeValue; n.node.nodeValue = n.raw;
+        u.setAttribute("x", +n.v.getAttribute("x") + n.v.getSubStringLength(0, n.raw.length) + 5);
+        u.removeAttribute("dx"); n.node.nodeValue = keep;
+      });
+    }
+    pinUnits();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pinUnits);
+    if (!window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+
+    var ORDER = [0, 3, 1, 4, 2];      // zig-zag down: his TDEE, her VO2, his body fat, her protein, his squat
+    var FIG = 900, FIRST = 550, GAP = 250, DOT = 220, LINE = 560, TEXT = 450, COUNT = 1100, FIG_MAX = 0.78;
+    var lens = Array.prototype.map.call(masks, function (m) { return m.getTotalLength(); });
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function render(t) {
+      var fo = FIG_MAX * easeOut(clamp(t / FIG));
+      for (var j = 0; j < figs.length; j++) figs[j].style.opacity = fo;
+      ORDER.forEach(function (i, k) {
+        var s = t - FIRST - k * GAP;
+        dots[i].style.opacity = easeOut(clamp(s / DOT));
+        masks[i].style.strokeDashoffset = lens[i] * (1 - easeInOut(clamp((s - DOT * 0.5) / LINE)));
+        var tx = clamp((s - DOT * 0.5 - LINE * 0.75) / TEXT), side = stats[i].getAttribute("data-side") === "m" ? 1 : -1;
+        stats[i].style.opacity = easeOut(tx);
+        stats[i].style.transform = "translateX(" + (side * 8 * (1 - easeOut(tx))).toFixed(2) + "px)";
+        var c = clamp((s - DOT * 0.5 - LINE * 0.75) / COUNT), n = nums[i];
+        n.node.nodeValue = c >= 1 ? n.raw : fmt(n, n.to * easeOut(c));
+      });
+    }
+    var END = FIRST + (ORDER.length - 1) * GAP + DOT * 0.5 + LINE * 0.75 + Math.max(TEXT, COUNT);
+    for (var i = 0; i < masks.length; i++) masks[i].style.strokeDasharray = lens[i];
+    render(0);
+    var start = null;
+    function tick(now) {
+      if (start == null) start = now;
+      var t = now - start;
+      render(t);
+      if (t < END) requestAnimationFrame(tick);
+      else {
+        Array.prototype.forEach.call(stats, function (s) { s.style.transform = ""; });
+        document.dispatchEvent(new Event("bm:stats-done"));
+      }
+    }
+    function go() { requestAnimationFrame(tick); }
+    if (document.documentElement.classList.contains("loading")) {
+      document.addEventListener("bloom:shown", function () { setTimeout(go, 600); }, { once: true });
+    } else go();
+  })();
+  </script>
+</body>
+</html>

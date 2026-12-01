@@ -2,40 +2,184 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FREE FITNESS CALCULATORS | Trainbloom</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bodymath.io | Free Fitness Calculators</title>
   <meta name="description" content="Free science-based fitness calculators for TDEE, protein, VO2 max, strength, muscle gain, and more. Built to make fitness less confusing.">
   <link rel="canonical" href="https://www.trainbloom.com/">
-  <meta property="og:title" content="FREE FITNESS CALCULATORS | Trainbloom">
+  <meta property="og:title" content="FREE FITNESS CALCULATORS | Bodymath.io">
   <meta property="og:description" content="Free science-based fitness calculators for TDEE, protein, VO2 max, strength, muscle gain, and more. Built to make fitness less confusing.">
   <meta property="og:image" content="https://www.trainbloom.com/assets/img/banner-home.webp">
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="expect" href="#sky-ready" blocking="render">
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <h1>Free<br>Calculators</h1>
-      <p>Science-based tools to make fitness less confusing.</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="home">
+    <header class="brand">
+      <h1 data-clear><svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/><path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg><span>bodymath<span class="io">.io</span></span></h1>
+      <p><span data-clear class="typed-line">the math your body runs on.</span></p>
     </header>
 
-    <h2 class="section-title">Free Calculators I Made</h2>
-    <div class="grid">
-      <a class="card-link" href="/calorie-calculator-tdee/"><img class="px" src="/assets/icons/tdee.png" alt="" height="52"><span class="t">TDEE / Calorie<br>Calculator</span></a>
-      <a class="card-link" href="/protein-calculator-1/"><img class="px" src="/assets/icons/protein.png" alt="" height="52"><span class="t">Protein<br>Calculator</span></a>
-      <a class="card-link" href="/1-rep-max-calculator/"><img class="px" src="/assets/icons/1rm.png" alt="" height="52"><span class="t">1-Rep Max<br>Calculator</span></a>
-      <a class="card-link" href="/vo2-max-calculator/"><img class="px" src="/assets/icons/vo2.png" alt="" height="52"><span class="t">VO2-Max<br>Calculator</span></a>
-      <a class="card-link" href="/strength-standards-calculator/"><img class="px" src="/assets/icons/strength.png" alt="" height="52"><span class="t">Strength<br>Standards</span></a>
-      <a class="card-link" href="/muscle-gain-potential-calculator/"><img class="px" src="/assets/icons/muscle.png" alt="" height="52"><span class="t">Muscle Gain<br>Potential</span></a>
-      <a class="card-link" href="/how-long-should-i-diet-calculator/"><img class="px" src="/assets/icons/diet.png" alt="" height="52"><span class="t">How Long Should<br>You Diet?</span></a>
-      <a class="card-link" href="/workout-tracker/"><img class="px" src="/assets/icons/workout.svg" alt="" height="52"><span class="t">Workout<br>Tracker</span></a>
-      <a class="card-link" href="/creatine-calculator/"><img class="px" src="/assets/icons/creatine.png" alt="" height="52"><span class="t">Creatine<br>Calculator</span></a>
+    <div class="hero-box">
+      <svg class="hero-stage duo" viewBox="0 0 640 294" aria-hidden="true"><defs><g id="hero-body"><polygon vector-effect="non-scaling-stroke" points="0,64 27.5,64 52.5,90 54,152.5 40,170 37.5,185 12.5,209 0,209 -12.5,209 -37.5,185 -40,170 -54,152.5 -52.5,90 -27.5,64"/><polygon vector-effect="non-scaling-stroke" points="0,209 12.5,209 34,191 34,222.5 12.5,269 0,281 -12.5,269 -34,222.5 -34,191 -12.5,209"/><polygon vector-effect="non-scaling-stroke" class="r" points="34,222.5 112.5,262.5 92.5,272.5 12.5,269"/><polygon vector-effect="non-scaling-stroke" points="-34,222.5 -112.5,262.5 -92.5,272.5 -12.5,269"/><polygon vector-effect="non-scaling-stroke" class="r" points="92.5,272.5 112.5,262.5 150,266 177.5,300 175,357.5 127.5,331"/><polygon vector-effect="non-scaling-stroke" points="-92.5,272.5 -112.5,262.5 -150,266 -177.5,300 -175,357.5 -127.5,331"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,281 12.5,269 92.5,272.5 127.5,331 112.5,364 74,394 45,394 0,380"/><polygon vector-effect="non-scaling-stroke" points="0,281 -12.5,269 -92.5,272.5 -127.5,331 -112.5,364 -74,394 -45,394 0,380"/><polygon vector-effect="non-scaling-stroke" class="r" points="127.5,331 160,350 177.5,450 172.5,469 147.5,464 120,410 112.5,364"/><polygon vector-effect="non-scaling-stroke" points="-127.5,331 -160,350 -177.5,450 -172.5,469 -147.5,464 -120,410 -112.5,364"/><polygon vector-effect="non-scaling-stroke" class="r" points="160,350 175,357.5 189,384 187.5,435 177.5,450"/><polygon vector-effect="non-scaling-stroke" points="-160,350 -175,357.5 -189,384 -187.5,435 -177.5,450"/><polygon vector-effect="non-scaling-stroke" class="r" points="147.5,464 172.5,469 187.5,435 205,464 207,560 203,585 203,625 175,625 172.5,577 162.5,560 147.5,515"/><polygon vector-effect="non-scaling-stroke" points="-147.5,464 -172.5,469 -187.5,435 -205,464 -207,560 -203,585 -203,625 -175,625 -172.5,577 -162.5,560 -147.5,515"/><polygon vector-effect="non-scaling-stroke" class="r" points="175,625 203,625 205,680 186,695 160,695 159,642.5"/><polygon vector-effect="non-scaling-stroke" points="-175,625 -203,625 -205,680 -186,695 -160,695 -159,642.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,380 45,394 74,394 61,432.5 32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" points="0,380 -45,394 -74,394 -61,432.5 -32.5,437.5 0,432.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,432.5 32.5,437.5 61,432.5 61,467.5 50,481 32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" points="0,432.5 -32.5,437.5 -61,432.5 -61,467.5 -50,481 -32.5,485 0,477.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,477.5 32.5,485 50,481 50,500 39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" points="0,477.5 -32.5,485 -50,481 -50,500 -39,542.5 0,542.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="74,394 112.5,364 82.5,454 61,467.5 61,432.5"/><polygon vector-effect="non-scaling-stroke" points="-74,394 -112.5,364 -82.5,454 -61,467.5 -61,432.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="61,467.5 82.5,454 82.5,517.5 39,542.5 50,500 50,481"/><polygon vector-effect="non-scaling-stroke" points="-61,467.5 -82.5,454 -82.5,517.5 -39,542.5 -50,500 -50,481"/><polygon vector-effect="non-scaling-stroke" points="0,542.5 39,542.5 82.5,517.5 95,550 70,572.5 50,587.5 14,640 0,641 -14,640 -50,587.5 -70,572.5 -95,550 -82.5,517.5 -39,542.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="70,572.5 95,550 102.5,560 120,610 120,730 112.5,745 97.5,810 75,787.5 102.5,655"/><polygon vector-effect="non-scaling-stroke" points="-70,572.5 -95,550 -102.5,560 -120,610 -120,730 -112.5,745 -97.5,810 -75,787.5 -102.5,655"/><polygon vector-effect="non-scaling-stroke" class="r" points="14,640 50,587.5 70,572.5 102.5,655 75,787.5 40,810 27.5,745 20,730"/><polygon vector-effect="non-scaling-stroke" points="-14,640 -50,587.5 -70,572.5 -102.5,655 -75,787.5 -40,810 -27.5,745 -20,730"/><polygon vector-effect="non-scaling-stroke" class="r" points="40,810 75,787.5 97.5,810 95,840 85,832.5 60,832.5 50,842.5"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -75,787.5 -97.5,810 -95,840 -85,832.5 -60,832.5 -50,842.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="50,842.5 60,832.5 85,832.5 95,840 96,860 85,872.5 60,872.5 52.5,865"/><polygon vector-effect="non-scaling-stroke" points="-50,842.5 -60,832.5 -85,832.5 -95,840 -96,860 -85,872.5 -60,872.5 -52.5,865"/><polygon vector-effect="non-scaling-stroke" class="r" points="40,810 50,842.5 52.5,865 44,858"/><polygon vector-effect="non-scaling-stroke" points="-40,810 -50,842.5 -52.5,865 -44,858"/><polygon vector-effect="non-scaling-stroke" class="r" points="97.5,810 95,840 96,860 99,835"/><polygon vector-effect="non-scaling-stroke" points="-97.5,810 -95,840 -96,860 -99,835"/><polygon vector-effect="non-scaling-stroke" class="r" points="52.5,865 60,872.5 85,872.5 96,860 115,887.5 115,960 107,980 95,1040 91,1100 59,1100 57.5,1045 47.5,975 39,957.5 40,890"/><polygon vector-effect="non-scaling-stroke" points="-52.5,865 -60,872.5 -85,872.5 -96,860 -115,887.5 -115,960 -107,980 -95,1040 -91,1100 -59,1100 -57.5,1045 -47.5,975 -39,957.5 -40,890"/><polygon vector-effect="non-scaling-stroke" class="r" points="59,1100 91,1100 93,1122 136,1152 136,1168 50,1168 50,1108"/><polygon vector-effect="non-scaling-stroke" points="-59,1100 -91,1100 -93,1122 -136,1152 -136,1168 -50,1168 -50,1108"/></g><g id="hero-body-f"><polygon vector-effect="non-scaling-stroke" points="0,114 27.5,114 52.5,139 54,199 37.5,216 35,232.5 11,252.5 0,252.5 -11,252.5 -35,232.5 -37.5,216 -54,199 -52.5,139 -27.5,114"/><polygon vector-effect="non-scaling-stroke" points="0,252.5 11,252.5 26.5,238 26.5,275 9,312.5 0,320 -9,312.5 -26.5,275 -26.5,238 -11,252.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="26.5,275 80,304 65,312.5 9,312.5"/><polygon vector-effect="non-scaling-stroke" points="-26.5,275 -80,304 -65,312.5 -9,312.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="65,312.5 80,304 112.5,307.5 136,335 135,382.5 97.5,360"/><polygon vector-effect="non-scaling-stroke" points="-65,312.5 -80,304 -112.5,307.5 -136,335 -135,382.5 -97.5,360"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,320 9,312.5 65,312.5 97.5,360 82.5,392.5 52.5,412.5 20,409 0,402.5"/><polygon vector-effect="non-scaling-stroke" points="0,320 -9,312.5 -65,312.5 -97.5,360 -82.5,392.5 -52.5,412.5 -20,409 0,402.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="97.5,360 122.5,375 142.5,472.5 137.5,482.5 120,482.5 95,440 82.5,392.5"/><polygon vector-effect="non-scaling-stroke" points="-97.5,360 -122.5,375 -142.5,472.5 -137.5,482.5 -120,482.5 -95,440 -82.5,392.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="122.5,375 135,382.5 147.5,405 149,462.5 142.5,472.5"/><polygon vector-effect="non-scaling-stroke" points="-122.5,375 -135,382.5 -147.5,405 -149,462.5 -142.5,472.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="120,482.5 137.5,482.5 142.5,472.5 149,462.5 165,490 167.5,590 170,632.5 150,632.5 140,587.5 130,560 120,527.5"/><polygon vector-effect="non-scaling-stroke" points="-120,482.5 -137.5,482.5 -142.5,472.5 -149,462.5 -165,490 -167.5,590 -170,632.5 -150,632.5 -140,587.5 -130,560 -120,527.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="150,634 170,634 172.5,680 157.5,694 140,694 139,649"/><polygon vector-effect="non-scaling-stroke" points="-150,634 -170,634 -172.5,680 -157.5,694 -140,694 -139,649"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,402.5 20,409 52.5,412.5 47.5,447.5 25,452.5 0,446"/><polygon vector-effect="non-scaling-stroke" points="0,402.5 -20,409 -52.5,412.5 -47.5,447.5 -25,452.5 0,446"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,446 25,452.5 47.5,447.5 47.5,477.5 40,494 20,496 0,491"/><polygon vector-effect="non-scaling-stroke" points="0,446 -25,452.5 -47.5,447.5 -47.5,477.5 -40,494 -20,496 0,491"/><polygon vector-effect="non-scaling-stroke" class="r" points="0,491 20,496 40,494 41,515 35,555 0,555"/><polygon vector-effect="non-scaling-stroke" points="0,491 -20,496 -40,494 -41,515 -35,555 0,555"/><polygon vector-effect="non-scaling-stroke" class="r" points="52.5,412.5 82.5,392.5 55,477.5 47.5,477.5 47.5,447.5"/><polygon vector-effect="non-scaling-stroke" points="-52.5,412.5 -82.5,392.5 -55,477.5 -47.5,477.5 -47.5,447.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="47.5,477.5 55,477.5 77.5,532.5 35,555 41,515 40,494"/><polygon vector-effect="non-scaling-stroke" points="-47.5,477.5 -55,477.5 -77.5,532.5 -35,555 -41,515 -40,494"/><polygon vector-effect="non-scaling-stroke" points="0,555 35,555 77.5,532.5 90,557.5 67.5,580 45,592.5 10,637.5 0,640 -10,637.5 -45,592.5 -67.5,580 -90,557.5 -77.5,532.5 -35,555"/><polygon vector-effect="non-scaling-stroke" class="r" points="67.5,580 90,557.5 100,585 115,620 116,702.5 107.5,740 90,812.5 67.5,787.5 97.5,655"/><polygon vector-effect="non-scaling-stroke" points="-67.5,580 -90,557.5 -100,585 -115,620 -116,702.5 -107.5,740 -90,812.5 -67.5,787.5 -97.5,655"/><polygon vector-effect="non-scaling-stroke" class="r" points="10,637.5 45,592.5 67.5,580 97.5,655 67.5,787.5 36,812.5 20,720 12.5,702.5"/><polygon vector-effect="non-scaling-stroke" points="-10,637.5 -45,592.5 -67.5,580 -97.5,655 -67.5,787.5 -36,812.5 -20,720 -12.5,702.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="36,812.5 67.5,787.5 90,812.5 89,837.5 80,835 55,835 44,842.5"/><polygon vector-effect="non-scaling-stroke" points="-36,812.5 -67.5,787.5 -90,812.5 -89,837.5 -80,835 -55,835 -44,842.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="44,842.5 55,835 80,835 89,840 90,865 80,874 55,874 47.5,867.5"/><polygon vector-effect="non-scaling-stroke" points="-44,842.5 -55,835 -80,835 -89,840 -90,865 -80,874 -55,874 -47.5,867.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="36,812.5 44,842.5 47.5,867.5 39,850"/><polygon vector-effect="non-scaling-stroke" points="-36,812.5 -44,842.5 -47.5,867.5 -39,850"/><polygon vector-effect="non-scaling-stroke" class="r" points="90,812.5 89,837.5 90,865 92,838"/><polygon vector-effect="non-scaling-stroke" points="-90,812.5 -89,837.5 -90,865 -92,838"/><polygon vector-effect="non-scaling-stroke" class="r" points="47.5,867.5 55,874 80,874 90,865 106,892.5 106,962.5 97.5,982.5 87.5,1060 85,1101 56,1101 52.5,1060 42.5,980 35,960 35,897.5"/><polygon vector-effect="non-scaling-stroke" points="-47.5,867.5 -55,874 -80,874 -90,865 -106,892.5 -106,962.5 -97.5,982.5 -87.5,1060 -85,1101 -56,1101 -52.5,1060 -42.5,980 -35,960 -35,897.5"/><polygon vector-effect="non-scaling-stroke" class="r" points="56,1101 85,1101 86,1122.5 131,1155 131,1166 49,1166 49,1112.5"/><polygon vector-effect="non-scaling-stroke" points="-56,1101 -85,1101 -86,1122.5 -131,1155 -131,1166 -49,1166 -49,1112.5"/></g><filter id="hero-glow" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b1"/><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feFlood flood-color="#bdb0ff" flood-opacity=".45"/><feComposite operator="in" in2="b1" result="g1"/><feFlood flood-color="#9d91be" flood-opacity=".22"/><feComposite operator="in" in2="b2" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><defs><mask id="dl-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M251.5,76.0 L204,56 L188,56"/></mask><mask id="dl-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M246.5,133.5 L204,156 L188,156"/></mask><mask id="dl-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M242.8,218.5 L204,256 L188,256"/></mask><mask id="dl-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M387.2,76.0 L427,106 L443,106"/></mask><mask id="dl-m4" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="294"><path class="hlm" d="M414.0,143.5 L427,206 L443,206"/></mask></defs><g class="hm-fig" filter="url(#hero-glow)"><use href="#hero-body" transform="translate(264 8) scale(0.25) translate(0 -58)"/></g><g class="hm-fig" filter="url(#hero-glow)"><use href="#hero-body-f" transform="translate(376 8) scale(0.25) translate(0 -58)"/></g><g class="hl-lines"><path class="hl" d="M251.5,76.0 L204,56 L188,56" mask="url(#dl-m0)"/><path class="hl" d="M246.5,133.5 L204,156 L188,156" mask="url(#dl-m1)"/><path class="hl" d="M242.8,218.5 L204,256 L188,256" mask="url(#dl-m2)"/><path class="hl" d="M387.2,76.0 L427,106 L443,106" mask="url(#dl-m3)"/><path class="hl" d="M414.0,143.5 L427,206 L443,206" mask="url(#dl-m4)"/></g><g class="hd-dots"><g class="hd"><circle class="hd-glow" cx="251.5" cy="76.0" r="7"/><circle cx="251.5" cy="76.0" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="246.5" cy="133.5" r="7"/><circle cx="246.5" cy="133.5" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="242.8" cy="218.5" r="7"/><circle cx="242.8" cy="218.5" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="387.2" cy="76.0" r="7"/><circle cx="387.2" cy="76.0" r="3.4"/></g><g class="hd"><circle class="hd-glow" cx="414.0" cy="143.5" r="7"/><circle cx="414.0" cy="143.5" r="3.4"/></g></g><g class="hs" data-side="m"><text class="hs-l" x="178" y="44" text-anchor="end">TDEE</text><text class="hs-v" x="178" y="86" text-anchor="end">2,640<tspan class="hs-u" dx="5">CAL</tspan></text></g><g class="hs" data-side="m"><text class="hs-l" x="178" y="144" text-anchor="end">BODY FAT</text><text class="hs-v" x="178" y="186" text-anchor="end">12%</text></g><g class="hs" data-side="m"><text class="hs-l" x="178" y="244" text-anchor="end">1RM SQUAT</text><text class="hs-v" x="178" y="286" text-anchor="end">315<tspan class="hs-u" dx="5">LB</tspan></text></g><g class="hs" data-side="f"><text class="hs-l" x="453" y="94" text-anchor="start">VO2 MAX</text><text class="hs-v" x="453" y="136" text-anchor="start">41.5</text></g><g class="hs" data-side="f"><text class="hs-l" x="453" y="194" text-anchor="start">PROTEIN</text><text class="hs-v" x="453" y="236" text-anchor="start">115<tspan class="hs-u" dx="5">G</tspan></text></g></svg>
     </div>
+
+    <section class="panel" aria-labelledby="pick">
+      <div class="ph">
+        <h2 id="pick">choose a calculator</h2>
+        <span class="sq" aria-hidden="true"></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filter calculators">
+        <button class="tab" role="tab" aria-selected="true" data-f="all">all tools</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="nutrition">nutrition</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="training">training</button>
+      </div>
+
+      <nav class="tiles" aria-label="Calculators">
+        <a class="tile hot" data-c="nutrition" href="/calorie-calculator-tdee/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/tdee.png" alt="">TDEE / Calorie<br>Calculator</a>
+        <a class="tile" data-c="nutrition" href="/protein-calculator-1/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/protein.png" alt="">Protein<br>Calculator</a>
+        <a class="tile" data-c="training" href="/1-rep-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/1rm.png" alt="">1-Rep Max<br>Calculator</a>
+        <a class="tile" data-c="training" href="/vo2-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/vo2.png" alt="">VO2-Max<br>Calculator</a>
+        <a class="tile" data-c="training" href="/strength-standards-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/strength.png" alt="">Strength<br>Standards</a>
+        <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
+        <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
+        <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+      </nav>
+
+      <p class="foot">always free<i></i>no sign-up</p>
+    </section>
   </main>
+
+  <script>
+  // Tabs: filter the tiles.
+  (function () {
+    var tabs = document.querySelectorAll(".tab");
+    var tiles = document.querySelectorAll(".tile");
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var f = t.getAttribute("data-f");
+        tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        tiles.forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
+      });
+    });
+    // the tile you tap lights up in the purple the TDEE tile starts in, as the page heads to that calculator
+    function pick(el) { tiles.forEach(function (o) { o.classList.toggle("hot", o === el); }); }
+    tiles.forEach(function (el) {
+      el.addEventListener("pointerdown", function () { pick(el); });
+      el.addEventListener("click", function () { pick(el); });
+    });
+  })();
+
+  </script>
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script>
+  // Tagline: a blinking cursor waits while the stats draw in, then the line types itself out (shared typer, sky.js).
+  (function () {
+    var el = document.querySelector(".typed-line");
+    if (!el || !window.bmTyper || !window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var t = window.bmTyper(el);
+    t.caret(true, true);
+    document.addEventListener("bm:stats-done", function () {
+      setTimeout(function () {
+        t.type(function (c) { return c === " " ? 95 : 55 + Math.random() * 30; }, function () { setTimeout(function () { t.caret(false); }, 1800); });
+      }, 200);
+    }, { once: true });
+  })();
+
+  // Two figures, his and hers: both fade in, then the five stats light up one at a time, zig-zagging down:
+  // a dot on the body, a dotted line drawing out to the side, the number counting up. Then it all holds.
+  (function () {
+    var svg = document.querySelector(".hero-stage.duo");
+    if (!svg) return;
+    var figs = svg.querySelectorAll(".hm-fig"), masks = svg.querySelectorAll(".hlm");
+    var dots = svg.querySelectorAll(".hd"), stats = svg.querySelectorAll(".hs");
+    var nums = Array.prototype.map.call(stats, function (g) {
+      var v = g.querySelector(".hs-v"), node = v.firstChild, raw = node.nodeValue;
+      var dec = (raw.split(".")[1] || "").replace(/\D/g, "").length;
+      return { node: node, to: parseFloat(raw.replace(/[^\d.]/g, "")), dec: dec, pct: /%/.test(raw), raw: raw, v: v };
+    });
+    function fmt(n, x) {
+      var s = n.dec ? x.toFixed(n.dec) : Math.round(x).toLocaleString("en-US");
+      return s + (n.pct ? "%" : "");
+    }
+    // Right column: pin each unit where it ends up so it doesn't creep sideways while the digits count.
+    function pinUnits() {
+      nums.forEach(function (n) {
+        var u = n.v.querySelector(".hs-u");
+        if (!u || n.v.getAttribute("text-anchor") !== "start") return;
+        var keep = n.node.nodeValue; n.node.nodeValue = n.raw;
+        u.setAttribute("x", +n.v.getAttribute("x") + n.v.getSubStringLength(0, n.raw.length) + 5);
+        u.removeAttribute("dx"); n.node.nodeValue = keep;
+      });
+    }
+    pinUnits();
+    // Centre the whole picture (figures + stat columns): measure it with the final numbers in place,
+    // then slide the SVG's view so its middle sits in the middle of the page.
+    function centre() {
+      var keep = nums.map(function (n) { return n.node.nodeValue; });
+      nums.forEach(function (n) { n.node.nodeValue = n.raw; });
+      pinUnits();
+      var bb = svg.getBBox(), vb = svg.viewBox.baseVal;
+      nums.forEach(function (n, i) { n.node.nodeValue = keep[i]; });
+      svg.setAttribute("viewBox", (bb.x + bb.width / 2 - vb.width / 2).toFixed(1) + " " + vb.y + " " + vb.width + " " + vb.height);
+      if (window.bmSkyMeasure) window.bmSkyMeasure();
+    }
+    centre();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pinUnits(); centre(); });
+    if (!window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+
+    var ORDER = [0, 3, 1, 4, 2];      // zig-zag down: his TDEE, her VO2, his body fat, her protein, his squat
+    var FIG = 900, FIRST = 550, GAP = 250, DOT = 220, LINE = 560, TEXT = 450, COUNT = 1100, FIG_MAX = 0.78;
+    var lens = Array.prototype.map.call(masks, function (m) { return m.getTotalLength(); });
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function render(t) {
+      var fo = FIG_MAX * easeOut(clamp(t / FIG));
+      for (var j = 0; j < figs.length; j++) figs[j].style.opacity = fo;
+      ORDER.forEach(function (i, k) {
+        var s = t - FIRST - k * GAP;
+        dots[i].style.opacity = easeOut(clamp(s / DOT));
+        masks[i].style.strokeDashoffset = lens[i] * (1 - easeInOut(clamp((s - DOT * 0.5) / LINE)));
+        var tx = clamp((s - DOT * 0.5 - LINE * 0.75) / TEXT), side = stats[i].getAttribute("data-side") === "m" ? 1 : -1;
+        stats[i].style.opacity = easeOut(tx);
+        stats[i].style.transform = "translateX(" + (side * 8 * (1 - easeOut(tx))).toFixed(2) + "px)";
+        var c = clamp((s - DOT * 0.5 - LINE * 0.75) / COUNT), n = nums[i];
+        n.node.nodeValue = c >= 1 ? n.raw : fmt(n, n.to * easeOut(c));
+      });
+    }
+    var END = FIRST + (ORDER.length - 1) * GAP + DOT * 0.5 + LINE * 0.75 + Math.max(TEXT, COUNT);
+    for (var i = 0; i < masks.length; i++) masks[i].style.strokeDasharray = lens[i];
+    render(0);
+    var start = null;
+    function tick(now) {
+      if (start == null) start = now;
+      var t = now - start;
+      render(t);
+      if (t < END) requestAnimationFrame(tick);
+      else {
+        Array.prototype.forEach.call(stats, function (s) { s.style.transform = ""; });
+        document.dispatchEvent(new Event("bm:stats-done"));
+      }
+    }
+    function go() { requestAnimationFrame(tick); }
+    if (document.documentElement.classList.contains("loading")) {
+      document.addEventListener("bloom:shown", function () { setTimeout(go, 600); }, { once: true });
+    } else go();
+  })();
+  </script>
 </body>
 </html>

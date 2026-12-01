@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- private preview: remove at launch (docs/launch.md) -->
+  <title>SUPPLEMENT CHECK METHODOLOGY: Sources, Statuses & What Certifications Cover | Bodymath.io</title>
+  <meta name="description" content="Where Supplement Check gets its data, how often it updates, what NSF, Informed Sport, Informed Choice, USP, BSCG and SGS Nutrasource certifications actually test for, and how products are matched.">
+  <link rel="canonical" href="https://www.trainbloom.com/supplement-check/methodology/">
+  <meta property="og:title" content="Supplement Check methodology | Bodymath.io">
+  <meta property="og:description" content="What each supplement certification actually tests for, and how Supplement Check decides a product's status.">
+  <meta property="og:url" content="https://www.trainbloom.com/supplement-check/methodology/">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>(function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/supplement-check.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap sc">
+    <header class="hero sm">
+      <img class="px" src="/assets/icons/supplement-check.svg" alt="" height="52" width="52">
+      <h1>How Supplement<br>Check works</h1>
+    </header>
+    <p class="lede">Where the data comes from, what each certification really covers, and how we decide a status.</p>
+
+    <section class="sc-panel" aria-labelledby="m-what">
+      <h2 id="m-what">What it does, and doesn't do</h2>
+      <div class="sc-note">
+        <p>Supplement Check answers three questions about a specific product: has it been independently tested or certified, what exactly was it tested for, and which independently verified alternatives exist.</p>
+        <p>It doesn't score supplements, rank brands, or judge whether a supplement works. Independent testing reduces some uncertainty about what's in a product. It doesn't prove a product is safe, effective, or right for you. A product that's missing from our sources isn't unsafe, fraudulent, contaminated or untested because of that.</p>
+        <p>There are no ads, sponsored placements or affiliate links, and products are never ordered by who pays.</p>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-sources">
+      <h2 id="m-sources">Where the data comes from</h2>
+      <div class="sc-note">
+        <p><b>Product catalog: NIH Dietary Supplement Label Database (DSLD).</b> Product names, brands, barcodes, ingredients and amounts as printed on labels, collected by the NIH Office of Dietary Supplements and released into the public domain (CC0). We import NIH's full bulk export, keep on-market labels, and group label versions of the same product. Being in the DSLD tells you what a label says. It isn't evidence of testing, certification, FDA approval or label accuracy. No NIH endorsement is implied.</p>
+        <p><b>Certification registries.</b> Each certifier publishes its own list of certified products. A public website isn't permission to copy it, so we only import a registry's data through an authorized route: an API, a data-sharing agreement, or a licensed export. We've asked each registry for access. Until a registry is connected, we don't guess: every product page links you straight to that registry's own search.</p>
+        <p><b>Lab reports.</b> Product- or batch-specific certificates of analysis count only after we've confirmed them with the issuing lab.</p>
+      </div>
+      <div id="m-source-table"><p class="sc-meta">Loading the current source list…</p></div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-fresh">
+      <h2 id="m-fresh">How often it updates</h2>
+      <div class="sc-note">
+        <p>The NIH export is checked weekly and re-imported whenever NIH publishes a new version. Connected certification sources sync on their own publication schedule. Every page shows when the data was last checked.</p>
+        <p>A failed or partial import never removes certifications: if a pull looks incomplete it's rejected and the last good data stays. When a product disappears from a registry's list, we keep showing it while we re-check, and only after it's been missing from two pulls at least 14 days apart do we show it as “previously certified — no longer listed”, which doesn't necessarily mean it was revoked. If a source's data gets older than its normal schedule, affected products are labelled as possibly out of date, and past a hard limit we stop presenting them as currently certified.</p>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-status">
+      <h2 id="m-status">The six statuses</h2>
+      <div class="sc-note">
+        <p><span class="sc-st certified"><i></i>Independently certified</span> A current, product-specific certification confirmed through the certifying organization, with its program, scope, source link and date.</p>
+        <p><span class="sc-st lab_verified"><i></i>Independent lab report verified</span> A product- or batch-specific lab report we authenticated with the lab. We show the lab, report, scope, lot, date and the measured values exactly as reported. A lab report is one snapshot, not ongoing certification.</p>
+        <p><span class="sc-st previously_certified"><i></i>Previously certified</span> Certification evidence exists, but current certification can't be confirmed, or the source lists it as expired or withdrawn. Dates are shown.</p>
+        <p><span class="sc-st manufacturer_claim"><i></i>Manufacturer claims testing</span> The label shows a certification mark or a claim like “third-party tested”, but we haven't confirmed it with an independent source. Shown as a claim, never as certification.</p>
+        <p><span class="sc-st none_found"><i></i>No verified testing found</span> We checked the connected sources that cover the product and found nothing. That doesn't mean it was never tested.</p>
+        <p><span class="sc-st unavailable"><i></i>Verification unavailable</span> The sources that would cover the product aren't connected, are incomplete, or are out of date, so no conclusion is possible. This is different from a completed search that found nothing.</p>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="programs">
+      <h2 id="programs">What each certification covers</h2>
+      <div class="sc-note">
+        <p>Programs test very different things. Some screen every batch for substances banned in sport but never check label accuracy; others check label accuracy and heavy metals once a year but don't screen for banned substances. Each cell below comes from the program's own published methodology (linked), reviewed on the date shown.</p>
+        <p><b>✓ Confirmed in scope</b>: the program documents it. <b>– Not in scope</b>: the program publishes what it tests and this isn't on the list. <b>? Unknown</b>: not stated, or stated too loosely to rely on. Unknown is never a failure, and “in scope” isn't a lab result: measured values appear only where a lab report is available.</p>
+        <p>Label phrases like “USP grade” or “meets USP standards” are not USP Verified. Facility certifications (GMP registration) and raw-ingredient certifications are never treated as certification of a finished product.</p>
+      </div>
+      <div id="m-programs"><p class="sc-meta">Loading programs…</p></div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-match">
+      <h2 id="m-match">How products are matched</h2>
+      <div class="sc-note">
+        <p>A certifier's listing is attached to a catalog product automatically only when it's an exact match: the same barcode with an agreeing brand and no flavor conflict, or the same brand with an identical product name and compatible form. Anything less certain goes to a person for review. Until a reviewer confirms it, the certification stays on its own record named as the certifier names it, so you can still find it.</p>
+        <p>Certification is never transferred between different products from the same brand, different formulations or flavors (unless the certifier lists them), different markets, different batches when certification is batch-specific, or from raw ingredients to finished products. Similar names aren't treated as the same product. Every matching decision is logged with how it was made and by whom.</p>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-labs">
+      <h2 id="m-labs">How lab reports are evaluated</h2>
+      <div class="sc-note">
+        <ul>
+          <li>The report must identify the product and, ideally, the lot, and come from a lab accredited to ISO/IEC 17025 for the methods used.</li>
+          <li>We confirm it's genuine with the lab directly or through the lab's own verification portal. A PDF alone isn't enough.</li>
+          <li>We record who commissioned the test and where the sample came from (retail purchase or manufacturer supplied).</li>
+          <li>Results are shown as reported: value, unit, detection limits, the limit applied and where that limit comes from. Nothing is converted into a score.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-missing">
+      <h2 id="m-missing">Why a product might be missing</h2>
+      <div class="sc-note">
+        <ul>
+          <li>It isn't in the NIH label database, or only an off-market label version is.</li>
+          <li>It's sold under a different name, size or barcode than the one you searched.</li>
+          <li>Its certifier isn't connected to Supplement Check yet. Use the registry links on each product page.</li>
+          <li>It's new, and its label hasn't been added yet.</li>
+        </ul>
+        <p>Use “Suggest a product” on the <a href="/supplement-check/">search page</a>. Requests help us decide what to add next.</p>
+      </div>
+    </section>
+
+    <section class="sc-panel" aria-labelledby="m-errors">
+      <h2 id="m-errors">Errors and corrections</h2>
+      <div class="sc-note">
+        <p>Every product page has “Report a problem or send evidence”. Reports go to a review queue; nothing is published from a report until it's checked against the original source. Certifiers and brands can use the same form to point us to an official listing.</p>
+        <p>BodyMath isn't affiliated with or endorsed by NIH, FDA, NSF, USP, LGC (Informed Sport, Informed Choice), BSCG, SGS Nutrasource or any other organization named here. Certification marks belong to their owners and aren't reproduced.</p>
+      </div>
+    </section>
+    <p class="sc-disclaimer">Independent testing reduces some uncertainty about what's in a supplement. It doesn't guarantee a product is safe, effective, or suitable for every person. Talk to a clinician about supplements, especially if you're pregnant, take medication, or are drug-tested for sport.</p>
+  </main>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script type="module" src="/assets/js/sc/methodology.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+{
+  "_about": "Browse categories. A product gets the first category whose rule matches, in this order: name patterns first (normalized, see normalize.mjs), then DSLD product type, then the first listed dietary ingredient. Order matters: a pre-workout containing creatine is a pre-workout.",
+  "categories": [
+    {
+      "id": "pre-workout",
+      "label": "Pre-workout",
+      "name": [
+        "\\bpreworkout\\b",
+        "\\bpre train",
+        "\\bpump\\b.*\\b(powder|stim)",
+        "\\bnitric oxide booster\\b"
+      ]
+    },
+    {
+      "id": "electrolytes",
+      "label": "Electrolytes",
+      "name": [
+        "\\belectrolytes?\\b",
+        "\\bhydration\\b",
+        "\\boral rehydration\\b",
+        "\\blytes?\\b"
+      ],
+      "exclude": [
+        "\\bskin\\b",
+        "\\bhair\\b",
+        "\\bface\\b"
+      ]
+    },
+    {
+      "id": "protein",
+      "label": "Protein powder",
+      "name": [
+        "\\bprotein\\b",
+        "\\bwhey\\b",
+        "\\bcasein\\b",
+        "\\bmass gainer\\b",
+        "\\bweight gainer\\b"
+      ],
+      "exclude": [
+        "\\bbar\\b",
+        "\\bbars\\b",
+        "\\bcollagen\\b"
+      ]
+    },
+    {
+      "id": "creatine",
+      "label": "Creatine",
+      "name": [
+        "\\bcreatine\\b",
+        "\\bcreapure\\b",
+        "\\bkre alkalyn\\b"
+      ],
+      "firstIngredient": [
+        "creatine"
+      ]
+    },
+    {
+      "id": "multivitamin",
+      "label": "Multivitamins",
+      "name": [
+        "\\bmultivitamin\\b",
+        "\\bmultimineral\\b",
+        "\\bprenatal\\b",
+        "\\bone (a|per) day\\b",
+        "\\bdaily multi\\b",
+        "\\bmulti vit"
+      ],
+      "dsldTypes": [
+        "A1315"
+      ]
+    },
+    {
+      "id": "probiotics",
+      "label": "Probiotics",
+      "name": [
+        "\\bprobiotics?\\b",
+        "\\blactobacillus\\b",
+        "\\bbifido",
+        "\\bacidophilus\\b",
+        "\\bsaccharomyces\\b"
+      ],
+      "ingredientCategory": [
+        "bacteria"
+      ]
+    },
+    {
+      "id": "fish-oil",
+      "label": "Fish oil & omega-3",
+      "name": [
+        "\\bfish oil\\b",
+        "\\bomega3\\b",
+        "\\bkrill\\b",
+        "\\bcod liver\\b",
+        "\\balgal oil\\b",
+        "\\bepa\\b.*\\bdha\\b",
+        "\\bdha\\b"
+      ],
+      "dsldTypes": [
+        "A1310"
+      ],
+      "firstIngredient": [
+        "fish oil",
+        "omega",
+        "epa",
+        "dha",
+        "krill"
+      ]
+    },
+    {
+      "id": "vitamin-d",
+      "label": "Vitamin D",
+      "name": [
+        "^(vitamind3?|d3|cholecalciferol)\\b",
+        "^(liquid|chewable|high potency|extra strength|super|ultra|maximum strength|natural) (vitamind3?|d3)\\b"
+      ],
+      "firstIngredient": [
+        "vitamind"
+      ]
+    },
+    {
+      "id": "magnesium",
+      "label": "Magnesium",
+      "name": [
+        "^magnesium\\b",
+        "\\bmagnesium (glycinate|bisglycinate|citrate|oxide|threonate|l threonate|malate|taurate|chloride|lactate|orotate|complex)\\b"
+      ],
+      "firstIngredient": [
+        "magnesium"
+      ]
+    },
+    {
+      "id": "fiber",
+      "label": "Fiber",
+      "name": [
+        "\\bfiber\\b",
+        "\\bfibre\\b",
+        "\\bpsyllium\\b",
+        "\\binulin\\b",
+        "\\bmethylcellulose\\b"
+      ],
+      "dsldTypes": [
+        "A1326"
+      ]
+    },
+    {
+      "id": "amino-acids",
+      "label": "Amino acids",
+      "name": [
+        "\\bbcaas?\\b",
+        "\\beaas?\\b",
+        "\\bamino",
+        "\\bglutamine\\b",
+        "\\bleucine\\b",
+        "\\bcitrulline\\b",
+        "\\bbetaalanine\\b",
+        "\\barginine\\b",
+        "\\bcarnitine\\b",
+        "\\btaurine\\b",
+        "\\bhmb\\b",
+        "\\btheanine\\b",
+        "\\bglycine\\b",
+        "\\btyrosine\\b",
+        "\\blysine\\b"
+      ],
+      "dsldTypes": [
+        "A1305"
+      ],
+      "exclude": [
+        "\\bchelates?\\b",
+        "\\bchelated\\b"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other supplements",
+      "name": []
+    }
+  ]
+}
