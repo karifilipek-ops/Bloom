@@ -1,154 +1,158 @@
-# Data-access outreach drafts
+# Data-access emails (ready to send)
 
-Fill in the bracketed parts before sending. Each email asks for the smallest thing that unblocks a real integration,
-offers attribution and link-backs, and states plainly that the tool has no ads, affiliate links or paid placements.
-Suggested order, by value to a fitness audience: NSF Certified for Sport → Informed Sport/Choice → USP → BSCG →
-SGS Nutrasource → ConsumerLab.
+Addresses were checked on each organization's own website or documents on 1 Dec 2026.
+Send in this order: NSF → Informed (LGC) → USP → BSCG → SGS Nutrasource → ConsumerLab (optional).
+Send each one separately (not CC'd together). If bodymath.io isn't your live domain yet, swap in trainbloom.com.
+
+| # | Organization | Send to | Where the address comes from |
+|---|---|---|---|
+| 1 | NSF (Certified for Sport + NSF/ANSI 173) | **certifiedforsport@nsf.org** | nsfsport.com/contact-us |
+| 2 | LGC (Informed Sport, Informed Choice, Informed Protein) | **wetestyoutrust@lgcgroup.com** | LGC's Aug 2025 Informed white paper ("please contact the INFORMED team at…") |
+| 3 | USP Verified | **USPVerified@USP.org** | usp.org Dietary Supplements Verification Program page |
+| 4 | BSCG | **info@bscg.org** | bscg.org certified database page ("Please email info@bscg.org…") |
+| 5 | SGS Nutrasource (IFOS, IKOS, IPRO, NutraStrong, Creatine) | **Form:** https://info.nutrasource.ca/certifications-get-certified | No public email; paste the email into the form's message box |
+| 6 | ConsumerLab (optional) | **bizdev@consumerlab.com** | consumerlab.com/contact |
 
 ---
 
-## 1. NSF (Certified for Sport and NSF/ANSI 173)
+## 1. NSF
 **To:** certifiedforsport@nsf.org
-**Subject:** Data-sharing request: linking consumers to NSF Certified for Sport listings
+**Subject:** Request to display NSF Certified for Sport listings in a free supplement-check tool
 
-Hello NSF Certified for Sport team,
+Hi NSF Certified for Sport team,
 
-I run BodyMath (bodymath.io), free fitness tools used by [audience size / description]. We're launching Supplement
-Check, a free search where someone can look up a supplement and see whether it has a current independent
-certification, who issued it, and what that certification covers. There are no ads, affiliate links or paid placements.
+I run BodyMath (bodymath.io), a free fitness site. We've built Supplement Check, a free search where people look up a supplement and see whether it's independently certified, who certified it, and what that certification actually covers. No ads, no affiliate links, no paid placements.
 
-Your copyright notice asks for written permission before NSF materials are reused commercially or reposted, so I'm
-asking rather than copying anything from nsfsport.com. Today every product page in our tool simply links to your
-directory search.
+Your site says NSF materials can't be reused commercially without written permission, so I'm asking first. Right now the tool only links people to your directory.
 
-We'd like permission to receive, under whatever terms suit NSF:
-- an API key or a regular export (CSV/JSON) of Certified for Sport listings, and ideally the NSF/ANSI 173 finished-product listings;
-- per listing: listing ID, brand, product, flavour/variant, form, package size, country of sale, UPC/GTIN where
-  available, status, the listing URL, and tested lot numbers with dates.
+Would NSF provide an API or a regular data export (CSV/Excel) of Certified for Sport listings, ideally NSF/ANSI 173 finished products too? For each listing we'd need the brand, product, flavor, form, size, country, status and listing link, plus UPC and tested lot numbers if you can share them.
 
-In return we would:
-- show every certification with "Verified with NSF on [date]" and a link to the official listing as the source of truth;
-- refresh on your schedule and stop showing a listing as current when it leaves your list;
-- never attach a certification to a different flavour, formulation or size than the one you list;
-- not use NSF marks or logos unless you approve the usage and brand guidelines;
-- describe the program's scope exactly as NSF documents it (we already cite nsfsport.com/get-certified.php).
+In return we will:
+- link every listing to your official page as the source of truth, with the date we last checked it;
+- update on your schedule and remove anything that leaves your list;
+- never apply a certification to a different flavor, size or formula than the one you list;
+- describe the program exactly as NSF does, and use your logo only with your approval.
 
-Would someone be able to talk about this, or point me to the right person? Happy to share a preview.
+Is there someone I could talk with about this? I'm happy to share a private preview.
 
-Thank you,
-[Name], [Title], BodyMath
-[Contact email] · [Website]
+Thanks,
+Tony
+BodyMath · bodymath.io · @trainbloom
 
 ---
 
-## 2. LGC: Informed Sport, Informed Choice, Informed Protein
-**To:** via https://sport.wetestyoutrust.com/contact-us (and choice.wetestyoutrust.com/contact-us)
+## 2. LGC (Informed Sport / Informed Choice / Informed Protein)
+**To:** wetestyoutrust@lgcgroup.com
 **Subject:** Request for an authorized data feed of Informed Sport / Informed Choice certified products
 
-Hello Informed team,
+Hi INFORMED team,
 
-BodyMath (bodymath.io) is launching Supplement Check, a free, ad-free tool that tells consumers whether a specific
-supplement has a current independent certification and exactly what it covers. Batch-level verification is central
-to it: we want users to be able to type the batch number on their tub and see whether that batch was tested.
+I run BodyMath (bodymath.io), a free fitness site. We've built Supplement Check, a free search that shows people whether a specific supplement is independently certified and exactly what that covers. No ads, no affiliate links, no paid placements.
 
-Your supplement search isn't meant for automated access, and we haven't tried to get around that. We'd like to ask
-for an authorized route instead: an API or a scheduled export of certified products for Informed Sport, Informed
-Choice and Informed Protein. For each product we'd need the brand, product, flavour, regions, status, the product page
-URL, and tested batch numbers with test dates.
+Batch checks are a core feature: someone types the batch number on their tub and sees whether that batch was tested. Your supplement search isn't open to automated access, and we haven't tried to get around that. Instead, I'd like to ask for an authorized feed.
 
-We'd present your programs accurately: Informed Sport as every-batch prohibited-substance testing, Informed Choice as
-regular blind retail sampling, without implying label-accuracy or heavy-metal testing that the programs don't
-document. Each record would link back to your listing as the source of truth, use your logo only per your brand
-standards and with permission, and be refreshed on your schedule.
+Could LGC provide an API or a regular export for Informed Sport, Informed Choice and Informed Protein? We'd need the brand, product, flavor, region, status and product page link, plus tested batch numbers and test dates.
 
-Could we discuss terms, or could you connect me with whoever handles data partnerships?
+We'll describe each program accurately: Informed Sport as every-batch banned-substance testing, Informed Choice as regular blind retail testing. We won't claim label-accuracy or heavy-metal testing your programs don't include. Every record will link back to your listing, be updated on your schedule, and use your logo only per your brand standards.
 
-Best regards,
-[Name], [Title], BodyMath · [Contact email]
+Could we set up a quick call, or could you point me to the right person?
+
+Thanks,
+Tony
+BodyMath · bodymath.io · @trainbloom
 
 ---
 
-## 3. USP Verified
+## 3. USP
 **To:** USPVerified@USP.org
-**Subject:** Linking consumers to USP Verified listings: request for an authorized product list
+**Subject:** Request for the USP Verified product list for a free consumer tool
 
-Hello USP Verification team,
+Hi USP Verification team,
 
-BodyMath (bodymath.io) is launching Supplement Check, a free tool that helps consumers see whether a supplement is
-independently verified and what the verification means. Many labels say "USP grade" or "meets USP standards", and
-the tool explicitly explains that this is not the USP Verified Mark. Accurate USP data would make that distinction much clearer.
+I run BodyMath (bodymath.io), a free fitness site. We've built Supplement Check, a free search that shows whether a supplement is independently verified and what that means. No ads, no affiliate links, no paid placements.
 
-quality-supplements.org blocks automated access, which we respect. Could USP provide the current USP Verified
-dietary supplement list (product, brand, dosage form, strength/variant, UPC where available, verification status and
-date, listing URL) via an API, a file, or under a simple data-use agreement?
+A lot of labels say "USP grade" or "meets USP standards," and our tool explains that this isn't the same as the USP Verified Mark. Having the real list would make that distinction much clearer for people.
 
-We would describe the program in USP's own terms (identity and strength, specified contaminants, dissolution, GMP),
-link each entry to USP, refresh on your schedule, and not use the USP Verified Mark without written permission.
+quality-supplements.org blocks automated access, which we respect. Could USP share the current USP Verified dietary supplement list as a file or API, or under a simple data-use agreement? We'd need the product, brand, form, strength/variant, UPC if available, status, verified date and listing link.
 
-Thank you for considering it,
-[Name], [Title], BodyMath · [Contact email]
+We'll describe the program in USP's own words, link each product to USP, update on your schedule, and never use the USP Verified Mark without written permission.
+
+Who would be the right person to talk to?
+
+Thanks,
+Tony
+BodyMath · bodymath.io · @trainbloom
 
 ---
 
 ## 4. BSCG
 **To:** info@bscg.org
-**Subject:** Data-sharing request: BSCG certified product and lot database
+**Subject:** Request to display BSCG certified products and lots in a free supplement-check tool
 
-Hello BSCG team,
+Hi BSCG team,
 
-BodyMath (bodymath.io) is launching Supplement Check, a free, ad-free tool that shows consumers what independent
-testing evidence exists for a specific supplement, including lot-level verification.
+I run BodyMath (bodymath.io), a free fitness site. We've built Supplement Check, a free search that shows what independent testing a specific supplement has, down to the batch. No ads, no affiliate links, no paid placements.
 
-Your database says "If a lot is not listed it has not been tested". That's exactly the kind of precise,
-batch-level information our users need, and we'd like to show it accurately with your permission. Could BSCG provide an
-export or API for the certified product database (program, brand, product, category, sample type, lot numbers, test
-dates, status, URL)?
+Your database's note that "if a lot is not listed it has not been tested" is exactly the precise, batch-level information people need, and we'd like to show it accurately with your permission. Could BSCG provide an export or API of the certified product database? We'd need the program, brand, product, category, lot numbers, test dates, status and the link to each record.
 
-We'd keep Certified Drug Free, Certified Quality and Certified GMP distinct, never present ingredient or facility
-certification as finished-product certification, link to BSCG's records as the source of truth, and use BSCG marks
-only with permission.
+We'll keep Certified Drug Free, Certified Quality and Certified GMP clearly separate. We'll never present ingredient or facility certification as certification of a finished product. We'll link to your records as the source of truth, and use BSCG marks only with your permission.
 
 Would you be open to a short call?
 
 Thanks,
-[Name], [Title], BodyMath · [Contact email]
+Tony
+BodyMath · bodymath.io · @trainbloom
 
 ---
 
 ## 5. SGS Nutrasource
-**To:** certifications team via https://info.nutrasource.ca/certifications-get-certified
-**Subject:** Request for authorized access to certified product and lot report data
+**Where:** https://info.nutrasource.ca/certifications-get-certified (fill in your details; paste this into the message box)
+**Subject line, if the form has one:** Request for authorized access to certified product and lot report data
 
-Hello SGS Nutrasource Certifications team,
+Hi SGS Nutrasource Certifications team,
 
-BodyMath (bodymath.io) is launching Supplement Check, a free tool that shows consumers which independent
-certifications a supplement holds and what each one covers. Your Certified Product Reports publish measured values and
-limits by lot, which is the most useful evidence a consumer can see. We'd like to present it accurately, with your permission.
+I run BodyMath (bodymath.io), a free fitness site. We've built Supplement Check, a free search that shows which independent certifications a supplement holds and what each one covers. No ads, no affiliate links, no paid placements. This isn't a certification enquiry for a product of ours; I'm asking about data access.
 
-Could you provide an API or export covering IFOS, IKOS, IAOS, IPRO, NutraStrong and the Creatine Verification Program:
-brand, product, program, lot numbers, test dates, status, report URLs, and if possible the reported values (analyte,
-value, unit, limit)?
+Your Certified Product Reports publish measured results by lot, which is the most useful thing a shopper can see. Could you provide an API or a regular export covering IFOS, IKOS, IAOS, IPRO, NutraStrong and the Creatine Verification Program? We'd need the brand, product, program, lot numbers, test dates, status and report links, and the reported results (test, value, unit, limit) if possible.
 
-We would show values exactly as reported with a link to the original report, describe each program's scope as you
-publish it, and use your marks only with permission.
+We'll show results exactly as reported with a link to the original report, describe each program the way you publish it, and use your marks only with your permission.
 
-Kind regards,
-[Name], [Title], BodyMath · [Contact email]
+Could you put me in touch with the right person?
+
+Thanks,
+Tony
+BodyMath · bodymath.io · @trainbloom
 
 ---
 
 ## 6. ConsumerLab (optional)
-**To:** via https://www.consumerlab.com/about/
-**Subject:** Licensing enquiry: product test results in a free supplement-verification tool
+**To:** bizdev@consumerlab.com
+**Subject:** Licensing enquiry: product test results in a free supplement-check tool
 
-Hello,
+Hi ConsumerLab team,
 
-BodyMath runs Supplement Check, a free, ad-free tool that shows consumers what independent testing evidence exists
-for a supplement. We'd like to know whether ConsumerLab licenses individual product test results (product, lot,
-test date, analytes, results) for display with attribution and a link to your review. We would label them as ConsumerLab
-test results, not certification, and would not reproduce paywalled content without a licence.
+I run BodyMath (bodymath.io), a free fitness site with a free, ad-free supplement-check tool. Do you license individual product test results (product, lot, test date, results) for display with attribution and a link to your review?
 
-Is there someone I could speak with about terms?
+We'd label them clearly as ConsumerLab test results, not as certifications, and wouldn't reproduce subscriber content without a license. Is there someone I could talk with about terms and pricing?
 
 Thanks,
-[Name], [Title], BodyMath · [Contact email]
+Tony
+BodyMath · bodymath.io · @trainbloom
+
+---
+
+## What a good reply looks like (and what to send back to us)
+
+You're hoping for five things. Ask for any that are missing in your reply.
+
+1. **Permission in writing** to show their certification data on your site, including commercial use.
+2. **How you'll get the data:** an API key, or a file (CSV/Excel/JSON) they email or let you download regularly.
+3. **What's in it.** Minimum: brand, product, flavor/variant, certification status, link to the official listing. Ideal: UPC barcodes, lot/batch numbers and test dates.
+4. **How often it updates:** weekly is ideal, monthly is workable.
+5. **The rules:** how they want to be credited, whether you can use their logo, and any fee.
+
+**Then:** forward the reply (and any file or API details) to your developer or a Claude session. Connecting a source is a one-command import.
+
+**If they say "no, just link to us":** that already works. Every product page links to their search.
+**Watch out for:** paying per listing, affiliate requirements, or them wanting final say over what you display. Those conflict with "neutral, no paid placements". Negotiate or decline.
+**If they ask for a call:** say yes. Have the preview link ready: https://www.trainbloom.com/supplement-check/

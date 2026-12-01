@@ -15,6 +15,8 @@ const NIH_API = "https://api.ods.od.nih.gov/dsld/v9/label/";
 const NIH_LABEL = "https://dsld.od.nih.gov/label/";
 const NIH_PDF = "https://api.ods.od.nih.gov/dsld/s3/pdf/";
 const SUBMIT_URL = "/api/supplement-check/submit";
+// Private preview: unlinked from the site and kept out of search engines. Set to false at launch (docs/launch.md).
+const PREVIEW = true;
 
 let META = null, PROGRAMS = null, programSource = {};
 
@@ -70,6 +72,7 @@ function liveStatus(doc) {
 function setMeta({ title, description, robots, canonical }) {
   document.title = title ? `${title} | Supplement Check | Bodymath.io` : "SUPPLEMENT CHECK: Is Your Supplement Third-Party Tested? | Bodymath.io";
   let m = document.querySelector('meta[name="robots"]');
+  if (PREVIEW) robots = "noindex, nofollow";
   if (robots) { if (!m) { m = document.createElement("meta"); m.name = "robots"; document.head.appendChild(m); } m.content = robots; }
   else if (m) m.remove();
   const d = document.querySelector('meta[name="description"]');

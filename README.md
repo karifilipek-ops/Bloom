@@ -49,7 +49,7 @@ Programs and user routines share one template shape and open in the same logger.
 
 ## Supplement Check
 
-`/supplement-check/` searches supplements, brands, ingredients and barcodes and shows what independent testing
+`/supplement-check/` (private preview: unlinked and not indexed until launch, see `supplement-check/docs/launch.md`) searches supplements, brands, ingredients and barcodes and shows what independent testing
 evidence exists for each product, who tested it and what for. It is still static: the search index is prebuilt
 JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Label Database by the pipeline in
 `supplement-check/pipeline/` (Node 22, no dependencies; see its README). Page code: `assets/js/sc/`,

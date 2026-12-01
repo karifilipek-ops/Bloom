@@ -8,8 +8,8 @@
     ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
     ["/creatine-calculator/", "Creatine Calculator"],
-    ["/how-long-should-i-diet-calculator/", "How Long to Diet"],
-    ["/supplement-check/", "Supplement Check"]
+    ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
+    // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] here at launch.
   ];
 
   var here = location.pathname.replace(/index\.html$/, "");
