@@ -96,6 +96,23 @@
   // crisp(s): the nearest scale to s that is a whole number of screen pixels per sprite pixel.
   var DPR = window.devicePixelRatio || 1;
   function crisp(s) { return Math.max(1, Math.round(s * DPR)) / DPR; }
+  // Tiny (the pixel me): his artwork and animation runtime, copied unchanged from the Tiny Animation Lab
+  // (tools/tiny/), live in /assets/js/tiny/. Loaded only on pages whose footer uses him.
+  var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var TINY_PX = Math.max(1, Math.round(DPR)) / DPR;       // CSS px per Tiny art pixel (same rule as tiny-site.js)
+  var tinyP = null;
+  function loadTiny() {
+    if (!tinyP) tinyP = ["tiny-data.js", "tiny.js", "tiny-site.js"].reduce(function (p, f) {
+      return p.then(function () {
+        return new Promise(function (res, rej) {
+          var s = document.createElement("script");
+          s.src = "/assets/js/tiny/" + f + "?v=1.1"; s.onload = res; s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      });
+    }, Promise.resolve()).then(function () { return window.BloomTiny.ready(); });
+    return tinyP;
+  }
   // Lay a sprite out at its native size (whole CSS px, so its frames step by whole pixels) and enlarge it
   // with an exact CSS scale: layout units can't hold sizes like 4/3 px exactly, a scale can.
   function sprite(el, w, h, sc) {
@@ -171,13 +188,10 @@
 
   // Pixel me in the footer: he pops up out of the ground beside "Built by Tony / @trainbloom" (like
   // popping out of a hole), lands, turns to face the text, and idles there breathing and blinking.
-  // Animated the 8-bit way: positions move on his own 2px pixel grid and update at 15fps, and the
-  // landing / breathing are separate pose frames rather than any smooth scaling, so he always stays crisp.
-  // Protein page: pixel me beside the text with a protein shake. Once the footer comes into view he
-  // shakes it hard, looks at you, takes a long drink, lowers it, and waits a moment before going again.
+  // Protein page: Tiny beside the text with his shaker. Once the footer comes into view he shakes it hard,
+  // takes a long drink (his own drink move: raise, sip, lower), and waits a moment before going again.
   if (SHAKE) (function () {
     var sp = footer.querySelector(".sp"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    function frame(n) { sp.style.backgroundPosition = ((n - 1) * 100 / 15) + "% 0"; }
     function place() {                                   // feet on the baseline of "@trainbloom"
       var mark = document.createElement("span");
       mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
@@ -189,20 +203,22 @@
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener("resize", place);
-    frame(1);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Shake: only the shaker in his hand pumps up and down (frames 1-3 are the same pose with the shaker
-    // 0, 2 and 1 sprite pixels higher); his body stays still.
-    var SHAKES = [], i;
-    for (i = 0; i < 6; i++) SHAKES.push([3, 55], [2, 55], [3, 55], [1, 55]);
-    var SEQ = SHAKES.concat([[1, 350], [8, 320], [10, 300], [11, 150], [12, 200], [13, 900], [12, 160],
-      [13, 700], [14, 200], [15, 200], [1, 1600]]);
-    var k = 0;
-    function step() { var s = SEQ[k]; frame(s[0]); k = (k + 1) % SEQ.length; setTimeout(step, s[1]); }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); step(); } }, { threshold: 0.6 });
-      io.observe(sp);                                    // start the moment he's actually on screen
-    } else step();
+    loadTiny().then(function () {
+      var tiny = BloomTiny.actor(sp, 22, 66);            // his floor anchor on the bottom of the box (the baseline)
+      tiny.hold("shaker-hold", 0);
+      if (REDUCED) return;
+      function loop() {
+        tiny.play("shaker-shake")
+          .then(function () { return tiny.play("shaker-hold", { duration: 0.4 }); })
+          .then(function () { return tiny.play("drink"); })
+          .then(function () { return tiny.play("shaker-hold", { duration: 1.8 }); })
+          .then(loop);
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loop(); } }, { threshold: 0.6 });
+        io.observe(sp);                                  // start the moment he's actually on screen
+      } else loop();
+    });
   })();
 
   // TDEE page: pixel me sitting on the right end of "Built by Tony" (same seat as the Monster guy), eating a
@@ -245,18 +261,18 @@
     } else step();
   })();
 
-  // Diet length page: pixel me standing beside the text with an hourglass draining next to him. He stands
-  // there blinking, then notices it, turns his eyes to it and looks it up and down (the sand left on top,
-  // the pile below), then back at you. When it runs out it's turned over and it all goes again.
+  // Diet length page: Tiny standing beside the text with an hourglass draining next to him. He stands there
+  // breathing and blinking, turns to look at it, looks back at you; as the last of the sand drops he's surprised,
+  // turns to the empty glass looking tired, and when it's turned over it all goes again.
   if (HOURGLASS) (function () {
     var hg = footer.querySelector(".hg"), me = footer.querySelector(".hg-me");
     var wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name"), ig = footer.querySelector(".by-ig");
-    var FRONT = 0, BLINK = 1, LOOK = 2, UP = 3, DOWN = 4;
-    var dpr = DPR, sc = crisp(1.3), snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(me, 22, 27, sc); sprite(hg, 13, 21, sc);
-    var GAP = 8, BETWEEN = 3 * sc;
-    wrap.style.paddingRight = Math.ceil(GAP + 22 * sc + BETWEEN + 13 * sc + 4) + "px";
-    function face(n) { me.style.backgroundPosition = (n * 100 / 4) + "% 0"; }
+    var dpr = DPR, sc = crisp(1.75), snap = function (v) { return Math.round(v * dpr) / dpr; };
+    sprite(hg, 13, 21, sc);
+    var ME_W = 26 * TINY_PX, ME_H = 48 * TINY_PX;           // Tiny's standing box: 26 x 48 art pixels
+    me.style.width = ME_W + "px"; me.style.height = ME_H + "px";
+    var GAP = 8, BETWEEN = 3 * TINY_PX;
+    wrap.style.paddingRight = Math.ceil(GAP + ME_W + BETWEEN + 13 * sc + 4) + "px";
     function glass(level, phase) { hg.style.backgroundPosition = ((level * 2 + phase) * 100 / 15) + "% 0"; }
     function place() {                                   // both standing on the baseline of "@trainbloom"
       var mark = document.createElement("span");
@@ -266,35 +282,39 @@
       ig.removeChild(mark);
       var right = Math.max(name.getBoundingClientRect().right, ig.getBoundingClientRect().right) - w.left;
       me.style.left = snap(right + GAP) + "px";
-      hg.style.left = snap(right + GAP + 22 * sc + BETWEEN) + "px";
-      me.style.top = snap(base - 27 * sc) + "px";
+      hg.style.left = snap(right + GAP + ME_W + BETWEEN) + "px";
+      me.style.top = snap(base - ME_H) + "px";
       hg.style.top = snap(base - 21 * sc) + "px";
     }
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener("resize", place);
-    face(FRONT); glass(0, 0);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { glass(3, 0); return; }
-    // one turn of the hourglass: 8 sand levels ~1.1s apart, then a pause with it empty. [ms from the start, face]
-    var TICK = 160, LEVEL = 1100, CYCLE = 8 * LEVEL + 1800;
-    var FACES = [[0, FRONT], [900, BLINK], [1060, FRONT], [2300, LOOK], [2950, UP], [3550, DOWN], [4150, UP],
-      [4700, DOWN], [5250, LOOK], [5900, FRONT], [7300, BLINK], [7460, FRONT], [8900, LOOK], [9500, DOWN],
-      [10100, LOOK], [10500, FRONT]];
-    var t = 0, phase = 0;
-    function step() {
-      var level = Math.min(7, Math.floor(t / LEVEL));
-      phase ^= 1;
-      glass(level, level < 7 ? phase : 0);
-      var f = FRONT;
-      for (var i = 0; i < FACES.length && FACES[i][0] <= t; i++) f = FACES[i][1];
-      face(f);
-      t += TICK; if (t >= CYCLE) t = 0;                  // turned over: full again
-      setTimeout(step, TICK);
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 400); } }, { threshold: 0.6 });
-      io.observe(me);
-    } else step();
+    glass(0, 0);
+    loadTiny().then(function () {
+      var tiny = BloomTiny.actor(me, 13 * TINY_PX, ME_H);
+      tiny.hold("idle", 0);
+      if (REDUCED) { glass(3, 0); return; }
+      function look(from, to) { return function () { tiny.play("turn", { duration: 0.5, fromFacing: from, toFacing: to, fullTurn: false }); }; }
+      function stand(facing, expression) { return function () { tiny.play("idle", { facing: facing, expression: expression }); }; }
+      // one turn of the hourglass: 8 sand levels ~1.1s apart, then a pause with it empty. [ms from the start, cue]
+      var TICK = 160, LEVEL = 1100, CYCLE = 8 * LEVEL + 1800;
+      var CUES = [[0, stand("front")], [2300, look("front", "right")], [2800, stand("right")], [5300, look("right", "front")],
+        [5800, stand("front")], [7600, stand("front", "surprised")], [8600, look("front", "right")],
+        [9100, stand("right", "tired")], [10100, look("right", "front")]];
+      var t = 0, phase = 0, ci = 0;
+      function step() {
+        var level = Math.min(7, Math.floor(t / LEVEL));
+        phase ^= 1;
+        glass(level, level < 7 ? phase : 0);
+        while (ci < CUES.length && CUES[ci][0] <= t) CUES[ci++][1]();
+        t += TICK; if (t >= CYCLE) { t = 0; ci = 0; }    // turned over: full again
+        setTimeout(step, TICK);
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 400); } }, { threshold: 0.6 });
+        io.observe(me);
+      } else step();
+    });
   })();
 
   // Muscle gain page: pixel me sitting on the right end of "Built by Tony", legs hanging off past the end of
@@ -490,9 +510,7 @@
       hole.style.display = n ? "block" : "none";
       if (n) hole.style.backgroundPosition = ((n - 1) * 50) + "% 0";
     }
-    peek.innerHTML = '<div class="peek-guy"></div>';
-    var guy = peek.firstChild;
-    var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
+    var tiny = null;                                     // Tiny, drawn by his own runtime (/assets/js/tiny/)
     var PAD = 50, H = 54, TICK = 1000 / 15;
     // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
     // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
@@ -516,40 +534,20 @@
       DROP = 0;
       shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
     }
-    function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
     var bx = 0, by = 0;
     function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
     function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
     function measure() { peek.style.transform = "none"; var r = peek.getBoundingClientRect(); bx = r.left; by = r.top; }
     var textW = function () { return wrap.offsetWidth - PAD; };
 
-    function idle() {                                    // breathe in/out; now and then a blink
-      var n = 0, nextBlink = 6 + Math.floor(Math.random() * 6);
-      (function step() {
-        n++;
-        if (n === nextBlink) { frame(BLINK); nextBlink = n + 6 + Math.floor(Math.random() * 6); setTimeout(function () { frame(STAND); }, 140); }
-        else frame(n % 2 ? BREATHE : STAND);
-        setTimeout(step, 520);
-      })();
-    }
-    function wave() {                                    // arm up, wiggle the hand twice, arm down
-      var seq = [WAVE_A, WAVE_B, WAVE_A, WAVE_B, WAVE_A, STAND], i = 0;
-      (function next() {
-        frame(seq[i]);
-        if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
-      })();
-    }
     function land(x2, quick) {
       clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-      if (quick) { guy.classList.add("flip"); idle(); return; }
-      frame(CROUCH);
-      setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
-      setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
-      setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
-      setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
-    }
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
+      if (quick) { tiny.hold("idle", 0, { facing: "left" }); return; }
+      tiny.play("jump", { from: 1.12 })                  // the end of his jump: knees soak up the landing
+        .then(function () { tiny.play("idle"); return BloomTiny.wait(700); })
+        .then(function () { return tiny.play("wave", { duration: 1.6 }); })                  // a little hello
+        .then(function () { return tiny.play("turn", { duration: 0.5, fromFacing: "front", toFacing: "left", fullTurn: false }); })
+        .then(function () { tiny.play("idle", { facing: "left" }); });                       // face the text; breathe, blink
     }
     function run() {
       geometry(); measure();
@@ -560,7 +558,10 @@
       // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
       // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
       var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
-      frame(STAND);
+      // In the air he holds his own mid-jump pose (arms up). That pose lifts his body by its rootY, so the box
+      // moves down by the same amount: his feet follow the path exactly.
+      var lift = -Math.round(Tiny.pose("jump", 0.7).rootY) * TINY_PX;
+      tiny.hold("jump", 0.7);
       pose(x2, H + 4);                                   // park him out of sight below the ground first
       // (measure() clears his transform, which would otherwise flash him at the left edge of the text)
       // A hole opens in the ground, he shoots up out of it, and it closes behind him while he's in the air.
@@ -574,17 +575,21 @@
         var pt = path[f++];
         peek.style.opacity = 1;
         if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground
-        pose(pt[0], pt[1]);
+        pose(pt[0], pt[1] + lift);
         setTimeout(step, TICK);
       })();
     }
     pose(0, H + 2);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
-      });
-      io.observe(footer);
-    } else setTimeout(run, 1000);
+    loadTiny().then(function () {
+      tiny = BloomTiny.actor(peek, 22, 54);              // his floor anchor at the bottom centre of the 44 x 54 box
+      if (REDUCED) { geometry(); measure(); land(textW() + 4, true); return; }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
+        });
+        io.observe(footer);
+      } else setTimeout(run, 1000);
+    });
   })();
 
   gridAlign();

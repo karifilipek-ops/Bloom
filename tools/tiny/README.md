@@ -36,3 +36,10 @@ Version 1.1 passed 14 automated checks in the original source project: fixed art
 Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.vercelignore`):
 - `Tiny-Animation-Lab.html`: the lab, extracted unchanged from the v1.1 handoff (lines between BEGIN/END markers). Open it directly in a browser; no server needed.
 - `tiny-master-reference-v01.webp`: master reference sheet (8 views, 6 expressions).
+
+On the website: `assets/js/tiny/tiny-data.js` (TINY_DATA, image data unchanged) and `assets/js/tiny/tiny.js` (runtime,
+unchanged) are copied from the lab; `assets/js/tiny/tiny-site.js` draws him at whole device pixels and adds two
+site motions built from existing parts and fields (`shaker-hold`, `shaker-shake`). `assets/js/layout.js` loads them
+for the footers that use Tiny: the pop-up footer (home and most pages), protein (shake + drink) and diet length
+(hourglass). Other footers still use the older sprite art: they need actions Tiny doesn't have yet (sitting,
+deadlift, bench press, the creatine transformation) or props drawn at his scale (the treadmill).
