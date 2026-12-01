@@ -4,9 +4,6 @@ Addresses were checked on each organization's own website or documents on 1 Dec 
 Send in this order: NSF → Informed (LGC) → USP → BSCG → SGS Nutrasource → ConsumerLab (optional).
 Send each one separately (not CC'd together). If bodymath.io isn't your live domain yet, swap in your real one.
 
-The label counts in each email come from the NIH Dietary Supplement Label Database export of 16 Jan 2026:
-products currently on the market whose label statements mention each mark (see `pipeline/lib/classify.mjs`).
-
 | # | Organization | Send to | Where the address comes from |
 |---|---|---|---|
 | 1 | NSF (Certified for Sport + NSF/ANSI 173) | **certifiedforsport@nsf.org** | nsfsport.com/contact-us |
@@ -20,30 +17,25 @@ products currently on the market whose label statements mention each mark (see `
 
 ## 1. NSF
 **To:** certifiedforsport@nsf.org
-**Subject:** Your mark is on 135 labels. Can shoppers check it?
-*(alt: 135 labels show Certified for Sport. Who's checking?)*
+**Subject:** Question about Certified for Sport listing data
 
 Hi NSF Certified for Sport team,
 
-We want the same thing: people should be able to trust what's in the supplements they take. I'm writing to ask for your help making NSF certification easier for shoppers to check at the moment they're deciding what to buy.
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-Here's the problem. Among supplements currently on the market in the NIH Dietary Supplement Label Database, 135 products show the Certified for Sport mark on their label, and more than 400 show an NSF certification mark. More than 5,000 others just say "third-party tested" without saying who tested them or for what. Standing in a store or scrolling online, a shopper can't tell a current certification from an old label, a facility registration from a product certification, or a real program from marketing copy. And most of them never open your directory to check.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-So I built Supplement Check at BodyMath (bodymath.io). It's a free tool where anyone can search a product, brand or barcode and see whether it holds a current, product-specific certification, who issued it, what that certification covers and what it doesn't, and whether their exact flavor, size and batch are included.
+Your site says NSF materials can't be reused commercially without written permission, so I'm asking before using anything. Right now the tool just links people to your directory.
 
-I built it to be neutral on purpose: no ads, no affiliate links, no paid placements, no made-up "quality scores". It never says "certified" unless the certifier's own data confirms it, and every result links back to the official listing as the source of truth.
+Would NSF be open to providing an API or a regular export (CSV/Excel) of Certified for Sport listings, and NSF/ANSI 173 finished products if possible? For each listing we'd need the brand, product, flavor, form, size, country, status and listing link, plus UPC and tested lot numbers if you can share them.
 
-Because NSF requires written permission, today the tool can only say "this label shows the NSF mark, check NSF's site." With your data, it could confirm the certification in seconds and show shoppers when a mark on an older label isn't backed by a current listing.
-
-Would NSF consider providing an API or a regular data export (CSV/Excel) of Certified for Sport listings, and ideally NSF/ANSI 173 finished products? For each listing we'd need the brand, product, flavor, form, size, country, status and listing link, plus UPC and tested lot numbers if possible.
-
-In return we will:
-- show "Verified with NSF on [date]" with a link to your official listing;
+If you're open to it, we would:
+- link every listing to your official page, with the date we last checked it;
 - update on your schedule and remove anything that leaves your list;
-- never extend a certification to a different flavor, size or formula than the one you list;
-- describe the program exactly as NSF does, and use your logo only with your approval.
+- never apply a certification to a different flavor, size or formula than the one you list;
+- describe the program exactly the way NSF does, and only use your logo with your approval.
 
-Could we set up a quick conversation? I'm happy to share a private preview.
+Is there someone I could talk to about this? Happy to send a preview link.
 
 Thanks,
 Tony
@@ -53,24 +45,25 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 2. LGC (Informed Sport / Informed Choice / Informed Protein)
 **To:** wetestyoutrust@lgcgroup.com
-**Subject:** Your mark is on 550+ labels. Can shoppers check the batch?
-*(alt: We test, you trust: helping shoppers find the trust part)*
+**Subject:** Question about Informed Sport / Informed Choice product data
 
 Hi INFORMED team,
 
-"We test, you trust" sums up why I'm writing. Your testing only protects people if they can find it when they're choosing a product, and right now most never do.
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-Among supplements currently on the market in the NIH Dietary Supplement Label Database, more than 550 products show an Informed Choice mark on their label and 142 show Informed Sport. More than 5,000 others just say "third-party tested" without saying who tested them or for what. To a shopper these all look the same. Very few know that Informed Sport tests every batch while other programs test once a year, or that the tub in their hand might come from a batch nobody tested.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-So I built Supplement Check at BodyMath (bodymath.io). It's a free tool where anyone can search a product, brand or barcode, type in the batch number from their tub, and see whether that exact batch was tested, by whom, and what the program covers.
+One of the main features is a batch check: someone types in the batch number from their tub and sees whether that batch was tested. Your supplement search isn't open to automated access, and we haven't tried to get around that, so I'm asking directly.
 
-I built it to be neutral on purpose: no ads, no affiliate links, no paid placements, no made-up "quality scores". It never says "certified" unless the certifier's own data confirms it, and every result links back to the official listing as the source of truth.
+Would LGC be open to providing an API or a regular export for Informed Sport, Informed Choice and Informed Protein? We'd need the brand, product, flavor, region, status and product page link, plus tested batch numbers and test dates.
 
-Your supplement search isn't open to automated access, and we haven't tried to get around that. Instead, I'd like to ask for an authorized feed. Could LGC provide an API or a regular export for Informed Sport, Informed Choice and Informed Protein? We'd need the brand, product, flavor, region, status and product page link, plus tested batch numbers and test dates.
+If you're open to it, we would:
+- describe each program the way you do (Informed Sport as every-batch banned-substance testing, Informed Choice as regular blind retail testing), and not claim testing your programs don't cover;
+- link every record back to your listing;
+- update on your schedule;
+- only use your logo in line with your brand standards.
 
-We'll describe each program the way you do: Informed Sport as every-batch banned-substance testing, Informed Choice as regular blind retail testing. We won't claim label-accuracy or heavy-metal testing your programs don't include. Every record will link back to your listing, be updated on your schedule, and use your logo only per your brand standards.
-
-Could we set up a quick call, or could you point me to the right person? I'm happy to share a private preview.
+Is there someone I could talk to about this? Happy to send a preview link.
 
 Thanks,
 Tony
@@ -80,24 +73,25 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 3. USP
 **To:** USPVerified@USP.org
-**Subject:** "USP grade" isn't USP Verified, but shoppers can't tell
-*(alt: 245 labels carry your Verified Mark. Can shoppers tell?)*
+**Subject:** Question about the USP Verified product list
 
 Hi USP Verification team,
 
-We share a goal: people should be able to trust that a supplement contains what its label says. I'm writing because the USP Verified Mark is getting lost in a sea of look-alike claims, and I'd like to help fix that.
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-Among supplements currently on the market in the NIH Dietary Supplement Label Database, 245 products show the USP Verified Mark on their label. Nearly 2,800 others mention USP in other ways, like "USP grade" or "meets USP standards". Most shoppers can't tell the difference, so a manufacturer's own wording gets the same trust as your audits and testing.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-So I built Supplement Check at BodyMath (bodymath.io). It's a free tool where anyone can search a product, brand or barcode and see whether it is actually USP Verified, what that verification covers (identity, strength, contaminants, dissolution, manufacturing), and why "USP grade" on a label isn't the same thing.
+A lot of labels say "USP grade" or "meets USP standards," and the tool explains that this isn't the same as the USP Verified Mark. Having your actual list would make that much clearer for people.
 
-I built it to be neutral on purpose: no ads, no affiliate links, no paid placements, no made-up "quality scores". It never says "verified" unless the verifier's own data confirms it, and every result links back to the official listing as the source of truth.
+quality-supplements.org blocks automated access, which we respect, so I'm asking directly. Would USP be open to sharing the current USP Verified dietary supplement list as a file or API, or under a simple data-use agreement? We'd need the product, brand, form, strength/variant, UPC if available, status, verified date and listing link.
 
-quality-supplements.org blocks automated access, which we respect. Could USP share the current USP Verified dietary supplement list as a file or API, or under a simple data-use agreement? We'd need the product, brand, form, strength/variant, UPC if available, status, verified date and listing link.
+If you're open to it, we would:
+- describe the program in USP's own words;
+- link each product to its USP listing;
+- update on your schedule;
+- never use the USP Verified Mark without written permission.
 
-We'll describe the program in USP's own words, link each product to USP, update on your schedule, and never use the USP Verified Mark without written permission.
-
-Who would be the right person to talk to? I'm happy to share a private preview.
+Who would be the right person to talk to? Happy to send a preview link.
 
 Thanks,
 Tony
@@ -107,24 +101,25 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 4. BSCG
 **To:** info@bscg.org
-**Subject:** Can a drug-tested athlete check their lot in 5 seconds?
-*(alt: "If a lot is not listed, it has not been tested." Can buyers check?)*
+**Subject:** Question about BSCG certified product and lot data
 
 Hi BSCG team,
 
-For a drug-tested athlete, soldier or first responder, one contaminated scoop can cost a career. I know that's why BSCG exists, and it's why I'm writing.
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-Among supplements currently on the market in the NIH Dietary Supplement Label Database, nearly 100 products show a BSCG mark on their label. More than 5,000 others just say "third-party tested" without saying who tested them or for what. Your database's rule, "if a lot is not listed it has not been tested", is exactly what people need to know. But it only protects them if they check, and most never visit your database before they buy.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-So I built Supplement Check at BodyMath (bodymath.io). It's a free tool where anyone can search a product, brand or barcode, enter the lot number from their container, and see whether that lot was tested, under which program, and what that program covers.
+Lot-level checks are a big part of it: someone enters the lot number from their container and sees whether that lot was tested. Your database is exactly that kind of information, so I wanted to ask about using it properly.
 
-I built it to be neutral on purpose: no ads, no affiliate links, no paid placements, no made-up "quality scores". It never says "certified" unless the certifier's own data confirms it, and every result links back to the official record as the source of truth.
+Would BSCG be open to providing an export or API of the certified product database? We'd need the program, brand, product, category, lot numbers, test dates, status and the link to each record.
 
-Could BSCG provide an export or API of the certified product database? We'd need the program, brand, product, category, lot numbers, test dates, status and the link to each record.
+If you're open to it, we would:
+- keep Certified Drug Free, Certified Quality and Certified GMP clearly separate;
+- never present ingredient or facility certification as certification of a finished product;
+- link to your records as the source of truth;
+- only use BSCG marks with your permission.
 
-We'll keep Certified Drug Free, Certified Quality and Certified GMP clearly separate. We'll never present ingredient or facility certification as certification of a finished product. We'll link to your records as the source of truth, and use BSCG marks only with your permission.
-
-Would you be open to a short call? I'm happy to share a private preview.
+Would you be open to a short call? Happy to send a preview link.
 
 Thanks,
 Tony
@@ -134,24 +129,25 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 5. SGS Nutrasource
 **Where:** https://info.nutrasource.ca/certifications-get-certified (fill in your details; paste this into the message box)
-**Subject line, if the form has one:** You publish your test results. Most shoppers never see them.
-*(alt: Putting IFOS results in front of the people buying fish oil)*
+**Subject line, if the form has one:** Question about certified product and report data
 
 Hi SGS Nutrasource Certifications team,
 
-You do something rare: you publish the actual test results. That's the most honest thing a shopper can see, and I'd like to help more people see it. (This isn't a certification enquiry for a product of ours; it's about data access.)
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-Among supplements currently on the market in the NIH Dietary Supplement Label Database, more than 100 products show the IFOS mark on their label. More than 5,000 others just say "third-party tested" without saying who tested them or for what. To a shopper these look the same, even though only one comes with published, lot-specific results for content, contaminants and freshness.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-So I built Supplement Check at BodyMath (bodymath.io). It's a free tool where anyone can search a product, brand or barcode and see whether it holds a current certification, what that program covers, and the measured results exactly as reported, with a link to your original report.
+This isn't a certification enquiry for a product of ours; it's about data access. Your certified product reports, with actual results by lot, are exactly what I'd want people to see.
 
-I built it to be neutral on purpose: no ads, no affiliate links, no paid placements, no made-up "quality scores". It never says "certified" unless the certifier's own data confirms it, and every result links back to the official report as the source of truth.
+Would you be open to providing an API or a regular export covering IFOS, IKOS, IAOS, IPRO, NutraStrong and the Creatine Verification Program? We'd need the brand, product, program, lot numbers, test dates, status and report links, plus the reported results (test, value, unit, limit) if possible.
 
-Could you provide an API or a regular export covering IFOS, IKOS, IAOS, IPRO, NutraStrong and the Creatine Verification Program? We'd need the brand, product, program, lot numbers, test dates, status and report links, and the reported results (test, value, unit, limit) if possible.
+If you're open to it, we would:
+- show results exactly as reported, with a link to the original report;
+- describe each program the way you publish it;
+- update on your schedule;
+- only use your marks with your permission.
 
-We'll show results exactly as reported, describe each program the way you publish it, and use your marks only with your permission.
-
-Could you put me in touch with the right person? I'm happy to share a private preview.
+Could you point me to the right person? Happy to send a preview link.
 
 Thanks,
 Tony
@@ -161,18 +157,17 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 6. ConsumerLab (optional)
 **To:** bizdev@consumerlab.com
-**Subject:** 5,000+ labels say "third-party tested." By whom?
-*(alt: Supplement labels vs. reality: a free tool, and a licensing question)*
+**Subject:** Licensing question: product test results
 
 Hi ConsumerLab team,
 
-You've spent years showing people that supplement labels and supplement contents don't always match. I'm working on the same problem from a different angle, and I'd like to explore working together.
+I'm Tony, and I run BodyMath (bodymath.io), a free fitness site. I've built a tool called Supplement Check: you search a supplement by name, brand or barcode, and it shows whether it's been independently tested or certified, who did it, and what it was actually tested for. It's free, with no ads, affiliate links or paid placements.
 
-I built Supplement Check at BodyMath (bodymath.io). It's a free, ad-free tool where anyone can search a supplement and see what independent testing evidence exists for it, who did the testing, and what it covered. More than 5,000 supplements on the market say "third-party tested" without saying who tested them or for what, and shoppers have no easy way to tell real evidence from marketing.
+Why I'm building it: figuring out whether a supplement has actually been tested is harder than it should be. Almost every label says "third-party tested" or has some kind of logo on it, and the only way to check is to go through each certifier's website one by one. Most people don't, so they end up trusting the label. I want checking to take a few seconds instead.
 
-Do you license individual product test results (product, lot, test date, results) for display with attribution and a link to your review? We'd label them clearly as ConsumerLab test results, not as certifications, and wouldn't reproduce subscriber content without a license.
+Do you license individual product test results (product, lot, test date, results) for display with attribution and a link to your review? We'd label them clearly as ConsumerLab test results, not certifications, and wouldn't reproduce subscriber content without a license.
 
-Is there someone I could talk with about terms and pricing?
+Is there someone I could talk to about terms and pricing?
 
 Thanks,
 Tony
