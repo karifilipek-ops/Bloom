@@ -8,7 +8,8 @@
     ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
     ["/creatine-calculator/", "Creatine Calculator"],
-    ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
+    ["/how-long-should-i-diet-calculator/", "How Long to Diet"],
+    ["/supplement-check/", "Supplement Check"]
   ];
 
   var here = location.pathname.replace(/index\.html$/, "");

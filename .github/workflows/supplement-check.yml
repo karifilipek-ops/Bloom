@@ -1,0 +1,68 @@
+name: Supplement Check data
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"          # weekly, Monday 09:17 UTC: check NIH for a new export and rebuild
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (check and validate, commit nothing)"
+        type: boolean
+        default: false
+  pull_request:
+    paths: ["supplement-check/**", "assets/js/sc/**", "api/**", ".github/workflows/supplement-check.yml"]
+  push:
+    branches: [main]
+    paths: ["supplement-check/pipeline/**", "assets/js/sc/**", "api/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supplement-check-data
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tests (synthetic fixtures only)
+        working-directory: supplement-check/pipeline
+        run: node --no-warnings --test test/*.test.mjs
+      - name: Validate registries, snapshots and lab reports
+        working-directory: supplement-check/pipeline
+        run: node --no-warnings cli.mjs check
+
+  sync:
+    needs: test
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Restore cached NIH export
+        uses: actions/cache@v4
+        with:
+          path: supplement-check/pipeline/.cache/dsld-csv.*
+          key: dsld-${{ github.run_id }}
+          restore-keys: dsld-
+      - name: Sync sources and rebuild
+        working-directory: supplement-check/pipeline
+        # Exits non-zero if a source is blocked by a guardrail or fails; the last good data stays in place.
+        run: node --no-warnings cli.mjs sync all ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Re-validate
+        working-directory: supplement-check/pipeline
+        run: node --no-warnings cli.mjs check && node --no-warnings cli.mjs status
+      - name: Commit refreshed data
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "supplement-check-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supplement-check/data supplement-check/sitemap.xml supplement-check/pipeline/state
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Supplement Check: data sync $(date -u +%Y-%m-%d)"
+          git push

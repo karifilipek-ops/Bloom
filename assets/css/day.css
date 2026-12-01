@@ -421,6 +421,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .tile.hot .ic { opacity: .9; }
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
 .tile[hidden] { display: none; }
+.tile.wide { grid-column: 1 / -1; }                                    /* Supplement Check: a tool, not a calculator, spans the row */
 .foot { margin: 18px 0 0; text-align: center; color: var(--dim); font-family: var(--vt); font-size: var(--fs-xs); line-height: 1; }
 .foot i { display: inline-block; width: 4px; height: 4px; margin: 0 8px; vertical-align: 2px; background: var(--dim); }
 

@@ -1,0 +1,16 @@
+{
+  "name": "supplement-check-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Data pipeline for BodyMath Supplement Check. No dependencies: Node 22+ built-ins only (node:sqlite, node:test, fetch).",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "sync": "NODE_USE_ENV_PROXY=1 node --no-warnings cli.mjs sync all",
+    "sync:dry": "NODE_USE_ENV_PROXY=1 node --no-warnings cli.mjs sync all --dry-run",
+    "build": "node --no-warnings cli.mjs build",
+    "status": "node --no-warnings cli.mjs status",
+    "check": "node --no-warnings cli.mjs check",
+    "review": "node --no-warnings cli.mjs review list",
+    "test": "node --no-warnings --test test/*.test.mjs"
+  }
+}

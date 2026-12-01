@@ -15,6 +15,7 @@ muscle-gain-potential-calculator/index.html
 creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
 assets/js/layout.js                     Shared header nav + footer (edit the nav list here)
 assets/js/calc.js                       Helpers shared by the calculators
@@ -45,3 +46,16 @@ Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point i
 First run walks through a short setup (basics, gym & equipment, goals) stored in `db.profile`; it drives the exercise picker's equipment filter, default rep ranges, weekly set targets on the Levels tab, and the calendar's days-per-week goal. Sets can carry an optional RIR rating.
 
 Programs and user routines share one template shape and open in the same logger. Lift history is keyed by exercise, not by routine or program, so it survives switching programs. To ship a real Trainbloom program later, add it to `PROGRAMS` in `assets/js/lift.js` (or fetch that list from a server in the same shape).
+
+## Supplement Check
+
+`/supplement-check/` searches supplements, brands, ingredients and barcodes and shows what independent testing
+evidence exists for each product, who tested it and what for. It is still static: the search index is prebuilt
+JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Label Database by the pipeline in
+`supplement-check/pipeline/` (Node 22, no dependencies; see its README). Page code: `assets/js/sc/`,
+`assets/css/supplement-check.css`. Methodology page: `/supplement-check/methodology/`.
+
+- `api/supplement-check/submit.mjs`: optional Vercel Function for "Can't find your supplement?"; needs two env vars.
+- `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
+- `supplement-check/docs/`: source availability report and data-access outreach drafts.
+- `vercel.json`: cache headers for the search data.
