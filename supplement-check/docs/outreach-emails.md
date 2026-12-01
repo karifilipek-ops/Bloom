@@ -20,7 +20,8 @@ products currently on the market whose label statements mention each mark (see `
 
 ## 1. NSF
 **To:** certifiedforsport@nsf.org
-**Subject:** Helping shoppers actually check the NSF mark before they buy
+**Subject:** Your mark is on 135 labels. Can shoppers check it?
+*(alt: 135 labels show Certified for Sport. Who's checking?)*
 
 Hi NSF Certified for Sport team,
 
@@ -52,7 +53,8 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 2. LGC (Informed Sport / Informed Choice / Informed Protein)
 **To:** wetestyoutrust@lgcgroup.com
-**Subject:** Helping people check an Informed batch at the moment they buy
+**Subject:** Your mark is on 550+ labels. Can shoppers check the batch?
+*(alt: We test, you trust: helping shoppers find the trust part)*
 
 Hi INFORMED team,
 
@@ -78,7 +80,8 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 3. USP
 **To:** USPVerified@USP.org
-**Subject:** Helping shoppers tell "USP Verified" from "USP grade"
+**Subject:** "USP grade" isn't USP Verified, but shoppers can't tell
+*(alt: 245 labels carry your Verified Mark. Can shoppers tell?)*
 
 Hi USP Verification team,
 
@@ -104,7 +107,8 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 4. BSCG
 **To:** info@bscg.org
-**Subject:** Helping drug-tested athletes check a BSCG lot before they take it
+**Subject:** Can a drug-tested athlete check their lot in 5 seconds?
+*(alt: "If a lot is not listed, it has not been tested." Can buyers check?)*
 
 Hi BSCG team,
 
@@ -130,7 +134,8 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 5. SGS Nutrasource
 **Where:** https://info.nutrasource.ca/certifications-get-certified (fill in your details; paste this into the message box)
-**Subject line, if the form has one:** Helping shoppers see your published test results before they buy
+**Subject line, if the form has one:** You publish your test results. Most shoppers never see them.
+*(alt: Putting IFOS results in front of the people buying fish oil)*
 
 Hi SGS Nutrasource Certifications team,
 
@@ -156,7 +161,8 @@ BodyMath · bodymath.io · @trainbloom
 
 ## 6. ConsumerLab (optional)
 **To:** bizdev@consumerlab.com
-**Subject:** Licensing enquiry: independent test results in a free supplement-check tool
+**Subject:** 5,000+ labels say "third-party tested." By whom?
+*(alt: Supplement labels vs. reality: a free tool, and a licensing question)*
 
 Hi ConsumerLab team,
 
