@@ -64,5 +64,47 @@
       "source": "/ingest/(.*)",
       "destination": "https://us.i.posthog.com/$1"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/about-tony",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/team-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
