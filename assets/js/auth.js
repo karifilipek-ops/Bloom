@@ -50,6 +50,21 @@
     : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : "this app";
   var ONE_TAP_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
 
+  // ===================== LAUNCH SWITCH =====================
+  // false: accounts (save card, sign-in link, account menu, One Tap) only show on Vercel preview links,
+  //        and on the live site for a browser that has opened any page with ?accounts=1 (?accounts=0 undoes it).
+  // true:  accounts show for everyone on the live site.
+  var ACCOUNTS_LIVE = false;
+  // =========================================================
+  var LIVE_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
+  var flag = new URLSearchParams(location.search).get("accounts");
+  if (flag === "1") set("bm.accounts", "1");          // sticky, so it survives moving between pages and the trip to Google
+  if (flag === "0") del("bm.accounts");
+  if (!(ACCOUNTS_LIVE || !LIVE_HOST || get("bm.accounts") === "1")) {
+    window.BMAuth = { enabled: false, user: function () { return null; } };
+    return;                                            // nothing else from this file runs: no UI, no Supabase, no Google
+  }
+
   var css = document.createElement("link");
   css.rel = "stylesheet"; css.href = "/assets/css/auth.css";
   document.head.appendChild(css);
@@ -106,6 +121,7 @@
 
   function onAuth(event, session) {
     var was = user;
+    authKnown = true;
     user = session && session.user ? session.user : null;
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
@@ -196,6 +212,18 @@
   var cards = [], done = {};
   var G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
+  // Where the card goes on each calculator: right after this part of the results.
+  var PLACE = {
+    tdee: ":scope > .big",                      // the TDEE number (before the breakdown, goal picker and activity table)
+    protein: ":scope > #r-basis",               // the protein targets and the line under them
+    vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
+    one_rep_max: ":scope > .big",               // the 1RM (before the percentage table)
+    strength_standards: ":scope > #r-lifts",    // overall level and each lift (before the standards table)
+    muscle_gain: ":scope > #gauge",             // the potential number and gauge (before the tables and timeline)
+    creatine: ":scope > .stats",                // the daily dose and its stats (before the loading tip)
+    diet_length: ":scope > .stats"              // weeks and stats (before the chart)
+  };
+
   function makeCard() {
     var results = document.getElementById("results");
     if (!calculator || !results) return;
@@ -203,8 +231,12 @@
     if (!card) {
       card = el("div", "bm-save ph-no-capture");
       card.setAttribute("aria-live", "polite");
-      var next = results.querySelector(".next-card");
-      if (next) results.insertBefore(card, next); else results.appendChild(card);
+      // Directly under the main result, above any long tables.
+      var after = PLACE[calculator] && results.querySelector(PLACE[calculator]);
+      var next = results.querySelector(":scope > .next-card");
+      if (after) after.insertAdjacentElement("afterend", card);
+      else if (next) results.insertBefore(card, next);
+      else results.appendChild(card);
       card.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("button");
         if (!b) return;
@@ -317,30 +349,54 @@
     }).catch(function () { /* One Tap is a bonus; the Google button still works */ });
   }
 
-  // ---------- account button (top right): only when signed in ----------
-  var acct = null;
+  // ---------- top right: "sign in" when signed out, their initial when signed in ----------
+  var acct = null, authKnown = !get(TOKEN_KEY);           // with a stored session, wait to hear if it's still valid
+  function signInHTML() {
+    return IN_APP
+      ? '<p class="bm-acct-note">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Open this page in Safari or Chrome to sign in.</p>' +
+        '<button type="button" class="bm-acct-out" data-act="copy">Copy link</button>'
+      : '<p class="bm-acct-note">Sign in to see and save results to your profile.</p>' +
+        '<button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button>';
+  }
   function renderAccount() {
-    if (!user) { if (acct) { acct.remove(); acct = null; } return; }
+    if (!authKnown) return;
     if (!acct) {
       acct = el("div", "bm-acct ph-no-capture");
-      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-haspopup="true"></button>' +
-        '<div class="bm-acct-menu" hidden><div class="bm-acct-who"></div><button type="button" class="bm-acct-out">Sign out</button></div>';
+      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-haspopup="true"></button><div class="bm-acct-menu" hidden></div>';
       document.body.appendChild(acct);
       var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
-      var open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
-      btn.addEventListener("click", function (e) { e.stopPropagation(); open(menu.hidden); });
-      document.addEventListener("click", function (e) { if (acct && !acct.contains(e.target)) open(false); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
-      acct.querySelector(".bm-acct-out").addEventListener("click", function () {
-        open(false);
-        client().then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
+      acct.open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (menu.hidden && !user && !IN_APP) client().catch(function () {});   // warm up so the Google button is instant
+        acct.open(menu.hidden);
+      });
+      document.addEventListener("click", function (e) { if (acct && !acct.contains(e.target)) acct.open(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && acct) acct.open(false); });
+      menu.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.act === "google") googleSignIn();
+        if (b.dataset.act === "copy") copyLink(b);
+        if (b.dataset.act === "out") {
+          acct.open(false);
+          client().then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
+        }
       });
     }
-    var email = user.email || "";
-    var initial = (email.charAt(0) || "?").toUpperCase();
-    acct.querySelector(".bm-acct-btn").textContent = initial;
-    acct.querySelector(".bm-acct-btn").setAttribute("aria-label", "Account menu");
-    acct.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
+    var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
+    acct.classList.toggle("in", !!user);
+    if (user) {
+      var email = user.email || "";
+      btn.textContent = (email.charAt(0) || "?").toUpperCase();
+      btn.setAttribute("aria-label", "Account menu");
+      menu.innerHTML = '<div class="bm-acct-who"></div><button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
+      menu.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
+    } else {
+      btn.textContent = "sign in";
+      btn.removeAttribute("aria-label");
+      menu.innerHTML = signInHTML();
+    }
   }
 
   // ---------- toast ----------
@@ -374,11 +430,13 @@
   } else if (oauth && oauth.error) {
     toast("Sign-in was cancelled.");
   }
-  if (get(TOKEN_KEY)) client().catch(function () {});
+  if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); });
+  if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
 
   // For analytics.js and for tests.
   window.BMAuth = {
     user: function () { return user ? { id: user.id } : null; },
+    enabled: true,
     inApp: IN_APP,
     queue: queue,
     calculator: calculator
