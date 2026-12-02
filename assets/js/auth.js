@@ -1,0 +1,386 @@
+// Accounts and saved results (Supabase). Loaded on every page by layout.js.
+//
+// Rules this file follows:
+// - Calculators stay fully public. Nobody has to sign in to use one.
+// - No anonymous Supabase users. A visitor who taps Save gets the result kept in this browser's local storage
+//   (key "bm.saveQueue") until they sign in; then it's uploaded to their account and the local copy is cleared,
+//   but only after the upload succeeded. Works the same for new and existing accounts.
+// - Every save is a snapshot: its own row, never edited.
+// - "Continue with Google" uses Supabase's redirect flow, so it works on preview links and the live site.
+//   Google One Tap is extra, only on bodymath.io / www.bodymath.io, and only after someone taps Save.
+// - In-app browsers (Instagram, TikTok, Facebook) block Google sign-in, so there we hide it and ask people to
+//   open the page in Safari or Chrome instead.
+// - Analytics only ever gets the Supabase user id (see analytics.js), never email, name, inputs or results.
+//
+// The Supabase library (assets/js/vendor/) is only downloaded when it's needed: someone is signed in, is
+// coming back from Google, or taps Save / sign in. Everyone else never loads it.
+(function () {
+  var SUPABASE_URL = "https://ibuoklisbfeomrtjedui.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD";   // public by design; the database's RLS rules protect the data
+  var GOOGLE_CLIENT_ID = "597421461456-tovsaoo1o4q713pk1kcfv97pfpa82haj.apps.googleusercontent.com";
+  var LIB = "/assets/js/vendor/supabase-js-2.119.0.js";
+  var TOKEN_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
+  var QUEUE_KEY = "bm.saveQueue";
+  var MAX_QUEUE = 20;
+  var MAX_JSON = 8192;                                   // the database refuses inputs/results bigger than 8 KB
+
+  // Calculator names saved in the database. The database accepts any lowercase name (so new tools need no
+  // database change); this list is what the site actually saves. Add new calculators here.
+  var CALCULATORS = {
+    "/calorie-calculator-tdee/": "tdee",
+    "/protein-calculator-1/": "protein",
+    "/vo2-max-calculator/": "vo2_max",
+    "/1-rep-max-calculator/": "one_rep_max",
+    "/strength-standards-calculator/": "strength_standards",
+    "/muscle-gain-potential-calculator/": "muscle_gain",
+    "/creatine-calculator/": "creatine",
+    "/how-long-should-i-diet-calculator/": "diet_length"
+  };
+  var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+
+  var page = location.pathname.replace(/index\.html$/, "");
+  if (page.slice(-1) !== "/") page += "/";
+  if (/^\/(lab|tools)\//.test(page)) return;
+  var calculator = CALCULATORS[page] || null;
+  if (calculator && !NAME_OK.test(calculator)) calculator = null;
+
+  var UA = navigator.userAgent || "";
+  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
+  var APP_NAME = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok"
+    : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : "this app";
+  var ONE_TAP_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
+
+  var css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "/assets/css/auth.css";
+  document.head.appendChild(css);
+
+  // ---------- small helpers ----------
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, v) { try { localStorage.setItem(key, v); return true; } catch (e) { return false; } }
+  function del(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function bytes(o) { try { return new Blob([JSON.stringify(o)]).size; } catch (e) { return JSON.stringify(o).length * 3; } }
+  function queue() { try { var q = JSON.parse(get(QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
+  function emit(type, detail) { document.dispatchEvent(new CustomEvent(type, { detail: detail })); }
+
+  // ---------- coming back from Google: take the one-time code out of the address bar right away ----------
+  // (layout.js already moved it into sessionStorage before analytics could see the URL; this is the fallback)
+  var params = new URLSearchParams(location.search);
+  var oauth = null;
+  try { oauth = JSON.parse(sessionStorage.getItem("bm.oauth") || "null"); sessionStorage.removeItem("bm.oauth"); } catch (e) {}
+  if (!oauth && (params.has("code") || params.has("error_description"))) {
+    oauth = { code: params.get("code"), error: params.get("error_description") };
+    ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { params.delete(k); });
+    var qs = params.toString();
+    history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  }
+
+  // ---------- Supabase (loaded on demand) ----------
+  var sbP = null, sb = null, user = null;
+  function client() {
+    if (sbP) return sbP;
+    sbP = new Promise(function (res, rej) {
+      if (window.supabase && window.supabase.createClient) return res();
+      var s = document.createElement("script");
+      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; rej(new Error("Couldn't load sign-in")); };
+      document.head.appendChild(s);
+    }).then(function () {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { flowType: "pkce", detectSessionInUrl: false, persistSession: true, autoRefreshToken: true, storageKey: TOKEN_KEY }
+      });
+      sb.auth.onAuthStateChange(function (event, session) {
+        // Supabase asks for this callback to stay synchronous; do the real work just after.
+        setTimeout(function () { onAuth(event, session); }, 0);
+      });
+      return sb;
+    });
+    return sbP;
+  }
+
+  function onAuth(event, session) {
+    var was = user;
+    user = session && session.user ? session.user : null;
+    if (user && (!was || was.id !== user.id)) {
+      emit("bm:signed-in", { id: user.id });
+      upload();
+    }
+    if (!user && was) emit("bm:signed-out", {});
+    renderAccount();
+    refreshCards();
+  }
+
+  // ---------- uploading saved results ----------
+  var uploading = null;
+  function upload(extra) {
+    // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
+    // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
+    if (uploading) return uploading.then(function () { return upload(extra); });
+    var q = queue();
+    var rows = q.concat(extra ? [extra] : []).filter(function (r) { return r && r.client_id && NAME_OK.test(r.calculator || ""); });
+    if (!rows.length || !user) return Promise.resolve({ saved: 0 });
+    var sent = rows.map(function (r) { return r.client_id; });
+    var body = rows.map(function (r) {
+      return { user_id: user.id, calculator: r.calculator, inputs: r.inputs || {}, results: r.results || {},
+               client_id: r.client_id, calculated_at: r.calculated_at || new Date().toISOString() };
+    });
+    uploading = client().then(function (c) {
+      return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
+      var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
+      if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
+      var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0; }).length;
+      if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
+      sent.forEach(function (id) { done[id] = true; });
+      refreshCards();
+      return { saved: rows.length };
+    }).catch(function (err) {
+      // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
+      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
+      throw err;
+    }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
+    return uploading;
+  }
+
+  function enqueue(row) {
+    var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
+    q.push(row);
+    if (q.length > MAX_QUEUE) q = q.slice(q.length - MAX_QUEUE);   // keep the newest
+    return set(QUEUE_KEY, JSON.stringify(q));
+  }
+
+  // ---------- reading a calculation off the page ----------
+  function snapshot() {
+    var form = document.getElementById("form"), results = document.getElementById("results");
+    var inputs = {}, out = {};
+    if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();   // never save a number mid count-up
+    if (form) {
+      form.querySelectorAll(".seg[data-name]").forEach(function (g) {
+        if (g.dataset.value != null) inputs[g.dataset.name] = g.dataset.value;
+      });
+      form.querySelectorAll("select[id]").forEach(function (e) { inputs[e.id] = e.value; });
+      form.querySelectorAll("input[id]").forEach(function (e) {
+        if (e.closest(".bm-save")) return;
+        if (e.type === "number" || e.type === "range") { if (e.value !== "") inputs[e.id] = parseFloat(e.value); }
+        else if (e.type === "checkbox") inputs[e.id] = e.checked;
+      });
+    }
+    if (results) {
+      results.querySelectorAll('[id^="r-"], [id^="g-"]').forEach(function (e) {
+        if (e.tagName === "INPUT" || e.closest("[hidden]")) return;
+        var t = (e.textContent || "").replace(/\s+/g, " ").trim();
+        if (t) out[e.id.replace(/-/g, "_")] = t.slice(0, 600);
+      });
+    }
+    // Stay under the database's 8 KB limit: drop the longest text first (big tables), never the headline numbers.
+    function fit(o) {
+      while (bytes(o) > MAX_JSON - 64) {
+        var longest = Object.keys(o).sort(function (a, b) { return String(o[b]).length - String(o[a]).length; })[0];
+        if (!longest) break;
+        delete o[longest];
+      }
+      return o;
+    }
+    return { inputs: fit(inputs), results: fit(out) };
+  }
+
+  // ---------- the "Save this to your profile" card, under each result ----------
+  var cards = [], done = {};
+  var G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+  function makeCard() {
+    var results = document.getElementById("results");
+    if (!calculator || !results) return;
+    var card = results.querySelector(".bm-save");
+    if (!card) {
+      card = el("div", "bm-save ph-no-capture");
+      card.setAttribute("aria-live", "polite");
+      var next = results.querySelector(".next-card");
+      if (next) results.insertBefore(card, next); else results.appendChild(card);
+      card.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("button");
+        if (!b) return;
+        e.preventDefault();                               // the card sits inside the calculator <form>
+        if (b.dataset.act === "save") save(card);
+        if (b.dataset.act === "google") googleSignIn();
+        if (b.dataset.act === "copy") copyLink(b);
+      });
+      cards.push(card);
+    }
+    card.dataset.cid = uuid();                            // a new calculation = a new snapshot
+    card.dataset.state = "idle";
+    card.dataset.at = new Date().toISOString();
+    drawCard(card);
+  }
+
+  function drawCard(card) {
+    var st = card.dataset.state, cid = card.dataset.cid;
+    if (done[cid]) st = card.dataset.state = "saved";
+    var html;
+    if (st === "saved") {
+      html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>';
+    } else if (st === "saving") {
+      html = '<div class="bm-save-k">Saving&hellip;</div><p>One second.</p>';
+    } else if (st === "local") {
+      html = '<div class="bm-save-k">Saved on this device</div>' +
+        (IN_APP
+          ? '<p>To keep it in your profile, open this page in Safari or Chrome and sign in there. Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser.</p>' +
+            '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="copy">Copy link</button></div>'
+          : '<p>Sign in to keep it in your profile. It&rsquo;s free.</p>' +
+            '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+    } else if (st === "error") {
+      html = '<div class="bm-save-k">Couldn&rsquo;t save just now</div><p>It&rsquo;s kept on this device and will upload next time. You can also try again.</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>';
+    } else {
+      html = '<div class="bm-save-k">Save this to your profile</div><p>Keep this result so you can come back to it later.</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+    }
+    card.innerHTML = html;
+  }
+
+  function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
+
+  function save(card) {
+    var snap = snapshot();
+    var row = { client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results,
+                calculated_at: card.dataset.at || new Date().toISOString() };
+    emit("bm:save-clicked", { calculator: calculator, signed_in: !!user });
+    if (user) {
+      card.dataset.state = "saving"; drawCard(card);
+      upload(row).then(function () { done[row.client_id] = true; card.dataset.state = "saved"; drawCard(card); },
+        function () { card.dataset.state = "error"; drawCard(card); });
+      return;
+    }
+    // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
+    enqueue(row);
+    card.dataset.state = "local"; drawCard(card);
+    if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); return; }
+    if (!IN_APP) {
+      client().catch(function () {});                     // warm up so "Continue with Google" is instant
+      oneTap();
+    }
+  }
+
+  function googleSignIn() {
+    if (IN_APP) return;
+    client().then(function (c) {
+      return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+    }).then(function (r) { if (r && r.error) throw r.error; }).catch(function () {
+      toast("Sign-in didn't start. Check your connection and try again.");
+    });
+  }
+
+  function copyLink(btn) {
+    var url = location.origin + location.pathname;
+    function ok() { btn.textContent = "Link copied"; setTimeout(function () { btn.textContent = "Copy link"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt("Copy this link:", url); });
+    else window.prompt("Copy this link:", url);
+  }
+
+  // ---------- Google One Tap (bodymath.io only, after Save) ----------
+  var tapShown = false;
+  function oneTap() {
+    if (!ONE_TAP_HOST || IN_APP || tapShown || user) return;
+    tapShown = true;
+    var raw = uuid() + uuid();
+    var hashP = crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    });
+    var gsiP = new Promise(function (res, rej) {
+      if (window.google && window.google.accounts && window.google.accounts.id) return res();
+      var s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    Promise.all([hashP, gsiP, client()]).then(function (v) {
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        nonce: v[0],                                      // Google gets the hash; Supabase gets the raw nonce to check it
+        use_fedcm_for_prompt: true,
+        itp_support: true,
+        cancel_on_tap_outside: true,
+        callback: function (resp) {
+          v[2].auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: raw }).then(function (r) {
+            if (r.error) toast("Sign-in didn't work. Try Continue with Google.");
+          });
+        }
+      });
+      window.google.accounts.id.prompt();
+    }).catch(function () { /* One Tap is a bonus; the Google button still works */ });
+  }
+
+  // ---------- account button (top right): only when signed in ----------
+  var acct = null;
+  function renderAccount() {
+    if (!user) { if (acct) { acct.remove(); acct = null; } return; }
+    if (!acct) {
+      acct = el("div", "bm-acct ph-no-capture");
+      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-haspopup="true"></button>' +
+        '<div class="bm-acct-menu" hidden><div class="bm-acct-who"></div><button type="button" class="bm-acct-out">Sign out</button></div>';
+      document.body.appendChild(acct);
+      var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
+      var open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+      btn.addEventListener("click", function (e) { e.stopPropagation(); open(menu.hidden); });
+      document.addEventListener("click", function (e) { if (acct && !acct.contains(e.target)) open(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+      acct.querySelector(".bm-acct-out").addEventListener("click", function () {
+        open(false);
+        client().then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
+      });
+    }
+    var email = user.email || "";
+    var initial = (email.charAt(0) || "?").toUpperCase();
+    acct.querySelector(".bm-acct-btn").textContent = initial;
+    acct.querySelector(".bm-acct-btn").setAttribute("aria-label", "Account menu");
+    acct.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
+  }
+
+  // ---------- toast ----------
+  var toastEl = null, toastT = 0;
+  function toast(msg) {
+    if (!toastEl) { toastEl = el("div", "bm-toast ph-no-capture"); toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 4200);
+  }
+
+  // ---------- wiring ----------
+  if (calculator) {
+    document.addEventListener("submit", function (e) {
+      if (!e.target || e.target.id !== "form") return;
+      setTimeout(function () {                            // after the page's own handler has drawn the result
+        var err = e.target.querySelector(".form-error");
+        var results = document.getElementById("results");
+        if (err && !err.hidden && err.textContent.trim()) return;
+        if (results && !results.hidden) makeCard();
+      }, 40);
+    });
+  }
+
+  // Load Supabase now only if it has something to do.
+  if (oauth && oauth.code) {
+    client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
+      if (r.error) toast("Sign-in didn't finish. Please try again.");
+    }).catch(function () { toast("Sign-in didn't finish. Please try again."); });
+  } else if (oauth && oauth.error) {
+    toast("Sign-in was cancelled.");
+  }
+  if (get(TOKEN_KEY)) client().catch(function () {});
+
+  // For analytics.js and for tests.
+  window.BMAuth = {
+    user: function () { return user ? { id: user.id } : null; },
+    inApp: IN_APP,
+    queue: queue,
+    calculator: calculator
+  };
+})();

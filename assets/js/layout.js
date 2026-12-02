@@ -1,5 +1,19 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
+  // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
+  // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
+  var qp = new URLSearchParams(location.search);
+  if (qp.has("code") || qp.has("error_description")) {
+    try { sessionStorage.setItem("bm.oauth", JSON.stringify({ code: qp.get("code"), error: qp.get("error_description") })); } catch (e) {}
+    ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { qp.delete(k); });
+    var rest = qp.toString();
+    history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+  }
+  // Accounts and saving results (see assets/js/auth.js).
+  var au = document.createElement("script");
+  au.src = "/assets/js/auth.js";
+  au.async = true;
+  document.head.appendChild(au);
   // Analytics on every page (see assets/js/analytics.js).
   var an = document.createElement("script");
   an.src = "/assets/js/analytics.js";

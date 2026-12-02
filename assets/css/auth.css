@@ -1,0 +1,52 @@
+/* Accounts: the "Save this to your profile" card, the account button and the toast. Loaded by auth.js. */
+
+/* Save card: a white tile, so it reads apart from the lavender "Next up" card under it */
+.bm-save {
+  margin-top: 26px; padding: 18px; text-align: center;
+  background: var(--tile, #fff); border: 1px solid var(--tile-edge, #d5d8ee); border-radius: 16px;
+  box-shadow: 0 5px 0 var(--tile-lip, #c8cce8);
+}
+.bm-save-k { font-family: var(--vt, monospace); font-size: 28px; line-height: 1.05; color: var(--text, #1d1b2e); }
+.bm-save p { font-family: var(--vt, monospace); font-size: 19px; line-height: 1.2; color: var(--ink-soft, #4d5170); margin: 6px auto 14px; max-width: 420px; }
+.bm-save p:last-child { margin-bottom: 0; }
+.bm-save-row { display: flex; justify-content: center; }
+.bm-save .bm-btn { font-size: 20px; padding: 8px 18px 7px; letter-spacing: 0; }
+
+/* Google's button: white, with their logo (their brand rules) */
+.bm-google {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  font: 500 15px/1 "Poppins", system-ui, -apple-system, sans-serif; color: #1f1f1f;
+  background: #fff; border: 1px solid #747775; border-radius: 999px; padding: 11px 18px;
+}
+.bm-google:hover { background: #f8f8fb; }
+.bm-google:active { background: #eef0f6; }
+.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 2px solid var(--accent, #bcb2f6); outline-offset: 2px; }
+
+/* Account button, top right, shown only while signed in */
+.bm-acct { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 60; }
+.bm-acct-btn {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer; padding: 0;
+  font-family: var(--vt, monospace); font-size: 24px; line-height: 1; color: var(--accent-ink, #1d1b2e);
+  background: var(--accent, #bcb2f6); border: 1px solid var(--accent-edge, #aa9ff0); box-shadow: 0 3px 0 var(--accent-lip, #8c80dc);
+}
+.bm-acct-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-lip, #8c80dc); }
+.bm-acct-menu {
+  position: absolute; right: 0; top: 48px; min-width: 200px; max-width: calc(100vw - 32px); padding: 12px; text-align: left;
+  background: var(--tile, #fff); border: 1px solid var(--tile-edge, #d5d8ee); border-radius: 12px; box-shadow: 0 4px 0 var(--tile-lip, #c8cce8);
+}
+.bm-acct-who { font-size: 13px; color: var(--muted, #6c7090); overflow-wrap: anywhere; margin-bottom: 10px; }
+.bm-acct-out {
+  width: 100%; cursor: pointer; font-family: var(--vt, monospace); font-size: 20px; line-height: 1; color: var(--text, #1d1b2e);
+  background: var(--tab, #fff); border: 1px solid var(--tile-edge, #d5d8ee); border-radius: 10px; box-shadow: 0 3px 0 var(--tab-lip, #c6cae6); padding: 8px 12px 7px;
+}
+.bm-acct-out:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tab-lip, #c6cae6); }
+
+/* Toast */
+.bm-toast {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 80; max-width: calc(100vw - 32px);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  font-family: var(--vt, monospace); font-size: 20px; line-height: 1.15; text-align: center; color: #fff;
+  background: var(--text, #1d1b2e); border-radius: 12px; padding: 10px 16px 9px;
+}
+.bm-toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .bm-toast { transition: none; } }

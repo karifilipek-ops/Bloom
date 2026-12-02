@@ -196,6 +196,7 @@ window.Bloom = (function () {
 
   return {
     bodyFat: bodyFat, LB_PER_KG: LB_PER_KG, $: $, $$: $$, num: num, fmt: fmt, seg: seg,
-    unitSystem: unitSystem, weightKg: weightKg, heightCm: heightCm, show: show, error: error, store: store
+    unitSystem: unitSystem, weightKg: weightKg, heightCm: heightCm, show: show, error: error, store: store,
+    finishCount: function () { if (countAnim) countAnim.finish(); }   // jump result numbers to their final values (used by Save)
   };
 })();
