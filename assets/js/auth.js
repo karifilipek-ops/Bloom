@@ -123,6 +123,7 @@
     var was = user;
     authKnown = true;
     user = session && session.user ? session.user : null;
+    if (user) signingIn = false;
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
       upload();
@@ -133,7 +134,7 @@
   }
 
   // ---------- uploading saved results ----------
-  var uploading = null;
+  var uploading = null, failed = {};
   function upload(extra) {
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
@@ -159,6 +160,8 @@
       refreshCards();
       return { saved: rows.length };
     }).catch(function (err) {
+      sent.forEach(function (id) { failed[id] = true; });
+      setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
       throw err;
@@ -224,7 +227,7 @@
     diet_length: ":scope > .stats"              // weeks and stats (before the chart)
   };
 
-  function makeCard() {
+  function makeCard(resume) {
     var results = document.getElementById("results");
     if (!calculator || !results) return;
     var card = results.querySelector(".bm-save");
@@ -247,15 +250,17 @@
       });
       cards.push(card);
     }
-    card.dataset.cid = uuid();                            // a new calculation = a new snapshot
-    card.dataset.state = "idle";
-    card.dataset.at = new Date().toISOString();
+    card.dataset.cid = resume ? resume.cid : uuid();      // a new calculation = a new snapshot
+    card.dataset.state = resume ? resume.state : "idle";
+    card.dataset.at = resume && resume.at || new Date().toISOString();
     drawCard(card);
   }
 
   function drawCard(card) {
     var st = card.dataset.state, cid = card.dataset.cid;
     if (done[cid]) st = card.dataset.state = "saved";
+    else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
+    else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
     var html;
     if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>';
@@ -287,6 +292,7 @@
     emit("bm:save-clicked", { calculator: calculator, signed_in: !!user });
     if (user) {
       card.dataset.state = "saving"; drawCard(card);
+      delete failed[row.client_id];
       upload(row).then(function () { done[row.client_id] = true; card.dataset.state = "saved"; drawCard(card); },
         function () { card.dataset.state = "error"; drawCard(card); });
       return;
@@ -303,6 +309,7 @@
 
   function googleSignIn() {
     if (IN_APP) return;
+    rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
     }).then(function (r) { if (r && r.error) throw r.error; }).catch(function () {
@@ -409,6 +416,68 @@
     toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 4200);
   }
 
+  // ---------- coming back from Google to where they left off ----------
+  // Going to Google reloads the page, which wipes the form and the result. So just before leaving we keep the
+  // calculation (inputs, the save card's id and whether it was already saved on this device) in local storage,
+  // and on the way back we refill the form, recalculate, and put the same save card back: "Saving…" while the
+  // upload runs, then "Saved ✓". Kept for 30 minutes, for this page only, and used once.
+  var RESUME_KEY = "bm.resume", RESUME_MAX_AGE = 30 * 60 * 1000;
+  var signingIn = !!(oauth && oauth.code);
+  function rememberPlace() {
+    var results = document.getElementById("results"), card = results && results.querySelector(".bm-save");
+    if (!calculator || !results || results.hidden || !card) { del(RESUME_KEY); return; }
+    var snap = snapshot();
+    var queued = queue().some(function (x) { return x.client_id === card.dataset.cid; });
+    set(RESUME_KEY, JSON.stringify({ page: page, t: Date.now(), cid: card.dataset.cid, at: card.dataset.at,
+      queued: queued || card.dataset.state === "saved", inputs: snap.inputs }));
+  }
+  function resumePlace() {
+    var r = null;
+    try { r = JSON.parse(get(RESUME_KEY) || "null"); } catch (e) {}
+    del(RESUME_KEY);
+    if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) return;
+    var form = document.getElementById("form");
+    if (!form) return;
+    var results = document.getElementById("results");
+    var inResults = function (e) { return results && results.contains(e); };
+    function apply(inside) {
+      Object.keys(r.inputs).forEach(function (k) {
+        var v = r.inputs[k];
+        var group = form.querySelector('.seg[data-name="' + k + '"]');
+        if (group) {
+          if (inResults(group) !== inside || group.dataset.value === String(v)) return;
+          var b = group.querySelector('button[data-value="' + String(v).replace(/"/g, "") + '"]');
+          if (b) b.click();                            // through the page's own handler (units, sex, ...)
+          return;
+        }
+        var el = document.getElementById(k);
+        if (!el || !form.contains(el) || inResults(el) !== inside) return;
+        if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
+    try {
+      apply(false);                                    // the form: choices first, then numbers (unit switches can rewrite numbers)
+      apply(false);
+      var state = r.queued ? (signingIn || user ? "saving" : "local") : "idle";
+      if (state === "saving" && !queue().some(function (x) { return x.client_id === r.cid; }) && !done[r.cid]) {
+        done[r.cid] = true;                            // already uploaded (this page beat us to it)
+      }
+      pendingResume = { cid: r.cid, at: r.at, state: state };
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      setTimeout(function () {
+        apply(true);                                   // controls inside the result (TDEE goal and pace)
+        var card = results && results.querySelector(".bm-save");
+        if (card && !results.hidden) {
+          if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();
+          card.scrollIntoView({ block: "center" });
+        }
+      }, 120);
+    } catch (e) { pendingResume = null; }
+  }
+  var pendingResume = null;
+
   // ---------- wiring ----------
   if (calculator) {
     document.addEventListener("submit", function (e) {
@@ -417,19 +486,25 @@
         var err = e.target.querySelector(".form-error");
         var results = document.getElementById("results");
         if (err && !err.hidden && err.textContent.trim()) return;
-        if (results && !results.hidden) makeCard();
+        var resume = pendingResume; pendingResume = null;
+        if (results && !results.hidden) makeCard(resume);
       }, 40);
     });
   }
 
   // Load Supabase now only if it has something to do.
+  function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
+  function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); }
   if (oauth && oauth.code) {
     client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
-      if (r.error) toast("Sign-in didn't finish. Please try again.");
-    }).catch(function () { toast("Sign-in didn't finish. Please try again."); });
+      if (r.error) signInFailed("Sign-in didn't finish." + keptNote());
+    }).catch(function () { signInFailed("Sign-in didn't finish." + keptNote()); });
   } else if (oauth && oauth.error) {
-    toast("Sign-in was cancelled.");
+    toast("Sign-in was cancelled." + keptNote());
   }
+  // The calculator page's own script runs after this file may have loaded, so wait for it before refilling the form.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(resumePlace, 0); });
+  else setTimeout(resumePlace, 0);
   if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); });
   if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
 
