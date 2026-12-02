@@ -101,6 +101,15 @@
           </div>
           <div class="hint">If 90%+ of your food comes from plant-based foods.</div>
         </div>
+        <div class="field full">
+          <span class="label">What's your goal?</span>
+          <div class="seg" data-name="goal">
+            <button data-value="cut" aria-pressed="true">Lose fat</button>
+            <button data-value="maintain">Maintain</button>
+            <button data-value="build">Build muscle</button>
+          </div>
+          <div class="hint">Your target is a little higher when you're losing fat, to protect muscle and keep hunger down.</div>
+        </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
 
@@ -250,6 +259,7 @@
       var sex = B.seg("sex", bodyFat.render);
       var age = B.seg("age");
       var plant = B.seg("plant");
+      var goal = B.seg("goal");
       // Workout hours slider (0-8+), mapped onto the original groups: 0-1, 2-3, 4-6, 7+ hrs.
       var hoursEl = document.getElementById("hours"), gymFill = document.getElementById("gym-fill");
       function hrs() { return Math.round(+hoursEl.value); }   // whole hours for the label and the math
@@ -275,6 +285,7 @@
 
       // Option values from the original calculator
       var GENDER = { m: 1, f: 0.9 };
+      var GOAL = { cut: 1.2, maintain: 1, build: 1 };       // protein needs rise a little in a calorie deficit
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -282,7 +293,7 @@
         var w = B.num("weight");
         if (!B.error(form, !(w > 0) ? "Please enter your weight." : "")) return;
 
-        var factor = (GENDER[sex()] + parseFloat(age()) + hours() + parseFloat(plant())) / 4;
+        var factor = (GENDER[sex()] + parseFloat(age()) + hours() + parseFloat(plant()) + GOAL[goal()]) / 5;
         var lbm = w - w * bodyFat.value() * 0.01;                      // lean body mass, in the units entered
         var min, max, opt;
         if (u === "metric") { min = lbm * 1.76; max = lbm * 2.65; opt = lbm * 2.2 * factor; }   // original kg formulas
