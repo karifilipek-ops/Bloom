@@ -633,16 +633,16 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 /* Pixel me in the footer (driven by layout.js): he pops up standing on the letter tops (12px below
    .by-wrap's top), walks to the end of the word, hops down, and ends up standing on the baseline
    (23px down) just after it. Drawn at exactly 2x, the same pixel size as the footer font. */
-.site-footer .by-wrap { padding-right: 64px; }   /* his final spot, so text + him stay centred together */
+.site-footer .by-wrap { padding-right: 50px; }   /* his final spot, so text + him stay centred together */
 /* .peek-clip's bottom edge is the top of the letters: while it clips, he's hidden behind the word. */
 .site-footer .peek-clip { position: absolute; left: 0; right: -60px; bottom: calc(100% - 11px); height: 140px; overflow: hidden; pointer-events: none; }
 .site-footer .peek-clip.free { overflow: visible; }
 .site-footer .peek-hole { position: absolute; display: none; width: 44px; height: 14px; background: url(/assets/img/peek-hole.png) 0 0 / 300% 100% no-repeat; image-rendering: pixelated; }
-.site-footer .peek { position: absolute; left: 0; bottom: -1px; width: 60px; height: 88px; opacity: 0; }
-/* Tiny: 48x88 art (+6px margin each side for his wave) at 1 CSS px per art pixel; 12 frames (6 poses x 2 facings) */
-.site-footer .peek-guy { width: 60px; height: 88px; background: url(/assets/img/peek-tiny.png?v=2) 0 0 / 1200% 100% no-repeat; image-rendering: pixelated; }
+.site-footer .peek { position: absolute; left: 0; bottom: -1px; width: 44px; height: 54px; opacity: 0; }
+.site-footer .peek-guy { width: 44px; height: 54px; background: url(/assets/img/peek-me.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; }
+.site-footer .peek-guy.flip { transform: scaleX(-1); }
 .site-footer .peek-shadow {
-  position: absolute; right: 14px; bottom: calc(100% - 25px); width: 32px; height: 3px; border-radius: 50%;
+  position: absolute; right: 12px; bottom: calc(100% - 25px); width: 24px; height: 3px; border-radius: 50%;
   background: rgba(30,26,40,.16); transform: scaleX(0); transition: transform .2s ease-out;
 }
 .site-footer .peek-shadow.on { transform: scaleX(1); }

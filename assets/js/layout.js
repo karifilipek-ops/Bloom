@@ -559,7 +559,7 @@
     peek.innerHTML = '<div class="peek-guy"></div>';
     var guy = peek.firstChild;
     var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
-    var PAD = 64, W = 60, H = 88, TICK = 1000 / 15;
+    var PAD = 50, H = 54, TICK = 1000 / 15;
     // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
     // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
     var ig = footer.querySelector(".by-ig-text");
@@ -582,11 +582,7 @@
       DROP = 0;
       shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
     }
-    // 12 frames: 0-5 facing right (popping up), 6-11 the same poses facing left, toward the text. Turning swaps the
-    // set (his head angles the other way) instead of mirroring him, so the camo on his pants never flips.
-    var cur = 0, turned = false;
-    function frame(n) { cur = n; guy.style.backgroundPosition = ((n + (turned ? 6 : 0)) * 100 / 11) + "% 0"; }
-    function turn() { turned = true; frame(cur); }
+    function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
     var bx = 0, by = 0;
     function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
     function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
@@ -611,11 +607,11 @@
     }
     function land(x2, quick) {
       clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-      if (quick) { turn(); idle(); return; }
+      if (quick) { guy.classList.add("flip"); idle(); return; }
       frame(CROUCH);
       setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
       setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
-      setTimeout(turn, TICK * 2 + 300);                                       // turn to face the text
+      setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
       setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
     }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -625,11 +621,11 @@
       geometry(); measure();
       var x2 = textW() + 4;
       var wr = wrap.getBoundingClientRect();              // centred under his feet, on the ground line (pixel-snapped)
-      hole.style.left = snap(x2 + W / 2 - 22, wr.left) + "px";
+      hole.style.left = snap(x2 + 22 - 22, wr.left) + "px";
       hole.style.top = snap(parseFloat(clip.style.top) + 140 - 7, wr.top) + "px";
       // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
       // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
-      var path = [[x2, 58], [x2, 22], [x2, -6], [x2, -16], [x2, -20], [x2, -16], [x2, -8]];   // the old 54px hop, scaled to his 88px
+      var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
       frame(STAND);
       pose(x2, H + 4);                                   // park him out of sight below the ground first
       // (measure() clears his transform, which would otherwise flash him at the left edge of the text)
