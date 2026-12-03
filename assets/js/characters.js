@@ -87,7 +87,7 @@
     },
     kiki: {
       name: "Kiki", w: 50, h: 88,
-      face: "S", eyes: [[18, 34, 2, 7], [30, 34, 2, 7]],
+      face: "S", eyes: [[18, 34, 3, 7], [29, 34, 3, 7]], exprWidth: 2, surprised: "taller",   // eyes ~1/8 of her face; other expressions keep their earlier size
       palette: { O: "#141213", H: "#f6ebb8", G: "#4a4648", S: "#f6b884", T: "#4a4648", B: "#6f8fd6", W: "#ffffff" },
       options: {
         hair: { label: "Hair", default: "blonde", choices: [
@@ -193,8 +193,8 @@
       ]
     },
     oobi: {
-      name: "Oobi", w: 37, h: 59,
-      face: "M", eyes: [[12, 26, 3, 7], [23, 26, 3, 7]],
+      name: "Oobi", w: 38, h: 59,
+      face: "M", eyes: [[12, 26, 3, 7], [23, 26, 3, 7]], surprised: "wider",
       palette: { O: "#0e100e", M: "#c5f5bd" },
       options: {
         body: { label: "Color", default: "mint", choices: [
@@ -203,105 +203,105 @@
           { id: "pink", label: "Pink", swatch: "#fbc0de", colors: { M: "#fbc0de" } } ] },
         antenna: { label: "Antenna", default: "bulb", choices: [
           { id: "bulb", label: "Bulb", rows: { 0: [
-            "................OOOOO................",
-            "...............OOOOOOO...............",
-            "...............OOMMMOOO..............",
-            "..............OOOMMMMOOO.............",
-            "..............OOMMMMMMOO.............",
-            "..............OOMMMMMMOO.............",
-            "..............OOMMMMMOOO.............",
-            "..............OOOMMMMOO..............",
-            "...............OOOMMOOO..............",
-            "................OOMMOO...............",
-            "................OOMMOO..............."
+            "................OOOOOO................",
+            "...............OOOOOOOO...............",
+            "...............OOMMMMOO...............",
+            "..............OOOMMMMOOO..............",
+            "..............OOMMMMMMOO..............",
+            "..............OOMMMMMMOO..............",
+            "..............OOMMMMMMOO..............",
+            "..............OOOMMMMOOO..............",
+            "...............OOOMMOOO...............",
+            "................OOMMOO................",
+            "................OOMMOO................"
           ] } },
           { id: "diamond", label: "Diamond", rows: { 0: [
-            ".................OOOO................",
-            "................OOOOOO...............",
-            "...............OOOMMOOO..............",
-            "..............OOOMMMMOOO.............",
-            ".............OOOMMMMMMOOO............",
-            ".............OOMMMMMMMMOO............",
-            ".............OOOMMMMMMOOO............",
-            "..............OOOMMMMOOO.............",
-            "...............OOOMMOOO..............",
-            "................OOMMOO...............",
-            "................OOMMOO..............."
+            ".................OOOO.................",
+            "................OOOOOO................",
+            "...............OOOMMOOO...............",
+            "..............OOOMMMMOOO..............",
+            ".............OOOMMMMMMOOO.............",
+            ".............OOMMMMMMMMOO.............",
+            ".............OOOMMMMMMOOO.............",
+            "..............OOOMMMMOOO..............",
+            "...............OOOMMOOO...............",
+            "................OOMMOO................",
+            "................OOMMOO................"
           ] } },
           { id: "star", label: "Star", rows: { 0: [
-            ".................OOOO................",
-            "................OOMMOO...............",
-            "...........OOOOOOMMMMOOOOOO..........",
-            "...........OMMMMMMMMMMMMMMO..........",
-            "...........OOOMMMMMMMMMMOOO..........",
-            ".............OOMMMMMMMMOO............",
-            ".............OOMMMMMMMMOO............",
-            ".............OMMMOOOOMMMO............",
-            ".............OOOOOMMOOOOO............",
-            "................OOMMOO...............",
-            "................OOMMOO..............."
+            ".................OOOO.................",
+            "................OOMMOO................",
+            "...........OOOOOOMMMMOOOOOO...........",
+            "...........OMMMMMMMMMMMMMMO...........",
+            "...........OOOMMMMMMMMMMOOO...........",
+            ".............OOMMMMMMMMOO.............",
+            ".............OOMMMMMMMMOO.............",
+            ".............OMMMOOOOMMMO.............",
+            ".............OOOOOMMOOOOO.............",
+            "................OOMMOO................",
+            "................OOMMOO................"
           ] } } ] }
       },
       grid: [
-        "................OOOOO................",
-        "...............OOOOOOO...............",
-        "...............OOMMMOOO..............",
-        "..............OOOMMMMOOO.............",
-        "..............OOMMMMMMOO.............",
-        "..............OOMMMMMMOO.............",
-        "..............OOMMMMMOOO.............",
-        "..............OOOMMMMOO..............",
-        "...............OOOMMOOO..............",
-        "................OOMMOO...............",
-        "................OOMMOO...............",
-        ".........OOOOOOOOOMMOOOOOOOOO........",
-        "........OOOOOOOOOOMMOOOOOOOOOO.......",
-        "......OOOOMMMMMMMMMMMMMMMMMMOOOO.....",
-        ".....OOOOMMMMMMMMMMMMMMMMMMMOOOOO....",
-        "....OOOMMMMMMMMMMMMMMMMMMMMMMMMOO....",
-        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMOOOO..",
-        "..OOOOMMMMMMMMMMMMMMMMMMMMMMMMMOOOOO.",
-        "..OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO.",
-        ".OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO.",
-        "OOOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO",
-        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
-        ".OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO.",
-        "..OOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOO.",
-        "..OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMOOOO.",
-        "...OOMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO..",
-        "...OOOOOMMMMMMMMMMMMMMMMMMMMMMOOOO...",
-        "....OOOOOOOOOOOOOMMMMOOOOOOOOOOOO....",
-        ".......OOOOOOOOOOMMMMOOOOOOOOOO......",
-        "...........OOOMMMMMMMMMMOOO..........",
-        "..........OOOMMMMMMMMMMMMOOO.........",
-        ".........OOOMMMMMMMMMMMMMMOOO........",
-        "........OOOMMMMMMMMMMMMMMMMOO........",
-        ".......OOOMMMMMMMMMMMMMMMMMOOO.......",
-        ".......OOMMMMOMMMMMMMMMOOMMMOO.......",
-        ".......OOMMMMOMMMMMMMMMOOMMMOO.......",
-        ".......OOMMMOOMMMMMMMMMOOOMMOO.......",
-        ".......OOOOOOOMMMMMMMMMOOOOOOO.......",
-        "........OOOOOOMMMMMMMMMMOOOOO........",
-        "............OOMMMMOOMMMMOO...........",
-        "...........OOOMMMMOOMMMMOO...........",
-        "...........OOMMMMMOOMMMMOOO..........",
-        "...........OOMMMMMOOMMMMMOO..........",
-        "...........OOMMMMMOOMMMMMOO..........",
-        "...........OOOMMMOOOMMMMOOO..........",
-        "............OOOOOOOOOOOOOO...........",
-        ".............OOOOO.OOOOOO............"
+        "................OOOOOO................",
+        "...............OOOOOOOO...............",
+        "...............OOMMMMOO...............",
+        "..............OOOMMMMOOO..............",
+        "..............OOMMMMMMOO..............",
+        "..............OOMMMMMMOO..............",
+        "..............OOMMMMMMOO..............",
+        "..............OOOMMMMOOO..............",
+        "...............OOOMMOOO...............",
+        "................OOMMOO................",
+        "................OOMMOO................",
+        ".........OOOOOOOOOMMOOOOOOOOO.........",
+        ".........OOOOOOOOOMMOOOOOOOOO.........",
+        ".........OOOOOOOOOMMOOOOOOOOO.........",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "OOOMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMOOO",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "...OOOMMMMMMMMMMMMMMMMMMMMMMMMMMOOO...",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        ".........OOOOOOOOMMMMOOOOOOOO.........",
+        ".........OOOOOOOOMMMMOOOOOOOO.........",
+        ".........OOOOOOOOMMMMOOOOOOOO.........",
+        ".........OOOMMMMMMMMMMMMMMOOO.........",
+        ".........OOOMMMMMMMMMMMMMMOOO.........",
+        ".........OOOMMMMMMMMMMMMMMOOO.........",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMMMMMMMMMMMMMMMMMMOOO......",
+        "......OOOMMMOOOMMMMMMMMOOOMMMOOO......",
+        "......OOOMMMOOOMMMMMMMMOOOMMMOOO......",
+        "......OOOMMMOOOMMMMMMMMOOOMMMOOO......",
+        ".........OOOOOOMMMOOMMMOOOOOO.........",
+        ".........OOOOOOMMMOOMMMOOOOOO.........",
+        ".........OOOOOOMMMOOMMMOOOOOO.........",
+        "............OOOMMMOOMMMOOO............",
+        "............OOOMMMOOMMMOOO............",
+        "............OOOMMMOOMMMOOO............",
+        "............OOOOOOOOOOOOOO............",
+        "............OOOOOOOOOOOOOO............",
+        "............OOOOOOOOOOOOOO............"
       ]
     }
   };
@@ -378,38 +378,44 @@
   // The eyes. Tiny (classic: true) uses exactly the footer Tiny's shapes on his 2x4 eyes. Kiki and Oobi have larger
   // eyes, so their expressions are drawn to scale from the eye's size: the "pen" is about 75% of the eye's width.
   function face(ctx, c, pal, ex) {
-    var mid = c.w / 2;
     ctx.fillStyle = EYE;
     function r(a, b, ww, hh) { ctx.fillRect(a, b, ww, hh); }
-    c.eyes.forEach(function (e) {
-      var x = e[0], y = e[1], w = e[2], h = e[3], left = x + w / 2 < mid;
-      if (c.classic) {                                  // Tiny: the footer shapes
+    if (c.classic) {                                     // Tiny: the footer Tiny's shapes, eye by eye
+      c.eyes.forEach(function (e) {
+        var x = e[0], y = e[1], w = e[2], h = e[3], left = x + w / 2 < c.w / 2;
         if (ex === "neutral" || ex === "surprised") r(x, y, w, h);
         if (ex === "blink") r(x - 1, y + 2, w + 1, 1);
         if (ex === "tired") r(x, y + 2, w, 2);
         if (ex === "happy") { r(x - 1, y + 2, 1, 1); r(x, y + 1, w, 1); r(x + w, y + 2, 1, 1); }
         if (ex === "effort") { var s = left ? 1 : -1; r(x, y + 1, 1, 1); r(x + s, y + 2, 1, 1); r(x, y + 3, 1, 1); }
-        return;
-      }
-      var pen = Math.max(1, Math.round(w * 0.75));
-      var cx = x + w / 2, cy = y + h / 2;
-      var bar = Math.round(2.5 * w) + 1;                // width of a closed eye (about 2.5 eyes wide, as on the sheets)
-      var bx = Math.round(cx - bar / 2);
-      if (ex === "neutral") r(x, y, w, h);
-      if (ex === "surprised") r(x - 1, y - 1, w + 2, h + 1);
-      if (ex === "blink") r(bx, Math.round(cy - pen / 2), bar, pen);
-      if (ex === "tired") r(bx, Math.round(y + h * 0.7 - pen / 2), bar, pen);
-      if (ex === "happy") {                             // ^
-        var half = (bar - 1) / 2, rise = Math.max(2, Math.round(bar / 2)), top = Math.round(cy - rise / 2);
-        for (var k = 0; k < bar; k++) r(bx + k, top + Math.round(Math.abs(k - half) / half * (rise - 1)), 1, pen + 1);
-      }
-      if (ex === "effort") {                            // > on the left eye, < on the right
-        var he = h, hh = (he - 1) / 2, depth = Math.max(2, Math.round(he / 2)), x0 = Math.round(cx - depth / 2);
-        for (var q = 0; q < he; q++) {
-          var dx = Math.round((hh - Math.abs(q - hh)) / hh * (depth - 1));
-          r(left ? x0 + dx : x0 + depth - 1 - dx, y + q, pen + 1, 1);
-        }
-      }
+      });
+      return;
+    }
+    // Kiki and Oobi: drawn to scale on the left eye, then mirrored onto the right eye, so every face is symmetric.
+    var L = c.eyes[0], R = c.eyes[1], rects = [];
+    function q(a, b, ww, hh) { rects.push([a, b, ww, hh]); }
+    var lx = L[0], ly = L[1], lw = L[2], lh = L[3];
+    var ew = c.exprWidth || lw;                          // eye width the closed / happy / effort shapes are sized from
+    var pen = Math.max(1, Math.round(ew * 0.75));
+    var cx = lx + lw / 2, cy = ly + lh / 2;
+    var bar = Math.round(2.5 * ew) + 1;                  // width of a closed eye (about 2.5 eyes wide, as on the sheets)
+    var bx = Math.round(cx - bar / 2);
+    if (ex === "neutral") q(lx, ly, lw, lh);
+    if (ex === "surprised") { if (c.surprised === "taller") q(lx, ly - 2, lw, lh + 4); else q(lx - 1, ly - 1, lw + 2, lh + 1); }
+    if (ex === "blink") q(bx, Math.round(cy - pen / 2), bar, pen);
+    if (ex === "tired") q(bx, Math.round(ly + lh * 0.7 - pen / 2), bar, pen);
+    if (ex === "happy") {                                // ^
+      var half = (bar - 1) / 2, rise = Math.max(2, Math.round(bar / 2)), top = Math.round(cy - rise / 2);
+      for (var k = 0; k < bar; k++) q(bx + k, top + Math.round(Math.abs(k - half) / half * (rise - 1)), 1, pen + 1);
+    }
+    if (ex === "effort") {                               // > on the left eye; the mirror gives < on the right
+      var hh = (lh - 1) / 2, depth = Math.max(2, Math.round(lh / 2)), x0 = Math.round(cx - depth / 2);
+      for (var t = 0; t < lh; t++) q(x0 + Math.round((hh - Math.abs(t - hh)) / hh * (depth - 1)), ly + t, pen + 1, 1);
+    }
+    var shift = (R[0] + R[2]) - (c.w - L[0]);            // 0 when the eyes sit symmetrically (Kiki and Oobi do)
+    rects.forEach(function (a) {
+      r(a[0], a[1], a[2], a[3]);
+      r(c.w - a[0] - a[2] + shift, a[1] + (R[1] - L[1]), a[2], a[3]);
     });
   }
 
