@@ -22,7 +22,17 @@
     tiny: {
       // Read pixel for pixel from the 48x88 Tiny file (same height and pixel density as Kiki); eyes moved to the face layer.
       name: "Tiny", w: 48, h: 88,
-      face: "S", eye: "#0a0a0a", eyes: [[16, 29, 3, 7], [29, 29, 3, 7]], exprWidth: 2, surprised: "slightly",   // eyes one pixel taller top and bottom
+      face: "S", eye: "#0a0a0a", eyes: [[16, 29, 3, 7], [29, 29, 3, 7]],
+      // His six expressions, read off his master reference sheet: the LEFT eye's pixels as [x, y, w, h];
+      // the right eye is the mirror image. The mouth (surprised only) is drawn as is.
+      faces: {
+        neutral: [[16, 29, 3, 7]],
+        blink: [[14, 31, 6, 2]],
+        tired: [[14, 32, 7, 3]],
+        surprised: [[16, 27, 3, 8]],
+        effort: [[14, 27, 2, 1], [14, 28, 3, 1], [15, 29, 3, 1], [16, 30, 3, 1], [17, 31, 3, 1], [16, 32, 3, 1], [15, 33, 3, 1], [14, 34, 3, 1], [14, 35, 2, 1]],
+        happy: [[16, 28, 3, 1], [15, 29, 5, 1], [14, 30, 7, 1], [12, 31, 10, 1], [12, 32, 3, 2], [19, 32, 3, 2]]
+      },
       mouth: [23, 38, 2, 3],                               // only for "surprised"
       palette: { O: "#0a0a0a", H: "#501800", S: "#f0a868", T: "#202020", P: "#b8a868", p: "#6a6628", b: "#58301c", W: "#ffffff" },
       options: {
@@ -421,6 +431,10 @@
   function face(ctx, c, pal, ex) {
     ctx.fillStyle = c.eye || EYE;
     function r(a, b, ww, hh) { ctx.fillRect(a, b, ww, hh); }
+    if (c.faces) {                                       // drawn pixel for pixel (Tiny): left eye as given, right eye mirrored
+      (c.faces[ex] || c.faces.neutral).forEach(function (q) { r(q[0], q[1], q[2], q[3]); r(c.w - q[0] - q[2], q[1], q[2], q[3]); });
+      return;
+    }
     if (c.classic) {                                     // Tiny: the footer Tiny's shapes, eye by eye
       c.eyes.forEach(function (e) {
         var x = e[0], y = e[1], w = e[2], h = e[3], left = x + w / 2 < c.w / 2;
