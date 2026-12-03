@@ -639,9 +639,8 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .peek-clip.free { overflow: visible; }
 .site-footer .peek-hole { position: absolute; display: none; width: 44px; height: 14px; background: url(/assets/img/peek-hole.png) 0 0 / 300% 100% no-repeat; image-rendering: pixelated; }
 .site-footer .peek { position: absolute; left: 0; bottom: -1px; width: 60px; height: 88px; opacity: 0; }
-/* Tiny: 48x88 art (+6px margin each side for his wave) at 1 CSS px per art pixel, 6 frames */
-.site-footer .peek-guy { width: 60px; height: 88px; background: url(/assets/img/peek-tiny.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; }
-.site-footer .peek-guy.flip { transform: scaleX(-1); }
+/* Tiny: 48x88 art (+6px margin each side for his wave) at 1 CSS px per art pixel; 12 frames (6 poses x 2 facings) */
+.site-footer .peek-guy { width: 60px; height: 88px; background: url(/assets/img/peek-tiny.png?v=2) 0 0 / 1200% 100% no-repeat; image-rendering: pixelated; }
 .site-footer .peek-shadow {
   position: absolute; right: 14px; bottom: calc(100% - 25px); width: 32px; height: 3px; border-radius: 50%;
   background: rgba(30,26,40,.16); transform: scaleX(0); transition: transform .2s ease-out;

@@ -582,7 +582,11 @@
       DROP = 0;
       shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
     }
-    function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
+    // 12 frames: 0-5 facing right (popping up), 6-11 the same poses facing left, toward the text. Turning swaps the
+    // set (his head angles the other way) instead of mirroring him, so the camo on his pants never flips.
+    var cur = 0, turned = false;
+    function frame(n) { cur = n; guy.style.backgroundPosition = ((n + (turned ? 6 : 0)) * 100 / 11) + "% 0"; }
+    function turn() { turned = true; frame(cur); }
     var bx = 0, by = 0;
     function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
     function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
@@ -607,11 +611,11 @@
     }
     function land(x2, quick) {
       clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-      if (quick) { guy.classList.add("flip"); idle(); return; }
+      if (quick) { turn(); idle(); return; }
       frame(CROUCH);
       setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
       setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
-      setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
+      setTimeout(turn, TICK * 2 + 300);                                       // turn to face the text
       setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
     }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
