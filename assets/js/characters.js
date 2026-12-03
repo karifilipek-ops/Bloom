@@ -247,6 +247,7 @@
       // Read pixel for pixel from his 49x88 files (bulb, diamond and star tips); eyes moved to the face layer.
       name: "Oobi", w: 49, h: 88,
       face: "M", eye: "#100c09", eyes: [[14, 43, 3, 9], [32, 43, 3, 9]], surprised: "wider",
+      mouth: [23, 54, 3, 3],                               // only for "surprised": centred, 2 px under his eyes like Tiny's
       palette: { O: "#141213", M: "#c6fbc0" },
       options: {
         body: { label: "Color", default: "mint", choices: [
