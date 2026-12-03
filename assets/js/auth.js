@@ -62,6 +62,7 @@
   if (flag === "0") del("bm.accounts");
   if (!(ACCOUNTS_LIVE || !LIVE_HOST || get("bm.accounts") === "1")) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
+    document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;                                            // nothing else from this file runs: no UI, no Supabase, no Google
   }
 
@@ -129,6 +130,7 @@
       upload();
     }
     if (!user && was) emit("bm:signed-out", {});
+    emit("bm:auth-change", {});
     renderAccount();
     refreshCards();
   }
@@ -263,7 +265,8 @@
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
     var html;
     if (st === "saved") {
-      html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>';
+      html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
+        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
     } else if (st === "saving") {
       html = '<div class="bm-save-k">Saving&hellip;</div><p>One second.</p>';
     } else if (st === "local") {
@@ -397,7 +400,8 @@
       var email = user.email || "";
       btn.textContent = (email.charAt(0) || "?").toUpperCase();
       btn.setAttribute("aria-label", "Account menu");
-      menu.innerHTML = '<div class="bm-acct-who"></div><button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
+      menu.innerHTML = '<div class="bm-acct-who"></div><a class="bm-acct-link" href="/profile/">Your profile</a>' +
+        '<button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
       menu.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
     } else {
       btn.textContent = "sign in";
@@ -494,7 +498,7 @@
 
   // Load Supabase now only if it has something to do.
   function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
-  function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); }
+  function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
   if (oauth && oauth.code) {
     client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
       if (r.error) signInFailed("Sign-in didn't finish." + keptNote());
@@ -505,15 +509,29 @@
   // The calculator page's own script runs after this file may have loaded, so wait for it before refilling the form.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(resumePlace, 0); });
   else setTimeout(resumePlace, 0);
-  if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); });
+  if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); emit("bm:auth-change", {}); });
   if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
 
   // For analytics.js and for tests.
+  // A message carried over a page change (e.g. after deleting an account), shown once.
+  try { var carried = sessionStorage.getItem("bm.toast"); if (carried) { sessionStorage.removeItem("bm.toast"); setTimeout(function () { toast(carried); }, 300); } } catch (e) {}
+
   window.BMAuth = {
     user: function () { return user ? { id: user.id } : null; },
+    // For the profile page (profile.js):
+    known: function () { return authKnown && !signingIn; },
+    email: function () { return user && user.email || ""; },
+    client: client,
+    signInHTML: signInHTML,
+    signIn: googleSignIn,
+    copyLink: copyLink,
+    toast: toast,
+    signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },
+    forget: function () { del(QUEUE_KEY); del(RESUME_KEY); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,
     queue: queue,
     calculator: calculator
   };
+  emit("bm:auth-ready", {});
 })();

@@ -1,0 +1,83 @@
+/* The profile page (/profile/). Uses the daylight look from day.css: the island tiles are .calc. */
+.profile { display: grid; gap: 22px; margin: 4px 0 56px; }
+.profile .calc { margin: 0; }
+.pf-who { text-align: center; font-family: var(--vt); font-size: var(--fs-s); color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+.pf-email { color: var(--text); }
+
+/* one tile per calculator */
+.pf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.pf-head .px { height: 28px; width: auto; opacity: .88; flex: none; }
+.pf-head h2 { margin: 0; flex: 1; text-align: left; font-size: 26px; }
+.pf-count { font-family: var(--vt); font-size: 18px; color: var(--muted); white-space: nowrap; }
+.pf-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pf-big { font-family: var(--vt); font-size: 46px; line-height: 1; color: var(--text); }
+.pf-big small { font-size: 22px; color: var(--muted); }
+.pf-date { font-family: var(--vt); font-size: 19px; color: var(--muted); }
+.pf-sub, .pf-in { font-family: var(--vt); font-size: 19px; line-height: 1.2; margin: 8px 0 0; }
+.pf-sub { color: var(--text); }
+.pf-in { color: var(--ink-soft); }
+
+/* trend line: neutral ink, no good/bad colours */
+.pf-trend { display: block; width: 100%; height: 64px; margin: 16px 0 4px; background: var(--tile); border: 1px solid var(--tile-edge); border-radius: 12px; box-shadow: 0 3px 0 var(--tile-lip); }
+.pf-trend polyline { stroke: var(--ink-soft); stroke-width: 2; }
+.pf-trend rect { fill: var(--text); }
+
+/* history list */
+.pf-h { font-family: var(--vt); font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); margin: 18px 0 6px; }
+.pf-hist { list-style: none; margin: 0; padding: 0; background: var(--tile); border: 1px solid var(--tile-edge); border-radius: 12px; box-shadow: 0 3px 0 var(--tile-lip); }
+.pf-row { display: grid; grid-template-columns: 6.5em 1fr 34px; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; font-family: var(--vt); font-size: 20px; line-height: 1.1; }
+.pf-hist .pf-row + .pf-row { border-top: 1px solid var(--line); }
+.pf-d { color: var(--ink-soft); }
+.pf-vc { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; min-width: 0; }
+.pf-v { color: var(--text); }
+.pf-c { color: var(--ink-soft); white-space: nowrap; text-align: right; }   /* ▲ ▼ stay the same neutral colour */
+.pf-del {
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--muted); background: none; border: 1px solid transparent; border-radius: 8px;
+}
+.pf-del:hover, .pf-del:focus-visible { color: var(--text); border-color: var(--tile-edge); background: var(--lav-soft); outline: none; }
+.pf-one { display: flex; justify-content: flex-end; margin-top: 6px; }
+.pf-row.pf-ask, div.pf-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 10px 10px 12px; background: var(--lav-soft); border-radius: 12px; }
+.pf-hist .pf-ask { border-radius: 0; }
+.pf-ask-btns, .pf-zap-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+div.pf-ask { margin-top: 10px; border: 1px solid var(--tile-edge); }
+
+/* small buttons (confirm steps) */
+.pf-mini {
+  font-family: var(--vt); font-size: 19px; line-height: 1; cursor: pointer; color: var(--text);
+  background: var(--tab); border: 1px solid var(--tile-edge); border-radius: 10px; box-shadow: 0 3px 0 var(--tab-lip); padding: 7px 12px 6px;
+}
+.pf-mini:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tab-lip); }
+.pf-mini.pf-danger { color: #fff; background: var(--text); border-color: var(--text); box-shadow: 0 3px 0 #000; }
+.pf-mini:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.pf-again { display: inline-block; margin-top: 16px; font-family: var(--vt); font-size: 20px; color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--ink-soft); }
+.pf-btn { font-size: 20px; padding: 8px 18px 7px; letter-spacing: 0; text-decoration: none; display: inline-block; }
+
+/* empty / signed out */
+.pf-empty, .pf-signin { text-align: center; }
+.pf-empty p, .pf-signin p { font-family: var(--vt); font-size: 20px; line-height: 1.2; color: var(--ink-soft); margin: 10px auto; max-width: 420px; }
+.pf-signin .bm-acct-note { font-family: var(--vt); font-size: 20px; max-width: 420px; margin: 10px auto 16px; }
+.pf-signin .bm-acct-out { max-width: 240px; }
+.pf-links { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pf-links a { display: block; font-family: var(--vt); font-size: 19px; color: var(--text); text-decoration: none; background: var(--tab); border: 1px solid var(--tile-edge); border-radius: 10px; box-shadow: 0 3px 0 var(--tab-lip); padding: 6px 10px 5px; }
+
+/* account */
+.pf-account { text-align: center; }
+.pf-account h2 { margin-bottom: 14px; }
+.pf-zap-open { display: block; margin: 18px auto 0; cursor: pointer; background: none; border: 0; padding: 4px; font-family: var(--vt); font-size: 19px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.pf-zap { margin-top: 18px; padding: 14px; text-align: left; background: var(--tile); border: 1px solid var(--tile-edge); border-radius: 12px; box-shadow: 0 3px 0 var(--tile-lip); }
+.pf-zap p { font-size: 14px; line-height: 1.5; color: var(--text); margin: 0 0 12px; }
+.pf-zap label { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 6px; }
+.pf-zap input {
+  width: 100%; box-sizing: border-box; margin-bottom: 12px; font-family: var(--vt); font-size: 22px; letter-spacing: .08em;
+  padding: 8px 10px; border: 1px solid var(--tile-edge); border-radius: 10px; background: var(--paper); color: var(--text);
+}
+.pf-zap input:focus { outline: 2px solid var(--accent); }
+.pf-zap-msg { margin: 12px 0 0 !important; color: var(--text); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .pf-big { font-size: 40px; }
+  .pf-row { grid-template-columns: 5.2em 1fr 34px; font-size: 19px; gap: 6px; padding-left: 10px; }
+  .pf-head h2 { font-size: 24px; }
+}
