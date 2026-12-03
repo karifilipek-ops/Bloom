@@ -1,0 +1,469 @@
+// The Trending Weight Tracker page (/trending-weight-tracker/). Behind the same launch switch as accounts.
+// Data: BMWeightStore (browser or account). Math: BMTrend (recomputed from the weigh-ins every time, never stored).
+// Charts: BMWeightChart. Words: BM_WEIGHT_COPY (weight-copy.js).
+// Rules: single weigh-ins stay neutral (no red, no up/down chips); only the trend's direction is coloured, and only
+// against the goal (in gain mode up is the good direction). No streaks. The character reacts to logging, not numbers.
+(function () {
+  var root = document.getElementById("tracker");
+  if (!root) return;
+  var C = window.BM_WEIGHT_COPY, S = window.BMWeightStore, T = window.BMTrend, P = window.BMProfile, CH = window.BMWeightChart;
+  var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, charSpec = null;
+  var ui = { range: "3M", demo: "trend", noteOpen: false, editDate: null, goalEdit: false, confirmDel: null, logLimit: 30, pastRows: 3, imp: null, notice: false };
+  var RANGES = { "1M": 30, "3M": 91, "6M": 182, "1Y": 365, All: Infinity };
+  var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
+  var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
+
+  // ---------- units and formatting ----------
+  function toKg(w, u) { return u === "kg" ? w : w * LB; }
+  function fromKg(kg) { return unit === "kg" ? kg : kg / LB; }
+  function fmt(v, dec) { return (Math.round(v * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: dec == null ? 1 : dec, maximumFractionDigits: 1 }); }
+  function fmtW(v) { return fmt(v) + " " + C.units[unit]; }
+  function fmtKg(kg) { return fmtW(fromKg(kg)); }
+  function fmtDelta(kg) { return fmt(Math.abs(fromKg(kg) - fromKg(0))) + " " + C.units[unit]; }
+  function signed(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)) + " " + C.units[unit]; }
+  function dayLabel(iso, withYear) { return P.day(new Date(iso + "T12:00:00"), withYear); }
+  function today() { return P.todayISO(); }
+  var esc = P.esc;
+  function goalUnitConv(v, u) { return u && u !== unit ? fromKg(toKg(v, u)) : v; }   // a goal number shown in the page's unit
+
+  // ---------- goal mode (the calorie goal leads when there is one) ----------
+  var FROM_CALORIE = { cut: "lose", bulk: "gain", recomp: "maintain" };
+  function lockedMode() { return S.mode === "account" && S.calorieGoal && FROM_CALORIE[S.calorieGoal] || null; }
+  function goalMode() { return lockedMode() || S.settings.goal_mode || null; }
+  // +1 when that direction of trend is toward the goal, -1 away, 0 neutral
+  function towards(deltaKg) {
+    var m = goalMode();
+    if (!m || m === "maintain" || Math.abs(fromKg(deltaKg) - fromKg(0)) < 0.05) return 0;
+    return (m === "lose" ? -deltaKg : deltaKg) > 0 ? 1 : -1;
+  }
+  function dirClass(deltaKg) { var t = towards(deltaKg); return t > 0 ? "wt-toward" : t < 0 ? "wt-away" : ""; }
+
+  // ---------- compute ----------
+  function recompute() {
+    res = S.entries.length ? T.compute(S.entries.map(function (e) { return { date: e.date, kg: toKg(e.weight, e.unit) }; }), { today: today() }) : null;
+  }
+  function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
+
+  // ---------- page ----------
+  function render() {
+    if (!A || !A.enabled) {
+      root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
+      return;
+    }
+    recompute();
+    var n = S.entries.length, h = "";
+    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p>" +
+      '<div class="seg wt-units" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></header>';
+    h += whereNote();
+    if (!n) h += demoCard();
+    h += logCard();
+    h += pastCard();
+    if (n) h += trendCard() + goalCard() + changeCard() + chartCard() + logbookCard() +
+      '<p class="wt-export"><button type="button" class="pf-link" data-act="export">' + esc(C.exportCsv) + "</button></p>";
+    root.innerHTML = h;
+    afterRender();
+  }
+
+  function whereNote() {
+    if (IN_APP) return '<div class="wt-where wt-inapp"><p>' + esc(C.inApp(APP)) + '</p><button type="button" class="pf-mini" data-act="copy">' + esc(C.copyLink) + "</button></div>";
+    if (S.mode === "local") return '<div class="wt-where"><p>' + esc(C.savedLocalSignIn) + ' <button type="button" class="pf-link" data-act="signin">' + esc(C.signInToKeep) + "</button></p></div>";
+    return "";
+  }
+
+  // a. demo (no data yet)
+  var DEMO = null;
+  function demoDays() {
+    if (DEMO) return DEMO;
+    var r = 7, w = 196, e = 0, out = [], t0 = T.dayNum(today()) - 89;
+    function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
+    for (var i = 0; i < 90; i++) {
+      w += i < 40 ? -1 / 7 : i < 60 ? 0 : -1.4 / 7;
+      e = 0.5 * e + 0.9 * (rnd() + rnd() + rnd() - 1.5) * 1.6;
+      if (rnd() < 0.85) out.push({ date: T.dateStr(t0 + i), kg: (w + e + (rnd() < 0.06 ? 2.5 : 0)) * LB });
+    }
+    DEMO = T.compute(out, { today: today() });
+    return DEMO;
+  }
+  function demoCard() {
+    return '<section class="pf-box wt-demo"><div class="pf-box-h"><h2>' + esc(C.demoLabel) + "</h2></div>" +
+      '<div class="seg" role="group" aria-label="' + esc(C.demoLabel) + '"><button type="button" data-demo="scale" aria-pressed="' + (ui.demo === "scale") + '">' + esc(C.demoScale) + "</button>" +
+      '<button type="button" data-demo="trend" aria-pressed="' + (ui.demo === "trend") + '">' + esc(C.demoTrend) + "</button></div>" +
+      '<div class="wt-chart" id="wt-demo-chart"></div><p class="pf-note">' + esc(C.demoCaption) + "</p></section>";
+  }
+
+  // b. quick log
+  function logCard() {
+    var d = ui.editDate || today(), e = S.find(d), tags = e ? e.tags : [], note = e ? e.note : "";
+    var open = ui.noteOpen || !!(e && (e.note || (e.tags && e.tags.length)));
+    var h = '<section class="pf-box wt-log"><div class="wt-log-top"><div class="wt-avatar" id="wt-avatar"></div><h2>' + esc(C.logTitle) + "</h2></div>" +
+      '<form data-form="log" novalidate><div class="wt-logrow">' +
+      '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
+      '<label class="wt-f wt-f-w"><span>' + esc(C.weight) + " (" + esc(C.units[unit]) + ')</span><input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></label></div>' +
+      '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
+      '<button type="button" class="pf-link wt-notebtn" data-act="note">' + esc(open ? C.hideNote : C.addNote) + "</button>" +
+      '<div class="wt-note"' + (open ? "" : " hidden") + '><div class="wt-tags">' +
+      Object.keys(C.tags).map(function (k) { return '<button type="button" class="wt-tag" data-tag="' + k + '" aria-pressed="' + (tags.indexOf(k) >= 0) + '">' + esc(C.tags[k]) + "</button>"; }).join("") +
+      '</div><input type="text" id="wt-notetext" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '" value="' + esc(note) + '"></div>' +
+      (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
+      '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p></form></section>';
+    return h;
+  }
+
+  // c. past weigh-ins + CSV import
+  function pastCard() {
+    var rows = "";
+    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
+    var h = '<details class="pf-box wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary><h2>' + esc(C.pastTitle) + "</h2></summary>" +
+      '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + "</button></div></form>" +
+      '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
+      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain" id="wt-file" hidden></label>' +
+      '<p class="pf-note">' + esc(C.importOr) + '</p><textarea id="wt-paste" rows="3" placeholder="2026-03-01, 182.4"></textarea>' +
+      '<div class="pf-btns"><button type="button" class="pf-mini" data-act="parse">' + esc(C.importPreview) + "</button></div>" + importPreview() + "</details>";
+    return h;
+  }
+
+  // d1. trend card
+  function trendCard() {
+    var latest = res.latest, ld = dayOf(latest.date), gap = latest.kg - ld.smoothed;
+    var rate = res.rateReady ? res.weeklyRate : null, rateTxt;
+    if (rate == null) rateTxt = '<p class="wt-rate wt-muted">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>";
+    else if (Math.abs(fromKg(rate) - fromKg(0)) < 0.1) rateTxt = '<p class="wt-rate">' + esc(C.steady) + "</p>";
+    else rateTxt = '<p class="wt-rate ' + dirClass(rate) + '"><b>' + esc(signed(rate)) + "</b> " + esc(C.perWeek) + "</p>";
+    var gapTxt = Math.abs(fromKg(gap) - fromKg(0)) < 0.05 ? C.gapOn : gap > 0 ? C.gapAbove(fmtDelta(gap)) : C.gapBelow(fmtDelta(gap));
+    var swingTxt = res.swing != null ? C.swing(fmt(fromKg(res.swing) - fromKg(0)) + " " + C.units[unit]) : C.swingSoon;
+    var recent = res.days.slice(-14), raw = recent.filter(function (d) { return d.weighin != null; }).map(function (d) { return d.weighin; });
+    var four = raw.length ? [[C.recentHigh, Math.max.apply(null, raw)], [C.latestWeighin, latest.kg], [C.trendNow, res.trend], [C.recentLow, Math.min.apply(null, raw)]] : [];
+    return '<section class="pf-box wt-trend"><div class="pf-box-h"><h2>' + esc(C.trendTitle) + "</h2></div>" +
+      '<div class="wt-big">' + esc(fmtKg(res.trend)) + "</div>" +
+      '<p class="wt-sub">' + esc(C.latest(fmtKg(latest.kg), dayLabel(latest.date))) + "</p>" + rateTxt +
+      (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : '<p class="wt-read">' + esc(gapTxt) + " " + esc(swingTxt) + "</p>") +
+      '<div class="wt-chart wt-mini" id="wt-mini"></div>' +
+      (four.length ? '<dl class="wt-four">' + four.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(fmtKg(f[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
+      "</section>";
+  }
+
+  // d2. goal / next milestone
+  function goalNumbers() {
+    var s = S.settings, u = s.weight_goal_unit;
+    return {
+      mode: goalMode(), target: s.weight_goal != null ? goalUnitConv(+s.weight_goal, u) : null,
+      start: s.goal_start != null ? goalUnitConv(+s.goal_start, u) : null,
+      step: s.milestone_step != null ? goalUnitConv(+s.milestone_step, u) : (unit === "kg" ? 5 : 10),
+      lo: s.goal_range_low != null ? goalUnitConv(+s.goal_range_low, u) : null, hi: s.goal_range_high != null ? goalUnitConv(+s.goal_range_high, u) : null
+    };
+  }
+  function goalCard() {
+    var g = goalNumbers(), lock = lockedMode(), trend = fromKg(res.trend);
+    if (ui.goalEdit) return goalForm(g, lock, trend);
+    var hasGoal = g.mode === "maintain" ? g.lo != null && g.hi != null : g.mode && g.target != null;
+    if (!hasGoal) {
+      return '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(C.goalTitle) + "</h2></div><p class=\"pf-note\">" + esc(C.noGoal) + "</p>" +
+        (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "") +
+        '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="goal-edit">' + esc(C.setGoal) + "</button></div></section>";
+    }
+    var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(g.mode === "maintain" ? C.goalTitle : C.milestoneTitle) + "</h2></div>";
+    if (g.mode === "maintain") {
+      var inside = trend >= g.lo && trend <= g.hi;
+      if (inside) {                                       // how long the trend has stayed inside
+        var days = 0;
+        for (var i = res.days.length - 1; i >= 0; i--) { var v = fromKg(res.days[i].smoothed); if (v >= g.lo && v <= g.hi) days++; else break; }
+        h += '<p class="wt-goalbig wt-toward">' + esc(C.inRange(days)) + "</p>";
+      } else h += '<p class="wt-goalbig">' + esc(trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p>";
+      h += '<p class="pf-note">' + esc(C.rangeLine(fmtW(g.lo), fmtW(g.hi))) + "</p>";
+    } else {
+      var down = g.mode === "lose", start = g.start != null ? g.start : trend;
+      if (down ? g.target >= start : g.target <= start) {           // target on the wrong side (e.g. the calorie goal changed direction)
+        h += '<p class="wt-goalbig">' + esc(lock && S.settings.goal_mode && S.settings.goal_mode !== lock ? C.targetMismatch : C.targetWrongSide(g.mode)) + "</p>";
+      } else {
+        var stones = [], m = start;
+        while (true) { m = down ? m - g.step : m + g.step; if (down ? m <= g.target : m >= g.target) { stones.push(g.target); break; } stones.push(m); if (stones.length > 200) break; }
+        var reached = stones.filter(function (x) { return down ? trend <= x : trend >= x; }).length;
+        if (reached >= stones.length) h += '<p class="wt-goalbig wt-toward">' + esc(C.goalReached) + "</p>";
+        else {
+          var next = stones[reached], prev = reached ? stones[reached - 1] : start;
+          var pct = Math.max(0, Math.min(100, Math.round((down ? prev - trend : trend - prev) / Math.abs(prev - next) * 100)));
+          h += '<p class="wt-goalbig">' + esc(C.milestoneNext(fmtW(next))) + "</p>" +
+            '<div class="wt-bar" role="img" aria-label="' + pct + '%"><i style="width:' + pct + '%"></i></div>' +
+            '<p class="wt-sub">' + esc(C.milestoneToGo(fmtW(Math.abs(trend - next)), pct)) + "</p>";
+        }
+        h += '<div class="wt-dots" aria-label="' + esc(C.milestoneDone(reached, stones.length)) + '">' + stones.map(function (x, i) { return '<i class="' + (i < reached ? "on" : "") + '" title="' + esc(fmtW(x)) + '"></i>'; }).join("") + "</div>" +
+          '<p class="pf-note">' + esc(C.milestoneDone(Math.min(reached, stones.length), stones.length)) + " · " + esc(C.targetLine(fmtW(g.target))) + "</p>";
+      }
+    }
+    if (lock) h += '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>";
+    return h + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="goal-edit">' + esc(C.editGoal) + "</button></div></section>";
+  }
+  function goalForm(g, lock, trend) {
+    var mode = ui.formMode || lock || g.mode || "lose";
+    var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(C.goalTitle) + '</h2></div><form data-form="goal" novalidate>' +
+      '<div class="pf-label wt-lbl">' + esc(C.modeLabel) + '</div><div class="seg" role="group">' +
+      ["lose", "gain", "maintain"].map(function (m) {
+        return '<button type="button" data-mode="' + m + '" aria-pressed="' + (mode === m) + '"' + (lock && lock !== m ? " disabled" : "") + ">" + esc(C.modes[m]) + "</button>";
+      }).join("") + "</div>" + (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "");
+    var v = function (x) { return x != null ? esc(+x.toFixed(1)) : ""; };
+    if (mode === "maintain") {
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.rangeLow) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-lo" value="' + v(g.lo != null ? g.lo : trend - 2) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
+    } else {
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-target" value="' + v(g.target) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" value="' + v(g.step) + '"></label></div>';
+    }
+    return h + '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">' + esc(C.save) + '</button><button type="button" class="pf-mini" data-act="goal-cancel">' + esc(C.cancel) + "</button>" +
+      (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
+  }
+
+  // d3. change
+  function changeCard() {
+    var c = res.change, cells = [[C.change7, c.d7], [C.change30, c.d30], [C.change90, c.d90], [C.changeStart, res.count > 1 ? c.start : null]];
+    return '<section class="pf-box wt-change"><div class="pf-box-h"><h2>' + esc(C.changeTitle) + '</h2></div><dl class="wt-four">' +
+      cells.map(function (x) { return "<div><dt>" + esc(x[0]) + '</dt><dd class="' + (x[1] != null ? dirClass(x[1]) : "") + '">' + esc(x[1] != null ? signed(x[1]) : C.notYet) + "</dd></div>"; }).join("") + "</dl></section>";
+  }
+
+  // d4. chart
+  function chartCard() {
+    return '<section class="pf-box wt-chartcard"><div class="pf-box-h"><h2>' + esc(C.chartTitle) + '</h2></div><div class="seg wt-ranges" role="group">' +
+      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") +
+      '</div><div class="wt-chart" id="wt-chart"></div><p class="wt-legend"><span class="wt-l-dot"></span>' + esc(C.legendScale) + '<span class="wt-l-line"></span>' + esc(C.legendTrend) +
+      (res.swing != null ? '<span class="wt-l-band"></span>' + esc(C.legendSwing) : "") + "</p></section>";
+  }
+
+  // d5. logbook
+  function logbookCard() {
+    var list = S.entries.slice().reverse(), shown = list.slice(0, ui.logLimit);
+    var rows = shown.map(function (e) {
+      var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
+      if (ui.confirmDel === e.date) {
+        return '<tr class="wt-ask"><td colspan="6">' + esc(C.confirmDelete(dayLabel(e.date, true))) + ' <button type="button" class="pf-mini pf-danger" data-act="del-yes" data-date="' + e.date + '">' + esc(C.del) +
+          '</button> <button type="button" class="pf-mini" data-act="del-no">' + esc(C.cancel) + "</button></td></tr>";
+      }
+      return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + "</td><td>" + (d ? esc(fmtKg(d.smoothed)) : "") +
+        "</td><td>" + (res.rateReady && d ? esc(signed(d.rate * 7)) : "—") + '</td><td class="wt-notecell">' + esc(note) + "</td>" +
+        '<td class="wt-acts"><button type="button" class="pf-link" data-act="edit" data-date="' + e.date + '">' + esc(C.edit) + '</button><button type="button" class="pf-link" data-act="del" data-date="' + e.date + '">' + esc(C.del) + "</button></td></tr>";
+    }).join("");
+    return '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + '</h2></div><div class="wt-tablewrap"><table class="wt-table"><thead><tr><th>' +
+      [C.colDate, C.colWeighin, C.colTrend, C.colRate, C.colNote, ""].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      (list.length > ui.logLimit ? '<p><button type="button" class="pf-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+  }
+
+  // ---------- charts and character after the HTML is in place ----------
+  function afterRender() {
+    var notes = {};
+    S.entries.forEach(function (e) { var t = (e.tags || []).map(function (x) { return C.tags[x] || x; }).concat(e.note ? [e.note] : []).join(" · "); if (t) notes[e.date] = t; });
+    var base = { conv: fromKg, unit: unit, fmtDay: dayLabel, fmtW: fmtW, copy: C };
+    var demo = root.querySelector("#wt-demo-chart");
+    if (demo) { var dd = demoDays(); CH.draw(demo, Object.assign({}, base, { days: dd.days, swing: ui.demo === "trend" ? dd.swing : null, showTrend: ui.demo === "trend", showRaw: true, interactive: true, label: C.demoLabel })); }
+    var mini = root.querySelector("#wt-mini");
+    if (mini && res) CH.draw(mini, Object.assign({}, base, { days: res.days.slice(-14), mini: true, trendClass: res.rateReady ? dirClass(res.weeklyRate) : "" }));
+    var big = root.querySelector("#wt-chart");
+    if (big && res) {
+      var nDays = RANGES[ui.range], days = isFinite(nDays) ? res.days.slice(-nDays) : res.days;
+      CH.draw(big, Object.assign({}, base, { days: days, swing: res.swing, notes: notes, interactive: true, trendClass: res.rateReady ? dirClass(res.weeklyRate) : "", label: C.chartTitle }));
+    }
+    var a = root.querySelector("#wt-avatar");
+    if (a && window.BMCharacters) { if (av) av.stop(); av = P.avatar(a, charSpec || { id: "tiny" }, 84); }
+  }
+
+  // ---------- actions ----------
+  function setErr(form, msg) { var e = form.querySelector(".pf-err"); if (e) { e.hidden = !msg; e.textContent = msg || ""; } }
+  function saveLog(form) {
+    var date = form.querySelector("#wt-date").value, w = parseFloat(form.querySelector("#wt-weight").value);
+    if (!(w > 0 && w < 1500)) return setErr(form, C.enterWeight);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return setErr(form, C.enterWeight);
+    if (date > today()) return setErr(form, C.futureDate);
+    var tags = Array.prototype.map.call(form.querySelectorAll(".wt-tag[aria-pressed=true]"), function (b) { return b.dataset.tag; });
+    var note = (form.querySelector("#wt-notetext") || {}).value || "";
+    var existed = !!S.find(date), hasNote = !!(note.trim() || tags.length);
+    var btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = C.saving;
+    if (av) av.effort(true);
+    S.upsert({ date: date, weight: w, unit: unit, note: note.trim(), tags: tags }).then(function () {
+      ui.editDate = null; ui.noteOpen = false;
+      if (hasNote && S.mode === "account" && !S.settings.notes_notice_seen) { ui.notice = true; S.saveSettings({ notes_notice_seen: true }).catch(function () {}); }
+      render(); if (av) av.happy();
+      A.toast(existed ? C.updated : C.saved);
+    }).catch(function () { btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, C.saveFailed); });
+  }
+  function savePast(form) {
+    var list = [];
+    form.querySelectorAll(".wt-pastrow").forEach(function (r) {
+      var d = r.children[0].value, w = parseFloat(r.children[1].value);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today() && w > 0 && w < 1500) list.push({ date: d, weight: w, unit: unit, note: (S.find(d) || {}).note || "", tags: (S.find(d) || {}).tags || [] });
+    });
+    if (!list.length) return;
+    S.upsert(list).then(function () { ui.pastRows = 3; ui.pastOpen = false; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); })
+      .catch(function () { A.toast(C.saveFailed); });
+  }
+  function saveGoal(form) {
+    var mode = ui.formMode || lockedMode() || goalNumbers().mode || "lose", trend = Math.round(fromKg(res.trend) * 10) / 10;
+    var num = function (id) { var el = form.querySelector(id); return el ? parseFloat(el.value) : NaN; };
+    var patch = { goal_mode: mode, weight_goal_unit: unit, preferred_unit: unit };
+    if (mode === "maintain") {
+      var lo = num("#wt-lo"), hi = num("#wt-hi");
+      if (!(lo > 0 && hi > 0 && lo < hi)) return setErr(form, C.rangeBad);
+      Object.assign(patch, { goal_range_low: lo, goal_range_high: hi, weight_goal: null, goal_start: null, milestone_step: null });
+    } else {
+      var target = num("#wt-target"), step = num("#wt-step");
+      if (!(target > 0 && target < 1500)) return setErr(form, C.enterWeight);
+      if (mode === "lose" ? target >= trend : target <= trend) return setErr(form, C.targetWrongSide(mode));
+      Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step > 0 ? Math.min(100, step) : (unit === "kg" ? 5 : 10), goal_range_low: null, goal_range_high: null });
+    }
+    S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
+      .catch(function () { setErr(form, C.saveFailed); });
+  }
+  function clearGoal() {
+    S.saveSettings({ goal_mode: null, weight_goal: null, goal_start: null, milestone_step: null, goal_range_low: null, goal_range_high: null })
+      .then(function () { ui.goalEdit = false; render(); A.toast(C.goalRemoved); }).catch(function () { A.toast(C.saveFailed); });
+  }
+  function exportCsv() {
+    if (!S.entries.length) return A.toast(C.exportEmpty);
+    var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(S.entries.map(function (e) {
+      var d = dayOf(e.date);
+      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.smoothed)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
+    }));
+    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "weigh-ins-" + today() + ".csv"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ---------- CSV import ----------
+  function parseCsv(text) {
+    var lines = String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return null;
+    // tab, then semicolon (files that use decimal commas like "80,5" separate columns with ";"), then comma
+    var delim = ["\t", ";", ","].filter(function (d) { return lines[0].indexOf(d) >= 0; })[0] || ",";
+    var rows = lines.map(function (l) { return l.split(delim).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); });
+    var head = rows[0].map(function (c) { return c.toLowerCase(); }), hasHeader = !head.some(function (c) { return /^-?\d+([.,]\d+)?$/.test(c); });
+    var dc = 0, wc = 1, unitHint = null;
+    if (hasHeader) {
+      head.forEach(function (c, i) { if (/date|day|time/.test(c)) dc = i; });
+      var wi = head.findIndex(function (c) { return /weight|kg|lb|lbs|pounds|kilo/.test(c); });
+      if (wi >= 0) wc = wi; else wc = dc === 0 ? 1 : 0;
+      var hw = head[wc] || "";
+      if (/\bkg|kilo/.test(hw)) unitHint = "kg"; else if (/\blb|pound/.test(hw)) unitHint = "lb";
+      var uc = head.findIndex(function (c) { return /^unit/.test(c); });
+      rows = rows.slice(1);
+      if (uc >= 0 && rows.length) { var u0 = (rows[0][uc] || "").toLowerCase(); if (/kg/.test(u0)) unitHint = "kg"; if (/lb/.test(u0)) unitHint = "lb"; }
+    }
+    var parsed = [], skipped = 0, ambiguous = false;
+    rows.forEach(function (r) {
+      var raw = r[dc] || "", w = parseFloat(String(r[wc] || "").replace(",", ".").replace(/[^\d.]/g, ""));
+      var m, d = null;
+      if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(raw))) d = { y: +m[1], a: +m[2], b: +m[3], iso: true };
+      else if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/.exec(raw))) { d = { y: +m[3] < 100 ? 2000 + +m[3] : +m[3], a: +m[1], b: +m[2] }; if (d.a <= 12 && d.b <= 12 && d.a !== d.b) ambiguous = true; }
+      else { var t = Date.parse(raw); if (isFinite(t)) { var dt = new Date(t); d = { y: dt.getFullYear(), a: dt.getMonth() + 1, b: dt.getDate(), iso: true }; } }
+      if (!d || !(w > 0 && w < 1500)) { skipped++; return; }
+      parsed.push({ d: d, w: w });
+    });
+    var ws = parsed.map(function (p) { return p.w; }).sort(function (a, b) { return a - b; }), med = ws[Math.floor(ws.length / 2)] || 0;
+    var unitGuess = unitHint || (med > 140 ? "lb" : med && med < 90 ? "kg" : null);
+    return { rows: parsed, skipped: skipped, ambiguous: ambiguous, order: "md", unit: unitGuess || unit, unitSure: !!unitGuess };
+  }
+  function importEntries() {
+    var imp = ui.imp; if (!imp) return [];
+    var seen = {};
+    imp.rows.forEach(function (p) {
+      var month = p.d.iso || imp.order === "md" ? p.d.a : p.d.b, day = p.d.iso || imp.order === "md" ? p.d.b : p.d.a;
+      if (month < 1 || month > 12 || day < 1 || day > 31) return;
+      var iso = p.d.y + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      if (iso > today() || !isFinite(T.dayNum(iso))) return;
+      seen[iso] = { date: iso, weight: p.w, unit: imp.unit };
+    });
+    return Object.keys(seen).sort().map(function (k) { return seen[k]; });
+  }
+  function importPreview() {
+    if (!ui.imp) return "";
+    var list = importEntries(), imp = ui.imp;
+    if (!list.length) return '<p class="pf-err">' + esc(C.importNothing) + "</p>";
+    var h = '<div class="wt-preview">' + '<div class="pf-label wt-lbl">' + esc(C.importUnit) + '</div><div class="seg" role="group"><button type="button" data-impunit="lb" aria-pressed="' + (imp.unit === "lb") + '">lb</button><button type="button" data-impunit="kg" aria-pressed="' + (imp.unit === "kg") + '">kg</button></div>';
+    if (imp.ambiguous) h += '<div class="pf-label wt-lbl">' + esc(C.importAmbiguous) + '</div><div class="seg" role="group"><button type="button" data-order="md" aria-pressed="' + (imp.order === "md") + '">' + esc(C.monthFirst) + '</button><button type="button" data-order="dm" aria-pressed="' + (imp.order === "dm") + '">' + esc(C.dayFirst) + "</button></div>";
+    h += '<table class="wt-table"><tbody>' + list.slice(0, 8).map(function (e) {
+      return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + "</td></tr>";
+    }).join("") + (list.length > 8 ? '<tr><td colspan="3">… +' + (list.length - 8) + "</td></tr>" : "") + "</tbody></table>";
+    if (imp.skipped) h += '<p class="pf-note">' + esc(C.importSkipped(imp.skipped)) + "</p>";
+    return h + '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="import">' + esc(C.importSave(list.length)) + '</button><button type="button" class="pf-mini" data-act="import-cancel">' + esc(C.cancel) + "</button></div></div>";
+  }
+
+  // ---------- events ----------
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b || !A) return;
+    var act = b.dataset.act;
+    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); render(); return; }
+    if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
+    if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
+    if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
+    if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
+    if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
+    if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
+    if (act === "signin") A.signIn();
+    if (act === "copy") A.copyLink(b);
+    if (act === "note") { var box = root.querySelector(".wt-note"); box.hidden = !box.hidden; ui.noteOpen = !box.hidden; b.textContent = box.hidden ? C.addNote : C.hideNote; }
+    if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
+    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); render(); }
+    if (act === "import-cancel") { ui.imp = null; render(); }
+    if (act === "import") {
+      var list = importEntries();
+      list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
+      S.upsert(list).then(function () { ui.imp = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
+    }
+    if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
+    if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
+    if (act === "goal-clear") clearGoal();
+    if (act === "edit") { ui.editDate = b.dataset.date; ui.noteOpen = true; render(); var w = root.querySelector("#wt-weight"); if (w) { w.scrollIntoView({ block: "center" }); w.focus(); } }
+    if (act === "del") { ui.confirmDel = b.dataset.date; render(); }
+    if (act === "del-no") { ui.confirmDel = null; render(); }
+    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
+    if (act === "more") { ui.logLimit += 60; render(); }
+    if (act === "export") exportCsv();
+  });
+  var pastKeep = [];
+  function keepPast() { pastKeep = Array.prototype.map.call(root.querySelectorAll(".wt-pastrow"), function (r) { return [r.children[0].value, r.children[1].value]; }); }
+  function restorePast() { root.querySelectorAll(".wt-pastrow").forEach(function (r, i) { if (pastKeep[i]) { r.children[0].value = pastKeep[i][0]; r.children[1].value = pastKeep[i][1]; } }); }
+  root.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target.dataset.form;
+    if (f === "log") saveLog(e.target);
+    if (f === "past") savePast(e.target);
+    if (f === "goal") saveGoal(e.target);
+  });
+  root.addEventListener("change", function (e) {
+    if (e.target.id === "wt-date") {                       // picking a date that has an entry: load it for editing
+      var d = e.target.value, hint = root.querySelector("#wt-hint");
+      ui.editDate = d;
+      if (S.find(d)) render();                             // shows that day's weigh-in, note and tags
+      else if (hint) hint.textContent = "";                // a new date: keep whatever was typed
+    }
+    if (e.target.id === "wt-file" && e.target.files[0]) {
+      var rd = new FileReader();
+      rd.onload = function () { ui.imp = parseCsv(rd.result); ui.pastOpen = true; render(); };
+      rd.readAsText(e.target.files[0]);
+    }
+  });
+  var lastW = 0;
+  window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
+
+  // ---------- start ----------
+  var lastUser;
+  function load() {
+    var wait = A.uploadingWeighins && A.uploadingWeighins();
+    return Promise.resolve(wait).then(function () { return S.open(A); }).then(function () {
+      unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
+      if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); }).catch(function () {});
+      charSpec = null;
+    }).then(render, function () { root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+  }
+  function onAuth() {
+    if (!A.known()) return;
+    var u = A.user(), uid = u ? u.id : null;
+    if (uid === lastUser) return;
+    lastUser = uid; load();
+  }
+  P.whenAuth(function (auth) {
+    A = auth;
+    if (!A || !A.enabled) return render();
+    P.loading(root);
+    document.addEventListener("bm:auth-change", onAuth);
+    document.addEventListener("bm:weighins-uploaded", function () { load(); });
+    if (A.known()) onAuth();
+  });
+})();

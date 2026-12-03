@@ -1,5 +1,21 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
+  // ===================== LAUNCH SWITCH (accounts, profile and the Trending Weight Tracker) =====================
+  // false: all of it only shows on Vercel preview links, and on the live site for a browser that has opened any page
+  //        with ?accounts=1 (?accounts=0 undoes it).
+  // true:  it shows for everyone on the live site.
+  var ACCOUNTS_LIVE = false;
+  // ==============================================================================================================
+  window.BM_ACCOUNTS_ON = (function () {
+    var liveHost = /^(www\.)?bodymath\.io$/.test(location.hostname), flag = new URLSearchParams(location.search).get("accounts"), sticky = false;
+    try {
+      if (flag === "1") localStorage.setItem("bm.accounts", "1");   // sticky, so it survives page changes and the trip to Google
+      if (flag === "0") localStorage.removeItem("bm.accounts");
+      sticky = localStorage.getItem("bm.accounts") === "1";
+    } catch (e) {}
+    return ACCOUNTS_LIVE || !liveHost || sticky;
+  })();
+
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
   // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
   var qp = new URLSearchParams(location.search);
@@ -36,8 +52,11 @@
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
     ["/creatine-calculator/", "Creatine Calculator"],
     ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
-    // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] here at launch.
   ];
+  // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
+  if (window.BM_ACCOUNTS_ON) CALCULATORS.push(["/trending-weight-tracker/", "Trending Weight Tracker"]);   // launches with accounts
+  // Anything marked data-accounts (e.g. the tracker's home page tile) appears only while accounts are on.
+  if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-accounts]"), function (el) { el.hidden = false; });
 
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";

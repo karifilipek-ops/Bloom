@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trending Weight Tracker | Bodymath.io</title>
+  <!-- noindex until launch: remove this line when ACCOUNTS_LIVE is switched on -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Log daily weigh-ins and see your trend weight: the real number under the scale's day-to-day bounce.">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Same as the calculator pages. */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/profile.css">
+  <link rel="stylesheet" href="/assets/css/weight-tracker.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <!-- Filled in by /assets/js/weight-tracker.js. Weights and notes are private: kept out of analytics clicks and replays. -->
+    <div id="tracker" class="profile tracker ph-no-capture">
+      <p class="pf-loading">Loading&hellip;</p>
+    </div>
+  </main>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <script src="/assets/js/character-items.js"></script>
+  <script src="/assets/js/characters.js"></script>
+  <script src="/assets/js/profile-common.js"></script>
+  <script src="/assets/js/trend.js"></script>
+  <script src="/assets/js/weight-copy.js"></script>
+  <script src="/assets/js/weight-store.js"></script>
+  <script src="/assets/js/weight-chart.js"></script>
+  <script src="/assets/js/weight-tracker.js"></script>
+</body>
+</html>

@@ -65,6 +65,7 @@
         <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
         <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+        <a class="tile" data-c="nutrition" data-accounts hidden href="/trending-weight-tracker/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/weight.png" alt="">Trending Weight<br>Tracker</a>
       </nav>
 
       <p class="foot">always free<i></i>no sign-up</p>
@@ -80,7 +81,7 @@
       t.addEventListener("click", function () {
         var f = t.getAttribute("data-f");
         tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
-        tiles.forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
+        tiles.forEach(function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || (f !== "all" && el.getAttribute("data-c") !== f); });
       });
     });
     // the tile you tap lights up in the purple the TDEE tile starts in, as the page heads to that calculator

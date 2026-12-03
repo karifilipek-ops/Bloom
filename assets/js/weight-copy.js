@@ -1,0 +1,156 @@
+// All the words on the Trending Weight Tracker, in one place, so they can be rewritten without touching the code.
+// Entries that are functions fill in numbers; keep their arguments, change the words around them.
+// Weights arrive already formatted with their unit (e.g. "182.4 lb").
+window.BM_WEIGHT_COPY = {
+  title: "Trending Weight Tracker",
+  intro: "Your scale bounces a few pounds a day from water, salt, carbs and digestion. Log your weigh-ins and this shows your trend weight: the best estimate of what you actually weigh under the noise.",
+  notAvailable: "This tool isn’t available yet.",
+  seeCalculators: "See the calculators",
+
+  // demo (before any weigh-ins)
+  demoLabel: "Example: 90 days of real-looking weigh-ins",
+  demoScale: "Scale weight",
+  demoTrend: "Trend",
+  demoCaption: "The dots jump around. The trend line shows what’s really happening.",
+
+  // where it's saved
+  savedLocalSignIn: "Saved on this device only.",
+  signInToKeep: "Sign in to keep it.",
+  savedLocalOnly: "Saved on this device only.",
+  inApp: function (app) { return "You’re in " + app + "’s browser. Weigh-ins saved here stay in " + app + " and won’t carry over. Open this page in Safari or Chrome instead."; },
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
+  uploaded: function (n) { return n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile."; },
+
+  // quick log
+  logTitle: "Log a weigh-in",
+  date: "Date",
+  weight: "Weight",
+  addNote: "Add a note",
+  hideNote: "Hide note",
+  notePlaceholder: "Anything worth remembering (optional)",
+  save: "Save",
+  saving: "Saving…",
+  saved: "Weigh-in saved.",
+  updated: "Weigh-in updated.",
+  replaces: function (w) { return "You already have " + w + " for this date. Saving replaces it."; },
+  enterWeight: "Enter a weight.",
+  futureDate: "That date is in the future.",
+  saveFailed: "Couldn’t save just now. Try again.",
+  notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
+
+  // tags (keys are stored; labels can change freely)
+  tags: {
+    high_sodium: "High-sodium meal", late_dinner: "Late dinner", travel: "Travel", alcohol: "Alcohol",
+    poor_sleep: "Poor sleep", hard_training: "Hard training", supplement_change: "Started or stopped a supplement",
+    medication_change: "Started or stopped a medication", period: "Period"
+  },
+
+  // past weigh-ins and import
+  pastTitle: "Add past weigh-ins",
+  addRow: "Add another row",
+  saveRows: "Save these",
+  rowsSaved: function (n) { return n === 1 ? "1 weigh-in saved." : n + " weigh-ins saved."; },
+  importTitle: "Import a CSV",
+  importHelp: "A file with a date column and a weight column. Headers are optional. Dates like 2026-03-04 work best.",
+  importPick: "Choose a CSV file",
+  importOr: "or paste it here",
+  importPreview: "Check before saving",
+  importNew: "new",
+  importReplaces: "replaces",
+  importUnit: "These weights are in",
+  importAmbiguous: "Some dates could be read two ways. Which comes first?",
+  monthFirst: "Month first (03/04 = Mar 4)",
+  dayFirst: "Day first (03/04 = 3 Apr)",
+  importSkipped: function (n) { return n === 1 ? "1 line couldn’t be read and will be skipped." : n + " lines couldn’t be read and will be skipped."; },
+  importSave: function (n) { return n === 1 ? "Import 1 weigh-in" : "Import " + n + " weigh-ins"; },
+  importNothing: "No weigh-ins found. Check the file has a date and a weight on each line.",
+  cancel: "Cancel",
+
+  // trend card
+  trendTitle: "Trend weight",
+  latest: function (w, day) { return "Last weigh-in: " + w + " on " + day; },
+  perWeek: "per week",
+  rateLocked: function (more, days) {
+    if (more > 0 && days > 0) return "Weekly rate shows after " + more + " more weigh-in" + (more === 1 ? "" : "s") + " and " + days + " more day" + (days === 1 ? "" : "s") + ".";
+    if (more > 0) return "Weekly rate shows after " + more + " more weigh-in" + (more === 1 ? "" : "s") + ".";
+    return "Weekly rate shows after " + days + " more day" + (days === 1 ? "" : "s") + " of weigh-ins.";
+  },
+  gapAbove: function (gap) { return gap + " above your trend."; },
+  gapBelow: function (gap) { return gap + " below your trend."; },
+  gapOn: "Right on your trend.",
+  swing: function (s) { return "Your normal swing is ±" + s + "."; },
+  swingSoon: "Your normal swing shows after 10 weigh-ins.",
+  steady: "Holding steady",
+  recentHigh: "Recent high",
+  latestWeighin: "Latest weigh-in",
+  trendNow: "Trend",
+  recentLow: "Recent low",
+  firstTrend: "That’s your starting point. The trend sharpens with every weigh-in.",
+
+  // goal
+  goalTitle: "Goal",
+  setGoal: "Set a goal",
+  editGoal: "Edit goal",
+  removeGoal: "Remove goal",
+  noGoal: "No goal set. The tracker works fine without one.",
+  modes: { lose: "Lose", gain: "Gain", maintain: "Maintain" },
+  modeLabel: "I want to",
+  modeLocked: function (label) { return "Set by your calorie goal (" + label + "). Change it in the TDEE calculator."; },
+  calorieGoalNames: { cut: "lose weight", bulk: "bulk", recomp: "recomp" },
+  target: "Target weight",
+  step: "Milestone every",
+  rangeLow: "Range from",
+  rangeHigh: "to",
+  goalSaved: "Goal saved.",
+  goalRemoved: "Goal removed.",
+  targetWrongSide: function (mode) { return mode === "lose" ? "Your target is above your trend. Set a target below it to lose." : "Your target is below your trend. Set a target above it to gain."; },
+  targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
+  rangeBad: "The first number should be lower than the second.",
+
+  // milestone card
+  milestoneTitle: "Next milestone",
+  milestoneNext: function (w) { return "Next: " + w; },
+  milestoneToGo: function (amt, pct) { return amt + " to go · " + pct + "% of this step"; },
+  milestoneDone: function (done, total) { return done + " of " + total + " milestones reached"; },
+  goalReached: "You’ve reached your target.",
+  targetLine: function (w) { return "Target: " + w; },
+  inRange: function (days) { return days <= 1 ? "Your trend is inside your range." : "Your trend has been inside your range for " + days + " days."; },
+  outRangeAbove: function (amt) { return "Your trend is " + amt + " above your range."; },
+  outRangeBelow: function (amt) { return "Your trend is " + amt + " below your range."; },
+  rangeLine: function (lo, hi) { return "Range: " + lo + " to " + hi; },
+
+  // change card
+  changeTitle: "Change in trend",
+  change7: "7 days",
+  change30: "30 days",
+  change90: "90 days",
+  changeStart: "Since start",
+  notYet: "Not yet",
+
+  // chart card
+  chartTitle: "Chart",
+  ranges: { "1M": "1M", "3M": "3M", "6M": "6M", "1Y": "1Y", All: "All" },
+  legendScale: "Weigh-in",
+  legendTrend: "Trend",
+  legendSwing: "Normal swing",
+  tipWeighin: "Weigh-in",
+  tipTrend: "Trend",
+  tipNoWeighin: "No weigh-in",
+
+  // logbook
+  logbookTitle: "Logbook",
+  colDate: "Date", colWeighin: "Weigh-in", colTrend: "Trend", colRate: "Weekly", colNote: "Note",
+  edit: "Edit",
+  del: "Delete",
+  confirmDelete: function (day) { return "Delete the weigh-in from " + day + "?"; },
+  deleted: "Weigh-in deleted.",
+  showMore: "Show more",
+
+  // export
+  exportCsv: "Export CSV",
+  exportEmpty: "Nothing to export yet.",
+
+  // units
+  units: { lb: "lb", kg: "kg" }
+};

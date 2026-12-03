@@ -4,5 +4,8 @@
   "description": "bodymath.io: static site plus Vercel functions in /api",
   "dependencies": {
     "@supabase/supabase-js": "2.119.0"
+  },
+  "scripts": {
+    "test": "node tests/trend.test.js"
   }
 }

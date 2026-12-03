@@ -1,0 +1,120 @@
+/* Trending Weight Tracker (/trending-weight-tracker/). Builds on profile.css (boxes, buttons, sheets). */
+.tracker { gap: 18px; }
+.wt-head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-top: 10px; }
+.wt-head h1 { font-family: var(--vt); font-weight: 400; font-size: 37.5px; line-height: 1; margin: 0; color: var(--text); text-transform: none; text-shadow: none; }
+.wt-intro { margin: 0; color: var(--ink-soft); font-family: var(--vt); font-size: 20px; line-height: 1.2; max-width: 520px; }
+.wt-units { width: 140px; }
+.tracker .seg { margin: 0; }
+.tracker .seg button:disabled { opacity: .35; cursor: not-allowed; }
+.wt-where { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center;
+  background: var(--lav-soft); border: 2px dashed var(--accent-lip); border-radius: 12px; padding: 8px 12px; }
+.wt-where p { margin: 0; font-family: var(--vt); font-size: 19px; color: var(--ink-soft); }
+.wt-where .pf-link { font-size: 19px; padding: 0; }
+
+/* quick log */
+.wt-log-top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+.wt-log-top h2 { margin-bottom: 6px; }
+.wt-avatar { min-height: 84px; display: flex; align-items: flex-end; }
+.wt-logrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wt-f { display: grid; gap: 4px; }
+.wt-f span { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
+.tracker input[type="number"], .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
+  width: 100%; box-sizing: border-box; min-width: 0; font-family: var(--vt); font-size: 22px; padding: 8px 10px; color: var(--text);
+  background: var(--paper, #fff); border: 2px solid var(--text); border-radius: 10px; box-shadow: none; height: auto; }
+.tracker textarea { font-size: 18px; resize: vertical; }
+.wt-hint { min-height: 1em; margin: 6px 0 0; font-family: var(--vt); font-size: 17px; color: var(--ink-soft); }
+.wt-notebtn { margin: 4px 0 6px; font-size: 19px; }
+.wt-note { display: grid; gap: 10px; margin-bottom: 12px; }
+.wt-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.wt-tag { font-family: var(--vt); font-size: 17px; line-height: 1; cursor: pointer; color: var(--text); background: var(--paper, #fff);
+  border: 1px solid var(--tile-edge); border-radius: 999px; padding: 6px 11px 5px; }
+.wt-tag[aria-pressed="true"] { background: var(--lav-soft); border-color: var(--accent-lip); box-shadow: 0 0 0 1px var(--accent-lip); }
+.wt-notice { margin: 0 0 10px; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); background: var(--lav-soft); border-radius: 10px; padding: 8px 10px; }
+.wt-log .pf-log { margin-top: 4px; }
+
+/* past weigh-ins + import */
+.wt-past summary { cursor: pointer; list-style: none; }
+.wt-past summary::-webkit-details-marker { display: none; }
+.wt-past summary h2::after { content: " ▸"; }
+.wt-past[open] summary h2::after { content: " ▾"; }
+.wt-past form { margin-top: 12px; }
+.wt-pastrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; margin: 18px 0 0; }
+.wt-file { display: inline-block; margin-top: 8px; }
+.wt-preview { display: grid; gap: 8px; margin-top: 12px; }
+.wt-lbl { margin: 6px 0 0; }
+
+/* trend card */
+.wt-big { font-family: var(--pixel); font-size: 52px; line-height: .95; color: var(--text); }
+.wt-sub { margin: 6px 0 0; font-family: var(--vt); font-size: 19px; color: var(--ink-soft); }
+.wt-rate { margin: 8px 0 0; font-family: var(--vt); font-size: 21px; color: var(--ink-soft); }
+.wt-rate b { font-family: var(--pixel); font-weight: 400; font-size: 22px; color: var(--text); }
+.wt-muted { color: var(--muted); font-size: 18px; }
+.wt-read { margin: 8px 0 0; font-family: var(--vt); font-size: 19px; line-height: 1.2; color: var(--text); }
+.wt-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 0; }
+.wt-four div { background: var(--lav-soft); border-radius: 10px; padding: 8px 6px; text-align: center; min-width: 0; }
+.wt-four dt { font-family: var(--pixel); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.wt-four dd { margin: 4px 0 0; font-family: var(--pixel); font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
+/* only the trend's direction is coloured, and only against the goal */
+.wt-toward, .wt-rate.wt-toward b, dd.wt-toward { color: var(--accent-lip, #8c80dc); }
+
+/* goal */
+.wt-goalbig { margin: 0; font-family: var(--pixel); font-size: 22px; line-height: 1.15; color: var(--text); }
+.wt-goalbig.wt-toward { color: var(--accent-lip); }
+.wt-bar { height: 14px; margin-top: 10px; background: var(--tabs, #e3e6f4); border: 2px solid var(--text); border-radius: 8px; overflow: hidden; }
+.wt-bar i { display: block; height: 100%; background: var(--accent); }
+.wt-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.wt-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); background: var(--paper, #fff); }
+.wt-dots i.on { background: var(--accent); }
+
+/* charts (weight-chart.js) */
+.wt-chart { position: relative; margin-top: 12px; touch-action: pan-y; }
+.wt-mini { margin-top: 10px; }
+.wc svg { display: block; overflow: visible; }
+.wc-grid { stroke: var(--line, #e1e4f3); stroke-width: 1; }
+.wc-label { font-family: var(--vt), monospace; font-size: 15px; fill: var(--muted, #6c7090); }
+.wc-band { fill: var(--accent, #bcb2f6); opacity: .28; }
+.wc-dot { fill: var(--dim, #8d91ab); opacity: .75; }
+.wc-rawline { fill: none; stroke: var(--dim, #8d91ab); stroke-width: 1; opacity: .6; }
+.wc-trend { fill: none; stroke: var(--text, #1d1b2e); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wc-trend.wt-toward { stroke: var(--accent-lip, #8c80dc); }
+.wc-trend-pt { fill: var(--text, #1d1b2e); }
+.wc-note { fill: var(--accent-lip, #8c80dc); }
+.wc-cross { stroke: var(--ink-soft, #4d5170); stroke-width: 1; stroke-dasharray: 3 3; }
+.wc-hi-dot { fill: var(--paper, #fff); stroke: var(--dim, #8d91ab); stroke-width: 2; }
+.wc-hi-trend { fill: var(--paper, #fff); stroke: var(--text, #1d1b2e); stroke-width: 2; }
+.wc-tip { position: absolute; top: -6px; transform: translateY(-100%); z-index: 3; display: grid; gap: 2px; pointer-events: none; max-width: 240px;
+  font-family: var(--vt), monospace; font-size: 17px; line-height: 1.1; color: var(--text); background: var(--paper, #fff);
+  border: 2px solid var(--text); border-radius: 10px; padding: 6px 9px; box-shadow: 0 3px 0 var(--accent); }
+.wc-tip b { font-weight: 400; font-family: var(--pixel); font-size: 15px; }
+.wc-tip-note { color: var(--ink-soft); overflow-wrap: anywhere; }
+.wt-ranges { margin-top: 2px; }
+.wt-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; font-family: var(--vt); font-size: 17px; color: var(--ink-soft); }
+.wt-l-dot, .wt-l-line, .wt-l-band { display: inline-block; }
+.wt-l-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.wt-l-line { width: 18px; height: 3px; background: var(--text); }
+.wt-l-band { width: 18px; height: 10px; background: var(--accent); opacity: .4; }
+
+/* logbook */
+.wt-tablewrap { overflow-x: auto; }
+.wt-table { width: 100%; border-collapse: collapse; font-family: var(--vt); font-size: 18px; }
+.wt-table th { font-family: var(--pixel); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 4px 6px; }
+.wt-table td { padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.wt-table td.wt-notecell { white-space: normal; color: var(--ink-soft); min-width: 120px; }
+.wt-acts { text-align: right; }
+.wt-acts .pf-link { font-size: 17px; padding: 0 0 0 8px; }
+.wt-ask td { background: var(--lav-soft); white-space: normal; }
+.wt-export { text-align: center; margin: 0; }
+
+@media (max-width: 480px) {
+  .wt-head h1 { font-size: 33px; }
+  .wt-big { font-size: 46px; }
+  .wt-four { grid-template-columns: repeat(2, 1fr); }
+  .wt-table { font-size: 17px; }
+}
+
+/* the tooltip uses display:grid, which would otherwise override [hidden] */
+.wc-tip[hidden] { display: none; }
+/* wide content (the logbook table) scrolls inside its box instead of widening the page */
+.tracker > * { min-width: 0; }
+.wt-tablewrap { max-width: 100%; }

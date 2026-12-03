@@ -50,17 +50,10 @@
     : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : "this app";
   var ONE_TAP_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
 
-  // ===================== LAUNCH SWITCH =====================
-  // false: accounts (save card, sign-in link, account menu, One Tap) only show on Vercel preview links,
-  //        and on the live site for a browser that has opened any page with ?accounts=1 (?accounts=0 undoes it).
-  // true:  accounts show for everyone on the live site.
-  var ACCOUNTS_LIVE = false;
-  // =========================================================
-  var LIVE_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
-  var flag = new URLSearchParams(location.search).get("accounts");
-  if (flag === "1") set("bm.accounts", "1");          // sticky, so it survives moving between pages and the trip to Google
-  if (flag === "0") del("bm.accounts");
-  if (!(ACCOUNTS_LIVE || !LIVE_HOST || get("bm.accounts") === "1")) {
+  // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
+  var accountsOn = window.BM_ACCOUNTS_ON;
+  if (accountsOn === undefined) accountsOn = !/^(www\.)?bodymath\.io$/.test(location.hostname);   // a page without layout.js
+  if (!accountsOn) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;                                            // nothing else from this file runs: no UI, no Supabase, no Google
@@ -129,11 +122,58 @@
       emit("bm:signed-in", { id: user.id });
       upload();
       pendingDeletes().forEach(removeSaved);
+      uploadWeighins();
     }
     if (!user && was) emit("bm:signed-out", {});
     emit("bm:auth-change", {});
     renderAccount();
     refreshCards();
+  }
+
+  // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
+  // For a date that exists in both places, the most recently edited entry wins (weight, note and tags together).
+  // The browser copy is cleared only after the upload succeeded. A goal set while signed out is carried over only
+  // if the account doesn't have one yet.
+  var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
+  var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
+  var weighinUpload = null;
+  function uploadWeighins() {
+    var local = [], settings = null;
+    try { local = JSON.parse(get(W_LOCAL) || "[]"); settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
+    if (!Array.isArray(local)) local = [];
+    if (!user || (!local.length && !settings) || weighinUpload) return weighinUpload;
+    weighinUpload = client().then(function (c) {
+      var dates = local.map(function (e) { return e.date; });
+      var existing = dates.length ? c.from("weight_log").select("logged_on, updated_at").in("logged_on", dates) : Promise.resolve({ data: [] });
+      return Promise.resolve(existing).then(function (r) {
+        if (r.error) throw r.error;
+        var remote = {}; (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
+        var send = local.filter(function (e) {
+          return e && e.date && e.weight > 0 && (!remote[e.date] || (e.edited && new Date(e.edited) > new Date(remote[e.date])));
+        }).map(function (e) {
+          return { user_id: user.id, logged_on: e.date, weight: e.weight, unit: e.unit === "kg" ? "kg" : "lb", note: e.note || null, tags: e.tags || [] };
+        });
+        if (!send.length) return 0;
+        return c.from("weight_log").upsert(send, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw u.error; return send.length; });
+      }).then(function (n) {
+        if (!settings) return n;
+        return c.from("profiles").select("weight_goal, goal_mode, goal_range_low").maybeSingle().then(function (p) {
+          if (p.error) throw p.error;
+          var d = p.data || {};
+          if (d.weight_goal != null || d.goal_mode != null || d.goal_range_low != null) return n;
+          var row = { user_id: user.id };
+          W_SETTING_KEYS.forEach(function (k) { if (settings[k] != null) row[k] = settings[k]; });
+          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw u.error; return n; });
+        });
+      }).then(function (n) {
+        del(W_LOCAL); del(W_SET);
+        var copy = window.BM_WEIGHT_COPY;
+        if (n) toast(copy ? copy.uploaded(n) : n + " weigh-ins from this device are now in your profile.");
+        emit("bm:weighins-uploaded", { count: n });
+      });
+    }).catch(function () { /* the browser copy stays; tried again on the next sign-in */ })
+      .then(function () { weighinUpload = null; });
+    return weighinUpload;
   }
 
   // ---------- uploading saved results ----------
@@ -596,7 +636,8 @@
     copyLink: copyLink,
     toast: toast,
     signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },
-    forget: function () { del(QUEUE_KEY); del(RESUME_KEY); },   // after deleting the account: nothing of theirs left in this browser
+    forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
+    uploadingWeighins: function () { return weighinUpload; },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,
     queue: queue,

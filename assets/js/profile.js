@@ -43,15 +43,10 @@
   var STATS = [
     { key: "weight", label: "Weight", kind: "entered", url: null, unitful: true,
       entries: function (d) {
-        var out = d.weights.map(function (w) {
+        // weigh-ins only: weights typed into calculators are not weigh-ins
+        return d.weights.map(function (w) {
           return { date: logDate(w), value: +w.weight, unit: w.unit, src: "Logged", log: w };
         });
-        d.rows.forEach(function (r) {
-          var i = r.inputs || {}, v = r.calculator === "strength_standards" ? i.bw : (r.calculator === "one_rep_max" ? null : i.weight);
-          if (v == null || !CALC[r.calculator]) return;
-          out.push({ date: calcDate(r), value: +v, unit: unitOf(i), src: CALC[r.calculator].name, row: r });
-        });
-        return out;
       } },
     { key: "bodyfat", label: "Body fat", kind: "entered", url: "/calorie-calculator-tdee/",
       entries: function (d) {
@@ -129,6 +124,14 @@
         '<i>Estimated</i></span><b>' + esc(e.text + " " + e.unit) + "</b></button>";
     }).join("");
   }
+  var TREND_MIN = 3;                                    // weigh-ins before the Weight tile shows the trend
+  function trendNow() {
+    if (!window.BMTrend || data.weights.length < TREND_MIN) return null;
+    var LB = BMTrend.KG_PER_LB;
+    var r = BMTrend.compute(data.weights.map(function (w) { return { date: w.logged_on, kg: w.unit === "kg" ? +w.weight : w.weight * LB }; }), { today: P.todayISO() });
+    var last = data.weights.slice().sort(function (a, b) { return a.logged_on < b.logged_on ? 1 : -1; })[0], u = last.unit;
+    return { value: u === "kg" ? r.trend : r.trend / LB, unit: u, date: logDate(last) };
+  }
   function sorted(list) { return list.sort(function (a, b) { return b.date - a.date; }); }
   function statLabel(s, latest) { return s.key === "onerm" && latest && latest.lift ? "1RM " + latest.lift : s.label; }
   function shown(e) {                                     // a value as displayed
@@ -198,7 +201,11 @@
     html += '<section class="pf-box"><div class="pf-box-h"><h2>Your stats</h2><span class="pf-count">' + filled + " of 6 filled</span></div><div class=\"pf-stats\">";
     stats.forEach(function (x) {
       var e = x.es[0], s = x.s;
-      if (e) {
+      var tr = s.key === "weight" && trendNow();
+      if (tr) {
+        html += '<a class="pf-stat" href="/trending-weight-tracker/"><span class="pf-k">Weight</span><span class="pf-v">' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) +
+          '</span><span class="pf-s">Trend<br>' + P.day(tr.date) + "</span></a>";
+      } else if (e) {
         html += '<button type="button" class="pf-stat" data-hist="s:' + s.key + '"><span class="pf-k">' + esc(statLabel(s, e)) + '</span><span class="pf-v">' + esc(shown(e)) +
           '</span><span class="pf-s">' + (s.kind === "entered" ? "Entered" : "Estimated") + "<br>" + P.day(e.date) + "</span></button>";
       } else {
@@ -231,7 +238,17 @@
     }
     var h = '<div class="pf-details">';
     h += '<div class="pf-row"><span>Goal</span><b>' + (goalLine ? esc(goalLine) : '<a href="/calorie-calculator-tdee/">Set it in the TDEE calculator</a>') + "</b></div>";
-    var wg = prof.weight_goal, wu = prof.weight_goal_unit;
+    var wg = prof.weight_goal, wu = prof.weight_goal_unit, tr = trendNow();
+    var current = tr ? { value: tr.value, unit: tr.unit, trend: true } : weightEntries[0];
+    if (prof.goal_mode === "maintain" && prof.goal_range_low != null && !ui.editingGoal) {
+      var lo = +prof.goal_range_low, hi = +prof.goal_range_high, inside = "";
+      if (current) {
+        var cv = P.toUnit(current.value, current.unit, wu);
+        inside = P.fmtNum(cv, 1) + " " + wu + (current.trend ? " trend, " : " now, ") + (cv < lo ? P.fmtNum(lo - cv, 1) + " " + wu + " below your range" : cv > hi ? P.fmtNum(cv - hi, 1) + " " + wu + " above your range" : "inside your range");
+      }
+      return h + '<div class="pf-row"><span>Weight range</span><b>' + esc(P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi)) + " " + wu) +
+        ' <a class="pf-edit" href="/trending-weight-tracker/">Edit</a></b></div>' + (inside ? '<p class="pf-sub">' + esc(inside) + "</p>" : "") + "</div>";
+    }
     if (ui.editingGoal) {
       var unit = wu || (weightEntries[0] && weightEntries[0].unit) || "lb";
       h += '<form class="pf-goalform" data-form="goal"><label for="pf-goal-in">Weight goal</label><div class="pf-inrow">' +
@@ -240,10 +257,10 @@
         '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">Save</button><button type="button" class="pf-mini" data-act="goal-cancel">Cancel</button>' +
         (wg != null ? '<button type="button" class="pf-mini" data-act="goal-clear">Remove goal</button>' : "") + "</div></form>";
     } else if (wg != null) {
-      var cur = weightEntries[0], sub = "";
+      var cur = current, sub = "";
       if (cur) {
         var now = P.toUnit(cur.value, cur.unit, wu), diff = Math.abs(now - wg);
-        sub = P.fmtNum(now, decimals(Math.round(now * 10) / 10)) + " " + wu + " now, " + (diff < 0.05 ? "at your goal" : P.fmtNum(diff, decimals(Math.round(diff * 10) / 10)) + " " + wu + " to go");
+        sub = P.fmtNum(now, decimals(Math.round(now * 10) / 10)) + " " + wu + (cur.trend ? " trend, " : " now, ") + (diff < 0.05 ? "at your goal" : P.fmtNum(diff, decimals(Math.round(diff * 10) / 10)) + " " + wu + " to go");
       } else sub = "Log your weight to see how far there is to go.";
       h += '<div class="pf-row"><span>Weight goal</span><b>' + esc(P.fmtNum(wg, decimals(+wg)) + " " + wu) + ' <button type="button" class="pf-edit" data-act="goal-edit">Edit</button></b></div>' +
         '<p class="pf-sub">' + esc(sub) + "</p>";
@@ -382,7 +399,9 @@
   }
   function setGoal(v, u) {
     av && av.effort(true);
-    P.saveProfile(A, { weight_goal: v, weight_goal_unit: u }).then(function () {
+    var patch = v == null ? { weight_goal: null, weight_goal_unit: null, goal_mode: null, goal_start: null, milestone_step: null, goal_range_low: null, goal_range_high: null }
+      : { weight_goal: v, weight_goal_unit: u, goal_range_low: null, goal_range_high: null };
+    P.saveProfile(A, patch).then(function () {
       prof.weight_goal = v; prof.weight_goal_unit = u; ui.editingGoal = false; render();
       av && av.happy(); A.toast(v == null ? "Weight goal removed." : "Weight goal saved.");
     }).catch(function () { av && av.effort(false); A.toast("Couldn't save the goal. Try again."); });

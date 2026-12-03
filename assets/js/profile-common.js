@@ -52,7 +52,7 @@
   // ---------- the profile row ----------
   function loadProfile(A) {
     return A.client().then(function (c) {
-      return c.from("profiles").select("display_name, character, weight_goal, weight_goal_unit, seen_stats").maybeSingle();
+      return c.from("profiles").select("display_name, character, weight_goal, weight_goal_unit, seen_stats, goal_mode, goal_range_low, goal_range_high").maybeSingle();
     }).then(function (r) {
       if (r.error) throw r.error;
       return r.data || { display_name: null, character: {}, weight_goal: null, weight_goal_unit: null, seen_stats: [] };

@@ -70,7 +70,7 @@
       autocapture: true,
       session_recording: {
         maskAllInputs: true,
-        maskTextSelector: "#form, #results, .results, .bm-save, .bm-acct, .bm-toast, #profile"
+        maskTextSelector: "#form, #results, .results, .bm-save, .bm-acct, .bm-toast, #profile, #tracker, .pf-sheet"
       },
       opt_out_useragent_filter: !!window.__BM_ANALYTICS_TEST   // automated tests only; real bots stay filtered
     });
@@ -96,7 +96,7 @@
   // ---- Calculator results: which calculator, nothing they typed ----
   // Keep clicks inside the form out of autocapture (button text like "Male" or "Lose weight" is an input).
   function shield() {
-    ["form", "results", "profile"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add("ph-no-capture"); });
+    ["form", "results", "profile", "tracker"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add("ph-no-capture"); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shield); else shield();
   document.addEventListener("submit", function (e) {
