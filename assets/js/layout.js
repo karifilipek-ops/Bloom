@@ -559,7 +559,7 @@
     peek.innerHTML = '<div class="peek-guy"></div>';
     var guy = peek.firstChild;
     var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
-    var PAD = 50, H = 54, TICK = 1000 / 15;
+    var PAD = 64, W = 60, H = 88, TICK = 1000 / 15;
     // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
     // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
     var ig = footer.querySelector(".by-ig-text");
@@ -621,11 +621,11 @@
       geometry(); measure();
       var x2 = textW() + 4;
       var wr = wrap.getBoundingClientRect();              // centred under his feet, on the ground line (pixel-snapped)
-      hole.style.left = snap(x2 + 22 - 22, wr.left) + "px";
+      hole.style.left = snap(x2 + W / 2 - 22, wr.left) + "px";
       hole.style.top = snap(parseFloat(clip.style.top) + 140 - 7, wr.top) + "px";
       // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
       // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
-      var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
+      var path = [[x2, 58], [x2, 22], [x2, -6], [x2, -16], [x2, -20], [x2, -16], [x2, -8]];   // the old 54px hop, scaled to his 88px
       frame(STAND);
       pose(x2, H + 4);                                   // park him out of sight below the ground first
       // (measure() clears his transform, which would otherwise flash him at the left edge of the text)

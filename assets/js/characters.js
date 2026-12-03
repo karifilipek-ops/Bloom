@@ -33,7 +33,7 @@
         shirt: { label: "Shirt", default: "black", choices: [
           { id: "black", label: "Black", swatch: "#202020", colors: { T: "#202020" } },
           { id: "white", label: "White", swatch: "#f6f6f6", colors: { T: "#f6f6f6" } },
-          { id: "grey", label: "Grey", swatch: "#d6d6da", colors: { T: "#d6d6da" } } ] }
+          { id: "grey", label: "Grey", swatch: "#8e8e94", colors: { T: "#8e8e94" } } ] }
       },
       grid: [
         ".............OOOOOO..........OOOOOO.............",
