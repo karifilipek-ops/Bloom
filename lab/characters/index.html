@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characters (lab) | Bodymath.io</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <style>
+    :root { --bg: #e7ebf8; --text: #1d1b2e; --muted: #6c7090; --tile: #fff; --edge: #d5d8ee; --lip: #c8cce8; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "VT323", monospace; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 40px; margin: 0 0 4px; font-weight: 400; }
+    p.lede { color: var(--muted); font-size: 20px; margin: 0 0 24px; }
+    section { background: #f7f8fd; border: 1px solid #cdd1ea; border-radius: 18px; box-shadow: 0 5px 0 #bfc4e4; padding: 20px; margin-bottom: 28px; }
+    h2 { font-size: 32px; font-weight: 400; margin: 0 0 12px; }
+    h3 { font-size: 18px; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; margin: 18px 0 8px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cell { background: var(--tile); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 3px 0 var(--lip); padding: 10px 12px 6px; text-align: center; min-width: 96px; }
+    .cell .art { display: flex; align-items: flex-end; justify-content: center; min-height: 100px; }
+    .cell span { display: block; font-size: 18px; margin-top: 4px; }
+    .big .art { min-height: 260px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Characters</h1>
+    <p class="lede">Test page (not linked, not indexed). Every character, colour option and expression, drawn by assets/js/characters.js.</p>
+    <div id="out"></div>
+  </main>
+  <script src="/assets/js/character-items.js"></script>
+  <script src="/assets/js/characters.js"></script>
+  <script>
+  (function () {
+    var C = window.BMCharacters, out = document.getElementById("out");
+    function cell(parent, spec, label, h, ex) {
+      var d = document.createElement("div"); d.className = "cell" + (h > 150 ? " big" : "");
+      var a = document.createElement("div"); a.className = "art"; d.appendChild(a);
+      var s = document.createElement("span"); s.textContent = label; d.appendChild(s);
+      parent.appendChild(d);
+      C.mount(a, spec, { height: h, expression: ex });
+    }
+    C.list.forEach(function (id) {
+      var def = C.defs[id], sec = document.createElement("section");
+      sec.id = id;
+      sec.innerHTML = "<h2>" + def.name + "</h2>";
+      var top = document.createElement("div"); top.className = "row"; sec.appendChild(top);
+      cell(top, { id: id }, "Default", 240);
+      Object.keys(def.options).forEach(function (k) {
+        var h3 = document.createElement("h3"); h3.textContent = def.options[k].label; sec.appendChild(h3);
+        var row = document.createElement("div"); row.className = "row opt-" + k; sec.appendChild(row);
+        def.options[k].choices.forEach(function (ch) { var o = {}; o[k] = ch.id; cell(row, { id: id, options: o }, ch.label, 110); });
+      });
+      var h3 = document.createElement("h3"); h3.textContent = "Expressions"; sec.appendChild(h3);
+      var row = document.createElement("div"); row.className = "row exprs"; sec.appendChild(row);
+      C.EXPRESSIONS.forEach(function (ex) { cell(row, { id: id }, ex, 110, ex); });
+      out.appendChild(sec);
+    });
+  })();
+  </script>
+</body>
+</html>
