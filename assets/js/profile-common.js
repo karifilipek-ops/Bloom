@@ -1,8 +1,9 @@
 // Shared by the profile page (/profile/) and the customize screen (/profile/character/).
 // - waits for auth.js (window.BMAuth), and shows the "not available yet" / "sign in" panels when needed
 // - loads and saves the `profiles` row (name, character, weight goal, stats already seen)
-// - the animated character. Its face only reacts to what the person DOES (blink when idle, effort while saving,
-//   happy after saving or logging, surprised when a "?" is filled for the first time). Never to their numbers.
+// - the animated character. Idle: a small bounce and a blink (off for reduced motion). Its face only reacts to
+//   what the person DOES (effort while saving, happy after saving or logging). Never to their numbers.
+//   "surprised" still exists (BMCharacters) but nothing on the profile triggers it.
 (function () {
   var LB_PER_KG = 2.2046226218;
 
@@ -82,13 +83,26 @@
     }
     el.setAttribute("data-expression", "neutral");
     blink();
+    // The same little idle bounce as the home page Tiny: every 520 ms he sits one art pixel lower, then back up.
+    // One art pixel is a whole number of screen pixels, so the sprite stays crisp. Off for reduced motion.
+    var bounceT = 0, down = false;
+    function bounce() {
+      clearTimeout(bounceT);
+      if (reduced) return;
+      bounceT = setTimeout(function () {
+        var cv = el.querySelector("canvas.bm-char");
+        if (cv) { down = !down; cv.style.transform = down ? "translateY(" + (parseFloat(cv.style.height) / cv.height) + "px)" : ""; }
+        bounce();
+      }, 520);
+    }
+    bounce();
     function flash(ex, ms) { hold = ex; holdUntil = Date.now() + ms; show(ex); setTimeout(function () { if (Date.now() >= holdUntil) { hold = null; base(); } }, ms + 20); }
     return {
       set: function (s) { m = C.mount(el, s, { height: height, expression: "neutral" }); base(); },
       happy: function () { flash("happy", 2200); },
       surprised: function () { flash("surprised", 2200); },
       effort: function (on) { if (on) { hold = "effort"; holdUntil = Date.now() + 60000; show("effort"); } else { hold = null; base(); } },
-      stop: function () { reduced = true; clearTimeout(blinkT); }
+      stop: function () { reduced = true; clearTimeout(blinkT); clearTimeout(bounceT); }
     };
   }
 

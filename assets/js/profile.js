@@ -387,8 +387,7 @@
     if (!fresh.length) return false;
     prof.seen_stats = seen.concat(fresh);
     P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {});
-    av && av.surprised();
-    return true;
+    return false;                                      // remembered, but no "surprised" face on the profile
   }
 
   // ---------- weight goal ----------
@@ -467,7 +466,12 @@
 
   var lastUser = null;
   function start2() {
-    load().then(function () { render(); if (!checkFirstFills()) { /* nothing new */ } })
+    load().then(function () {
+      render(); checkFirstFills();
+      var saved = false;                               // just saved the character on the customize screen: happy
+      try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
+      if (saved && av) av.happy();
+    })
       .catch(function () { state = "error"; render(); });
   }
   function onAuth() {

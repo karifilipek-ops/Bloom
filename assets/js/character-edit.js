@@ -92,7 +92,8 @@
     P.saveProfile(A, patch).then(function () {
       saving = false; prof.display_name = patch.display_name; prof.character = patch.character;
       btn.disabled = false; btn.textContent = "Save character";
-      av.effort(false); av.happy();
+      av.effort(false); av.happy();                       // every save, changed or not
+      try { sessionStorage.setItem("bm.characterSaved", "1"); } catch (e) {}   // and again on the profile
       A.toast("Character saved.");
     }).catch(function () {
       saving = false; btn.disabled = false; btn.textContent = "Save character"; av.effort(false);
