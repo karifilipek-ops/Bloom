@@ -22,7 +22,7 @@
     tiny: {
       // Read pixel for pixel from the 48x88 Tiny file (same height and pixel density as Kiki); eyes moved to the face layer.
       name: "Tiny", w: 48, h: 88,
-      face: "S", eye: "#0a0a0a", eyes: [[16, 29, 3, 7], [29, 29, 3, 7]], exprWidth: 2, surprised: "taller",
+      face: "S", eye: "#0a0a0a", eyes: [[16, 29, 3, 7], [29, 29, 3, 7]], exprWidth: 2, surprised: "slightly",   // eyes one pixel taller top and bottom
       mouth: [23, 38, 2, 3],                               // only for "surprised"
       palette: { O: "#0a0a0a", H: "#501800", S: "#f0a868", T: "#202020", P: "#b8a868", p: "#6a6628", b: "#58301c", W: "#ffffff" },
       options: {
@@ -442,7 +442,7 @@
     var bar = Math.round(2.5 * ew) + 1;                  // width of a closed eye (about 2.5 eyes wide, as on the sheets)
     var bx = Math.round(cx - bar / 2);
     if (ex === "neutral") q(lx, ly, lw, lh);
-    if (ex === "surprised") { if (c.surprised === "taller") q(lx, ly - 2, lw, lh + 4); else q(lx - 1, ly - 1, lw + 2, lh + 1); }
+    if (ex === "surprised") { if (c.surprised === "taller") q(lx, ly - 2, lw, lh + 4); else if (c.surprised === "slightly") q(lx, ly - 1, lw, lh + 2); else q(lx - 1, ly - 1, lw + 2, lh + 1); }
     if (ex === "blink") q(bx, Math.round(cy - pen / 2), bar, pen);
     if (ex === "tired") q(bx, Math.round(ly + lh * 0.7 - pen / 2), bar, pen);
     if (ex === "happy") {                                // ^
