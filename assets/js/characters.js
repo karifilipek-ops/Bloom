@@ -427,7 +427,7 @@
     cv.className = "bm-char"; cv.width = c.w; cv.height = c.h;
     cv.setAttribute("role", "img"); cv.setAttribute("aria-label", opts.label || c.name);
     var dpr = window.devicePixelRatio || 1, maxH = opts.height || 160;
-    var k = Math.max(1, Math.floor(maxH * dpr / c.h));            // screen pixels per art pixel
+    var k = opts.k || Math.max(1, Math.floor(maxH * dpr / c.h));  // screen pixels per art pixel
     cv.style.width = (c.w * k / dpr) + "px"; cv.style.height = (c.h * k / dpr) + "px";
     cv.style.imageRendering = "pixelated";
     if (!cv.parentNode) el.appendChild(cv);
@@ -440,8 +440,29 @@
     };
   }
 
+  // Whole-pixel scales that make several characters about the same height (they're drawn on different grids):
+  // the smallest set, at least `minCss` tall, whose heights are within `spread` (1.15 = 15%) of each other.
+  function fitScales(ids, minCss, maxCss, spread) {
+    var dpr = window.devicePixelRatio || 1, hs = ids.map(function (id) { return CHARACTERS[id].h; }), best = null;
+    spread = spread || 1.15;
+    function walk(i, ks) {
+      if (i === ids.length) {
+        var px = ks.map(function (k, j) { return k * hs[j]; }), lo = Math.min.apply(null, px), hi = Math.max.apply(null, px);
+        if (lo < minCss * dpr || hi > maxCss * dpr) return;
+        var ok = hi / lo <= spread, score = [ok ? 0 : 1, ok ? hi : hi / lo];
+        if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && score[1] < best.score[1])) best = { ks: ks.slice(), score: score };
+        return;
+      }
+      for (var k = 1; k * hs[i] <= maxCss * dpr; k++) { ks.push(k); walk(i + 1, ks); ks.pop(); }
+    }
+    walk(0, []);
+    var out = {};
+    ids.forEach(function (id, j) { out[id] = best ? best.ks[j] : Math.max(1, Math.floor(minCss * dpr / hs[j])); });
+    return out;
+  }
+
   window.BMCharacters = {
     list: ["tiny", "kiki", "oobi"], defs: CHARACTERS, EXPRESSIONS: EXPRESSIONS, SLOTS: SLOTS,
-    normalize: normalize, draw: draw, mount: mount, addItems: addItems, itemsFor: itemsFor
+    normalize: normalize, draw: draw, mount: mount, addItems: addItems, itemsFor: itemsFor, fitScales: fitScales
   };
 })();

@@ -99,6 +99,36 @@
         });
       } }
   ];
+  // Smaller "Estimated" rows: shown only once that calculator has been saved; tap for history.
+  var EXTRAS = [
+    { key: "creatine", place: "goals", label: "Creatine", url: "/creatine-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "creatine" && r.results && r.results.r_dose; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_dose, unit: "g / day", based: [r.results.r_scoop, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } },
+    { key: "diet", place: "goals", label: "Diet length", url: "/how-long-should-i-diet-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "diet_length" && r.results && r.results.r_weeks; }).map(function (r) {
+          var i = r.inputs || {};
+          return { date: calcDate(r), text: r.results.r_weeks, unit: "weeks", based: [r.results.r_fat_s, i.weight != null ? i.weight + " " + unitOf(i) : ""].filter(Boolean).join(" · "), row: r };
+        });
+      } },
+    { key: "muscle", place: "stats", label: "Muscle gain potential", url: "/muscle-gain-potential-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "muscle_gain" && r.results && r.results.r_pct; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_pct + "%", unit: "of your potential", based: [r.results.r_left, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } }
+  ];
+  function extraRows(place) {
+    return EXTRAS.filter(function (x) { return x.place === place; }).map(function (x) {
+      var e = sorted(x.entries(data))[0];
+      if (!e) return "";
+      return '<button type="button" class="pf-extra" data-hist="x:' + x.key + '"><span class="pf-extra-l">' + esc(x.label) +
+        '<i>Estimated</i></span><b>' + esc(e.text + " " + e.unit) + "</b></button>";
+    }).join("");
+  }
   function sorted(list) { return list.sort(function (a, b) { return b.date - a.date; }); }
   function statLabel(s, latest) { return s.key === "onerm" && latest && latest.lift ? "1RM " + latest.lift : s.label; }
   function shown(e) {                                     // a value as displayed
@@ -159,7 +189,7 @@
         ? '<button type="button" class="pf-goal" data-hist="g:' + x.g.key + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">' + esc(e.text) + '</span><span class="pf-u">' + x.g.unit + "</span></button>"
         : '<a class="pf-goal pf-empty" href="' + x.g.url + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">?</span><span class="pf-find">Find out</span></a>';
     });
-    html += "</div>" + goalDetails(stats[0].es) + "</section>";
+    html += "</div>" + goalDetails(stats[0].es) + wrapExtras(extraRows("goals")) + "</section>";
 
     // your stats
     html += '<section class="pf-box"><div class="pf-box-h"><h2>Your stats</h2><span class="pf-count">' + filled + " of 6 filled</span></div><div class=\"pf-stats\">";
@@ -174,7 +204,7 @@
           : '<a class="pf-stat pf-empty" href="' + s.url + '"><span class="pf-k">' + s.label + '</span><span class="pf-v">?</span><span class="pf-find">Find out</span></a>';
       }
     });
-    html += '</div><p class="pf-note">Tap a stat to see its history. &ldquo;Entered&rdquo; is a number you typed in. &ldquo;Estimated&rdquo; is calculated from it.</p></section>';
+    html += "</div>" + wrapExtras(extraRows("stats")) + '<p class="pf-note">Tap a stat to see its history. &ldquo;Entered&rdquo; is a number you typed in. &ldquo;Estimated&rdquo; is calculated from it.</p></section>';
 
     html += '<button type="button" class="btn pf-log" data-act="log">Log today&rsquo;s weight</button>';
     html += '<p class="pf-account"><button type="button" class="pf-link" data-act="out">Sign out</button>' +
@@ -187,6 +217,7 @@
     return stats;
   }
 
+  function wrapExtras(h) { return h ? '<div class="pf-extras">' + h + "</div>" : ""; }
   function goalDetails(weightEntries) {
     var tdee = data.rows.filter(function (r) { return r.calculator === "tdee"; })[0];
     var goalLine = "";
@@ -234,8 +265,8 @@
   }
   function historyFor(key) {
     var kind = key.slice(0, 1), k = key.slice(2);
-    var def = (kind === "g" ? GOALS : STATS).filter(function (x) { return x.key === k; })[0];
-    return { def: def, kind: kind === "g" ? "estimated" : def.kind, es: sorted(def.entries(data)) };
+    var def = (kind === "g" ? GOALS : kind === "x" ? EXTRAS : STATS).filter(function (x) { return x.key === k; })[0];
+    return { def: def, kind: kind === "s" ? def.kind : "estimated", es: sorted(def.entries(data)) };
   }
   function drawHistory() {
     if (!sheet || !sheetKey) return;
@@ -262,7 +293,7 @@
   function confirmText(e) {
     if (e.log) return "Delete the weight you logged on " + P.day(e.date, true) + "?";
     var r = e.row, also = STATS.filter(function (s) { return s.entries({ rows: [r], weights: [] }).length; }).map(function (s) { return s.label.toLowerCase(); });
-    GOALS.forEach(function (g) { if (g.entries({ rows: [r], weights: [] }).length) also.push(g.label.toLowerCase()); });
+    GOALS.concat(EXTRAS).forEach(function (g) { if (g.entries({ rows: [r], weights: [] }).length) also.push(g.label.toLowerCase()); });
     return "Delete the " + CALC[r.calculator].name + " save from " + P.day(e.date, true) + "?" +
       (also.length > 1 ? " It also removes this save's " + also.join(", ") + "." : "");
   }

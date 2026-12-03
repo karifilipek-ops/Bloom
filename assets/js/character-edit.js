@@ -56,7 +56,8 @@
     root.querySelector("#pf-name").value = prof.display_name || "";
     if (av) av.stop();
     av = P.avatar(root.querySelector("#pf-avatar"), spec, 220);
-    root.querySelectorAll("[data-art]").forEach(function (el) { C.mount(el, { id: el.dataset.art, options: (remembered[el.dataset.art] || {}).options }, { height: 64 }); });
+    var ks = C.fitScales(C.list, 80, 200);               // all three about the same height, still pixel-crisp
+    root.querySelectorAll("[data-art]").forEach(function (el) { C.mount(el, { id: el.dataset.art, options: (remembered[el.dataset.art] || {}).options }, { k: ks[el.dataset.art] }); });
     // antenna tips: show the tip itself on its chip
     root.querySelectorAll("[data-tip]").forEach(function (el) {
       var o = {}; Object.keys(spec.options).forEach(function (k) { o[k] = spec.options[k]; }); o.antenna = el.dataset.tip;
