@@ -128,6 +128,7 @@
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
       upload();
+      pendingDeletes().forEach(removeSaved);
     }
     if (!user && was) emit("bm:signed-out", {});
     emit("bm:auth-change", {});
@@ -197,7 +198,7 @@
     if (results) {
       results.querySelectorAll('[id^="r-"], [id^="g-"]').forEach(function (e) {
         if (e.tagName === "INPUT" || e.closest("[hidden]")) return;
-        var t = (e.textContent || "").replace(/\s+/g, " ").trim();
+        var t = ((e.dataset && e.dataset.final) || e.textContent || "").replace(/\s+/g, " ").trim();
         if (t) out[e.id.replace(/-/g, "_")] = t.slice(0, 600);
       });
     }
@@ -219,7 +220,7 @@
 
   // Where the card goes on each calculator: right after this part of the results.
   var PLACE = {
-    tdee: ":scope > .big",                      // the TDEE number (before the breakdown, goal picker and activity table)
+    tdee: ":scope > #g-note",                   // end of "Find your daily target" (the profile's calorie goal), above the activity table
     protein: ":scope > #r-basis",               // the protein targets and the line under them
     vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
     one_rep_max: ":scope > .big",               // the 1RM (before the percentage table)
@@ -247,6 +248,11 @@
         if (!b) return;
         e.preventDefault();                               // the card sits inside the calculator <form>
         if (b.dataset.act === "save") save(card);
+        if (b.dataset.act === "update") {                  // a new snapshot that replaces the saved one
+          if (!card.dataset.replaces) card.dataset.replaces = card.dataset.cid;
+          card.dataset.cid = uuid(); card.dataset.at = new Date().toISOString();
+          save(card);
+        }
         if (b.dataset.act === "google") googleSignIn();
         if (b.dataset.act === "copy") copyLink(b);
       });
@@ -258,9 +264,62 @@
     drawCard(card);
   }
 
+  // ---------- TDEE: the card saves the daily target as the profile's calorie goal ----------
+  var GOAL_CARD = calculator === "tdee";
+  function goalNow() {
+    var el = document.getElementById("g-cal"), rate = document.getElementById("g-rate"), sub = document.getElementById("g-sub");
+    var seg = document.querySelector('.seg[data-name="goal"]'), sl = document.getElementById("g-slider");
+    return {
+      cal: el ? (el.dataset.final || el.textContent || "").trim() : "",
+      sub: [rate && rate.textContent.trim(), sub && sub.textContent.trim()].filter(Boolean).join(" · "),
+      key: [seg && seg.dataset.value, sl && sl.value, el && el.dataset.final].join("|")
+    };
+  }
+  function goalBlock(g) {
+    return '<div class="bm-save-num">' + esc(g.cal) + " <small>cal / day</small></div>" + (g.sub ? '<p class="bm-save-sub">' + esc(g.sub) + "</p>" : "");
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // An updated goal replaces the earlier save of the same calculation (no pile of near-duplicates).
+  var DEL_KEY = "bm.pendingDelete";
+  function removeSaved(cid) {
+    return client().then(function (c) { return c.from("saved_results").delete().eq("client_id", cid); }).then(function (r) {
+      if (r.error) throw r.error;
+      var left = pendingDeletes().filter(function (x) { return x !== cid; });
+      if (left.length) set(DEL_KEY, JSON.stringify(left)); else del(DEL_KEY);
+    }).catch(function () {                                  // try again on the next sign-in or page load
+      var p = pendingDeletes(); if (p.indexOf(cid) < 0) p.push(cid); set(DEL_KEY, JSON.stringify(p.slice(-20)));
+    });
+  }
+  function pendingDeletes() { try { var p = JSON.parse(get(DEL_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+  document.addEventListener("bm:result-changed", function () {
+    if (!GOAL_CARD) return;
+    cards.forEach(function (card) {
+      if (!card.isConnected) return;
+      var st = card.dataset.state;
+      if (st === "local") {                                // not uploaded yet: keep the device copy in step with the slider
+        var snap = snapshot();
+        enqueue({ client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results, calculated_at: card.dataset.at });
+      }
+      if ((st === "saved" || st === "changed") && card.dataset.key) card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
+      if (st !== "saving") drawCard(card);
+    });
+  });
+
   function drawCard(card) {
     var st = card.dataset.state, cid = card.dataset.cid;
-    if (done[cid]) st = card.dataset.state = "saved";
+    if (done[cid] && st !== "changed") st = card.dataset.state = "saved";
+    if (GOAL_CARD && st === "saved" && !card.dataset.key) card.dataset.key = goalNow().key;
+    if (GOAL_CARD) {
+      var g = goalNow(), gh = null;
+      if (st === "saved") gh = '<div class="bm-save-k">Saved &#10003;</div><p>Your calorie goal:</p>' + goalBlock(g) +
+        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
+      else if (st === "changed") gh = '<div class="bm-save-k">Your goal changed</div>' + goalBlock(g) +
+        '<p>Your profile still has the calorie goal you saved before.</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="update">Update my calorie goal</button></div>';
+      else if (st === "idle") gh = '<div class="bm-save-k">Save this as your calorie goal</div>' + goalBlock(g) +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+      if (gh) { card.innerHTML = gh; return; }
+    }
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
     var html;
@@ -296,7 +355,12 @@
     if (user) {
       card.dataset.state = "saving"; drawCard(card);
       delete failed[row.client_id];
-      upload(row).then(function () { done[row.client_id] = true; card.dataset.state = "saved"; drawCard(card); },
+      upload(row).then(function () {
+        done[row.client_id] = true; card.dataset.state = "saved";
+        if (GOAL_CARD) card.dataset.key = goalNow().key;
+        if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
+        drawCard(card);
+      },
         function () { card.dataset.state = "error"; drawCard(card); });
       return;
     }

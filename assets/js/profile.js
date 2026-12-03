@@ -161,6 +161,9 @@
     });
   }
 
+  var WIDE = window.matchMedia ? matchMedia("(min-width: 768px)") : { matches: false };
+  if (WIDE.addEventListener) WIDE.addEventListener("change", function () { if (state === "ready") render(); });
+
   // ---------- rendering ----------
   function render() {
     if (!A || !A.enabled) return P.notAvailable(root);
@@ -213,7 +216,7 @@
     root.querySelector(".pf-name").textContent = name;
     var spec = window.BMCharacters.normalize(prof.character || {});
     if (av) av.stop();
-    av = P.avatar(root.querySelector("#pf-avatar"), spec, 190);
+    av = P.avatar(root.querySelector("#pf-avatar"), spec, WIDE.matches ? 330 : 190);   // wide screens: about 1.5-2x, still whole pixels
     return stats;
   }
 

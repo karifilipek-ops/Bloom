@@ -459,6 +459,9 @@
         if (tipOn) tip.innerHTML = "<strong>Try moving more first.</strong> Your target is on the low side. If you can, add movement before cutting more food. An extra 3,000 steps a day (about a 30-minute walk) plus 2 more hours of workouts a week burns roughly " +
           B.fmt(Math.round(more / 10) * 10) + " more calories a day for you, so you could eat that much more and still lose at the same pace.";
         countTo(cals, animate);
+        // The save card (auth.js) shows and saves this target: give it the final number, not one mid-count.
+        document.getElementById("g-cal").dataset.final = B.fmt(cals);
+        document.dispatchEvent(new CustomEvent("bm:result-changed"));
       }
       // Ease the big number to its new value rather than jumping.
       function countTo(target, animate) {

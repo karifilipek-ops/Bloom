@@ -10,6 +10,9 @@
 .bm-save p { font-family: var(--vt, monospace); font-size: 19px; line-height: 1.2; color: var(--ink-soft, #4d5170); margin: 6px auto 14px; max-width: 420px; }
 .bm-save p:last-child { margin-bottom: 0; }
 .bm-save-row { display: flex; justify-content: center; }
+.bm-save-num { font-family: var(--vt, monospace); font-size: 44px; line-height: 1; color: var(--text, #1d1b2e); margin: 8px 0 2px; }
+.bm-save-num small { font-size: 20px; color: var(--muted, #6c7090); }
+.bm-save .bm-save-sub { margin-top: 2px; color: var(--muted, #6c7090); }
 .bm-save .bm-btn { font-size: 20px; padding: 8px 18px 7px; letter-spacing: 0; text-decoration: none; }
 
 /* Google's button: white, with their logo (their brand rules) */

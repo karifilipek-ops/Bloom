@@ -141,3 +141,5 @@
 .pf-extra-l { display: grid; font-family: var(--vt); font-size: 19px; line-height: 1.05; color: var(--ink-soft); }
 .pf-extra-l i { font-style: normal; font-size: 15px; color: var(--muted); }
 .pf-extra b { font-family: var(--pixel); font-weight: 400; font-size: 19px; text-align: right; white-space: nowrap; }
+
+@media (min-width: 768px) { .pf-avatar { min-height: 300px; } }
