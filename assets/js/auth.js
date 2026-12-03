@@ -521,6 +521,11 @@
     // For the profile page (profile.js):
     known: function () { return authKnown && !signingIn; },
     email: function () { return user && user.email || ""; },
+    firstName: function () {                             // from Google; the default display name on the profile
+      var m = (user && user.user_metadata) || {};
+      var n = m.given_name || (m.full_name || m.name || "").split(" ")[0] || "";
+      return String(n).slice(0, 40);
+    },
     client: client,
     signInHTML: signInHTML,
     signIn: googleSignIn,

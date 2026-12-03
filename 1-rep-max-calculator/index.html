@@ -53,6 +53,15 @@
           </div>
         </div>
         <div class="field full">
+          <div class="label" id="lift-l">Lift</div>
+          <div class="seg" data-name="lift" role="group" aria-labelledby="lift-l">
+            <button data-value="squat">Squat</button>
+            <button data-value="bench">Bench</button>
+            <button data-value="deadlift">Deadlift</button>
+            <button data-value="other" aria-pressed="true">Other</button>
+          </div>
+        </div>
+        <div class="field full">
           <label for="weight">Weight lifted</label>
           <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="225"><span class="u" data-wu>lb</span></div>
         </div>
@@ -66,7 +75,7 @@
 
       <div class="results" id="results" hidden aria-live="polite">
         <div class="big">
-          <div class="k">1-Rep Max</div>
+          <div class="k"><span id="lift-name"></span>1-Rep Max</div>
           <div class="v"><span id="r-1rm"></span> <small data-wu>lb</small></div>
         </div>
         <h2>1-RM Table</h2>
@@ -139,6 +148,9 @@
     (function () {
       var B = Bloom;
       var units = B.unitSystem();
+      // Which lift (saved with the result, so the profile can say "1RM squat"). "Other" keeps the plain label.
+      var LIFTS = { squat: "Squat ", bench: "Bench ", deadlift: "Deadlift ", other: "" };
+      var lift = B.seg("lift", function (v) { document.getElementById("lift-name").textContent = LIFTS[v] || ""; });
       var form = document.getElementById("form");
       var reps = document.getElementById("reps"), repsOut = document.getElementById("reps-out");
       reps.addEventListener("input", function () { repsOut.textContent = reps.value; });
