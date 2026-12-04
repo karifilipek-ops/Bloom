@@ -48,7 +48,7 @@
       if (b.dataset.act === "copy") A.copyLink(b);
     });
   }
-  function loading(root, text) { root.innerHTML = '<p class="pf-loading"><img class="bm-loader" src="/assets/img/loader.svg?v=2" alt="">' + esc(text || "Loading") + "&hellip;</p>"; }
+  function loading(root, text) { root.innerHTML = '<p class="pf-loading"><img class="bm-loader" src="/assets/img/loader.svg?v=3" alt="">' + esc(text || "Loading") + "&hellip;</p>"; }
 
   // ---------- the profile row ----------
   function loadProfile(A) {
