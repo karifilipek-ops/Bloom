@@ -159,29 +159,29 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .seg button:hover { background: transparent; color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--tab); color: var(--text); box-shadow: 0 3px 0 var(--tab-lip); text-shadow: none; }
 .seg button:focus-visible { outline: 2px solid var(--accent); }
-/* workout hours: picture tiles, Tiny getting bigger with each step up (1x art pixels on phones, 2x wider) */
-.seg.hr-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; background: none; border-radius: 0; }
+/* workout hours: picture tiles in one row, Tiny getting bigger with each step up; a slim "0 hr" bar below.
+   Art pixels are 1 CSS px wide on desktop, 2/3 px on phones so all four fit in a row. */
+.seg.hr-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; background: none; border-radius: 0; --px: 1px; }
 .seg.hr-tiles button {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
-  padding: 14px 8px 12px; background: var(--tile); color: var(--text); border: 1px solid var(--tile-edge); border-radius: 14px;
-  box-shadow: 0 4px 0 var(--tile-lip); font-size: var(--fs-l); cursor: pointer;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
+  padding: 12px 4px 8px; background: var(--tile); color: var(--text); border: 1px solid var(--tile-edge); border-radius: 12px;
+  box-shadow: 0 3px 0 var(--tile-lip); font-size: var(--fs-m); line-height: 1; white-space: nowrap; cursor: pointer;
 }
 .seg.hr-tiles button:hover { border-color: var(--tile-hover); }
 .seg.hr-tiles button[aria-pressed="true"] { background: var(--lav-soft); border-color: var(--accent-edge); box-shadow: 0 0 0 3px var(--accent); }
 .seg.hr-tiles button[aria-pressed="true"]::after {   /* check badge */
-  content: ""; position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 7px;
-  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 16px no-repeat;
+  content: ""; position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 6px;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 12px no-repeat;
   border: 1px solid var(--accent-edge);
 }
-.seg.hr-tiles img { display: block; width: calc(var(--w) * 2px); height: calc(var(--h) * 2px); image-rendering: pixelated; }
-.seg.hr-tiles .hr-zero { grid-column: 1 / -1; padding: 13px 8px 12px; }
-.seg.hr-tiles .hr-zero[aria-pressed="true"]::after { top: 50%; margin-top: -13px; }
+.seg.hr-tiles img { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); image-rendering: pixelated; }
+.seg.hr-tiles .hr-zero { grid-column: 1 / -1; padding: 9px 8px 8px; }
+.seg.hr-tiles .hr-zero[aria-pressed="true"]::after { top: 50%; margin-top: -11px; }
 @media (max-width: 560px) {
-  .seg.hr-tiles { gap: 8px; }
-  .seg.hr-tiles button { padding: 12px 6px 10px; gap: 8px; font-size: var(--fs-m); }
-  .seg.hr-tiles button[aria-pressed="true"]::after { top: 7px; right: 7px; width: 22px; height: 22px; background-size: 14px; }
-  .seg.hr-tiles .hr-zero[aria-pressed="true"]::after { margin-top: -11px; }
-  .seg.hr-tiles img { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
+  .seg.hr-tiles { gap: 6px; --px: .6667px; }
+  .seg.hr-tiles button { padding: 10px 2px 7px; gap: 5px; font-size: 17px; }
+  .seg.hr-tiles button[aria-pressed="true"]::after { top: 4px; right: 4px; width: 16px; height: 16px; background-size: 10px; }
+  .seg.hr-tiles .hr-zero[aria-pressed="true"]::after { margin-top: -9px; }
 }
 @media (max-width: 560px) {
   .seg button { font-size: 19px; letter-spacing: 0; padding: 9px 4px 8px; }
