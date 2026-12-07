@@ -18,11 +18,13 @@
 .pf-hero { display: grid; justify-items: center; gap: 8px; margin-top: 4px; }
 .pf-avatar { min-height: 190px; display: flex; align-items: flex-end; justify-content: center; }
 .pf-hero { width: 100%; }
-/* the room: the whole square always visible, as wide as the column (up to 560px); space is held while it loads */
-.pf-room { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; border: var(--pf-edge); border-radius: 16px;
-  box-shadow: var(--pf-lip); overflow: hidden; background: #dfe1f2; }
-.pf-room-cv { display: block; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pf-room-cv:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: -3px; }
+/* the room: straight on the page (no box), as wide as the column (up to 560px), the whole room always visible.
+   The 1254px image has empty margins above (y < 116) and below (y > 1102) the room; the canvas is pulled in by
+   most of that (leaving 8px of the room image above and 24px below for the character's shadow) so the name sits
+   right under the floor. Margins in % are of the room's width, so this holds at every size. */
+.pf-room { position: relative; width: 100%; max-width: 560px; overflow: hidden; }
+.pf-room-cv { display: block; width: 100%; aspect-ratio: 1 / 1; margin: -8.61% 0 -10.21%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pf-room-cv:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; border-radius: 16px; }
 .pf-room-pause { position: absolute; right: 8px; bottom: 8px; min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 12px; cursor: pointer;
   font-family: var(--vt); font-size: 20px; color: var(--pf-ink); background: rgba(255,255,255,.85); border: 1px solid var(--tile-edge, #d5d8ee); box-shadow: 0 2px 0 var(--tile-lip, #c8cce8); }
 .pf-room-pause[aria-pressed="true"] { background: var(--accent, #bcb2f6); border-color: var(--accent-edge, #aa9ff0); }

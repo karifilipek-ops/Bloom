@@ -2,7 +2,8 @@
 //
 // Room-only art. The sprites, masks and manifest in /assets/room/ come straight from the supplied
 // Bodymath_Character_Assets.js (writeFiles); observatory.png is the approved room image with the
-// supplied floor repair pasted ONLY inside x=538, y=667, 155 x 271 (every other pixel is the original).
+// supplied floor repair pasted ONLY inside x=538, y=667, 155 x 271 (every other pixel is the original), and its
+// flat lavender surround made transparent so the room sits straight on the page; the room's own pixels are unchanged.
 // The customize screen keeps its own pixel characters (characters.js); nothing here touches them.
 // Both read the same saved setting: profiles.character = { id, options }.
 //
@@ -12,7 +13,7 @@
 // Everything is simulated in the room image's own 1254 x 1254 pixel space.
 (function () {
   "use strict";
-  var BASE = "/assets/room/", SIZE = 1254, ROOM_IMG = BASE + "observatory.png?v=1";
+  var BASE = "/assets/room/", SIZE = 1254, ROOM_IMG = BASE + "observatory.png?v=2";
 
   // ---------- the site's characters and options -> the room art's regions and colours ----------
   // Site option ids stay authoritative. The option that matches the source art is drawn as "original"
