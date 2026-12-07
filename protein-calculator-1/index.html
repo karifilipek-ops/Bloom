@@ -78,11 +78,10 @@
           <span class="label" id="hours-label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Everyday walking doesn&rsquo;t.</div>
           <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
-            <button data-value="1.5" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>1&ndash;2 hr</span></button>
-            <button data-value="3.5"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:44;--h:87" alt=""><span>3&ndash;4 hr</span></button>
+            <button data-value="0.5" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>0&ndash;1 hr</span></button>
+            <button data-value="3"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:44;--h:87" alt=""><span>2&ndash;4 hr</span></button>
             <button data-value="5.5"><img src="/assets/img/tiny-build-3.png?v=4" style="--w:64;--h:88" alt=""><span>5&ndash;6 hr</span></button>
             <button data-value="7.5"><img src="/assets/img/tiny-build-4.png?v=4" style="--w:100;--h:104" alt=""><span>7&ndash;8+ hr</span></button>
-            <button data-value="0" class="hr-zero"><span>0 hr</span></button>
           </div>
         </div>
         <div class="field full has-info">
@@ -261,10 +260,10 @@
       var age = B.seg("age");
       var plant = B.seg("plant");
       var goal = B.seg("goal");
-      // Workout hours: five tiles (0, 1-2, 3-4, 5-6, 7-8+ hrs). Each tile's factor is the average of what
-      // the original groups (0-1 hrs: 1, 2-3: 1.15, 4-6: 1.3, 7+: 1.4) give for its two hours.
+      // Workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs). Each tile's factor is the average of what
+      // the original groups (0-1 hrs: 1, 2-3: 1.15, 4-6: 1.3, 7+: 1.4) give for the hours it covers.
       var hoursSeg = B.seg("hours");
-      var HOURS = { "0": 1, "1.5": 1.075, "3.5": 1.225, "5.5": 1.3, "7.5": 1.4 };
+      var HOURS = { "0.5": 1, "3": 1.2, "5.5": 1.3, "7.5": 1.4 };
       function hours() { return HOURS[hoursSeg()]; }
       var form = document.getElementById("form");
 

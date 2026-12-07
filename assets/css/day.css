@@ -527,12 +527,17 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .calc { padding: 16px; }
   .calc h2 { margin: 0 0 24px; }
   .fields { gap: 24px; }
-  .field label, .field .label { margin: 0 0 8px; line-height: 24px; }
+  .field label, .field .label { margin: 0 0 16px; line-height: 24px; }
+  /* a slider's handle sits 12px down inside its 48px tap area, so its label needs only 4px to look 16px away */
+  .field label:has(+ input[type="range"]) { margin-bottom: 4px; }
+  /* a "?" badge or an underlined answer hangs below the label text, so those labels get 8px more */
+  .field .label:has(.info), .field label:has(.val) { margin-bottom: 24px; }
+  .field label:has(.val):has(+ input[type="range"]) { margin-bottom: 12px; }
+  .trail { margin-bottom: 4px; }
   .field .label .info, .field label .info { margin-left: 8px; vertical-align: middle; }
   .field .hint { margin-top: 8px; }
   .range-ends { margin-top: 8px; line-height: 16px; }
   input[type="range"] { display: block; height: 48px; margin: 0; }
-  .trail { margin-bottom: 8px; }
   .bf-guide { margin-top: 16px; }
   .bf-guide summary { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
   .actions { margin-top: 24px; gap: 8px; }
@@ -566,7 +571,7 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .tf-chip { font-size: 17px; }
   .tf-bar b { font-size: 16px; } .tf-bar span { font-size: 17px; }
   .part-name { font-size: 17px; }
-  .seg.goal-tabs button { font-size: 19px; }
+  .seg.goal-tabs button, .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 19px; }   /* three tabs in a row: keep each on one line */
   /* results */
   .stat .k, .big .k { font-size: 17px; }
   .stat .s, .big .s { font-size: 19px; }
@@ -577,13 +582,11 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .faq .body, .method .body, .test-info ol { font-size: 16px; }
 }
 
-/* the answer you're picking with a slider (body fat, steps, reps): a lavender chip so it stands out.
-   On the spacing scale: 8px from the label text, 8px side padding, 32px tall; the label line grows to 32px to hold it. */
-.field label:has(.val) { line-height: 32px; }
+/* the answer you're picking with a slider (body fat, steps, reps): bigger, dark, and underlined in the
+   BMR bar's dusty lavender, so it stands out without looking like a button */
 .field label .val {
-  display: inline-block; box-sizing: border-box; height: 32px; margin-left: 8px; padding: 0 8px; border-radius: 8px;
-  vertical-align: top; font-size: 1.25em; line-height: 30px; letter-spacing: .04em; color: var(--accent-ink);
-  background: var(--accent); border: 1px solid var(--accent-edge); box-shadow: 0 2px 0 var(--accent-lip);
+  margin-left: 8px; font-size: 1.4em; line-height: 1; color: var(--text);
+  text-decoration: underline 4px #9d91be; text-underline-offset: 6px; text-decoration-skip-ink: none;
 }
 @media (max-width: 560px) {
   /* the slider keeps its 48px tap area; the end labels are pulled up so there are 8px of
