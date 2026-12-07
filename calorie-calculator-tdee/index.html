@@ -64,7 +64,7 @@
           <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="175"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field full">
-          <label for="bf">Body fat percentage: <span id="bf-out">20</span>%</label>
+          <label for="bf">Body fat percentage: <span class="val"><span id="bf-out">20</span>%</span></label>
           <input type="range" id="bf" min="5" max="60" step="1" value="20">
           <div class="range-ends"><span>5%</span><span>60%</span></div>
           <details class="bf-guide">
@@ -84,7 +84,7 @@
           </div>
         </div>
         <div class="field full">
-          <label for="steps">Average daily steps: <span id="steps-out">7,000</span></label>
+          <label for="steps">Average daily steps: <span class="val"><span id="steps-out">7,000</span></span></label>
           <div class="trail">
             <svg class="trail-shoe" id="trail-shoe" viewBox="0 0 28 15" shape-rendering="crispEdges" aria-hidden="true"></svg>
             <div class="trail-prints" id="trail-prints" aria-hidden="true"></div>

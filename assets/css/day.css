@@ -577,5 +577,15 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .faq .body, .method .body, .test-info ol { font-size: 16px; }
 }
 
+/* the answer you're picking with a slider (body fat, steps, reps): a lavender chip so it stands out */
+.field label .val {
+  display: inline-block; margin-left: 4px; padding: 2px 8px 1px; border-radius: 8px; vertical-align: 1px;
+  font-size: 1.3em; line-height: 1.1; letter-spacing: .04em; color: var(--accent-ink);
+  background: var(--accent); border: 1px solid var(--accent-edge); box-shadow: 0 2px 0 var(--accent-lip);
+}
+@media (max-width: 560px) {
+  .range-ends { font-size: 21px; margin-top: -8px; }   /* tuck the end labels up under the slider */
+}
+
 /* home page: "CHOOSE A CALCULATOR" in wide-spaced caps */
 .ph h2 { text-transform: uppercase; letter-spacing: .18em; }
