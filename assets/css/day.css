@@ -583,11 +583,15 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
 }
 
 /* the answer you're picking with a slider (body fat, steps, reps): bigger, dark, and underlined in the
-   BMR bar's dusty lavender, so it stands out without looking like a button */
+   BMR bar's dusty lavender. The underline is a fixed length, as wide as that slider's widest answer
+   ("60%", "20,000+", "12"), so it stays still while you drag. */
 .field label .val {
-  margin-left: 8px; font-size: 1.4em; line-height: 1; color: var(--text);
-  text-decoration: underline 4px #9d91be; text-underline-offset: 6px; text-decoration-skip-ink: none;
+  display: inline-block; margin-left: 8px; padding-bottom: 0; font-size: 1.4em; line-height: .8;
+  color: var(--text); text-align: left; border-bottom: 4px solid #9d91be; vertical-align: -2px;
 }
+.field label .val:has(#bf-out) { width: 1.7em; }
+.field label .val:has(#steps-out) { width: 3em; }
+.field label .val:has(#reps-out) { width: .8em; }
 @media (max-width: 560px) {
   /* the slider keeps its 48px tap area; the end labels are pulled up so there are 8px of
      visible space between the bottom of the handle and the top of the "5%" / "60%" letters */

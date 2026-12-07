@@ -74,12 +74,13 @@
           </details>
         </div>
         <div class="field full has-info">
-          <span class="label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
+          <span class="label" id="hours-label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Everyday walking doesn&rsquo;t.</div>
-          <div class="seg" data-name="hours">
-            <button data-value="0" aria-pressed="true">0&ndash;2</button>
-            <button data-value="0.5">3&ndash;5</button>
-            <button data-value="1">6+</button>
+          <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
+            <button data-value="0" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>0&ndash;1 hr</span></button>
+            <button data-value="0.33"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:44;--h:87" alt=""><span>2&ndash;4 hr</span></button>
+            <button data-value="0.75"><img src="/assets/img/tiny-build-3.png?v=4" style="--w:64;--h:88" alt=""><span>5&ndash;6 hr</span></button>
+            <button data-value="1"><img src="/assets/img/tiny-build-4.png?v=4" style="--w:100;--h:104" alt=""><span>7&ndash;8+ hr</span></button>
           </div>
         </div>
         <div class="field full has-info">
@@ -253,8 +254,9 @@
       var goal = B.seg("goal"), age = B.seg("age"), plant = B.seg("plant");
       var form = document.getElementById("form");
 
-      // Weekly workout hours: 3 buttons that place the sweet spot at the low end (0-2 hrs),
-      // middle (3-5) or top (6+) of the range.
+      // Weekly workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs) that place the sweet spot in the range.
+      // Each tile is the average of the original buttons (0-2 hrs: low end 0, 3-5: middle 0.5, 6+: top 1)
+      // over the hours it covers: 0-1 -> 0, 2-4 -> 0.33, 5-6 -> 0.75, 7-8+ -> 1.
       var hoursSeg = B.seg("hours");
       function hrs() { return +hoursSeg(); }
 
