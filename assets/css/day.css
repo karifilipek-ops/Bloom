@@ -812,3 +812,16 @@ body.clean .pace-seg { margin: 4px 0 12px; }
 body.clean .goal-pace .goal-rate, body.clean .goal-pace .goal-dot { display: none; }
 body.clean input[hidden] { display: none !important; }   /* the pace range input stays in the page for the maths, never shown */
 body.clean .goal-pace .goal-line { margin-bottom: 12px; }
+
+/* FAQ and "How this is calculated": the site's pixel font throughout. Questions in caps, answers in normal case. */
+body.clean .faq summary, body.clean .method summary {
+  font-family: var(--vt); font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .06em; }
+body.clean .faq .body, body.clean .method .body, body.clean .test-info ol {
+  font-family: var(--vt); font-size: 21px; line-height: 1.3; letter-spacing: 0; color: var(--ink-soft); }
+body.clean .faq .body > p:first-child { font-size: 21px; }
+body.clean .faq .body strong, body.clean .faq .body b, body.clean .method .body strong, body.clean .method .body b,
+body.clean .test-info li b, body.clean .test-info li strong { font-weight: 400; color: var(--text); }
+/* "Short answer": flat, like the other information */
+body.clean .faq .body p.tldr { box-shadow: none; border: 1px solid var(--accent-edge); color: var(--text); }
+body.clean .faq .body .tldr-k { font-family: "Jersey 10", var(--vt); font-weight: 400; box-shadow: none; }
+body.clean .faq .body p.tldr { font-size: 21px; line-height: 1.3; }
