@@ -829,3 +829,6 @@ body.clean .faq .body p.tldr { font-size: 21px; line-height: 1.3; }
 body.clean .faq .body strong, body.clean .faq .body b, body.clean .method .body strong, body.clean .method .body b,
 body.clean .test-info li b, body.clean .test-info li strong { background: none; padding: 0; color: var(--text); }
 body.clean .method .body a { color: var(--ink-soft); }
+/* FAQ and expandable explanations: clearly visible dividers between questions */
+body.clean .faq details, body.clean details.method { border-bottom: 2px solid #b9b6cc; }
+body.clean .faq details:first-of-type, body.clean details.method { border-top: 2px solid #b9b6cc; }
