@@ -577,14 +577,18 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .faq .body, .method .body, .test-info ol { font-size: 16px; }
 }
 
-/* the answer you're picking with a slider (body fat, steps, reps): a lavender chip so it stands out */
+/* the answer you're picking with a slider (body fat, steps, reps): a lavender chip so it stands out.
+   On the spacing scale: 8px from the label text, 8px side padding, 32px tall; the label line grows to 32px to hold it. */
+.field label:has(.val) { line-height: 32px; }
 .field label .val {
-  display: inline-block; margin-left: 4px; padding: 2px 8px 1px; border-radius: 8px; vertical-align: 1px;
-  font-size: 1.3em; line-height: 1.1; letter-spacing: .04em; color: var(--accent-ink);
+  display: inline-block; box-sizing: border-box; height: 32px; margin-left: 8px; padding: 0 8px; border-radius: 8px;
+  vertical-align: top; font-size: 1.25em; line-height: 30px; letter-spacing: .04em; color: var(--accent-ink);
   background: var(--accent); border: 1px solid var(--accent-edge); box-shadow: 0 2px 0 var(--accent-lip);
 }
 @media (max-width: 560px) {
-  .range-ends { font-size: 21px; margin-top: -8px; }   /* tuck the end labels up under the slider */
+  /* the slider keeps its 48px tap area; the end labels are pulled up so there are 8px of
+     visible space between the bottom of the handle and the top of the "5%" / "60%" letters */
+  .range-ends { font-size: 21px; line-height: 16px; margin-top: -4px; }
 }
 
 /* home page: "CHOOSE A CALCULATOR" in wide-spaced caps */
