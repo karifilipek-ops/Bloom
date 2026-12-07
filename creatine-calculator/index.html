@@ -33,17 +33,18 @@
   [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Creatine Calculator", "url": "https://www.bodymath.io/creatine-calculator/", "description": "Find how many grams of creatine to take each day, sized to your lean body mass and training. Plus straight answers on loading, timing, bloating and hair loss.", "image": "https://www.bodymath.io/assets/img/og/creatine-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Creatine Calculator", "item": "https://www.bodymath.io/creatine-calculator/"}]}]
   </script>
 </head>
-<body>
+<body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px" src="/assets/icons/creatine.png" alt="" height="64">
-      <h1>Creatine<br>Calculator</h1>
+      <h1>Creatine Calculator</h1>
     </header>
-    <p class="lede">Use the calculator below to find your daily creatine dose. Sized to your body and training, not a one-size-fits-all 5 g.</p>
+    <p class="lede">Find your daily creatine dose, sized to you, not a one-size-fits-all 5 g.</p>
 
-    <form class="calc" id="form" novalidate>
-      <h2>Your stats</h2>
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-1">
+      <h2 id="sec-1">Your body</h2>
       <div class="fields">
         <div class="field">
           <span class="label">Imperial / Metric</span>
@@ -61,7 +62,7 @@
         </div>
         <div class="field full">
           <label for="weight">Weight</label>
-          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="180"><span class="u" data-wu>lb</span></div>
+          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field full">
           <label for="bf">Body fat percentage: <span class="val"><span id="bf-out">20</span>%</span></label>
@@ -73,8 +74,14 @@
             <div class="bf-cards" id="bf-cards"></div>
           </details>
         </div>
+      </div>
+      </section>
+
+      <section class="calc-sec" aria-labelledby="sec-2">
+      <h2 id="sec-2">Your training</h2>
+      <div class="fields">
         <div class="field full has-info">
-          <span class="label" id="hours-label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
+          <span class="label" id="hours-label">Weekly workout hours <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Everyday walking doesn&rsquo;t.</div>
           <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
             <button data-value="0" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>0&ndash;1 hr</span></button>
@@ -100,7 +107,7 @@
           </div>
         </div>
         <div class="field full">
-          <span class="label">Do you eat a mostly plant-based diet?</span>
+          <span class="label">Mostly plant-based diet?</span>
           <div class="seg" data-name="plant">
             <button data-value="0" aria-pressed="true">No</button>
             <button data-value="1">Yes</button>
@@ -109,11 +116,12 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      </section>
 
-      <div class="results" id="results" hidden aria-live="polite">
-        <h2 class="h-center">Your creatine dose</h2>
-        <div class="big big-opt" style="background:var(--pink)">
-          <div class="k">Daily range</div>
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big big-opt main">
+          <div class="k">Daily dose</div>
           <div class="v"><span id="r-range"></span> <small>g/day</small></div>
           <div class="s" id="r-why"></div>
         </div>
@@ -279,7 +287,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var metric = units() === "metric", w = B.num("weight");
-        if (!B.error(form, !(w > 0) ? "Please enter your body weight." : "")) return;
+        if (!B.error(form, !(w > 0) ? "Please enter your body weight." : "", "weight")) return;
         var kg = metric ? w : w / B.LB_PER_KG;
         var lbm = w * (1 - bodyFat.value() / 100), lbmKg = kg * (1 - bodyFat.value() / 100);
         var d = dosing(lbmKg, hrs(), goal() === "brain", age() === "1", plant() === "1");

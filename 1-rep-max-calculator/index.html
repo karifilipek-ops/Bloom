@@ -33,18 +33,18 @@
   [{"@context": "https://schema.org", "@type": "WebApplication", "name": "1 Rep Max Calculator", "url": "https://www.bodymath.io/1-rep-max-calculator/", "description": "Estimate your one-rep max for bench, squat, deadlift or any lift from a set of 1 to 12 reps, with a full percentage chart for programming your training.", "image": "https://www.bodymath.io/assets/img/og/1-rep-max-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "1 Rep Max Calculator", "item": "https://www.bodymath.io/1-rep-max-calculator/"}]}]
   </script>
 </head>
-<body>
+<body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px ico-dumbbell" src="/assets/icons/1rm-bar.png" alt="" height="44">
-      <h1>1-Rep Max<br>Calculator</h1>
+      <h1>1-Rep Max Calculator</h1>
     </header>
-    <p class="lede">Use the calculator below to estimate your one-rep max.</p>
-    <p class="lede-sub">(Probably more than you think and slightly less than you’ve been telling people...)</p>
+    <p class="lede">Estimate your one-rep max (probably more than you think).</p>
 
-    <form class="calc" id="form" novalidate>
-      <h2>Your best set</h2>
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-1">
+      <h2 id="sec-1">Your lift</h2>
       <div class="fields">
         <div class="field full">
           <div class="seg" data-name="units" data-remember>
@@ -63,7 +63,7 @@
         </div>
         <div class="field full">
           <label for="weight">Weight lifted</label>
-          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="225"><span class="u" data-wu>lb</span></div>
+          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="e.g. 225" data-eg-lb="225" data-eg-kg="100"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field full">
           <label for="reps">Reps: <span class="val"><span id="reps-out">1</span></span></label>
@@ -72,9 +72,11 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      </section>
 
-      <div class="results" id="results" hidden aria-live="polite">
-        <div class="big">
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big main">
           <div class="k"><span id="lift-name"></span>1-Rep Max</div>
           <div class="v"><span id="r-1rm"></span> <small data-wu>lb</small></div>
         </div>
@@ -162,7 +164,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var w = B.num("weight"), r = parseInt(reps.value, 10);
-        if (!B.error(form, !(w > 0) ? "Please enter the weight you lifted." : "")) return;
+        if (!B.error(form, !(w > 0) ? "Please enter the weight you lifted." : "", "weight")) return;
 
         var orm = w * (36 / (37 - r));                                  // Brzycki
         var unit = units() === "metric" ? " kg" : " lbs";

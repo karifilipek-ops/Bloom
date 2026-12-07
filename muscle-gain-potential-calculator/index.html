@@ -33,17 +33,18 @@
   [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Muscle Gain Potential Calculator", "url": "https://www.bodymath.io/muscle-gain-potential-calculator/", "description": "Estimate your natural muscle-building potential from your height, wrist and ankle size, how close you already are, and how much you can gain year by year.", "image": "https://www.bodymath.io/assets/img/og/muscle-gain-potential-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Muscle Gain Potential Calculator", "item": "https://www.bodymath.io/muscle-gain-potential-calculator/"}]}]
   </script>
 </head>
-<body>
+<body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px" src="/assets/icons/muscle.png" alt="" height="64">
-      <h1>Muscle Gain<br>Potential</h1>
+      <h1>Muscle Gain Potential</h1>
     </header>
-    <p class="lede">Use the calculator below to estimate how much muscle you may be able to build and how close you already are to your natural potential.</p>
+    <p class="lede">See how much muscle you can build naturally, and how close you are.</p>
 
-    <form class="calc" id="form" novalidate>
-      <h2>Your stats</h2>
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-1">
+      <h2 id="sec-1">Your body</h2>
       <div class="fields">
         <div class="field">
           <span class="label">Units</span>
@@ -62,25 +63,25 @@
         <div class="field">
           <span class="label">Height</span>
           <div class="row" data-unit="imperial">
-            <div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" placeholder="5" aria-label="Height feet"><span class="u">ft</span></div>
-            <div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" placeholder="9" aria-label="Height inches"><span class="u">in</span></div>
+            <div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" aria-label="Height feet" placeholder="e.g. 5"><span class="u">ft</span></div>
+            <div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" aria-label="Height inches" placeholder="e.g. 9"><span class="u">in</span></div>
           </div>
           <div data-unit="metric" hidden>
-            <div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" placeholder="175" aria-label="Height centimeters"><span class="u">cm</span></div>
+            <div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" aria-label="Height centimeters" placeholder="e.g. 175"><span class="u">cm</span></div>
           </div>
         </div>
         <div class="field">
           <label for="weight">Current weight</label>
-          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="165"><span class="u" data-wu>lb</span></div>
+          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="e.g. 165" data-eg-lb="165" data-eg-kg="75"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field">
           <label for="wrist">Wrist</label>
-          <div class="unit-wrap"><input type="number" id="wrist" inputmode="decimal" min="0" step="0.05" placeholder="7"><span class="u" data-lu>in</span></div>
+          <div class="unit-wrap"><input type="number" id="wrist" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 7" data-eg-lb="7" data-eg-kg="18"><span class="u" data-lu>in</span></div>
           <div class="hint">Around the narrow spot just past the bony bump on the outside of your wrist (between the bump and your hand).</div>
         </div>
         <div class="field">
           <label for="ankle">Ankle</label>
-          <div class="unit-wrap"><input type="number" id="ankle" inputmode="decimal" min="0" step="0.05" placeholder="8.75"><span class="u" data-lu>in</span></div>
+          <div class="unit-wrap"><input type="number" id="ankle" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 8.75" data-eg-lb="8.75" data-eg-kg="22"><span class="u" data-lu>in</span></div>
           <div class="hint">The narrowest point between your ankle bone and your calf.</div>
         </div>
         <div class="field full">
@@ -93,6 +94,12 @@
             <div class="bf-cards" id="bf-cards"></div>
           </details>
         </div>
+      </div>
+      </section>
+
+      <section class="calc-sec" aria-labelledby="sec-2">
+      <h2 id="sec-2">Your training</h2>
+      <div class="fields">
         <div class="field">
           <label for="tbf">Target body fat at your peak</label>
           <div class="unit-wrap"><input type="number" id="tbf" inputmode="decimal" min="5" max="35" value="10"><span class="u">%</span></div>
@@ -109,10 +116,12 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      </section>
 
-      <div class="results" id="results" hidden aria-live="polite">
-        <div class="big">
-          <div class="k">Genetic potential reached</div>
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big main">
+          <div class="k">% of potential reached</div>
           <div class="v"><span id="r-pct"></span><small>%</small></div>
           <div class="s" id="r-left"></div>
         </div>
@@ -230,8 +239,9 @@
         var wIn = lenIn("wrist"), aIn = lenIn("ankle");
         var lb = metric ? B.num("weight") * B.LB_PER_KG : B.num("weight");
         var tbf = B.num("tbf");
-        if (!B.error(form, !(hIn > 0 && lb > 0 && wIn > 0 && aIn > 0) ? "Please fill in your height, weight, wrist and ankle." :
-            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : "")) return;
+        var missing = !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
+        if (!B.error(form, missing ? "Please fill in your height, weight, wrist and ankle." :
+            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : "", missing || "tbf")) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224);
         var realLbm = maxLbm * 0.95;

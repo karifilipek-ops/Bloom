@@ -708,15 +708,15 @@ body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before {   /* the sm
 body.clean .seg.hr-tiles button:not([aria-pressed="true"]) { border-color: #c9cad2; box-shadow: 0 3px 0 var(--tile-lip); }   /* selected Tiny card: unchanged */
 
 /* ---------- errors: impossible to miss, at the field ---------- */
-body.clean .form-error.at-field {
-  margin: 10px 0 0; padding: 10px 12px 10px 40px; position: relative; border-radius: 10px;
+body.clean .form-error.at-button {
+  margin: 16px 0 0; padding: 10px 12px 10px 40px; position: relative; border-radius: 10px;
   font-family: var(--vt); font-size: 20px; line-height: 1.15; color: var(--err); background: var(--err-soft); border: 2px solid var(--err);
 }
-body.clean .form-error.at-field::before {
+body.clean .form-error.at-button::before {
   content: "!"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%;
   display: grid; place-items: center; font-family: "Jersey 10", var(--vt); font-size: 17px; line-height: 1; color: #fff; background: var(--err);
 }
-body.clean .form-error.at-field[hidden] { display: none; }
+body.clean .form-error.at-button[hidden] { display: none; }
 body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
 body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
 
@@ -783,3 +783,15 @@ body.clean .bf-guide summary { display: inline-flex; width: auto; max-width: 100
 @media (max-width: 380px) {
   body.clean .seg.goal-tabs button, body.clean .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 13px; gap: 4px; padding: 0 2px; }
 }
+/* more information cards: flat */
+body.clean .lift-card, body.clean .chart, body.clean .food { box-shadow: none; border: 1px solid var(--tile-edge); }
+/* "How this is calculated" / "How these standards work": a flat expandable row like the FAQ, no badge, no boxed plus */
+body.clean details.method { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; margin-top: 24px; }
+body.clean .method summary { grid-template-columns: minmax(0, 1fr) 24px; padding: 14px 4px; text-transform: none; letter-spacing: 0; }
+body.clean .method summary::before { display: none; }
+body.clean .method summary::after, body.clean .method[open] summary::after, body.clean .method summary:hover::after, body.clean .method[open] summary:hover::after {
+  width: auto; height: auto; background: none; border: 0; box-shadow: none; font-size: 24px; }
+body.clean .method[open] summary { border-bottom: 0; }
+body.clean .method .body { background: none; padding: 0 4px 16px; }
+body.clean .results .chart { margin-top: 24px; }
+@media (max-width: 380px) { body.clean .seg[data-name="aggr"] button { font-size: 14px; } }

@@ -152,27 +152,25 @@ window.Bloom = (function () {
     }
   }
 
-  // An error message. Given the id of the field it's about, it sits right at that field (marked red), and the
-  // page scrolls to it and puts the cursor there; otherwise it goes above the Calculate button as before.
+  // An error message. Given the id of the field it's about, that field is outlined red and the message sits
+  // right under the Calculate button (where you are when you tap it); otherwise it goes above the button as before.
   function error(form, msg, fieldId) {
     $$(".field-invalid", form).forEach(function (f) { f.classList.remove("field-invalid"); });
     $$(".form-error", form).forEach(function (b) { b.hidden = true; });
     if (!msg) return true;
     var input = fieldId && document.getElementById(fieldId), field = input && input.closest(".field");
-    var box = field ? $(".form-error", field) : $(".form-error:not(.at-field)", form);
+    var actions = $(".actions", form);
+    var box = field ? $(".form-error.at-button", form) : $(".form-error:not(.at-button)", form);
     if (!box) {
       box = document.createElement("p");
-      box.className = field ? "form-error at-field" : "form-error callout";
+      box.className = field ? "form-error at-button" : "form-error callout";
       box.setAttribute("role", "alert");
-      if (field) { var wrap = input.closest(".unit-wrap") || input; wrap.insertAdjacentElement("afterend", box); }
-      else $(".actions", form).insertAdjacentElement("beforebegin", box);
+      actions.insertAdjacentElement(field ? "afterend" : "beforebegin", box);
     }
     box.textContent = msg;
     box.hidden = false;
     if (field) {
       field.classList.add("field-invalid");
-      field.scrollIntoView({ block: "center", behavior: "smooth" });
-      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
       var clear = function () { field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener("input", clear); };
       input.addEventListener("input", clear);
     }

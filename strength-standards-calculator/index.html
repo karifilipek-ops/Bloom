@@ -33,17 +33,18 @@
   [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Strength Standards Calculator", "url": "https://www.bodymath.io/strength-standards-calculator/", "description": "See how your squat, bench press and deadlift compare to strength standards for your bodyweight, age and sex, from beginner to elite.", "image": "https://www.bodymath.io/assets/img/og/strength-standards-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Strength Standards Calculator", "item": "https://www.bodymath.io/strength-standards-calculator/"}]}]
   </script>
 </head>
-<body>
+<body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px ico-bars" src="/assets/icons/strength-bars.png" alt="" height="50">
-      <h1>Strength<br>Standards</h1>
+      <h1>Strength Standards</h1>
     </header>
-    <p class="lede">Use the table below to compare your lifts against common strength standards and see where you fall. From beginner to elite.</p>
+    <p class="lede">See where your lifts fall, from beginner to elite.</p>
 
-    <form class="calc" id="form" novalidate>
-      <h2>Your stats</h2>
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-1">
+      <h2 id="sec-1">Your body</h2>
       <div class="fields">
         <div class="field">
           <span class="label">Units</span>
@@ -61,7 +62,7 @@
         </div>
         <div class="field">
           <label for="bw">Bodyweight</label>
-          <div class="unit-wrap"><input type="number" id="bw" inputmode="decimal" min="0" placeholder="180"><span class="u" data-wu>lb</span></div>
+          <div class="unit-wrap"><input type="number" id="bw" inputmode="decimal" min="0" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field">
           <label for="age">Age</label>
@@ -75,36 +76,40 @@
           </select>
         </div>
       </div>
+      </section>
 
-      <h2 style="margin-top:26px">Your lifts</h2>
-      <p class="hint sec-p" style="margin:-8px 0 14px;color:var(--muted)">Enter your best recent set for any lift: the weight and how many reps (1–12). Leave a lift blank to skip it.</p>
+      <section class="calc-sec" aria-labelledby="sec-2">
+      <h2 id="sec-2">Your lifts</h2>
+      <p class="hint sec-p" style="margin:-8px 0 20px">Enter your best recent set for any lift: the weight and how many reps (1–12). Leave a lift blank to skip it.</p>
       <div class="fields">
         <div class="field full lift-row">
           <span class="label">Squat</span>
           <div class="row">
-            <div class="unit-wrap"><input type="number" id="w-squat" inputmode="decimal" min="0" aria-label="Squat weight"><span class="u" data-wu>lb</span></div>
+            <div class="unit-wrap"><input type="number" id="w-squat" inputmode="decimal" min="0" aria-label="Squat weight" placeholder="e.g. 225" data-eg-lb="225" data-eg-kg="100"><span class="u" data-wu>lb</span></div>
             <div class="unit-wrap"><input type="number" id="r-squat" inputmode="numeric" min="1" max="12" placeholder="1" aria-label="Squat reps"><span class="u">reps</span></div>
           </div>
         </div>
         <div class="field full lift-row">
           <span class="label">Bench press</span>
           <div class="row">
-            <div class="unit-wrap"><input type="number" id="w-bench" inputmode="decimal" min="0" aria-label="Bench press weight"><span class="u" data-wu>lb</span></div>
+            <div class="unit-wrap"><input type="number" id="w-bench" inputmode="decimal" min="0" aria-label="Bench press weight" placeholder="e.g. 185" data-eg-lb="185" data-eg-kg="85"><span class="u" data-wu>lb</span></div>
             <div class="unit-wrap"><input type="number" id="r-bench" inputmode="numeric" min="1" max="12" placeholder="1" aria-label="Bench press reps"><span class="u">reps</span></div>
           </div>
         </div>
         <div class="field full lift-row">
           <span class="label">Deadlift</span>
           <div class="row">
-            <div class="unit-wrap"><input type="number" id="w-deadlift" inputmode="decimal" min="0" aria-label="Deadlift weight"><span class="u" data-wu>lb</span></div>
+            <div class="unit-wrap"><input type="number" id="w-deadlift" inputmode="decimal" min="0" aria-label="Deadlift weight" placeholder="e.g. 315" data-eg-lb="315" data-eg-kg="140"><span class="u" data-wu>lb</span></div>
             <div class="unit-wrap"><input type="number" id="r-deadlift" inputmode="numeric" min="1" max="12" placeholder="1" aria-label="Deadlift reps"><span class="u">reps</span></div>
           </div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">See my level</button></div>
+      </section>
 
-      <div class="results" id="results" hidden aria-live="polite">
-        <div class="big" id="r-overall-box">
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big main" id="r-overall-box">
           <div class="k">Overall strength level</div>
           <div class="v" id="r-overall" style="font-size:clamp(34px,8vw,52px);letter-spacing:.12em;text-transform:uppercase"></div>
           <div class="s" id="r-overall-s"></div>
@@ -206,7 +211,7 @@
         e.preventDefault();
         var metric = units() === "metric", toKg = metric ? 1 : 1 / B.LB_PER_KG;
         var bw = B.num("bw");
-        if (!B.error(form, !(bw > 0) ? "Please enter your bodyweight." : "")) return;
+        if (!B.error(form, !(bw > 0) ? "Please enter your bodyweight." : "", "bw")) return;
         var bwKg = bw * toKg, ageFactor = parseFloat(document.getElementById("age").value), s = sex();
         var step = metric ? 2.5 : 5, unit = metric ? " kg" : " lb";
         var show = function (kg) { var v = Math.round(kg / toKg / step) * step; return B.fmt(v, metric ? 1 : 0).replace(/\.0$/, ""); };
