@@ -325,8 +325,8 @@ window.bmTyper = function (el) {
   try { if (sessionStorage.getItem(key)) return; } catch (e) {}
   var typers = lines.map(window.bmTyper);
   typers[0].caret(true, true);                        // the cursor waits, blinking, at the start of the first line
-  // same pace as the home tagline (a little pause after commas and full stops)
-  function speed(c) { return c === "." || c === "?" ? 260 : c === "," ? 160 : c === " " ? 95 : 55 + Math.random() * 30; }
+  // about twice the home tagline's pace (the home page keeps its own, in hero.js), still pausing a beat after commas and full stops
+  function speed(c) { return c === "." || c === "?" ? 140 : c === "," ? 85 : c === " " ? 45 : 26 + Math.random() * 14; }
   function line(i) {
     if (i >= typers.length) {
       try { sessionStorage.setItem(key, "1"); } catch (e) {}
