@@ -129,15 +129,13 @@
     var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     var el = document.createElement("div"); el.className = "pf-room";
     el.innerHTML = '<canvas class="pf-room-cv" width="' + SIZE + '" height="' + SIZE + '" tabindex="0" role="img"></canvas>' +
-      '<button type="button" class="pf-room-pause" aria-pressed="false">Pause</button>' +
       '<p class="pf-room-msg" role="status" aria-live="polite"></p>';
-    var cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), btn = el.querySelector(".pf-room-pause"), msg = el.querySelector(".pf-room-msg");
+    var cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), msg = el.querySelector(".pf-room-msg");
     cv.setAttribute("aria-label", "Your character's room. Tap the floor to send them there. While the room is selected, arrow keys or W A S D move them.");
-    if (reduced) btn.hidden = true;                    // nothing moves on its own, so there's nothing to pause
 
     var M = null, room = null, sprite = null, cur = null, token = 0, dead = false;
     var me = { x: 620, y: 927, face: "front", hop: 0, moving: false };
-    var path = [], auto = !reduced, paused = false, wait = 1, marker = null, keys = new Set();
+    var path = [], auto = !reduced, wait = 1, marker = null, keys = new Set();
     var raf = 0, last = null, onScreen = true, hopOnce = false, starClock = 0, lastPaint = -1e9;
 
     var roomFailed = false;
@@ -225,13 +223,13 @@
       ctx.restore();
     }
 
-    // ---------- the frame loop: only while visible, on screen, not paused, and something is happening ----------
+    // ---------- the frame loop: only while the tab is visible, the room is on screen, and something is happening ----------
     function moving() { return !!sprite && (keys.size || path.length || me.hop > 0 || hopOnce || marker || (auto && !reduced)); }
     function busy() { return moving() || !reduced; }   // the stars keep sparkling (not with reduced motion)
     function frame(now) {
       raf = 0;
-      if (dead || paused || !onScreen || document.hidden) { last = null; return; }
-      var dt = last == null ? 0 : Math.min((now - last) / 1000, 0.04);   // no jump after a pause or a hidden tab
+      if (dead || !onScreen || document.hidden) { last = null; return; }
+      var dt = last == null ? 0 : Math.min((now - last) / 1000, 0.04);   // no jump after scrolling away or a hidden tab
       last = now; starClock += dt * 1000;
       var go = moving();
       if (sprite) advance(dt);
@@ -239,7 +237,7 @@
       if (go || moving() || starClock - lastPaint >= 110) { lastPaint = starClock; draw(); }
       if (busy()) raf = requestAnimationFrame(frame); else last = null;
     }
-    function wake() { if (!raf && !dead && !paused && onScreen && !document.hidden && room && busy()) raf = requestAnimationFrame(frame); }
+    function wake() { if (!raf && !dead && onScreen && !document.hidden && room && busy()) raf = requestAnimationFrame(frame); }
 
     // ---------- input ----------
     function roomPoint(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * SIZE / r.width, y: (e.clientY - r.top) * SIZE / r.height }; }
@@ -252,7 +250,7 @@
       var quick = Date.now() - tap.t < 700; tap = null;
       if (!quick) return;
       var p = roomPoint(e);
-      if (pathTo(p.x, p.y)) { auto = false; if (paused) setPaused(false); say(""); cv.focus({ preventScroll: true }); wake(); }
+      if (pathTo(p.x, p.y)) { auto = false; say(""); cv.focus({ preventScroll: true }); wake(); }
       else say("Pick an open spot on the floor.");
     }
     var MOVE_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "w", "a", "s", "d"];
@@ -261,7 +259,7 @@
       var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (MOVE_KEYS.indexOf(k) < 0) return;
       if (!sprite) return;
-      e.preventDefault(); keys.add(k); path = []; auto = false; if (paused) setPaused(false); wake();
+      e.preventDefault(); keys.add(k); path = []; auto = false; wake();
     }
     function onKeyUp(e) { keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); }
     function clearKeys() { keys.clear(); }
@@ -276,11 +274,6 @@
     window.addEventListener("blur", clearKeys);
     window.addEventListener("scroll", cancelTap, { passive: true });
 
-    function setPaused(p) {
-      paused = p; btn.setAttribute("aria-pressed", p ? "true" : "false"); btn.textContent = p ? "Play" : "Pause";
-      if (p) { if (raf) cancelAnimationFrame(raf); raf = 0; last = null; } else wake();
-    }
-    btn.addEventListener("click", function () { setPaused(!paused); });
 
     var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (onScreen) wake(); }) : null;
     if (io) io.observe(el);
@@ -311,7 +304,7 @@
       // a little celebratory hop in place (after saving on the customize screen); data-expression is kept for tests
       happy: function () {
         el.setAttribute("data-expression", "happy"); setTimeout(function () { el.setAttribute("data-expression", "neutral"); }, 2200);
-        if (!reduced && !paused) { hopOnce = true; wake(); }
+        if (!reduced) { hopOnce = true; wake(); }
       },
       effort: function (on) { el.setAttribute("data-expression", on ? "effort" : "neutral"); },   // room art has no faces; kept so callers and tests work
       destroy: function () {
@@ -325,7 +318,7 @@
         if (el.parentNode) el.parentNode.removeChild(el);
       },
       // for tests and checks only
-      _state: function () { return { x: me.x, y: me.y, face: me.face, hop: me.hop, auto: auto, paused: paused, path: path.length, running: !!raf, art: sprite && sprite.art }; },
+      _state: function () { return { x: me.x, y: me.y, face: me.face, hop: me.hop, auto: auto, path: path.length, running: !!raf, art: sprite && sprite.art }; },
       _place: function (x, y, face) { me.x = x; me.y = y; me.face = face || me.face; me.hop = 0; path = []; auto = false; draw(); },
       _draw: draw
     };

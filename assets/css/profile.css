@@ -25,11 +25,7 @@
 .pf-room { position: relative; width: 100%; max-width: 560px; overflow: hidden; }
 .pf-room-cv { display: block; width: 100%; aspect-ratio: 1 / 1; margin: -8.61% 0 -10.21%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pf-room-cv:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; border-radius: 16px; }
-.pf-room-pause { position: absolute; right: 8px; bottom: 8px; min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 12px; cursor: pointer;
-  font-family: var(--vt); font-size: 20px; color: var(--pf-ink); background: rgba(255,255,255,.85); border: 1px solid var(--tile-edge, #d5d8ee); box-shadow: 0 2px 0 var(--tile-lip, #c8cce8); }
-.pf-room-pause[aria-pressed="true"] { background: var(--accent, #bcb2f6); border-color: var(--accent-edge, #aa9ff0); }
-.pf-room-pause:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; }
-.pf-room-msg { position: absolute; left: 8px; right: 64px; bottom: 8px; margin: 0; font-family: var(--vt); font-size: 18px; line-height: 1.1; color: var(--pf-ink); }
+.pf-room-msg { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; font-family: var(--vt); font-size: 18px; line-height: 1.1; color: var(--pf-ink); }
 .pf-room-msg:empty { display: none; }
 .pf-room-msg:not(:empty) { background: rgba(255,255,255,.88); border-radius: 8px; padding: 6px 8px; }
 .pf-room.is-failed .pf-room-cv { cursor: default; }
