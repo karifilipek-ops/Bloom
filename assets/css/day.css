@@ -517,3 +517,34 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- Phones: one spacing scale (8 / 16 / 24) and 48px tap targets ----------
+   Label to its control 8px, question to question 24px, the card 16px in on every side, and
+   everything you tap at least 48px tall. Desktop is untouched. */
+@media (max-width: 560px) {
+  .lede { margin-bottom: 24px; }
+  .lede + .calc { margin-top: 0; }
+  .calc { padding: 16px; }
+  .calc h2 { margin: 0 0 24px; }
+  .fields { gap: 24px; }
+  .field label, .field .label { margin: 0 0 8px; line-height: 24px; }
+  .field .label .info, .field label .info { margin-left: 8px; vertical-align: middle; }
+  .field .hint { margin-top: 8px; }
+  .range-ends { margin-top: 8px; line-height: 16px; }
+  input[type="range"] { display: block; height: 48px; margin: 0; }
+  .trail { margin-bottom: 8px; }
+  .bf-guide { margin-top: 16px; }
+  .bf-guide summary { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .actions { margin-top: 24px; gap: 8px; }
+  .calc .actions .btn { flex: 1 1 100%; min-height: 48px; padding-top: 0; padding-bottom: 0; }
+
+  /* tap targets */
+  .seg button { min-height: 48px; padding: 0 4px; }
+  .seg.hr-tiles { gap: 8px; }
+  .seg.hr-tiles button { padding: 8px 2px; gap: 8px; }
+  .seg.hr-tiles .hr-zero { min-height: 48px; padding: 0 8px; justify-content: center; }
+  input[type="number"], input[type="date"], select { min-height: 48px; padding-top: 0; padding-bottom: 0; }
+  .info { position: relative; width: 24px; height: 24px; }
+  .info::after { content: ""; position: absolute; inset: -12px; }   /* 48px around the 24px badge */
+  .test-info summary { min-height: 48px; margin-top: 0; }
+}
