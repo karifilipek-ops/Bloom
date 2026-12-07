@@ -626,3 +626,160 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .seg.goal-tabs button, .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 14px; letter-spacing: 0; }
   .next-btn, .learn-btn { font-size: 16px; padding-left: 12px; padding-right: 12px; }
 }
+
+/* =====================================================================================================
+   Design cleanup (body.clean): calculators split into sections, flatter information, purple only for
+   what's selected, the Calculate button and the answer. Pages opt in with <body class="clean">.
+   Spacing: label -> control ~10px, field -> field 24px, section -> section 36px.
+   ===================================================================================================== */
+body.clean {
+  /* ordinary borders and shadows are neutral grey, not purple */
+  --tile-edge: #dcdde3; --tile-lip: #cfd0d8; --tile-hover: #b8b9c3; --panel-edge: #dcdde3; --panel-lip: #cfd0d8; --line: #e4e5ea;
+  --n-text: #1d1b2e; --err: #c42b3c; --err-soft: #fdecee;
+}
+
+/* ---------- header: shorter, one line of description ---------- */
+body.clean .hero.sm { padding-top: 16px; margin-bottom: 8px; }
+body.clean .hero.sm .px { height: 40px; margin-bottom: 8px; }
+body.clean .hero.sm .px.ico-dumbbell { height: 30px; margin: 4px auto 12px; }
+body.clean .hero.sm .px.ico-bars { height: 34px; margin: 4px auto 10px; }
+body.clean .hero.sm h1 { font-size: 34px; }
+body.clean .lede { font-size: 21px; line-height: 1.2; margin: 0 auto 24px; }
+
+/* ---------- page structure: the form is a column of separate sections ---------- */
+body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; gap: 36px; }
+body.clean .calc-sec { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; padding: 24px 20px; }
+body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; }
+body.clean .calc-sec .fields { gap: 24px; }
+body.clean .calc-sec .actions { margin-top: 28px; }
+body.clean .results.calc-sec { margin-top: 0; border-top: 1px solid var(--panel-edge); padding-top: 24px; }
+body.clean .results.calc-sec[hidden] { display: none; }
+body.clean .results h3, body.clean .results .res-h, body.clean .results > h2:not(:first-child) {
+  font-family: var(--vt); font-weight: 400; font-size: 28px; line-height: 1.1; text-align: left; margin: 36px 0 16px; }
+
+/* ---------- typography: centred, smaller, sentence-case field labels close to their control ---------- */
+body.clean .field label, body.clean .field .label, body.clean .goal-k {
+  display: block; text-align: center; text-transform: none; letter-spacing: .03em; font-size: 19px; line-height: 24px; margin: 0 0 10px;
+}
+body.clean .field label:has(+ input[type="range"]) { margin-bottom: 0; }   /* the handle sits 12px down in its 48px tap area */
+body.clean .field .label .info, body.clean .field label .info { margin-left: 8px; vertical-align: 1px; }
+body.clean .field .hint, body.clean .calc .hint, body.clean .goal-foot, body.clean .sec-p, body.clean .note {
+  text-align: left; font-weight: 400; line-height: 1.3; }
+body.clean .range-ends { font-size: 19px; }
+@media (max-width: 560px) {
+  body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 18px; margin-bottom: 10px; }
+  body.clean .field label:has(+ input[type="range"]) { margin-bottom: 0; }
+  body.clean .calc-sec { padding: 20px 16px; }
+  body.clean .calc-sec > h2 { font-size: 32px; }
+}
+
+/* the answer under a slider: dark and big, a grey (not purple) underline */
+body.clean .field label .val { border-bottom-color: #c4c5cd; }
+
+/* ---------- visual weight: information is flat, inputs are a plain border, choices go purple, Calculate stays raised ---------- */
+body.clean .stat, body.clean .big, body.clean .tdee-fig, body.clean .part, body.clean .callout, body.clean .tbl-wrap,
+body.clean .test-info, body.clean .bf-card:not(.photo), body.clean .goal-target, body.clean .next-card {
+  box-shadow: none; border: 1px solid var(--tile-edge); background: var(--tile);
+}
+body.clean input[type="number"], body.clean input[type="date"], body.clean select, body.clean input[type="text"] {
+  border: 1px solid #c9cad2; box-shadow: none; background: #fff;
+}
+body.clean input[type="number"]:focus, body.clean input[type="date"]:focus, body.clean select:focus { outline: 2px solid var(--accent-edge); outline-offset: 0; border-color: var(--accent-edge); }
+body.clean .info { box-shadow: none; border: 1px solid #c9cad2; background: #fff; color: var(--text); width: 24px; height: 24px; }
+body.clean .info:hover, body.clean .info[aria-expanded="true"] { background: var(--lav-soft); border-color: var(--accent-edge); }
+body.clean .bf-guide summary { box-shadow: none; border: 1px solid #c9cad2; background: #fff; }
+body.clean .bf-guide summary::before { box-shadow: none; }
+body.clean .trail { box-shadow: none; border: 1px solid var(--tile-edge); }
+
+/* selectable options: one system, like the workout cards: purple tint, purple outline, a check */
+body.clean .seg:not(.hr-tiles) { background: none; padding: 0; gap: 8px; border-radius: 0; }
+body.clean .seg:not(.hr-tiles) button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+  background: #fff; color: var(--text); border: 1px solid #c9cad2; border-radius: 12px; box-shadow: none;
+}
+body.clean .seg:not(.hr-tiles) button:hover { border-color: var(--tile-hover); background: #fff; color: var(--text); }
+body.clean .seg:not(.hr-tiles) button[aria-pressed="true"] {
+  background: var(--lav-soft); border-color: var(--accent-edge); box-shadow: 0 0 0 3px var(--accent); color: var(--text);
+}
+body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before {   /* the small check, inside, before the label */
+  content: ""; flex: none; width: 16px; height: 16px; border-radius: 4px;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+body.clean .seg.hr-tiles button:not([aria-pressed="true"]) { border-color: #c9cad2; box-shadow: 0 3px 0 var(--tile-lip); }   /* selected Tiny card: unchanged */
+
+/* ---------- errors: impossible to miss, at the field ---------- */
+body.clean .form-error.at-field {
+  margin: 10px 0 0; padding: 10px 12px 10px 40px; position: relative; border-radius: 10px;
+  font-family: var(--vt); font-size: 20px; line-height: 1.15; color: var(--err); background: var(--err-soft); border: 2px solid var(--err);
+}
+body.clean .form-error.at-field::before {
+  content: "!"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-family: "Jersey 10", var(--vt); font-size: 17px; line-height: 1; color: #fff; background: var(--err);
+}
+body.clean .form-error.at-field[hidden] { display: none; }
+body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
+body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
+
+/* body fat examples: each label sized to its text */
+body.clean .bf-card .r { width: auto; max-width: calc(100% - 8px); white-space: nowrap; }
+
+/* ---------- results: the main answer first and biggest; supporting numbers flat and smaller ---------- */
+body.clean .big.main { background: var(--lav-soft); border: 2px solid var(--accent-edge); padding: 20px 16px; margin-bottom: 12px; }
+body.clean .big.main .v { font-size: clamp(56px, 15vw, 72px); color: var(--text); }
+body.clean .results .stats { grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 0; }
+body.clean .results .stat { padding: 12px; }
+body.clean .results .stat .v { font-size: 26px; }
+body.clean .results .stat .s { font-size: 17px; }
+body.clean .calc .sub-h { margin-top: 36px; }
+
+/* ---------- pace: label, one line, the slider, then the daily target ---------- */
+body.clean .goal { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+body.clean .goal-pace { text-align: center; }
+body.clean .goal-line { margin: 0 0 4px; font-family: var(--vt); font-size: 21px; line-height: 1.2; color: var(--text); }
+body.clean .goal-rate { display: inline; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0;
+  font-family: "Jersey 10", var(--vt); font-size: 22px; letter-spacing: .04em; text-transform: none; color: var(--text); }
+body.clean .goal-sub { display: inline; margin: 0; font-size: 21px; color: var(--ink-soft); min-height: 0; }
+body.clean .goal-dot { color: var(--muted); }
+body.clean .goal-target { background: var(--lav-soft); border: 2px solid var(--accent-edge); padding: 20px 16px; }
+body.clean .goal-target .v { font-size: clamp(56px, 15vw, 72px); }
+
+/* ---------- education and FAQ: one sentence visible, the rest expandable; FAQ is a flat accordion ---------- */
+body.clean .learn-h { text-align: left; }
+body.clean .learn-sub { text-align: left; margin-bottom: 16px; }
+body.clean .learn-p { font-family: var(--mono); font-size: 21px; line-height: 1.3; color: var(--text); text-align: left; margin: 20px 0 12px; }
+body.clean .tf-cap { text-align: left; }
+body.clean details.more { margin-top: 16px; }
+body.clean details.more > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 4px;
+  font-family: var(--vt); font-size: 21px; color: var(--text); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  text-transform: none; letter-spacing: 0;
+}
+body.clean details.more > summary::-webkit-details-marker { display: none; }
+body.clean details.more > summary::after { content: "+"; font-family: "Jersey 10", var(--vt); font-size: 24px; color: var(--text); }
+body.clean details.more[open] > summary::after { content: "\2212"; }
+body.clean details.more[open] > summary { margin-bottom: 16px; }
+body.clean .faq details { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; margin: 0; }
+body.clean .faq details:first-of-type { border-top: 1px solid var(--line); }
+body.clean .faq summary { grid-template-columns: minmax(0, 1fr) 24px; padding: 14px 4px; }
+body.clean .faq summary::before { display: none; }
+body.clean .faq summary::after, body.clean .faq details[open] summary::after, body.clean .faq summary:hover::after, body.clean .faq details[open] summary:hover::after {
+  width: auto; height: auto; background: none; border: 0; box-shadow: none; font-size: 24px; }
+body.clean .faq details[open] summary { border-bottom: 0; }
+body.clean .faq .body { background: none; padding: 0 4px 16px; }
+body.clean .field-invalid input:focus { outline-color: var(--err); border-color: var(--err); }
+body.clean details.more > summary { line-height: 1.2; padding: 12px 4px; }
+body.clean .tf-cap { line-height: 1.3; }
+@media (max-width: 560px) {   /* toggles keep the check and stay on one line */
+  body.clean .seg:not(.hr-tiles) button { font-size: 18px; letter-spacing: .03em; gap: 6px; padding: 0 6px; }
+  body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before { width: 14px; height: 14px; background-size: 9px; }
+  body.clean .seg.goal-tabs button, body.clean .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 16px; letter-spacing: 0; gap: 5px; padding: 0 4px; }
+}
+@media (max-width: 380px) {
+  body.clean .seg:not(.hr-tiles) button { font-size: 16px; letter-spacing: 0; }
+  body.clean .seg.goal-tabs button, body.clean .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 14px; }
+  body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before { width: 12px; height: 12px; background-size: 8px; }
+}
+body.clean .bf-guide summary { display: inline-flex; width: auto; max-width: 100%; }   /* "Not sure? See examples": as wide as its text */
+@media (max-width: 380px) {
+  body.clean .seg.goal-tabs button, body.clean .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 13px; gap: 4px; padding: 0 2px; }
+}

@@ -52,6 +52,8 @@ window.Bloom = (function () {
     return seg("units", function (v) {
       $$("[data-unit]").forEach(function (el) { el.hidden = el.dataset.unit !== v; });
       $$("[data-wu]").forEach(function (el) { el.textContent = v === "metric" ? "kg" : "lb"; });
+      // "e.g." placeholders that follow the units: data-eg-lb="175" data-eg-kg="80"
+      $$("[data-eg-lb]").forEach(function (el) { el.placeholder = "e.g. " + (v === "metric" ? el.dataset.egKg : el.dataset.egLb); });
       if (onChange) onChange(v);
     });
   }
@@ -150,17 +152,31 @@ window.Bloom = (function () {
     }
   }
 
-  function error(form, msg) {
-    var box = $(".form-error", form);
+  // An error message. Given the id of the field it's about, it sits right at that field (marked red), and the
+  // page scrolls to it and puts the cursor there; otherwise it goes above the Calculate button as before.
+  function error(form, msg, fieldId) {
+    $$(".field-invalid", form).forEach(function (f) { f.classList.remove("field-invalid"); });
+    $$(".form-error", form).forEach(function (b) { b.hidden = true; });
+    if (!msg) return true;
+    var input = fieldId && document.getElementById(fieldId), field = input && input.closest(".field");
+    var box = field ? $(".form-error", field) : $(".form-error:not(.at-field)", form);
     if (!box) {
       box = document.createElement("p");
-      box.className = "form-error callout";
+      box.className = field ? "form-error at-field" : "form-error callout";
       box.setAttribute("role", "alert");
-      $(".actions", form).insertAdjacentElement("beforebegin", box);
+      if (field) { var wrap = input.closest(".unit-wrap") || input; wrap.insertAdjacentElement("afterend", box); }
+      else $(".actions", form).insertAdjacentElement("beforebegin", box);
     }
     box.textContent = msg;
-    box.hidden = !msg;
-    return !msg;
+    box.hidden = false;
+    if (field) {
+      field.classList.add("field-invalid");
+      field.scrollIntoView({ block: "center", behavior: "smooth" });
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      var clear = function () { field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener("input", clear); };
+      input.addEventListener("input", clear);
+    }
+    return false;
   }
 
 

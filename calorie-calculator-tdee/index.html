@@ -33,17 +33,18 @@
   [{"@context": "https://schema.org", "@type": "WebApplication", "name": "TDEE Calculator", "url": "https://www.bodymath.io/calorie-calculator-tdee/", "description": "Free TDEE calculator built on your lean body mass, workouts and daily steps. Get your maintenance calories plus daily targets to lose fat, maintain or build muscle.", "image": "https://www.bodymath.io/assets/img/og/calorie-calculator-tdee.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "TDEE Calculator", "item": "https://www.bodymath.io/calorie-calculator-tdee/"}]}]
   </script>
 </head>
-<body>
+<body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
       <img class="px" src="/assets/icons/tdee.png" alt="" height="64">
-      <h1>TDEE / Calorie<br>Calculator</h1>
+      <h1>TDEE / Calorie Calculator</h1>
     </header>
-    <p class="lede">Use this calculator to estimate how many total calories you burn in a day, then find your daily calorie target to lose, maintain, or gain weight.</p>
+    <p class="lede">Find your maintenance calories and daily calorie target.</p>
 
-    <form class="calc" id="form" novalidate>
-      <h2>Your stats</h2>
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-body">
+      <h2 id="sec-body">Your body</h2>
       <div class="fields">
         <div class="field">
           <span class="label">Imperial / Metric</span>
@@ -61,7 +62,7 @@
         </div>
         <div class="field full">
           <label for="weight">Weight</label>
-          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="175"><span class="u" data-wu>lb</span></div>
+          <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="e.g. 175" data-eg-lb="175" data-eg-kg="80"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field full">
           <label for="bf">Body fat percentage: <span class="val"><span id="bf-out">20</span>%</span></label>
@@ -73,8 +74,14 @@
             <div class="bf-cards" id="bf-cards"></div>
           </details>
         </div>
+      </div>
+      </section>
+
+      <section class="calc-sec" aria-labelledby="sec-activity">
+      <h2 id="sec-activity">Your activity</h2>
+      <div class="fields">
         <div class="field full has-info">
-          <span class="label" id="hours-label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
+          <span class="label" id="hours-label">Weekly workout hours <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Walking goes in steps.</div>
           <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
             <button data-value="0.5" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>0&ndash;1 hr</span></button>
@@ -94,19 +101,20 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      </section>
 
-      <div class="results" id="results" hidden aria-live="polite">
-        <h2>Your stats</h2>
-        <div class="stats">
-          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
-          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Calories burned at complete rest</div></div>
-        </div>
-        <div class="big" style="background:var(--pink)">
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big main">
           <div class="k">Estimated TDEE <button class="info" type="button" aria-expanded="false" aria-controls="i-tdee" aria-label="What is TDEE?">?</button><div class="info-pop" id="i-tdee" role="note" hidden><b>Total daily energy expenditure.</b> Everything you burn in a day: your BMR plus walking, exercise and digesting food. Eat this much and your weight stays about the same.</div></div>
           <div class="v"><span id="r-tdee"></span> <small>cal</small></div>
           <div class="s">Your estimated maintenance calories per day</div>
         </div>
 
+        <div class="stats">
+          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
+          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Calories burned at complete rest</div></div>
+        </div>
         <div class="sub-h">Where your calories go</div>
         <div class="stack" id="r-stack"></div>
         <div class="legend" id="r-legend" style="flex-direction:column;align-items:flex-start"></div>
@@ -119,10 +127,8 @@
         </div>
         <div class="goal">
           <div class="goal-pace">
-            <div class="goal-k">Set your pace</div>
-            <p class="goal-hint">Drag the slider to update your target.</p>
-            <div class="goal-rate" id="g-rate"></div>
-            <div class="goal-sub" id="g-sub"></div>
+            <div class="goal-k" id="g-k">Weight-loss pace</div>
+            <p class="goal-line"><span class="goal-rate" id="g-rate"></span><span class="goal-dot" aria-hidden="true"> &middot; </span><span class="goal-sub" id="g-sub"></span></p>
             <input type="range" id="g-slider" aria-label="Pace">
             <div class="goal-ticks" id="g-ticks"></div>
           </div>
@@ -139,14 +145,16 @@
           <strong style="font-weight:600">Important note:</strong> My calculator offers an estimate based off standard formula, please remember extreme calorie restriction can do much more harm than good. For some smaller, less active individuals the suggested intake may calculate to below 1,200 calories. Intake lower than this likely won't provide essential nutrients your body needs, risk of muscle loss, other health concerns, and is not recommended. Always consult a registered dietitian before making major dietary adjustments.
         </div>
 
-        <h2 style="margin-top:28px">TDEE if&hellip;</h2>
-        <p class="sec-p">Your TDEE at five different activity levels. The highlighted row is the closest match to what you entered.</p>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Activity level</th><th>TDEE</th></tr></thead>
-            <tbody id="r-ifs"></tbody>
-          </table>
-        </div>
+        <details class="more">
+          <summary>See how activity changes your calories</summary>
+          <p class="sec-p">Your TDEE at five different activity levels. The highlighted row is the closest match to what you entered.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Activity level</th><th>TDEE</th></tr></thead>
+              <tbody id="r-ifs"></tbody>
+            </table>
+          </div>
+        </details>
         <a class="next-card" href="/protein-calculator-1/">
           <div class="next-k">Next up</div>
           <div class="next-h">Now set your protein</div>
@@ -166,29 +174,32 @@
         <p class="tf-cap">A typical day. Your own split is in your results above.</p>
       </div>
 
-      <div class="learn-k">It&rsquo;s made up of 4 parts</div>
+      <p class="learn-p">TDEE is everything you burn in a day, made up of 4 parts.</p>
+      <details class="more">
+      <summary>See what each part means</summary>
       <div class="parts">
         <div class="part">
           <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">&asymp;70%</span></div>
           <div class="part-name">Basal metabolic rate</div>
-          <p>Your BMR is the number of calories your body burns at complete rest. The energy needed to keep your heart beating, lungs breathing, your brain thinking, your temperature regulated, and just about every other conscious bodily function that&rsquo;s running 24/7. It accounts for about 70% of the total calories you burn in a day. This is the part that is subject to being suppressed with certain metabolic diseases (like Hypothyroidism which can down regulate the BMR by 5-15%).</p>
+          <p>Your BMR is what your body burns at complete rest, just keeping your heart beating, lungs breathing and brain running 24/7. It&rsquo;s about 70% of your day, and it&rsquo;s the part certain conditions can suppress (hypothyroidism can lower it 5&ndash;15%).</p>
         </div>
         <div class="part">
           <div class="part-top"><i style="background:#e9e6f3"></i><span class="part-k">NEAT</span><span class="part-share">Varies</span></div>
           <div class="part-name">Non-exercise activity thermogenesis</div>
-          <p>NEAT is the number of calories you burn from any physical activity that isn&rsquo;t formal exercise (the calories you burn going about daily activities, basically). This includes your daily step count, fidgeting, standing vs. sitting throughout the day, etc. Depending on the lifestyle this can either make up the smallest chunk, or the second largest and is one of the best sections to focus on for burning more calories throughout the day (but more on that later)</p>
+          <p>NEAT is everything you burn moving that isn&rsquo;t a workout: steps, fidgeting, standing instead of sitting. Depending on your lifestyle it&rsquo;s your smallest chunk or your second biggest, and it&rsquo;s one of the best places to burn more.</p>
         </div>
         <div class="part">
           <div class="part-top"><i style="background:#e2e2e8"></i><span class="part-k">TEF</span><span class="part-share">10&ndash;15%</span></div>
           <div class="part-name">Thermic effect of food</div>
-          <p>TEF is the number of calories you burn by digesting food. Yeah, you burn the 3rd most calories per day just simply digesting the food you eat, pretty cool huh? On average, TEF can account for about 10-15% of your TDEE, but it can vary depending on the types of food you eat. For instance, protein has the highest TEF of all foods at around 20-30%, meaning if you eat 100 calories of protein, you burn 20-30 calories just digesting it. Where fats for example have a TEF of 0-3%, meaning if you eat 100 calories of fat, you only burn about 0-3 calories digesting it.</p>
+          <p>TEF is what you burn digesting food: about 10&ndash;15% of your TDEE, the 3rd biggest chunk. Pretty cool, huh? Protein costs the most to digest (eat 100 calories, burn 20&ndash;30), fat the least (about 0&ndash;3).</p>
         </div>
         <div class="part">
           <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">&asymp;5%</span></div>
           <div class="part-name">Exercise activity thermogenesis</div>
-          <p>EAT is the number of calories you burn doing formal exercise. Shockingly, for most people, EAT is the smallest section and contributes about 5% to TDEE.</p>
+          <p>EAT is what you burn in actual workouts. Shockingly, for most people it&rsquo;s the smallest part, about 5% of TDEE.</p>
         </div>
       </div>
+      </details>
 
     </section>
 
@@ -425,8 +436,9 @@
           var perWk = goalState.lbs * v / 100;                          // lb per week
           cals = T - perWk * 3500 / 7;
           rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
-          sub = "About &minus;" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + " per week";
+          sub = "About " + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/week";
         }
+        document.getElementById("g-k").textContent = { cut: "Weight-loss pace", bulk: "Weight-gain pace", recomp: "Recomp focus" }[goal()];
         document.getElementById("g-rate").textContent = rate;
         document.getElementById("g-sub").innerHTML = sub;
         var d = Math.round(cals - T);
@@ -465,7 +477,7 @@
         e.preventDefault();
         var u = units();
         var w = B.num("weight"), pct = bodyFat.value();
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "")) return;
+        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight")) return;
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;
