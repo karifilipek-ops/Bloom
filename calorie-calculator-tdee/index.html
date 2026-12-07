@@ -129,8 +129,8 @@
           <div class="goal-pace">
             <div class="goal-k" id="g-k">Weight-loss pace</div>
             <p class="goal-line"><span class="goal-rate" id="g-rate"></span><span class="goal-dot" aria-hidden="true"> &middot; </span><span class="goal-sub" id="g-sub"></span></p>
-            <input type="range" id="g-slider" aria-label="Pace">
-            <div class="goal-ticks" id="g-ticks"></div>
+            <div class="seg pace-seg" id="g-pace" role="group" aria-labelledby="g-k"></div>
+            <input type="range" id="g-slider" aria-label="Pace" hidden>
           </div>
           <div class="goal-target">
             <div class="k">Daily target</div>
@@ -171,7 +171,7 @@
       <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 70%, NEAT about 15%, TEF about 10%, exercise about 5%.">
         <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#9d91be;color:#242424">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e9e6f3;color:#242424">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e2e2e8;color:#242424">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#242424;color:#fff">EAT</span></div>
         <div class="tf-bar"><div style="flex:70;background:#9d91be;color:#242424"><b>BMR</b><span>&asymp;70%</span></div><div style="flex:15;background:#e9e6f3;color:#242424"><b>NEAT</b><span>&asymp;15%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>&asymp;10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>&asymp;5%</span></div></div>
-        <p class="tf-cap">A typical day. Your own split is in your results above.</p>
+        <p class="tf-cap">* A typical day. Your own split is in your results above.</p>
       </div>
 
       <p class="learn-p">TDEE is everything you burn in a day, made up of 4 parts.</p>
@@ -412,15 +412,26 @@
         if (on && el.hidden) { el.hidden = false; el.classList.remove("pop-in"); void el.offsetWidth; el.classList.add("pop-in"); }
         else if (!on) el.hidden = true;
       }
-      var slider = document.getElementById("g-slider");
+      var slider = document.getElementById("g-slider"), paceBox = document.getElementById("g-pace");
+      // The pace is three choices. Lose weight: 0.5%, 0.75% or 1% of body weight a week; bulk and recomp: their three stops.
+      var PACES = { cut: [["Slow", 0.5], ["Moderate", 0.75], ["Fast", 1]], bulk: [["Lean", 0], ["Standard", 1], ["Dirty", 2]], recomp: [["Fat loss", 0], ["Standard", 1], ["Muscle", 2]] };
+      paceBox.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        slider.value = b.dataset.value;
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      function markPace() {
+        Array.prototype.forEach.call(paceBox.children, function (b) { b.setAttribute("aria-pressed", Math.abs(+b.dataset.value - +slider.value) < 1e-6 ? "true" : "false"); });
+      }
       var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists
       function setupGoal() {
         var g = GOALS[goal()];
         if (g.stops) { slider.min = 0; slider.max = g.stops.length - 1; slider.step = 1; }
         else { slider.min = g.min; slider.max = g.max; slider.step = g.step; }
         slider.value = g.start;
-        document.getElementById("g-ticks").innerHTML = g.ticks.map(function (t) {
-          return "<span><b>" + t[0] + "</b>" + (t[1] ? "<i>" + t[1] + "</i>" : "") + "</span>";
+        var stops = PACES[goal()];
+        paceBox.innerHTML = stops.map(function (p) {
+          return '<button type="button" data-value="' + p[1] + '" aria-pressed="' + (+p[1] === +slider.value) + '">' + p[0] + "</button>";
         }).join("");
         renderGoal(true);
       }
@@ -470,7 +481,7 @@
         }
         anim = requestAnimationFrame(step);
       }
-      slider.addEventListener("input", function () { renderGoal(true); });
+      slider.addEventListener("input", function () { markPace(); renderGoal(true); });
       setupGoal();
 
       form.addEventListener("submit", function (e) {

@@ -795,3 +795,20 @@ body.clean .method[open] summary { border-bottom: 0; }
 body.clean .method .body { background: none; padding: 0 4px 16px; }
 body.clean .results .chart { margin-top: 24px; }
 @media (max-width: 380px) { body.clean .seg[data-name="aggr"] button { font-size: 14px; } }
+/* expandable rows ("See what each part means", "See how activity changes your calories"): clearly tappable,
+   like the "Not sure? See examples" button: white, outlined, a lavender + badge that turns into a - when open */
+body.clean details.more > summary {
+  border: 1px solid #c9cad2; border-radius: 12px; background: #fff; padding: 12px 14px; gap: 12px; justify-content: flex-start;
+}
+body.clean details.more > summary:hover { border-color: var(--tile-hover); }
+body.clean details.more > summary::after { display: none; }
+body.clean details.more > summary::before {
+  content: "+"; order: -1; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  font-family: "Jersey 10", var(--vt); font-size: 20px; line-height: 1; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent-edge);
+}
+body.clean details.more[open] > summary::before { content: "\2212"; }
+/* the pace: three choices in the toggle style; the readout line keeps only the lb/week (the button shows the name) */
+body.clean .pace-seg { margin: 4px 0 12px; }
+body.clean .goal-pace .goal-rate, body.clean .goal-pace .goal-dot { display: none; }
+body.clean input[hidden] { display: none !important; }   /* the pace range input stays in the page for the maths, never shown */
+body.clean .goal-pace .goal-line { margin-bottom: 12px; }
