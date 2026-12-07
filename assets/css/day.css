@@ -590,7 +590,7 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   color: var(--text); text-align: left; border-bottom: 4px solid #9d91be; vertical-align: -2px;
 }
 .field label .val:has(#bf-out) { width: 1.7em; }
-.field label .val:has(#steps-out) { width: 3em; }
+.field label .val:has(#steps-out) { width: 2.3em; white-space: nowrap; }   /* fits up to "19,500"; the rare "20,000+" runs a little past */
 .field label .val:has(#reps-out) { width: .8em; }
 @media (max-width: 560px) {
   /* the slider keeps its 48px tap area; the end labels are pulled up so there are 8px of
@@ -600,3 +600,29 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
 
 /* home page: "CHOOSE A CALCULATOR" in wide-spaced caps */
 .ph h2 { text-transform: uppercase; letter-spacing: .18em; }
+
+/* Buttons, tabs and toggles in wide-spaced caps (like krillion.io): same pixel font, uppercase, tracked out.
+   Questions, labels and body text are left as they are. */
+.seg button, .btn, .bm-acct-btn, .nav-toggle, .tab, .bf-guide summary, .test-info summary, .sc-btn,
+.pf-custom, .pf-chip, .pf-pick, .pf-room-pause, .pf-link, .pf-btn {
+  text-transform: uppercase; letter-spacing: .14em;
+}
+@media (max-width: 560px) {   /* phones: tighter tracking so each button stays on one line */
+  .seg button, .btn, .bf-guide summary, .test-info summary, .sc-btn { letter-spacing: .06em; }
+  .seg.hr-tiles button { letter-spacing: .02em; }
+}
+@media (max-width: 560px) {   /* caps run wider: a size smaller so every tab label fits on one line */
+  .seg button { font-size: 20px; }
+  .seg.goal-tabs button, .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 17px; letter-spacing: .04em; }
+  .bf-guide summary { font-size: 20px; }
+}
+@media (max-width: 380px) {   /* small phones (iPhone SE) */
+  .seg button { font-size: 18px; letter-spacing: .03em; }
+  .seg.goal-tabs button, .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 15px; letter-spacing: .02em; }
+  .bf-guide summary, .test-info summary { font-size: 18px; letter-spacing: .04em; }
+  .btn { letter-spacing: .03em; }
+  .calc .actions .btn { font-size: 24px; }
+  .seg button { font-size: 16px; padding: 0 2px; }
+  .seg.goal-tabs button, .seg:has(> button:nth-child(3)):not(.hr-tiles) button { font-size: 14px; letter-spacing: 0; }
+  .next-btn, .learn-btn { font-size: 16px; padding-left: 12px; padding-right: 12px; }
+}
