@@ -164,11 +164,14 @@
     });
   }
 
-  var WIDE = window.matchMedia ? matchMedia("(min-width: 768px)") : { matches: false };
-  if (WIDE.addEventListener) WIDE.addEventListener("change", function () { if (state === "ready") render(); });
+  // The room (assets/js/room.js) is made once and moved into each fresh render, so re-rendering the page
+  // (editing a goal, logging a weight) never resets where the character is standing.
+  var room = null;
+  function dropRoom() { if (room) { room.destroy(); room = null; } av = null; }
 
   // ---------- rendering ----------
   function render() {
+    if (state !== "ready" || !A || !A.enabled || !A.user()) dropRoom();
     if (!A || !A.enabled) return P.notAvailable(root);
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to see your profile");
@@ -183,7 +186,7 @@
     var goals = GOALS.map(function (g) { return { g: g, es: sorted(g.entries(data)) }; });
 
     var html = '<section class="pf-hero">' +
-      '<div class="pf-avatar" id="pf-avatar"></div>' +
+      '<div class="pf-room-slot"></div>' +
       '<h1 class="pf-name"></h1>' +
       '<a class="pf-custom" href="/profile/character/">Customize character</a></section>';
 
@@ -222,8 +225,10 @@
     root.innerHTML = html;
     root.querySelector(".pf-name").textContent = name;
     var spec = window.BMCharacters.normalize(prof.character || {});
-    if (av) av.stop();
-    av = P.avatar(root.querySelector("#pf-avatar"), spec, WIDE.matches ? 330 : 190);   // wide screens: about 1.5-2x, still whole pixels
+    if (!room) { room = window.BMRoom.mount(spec); room.el.id = "pf-avatar"; room.el.setAttribute("data-expression", "neutral"); }
+    else room.set(spec);                               // same room: new look, same spot
+    root.querySelector(".pf-room-slot").replaceWith(room.el);
+    av = room;
     return stats;
   }
 

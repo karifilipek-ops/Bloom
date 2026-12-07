@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "frameSize": [
+    256,
+    384
+  ],
+  "atlasSize": [
+    1024,
+    768
+  ],
+  "anchor": [
+    128,
+    360
+  ],
+  "directionOrder": [
+    "front",
+    "frontRight",
+    "right",
+    "backRight",
+    "back",
+    "backLeft",
+    "left",
+    "frontLeft"
+  ],
+  "characters": {
+    "tiny": {
+      "sourceFile": "1(2).webp",
+      "sprite": "tiny-sprites.png",
+      "masks": {
+        "hair": "tiny-hair-mask.png",
+        "shirt": "tiny-shirt-mask.png"
+      },
+      "frames": {
+        "front": {
+          "rect": [
+            0,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            388,
+            141,
+            146,
+            262
+          ],
+          "contentRect": [
+            55,
+            98,
+            146,
+            262
+          ]
+        },
+        "frontRight": {
+          "rect": [
+            256,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            761,
+            139,
+            146,
+            264
+          ],
+          "contentRect": [
+            55,
+            96,
+            146,
+            264
+          ]
+        },
+        "right": {
+          "rect": [
+            512,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1142,
+            139,
+            129,
+            264
+          ],
+          "contentRect": [
+            64,
+            96,
+            129,
+            264
+          ]
+        },
+        "backRight": {
+          "rect": [
+            768,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1504,
+            139,
+            152,
+            264
+          ],
+          "contentRect": [
+            52,
+            96,
+            152,
+            264
+          ]
+        },
+        "back": {
+          "rect": [
+            0,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            389,
+            495,
+            146,
+            263
+          ],
+          "contentRect": [
+            55,
+            97,
+            146,
+            263
+          ]
+        },
+        "backLeft": {
+          "rect": [
+            256,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            766,
+            496,
+            149,
+            262
+          ],
+          "contentRect": [
+            54,
+            98,
+            149,
+            262
+          ]
+        },
+        "left": {
+          "rect": [
+            512,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1148,
+            495,
+            131,
+            263
+          ],
+          "contentRect": [
+            63,
+            97,
+            131,
+            263
+          ]
+        },
+        "frontLeft": {
+          "rect": [
+            768,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1513,
+            495,
+            149,
+            264
+          ],
+          "contentRect": [
+            54,
+            96,
+            149,
+            264
+          ]
+        }
+      },
+      "displayScale": 0.9541984732824428,
+      "palettes": {
+        "hair": {
+          "sourceMedian": [
+            82,
+            27,
+            2
+          ]
+        },
+        "shirt": {
+          "sourceMedian": [
+            33,
+            33,
+            33
+          ]
+        }
+      }
+    },
+    "headphones": {
+      "sourceFile": "6(1).webp",
+      "sprite": "headphones-sprites.png",
+      "masks": {
+        "hair": "headphones-hair-mask.png",
+        "shorts": "headphones-shorts-mask.png"
+      },
+      "frames": {
+        "front": {
+          "rect": [
+            0,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            310,
+            85,
+            187,
+            327
+          ],
+          "contentRect": [
+            35,
+            33,
+            187,
+            327
+          ]
+        },
+        "frontRight": {
+          "rect": [
+            256,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            723,
+            87,
+            185,
+            325
+          ],
+          "contentRect": [
+            36,
+            35,
+            185,
+            325
+          ]
+        },
+        "right": {
+          "rect": [
+            512,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1133,
+            87,
+            160,
+            325
+          ],
+          "contentRect": [
+            48,
+            35,
+            160,
+            325
+          ]
+        },
+        "backRight": {
+          "rect": [
+            768,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1533,
+            87,
+            181,
+            325
+          ],
+          "contentRect": [
+            38,
+            35,
+            181,
+            325
+          ]
+        },
+        "back": {
+          "rect": [
+            0,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            311,
+            480,
+            189,
+            318
+          ],
+          "contentRect": [
+            34,
+            42,
+            189,
+            318
+          ]
+        },
+        "backLeft": {
+          "rect": [
+            256,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            721,
+            480,
+            178,
+            317
+          ],
+          "contentRect": [
+            39,
+            43,
+            178,
+            317
+          ]
+        },
+        "left": {
+          "rect": [
+            512,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1130,
+            480,
+            163,
+            318
+          ],
+          "contentRect": [
+            47,
+            42,
+            163,
+            318
+          ]
+        },
+        "frontLeft": {
+          "rect": [
+            768,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1517,
+            480,
+            190,
+            318
+          ],
+          "contentRect": [
+            33,
+            42,
+            190,
+            318
+          ]
+        }
+      },
+      "displayScale": 0.764525993883792,
+      "palettes": {
+        "hair": {
+          "sourceMedian": [
+            250,
+            240,
+            192
+          ]
+        },
+        "shorts": {
+          "sourceMedian": [
+            125,
+            145,
+            204
+          ]
+        }
+      }
+    },
+    "oobi": {
+      "sourceFile": "8(1).webp",
+      "sprite": "oobi-sprites.png",
+      "masks": {
+        "body": "oobi-body-mask.png"
+      },
+      "frames": {
+        "front": {
+          "rect": [
+            0,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            169,
+            84,
+            192,
+            295
+          ],
+          "contentRect": [
+            32,
+            65,
+            192,
+            295
+          ]
+        },
+        "frontRight": {
+          "rect": [
+            256,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            679,
+            84,
+            192,
+            295
+          ],
+          "contentRect": [
+            32,
+            65,
+            192,
+            295
+          ]
+        },
+        "right": {
+          "rect": [
+            512,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1175,
+            84,
+            166,
+            294
+          ],
+          "contentRect": [
+            45,
+            66,
+            166,
+            294
+          ]
+        },
+        "backRight": {
+          "rect": [
+            768,
+            0,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1683,
+            84,
+            183,
+            295
+          ],
+          "contentRect": [
+            37,
+            65,
+            183,
+            295
+          ]
+        },
+        "back": {
+          "rect": [
+            0,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            169,
+            457,
+            192,
+            295
+          ],
+          "contentRect": [
+            32,
+            65,
+            192,
+            295
+          ]
+        },
+        "backLeft": {
+          "rect": [
+            256,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            679,
+            457,
+            186,
+            295
+          ],
+          "contentRect": [
+            35,
+            65,
+            186,
+            295
+          ]
+        },
+        "left": {
+          "rect": [
+            512,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1183,
+            457,
+            168,
+            295
+          ],
+          "contentRect": [
+            44,
+            65,
+            168,
+            295
+          ]
+        },
+        "frontLeft": {
+          "rect": [
+            768,
+            384,
+            256,
+            384
+          ],
+          "anchor": [
+            128,
+            360
+          ],
+          "sourceRect": [
+            1687,
+            457,
+            189,
+            295
+          ],
+          "contentRect": [
+            34,
+            65,
+            189,
+            295
+          ]
+        }
+      },
+      "displayScale": 0.847457627118644,
+      "palettes": {
+        "body": {
+          "sourceMedian": [
+            198,
+            251,
+            192
+          ]
+        }
+      },
+      "variants": {
+        "bulb": {
+          "sprite": "oobi-sprites.png",
+          "masks": {
+            "body": "oobi-body-mask.png"
+          }
+        },
+        "diamond": {
+          "sprite": "oobi-diamond-sprites.png",
+          "masks": {
+            "body": "oobi-diamond-body-mask.png"
+          }
+        },
+        "star": {
+          "sprite": "oobi-star-sprites.png",
+          "masks": {
+            "body": "oobi-star-body-mask.png"
+          }
+        }
+      },
+      "antennaNote": "Diamond/star symbols extracted from approved option sheet and scaled with nearest-neighbor to native antenna size. Flat symbols retain their 2D appearance in every facing direction."
+    }
+  },
+  "notes": [
+    "Source RGBA artwork preserved, paper removed by border flood fill. No generative redraw.",
+    "Fixed-size frames with a foot anchor. No per-direction resizing.",
+    "Masks are white RGB with alpha selecting an editable region; do not tint entire sprite."
+  ],
+  "defaultColors": {
+    "tiny": {
+      "hair": "original",
+      "shirt": "original"
+    },
+    "headphones": {
+      "hair": "original",
+      "shorts": "original"
+    },
+    "oobi": {
+      "body": "original",
+      "antenna": "bulb"
+    }
+  },
+  "colorOptions": {
+    "tiny": {
+      "hair": {
+        "Original brunette": "original",
+        "Pale blonde": "#f9edb8",
+        "Black": "#252525"
+      },
+      "shirt": {
+        "Original black": "original",
+        "White": "#f5f5f5",
+        "Light grey": "#c9c9c9"
+      }
+    },
+    "headphones": {
+      "hair": {
+        "Original blonde": "original",
+        "Platinum silver": "#dadce0",
+        "Dark brunette": "#632604",
+        "Soft black": "#343337"
+      },
+      "shorts": {
+        "Original blue": "original",
+        "Black": "#29292c",
+        "Light olive": "#b3b98c",
+        "Pink": "#df7ba8"
+      }
+    },
+    "oobi": {
+      "body": {
+        "Original mint": "original",
+        "Icy blue": "#99d5f9",
+        "Soft pink": "#f3badb"
+      }
+    }
+  },
+  "colorNote": "Reference-based display palettes; adapt existing app option IDs to these channels. Original bypasses recoloring and preserves source pixels. Hex overrides supported.",
+  "checksums": {
+    "tiny-sprites.png": "8191873c676bcea633eb8b69c453393942e8cf12ffab1482c2d0eaee3800c6a2",
+    "tiny-hair-mask.png": "00716a013d792ba75776fe13c6606d0ba28e3538e6310d0fa3385e671296d905",
+    "tiny-shirt-mask.png": "d4a6177a13cb8d7a3875ebce3815442278ec9390c162b1f5ce89e448991b8c2e",
+    "headphones-sprites.png": "3e7facd25e85a4ff261678fb6162830078b6d6c6a7a92990b24edc01557172d9",
+    "headphones-hair-mask.png": "1780e64e508fca8dc178eb8f649bbb036689c8fccfa7b23b28b431180c3e0011",
+    "headphones-shorts-mask.png": "fa11090abcf6013c115102f95b216071c15e3e1b768801dd4e48c8b8c11ba3bd",
+    "oobi-sprites.png": "5d70bc7d9947d14f691497b157037a803f3b8831cd55c0a8dc166758b28883e6",
+    "oobi-body-mask.png": "5f7fa4b166cb27ea76602ece5f4c41614d621a9962402f70a0f6660fa7d34b3e",
+    "oobi-diamond-sprites.png": "3fdaf80889ec13c7eb46ad7ec5b1cfa77de9baeebc12f602cebdcb35a08efd58",
+    "oobi-diamond-body-mask.png": "0c1f4ddbed6abe79d8733de042332e2a464cc7d20e1e743fbe66b3bfe73be5c1",
+    "oobi-star-sprites.png": "1936b7a0879e7f8847f268a42aa0c0a1c4aadb9492fdbfdbbdafbb4eee01f566",
+    "oobi-star-body-mask.png": "ffb9efd22c70b88b0f75b9ada643a0b4a9515e95d96b9bccb1798525de346b55"
+  }
+}

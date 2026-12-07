@@ -17,6 +17,20 @@
 /* hero: character, name, customize */
 .pf-hero { display: grid; justify-items: center; gap: 8px; margin-top: 4px; }
 .pf-avatar { min-height: 190px; display: flex; align-items: flex-end; justify-content: center; }
+.pf-hero { width: 100%; }
+/* the room: the whole square always visible, as wide as the column (up to 560px); space is held while it loads */
+.pf-room { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; border: var(--pf-edge); border-radius: 16px;
+  box-shadow: var(--pf-lip); overflow: hidden; background: #dfe1f2; }
+.pf-room-cv { display: block; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pf-room-cv:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: -3px; }
+.pf-room-pause { position: absolute; right: 8px; bottom: 8px; min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 12px; cursor: pointer;
+  font-family: var(--vt); font-size: 20px; color: var(--pf-ink); background: rgba(255,255,255,.85); border: 1px solid var(--tile-edge, #d5d8ee); box-shadow: 0 2px 0 var(--tile-lip, #c8cce8); }
+.pf-room-pause[aria-pressed="true"] { background: var(--accent, #bcb2f6); border-color: var(--accent-edge, #aa9ff0); }
+.pf-room-pause:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; }
+.pf-room-msg { position: absolute; left: 8px; right: 64px; bottom: 8px; margin: 0; font-family: var(--vt); font-size: 18px; line-height: 1.1; color: var(--pf-ink); }
+.pf-room-msg:empty { display: none; }
+.pf-room-msg:not(:empty) { background: rgba(255,255,255,.88); border-radius: 8px; padding: 6px 8px; }
+.pf-room.is-failed .pf-room-cv { cursor: default; }
 .pf-name { font-family: var(--pixel); font-weight: 400; font-size: 34px; line-height: 1; margin: 6px 0 4px; color: var(--pf-ink); text-shadow: none; text-transform: none; letter-spacing: .02em; overflow-wrap: anywhere; text-align: center; }
 .pf-custom { font-family: var(--pixel); font-size: 18px; letter-spacing: .06em; color: var(--pf-ink); text-decoration: none;
   background: var(--paper, #fff); border: var(--pf-edge); border-radius: 12px; box-shadow: 0 4px 0 var(--accent-lip, #8c80dc); padding: 9px 22px 8px; }
