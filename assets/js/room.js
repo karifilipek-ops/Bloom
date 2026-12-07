@@ -100,6 +100,31 @@
   var ANGLES = ["right", "frontRight", "front", "frontLeft", "left", "backLeft", "back", "backRight"];
   function facing(dx, dy) { return ANGLES[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8]; }
 
+  // ---------- the stars out the window: they sparkle like the site's sky (sky.js) ----------
+  // The five "+" stars painted in the window, found in observatory.png: their bounding boxes in room pixels.
+  // Like the sky's sparkles it's stepped, not a smooth glow: every few seconds a star's arms grow one
+  // 9 px square, hold, and shrink back (1, 2, 2, 2, 1), and between sparkles it briefly dips and comes back.
+  var STARS = [[451, 249, 477, 279], [682, 295, 709, 324], [341, 335, 368, 363], [570, 363, 597, 392], [958, 363, 985, 392]].map(function (b, i) {
+    return { x0: b[0], y0: b[1], x1: b[2], y1: b[3], cx: Math.round((b[0] + b[2]) / 2), cy: Math.round((b[1] + b[3]) / 2),
+      per: 3200 + ((i * 1777) % 4200), ph: (i * 2311) % 7000 };
+  });
+  var STAR_WHITE = "#f4f2fb", WINDOW = "98, 88, 147", ARM = [1, 2, 2, 2, 1], DIP = [0.3, 0.6, 0.85, 0.6, 0.3], UNIT = 9;
+  function drawStars(ctx, t) {
+    STARS.forEach(function (k) {
+      var u = ((t + k.ph) % k.per) / k.per;
+      if (u < 0.25) {                                  // sparkle: arms reach one square further, then back
+        var ext = (ARM[Math.floor(u / 0.05)] - 1) * UNIT;
+        if (!ext) return;
+        ctx.fillStyle = STAR_WHITE;
+        ctx.fillRect(k.cx - 4, k.y0 - ext, 8, ext); ctx.fillRect(k.cx - 4, k.y1 + 1, 8, ext);
+        ctx.fillRect(k.x0 - ext, k.cy - 4, ext, 8); ctx.fillRect(k.x1 + 1, k.cy - 4, ext, 8);
+      } else if (u >= 0.55 && u < 0.7) {               // dip: fades out a few steps and back in
+        ctx.fillStyle = "rgba(" + WINDOW + "," + DIP[Math.floor((u - 0.55) / 0.03)] + ")";
+        ctx.fillRect(k.x0 - 1, k.y0 - 1, k.x1 - k.x0 + 3, k.y1 - k.y0 + 3);
+      }
+    });
+  }
+
   function mount(spec) {
     var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     var el = document.createElement("div"); el.className = "pf-room";
@@ -113,7 +138,7 @@
     var M = null, room = null, sprite = null, cur = null, token = 0, dead = false;
     var me = { x: 620, y: 927, face: "front", hop: 0, moving: false };
     var path = [], auto = !reduced, paused = false, wait = 1, marker = null, keys = new Set();
-    var raf = 0, last = null, onScreen = true, hopOnce = false;
+    var raf = 0, last = null, onScreen = true, hopOnce = false, starClock = 0, lastPaint = -1e9;
 
     var roomFailed = false;
     function say(t) { if (!roomFailed) msg.textContent = t; }   // a missing room stays the message that's shown
@@ -183,6 +208,7 @@
       if (!room) return;
       ctx.clearRect(0, 0, SIZE, SIZE);
       ctx.drawImage(room, 0, 0);
+      if (!reduced) drawStars(ctx, starClock);
       if (marker && path.length) {
         ctx.strokeStyle = "#a596c1"; ctx.lineWidth = 3; ctx.globalAlpha = 0.55; ctx.beginPath();
         ctx.moveTo(marker.x, marker.y - 9); ctx.lineTo(marker.x + 17, marker.y); ctx.lineTo(marker.x, marker.y + 9); ctx.lineTo(marker.x - 17, marker.y);
@@ -200,15 +226,20 @@
     }
 
     // ---------- the frame loop: only while visible, on screen, not paused, and something is happening ----------
-    function busy() { return !!sprite && (keys.size || path.length || me.hop > 0 || hopOnce || marker || (auto && !reduced)); }   // no character, nothing to move
+    function moving() { return !!sprite && (keys.size || path.length || me.hop > 0 || hopOnce || marker || (auto && !reduced)); }
+    function busy() { return moving() || !reduced; }   // the stars keep sparkling (not with reduced motion)
     function frame(now) {
       raf = 0;
       if (dead || paused || !onScreen || document.hidden) { last = null; return; }
       var dt = last == null ? 0 : Math.min((now - last) / 1000, 0.04);   // no jump after a pause or a hidden tab
-      last = now; advance(dt); draw();
+      last = now; starClock += dt * 1000;
+      var go = moving();
+      if (sprite) advance(dt);
+      // the character redraws every frame; the stars alone only need a new picture every ~110 ms
+      if (go || moving() || starClock - lastPaint >= 110) { lastPaint = starClock; draw(); }
       if (busy()) raf = requestAnimationFrame(frame); else last = null;
     }
-    function wake() { if (!raf && !dead && !paused && onScreen && !document.hidden && room && sprite) raf = requestAnimationFrame(frame); }
+    function wake() { if (!raf && !dead && !paused && onScreen && !document.hidden && room && busy()) raf = requestAnimationFrame(frame); }
 
     // ---------- input ----------
     function roomPoint(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * SIZE / r.width, y: (e.clientY - r.top) * SIZE / r.height }; }
