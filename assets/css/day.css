@@ -547,4 +547,35 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .info { position: relative; width: 24px; height: 24px; }
   .info::after { content: ""; position: absolute; inset: -12px; }   /* 48px around the 24px badge */
   .test-info summary { min-height: 48px; margin-top: 0; }
+
+  /* bigger type: the pixel fonts run small, so everything you read inside a calculator steps up */
+  .calc h2 { font-size: 32px; }
+  .field label, .field .label { font-size: 20px; }
+  .seg button { font-size: 22px; }
+  .seg.hr-tiles button { font-size: 20px; }
+  .seg.hr-tiles .hr-zero { font-size: 22px; }
+  input[type="number"], input[type="date"], select { font-size: 24px; }
+  .unit-wrap .u { font-size: 21px; }
+  .field .hint, .calc .hint { font-size: 20px; line-height: 1.2; }
+  .range-ends { font-size: 19px; line-height: 20px; }
+  .bf-guide summary { font-size: 22px; }
+  .test-info summary { font-size: 22px; }
+  .info { font-size: 17px; }
+  .calc .actions .btn { font-size: 28px; }
+  .tf-cap { font-size: 20px; }
+  .tf-chip { font-size: 17px; }
+  .tf-bar b { font-size: 16px; } .tf-bar span { font-size: 17px; }
+  .part-name { font-size: 17px; }
+  .seg.goal-tabs button { font-size: 19px; }
+  /* results */
+  .stat .k, .big .k { font-size: 17px; }
+  .stat .s, .big .s { font-size: 19px; }
+  .stat .u, .big .u { font-size: 18px; }
+  .note, .goal-foot, .goal-hint, .next-k { font-size: 19px; }
+  .lvl-sub, .goal-ticks i { font-size: 18px; }
+  .gauge-tick, table.tbl th { font-size: 17px; }
+  .faq .body, .method .body, .test-info ol { font-size: 16px; }
 }
+
+/* home page: "CHOOSE A CALCULATOR" in wide-spaced caps */
+.ph h2 { text-transform: uppercase; letter-spacing: .18em; }
