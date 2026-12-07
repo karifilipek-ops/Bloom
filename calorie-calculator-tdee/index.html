@@ -77,11 +77,10 @@
           <span class="label" id="hours-label">How many hours per week do you work out? <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Walking goes in steps.</div>
           <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
-            <button data-value="1.5" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>1&ndash;2 hr</span></button>
-            <button data-value="3.5"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:44;--h:87" alt=""><span>3&ndash;4 hr</span></button>
+            <button data-value="0.5" aria-pressed="true"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" alt=""><span>0&ndash;1 hr</span></button>
+            <button data-value="3"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:44;--h:87" alt=""><span>2&ndash;4 hr</span></button>
             <button data-value="5.5"><img src="/assets/img/tiny-build-3.png?v=4" style="--w:64;--h:88" alt=""><span>5&ndash;6 hr</span></button>
             <button data-value="7.5"><img src="/assets/img/tiny-build-4.png?v=4" style="--w:100;--h:104" alt=""><span>7&ndash;8+ hr</span></button>
-            <button data-value="0" class="hr-zero"><span>0 hr</span></button>
           </div>
         </div>
         <div class="field full">
@@ -263,7 +262,7 @@
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function () { if (shoe) renderSteps(); });
       var sex = B.seg("sex", bodyFat.render);
-      // Workout hours: five tiles (0, 1-2, 3-4, 5-6, 7-8+ hrs); each tile's value is the middle of its range.
+      // Workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs); each tile's value is the middle of its range.
       // Activity multiplier rises 0.0625 per weekly hour: 1.0 at 0 hrs up to 1.5 at 8.
       var hoursSeg = B.seg("hours");
       function hours() { return 1 + 0.0625 * +hoursSeg(); }
