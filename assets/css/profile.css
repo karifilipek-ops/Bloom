@@ -158,3 +158,18 @@
 .pf-extra b { font-family: var(--pixel); font-weight: 400; font-size: 19px; text-align: right; white-space: nowrap; }
 
 @media (min-width: 768px) { .pf-avatar { min-height: 300px; } }
+
+/* The Weight tile: full width, with a small picture of the last 30 days of trend (links to the tracker) */
+.pf-wtile { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; align-items: center; column-gap: 14px; }
+.pf-wtxt { display: grid; gap: 3px; grid-row: 1 / 3; align-self: start; }
+.pf-spark { width: 100%; height: 64px; display: block; overflow: visible; }
+.pf-spark-fill { fill: #d9cef6; opacity: .55; }
+.pf-spark-line { fill: none; stroke: #8467d4; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pf-spark-dot { fill: none; stroke: #8467d4; stroke-width: 9px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pf-wgo { justify-self: end; font-family: var(--vt, monospace); font-size: 15px; color: #8467d4; margin-top: 2px; }
+.pf-wtile:hover .pf-wgo { text-decoration: underline; }
+/* With the wide Weight tile on top, five tiles remain: 3 on the next row, and the last 2 share a row half and half */
+.pf-stats:has(> .pf-wtile) { grid-template-columns: repeat(6, 1fr); }
+.pf-stats:has(> .pf-wtile) > * { grid-column: span 2; }
+.pf-stats:has(> .pf-wtile) > .pf-wtile { grid-column: 1 / -1; }
+.pf-stats:has(> .pf-wtile) > :nth-child(5):nth-last-child(2), .pf-stats:has(> .pf-wtile) > :nth-child(6):last-child { grid-column: span 3; }

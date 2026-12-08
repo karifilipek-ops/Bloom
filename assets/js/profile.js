@@ -130,7 +130,32 @@
     var LB = BMTrend.KG_PER_LB;
     var r = BMTrend.compute(data.weights.map(function (w) { return { date: w.logged_on, kg: w.unit === "kg" ? +w.weight : w.weight * LB }; }), { today: P.todayISO() });
     var last = data.weights.slice().sort(function (a, b) { return a.logged_on < b.logged_on ? 1 : -1; })[0], u = last.unit;
-    return { value: u === "kg" ? r.trend : r.trend / LB, unit: u, date: logDate(last) };
+    var conv = function (kg) { return u === "kg" ? kg : kg / LB; };
+    return { value: conv(r.trend), unit: u, date: logDate(last),
+      perWeek: r.rateReady ? conv(r.weeklyRate) : null,
+      series: r.days.slice(-30).map(function (d) { return conv(d.filtered); }) };   // the day-by-day trend, as on the tracker
+  }
+  // A small picture of the last 30 days of trend for the Weight tile: a soft area and a line, with a dot on today.
+  function spark(vals) {
+    if (!vals || vals.length < 2) return "";
+    var W = 200, H = 60, pad = 6, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (hi - lo < 1) { var mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; }
+    var n = vals.length, pts = vals.map(function (v, i) { return [W * i / (n - 1), pad + (H - 2 * pad) * (hi - v) / (hi - lo)]; });
+    // monotone curve through the points (no overshoot), like the tracker's chart
+    var dx = [], m = [], t = [], i;
+    for (i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / dx[i]); }
+    t.push(m[0]);
+    for (i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    t.push(m[n - 2]);
+    var f = function (x) { return x.toFixed(1); }, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+    for (i = 0; i < n - 1; i++) {
+      var h = dx[i] / 3;
+      d += "C" + f(pts[i][0] + h) + " " + f(pts[i][1] + t[i] * h) + " " + f(pts[i + 1][0] - h) + " " + f(pts[i + 1][1] - t[i + 1] * h) + " " + f(pts[i + 1][0]) + " " + f(pts[i + 1][1]);
+    }
+    var end = pts[n - 1];
+    return '<svg class="pf-spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="pf-spark-fill" d="' + d + "L" + W + " " + H + "L0 " + H + 'Z"/><path class="pf-spark-line" d="' + d + '"/>' +
+      '<path class="pf-spark-dot" d="M' + f(end[0]) + " " + f(end[1]) + 'h0"/></svg>';
   }
   function sorted(list) { return list.sort(function (a, b) { return b.date - a.date; }); }
   function statLabel(s, latest) { return s.key === "onerm" && latest && latest.lift ? "1RM " + latest.lift : s.label; }
@@ -206,8 +231,10 @@
       var e = x.es[0], s = x.s;
       var tr = s.key === "weight" && trendNow();
       if (tr) {
-        html += '<a class="pf-stat" href="/trending-weight-tracker/"><span class="pf-k">Weight</span><span class="pf-v">' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) +
-          '</span><span class="pf-s">Trend<br>' + P.day(tr.date) + "</span></a>";
+        var pw = tr.perWeek, pace = pw == null ? "Trend" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "−" : "+") + P.fmtNum(Math.abs(pw), 1) + " " + tr.unit + " / week");
+        html += '<a class="pf-stat pf-wtile" href="/trending-weight-tracker/" aria-label="Weight trend ' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) + ', open the tracker">' +
+          '<span class="pf-wtxt"><span class="pf-k">Weight trend</span><span class="pf-v">' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) + "</span>" +
+          '<span class="pf-s">' + esc(pace) + "<br>Last 30 days</span></span>" + spark(tr.series) + '<span class="pf-wgo" aria-hidden="true">Open tracker &#9656;</span></a>';
       } else if (e) {
         html += '<button type="button" class="pf-stat" data-hist="s:' + s.key + '"><span class="pf-k">' + esc(statLabel(s, e)) + '</span><span class="pf-v">' + esc(shown(e)) +
           '</span><span class="pf-s">' + (s.kind === "entered" ? "Entered" : "Estimated") + "<br>" + P.day(e.date) + "</span></button>";
