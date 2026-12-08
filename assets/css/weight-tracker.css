@@ -357,3 +357,11 @@
 .wt-predict .wc-trend2 { stroke: var(--wt-purple); stroke-width: 3.5; }
 .wt-predict .wc-end { fill: var(--paper, #fff); stroke: var(--wt-purple); stroke-width: 3; r: 4.5; }
 .wt-projchart { margin: 10px 0 6px; }
+
+/* v7: labelled 7- and 30-day points */
+.wc-marklbl { font-family: var(--vt), monospace; font-size: 18px; fill: var(--text); paint-order: stroke; stroke: #f5f1fd; stroke-width: 5px; stroke-linejoin: round; }
+.wc-markday { font-family: var(--vt), monospace; font-size: 15px; fill: #6d6787; paint-order: stroke; stroke: #f5f1fd; stroke-width: 5px; stroke-linejoin: round; }
+.wc-chipbg { fill: var(--paper, #fff); stroke: #cfc6ee; stroke-width: 1.5; }
+.wc-chip text { font-family: var(--vt), monospace; font-size: 18px; }
+.wc-chipday { fill: #6d6787; }
+.wc-chipw { fill: var(--text); }

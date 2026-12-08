@@ -294,24 +294,22 @@
       var p = progress(g, trend);
       if (p.wrongSide || p.reached >= p.stones.length) return h + '<p class="wt-prednote">' + esc(p.wrongSide ? C.targetWrongSide(g.mode) : C.goalReached) + "</p></section>";
       away = g.mode === "lose" ? perWeek > -0.05 : perWeek < 0.05;
-      var marks = [];
       if (!away) {
-        p.stones.slice(p.reached).forEach(function (x, k, arr) {
-          var d = daysTo(x); if (d == null) return;
-          marks.push({ v: x, days: d, goal: k === arr.length - 1 });
-          if (k === 0 || k === arr.length - 1) rows.push([k === arr.length - 1 ? C.goalLabel : C.nextMilestone, fmtW(x), d]);
-        });
-        var gd = daysTo(g.target);
+        var nd = daysTo(p.next), gd = daysTo(g.target);
+        if (nd != null) rows.push([C.nextMilestone, fmtW(p.next), nd]);
+        if (p.stones.length - p.reached > 1 && gd != null) rows.push([C.goalLabel, fmtW(g.target), gd]);
         head = gd != null ? C.predictHead(fmtW(g.target), C.howLong(gd)) : "";
       }
-      ui.proj = { marks: marks, perDay: perWeek / 7, target: g.target, away: away, horizon: marks.length ? marks[marks.length - 1].days : 30 };
     } else {
-      [30, 90].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
-      ui.proj = { marks: [{ v: trend + perWeek * 30 / 7, days: 30 }, { v: trend + perWeek * 90 / 7, days: 90 }], perDay: perWeek / 7, away: false, horizon: 90, noGoal: true };
+      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
     }
+    // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
+    ui.proj = { perDay: perWeek / 7, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
+      marks: [7, 30].map(function (d) { return { v: trend + perWeek * d / 7, days: d, label: fmtW(trend + perWeek * d / 7) }; }) };
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
     if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
+    if (!rows.length) return h + "</section>";
     return h + '<ul class="wt-predlist">' + rows.map(function (r) {
       return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
     }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(ui.proj.noGoal ? C.predictNoteNoGoal : C.predictNote) + "</p></section>";
@@ -332,7 +330,7 @@
     }
     var pj = root.querySelector("#wt-proj");
     if (pj && res && ui.proj) {
-      var F = Math.max(14, Math.min(365, ui.proj.horizon)), back = 14, m2 = goalMode();       // the last two weeks, then the projection
+      var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
       var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
       CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,

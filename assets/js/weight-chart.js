@@ -137,13 +137,13 @@
     var conv = o.conv, n = days.length, id = "wcz" + (++uid), u = o.unitLabel ? " " + o.unitLabel : "";
     var padL = u ? 60 : 42, padR = 6, padT = 14, padB = 30;
     var fu = o.future || null, F = fu ? Math.max(7, Math.round(fu.horizon || 30)) : 0, nowV = conv(days[n - 1].smoothed);
-    if (fu) padR = 20;                                   // room for the goal flag
+    if (fu) padR = 12;
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
     if (fu) { vals.push(nowV + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
-    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    var pad = (hi - lo) * (fu ? 0.2 : 0.06); lo -= pad; hi += pad;          // headroom for the labels
     var last = n - 1 + F, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
     // With a future the past gets a fixed share of the width and the future the rest (two scales, split at Today),
     // so a far-off goal never squeezes the recent days.
@@ -199,7 +199,24 @@
         if (m.days > F) return;
         var x = X(n - 1 + m.days), y = Y(m.v);
         if (m.goal) { el("line", { x1: x, x2: x, y1: y, y2: y - 20, class: "wc-pole" }, svg); el("path", { d: "M" + x + " " + (y - 20) + "l11 4.5l-11 4.5z", class: "wc-flag" }, svg); }
-        el("circle", { cx: x, cy: y, r: m.goal ? 5 : 3.5, class: m.goal ? "wc-goal" : "wc-mark" }, svg);
+        el("circle", { cx: x, cy: y, r: m.goal ? 5 : 4, class: m.goal ? "wc-goal" : "wc-mark" }, svg);
+        if (m.label) {                                    // the predicted weight in a small chip on the free side of the line
+          var below = fu.perDay <= 0;                     // going down: the space under the line is free
+          var g = el("g", { class: "wc-chip" }, svg);
+          var t = el("text", { x: 0, y: 0, "text-anchor": "middle" }, g);
+          el("tspan", { class: "wc-chipday" }, t).textContent = m.days + "d ";
+          el("tspan", { class: "wc-chipw" }, t).textContent = m.label;
+          // put it where the line isn't: the nearer point beside it, ahead of the line on the outer side; the far
+          // point behind it, on the inner side (going down: 7d above-right, 30d below-left)
+          var bb = t.getBBox(), cw = bb.width + 14, ch = bb.height + 6, far = m.days >= F;
+          var cx = far ? x - 8 - cw / 2 : x + 8 + cw / 2;
+          var cy = (below !== far) ? y - 10 - ch / 2 : y + 10 + ch / 2;
+          cx = Math.max(padL + cw / 2, Math.min(W - 2 - cw / 2, cx));
+          cy = Math.max(padT + ch / 2, Math.min(H - padB - ch / 2, cy));
+          t.setAttribute("x", cx); t.setAttribute("y", cy + bb.height / 2 - 4);
+          var r = el("rect", { x: cx - cw / 2, y: cy - ch / 2, width: cw, height: ch, rx: 7, class: "wc-chipbg" });
+          g.insertBefore(r, t);
+        }
       });
     }
     el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end" }, svg);
