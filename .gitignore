@@ -6,3 +6,6 @@
 # Dependencies and local Vercel state
 node_modules/
 .vercel/
+
+# private Habits test: local staging keys (never commit)
+.env.habits.local

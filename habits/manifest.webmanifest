@@ -1,0 +1,16 @@
+{
+  "id": "/habits/",
+  "name": "Bodymath Test",
+  "short_name": "BM Test",
+  "description": "Private test version of Bodymath Habits.",
+  "start_url": "/habits/?source=home-screen",
+  "scope": "/habits/",
+  "display": "standalone",
+  "background_color": "#EEF0F7",
+  "theme_color": "#EEF0F7",
+  "icons": [
+    { "src": "/habits/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/habits/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/habits/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

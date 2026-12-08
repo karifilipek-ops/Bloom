@@ -38,11 +38,15 @@
   au.src = "/assets/js/auth.js";
   au.async = true;
   document.head.appendChild(au);
-  // Analytics on every page (see assets/js/analytics.js).
-  var an = document.createElement("script");
-  an.src = "/assets/js/analytics.js";
-  an.async = true;
-  document.head.appendChild(an);
+  // Analytics on every page (see assets/js/analytics.js), except the private Habits test: nothing from those
+  // pages (page views, clicks, habit names) goes to analytics.
+  var HABITS_PAGE = /^\/habits\//.test(location.pathname);
+  if (!HABITS_PAGE) {
+    var an = document.createElement("script");
+    an.src = "/assets/js/analytics.js";
+    an.async = true;
+    document.head.appendChild(an);
+  }
   // FAQ structured data on pages with an FAQ section (see assets/js/seo-faq.js).
   if (document.querySelector("section.faq > details")) {
     var faq = document.createElement("script");
@@ -72,7 +76,7 @@
   // Home page: no header bar (every calculator is linked right there on the page).
   // Calculator pages: just the "Calculators" menu, with a link back to the full list first.
   var isHome = here === "/" || here.indexOf("/lab/") === 0;   // /lab/ pages are test versions of the home page
-  if (!isHome) {
+  if (!isHome && !HABITS_PAGE) {                             // Habits draws its own compact app header
     var items = '<li class="nav-home"><a href="/">All calculators</a></li>' + CALCULATORS.map(function (c) {
       var cur = c[0] === here ? ' aria-current="page"' : "";
       return '<li><a href="' + c[0] + '"' + cur + ">" + c[1] + "</a></li>";

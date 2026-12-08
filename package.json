@@ -3,9 +3,11 @@
   "private": true,
   "description": "bodymath.io: static site plus Vercel functions in /api",
   "dependencies": {
-    "@supabase/supabase-js": "2.119.0"
+    "@supabase/supabase-js": "2.119.0",
+    "web-push": "3.6.7"
   },
   "scripts": {
-    "test": "node tests/trend.test.js && node tests/muscle-map.test.js"
+    "test": "node tests/trend.test.js && node tests/muscle-map.test.js",
+    "test:habits": "node tests/habits/logic.test.js && node tests/habits/db.test.js && node tests/habits/api.test.mjs"
   }
 }

@@ -1,0 +1,825 @@
+// Bodymath Habits (PRIVATE TEST): the screens. Rules live in logic.js, server calls in data.js, this device's
+// reminder connection in push.js. Access is decided by the staging database (tester allowlist + RLS); this
+// file only shows what the server returns, and never shows a change as saved before the server confirmed it.
+(function () {
+  "use strict";
+  var L = window.HabitLogic, D = window.HabitData, P = window.HabitPush;
+  var root = document.getElementById("habits");
+  if (!root || !L || !D || !P) return;
+  var ENV = window.BM_HABITS_ENV || null;
+  var DRAFT = "bm.habits.draft";
+
+  // ---------- state ----------
+  var S = { userId: null, email: "", settings: null, today: null, tz: null, habits: [], revs: [], entries: [], pauses: [], ix: {},
+    loaded: false, busy: {}, errors: {}, device: { state: "unknown", elsewhere: 0 }, test: null, form: null, formErrors: {}, edit: null,
+    progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" } };
+
+  // ---------- helpers ----------
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function q() { var p = new URLSearchParams(location.search); return { view: p.get("view"), habit: p.get("habit"), date: p.get("date"), step: p.get("step") }; }
+  function nowHHMM() {
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone: S.tz || "UTC", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    return f.format(new Date());
+  }
+  function habitById(id) { for (var i = 0; i < S.habits.length; i++) if (S.habits[i].id === id) return S.habits[i]; return null; }
+  function active() { return S.habits.filter(function (h) { return !h.archived_at; }); }
+  function reindex() { S.ix = L.index(S.entries); }
+  function putEntry(e) {
+    if (!e || !e.habit_id) return;
+    S.entries = S.entries.filter(function (x) { return !(x.habit_id === e.habit_id && x.local_date === e.local_date); });
+    S.entries.push({ habit_id: e.habit_id, local_date: e.local_date, value: e.value, skipped: e.skipped, version: e.version });
+    reindex();
+  }
+  function href(params) {
+    var p = new URLSearchParams();
+    Object.keys(params).forEach(function (k) { if (params[k] != null && params[k] !== "") p.set(k, params[k]); });
+    var s = p.toString(); return "/habits/" + (s ? "?" + s : "");
+  }
+  function go(params, replace) {
+    var url = href(params);
+    if (replace) history.replaceState(null, "", url); else history.pushState(null, "", url);
+    S.test = null; S.archiveAsk = false;
+    render(true);
+  }
+  var toastEl = null, toastT = 0;
+  function toast(msg, retry) {
+    if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "hb-toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    toastEl.innerHTML = "<span>" + esc(msg) + "</span>" + (retry ? '<button type="button">Retry</button>' : "");
+    toastEl.hidden = false;
+    if (retry) toastEl.querySelector("button").onclick = function () { toastEl.hidden = true; retry(); };
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, retry ? 9000 : 3800);
+  }
+  function errText(e) {
+    if (!e) return "Something went wrong.";
+    if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
+    var m = String(e.message || "");
+    if (/not an approved tester/.test(m)) return "This account doesn't have access.";
+    if (/future/.test(m)) return "You can check this off on the day.";
+    if (/changed elsewhere/.test(m)) return "This habit changed on another device. Reload to see it.";
+    if (/already complete/.test(m)) return "It's already done. Undo it first.";
+    if (/too many habits/.test(m)) return "That's the limit of 30 habits for now.";
+    return m.length < 90 && !/^\w+ error/.test(m) ? m : "Couldn't save. Try again.";
+  }
+
+  // ---------- icons (line icons in the reference style) ----------
+  var I = {
+    walk: '<path d="M13 4.5a1.5 1.5 0 1 1 0 .01M10 21l2-6 3 3v3M12 15l-1-5 3-2 2 3 3 1M11 10l-3 2v3"/>',
+    dumbbell: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+    stretch: '<path d="M12 4.5a1.5 1.5 0 1 1 0 .01M5 9h14M12 9v5M12 14l-4 6M12 14l4 6"/>',
+    jar: '<path d="M8 3h8v3H8zM7 6h10l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9zM9 12h6M9 15h6"/>',
+    plate: '<path d="M7 3v7a2 2 0 0 0 2 2M11 3v7a2 2 0 0 1-2 2v9M9 3v6M17 3c-2 2-2 6 0 8v10"/>',
+    apple: '<path d="M12 7c-2-2-6-1.5-6 3.5S9 21 12 19c3 2 6-3.5 6-8.5S14 5 12 7zM12 7c0-2 1-3.5 3-4"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+    cal: '<path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"/>',
+    chart: '<path d="M5 20h14M8 17v-5M12 17V8M16 17v-3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    phone: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/>',
+    back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>',
+    next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+    share: '<path d="M12 15V4M8 7.5l4-4 4 4M6 11v9h12v-9"/>',
+    home: '<path d="M4 11l8-6.5 8 6.5M6.5 9.5V20h11V9.5"/>',
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
+  };
+  function icon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
+  var ICONS = ["walk", "dumbbell", "stretch", "jar", "plate", "apple", "check", "bell"];
+  var COLORS = ["lavender", "mint", "peach", "sky", "sand", "rose"];
+  function hIcon(h) { return '<span class="hb-ic ' + esc(h.color || "lavender") + '">' + icon(h.icon) + "</span>"; }
+
+  // ---------- describing a habit ----------
+  function revNow(h, date) { return L.revisionAt(S.revs, h.id, date || S.today) || L.revisionAt(S.revs, h.id, h.start_date) || { target: 1, days: 127 }; }
+  function scheduleText(h, date) {
+    var r = revNow(h, date);
+    if (h.cadence === "weekly") return r.target + (r.target === 1 ? " session" : " sessions") + " a week";
+    return L.daysLabel(r.days);
+  }
+  function metaText(h, date) {
+    var r = revNow(h, date), parts = [];
+    if (h.kind === "amount") parts.push(r.target + " " + h.unit); else parts.push(scheduleText(h, date));
+    if (h.reminder_enabled && h.reminder_time) parts.push(L.timeLabel(h.reminder_time) + (h.reminder_paused ? " (paused)" : ""));
+    return parts.join(" · ");
+  }
+
+  // ---------- shell ----------
+  var VIEWS = { today: "Today", progress: "Progress", reminders: "Reminders" };
+  function navLinks(cur, cls) {
+    return [["today", "cal"], ["progress", "chart"], ["reminders", "bell"]].map(function (v) {
+      return '<a href="' + href({ view: v[0] === "today" ? null : v[0] }) + '" data-nav="' + v[0] + '"' + (cur === v[0] ? ' aria-current="page"' : "") + ">" + icon(v[1], 22) + "<span>" + VIEWS[v[0]] + "</span></a>";
+    }).join("");
+  }
+  function shell(view, main, aside) {
+    var cur = view === "habit" || view === "new" || view === "edit" || view === "setup" ? (view === "setup" ? "reminders" : "today") : view;
+    document.body.classList.toggle("hb-form-view", view === "new" || view === "edit");
+    root.classList.toggle("hb-wide-off", !aside);
+    root.innerHTML =
+      '<div class="hb-side"><p class="hb-eyebrow">My Bodymath</p><p class="hb-h2">Habit tracker</p>' +
+      '<nav class="hb-sidenav" aria-label="Habits">' + navLinks(cur) + "</nav>" +
+      '<a class="hb-btn2 wide" href="' + href({ view: "new" }) + '" data-nav="new">' + icon("plus", 20) + " New habit</a>" +
+      '<p class="hb-motto"><svg width="44" height="22" viewBox="0 0 11 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#C9C2E2" d="M0 4h1v2H0zM2 3h1v3H2zM8 3h1v3H8zM10 4h1v2h-1z"/><path fill="#9892BA" d="M4 1h1v5H4zM6 2h1v4H6z"/><path fill="#64577F" d="M5 0h1v6H5z"/></svg>Show up.<br>Check in.<br>Keep going.</p></div>' +
+      '<main class="hb-main" id="hb-main" tabindex="-1">' + main + "</main>" +
+      (aside ? '<aside class="hb-aside" aria-label="This week">' + aside + "</aside>" : "") +
+      '<nav class="hb-tabs" aria-label="Habits">' + navLinks(cur) + "</nav>";
+  }
+
+  // ---------- gates ----------
+  function gate(html) { document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
+  function renderUnavailable() {
+    var why = ENV && ENV.reason === "config" ? "This test site isn't configured yet." : "Habits isn't available here.";
+    gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(why) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
+  }
+  function renderSignIn() {
+    var o = S.otp;
+    var codeForm = o.step === "email"
+      ? '<form class="hb-field" data-form="otp-email"><label for="hb-otp-email">Email</label><input class="hb-input" id="hb-otp-email" type="email" autocomplete="email" required value="' + esc(o.email) + '"><button class="hb-btn2 wide" type="submit">Email me a sign-in code</button></form>'
+      : '<form class="hb-field" data-form="otp-code"><label for="hb-otp-code">6-digit code sent to ' + esc(o.email) + '</label><input class="hb-input" id="hb-otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required><button class="hb-btn wide" type="submit">Sign in</button><button class="hb-link" type="button" data-act="otp-restart">Use a different email</button></form>';
+    gate('<p class="hb-eyebrow">Private test</p><h1 class="hb-h1">Bodymath Habits.</h1>' +
+      '<p class="hb-sub">Sign in with an approved test account.</p>' +
+      (S.gateMsg ? '<p class="hb-fielderr" role="alert">' + esc(S.gateMsg) + "</p>" : "") +
+      '<div class="hb-card">' + (P.standalone ? "" : '<button type="button" class="hb-btn wide" data-act="google">Continue with Google</button><p class="hb-help hb-center">or</p>') + codeForm +
+      (P.standalone ? '<p class="hb-help">In the Home Screen app, sign in with an email code.</p>' : "") + "</div>");
+  }
+  function renderNoAccess() {
+    gate('<p class="hb-eyebrow">Private test</p><h1 class="hb-h1">No access.</h1>' +
+      "<p class=\"hb-sub\">This account doesn't have access to the Habits test.</p>" +
+      (S.email ? '<p class="hb-small">Signed in as ' + esc(S.email) + "</p>" : "") +
+      '<button type="button" class="hb-btn2" data-act="signout">Sign out</button>');
+  }
+  function renderError() {
+    gate('<h1 class="hb-h1">Couldn&rsquo;t load.</h1><p class="hb-sub">' + esc(S.gateMsg || "Check your connection and try again.") + '</p><button type="button" class="hb-btn" data-act="reload">Retry</button>');
+  }
+
+  // ---------- reminder status chip / device line ----------
+  function anyReminders() { return active().some(function (h) { return h.reminder_enabled; }); }
+  function reminderChip() {
+    var st = S.device.state;
+    if (!anyReminders()) return "";
+    if (S.settings && S.settings.reminders_paused) return '<a class="hb-chip off" href="' + href({ view: "reminders" }) + '">' + icon("bell", 16) + " Reminders paused</a>";
+    if (st === "connected") return '<span class="hb-chip ok">' + icon("bell", 16) + " Reminders on</span>";
+    if (st === "unknown") return "";
+    return '<a class="hb-chip todo" href="' + href({ view: st === "install" || st === "not_requested" ? "setup" : "reminders" }) + '">' + icon("bell", 16) + " Finish reminder setup</a>";
+  }
+  function deviceLine() {
+    var d = S.device;
+    if (d.state === "connected") return '<p class="hb-status ok">' + icon("check", 16) + " This " + esc(d.label || "device") + " · connected</p>";
+    if (d.state === "unknown") return '<p class="hb-status">Checking this device&hellip;</p>';
+    return '<p class="hb-status todo">This device isn&rsquo;t set up for reminders yet' + (d.elsewhere ? " (connected on " + d.elsewhere + " other device" + (d.elsewhere > 1 ? "s" : "") + ")" : "") + ".</p>";
+  }
+
+  // ---------- Today ----------
+  function rowControls(h, s, date) {
+    var k = h.id + "|" + date, busy = S.busy[k] ? " hb-busy" : "", future = date > S.today, label = L.relDay(date, S.today).toLowerCase();
+    var e = L.entryOf(S.ix, h.id, date);
+    if (h.kind === "binary") {
+      var on = s.status === "done";
+      return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' +
+        (future ? ' disabled aria-label="' + esc(h.name) + ': can&rsquo;t be completed early"' : ' aria-label="' + (on ? "Undo " + esc(h.name) + " for " + label : "Mark " + esc(h.name) + " done for " + label) + '"') + ">" +
+        (on ? icon("check", 24) : "") + "</button></div>";
+    }
+    return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-plus" data-act="add" data-h="' + h.id + '" data-d="' + date + '"' +
+      (future ? " disabled" : "") + ' aria-label="Add ' + h.quick_add + " " + esc(h.unit) + " to " + esc(h.name) + (future ? " (can&rsquo;t log early)" : "") + '">+' + h.quick_add + "</button></div>";
+  }
+  function row(h, s, date) {
+    var k = h.id + "|" + date, err = S.errors[k], future = date > S.today, r = revNow(h, date), e = L.entryOf(S.ix, h.id, date);
+    var cls = s.status === "done" ? "done" : s.status === "skipped" ? "skipped" : "";
+    var meta = metaText(h, date);
+    if (s.status === "done" && h.kind === "binary") meta = date === S.today ? "Done today" : "Done";
+    if (s.status === "skipped") meta = "Skipped" + (date === S.today ? " today" : "") + " · not counted";
+    if (s.status === "missed") meta = "Not done · " + meta;
+    if (s.status === "partial") meta = "Partly done · " + meta;
+    var html = '<li class="hb-row ' + cls + '" data-row="' + k + '">' + hIcon(h) +
+      '<div class="hb-title"><button type="button" class="hb-name" data-act="open" data-h="' + h.id + '" data-d="' + date + '">' + esc(h.name) + '</button><span class="hb-meta">' + esc(meta) + "</span></div>" +
+      (s.status === "skipped" ? "<span></span>" : rowControls(h, s, date));
+    if (h.kind === "amount" && s.status !== "skipped") {
+      var v = s.value || 0, pct = Math.min(100, Math.round(v / r.target * 100));
+      html += '<div class="hb-amt"><span><b>' + v + "</b> / " + r.target + " " + esc(h.unit) + '</span><span class="hb-bar" role="progressbar" aria-label="' + esc(h.name) + ' progress" aria-valuemin="0" aria-valuemax="' + r.target + '" aria-valuenow="' + Math.min(v, r.target) + '"><i style="width:' + pct + '%"></i></span></div>';
+    }
+    var acts = [];
+    if (!future) {
+      if (h.kind === "binary" && s.status === "done") acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
+      if (h.kind === "amount" && s.status !== "skipped") acts.push('<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '">Edit amount</button>');
+      if (S.rowSkip && h.cadence === "daily" && (s.status === "pending" || s.status === "missed" || s.status === "partial")) acts.push('<button type="button" class="hb-link" data-act="skip" data-h="' + h.id + '" data-d="' + date + '">Skip ' + (date === S.today ? "today" : "this day") + "</button>");
+      if (s.status === "skipped") acts.push('<button type="button" class="hb-link" data-act="unskip" data-h="' + h.id + '" data-d="' + date + '">Unskip</button>');
+    }
+    if (acts.length) html += '<div class="hb-rowact">' + acts.join("") + "</div>";
+    if (S.editAmt === k) {
+      html += '<form class="hb-amtedit" data-form="amount" data-h="' + h.id + '" data-d="' + date + '"><label class="hb-sr" for="hb-amt-' + h.id + '">Amount in ' + esc(h.unit) + '</label>' +
+        '<input class="hb-input" id="hb-amt-' + h.id + '" inputmode="numeric" pattern="[0-9]*" value="' + (e ? e.value : 0) + '"><button class="hb-btn2" type="submit">Save</button><button class="hb-link" type="button" data-act="editamt-cancel">Cancel</button></form>';
+    }
+    if (err) html += '<p class="hb-err" role="alert">' + esc(err.msg) + ' <button type="button" class="hb-link" data-act="retry" data-k="' + k + '">Retry</button></p>';
+    return html + "</li>";
+  }
+  function weeklyCard(h, date, compact) {
+    var ws = L.weekStart(date), w = L.weekStatus(h, S.revs, S.ix, S.pauses, ws, S.today), k = h.id + "|" + date;
+    var e = L.entryOf(S.ix, h.id, date), loggedOn = !!(e && e.value >= 1), future = date > S.today;
+    var boxes = ""; for (var i = 1; i <= Math.max(w.target, 1); i++) boxes += '<span class="' + (i <= w.sessions ? "on" : "") + '" aria-hidden="true">' + (i <= w.sessions ? icon("check", 20) : i) + "</span>";
+    var dayWord = date === S.today ? "today" : L.relDay(date, S.today).toLowerCase();
+    var btn = future
+      ? '<button type="button" class="hb-btn2 wide" disabled>You can log this on the day</button>'
+      : w.paused ? '<p class="hb-small">Paused this week. It won&rsquo;t count either way.</p>'
+      : loggedOn ? '<button type="button" class="hb-btn2 wide' + (S.busy[k] ? " hb-busy" : "") + '" data-act="session" data-h="' + h.id + '" data-d="' + date + '" data-on="0" aria-label="Logged ' + esc(dayWord) + '. Undo">' + icon("check", 18) + " Logged " + esc(dayWord) + " · Undo</button>"
+      : '<button type="button" class="hb-btn wide' + (S.busy[k] ? " hb-busy" : "") + '" data-act="session" data-h="' + h.id + '" data-d="' + date + '" data-on="1">Log a session ' + esc(dayWord) + "</button>";
+    var err = S.errors[k];
+    var wid = "wk-" + (compact ? "a-" : "") + h.id;
+    return '<section class="hb-card" aria-labelledby="' + wid + '"><p class="hb-eyebrow">Weekly goal</p>' +
+      '<h3 id="' + wid + '"><button type="button" data-act="open" data-h="' + h.id + '" data-d="' + date + '">' + esc(h.name) + "</button></h3>" +
+      '<p class="hb-small" style="margin:6px 0 0"><b style="color:var(--hb-text)">' + w.sessions + " of " + w.target + "</b> sessions logged" + (date < S.today && ws !== L.weekStart(S.today) ? " that week" : "") + "</p>" +
+      (w.practice ? '<span class="hb-practice">Practice week: doesn&rsquo;t count toward your rate</span>' : "") +
+      '<div class="hb-sessions">' + boxes + "</div>" +
+      '<p class="hb-small" style="margin:0 0 12px">Monday – Sunday<br>One check-in per day counts.</p>' + btn +
+      (err ? '<p class="hb-err" role="alert">' + esc(err.msg) + ' <button type="button" class="hb-link" data-act="retry" data-k="' + k + '">Retry</button></p>' : "") +
+      (!future && !compact ? '<p style="margin:8px 0 0"><button type="button" class="hb-link" data-act="weekpause" data-h="' + h.id + '" data-w="' + ws + '" data-on="' + (w.paused ? 0 : 1) + '">' + (w.paused ? "Resume this week" : "Pause this week") + "</button></p>" : "") +
+      "</section>";
+  }
+  function nextReminderCard() {
+    var n = L.nextReminder(active(), S.revs, S.ix, S.pauses, S.today, nowHHMM());
+    var paused = S.settings && S.settings.reminders_paused;
+    return '<section class="hb-card"><span class="hb-ic lavender">' + icon("bell") + '</span><p class="hb-eyebrow" style="margin-top:14px">Next reminder</p>' +
+      (paused ? '<p class="hb-h2">Paused</p>' : n ? '<p class="hb-h2">' + esc(L.timeLabel(n.time)) + '</p><p class="hb-small" style="margin:4px 0 0">' + esc(n.habit.name) + "</p>" : '<p class="hb-small">Nothing else today.</p>') +
+      '<div style="margin-top:10px">' + deviceLine() + "</div>" +
+      '<a class="hb-link" href="' + href({ view: "reminders" }) + '" style="display:inline-flex;align-items:center;padding:0">Manage reminders ' + icon("next", 16) + "</a></section>" +
+      '<p class="hb-small" style="margin:16px 4px 0">All habits are logged manually.<br>No health-data connection required.</p>';
+  }
+  function renderToday() {
+    var p = q(), date = L.isDate(p.date || "") ? p.date : S.today;
+    var sum = L.daySummary(active(), S.revs, S.ix, date, S.today);
+    var isToday = date === S.today, past = date < S.today, rel = L.relDay(date, S.today);
+    var pending = sum.daily.filter(function (x) { return x.s.status === "pending" || x.s.status === "future"; });
+    var notDone = sum.daily.filter(function (x) { return x.s.status === "missed" || x.s.status === "partial"; });
+    var done = sum.daily.filter(function (x) { return x.s.status === "done"; });
+    var skipped = sum.daily.filter(function (x) { return x.s.status === "skipped"; });
+    var ws = L.weekStart(date), strip = "";
+    for (var i = 0; i < 7; i++) {
+      var d = L.addDays(ws, i);
+      strip += '<li><button type="button" class="hb-day' + (d === S.today ? " today" : "") + (d > S.today ? " future" : "") + '" data-act="day" data-d="' + d + '"' + (d === date ? ' aria-current="date"' : "") +
+        ' aria-label="' + esc(L.longDate(d)) + (d === S.today ? ", today" : "") + '"><small aria-hidden="true">' + L.DOW[i] + '</small><b aria-hidden="true">' + (+d.slice(8)) + "</b></button></li>";
+    }
+    var pct = sum.total ? Math.round(sum.done / sum.total * 100) : 0;
+    var main = '<div class="hb-head"><div><p class="hb-eyebrow">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</p><h1 class="hb-h1">Your habits.</h1></div>' +
+      '<a class="hb-add" href="' + href({ view: "new" }) + '" data-nav="new" aria-label="Add habit">' + icon("plus", 26) + "</a></div>";
+    if (!active().length) {
+      main += '<div class="hb-empty" style="margin-top:24px"><p style="margin:0 0 14px">No habits yet. Start with a template or make your own.</p><a class="hb-btn" href="' + href({ view: "new" }) + '" data-nav="new">' + icon("plus", 20) + " Add a habit</a></div>";
+      shell("today", main + '<p class="hb-tagline">One check-in at a time.</p>', nextReminderCard());
+      return;
+    }
+    main += '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
+      '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
+      '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
+      '<div class="hb-weeknav"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + ' Earlier</button>' +
+      (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
+      (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div>";
+    if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
+    if (past) main += '<p class="hb-banner"><span>You&rsquo;re editing ' + esc(rel === "Yesterday" ? "yesterday" : L.longDate(date)) + ".</span></p>";
+    function list(title, right, items) {
+      if (!items.length) return "";
+      return '<div class="hb-sec"><h2>' + title + "</h2><span>" + right + '</span></div><ul class="hb-list">' + items.map(function (x) { return row(x.habit, x.s, date); }).join("") + "</ul>";
+    }
+    if (!sum.daily.length) main += '<p class="hb-empty" style="margin-top:20px">No daily habits scheduled ' + (isToday ? "today" : "this day") + ".</p>";
+    main += list(date > S.today ? "Planned" : past ? "Not done" : "Up next", past ? "" : pending.length + " remaining", past ? notDone : pending);
+    main += list(isToday ? "Done today" : "Done", done.length && isToday && !pending.length ? "All done." : done.length && isToday ? "Nice work." : "", done);
+    main += list("Skipped", "not counted", skipped);
+    if (sum.off) main += '<p class="hb-small" style="margin-top:14px">' + sum.off + " habit" + (sum.off > 1 ? "s aren&rsquo;t" : " isn&rsquo;t") + " scheduled " + (isToday ? "today" : "this day") + ".</p>";
+    var weekly = sum.weekly.map(function (h) { return weeklyCard(h, date); }).join("");
+    if (weekly) main += '<div class="hb-weekly-main"><div class="hb-sec"><h2>Weekly goals</h2><span>Separate from today&rsquo;s count</span></div>' + weekly + "</div>";
+    main += '<p class="hb-tagline">One check-in at a time.</p>';
+    shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>");
+  }
+
+  // ---------- habit detail / history ----------
+  var CELL = { done: "✓", session: "✓", met: "✓", missed: "×", not_met: "×", partial: "½", skipped: "–", paused: "–", pending: "○", in_progress: "○", off: "·", none: "", future: "", inactive: "", practice: "P" };
+  var WORD = { done: "done", session: "session logged", met: "goal met", missed: "missed", not_met: "goal not met", partial: "partly done", skipped: "skipped", paused: "paused",
+    pending: "today, not finished yet", in_progress: "this week, in progress", off: "not scheduled", none: "no session", future: "upcoming", inactive: "before the habit started", practice: "practice week" };
+  function legend(kinds) {
+    return '<p class="hb-legend2">' + kinds.map(function (k) { return '<span><i class="hb-cell ' + k + '" aria-hidden="true">' + CELL[k] + "</i>" + esc(WORD[k][0].toUpperCase() + WORD[k].slice(1)) + "</span>"; }).join("") + "</p>";
+  }
+  function dailyGrid(h, n) {
+    return '<ol class="hb-grid" aria-label="Last ' + n + ' days">' + L.grid(h, S.revs, S.ix, S.today, n).map(function (c) {
+      return '<li class="hb-cell ' + c.status + '" title="' + esc(L.shortDate(c.date)) + '"><span aria-hidden="true">' + CELL[c.status] + '</span><span class="hb-sr">' + esc(L.longDate(c.date) + ": " + WORD[c.status] + (c.status === "partial" ? " (" + c.value + " of " + c.target + ")" : "")) + "</span></li>";
+    }).join("") + "</ol>";
+  }
+  function weeksList(h, count) {
+    var out = [], ws = L.weekStart(S.today);
+    for (var i = 0; i < count; i++) {
+      var w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.addDays(ws, -7 * i), S.today);
+      if (w.state === "inactive") break;
+      out.push('<li><span><b>' + esc(L.shortDate(w.week_start)) + " – " + esc(L.shortDate(L.addDays(w.week_start, 6))) + '</b><span class="hb-meta">' + w.sessions + " of " + w.target + " sessions</span></span>" +
+        '<span class="hb-cell ' + w.state + '" style="aspect-ratio:auto;padding:4px 10px">' + esc(WORD[w.state]) + "</span></li>");
+    }
+    return '<ul class="hb-weeks">' + out.join("") + "</ul>";
+  }
+  function renderHabit() {
+    var p = q(), h = habitById(p.habit);
+    if (!h) { shell("habit", '<p class="hb-empty">That habit isn&rsquo;t here. It may belong to another account.</p><p><a class="hb-link" href="' + href({}) + '">Back to today</a></p>', null); return; }
+    var date = L.isDate(p.date || "") && L.activeOn(h, p.date) ? p.date : (L.activeOn(h, S.today) ? S.today : L.addDays(h.archived_on || S.today, -1));
+    if (date > S.today) date = S.today;
+    var main = '<a class="hb-link" href="' + href({ date: date === S.today ? null : date }) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " " + (date === S.today ? "Today" : esc(L.relDay(date, S.today))) + "</a>" +
+      '<div class="hb-head" style="margin-top:10px"><div><p class="hb-eyebrow">' + (h.cadence === "weekly" ? "Weekly goal" : "Daily habit") + (h.archived_at ? " · archived" : "") + '</p><h1 class="hb-h1" style="overflow-wrap:anywhere">' + esc(h.name) + "</h1>" +
+      '<p class="hb-sub">' + esc(scheduleText(h)) + (h.kind === "amount" ? " · " + revNow(h).target + " " + esc(h.unit) + " a day" : "") + "<br>" +
+      (h.reminder_enabled ? "Reminder " + esc(L.timeLabel(h.reminder_time)) + " · " + esc(L.tzLabel(S.tz)) + " time" + (h.reminder_paused ? " · paused" : "") : "No reminder") + "</p></div>" +
+      (h.archived_at ? "" : '<a class="hb-btn2" href="' + href({ view: "edit", habit: h.id }) + '">Edit</a>') + "</div>";
+    if (!h.archived_at) {
+      if (h.cadence === "weekly") main += '<div style="margin-top:20px">' + weeklyCard(h, date) + "</div>";
+      else {
+        var s = L.dayStatus(h, S.revs, S.ix, date, S.today);
+        S.rowSkip = true;
+        main += '<div class="hb-sec"><h2>' + esc(L.relDay(date, S.today)) + '</h2><span></span></div><ul class="hb-list">' + row(h, s, date) + "</ul>";
+        S.rowSkip = false;
+        if (s.status === "pending") main += '<p class="hb-help" style="margin-top:8px">Skipping a day doesn&rsquo;t count against you and stops its reminder. It isn&rsquo;t a completion.</p>';
+      }
+    }
+    if (h.cadence === "daily") {
+      var r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today);
+      main += '<div class="hb-sec"><h2>Last 28 days</h2><span>' + (r.rate == null ? "No finished days yet" : Math.round(r.rate * 100) + "% · " + r.done + " of " + r.eligible) + "</span></div>" +
+        dailyGrid(h, 28) + legend(["done", "partial", "missed", "skipped", "off", "pending"]) +
+        '<p class="hb-help" style="margin-top:10px">The rate counts scheduled days that have ended, plus today once it&rsquo;s done. Skipped days, days off and today (until it&rsquo;s done) aren&rsquo;t counted.</p>';
+    } else {
+      var wr = L.weeklyRate(h, S.revs, S.ix, S.pauses, L.addDays(S.today, -7 * 12), S.today, S.today);
+      main += '<div class="hb-sec"><h2>Recent weeks</h2><span>' + (wr.rate == null ? "No full weeks yet" : Math.round(wr.rate * 100) + "% · " + wr.met + " of " + wr.eligible + " weeks") + "</span></div>" + weeksList(h, 8) +
+        '<p class="hb-help" style="margin-top:10px">Only full Monday–Sunday weeks that have ended count. Paused weeks and the practice week (the week you started part-way through) are left out.</p>';
+    }
+    shell("habit", main, nextReminderCard());
+  }
+
+  // ---------- new / edit ----------
+  function draftFrom(t) {
+    return { template: t.template || "", name: t.name || "", icon: t.icon || "check", color: t.color || "lavender", kind: t.kind || "binary", unit: t.unit || "", target: t.target || (t.cadence === "weekly" ? 3 : 20),
+      quick_add: t.quick_add || 5, cadence: t.cadence || "daily", days: t.days || 127, sched: t.cadence === "weekly" ? "weekly" : (t.days && t.days !== 127 ? "days" : "every"),
+      reminder_enabled: true, reminder_time: t.reminder_time || "18:00", reminder_days: t.reminder_days || 31, request_id: uuid() };
+  }
+  function loadDraft() { try { var d = JSON.parse(get(DRAFT) || "null"); return d && typeof d === "object" ? d : null; } catch (e) { return null; } }
+  function saveDraft() { if (S.form && !S.edit) put(DRAFT, JSON.stringify(S.form)); }
+  function seg(name, opts, value, disabled) {
+    return '<div class="hb-seg" role="group" aria-label="' + esc(name) + '">' + opts.map(function (o) {
+      return '<button type="button" data-seg="' + esc(name) + '" data-v="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (disabled ? " disabled" : "") + ">" + o[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function dayPick(name, mask) {
+    return '<div class="hb-days" role="group" aria-label="' + esc(name) + '">' + L.DOW.map(function (d, i) {
+      var full = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i];
+      return '<button type="button" data-daybit="' + (1 << i) + '" data-for="' + esc(name) + '" aria-pressed="' + !!(mask & (1 << i)) + '" aria-label="' + full + '">' + d + "</button>";
+    }).join("") + "</div>";
+  }
+  function ferr(k) { return S.formErrors[k] ? '<p class="hb-fielderr" id="err-' + k + '">' + esc(S.formErrors[k]) + "</p>" : ""; }
+  function renderForm() {
+    var p = q(), editing = p.view === "edit", h = editing ? habitById(p.habit) : null;
+    if (editing && !h) { go({}, true); return; }
+    if (!S.form || (editing && (!S.edit || S.edit.id !== h.id)) || (!editing && S.edit)) {
+      if (editing) {
+        var r = L.revisionAt(S.revs, h.id, L.editEffective(h, S.today)) || revNow(h);
+        S.edit = { id: h.id, version: h.version, orig: { target: r.target, days: r.days } };
+        S.form = { name: h.name, icon: h.icon, color: h.color, kind: h.kind, unit: h.unit || "", target: r.target, quick_add: h.quick_add || 5, cadence: h.cadence, days: r.days,
+          sched: h.cadence === "weekly" ? "weekly" : r.days === 127 ? "every" : "days", reminder_enabled: !!h.reminder_enabled, reminder_time: (h.reminder_time || "18:00").slice(0, 5), reminder_days: h.reminder_days || 31 };
+      } else { S.edit = null; S.form = loadDraft() || draftFrom(L.TEMPLATES[0]); }
+      S.formErrors = {};
+    }
+    var f = S.form, weekly = f.sched === "weekly";
+    var connected = S.device.state === "connected";
+    var primary = editing ? "Save changes" : (!f.reminder_enabled || connected ? "Create habit" : "Save & set up reminders");
+    var main = '<a class="hb-link" href="' + (editing ? href({ view: "habit", habit: h.id }) : href({})) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " Back</a>" +
+      '<p class="hb-eyebrow" style="margin-top:12px">' + (editing ? "Edit habit" : "Make it yours") + '</p><h1 class="hb-h1">' + (editing ? "Edit habit." : "New habit.") + "</h1>" +
+      '<form class="hb-form" data-form="habit" novalidate>';
+    if (!editing) main += '<div class="hb-field"><span class="hb-label">Start from a template</span><div class="hb-templates" role="group" aria-label="Templates">' + L.TEMPLATES.map(function (t, i) {
+      return '<button type="button" data-tpl="' + i + '" aria-pressed="' + ((t.template || "") === (f.template || "") && (t.template || f.template === "") ? "true" : "false") + '">' + '<span class="hb-ic ' + t.color + '">' + icon(t.icon) + "</span>" + esc(t.name || "Create your own") + "</button>";
+    }).join("") + '</div><p class="hb-help">Template amounts are just starting points. Change anything.</p></div>';
+    main += '<div class="hb-field"><label for="hb-name">Habit name</label><input class="hb-input" id="hb-name" data-f="name" maxlength="60" autocomplete="off" value="' + esc(f.name) + '"' + (S.formErrors.name ? ' aria-invalid="true" aria-describedby="err-name"' : "") + ">" + ferr("name") + "</div>";
+    main += '<div class="hb-field"><span class="hb-label" id="lbl-track">How will you track it?</span>' + seg("How will you track it?", [["binary", "Done / not done"], ["amount", "Amount"]], weekly ? "binary" : f.kind, editing || weekly) +
+      (weekly ? '<p class="hb-help">Weekly goals count sessions: one check-in per day.</p>' : editing ? '<p class="hb-help">The tracking type can&rsquo;t change after creating a habit.</p>' : "") + "</div>";
+    if (f.kind === "amount" && !weekly) {
+      main += '<div class="hb-two"><div class="hb-field"><label for="hb-target">Daily goal</label><div class="hb-unitwrap"><input class="hb-input" id="hb-target" data-f="target" inputmode="numeric" pattern="[0-9]*" value="' + esc(f.target) + '"' + (S.formErrors.target ? ' aria-invalid="true" aria-describedby="err-target"' : "") + "><span>" + esc(f.unit || "") + "</span></div>" + ferr("target") + "</div>" +
+        '<div class="hb-field"><label for="hb-quick">Quick add</label><div class="hb-unitwrap"><input class="hb-input" id="hb-quick" data-f="quick_add" inputmode="numeric" pattern="[0-9]*" value="' + esc(f.quick_add) + '"' + (S.formErrors.quick_add ? ' aria-invalid="true" aria-describedby="err-quick_add"' : "") + "><span>" + esc(f.unit || "") + "</span></div>" + ferr("quick_add") + "</div></div>" +
+        '<div class="hb-field"><label for="hb-unit">Unit</label><input class="hb-input" id="hb-unit" data-f="unit" maxlength="16" value="' + esc(f.unit) + '" placeholder="min, servings, glasses"' + (S.formErrors.unit ? ' aria-invalid="true"' : "") + ">" + ferr("unit") + "</div>";
+    }
+    main += '<div class="hb-field"><span class="hb-label">Schedule</span>' + seg("Schedule", [["every", "Every day"], ["days", "Choose days"], ["weekly", "Weekly target"]], f.sched, false);
+    if (editing) main += '<p class="hb-help">Changes to the target or schedule start ' + (h.cadence === "weekly" ? "next Monday" : "tomorrow") + ". Past days keep what they had." + (h.cadence === "weekly" ? " A weekly goal stays weekly." : " A daily habit stays daily.") + "</p>";
+    if (f.sched === "days") main += dayPick("Scheduled days", f.days) + ferr("days");
+    if (weekly) main += '<div class="hb-switchrow"><span class="hb-label">Sessions per week</span><span class="hb-stepper"><button type="button" data-act="step" data-by="-1" aria-label="Fewer sessions">−</button><output aria-live="polite">' + esc(f.target) + '</output><button type="button" data-act="step" data-by="1" aria-label="More sessions">+</button></span></div>' + ferr("target");
+    main += "</div>";
+    main += '<div class="hb-remind"><div class="hb-switchrow"><span class="hb-label" id="lbl-remind">' + icon("bell", 20) + ' Remind me</span><button type="button" class="hb-switch" role="switch" aria-labelledby="lbl-remind" aria-checked="' + !!f.reminder_enabled + '" data-act="toggle-remind"></button></div>';
+    if (f.reminder_enabled) {
+      main += '<hr><div class="hb-switchrow"><label for="hb-time">At</label><input class="hb-time" type="time" id="hb-time" data-f="reminder_time" value="' + esc(f.reminder_time) + '" step="60"></div>' + ferr("reminder_time") +
+        (weekly ? '<span class="hb-label">Reminder days</span>' + dayPick("Reminder days", f.reminder_days) + ferr("reminder_days") + '<p class="hb-help">Reminder days are separate from your weekly target. No reminder once you&rsquo;ve logged that day or hit the goal.</p>' : "") +
+        '<p class="hb-small" style="margin:0">' + esc(L.tzLabel(S.tz)) + " · account time zone</p>" + deviceLine();
+    }
+    main += "</div>";
+    if (f.reminder_enabled) main += '<p class="hb-help" style="margin-top:-12px">Only reminds you if it&rsquo;s still unfinished.</p>';
+    main += '<details class="hb-details"><summary>Icon and color (optional)</summary><div class="hb-field" style="margin-top:8px"><div class="hb-swatches" role="group" aria-label="Icon">' +
+      ICONS.map(function (n) { return '<button type="button" data-icon="' + n + '" aria-pressed="' + (f.icon === n) + '" aria-label="' + n + ' icon"><span class="hb-ic ' + esc(f.color) + '" style="width:36px;height:36px">' + icon(n, 20) + "</span></button>"; }).join("") +
+      '</div><div class="hb-swatches" role="group" aria-label="Color">' + COLORS.map(function (c) { return '<button type="button" data-color="' + c + '" aria-pressed="' + (f.color === c) + '" aria-label="' + c + '"><span class="hb-ic ' + c + '" style="width:30px;height:30px"></span></button>'; }).join("") + "</div></div></details>";
+    main += '<div class="hb-preview"><p class="hb-eyebrow">Your reminder</p><p>' + (S.settings && S.settings.show_names && f.name ? esc(f.name) : "Your habit reminder is ready.") + "</p></div>";
+    if (S.formErr) main += '<p class="hb-fielderr" role="alert">' + esc(S.formErr) + "</p>";
+    main += '<div class="hb-formfoot"><button type="submit" class="hb-btn wide' + (S.saving ? " hb-busy" : "") + '">' + esc(primary) + " " + icon(editing ? "check" : "plus", 20) + "</button></div>";
+    if (editing) main += S.archiveAsk
+      ? '<div class="hb-card"><p style="margin:0 0 12px">Archive &ldquo;' + esc(h.name) + "&rdquo;? It stops from tomorrow and its reminders stop now. Its history stays.</p><button type=\"button\" class=\"hb-btn2 danger\" data-act=\"archive-yes\">Archive</button> <button type=\"button\" class=\"hb-link\" data-act=\"archive-no\">Cancel</button></div>"
+      : '<button type="button" class="hb-btn2 danger" data-act="archive">Archive habit</button>';
+    main += "</form>";
+    shell(editing ? "edit" : "new", main, null);
+  }
+  function submitForm() {
+    var f = S.form, editing = !!S.edit;
+    var input = Object.assign({}, f, { cadence: f.sched === "weekly" ? "weekly" : "daily", days: f.sched === "every" ? 127 : f.days });
+    var v = L.validateHabit(input);
+    S.formErrors = v.errors; S.formErr = "";
+    if (!v.ok) { render(); var first = root.querySelector('[aria-invalid="true"], .hb-fielderr'); if (first) (first.focus ? first : root).focus(); return; }
+    var payload = v.value;
+    S.saving = true; render();
+    var p;
+    if (editing) {
+      var up = { name: payload.name, icon: payload.icon, color: payload.color, reminder_enabled: payload.reminder_enabled, reminder_time: payload.reminder_enabled ? payload.reminder_time : null };
+      var hh = habitById(S.edit.id);
+      if (hh.kind === "amount") { up.unit = payload.unit; up.quick_add = payload.quick_add; }
+      if (hh.cadence === "weekly") up.reminder_days = payload.reminder_days;
+      if (payload.target !== S.edit.orig.target) up.target = payload.target;
+      if (hh.cadence === "daily" && payload.days !== S.edit.orig.days) up.days = payload.days;
+      p = D.update(S.edit.id, up, S.edit.version).then(function () { return { id: S.edit.id }; });
+    } else {
+      p = D.create(Object.assign({}, payload, { request_id: f.request_id || uuid(), reminder_time: payload.reminder_enabled ? payload.reminder_time : null }));
+    }
+    p.then(function (res) {
+      S.saving = false;
+      var needSetup = payload.reminder_enabled && S.device.state !== "connected";
+      if (!editing) del(DRAFT);
+      S.form = null; S.edit = null;
+      return refresh().then(function () {
+        toast(editing ? "Saved." : "Habit created.");
+        if (needSetup && !editing) go({ view: "setup" });
+        else go(editing ? { view: "habit", habit: res.id } : {});
+      });
+    }, function (e) {
+      S.saving = false; S.formErr = errText(e) + (e.offline ? " Your changes are still here." : ""); render();
+    });
+  }
+
+  // ---------- progress ----------
+  function renderProgress() {
+    var list = S.habits.slice();
+    if (!list.length) { shell("progress", '<p class="hb-eyebrow">Your progress</p><h1 class="hb-h1">Small things add up.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to see your progress here.</p>', null); return; }
+    var h = habitById(S.progressHabit) || active()[0] || list[0]; S.progressHabit = h.id;
+    var weekly = h.cadence === "weekly", n = S.progressRange;
+    var main = '<p class="hb-eyebrow">Your progress</p><h1 class="hb-h1">Small things<br>add up.</h1>' +
+      '<div class="hb-filters"><label class="hb-sr" for="hb-ph">Habit</label><select class="hb-select" id="hb-ph" data-act="ph">' + list.map(function (x) { return '<option value="' + x.id + '"' + (x.id === h.id ? " selected" : "") + ">" + esc(x.name) + (x.archived_at ? " (archived)" : "") + "</option>"; }).join("") + "</select>" +
+      '<label class="hb-sr" for="hb-pr">Range</label><select class="hb-select" id="hb-pr" data-act="pr">' + (weekly ? [[84, "12 weeks"], [182, "26 weeks"]] : [[28, "28 days"], [56, "8 weeks"], [91, "13 weeks"]]).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === n ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div>";
+    var from = L.addDays(S.today, -(n - 1));
+    if (!weekly) {
+      var r = L.dailyRate(h, S.revs, S.ix, from, S.today, S.today);
+      main += '<section class="hb-rate"><p class="hb-eyebrow">Completion rate</p><p class="hb-big">' + (r.rate == null ? "—" : Math.round(r.rate * 100) + "<small>%</small>") + '</p><p class="hb-small" style="margin:0 0 12px">' + r.done + " of " + r.eligible + " planned check-ins</p>" +
+        '<div class="hb-bar"><i style="width:' + (r.rate == null ? 0 : Math.round(r.rate * 100)) + '%"></i></div></section>' +
+        '<div class="hb-tiles"><div class="hb-tile"><b>' + r.done + '</b><span>Done</span></div><div class="hb-tile"><b>' + r.missed + '</b><span>Missed</span></div><div class="hb-tile"><b>' + r.skipped + "</b><span>Skipped</span></div></div>" +
+        '<div class="hb-sec"><h2>Your last 28 days</h2><span>' + esc(L.shortDate(L.addDays(S.today, -27)) + " – " + L.shortDate(S.today)) + "</span></div>" + dailyGrid(h, 28) + legend(["done", "missed", "skipped", "partial", "off", "pending"]) +
+        (r.done ? '<div class="hb-cheer"><span class="hb-ic lavender">' + icon("check") + '</span><p style="margin:0">' + r.done + " check-in" + (r.done > 1 ? "s" : "") + " logged.<br><b>That&rsquo;s progress you can see.</b></p></div>" : "") +
+        '<p class="hb-help" style="margin-top:14px">Rate = completed days ÷ scheduled days that have ended (plus today once it&rsquo;s done). Skipped days don&rsquo;t count toward your rate, and neither do days off or today before it&rsquo;s done.</p>';
+    } else {
+      var wr = L.weeklyRate(h, S.revs, S.ix, S.pauses, from, S.today, S.today), cur = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today);
+      main += '<section class="hb-rate"><p class="hb-eyebrow">Weekly success</p><p class="hb-big">' + (wr.rate == null ? "—" : Math.round(wr.rate * 100) + "<small>%</small>") + '</p><p class="hb-small" style="margin:0 0 12px">' + wr.met + " of " + wr.eligible + " full weeks met the goal</p>" +
+        '<div class="hb-bar"><i style="width:' + (wr.rate == null ? 0 : Math.round(wr.rate * 100)) + '%"></i></div></section>' +
+        '<div class="hb-tiles"><div class="hb-tile"><b>' + wr.met + '</b><span>Met</span></div><div class="hb-tile"><b>' + (wr.eligible - wr.met) + '</b><span>Not met</span></div><div class="hb-tile"><b>' + wr.paused + "</b><span>Paused</span></div></div>" +
+        '<div class="hb-sec"><h2>This week</h2><span>' + cur.sessions + " of " + cur.target + "</span></div>" +
+        '<div class="hb-sec"><h2>Recent weeks</h2><span></span></div>' + weeksList(h, Math.round(n / 7)) +
+        '<p class="hb-help" style="margin-top:14px">Weekly success counts full Monday–Sunday weeks that have ended, by the week&rsquo;s Sunday. Paused weeks and the practice week are left out. This is separate from daily completion rates.</p>';
+    }
+    shell("progress", main, null);
+  }
+
+  // ---------- reminders ----------
+  var TROUBLE = '<ul style="text-align:left;margin:0;padding-left:20px;color:var(--hb-soft);font-size:15px"><li>Check Focus or Do Not Disturb isn&rsquo;t on.</li><li>iPhone: Settings → Notifications → Bodymath Test → Allow Notifications.</li><li>Open Bodymath Test from its Home Screen icon (not Safari), then try again.</li><li>Still nothing? Turn off on this device, then reconnect.</li></ul>';
+  function deviceCard() {
+    var d = S.device, lbl = esc(d.label || "device");
+    var card = function (cls, title, text, action) { return '<div class="hb-device ' + cls + '"><span class="hb-ic ' + (cls === "ok" ? "mint" : "lavender") + '">' + icon("phone") + '</span><div style="flex:1;min-width:0"><b>' + title + "</b><p>" + text + "</p></div>" + (action || "") + "</div>"; };
+    switch (d.state) {
+      case "connected": return card("ok", "This " + lbl, "● Connected", icon("check", 22));
+      case "install": return card("warn", "Add to your Home Screen", "On iPhone, reminders work from the Bodymath Test icon.", "") + '<p style="margin-top:10px"><a class="hb-btn wide" href="' + href({ view: "setup" }) + '">Set up this iPhone</a></p>';
+      case "not_requested": return card("warn", "Finish reminder setup", "Reminders aren&rsquo;t on for this " + lbl + " yet.", "") + '<p style="margin-top:10px"><a class="hb-btn wide" href="' + href({ view: "setup" }) + '">Enable reminders</a></p>';
+      case "denied": return card("warn", "Notifications are off for Bodymath Test", P.isIOS ? "Turn them on in Settings → Notifications → Bodymath Test → Allow Notifications, then come back." : "Allow notifications for this site in your browser&rsquo;s site settings, then come back.", "") +
+        '<p style="margin-top:10px"><button type="button" class="hb-btn2 wide" data-act="recheck">I&rsquo;ve turned them on</button></p>';
+      case "no_subscription": case "save_failed": case "off_here":
+        return card("warn", d.state === "off_here" ? "Off on this " + lbl : "Not connected", d.state === "save_failed" ? "This " + lbl + " has permission, but saving the connection failed." : d.state === "off_here" ? "Reminders are turned off here." : "Permission is on, but this " + lbl + " isn&rsquo;t connected.", "") +
+          '<p style="margin-top:10px"><button type="button" class="hb-btn wide" data-act="enable">' + (d.state === "save_failed" ? "Retry" : d.state === "off_here" ? "Turn on again" : "Reconnect") + "</button></p>";
+      case "unsupported": return card("warn", "This browser can&rsquo;t get reminders", P.isIOS ? "iPhone reminders need iOS 16.4 or newer, from a Home Screen icon." : "Try Chrome, Edge or Firefox, or an iPhone with iOS 16.4+.", "");
+      case "unconfigured": return card("warn", "Reminders aren&rsquo;t set up on this test site yet", "Habits still track normally.", "");
+      case "offline": return card("warn", "You&rsquo;re offline", "Connect to check this device.", '<button type="button" class="hb-btn2" data-act="recheck">Retry</button>');
+      default: return card("", "Checking this device&hellip;", "", "");
+    }
+  }
+  function renderReminders() {
+    var s = S.settings || {}, d = S.device, devTz = L.deviceTz();
+    var main = '<p class="hb-eyebrow">Your schedule</p><h1 class="hb-h1">Reminders.</h1><p class="hb-sub">A nudge when you need it.</p>' + deviceCard();
+    if (d.elsewhere && d.state !== "connected") main += '<p class="hb-small" style="margin:8px 4px 0">Connected on ' + d.elsewhere + " other device" + (d.elsewhere > 1 ? "s" : "") + ", not this one.</p>";
+    main += '<div class="hb-panel"><div class="hb-switchrow"><span class="hb-label" id="lbl-all">Phone reminders</span><button type="button" class="hb-switch" role="switch" aria-labelledby="lbl-all" aria-checked="' + !s.reminders_paused + '" data-act="pause-all"></button></div>' +
+      '<div class="hb-kv"><span>Time zone</span><span><b style="font-weight:500">' + esc(L.tzLabel(S.tz)) + "</b>" + (devTz !== S.tz && L.validTz(devTz) ? ' <button type="button" class="hb-link" data-act="use-tz" data-tz="' + esc(devTz) + '">Use ' + esc(L.tzLabel(devTz)) + "</button>" : "") + "</span></div>" +
+      '<div class="hb-switchrow"><span class="hb-label" id="lbl-names">Show habit names on the Lock Screen</span><button type="button" class="hb-switch" role="switch" aria-labelledby="lbl-names" aria-checked="' + !!s.show_names + '" data-act="names"></button></div></div>';
+    if (s.reminders_paused) main += '<p class="hb-small" style="margin:8px 4px 0">All reminders are paused. Your habits still track as normal.</p>';
+    if (d.state === "connected") {
+      var t = S.test;
+      main += '<div class="hb-testbox">';
+      if (!t || t.state === "idle") main += '<button type="button" class="hb-btn2 wide" data-act="test">' + icon("bell", 18) + " Send test notification</button>";
+      else if (t.state === "sending") main += '<button type="button" class="hb-btn2 wide hb-busy" aria-busy="true">Sending&hellip;</button>';
+      else if (t.state === "sent") main += '<button type="button" class="hb-btn2 wide" data-act="test">' + icon("bell", 18) + ' Send another</button><p role="status">Test sent — did it arrive?</p><p><button type="button" class="hb-link" data-act="test-yes">Yes, I received it ' + icon("check", 16) + '</button> <button type="button" class="hb-link" data-act="test-no">I didn&rsquo;t get it</button></p>';
+      else if (t.state === "yes") main += '<p role="status"><b>Great.</b> Reminders on this ' + esc(d.label || "device") + " are working.</p>";
+      else if (t.state === "no") main += '<p role="status"><b>Let&rsquo;s check a few things.</b></p>' + TROUBLE + '<button type="button" class="hb-btn2 wide" data-act="test">Send another test</button>';
+      else if (t.state === "error") main += '<p role="alert">' + esc(t.msg) + '</p><button type="button" class="hb-btn2 wide" data-act="' + (t.code === "subscription_gone" ? "enable" : "test") + '">' + (t.code === "subscription_gone" ? "Reconnect" : "Retry") + "</button>";
+      main += "</div>";
+    }
+    var withR = active().filter(function (h) { return h.reminder_enabled; }), without = active().filter(function (h) { return !h.reminder_enabled; });
+    main += '<div class="hb-sec"><h2>Your reminders</h2><span></span></div>';
+    if (!withR.length) main += '<p class="hb-empty">No reminders yet. Turn on &ldquo;Remind me&rdquo; when you add or edit a habit.</p>';
+    else main += '<ul class="hb-rlist">' + withR.map(function (h) {
+      var k = "rem|" + h.id;
+      return '<li>' + hIcon(h) + '<div><button type="button" class="hb-name" data-act="open" data-h="' + h.id + '">' + esc(h.name) + '</button><span class="hb-meta">' + esc(h.cadence === "weekly" ? L.daysLabel(h.reminder_days) : scheduleText(h)) + (h.reminder_paused ? " · paused" : "") + "</span></div>" +
+        '<label class="hb-sr" for="t-' + h.id + '">Reminder time for ' + esc(h.name) + '</label><input class="hb-time" type="time" id="t-' + h.id + '" data-act="rtime" data-h="' + h.id + '" value="' + esc(String(h.reminder_time).slice(0, 5)) + '" step="60">' +
+        '<div class="hb-rtools"><button type="button" class="hb-link" data-act="rpause" data-h="' + h.id + '" data-on="' + (h.reminder_paused ? 0 : 1) + '">' + (h.reminder_paused ? "Resume reminders" : "Pause reminders for this habit") + "</button>" +
+        (S.errors[k] ? '<span class="hb-fielderr" role="alert">' + esc(S.errors[k].msg) + "</span>" : "") + "</div></li>";
+    }).join("") + "</ul>";
+    if (without.length) main += '<p class="hb-small" style="margin-top:10px">No reminder: ' + without.map(function (h) { return '<a class="hb-link" href="' + href({ view: "edit", habit: h.id }) + '">' + esc(h.name) + "</a>"; }).join(", ") + "</p>";
+    if (d.state === "connected") main += '<p style="margin-top:18px"><button type="button" class="hb-btn2 danger" data-act="device-off">Turn off on this device</button></p>';
+    main += '<p class="hb-small" style="margin-top:18px">Focus settings and connectivity can delay notifications. Reminders arrive close to the time you set, not to the second, and are skipped if they&rsquo;d be more than 30 minutes late.</p>';
+    shell("reminders", main, null);
+  }
+
+  // ---------- iPhone setup ----------
+  function renderSetup() {
+    var d = S.device;
+    if (d.state === "install") {
+      shell("setup", '<a class="hb-link" href="' + href({ view: "reminders" }) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " Back</a>" +
+        '<p class="hb-eyebrow" style="margin-top:12px">iPhone setup · 1 of 2</p><h1 class="hb-h1">Your reminder.<br>On your phone.</h1>' +
+        '<p class="hb-sub">Add Bodymath Test to your Home Screen to receive habit reminders. Your habit is already saved.</p>' +
+        '<ol class="hb-steps"><li><b>Open in Safari</b><span>You&rsquo;re here. Tap Share ' + icon("share", 16) + ' (tap ••• first if you don&rsquo;t see it).</span></li>' +
+        "<li><b>Add to Home Screen</b><span>Choose Add to Home Screen, then Add.</span></li>" +
+        "<li><b>Open the new icon</b><span>Launch Bodymath Test from your Home Screen and sign in there.</span></li>" +
+        "<li><b>Enable reminders</b><span>Tap Enable reminders, then Allow.</span></li></ol>" +
+        '<div class="hb-tip"><p><b>If you see &ldquo;Open as Web App&rdquo;</b></p><p class="hb-small">Leave it switched on before tapping Add.</p></div>' +
+        '<div class="hb-device"><img src="/habits/icon-180.png" width="52" height="52" alt="" style="border-radius:12px"><div><b>Bodymath Test</b><p>Your new Home Screen icon</p></div></div>' +
+        '<p class="hb-small hb-center" style="margin-top:22px">Already added? Open the Bodymath Test icon.</p>' +
+        '<details class="hb-details hb-card"><summary>Need help?</summary><ul style="margin:6px 0 0;padding-left:20px;color:var(--hb-soft)"><li>Use Safari. Other browsers on iPhone can&rsquo;t add it with notifications.</li><li>You need iOS 16.4 or newer (Settings → General → About).</li><li>The Home Screen app keeps its own sign-in, so you may need to sign in again there (an email code works best).</li></ul></details>', null);
+      return;
+    }
+    var main = '<a class="hb-link" href="' + href({ view: "reminders" }) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " Back</a>" +
+      '<p class="hb-eyebrow hb-center" style="margin-top:12px">' + (P.isIOS ? "iPhone setup · 2 of 2" : "Reminder setup") + "</p>";
+    if (d.state === "connected") {
+      main += '<div class="hb-bell">' + icon("check", 48) + '</div><h1 class="hb-h1 hb-center">You&rsquo;re set.</h1><p class="hb-sub hb-center">This ' + esc(d.label || "device") + " is connected. Send a test to make sure it arrives.</p>" +
+        '<p style="margin-top:22px"><a class="hb-btn wide" href="' + href({ view: "reminders" }) + '">Send a test notification</a></p>';
+    } else if (d.state === "unsupported" || d.state === "unconfigured" || d.state === "offline") {
+      main += deviceCard();
+    } else {
+      main += '<div class="hb-bell">' + icon("bell", 48) + '</div><h1 class="hb-h1 hb-center">One last step.</h1><p class="hb-sub hb-center">Let Bodymath remind you at the times you choose.</p>' +
+        '<div class="hb-example" aria-hidden="true"><div class="top"><span>Bodymath Test</span><span>now</span></div><b>Bodymath Test</b><span>Your habit reminder is ready.</span></div><p class="hb-small hb-center" style="margin:0">Example notification</p>' +
+        '<ul class="hb-ticks"><li>' + icon("check", 20) + "Your schedule, your time.</li><li>" + icon("check", 20) + "Finished habits stay quiet.</li><li>" + icon("check", 20) + "Change reminders anytime.</li></ul>" +
+        (d.state === "denied" ? deviceCard() : '<button type="button" class="hb-btn wide" data-act="enable"' + (S.swReady ? "" : ' aria-disabled="true"') + ">Enable reminders " + icon("bell", 20) + '</button><p class="hb-small hb-center">' + (P.isIOS ? "Then choose Allow in the iPhone prompt." : "Then choose Allow when your browser asks.") + "</p>") +
+        (d.state === "save_failed" ? '<p class="hb-fielderr" role="alert">Permission is on, but saving the connection failed. Tap Enable reminders to retry.</p>' : "");
+    }
+    shell("setup", main, null);
+  }
+
+  // ---------- render ----------
+  var lastView = null;
+  // the element that has focus, described so the same control can get it back after a redraw
+  function focusKey(el) {
+    if (!el || el === document.body || !root.contains(el)) return null;
+    if (el.id) return "#" + el.id;
+    var d = el.dataset || {};
+    return [el.tagName, d.act, d.h, d.d, d.seg, d.v, d.daybit, d.tpl, d.icon, d.color, d.nav, d.k].join("|");
+  }
+  function restoreFocus(key, sel) {
+    if (!key) return;
+    var el = null;
+    if (key[0] === "#") el = document.getElementById(key.slice(1));
+    else { var all = root.querySelectorAll("button, a, input, select"); for (var i = 0; i < all.length; i++) if (focusKey(all[i]) === key) { el = all[i]; break; } }
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {}
+  }
+  function render(focus) {
+    var ae = document.activeElement, fk = focus ? null : focusKey(ae), sel = null;
+    try { if (ae && ae.selectionStart != null) sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {}
+    draw(focus);
+    restoreFocus(fk, sel);
+  }
+  function draw(focus) {
+    var p = q(), view = p.view || (p.habit ? "habit" : "today");
+    if (view === "habit") renderHabit();
+    else if (view === "new" || view === "edit") renderForm();
+    else if (view === "progress") renderProgress();
+    else if (view === "reminders") renderReminders();
+    else if (view === "setup") renderSetup();
+    else renderToday();
+    if (focus && view !== lastView) { var m = document.getElementById("hb-main"); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+    lastView = view;
+  }
+
+  // ---------- actions ----------
+  function mutate(k, fn, after) {
+    S.busy[k] = true; delete S.errors[k]; render();
+    var run = function () {
+      return fn().then(function (res) {
+        delete S.busy[k];
+        if (res && res.habit_id) {
+          if (res.conflict) toast("Changed on another device. Showing the latest.");
+          putEntry(res);
+        }
+        if (after) after(res);
+        render();
+      }, function (e) {
+        delete S.busy[k];
+        S.errors[k] = { msg: errText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
+        render();
+      });
+    };
+    S.errors[k] = null; run();
+  }
+  function setDone(h, date, on) {
+    var e = L.entryOf(S.ix, h.id, date);
+    mutate(h.id + "|" + date, function () { return D.setDone(h.id, date, on, e ? e.version : 0); });
+  }
+  function addAmount(h, date) {
+    var req = uuid();                                    // the same id on Retry, so a retried add counts once
+    mutate(h.id + "|" + date, function () { return D.addAmount(h.id, date, h.quick_add, req); });
+  }
+
+  root.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-nav]");
+    if (a && a.tagName === "A" && !ev.metaKey && !ev.ctrlKey) {
+      ev.preventDefault();
+      var u = new URL(a.href); var o = {}; u.searchParams.forEach(function (v, k) { o[k] = v; }); go(o); return;
+    }
+    var b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    var act = b.dataset.act, h = b.dataset.h ? habitById(b.dataset.h) : null, d = b.dataset.d;
+    if (b.dataset.seg) { onSeg(b.dataset.seg, b.dataset.v); return; }
+    if (b.dataset.tpl != null) { var keepId = S.form && S.form.request_id; S.form = draftFrom(L.TEMPLATES[+b.dataset.tpl]); if (keepId) S.form.request_id = keepId; S.formErrors = {}; saveDraft(); render(); return; }
+    if (b.dataset.daybit) { var key = b.dataset.for === "Reminder days" ? "reminder_days" : "days"; S.form[key] ^= +b.dataset.daybit; saveDraft(); render(); return; }
+    if (b.dataset.icon) { S.form.icon = b.dataset.icon; saveDraft(); render(); return; }
+    if (b.dataset.color) { S.form.color = b.dataset.color; saveDraft(); render(); return; }
+    switch (act) {
+      case "google": D.auth.signInGoogle(); return;
+      case "otp-restart": S.otp = { step: "email", email: S.otp.email }; S.gateMsg = ""; renderSignIn(); return;
+      case "signout": signOut(); return;
+      case "reload": boot(); return;
+      case "day": go({ date: d === S.today ? null : d }); return;
+      case "open": go({ view: "habit", habit: b.dataset.h, date: d && d !== S.today ? d : null }); return;
+      case "done": if (h) setDone(h, d, b.getAttribute("aria-pressed") !== "true"); return;
+      case "undo": if (h) setDone(h, d, false); return;
+      case "add": if (h) addAmount(h, d); return;
+      case "editamt": S.editAmt = h.id + "|" + d; render(); var inp = root.querySelector(".hb-amtedit input"); if (inp) { inp.focus(); inp.select(); } return;
+      case "editamt-cancel": S.editAmt = null; render(); return;
+      case "skip": case "unskip": if (h) mutate(h.id + "|" + d, function () { return D.setSkip(h.id, d, act === "skip"); }); return;
+      case "session": if (h) setDone(h, d, b.dataset.on === "1"); return;
+      case "weekpause": if (h) { var w = b.dataset.w, on = b.dataset.on === "1"; mutate(h.id + "|" + w + "|pause", function () { return D.setWeekPause(h.id, w, on); }, function () {
+        S.pauses = S.pauses.filter(function (x) { return !(x.habit_id === h.id && x.week_start === w); }); if (on) S.pauses.push({ habit_id: h.id, week_start: w });
+        toast(on ? "This week is paused. It won't count either way." : "This week counts again."); }); } return;
+      case "retry": var er = S.errors[b.dataset.k]; if (er && er.retry) er.retry(); return;
+      case "toggle-remind": S.form.reminder_enabled = !S.form.reminder_enabled; saveDraft(); render(); return;
+      case "step": S.form.target = Math.max(1, Math.min(7, (+S.form.target || 1) + +b.dataset.by)); saveDraft(); render(); return;
+      case "archive": S.archiveAsk = true; render(); return;
+      case "archive-no": S.archiveAsk = false; render(); return;
+      case "archive-yes": D.archive(S.edit.id).then(function () { S.form = null; S.edit = null; return refresh(); }).then(function () { toast("Archived. Its history is kept."); go({ view: "progress" }); }, function (e) { S.formErr = errText(e); render(); }); return;
+      case "pause-all": saveSettings({ paused: !(S.settings && S.settings.reminders_paused) }); return;
+      case "names": saveSettings({ names: !(S.settings && S.settings.show_names) }); return;
+      case "use-tz": saveSettings({ tz: b.dataset.tz }); return;
+      case "rpause": if (h) { var on2 = b.dataset.on === "1"; mutate("rem|" + h.id, function () { return D.update(h.id, { reminder_paused: on2 }, null); }, function () { h.reminder_paused = on2; h.version++; }); } return;
+      case "enable": enable(); return;
+      case "recheck": checkDevice(); return;
+      case "device-off": P.turnOff().then(function (st) { S.device = Object.assign({}, S.device, st); toast("Reminders turned off on this device."); render(); }, function (e) { toast(errText(e)); }); return;
+      case "test": sendTest(); return;
+      case "test-yes": S.test = { state: "yes" }; render(); return;
+      case "test-no": S.test = { state: "no" }; render(); return;
+    }
+  });
+  root.addEventListener("input", function (ev) {
+    var el = ev.target;
+    if (el.dataset.f && S.form) { S.form[el.dataset.f] = el.value; saveDraft(); if (el.dataset.f === "unit") { root.querySelectorAll(".hb-unitwrap span").forEach(function (s) { s.textContent = el.value; }); } if (el.dataset.f === "name") { var pv = root.querySelector(".hb-preview p:last-child"); if (pv && S.settings && S.settings.show_names) pv.textContent = el.value || "Your habit reminder is ready."; } }
+  });
+  root.addEventListener("change", function (ev) {
+    var el = ev.target;
+    if (el.dataset.act === "ph") { S.progressHabit = el.value; var hh = habitById(el.value); S.progressRange = hh && hh.cadence === "weekly" ? 84 : 28; render(); }
+    if (el.dataset.act === "pr") { S.progressRange = +el.value; render(); }
+    if (el.dataset.act === "rtime" && /^\d\d:\d\d$/.test(el.value)) {
+      var h = habitById(el.dataset.h), t = el.value;
+      mutate("rem|" + h.id, function () { return D.update(h.id, { reminder_time: t }, null); }, function () { h.reminder_time = t + ":00"; h.version++; toast("Reminder moved to " + L.timeLabel(t) + "."); });
+    }
+  });
+  root.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = ev.target, kind = f.dataset.form;
+    if (kind === "habit") submitForm();
+    if (kind === "amount") {
+      var h = habitById(f.dataset.h), d = f.dataset.d, v = f.querySelector("input").value.trim();
+      if (!/^\d+$/.test(v) || +v > 1000000) { toast("Use a whole number."); return; }
+      var e = L.entryOf(S.ix, h.id, d);
+      S.editAmt = null;
+      mutate(h.id + "|" + d, function () { return D.setAmount(h.id, d, +v, e ? e.version : 0); });
+    }
+    if (kind === "otp-email") {
+      var em = f.querySelector("input").value.trim(); S.otp = { step: "email", email: em };
+      D.auth.emailCode(em).then(function () { S.otp = { step: "code", email: em }; S.gateMsg = ""; renderSignIn(); var c = document.getElementById("hb-otp-code"); if (c) c.focus(); },
+        function (e) { S.gateMsg = errText(e); renderSignIn(); });
+    }
+    if (kind === "otp-code") {
+      var code = f.querySelector("input").value.trim();
+      D.auth.verifyCode(S.otp.email, code).then(function () { S.gateMsg = ""; }, function () { S.gateMsg = "That code didn't work. Check it, or send a new one."; renderSignIn(); });
+    }
+  });
+  function onSeg(name, v) {
+    var f = S.form; if (!f) return;
+    if (name === "How will you track it?") { if (!S.edit) f.kind = v; if (v === "amount" && !f.unit) f.unit = "min"; }
+    if (name === "Schedule") {
+      if (S.edit) { var hh = habitById(S.edit.id); if ((v === "weekly") !== (hh.cadence === "weekly")) { toast(hh.cadence === "weekly" ? "A weekly goal stays weekly. Make a new habit instead." : "A daily habit stays daily. Make a new habit instead."); return; } }
+      f.sched = v; if (v === "weekly") { f.kind = "binary"; if (!(f.target >= 1 && f.target <= 7)) f.target = 3; } if (v === "days" && f.days === 127) f.days = 31;
+    }
+    saveDraft(); render();
+  }
+  function saveSettings(o) {
+    var s = S.settings || {};
+    var tz = o.tz || S.tz, names = o.names != null ? o.names : !!s.show_names, paused = o.paused != null ? o.paused : !!s.reminders_paused;
+    D.saveSettings(tz, names, paused).then(function (me) { applyMe(me); render(); toast("Saved."); }, function (e) { toast(errText(e), function () { saveSettings(o); }); });
+  }
+
+  // ---------- device ----------
+  function checkDevice() {
+    return P.check(ENV, S.settings && S.settings.reminders_paused).then(function (st) { S.device = st; render(); return st; });
+  }
+  function enable() {
+    P.enable(ENV).then(function (st) {
+      S.device = Object.assign({}, S.device, st);
+      if (st.state === "connected") { toast("Reminders are on for this device."); go({ view: "reminders" }); }
+      else render();
+    }, function (e) { S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
+  }
+  function sendTest() {
+    S.test = { state: "sending" }; render();
+    P.sendTest().then(function (r) {
+      S.test = r.accepted ? { state: "sent" } : { state: "error", code: r.code, msg: r.error || "The test wasn't accepted." };
+      if (r.code === "subscription_gone") S.device = Object.assign({}, S.device, { state: "no_subscription" });
+      render();
+    }, function (e) { S.test = { state: "error", code: e.code, msg: errText(e) }; if (e.code === "not_connected") checkDevice(); render(); });
+  }
+  function signOut() { P.detach(true).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = "/habits/"; }); }
+  window.BMHabitsBeforeSignOut = function () { return P.detach(true); };
+
+  // ---------- loading ----------
+  function applyMe(me) {
+    S.settings = me.settings; S.tz = me.settings ? me.settings.time_zone : null;
+    S.today = me.today || (S.tz ? L.todayIn(S.tz) : null);
+  }
+  function refresh() {
+    return D.load(L.addDays(S.today, -200)).then(function (d) {
+      S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; reindex(); S.loaded = true;
+    });
+  }
+  var booting = false;
+  function boot() {
+    if (booting) return; booting = true;
+    if (!ENV || !ENV.enabled || !D.auth.enabled()) { booting = false; renderUnavailable(); return; }
+    var u = D.auth.user();
+    if (!u) { booting = false; S.userId = null; if (D.auth.known()) renderSignIn(); return; }
+    S.userId = u.id; S.email = D.auth.email();
+    root.innerHTML = '<p class="hb-loading" role="status">Loading&hellip;</p>';
+    D.me().then(function (me) {
+      if (!me || !me.tester) { booting = false; renderNoAccess(); return; }
+      return P.claimOwner(u.id).then(function (switched) {
+        if (switched) toast("This device was disconnected from the previous account.");
+        if (!me.settings) return D.saveSettings(L.deviceTz(), false, false).then(function (m2) { applyMe(m2); });
+        applyMe(me);
+      }).then(refresh).then(function () {
+        booting = false;
+        P.registerWorker().then(function (r) { S.swReady = !!r; if (q().view === "setup") render(); });
+        render(true);
+        checkDevice();
+      });
+    }).catch(function (e) {
+      booting = false; S.gateMsg = errText(e); renderError();
+    });
+  }
+
+  window.addEventListener("popstate", function () { S.test = null; render(true); });
+  function onlineBar() { var b = document.querySelector(".hb-offline"); if (b) b.hidden = navigator.onLine; }
+  window.addEventListener("online", function () { onlineBar(); if (S.loaded) refresh().then(function () { render(); checkDevice(); }); });
+  window.addEventListener("offline", onlineBar);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-act=retry-online]")) { if (navigator.onLine) { onlineBar(); boot(); } } });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && S.loaded) {
+      var t = S.tz ? L.todayIn(S.tz) : S.today;
+      refresh().then(function () { if (t !== S.today) S.today = t; render(); checkDevice(); });
+    }
+  });
+  // the account system (auth.js) tells us when sign-in state is known or changes
+  var authUser = undefined;
+  function onAuth() {
+    var u = D.auth.enabled() ? D.auth.user() : null, id = u ? u.id : null;
+    if (!D.auth.known() && !id) return;
+    if (id === authUser && S.loaded) return;
+    if (authUser && !id) P.detach(false);              // signed out elsewhere: drop this browser's subscription
+    authUser = id; S.loaded = false; boot();
+  }
+  document.addEventListener("bm:auth-ready", onAuth);
+  document.addEventListener("bm:auth-change", onAuth);
+  onlineBar();
+  if (window.BMAuth) onAuth();
+  // if the account system never loads (blocked script), say so rather than spin forever
+  setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
+  window.__habits = { state: function () { return S; }, render: render };   // tests only
+})();

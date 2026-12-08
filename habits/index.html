@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Habits (test) | Bodymath.io</title>
+  <!-- PRIVATE TEST: not linked from anywhere, not in the sitemap, refused on bodymath.io (vercel.json + the API).
+       Access is decided by the staging database's tester allowlist, not by this page. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <link rel="manifest" href="/habits/manifest.webmanifest" crossorigin="use-credentials">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bodymath Test">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/habits/icon-180.png">
+  <link rel="icon" href="/habits/icon-192.png" sizes="192x192">
+  <meta name="theme-color" content="#EEF0F7">
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/habits.css">
+  <!-- per-environment public settings (staging Supabase URL + publishable key, push public key) -->
+  <script src="/api/habits/env"></script>
+</head>
+<body class="habits">
+  <a class="hb-skip" href="#hb-main">Skip to content</a>
+  <header class="hb-top">
+    <a class="hb-brand" href="/habits/" aria-label="Bodymath Habits test, Today">
+      <svg width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#292735" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#9892BA" d="M3 3h1v1h-1z"/></svg>
+      <span>bodymath<span class="io">.io</span></span>
+    </a>
+    <span class="hb-test">Test</span>
+    <nav class="hb-topnav" aria-label="Site"><a href="/">Calculators</a><a href="/habits/" aria-current="page">Habits</a></nav>
+  </header>
+  <div class="hb-offline" role="status" hidden>You&rsquo;re offline. Changes aren&rsquo;t saved yet. <button type="button" data-act="retry-online">Retry</button></div>
+  <!-- Everything inside is private: never sent to analytics (analytics isn't loaded on these pages at all). -->
+  <div id="habits" class="hb ph-no-capture">
+    <p class="hb-loading" role="status">Loading&hellip;</p>
+  </div>
+  <noscript><p class="hb-note">Bodymath Habits needs JavaScript.</p></noscript>
+  <script src="/assets/js/habits/logic.js"></script>
+  <script src="/assets/js/habits/data.js"></script>
+  <script src="/assets/js/habits/push.js"></script>
+  <script src="/assets/js/habits/app.js"></script>
+  <script src="/assets/js/layout.js"></script>
+</body>
+</html>

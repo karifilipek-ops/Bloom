@@ -1,6 +1,70 @@
 {
   "headers": [
     {
+      "source": "/habits",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/habits/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/habits/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/habits/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
       "source": "/learn",
       "headers": [
         {
@@ -84,6 +148,72 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "trainbloom-calculators.vercel.app"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trainbloom-calculators.vercel.app"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
     {
       "source": "/about-tony",
       "destination": "/",

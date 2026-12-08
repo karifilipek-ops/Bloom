@@ -1,0 +1,126 @@
+// Unit tests for assets/js/habits/logic.js (dates, schedules, statuses, metrics). Fixtures only.
+const L = require("../../assets/js/habits/logic.js");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + (JSON.stringify(a) === JSON.stringify(b) ? "" : `  (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`));
+
+console.log("Dates");
+eq(L.isoDow("2026-12-07"), 1, "2026-12-07 is a Monday");
+eq(L.weekStart("2026-12-13"), "2026-12-07", "Sunday belongs to the week starting Monday");
+eq(L.addDays("2026-02-28", 1), "2026-03-01", "month rollover");
+eq(L.addDays("2028-02-28", 1), "2028-02-29", "leap day");
+eq(L.dayBit("2026-12-13"), 64, "Sunday bit is 64");
+eq(L.todayIn("America/Los_Angeles", new Date("2026-12-08T07:30:00Z")), "2026-12-07", "today in LA just before local midnight");
+eq(L.todayIn("Pacific/Auckland", new Date("2026-12-08T07:30:00Z")), "2026-12-08", "today in Auckland");
+eq(L.todayIn("America/Los_Angeles", new Date("2026-03-08T10:30:00Z")), "2026-03-08", "today on a DST change day");
+ok(L.validTz("America/Los_Angeles") && L.validTz("UTC") && !L.validTz("+05:00") && !L.validTz("Mars/Base"), "time zone validation");
+eq(L.relDay("2026-12-06", "2026-12-07"), "Yesterday", "relative label: yesterday");
+eq(L.relDay("2026-12-01", "2026-12-07"), "Tuesday, December 1", "relative label: older date");
+eq(L.timeLabel("18:00:00"), "6:00 PM", "time label PM");
+eq(L.timeLabel("00:05"), "12:05 AM", "time label midnight");
+eq(L.daysLabel(31), "Weekdays", "weekday label");
+
+const today = "2026-12-07";                                   // Monday
+const walk = { id: "w", name: "Go for a walk", kind: "amount", unit: "min", cadence: "daily", start_date: "2026-11-01" };
+const crea = { id: "c", name: "Take creatine", kind: "binary", cadence: "daily", start_date: "2026-11-01" };
+const weekdaysOnly = { id: "k", name: "Fruit", kind: "binary", cadence: "daily", start_date: "2026-11-01" };
+const train = { id: "t", name: "Train", kind: "binary", cadence: "weekly", start_date: "2026-11-04", reminder_days: 127 };   // created on a Wednesday
+const revs = [
+  { habit_id: "w", effective_from: "2026-11-01", target: 20, days: 127 },
+  { habit_id: "w", effective_from: "2026-12-08", target: 30, days: 127 },     // edit applies tomorrow
+  { habit_id: "c", effective_from: "2026-11-01", target: 1, days: 127 },
+  { habit_id: "k", effective_from: "2026-11-01", target: 1, days: 31 },
+  { habit_id: "t", effective_from: "2026-11-02", target: 3, days: 127 },
+  { habit_id: "t", effective_from: "2026-11-23", target: 2, days: 127 }       // weekly edit from a Monday
+];
+const entries = [
+  { habit_id: "w", local_date: "2026-12-07", value: 12 },
+  { habit_id: "w", local_date: "2026-12-06", value: 45 },                    // above target kept
+  { habit_id: "w", local_date: "2026-12-05", value: 10 },                    // partial
+  { habit_id: "w", local_date: "2026-12-04", value: 0, skipped: true },
+  { habit_id: "c", local_date: "2026-12-07", value: 1 }
+];
+let ix = L.index(entries);
+
+console.log("Daily statuses");
+eq(L.dayStatus(walk, revs, ix, "2026-12-07", today).status, "pending", "today unfinished (12 of 20) is pending, not missed");
+eq(L.dayStatus(walk, revs, ix, "2026-12-06", today).status, "done", "45 of 20 is done");
+eq(L.dayStatus(walk, revs, ix, "2026-12-06", today).value, 45, "amount above the target is preserved");
+eq(L.dayStatus(walk, revs, ix, "2026-12-05", today).status, "partial", "past day 10 of 20 is partial");
+eq(L.dayStatus(walk, revs, ix, "2026-12-04", today).status, "skipped", "skipped day");
+eq(L.dayStatus(walk, revs, ix, "2026-12-03", today).status, "missed", "past day with nothing is missed");
+eq(L.dayStatus(walk, revs, ix, "2026-12-08", today), { value: 0, target: 30, skipped: false, status: "future" }, "tomorrow is future with the new target");
+eq(L.dayStatus(walk, revs, ix, "2026-10-31", today).status, "inactive", "before the habit started");
+eq(L.dayStatus(weekdaysOnly, revs, ix, "2026-12-06", today).status, "off", "off-day (Sunday, weekdays only) is not a failure");
+eq(L.dayStatus(crea, revs, ix, today, today).status, "done", "binary done today");
+
+console.log("Today summary");
+const s = L.daySummary([walk, crea, weekdaysOnly, train], revs, ix, today, today);
+eq([s.done, s.total], [1, 3], "1 of 3 daily done; the weekly goal is not in the daily count");
+eq(s.weekly.map((h) => h.id), ["t"], "weekly goal listed separately");
+const sun = L.daySummary([walk, crea, weekdaysOnly], revs, ix, "2026-12-06", today);
+eq([sun.done, sun.total, sun.off], [1, 2, 1], "Sunday: off-day habit left out of the count");
+
+console.log("Daily completion rate");
+const crea2 = { id: "c2", name: "Protein", kind: "binary", cadence: "daily", start_date: "2026-11-30" };
+const r2 = [{ habit_id: "c2", effective_from: "2026-11-30", target: 1, days: 127 }];
+let ix2 = L.index([
+  { habit_id: "c2", local_date: "2026-11-30", value: 1 }, { habit_id: "c2", local_date: "2026-12-01", value: 1 },
+  { habit_id: "c2", local_date: "2026-12-02", value: 0 }, { habit_id: "c2", local_date: "2026-12-03", value: 0, skipped: true },
+  { habit_id: "c2", local_date: "2026-12-04", value: 1 }]);
+let dr = L.dailyRate(crea2, r2, ix2, "2026-11-01", today, today);
+eq([dr.done, dr.eligible, dr.skipped], [3, 6, 1], "3 done of 6 eligible closed days (skip excluded, unfinished today excluded)");
+ix2 = L.index([...Object.values(ix2), { habit_id: "c2", local_date: today, value: 1 }]);
+dr = L.dailyRate(crea2, r2, ix2, "2026-11-01", today, today);
+eq([dr.done, dr.eligible], [4, 7], "completed today joins the numerator and denominator");
+eq(L.dailyRate(weekdaysOnly, revs, L.index([]), "2026-12-05", "2026-12-06", today).eligible, 0, "weekend off-days don't count");
+
+console.log("Weekly goals");
+const pauses = [{ habit_id: "t", week_start: "2026-11-16" }];
+const tEntries = L.index([
+  { habit_id: "t", local_date: "2026-11-04", value: 1 },                                    // practice week
+  { habit_id: "t", local_date: "2026-11-09", value: 1 }, { habit_id: "t", local_date: "2026-11-11", value: 1 }, { habit_id: "t", local_date: "2026-11-13", value: 1 },
+  { habit_id: "t", local_date: "2026-11-24", value: 1 },                                    // 1 of 2: not met
+  { habit_id: "t", local_date: "2026-12-01", value: 1 }, { habit_id: "t", local_date: "2026-12-06", value: 1 },
+  { habit_id: "t", local_date: "2026-12-07", value: 1 }]);
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-02", today).state, "practice", "created on Wednesday: first week is practice");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-09", today).state, "met", "3 of 3: met");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-16", today).state, "paused", "paused week");
+const w23 = L.weekStatus(train, revs, tEntries, pauses, "2026-11-23", today);
+eq([w23.state, w23.sessions, w23.target], ["not_met", 1, 2], "edited target (2) applies from its Monday; 1 of 2 not met");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-30", today).state, "met", "2 of 2 met");
+const cur = L.weekStatus(train, revs, tEntries, pauses, "2026-12-07", today);
+eq([cur.state, cur.sessions, cur.target, cur.loggedToday], ["in_progress", 1, 2, true], "current week in progress, 1 of 2, logged today");
+const wr = L.weeklyRate(train, revs, tEntries, pauses, "2026-11-01", today, today);
+eq([wr.met, wr.eligible, wr.paused, wr.practice], [2, 3, 1, 1], "weekly rate: 2 of 3 closed weeks (paused + practice excluded, current week open)");
+const wrRange = L.weeklyRate(train, revs, tEntries, pauses, "2026-11-15", "2026-11-29", today);
+eq([wrRange.met, wrRange.eligible, wrRange.paused], [1, 2, 1], "date range Nov 15-29 counts the weeks ending Sun 15, 22 (paused) and 29");
+ok(L.dayStatus(train, revs, tEntries, "2026-11-25", today).status === "none", "weekly goal: a day without a session is not a failure");
+
+console.log("Grid");
+const g = L.grid(walk, revs, ix, today, 28);
+eq([g.length, g[0].date, g[27].date, g[27].status], [28, "2026-11-10", today, "pending"], "28-day grid ends today");
+
+console.log("Creating habits");
+let v = L.validateHabit({ name: " Go for a walk ", kind: "amount", unit: "min", target: "20", quick_add: "5", cadence: "daily", days: 127, reminder_enabled: true, reminder_time: "18:00" });
+ok(v.ok && v.value.name === "Go for a walk" && v.value.target === 20, "valid amount habit");
+v = L.validateHabit({ name: "Walk", kind: "amount", unit: "min", target: "2.5", quick_add: "5", cadence: "daily", days: 127 });
+ok(!v.ok && v.errors.target, "amounts are whole numbers");
+v = L.validateHabit({ name: "Train", kind: "binary", cadence: "weekly", target: "8" });
+ok(!v.ok && v.errors.target, "weekly target 1-7");
+v = L.validateHabit({ name: "Train", kind: "amount", cadence: "weekly", target: "3", reminder_enabled: true, reminder_time: "17:30", reminder_days: 0 });
+ok(!v.ok && v.value.kind === "binary" && v.errors.reminder_days, "weekly goals are sessions (binary); need a reminder day");
+v = L.validateHabit({ name: "", kind: "binary", cadence: "daily", days: 0, reminder_enabled: true, reminder_time: "" });
+ok(!v.ok && v.errors.name && v.errors.days && v.errors.reminder_time, "missing name, days and time");
+ok(L.TEMPLATES.length === 7 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom" })).ok), "all 7 templates are valid starting points");
+ok(!L.TEMPLATES.some((t) => /mg|gram|kcal|calorie/i.test(JSON.stringify(t))), "templates don't prescribe doses or calories");
+eq(L.editEffective(walk, today), "2026-12-08", "daily edits from tomorrow");
+eq(L.editEffective(train, "2026-12-09"), "2026-12-14", "weekly edits from next Monday");
+
+console.log("Next reminder");
+const rem = [Object.assign({}, walk, { reminder_enabled: true, reminder_time: "18:00:00" }), Object.assign({}, crea, { reminder_enabled: true, reminder_time: "09:00:00" })];
+eq(L.nextReminder(rem, revs, ix, [], today, "08:00").habit.id, "w", "creatine done: next is the walk at 18:00");
+eq(L.nextReminder(rem, revs, ix, [], today, "18:30"), null, "nothing later today");
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

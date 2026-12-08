@@ -1,0 +1,66 @@
+// Runs the Habits database tests on a throwaway LOCAL Postgres database (never a Supabase project):
+// Supabase stand-ins + the staging migration (twice, to prove it can be re-run) + tests/habits/db.test.sql.
+//   node tests/habits/db.test.js         (needs psql and a local server; set PGDATABASE_ADMIN to override)
+// Skips (exit 0 with a notice) when no local Postgres is available.
+const { execFileSync } = require("child_process");
+const path = require("path");
+const root = path.join(__dirname, "..", "..");
+const DB = "bm_habits_test_" + process.pid;
+const asPg = (args, input) => {
+  const cmd = process.getuid && process.getuid() === 0 ? ["su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]] : [args[0], args.slice(1)];
+  return execFileSync(cmd[0], cmd[1], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
+};
+try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { console.log("SKIP: no local Postgres (" + e.message.split("\n")[0] + ")"); process.exit(0); }
+const fs = require("fs");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+let out = "";
+try {
+  asPg(["createdb", DB]);
+  const sql = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/001_habits.sql") + read("tests/habits/db.test.sql");
+  out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
+} catch (e) {
+  console.log(e.stdout || ""); console.log(e.stderr || e.message);
+  try { asPg(["dropdb", DB]); } catch (_) {}
+  process.exit(1);
+}
+asPg(["dropdb", DB]);
+let pass = 0, fail = 0;
+// Concurrency: 4 connections at once, each adding 1 twenty-five times with its own request ids, and all of
+// them also replaying one shared request id. Expect exactly 4*25 + 1 = 101.
+(function concurrent() {
+  const db2 = DB + "_c";
+  asPg(["createdb", db2]);
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db2], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + `
+    insert into auth.users values ('11111111-1111-1111-1111-111111111111', 't@example.test', now());
+    select habit_enroll_tester('t@example.test');
+    insert into habit_settings (user_id, time_zone) values ('11111111-1111-1111-1111-111111111111', 'UTC');
+    insert into habits (id, user_id, name, kind, unit, quick_add, cadence, start_date) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '11111111-1111-1111-1111-111111111111', 'Walk', 'amount', 'min', 1, 'daily', current_date - 1);
+    insert into habit_revisions values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '11111111-1111-1111-1111-111111111111', current_date - 1, 20, 127);`);
+  const { spawn } = require("child_process");
+  const script = (k) => "set role authenticated; select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', false);\n" +
+    Array.from({ length: 25 }, (_, i) => `select habit_add_amount('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', (now() at time zone 'UTC')::date, 1, '${(k + 1).toString(16).padStart(8, "0")}-0000-4000-8000-${i.toString(16).padStart(12, "0")}');\nselect habit_add_amount('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', (now() at time zone 'UTC')::date, 1, 'ffffffff-0000-4000-8000-000000000000');`).join("\n");
+  const runs = [0, 1, 2, 3].map((k) => new Promise((res) => {
+    const root0 = process.getuid && process.getuid() === 0;
+    const p = root0 ? spawn("su", ["postgres", "-c", "psql -q -X -v ON_ERROR_STOP=1 " + db2]) : spawn("psql", ["-q", "-X", "-v", "ON_ERROR_STOP=1", db2]);
+    let err = ""; p.stderr.on("data", (d) => (err += d)); p.stdout.on("data", () => {});
+    p.on("close", (code) => res({ code, err }));
+    p.stdin.end(script(k));
+  }));
+  global.__concurrent = Promise.all(runs).then((rs) => {
+    const v = +asPg(["psql", "-tAX", db2, "-c", "select value from habit_entries"]).trim();
+    asPg(["dropdb", db2]);
+    return { v, errors: rs.filter((r) => r.code).map((r) => r.err.split("\n")[0]) };
+  });
+})();
+out.split("\n").filter((l) => /^[tf]\|/.test(l)).forEach((l) => {
+  const ok = l[0] === "t", msg = l.slice(2);
+  if (ok) pass++; else fail++;
+  console.log((ok ? "  ok   " : "  FAIL ") + msg);
+});
+global.__concurrent.then(({ v, errors }) => {
+  const ok = v === 101 && !errors.length;
+  if (ok) pass++; else fail++;
+  console.log((ok ? "  ok   " : "  FAIL ") + `concurrent quick adds from 4 connections: ${v} (expected 101)` + (errors.length ? " " + errors.join("; ") : ""));
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail || !pass ? 1 : 0);
+});

@@ -20,6 +20,22 @@
   var GOOGLE_CLIENT_ID = "597421461456-tovsaoo1o4q713pk1kcfv97pfpa82haj.apps.googleusercontent.com";
   var LIB = "/assets/js/vendor/supabase-js-2.119.0.js";
   var TOKEN_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
+
+  // The private Habits test (/habits/) signs in to its own STAGING Supabase project, never the production one.
+  // Its settings come from /api/habits/env (window.BM_HABITS_ENV), loaded by that page before this file.
+  // Without them (live site, unlisted host, not configured) this file does nothing on those pages.
+  var HABITS = /^\/habits\//.test(location.pathname);
+  if (HABITS) {
+    var HENV = window.BM_HABITS_ENV;
+    if (!HENV || !HENV.enabled || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") || HENV.supabaseUrl === SUPABASE_URL) {
+      window.BMAuth = { enabled: false, user: function () { return null; } };
+      document.dispatchEvent(new CustomEvent("bm:auth-ready"));
+      return;
+    }
+    SUPABASE_URL = HENV.supabaseUrl;
+    SUPABASE_KEY = HENV.supabaseKey;
+    TOKEN_KEY = "sb-" + SUPABASE_URL.replace(/^https:\/\/([a-z0-9-]+)\..*$/, "$1") + "-auth-token";
+  }
   var QUEUE_KEY = "bm.saveQueue";
   var MAX_QUEUE = 20;
   var MAX_JSON = 8192;                                   // the database refuses inputs/results bigger than 8 KB
@@ -53,6 +69,7 @@
   // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
   var accountsOn = window.BM_ACCOUNTS_ON;
   if (accountsOn === undefined) accountsOn = !/^(www\.)?bodymath\.io$/.test(location.hostname);   // a page without layout.js
+  if (HABITS) accountsOn = true;                       // already checked above: staging settings are present
   if (!accountsOn) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
@@ -120,9 +137,11 @@
     if (user) signingIn = false;
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
-      upload();
-      pendingDeletes().forEach(removeSaved);
-      uploadWeighins();
+      if (!HABITS) {                                     // the staging project has none of these tables
+        upload();
+        pendingDeletes().forEach(removeSaved);
+        uploadWeighins();
+      }
     }
     if (!user && was) emit("bm:signed-out", {});
     emit("bm:auth-change", {});
@@ -469,7 +488,7 @@
     return IN_APP
       ? '<p class="bm-acct-note">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Open this page in Safari or Chrome to sign in.</p>' +
         '<button type="button" class="bm-acct-out" data-act="copy">Copy link</button>'
-      : '<p class="bm-acct-note">Sign in to see and save results to your profile.</p>' +
+      : '<p class="bm-acct-note">' + (HABITS ? "Sign in to use the Habits test." : "Sign in to see and save results to your profile.") + '</p>' +
         '<button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button>';
   }
   function renderAccount() {
@@ -494,7 +513,9 @@
         if (b.dataset.act === "copy") copyLink(b);
         if (b.dataset.act === "out") {
           acct.open(false);
-          client().then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
+          var before = HABITS && window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : Promise.resolve();
+          Promise.resolve(before).catch(function () {}).then(function () { return client(); })
+            .then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
         }
       });
     }
@@ -504,7 +525,7 @@
       var email = user.email || "";
       btn.textContent = (email.charAt(0) || "?").toUpperCase();
       btn.setAttribute("aria-label", "Account menu");
-      menu.innerHTML = '<div class="bm-acct-who"></div><a class="bm-acct-link" href="/profile/">Your profile</a>' +
+      menu.innerHTML = '<div class="bm-acct-who"></div>' + (HABITS ? "" : '<a class="bm-acct-link" href="/profile/">Your profile</a>') +
         '<button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
       menu.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
     } else {
@@ -636,6 +657,10 @@
     copyLink: copyLink,
     toast: toast,
     signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },
+    habits: HABITS,
+    accessToken: function () {                           // Habits: the verified session token for its own API
+      return client().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r && r.data && r.data.session ? r.data.session.access_token : null; });
+    },
     forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
     uploadingWeighins: function () { return weighinUpload; },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,

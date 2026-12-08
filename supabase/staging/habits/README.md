@@ -1,0 +1,133 @@
+# Bodymath Habits: private test setup
+
+Habits is a **private test**. It runs on a separate **staging** Supabase project, and on a Vercel preview, never on
+bodymath.io. Public launch needs Tony's separate approval.
+
+Nothing below sends anything to the production project. Never run these SQL files on `ibuoklisbfeomrtjedui` (production).
+
+## What keeps it private
+
+| Layer | How |
+|---|---|
+| Database | `habit_testers` allowlist keyed by verified auth user id. **Empty = nobody.** RLS: clients read only their own rows *and* only while listed. All writes go through functions that re-check the session user, the allowlist and ownership. Devices, outbox and allowlist are invisible to clients. Users can't add themselves. |
+| Server (`/api/habits/*`) | User from the verified session token (never a body field), allowlist re-checked in the database functions, origin checked, rate limited. Only answers on hosts in `HABITS_ALLOWED_HOSTS`; always 404 on bodymath.io. Push endpoints must belong to a real push service. |
+| Sender | Re-checks tester, habit, schedule, today's progress and device right before each send. Removing a tester cancels queued sends and stops future ones. Off unless `HABITS_DISPATCH_ENABLED=1`. |
+| Site | `/habits` redirects to `/` on bodymath.io (vercel.json). Not in the menu, home page or sitemap; noindex; `no-store` caching; no analytics on these pages; own service worker scope `/habits/` and its own name/icon, "Bodymath Test". |
+| Vercel | Keep Deployment Protection on for previews. The scheduler gets through with Vercel's automation-bypass secret (stored in Supabase Vault), not by turning protection off. |
+
+## One-time setup (about 20–30 minutes)
+
+You type every secret into the Supabase or Vercel dashboards yourself. Don't paste them into chat or commit them.
+
+### 1. Create the staging Supabase project
+1. supabase.com → New project → name it e.g. `bodymath-habits-staging` (free plan is fine for testing).
+2. **SQL Editor** → paste and run `001_habits.sql`. (Safe to run again after updates.)
+3. **Authentication → URL Configuration**
+   - Site URL: your stable staging URL (step 3), e.g. `https://trainbloom-calculators-git-claude-gallant-sagan-rn0rsd-bloom-f5b2.vercel.app` (check the exact host in Vercel).
+   - Redirect URLs: `https://<staging host>/habits/` and `http://localhost:8790/habits/`.
+4. **Authentication → Emails → Magic Link** template: make sure the body includes `{{ .Token }}` (the 6-digit code). The Home Screen app signs in with that code, because a Google redirect can't return into an installed web app.
+5. Optional, Google sign-in in Safari: **Authentication → Providers → Google**, using the same Google OAuth client as production. In Google Cloud Console, add `https://<staging-ref>.supabase.co/auth/v1/callback` to that client's authorized redirect URIs.
+6. **Project Settings → API Keys**: note the URL, the publishable key and a secret key (for Vercel, below).
+
+### 2. Make the push keys and the scheduler secret (on your computer)
+```bash
+npx web-push generate-vapid-keys
+```
+```bash
+openssl rand -hex 32
+```
+
+### 3. Vercel environment variables (Preview only)
+Vercel → project → Settings → Environment Variables. For each one, tick **Preview** only, limited to the branch
+`claude/gallant-sagan-rn0rsd`. **Don't tick Production.**
+
+| Name | Value |
+|---|---|
+| `HABITS_ALLOWED_HOSTS` | the stable staging host, no `https://` (the branch URL, e.g. `trainbloom-calculators-git-claude-gallant-sagan-rn0rsd-bloom-f5b2.vercel.app`) |
+| `HABITS_SUPABASE_URL` | staging project URL |
+| `HABITS_SUPABASE_PUBLISHABLE_KEY` | staging publishable key |
+| `HABITS_SUPABASE_SECRET_KEY` | staging **secret** key (server only) |
+| `HABITS_VAPID_PUBLIC_KEY` | VAPID public key |
+| `HABITS_VAPID_PRIVATE_KEY` | VAPID private key (server only) |
+| `HABITS_VAPID_SUBJECT` | `mailto:` + an address you read |
+| `HABITS_DISPATCH_SECRET` | the `openssl` value |
+| `HABITS_DISPATCH_ENABLED` | leave **unset** until step 6 |
+
+Then redeploy the branch (Deployments → latest → Redeploy).
+
+**Stable URL.** Use the branch URL (Vercel → Deployments → a deployment of this branch → Domains). It stays the same across commits, unlike the per-commit URLs. The iPhone app, the Supabase redirect URLs and the scheduler all point at it.
+
+### 4. Enroll your account
+1. Open `https://<staging host>/habits/`, sign in once (email code or Google). You'll see "No access", which is correct.
+2. Supabase (staging) → SQL Editor:
+```sql
+select habit_enroll_tester('your-sign-in-email@example.com');
+```
+3. Reload the page. Remove someone with `select habit_remove_tester('their@email');` (their queued reminders are cancelled).
+
+### 5. Test on your iPhone (iOS 16.4 or newer)
+1. In **Safari**, open the staging URL (sign in to Vercel first if it asks; that's the preview protection).
+2. Share → Add to Home Screen → keep "Open as Web App" on → Add.
+3. Open **Bodymath Test** from the Home Screen. Sign in there with the **email code** (the app has its own storage).
+4. Reminders → Enable reminders → **Allow**.
+5. Send test notification. The app says "Test sent — did it arrive?"; only you can confirm it showed up.
+
+### 6. Turn on scheduled reminders
+1. Supabase (staging) → SQL Editor, with your real values:
+```sql
+select vault.create_secret('https://<staging host>/api/habits/dispatch', 'habits_dispatch_url');
+select vault.create_secret('<HABITS_DISPATCH_SECRET>', 'habits_dispatch_secret');
+select vault.create_secret('<Vercel Protection Bypass for Automation secret, or empty>', 'habits_vercel_bypass');
+```
+   The bypass secret is in Vercel → Settings → Deployment Protection → Protection Bypass for Automation. It lets this one scheduler through; protection stays on for everyone else.
+2. Run `002_scheduler_enable.sql`.
+3. Vercel: set `HABITS_DISPATCH_ENABLED` = `1` (Preview, this branch) and redeploy.
+4. Make a habit with a reminder 3–4 minutes ahead and wait with the phone locked.
+5. Check with `004_check.sql`. Turn it off any time with `003_scheduler_disable.sql`.
+
+Usage: one call a minute is about 43,000 a month on each side (Supabase Cron + pg_net, Vercel functions).
+Check this against both projects' usage pages. Free Supabase projects pause after a period of inactivity, and
+the scheduler may stop with them.
+
+## Things to know before testing
+
+- **Home Screen app and preview protection.** iOS 17.2+ copies Safari's cookies into the app when you add it,
+  including Vercel's login cookie. When that expires, the app shows Vercel's login page, and logging in there works.
+  On iOS 16.4–17.1 you may have to log in to Vercel inside the app. Not verified on a real phone yet.
+- **Testers other than you** must be able to pass Vercel's preview protection (e.g. as members of the Vercel team) as
+  well as being on the allowlist.
+- **Delivery.** "Test sent" means Apple's push service accepted it, nothing more. Focus modes, Low Power and
+  connectivity can delay or hide notifications. Reminders that would be more than 30 minutes late aren't sent.
+
+## Local testing (no phone)
+
+```bash
+node tools/habits-dev-server.mjs --demo
+```
+Open http://localhost:8790/habits/. Demo data lives in that browser only, with no account, keys or push.
+
+For the real staging project locally, put the same variables in `.env.habits.local` (git-ignored), then:
+```bash
+node tools/habits-dev-server.mjs
+```
+Push works in desktop Chrome, Edge and Firefox on localhost.
+
+## Tests
+
+```bash
+npm run test:habits
+```
+That runs the logic tests, the database tests (local Postgres) and the API tests (local Postgres + real Web Push
+encryption, fake push service). The browser tests also need `python3 -m http.server 8765` running, then:
+```bash
+node tests/habits/browser.test.js
+```
+
+## Files
+
+- `supabase/staging/habits/*.sql`: schema, policies and functions; scheduler on/off; checks (staging only)
+- `api/habits/{env,device,test,dispatch}.mjs`, `api/_lib/habits.mjs`: server
+- `habits/index.html`, `habits/sw.js`, `habits/manifest.webmanifest`, `habits/icon-*.png`: the page and app identity
+- `assets/js/habits/{logic,data,push,app}.js`, `assets/css/habits.css`: the app
+- `assets/js/auth.js`, `assets/js/layout.js`: changed only for `/habits/` (staging sign-in, no analytics, own header)
+- `tests/habits/*`, `tools/habits-dev-server.mjs`: tests and local server (not deployed)

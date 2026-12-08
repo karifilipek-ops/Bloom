@@ -1,0 +1,299 @@
+// Browser tests for /habits/ (private Habits test). Needs Playwright and the site served locally:
+//   python3 -m http.server 8765   (in the repo), then   node tests/habits/browser.test.js
+// The server side is replaced by tests/habits/fake-backend.js (injected before the page's scripts) and
+// /api/habits/env is answered by the test, so nothing talks to a real project. Access rules themselves are
+// tested against a real database in tests/habits/db.test.js and api.test.mjs.
+const { chromium, devices } = require("playwright");
+const fs = require("fs"), path = require("path");
+const BASE = "http://localhost:8765";
+const FAKE = fs.readFileSync(path.join(__dirname, "fake-backend.js"), "utf8");
+const ENV_ON = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"test","supabaseKey":"test","vapidPublicKey":"BAx","pushReady":true};';
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PHONE = devices["iPhone 13"], DESK = { viewport: { width: 1280, height: 900 } };
+
+async function open(b, o = {}) {
+  const ctx = await b.newContext({ ...(o.device || PHONE), timezoneId: o.tz || "America/Los_Angeles", ...(o.ctx || {}) });
+  if (o.fake !== false) await ctx.addInitScript(([conf, src]) => { window.__HABITS_FAKE_CONF__ = conf; (0, eval)(src); }, [Object.assign({ user: "tester", tz: o.tz || "America/Los_Angeles", seed: true, push: "connected" }, o.conf || {}), FAKE]);
+  const reqs = [];
+  ctx.on("request", (r) => reqs.push(r.url()));
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.env || ENV_ON }));
+  if (o.perms) await ctx.grantPermissions(o.perms, { origin: BASE });
+  const p = await ctx.newPage(); const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto(BASE + (o.path || "/habits/"), { waitUntil: "load" });
+  await p.waitForFunction(() => !document.querySelector("#habits .hb-loading"), null, { timeout: 15000 }).catch(() => {});
+  await sleep(250);
+  return { ctx, p, errors, reqs };
+}
+const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
+const count = (p) => text(p, ".hb-count");
+async function waitIdle(p) { await p.waitForFunction(() => !document.querySelector(".hb-busy"), null, { timeout: 5000 }).catch(() => {}); await sleep(80); }
+const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
+
+(async () => {
+  const b = await chromium.launch();
+
+  console.log("1. Access and privacy");
+  { const { ctx, p } = await open(b, { env: 'window.BM_HABITS_ENV = {"enabled":false,"reason":"host"};' });
+    ok(/Not available/.test(await text(p, "#habits")) && !(await p.$(".hb-row")), "env off (live site / unlisted host): Not available, nothing else");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { conf: { user: null, push: "install" } });   // in Safari, not the Home Screen app
+    const t = await text(p, "#habits");
+    ok(/Sign in with an approved test account/.test(t) && !(await p.$(".hb-row")) && !/Go for a walk/.test(await p.content()), "signed out: sign-in screen, no habit data in the page");
+    ok(await p.isVisible("text=Continue with Google") && await p.isVisible("#hb-otp-email"), "signed out: Google and email-code sign-in");
+    await p.fill("#hb-otp-email", "tester@example.test"); await p.click("text=Email me a sign-in code"); await sleep(300);
+    await p.fill("#hb-otp-code", "123456"); await p.click("button:has-text('Sign in')"); await sleep(900);
+    ok(/Your habits/.test(await text(p, "#habits")), "email code sign-in lands on Today");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { conf: { user: "ordinary" } });
+    ok(/No access/.test(await text(p, "#habits")) && /someone@example.test/.test(await text(p, "#habits")) && !(await p.$(".hb-row")), "ordinary account: No access, nothing loaded");
+    await ctx.close(); }
+  { const { ctx, p, reqs } = await open(b, { fake: false, env: 'window.BM_HABITS_ENV = {"enabled":false,"reason":"config"};' });
+    ok(/Not available/.test(await text(p, "#habits")), "real page, not configured: Not available");
+    ok(!reqs.some((u) => /analytics\.js|posthog|\/ingest\//.test(u)), "no analytics on /habits/");
+    ok(!reqs.some((u) => /ibuoklisbfeomrtjedui/.test(u)), "never contacts the production Supabase project");
+    ok(await p.getAttribute('meta[name="robots"]', "content") === "noindex, nofollow", "noindex");
+    await ctx.close(); }
+  { const { ctx, p, reqs } = await open(b, { fake: false, path: "/calorie-calculator-tdee/" });
+    await sleep(800);
+    ok(reqs.some((u) => /analytics\.js/.test(u)) && await p.$(".site-header") && await p.$(".site-footer"), "calculator pages unchanged: analytics, header and footer still load");
+    const links = await p.$$eval("a", (as) => as.filter((a) => (a.getAttribute("href") || "").startsWith("/habits")).length);
+    ok(links === 0, "no link to /habits/ in the calculator navigation");
+    await ctx.close(); }
+  { const home = fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8"), sm = fs.readFileSync(path.join(__dirname, "..", "..", "sitemap.xml"), "utf8"), lay = fs.readFileSync(path.join(__dirname, "..", "..", "assets/js/layout.js"), "utf8");
+    ok(!/\/habits/.test(home) && !/habits/.test(sm) && !/"\/habits\//.test(lay.split("CALCULATORS")[1] || ""), "not on the home page, in the sitemap or in the menu");
+    const v = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "vercel.json"), "utf8"));
+    ok(v.redirects.filter((r) => /^\/habits/.test(r.source) && r.has && /bodymath\.io/.test(r.has[0].value)).length >= 4, "vercel.json sends /habits on bodymath.io to the home page");
+    ok(v.headers.some((h) => h.source === "/habits/(.*)" && h.headers.some((x) => /no-store/.test(x.value))), "/habits/ is never cached publicly"); }
+
+  console.log("2. Today");
+  { const { ctx, p, errors } = await open(b);
+    ok(/1 \/ 4 done/.test(await count(p)), "1 of 4 daily done; the weekly goal isn't in that count");
+    const wk = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits.find((x) => x.cadence === "weekly"); const w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today); return w.sessions + " of " + w.target; });
+    ok((await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
+    ok(/Reminders on/.test(await text(p, ".hb-sum")), "Reminders on chip only once the device is connected");
+    const cr = rowOf(p, "Take creatine");
+    await cr.locator(".hb-check").click(); await waitIdle(p);
+    ok(/2 \/ 4 done/.test(await count(p)) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "check button: done (2 of 4)");
+    ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("hb-check")), "focus stays on the check button after saving");
+    await rowOf(p, "Take creatine").locator("text=Undo").click(); await waitIdle(p);
+    ok(/1 \/ 4 done/.test(await count(p)), "Undo: back to 1 of 4");
+    await rowOf(p, "Go for a walk").locator(".hb-plus").click(); await waitIdle(p);
+    ok(/17 \/ 20 min/.test(await text(p, ".hb-row:has-text('Go for a walk') .hb-amt")), "quick add +5: 17 / 20 min");
+    await rowOf(p, "Go for a walk").locator("text=Edit amount").click();
+    await p.fill(".hb-amtedit input", "35"); await p.click(".hb-amtedit button[type=submit]"); await waitIdle(p);
+    ok(/35 \/ 20 min/.test(await text(p, ".hb-row:has-text('Go for a walk')")) && /2 \/ 4 done/.test(await count(p)), "edit amount: 35 / 20 kept above target, counts as done");
+    const bar = await rowOf(p, "Go for a walk").locator(".hb-amt .hb-bar i").getAttribute("style");
+    ok(/width:100%/.test(bar), "progress bar capped at 100%");
+    ok(!(await p.$(".hb-row .hb-name[data-act=done]")), "the title opens details; completion has its own button");
+    // future
+    const tomorrow = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, 1); });
+    const wd = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.isoDow(S.today); });
+    if (wd < 7) {
+      await p.click(`.hb-day[data-d="${tomorrow}"]`); await sleep(200);
+      ok(/You can check these off on the day/.test(await text(p, "#habits")) && await p.$$eval(".hb-row .hb-check, .hb-row .hb-plus", (bs) => bs.every((x) => x.disabled)), "future day: plans shown, can't complete early");
+    } else ok(true, "future day (skipped: today is Sunday)");
+    const yday = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, -1); });
+    await p.goto(BASE + "/habits/?date=" + yday); await sleep(600);
+    ok(/editing yesterday/.test(await text(p, "#habits")) && /Not done|Done/.test(await text(p, "#habits")), "past day: date-relative labels, corrections allowed");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close(); }
+
+  console.log("3. Saving honestly");
+  { const { ctx, p } = await open(b);
+    await p.evaluate(() => { window.__HABITS_FAKE_FAIL__ = true; });
+    await rowOf(p, "Take creatine").locator(".hb-check").click(); await waitIdle(p);
+    ok(/offline\. Not saved/.test(await text(p, ".hb-row:has-text('Take creatine')")) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "false", "offline: shown as not saved, not as done");
+    await p.evaluate(() => { window.__HABITS_FAKE_FAIL__ = false; });
+    await rowOf(p, "Take creatine").locator("text=Retry").click(); await waitIdle(p);
+    ok(await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "Retry saves it");
+    // the server applied the add but the response was lost: Retry must not count it twice
+    await p.evaluate(() => { window.__HABITS_FAKE_LOSE_RESPONSE__ = true; });
+    await rowOf(p, "Go for a walk").locator(".hb-plus").click(); await waitIdle(p);
+    ok(/Not saved/.test(await text(p, ".hb-row:has-text('Go for a walk')")), "lost response: reported as not saved");
+    await rowOf(p, "Go for a walk").locator("text=Retry").click(); await waitIdle(p);
+    ok(/17 \/ 20/.test(await text(p, ".hb-row:has-text('Go for a walk')")), "Retry with the same request id: counted once (12 + 5 = 17)");
+    await ctx.close(); }
+
+  console.log("4. Creating and editing");
+  { const { ctx, p } = await open(b, { conf: { push: "not_requested" } });
+    await p.click(".hb-add"); await sleep(300);
+    ok(await p.$$eval(".hb-templates button", (x) => x.length) === 7, "7 starter templates");
+    await p.click(".hb-templates button:has-text('Take creatine')");
+    ok(await p.inputValue("#hb-name") === "Take creatine" && !/\bmg\b|gram/i.test(await text(p, "#habits")), "template fills an editable name; no dose prescribed");
+    ok(/Save & set up reminders/.test(await text(p, ".hb-formfoot")), "reminder on, device not connected: Save & set up reminders");
+    await p.click(".hb-remind .hb-switch");
+    ok(/Create habit/.test(await text(p, ".hb-formfoot")), "reminders off: Create habit");
+    await p.click(".hb-remind .hb-switch");
+    await p.fill("#hb-name", ""); await p.click(".hb-formfoot button"); await sleep(200);
+    ok(/Give your habit a name/.test(await text(p, "#habits")) && await p.getAttribute("#hb-name", "aria-invalid") === "true", "validation: name required, field marked invalid");
+    await p.fill("#hb-name", "Creatine (test)");
+    await p.reload(); await sleep(900);
+    ok(await p.inputValue("#hb-name") === "Creatine (test)", "draft survives a reload (and a trip through sign-in)");
+    await p.click(".hb-formfoot button"); await sleep(900);
+    ok(/One last step|Your reminder/.test(await text(p, "#habits")) && /view=setup/.test(p.url()), "saved first, then sent to reminder setup");
+    await p.goto(BASE + "/habits/"); await sleep(700);
+    ok(await p.isVisible(".hb-row:has-text('Creatine (test)')"), "new habit on Today");
+    // custom amount habit with chosen days
+    await p.goto(BASE + "/habits/?view=new"); await sleep(600);
+    await p.click(".hb-templates button:has-text('Create your own')");
+    await p.fill("#hb-name", "Read"); await p.click("[data-seg='How will you track it?'][data-v=amount]");
+    await p.fill("#hb-target", "2.5"); await p.fill("#hb-unit", "pages"); await p.click(".hb-formfoot button"); await sleep(200);
+    ok(/whole number/.test(await text(p, "#habits")), "amounts must be whole numbers");
+    await p.fill("#hb-target", "20"); await p.click("[data-seg=Schedule][data-v=days]");
+    ok(await p.$$eval(".hb-days button[aria-pressed=true]", (x) => x.length) === 5, "Choose days starts with weekdays");
+    await p.click(".hb-remind .hb-switch"); await p.click(".hb-formfoot button"); await sleep(900);
+    ok(await p.isVisible(".hb-row:has-text('Read')") || /not scheduled/.test(await text(p, "#habits")), "custom amount habit created");
+    // edit: target from tomorrow
+    const id = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Go for a walk").id);
+    await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
+    ok(/start tomorrow/.test(await text(p, "#habits")) && await p.$$eval("[data-seg='How will you track it?']", (x) => x.every((b) => b.disabled)), "edit: schedule changes start tomorrow; tracking type locked");
+    await p.fill("#hb-target", "30"); await p.click(".hb-formfoot button"); await sleep(900);
+    const st = await p.evaluate((id) => { const S = window.__habits.state(), L = window.HabitLogic; return [L.revisionAt(S.revs, id, S.today).target, L.revisionAt(S.revs, id, L.addDays(S.today, 1)).target]; }, id);
+    ok(st[0] === 20 && st[1] === 30, "edit: today keeps 20, tomorrow is 30");
+    await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
+    await p.click("text=Archive habit"); await p.click("[data-act=archive-yes]"); await sleep(900);
+    ok(/view=progress/.test(p.url()) && /archived/.test(await text(p, "#hb-ph")), "archive: history kept (still in Progress)");
+    await ctx.close(); }
+
+  console.log("5. Weekly goals, detail, progress");
+  { const { ctx, p } = await open(b, { device: DESK });
+    const card = () => p.locator(".hb-aside .hb-card", { hasText: "Train this week" });
+    const n0 = +/(\d+) of 3/.exec(await card().textContent())[1];
+    if (/Log a session today/.test(await card().textContent())) {
+      await card().locator("text=Log a session today").click(); await waitIdle(p);
+      ok(new RegExp((n0 + 1) + " of 3").test(await card().textContent()) && /Logged today/.test(await card().textContent()), "log a session: " + (n0 + 1) + " of 3, one per day");
+      await card().locator("text=Undo").click(); await waitIdle(p);
+      ok(new RegExp(n0 + " of 3").test(await card().textContent()), "undo the session");
+    } else { ok(true, "weekly session (already logged today in the fixtures)"); ok(true, "undo (n/a)"); }
+    ok(/1 \/ 4 done/.test(await count(p)), "weekly session never changes the daily count");
+    await p.click(".hb-aside button:has-text('Train this week')"); await sleep(500);
+    ok(/Recent weeks/.test(await text(p, "#habits")) && /full Monday–Sunday weeks/.test(await text(p, "#habits")), "weekly detail: recent weeks and the rule explained");
+    await p.click("text=Pause this week"); await waitIdle(p);
+    ok(/Paused this week/.test(await text(p, ".hb-main")), "Pause this week");
+    await p.goto(BASE + "/habits/?view=progress"); await sleep(600);
+    const shown = await text(p, ".hb-rate");
+    const calc = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits[0]; const r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today); return r.done + " of " + r.eligible; });
+    ok(shown.includes(calc + " planned check-ins"), "progress rate matches the rules (" + calc + ")");
+    ok(await p.$$eval(".hb-grid li", (x) => x.length) === 28 && /Skipped days don’t count toward your rate/.test(await text(p, "#habits")), "28-day grid and the denominator explained");
+    ok(await p.$$eval(".hb-grid .hb-sr", (x) => x.every((s) => /: (done|missed|skipped|partly done|not scheduled|today, not finished yet|upcoming|before the habit started)/.test(s.textContent))), "each day says its status in words (not colour only)");
+    const wid = await p.evaluate(() => window.__habits.state().habits.find((h) => h.cadence === "weekly").id);
+    await p.selectOption("#hb-ph", wid); await sleep(300);
+    ok(/Weekly success/.test(await text(p, ".hb-rate")) && !/Completion rate/.test(await text(p, ".hb-rate")), "weekly goals get a separate weekly success rate");
+    // notification deep link: habit + date opens its detail
+    const cid = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Take creatine").id);
+    await p.goto(BASE + "/habits/?habit=" + cid + "&date=" + (await p.evaluate(() => window.__habits.state().today))); await sleep(700);
+    ok(/Take creatine/.test(await text(p, "h1")) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "false", "notification link opens the habit; doesn't complete it");
+    await p.click("text=Skip today"); await waitIdle(p);
+    ok(/Skipped today/.test(await text(p, ".hb-main")), "skip today from the detail page");
+    await ctx.close(); }
+
+  console.log("6. Reminders and setup");
+  { const { ctx, p } = await open(b, { path: "/habits/?view=reminders" });
+    ok(/This iPhone.*Connected/.test(await text(p, ".hb-device")), "connected device card");
+    await p.click("text=Send test notification"); await sleep(400);
+    ok(/Test sent — did it arrive\?/.test(await text(p, ".hb-testbox")) && !/delivered/i.test(await text(p, ".hb-testbox")), "after the push service accepts: 'Test sent — did it arrive?' (not 'delivered')");
+    await p.click("text=I didn’t get it"); await sleep(150);
+    ok(/Focus|Do Not Disturb/.test(await text(p, ".hb-testbox")), "troubleshooting when it didn't arrive");
+    await p.click(".hb-testbox >> text=Send another test"); await sleep(400); await p.click("text=Yes, I received it"); await sleep(150);
+    ok(/working/.test(await text(p, ".hb-testbox")), "Yes, I received it");
+    await p.click("[data-act=pause-all]"); await sleep(400);
+    ok(await p.getAttribute("[data-act=pause-all]", "aria-checked") === "false" && /paused/.test(await text(p, "#habits")), "pause all reminders (tracking unchanged)");
+    await p.click("[data-act=names]"); await sleep(400);
+    ok(await p.getAttribute("[data-act=names]", "aria-checked") === "true", "show habit names on the Lock Screen: opt-in");
+    await p.click("text=Turn off on this device"); await sleep(300);
+    ok(/Off on this/.test(await text(p, ".hb-device")), "turn off on this device");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { path: "/habits/?view=setup", conf: { push: "install" } });
+    const t = await text(p, "#habits");
+    ok(/iPhone setup · 1 of 2/.test(t) && await p.$$eval(".hb-steps li", (x) => x.length) === 4 && /Open as Web App/.test(t), "iPhone in Safari: install steps (4), 'Open as Web App' tip");
+    ok(!(await p.$("[data-act=enable]")) && !/Install/.test(await p.$$eval("button", (bs) => bs.map((x) => x.textContent).join(" "))), "no fake Install button, no Enable before installing");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { path: "/habits/?view=setup", conf: { push: "not_requested" } });
+    ok(/One last step/.test(await text(p, "#habits")) && /Then choose Allow in the iPhone prompt/.test(await text(p, "#habits")), "installed app: one explicit Enable reminders step");
+    await p.click("[data-act=enable]"); await sleep(500);
+    ok(/view=reminders/.test(p.url()) && /Connected/.test(await text(p, ".hb-device")), "Enable reminders: connected only after the server saved it");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { path: "/habits/?view=reminders", conf: { push: "denied" } });
+    ok(/Notifications are off for Bodymath Test/.test(await text(p, ".hb-device")) && /Settings/.test(await text(p, ".hb-device")), "permission blocked: how to turn it on in Settings");
+    await p.goto(BASE + "/habits/"); await sleep(600);
+    ok(/Finish reminder setup/.test(await text(p, ".hb-sum")) && !/Reminders on/.test(await text(p, ".hb-sum")), "never 'Reminders on' before registration: 'Finish reminder setup'");
+    await ctx.close(); }
+  // the real push.js, deciding this browser's state
+  { const { ctx, p } = await open(b, { device: DESK, path: "/habits/?view=reminders", conf: { push: null } });
+    await sleep(800);
+    ok(await p.evaluate(() => window.__habits.state().device.state) === "denied", "real push.js: blocked permission (headless default) -> 'Notifications are off'");
+    await ctx.close(); }
+  // full Chromium (the default headless shell has no notification support)
+  const full = await chromium.launch({ channel: "chromium" });
+  { const { ctx, p } = await open(full, { device: DESK, path: "/habits/?view=reminders", conf: { push: null } });
+    await sleep(800);
+    ok(await p.evaluate(() => window.__habits.state().device.state) === "not_requested", "real push.js, desktop Chrome: permission not requested yet");
+    const reg = await p.evaluate(() => navigator.serviceWorker.getRegistration("/habits/").then((r) => r && r.scope));
+    ok(/\/habits\/$/.test(reg || ""), "service worker registered with scope /habits/ only");
+    await ctx.close(); }
+  { const { ctx, p } = await open(full, { device: DESK, path: "/habits/?view=reminders", conf: { push: null }, perms: ["notifications"] });
+    await sleep(800);
+    ok(await p.evaluate(() => window.__habits.state().device.state) === "no_subscription" && /Reconnect/.test(await text(p, ".hb-main")), "real push.js: permission granted but no subscription -> Reconnect");
+    await ctx.close(); }
+  await full.close();
+  const IOS17 = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1";
+  { const { ctx, p } = await open(b, { path: "/habits/?view=reminders", conf: { push: null }, ctx: { userAgent: IOS17 } });
+    await sleep(500);
+    ok(await p.evaluate(() => window.__habits.state().device.state) === "install", "real push.js, iPhone iOS 17 in Safari: Home Screen installation required");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { path: "/habits/?view=reminders", conf: { push: null } });   // Playwright's iPhone 13 is iOS 15
+    await sleep(500);
+    ok(await p.evaluate(() => window.__habits.state().device.state) === "unsupported" && /iOS 16.4/.test(await text(p, ".hb-device")), "real push.js, iOS 15: unsupported, says iOS 16.4+ is needed");
+    await ctx.close(); }
+  { const r = await fetch(BASE + "/habits/manifest.webmanifest"); const m = await r.json();
+    ok(m.name === "Bodymath Test" && m.scope === "/habits/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Test, its own scope and id");
+    const root = fs.readdirSync(path.join(__dirname, "..", "..")).filter((f) => /^(sw\.js|manifest\.(json|webmanifest))$/.test(f));
+    ok(!root.length, "no root service worker or manifest added"); }
+
+  console.log("7. Layout and accessibility");
+  for (const [name, dev] of [["360", { viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ["390", PHONE], ["640 (1280 at 200% zoom)", { viewport: { width: 640, height: 450 } }], ["1280", DESK]]) {
+    const { ctx, p, errors } = await open(b, { device: dev });
+    const bad = [];
+    for (const v of ["", "?view=progress", "?view=reminders", "?view=new", "?view=setup"]) {
+      await p.goto(BASE + "/habits/" + v); await sleep(500);
+      const r = await p.evaluate(() => {
+        const over = document.documentElement.scrollWidth > innerWidth + 1;
+        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && b.height < 43.5; }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().height));
+        const tiny = [...document.querySelectorAll("#habits *")].filter((e) => e.offsetParent && e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map((e) => e.className);
+        return { over, small, tiny };
+      });
+      if (r.over) bad.push(v + " overflows");
+      if (r.small.length) bad.push(v + " small targets " + r.small.slice(0, 4).join(","));
+      if (r.tiny.length) bad.push(v + " tiny text " + r.tiny.slice(0, 3).join(","));
+    }
+    ok(!bad.length, `${name}px: no sideways scroll, targets ≥44px, no tiny text` + (bad.length ? " (" + bad.join("; ") + ")" : ""));
+    ok(!errors.length, `${name}px: no page errors` + (errors.length ? ": " + errors.join(" | ") : ""));
+    await ctx.close();
+  }
+  { const { ctx, p } = await open(b, { device: DESK });
+    // keyboard: reach the first check button and press Space
+    await p.focus(".hb-row:has-text('Take creatine') .hb-check");
+    await p.keyboard.press("Space"); await waitIdle(p);
+    ok(/2 \/ 4 done/.test(await count(p)) && await p.evaluate(() => document.activeElement.classList.contains("hb-check")), "keyboard: Space checks it off, focus stays");
+    const labels = await p.$$eval(".hb-check, .hb-plus", (bs) => bs.every((x) => (x.getAttribute("aria-label") || "").length > 5));
+    ok(labels, "completion controls have descriptive labels");
+    const focusStyle = await p.evaluate(() => { const el = document.querySelector(".hb-plus"); el.focus(); return getComputedStyle(el).outlineStyle; });
+    ok(focusStyle !== "none", "visible focus");
+    await ctx.close(); }
+  { const { ctx, p } = await open(b, { ctx: { reducedMotion: "reduce" } });
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector(".hb-switch") || document.body, "::after").transitionDuration.split(",").every((d) => parseFloat(d) === 0)), "reduced motion: no transitions");
+    await ctx.close(); }
+  { // contrast of the main text pairs (WCAG AA 4.5:1)
+    const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const cr = (a, b2) => { const x = lum(a), y = lum(b2); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const pairs = [["#292735", "#F8F7F3"], ["#615E70", "#F8F7F3"], ["#615E70", "#EEF0F7"], ["#F8F7F3", "#64577F"], ["#365744", "#DDE9DC"], ["#64577F", "#E6E1F0"], ["#A3382F", "#FBE3DF"], ["#615E70", "#F1EFF5"]];
+    const low = pairs.filter((x) => cr(x[0], x[1]) < 4.5).map((x) => x.join(" on ") + " " + cr(x[0], x[1]).toFixed(2));
+    ok(!low.length, "text colour pairs meet 4.5:1" + (low.length ? " (" + low.join("; ") + ")" : "")); }
+
+  console.log(`\n${pass} passed, ${fail} failed`);
+  await b.close();
+  process.exit(fail ? 1 : 0);
+})();

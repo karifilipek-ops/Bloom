@@ -1,2 +1,5 @@
 # Not part of the website: internal tools (e.g. the Tiny animation lab)
 tools/
+# Private Habits test: its database files and tests are not part of the website
+supabase/staging/
+tests/habits/
