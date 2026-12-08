@@ -19,7 +19,7 @@ window.BM_WEIGHT_COPY = {
     ["Predictions.", "Where you’ll be in 7 and 30 days, and how many days until you hit your goal."],
     ["Know your pace.", "How many pounds a week you’re really losing or gaining, measured from your trend, not two random weigh-ins."],
     ["A logbook with notes.", "Jot down “late dinner” or “poor sleep” and see why a day jumped."],
-    ["Bring your history.", "Add past weigh-ins or import a CSV, in lb or kg."],
+    ["Bring your history.", "Import your weigh-ins from Apple Health or a CSV, in lb or kg."],
     ["Private.", "Your weights and notes are never sent to analytics."]
   ],
 
@@ -66,13 +66,18 @@ window.BM_WEIGHT_COPY = {
   },
 
   // past weigh-ins and import
-  pastTitle: "Add past weigh-ins or import a CSV",
+  pastTitle: "Add past weigh-ins, or import from Apple Health or a CSV",
   addRow: "Add another row",
   saveRows: "Save these",
   rowsSaved: function (n) { return n === 1 ? "1 weigh-in saved." : n + " weigh-ins saved."; },
-  importTitle: "Import a CSV",
+  importTitle: "Import a CSV or Apple Health",
+  importHealth: "From Apple Health: open the Health app, tap your picture (top right), then Export All Health Data. Save it to Files, tap the zip to unzip it, then choose export.xml here.",
+  importReading: function (p) { return "Reading your Apple Health export… " + p + "%"; },
+  importFoundHealth: function (n) { return "Found " + n + (n === 1 ? " day" : " days") + " of weigh-ins in Apple Health (the first one each day)."; },
+  importNoHealth: "No weigh-ins found in that file. Choose export.xml from the unzipped apple_health_export folder.",
+  importUnzip: "That’s the zip. Open it in Files (tap it once to unzip), then choose export.xml from the apple_health_export folder.",
   importHelp: "A file with a date column and a weight column. Headers are optional. Dates like 2026-03-04 work best.",
-  importPick: "Choose a CSV file",
+  importPick: "Choose a file",
   importOr: "or paste it here",
   importPreview: "Check before saving",
   importNew: "new",

@@ -54,25 +54,27 @@
   S.upsert = function (list) {
     list = (Array.isArray(list) ? list : [list]).map(clean);
     if (!list.length) return Promise.resolve([]);
-    function merge(saved) {
-      saved.forEach(function (n) { S.entries = S.entries.filter(function (e) { return e.date !== n.date; }).concat([n]); });
-      S.entries.sort(byDate);
-      return saved;
+    function combine(base, add) {                          // newest wins per date (a map, so thousands of rows stay quick)
+      var by = {};
+      base.forEach(function (e) { by[e.date] = e; });
+      add.forEach(function (e) { by[e.date] = e; });
+      return Object.keys(by).map(function (k) { return by[k]; }).sort(byDate);
     }
+    function merge(saved) { S.entries = combine(S.entries, saved); return saved; }
     if (S.mode === "local") {
-      var next = S.entries.slice();
-      list.forEach(function (n) { next = next.filter(function (e) { return e.date !== n.date; }).concat([n]); });
-      if (!writeLocal(LOCAL, next.sort(byDate))) return Promise.reject(new Error("storage"));
+      if (!writeLocal(LOCAL, combine(S.entries, list))) return Promise.reject(new Error("storage"));
       return Promise.resolve(merge(list));
     }
     var uid = S.A.user().id;
     var rows = list.map(function (e) { return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: e.note || null, tags: e.tags }; });
+    var parts = [], out = [];
+    for (var i = 0; i < rows.length; i += 500) parts.push(rows.slice(i, i + 500));
     return S.A.client().then(function (c) {
-      return c.from("weight_log").upsert(rows, { onConflict: "user_id,logged_on" }).select(COLS);
-    }).then(function (r) {
-      if (r.error) throw r.error;
-      return merge((r.data || []).map(fromRow));
-    });
+      return parts.reduce(function (p, part) {
+        return p.then(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
+          .then(function (r) { if (r.error) throw r.error; out = out.concat((r.data || []).map(fromRow)); });
+      }, Promise.resolve());
+    }).then(function () { return merge(out); });
   };
 
   S.remove = function (date) {

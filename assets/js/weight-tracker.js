@@ -141,7 +141,8 @@
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + "</button></div></form>" +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
-      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain" id="wt-file" hidden></label>' +
+      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain,.xml,text/xml,application/xml,.zip,application/zip" id="wt-file" hidden></label>' +
+      '<p class="pf-note wt-hk">' + esc(C.importHealth) + "</p>" + (ui.impMsg ? '<p class="pf-note wt-impmsg" role="status">' + esc(ui.impMsg) + "</p>" : "") +
       '<p class="pf-note">' + esc(C.importOr) + '</p><textarea id="wt-paste" rows="3" placeholder="2026-03-01, 182.4"></textarea>' +
       '<div class="pf-btns"><button type="button" class="pf-mini" data-act="parse">' + esc(C.importPreview) + "</button></div>" + importPreview() + "</details>";
     return h;
@@ -459,6 +460,60 @@
     var unitGuess = unitHint || (med > 140 ? "lb" : med && med < 90 ? "kg" : null);
     return { rows: parsed, skipped: skipped, ambiguous: ambiguous, order: "md", unit: unitGuess || unit, unitSure: !!unitGuess };
   }
+  // Apple Health's export.xml: every weight is a <Record type="HKQuantityTypeIdentifierBodyMass" ... unit="lb"
+  // startDate="2024-01-02 07:10:00 -0800" value="182.4">. Read in 4 MB slices; keep each day's first (morning) weigh-in.
+  function readHealthXml(file) {
+    var SL = 4 * 1024 * 1024, pos = 0, carry = "", dec = new TextDecoder("utf-8"), days = {}, units = { lb: 0, kg: 0 };
+    // The device attribute holds "<<HKDevice ...>" (angle brackets inside quotes), so attributes are read one quoted
+    // pair at a time rather than up to the first ">".
+    var KEY = 'type="HKQuantityTypeIdentifierBodyMass"', AT = /\s+([\w:]+)="([^"]*)"/y;
+    function take(at) {
+      var u = (at.unit || "").toLowerCase(), v = parseFloat(at.value), dm = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(at.startDate || "");
+      u = u === "kg" ? "kg" : u === "lb" ? "lb" : null;
+      if (!dm || !u || !(v > 0)) return;
+      units[u]++;
+      var key = dm[1] + "-" + dm[2] + "-" + dm[3];
+      if (!days[key] || dm[4] < days[key].t) days[key] = { t: dm[4], kg: u === "kg" ? v : v * LB };
+    }
+    // reads the weight records in text; returns the part to carry into the next slice (a record cut in half, or the
+    // last few hundred characters in case the cut fell inside "<Record type=...")
+    function scan(text, final) {
+      var i = 0, keep = Math.max(0, text.length - 600);
+      while ((i = text.indexOf(KEY, i)) >= 0) {
+        var st = text.lastIndexOf("<Record", i);
+        if (st < 0) { i += KEY.length; continue; }
+        var p = st + 7, at = {}, m;
+        for (;;) { AT.lastIndex = p; m = AT.exec(text); if (!m) break; at[m[1]] = m[2]; p = AT.lastIndex; }
+        if (!/^\s*\/?>/.test(text.substr(p, 4))) { if (!final) return text.slice(st); break; }
+        take(at);
+        i = p; keep = Math.max(keep, p);
+      }
+      return final ? "" : text.slice(keep);
+    }
+    return new Promise(function (resolve, reject) {
+      function next() {
+        if (pos >= file.size) { scan(carry + dec.decode(), true); return resolve(); }
+        var blob = file.slice(pos, pos + SL); pos += SL;
+        var rd = new FileReader();
+        rd.onload = function () {
+          carry = scan(carry + dec.decode(new Uint8Array(rd.result), { stream: true }));
+          ui.impMsg = C.importReading(Math.min(99, Math.round(pos / file.size * 100)));
+          var m = root.querySelector(".wt-impmsg"); if (m) m.textContent = ui.impMsg;
+          setTimeout(next, 0);
+        };
+        rd.onerror = function () { reject(rd.error); };
+        rd.readAsArrayBuffer(blob);
+      }
+      next();
+    }).then(function () {
+      var u = units.kg > units.lb ? "kg" : "lb";
+      var rows = Object.keys(days).sort().map(function (k) {
+        var p = k.split("-"), w = u === "kg" ? days[k].kg : days[k].kg / LB;
+        return { d: { y: +p[0], a: +p[1], b: +p[2], iso: true }, w: Math.round(w * 10) / 10 };
+      });
+      return { rows: rows, skipped: 0, ambiguous: false, order: "md", unit: u, unitSure: true, health: true };
+    });
+  }
   function importEntries() {
     var imp = ui.imp; if (!imp) return [];
     var seen = {};
@@ -502,12 +557,12 @@
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
     if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
     if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
-    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); render(); }
-    if (act === "import-cancel") { ui.imp = null; render(); }
+    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); ui.impMsg = null; render(); }
+    if (act === "import-cancel") { ui.imp = null; ui.impMsg = null; render(); }
     if (act === "import") {
       var list = importEntries();
       list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
-      S.upsert(list).then(function () { ui.imp = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
+      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
     }
     if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
@@ -538,9 +593,21 @@
       else if (hint) hint.textContent = "";                // a new date: keep whatever was typed
     }
     if (e.target.id === "wt-file" && e.target.files[0]) {
+      var file = e.target.files[0], nm = (file.name || "").toLowerCase();
+      ui.pastOpen = true; ui.imp = null;
+      if (/\.zip$/.test(nm) || file.type === "application/zip") { ui.impMsg = C.importUnzip; render(); return; }
+      if (/\.xml$/.test(nm) || /xml/.test(file.type)) {
+        ui.impMsg = C.importReading(0); render();
+        readHealthXml(file).then(function (imp) {
+          ui.impMsg = imp.rows.length ? C.importFoundHealth(imp.rows.length) : C.importNoHealth;
+          ui.imp = imp.rows.length ? imp : null; render();
+        }).catch(function () { ui.impMsg = C.importNoHealth; render(); });
+        return;
+      }
+      ui.impMsg = null;
       var rd = new FileReader();
-      rd.onload = function () { ui.imp = parseCsv(rd.result); ui.pastOpen = true; render(); };
-      rd.readAsText(e.target.files[0]);
+      rd.onload = function () { ui.imp = parseCsv(rd.result); render(); };
+      rd.readAsText(file);
     }
   });
   var lastW = 0;
