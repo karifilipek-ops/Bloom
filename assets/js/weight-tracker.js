@@ -8,6 +8,7 @@
   var root = document.getElementById("tracker");
   if (!root) return;
   var C = window.BM_WEIGHT_COPY, S = window.BMWeightStore, T = window.BMTrend, P = window.BMProfile, CH = window.BMWeightChart;
+  var LAND = false;                                      // the signed-out landing page (example data, no saving)
   var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null;
   var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current" };
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
@@ -30,7 +31,7 @@
   // ---------- goal mode (the calorie goal leads when there is one) ----------
   var FROM_CALORIE = { cut: "lose", bulk: "gain", recomp: "maintain" };
   function lockedMode() { return S.mode === "account" && S.calorieGoal && FROM_CALORIE[S.calorieGoal] || null; }
-  function goalMode() { return lockedMode() || S.settings.goal_mode || null; }
+  function goalMode() { return LAND ? "lose" : lockedMode() || S.settings.goal_mode || null; }
   // +1 when that direction of trend is toward the goal, -1 away, 0 neutral
   function towards(deltaKg) {
     var m = goalMode();
@@ -54,12 +55,13 @@
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
       return;
     }
+    LAND = S.mode === "local" && !S.entries.length && !ui.tryLocal;
+    if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
     h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
     h += whereNote();
     if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
-    if (!n) h += demoCard();
     if (n) h += trendCard();
     h += logCard();
     if (n) h += goalCard() + predictCard() + logbookCard();
@@ -93,6 +95,20 @@
       '<div class="seg" role="group" aria-label="' + esc(C.demoLabel) + '"><button type="button" data-demo="scale" aria-pressed="' + (ui.demo === "scale") + '">' + esc(C.demoScale) + "</button>" +
       '<button type="button" data-demo="trend" aria-pressed="' + (ui.demo === "trend") + '">' + esc(C.demoTrend) + "</button></div>" +
       '<div class="wt-chart" id="wt-demo-chart"></div><p class="pf-note">' + esc(C.demoCaption) + "</p></section>";
+  }
+
+  // a2. the landing page: what it is, why it helps, the real chart on example data, what it does, sign up
+  function landing() {
+    var cta = function (more) {
+      return '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="signin">' + esc(C.landCta) + "</button>" +
+        '<p class="wt-ctanote">' + esc(C.landCtaNote) + "</p>" +
+        (more ? '<p class="wt-ctanote"><button type="button" class="pf-link" data-act="try-local">' + esc(C.landTry) + "</button></p>" : "") + "</div>";
+    };
+    var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
+    return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
+      (IN_APP ? whereNote() : "") + cta(true) + card +
+      '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
+      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta(false);
   }
 
   // b. log a weigh-in: date, weight, notes. Nothing else.
@@ -479,6 +495,7 @@
     if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
     if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
     if (act === "signin") A.signIn();
+    if (act === "try-local") { ui.tryLocal = true; ui.logOpen = true; ui.range = "30"; window.scrollTo(0, 0); render(); return; }
     if (act === "copy") A.copyLink(b);
     if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }

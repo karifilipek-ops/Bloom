@@ -7,6 +7,24 @@ window.BM_WEIGHT_COPY = {
   notAvailable: "This tool isn’t available yet.",
   seeCalculators: "See the calculators",
 
+  // the landing page (signed out, nothing saved yet)
+  landHook: "Your scale lies a little every day.",
+  landIntro: "Water, salt and carbs can move it a few pounds overnight. This tracker shows the number underneath: your real trend, your weekly pace, and when you’ll reach your goal.",
+  landCta: "Create a profile",
+  landCtaNote: "Sign in with Google. Your history stays in your profile.",
+  landTry: "Or try it on this device first",
+  landExample: "Example",
+  landWhyTitle: "What it does",
+  landPoints: [
+    ["See your real weight.", "A trend line filters out the daily bounce, so one salty dinner doesn’t look like a setback."],
+    ["Know your pace.", "How many pounds a week you’re really losing or gaining, measured from your trend, not two random weigh-ins."],
+    ["Milestones that fit your goal.", "Small steps toward your target, with your character walking the line as your trend moves."],
+    ["Predictions.", "Where you’ll be in 7 and 30 days, and how many days until your next milestone and your goal."],
+    ["A logbook with notes.", "Jot down “late dinner” or “poor sleep” and see why a day jumped."],
+    ["Bring your history.", "Add past weigh-ins or import a CSV, in lb or kg."],
+    ["Private.", "Your weights and notes are never sent to analytics."]
+  ],
+
   // demo (before any weigh-ins)
   demoLabel: "Example: 90 days of real-looking weigh-ins",
   demoScale: "Scale weight",
