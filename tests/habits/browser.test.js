@@ -6,7 +6,7 @@
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path");
 const BASE = "http://localhost:8765";
-const FAKE = fs.readFileSync(path.join(__dirname, "fake-backend.js"), "utf8");
+const FAKE = fs.readFileSync(path.join(__dirname, "..", "..", "assets/js/habits/demo-backend.js"), "utf8");
 const ENV_ON = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"test","supabaseKey":"test","vapidPublicKey":"BAx","pushReady":true};';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -67,6 +67,14 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const v = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "vercel.json"), "utf8"));
     ok(v.redirects.filter((r) => /^\/habits/.test(r.source) && r.has && /bodymath\.io/.test(r.has[0].value)).length >= 4, "vercel.json sends /habits on bodymath.io to the home page");
     ok(v.headers.some((h) => h.source === "/habits/(.*)" && h.headers.some((x) => /no-store/.test(x.value))), "/habits/ is never cached publicly"); }
+
+  { // the demo page: real screens, made-up data, links stay inside the demo, no account needed
+    const ctx = await b.newContext({ ...PHONE }); const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+    await p.goto(BASE + "/habits/demo/"); await sleep(1500);
+    ok(/Your habits/.test(await text(p, "#habits")) && /made-up data/.test(await text(p, ".hb-demo")), "demo page: Today with made-up data, clearly labelled");
+    await p.click(".hb-tabs a[data-nav=progress]"); await sleep(300);
+    ok(/\/habits\/demo\/\?view=progress$/.test(p.url()) && !errs.length, "demo page: navigation stays in the demo, no errors");
+    await ctx.close(); }
 
   console.log("2. Today");
   { const { ctx, p, errors } = await open(b);

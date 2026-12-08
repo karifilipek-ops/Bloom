@@ -291,3 +291,7 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
   body.habits *, body.habits *::after { transition: none !important; animation: none !important; }
   .hb-btn:active, .hb-add:active { transform: none; }
 }
+
+/* demo page banner (/habits/demo/) */
+.hb-demo { display: flex; align-items: center; justify-content: center; gap: 4px 10px; flex-wrap: wrap; background: #FFF3D6; color: #5B4300; padding: 2px 16px; font-size: 14px; text-align: center; }
+.hb-demo button { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #C8A54A; background: transparent; color: inherit; }

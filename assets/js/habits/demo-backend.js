@@ -1,7 +1,7 @@
-// In-memory stand-in for HabitData (and optionally HabitPush), for the browser tests and the local demo
-// (tools/habits-dev-server.mjs --demo). Follows the same rules as the database functions closely enough to
+// In-memory stand-in for HabitData (and optionally HabitPush), for the demo page (/habits/demo/), the
+// browser tests and the local demo server. Made-up data, kept only in this browser's storage. Follows the same rules as the database functions closely enough to
 // drive the screens: owner/tester checks, no future logging, idempotent quick adds, version conflicts,
-// edits from tomorrow / next Monday. NOT used by the real page (only injected by tests and the demo server).
+// edits from tomorrow / next Monday. NOT used by the real page (/habits/), which talks only to the database.
 //
 // Configure before it loads:
 //   window.__HABITS_FAKE_CONF__ = { user: "tester" | "ordinary" | null, tz: "America/Los_Angeles", seed: true,

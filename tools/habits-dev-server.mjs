@@ -29,7 +29,7 @@ if (!DEMO) {
 }
 
 const DEMO_ENV = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"demo","supabaseKey":"demo","vapidPublicKey":"demo","pushReady":true};\n';
-const DEMO_HEAD = '<script>window.__HABITS_FAKE_CONF__ = {"user":"tester","tz":Intl.DateTimeFormat().resolvedOptions().timeZone,"seed":true,"push":"connected"};</script>\n  <script src="/tests/habits/fake-backend.js"></script>\n';
+const DEMO_HEAD = '<script>window.__HABITS_FAKE_CONF__ = {"user":"tester","tz":Intl.DateTimeFormat().resolvedOptions().timeZone,"seed":true,"push":"connected"};</script>\n  <script src="/assets/js/habits/demo-backend.js"></script>\n';
 
 async function api(req, res, name) {
   const mod = await import(path.join(ROOT, "api", "habits", name + ".mjs"));

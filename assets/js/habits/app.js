@@ -8,6 +8,7 @@
   if (!root || !L || !D || !P) return;
   var ENV = window.BM_HABITS_ENV || null;
   var DRAFT = "bm.habits.draft";
+  var BASE = window.BM_HABITS_DEMO ? "/habits/demo/" : "/habits/";   // the demo page keeps its links inside itself
 
   // ---------- state ----------
   var S = { userId: null, email: "", settings: null, today: null, tz: null, habits: [], revs: [], entries: [], pauses: [], ix: {},
@@ -42,7 +43,7 @@
   function href(params) {
     var p = new URLSearchParams();
     Object.keys(params).forEach(function (k) { if (params[k] != null && params[k] !== "") p.set(k, params[k]); });
-    var s = p.toString(); return "/habits/" + (s ? "?" + s : "");
+    var s = p.toString(); return BASE + (s ? "?" + s : "");
   }
   function go(params, replace) {
     var url = href(params);
@@ -758,7 +759,7 @@
       render();
     }, function (e) { S.test = { state: "error", code: e.code, msg: errText(e) }; if (e.code === "not_connected") checkDevice(); render(); });
   }
-  function signOut() { P.detach(true).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = "/habits/"; }); }
+  function signOut() { P.detach(true).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
   window.BMHabitsBeforeSignOut = function () { return P.detach(true); };
 
   // ---------- loading ----------
