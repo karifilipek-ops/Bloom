@@ -318,3 +318,22 @@
 .wt-unitseg { display: inline-flex; gap: 0; border: 1.5px solid #cfc6ee; border-radius: 8px; overflow: hidden; }
 .wt-unitseg button { font-family: var(--vt); font-size: 18px; line-height: 1; padding: 5px 12px 4px; min-height: 32px; cursor: pointer; color: var(--ink-soft); background: var(--paper, #fff); border: 0; }
 .wt-unitseg button[aria-pressed="true"] { background: #a58ae0; color: #fff; }
+/* v5: room above the milestone line for taller characters; projection chart */
+.wt-track { height: 96px; margin-top: 26px; }
+.wt-walker { height: auto; }
+.wt-predhead { margin: 10px 0 2px; font-family: var(--vt); font-size: 21px; line-height: 1.15; color: var(--text); }
+.wt-projchart { margin: 8px 0 4px; }
+.wt-projchart svg { display: block; }
+.wp-future { fill: #f3effc; }
+.wp-today { stroke: #cfc6ee; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.wp-label { font-family: var(--vt), monospace; font-size: 15px; fill: #6d6787; }
+.wp-past { fill: none; stroke: var(--wt-purple, #8467d4); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wp-proj { stroke: var(--wt-purple, #8467d4); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; }
+.wp-proj.wp-away { stroke: #e9877a; }
+.wp-mark { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 2; }
+.wp-goal { fill: var(--wt-purple, #8467d4); }
+.wp-pole { stroke: var(--text); stroke-width: 1.5; }
+.wp-flag { fill: #f7a99b; }
+.wp-now { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 3; }
+.wt-predwhen { text-align: right; }
+.wt-predwhen small { display: block; font-size: 15px; color: var(--muted); }

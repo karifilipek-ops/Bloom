@@ -197,7 +197,40 @@
     return { destroy: function () { host.innerHTML = ""; } };
   }
 
+  // Small projection for the predictions box: the last 30 days of trend (solid), then the trend carried forward at
+  // the current pace (dashed) out to the last mark, with a dot at each milestone and a flag at the goal.
+  //   opts.past [values], perDay, marks [{v, days, goal}], away (heading the wrong way), horizon (days), today (label)
+  function drawProjection(host, o) {
+    host.innerHTML = "";
+    var past = o.past || [];
+    if (past.length < 2) return;
+    var W = Math.max(240, Math.round(host.clientWidth || 300)), H = 118, padL = 6, padR = 22, padT = 26, padB = 22;
+    var ahead = Math.max(14, Math.min(400, o.horizon || 30)), back = past.length - 1, now = past[past.length - 1];
+    var futEnd = now + o.perDay * ahead;
+    var vals = past.concat([futEnd]).concat((o.marks || []).map(function (m) { return m.v; }));
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
+    var span = back + ahead;
+    function X(day) { return padL + (W - padL - padR) * (day + back) / span; }       // day 0 = today
+    function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, preserveAspectRatio: "none" }, host);
+    el("rect", { x: X(0), y: padT - 6, width: W - padR - X(0) + 6, height: H - padT - padB + 12, rx: 8, class: "wp-future" }, svg);
+    el("line", { x1: X(0), x2: X(0), y1: padT - 6, y2: H - padB + 6, class: "wp-today" }, svg);
+    el("text", { x: X(0), y: H - 6, class: "wp-label", "text-anchor": "middle" }, svg).textContent = o.today || "Today";
+    el("path", { d: past.map(function (v, i) { return (i ? "L" : "M") + X(i - back).toFixed(1) + " " + Y(v).toFixed(1); }).join(""), class: "wp-past" }, svg);
+    el("line", { x1: X(0), y1: Y(now), x2: X(ahead), y2: Y(futEnd), class: "wp-proj" + (o.away ? " wp-away" : "") }, svg);
+    (o.marks || []).forEach(function (m) {
+      if (m.days > ahead) return;
+      var x = X(m.days), y = Y(m.v);
+      if (m.goal) {
+        el("line", { x1: x, x2: x, y1: y, y2: y - 18, class: "wp-pole" }, svg);
+        el("path", { d: "M" + x + " " + (y - 18) + "l10 4l-10 4z", class: "wp-flag" }, svg);
+      }
+      el("circle", { cx: x, cy: y, r: m.goal ? 5 : 3.5, class: m.goal ? "wp-goal" : "wp-mark" }, svg);
+    });
+    el("circle", { cx: X(0), cy: Y(now), r: 4.5, class: "wp-now" }, svg);
+  }
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  window.BMWeightChart = { draw: draw, drawTrend: drawTrend };
+  window.BMWeightChart = { draw: draw, drawTrend: drawTrend, drawProjection: drawProjection };
 })();

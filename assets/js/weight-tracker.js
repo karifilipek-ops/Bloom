@@ -130,7 +130,12 @@
   }
 
   // d1. weight trend: trend, latest, this week's rate, the change over the range, and the chart
-  function rangeDays() { var nDays = RANGES[ui.range]; return isFinite(nDays) ? res.days.slice(-nDays) : res.days; }
+  // The chart follows the day-by-day trend: each point is the trend as it stood that day (what the Trend number
+  // showed then), so the line bends with real changes like a moving average, instead of the after-the-fact smoothed curve.
+  function rangeDays() {
+    var nDays = RANGES[ui.range], d = isFinite(nDays) ? res.days.slice(-nDays) : res.days;
+    return d.map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
+  }
   function changeWords(kg) {
     var v = fromKg(kg) - fromKg(0);
     if (Math.abs(v) < 0.05) return C.noChange;
@@ -161,19 +166,29 @@
     return {
       mode: goalMode(), target: s.weight_goal != null ? goalUnitConv(+s.weight_goal, u) : null,
       start: s.goal_start != null ? goalUnitConv(+s.goal_start, u) : null,
-      step: s.milestone_step != null ? goalUnitConv(+s.milestone_step, u) : (unit === "kg" ? 5 : 10),
+      step: s.milestone_step != null ? goalUnitConv(+s.milestone_step, u) : null,          // null = picked to fit the goal
       lo: s.goal_range_low != null ? goalUnitConv(+s.goal_range_low, u) : null, hi: s.goal_range_high != null ? goalUnitConv(+s.goal_range_high, u) : null
     };
   }
   // milestones from the start toward the target, how many the trend has passed, and the overall percentage
+  // The milestone step: the saved one, unless it would give fewer than 3 milestones for this goal; then a round
+  // step that gives about 4 to 8 (a 6 lb goal: every 1 lb; 30 lb: every 5 lb).
+  function stepFor(total, saved) {
+    if (saved > 0 && total / saved >= 3) return saved;
+    var nice = unit === "kg" ? [0.5, 1, 2, 2.5, 5, 10, 20] : [0.5, 1, 2, 2.5, 5, 10, 20, 25];
+    var pick = nice[0];
+    nice.forEach(function (x) { if (total / x >= 4) pick = x; });
+    return pick;
+  }
   function progress(g, trend) {
     var down = g.mode === "lose", start = g.start != null ? g.start : fromKg(res.days[0].smoothed);
     if (down ? g.target >= start : g.target <= start) return { wrongSide: true };
+    g = Object.assign({}, g, { step: stepFor(Math.abs(start - g.target), g.step) });
     var stones = [], m = start;
     while (true) { m = down ? m - g.step : m + g.step; if (down ? m <= g.target : m >= g.target) { stones.push(g.target); break; } stones.push(m); if (stones.length > 200) break; }
     var reached = stones.filter(function (x) { return down ? trend <= x : trend >= x; }).length, total = Math.abs(start - g.target);
     var pct = Math.max(0, Math.min(100, Math.round((down ? start - trend : trend - start) / total * 100)));
-    return { stones: stones, reached: reached, next: stones[Math.min(reached, stones.length - 1)], pct: pct, start: start,
+    return { stones: stones, reached: reached, next: stones[Math.min(reached, stones.length - 1)], pct: pct, start: start, step: g.step,
       pos: stones.map(function (x) { return Math.round(Math.abs(x - start) / total * 1000) / 10; }) };
   }
   function goalCard() {
@@ -199,7 +214,7 @@
       if (p.wrongSide) {
         h += '<p class="wt-goalbig">' + esc(lock && S.settings.goal_mode && S.settings.goal_mode !== lock ? C.targetMismatch : C.targetWrongSide(g.mode)) + "</p>";
       } else {
-        var weekAgo = res.days.length > 7 ? fromKg(res.days[res.days.length - 8].smoothed) : null;
+        var weekAgo = res.days.length > 7 ? fromKg(res.days[res.days.length - 8].filtered) : null;
         if (p.reached >= p.stones.length) h += '<p class="wt-goalbig wt-toward">' + esc(C.goalReached) + "</p>";
         else h += '<p class="wt-ms">' + esc(C.milestoneN(p.reached + 1, p.stones.length)) + '</p><p class="wt-msbig">' + esc(fmtW(p.next)) + "</p>";
         h += '<dl class="wt-three"><div><dd>' + (weekAgo != null ? esc(fmt(weekAgo)) : "—") + "</dd><dt>" + esc(C.weekAgo) + "</dt></div>" +
@@ -212,7 +227,7 @@
           p.stones.map(function (x, k) { return '<span class="wt-node' + (k < p.reached ? " on" : "") + (k === p.stones.length - 1 ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>'; }).join("") +
           '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div></div>' +
           '<p class="wt-msdone">' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length)) + "</p>" +
-          '<p class="pf-note wt-center">' + esc(C.targetLine(fmtW(g.target))) + " · " + esc(C.stepLine(fmtW(g.step))) + "</p>";
+          '<p class="pf-note wt-center">' + esc(C.targetLine(fmtW(g.target))) + " · " + esc(C.stepLine(fmtW(p.step))) + "</p>";
       }
     }
     if (lock) h += '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>";
@@ -231,7 +246,7 @@
         '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
     } else {
       h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-target" value="' + v(g.target) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" value="' + v(g.step) + '"></label></div>';
+        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
     }
     return h + '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">' + esc(C.save) + '</button><button type="button" class="pf-mini" data-act="goal-cancel">' + esc(C.cancel) + "</button>" +
       (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
@@ -251,7 +266,7 @@
         firstRow = false;
         h += '<tr class="wt-row' + cls + '"><td><button type="button" class="wt-daybtn" data-act="row" data-date="' + e.date + '" aria-expanded="' + open + '">' +
           esc(dayLabel(e.date)) + (note ? '<span class="wt-hasnote" aria-label="' + esc(C.hasNote) + '" title="' + esc(note) + '">✎</span>' : "") + "</button></td>" +
-          "<td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-trendcell">' + (d ? esc(fmtKg(d.smoothed)) : "") + "</td></tr>";
+          "<td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-trendcell">' + (d ? esc(fmtKg(d.filtered)) : "") + "</td></tr>";
         if (open) {
           h += '<tr class="wt-ask"><td colspan="3">' + (note ? '<p class="wt-fullnote">' + esc(note) + "</p>" : "") +
             (ui.confirmDel === e.date
@@ -270,20 +285,36 @@
     var h = '<section class="pf-box wt-predict"><div class="pf-box-h"><h2>' + esc(C.predictTitle) + "</h2></div>" +
       '<div class="wt-predtop"><div><span>' + esc(C.currentTrend) + "</span><b>" + esc(fmtW(trend)) + "</b></div>" +
       (rate != null ? "<div><span>" + esc(C.pace) + "</span><b>" + esc(signedNum(rate) + " " + C.units[unit] + " / " + C.wk) + "</b></div>" : "") + "</div>";
+    ui.proj = null;
     if (rate == null) return h + '<p class="wt-prednote">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
-    var perWeek = fromKg(rate) - fromKg(0), g = goalNumbers(), rows = [];
-    var days = function (weeks) { var d = Math.max(1, Math.round(weeks * 7)); return weeks > 0 && weeks < 520 ? C.daysAway(d) : "—"; };
+    var perWeek = fromKg(rate) - fromKg(0), g = goalNumbers(), rows = [], t0 = T.dayNum(today()), head = "", away = false;
+    var daysTo = function (v) { var w = (v - trend) / perWeek; return w > 0 && w < 520 ? Math.max(1, Math.round(w * 7)) : null; };
+    var dateIn = function (d) { return dayLabel(T.dateStr(t0 + d), d > 300); };
     if ((g.mode === "lose" || g.mode === "gain") && g.target != null) {
       var p = progress(g, trend);
       if (p.wrongSide || p.reached >= p.stones.length) return h + '<p class="wt-prednote">' + esc(p.wrongSide ? C.targetWrongSide(g.mode) : C.goalReached) + "</p></section>";
-      if (g.mode === "lose" ? perWeek > -0.05 : perWeek < 0.05) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
-      rows.push([C.nextMilestone, fmtW(p.next), days((p.next - trend) / perWeek)]);
-      if (p.stones.length - p.reached > 1) rows.push([C.goalLabel, fmtW(g.target), days((g.target - trend) / perWeek)]);
+      away = g.mode === "lose" ? perWeek > -0.05 : perWeek < 0.05;
+      var marks = [];
+      if (!away) {
+        p.stones.slice(p.reached).forEach(function (x, k, arr) {
+          var d = daysTo(x); if (d == null) return;
+          marks.push({ v: x, days: d, goal: k === arr.length - 1 });
+          if (k === 0 || k === arr.length - 1) rows.push([k === arr.length - 1 ? C.goalLabel : C.nextMilestone, fmtW(x), d]);
+        });
+        var gd = daysTo(g.target);
+        head = gd != null ? C.predictHead(fmtW(g.target), C.howLong(gd)) : "";
+      }
+      ui.proj = { marks: marks, perDay: perWeek / 7, target: g.target, away: away, horizon: marks.length ? marks[marks.length - 1].days : 30 };
     } else {
-      [30, 90].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), ""]); });
+      [30, 90].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
+      ui.proj = { marks: [{ v: trend + perWeek * 90 / 7, days: 90, goal: true }], perDay: perWeek / 7, away: false, horizon: 90 };
     }
-    return h + '<ul class="wt-predlist">' + rows.map(function (r) { return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] ? "<b>" + esc(r[2]) + "</b>" : "") + "</li>"; }).join("") + "</ul>" +
-      '<p class="wt-prednote">' + esc(C.predictNote) + "</p></section>";
+    if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
+    h += '<div class="wt-projchart" id="wt-proj" aria-hidden="true"></div>';
+    if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
+    return h + '<ul class="wt-predlist">' + rows.map(function (r) {
+      return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
+    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(C.predictNote) + "</p></section>";
   }
 
   // ---------- charts and character after the HTML is in place ----------
@@ -298,6 +329,11 @@
       var days = rangeDays(), m = goalMode();
       CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle,
         unitLabel: C.units[unit], startLabel: C.startAt(fmtW(fromKg(days[0].smoothed))) }));
+    }
+    var pj = root.querySelector("#wt-proj");
+    if (pj && res && ui.proj) {
+      var past = res.days.slice(-30).map(function (d) { return fromKg(d.filtered); });
+      CH.drawProjection(pj, { past: past, perDay: ui.proj.perDay, marks: ui.proj.marks, away: ui.proj.away, horizon: ui.proj.horizon, today: C.todayLabel });
     }
     var wk = root.querySelector("#wt-walker");
     if (walker) { walker.stop(); walker = null; }
@@ -347,7 +383,7 @@
       var target = num("#wt-target"), step = num("#wt-step");
       if (!(target > 0 && target < 1500)) return setErr(form, C.enterWeight);
       if (mode === "lose" ? target >= trend : target <= trend) return setErr(form, C.targetWrongSide(mode));
-      Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step > 0 ? Math.min(100, step) : (unit === "kg" ? 5 : 10), goal_range_low: null, goal_range_high: null });
+      Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step > 0 ? Math.min(100, step) : null, goal_range_low: null, goal_range_high: null });
     }
     S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
       .catch(function () { setErr(form, C.saveFailed); });
@@ -361,7 +397,7 @@
     var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(S.entries.map(function (e) {
       var d = dayOf(e.date);
-      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.smoothed)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
+      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
     }));
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "weigh-ins-" + today() + ".csv"; document.body.appendChild(a); a.click();
