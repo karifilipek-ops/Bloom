@@ -24,6 +24,19 @@
   window.BM_LEARN_ON = LEARN_LIVE || !/^(www\.)?bodymath\.io$/.test(location.hostname);
   // ==============================================================================================================
 
+  // Coming back from the Apple Health shortcut: its weigh-ins ride in the address (#hk=...). Move them out before
+  // anything (analytics included) can read the URL; the tracker picks them up from sessionStorage.
+  // Also when the page is already open and only the #hk= part changes (no reload): these listeners are added before
+  // analytics loads, so they run first and the address is clean by the time anything else looks.
+  function takeHealth() {
+    if (location.hash.slice(0, 4) !== "#hk=") return;
+    try { sessionStorage.setItem("bm.hk.in", location.hash.slice(4)); } catch (e) {}
+    history.replaceState(history.state, "", location.pathname + location.search);
+    document.dispatchEvent(new Event("bm:hk"));
+  }
+  takeHealth();
+  window.addEventListener("popstate", takeHealth);
+  window.addEventListener("hashchange", takeHealth);
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
   // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
   var qp = new URLSearchParams(location.search);

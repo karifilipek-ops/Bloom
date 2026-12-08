@@ -7,6 +7,26 @@ window.BM_WEIGHT_COPY = {
   notAvailable: "This tool isn’t available yet.",
   seeCalculators: "See the calculators",
 
+  // Apple Health sync (iPhone)
+  hkTitle: "Apple Health",
+  hkPitch: "Pull in weigh-ins from your scale",
+  hkConnect: "Connect Apple Health",
+  hkNote: "iPhone only. Takes about 15 seconds.",
+  hkHaveIt: "Already added the shortcut? Sync now",
+  hkNotNow: "Not now",
+  hkSync: "Sync",
+  hkLast: function (t) { return "Last synced from Apple Health: " + t; },
+  hkNever: "not yet",
+  agoNow: "just now",
+  agoMin: function (m) { return m + " min ago"; },
+  agoHr: function (h) { return h === 1 ? "1 hour ago" : h + " hours ago"; },
+  agoDay: function (d) { return d === 1 ? "yesterday" : d + " days ago"; },
+  hkNew: function (n) { return n === 1 ? "1 new weigh-in from Apple Health" : n + " new weigh-ins from Apple Health"; },
+  hkNone: "You’re up to date. No new weigh-ins in Apple Health.",
+  hkBad: "Couldn’t read what Apple Health sent. Try Sync again.",
+  hkNoApp: "Shortcuts didn’t open? Check the Shortcuts app is on your iPhone and the shortcut is named “Bodymath Sync”.",
+  hkNoLink: "The Apple Health shortcut isn’t ready yet. Check back soon.",
+
   // the landing page (signed out, nothing saved yet)
   landHook: "See the progress your daily weigh-ins can hide",
   landIntro: "Capture daily fluctuations to calculate your weight trends, make more informed adjustments, and better predict when you could reach your goals.",

@@ -15,6 +15,15 @@
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
   var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
 
+  // ---------- Apple Health (iPhone) ----------
+  // A Shortcut named HK_NAME reads recent weigh-ins from Apple Health and opens this page with them in the address
+  // (#hk=date|value|unit lines). layout.js moves them into sessionStorage before analytics loads; hkApply() saves the
+  // days that aren't logged yet (a weigh-in typed here always wins). HK_LINK: the shortcut's iCloud share link.
+  var HK_NAME = "Bodymath Sync", HK_LINK = "";
+  var IOS = !IN_APP && (/iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  function hkState() { try { return JSON.parse(localStorage.getItem("bm.hk") || "{}") || {}; } catch (e) { return {}; } }
+  function hkSet(patch) { var s = hkState(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); try { localStorage.setItem("bm.hk", JSON.stringify(s)); } catch (e) {} }
+
   // ---------- units and formatting ----------
   function toKg(w, u) { return u === "kg" ? w : w * LB; }
   function fromKg(kg) { return unit === "kg" ? kg : kg / LB; }
@@ -66,7 +75,7 @@
     h += whereNote();
     if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
     if (n) h += trendCard();
-    h += logCard();
+    h += logCard() + hkCard();
     if (n) h += goalCard() + predictCard() + logbookCard();
     if (n) h += '<p class="wt-export"><button type="button" class="pf-link" data-act="export">' + esc(C.exportCsv) + "</button></p>";
     root.innerHTML = h;
@@ -116,8 +125,11 @@
   // b. log a weigh-in: date, weight, notes. Nothing else.
   function logCard() {
     if (!ui.logOpen && !ui.imp) {
+      var hk = IOS && hkState();
       return '<section class="pf-box wt-log wt-log-closed"><div class="wt-avatar wt-avatar-s" id="wt-avatar"></div>' +
-        '<button type="button" class="wt-logbtn" data-act="log-open" aria-expanded="false">+ ' + esc(C.logWeight) + "</button></section>";
+        '<button type="button" class="wt-logbtn" data-act="log-open" aria-expanded="false">+ ' + esc(C.logWeight) + "</button>" +
+        (hk && hk.on ? '<button type="button" class="wt-syncbtn" data-act="hk-sync">' + HEART + esc(C.hkSync) + "</button>" +
+          '<p class="wt-hklast">' + esc(C.hkLast(hkAgo(hk.last))) + "</p>" : "") + "</section>";
     }
     var d = ui.editDate || today(), e = S.find(d), note = e ? e.note : "";
     return '<section class="pf-box wt-log"><div class="wt-log-top"><div class="wt-avatar" id="wt-avatar"></div><h2>' + esc(C.logTitle) + "</h2>" +
@@ -132,6 +144,69 @@
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
       '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p></form>' + pastCard() + "</section>";
+  }
+
+  var HEART = '<svg class="wt-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.4h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>';
+  function hkAgo(ms) {
+    if (!ms) return C.hkNever;
+    var m = Math.round((Date.now() - ms) / 60000);
+    return m < 2 ? C.agoNow : m < 60 ? C.agoMin(m) : m < 60 * 36 ? C.agoHr(Math.round(m / 60)) : C.agoDay(Math.round(m / 1440));
+  }
+  // b2. Apple Health: Connect (until the first sync), then the Sync button lives in the log bar
+  function hkCard() {
+    var hk = hkState();
+    if (!IOS || hk.on || hk.hide) return "";
+    return '<section class="pf-box wt-hkcard"><div class="wt-hkrow"><div class="wt-hkicon">' + HEART + '</div><p><b>' + esc(C.hkTitle) + "</b>" + esc(C.hkPitch) + "</p></div>" +
+      '<button type="button" class="btn pf-log wt-hkbtn" data-act="hk-connect">' + esc(C.hkConnect) + "</button>" +
+      '<p class="wt-hknote">' + esc(C.hkNote) + "</p>" +
+      '<p class="wt-hklinks"><button type="button" class="pf-link" data-act="hk-sync">' + esc(C.hkHaveIt) + '</button><button type="button" class="pf-link" data-act="hk-hide">' + esc(C.hkNotNow) + "</button></p></section>";
+  }
+  // Runs the shortcut. If Safari is still showing this page a few seconds later, Shortcuts probably didn't open.
+  function hkRun() {
+    var left = false, off = function () { if (document.visibilityState === "hidden") left = true; };
+    document.addEventListener("visibilitychange", off);
+    window.addEventListener("pagehide", off);
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", off); window.removeEventListener("pagehide", off);
+      if (!left && document.visibilityState === "visible") A.toast(C.hkNoApp);
+    }, 5000);
+    location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(HK_NAME);
+  }
+  // "2026-12-08T07:10:00-08:00|182.4|lb" lines -> { "2026-12-08": { t, kg, u } }, keeping each day's first weigh-in
+  function hkParse(raw) {
+    var txt = raw, days = {};
+    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(txt); i++) { try { txt = decodeURIComponent(txt); } catch (e) { break; } }
+    txt.split(/\r?\n|;/).forEach(function (line) {
+      var f = line.split("|");
+      if (f.length < 2) return;
+      var ds = f[0].trim(), v = parseFloat(f[1].replace(",", ".").replace(/[^\d.]/g, "")), us = (f[2] || f[1]).trim().toLowerCase();
+      var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(ds), date, tm;
+      if (m) { date = m[1] + "-" + m[2] + "-" + m[3]; tm = (m[4] || "99") + ":" + (m[5] || "99"); }
+      else {
+        var t = Date.parse(ds.replace(/\s+at\s+/i, " "));
+        if (!isFinite(t)) return;
+        var d = new Date(t);
+        date = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        tm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+      var u = /kg/.test(us) ? "kg" : /\bst\b|stone/.test(us) ? "st" : "lb";
+      var kg = u === "kg" ? v : u === "st" ? v * 14 * LB : v * LB;
+      if (!(kg > 20 && kg < 700)) return;
+      if (!days[date] || tm < days[date].t) days[date] = { t: tm, kg: kg, u: u === "kg" ? "kg" : "lb" };
+    });
+    return days;
+  }
+  function hkApply() {
+    var raw = null;
+    try { raw = sessionStorage.getItem("bm.hk.in"); sessionStorage.removeItem("bm.hk.in"); } catch (e) {}
+    if (raw == null) return;
+    hkSet({ on: true, last: Date.now() });
+    var days = hkParse(raw), keys = Object.keys(days).filter(function (d) { return d <= today() && isFinite(T.dayNum(d)); });
+    var add = keys.filter(function (d) { return !S.find(d); }).map(function (d) {
+      var x = days[d]; return { date: d, weight: Math.round((x.u === "kg" ? x.kg : x.kg / LB) * 10) / 10, unit: x.u };
+    });
+    if (!add.length) { render(); A.toast(raw && !keys.length ? C.hkBad : C.hkNone); return; }
+    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function () { A.toast(C.saveFailed); });
   }
 
   // c. past weigh-ins + CSV import
@@ -552,6 +627,9 @@
     if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
     if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
     if (act === "signin") A.signIn();
+    if (act === "hk-sync") { hkRun(); return; }
+    if (act === "hk-hide") { hkSet({ hide: true }); render(); return; }
+    if (act === "hk-connect") { if (HK_LINK) location.href = HK_LINK; else A.toast(C.hkNoLink); return; }
     if (act === "copy") A.copyLink(b);
     if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
@@ -614,14 +692,16 @@
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
   // ---------- start ----------
-  var lastUser;
+  var lastUser, loaded = false;
+  document.addEventListener("bm:hk", function () { if (loaded) hkApply(); });   // weigh-ins arrived while the page was open
   function load() {
+    loaded = false;
     var wait = A.uploadingWeighins && A.uploadingWeighins();
     return Promise.resolve(wait).then(function () { return S.open(A); }).then(function () {
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); }).catch(function () {});
       charSpec = null;
-    }).then(render, function () { root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+    }).then(function () { loaded = true; render(); hkApply(); }, function () { root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
   }
   function onAuth() {
     if (!A.known()) return;

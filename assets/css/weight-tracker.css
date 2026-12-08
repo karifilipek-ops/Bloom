@@ -405,3 +405,21 @@
 .wc .wc-label.wc-lblhide { opacity: 0; }
 .wc-hmin { transition: opacity .2s ease; }
 .wc-tight .wc-hmin { opacity: 0; }
+
+/* v15: Apple Health sync */
+.wt-heart { width: 18px; height: 18px; fill: #ff2d55; flex: none; }
+.wt-hkcard { padding-top: 14px; }
+.wt-hkrow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.wt-hkicon { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid #e3e0ec; background: #fff; display: grid; place-items: center; flex: none; }
+.wt-hkicon .wt-heart { width: 28px; height: 28px; }
+.wt-hkrow p { margin: 0; font-family: var(--vt); font-size: 20px; line-height: 1.1; color: var(--ink-soft); }
+.wt-hkrow p b { display: block; font-weight: 400; font-size: 23px; color: var(--text); }
+.wt-hkbtn { margin-top: 0; }
+.wt-hknote { margin: 10px 0 0; text-align: center; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
+.wt-hklinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 10px 0 0; }
+.wt-hklinks .pf-link { font-size: 18px; text-transform: none; letter-spacing: 0; font-family: var(--vt); }
+.wt-log-closed { flex-wrap: wrap; }
+.wt-syncbtn { display: inline-flex; align-items: center; gap: 7px; font-family: var(--vt); font-size: 24px; line-height: 1; cursor: pointer; color: var(--text);
+  background: #fff; border: 1.5px solid #b9a7ec; border-radius: 14px; padding: 14px 14px 12px; min-height: 52px; }
+.wt-syncbtn:active { transform: translateY(2px); }
+.wt-hklast { flex-basis: 100%; margin: -2px 0 0; text-align: center; font-family: var(--vt); font-size: 17px; color: var(--ink-soft); }
