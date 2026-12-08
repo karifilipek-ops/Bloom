@@ -256,6 +256,7 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-ticks li { display: flex; gap: 12px; align-items: center; color: var(--hb-soft); }
 .hb-ticks svg { color: var(--hb-done-ink); flex: none; }
 .hb-center { text-align: center; }
+.hb.hb-gated { display: block; }
 .hb-gate { max-width: 460px; margin: 40px auto; text-align: center; display: grid; gap: 16px; justify-items: center; }
 .hb-gate .hb-card { width: 100%; text-align: left; display: grid; gap: 12px; }
 .hb-banner { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--hb-sel); border: 1px solid var(--hb-edge); display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }

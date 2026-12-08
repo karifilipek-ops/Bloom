@@ -119,6 +119,7 @@
   function shell(view, main, aside) {
     var cur = view === "habit" || view === "new" || view === "edit" || view === "setup" ? (view === "setup" ? "reminders" : "today") : view;
     document.body.classList.toggle("hb-form-view", view === "new" || view === "edit");
+    root.classList.remove("hb-gated");
     root.classList.toggle("hb-wide-off", !aside);
     root.innerHTML =
       '<div class="hb-side"><p class="hb-eyebrow">My Bodymath</p><p class="hb-h2">Habit tracker</p>' +
@@ -131,7 +132,7 @@
   }
 
   // ---------- gates ----------
-  function gate(html) { document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
+  function gate(html) { document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off", "hb-gated"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
   function renderUnavailable() {
     var why = ENV && ENV.reason === "config" ? "This test site isn't configured yet." : "Habits isn't available here.";
     gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(why) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
