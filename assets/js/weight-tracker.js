@@ -49,6 +49,9 @@
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
+  // The trend chart's full height: about half the screen (it starts at 58% of this and grows as the page scrolls)
+  function EXP_H() { return Math.max(320, Math.min(440, Math.round((window.innerHeight || 800) * 0.5))); }
+
   // ---------- page ----------
   function render() {
     if (!A || !A.enabled) {
@@ -342,7 +345,7 @@
       var days = rangeDays(), m = goalMode(), lastD = res.days[res.days.length - 1];
       var rKg = res.rateReady ? res.weeklyRate / 7 : lastD.filteredRate;          // kg per day
       var tail = rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, tail: tail,
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, tail: tail, height: EXP_H(), expand: { min: Math.round(EXP_H() * 0.58) },
         unitLabel: C.units[unit], startLabel: C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
     var pj = root.querySelector("#wt-proj");

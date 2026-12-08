@@ -398,3 +398,10 @@
 .wt-hook, .wt-hero .wt-intro, .wt-ctanote { text-wrap: balance; }
 .wt-ctanote { line-height: 1.3; }
 .wt-ctanote .pf-link { text-transform: none; letter-spacing: 0; font-family: var(--vt); font-size: 19px; color: var(--wt-purple, #8467d4); }
+
+/* v13: the trend chart grows as the page scrolls (the plot is squeezed by a transform; strokes stay crisp) */
+.wc-plot line, .wc-plot path, .wc-plot rect { vector-effect: non-scaling-stroke; }
+.wc .wc-label { transition: opacity .18s ease; }
+.wc .wc-label.wc-lblhide { opacity: 0; }
+.wc-hmin { transition: opacity .2s ease; }
+.wc-tight .wc-hmin { opacity: 0; }
