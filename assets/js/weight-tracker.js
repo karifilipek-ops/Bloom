@@ -56,8 +56,7 @@
     }
     recompute();
     var n = S.entries.length, h = "";
-    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p>" +
-      '<div class="seg wt-units" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></header>';
+    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
     h += whereNote();
     if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
     if (!n) h += demoCard();
@@ -107,8 +106,10 @@
       (S.entries.length ? '<button type="button" class="pf-link wt-logclose" data-act="log-close" aria-expanded="true">' + esc(C.hide) + "</button>" : "") + "</div>" +
       '<form data-form="log" novalidate><div class="wt-logrow">' +
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
-      '<label class="wt-f wt-f-w"><span>' + esc(C.weight) + " (" + esc(C.units[unit]) + ')</span><input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
-      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></label></div>' +
+      '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
+      '<div class="wt-unitseg" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
+      '<input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></div></div>' +
       '<label class="wt-f wt-notes"><span>' + esc(C.notes) + '</span><textarea id="wt-notetext" rows="2" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '">' + esc(note) + "</textarea></label>" +
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
