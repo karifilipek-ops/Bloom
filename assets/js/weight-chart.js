@@ -144,8 +144,14 @@
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
     var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-    var last = n - 1 + F;
-    function X(i) { return last === 0 ? (padL + W - padR) / 2 : padL + (W - padL - padR) * i / last; }
+    var last = n - 1 + F, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
+    // With a future the past gets a fixed share of the width and the future the rest (two scales, split at Today),
+    // so a far-off goal never squeezes the recent days.
+    function X(i) {
+      if (last === 0) return (padL + W - padR) / 2;
+      if (!fu) return padL + plotW * i / last;
+      return i <= n - 1 ? padL + pastW * i / Math.max(1, n - 1) : padL + pastW + (plotW - pastW) * (i - (n - 1)) / F;
+    }
     function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
 
@@ -211,7 +217,7 @@
     var hit = el("rect", { x: padL, y: 0, width: X(n - 1) - padL + 4, height: H, fill: "transparent", class: "wc-hit" }, svg);
     function show(clientX) {
       var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
-      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * last))), d = days[i];
+      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = days[i];
       cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
       dotT.setAttribute("cx", X(i)); dotT.setAttribute("cy", Y(conv(d.smoothed))); dotT.setAttribute("visibility", "visible");
       if (d.weighin != null) { dotW.setAttribute("cx", X(i)); dotW.setAttribute("cy", Y(conv(d.weighin))); dotW.setAttribute("visibility", "visible"); }

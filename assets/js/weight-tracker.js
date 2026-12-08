@@ -307,14 +307,14 @@
       ui.proj = { marks: marks, perDay: perWeek / 7, target: g.target, away: away, horizon: marks.length ? marks[marks.length - 1].days : 30 };
     } else {
       [30, 90].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
-      ui.proj = { marks: [{ v: trend + perWeek * 90 / 7, days: 90, goal: true }], perDay: perWeek / 7, away: false, horizon: 90 };
+      ui.proj = { marks: [{ v: trend + perWeek * 30 / 7, days: 30 }, { v: trend + perWeek * 90 / 7, days: 90 }], perDay: perWeek / 7, away: false, horizon: 90, noGoal: true };
     }
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
     if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
     return h + '<ul class="wt-predlist">' + rows.map(function (r) {
       return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
-    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(C.predictNote) + "</p></section>";
+    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(ui.proj.noGoal ? C.predictNoteNoGoal : C.predictNote) + "</p></section>";
   }
 
   // ---------- charts and character after the HTML is in place ----------
@@ -332,7 +332,7 @@
     }
     var pj = root.querySelector("#wt-proj");
     if (pj && res && ui.proj) {
-      var F = Math.max(14, Math.min(365, ui.proj.horizon)), back = Math.max(30, Math.min(120, F)), m2 = goalMode();
+      var F = Math.max(14, Math.min(365, ui.proj.horizon)), back = 14, m2 = goalMode();       // the last two weeks, then the projection
       var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
       CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,

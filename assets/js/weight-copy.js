@@ -196,6 +196,7 @@ window.BM_WEIGHT_COPY = {
   goalLabel: "Your goal",
   inWeeks: function (w) { var d = Math.round(w * 7); return d <= 1 ? "about a day" : d < 14 ? "in " + d + " days" : "in " + Math.round(w) + " weeks"; },
   predictNote: "Days to get there at your current pace. An estimate, not a promise.",
+  predictNoteNoGoal: "Where your trend would be at your current pace. An estimate, not a promise. Set a goal to see milestones.",
 
   // export
   exportCsv: "Export CSV",
