@@ -3,18 +3,16 @@
 // plays from memory.
 (function (root) {
   "use strict";
-  // v2: the 3D version (50 targets in regional lessons). v1 held the old 12-group set and is simply ignored.
-  var KEY = "bodymath.muscle-map.v2";
-  var LIMIT = { all: 12, chest_core: 8, shoulders_arms: 15, back: 7, thighs: 13, hips_glutes: 3, lower_legs: 4 };   // questions per round
-  var PREFS = { mode: ["learn", "challenge"], scope: Object.keys(LIMIT), inputMode: ["map", "locations"], model: ["male", "female"] };
-  var RECORD_KEYS = [];
-  Object.keys(LIMIT).forEach(function (k) { RECORD_KEYS.push(k + ":map", k + ":locations"); });
-  var DEFAULT_PREFS = { mode: "learn", scope: "all", inputMode: "map", model: "male" };
+  var KEY = "bodymath.muscle-map.v1";
+  var PREFS = { mode: ["learn", "challenge"], scope: ["full", "upper", "lower"], inputMode: ["map", "locations"], model: ["male", "female"] };
+  var LIMIT = { full: 12, upper: 8, lower: 4 };
+  var RECORD_KEYS = ["full:map", "upper:map", "lower:map", "full:locations", "upper:locations", "lower:locations"];
+  var DEFAULT_PREFS = { mode: "learn", scope: "full", inputMode: "map", model: "male" };
 
   function clean(raw) {
-    var out = { version: 2, preferences: {}, records: {} }, p = raw && raw.preferences || {}, r = raw && raw.records || {};
+    var out = { version: 1, preferences: {}, records: {} }, p = raw && raw.preferences || {}, r = raw && raw.records || {};
     Object.keys(PREFS).forEach(function (k) { out.preferences[k] = PREFS[k].indexOf(p[k]) >= 0 ? p[k] : DEFAULT_PREFS[k]; });
-    if (!raw || raw.version !== 2) return out;
+    if (!raw || raw.version !== 1) return out;
     RECORD_KEYS.forEach(function (k) {
       var x = r[k], max = LIMIT[k.split(":")[0]];
       if (!x || typeof x !== "object") return;
@@ -62,6 +60,6 @@
     };
   }
 
-  var API = { KEY: KEY, create: create, clean: clean, RECORD_KEYS: RECORD_KEYS, LIMIT: LIMIT };
+  var API = { KEY: KEY, create: create, clean: clean, RECORD_KEYS: RECORD_KEYS };
   if (typeof module === "object" && module.exports) module.exports = API; else root.MM_STORE = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);

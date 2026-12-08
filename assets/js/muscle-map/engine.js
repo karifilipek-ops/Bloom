@@ -3,13 +3,12 @@
 // and the rules can be unit tested in Node (tests/muscle-map.test.js).
 (function (root) {
   "use strict";
-  var C = typeof module === "object" && module.exports ? require("./content.js") : { MUSCLES: root.MM_MUSCLES, LESSONS: root.MM_LESSONS };
-  var MUSCLES = C.MUSCLES, LESSONS = C.LESSONS, BY_ID = {};
+  var MUSCLES = typeof module === "object" && module.exports ? require("./content.js") : root.MM_MUSCLES;
+  var BY_ID = {};
   MUSCLES.forEach(function (m) { BY_ID[m.id] = m; });
-  // Detailed anatomy: "all" deals 12 of the 50 targets at random; each regional lesson plays all of its targets.
-  var SCOPES = { all: MUSCLES.map(function (m) { return m.id; }) }, ROUND_SIZE = { all: 12 };
-  LESSONS.forEach(function (l) { SCOPES[l.id] = MUSCLES.filter(function (m) { return m.lesson === l.id; }).map(function (m) { return m.id; }); });
-  function roundSize(scope) { return ROUND_SIZE[scope] || SCOPES[scope].length; }
+  var UPPER = ["chest", "shoulders", "biceps", "abs", "obliques", "traps", "triceps", "lats"];
+  var LOWER = ["quads", "glutes", "hamstrings", "calves"];
+  var SCOPES = { full: MUSCLES.map(function (m) { return m.id; }), upper: UPPER, lower: LOWER };
   var MODES = ["learn", "challenge"];
 
   function shuffle(list, rng) {                      // Fisher-Yates, on a copy
@@ -28,12 +27,11 @@
   // A new round. opts: { mode, scope, ids (review subset), rng, inputMode }
   function newRound(opts) {
     var mode = MODES.indexOf(opts.mode) >= 0 ? opts.mode : "learn";
-    var scope = SCOPES[opts.scope] ? opts.scope : "all";
+    var scope = SCOPES[opts.scope] ? opts.scope : "full";
     var review = !!opts.ids;
     var pool = review ? opts.ids.filter(function (id, k, a) { return BY_ID[id] && a.indexOf(id) === k; }) : SCOPES[scope];
     if (!pool.length) throw new Error("empty round");
     var order = shuffle(pool, opts.rng);
-    if (!review) order = order.slice(0, roundSize(scope));
     return {
       phase: "answering", roundId: newId(), mode: review ? "learn" : mode, scope: scope, review: review,
       inputBucket: opts.inputMode === "locations" ? "locations" : "map",
@@ -123,7 +121,7 @@
     return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + "." + t;
   }
 
-  var API = { MUSCLES: MUSCLES, LESSONS: LESSONS, BY_ID: BY_ID, SCOPES: SCOPES, roundSize: roundSize, shuffle: shuffle, newRound: newRound, current: current, target: target,
+  var API = { MUSCLES: MUSCLES, BY_ID: BY_ID, SCOPES: SCOPES, shuffle: shuffle, newRound: newRound, current: current, target: target,
     answer: answer, showMe: showMe, next: next, setView: setView, pause: pause, resume: resume, useLocations: useLocations,
     summary: summary, timer: timer, formatTime: formatTime };
   if (typeof module === "object" && module.exports) module.exports = API; else root.MM_ENGINE = API;
