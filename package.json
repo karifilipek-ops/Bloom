@@ -6,6 +6,6 @@
     "@supabase/supabase-js": "2.119.0"
   },
   "scripts": {
-    "test": "node tests/trend.test.js"
+    "test": "node tests/trend.test.js && node tests/muscle-map.test.js"
   }
 }

@@ -16,6 +16,14 @@
     return ACCOUNTS_LIVE || !liveHost || sticky;
   })();
 
+  // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
+  // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
+  //        just say "not available yet" (no override), and nothing links to them: no menu entry, no tool listing,
+  //        no sitemap entry. Flip to true only when Tony approves the public launch (see learn/README.md).
+  var LEARN_LIVE = false;
+  window.BM_LEARN_ON = LEARN_LIVE || !/^(www\.)?bodymath\.io$/.test(location.hostname);
+  // ==============================================================================================================
+
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
   // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
   var qp = new URLSearchParams(location.search);

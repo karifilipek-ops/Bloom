@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn | Bodymath</title>
+  <meta name="robots" content="noindex, nofollow"><!-- unpublished preview: remove at launch (learn/README.md) -->
+  <meta name="description" content="Quick games for learning the body you train.">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/jersey10-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+  <link rel="stylesheet" href="/assets/css/muscle-map.css">
+</head>
+<body class="clean">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <div class="mm" id="learn">
+      <header class="mm-head"><h1>Learn</h1><p class="mm-sub">Quick games for the body you train.</p></header>
+      <article class="mm-card mm-hubcard" aria-labelledby="mm-card-h">
+        <div class="mm-teaser" aria-hidden="true"><img id="mm-hub-front" src="/assets/img/muscle-map/male-front.webp?v=1" alt="" width="360" height="865"><img id="mm-hub-back" src="/assets/img/muscle-map/male-back.webp?v=1" alt="" width="360" height="865"></div>
+        <div>
+          <h2 id="mm-card-h">Muscle Map</h2>
+          <p>Find the muscles you train</p>
+          <a class="btn" href="/learn/muscle-map/">Play</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script src="/assets/js/muscle-map/store.js"></script>
+  <script>
+    (function () {   // before launch the live site shows nothing here (layout.js LEARN_LIVE); previews show the card
+      var el = document.getElementById("learn");
+      if (!window.BM_LEARN_ON) { el.innerHTML = '<div class="mm-card mm-center"><p>Learn isn&rsquo;t available yet.</p><p><a class="btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
+      var model = window.MM_STORE.create().prefs().model;   // the model you picked last time
+      document.getElementById("mm-hub-front").src = "/assets/img/muscle-map/" + model + "-front.webp?v=1";
+      document.getElementById("mm-hub-back").src = "/assets/img/muscle-map/" + model + "-back.webp?v=1";
+    })();
+  </script>
+</body>
+</html>
