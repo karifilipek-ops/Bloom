@@ -55,7 +55,7 @@
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
       return;
     }
-    LAND = S.mode === "local" && !S.entries.length && !ui.tryLocal;
+    LAND = S.mode === "local" && !S.entries.length;
     if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
@@ -99,16 +99,15 @@
 
   // a2. the landing page: what it is, why it helps, the real chart on example data, what it does, sign up
   function landing() {
-    var cta = function (more) {
+    var cta = function () {
       return '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="signin">' + esc(C.landCta) + "</button>" +
-        '<p class="wt-ctanote">' + esc(C.landCtaNote) + "</p>" +
-        (more ? '<p class="wt-ctanote"><button type="button" class="pf-link" data-act="try-local">' + esc(C.landTry) + "</button></p>" : "") + "</div>";
+        '<p class="wt-ctanote">' + esc(C.landCtaNote) + "</p></div>";
     };
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
-      (IN_APP ? whereNote() : "") + cta(true) + card +
+      (IN_APP ? whereNote() : "") + cta() + card +
       '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
-      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta(false);
+      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta();
   }
 
   // b. log a weigh-in: date, weight, notes. Nothing else.
@@ -495,7 +494,6 @@
     if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
     if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
     if (act === "signin") A.signIn();
-    if (act === "try-local") { ui.tryLocal = true; ui.logOpen = true; ui.range = "30"; window.scrollTo(0, 0); render(); return; }
     if (act === "copy") A.copyLink(b);
     if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }

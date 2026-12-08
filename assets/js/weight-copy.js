@@ -12,7 +12,6 @@ window.BM_WEIGHT_COPY = {
   landIntro: "Capture daily fluctuations to calculate your weight trends, make more informed adjustments, and better predict when you could reach your goals.",
   landCta: "Create a profile",
   landCtaNote: "Sign in with Google. Your history stays in your profile.",
-  landTry: "Or try it on this device first",
   landExample: "Example",
   landWhyTitle: "What it does",
   landPoints: [
