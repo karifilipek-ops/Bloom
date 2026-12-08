@@ -28,7 +28,8 @@ window.BM_WEIGHT_COPY = {
   weight: "Weight",
   addNote: "Add a note",
   hideNote: "Hide note",
-  notePlaceholder: "Anything worth remembering (optional)",
+  notes: "Notes",
+  notePlaceholder: "Optional: late dinner, travel, bad sleep…",
   save: "Save",
   saving: "Saving…",
   saved: "Weigh-in saved.",
@@ -69,6 +70,12 @@ window.BM_WEIGHT_COPY = {
 
   // trend card
   trendTitle: "Trend weight",
+  unitPerWeek: function (u) { return u + " per week"; },
+  low30: "30-day low",
+  daysAgo: function (n) { return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; },
+  chartRange: "Chart range",
+  legendGood: "Toward goal",
+  legendBad: "Away",
   latest: function (w, day) { return "Last weigh-in: " + w + " on " + day; },
   perWeek: "per week",
   rateLocked: function (more, days) {
@@ -108,11 +115,17 @@ window.BM_WEIGHT_COPY = {
   targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
   rangeBad: "The first number should be lower than the second.",
 
-  // milestone card
+  // progress card
+  progressTitle: { lose: "Weight loss progress", gain: "Weight gain progress", maintain: "Staying in range" },
+  milestoneN: function (n, total) { return "Milestone " + n + " of " + total; },
+  weekAgo: "1 week ago",
+  complete: "complete",
+  toGo: "to go",
+  stepLine: function (w) { return "a milestone every " + w; },
   milestoneTitle: "Next milestone",
   milestoneNext: function (w) { return "Next: " + w; },
   milestoneToGo: function (amt, pct) { return amt + " to go · " + pct + "% of this step"; },
-  milestoneDone: function (done, total) { return done + " of " + total + " milestones reached"; },
+  milestoneDone: function (done, total) { return done + " of " + total + " milestones completed"; },
   goalReached: "You’ve reached your target.",
   targetLine: function (w) { return "Target: " + w; },
   inRange: function (days) { return days <= 1 ? "Your trend is inside your range." : "Your trend has been inside your range for " + days + " days."; },
@@ -130,7 +143,7 @@ window.BM_WEIGHT_COPY = {
 
   // chart card
   chartTitle: "Chart",
-  ranges: { "1M": "1M", "3M": "3M", "6M": "6M", "1Y": "1Y", All: "All" },
+  ranges: { "7": "7 days", "30": "30 days", "90": "90 days", "365": "1 year", All: "All" },
   legendScale: "Weigh-in",
   legendTrend: "Trend",
   legendSwing: "Normal swing",
@@ -140,12 +153,26 @@ window.BM_WEIGHT_COPY = {
 
   // logbook
   logbookTitle: "Logbook",
-  colDate: "Date", colWeighin: "Weigh-in", colTrend: "Trend", colRate: "Weekly", colNote: "Note",
+  colDate: "Date", colWeighin: "Recorded", colTrend: "Moving average", colRate: "Weekly rate", colNote: "Notes",
   edit: "Edit",
   del: "Delete",
   confirmDelete: function (day) { return "Delete the weigh-in from " + day + "?"; },
   deleted: "Weigh-in deleted.",
   showMore: "Show more",
+
+  // predictions
+  predictTitle: "Predictions",
+  predWeight: "Weight",
+  currentRate: "Current rate",
+  overallRate: "Overall rate",
+  overallSoon: "Your overall rate shows after two weeks of weigh-ins.",
+  predictLead: function (r) { return "At " + r + " a week, here’s when your trend gets there:"; },
+  notToward: "At this rate your trend isn’t heading toward your goal yet, so there’s no date to show.",
+  nextMilestone: "Next milestone",
+  milestoneLabel: function (n) { return "Milestone " + n; },
+  goalLabel: "Your goal",
+  inWeeks: function (w) { var d = Math.round(w * 7); return d <= 1 ? "about a day" : d < 14 ? "in " + d + " days" : "in " + Math.round(w) + " weeks"; },
+  predictNote: "Estimates from your trend so far. Real progress is rarely a straight line.",
 
   // export
   exportCsv: "Export CSV",
