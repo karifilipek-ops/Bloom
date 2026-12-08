@@ -23,7 +23,7 @@ You type every secret into the Supabase or Vercel dashboards yourself. Don't pas
 1. supabase.com → New project → name it e.g. `bodymath-habits-staging` (free plan is fine for testing).
 2. **SQL Editor** → paste and run `001_habits.sql`. (Safe to run again after updates.)
 3. **Authentication → URL Configuration**
-   - Site URL: your stable staging URL (step 3), e.g. `https://trainbloom-calculators-git-claude-gallant-sagan-rn0rsd-bloom-f5b2.vercel.app` (check the exact host in Vercel).
+   - Site URL: your stable staging URL (see "Stable URL" in step 3), `https://<staging host>`.
    - Redirect URLs: `https://<staging host>/habits/` and `http://localhost:8790/habits/`.
 4. **Authentication → Emails → Magic Link** template: make sure the body includes `{{ .Token }}` (the 6-digit code). The Home Screen app signs in with that code, because a Google redirect can't return into an installed web app.
 5. Optional, Google sign-in in Safari: **Authentication → Providers → Google**, using the same Google OAuth client as production. In Google Cloud Console, add `https://<staging-ref>.supabase.co/auth/v1/callback` to that client's authorized redirect URIs.
@@ -43,7 +43,7 @@ Vercel → project → Settings → Environment Variables. For each one, tick **
 
 | Name | Value |
 |---|---|
-| `HABITS_ALLOWED_HOSTS` | the stable staging host, no `https://` (the branch URL, e.g. `trainbloom-calculators-git-claude-gallant-sagan-rn0rsd-bloom-f5b2.vercel.app`) |
+| `HABITS_ALLOWED_HOSTS` | the stable staging host, no `https://` (the branch URL from Vercel, copied exactly) |
 | `HABITS_SUPABASE_URL` | staging project URL |
 | `HABITS_SUPABASE_PUBLISHABLE_KEY` | staging publishable key |
 | `HABITS_SUPABASE_SECRET_KEY` | staging **secret** key (server only) |
@@ -55,7 +55,7 @@ Vercel → project → Settings → Environment Variables. For each one, tick **
 
 Then redeploy the branch (Deployments → latest → Redeploy).
 
-**Stable URL.** Use the branch URL (Vercel → Deployments → a deployment of this branch → Domains). It stays the same across commits, unlike the per-commit URLs. The iPhone app, the Supabase redirect URLs and the scheduler all point at it.
+**Stable URL.** Use the branch URL: Vercel → Deployments → open a deployment of `claude/gallant-sagan-rn0rsd` → Domains → the one containing `-git-`. Copy it exactly (Vercel shortens long branch names and adds a hash, so it can't be guessed). It stays the same across commits, unlike the per-commit URLs. The iPhone app, the Supabase redirect URLs and the scheduler all point at it.
 
 ### 4. Enroll your account
 1. Open `https://<staging host>/habits/`, sign in once (email code or Google). You'll see "No access", which is correct.
