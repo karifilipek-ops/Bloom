@@ -744,7 +744,6 @@ body.clean .goal-target { background: var(--lav-soft); border: 2px solid var(--a
 body.clean .goal-target .v { font-size: clamp(56px, 15vw, 72px); }
 /* "Try moving more first": a light tint of the same red as the form errors */
 body.clean .callout-warn { background: var(--err-soft); border-color: #efb3bb; }
-body.clean .callout-warn strong { color: #a8364b; }   /* the same red as a low daily target */
 
 /* ---------- education and FAQ: one sentence visible, the rest expandable; FAQ is a flat accordion ---------- */
 body.clean .learn-h { text-align: left; }
