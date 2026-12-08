@@ -814,6 +814,7 @@ body.clean .pace-seg { margin: 4px 0 12px; }
 body.clean .goal-pace .goal-rate, body.clean .goal-pace .goal-dot { display: none; }
 body.clean input[hidden] { display: none !important; }   /* the pace range input stays in the page for the maths, never shown */
 body.clean .goal-pace .goal-line { margin-bottom: 12px; }
+body.clean .goal-pace .goal-k { font-size: 22px; }   /* "Weight-loss pace": a step bigger than the field labels */
 
 /* FAQ and "How this is calculated": the site's pixel font throughout. Questions in caps, answers in normal case. */
 body.clean .faq summary, body.clean .method summary {
