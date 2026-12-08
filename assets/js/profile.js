@@ -21,7 +21,6 @@
     diet_length: { name: "Diet length calculator", url: "/how-long-should-i-diet-calculator/" }
   };
   var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
-  var GOAL = { cut: "Lose weight", bulk: "Bulk", recomp: "Recomp" };
   function unitOf(i) { return i && i.units === "metric" ? "kg" : "lb"; }
   function num(t) { var m = String(t == null ? "" : t).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
   function decimals(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1; }
@@ -96,19 +95,6 @@
   ];
   // Smaller "Estimated" rows: shown only once that calculator has been saved; tap for history.
   var EXTRAS = [
-    { key: "creatine", place: "goals", label: "Creatine", url: "/creatine-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "creatine" && r.results && r.results.r_dose; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_dose, unit: "g / day", based: [r.results.r_scoop, inputsLine(r)].filter(Boolean).join(" · "), row: r };
-        });
-      } },
-    { key: "diet", place: "goals", label: "Diet length", url: "/how-long-should-i-diet-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "diet_length" && r.results && r.results.r_weeks; }).map(function (r) {
-          var i = r.inputs || {};
-          return { date: calcDate(r), text: r.results.r_weeks, unit: "weeks", based: [r.results.r_fat_s, i.weight != null ? i.weight + " " + unitOf(i) : ""].filter(Boolean).join(" · "), row: r };
-        });
-      } },
     { key: "muscle", place: "stats", label: "Muscle gain potential", url: "/muscle-gain-potential-calculator/",
       entries: function (d) {
         return d.rows.filter(function (r) { return r.calculator === "muscle_gain" && r.results && r.results.r_pct; }).map(function (r) {
@@ -223,7 +209,7 @@
         ? '<button type="button" class="pf-goal" data-hist="g:' + x.g.key + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">' + esc(e.text) + '</span><span class="pf-u">' + x.g.unit + "</span></button>"
         : '<a class="pf-goal pf-empty" href="' + x.g.url + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">?</span><span class="pf-find">Find out</span></a>';
     });
-    html += "</div>" + goalDetails(stats[0].es) + wrapExtras(extraRows("goals")) + "</section>";
+    html += "</div>" + goalDetails(stats[0].es) + "</section>";
 
     // your stats
     html += '<section class="pf-box"><div class="pf-box-h"><h2>Your stats</h2><span class="pf-count">' + filled + " of 6 filled</span></div><div class=\"pf-stats\">";
@@ -260,47 +246,29 @@
   }
 
   function wrapExtras(h) { return h ? '<div class="pf-extras">' + h + "</div>" : ""; }
+  // One line: the goal weight (or range), with Edit. How far there is to go lives on the tracker.
   function goalDetails(weightEntries) {
-    var tdee = data.rows.filter(function (r) { return r.calculator === "tdee"; })[0];
-    var goalLine = "";
-    if (tdee) {
-      var g = GOAL[(tdee.inputs || {}).goal], pace = (tdee.results || {}).g_sub || "";
-      pace = pace.replace(/[−+-]\s*/g, "").replace(/ per week/i, " / week").replace(/^About/, "about");
-      goalLine = g ? g + (pace ? ", " + pace : "") : "";
-    }
-    var h = '<div class="pf-details">';
-    h += '<div class="pf-row"><span>Goal</span><b>' + (goalLine ? esc(goalLine) : '<a href="/calorie-calculator-tdee/">Set it in the TDEE calculator</a>') + "</b></div>";
-    var wg = prof.weight_goal, wu = prof.weight_goal_unit, tr = trendNow();
-    var current = tr ? { value: tr.value, unit: tr.unit, trend: true } : weightEntries[0];
+    var h = '<div class="pf-details">', wg = prof.weight_goal, wu = prof.weight_goal_unit;
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null && !ui.editingGoal) {
-      var lo = +prof.goal_range_low, hi = +prof.goal_range_high, inside = "";
-      if (current) {
-        var cv = P.toUnit(current.value, current.unit, wu);
-        inside = P.fmtNum(cv, 1) + " " + wu + (current.trend ? " trend, " : " now, ") + (cv < lo ? P.fmtNum(lo - cv, 1) + " " + wu + " below your range" : cv > hi ? P.fmtNum(cv - hi, 1) + " " + wu + " above your range" : "inside your range");
-      }
-      return h + '<div class="pf-row"><span>Weight range</span><b>' + esc(P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi)) + " " + wu) +
-        ' <a class="pf-edit" href="/trending-weight-tracker/">Edit</a></b></div>' + (inside ? '<p class="pf-sub">' + esc(inside) + "</p>" : "") + "</div>";
+      var lo = +prof.goal_range_low, hi = +prof.goal_range_high;
+      return h + '<div class="pf-row"><span>Goal weight</span><b>' + esc(P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi)) + " " + wu) +
+        ' <a class="pf-edit" href="/trending-weight-tracker/">Edit</a></b></div></div>';
     }
     if (ui.editingGoal) {
       var unit = wu || (weightEntries[0] && weightEntries[0].unit) || "lb";
-      h += '<form class="pf-goalform" data-form="goal"><label for="pf-goal-in">Weight goal</label><div class="pf-inrow">' +
+      h += '<form class="pf-goalform" data-form="goal"><label for="pf-goal-in">Goal weight</label><div class="pf-inrow">' +
         '<input id="pf-goal-in" type="number" inputmode="decimal" min="1" max="1499" step="0.1" value="' + (wg != null ? esc(wg) : "") + '" required>' +
         '<select id="pf-goal-unit" aria-label="Unit"><option value="lb"' + (unit === "lb" ? " selected" : "") + '>lb</option><option value="kg"' + (unit === "kg" ? " selected" : "") + ">kg</option></select></div>" +
         '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">Save</button><button type="button" class="pf-mini" data-act="goal-cancel">Cancel</button>' +
         (wg != null ? '<button type="button" class="pf-mini" data-act="goal-clear">Remove goal</button>' : "") + "</div></form>";
     } else if (wg != null) {
-      var cur = current, sub = "";
-      if (cur) {
-        var now = P.toUnit(cur.value, cur.unit, wu), diff = Math.abs(now - wg);
-        sub = P.fmtNum(now, decimals(Math.round(now * 10) / 10)) + " " + wu + (cur.trend ? " trend, " : " now, ") + (diff < 0.05 ? "at your goal" : P.fmtNum(diff, decimals(Math.round(diff * 10) / 10)) + " " + wu + " to go");
-      } else sub = "Log your weight to see how far there is to go.";
-      h += '<div class="pf-row"><span>Weight goal</span><b>' + esc(P.fmtNum(wg, decimals(+wg)) + " " + wu) + ' <button type="button" class="pf-edit" data-act="goal-edit">Edit</button></b></div>' +
-        '<p class="pf-sub">' + esc(sub) + "</p>";
+      h += '<div class="pf-row"><span>Goal weight</span><b>' + esc(P.fmtNum(wg, decimals(+wg)) + " " + wu) + ' <button type="button" class="pf-edit" data-act="goal-edit">Edit</button></b></div>';
     } else {
-      h += '<div class="pf-row"><span>Weight goal</span><b><button type="button" class="pf-edit" data-act="goal-edit">Set a weight goal</button></b></div>';
+      h += '<div class="pf-row"><span>Goal weight</span><b><button type="button" class="pf-edit" data-act="goal-edit">Set a goal weight</button></b></div>';
     }
     return h + "</div>";
   }
+
 
   // ---------- history sheet ----------
   var sheet = null, sheetKey = null, confirmId = null;
