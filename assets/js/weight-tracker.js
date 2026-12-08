@@ -9,8 +9,8 @@
   if (!root) return;
   var C = window.BM_WEIGHT_COPY, S = window.BMWeightStore, T = window.BMTrend, P = window.BMProfile, CH = window.BMWeightChart;
   var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null;
-  var ui = { range: "90", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 40, pastRows: 3, imp: null, notice: false, pred: "current" };
-  var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365, All: Infinity };
+  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current" };
+  var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
   var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
 
@@ -122,25 +122,31 @@
     return h;
   }
 
-  // d1. trend weight: the number, this week's rate, and the main chart
+  // d1. weight trend: trend, latest, this week's rate, the change over the range, and the chart
+  function rangeDays() { var nDays = RANGES[ui.range]; return isFinite(nDays) ? res.days.slice(-nDays) : res.days; }
+  function changeWords(kg) {
+    var v = fromKg(kg) - fromKg(0);
+    if (Math.abs(v) < 0.05) return C.noChange;
+    return fmt(Math.abs(v)) + " " + C.units[unit] + " " + (v < 0 ? C.down : C.up);
+  }
   function trendCard() {
-    var latest = res.latest, rate = res.rateReady ? res.weeklyRate : null;
-    var month = res.days.slice(-30), low = null;
-    month.forEach(function (d) { if (d.weighin != null && (low == null || d.weighin <= low.weighin)) low = d; });
-    var ago = low ? T.dayNum(today()) - T.dayNum(low.date) : 0;
-    var pill = rate == null ? '<p class="wt-sub">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>"
-      : '<p class="wt-rateline"><span class="' + pillClass(rate) + '">' + esc(rateTxt(rate)) + "</span> " + esc(C.unitPerWeek(C.units[unit])) + "</p>";
-    return '<section class="pf-box wt-trend"><div class="pf-box-h"><h2>' + esc(C.trendTitle) + "</h2></div>" +
-      '<div class="wt-trendtop"><div><div class="wt-big">' + esc(fmtKg(res.trend)) + "</div>" + pill + "</div>" +
-      '<dl class="wt-stats"><div><dt>' + esc(C.latestWeighin) + "</dt><dd>" + esc(fmt(fromKg(latest.kg))) + "</dd><small>" + esc(dayLabel(latest.date)) + "</small></div>" +
-      (low ? "<div><dt>" + esc(C.low30) + "</dt><dd>" + esc(fmt(fromKg(low.weighin))) + "</dd><small>" + esc(C.daysAgo(ago)) + "</small></div>" : "") + "</dl></div>" +
+    var latest = res.latest, rate = res.rateReady ? res.weeklyRate : null, days = rangeDays();
+    var change = days[days.length - 1].smoothed - days[0].smoothed;
+    var rateCell = rate == null ? '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="wt-soon">' + esc(C.soon) + "</b></div>"
+      : '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="' + dirClass(rate) + '">' + esc(signedNum(rate)) + " <small>" + esc(C.units[unit] + " / " + C.wk) + "</small></b></div>";
+    return '<section class="pf-box wt-trend"><div class="wt-th"><h2>' + esc(C.trendTitle) + "</h2>" +
+      (days.length > 1 ? '<span class="wt-chg">' + esc(changeWords(change)) + "</span>" : "") + "</div>" +
+      '<div class="wt-statrow"><div class="wt-st"><span>' + esc(C.trendNow) + "</span><b>" + esc(fmt(fromKg(res.trend))) + " <small>" + esc(C.units[unit]) + "</small></b></div>" +
+      '<div class="wt-st"><span>' + esc(C.latestShort) + "</span><b>" + esc(fmt(fromKg(latest.kg))) + " <small>" + esc(C.units[unit]) + "</small></b></div>" + rateCell + "</div>" +
+      (rate == null ? '<p class="wt-sub">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>" : "") +
       (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : "") +
       '<div class="wt-chart wt-main" id="wt-chart"></div>' +
-      '<div class="seg wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
-      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div>" +
-      '<p class="wt-legend"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '<span class="wt-l-branch"></span>' + esc(C.legendScale) +
-      (goalMode() === "lose" || goalMode() === "gain" ? '<span class="wt-l-good"></span>' + esc(C.legendGood) + '<span class="wt-l-bad"></span>' + esc(C.legendBad) : "") + "</p></section>";
+      '<p class="wt-legend"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '<span class="wt-l-branch"></span>' + esc(C.legendDaily) +
+      '<span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</p>" +
+      '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
+      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div></section>";
   }
+  function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
 
   // d2. goal / next milestone
   function goalNumbers() {
@@ -224,26 +230,23 @@
       (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
   }
 
-  // d3. logbook, by month: date, recorded, moving average (trend), weekly rate, notes
-  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  // d3. logbook, by month: date, weight, trend. The newest weigh-in is highlighted. Tap a date to edit or delete.
   function logbookCard() {
     var list = S.entries.slice().reverse().slice(0, ui.logLimit), months = [], cur = null;
     list.forEach(function (e) { var k = e.date.slice(0, 7); if (!cur || cur.k !== k) { cur = { k: k, rows: [] }; months.push(cur); } cur.rows.push(e); });
-    var h = '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>";
+    var h = '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
     months.forEach(function (m) {
       var label = new Date(m.k + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      h += '<h3 class="wt-month">' + esc(label) + '</h3><table class="wt-table"><thead><tr><th>' + esc(C.colDate) + "</th><th>" + esc(C.colWeighin) + "</th><th>" + esc(C.colTrend) +
-        "</th><th>" + esc(C.colRate) + "</th><th>" + esc(C.colNote) + "</th></tr></thead><tbody>";
+      h += '<h3 class="wt-month">' + esc(label) + '</h3><table class="wt-table"><thead><tr><th>' + esc(C.colDate) + "</th><th>" + esc(C.colWeighin) + "</th><th>" + esc(C.colTrend) + "</th></tr></thead><tbody>";
       m.rows.forEach(function (e) {
         var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
-        var dt = new Date(e.date + "T12:00:00"), open = ui.openRow === e.date;
-        var rate = res.rateReady && d ? d.rate * 7 : null;
-        h += '<tr class="wt-row' + (open ? " open" : "") + '"><td><button type="button" class="wt-daybtn" data-act="row" data-date="' + e.date + '" aria-expanded="' + open + '" aria-label="' + esc(dayLabel(e.date, true)) + '"><b>' + e.date.slice(8) + "</b><small>" + WD[dt.getDay()] + "</small></button></td>" +
-          '<td class="wt-num">' + esc(fmt(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-num">' + (d ? esc(fmt(fromKg(d.smoothed))) : "") + "</td>" +
-          "<td>" + (rate != null ? '<span class="' + pillClass(rate) + '">' + esc(rateTxt(rate)) + "</span>" : '<span class="wt-muted">—</span>') + "</td>" +
-          '<td class="wt-notecell">' + esc(note) + "</td></tr>";
+        var open = ui.openRow === e.date, cls = (firstRow ? " latest" : "") + (open ? " open" : "");
+        firstRow = false;
+        h += '<tr class="wt-row' + cls + '"><td><button type="button" class="wt-daybtn" data-act="row" data-date="' + e.date + '" aria-expanded="' + open + '">' +
+          esc(dayLabel(e.date)) + (note ? '<span class="wt-hasnote" aria-label="' + esc(C.hasNote) + '" title="' + esc(note) + '">✎</span>' : "") + "</button></td>" +
+          "<td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-trendcell">' + (d ? esc(fmtKg(d.smoothed)) : "") + "</td></tr>";
         if (open) {
-          h += '<tr class="wt-ask"><td colspan="5">' + (note ? '<p class="wt-fullnote">' + esc(note) + "</p>" : "") +
+          h += '<tr class="wt-ask"><td colspan="3">' + (note ? '<p class="wt-fullnote">' + esc(note) + "</p>" : "") +
             (ui.confirmDel === e.date
               ? esc(C.confirmDelete(dayLabel(e.date, true))) + ' <button type="button" class="pf-mini pf-danger" data-act="del-yes" data-date="' + e.date + '">' + esc(C.del) + '</button> <button type="button" class="pf-mini" data-act="del-no">' + esc(C.cancel) + "</button>"
               : '<button type="button" class="pf-mini" data-act="edit" data-date="' + e.date + '">' + esc(C.edit) + '</button> <button type="button" class="pf-mini" data-act="del" data-date="' + e.date + '">' + esc(C.del) + "</button>") + "</td></tr>";
@@ -254,33 +257,30 @@
     return h + (S.entries.length > ui.logLimit ? '<p class="wt-center"><button type="button" class="pf-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
   }
 
-  // d4. predictions: when the trend reaches the next milestones at the current or overall rate
+  // d4. predictions, small: the next milestone and the goal (or 4 and 12 weeks out) at the current or overall rate
   function predictCard() {
     var cur = res.rateReady ? res.weeklyRate : null, first = res.days[0], spanW = (res.days.length - 1) / 7;
     var overall = res.rateReady && spanW >= 2 ? (res.trend - first.smoothed) / spanW : null;
     var rate = ui.pred === "overall" ? overall : cur;
-    var tab = function (k, label, v) { return '<button type="button" data-pred="' + k + '" aria-pressed="' + (ui.pred === k) + '"><span>' + esc(label) + "</span><b>" + (v != null ? esc(rateTxt(v)) : "—") + "</b></button>"; };
-    var h = '<section class="pf-box wt-predict"><div class="pf-box-h"><h2>' + esc(C.predictTitle) + "</h2></div>" +
-      '<div class="seg wt-predtabs" role="group" aria-label="' + esc(C.predictTitle) + '">' + tab("current", C.currentRate, cur) + tab("overall", C.overallRate, overall) + "</div>";
-    if (rate == null) return h + '<p class="pf-note">' + esc(res.rateReady ? C.overallSoon : C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
+    var tab = function (k, label) { return '<button type="button" data-pred="' + k + '" aria-pressed="' + (ui.pred === k) + '">' + esc(label) + "</button>"; };
+    var h = '<section class="pf-box wt-predict"><div class="wt-th"><h2>' + esc(C.predictTitle) + '</h2><div class="wt-predtabs" role="group" aria-label="' + esc(C.predictBasis) + '">' +
+      tab("current", C.currentRate) + tab("overall", C.overallRate) + "</div></div>";
+    if (rate == null) return h + '<p class="wt-prednote">' + esc(res.rateReady ? C.overallSoon : C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
     var perWeek = fromKg(rate) - fromKg(0), trend = fromKg(res.trend), g = goalNumbers(), rows = [], t0 = T.dayNum(today());
-    var when = function (weeks) { var n = t0 + Math.round(weeks * 7); return { day: dayLabel(T.dateStr(n), true), rel: C.inWeeks(weeks) }; };
-    h += '<p class="wt-predlead">' + esc(C.predictLead(rateTxt(rate) + " " + C.units[unit])) + "</p>";
+    var when = function (weeks) { return dayLabel(T.dateStr(t0 + Math.round(weeks * 7)), weeks > 40); };
+    var lead = '<p class="wt-predrate">' + esc(C.atRate(signedNum(rate) + " " + C.units[unit] + " / " + C.wk)) + "</p>";
     if ((g.mode === "lose" || g.mode === "gain") && g.target != null) {
       var p = progress(g, trend);
-      if (p.wrongSide || p.reached >= p.stones.length) return h + '<p class="pf-note">' + esc(p.wrongSide ? C.targetWrongSide(g.mode) : C.goalReached) + "</p></section>";
-      var down = g.mode === "lose";
-      if (down ? perWeek > -0.05 : perWeek < 0.05) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
-      p.stones.slice(p.reached).forEach(function (x, k, arr) {
-        var weeks = (x - trend) / perWeek;
-        if (weeks > 0 && weeks < 260 && rows.length < 6) rows.push([fmtW(x), k === arr.length - 1 ? C.goalLabel : k === 0 ? C.nextMilestone : C.milestoneLabel(p.reached + k + 1), when(weeks)]);
-      });
+      if (p.wrongSide || p.reached >= p.stones.length) return h + '<p class="wt-prednote">' + esc(p.wrongSide ? C.targetWrongSide(g.mode) : C.goalReached) + "</p></section>";
+      if (g.mode === "lose" ? perWeek > -0.05 : perWeek < 0.05) return h + lead + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
+      var w1 = (p.next - trend) / perWeek, w2 = (g.target - trend) / perWeek;
+      rows.push([C.nextMilestone, fmtW(p.next), w1 > 0 && w1 < 520 ? when(w1) : "—"]);
+      if (p.stones.length - p.reached > 1) rows.push([C.goalLabel, fmtW(g.target), w2 > 0 && w2 < 520 ? when(w2) : "—"]);
     } else {
-      [4, 8, 12].forEach(function (wk) { rows.push([fmtW(trend + perWeek * wk), C.inWeeks(wk), when(wk)]); });
+      [4, 12].forEach(function (wk) { var lbl = C.inWeeks(wk); rows.push([lbl.charAt(0).toUpperCase() + lbl.slice(1), fmtW(trend + perWeek * wk), when(wk)]); });
     }
-    h += '<table class="wt-predtable"><thead><tr><th>' + esc(C.predWeight) + "</th><th>" + esc(C.colDate) + "</th></tr></thead><tbody>" +
-      rows.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b><small>" + esc(r[1]) + '</small></td><td class="wt-r"><b>' + esc(r[2].day) + "</b><small>" + esc(r[2].rel) + "</small></td></tr>"; }).join("") + "</tbody></table>";
-    return h + '<p class="pf-note">' + esc(C.predictNote) + "</p></section>";
+    return h + lead + '<ul class="wt-predlist">' + rows.map(function (r) { return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span><b>" + esc(r[2]) + "</b></li>"; }).join("") + "</ul>" +
+      '<p class="wt-prednote">' + esc(C.predictNote) + "</p></section>";
   }
 
   // ---------- charts and character after the HTML is in place ----------
@@ -292,8 +292,9 @@
     if (demo) { var dd = demoDays(); CH.draw(demo, Object.assign({}, base, { days: dd.days, swing: ui.demo === "trend" ? dd.swing : null, showTrend: ui.demo === "trend", showRaw: true, interactive: true, label: C.demoLabel })); }
     var big = root.querySelector("#wt-chart");
     if (big && res) {
-      var nDays = RANGES[ui.range], days = isFinite(nDays) ? res.days.slice(-nDays) : res.days, m = goalMode();
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle }));
+      var days = rangeDays(), m = goalMode();
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle,
+        unitLabel: C.units[unit], startLabel: C.startAt(fmtW(fromKg(days[0].smoothed))), changeLabel: days.length > 1 ? changeWords(days[days.length - 1].smoothed - days[0].smoothed) : "" }));
     }
     var wk = root.querySelector("#wt-walker");
     if (walker) { walker.stop(); walker = null; }
@@ -453,7 +454,7 @@
     if (act === "del-no") { ui.confirmDel = null; render(); }
 
     if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
-    if (act === "more") { ui.logLimit += 60; render(); }
+    if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });
   var pastKeep = [];

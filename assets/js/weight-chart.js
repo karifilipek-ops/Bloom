@@ -115,63 +115,60 @@
     host.classList.add("wc");
     var days = o.days || [];
     if (!days.length) return { destroy: function () {} };
-    var W = Math.max(260, Math.round(host.clientWidth || 320)), H = o.height || 260;
-    var padL = 42, padR = 10, padT = 12, padB = 26, conv = o.conv, n = days.length, id = "wcz" + (++uid);
+    var W = Math.max(260, Math.round(host.clientWidth || 320)), H = o.height || 280;
+    var conv = o.conv, n = days.length, id = "wcz" + (++uid), u = o.unitLabel ? " " + o.unitLabel : "";
+    var padL = u ? 60 : 42, padR = 6, padT = 14, padB = 30;
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
-    var pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
     function X(i) { return n === 1 ? (padL + W - padR) / 2 : padL + (W - padL - padR) * i / (n - 1); }
     function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
 
+    // a few quiet horizontal lines with weights, and three dates (start, middle, end) with faint verticals
     var step = niceStep(hi - lo, 5);
     for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) {
       el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, svg);
-      el("text", { x: padL - 6, y: Y(t) + 4, class: "wc-label", "text-anchor": "end" }, svg).textContent = +t.toFixed(1);
+      el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg).textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
     }
-    // x labels: weekdays for a week, month starts for longer ranges, else the first and last day
-    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["S", "M", "T", "W", "T", "F", "S"];
-    var xl = [];
-    if (n <= 8) days.forEach(function (d, i) { xl.push([i, WD[new Date(d.date + "T12:00:00").getDay()]]); });
-    else {
-      days.forEach(function (d, i) { if (d.date.slice(8) === "01") xl.push([i, MON[+d.date.slice(5, 7) - 1] + (d.date.slice(5, 7) === "01" ? " " + d.date.slice(0, 4) : "")]); });
-      if (xl.length > 7) xl = xl.filter(function (x, k) { return k % Math.ceil(xl.length / 6) === 0; });
-      if (!xl.length) xl = [[0, o.fmtDay(days[0].date)], [n - 1, o.fmtDay(days[n - 1].date)]];
-    }
-    xl.forEach(function (x) {
-      if (n > 8) el("line", { x1: X(x[0]), x2: X(x[0]), y1: padT, y2: H - padB, class: "wc-grid wc-vgrid" }, svg);
-      var a = n > 8 ? "start" : x[0] === 0 ? "start" : x[0] === n - 1 ? "end" : "middle";
-      el("text", { x: X(x[0]) + (n > 8 ? 3 : 0), y: H - 7, class: "wc-label", "text-anchor": a }, svg).textContent = x[1];
+    var ticks = n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
+    ticks.forEach(function (i, k) {
+      el("line", { x1: X(i), x2: X(i), y1: padT, y2: H - padB, class: "wc-grid wc-vgrid" }, svg);
+      var a = ticks.length === 1 ? "middle" : k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
+      el("text", { x: X(i), y: H - 8, class: "wc-label", "text-anchor": a }, svg).textContent = o.fmtDay(days[i].date);
     });
 
-    // shading between the trend and where it started
-    var y0 = Y(conv(days[0].smoothed));
+    // shading between the trend and where it started: the goal's side in purple, the other side in soft coral
+    var start = conv(days[0].smoothed), end = conv(days[n - 1].smoothed), y0 = Y(start);
     var defs = el("defs", {}, svg);
     var cUp = el("clipPath", { id: id + "u" }, defs); el("rect", { x: 0, y: 0, width: W, height: Math.max(0, y0) }, cUp);
     var cDn = el("clipPath", { id: id + "d" }, defs); el("rect", { x: 0, y: y0, width: W, height: Math.max(0, H - y0) }, cDn);
     var pts = days.map(function (d, i) { return X(i).toFixed(1) + "," + Y(conv(d.smoothed)).toFixed(1); });
     var poly = pts.concat([X(n - 1).toFixed(1) + "," + y0.toFixed(1), X(0).toFixed(1) + "," + y0.toFixed(1)]).join(" ");
-    var lowerCls = o.goodBelow == null ? "wc-fill-n" : o.goodBelow ? "wc-fill-good" : "wc-fill-bad";
-    var upperCls = o.goodBelow == null ? "wc-fill-n" : o.goodBelow ? "wc-fill-bad" : "wc-fill-good";
+    var goodBelow = o.goodBelow == null ? end <= start : o.goodBelow;   // no goal: the side it moved to
     if (n > 1) {
-      el("polygon", { points: poly, class: "wc-fill " + upperCls, "clip-path": "url(#" + id + "u)" }, svg);
-      el("polygon", { points: poly, class: "wc-fill " + lowerCls, "clip-path": "url(#" + id + "d)" }, svg);
-      el("line", { x1: X(0), x2: X(n - 1), y1: y0, y2: y0, class: "wc-base" }, svg);
+      el("polygon", { points: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, svg);
+      el("polygon", { points: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, svg);
+      el("line", { x1: padL, x2: W - padR, y1: y0, y2: y0, class: "wc-base" }, svg);
+      el("text", { x: W - padR, y: y0 - 7, class: "wc-label wc-startlbl", "text-anchor": "end" }, svg).textContent = o.startLabel || "";
     }
-    // branches: trend -> each weigh-in
+    // branches: the trend to each day's weigh-in, with a small dot
+    var dense = n > 120;
     days.forEach(function (d, i) {
       if (d.weighin == null) return;
       var yt = Y(conv(d.smoothed)), yw = Y(conv(d.weighin));
-      el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" }, svg);
-      el("circle", { cx: X(i), cy: yw, r: n > 120 ? 1.8 : 2.8, class: "wc-tip-dot" }, svg);
+      el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" + (dense ? " thin" : "") }, svg);
+      if (!dense) el("circle", { cx: X(i), cy: yw, r: n > 45 ? 2 : 3, class: "wc-tip-dot" }, svg);
     });
     el("path", { d: days.map(function (d, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(conv(d.smoothed)).toFixed(1); }).join(""), class: "wc-trend2" }, svg);
-    if (n === 1) el("circle", { cx: X(0), cy: Y(conv(days[0].smoothed)), r: 4, class: "wc-trend-pt" }, svg);
-    var last = days[n - 1];
-    el("circle", { cx: X(n - 1), cy: Y(conv(last.smoothed)), r: 4.5, class: "wc-end" }, svg);
-    if (o.notes) days.forEach(function (d, i) { if (o.notes[d.date]) el("rect", { x: X(i) - 3, y: H - padB - 7, width: 6, height: 6, class: "wc-note" }, svg); });
+    el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end" }, svg);
+    // the change, written inside the shaded area when there's room
+    if (o.changeLabel && n > 3 && Math.abs(Y(end) - y0) > 46) {
+      var xi = Math.round((n - 1) * 0.7), ym = (y0 + Y(conv(days[xi].smoothed))) / 2;
+      el("text", { x: X(xi), y: ym + 5, class: "wc-chglbl", "text-anchor": "middle" }, svg).textContent = o.changeLabel;
+    }
 
     // tap / hover
     var cross = el("line", { y1: padT, y2: H - padB, class: "wc-cross", visibility: "hidden" }, svg);

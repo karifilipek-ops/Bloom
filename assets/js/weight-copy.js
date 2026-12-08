@@ -69,8 +69,18 @@ window.BM_WEIGHT_COPY = {
   cancel: "Cancel",
 
   // trend card
-  trendTitle: "Trend weight",
+  trendTitle: "Weight trend",
   unitPerWeek: function (u) { return u + " per week"; },
+  latestShort: "Latest",
+  rateShort: "Per week",
+  wk: "wk",
+  soon: "soon",
+  down: "down",
+  up: "up",
+  noChange: "no change",
+  startAt: function (w) { return "Start " + w; },
+  legendDaily: "Daily weight",
+  legendFill: { lose: "Weight lost", gain: "Weight gained", none: "Change since start" },
   low30: "30-day low",
   daysAgo: function (n) { return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; },
   chartRange: "Chart range",
@@ -143,7 +153,7 @@ window.BM_WEIGHT_COPY = {
 
   // chart card
   chartTitle: "Chart",
-  ranges: { "7": "7 days", "30": "30 days", "90": "90 days", "365": "1 year", All: "All" },
+  ranges: { "7": "7D", "30": "30D", "90": "90D", "365": "1Y" },
   legendScale: "Weigh-in",
   legendTrend: "Trend",
   legendSwing: "Normal swing",
@@ -153,7 +163,8 @@ window.BM_WEIGHT_COPY = {
 
   // logbook
   logbookTitle: "Logbook",
-  colDate: "Date", colWeighin: "Recorded", colTrend: "Moving average", colRate: "Weekly rate", colNote: "Notes",
+  colDate: "Date", colWeighin: "Weight", colTrend: "Trend", colRate: "Weekly rate", colNote: "Notes",
+  hasNote: "Has a note",
   edit: "Edit",
   del: "Delete",
   confirmDelete: function (day) { return "Delete the weigh-in from " + day + "?"; },
@@ -163,16 +174,18 @@ window.BM_WEIGHT_COPY = {
   // predictions
   predictTitle: "Predictions",
   predWeight: "Weight",
-  currentRate: "Current rate",
-  overallRate: "Overall rate",
+  currentRate: "Current",
+  overallRate: "Overall",
   overallSoon: "Your overall rate shows after two weeks of weigh-ins.",
   predictLead: function (r) { return "At " + r + " a week, here’s when your trend gets there:"; },
+  predictBasis: "Rate to predict with",
+  atRate: function (r) { return "At " + r; },
   notToward: "At this rate your trend isn’t heading toward your goal yet, so there’s no date to show.",
   nextMilestone: "Next milestone",
   milestoneLabel: function (n) { return "Milestone " + n; },
   goalLabel: "Your goal",
   inWeeks: function (w) { var d = Math.round(w * 7); return d <= 1 ? "about a day" : d < 14 ? "in " + d + " days" : "in " + Math.round(w) + " weeks"; },
-  predictNote: "Estimates from your trend so far. Real progress is rarely a straight line.",
+  predictNote: "An estimate from your trend so far, not a promise.",
 
   // export
   exportCsv: "Export CSV",
