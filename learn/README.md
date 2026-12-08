@@ -16,7 +16,8 @@ Kept off the live site the same way as accounts and the profile pages:
 4. Add `/learn/` and `/learn/muscle-map/` to `sitemap.xml`; add canonical/OG tags like the calculators.
 5. Have the 3D targets, layers and facts checked by someone qualified in anatomy (every target is
    `anatomicalReview: pending` in the asset map; the female anatomy is a fit of the male anatomy).
-6. Replace the prototype models with final C3-style models, or approve their look.
+6. Replace the placeholder bodies. The supplied GLBs are rejected visuals; the target is the approved ceramic
+   reference. Spec, reference and checker: `tools/muscle-map/` (MODEL_SPEC.md, check-model.js).
 7. Keep the "Model credits" panel and `Muscle_Map_3D_Licenses_and_Provenance.md`: the combined models are CC BY-SA 4.0.
 
 ## Files

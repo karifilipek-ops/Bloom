@@ -50,7 +50,7 @@ const otherVisible = (p, id) => p.evaluate((id) => [...window.__mmViewer.getVisi
     const v = await p.evaluate(() => ({ layer: window.__mmViewer.layer, enabled: window.__mmViewer.enabled, model: window.__mmViewer.model }));
     ok(v.layer === 'appearance' && !v.enabled && v.model === 'male', 'Ready: male appearance preview, answers off');
     ok(await p.evaluate(() => !window.__mmViewer.select(window.__mmViewer.getVisibleTargetIds().values().next().value || 'deltoid_anterior', { source: 'accessible-choice' })), 'appearance preview cannot be answered');
-    ok(/Prototype 3D models/.test(await p.textContent('.mm-start')) && /expert-reviewed/.test(await p.textContent('.mm-start')), 'prototype + anatomy-not-reviewed note on Ready');
+    ok(/Placeholder bodies/.test(await p.textContent('.mm-start')) && /expert-reviewed/.test(await p.textContent('.mm-start')), 'placeholder + anatomy-not-reviewed note on Ready');
     const scopes = await p.$$eval('[data-pref=scope] button', (bs) => bs.map((x) => x.textContent));
     ok(scopes.length === 7 && /12 of 50/.test(scopes[0]), 'lessons: All regions (12 of 50) + 6 regions');
     ok(!(await p.$('.mm-viewseg')) && (await p.$$('.bm-muscle-controls button')).length === 9, 'no Front/Back buttons; rotate/zoom/pan/reset controls');

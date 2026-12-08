@@ -111,7 +111,7 @@
       '<header class="mm-head"><h1>Muscle Map</h1><p class="mm-hook">You train them. Can you find them?</p>' +
       '<p class="mm-sub">50 muscles, heads and portions on a 3D body. Spin it, zoom in, tap the one you&rsquo;re asked for.</p></header>' +
       '<section class="mm-card mm-start" aria-labelledby="mm-start-h"><h2 id="mm-start-h" class="mm-visually-hidden">Start a round</h2>' +
-      '<div class="mm-preview"><div class="mm-slot"></div><p class="mm-proto">Prototype 3D models: the final look isn&rsquo;t done, and the anatomy hasn&rsquo;t been expert-reviewed yet. This preview shows the outside only; it can&rsquo;t be answered.</p></div>' +
+      '<div class="mm-preview"><div class="mm-slot"></div><p class="mm-proto">Placeholder bodies, not the final Bodymath design. The anatomy hasn&rsquo;t been expert-reviewed yet. This preview can&rsquo;t be answered.</p></div>' +
       '<div class="mm-controls">' +
       seg("model", "Model", [["male", "Male"], ["female", "Female"]], prefs.model) +
       seg("mode", "Mode", [["learn", "Learn", "At your pace. Mistakes help you learn."], ["challenge", "Challenge", "One try per muscle. Accuracy + answer time."]], prefs.mode) +
@@ -147,7 +147,7 @@
       '<button type="button" class="mm-loc-toggle" data-act="locs" aria-expanded="false" aria-controls="mm-locs">Use location buttons</button>' +
       '<div class="mm-stagewrap"><div class="mm-slot"></div>' +
       '<div class="mm-artfail" hidden><p>The 3D model couldn&rsquo;t load.</p><button type="button" class="btn" data-act="retry">Retry</button><p class="mm-small">You can still answer with the location buttons.</p></div></div>' +
-      '<p class="mm-proto">Prototype model &middot; anatomy not yet expert-reviewed</p>' +
+      '<p class="mm-proto">Placeholder body, not the final design &middot; anatomy not yet expert-reviewed</p>' +
       '<div class="mm-locs" id="mm-locs" role="group" aria-label="Places on the body you can see now" hidden></div>' +
       "</div>" +
       '<div class="mm-feedback"><p class="mm-msg" role="status" aria-live="polite"></p><div class="mm-fact"></div>' +

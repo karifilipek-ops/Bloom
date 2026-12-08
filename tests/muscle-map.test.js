@@ -156,5 +156,23 @@ console.log("9. Storage");
   ok(fs.prefs().mode === "challenge" && !fs.works(), "full storage: keeps going in memory");
 }
 
+
+console.log("Body files: the contract a replacement body must meet (tools/muscle-map/check-model.js)");
+{
+  const { check } = require("../tools/muscle-map/check-model.js");
+  const nodeFs = require("fs"), os = require("os"), path = require("path");
+  for (const m of ["male", "female"]) {
+    const r = check(m, path.join(__dirname, "..", "learn/muscle-map/assets/3d/Muscle_Map_" + (m === "male" ? "Male" : "Female") + ".glb"));
+    ok(r.problems.length === 0, m + " .glb: all 50 muscle IDs present and selectable" + (r.problems.length ? " (" + r.problems.slice(0, 3).join("; ") + ")" : ""));
+  }
+  // a body with no muscle meshes is rejected
+  const json = Buffer.from(JSON.stringify({ asset: { version: "2.0" }, nodes: [{ name: "body", mesh: 0 }], meshes: [{ primitives: [] }] }).padEnd(120, " "));
+  const head = Buffer.alloc(20); head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + json.length, 8); head.writeUInt32LE(json.length, 12); head.writeUInt32LE(0x4e4f534a, 16);
+  const tmp = path.join(os.tmpdir(), "mm-empty-body.glb"); nodeFs.writeFileSync(tmp, Buffer.concat([head, json]));
+  const bad = check("male", tmp);
+  ok(bad.problems.some((p) => /deltoid_posterior/.test(p)) && bad.problems.length >= 50, "a body without the muscle meshes fails the check");
+  nodeFs.unlinkSync(tmp);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
