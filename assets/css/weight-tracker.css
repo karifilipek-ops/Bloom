@@ -365,3 +365,15 @@
 .wc-chip text { font-family: var(--vt), monospace; font-size: 18px; }
 .wc-chipday { fill: #6d6787; }
 .wc-chipw { fill: var(--text); }
+
+/* v8: a finer grid (soft plot, week bands, day lines) and a fading dashed tail past the last day */
+.wt-trend .wc-plotbg { fill: #fcfbff; }
+.wt-trend .wc-band { fill: #f4f1fc; }
+.wt-trend .wc-fine { stroke: #ece8f8; stroke-width: 1; }
+.wt-trend .wc-grid { stroke: #dcd5f1; }
+.wt-trend .wc-vgrid { stroke: #dcd5f1; }
+.wc-tailstop { stop-color: var(--wt-purple, #8467d4); }
+.wc-tail { fill: none; stroke-width: 3.5; stroke-dasharray: 7 6; stroke-linecap: butt; }
+.wt-trend .wc-startbg { fill: #fff; stroke: #cfc5ee; stroke-width: 1; }
+.wt-trend .wc-startchip .wc-startlbl { stroke: none; }
+.wt-li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }

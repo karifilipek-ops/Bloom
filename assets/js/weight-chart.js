@@ -138,13 +138,15 @@
     var padL = u ? 60 : 42, padR = 6, padT = 14, padB = 30;
     var fu = o.future || null, F = fu ? Math.max(7, Math.round(fu.horizon || 30)) : 0, nowV = conv(days[n - 1].smoothed);
     if (fu) padR = 12;
+    var tl = !fu && o.tail && n > 1 ? o.tail : null, TT = tl ? Math.max(1, (n - 1) * 0.18) : 0;
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
+    if (tl) vals.push(nowV + tl.perDay * TT);
     if (fu) { vals.push(nowV + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
     var pad = (hi - lo) * (fu ? 0.2 : 0.06); lo -= pad; hi += pad;          // headroom for the labels
-    var last = n - 1 + F, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
+    var last = n - 1 + F + TT, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
     // With a future the past gets a fixed share of the width and the future the rest (two scales, split at Today),
     // so a far-off goal never squeezes the recent days.
     function X(i) {
@@ -157,6 +159,30 @@
 
     // a few quiet horizontal lines with weights, and three dates (start, middle, end) with faint verticals
     var step = niceStep(hi - lo, 5);
+    if (o.fineGrid) {
+      var x0 = padL, x1 = W - padR, yT = padT, yB = H - padB;
+      el("rect", { x: x0, y: yT, width: x1 - x0, height: yB - yT, class: "wc-plotbg" }, svg);
+      var ppd = plotW / Math.max(1, last), every = ppd >= 7 ? 1 : ppd * 7 >= 7 ? 7 : 30;
+      var p0 = days[0].date.split("-"), base0 = Date.UTC(+p0[0], +p0[1] - 1, +p0[2]), runStart = null, runOn = false;
+      var clampX = function (i) { return Math.max(x0, Math.min(x1, X(i))); };
+      var endI = Math.ceil(last) + 1;
+      for (var di = 0; di <= endI; di++) {
+        var dt = new Date(base0 + di * 864e5), dn = Math.floor((base0 + di * 864e5) / 864e5);
+        var weekStart = dt.getUTCDay() === 1, monthStart = dt.getUTCDate() === 1;
+        // bands: alternate weeks when there's a line per day, else alternate months
+        var on = every === 1 ? Math.floor((dn + 3) / 7) % 2 === 0 : (dt.getUTCFullYear() * 12 + dt.getUTCMonth()) % 2 === 0;
+        if (di === 0) { runStart = 0; runOn = on; }
+        else if (on !== runOn || di === endI) {
+          if (runOn && clampX(di) > clampX(runStart)) el("rect", { x: clampX(runStart), y: yT, width: clampX(di) - clampX(runStart), height: yB - yT, class: "wc-band" }, svg);
+          runStart = di; runOn = on;
+        }
+        if (di > 0 && di <= last && (every === 1 || (every === 7 ? weekStart : monthStart)))
+          el("line", { x1: X(di), x2: X(di), y1: yT, y2: yB, class: "wc-fine" }, svg);
+      }
+      var ppv = (yB - yT) / (hi - lo), minor = step / 5 * ppv >= 7 ? step / 5 : step / 2 * ppv >= 7 ? step / 2 : 0;
+      if (minor) for (var mv = Math.ceil(lo / minor) * minor; mv <= hi; mv += minor)
+        el("line", { x1: x0, x2: x1, y1: Y(mv), y2: Y(mv), class: "wc-fine" }, svg);
+    }
     for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) {
       el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, svg);
       el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg).textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
@@ -182,7 +208,6 @@
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, svg);
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, svg);
       el("line", { x1: padL, x2: fu ? X(n - 1) : W - padR, y1: y0, y2: y0, class: "wc-base" }, svg);
-      el("text", { x: W - padR, y: y0 - 7, class: "wc-label wc-startlbl", "text-anchor": "end" }, svg).textContent = o.startLabel || "";
     }
     // branches: the trend to each day's weigh-in, with a small dot
     var dense = n > 120;
@@ -192,6 +217,13 @@
       el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" + (dense ? " thin" : "") }, svg);
       if (!dense) el("circle", { cx: X(i), cy: yw, r: n > 45 ? 2 : 3, class: "wc-tip-dot" }, svg);
     });
+    if (tl) {                                            // the trend carried on a little at the current pace, fading out
+      var tg = el("linearGradient", { id: id + "t", gradientUnits: "userSpaceOnUse", x1: X(n - 1), y1: 0, x2: X(last), y2: 0 }, defs);
+      el("stop", { offset: 0, class: "wc-tailstop", "stop-opacity": 0.95 }, tg);
+      el("stop", { offset: 0.35, class: "wc-tailstop", "stop-opacity": 0.75 }, tg);
+      el("stop", { offset: 1, class: "wc-tailstop", "stop-opacity": 0 }, tg);
+      el("line", { x1: X(n - 1), y1: Y(end), x2: X(last), y2: Y(end + tl.perDay * TT), stroke: "url(#" + id + "t)", class: "wc-tail" }, svg);
+    }
     el("path", { d: curve, class: "wc-trend2" }, svg);
     if (fu) {                                            // the trend carried forward at the current pace
       el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(nowV + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, svg);
@@ -220,6 +252,14 @@
       });
     }
     el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end" }, svg);
+    if (n > 1 && o.startLabel) {                         // "Start X" in a small chip on top, on the side the trend isn't
+      var sg = el("g", { class: "wc-startchip" }, svg), up = Y(end) >= y0;
+      var st = el("text", { x: W - padR - 6, y: 0, class: "wc-label wc-startlbl", "text-anchor": "end" }, sg); st.textContent = o.startLabel;
+      var sb = st.getBBox(), sh = sb.height + 4, top = up ? y0 - 6 - sh : y0 + 6;
+      top = Math.max(padT, Math.min(H - padB - sh, top));
+      st.setAttribute("y", top + sh / 2 + sb.height / 2 - 4);
+      sg.insertBefore(el("rect", { x: W - padR - 12 - sb.width, y: top, width: sb.width + 12, height: sh, rx: 6, class: "wc-startbg" }), st);
+    }
     // the change, written inside the shaded area when there's room
     if (o.changeLabel && n > 3 && Math.abs(Y(end) - y0) > 46) {
       var xi = Math.round((n - 1) * 0.7), ym = (y0 + Y(conv(days[xi].smoothed))) / 2;
@@ -231,7 +271,7 @@
     var dotW = el("circle", { r: 4.5, class: "wc-hi-dot", visibility: "hidden" }, svg);
     var dotT = el("circle", { r: 4.5, class: "wc-hi-trend", visibility: "hidden" }, svg);
     var tip = document.createElement("div"); tip.className = "wc-tip"; tip.hidden = true; host.appendChild(tip);
-    var hit = el("rect", { x: padL, y: 0, width: X(n - 1) - padL + 4, height: H, fill: "transparent", class: "wc-hit" }, svg);
+    var hit = el("rect", { x: padL, y: 0, width: (tl ? W - padR : X(n - 1) + 4) - padL, height: H, fill: "transparent", class: "wc-hit" }, svg);
     function show(clientX) {
       var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
       var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = days[i];
