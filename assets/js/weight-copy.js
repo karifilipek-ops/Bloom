@@ -24,6 +24,8 @@ window.BM_WEIGHT_COPY = {
 
   // quick log
   logTitle: "Log a weigh-in",
+  logWeight: "Log weight",
+  hide: "Hide",
   date: "Date",
   weight: "Weight",
   addNote: "Add a note",
@@ -48,7 +50,7 @@ window.BM_WEIGHT_COPY = {
   },
 
   // past weigh-ins and import
-  pastTitle: "Add past weigh-ins",
+  pastTitle: "Add past weigh-ins or import a CSV",
   addRow: "Add another row",
   saveRows: "Save these",
   rowsSaved: function (n) { return n === 1 ? "1 weigh-in saved." : n + " weigh-ins saved."; },
@@ -174,6 +176,10 @@ window.BM_WEIGHT_COPY = {
   // predictions
   predictTitle: "Predictions",
   predWeight: "Weight",
+  currentTrend: "Current trend",
+  pace: "Pace",
+  daysAway: function (d) { return d === 1 ? "1 day" : d + " days"; },
+  inDays: function (d) { return "In " + d + " days"; },
   currentRate: "Current",
   overallRate: "Overall",
   overallSoon: "Your overall rate shows after two weeks of weigh-ins.",
@@ -185,7 +191,7 @@ window.BM_WEIGHT_COPY = {
   milestoneLabel: function (n) { return "Milestone " + n; },
   goalLabel: "Your goal",
   inWeeks: function (w) { var d = Math.round(w * 7); return d <= 1 ? "about a day" : d < 14 ? "in " + d + " days" : "in " + Math.round(w) + " weeks"; },
-  predictNote: "An estimate from your trend so far, not a promise.",
+  predictNote: "Days to get there at your current pace. An estimate, not a promise.",
 
   // export
   exportCsv: "Export CSV",

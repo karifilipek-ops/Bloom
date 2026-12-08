@@ -294,3 +294,21 @@
 .wt-logbook .wt-table { table-layout: fixed; }
 .wt-logbook .wt-table th:nth-child(1) { width: 36% !important; }
 .wt-logbook .wt-table th:nth-child(2), .wt-logbook .wt-table th:nth-child(3) { width: 32% !important; }
+
+/* ---------- v3: minimized log bar, past weigh-ins inside it, predictions with days ---------- */
+.wt-log-closed { display: flex; align-items: flex-end; gap: 12px; padding-top: 12px; padding-bottom: 14px; }
+.wt-avatar-s { min-height: 52px; }
+.wt-logbtn { flex: 1; font-family: var(--vt); font-size: 26px; letter-spacing: .04em; line-height: 1; cursor: pointer; color: var(--text);
+  background: #d9cef6; border: 1.5px solid #b9a7ec; border-radius: 14px; padding: 14px 16px 12px; min-height: 52px; }
+.wt-logbtn:active { transform: translateY(2px); }
+.wt-log-top { position: relative; }
+.wt-logclose { margin-left: auto; align-self: flex-start; font-size: 19px; }
+.wt-log .wt-past { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #e1e4f3); }
+.wt-log .wt-past summary { font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: flex; align-items: center; }
+.wt-log .wt-past summary::after { content: " ▸"; margin-left: 6px; text-decoration: none; }
+.wt-log .wt-past[open] summary::after { content: " ▾"; }
+.wt-predtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--wt-lav-row, #ece6fa); border-radius: 12px; margin-bottom: 8px; }
+.wt-predtop div { padding: 10px 12px 9px; min-width: 0; }
+.wt-predtop div + div { border-left: 1px solid #d9d1f1; }
+.wt-predtop span { display: block; font-family: var(--pixel); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.wt-predtop b { display: block; margin-top: 3px; font-family: var(--vt); font-weight: 400; font-size: 28px; line-height: 1; color: var(--text); white-space: nowrap; }
