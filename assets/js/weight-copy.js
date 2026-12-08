@@ -8,8 +8,8 @@ window.BM_WEIGHT_COPY = {
   seeCalculators: "See the calculators",
 
   // the landing page (signed out, nothing saved yet)
-  landHook: "Up 2 lb overnight? You didn’t gain fat.",
-  landIntro: "Water, salt and carbs swing the scale every day. This strips that out and shows your real weight, so you know if your diet is actually working, and how many days until you hit your goal.",
+  landHook: "See the progress your daily weigh-ins can hide",
+  landIntro: "Capture daily fluctuations to calculate your weight trends, make more informed adjustments, and better predict when you could reach your goals.",
   landCta: "Create a profile",
   landCtaNote: "Sign in with Google. Your history stays in your profile.",
   landTry: "Or try it on this device first",
