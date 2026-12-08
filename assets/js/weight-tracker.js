@@ -310,7 +310,7 @@
       ui.proj = { marks: [{ v: trend + perWeek * 90 / 7, days: 90, goal: true }], perDay: perWeek / 7, away: false, horizon: 90 };
     }
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
-    h += '<div class="wt-projchart" id="wt-proj" aria-hidden="true"></div>';
+    h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
     if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
     return h + '<ul class="wt-predlist">' + rows.map(function (r) {
       return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
@@ -332,8 +332,12 @@
     }
     var pj = root.querySelector("#wt-proj");
     if (pj && res && ui.proj) {
-      var past = res.days.slice(-30).map(function (d) { return fromKg(d.filtered); });
-      CH.drawProjection(pj, { past: past, perDay: ui.proj.perDay, marks: ui.proj.marks, away: ui.proj.away, horizon: ui.proj.horizon, today: C.todayLabel });
+      var F = Math.max(14, Math.min(365, ui.proj.horizon)), back = Math.max(30, Math.min(120, F)), m2 = goalMode();
+      var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
+      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
+        goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
+        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
+          endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));
     }
     var wk = root.querySelector("#wt-walker");
     if (walker) { walker.stop(); walker = null; }

@@ -110,6 +110,24 @@
   //   opts.days, conv, fmtDay, fmtW, copy, notes, height
   //   opts.goodBelow  true (losing), false (gaining), null (no direction: neutral shading)
   var uid = 0;
+  // A smooth path through points [x, y] (x increasing), monotone cubic so it never bulges past the data.
+  function smoothPath(p) {
+    var n = p.length;
+    if (n < 3) return p.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("");
+    var dx = [], m = [], t = [];
+    for (var i = 0; i < n - 1; i++) { dx.push(p[i + 1][0] - p[i][0]); m.push((p[i + 1][1] - p[i][1]) / (dx[i] || 1)); }
+    t.push(m[0]);
+    for (i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    t.push(m[n - 2]);
+    var d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+    for (i = 0; i < n - 1; i++) {
+      var h = dx[i] / 3;
+      d += "C" + (p[i][0] + h).toFixed(1) + " " + (p[i][1] + t[i] * h).toFixed(1) + " " + (p[i + 1][0] - h).toFixed(1) + " " + (p[i + 1][1] - t[i + 1] * h).toFixed(1) + " " + p[i + 1][0].toFixed(1) + " " + p[i + 1][1].toFixed(1);
+    }
+    return d;
+  }
+  // opts.future (optional, the predictions chart): { perDay, horizon, marks: [{v, days, goal}], away, todayLabel, endLabel }
+  // in display units; the x axis then runs past today and the trend continues as a dashed line.
   function drawTrend(host, o) {
     host.innerHTML = "";
     host.classList.add("wc");
@@ -118,12 +136,16 @@
     var W = Math.max(260, Math.round(host.clientWidth || 320)), H = o.height || 280;
     var conv = o.conv, n = days.length, id = "wcz" + (++uid), u = o.unitLabel ? " " + o.unitLabel : "";
     var padL = u ? 60 : 42, padR = 6, padT = 14, padB = 30;
+    var fu = o.future || null, F = fu ? Math.max(7, Math.round(fu.horizon || 30)) : 0, nowV = conv(days[n - 1].smoothed);
+    if (fu) padR = 20;                                   // room for the goal flag
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
+    if (fu) { vals.push(nowV + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
     var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-    function X(i) { return n === 1 ? (padL + W - padR) / 2 : padL + (W - padL - padR) * i / (n - 1); }
+    var last = n - 1 + F;
+    function X(i) { return last === 0 ? (padL + W - padR) / 2 : padL + (W - padL - padR) * i / last; }
     function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
 
@@ -133,11 +155,13 @@
       el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, svg);
       el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg).textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
     }
-    var ticks = n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
+    var ticks = fu ? [0, n - 1, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
+    var tickLabel = function (i) { return fu && i === n - 1 ? fu.todayLabel : fu && i === last ? fu.endLabel : o.fmtDay(days[i].date); };
+    if (fu) el("rect", { x: X(n - 1), y: padT, width: X(last) - X(n - 1), height: H - padT - padB, class: "wc-future" }, svg);
     ticks.forEach(function (i, k) {
       el("line", { x1: X(i), x2: X(i), y1: padT, y2: H - padB, class: "wc-grid wc-vgrid" }, svg);
       var a = ticks.length === 1 ? "middle" : k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
-      el("text", { x: X(i), y: H - 8, class: "wc-label", "text-anchor": a }, svg).textContent = o.fmtDay(days[i].date);
+      el("text", { x: X(i), y: H - 8, class: "wc-label", "text-anchor": a }, svg).textContent = tickLabel(i);
     });
 
     // shading between the trend and where it started: the goal's side in purple, the other side in soft coral
@@ -145,13 +169,13 @@
     var defs = el("defs", {}, svg);
     var cUp = el("clipPath", { id: id + "u" }, defs); el("rect", { x: 0, y: 0, width: W, height: Math.max(0, y0) }, cUp);
     var cDn = el("clipPath", { id: id + "d" }, defs); el("rect", { x: 0, y: y0, width: W, height: Math.max(0, H - y0) }, cDn);
-    var pts = days.map(function (d, i) { return X(i).toFixed(1) + "," + Y(conv(d.smoothed)).toFixed(1); });
-    var poly = pts.concat([X(n - 1).toFixed(1) + "," + y0.toFixed(1), X(0).toFixed(1) + "," + y0.toFixed(1)]).join(" ");
+    var curve = smoothPath(days.map(function (d, i) { return [X(i), Y(conv(d.smoothed))]; }));
+    var poly = curve + "L" + X(n - 1).toFixed(1) + " " + y0.toFixed(1) + "L" + X(0).toFixed(1) + " " + y0.toFixed(1) + "Z";
     var goodBelow = o.goodBelow == null ? end <= start : o.goodBelow;   // no goal: the side it moved to
     if (n > 1) {
-      el("polygon", { points: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, svg);
-      el("polygon", { points: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, svg);
-      el("line", { x1: padL, x2: W - padR, y1: y0, y2: y0, class: "wc-base" }, svg);
+      el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, svg);
+      el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, svg);
+      el("line", { x1: padL, x2: fu ? X(n - 1) : W - padR, y1: y0, y2: y0, class: "wc-base" }, svg);
       el("text", { x: W - padR, y: y0 - 7, class: "wc-label wc-startlbl", "text-anchor": "end" }, svg).textContent = o.startLabel || "";
     }
     // branches: the trend to each day's weigh-in, with a small dot
@@ -162,7 +186,16 @@
       el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" + (dense ? " thin" : "") }, svg);
       if (!dense) el("circle", { cx: X(i), cy: yw, r: n > 45 ? 2 : 3, class: "wc-tip-dot" }, svg);
     });
-    el("path", { d: days.map(function (d, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(conv(d.smoothed)).toFixed(1); }).join(""), class: "wc-trend2" }, svg);
+    el("path", { d: curve, class: "wc-trend2" }, svg);
+    if (fu) {                                            // the trend carried forward at the current pace
+      el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(nowV + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, svg);
+      (fu.marks || []).forEach(function (m) {
+        if (m.days > F) return;
+        var x = X(n - 1 + m.days), y = Y(m.v);
+        if (m.goal) { el("line", { x1: x, x2: x, y1: y, y2: y - 20, class: "wc-pole" }, svg); el("path", { d: "M" + x + " " + (y - 20) + "l11 4.5l-11 4.5z", class: "wc-flag" }, svg); }
+        el("circle", { cx: x, cy: y, r: m.goal ? 5 : 3.5, class: m.goal ? "wc-goal" : "wc-mark" }, svg);
+      });
+    }
     el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end" }, svg);
     // the change, written inside the shaded area when there's room
     if (o.changeLabel && n > 3 && Math.abs(Y(end) - y0) > 46) {
@@ -175,10 +208,10 @@
     var dotW = el("circle", { r: 4.5, class: "wc-hi-dot", visibility: "hidden" }, svg);
     var dotT = el("circle", { r: 4.5, class: "wc-hi-trend", visibility: "hidden" }, svg);
     var tip = document.createElement("div"); tip.className = "wc-tip"; tip.hidden = true; host.appendChild(tip);
-    var hit = el("rect", { x: padL, y: 0, width: W - padL - padR, height: H, fill: "transparent", class: "wc-hit" }, svg);
+    var hit = el("rect", { x: padL, y: 0, width: X(n - 1) - padL + 4, height: H, fill: "transparent", class: "wc-hit" }, svg);
     function show(clientX) {
       var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
-      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * (n - 1)))), d = days[i];
+      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * last))), d = days[i];
       cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
       dotT.setAttribute("cx", X(i)); dotT.setAttribute("cy", Y(conv(d.smoothed))); dotT.setAttribute("visibility", "visible");
       if (d.weighin != null) { dotW.setAttribute("cx", X(i)); dotW.setAttribute("cy", Y(conv(d.weighin))); dotW.setAttribute("visibility", "visible"); }

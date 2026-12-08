@@ -337,3 +337,23 @@
 .wp-now { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 3; }
 .wt-predwhen { text-align: right; }
 .wt-predwhen small { display: block; font-size: 15px; color: var(--muted); }
+
+/* v6: the predictions chart is the trend chart carried forward */
+.wc-future { fill: #f5f1fd; }
+.wc-proj { stroke: var(--wt-purple, #8467d4); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
+.wc-proj.wc-away { stroke: #e9877a; }
+.wc-mark { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 2; }
+.wc-goal { fill: var(--wt-purple, #8467d4); }
+.wc-pole { stroke: var(--text); stroke-width: 1.5; }
+.wc-flag { fill: #f7a99b; }
+.wt-predict .wc-grid { stroke: #e3def5; }
+.wt-predict .wc-vgrid { stroke: #efebfa; }
+.wt-predict .wc-label { font-size: 15px; fill: #6d6787; }
+.wt-predict .wc-fill-good { fill: var(--wt-purple-fill); opacity: .42; }
+.wt-predict .wc-fill-bad { fill: var(--wt-coral-fill); opacity: .6; }
+.wt-predict .wc-base { stroke: var(--wt-purple); stroke-width: 1.5; opacity: .75; }
+.wt-predict .wc-branch { stroke: var(--wt-purple); stroke-width: 1.4; opacity: .85; }
+.wt-predict .wc-tip-dot { fill: var(--wt-purple); }
+.wt-predict .wc-trend2 { stroke: var(--wt-purple); stroke-width: 3.5; }
+.wt-predict .wc-end { fill: var(--paper, #fff); stroke: var(--wt-purple); stroke-width: 3; r: 4.5; }
+.wt-projchart { margin: 10px 0 6px; }
