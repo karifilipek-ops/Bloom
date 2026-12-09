@@ -37,14 +37,6 @@
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 /* First load: the page waits (hidden) until fonts and icons are in, then fades up once. */
 html.loading main, html.loading .site-header, html.loading .site-footer { opacity: 0; }
-/* ...and if that wait runs past 0.35s, the BodyMath monogram snaps together in the middle of the screen. */
-html.loading body::after {
-  content: ""; position: fixed; left: 50%; top: 50%; z-index: 5; width: 72px; height: 50px; margin: -25px 0 0 -36px;
-  background: url("/assets/img/loader.svg?v=6") center / contain no-repeat; pointer-events: none;
-  opacity: 0; animation: bm-loader-in .25s ease-out .35s forwards;
-}
-@keyframes bm-loader-in { to { opacity: 1; } }
-.bm-loader { display: block; width: 72px; height: 50px; margin: 0 auto 10px; }
 body {
   margin: 0;
   background: var(--bg);
