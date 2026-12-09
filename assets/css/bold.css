@@ -5,6 +5,7 @@
    header/footer that layout.js injects. */
 
 :root {
+  color-scheme: dark;   /* dark native scrollbars and controls */
   --bg: #000000;
   --bg-2: #0c0c0c;          /* raised surfaces */
   --text: #ffffff;

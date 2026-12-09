@@ -1,4 +1,5 @@
 /* Protein-per-calorie demo. Builds on /assets/css/bold.css (same tokens, type and pills). Phone first. */
+html:has(.ppc) { color-scheme: dark; }   /* dark native scrollbars and controls */
 .ppc { --david: var(--blue); --food: #f4f1ea; --gutter: max(16px, env(safe-area-inset-left, 0px)); }
 .ppc *, .ppc *::before, .ppc *::after { min-width: 0; }
 
@@ -137,7 +138,12 @@
 @media (min-width: 960px) {
   .ppc-hero { padding-top: 72px; padding-bottom: 56px; }
   .ppc-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 64px; align-items: start; }
-  .ppc-inputs { position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; }
+  .ppc-inputs { position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; padding-right: 8px;
+    scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
+  .ppc-inputs::-webkit-scrollbar { width: 6px; }
+  .ppc-inputs::-webkit-scrollbar-track { background: transparent; }
+  .ppc-inputs::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 999px; }
+  .ppc-inputs:hover::-webkit-scrollbar-thumb { background: #3a3a3a; }
   .dock { display: none; }
   .ppc .demo-footer { padding-bottom: 36px; }
   .out:first-child { padding-top: 28px; }
