@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CALORIE CALCULATOR | Trainbloom</title>
+  <title>Calorie Calculator | David</title>
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="How many calories do you actually burn? Estimate your TDEE from lean body mass, training and daily steps, with calorie targets to cut, bulk or recomp.">
-  <link rel="canonical" href="https://www.trainbloom.com/calorie-calculator/">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,30 +70,16 @@
         <div class="field full">
           <span class="label">Training per week</span>
           <div class="seg wrap" data-name="hours">
-            <button data-value="1" aria-pressed="true">0–1 hr</button>
-            <button data-value="1.125">1–3 hr</button>
-            <button data-value="1.25">3–5 hr</button>
-            <button data-value="1.375">6–8 hr</button>
-            <button data-value="1.5">8+ hr</button>
+            <button data-value="0.5" aria-pressed="true">0–1 hr</button>
+            <button data-value="3">2–4 hr</button>
+            <button data-value="5.5">5–6 hr</button>
+            <button data-value="7.5">7–8+ hr</button>
           </div>
         </div>
         <div class="field full">
-          <span class="label">Daily steps</span>
-          <div class="seg wrap" data-name="steps">
-            <button data-value="150" aria-pressed="true">3–5k</button>
-            <button data-value="240">5–7k</button>
-            <button data-value="330">7–9k</button>
-            <button data-value="420">9–11k</button>
-            <button data-value="510">11–13k</button>
-            <button data-value="600">13k+</button>
-          </div>
-        </div>
-        <div class="field full">
-          <span class="label">Age</span>
-          <div class="seg" data-name="age">
-            <button data-value="1" aria-pressed="true">Under 60</button>
-            <button data-value="0.9">61+</button>
-          </div>
+          <label for="steps">Daily steps <span class="val" id="steps-out">7,000</span></label>
+          <input type="range" id="steps" min="1000" max="20000" step="500" value="7000">
+          <div class="range-ends"><span>1,000</span><span>20,000+</span></div>
         </div>
       </div>
       <div class="actions"><button class="pill pill-lg" type="submit">Calculate</button></div>
@@ -134,7 +120,7 @@
 
         <div class="section">
           <h3>Your TDEE <em>if</em>&hellip;</h3>
-          <p class="note">What your TDEE could be with a few lifestyle changes. Like whether a short walk after each meal is worth it if it buys you a nighttime snack while dieting.</p>
+          <p class="note">What your TDEE would be at five activity levels, same formula as above. The closest to you is highlighted.</p>
           <table class="tbl"><tbody id="r-ifs"></tbody></table>
         </div>
       </div>
@@ -181,7 +167,7 @@
     </section>
   </main>
 
-  <script src="/assets/js/layout.js"></script>
+  <script src="/david/demo.js"></script>
   <script src="/assets/js/calc.js"></script>
   <script>
     (function () {
@@ -208,14 +194,15 @@
       var bf = document.getElementById("bf"), bfOut = document.getElementById("bf-out");
       var units = B.unitSystem();
       var sex = B.seg("sex", renderGuide);
-      var hours = B.seg("hours");
-      var steps = B.seg("steps");
-      var age = B.seg("age");
+      // TDEE math mirrors /calorie-calculator-tdee/ on main (Katch-McArdle BMR, hours multiplier, steps).
+      var hoursSeg = B.seg("hours");
+      function hours() { return 1 + 0.0625 * +hoursSeg(); }       // 1.0 at 0 hrs/week up to 1.5 at 8
+      var stepsEl = document.getElementById("steps");
+      function stepCals(n, kgs) { return n * 0.0005 * kgs; }        // ~0.0005 cal per kg per step
+      stepsEl.addEventListener("input", function () { var v = +stepsEl.value; document.getElementById("steps-out").textContent = B.fmt(v) + (v >= 20000 ? "+" : ""); });
       var form = document.getElementById("form");
       bf.addEventListener("input", function () { bfOut.textContent = bf.value; markGuide(); });
 
-      // Option values from the original calculator
-      var GENDER = { m: 5, f: -161 };
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -225,14 +212,16 @@
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;
-        var bmr = (370 + lbmCoef * lbm + GENDER[sex()]) * parseFloat(age());
-        var tdee = bmr * parseFloat(hours()) + parseFloat(steps());
+        var bmr = 370 + lbmCoef * lbm;                                 // no sex term: lean mass already accounts for it
         var lbs = u === "metric" ? w * B.LB_PER_KG : w;
+        var kgs = lbs / B.LB_PER_KG;
+        var neat = stepCals(+stepsEl.value, kgs);
+        var tdee = bmr * hours() + neat;
 
         // Breakdown: BMR, NEAT (steps), EAT (exercise multiplier), TEF.
         // The formula has no separate TEF term, so TEF is set at 10% of TDEE
         // and the other three share the remaining 90% in proportion.
-        var neat = parseFloat(steps()), eat = bmr * (parseFloat(hours()) - 1);
+        var eat = bmr * (hours() - 1);
         var parts = [["BMR", bmr, "#f4f1ea", "#000"], ["NEAT", neat, "#3a86e0", "#fff"], ["EAT", eat, "#5c5c5c", "#fff"]];
         var base = bmr + neat + eat;
         parts = parts.map(function (p) { return [p[0], p[1] / base * 90, p[2], p[3]]; });
@@ -270,12 +259,18 @@
           ["Fat Loss Focus", tdee * 0.92],
           ["Muscle Gain Focus", tdee * 1.08]
         ]);
-        document.getElementById("r-ifs").innerHTML = rows([
-          ["Added a 10-minute walk after each meal...", tdee + 210],
-          ["Stood +3 hours a day instead of sitting...", tdee + 385],
-          ["MAXED out active lifestyle (steps+exercise)...", bmr * 1.5 + 600],
-          ["Had the least active lifestyle...", bmr * 1 + 150]
-        ]);
+        var LEVELS = [
+          ["No activity: about 3,000 steps, no workouts", 3000, 0],
+          ["A little: about 6,000 steps, 2 hrs a week", 6000, 2],
+          ["Some: about 9,000 steps, 4 hrs a week", 9000, 4],
+          ["A lot: about 12,000 steps, 6 hrs a week", 12000, 6],
+          ["A ton: 15,000+ steps, 8+ hrs a week", 15000, 8]
+        ].map(function (l) { return [l[0], bmr * (1 + 0.0625 * l[2]) + stepCals(l[1], kgs)]; });
+        var near = 0;
+        LEVELS.forEach(function (l, i) { if (Math.abs(l[1] - tdee) < Math.abs(LEVELS[near][1] - tdee)) near = i; });
+        document.getElementById("r-ifs").innerHTML = LEVELS.map(function (l, i) {
+          return "<tr" + (i === near ? ' class="hl"' : "") + "><td>" + l[0] + "</td><td>" + B.fmt(l[1]) + " cal</td></tr>";
+        }).join("");
 
         B.show(document.getElementById("results"));
       });
