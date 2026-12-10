@@ -14,7 +14,12 @@ body.habits {
   background: var(--hb-page); color: var(--hb-text); font-family: var(--mono); font-size: 20px; line-height: 1.3;
   min-height: 100vh; min-height: 100dvh; margin: 0;
 }
-body.habits .site-footer, body.habits #sky { display: none !important; }
+body.habits .site-footer { display: none !important; }
+/* the site's moving sky behind everything (assets/js/sky.js), content above it */
+body.habits { background: transparent; }
+html:has(body.habits) { background: #e7ebf8; }
+body.habits #sky { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; pointer-events: none; }
+body.habits .hb, body.habits .hb-demo, body.habits .hb-offline { position: relative; z-index: 1; }
 body.habits *, body.habits *::before, body.habits *::after { box-sizing: border-box; }
 body.habits button, body.habits input, body.habits select { font: inherit; color: inherit; }
 body.habits button { cursor: pointer; }
@@ -494,3 +499,81 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
   .hb-stage::after { left: 16px; right: 16px; height: 18px; }
   .hb-lvnum { font-size: 64px; }
 }
+
+/* ============ the game look on every page ============ */
+/* bars in pixel blocks (10 segments), wherever there's a .hb-bar */
+.hb-bar { position: relative; height: 12px; border-radius: 3px; background: #e3e6f4; --hb-gap: #fff; }
+.hb-bar i { border-radius: 2px; box-shadow: inset 0 -3px 0 var(--hb-primary-lip); }
+.hb-bar::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), var(--hb-gap) calc(10% - 3px) 10%); }
+.hb-amt .hb-bar { height: 10px; }
+.hb-row.done .hb-bar { --hb-gap: var(--hb-done); }
+.hb-game .hb-bar { background: #2c2945; --hb-gap: #1d1b2e; }
+.hb-game .hb-bar i { background: #bcb2f6; box-shadow: inset 0 -4px 0 var(--hb-primary); }
+
+/* category tiles on Progress: icon + word */
+.hb-ab { grid-row: span 3; width: 64px; display: grid; place-items: center; align-content: center; gap: 2px; padding: 6px 2px; }
+.hb-ab span { font-family: var(--pixel); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.hb-stat { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.hb-stlbl { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
+
+/* Today: the day panel */
+.hb-daypanel { margin-top: 18px; }
+.hb-dayhero { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 10px; }
+.hb-ministage { height: 98px; }
+.hb-ministage::after { left: 4px; right: 4px; height: 12px; }
+.hb-daypanel .hb-lv { letter-spacing: .14em; color: #d9cef6; font-size: 16px; }
+.hb-xpmini { margin: 8px 0 4px; }
+.hb-xpmini i { height: 10px; }
+.hb-daypanel .hb-xptext { margin: 0; font-size: 16px; }
+.hb-game .hb-sum { margin: 6px 0 10px; }
+.hb-game .hb-count { color: #b8b3d6; }
+.hb-game .hb-count b { color: #fff; }
+.hb-game .hb-chip.ok { background: #26233a; color: #d9cef6; border-color: #4a4566; }
+.hb-game .hb-chip.todo { background: transparent; color: #ece6fa; border: 1.5px dashed #bcb2f6; }
+.hb-game .hb-chip.off { background: #26233a; color: #b8b3d6; border-color: #4a4566; }
+.hb-game .hb-week { border-bottom-color: #3a3654; margin-top: 14px; }
+.hb-game .hb-day { color: #ece6fa; }
+.hb-game .hb-day small { color: #b8b3d6; }
+.hb-game .hb-day.future { color: #6c6890; }
+.hb-game .hb-day[aria-current="date"] { background: var(--hb-primary); color: #fff; box-shadow: 0 3px 0 #4d3a9a; border-color: #bcb2f6; }
+.hb-game .hb-day[aria-current="date"] small { color: #ece6fa; }
+.hb-game .hb-link { color: #ece6fa; }
+.hb-game .hb-weeknav { margin-top: 6px; }
+
+/* a habit's page: the header panel */
+.hb-habitpanel { margin-top: 10px; }
+.hb-habitpanel .hb-head { align-items: flex-start; }
+.hb-hpic .hb-ic { width: 52px; height: 52px; border-radius: 12px; }
+.hb-habitpanel .hb-lv { letter-spacing: .14em; font-size: 15px; }
+.hb-habitpanel .hb-h1 { color: #fff; font-size: 36px; margin-top: 4px; }
+.hb-habitpanel .hb-sub { color: #b8b3d6; font-size: 18px; }
+.hb-habitpanel .hb-btn2 { background: #26233a; color: #ece6fa; border-color: #4a4566; }
+.hb-hprate { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; margin-top: 14px; padding-top: 12px; border-top: 1px solid #3a3654; }
+.hb-hprate span { font-family: var(--pixel); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #b8b3d6; }
+.hb-hprate b { font-family: var(--pixel); font-size: 28px; color: #fff; }
+.hb-hprate .hb-blocks { grid-column: 1 / -1; }
+
+/* the new-habit picker: an inventory */
+.hb-pick { gap: 6px; }
+.hb-pick > .hb-lv { color: #bcb2f6; }
+.hb-pick .hb-tplh { color: #b8b3d6; }
+.hb-pick .hb-templates button { background: #26233a; color: #ece6fa; border: 1.5px solid #4a4566; }
+.hb-pick .hb-templates button[aria-pressed="true"] { background: #3a3462; border-color: #bcb2f6; box-shadow: 0 0 0 2px var(--hb-primary) inset, 0 3px 0 #4d3a9a; }
+.hb-pick .hb-focus { background: #26233a; border-color: #6c6890; }
+.hb-pick .hb-focus .hb-label { color: #ece6fa; }
+.hb-pick .hb-chips button { background: #1d1b2e; color: #ece6fa; border-color: #6c6890; }
+.hb-pick .hb-chips button[aria-pressed="true"] { background: var(--hb-primary); border-color: #bcb2f6; color: #fff; }
+.hb-pick .hb-help { color: #b8b3d6; }
+.hb-pick .hb-goalnote { background: #26233a; border-color: #4a4566; color: #ece6fa; }
+.hb-pick .hb-goalnote b { color: #d9cef6; }
+.hb-pick .hb-goalnote a { color: #fff; }
+
+/* Reminders: device status as a game panel */
+.hb-device, .hb-device.ok, .hb-device.warn { background: #1d1b2e; color: #ece6fa; border: 2px solid var(--hb-ink); box-shadow: 0 4px 0 var(--hb-lip); }
+.hb-device.warn { border: 2px dashed #bcb2f6; }
+.hb-device p, .hb-device.ok p { color: #b8b3d6; }
+.hb-device b { color: #fff; }
+.hb-device svg { color: #d9cef6; }
+.hb-device .hb-btn2 { background: #26233a; color: #ece6fa; border-color: #4a4566; }
+@media (min-width: 960px) { .hb-dayhero { grid-template-columns: 104px minmax(0, 1fr); } .hb-ministage { height: 120px; } }

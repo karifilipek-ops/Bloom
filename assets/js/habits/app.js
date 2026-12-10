@@ -284,12 +284,16 @@
       shell("today", main + '<p class="hb-tagline">One check-in at a time.</p>', nextReminderCard());
       return;
     }
-    main += '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
+    var pl = player();
+    main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div></div><div>' +
+      '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.span ? pl.into / pl.span : 0, "hb-xp hb-xpmini") +
+      '<p class="hb-xptext">' + fmtN(pl.span - pl.into) + " XP to level " + (pl.lvl + 1) + "</p></div></div>" +
+      '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
       '<div class="hb-weeknav"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + ' Earlier</button>' +
       (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
-      (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div>";
+      (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
     if (past) main += '<p class="hb-banner"><span>You&rsquo;re editing ' + esc(rel === "Yesterday" ? "yesterday" : L.longDate(date)) + ".</span></p>";
     function list(title, right, items) {
@@ -304,7 +308,7 @@
     var weekly = sum.weekly.map(function (h) { return weeklyCard(h, date); }).join("");
     if (weekly) main += '<div class="hb-weekly-main"><div class="hb-sec"><h2>Weekly goals</h2><span>Separate from today&rsquo;s count</span></div>' + weekly + "</div>";
     main += '<p class="hb-tagline">One check-in at a time.</p>';
-    shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>");
+    shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>"); mountChar(true);
   }
 
   // ---------- habit detail / history ----------
@@ -335,10 +339,12 @@
     var date = L.isDate(p.date || "") && L.activeOn(h, p.date) ? p.date : (L.activeOn(h, S.today) ? S.today : L.addDays(h.archived_on || S.today, -1));
     if (date > S.today) date = S.today;
     var main = '<a class="hb-link" href="' + href({ date: date === S.today ? null : date }) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " " + (date === S.today ? "Today" : esc(L.relDay(date, S.today))) + "</a>" +
-      '<div class="hb-head" style="margin-top:10px"><div><p class="hb-eyebrow">' + (h.cadence === "weekly" ? "Weekly goal" : "Daily habit") + (h.archived_at ? " · archived" : "") + '</p><h1 class="hb-h1" style="overflow-wrap:anywhere">' + esc(h.name) + "</h1>" +
-      '<p class="hb-sub">' + esc(scheduleText(h)) + (h.kind === "amount" ? " · " + revNow(h).target + " " + esc(h.unit) + " a day" : "") + "<br>" +
+      '<section class="hb-game hb-habitpanel"><div class="hb-head"><div class="hb-hpic">' + hIcon(h) + '</div><div style="flex:1;min-width:0"><p class="hb-lv">' + (h.cadence === "weekly" ? "Weekly quest" : "Daily quest") + " · " + esc(GROUPS[groupOf(h)].label) + (h.archived_at ? " · archived" : "") + '</p><h1 class="hb-h1" style="overflow-wrap:anywhere">' + esc(h.name) + "</h1>" +
+      '<p class="hb-sub">' + esc(scheduleText(h)) + (h.kind === "amount" ? " · " + fmtN(revNow(h).target) + " " + esc(h.unit) + " a day" : "") + "<br>" +
       (h.reminder_enabled ? "Reminder " + esc(L.timeLabel(h.reminder_time)) + " · " + esc(L.tzLabel(S.tz)) + " time" + (h.reminder_paused ? " · paused" : "") : "No reminder") + "</p></div>" +
       (h.archived_at ? "" : '<a class="hb-btn2" href="' + href({ view: "edit", habit: h.id }) + '">Edit</a>') + "</div>";
+    var hq = questRate(h);
+    main += '<div class="hb-hprate"><span>' + (h.cadence === "weekly" ? "Last 12 weeks" : "Last 28 days") + '</span><b>' + (hq.rate == null ? "—" : Math.round(hq.rate * 100) + "%") + "</b>" + blocks(hq.rate, "hb-xp") + "</div></section>";
     if (!h.archived_at) {
       if (h.cadence === "weekly") main += '<div style="margin-top:20px">' + weeklyCard(h, date) + "</div>";
       else {
@@ -385,7 +391,7 @@
   }
   // Built-in habits in groups (Move, Eat, Mind), then "Create your own"
   function pickerHTML(f) {
-    var cur = L.templateOf(f.template), h = '<div class="hb-field"><span class="hb-label">Pick a habit</span>';
+    var cur = L.templateOf(f.template), h = '<div class="hb-field hb-game hb-pick"><span class="hb-lv">Pick a quest</span>';
     var groups = [];
     L.TEMPLATES.forEach(function (t, i) { if (t.group && groups.indexOf(t.group) < 0) groups.push(t.group); });
     var btn = function (t, i) {
@@ -503,9 +509,9 @@
   // ---------- progress: a character stat screen ----------
   // XP only goes up: 10 for each check-in (a done day or a weekly session), 5 for a partly done day, 25 more when a
   // times-per-week goal is met. Level n starts at 25·n·(n−1) XP (2: 50, 3: 150, 4: 300, 5: 500...). Stats are the last
-  // 28 days of each group of built-in habits (Move, Eat, Mind; your own habits are Grit).
+  // 28 days of each category of built-in habits (Move, Fuel, Focus; habits you make yourself are "Own").
   var XP = { done: 10, partial: 5, session: 10, week: 25 };
-  var GROUPS = { Move: { ab: "STR", label: "Move", icon: "dumbbell" }, Eat: { ab: "VIT", label: "Fuel", icon: "plate" }, Mind: { ab: "INT", label: "Focus", icon: "book" }, Other: { ab: "GRT", label: "Grit", icon: "star" } };
+  var GROUPS = { Move: { label: "Move", icon: "dumbbell" }, Fuel: { label: "Fuel", icon: "plate" }, Focus: { label: "Focus", icon: "book" }, Other: { label: "Own", icon: "star" } };
   var TITLES = [[1, "Rookie"], [3, "Regular"], [5, "Grinder"], [8, "Veteran"], [12, "Elite"], [16, "Legend"]];
   function xpFor(n) { return 25 * n * (n - 1); }
   function levelFor(xp) { var n = 1; while (xpFor(n + 1) <= xp) n++; return n; }
@@ -534,7 +540,7 @@
       }
     });
     Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
-    var lvl = levelFor(xp), rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Eat && weeks[ws].Mind; });
+    var lvl = levelFor(xp), rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
     return { xp: xp, lvl: lvl, into: xp - xpFor(lvl), span: xpFor(lvl + 1) - xpFor(lvl), checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded };
   }
   function questRate(h) {
@@ -550,15 +556,15 @@
   function statRows() {
     var from = L.addDays(S.today, -27), acc = {};
     active().forEach(function (h) {
-      var g = groupOf(h), x = acc[g] = acc[g] || { done: 0, n: 0, habits: 0 };
-      x.habits++;
+      var g = groupOf(h), x = acc[g] = acc[g] || { done: 0, n: 0, habits: 0, names: [] };
+      x.habits++; x.names.push(h.name);
       if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, from, S.today, S.today); x.done += w.met; x.n += w.eligible; }
       else { var r = L.dailyRate(h, S.revs, S.ix, from, S.today, S.today); x.done += r.done; x.n += r.eligible; }
     });
-    return ["Move", "Eat", "Mind", "Other"].filter(function (g) { return g !== "Other" || acc.Other; }).map(function (g) {
+    return ["Move", "Fuel", "Focus", "Other"].filter(function (g) { return g !== "Other" || acc.Other; }).map(function (g) {
       var G = GROUPS[g], x = acc[g], rate = x && x.n ? x.done / x.n : null, val = rate == null ? "—" : Math.round(rate * 100);
-      return '<li class="hb-stat' + (x ? "" : " locked") + '"><span class="hb-ab">' + G.ab + '</span><span class="hb-stlbl">' + icon(G.icon, 18) + " " + G.label + "</span><b>" + val + "</b>" +
-        blocks(rate) + '<span class="hb-stsub">' + (x ? (x.n ? x.done + " of " + x.n + " check-ins" : "Nothing finished yet") : "Add a " + g + " habit to level this up") + "</span></li>";
+      return '<li class="hb-stat' + (x ? "" : " locked") + '"><span class="hb-ab">' + icon(G.icon, 20) + "<span>" + G.label + '</span></span><span class="hb-stlbl">' + esc(x ? x.names.join(" · ") : "No " + G.label.toLowerCase() + " habits yet") + "</span><b>" + val + "</b>" +
+        blocks(rate) + '<span class="hb-stsub">' + (x ? (x.n ? x.done + " of " + x.n + " check-ins" : "Nothing finished yet") : "Add a " + G.label + " habit to level this up") + "</span></li>";
     }).join("");
   }
   function badges(pl) {
@@ -566,7 +572,7 @@
       ["check", "First step", "Log your first check-in", pl.checks >= 1],
       ["star", "Perfect day", "Finish every habit planned for a day", pl.perfect >= 1],
       ["cal", "Goal week", "Hit a times-per-week goal", pl.weekMet],
-      ["heart", "All-rounder", "Move, Eat and Mind in one week", pl.rounded],
+      ["heart", "All-rounder", "Move, Fuel and Focus in one week", pl.rounded],
       ["flame", "Century", "100 check-ins", pl.checks >= 100],
       ["chart", "Level 5", "Reach level 5", pl.lvl >= 5]
     ];
@@ -615,16 +621,34 @@
     }
     main += "</section>";
     main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
-      '<p class="hb-help" style="margin-top:14px">XP only goes up: 10 for each check-in, 5 for a partly done day, and 25 more when you hit a times-per-week goal. Stats are the last 28 days of your Move, Eat and Mind habits.</p>';
+      '<p class="hb-help" style="margin-top:14px">XP only goes up: 10 for each check-in, 5 for a partly done day, and 25 more when you hit a times-per-week goal. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
     shell("progress", main, null);
     mountChar();
   }
-  // your character from the site (the profile's when there is one), standing on the stat screen
-  function mountChar() {
+  // Your character from the site (the profile's when there is one). Like on the profile: a little idle bounce
+  // (one art pixel, every 520 ms), a blink every few seconds, now and then a smile, and a cheer after a check-in.
+  // Off for reduced motion. Each render mounts it again and restarts its timers.
+  var charT = [];
+  function mountChar(small) {
+    charT.forEach(clearTimeout); charT = [];
     var el = root.querySelector("#hb-char"), C = window.BMCharacters;
     if (!el || !C) return;
-    var big = window.matchMedia && matchMedia("(min-width: 960px)").matches;
-    try { C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: big ? 180 : 104, expression: "happy" }); } catch (e) {}
+    var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
+    var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
+    try { m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
+    if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());
+    var down = false;
+    (function bounce() { later(function () { var cv = el.querySelector("canvas.bm-char"); if (cv) { down = !down; cv.style.transform = down ? "translateY(" + (parseFloat(cv.style.height) / cv.height) + "px)" : ""; } bounce(); }, 520); })();
+    (function face() {
+      later(function () {
+        if (S.cheerUntil && Date.now() < S.cheerUntil) { face(); return; }
+        if (Math.random() < 0.22) { m.express("happy"); later(function () { m.express("neutral"); }, 1500); }
+        else { m.express("blink"); later(function () { m.express("neutral"); }, 140); }
+        face();
+      }, 2600 + Math.random() * 3400);
+    })();
   }
 
   // ---------- reminders ----------
@@ -760,6 +784,7 @@
         delete S.busy[k];
         if (res && res.habit_id) {
           if (res.conflict) toast("Changed on another device. Showing the latest.");
+          if (res.value > 0 && !res.skipped) S.cheerUntil = Date.now() + 2200;   // the character cheers
           putEntry(res);
         }
         if (after) after(res);
