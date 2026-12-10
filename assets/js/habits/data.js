@@ -59,6 +59,24 @@
         select("habit_week_pauses")
       ]).then(function (r) { return { habits: r[0], revisions: r[1], entries: r[2], pauses: r[3] }; });
     },
+    // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
+    // "Meet my calorie target" and "Hit my protein goal" habits. Null when there's none, or the project has no
+    // saved results (the staging test project doesn't): the habits then use a number the person types.
+    goals: function () {
+      var num = function (v) { var n = parseInt(String(v == null ? "" : v).replace(/[^0-9]/g, ""), 10); return n > 0 ? n : null; };
+      return c().then(function (cl) {
+        return cl.from("saved_results").select("calculator, results, calculated_at").in("calculator", ["tdee", "protein"]).order("calculated_at", { ascending: false }).limit(20);
+      }).then(function (r) {
+        if (r.error || !r.data) return null;
+        var g = { calories: null, protein: null };
+        r.data.forEach(function (row) {
+          var x = row.results || {};
+          if (row.calculator === "tdee" && g.calories == null) g.calories = num(x.g_cal || x.r_tdee);
+          if (row.calculator === "protein" && g.protein == null) g.protein = num(x.r_opt);
+        });
+        return g;
+      }, function () { return null; });
+    },
     create: function (p) { return rpc("habit_create", { p: p }); },
     update: function (id, p, version) { return rpc("habit_update", { p_habit: id, p: p, p_expected_version: version }); },
     archive: function (id) { return rpc("habit_archive", { p_habit: id }); },

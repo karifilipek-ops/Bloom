@@ -112,8 +112,13 @@ v = L.validateHabit({ name: "Train", kind: "amount", cadence: "weekly", target: 
 ok(!v.ok && v.value.kind === "binary" && v.errors.reminder_days, "weekly goals are sessions (binary); need a reminder day");
 v = L.validateHabit({ name: "", kind: "binary", cadence: "daily", days: 0, reminder_enabled: true, reminder_time: "" });
 ok(!v.ok && v.errors.name && v.errors.days && v.errors.reminder_time, "missing name, days and time");
-ok(L.TEMPLATES.length === 7 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom" })).ok), "all 7 templates are valid starting points");
-ok(!L.TEMPLATES.some((t) => /mg|gram|kcal|calorie/i.test(JSON.stringify(t))), "templates don't prescribe doses or calories");
+ok(L.TEMPLATES.length === 17 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom", target: t.target || 150 })).ok), "all 17 built-in habits are valid starting points");
+ok(L.TEMPLATES.every((t) => !t.options || t.options.every((o) => L.validateHabit(Object.assign({}, t, { name: o.name, template: o.template })).ok && /^[a-z][a-z0-9_]{0,23}$/.test(o.template))), "mobility focus options are valid and fit the template column");
+ok(L.TEMPLATES.every((t) => !t.template || /^[a-z][a-z0-9_]{0,23}$/.test(t.template)), "template keys fit the database check");
+ok(L.templateOf("mobility_ankles").template === "mobility" && L.templateOf("steps").name === "Steps" && L.templateOf("nope") === null, "templateOf finds the built-in habit (a focus belongs to Mobility)");
+ok(L.TEMPLATES.find((t) => t.template === "meal_prep").days === 64, "meal prep: Sundays only");
+ok(L.TEMPLATES.find((t) => t.template === "protein_goal").target == null && L.TEMPLATES.find((t) => t.template === "calorie_target").kind === "binary", "calorie and protein habits carry no number of ours: it comes from the profile");
+ok(!L.TEMPLATES.some((t) => /\bmg\b|gram|kcal/i.test(JSON.stringify(t))), "templates don't prescribe doses");
 eq(L.editEffective(walk, today), "2026-12-08", "daily edits from tomorrow");
 eq(L.editEffective(train, "2026-12-09"), "2026-12-14", "weekly edits from next Monday");
 

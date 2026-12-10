@@ -22,23 +22,25 @@
   function seed() {
     var t = logic().todayIn(conf.tz), A = logic().addDays, start = A(t, -40);
     var H = function (o) { return Object.assign({ id: uid(), user_id: user.id, archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, version: 1, unit: null, quick_add: null, start_date: start, sort_order: 0 }, o); };
-    var walk = H({ name: "Go for a walk", icon: "walk", color: "lavender", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", reminder_enabled: true, reminder_time: "18:00:00", sort_order: 1 });
-    var crea = H({ name: "Take creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", reminder_enabled: true, reminder_time: "09:00:00", sort_order: 2 });
-    var mob = H({ name: "Do some mobility", icon: "stretch", color: "sky", kind: "binary", cadence: "daily", reminder_enabled: true, reminder_time: "20:00:00", sort_order: 3 });
-    var prot = H({ name: "Protein with breakfast", icon: "plate", color: "mint", kind: "binary", cadence: "daily", sort_order: 4 });
-    var train = H({ name: "Train this week", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", reminder_enabled: true, reminder_time: "17:30:00", reminder_days: 31, sort_order: 5 });
-    var revs = [walk, crea, mob, prot].map(function (h) { return { habit_id: h.id, effective_from: start, target: h.kind === "amount" ? 20 : 1, days: 127 }; });
+    var walk = H({ name: "Steps", template: "steps", icon: "steps", color: "lavender", kind: "amount", unit: "steps", quick_add: 1000, cadence: "daily", reminder_enabled: true, reminder_time: "18:00:00", sort_order: 1 });
+    var crea = H({ name: "Take creatine", template: "creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", reminder_enabled: true, reminder_time: "09:00:00", sort_order: 2 });
+    var mob = H({ name: "Mobility: hips", template: "mobility_hips", icon: "stretch", color: "sky", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", reminder_enabled: true, reminder_time: "20:00:00", sort_order: 3 });
+    var prot = H({ name: "Hit my protein goal", template: "protein_goal", icon: "plate", color: "mint", kind: "amount", unit: "g", quick_add: 25, cadence: "daily", sort_order: 4 });
+    var train = H({ name: "Train this week", template: "train", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", reminder_enabled: true, reminder_time: "17:30:00", reminder_days: 31, sort_order: 5 });
+    var TGT = {}; TGT[walk.id] = 8000; TGT[mob.id] = 10; TGT[prot.id] = 168;
+    var revs = [walk, crea, mob, prot].map(function (h) { return { habit_id: h.id, effective_from: start, target: TGT[h.id] || 1, days: 127 }; });
     revs.push({ habit_id: train.id, effective_from: logic().weekStart(start), target: 3, days: 127 });
     var entries = [];
     for (var i = 1; i <= 27; i++) {
       var d = A(t, -i);
-      entries.push({ habit_id: prot.id, local_date: d, value: i % 6 === 0 ? 0 : 1, skipped: i % 9 === 0, version: 1 });
-      if (i % 3 !== 0) entries.push({ habit_id: walk.id, local_date: d, value: i % 5 === 0 ? 12 : 25, skipped: false, version: 1 });
+      entries.push({ habit_id: prot.id, local_date: d, value: i % 6 === 0 ? 0 : i % 4 === 0 ? 125 : 172, skipped: i % 9 === 0, version: 1 });
+      if (i % 3 !== 0) entries.push({ habit_id: walk.id, local_date: d, value: i % 5 === 0 ? 4800 : 9200, skipped: false, version: 1 });
+      if (i % 2 === 1) entries.push({ habit_id: mob.id, local_date: d, value: i % 7 === 0 ? 5 : 10, skipped: false, version: 1 });
       if (i % 4 !== 1) entries.push({ habit_id: crea.id, local_date: d, value: 1, skipped: false, version: 1 });
       if (i % 2 === 0) entries.push({ habit_id: train.id, local_date: d, value: 1, skipped: false, version: 1 });
     }
-    entries.push({ habit_id: prot.id, local_date: t, value: 1, skipped: false, version: 1 });
-    entries.push({ habit_id: walk.id, local_date: t, value: 12, skipped: false, version: 1 });
+    entries.push({ habit_id: prot.id, local_date: t, value: 168, skipped: false, version: 1 });
+    entries.push({ habit_id: walk.id, local_date: t, value: 6000, skipped: false, version: 1 });
     var ws = logic().weekStart(t);
     if (ws !== t) entries.push({ habit_id: train.id, local_date: ws, value: 1, skipped: false, version: 1 });
     return { settings: { time_zone: conf.tz, reminders_paused: false, show_names: false }, habits: [walk, crea, mob, prot, train], revs: revs, entries: entries, pauses: [], receipts: {}, devices: {}, tests: 0 };
@@ -73,11 +75,12 @@
     me: function () { ensure(); if (!user) return ok({ signed_in: false, tester: false }); if (!tester()) return ok({ signed_in: true, tester: false }); return ok({ signed_in: true, tester: true, settings: db.settings, today: db.settings ? today() : null }); },
     saveSettings: function (tz, names, paused) { if (!tester()) return no("not an approved tester"); if (!logic().validTz(tz)) return no("invalid time zone"); db.settings = { time_zone: tz, show_names: !!names, reminders_paused: !!paused }; return API.me(); },
     load: function (since) { if (!tester()) return ok({ habits: [], revisions: [], entries: [], pauses: [] }); return ok({ habits: db.habits, revisions: db.revs, entries: db.entries.filter(function (e) { return e.local_date >= since; }), pauses: db.pauses }); },
+    goals: function () { return ok({ calories: 2233, protein: 168 }); },   // the demo profile's saved goals
     create: function (p) {
       if (!tester()) return no("not an approved tester");
       if (p.request_id && db.receipts[p.request_id]) return ok(db.receipts[p.request_id]);
       var t = today(), weekly = p.cadence === "weekly";
-      var h = { id: uid(), user_id: user.id, name: String(p.name).trim(), icon: p.icon || "check", color: p.color || "lavender", kind: weekly ? "binary" : p.kind, unit: p.kind === "amount" && !weekly ? p.unit : null,
+      var h = { id: uid(), user_id: user.id, name: String(p.name).trim(), template: p.template || null, icon: p.icon || "check", color: p.color || "lavender", kind: weekly ? "binary" : p.kind, unit: p.kind === "amount" && !weekly ? p.unit : null,
         quick_add: p.kind === "amount" && !weekly ? +p.quick_add : null, cadence: weekly ? "weekly" : "daily", start_date: t, archived_at: null, archived_on: null, reminder_enabled: !!p.reminder_enabled,
         reminder_time: p.reminder_time ? p.reminder_time + ":00" : null, reminder_days: weekly ? (p.reminder_days || 127) : null, reminder_paused: false, version: 1, sort_order: db.habits.length + 1 };
       db.habits.push(h);

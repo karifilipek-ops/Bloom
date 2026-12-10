@@ -41,7 +41,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     await ctx.close(); }
   { const { ctx, p } = await open(b, { conf: { user: null, push: "install" } });   // in Safari, not the Home Screen app
     const t = await text(p, "#habits");
-    ok(/Sign in with an approved test account/.test(t) && !(await p.$(".hb-row")) && !/Go for a walk/.test(await p.content()), "signed out: sign-in screen, no habit data in the page");
+    ok(/Sign in with an approved test account/.test(t) && !(await p.$(".hb-row")) && !/Mobility: hips/.test(await p.content()), "signed out: sign-in screen, no habit data in the page");
     ok(await p.isVisible("text=Continue with Google") && await p.isVisible("#hb-otp-email"), "signed out: Google and email-code sign-in");
     await p.fill("#hb-otp-email", "tester@example.test"); await p.click("text=Email me a sign-in code"); await sleep(300);
     await p.fill("#hb-otp-code", "123456"); await p.click("button:has-text('Sign in')"); await sleep(900);
@@ -88,12 +88,12 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("hb-check")), "focus stays on the check button after saving");
     await rowOf(p, "Take creatine").locator("text=Undo").click(); await waitIdle(p);
     ok(/1 \/ 4 done/.test(await count(p)), "Undo: back to 1 of 4");
-    await rowOf(p, "Go for a walk").locator(".hb-plus").click(); await waitIdle(p);
-    ok(/17 \/ 20 min/.test(await text(p, ".hb-row:has-text('Go for a walk') .hb-amt")), "quick add +5: 17 / 20 min");
-    await rowOf(p, "Go for a walk").locator("text=Edit amount").click();
-    await p.fill(".hb-amtedit input", "35"); await p.click(".hb-amtedit button[type=submit]"); await waitIdle(p);
-    ok(/35 \/ 20 min/.test(await text(p, ".hb-row:has-text('Go for a walk')")) && /2 \/ 4 done/.test(await count(p)), "edit amount: 35 / 20 kept above target, counts as done");
-    const bar = await rowOf(p, "Go for a walk").locator(".hb-amt .hb-bar i").getAttribute("style");
+    await rowOf(p, "Steps").locator(".hb-plus").click(); await waitIdle(p);
+    ok(/7,000 \/ 8,000 steps/.test(await text(p, ".hb-row:has-text('Steps') .hb-amt")), "quick add +1,000: 7,000 / 8,000 steps");
+    await rowOf(p, "Steps").locator("text=Edit amount").click();
+    await p.fill(".hb-amtedit input", "9500"); await p.click(".hb-amtedit button[type=submit]"); await waitIdle(p);
+    ok(/9,500 \/ 8,000 steps/.test(await text(p, ".hb-row:has-text('Steps')")) && /2 \/ 4 done/.test(await count(p)), "edit amount: 9,500 / 8,000 kept above target, counts as done");
+    const bar = await rowOf(p, "Steps").locator(".hb-amt .hb-bar i").getAttribute("style");
     ok(/width:100%/.test(bar), "progress bar capped at 100%");
     ok(!(await p.$(".hb-row .hb-name[data-act=done]")), "the title opens details; completion has its own button");
     // future
@@ -119,16 +119,28 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "Retry saves it");
     // the server applied the add but the response was lost: Retry must not count it twice
     await p.evaluate(() => { window.__HABITS_FAKE_LOSE_RESPONSE__ = true; });
-    await rowOf(p, "Go for a walk").locator(".hb-plus").click(); await waitIdle(p);
-    ok(/Not saved/.test(await text(p, ".hb-row:has-text('Go for a walk')")), "lost response: reported as not saved");
-    await rowOf(p, "Go for a walk").locator("text=Retry").click(); await waitIdle(p);
-    ok(/17 \/ 20/.test(await text(p, ".hb-row:has-text('Go for a walk')")), "Retry with the same request id: counted once (12 + 5 = 17)");
+    await rowOf(p, "Steps").locator(".hb-plus").click(); await waitIdle(p);
+    ok(/Not saved/.test(await text(p, ".hb-row:has-text('Steps')")), "lost response: reported as not saved");
+    await rowOf(p, "Steps").locator("text=Retry").click(); await waitIdle(p);
+    ok(/7,000 \/ 8,000/.test(await text(p, ".hb-row:has-text('Steps')")), "Retry with the same request id: counted once (6,000 + 1,000 = 7,000)");
     await ctx.close(); }
 
   console.log("4. Creating and editing");
   { const { ctx, p } = await open(b, { conf: { push: "not_requested" } });
     await p.click(".hb-add"); await sleep(300);
-    ok(await p.$$eval(".hb-templates button", (x) => x.length) === 7, "7 starter templates");
+    ok(await p.$$eval(".hb-templates button", (x) => x.length) === 17 && (await p.$$eval(".hb-tplh", (x) => x.map((e) => e.textContent).join(","))) === "Move,Eat,Mind", "17 built-in habits in Move, Eat and Mind");
+    ok(await p.inputValue("#hb-name") === "Steps" && await p.inputValue("#hb-target") === "8000" && await p.inputValue("#hb-unit") === "steps", "Steps first: 8,000 steps a day, adjustable");
+    await p.click(".hb-templates button:has-text('Mobility')");
+    ok(await p.$$eval(".hb-chips button", (x) => x.map((e) => e.textContent).join(",")) === "Hips,Upper back,Shoulders,Ankles,Full body", "Mobility: pick a focus");
+    await p.click("[data-opt=mobility_ankles]");
+    ok(await p.inputValue("#hb-name") === "Mobility: ankles" && await p.evaluate(() => window.__habits.state().form.template) === "mobility_ankles" && /Knee-to-wall/.test(await text(p, ".hb-focus")), "focus sets the name, the template and a tip");
+    await p.click(".hb-templates button:has-text('Hit my protein goal')");
+    ok(await p.inputValue("#hb-target") === "168" && /168 g a day/.test(await text(p, ".hb-goalnote")), "protein goal: target from the profile (168 g)");
+    await p.click(".hb-templates button:has-text('Meet my calorie target')");
+    ok(/2,233 cal a day/.test(await text(p, ".hb-goalnote")) && await p.getAttribute("[data-seg='How will you track it?'][data-v=binary]", "aria-pressed") === "true", "calorie target: a check-off habit showing the profile's 2,233 cal");
+    await p.click(".hb-templates button:has-text('Meal prep')");
+    ok(await p.getAttribute("[data-seg=Schedule][data-v=days]", "aria-pressed") === "true" && (await p.$$eval(".hb-days button[aria-pressed=true]", (x) => x.map((e) => e.getAttribute("aria-label")).join(","))) === "Sunday", "meal prep: Sundays only");
+    ok(/Times per week/.test(await text(p, "[data-seg=Schedule][data-v=weekly]")), "schedule offers Times per week");
     await p.click(".hb-templates button:has-text('Take creatine')");
     ok(await p.inputValue("#hb-name") === "Take creatine" && !/\bmg\b|gram/i.test(await text(p, "#habits")), "template fills an editable name; no dose prescribed");
     ok(/Save & set up reminders/.test(await text(p, ".hb-formfoot")), "reminder on, device not connected: Save & set up reminders");
@@ -155,15 +167,27 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     await p.click(".hb-remind .hb-switch"); await p.click(".hb-formfoot button"); await sleep(900);
     ok(await p.isVisible(".hb-row:has-text('Read')") || /not scheduled/.test(await text(p, "#habits")), "custom amount habit created");
     // edit: target from tomorrow
-    const id = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Go for a walk").id);
+    const id = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Steps").id);
     await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
     ok(/start tomorrow/.test(await text(p, "#habits")) && await p.$$eval("[data-seg='How will you track it?']", (x) => x.every((b) => b.disabled)), "edit: schedule changes start tomorrow; tracking type locked");
-    await p.fill("#hb-target", "30"); await p.click(".hb-formfoot button"); await sleep(900);
+    await p.fill("#hb-target", "9000"); await p.click(".hb-formfoot button"); await sleep(900);
     const st = await p.evaluate((id) => { const S = window.__habits.state(), L = window.HabitLogic; return [L.revisionAt(S.revs, id, S.today).target, L.revisionAt(S.revs, id, L.addDays(S.today, 1)).target]; }, id);
-    ok(st[0] === 20 && st[1] === 30, "edit: today keeps 20, tomorrow is 30");
+    ok(st[0] === 8000 && st[1] === 9000, "edit: today keeps 8,000, tomorrow is 9,000");
     await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
     await p.click("text=Archive habit"); await p.click("[data-act=archive-yes]"); await sleep(900);
     ok(/view=progress/.test(p.url()) && /archived/.test(await text(p, "#hb-ph")), "archive: history kept (still in Progress)");
+    await ctx.close(); }
+
+  console.log("4b. Goals from the profile");
+  { const { ctx, p } = await open(b);
+    const meta = await text(p, ".hb-row:has-text('Hit my protein goal') .hb-meta");
+    ok(/168 g/.test(meta), "protein habit: 168 g, the profile's goal");
+    // someone set the habit to 150 g; the profile says 168 g: the next load puts it back, from tomorrow
+    const pid = await p.evaluate(() => window.__habits.state().habits.find((h) => h.template === "protein_goal").id);
+    await p.evaluate((id) => { const h = window.__habits.state().habits.find((x) => x.id === id); return window.HabitData.update(id, { target: 150 }, h.version); }, pid);
+    await p.reload(); await sleep(1200);
+    const tg = await p.evaluate((id) => { const S = window.__habits.state(), L = window.HabitLogic; return L.revisionAt(S.revs, id, L.addDays(S.today, 1)).target; }, pid);
+    ok(tg === 168, "protein target follows the profile again (from tomorrow): " + tg);
     await ctx.close(); }
 
   console.log("5. Weekly goals, detail, progress");

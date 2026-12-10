@@ -89,10 +89,21 @@
     next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
     share: '<path d="M12 15V4M8 7.5l4-4 4 4M6 11v9h12v-9"/>',
     home: '<path d="M4 11l8-6.5 8 6.5M6.5 9.5V20h11V9.5"/>',
-    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    steps: '<path d="M8 3c1.7 0 2.5 1.8 2.5 4S9.5 11 8 11 5.5 9.2 5.5 7 6.3 3 8 3zM6 13.5h4V15a2 2 0 0 1-4 0zM16 8c1.7 0 2.5 1.8 2.5 4S17.5 16 16 16s-2.5-1.8-2.5-4S14.3 8 16 8zM14 18.5h4V20a2 2 0 0 1-4 0z"/>',
+    heart: '<path d="M12 20s-7-4.4-8.5-9C2.4 7.6 4.6 5 7.5 5c1.9 0 3.4 1.1 4.5 2.6C13.1 6.1 14.6 5 16.5 5c2.9 0 5.1 2.6 4 6-1.5 4.6-8.5 9-8.5 9zM6 12h3l1.5-2.5 2.5 5 1.5-2.5H18"/>',
+    flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1 2.8 2 3.2C11 9 11 6 12 3z"/>',
+    leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+    drop: '<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/>',
+    pot: '<path d="M4.5 10h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4zM2.5 10h19M9 7c0-1 1-1.5 1-2.5M13.5 7c0-1 1-1.5 1-2.5"/>',
+    book: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13"/>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+    pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>'
   };
   function icon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
-  var ICONS = ["walk", "dumbbell", "stretch", "jar", "plate", "apple", "check", "bell"];
+  var ICONS = ["steps", "walk", "dumbbell", "heart", "stretch", "flame", "plate", "leaf", "drop", "apple", "jar", "pot", "book", "moon", "pen", "phone", "star", "check"];
+  function fmtN(n) { return Number(n || 0).toLocaleString("en-US"); }   // 8000 -> 8,000
   var COLORS = ["lavender", "mint", "peach", "sky", "sand", "rose"];
   function hIcon(h) { return '<span class="hb-ic ' + esc(h.color || "lavender") + '">' + icon(h.icon) + "</span>"; }
 
@@ -105,7 +116,8 @@
   }
   function metaText(h, date) {
     var r = revNow(h, date), parts = [];
-    if (h.kind === "amount") parts.push(r.target + " " + h.unit); else parts.push(scheduleText(h, date));
+    if (h.kind === "amount") parts.push(fmtN(r.target) + " " + h.unit); else parts.push(scheduleText(h, date));
+    if (h.template === "calorie_target" && S.goals && S.goals.calories) parts.unshift(fmtN(S.goals.calories) + " cal");
     if (h.reminder_enabled && h.reminder_time) parts.push(L.timeLabel(h.reminder_time) + (h.reminder_paused ? " (paused)" : ""));
     return parts.join(" · ");
   }
@@ -187,7 +199,7 @@
         (on ? icon("check", 24) : "") + "</button></div>";
     }
     return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-plus" data-act="add" data-h="' + h.id + '" data-d="' + date + '"' +
-      (future ? " disabled" : "") + ' aria-label="Add ' + h.quick_add + " " + esc(h.unit) + " to " + esc(h.name) + (future ? " (can&rsquo;t log early)" : "") + '">+' + h.quick_add + "</button></div>";
+      (future ? " disabled" : "") + ' aria-label="Add ' + h.quick_add + " " + esc(h.unit) + " to " + esc(h.name) + (future ? " (can&rsquo;t log early)" : "") + '">+' + fmtN(h.quick_add) + "</button></div>";
   }
   function row(h, s, date) {
     var k = h.id + "|" + date, err = S.errors[k], future = date > S.today, r = revNow(h, date), e = L.entryOf(S.ix, h.id, date);
@@ -202,7 +214,7 @@
       (s.status === "skipped" ? "<span></span>" : rowControls(h, s, date));
     if (h.kind === "amount" && s.status !== "skipped") {
       var v = s.value || 0, pct = Math.min(100, Math.round(v / r.target * 100));
-      html += '<div class="hb-amt"><span><b>' + v + "</b> / " + r.target + " " + esc(h.unit) + '</span><span class="hb-bar" role="progressbar" aria-label="' + esc(h.name) + ' progress" aria-valuemin="0" aria-valuemax="' + r.target + '" aria-valuenow="' + Math.min(v, r.target) + '"><i style="width:' + pct + '%"></i></span></div>';
+      html += '<div class="hb-amt"><span><b>' + fmtN(v) + "</b> / " + fmtN(r.target) + " " + esc(h.unit) + '</span><span class="hb-bar" role="progressbar" aria-label="' + esc(h.name) + ' progress" aria-valuemin="0" aria-valuemax="' + r.target + '" aria-valuenow="' + Math.min(v, r.target) + '"><i style="width:' + pct + '%"></i></span></div>';
     }
     var acts = [];
     if (!future) {
@@ -351,8 +363,10 @@
   }
 
   // ---------- new / edit ----------
-  function draftFrom(t) {
-    return { template: t.template || "", name: t.name || "", icon: t.icon || "check", color: t.color || "lavender", kind: t.kind || "binary", unit: t.unit || "", target: t.target || (t.cadence === "weekly" ? 3 : 20),
+  function draftFrom(t, opt) {
+    var goal = t.goal && S.goals ? S.goals[t.goal] : null;
+    var target = t.goal === "protein" ? (goal || "") : t.target || (t.cadence === "weekly" ? 3 : 20);
+    return { template: opt ? opt.template : t.template || "", name: opt ? opt.name : t.name || "", icon: t.icon || "check", color: t.color || "lavender", kind: t.kind || "binary", unit: t.unit || "", target: target,
       quick_add: t.quick_add || 5, cadence: t.cadence || "daily", days: t.days || 127, sched: t.cadence === "weekly" ? "weekly" : (t.days && t.days !== 127 ? "days" : "every"),
       reminder_enabled: true, reminder_time: t.reminder_time || "18:00", reminder_days: t.reminder_days || 31, request_id: uuid() };
   }
@@ -368,6 +382,34 @@
       var full = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i];
       return '<button type="button" data-daybit="' + (1 << i) + '" data-for="' + esc(name) + '" aria-pressed="' + !!(mask & (1 << i)) + '" aria-label="' + full + '">' + d + "</button>";
     }).join("") + "</div>";
+  }
+  // Built-in habits in groups (Move, Eat, Mind), then "Create your own"
+  function pickerHTML(f) {
+    var cur = L.templateOf(f.template), h = '<div class="hb-field"><span class="hb-label">Pick a habit</span>';
+    var groups = [];
+    L.TEMPLATES.forEach(function (t, i) { if (t.group && groups.indexOf(t.group) < 0) groups.push(t.group); });
+    var btn = function (t, i) {
+      var on = cur ? cur === t : !t.template && !f.template;
+      return '<button type="button" data-tpl="' + i + '" aria-pressed="' + on + '"><span class="hb-ic ' + t.color + '">' + icon(t.icon) + "</span>" + esc(t.name || "Create your own") + "</button>";
+    };
+    groups.forEach(function (g) {
+      h += '<p class="hb-tplh">' + esc(g) + '</p><div class="hb-templates" role="group" aria-label="' + esc(g) + '">' +
+        L.TEMPLATES.map(function (t, i) { return t.group === g ? btn(t, i) : ""; }).join("") + "</div>";
+    });
+    h += '<div class="hb-templates hb-tplown" role="group" aria-label="Your own">' + L.TEMPLATES.map(function (t, i) { return t.group ? "" : btn(t, i); }).join("") + "</div>";
+    if (cur && cur.options) {
+      var sel = cur.options.filter(function (o) { return o.template === f.template; })[0];
+      h += '<div class="hb-focus"><span class="hb-label">Focus</span><div class="hb-chips" role="group" aria-label="Focus">' + cur.options.map(function (o) {
+        return '<button type="button" data-opt="' + esc(o.template) + '" aria-pressed="' + (o.template === f.template) + '">' + esc(o.label) + "</button>";
+      }).join("") + "</div>" + (sel ? '<p class="hb-help">' + esc(sel.tip) + "</p>" : '<p class="hb-help">Pick an area, or keep it general.</p>') + "</div>";
+    }
+    if (cur && cur.goal === "calories") h += '<p class="hb-goalnote">' + (S.goals && S.goals.calories
+      ? "Your calorie goal from your profile: <b>" + fmtN(S.goals.calories) + " cal a day</b>. It updates when you change it there."
+      : 'No calorie goal on your profile yet. Get one from the <a href="/calorie-calculator-tdee/">TDEE calculator</a> and it shows up here.') + "</p>";
+    if (cur && cur.goal === "protein") h += '<p class="hb-goalnote">' + (S.goals && S.goals.protein
+      ? "Your protein goal from your profile: <b>" + fmtN(S.goals.protein) + " g a day</b>. It updates when you change it there."
+      : 'No protein goal on your profile yet. Get one from the <a href="/protein-calculator-1/">protein calculator</a>, or type your own below.') + "</p>";
+    return h + '<p class="hb-help">Amounts are just starting points. Change anything.</p></div>';
   }
   function ferr(k) { return S.formErrors[k] ? '<p class="hb-fielderr" id="err-' + k + '">' + esc(S.formErrors[k]) + "</p>" : ""; }
   function renderForm() {
@@ -388,9 +430,7 @@
     var main = '<a class="hb-link" href="' + (editing ? href({ view: "habit", habit: h.id }) : href({})) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " Back</a>" +
       '<p class="hb-eyebrow" style="margin-top:12px">' + (editing ? "Edit habit" : "Make it yours") + '</p><h1 class="hb-h1">' + (editing ? "Edit habit." : "New habit.") + "</h1>" +
       '<form class="hb-form" data-form="habit" novalidate>';
-    if (!editing) main += '<div class="hb-field"><span class="hb-label">Start from a template</span><div class="hb-templates" role="group" aria-label="Templates">' + L.TEMPLATES.map(function (t, i) {
-      return '<button type="button" data-tpl="' + i + '" aria-pressed="' + ((t.template || "") === (f.template || "") && (t.template || f.template === "") ? "true" : "false") + '">' + '<span class="hb-ic ' + t.color + '">' + icon(t.icon) + "</span>" + esc(t.name || "Create your own") + "</button>";
-    }).join("") + '</div><p class="hb-help">Template amounts are just starting points. Change anything.</p></div>';
+    if (!editing) main += pickerHTML(f);
     main += '<div class="hb-field"><label for="hb-name">Habit name</label><input class="hb-input" id="hb-name" data-f="name" maxlength="60" autocomplete="off" value="' + esc(f.name) + '"' + (S.formErrors.name ? ' aria-invalid="true" aria-describedby="err-name"' : "") + ">" + ferr("name") + "</div>";
     main += '<div class="hb-field"><span class="hb-label" id="lbl-track">How will you track it?</span>' + seg("How will you track it?", [["binary", "Done / not done"], ["amount", "Amount"]], weekly ? "binary" : f.kind, editing || weekly) +
       (weekly ? '<p class="hb-help">Weekly goals count sessions: one check-in per day.</p>' : editing ? '<p class="hb-help">The tracking type can&rsquo;t change after creating a habit.</p>' : "") + "</div>";
@@ -399,7 +439,7 @@
         '<div class="hb-field"><label for="hb-quick">Quick add</label><div class="hb-unitwrap"><input class="hb-input" id="hb-quick" data-f="quick_add" inputmode="numeric" pattern="[0-9]*" value="' + esc(f.quick_add) + '"' + (S.formErrors.quick_add ? ' aria-invalid="true" aria-describedby="err-quick_add"' : "") + "><span>" + esc(f.unit || "") + "</span></div>" + ferr("quick_add") + "</div></div>" +
         '<div class="hb-field"><label for="hb-unit">Unit</label><input class="hb-input" id="hb-unit" data-f="unit" maxlength="16" value="' + esc(f.unit) + '" placeholder="min, servings, glasses"' + (S.formErrors.unit ? ' aria-invalid="true"' : "") + ">" + ferr("unit") + "</div>";
     }
-    main += '<div class="hb-field"><span class="hb-label">Schedule</span>' + seg("Schedule", [["every", "Every day"], ["days", "Choose days"], ["weekly", "Weekly target"]], f.sched, false);
+    main += '<div class="hb-field"><span class="hb-label">Schedule</span>' + seg("Schedule", [["every", "Every day"], ["days", "Choose days"], ["weekly", "Times per week"]], f.sched, false);
     if (editing) main += '<p class="hb-help">Changes to the target or schedule start ' + (h.cadence === "weekly" ? "next Monday" : "tomorrow") + ". Past days keep what they had." + (h.cadence === "weekly" ? " A weekly goal stays weekly." : " A daily habit stays daily.") + "</p>";
     if (f.sched === "days") main += dayPick("Scheduled days", f.days) + ferr("days");
     if (weekly) main += '<div class="hb-switchrow"><span class="hb-label">Sessions per week</span><span class="hb-stepper"><button type="button" data-act="step" data-by="-1" aria-label="Fewer sessions">−</button><output aria-live="polite">' + esc(f.target) + '</output><button type="button" data-act="step" data-by="1" aria-label="More sessions">+</button></span></div>' + ferr("target");
@@ -653,6 +693,11 @@
     var act = b.dataset.act, h = b.dataset.h ? habitById(b.dataset.h) : null, d = b.dataset.d;
     if (b.dataset.seg) { onSeg(b.dataset.seg, b.dataset.v); return; }
     if (b.dataset.tpl != null) { var keepId = S.form && S.form.request_id; S.form = draftFrom(L.TEMPLATES[+b.dataset.tpl]); if (keepId) S.form.request_id = keepId; S.formErrors = {}; saveDraft(); render(); return; }
+    if (b.dataset.opt) {
+      var base = L.templateOf(b.dataset.opt), opt = base && base.options.filter(function (o) { return o.template === b.dataset.opt; })[0];
+      if (opt) { if (S.form.template === opt.template) { S.form.template = base.template; S.form.name = base.name; } else { S.form.template = opt.template; S.form.name = opt.name; } saveDraft(); render(); }
+      return;
+    }
     if (b.dataset.daybit) { var key = b.dataset.for === "Reminder days" ? "reminder_days" : "days"; S.form[key] ^= +b.dataset.daybit; saveDraft(); render(); return; }
     if (b.dataset.icon) { S.form.icon = b.dataset.icon; saveDraft(); render(); return; }
     if (b.dataset.color) { S.form.color = b.dataset.color; saveDraft(); render(); return; }
@@ -768,9 +813,24 @@
     S.today = me.today || (S.tz ? L.todayIn(S.tz) : null);
   }
   function refresh() {
-    return D.load(L.addDays(S.today, -200)).then(function (d) {
-      S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; reindex(); S.loaded = true;
+    var goals = D.goals ? D.goals().catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([D.load(L.addDays(S.today, -200)), goals]).then(function (res) {
+      var d = res[0];
+      S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {}; reindex(); S.loaded = true;
+      return syncGoals();
     });
+  }
+  var synced = {};
+  function syncGoals() {
+    var want = S.goals && S.goals.protein, jobs = [];
+    if (!want) return null;
+    S.habits.forEach(function (h) {
+      if (h.template !== "protein_goal" || h.kind !== "amount" || h.archived_at || synced[h.id] === want) return;
+      var r = L.revisionAt(S.revs, h.id, L.editEffective(h, S.today));
+      synced[h.id] = want;
+      if (r && r.target !== want) jobs.push(D.update(h.id, { target: want }, h.version).catch(function () {}));
+    });
+    return jobs.length ? Promise.all(jobs).then(refresh) : null;
   }
   var booting = false;
   function boot() {

@@ -168,15 +168,47 @@
   }
 
   // ---------- creation ----------
+  // The built-in habits, in groups. Amounts are starting points the person can change. `goal` habits take their
+  // number from the person's profile (their saved TDEE / protein results) instead of a number of ours; `options`
+  // are specific versions to pick from (the mobility focus areas lifting coaches name most: hips, upper back,
+  // shoulders, ankles). Meal prep starts on Sundays only (bit 64): any "Choose days" habit counts only its days, and a
+  // "Times per week" habit counts as met once it has that many sessions in the week.
   var TEMPLATES = [
-    { template: "walk", name: "Go for a walk", icon: "walk", color: "lavender", kind: "amount", unit: "min", target: 20, quick_add: 5, cadence: "daily", days: 127, reminder_time: "18:00" },
-    { template: "train", name: "Train", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", target: 3, reminder_days: 31, reminder_time: "17:30" },
-    { template: "mobility", name: "Do some mobility", icon: "stretch", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "20:00" },
-    { template: "creatine", name: "Take creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", days: 127, reminder_time: "09:00" },
-    { template: "protein_breakfast", name: "Protein with breakfast", icon: "plate", color: "mint", kind: "binary", cadence: "daily", days: 127, reminder_time: "08:00" },
-    { template: "fruit_veg", name: "Eat fruit or vegetables", icon: "apple", color: "mint", kind: "amount", unit: "servings", target: 3, quick_add: 1, cadence: "daily", days: 127, reminder_time: "19:00" },
-    { template: "", name: "", icon: "check", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "18:00" }
+    { group: "Move", template: "steps", name: "Steps", icon: "steps", color: "lavender", kind: "amount", unit: "steps", target: 8000, quick_add: 1000, cadence: "daily", days: 127, reminder_time: "19:00" },
+    { group: "Move", template: "train", name: "Train", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", target: 3, reminder_days: 31, reminder_time: "17:30" },
+    { group: "Move", template: "cardio", name: "Do cardio", icon: "heart", color: "rose", kind: "binary", cadence: "weekly", target: 3, reminder_days: 31, reminder_time: "07:00" },
+    { group: "Move", template: "mobility", name: "Mobility", icon: "stretch", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "20:00",
+      options: [
+        { template: "mobility_hips", label: "Hips", name: "Mobility: hips", tip: "90/90 switches, hip flexor and adductor stretches." },
+        { template: "mobility_upper_back", label: "Upper back", name: "Mobility: upper back", tip: "Open books, cat-cow, foam roller extensions." },
+        { template: "mobility_shoulders", label: "Shoulders", name: "Mobility: shoulders", tip: "Wall slides, band pull-aparts, overhead reaches." },
+        { template: "mobility_ankles", label: "Ankles", name: "Mobility: ankles", tip: "Knee-to-wall rocks and calf stretches." },
+        { template: "mobility_full", label: "Full body", name: "Mobility: full body", tip: "A short flow: world's greatest stretch, deep squat hold, cat-cow." }
+      ] },
+    { group: "Eat", template: "calorie_target", name: "Meet my calorie target", icon: "flame", color: "peach", kind: "binary", cadence: "daily", days: 127, reminder_time: "20:30", goal: "calories" },
+    { group: "Eat", template: "protein_goal", name: "Hit my protein goal", icon: "plate", color: "mint", kind: "amount", unit: "g", quick_add: 25, cadence: "daily", days: 127, reminder_time: "19:30", goal: "protein" },
+    { group: "Eat", template: "fiber", name: "Hit my fiber goal", icon: "leaf", color: "mint", kind: "amount", unit: "g", target: 30, quick_add: 5, cadence: "daily", days: 127, reminder_time: "19:30" },
+    { group: "Eat", template: "water", name: "Drink water", icon: "drop", color: "sky", kind: "amount", unit: "cups", target: 8, quick_add: 1, cadence: "daily", days: 127, reminder_time: "14:00" },
+    { group: "Eat", template: "fruit_veg", name: "Eat 5 servings of fruit & veg", icon: "apple", color: "mint", kind: "amount", unit: "servings", target: 5, quick_add: 1, cadence: "daily", days: 127, reminder_time: "19:00" },
+    { group: "Eat", template: "creatine", name: "Take creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", days: 127, reminder_time: "09:00" },
+    { group: "Eat", template: "meal_prep", name: "Meal prep", icon: "pot", color: "sand", kind: "binary", cadence: "daily", days: 64, reminder_time: "16:00" },
+    { group: "Mind", template: "read", name: "Read", icon: "book", color: "lavender", kind: "amount", unit: "pages", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "21:30" },
+    { group: "Mind", template: "meditate", name: "Meditate", icon: "moon", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "07:30" },
+    { group: "Mind", template: "journal", name: "Journal", icon: "pen", color: "sand", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:00" },
+    { group: "Mind", template: "screen_time", name: "Keep screen time under 2 hours", icon: "phone", color: "rose", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:30" },
+    { group: "Mind", template: "skill", name: "Practice a skill", icon: "star", color: "peach", kind: "amount", unit: "min", target: 20, quick_add: 10, cadence: "daily", days: 127, reminder_time: "18:30" },
+    { group: "", template: "", name: "", icon: "check", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "18:00" }
   ];
+  // the built-in habit a saved template key belongs to (a mobility focus belongs to Mobility)
+  function templateOf(key) {
+    key = key || "";
+    for (var i = 0; i < TEMPLATES.length; i++) {
+      var t = TEMPLATES[i];
+      if (t.template === key) return t;
+      if (t.options && t.options.some(function (o) { return o.template === key; })) return t;
+    }
+    return null;
+  }
   function wholeNumber(v, min, max) { var s = String(v == null ? "" : v).trim(); if (!/^\d+$/.test(s)) return null; var n = +s; return n >= min && n <= max ? n : null; }
   // returns { ok, errors: {field: message}, value }
   function validateHabit(d) {
@@ -228,6 +260,6 @@
     todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
-    daySummary: daySummary, TEMPLATES: TEMPLATES, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
+    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
   if (typeof module === "object" && module.exports) module.exports = API; else root.HabitLogic = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);
