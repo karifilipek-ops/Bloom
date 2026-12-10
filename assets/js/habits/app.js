@@ -500,33 +500,131 @@
   }
 
   // ---------- progress ----------
+  // ---------- progress: a character stat screen ----------
+  // XP only goes up: 10 for each check-in (a done day or a weekly session), 5 for a partly done day, 25 more when a
+  // times-per-week goal is met. Level n starts at 25·n·(n−1) XP (2: 50, 3: 150, 4: 300, 5: 500...). Stats are the last
+  // 28 days of each group of built-in habits (Move, Eat, Mind; your own habits are Grit).
+  var XP = { done: 10, partial: 5, session: 10, week: 25 };
+  var GROUPS = { Move: { ab: "STR", label: "Move", icon: "dumbbell" }, Eat: { ab: "VIT", label: "Fuel", icon: "plate" }, Mind: { ab: "INT", label: "Focus", icon: "book" }, Other: { ab: "GRT", label: "Grit", icon: "star" } };
+  var TITLES = [[1, "Rookie"], [3, "Regular"], [5, "Grinder"], [8, "Veteran"], [12, "Elite"], [16, "Legend"]];
+  function xpFor(n) { return 25 * n * (n - 1); }
+  function levelFor(xp) { var n = 1; while (xpFor(n + 1) <= xp) n++; return n; }
+  function titleFor(n) { var t = TITLES[0][1]; TITLES.forEach(function (x) { if (n >= x[0]) t = x[1]; }); return t; }
+  function groupOf(h) { var t = L.templateOf(h.template); return t && t.group ? t.group : "Other"; }
+  function player() {
+    var from = L.addDays(S.today, -199), xp = 0, checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
+    var mark = function (ws, g) { (weeks[ws] = weeks[ws] || {})[g] = 1; };
+    S.habits.forEach(function (h) {
+      var g = groupOf(h), start = h.start_date > from ? h.start_date : from;
+      if (h.cadence === "weekly") {
+        for (var ws = L.weekStart(start); ws <= S.today; ws = L.addDays(ws, 7)) {
+          var w = L.weekStatus(h, S.revs, S.ix, S.pauses, ws, S.today);
+          if (w.state === "inactive" || w.state === "future") continue;
+          xp += XP.session * w.sessions; checks += w.sessions;
+          if (w.sessions) mark(ws, g);
+          if (w.state === "met") { xp += XP.week; weekMet = true; }
+        }
+        return;
+      }
+      for (var d = start; d <= S.today; d = L.addDays(d, 1)) {
+        var st = L.dayStatus(h, S.revs, S.ix, d, S.today).status;
+        if (st === "done") { xp += XP.done; checks++; mark(L.weekStart(d), g); }
+        else if (st === "partial") xp += XP.partial;
+        if (st === "done" || st === "missed" || st === "partial" || st === "pending") { var o = days[d] = days[d] || { n: 0, done: 0 }; o.n++; if (st === "done") o.done++; }
+      }
+    });
+    Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
+    var lvl = levelFor(xp), rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Eat && weeks[ws].Mind; });
+    return { xp: xp, lvl: lvl, into: xp - xpFor(lvl), span: xpFor(lvl + 1) - xpFor(lvl), checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded };
+  }
+  function questRate(h) {
+    if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, L.addDays(S.today, -83), S.today, S.today); return { rate: w.rate, text: w.met + " of " + w.eligible + " weeks" }; }
+    var r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today);
+    return { rate: r.rate, text: r.done + " of " + r.eligible + " days" };
+  }
+  function blocks(rate, cls) {
+    var on = rate == null ? 0 : Math.round(rate * 10), h = '<span class="hb-blocks ' + (cls || "") + '" aria-hidden="true">';
+    for (var i = 0; i < 10; i++) h += '<i class="' + (i < on ? "on" : "") + '"></i>';
+    return h + "</span>";
+  }
+  function statRows() {
+    var from = L.addDays(S.today, -27), acc = {};
+    active().forEach(function (h) {
+      var g = groupOf(h), x = acc[g] = acc[g] || { done: 0, n: 0, habits: 0 };
+      x.habits++;
+      if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, from, S.today, S.today); x.done += w.met; x.n += w.eligible; }
+      else { var r = L.dailyRate(h, S.revs, S.ix, from, S.today, S.today); x.done += r.done; x.n += r.eligible; }
+    });
+    return ["Move", "Eat", "Mind", "Other"].filter(function (g) { return g !== "Other" || acc.Other; }).map(function (g) {
+      var G = GROUPS[g], x = acc[g], rate = x && x.n ? x.done / x.n : null, val = rate == null ? "—" : Math.round(rate * 100);
+      return '<li class="hb-stat' + (x ? "" : " locked") + '"><span class="hb-ab">' + G.ab + '</span><span class="hb-stlbl">' + icon(G.icon, 18) + " " + G.label + "</span><b>" + val + "</b>" +
+        blocks(rate) + '<span class="hb-stsub">' + (x ? (x.n ? x.done + " of " + x.n + " check-ins" : "Nothing finished yet") : "Add a " + g + " habit to level this up") + "</span></li>";
+    }).join("");
+  }
+  function badges(pl) {
+    var list = [
+      ["check", "First step", "Log your first check-in", pl.checks >= 1],
+      ["star", "Perfect day", "Finish every habit planned for a day", pl.perfect >= 1],
+      ["cal", "Goal week", "Hit a times-per-week goal", pl.weekMet],
+      ["heart", "All-rounder", "Move, Eat and Mind in one week", pl.rounded],
+      ["flame", "Century", "100 check-ins", pl.checks >= 100],
+      ["chart", "Level 5", "Reach level 5", pl.lvl >= 5]
+    ];
+    var got = list.filter(function (x) { return x[3]; }).length;
+    return { got: got, total: list.length, html: '<ul class="hb-badges">' + list.map(function (x) {
+      return '<li class="hb-badge' + (x[3] ? " on" : "") + '"><span class="hb-bicon">' + (x[3] ? icon(x[0], 24) : "?") + "</span><b>" + esc(x[1]) + "</b><span>" + esc(x[2]) + "</span>" +
+        '<span class="hb-sr">' + (x[3] ? "Unlocked" : "Locked") + "</span></li>";
+    }).join("") + "</ul>" };
+  }
   function renderProgress() {
     var list = S.habits.slice();
-    if (!list.length) { shell("progress", '<p class="hb-eyebrow">Your progress</p><h1 class="hb-h1">Small things add up.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to see your progress here.</p>', null); return; }
+    if (!list.length) { shell("progress", '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to start earning XP.</p>', null); return; }
     var h = habitById(S.progressHabit) || active()[0] || list[0]; S.progressHabit = h.id;
-    var weekly = h.cadence === "weekly", n = S.progressRange;
-    var main = '<p class="hb-eyebrow">Your progress</p><h1 class="hb-h1">Small things<br>add up.</h1>' +
-      '<div class="hb-filters"><label class="hb-sr" for="hb-ph">Habit</label><select class="hb-select" id="hb-ph" data-act="ph">' + list.map(function (x) { return '<option value="' + x.id + '"' + (x.id === h.id ? " selected" : "") + ">" + esc(x.name) + (x.archived_at ? " (archived)" : "") + "</option>"; }).join("") + "</select>" +
-      '<label class="hb-sr" for="hb-pr">Range</label><select class="hb-select" id="hb-pr" data-act="pr">' + (weekly ? [[84, "12 weeks"], [182, "26 weeks"]] : [[28, "28 days"], [56, "8 weeks"], [91, "13 weeks"]]).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === n ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div>";
+    var weekly = h.cadence === "weekly", n = S.progressRange, pl = player(), bd = badges(pl), fill = pl.span ? pl.into / pl.span : 0;
+    var main = '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>' +
+      '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div></div><div>' +
+      '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
+      blocks(fill, "hb-xp") + '<p class="hb-xptext"><b>' + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>" + fmtN(pl.span - pl.into) + " XP to level " + (pl.lvl + 1) + "</p></div></div>" +
+      '<div class="hb-counters"><div><b>' + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
+    main += '<section class="hb-card hb-statcard"><div class="hb-sec" style="margin-top:0"><h2>Stats</h2><span>Last 28 days</span></div><ul class="hb-stats">' + statRows() + "</ul></section>";
+    main += '<section class="hb-card hb-quests"><div class="hb-sec" style="margin-top:0"><h2>Quest log</h2><span>Tap one to open it</span></div><ul class="hb-qlist">' + list.map(function (x) {
+      var q = questRate(x);
+      return '<li><button type="button" class="hb-quest' + (x.archived_at ? " archived" : "") + '" data-quest="' + x.id + '" aria-pressed="' + (x.id === h.id) + '">' + hIcon(x) +
+        '<span class="hb-qname">' + esc(x.name) + (x.archived_at ? " <small>(archived)</small>" : "") + '<small class="hb-qsub">' + esc(q.text) + "</small></span>" +
+        '<b class="hb-qpct">' + (q.rate == null ? "—" : Math.round(q.rate * 100) + "%") + "</b>" + blocks(q.rate, "hb-qbar") + "</button></li>";
+    }).join("") + "</ul></section>";
+    // the open quest: its rate, counts and history
+    main += '<section class="hb-quest-open" id="hb-quest" aria-label="' + esc(h.name) + '"><div class="hb-qhead"><p class="hb-eyebrow" style="margin:0">Quest</p><h2 class="hb-h2">' + esc(h.name) + "</h2></div>" +
+      '<div class="hb-filters"><label class="hb-sr" for="hb-pr">Range</label><select class="hb-select" id="hb-pr" data-act="pr">' + (weekly ? [[84, "12 weeks"], [182, "26 weeks"]] : [[28, "28 days"], [56, "8 weeks"], [91, "13 weeks"]]).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === n ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div>";
     var from = L.addDays(S.today, -(n - 1));
     if (!weekly) {
       var r = L.dailyRate(h, S.revs, S.ix, from, S.today, S.today);
       main += '<section class="hb-rate"><p class="hb-eyebrow">Completion rate</p><p class="hb-big">' + (r.rate == null ? "—" : Math.round(r.rate * 100) + "<small>%</small>") + '</p><p class="hb-small" style="margin:0 0 12px">' + r.done + " of " + r.eligible + " planned check-ins</p>" +
-        '<div class="hb-bar"><i style="width:' + (r.rate == null ? 0 : Math.round(r.rate * 100)) + '%"></i></div></section>' +
+        blocks(r.rate, "hb-ratebar") + "</section>" +
         '<div class="hb-tiles"><div class="hb-tile"><b>' + r.done + '</b><span>Done</span></div><div class="hb-tile"><b>' + r.missed + '</b><span>Missed</span></div><div class="hb-tile"><b>' + r.skipped + "</b><span>Skipped</span></div></div>" +
-        '<div class="hb-sec"><h2>Your last 28 days</h2><span>' + esc(L.shortDate(L.addDays(S.today, -27)) + " – " + L.shortDate(S.today)) + "</span></div>" + dailyGrid(h, 28) + legend(["done", "missed", "skipped", "partial", "off", "pending"]) +
-        (r.done ? '<div class="hb-cheer"><span class="hb-ic lavender">' + icon("check") + '</span><p style="margin:0">' + r.done + " check-in" + (r.done > 1 ? "s" : "") + " logged.<br><b>That&rsquo;s progress you can see.</b></p></div>" : "") +
+        '<div class="hb-sec"><h2>Last 28 days</h2><span>' + esc(L.shortDate(L.addDays(S.today, -27)) + " – " + L.shortDate(S.today)) + "</span></div>" + dailyGrid(h, 28) + legend(["done", "missed", "skipped", "partial", "off", "pending"]) +
         '<p class="hb-help" style="margin-top:14px">Rate = completed days ÷ scheduled days that have ended (plus today once it&rsquo;s done). Skipped days don&rsquo;t count toward your rate, and neither do days off or today before it&rsquo;s done.</p>';
     } else {
       var wr = L.weeklyRate(h, S.revs, S.ix, S.pauses, from, S.today, S.today), cur = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today);
       main += '<section class="hb-rate"><p class="hb-eyebrow">Weekly success</p><p class="hb-big">' + (wr.rate == null ? "—" : Math.round(wr.rate * 100) + "<small>%</small>") + '</p><p class="hb-small" style="margin:0 0 12px">' + wr.met + " of " + wr.eligible + " full weeks met the goal</p>" +
-        '<div class="hb-bar"><i style="width:' + (wr.rate == null ? 0 : Math.round(wr.rate * 100)) + '%"></i></div></section>' +
+        blocks(wr.rate, "hb-ratebar") + "</section>" +
         '<div class="hb-tiles"><div class="hb-tile"><b>' + wr.met + '</b><span>Met</span></div><div class="hb-tile"><b>' + (wr.eligible - wr.met) + '</b><span>Not met</span></div><div class="hb-tile"><b>' + wr.paused + "</b><span>Paused</span></div></div>" +
         '<div class="hb-sec"><h2>This week</h2><span>' + cur.sessions + " of " + cur.target + "</span></div>" +
         '<div class="hb-sec"><h2>Recent weeks</h2><span></span></div>' + weeksList(h, Math.round(n / 7)) +
         '<p class="hb-help" style="margin-top:14px">Weekly success counts full Monday–Sunday weeks that have ended, by the week&rsquo;s Sunday. Paused weeks and the practice week are left out. This is separate from daily completion rates.</p>';
     }
+    main += "</section>";
+    main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
+      '<p class="hb-help" style="margin-top:14px">XP only goes up: 10 for each check-in, 5 for a partly done day, and 25 more when you hit a times-per-week goal. Stats are the last 28 days of your Move, Eat and Mind habits.</p>';
     shell("progress", main, null);
+    mountChar();
+  }
+  // your character from the site (the profile's when there is one), standing on the stat screen
+  function mountChar() {
+    var el = root.querySelector("#hb-char"), C = window.BMCharacters;
+    if (!el || !C) return;
+    var big = window.matchMedia && matchMedia("(min-width: 960px)").matches;
+    try { C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: big ? 180 : 104, expression: "happy" }); } catch (e) {}
   }
 
   // ---------- reminders ----------
@@ -698,6 +796,7 @@
       if (opt) { if (S.form.template === opt.template) { S.form.template = base.template; S.form.name = base.name; } else { S.form.template = opt.template; S.form.name = opt.name; } saveDraft(); render(); }
       return;
     }
+    if (b.dataset.quest) { S.progressHabit = b.dataset.quest; var qh = habitById(b.dataset.quest); S.progressRange = qh && qh.cadence === "weekly" ? 84 : 28; render(); var qs = root.querySelector("#hb-quest"); if (qs && qs.scrollIntoView) qs.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (b.dataset.daybit) { var key = b.dataset.for === "Reminder days" ? "reminder_days" : "days"; S.form[key] ^= +b.dataset.daybit; saveDraft(); render(); return; }
     if (b.dataset.icon) { S.form.icon = b.dataset.icon; saveDraft(); render(); return; }
     if (b.dataset.color) { S.form.color = b.dataset.color; saveDraft(); render(); return; }
@@ -814,8 +913,9 @@
   }
   function refresh() {
     var goals = D.goals ? D.goals().catch(function () { return null; }) : Promise.resolve(null);
-    return Promise.all([D.load(L.addDays(S.today, -200)), goals]).then(function (res) {
-      var d = res[0];
+    var chr = D.character ? D.character().catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([D.load(L.addDays(S.today, -200)), goals, chr]).then(function (res) {
+      var d = res[0]; S.character = res[2] || null;
       S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {}; reindex(); S.loaded = true;
       return syncGoals();
     });

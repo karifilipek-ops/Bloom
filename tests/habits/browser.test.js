@@ -175,7 +175,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(st[0] === 8000 && st[1] === 9000, "edit: today keeps 8,000, tomorrow is 9,000");
     await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
     await p.click("text=Archive habit"); await p.click("[data-act=archive-yes]"); await sleep(900);
-    ok(/view=progress/.test(p.url()) && /archived/.test(await text(p, "#hb-ph")), "archive: history kept (still in Progress)");
+    ok(/view=progress/.test(p.url()) && /archived/.test(await text(p, ".hb-quests")), "archive: history kept (still in Progress)");
     await ctx.close(); }
 
   console.log("4b. Goals from the profile");
@@ -209,10 +209,14 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const shown = await text(p, ".hb-rate");
     const calc = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits[0]; const r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today); return r.done + " of " + r.eligible; });
     ok(shown.includes(calc + " planned check-ins"), "progress rate matches the rules (" + calc + ")");
+    const lv = await p.evaluate(() => { const t = document.querySelector(".hb-lvnum"); return t && +t.textContent; });
+    ok(lv >= 1 && /XP to level/.test(await text(p, ".hb-game")) && await p.isVisible("#hb-char canvas"), "character card: your character, level " + lv + ", XP to the next level");
+    ok((await p.$$eval(".hb-stat .hb-ab", (x) => x.map((e) => e.textContent).join(","))).startsWith("STR,VIT,INT") && (await p.$$(".hb-quest")).length === (await p.evaluate(() => window.__habits.state().habits.length)), "stats (STR, VIT, INT) and one quest per habit");
+    ok((await p.$$(".hb-badge")).length === 6 && /First step/.test(await text(p, ".hb-badge.on")), "badges: First step unlocked");
     ok(await p.$$eval(".hb-grid li", (x) => x.length) === 28 && /Skipped days don’t count toward your rate/.test(await text(p, "#habits")), "28-day grid and the denominator explained");
     ok(await p.$$eval(".hb-grid .hb-sr", (x) => x.every((s) => /: (done|missed|skipped|partly done|not scheduled|today, not finished yet|upcoming|before the habit started)/.test(s.textContent))), "each day says its status in words (not colour only)");
     const wid = await p.evaluate(() => window.__habits.state().habits.find((h) => h.cadence === "weekly").id);
-    await p.selectOption("#hb-ph", wid); await sleep(300);
+    await p.click('[data-quest="' + wid + '"]'); await sleep(400);
     ok(/Weekly success/.test(await text(p, ".hb-rate")) && !/Completion rate/.test(await text(p, ".hb-rate")), "weekly goals get a separate weekly success rate");
     // notification deep link: habit + date opens its detail
     const cid = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Take creatine").id);

@@ -76,6 +76,7 @@
     saveSettings: function (tz, names, paused) { if (!tester()) return no("not an approved tester"); if (!logic().validTz(tz)) return no("invalid time zone"); db.settings = { time_zone: tz, show_names: !!names, reminders_paused: !!paused }; return API.me(); },
     load: function (since) { if (!tester()) return ok({ habits: [], revisions: [], entries: [], pauses: [] }); return ok({ habits: db.habits, revisions: db.revs, entries: db.entries.filter(function (e) { return e.local_date >= since; }), pauses: db.pauses }); },
     goals: function () { return ok({ calories: 2233, protein: 168 }); },   // the demo profile's saved goals
+    character: function () { return ok({ id: "kiki", options: { hair: "brunette" } }); },
     create: function (p) {
       if (!tester()) return no("not an approved tester");
       if (p.request_id && db.receipts[p.request_id]) return ok(db.receipts[p.request_id]);

@@ -77,6 +77,11 @@
         return g;
       }, function () { return null; });
     },
+    // the character from the person's profile, for the Progress page (null: the site's Tiny)
+    character: function () {
+      return c().then(function (cl) { return cl.from("profiles").select("character").maybeSingle(); })
+        .then(function (r) { return r && !r.error && r.data && r.data.character && r.data.character.id ? r.data.character : null; }, function () { return null; });
+    },
     create: function (p) { return rpc("habit_create", { p: p }); },
     update: function (id, p, version) { return rpc("habit_update", { p_habit: id, p: p, p_expected_version: version }); },
     archive: function (id) { return rpc("habit_archive", { p_habit: id }); },

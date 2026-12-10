@@ -417,3 +417,80 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-goalnote { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--hb-sel); border: 1.5px solid var(--hb-lav); font-size: 19px; }
 .hb-goalnote b { color: var(--hb-done-ink); }
 .hb-goalnote a { color: var(--hb-ink); }
+
+/* ============ Progress: a character stat screen ============ */
+/* blocks: a 10-segment pixel bar */
+.hb-blocks { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.hb-blocks i { height: 12px; border-radius: 2px; background: #e3e6f4; border: 1px solid #d5d8ee; }
+.hb-blocks i.on { background: var(--hb-primary); border-color: var(--hb-ink); box-shadow: inset 0 -3px 0 var(--hb-primary-lip); }
+
+/* the game panel */
+.hb-game { position: relative; overflow: hidden; margin-top: 20px; padding: 18px 16px 16px; border: 2px solid var(--hb-ink); border-radius: 16px;
+  background: radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0 1px, transparent 1.5px), radial-gradient(circle at 72% 14%, rgba(255,255,255,.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 64%, rgba(255,255,255,.35) 0 1px, transparent 1.5px), radial-gradient(circle at 40% 80%, rgba(255,255,255,.3) 0 1px, transparent 1.5px), #1d1b2e;
+  color: #ece6fa; box-shadow: 0 4px 0 var(--hb-lip); }
+.hb-hero { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
+.hb-stage { position: relative; height: 128px; display: grid; place-items: end center; }
+.hb-stage::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 14px; border-radius: 50%; background: #3a3462; box-shadow: 0 0 0 2px #4d4680; }
+.hb-char { position: relative; z-index: 1; margin-bottom: 8px; line-height: 0; }
+.hb-lv { margin: 0; font-family: var(--pixel); font-size: 15px; letter-spacing: .24em; text-transform: uppercase; color: #bcb2f6; }
+.hb-lvnum { margin: 0; font-family: var(--pixel); font-size: 56px; line-height: .9; color: #fff; }
+.hb-ttl { margin: 2px 0 10px; font-family: var(--pixel); font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: #d9cef6; }
+.hb-game .hb-xp i { height: 14px; background: #2c2945; border-color: #4a4566; }
+.hb-game .hb-xp i.on { background: #bcb2f6; border-color: #bcb2f6; box-shadow: inset 0 -4px 0 var(--hb-primary); }
+.hb-xptext { margin: 6px 0 0; font-size: 17px; color: #b8b3d6; }
+.hb-counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.hb-counters div { padding: 8px 6px; border-radius: 10px; background: #26233a; border: 1.5px solid #4a4566; text-align: center; }
+.hb-counters b { display: block; font-size: 30px; line-height: 1; color: #fff; }
+.hb-counters span { font-family: var(--pixel); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #b8b3d6; }
+
+/* stats */
+.hb-statcard, .hb-quests, .hb-badgecard { margin-top: 16px; }
+.hb-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
+.hb-stat { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.hb-ab { grid-row: span 3; align-self: stretch; display: grid; place-items: center; border-radius: 10px; background: var(--hb-ink); color: #fff; font-family: var(--pixel); font-size: 20px; letter-spacing: .06em; }
+.hb-stlbl { display: inline-flex; align-items: center; gap: 6px; color: var(--hb-soft); }
+.hb-stat > b { font-family: var(--pixel); font-size: 30px; line-height: 1; }
+.hb-stat .hb-blocks { grid-column: 2 / -1; }
+.hb-stsub { grid-column: 2 / -1; font-size: 16px; color: var(--hb-muted); }
+.hb-stat.locked .hb-ab { background: #c6cae6; }
+.hb-stat.locked > b { color: #9a9eba; }
+
+/* quest log */
+.hb-qlist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.hb-quest { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 12px; text-align: left;
+  border-radius: 12px; border: 1.5px solid var(--hb-line); background: #fbfaff; color: var(--hb-ink); }
+.hb-quest .hb-ic { grid-row: span 2; }
+.hb-qname { min-width: 0; font-size: 21px; line-height: 1.1; overflow-wrap: anywhere; }
+.hb-qname small { font-size: 16px; color: var(--hb-muted); }
+.hb-qsub { display: block; }
+.hb-qpct { font-family: var(--pixel); font-size: 24px; }
+.hb-qbar { grid-column: 2 / -1; }
+.hb-qbar i { height: 8px; }
+.hb-quest[aria-pressed="true"] { border: 2px solid var(--hb-ink); background: var(--hb-sel); box-shadow: 0 3px 0 var(--hb-lip); }
+.hb-quest.archived { opacity: .7; }
+
+/* the open quest */
+.hb-quest-open { margin-top: 22px; scroll-margin-top: 76px; }
+.hb-qhead { display: grid; gap: 4px; }
+.hb-ratebar { margin-top: 4px; }
+.hb-ratebar i { height: 14px; }
+
+/* badges */
+.hb-badges { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hb-badge { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 12px; text-align: center; border: 1.5px dashed var(--hb-lav); background: #fbfaff; color: var(--hb-muted); }
+.hb-badge b { font-family: var(--pixel); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--hb-muted); }
+.hb-badge > span:not(.hb-bicon):not(.hb-sr) { font-size: 15px; line-height: 1.1; }
+.hb-bicon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: #eef0f8; color: #9a9eba; font-family: var(--pixel); font-size: 26px; }
+.hb-badge.on { border: 2px solid var(--hb-ink); background: #fff; box-shadow: 0 3px 0 var(--hb-lip); color: var(--hb-soft); }
+.hb-badge.on b { color: var(--hb-ink); }
+.hb-badge.on .hb-bicon { background: var(--hb-primary); color: #fff; box-shadow: inset 0 -4px 0 var(--hb-primary-lip); }
+@media (max-width: 380px) { .hb-hero { grid-template-columns: 92px minmax(0, 1fr); } .hb-lvnum { font-size: 46px; } }
+.hb-xptext b { color: #fff; }
+@media (min-width: 960px) {
+  .hb-game { padding: 22px 24px 20px; }
+  .hb-hero { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
+  .hb-stage { height: 210px; }
+  .hb-stage::after { left: 16px; right: 16px; height: 18px; }
+  .hb-lvnum { font-size: 64px; }
+}
