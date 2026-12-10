@@ -4,11 +4,11 @@ body.habits {
   /* the Trending Weight Tracker's look: lavender page, white cards with a dark edge and a purple lip, one purple
      for "done", lighter lilac for "partly", pale for "missed". No green / yellow / red. */
   --hb-page: #e7ebf8; --hb-surface: #ffffff; --hb-raised: #ffffff; --hb-text: #1d1b2e; --hb-soft: #4d5170; --hb-muted: #6c7090;
-  --hb-lav: #b9a7ec; --hb-sel: #efe8ff; --hb-primary: #8b5cf6; --hb-primary-lip: #6a3fd6;
+  --hb-lav: #b9a7ec; --hb-sel: #ece6fa; --hb-primary: #8467d4; --hb-primary-lip: #6b51b8;
   --hb-accent: #bcb2f6; --hb-accent-lip: #8c80dc; --hb-ink: #1d1b2e;
   --hb-coral: #8467d4; --hb-coral-ink: #a3382f; --hb-coral-soft: #f4f1fd;
   --hb-done: #f3effd; --hb-done-ink: #5a45a8; --hb-done-edge: #1d1b2e;
-  --hb-partial: #dccbff; --hb-missed: #ffe4d6; --hb-missed-ink: #c2532c; --hb-missed-edge: #ffb08c;
+  --hb-partial: #d9cef6; --hb-missed: #eef0f8; --hb-missed-ink: #6c7090; --hb-missed-edge: #d5d8ee;
   --hb-line: #d5d8ee; --hb-edge: #c9c0f0; --hb-lip: #c9c0f0; --hb-row: #ffffff;
   --hb-r: 14px; --hb-r-sm: 10px;
   background: var(--hb-page); color: var(--hb-text); font-family: var(--mono); font-size: 20px; line-height: 1.3;
