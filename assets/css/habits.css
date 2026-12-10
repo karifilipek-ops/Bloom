@@ -1,10 +1,15 @@
 /* Bodymath Habits (private test). Scoped to body.habits. Site fonts only: VT323 (--mono) for the pixel
    headings, Poppins (--sans) for readable text, Jersey 10 (--pixel) for the small brand chip. */
 body.habits {
-  --hb-page: #EEF0F7; --hb-surface: #F8F7F3; --hb-raised: #FBFAF7; --hb-text: #292735; --hb-soft: #615E70;
-  --hb-lav: #9892BA; --hb-sel: #E6E1F0; --hb-primary: #64577F; --hb-primary-lip: #4A4060; --hb-coral: #FF796F;
-  --hb-coral-ink: #A3382F; --hb-coral-soft: #FBE3DF; --hb-done: #DDE9DC; --hb-done-ink: #365744; --hb-done-edge: #B9D0B7;
-  --hb-line: #D3D0DE; --hb-edge: #BDB8CF; --hb-lip: #DAD7E5; --hb-row: #F1EFF5;
+  /* the Trending Weight Tracker's look: lavender page, white cards with a dark edge and a purple lip, one purple
+     for "done", lighter lilac for "partly", pale for "missed". No green / yellow / red. */
+  --hb-page: #e7ebf8; --hb-surface: #ffffff; --hb-raised: #ffffff; --hb-text: #1d1b2e; --hb-soft: #4d5170; --hb-muted: #6c7090;
+  --hb-lav: #b9a7ec; --hb-sel: #ece6fa; --hb-primary: #8467d4; --hb-primary-lip: #6b51b8;
+  --hb-accent: #bcb2f6; --hb-accent-lip: #8c80dc; --hb-ink: #1d1b2e;
+  --hb-coral: #8467d4; --hb-coral-ink: #a3382f; --hb-coral-soft: #f4f1fd;
+  --hb-done: #f3effd; --hb-done-ink: #5a45a8; --hb-done-edge: #1d1b2e;
+  --hb-partial: #d9cef6; --hb-missed: #eef0f8; --hb-missed-ink: #6c7090;
+  --hb-line: #d5d8ee; --hb-edge: #c9c0f0; --hb-lip: #c9c0f0; --hb-row: #ffffff;
   --hb-r: 14px; --hb-r-sm: 10px;
   background: var(--hb-page); color: var(--hb-text); font-family: var(--sans); font-size: 16px; line-height: 1.45;
   min-height: 100vh; min-height: 100dvh; margin: 0;
@@ -295,3 +300,98 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 /* demo page banner (/habits/demo/) */
 .hb-demo { display: flex; align-items: center; justify-content: center; gap: 4px 10px; flex-wrap: wrap; background: #FFF3D6; color: #5B4300; padding: 2px 16px; font-size: 14px; text-align: center; }
 .hb-demo button { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #C8A54A; background: transparent; color: inherit; }
+
+/* ============ the tracker look (overrides above) ============ */
+/* cards and rows: white, 2px dark edge, purple lip, like the tracker's boxes */
+.hb-row, .hb-card, .hb-rate, .hb-tile, .hb-panel, .hb-device, .hb-weeks li, .hb-example, .hb-cheer, .hb-testbox, .hb-banner, .hb-tip, .hb-remind {
+  background: #fff; border: 2px solid var(--hb-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--hb-lip); }
+.hb-tile, .hb-weeks li { box-shadow: 0 3px 0 var(--hb-lip); }
+.hb-remind { background: #fbfaff; }
+.hb-row.done { background: var(--hb-done); border-color: var(--hb-ink); box-shadow: 0 4px 0 var(--hb-lip); }
+.hb-row.skipped, .hb-row.off { background: #fbfaff; }
+.hb-row.done .hb-meta { color: var(--hb-done-ink); }
+.hb-rate { background: #fff; }
+.hb-empty { border: 2px dashed var(--hb-lav); background: #fbfaff; color: var(--hb-soft); }
+
+/* section titles in the site's pixel caps, like WEIGHT TREND */
+.hb-sec h2 { font-family: var(--pixel); font-weight: 400; font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: var(--hb-ink); }
+.hb-eyebrow { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .2em; color: var(--hb-soft); }
+
+/* buttons: the site's lavender button with a dark edge and a lip */
+.hb-btn { background: var(--hb-accent); color: var(--hb-ink) !important; border: 2px solid var(--hb-ink); box-shadow: 0 4px 0 var(--hb-accent-lip); font-weight: 600; }
+.hb-btn:active { box-shadow: 0 1px 0 var(--hb-accent-lip); }
+.hb-btn2 { background: #fff; color: var(--hb-ink); border: 1.5px solid var(--hb-lav); }
+.hb-btn2.danger { color: var(--hb-ink); border-color: var(--hb-lav); }
+.hb-link { color: var(--hb-ink); }
+.hb-add { background: var(--hb-accent); border: 2px solid var(--hb-ink); color: var(--hb-ink); box-shadow: 0 4px 0 var(--hb-accent-lip); }
+.hb-add:active { box-shadow: 0 1px 0 var(--hb-accent-lip); }
+
+/* check-ins */
+.hb-check { border: 2px solid var(--hb-ink); background: #fff; color: #fff; }
+.hb-check[aria-pressed="true"] { background: var(--hb-primary); border-color: var(--hb-ink); color: #fff; }
+.hb-plus { background: var(--hb-sel); border: 1.5px solid var(--hb-lav); color: var(--hb-ink); }
+.hb-bar { background: #e3e6f4; }
+.hb-bar i { background: var(--hb-primary); }
+.hb-row.done .hb-amt .hb-bar { background: var(--hb-partial); }
+.hb-row.done .hb-amt .hb-bar i { background: var(--hb-primary); }
+
+/* week strip and chips */
+.hb-day[aria-current="date"] { background: var(--hb-primary); color: #fff; box-shadow: 0 3px 0 var(--hb-primary-lip); }
+.hb-day[aria-current="date"] small { color: #ece6fa; }
+.hb-day.future { color: #9a9eba; }
+.hb-chip.ok { background: var(--hb-sel); color: var(--hb-done-ink); border-color: var(--hb-lav); }
+.hb-chip.todo { background: #fff; color: var(--hb-ink); border: 1.5px dashed var(--hb-primary); }
+.hb-chip.off { background: var(--hb-missed); color: var(--hb-muted); border-color: var(--hb-line); }
+.hb-sessions span { background: var(--hb-missed); color: var(--hb-muted); border: 1.5px solid var(--hb-line); }
+.hb-sessions span.on { background: var(--hb-primary); color: #fff; border-color: var(--hb-ink); box-shadow: 0 3px 0 var(--hb-primary-lip); }
+.hb-practice, .hb-cell.practice { background: var(--hb-sel); color: var(--hb-done-ink); }
+
+/* history: done = purple, partly = lilac, missed = pale, skipped / paused = dashed, today = dashed purple */
+.hb-cell.done, .hb-cell.session, .hb-cell.met { background: var(--hb-primary); color: #fff; border: 1.5px solid var(--hb-ink); }
+.hb-cell.partial { background: var(--hb-partial); color: var(--hb-ink); border: 1.5px solid var(--hb-lav); }
+.hb-cell.missed, .hb-cell.not_met { background: var(--hb-missed); color: var(--hb-missed-ink); border: 1.5px solid var(--hb-line); }
+.hb-cell.skipped, .hb-cell.paused { background: #fff; color: var(--hb-muted); border: 1.5px dashed var(--hb-lav); }
+.hb-cell.pending, .hb-cell.in_progress { background: #fff; color: var(--hb-primary); border: 1.5px dashed var(--hb-primary); }
+.hb-cell.off, .hb-cell.none, .hb-cell.inactive, .hb-cell.future { background: transparent; color: #9a9eba; border: 1px solid var(--hb-line); }
+
+/* forms */
+.hb-input, .hb-select, .hb-time { border: 2px solid var(--hb-ink); background: #fff; }
+.hb-seg { background: #e3e6f4; }
+.hb-seg button[aria-pressed="true"] { background: #fff; border-color: var(--hb-ink); box-shadow: 0 2px 0 var(--hb-lip); }
+.hb-days button { border: 1.5px solid var(--hb-lav); background: #fff; }
+.hb-days button[aria-pressed="true"] { background: var(--hb-primary); border-color: var(--hb-ink); color: #fff; }
+.hb-stepper button { border: 1.5px solid var(--hb-lav); background: #fff; }
+.hb-templates button { border: 1.5px solid var(--hb-lav); background: #fff; }
+.hb-templates button[aria-pressed="true"] { border-color: var(--hb-ink); box-shadow: 0 0 0 2px var(--hb-primary) inset; }
+.hb-switch { background: #c6cae6; }
+.hb-switch[aria-checked="true"] { background: var(--hb-primary); }
+.hb-swatches button[aria-pressed="true"] { border-color: var(--hb-ink); box-shadow: 0 0 0 2px var(--hb-primary); }
+.hb-preview { border-left-color: var(--hb-primary); }
+.hb-status.todo { color: var(--hb-ink); }
+.hb-formfoot { background: linear-gradient(to bottom, rgba(231,235,248,0), var(--hb-page) 22%); }
+
+/* reminders */
+.hb-device.ok { background: var(--hb-done); border-color: var(--hb-ink); }
+.hb-device.ok p { color: var(--hb-done-ink); }
+.hb-device.warn { background: #fff; border: 2px dashed var(--hb-primary); box-shadow: none; }
+.hb-ticks svg { color: var(--hb-primary); }
+.hb-bell, .hb-steps li::before { background: var(--hb-sel); color: var(--hb-primary); }
+.hb-bell { border: 2px solid var(--hb-ink); box-shadow: 0 4px 0 var(--hb-lip); }
+
+/* habit colours: a cool pastel set that sits with the lavender (the saved names stay the same) */
+.hb-ic.lavender { background: #ece6fa; color: #5a45a8; }
+.hb-ic.mint { background: #dcedf1; color: #2f5f6e; }
+.hb-ic.peach { background: #fbe6dc; color: #8a4b2d; }
+.hb-ic.sky { background: #dfe6fa; color: #3c4f9a; }
+.hb-ic.sand { background: #f1e4f8; color: #6e3d8f; }
+.hb-ic.rose { background: #f8e1ee; color: #8a3b6b; }
+
+/* chrome: white header and tab bar, lavender banners */
+.hb-top, .hb-tabs { background: #fff; }
+.hb-tabs a[aria-current="page"], .hb-sidenav a[aria-current="page"] { background: var(--hb-sel); color: var(--hb-ink); }
+.hb-test { color: var(--hb-done-ink); background: var(--hb-sel); border-color: var(--hb-lav); }
+body.habits .bm-acct-btn { color: var(--hb-ink); background: var(--hb-sel); border-color: var(--hb-lav); }
+.hb-demo, .hb-offline { background: #f3effd; color: var(--hb-ink); border-bottom: 1px solid var(--hb-edge); }
+.hb-demo button, .hb-offline button { border: 1.5px solid var(--hb-lav); background: #fff; color: var(--hb-ink); }
+.hb-toast button { color: #ece6fa; border-color: #8c80dc; }
+body.habits :focus-visible { outline-color: var(--hb-primary); }

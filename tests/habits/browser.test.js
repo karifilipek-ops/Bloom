@@ -168,7 +168,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 
   console.log("5. Weekly goals, detail, progress");
   { const { ctx, p } = await open(b, { device: DESK });
-    const card = () => p.locator(".hb-aside .hb-card", { hasText: "Train this week" });
+    const card = () => p.locator(".hb-aside .hb-card[aria-labelledby]", { hasText: "Train this week" });   // the weekly-goal card, not "Next reminder"
     const n0 = +/(\d+) of 3/.exec(await card().textContent())[1];
     if (/Log a session today/.test(await card().textContent())) {
       await card().locator("text=Log a session today").click(); await waitIdle(p);
