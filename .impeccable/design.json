@@ -1,0 +1,1137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T22:49:32+00:00",
+  "title": "Design System: Bodymath.io",
+  "extensions": {
+    "colorMeta": {
+      "daylight-sky": {
+        "role": "neutral",
+        "displayName": "Daylight Sky",
+        "canonical": "#e7ebf8",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242a",
+          "#3d3f47",
+          "#5a5d67",
+          "#7c808b",
+          "#a1a4ae",
+          "#c8cad2",
+          "#eceef5"
+        ],
+        "purpose": "Page background and the starfield base."
+      },
+      "midnight-ink": {
+        "role": "neutral",
+        "displayName": "Midnight Ink",
+        "canonical": "#1d1b2e",
+        "tonalRamp": [
+          "#0b0a12",
+          "#23222f",
+          "#3f3e4e",
+          "#5c5b70",
+          "#7f7d94",
+          "#a3a2b6",
+          "#c9c8d9",
+          "#ededfa"
+        ],
+        "purpose": "All text, accent text included; info popover fill."
+      },
+      "dusk-ink": {
+        "role": "neutral",
+        "displayName": "Dusk Ink",
+        "canonical": "#4d5170",
+        "tonalRamp": [
+          "#090a16",
+          "#202234",
+          "#3b3e55",
+          "#575b78",
+          "#797e9d",
+          "#9ea3be",
+          "#c5c9e0",
+          "#ebedfe"
+        ],
+        "purpose": "Secondary copy: descriptions, answer paragraphs, FAQ bodies."
+      },
+      "haze": {
+        "role": "neutral",
+        "displayName": "Haze",
+        "canonical": "#6c7090",
+        "tonalRamp": [
+          "#090a15",
+          "#212233",
+          "#3b3e54",
+          "#585b77",
+          "#7a7e9c",
+          "#9fa3bd",
+          "#c6c9df",
+          "#ebedfe"
+        ],
+        "purpose": "Units, hints, slider end labels, the \".io\"."
+      },
+      "far-star": {
+        "role": "neutral",
+        "displayName": "Far Star",
+        "canonical": "#8d91ab",
+        "tonalRamp": [
+          "#090a13",
+          "#212330",
+          "#3c3e50",
+          "#595c72",
+          "#7b7e96",
+          "#a0a3b8",
+          "#c6c9db",
+          "#ebeefc"
+        ],
+        "purpose": "Faintest text, home footnote."
+      },
+      "outline-ink": {
+        "role": "neutral",
+        "displayName": "Outline Ink",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ],
+        "purpose": "Pixel icons and outlines on meters, bars and pins."
+      },
+      "island": {
+        "role": "neutral",
+        "displayName": "Island",
+        "canonical": "#f7f8fd",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232426",
+          "#3f3f42",
+          "#5d5d61",
+          "#7f8084",
+          "#a4a4a8",
+          "#cacacd",
+          "#eeeef1"
+        ],
+        "purpose": "Calculator sections and the home panel."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ],
+        "purpose": "Tiles, inputs, toggles and cards inside an island."
+      },
+      "orbit-track": {
+        "role": "neutral",
+        "displayName": "Orbit Track",
+        "canonical": "#e3e6f4",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242a",
+          "#3d3f48",
+          "#5b5d68",
+          "#7d808b",
+          "#a2a4ae",
+          "#c8cad3",
+          "#edeef5"
+        ],
+        "purpose": "Tab tracks, slider tracks, bar backgrounds."
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e1e4f3",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242a",
+          "#3d3f48",
+          "#5b5d68",
+          "#7d7f8c",
+          "#a2a4af",
+          "#c8cad3",
+          "#eceef5"
+        ],
+        "purpose": "Table and divider lines on the daylight theme."
+      },
+      "starlight-lavender": {
+        "role": "primary",
+        "displayName": "Starlight Lavender",
+        "canonical": "#bcb2f6",
+        "tonalRamp": [
+          "#0c071d",
+          "#241e3f",
+          "#403864",
+          "#5e548b",
+          "#8077b2",
+          "#a49dd1",
+          "#cac4f0",
+          "#eeecfe"
+        ],
+        "purpose": "The accent: selection, main action, the answer."
+      },
+      "starlight-edge": {
+        "role": "primary",
+        "displayName": "Starlight Edge",
+        "canonical": "#aa9ff0",
+        "tonalRamp": [
+          "#0c0521",
+          "#241c44",
+          "#3f366b",
+          "#5d5295",
+          "#7f74bc",
+          "#a39bda",
+          "#c9c3f8",
+          "#eeecff"
+        ],
+        "purpose": "1px border on lavender things; selected border; answer card border."
+      },
+      "starlight-lip": {
+        "role": "primary",
+        "displayName": "Starlight Lip",
+        "canonical": "#8c80dc",
+        "tonalRamp": [
+          "#0c0425",
+          "#231a4a",
+          "#3e3473",
+          "#5c4f9e",
+          "#7d72c7",
+          "#a19ae3",
+          "#c7c3fb",
+          "#edecfe"
+        ],
+        "purpose": "Solid lip under lavender pressables; dropdown caret."
+      },
+      "nebula-wash": {
+        "role": "primary",
+        "displayName": "Nebula Wash",
+        "canonical": "#eeedfc",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24232a",
+          "#3f3f48",
+          "#5d5c68",
+          "#7f7f8b",
+          "#a4a3ae",
+          "#cac9d2",
+          "#eeedf5"
+        ],
+        "purpose": "Pale lavender fill behind the answer and selected choices."
+      },
+      "dusk-lavender": {
+        "role": "secondary",
+        "displayName": "Dusk Lavender",
+        "canonical": "#9d91be",
+        "tonalRamp": [
+          "#0d0817",
+          "#262036",
+          "#423a58",
+          "#61567c",
+          "#8479a1",
+          "#a79ec2",
+          "#cdc5e3",
+          "#f0ebfe"
+        ],
+        "purpose": "Data color: BMR bar, loader monogram."
+      },
+      "comet-violet": {
+        "role": "secondary",
+        "displayName": "Comet Violet",
+        "canonical": "#6f69d4",
+        "tonalRamp": [
+          "#0a022a",
+          "#201852",
+          "#39327d",
+          "#554eac",
+          "#7571d5",
+          "#9a9af0",
+          "#c2c5fd",
+          "#ecedff"
+        ],
+        "purpose": "Only light-purple text: the @trainbloom handle, VO2 test toggle."
+      },
+      "island-edge": {
+        "role": "neutral",
+        "displayName": "Island Edge",
+        "canonical": "#cdd1ea",
+        "tonalRamp": [
+          "#090a12",
+          "#21232f",
+          "#3c3f4e",
+          "#595c70",
+          "#7b7f94",
+          "#a0a3b6",
+          "#c7c9d9",
+          "#ebeefa"
+        ]
+      },
+      "island-lip": {
+        "role": "neutral",
+        "displayName": "Island Lip",
+        "canonical": "#bfc4e4",
+        "tonalRamp": [
+          "#090a14",
+          "#212332",
+          "#3b3e52",
+          "#585c75",
+          "#7a7e9a",
+          "#9fa3bb",
+          "#c6c9dd",
+          "#ebedfe"
+        ]
+      },
+      "tile-edge": {
+        "role": "neutral",
+        "displayName": "Tile Edge",
+        "canonical": "#d5d8ee",
+        "tonalRamp": [
+          "#0a0b11",
+          "#22232d",
+          "#3d3f4c",
+          "#5a5c6d",
+          "#7c7f91",
+          "#a1a3b4",
+          "#c8c9d7",
+          "#eceef9"
+        ]
+      },
+      "tile-lip": {
+        "role": "neutral",
+        "displayName": "Tile Lip",
+        "canonical": "#c8cce8",
+        "tonalRamp": [
+          "#090a13",
+          "#212330",
+          "#3c3e50",
+          "#595c72",
+          "#7b7e96",
+          "#a0a3b8",
+          "#c7c9db",
+          "#ebedfc"
+        ]
+      },
+      "tile-hover": {
+        "role": "neutral",
+        "displayName": "Tile Hover",
+        "canonical": "#aeb3dc",
+        "tonalRamp": [
+          "#090a17",
+          "#202236",
+          "#3b3d57",
+          "#575b7c",
+          "#797da1",
+          "#9ea2c2",
+          "#c5c9e3",
+          "#ebedfe"
+        ]
+      },
+      "tab-lip": {
+        "role": "neutral",
+        "displayName": "Tab Lip",
+        "canonical": "#c6cae6",
+        "tonalRamp": [
+          "#090a13",
+          "#212330",
+          "#3c3e50",
+          "#595c72",
+          "#7b7e96",
+          "#a0a3b8",
+          "#c7c9db",
+          "#ebedfc"
+        ]
+      },
+      "tile-arrow": {
+        "role": "neutral",
+        "displayName": "Tile Arrow",
+        "canonical": "#9a9eba",
+        "tonalRamp": [
+          "#090a14",
+          "#212331",
+          "#3c3e51",
+          "#595c73",
+          "#7b7e97",
+          "#a0a3b9",
+          "#c6c9dc",
+          "#ebedfc"
+        ]
+      },
+      "quiet-edge": {
+        "role": "neutral",
+        "displayName": "Quiet Edge",
+        "canonical": "#dcdde3",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3f3f43",
+          "#5c5d62",
+          "#7f8085",
+          "#a3a4a9",
+          "#c9cace",
+          "#eeeef1"
+        ]
+      },
+      "quiet-lip": {
+        "role": "neutral",
+        "displayName": "Quiet Lip",
+        "canonical": "#cfd0d8",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3f3f44",
+          "#5c5d63",
+          "#7f8086",
+          "#a3a4aa",
+          "#c9cacf",
+          "#eeeef2"
+        ]
+      },
+      "quiet-hover": {
+        "role": "neutral",
+        "displayName": "Quiet Hover",
+        "canonical": "#b8b9c3",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#232428",
+          "#3f3f46",
+          "#5c5d65",
+          "#7f7f88",
+          "#a3a4ac",
+          "#c9cad0",
+          "#edeef3"
+        ]
+      },
+      "quiet-line": {
+        "role": "neutral",
+        "displayName": "Quiet Line",
+        "canonical": "#e4e5ea",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232426",
+          "#3f3f43",
+          "#5d5d61",
+          "#7f8084",
+          "#a4a4a8",
+          "#cacacd",
+          "#eeeef1"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#c9cad2",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3f3f44",
+          "#5c5d63",
+          "#7f8086",
+          "#a3a4aa",
+          "#c9cacf",
+          "#eeeef2"
+        ]
+      },
+      "answer-underline": {
+        "role": "neutral",
+        "displayName": "Answer Underline",
+        "canonical": "#c4c5cd",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3f3f44",
+          "#5c5d63",
+          "#7f8086",
+          "#a3a4aa",
+          "#c9cacf",
+          "#eeeef2"
+        ]
+      },
+      "faq-divider": {
+        "role": "neutral",
+        "displayName": "Faq Divider",
+        "canonical": "#b9b6cc",
+        "tonalRamp": [
+          "#0b0a11",
+          "#24222d",
+          "#403e4c",
+          "#5e5b6d",
+          "#807d91",
+          "#a4a2b3",
+          "#cac8d7",
+          "#eeedf8"
+        ]
+      },
+      "popover-text": {
+        "role": "neutral",
+        "displayName": "Popover Text",
+        "canonical": "#f1eff8",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242327",
+          "#403f44",
+          "#5e5c63",
+          "#817f86",
+          "#a5a3aa",
+          "#cbc9cf",
+          "#efeef2"
+        ]
+      },
+      "flare-red": {
+        "role": "signal",
+        "displayName": "Flare Red",
+        "canonical": "#c42b3c",
+        "tonalRamp": [
+          "#1f0002",
+          "#49030d",
+          "#7a051b",
+          "#a92031",
+          "#d54851",
+          "#f37b7c",
+          "#fdb5b3",
+          "#ffe9e7"
+        ]
+      },
+      "flare-wash": {
+        "role": "signal",
+        "displayName": "Flare Wash",
+        "canonical": "#fdecee",
+        "tonalRamp": [
+          "#0f0a0a",
+          "#292223",
+          "#473d3e",
+          "#675a5b",
+          "#8a7c7e",
+          "#ada1a2",
+          "#d2c7c9",
+          "#f4eced"
+        ]
+      },
+      "flare-edge": {
+        "role": "signal",
+        "displayName": "Flare Edge",
+        "canonical": "#efb3bb",
+        "tonalRamp": [
+          "#170508",
+          "#361a1f",
+          "#593339",
+          "#7d4e55",
+          "#a37077",
+          "#c4979d",
+          "#e6bfc4",
+          "#ffe8eb"
+        ]
+      },
+      "flare-field": {
+        "role": "signal",
+        "displayName": "Flare Field",
+        "canonical": "#fff8f9",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#262324",
+          "#433e3f",
+          "#615c5d",
+          "#847e7f",
+          "#a8a3a4",
+          "#cdc9ca",
+          "#f1edee"
+        ]
+      },
+      "status-certified": {
+        "role": "status",
+        "displayName": "Status Certified",
+        "canonical": "#155d3b",
+        "tonalRamp": [
+          "#000f06",
+          "#042c19",
+          "#194b31",
+          "#306b4b",
+          "#52906d",
+          "#7fb294",
+          "#add6bd",
+          "#d7f8e3"
+        ]
+      },
+      "status-certified-bg": {
+        "role": "status",
+        "displayName": "Status Certified Bg",
+        "canonical": "#dff3e7",
+        "tonalRamp": [
+          "#070d09",
+          "#1d2721",
+          "#37433c",
+          "#526259",
+          "#74857b",
+          "#9aa9a0",
+          "#c2cec7",
+          "#e8f1eb"
+        ]
+      },
+      "status-certified-edge": {
+        "role": "status",
+        "displayName": "Status Certified Edge",
+        "canonical": "#96d1ad",
+        "tonalRamp": [
+          "#000f06",
+          "#0a2b1a",
+          "#204933",
+          "#386a4d",
+          "#598e6f",
+          "#84b195",
+          "#b1d5be",
+          "#daf7e4"
+        ]
+      },
+      "status-lab": {
+        "role": "status",
+        "displayName": "Status Lab",
+        "canonical": "#17507a",
+        "tonalRamp": [
+          "#000c1a",
+          "#06263e",
+          "#1b4362",
+          "#316289",
+          "#5385b0",
+          "#7faacf",
+          "#accfee",
+          "#e1f1ff"
+        ]
+      },
+      "status-lab-bg": {
+        "role": "status",
+        "displayName": "Status Lab Bg",
+        "canonical": "#dfeefa",
+        "tonalRamp": [
+          "#070c10",
+          "#1e252a",
+          "#384148",
+          "#545f69",
+          "#75828c",
+          "#9ba6af",
+          "#c3ccd3",
+          "#e8f0f5"
+        ]
+      },
+      "status-lab-edge": {
+        "role": "status",
+        "displayName": "Status Lab Edge",
+        "canonical": "#9cc6e6",
+        "tonalRamp": [
+          "#010c17",
+          "#112636",
+          "#274357",
+          "#3f627c",
+          "#6085a1",
+          "#89a9c2",
+          "#b4cee3",
+          "#e1f1fe"
+        ]
+      },
+      "status-previous": {
+        "role": "status",
+        "displayName": "Status Previous",
+        "canonical": "#74520b",
+        "tonalRamp": [
+          "#120900",
+          "#322001",
+          "#533b0a",
+          "#77581e",
+          "#9c7a41",
+          "#bda071",
+          "#dfc7a0",
+          "#ffeccd"
+        ]
+      },
+      "status-previous-bg": {
+        "role": "status",
+        "displayName": "Status Previous Bg",
+        "canonical": "#fbf0d6",
+        "tonalRamp": [
+          "#0e0b04",
+          "#292317",
+          "#463f2f",
+          "#655d49",
+          "#897f6a",
+          "#aca491",
+          "#d1caba",
+          "#f3eee1"
+        ]
+      },
+      "status-previous-edge": {
+        "role": "status",
+        "displayName": "Status Previous Edge",
+        "canonical": "#e5c983",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2202",
+          "#4f3d05",
+          "#715a1a",
+          "#967d3e",
+          "#b8a36e",
+          "#dac99f",
+          "#fbeecc"
+        ]
+      },
+      "status-claim": {
+        "role": "status",
+        "displayName": "Status Claim",
+        "canonical": "#4b3f86",
+        "tonalRamp": [
+          "#0b0621",
+          "#231c44",
+          "#3e366b",
+          "#5c5294",
+          "#7e75bc",
+          "#a29cda",
+          "#c8c4f8",
+          "#edecfe"
+        ]
+      },
+      "status-claim-bg": {
+        "role": "status",
+        "displayName": "Status Claim Bg",
+        "canonical": "#f1effc",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#242329",
+          "#403f46",
+          "#5e5c66",
+          "#807f89",
+          "#a5a3ad",
+          "#cac9d1",
+          "#eeedf4"
+        ]
+      },
+      "status-claim-edge": {
+        "role": "status",
+        "displayName": "Status Claim Edge",
+        "canonical": "#c9c1f0",
+        "tonalRamp": [
+          "#0c0817",
+          "#252036",
+          "#403b58",
+          "#5e577d",
+          "#817aa2",
+          "#a59fc3",
+          "#cbc6e4",
+          "#efecfe"
+        ]
+      },
+      "status-none": {
+        "role": "status",
+        "displayName": "Status None",
+        "canonical": "#3f4462",
+        "tonalRamp": [
+          "#080a16",
+          "#202334",
+          "#3a3e55",
+          "#565c78",
+          "#787e9d",
+          "#9ea3be",
+          "#c5c9e0",
+          "#eaeefe"
+        ]
+      },
+      "status-none-bg": {
+        "role": "status",
+        "displayName": "Status None Bg",
+        "canonical": "#eceef6",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232427",
+          "#3e3f44",
+          "#5c5d63",
+          "#7e8086",
+          "#a3a4aa",
+          "#c9cacf",
+          "#edeef2"
+        ]
+      },
+      "status-none-edge": {
+        "role": "status",
+        "displayName": "Status None Edge",
+        "canonical": "#c8ccdf",
+        "tonalRamp": [
+          "#0a0b11",
+          "#22232c",
+          "#3d3f4b",
+          "#5a5d6c",
+          "#7c7f90",
+          "#a1a4b2",
+          "#c7cad6",
+          "#eceef8"
+        ]
+      },
+      "status-na": {
+        "role": "status",
+        "displayName": "Status Na",
+        "canonical": "#5c6080",
+        "tonalRamp": [
+          "#090a16",
+          "#202234",
+          "#3b3e55",
+          "#575b78",
+          "#797e9d",
+          "#9fa3be",
+          "#c5c9e0",
+          "#ebedfe"
+        ]
+      },
+      "status-na-bg": {
+        "role": "status",
+        "displayName": "Status Na Bg",
+        "canonical": "#f4f5fa",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232426",
+          "#3f3f42",
+          "#5d5d61",
+          "#7f8084",
+          "#a4a4a8",
+          "#cacacd",
+          "#eeeef1"
+        ]
+      },
+      "status-na-edge": {
+        "role": "status",
+        "displayName": "Status Na Edge",
+        "canonical": "#c8ccdf",
+        "tonalRamp": [
+          "#0a0b11",
+          "#22232c",
+          "#3d3f4b",
+          "#5a5d6c",
+          "#7c7f90",
+          "#a1a4b2",
+          "#c7cad6",
+          "#eceef8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "brand-title": {
+        "displayName": "Brand Title",
+        "purpose": "The \"✦ bodymath.io\" wordmark; fixed in place across pages."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "A calculator's H1, centred under its pixel icon."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "\"Your body\", \"Your activity\", \"Your results\" at the top of each island (32px on phones)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Results sub-heads, \"Next up\" headings, learn headings."
+      },
+      "answer": {
+        "displayName": "Answer",
+        "purpose": "The one main number; clamp(56px, 15vw, 72px)."
+      },
+      "stat-value": {
+        "displayName": "Stat Value",
+        "purpose": "Supporting numbers in stat cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, FAQ answers, method bodies."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, sentence case, centred (18px on phones)."
+      },
+      "label-caps": {
+        "displayName": "Label Caps",
+        "purpose": "Result keys in uppercase."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Primary button text, uppercase (0.06em tracking on phones; 28px on phones)."
+      },
+      "button-small": {
+        "displayName": "Button Small",
+        "purpose": "Small buttons (Next up, Learn), uppercase."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Tabs, toggles, nav tab, uppercase."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "FAQ questions and method rows, uppercase."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Typed numbers (24px on phones)."
+      },
+      "reading-sans": {
+        "displayName": "Reading Sans",
+        "purpose": "Dense reference text only: Supplement Check, privacy, Google sign-in."
+      }
+    },
+    "starfield": {
+      "source": "assets/js/sky.js",
+      "artPixel": "2px",
+      "bg": "#e7ebf8",
+      "bright": [
+        "#706ad6",
+        "#928ae8",
+        "#7896de",
+        "#847ece"
+      ],
+      "dim": [
+        "#b2b6e4",
+        "#beb8ea",
+        "#aabce6",
+        "#c4c8e8"
+      ],
+      "spark": [
+        "#ffffff",
+        "#9690e6"
+      ],
+      "heroFigureStroke": "#3d3974",
+      "heroDot": "#8a85e0",
+      "heroDotGlow": "#b9b4f2"
+    },
+    "shadows": [
+      {
+        "name": "button-lip",
+        "value": "0 4px 0 #8c80dc",
+        "purpose": "Primary and small lavender buttons; pressed: translateY(3px) + 0 1px 0."
+      },
+      {
+        "name": "tile-lip",
+        "value": "0 4px 0 #c8cce8",
+        "purpose": "Home tiles; workout picture tiles use 0 3px 0 #cfd0d8 on calculator pages."
+      },
+      {
+        "name": "tab-lip",
+        "value": "0 3px 0 #c6cae6",
+        "purpose": "Nav tab, selected home tab, sign-in tab."
+      },
+      {
+        "name": "island-lip",
+        "value": "0 5px 0 #bfc4e4",
+        "purpose": "Home panel only; calculator islands are flat."
+      },
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 3px #bcb2f6",
+        "purpose": "Selected choice or picture tile (a ring, not elevation)."
+      },
+      {
+        "name": "menu-float",
+        "value": "0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)",
+        "purpose": "Open nav dropdown: the only blurred shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-glide",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Wordmark and nav tab gliding between pages; content stepping in."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(.4, 0, 1, 1)",
+        "purpose": "Old page content dropping out (14px, .4s)."
+      },
+      {
+        "name": "step-in",
+        "value": ".7s, from opacity 0 + translate 0 16px, staggered .34s–.9s",
+        "purpose": "Icon, title, lede and panel rising in after a page change."
+      },
+      {
+        "name": "press",
+        "value": "transform .08s ease, box-shadow .08s ease",
+        "purpose": "Tiles and buttons dropping onto their lip."
+      },
+      {
+        "name": "open",
+        "value": ".28s ease-out, from opacity 0 + translateY(-4px)",
+        "purpose": "FAQ and method answers opening."
+      },
+      {
+        "name": "twinkle",
+        "value": "stepped brightness levels, no smooth glow",
+        "purpose": "Sky stars and + sparkles."
+      },
+      {
+        "name": "typing",
+        "value": "55–85ms per letter, 95ms per space; block cursor blinks steps(1) 1.05s",
+        "purpose": "Home tagline and calculator subtitles."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce removes all of the above",
+        "purpose": "Required for every new animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone",
+        "value": "380px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "legacy-tablet",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The lavender key cap: Calculate and Save. The only loud pressable on a page.",
+      "html": "<button class=\"ds-btn\">Calculate</button>",
+      "css": ".ds-btn { font-family: \"VT323\", \"Courier New\", monospace; font-size: 26px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: #1d1b2e; background: #bcb2f6; border: 1px solid #aa9ff0; border-radius: 12px; padding: 11px 30px 10px; box-shadow: 0 4px 0 #8c80dc; cursor: pointer; } .ds-btn:hover { filter: brightness(1.03); } .ds-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8c80dc; } .ds-btn:focus-visible { outline: 2px solid #8c80dc; outline-offset: 2px; }"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Same key cap at 20px for \"Next up\" and learn links.",
+      "html": "<a class=\"ds-btn-sm\" href=\"#\">Get my protein target ▸</a>",
+      "css": ".ds-btn-sm { display: inline-block; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: #1d1b2e; background: #bcb2f6; border: 1px solid #aa9ff0; border-radius: 12px; padding: 8px 18px 7px; box-shadow: 0 4px 0 #8c80dc; } .ds-btn-sm:hover { filter: brightness(1.03); } .ds-btn-sm:active { transform: translateY(3px); box-shadow: 0 1px 0 #8c80dc; } .ds-btn-sm:focus-visible { outline: 2px solid #8c80dc; outline-offset: 2px; }"
+    },
+    {
+      "name": "Choice Toggle",
+      "kind": "chip",
+      "refersTo": "choice-toggle",
+      "description": "Segmented options: flat white tiles; selected gets wash, ring and a pixel check.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-opt\" aria-pressed=\"true\"><span class=\"ds-chk\"><svg viewBox=\"0 0 12 12\" width=\"10\" height=\"10\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"#1d1b2e\" d=\"M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z\"/></svg></span>Imperial (lbs)</button><button class=\"ds-opt\" aria-pressed=\"false\">Metric (kg)</button></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ds-opt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 12px; cursor: pointer; } .ds-opt:hover { border-color: #b8b9c3; } .ds-opt:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-opt:active { background: #eeedfc; } .ds-opt[aria-pressed=\"true\"] { background: #eeedfc; border-color: #aa9ff0; box-shadow: 0 0 0 3px #bcb2f6; } .ds-chk { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: #bcb2f6; } .ds-opt[aria-pressed=\"false\"] .ds-chk { display: none; }"
+    },
+    {
+      "name": "Number Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White field with the unit pinned inside; lavender focus, red error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Weight</span><span class=\"ds-unit-wrap\"><input class=\"ds-input\" type=\"number\" placeholder=\"e.g. 175\"><span class=\"ds-u\">lb</span></span></label>",
+      "css": ".ds-field { display: block; } .ds-label { display: block; text-align: center; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 19px; line-height: 24px; letter-spacing: .03em; color: #1d1b2e; margin: 0 0 10px; } .ds-unit-wrap { position: relative; display: block; } .ds-input { box-sizing: border-box; width: 100%; min-height: 48px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 22px; line-height: 1.1; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 10px; padding: 11px 46px 11px 14px; -moz-appearance: textfield; } .ds-input::placeholder { color: #8d91ab; } .ds-input:hover { border-color: #b8b9c3; } .ds-input:focus, .ds-input:focus-visible { outline: 2px solid #aa9ff0; outline-offset: 0; border-color: #aa9ff0; } .ds-input:active { border-color: #aa9ff0; } .ds-u { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: \"VT323\", \"Courier New\", monospace; font-size: 19px; color: #6c7090; pointer-events: none; }"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "answer-card",
+      "description": "The one main result: wash fill, 2px lavender edge, Jersey 10 number.",
+      "html": "<div class=\"ds-answer\"><div class=\"ds-k\">Estimated TDEE</div><div class=\"ds-v\">2,126 <small>cal</small></div><p class=\"ds-s\">Your estimated maintenance calories per day</p></div>",
+      "css": ".ds-answer { text-align: center; background: #eeedfc; border: 2px solid #aa9ff0; border-radius: 14px; padding: 20px 16px; color: #1d1b2e; } .ds-k { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-v { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: clamp(56px, 15vw, 72px); line-height: 1.05; letter-spacing: .06em; } .ds-v small { font-size: .42em; letter-spacing: .15em; text-transform: uppercase; color: #6c7090; } .ds-s { margin: 6px 0 0; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #4d5170; }"
+    },
+    {
+      "name": "Stat Card",
+      "kind": "card",
+      "refersTo": "stat-card",
+      "description": "Supporting numbers: flat white, thin border, two to a row.",
+      "html": "<div class=\"ds-stats\"><div class=\"ds-stat\"><div class=\"ds-sk\">LBM</div><div class=\"ds-sv\">144 lbs</div><div class=\"ds-ss\">Lean body mass</div></div><div class=\"ds-stat\"><div class=\"ds-sk\">BMR</div><div class=\"ds-sv\">1,784 cal</div><div class=\"ds-ss\">Calories burned at complete rest</div></div></div>",
+      "css": ".ds-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ds-stat { background: #fff; border: 1px solid #dcdde3; border-radius: 14px; padding: 12px; color: #1d1b2e; } .ds-sk { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-sv { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 26px; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; } .ds-ss { font-family: \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1.2; color: #4d5170; }"
+    },
+    {
+      "name": "Expandable Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "\"See what each part means\": white outlined row with a lavender +/- badge.",
+      "html": "<details class=\"ds-more\"><summary>See what each part means</summary><p>BMR is what your body burns at complete rest.</p></details>",
+      "css": ".ds-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 14px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 12px; } .ds-more > summary::-webkit-details-marker { display: none; } .ds-more > summary::before { content: \"+\"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; color: #1d1b2e; background: #bcb2f6; border: 1px solid #aa9ff0; } .ds-more[open] > summary::before { content: \"\\2212\"; } .ds-more > summary:hover { border-color: #aeb3dc; } .ds-more > summary:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-more > summary:active { background: #eeedfc; } .ds-more > p { font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.3; color: #4d5170; margin: 16px 4px 0; }"
+    },
+    {
+      "name": "Calculators Nav Tab",
+      "kind": "nav",
+      "refersTo": "nav-toggle",
+      "description": "The small white tab under the wordmark that opens the calculator menu.",
+      "html": "<button class=\"ds-nav\" aria-expanded=\"false\">calculators</button>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 9px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: #1d1b2e; background: #fff; border: 1px solid #d5d8ee; border-radius: 10px; padding: 7px 14px 6px; box-shadow: 0 3px 0 #c6cae6; cursor: pointer; } .ds-nav::after { content: \"\"; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #8c80dc; transition: transform .15s; } .ds-nav[aria-expanded=\"true\"]::after { transform: rotate(180deg); } .ds-nav:hover { border-color: #aeb3dc; } .ds-nav:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-nav:active { transform: translateY(2px); box-shadow: 0 1px 0 #c6cae6; }"
+    },
+    {
+      "name": "Home Calculator Tile",
+      "kind": "card",
+      "refersTo": "home-tile",
+      "description": "Level-select tile: pixel arrow, icon slot, name at the bottom; turns lavender when tapped.",
+      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile ds-hot\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>TDEE / Calorie<br>Calculator</a><a class=\"ds-tile\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Protein<br>Calculator</a></div>",
+      "css": ".ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; } .ds-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; box-sizing: border-box; padding: 48px 11px 12px; border-radius: 12px; background: #fff; border: 1px solid #d5d8ee; box-shadow: 0 4px 0 #c8cce8; color: #1d1b2e; text-decoration: none; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s; } .ds-tile-ar { position: absolute; top: 12px; left: 12px; color: #9a9eba; } .ds-tile:hover { border-color: #aeb3dc; } .ds-tile:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8cce8; } .ds-tile.ds-hot { background: #bcb2f6; border-color: #aa9ff0; box-shadow: 0 4px 0 #8c80dc; } .ds-tile.ds-hot .ds-tile-ar { color: #1d1b2e; }"
+    },
+    {
+      "name": "Form Error",
+      "kind": "custom",
+      "refersTo": "form-error",
+      "description": "Shown under Calculate when a field needs fixing; impossible to miss.",
+      "html": "<p class=\"ds-err\" role=\"alert\">Enter your weight to calculate.</p>",
+      "css": ".ds-err { position: relative; margin: 16px 0 0; padding: 10px 12px 10px 40px; border-radius: 10px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.15; color: #c42b3c; background: #fdecee; border: 2px solid #c42b3c; } .ds-err::before { content: \"!\"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1; color: #fff; background: #c42b3c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Personal Stat Screen",
+    "overview": "Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up. The home page puts the numbers on two figures like a character sheet.\n\nThe interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. The game layer adds personality to an exceptionally well-designed product. It never costs usability and never makes the platform feel childish. In practice the screen behaves like a well-made tool: answer first, one column, calm surfaces, generous tap targets. Then it earns its charm in the details: the pixel type, the drifting star sky, the lip on a button you press, the check badge on a choice, a character in the footer.\n\nThe world is a daylight observatory. A pale periwinkle sky full of pixel stars (drawn on a canvas by `assets/js/sky.js`) stays put behind every page, even across page transitions. Each calculator floats on it as a soft white island. Lavender appears only where the visitor has acted or where their answer is.\n\n**Rejected:** childish gamification, game chrome that slows down getting the answer, light-purple text, blurred floating-card shadows, and smoothed or rescaled pixel art.",
+    "keyCharacteristics": [
+      "Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces run small.",
+      "One sky, many islands: a fixed animated starfield with flat panels resting on it.",
+      "Lavender means yours: your selection, your main action, your answer.",
+      "A hard, blur-free lip marks something you press, and it presses down when tapped.",
+      "Answer first and biggest; supporting numbers flat and smaller; depth goes in expandable rows.",
+      "Pixel art always renders at whole-pixel scale with crisp edges."
+    ],
+    "rules": [
+      {
+        "name": "The Lavender Is Yours Rule",
+        "body": "Starlight Lavender marks exactly three things: what you selected, the main action, and your answer. Ordinary borders and shadows on calculator pages are neutral grey, never purple.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Only Text Rule",
+        "body": "There is no light-purple text. Every accent word is Midnight Ink on a lavender surface. Comet Violet on the @trainbloom handle is the single exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caps Mean Action Rule",
+        "body": "Wide-spaced caps are for things you press (buttons, tabs, toggles, menus), for result keys, and for FAQ questions. Field labels, headings and body text stay in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lip Means Press Rule",
+        "body": "A solid lip appears only on something you can press, and pressing it moves it down. Information (stat cards, results, answer cards, explanations, FAQ, \"Next up\" on calculator pages) is flat, with a thin border. Choice toggles are pressable but flat: they show selection with the ring and check, not with a lip.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Blur Rule",
+        "body": "No soft drop shadows, glows or glass. Apart from the open nav menu, depth is always a hard, pixel-honest offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Starlight Lavender (#bcb2f6) for the selection, the main action and the answer, and nothing else.",
+      "**Do** set all text in Midnight Ink (#1d1b2e) or its greys (Dusk Ink #4d5170, Haze #6c7090). On a lavender surface the text is still Midnight Ink.",
+      "**Do** give a solid, blur-free lip (`0 4px 0`) only to things you press, and make them drop on `:active` (`translateY(3px)`, 1px lip).",
+      "**Do** keep information flat: a 1px border (#dcdde3 or #c9cad2) on Paper or Island.",
+      "**Do** lead every result with one Answer Card (Jersey 10, `clamp(56px, 15vw, 72px)`) and keep supporting stats at 26px.",
+      "**Do** use the phone scale (8 / 16 / 24px), 48px minimum tap targets, and 36px between sections.",
+      "**Do** set buttons, tabs and toggles in VT323 caps tracked 0.14em (0.06em on phones), and field labels in Jersey 10 sentence case.",
+      "**Do** render every pixel asset with `image-rendering: pixelated` at whole-pixel scale, and draw small icons as `crispEdges` SVG on a grid.",
+      "**Do** give every animation a `prefers-reduced-motion` fallback that removes it (the view transitions, step-ins, FAQ open, typing and sky already do).",
+      "**Do** keep the gaming layer in the details (characters, progression, stat language, the sky) while the task itself stays fast and plain."
+    ],
+    "donts": [
+      "**Don't** let gamification cost usability or make the platform feel childish. No game chrome between the visitor and their number.",
+      "**Don't** use light-purple text. Comet Violet (#6f69d4) on the @trainbloom handle is the one exception.",
+      "**Don't** put lips on stat cards, result cards, explanations or the FAQ. Don't use blurred drop shadows, glows or glass anywhere except the open nav menu's float.",
+      "**Don't** add a second accent color. Flare Red is only for errors and the \"move more first\" tint, and the Supplement Check status colors stay on Supplement Check.",
+      "**Don't** smooth, stretch or redraw pixel art (Tiny's rules live in `tools/tiny/README.md`).",
+      "**Don't** round the fractional type tokens (16.667px, 33.333px, 41.667px).",
+      "**Don't** reuse the legacy dark-bar header and its 0.2em-tracked uppercase labels from `site.css` (privacy and 404 still use them) on new pages. New pages are daylight pages with the sky.",
+      "**Don't** use full-pill buttons or round controls. Controls are 8–12px rounded rectangles."
+    ]
+  }
+}
