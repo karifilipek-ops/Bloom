@@ -285,7 +285,7 @@
       return;
     }
     var pl = player();
-    main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div></div><div>' +
+    main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
       '<p class="hb-xptext">' + xpLeft(pl) + "</p></div></div>" +
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
@@ -308,7 +308,7 @@
     var weekly = sum.weekly.map(function (h) { return weeklyCard(h, date); }).join("");
     if (weekly) main += '<div class="hb-weekly-main"><div class="hb-sec"><h2>Weekly goals</h2><span>Separate from today&rsquo;s count</span></div>' + weekly + "</div>";
     main += '<p class="hb-tagline">One check-in at a time.</p>';
-    shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>"); mountChar(true);
+    shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>"); mountChar(true); levelFx(pl);
   }
 
   // ---------- habit detail / history ----------
@@ -595,7 +595,7 @@
     var h = habitById(S.progressHabit) || active()[0] || list[0]; S.progressHabit = h.id;
     var weekly = h.cadence === "weekly", n = S.progressRange, pl = player(), bd = badges(pl), fill = pl.max ? 1 : pl.into / pl.span;
     var main = '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>' +
-      '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div></div><div>' +
+      '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
       blocks(fill, "hb-xp") + '<p class="hb-xptext">' + (pl.max ? "<b>Legend status.</b><br>" : "<b>" + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>") + xpLeft(pl) + "</p></div></div>" +
       '<div class="hb-counters"><div><b>' + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
@@ -631,7 +631,67 @@
       '<p class="hb-help" style="margin-top:14px">XP only goes up: 10 for each check-in, 5 for a partly done day, and 25 more when you hit a times-per-week goal. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
     shell("progress", main, null);
     mountChar();
+    levelFx(pl);
   }
+  // ---------- the light under the character and the level-up ----------
+  // "Soft uplight": the platform and a beam of light under the character get brighter as the XP bar fills
+  // (--glow 0..1 on the stage). "Soft ripple": when the level went up since this device last showed it, the old
+  // level charges to full, "Level up!" pops with a ripple and a happy face, then the new level and title appear and
+  // the bar fills to where it really is. What was last shown is kept per account in localStorage. Reduced motion:
+  // no animation, the new level just shows (and a toast says it).
+  var fxT = [];
+  function levelFx(pl) {
+    fxT.forEach(clearTimeout); fxT = [];
+    var panel = root.querySelector(".hb-game"), stage = panel && panel.querySelector(".hb-stage");
+    if (!stage) return;
+    var key = "bm.habits.lv." + (S.userId || "me"), fill = pl.max ? 1 : pl.into / pl.span, saved = null;
+    try { saved = JSON.parse(get(key) || "null"); } catch (e) {}
+    var save = function () { put(key, JSON.stringify({ lvl: pl.lvl, fill: Math.round(fill * 1000) / 1000 })); };
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var bar = panel.querySelector(".hb-xp"), txt = panel.querySelector(".hb-xptext");
+    var at = function (ms, fn) { fxT.push(setTimeout(function () { if (stage.isConnected) fn(); }, ms)); };
+    var glow = function (g, ms) { stage.style.transition = ms ? "--glow " + ms + "ms ease" : "none"; stage.style.setProperty("--glow", (Math.round(g * 1000) / 1000).toString()); };
+    var setFill = function (fl) { if (bar) [].forEach.call(bar.children, function (b, i) { b.classList.toggle("on", i < Math.round(fl * 10)); }); };
+    var stepFill = function (from, to, ms) {
+      var a = Math.round(from * 10), b = Math.round(to * 10), n = Math.abs(b - a);
+      for (var k = 1; k <= n; k++) (function (k) { at(Math.round(ms * k / n), function () { setFill((a + (b > a ? k : -k)) / 10); }); })(k);
+    };
+    var showLevel = function (n, flash) {
+      var num = panel.querySelector(".hb-lvnum"), ttl = panel.querySelector(".hb-ttl"), lv = panel.querySelector(".hb-dayhero .hb-lv");
+      if (num) num.textContent = n;
+      if (ttl) ttl.textContent = titleFor(n);
+      if (lv) lv.textContent = "Level " + n + " · " + titleFor(n);
+      [num, ttl, lv].forEach(function (e) { if (e && flash) { e.classList.remove("hb-newlv"); void e.offsetWidth; e.classList.add("hb-newlv"); } });
+    };
+    var up = saved && saved.lvl < pl.lvl;
+    if (!saved || still || saved.lvl > pl.lvl) { glow(fill); save(); if (up) toast("Level up! You're " + titleFor(pl.lvl) + " now."); return; }
+    if (!up) {                                            // same level: slide from what was shown to now
+      if (Math.abs(saved.fill - fill) < 0.002) { glow(fill); return; }
+      glow(saved.fill); setFill(saved.fill); void stage.offsetWidth;
+      at(80, function () { glow(fill, 700); stepFill(saved.fill, fill, 600); });
+      save(); return;
+    }
+    // the level-up sequence: 01 start, 02 charge, 03 full, 04 celebrate, 05 new level, 06 ready
+    showLevel(saved.lvl); if (txt) txt.style.visibility = "hidden";
+    glow(saved.fill); setFill(saved.fill); void stage.offsetWidth;
+    at(300, function () { glow(1, 1000); stepFill(saved.fill, 1, 1000); });                       // charge
+    at(1500, function () {                                                                          // celebrate
+      S.cheerUntil = Date.now() + 2400; if (S.charM) S.charM.express("happy");
+      stage.classList.add("hb-celebrate");
+      var head = panel.querySelector(".hb-lv");                                 // the heading says it, like the mockup
+      if (head) { head.textContent = "Level up!"; head.classList.add("hb-lvupnow"); }
+    });
+    at(2900, function () {                                                                          // new level
+      var head = panel.querySelector(".hb-lv"); if (head) { head.classList.remove("hb-lvupnow"); if (!panel.querySelector(".hb-dayhero")) head.textContent = "Level"; }
+      showLevel(pl.lvl, true); setFill(0); glow(0.25, 500);
+    });
+    at(3700, function () {                                                                          // ready
+      stage.classList.remove("hb-celebrate"); if (txt) txt.style.visibility = "";
+      glow(fill, 800); stepFill(0, fill, 700); save();
+      toast("Level up! You're " + titleFor(pl.lvl) + " now.");
+    });
+  }
+
   // Your character from the site (the profile's when there is one). Like on the profile: a little idle bounce
   // (one art pixel, every 520 ms), a blink every few seconds, now and then a smile, and a cheer after a check-in.
   // Off for reduced motion. Each render mounts it again and restarts its timers.
@@ -642,7 +702,7 @@
     if (!el || !C) return;
     var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
     var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
-    try { m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
     if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());

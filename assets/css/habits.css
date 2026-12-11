@@ -577,3 +577,31 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-device svg { color: #d9cef6; }
 .hb-device .hb-btn2 { background: #26233a; color: #ece6fa; border-color: #4a4566; }
 @media (min-width: 960px) { .hb-dayhero { grid-template-columns: 104px minmax(0, 1fr); } .hb-ministage { height: 120px; } }
+
+/* ============ the light under the character (soft uplight) and the level-up (soft ripple) ============ */
+@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
+.hb-stage { --glow: 0; isolation: isolate; }
+.hb-stage::after { z-index: 0;
+  background: color-mix(in srgb, #f3ecff calc(var(--glow) * 88%), #3a3462);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #d9cef6 calc(var(--glow) * 100%), #4d4680), 0 0 calc(2px + var(--glow) * 26px) calc(var(--glow) * 4px) rgba(167, 139, 250, calc(var(--glow) * .85)); }
+.hb-char { z-index: 1; }
+/* the beam: rises from the platform and washes over the character (screen blend lightens, never darkens) */
+.hb-beam { position: absolute; left: -6%; right: -6%; bottom: 8px; height: 88%; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(55% 100% at 50% 100%, rgba(196, 176, 255, calc(var(--glow) * .62)) 0%, rgba(139, 92, 246, calc(var(--glow) * .32)) 42%, transparent 78%); }
+/* the ripple ring and the "Level up!" pop */
+.hb-ripple { position: absolute; left: 4px; right: 4px; bottom: 0; height: 18px; border-radius: 50%; border: 2px solid #e9dcff; opacity: 0; z-index: 0; pointer-events: none; }
+.hb-ministage .hb-ripple { height: 14px; }
+.hb-ministage .hb-stage.hb-celebrate .hb-ripple { animation: hb-ripple 1.15s ease-out 2; }
+@keyframes hb-ripple { 0% { transform: scale(.75); opacity: .95; } 100% { transform: scale(1.5, 1.9); opacity: 0; } }
+.hb-newlv { animation: hb-flash 1.1s ease-out; }
+@keyframes hb-flash { 0% { color: #fff; text-shadow: 0 0 14px #bcb2f6, 0 0 2px #fff; } 100% { text-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-stage.hb-celebrate .hb-ripple, .hb-newlv, .hb-lvupnow { animation: none; } }
+.hb-stage .hb-ripple { left: 10px; right: 10px; bottom: 2px; height: 14px; }
+.hb-ministage .hb-ripple { left: 4px; right: 4px; height: 12px; }
+@media (min-width: 960px) { .hb-stage:not(.hb-ministage) .hb-ripple { left: 16px; right: 16px; height: 18px; } }
+/* "Level up!" in the heading while it celebrates */
+.hb-game .hb-lv.hb-lvupnow { color: #fff; text-shadow: 0 0 12px rgba(167, 139, 250, .95), 0 0 2px #fff; animation: hb-lvpulse 1.4s ease-out; }
+@keyframes hb-lvpulse { 0% { transform: scale(.85); opacity: 0; } 20% { transform: scale(1.12); opacity: 1; } 35% { transform: scale(1); } 100% { transform: scale(1); } }
+.hb-game .hb-lv { transform-origin: left center; }
+.hb-game .hb-lv.hb-lvupnow { font-size: 24px; letter-spacing: .14em; }
+.hb-daypanel .hb-lv.hb-lvupnow { font-size: 21px; }
