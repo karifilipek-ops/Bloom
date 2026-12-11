@@ -1,0 +1,42 @@
+/* Body measurements (/body-measurements/): the profile's daylight look (white boxes, dark outline, lavender lip). */
+.ms { max-width: 640px; margin-left: auto; margin-right: auto; }
+.ms-head { text-align: center; display: grid; gap: 6px; margin-top: 8px; }
+.ms-eyebrow { margin: 0; font-family: var(--pixel); font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); }
+.ms-h1 { margin: 0; font-family: var(--pixel); font-weight: 400; font-size: 40px; line-height: 1; color: var(--pf-ink); text-shadow: 3px 3px 0 var(--accent, #bcb2f6); }
+.ms-intro { margin: 0 auto; max-width: 440px; font-family: var(--vt); font-size: 20px; line-height: 1.2; color: var(--ink-soft); }
+.ms-xp { font-family: var(--vt); font-size: 18px; color: var(--lav-dark); white-space: nowrap; }
+
+.ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ms-field { display: grid; gap: 6px; min-width: 0; }
+.ms-field > span { font-family: var(--pixel); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.ms-field select, .ms-field input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 8px 12px; font-family: var(--vt); font-size: 22px; color: var(--pf-ink);
+  background: #fff; border: 2px solid var(--pf-ink); border-radius: 12px; }
+.ms-field select:focus-visible, .ms-field input:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; }
+.ms-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ms-seg button { min-height: 48px; font-family: var(--vt); font-size: 22px; color: var(--pf-ink); background: #fff; border: 2px solid var(--pf-ink); border-radius: 12px; cursor: pointer; }
+.ms-seg button[aria-pressed="true"] { background: var(--pf-ink); color: #fff; }
+.ms-err { margin: 12px 0 0; font-family: var(--vt); font-size: 19px; color: #8a2f4f; }
+.ms-save { margin-top: 16px; }
+
+.ms-latest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ms-latest li { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 10px 10px 9px; background: var(--paper, #fff); border: var(--pf-edge); border-radius: 12px; }
+.ms-latest .pf-k { font-size: 11px; letter-spacing: .14em; }
+.ms-v { font-family: var(--pixel); font-weight: 400; font-size: 28px; line-height: 1; color: var(--pf-ink); }
+.ms-v small { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
+
+.ms-hist { list-style: none; margin: 0; padding: 0; display: grid; }
+.ms-hist li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 44px; padding: 4px 0;
+  border-top: 2px dashed var(--lav-line, #d5d8ee); font-family: var(--vt); font-size: 20px; color: var(--ink-soft); }
+.ms-hist li:first-child { border-top: 0; }
+.ms-hist b { font-family: var(--pixel); font-weight: 400; font-size: 18px; color: var(--pf-ink); }
+.ms-hk { color: var(--pf-ink); }
+.ms-hist .pf-edit { min-height: 44px; }
+.ms-confirm { display: inline-flex; gap: 4px; align-items: center; }
+.ms-foot { text-align: center; }
+.ms-foot a { color: var(--lav-dark); }
+
+@media (max-width: 480px) {
+  .ms-h1 { font-size: 32px; }
+  .ms-latest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-hist li { grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: 6px; font-size: 18px; }
+}

@@ -64,7 +64,7 @@
     Object.keys(patch).forEach(function (k) { row[k] = patch[k]; });
     return A.client().then(function (c) {
       return c.from("profiles").upsert(row, { onConflict: "user_id" });
-    }).then(function (r) { if (r.error) throw r.error; });
+    }).then(function (r) { if (r.error) throw r.error; if (A.xpCheck) A.xpCheck("Profile created"); });   // test site: first save earns XP
   }
 
   // ---------- the animated character ----------

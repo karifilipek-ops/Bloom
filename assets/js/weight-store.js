@@ -74,7 +74,7 @@
         return p.then(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
           .then(function (r) { if (r.error) throw r.error; out = out.concat((r.data || []).map(fromRow)); });
       }, Promise.resolve());
-    }).then(function () { return merge(out); });
+    }).then(function () { if (S.A.xpCheck) S.A.xpCheck("Weight logged"); return merge(out); });   // test site: XP message
   };
 
   S.remove = function (date) {

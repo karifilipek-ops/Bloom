@@ -47,10 +47,22 @@
     history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
   }
   // Accounts and saving results (see assets/js/auth.js).
-  var au = document.createElement("script");
-  au.src = "/assets/js/auth.js";
-  au.async = true;
-  document.head.appendChild(au);
+  // The TEST SITE (preview links, never bodymath.io) signs in to the staging database, where Habits and XP live:
+  // /api/habits/env says whether this host has it (and its public URL and key). The live site never asks.
+  function loadAuth() {
+    var au = document.createElement("script");
+    au.src = "/assets/js/auth.js";
+    au.async = true;
+    document.head.appendChild(au);
+  }
+  if (/^(www\.)?bodymath\.io$/.test(location.hostname) || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
+  else {
+    var env = document.createElement("script");
+    env.src = "/api/habits/env";
+    env.async = true;
+    env.onload = env.onerror = loadAuth;
+    document.head.appendChild(env);
+  }
   // Analytics on every page (see assets/js/analytics.js), except the private Habits test: nothing from those
   // pages (page views, clicks, habit names) goes to analytics.
   var HABITS_PAGE = /^\/habits\//.test(location.pathname);

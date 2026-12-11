@@ -562,10 +562,11 @@
   // the account's XP after a change: show what was really earned (never after the cap, never on an undo).
   // The gain is split into what changed: the weekly bonus on its own line, the rest with what caused it.
   var REWARDS = [
-    ["weight", "Log your weight", "Once a day", "weight_xp", "Weight logged"],
-    ["measure", "Record a body measurement", "Once a month (waist, chest, arms…)", "measure_xp", "Measurement recorded"],
-    ["profile", "Create a profile", "Once", "profile_xp", "Profile created"],
-    ["first_result", "Save your first calculator result", "Once", "result_xp", "First result saved"]
+    // [kind, name, how often, policy amount, message, where to do it, link text]
+    ["weight", "Log your weight", "Once a day", "weight_xp", "Weight logged", "/trending-weight-tracker/", "Log it"],
+    ["measure", "Record a body measurement", "Once a month (waist, chest, arms…)", "measure_xp", "Measurement recorded", "/body-measurements/", "Log one"],
+    ["profile", "Create a profile", "Once", "profile_xp", "Profile created", "/profile/", "Open"],
+    ["first_result", "Save your first calculator result", "Once", "result_xp", "First result saved", "/", "Pick one"]
   ];
   function setXp(next, res) {
     var prev = S.xp; S.xp = next;
@@ -597,7 +598,8 @@
         var st = rw[r[0]] || {}, amt = x.rules[r[3]] || 0, got = !!st.earned;
         var status = got ? (st.xp < amt ? "Earned " + when[r[0]] + " (counted in a linked habit)" : "Earned" + (when[r[0]] ? " " + when[r[0]] : "")) : "Not yet" + (when[r[0]] ? " " + when[r[0]] : "");
         return '<li class="hb-rw' + (got ? " on" : "") + '"><b class="hb-rwamt">+' + amt + '</b><span class="hb-rwname">' + esc(r[1]) + '<small>' + esc(r[2]) + " · " + esc(status) + "</small></span>" +
-          (demo && !got ? '<button type="button" class="hb-btn2" data-act="demoreward" data-k="' + r[0] + '">Try it</button>' : got ? '<span class="hb-rwok">' + icon("check", 20) + "</span>" : "") + "</li>";
+          (demo && !got ? '<button type="button" class="hb-btn2" data-act="demoreward" data-k="' + r[0] + '">Try it</button>'
+            : !got ? '<a class="hb-btn2" href="' + r[5] + '">' + esc(r[6]) + "</a>" : '<span class="hb-rwok">' + icon("check", 20) + "</span>") + "</li>";
       }).join("") + "</ul>" +
       '<p class="hb-small" style="margin:10px 0 0">Weight and measurements count for entries dated in the last 7 days. If the entry also checks off a linked habit (Log my weight, Take body measurements), only the larger reward counts.' +
       (demo ? " Demo: Try it acts as if you saved one on that page." : "") + "</p></section>";

@@ -173,3 +173,6 @@
 .pf-stats:has(> .pf-wtile) > * { grid-column: span 2; }
 .pf-stats:has(> .pf-wtile) > .pf-wtile { grid-column: 1 / -1; }
 .pf-stats:has(> .pf-wtile) > :nth-child(5):nth-last-child(2), .pf-stats:has(> .pf-wtile) > :nth-child(6):last-child { grid-column: span 3; }
+
+/* test site: link to body measurements under the log button */
+.pf-more { margin: -8px 0 0; }

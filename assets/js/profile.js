@@ -233,6 +233,7 @@
     html += "</div>" + wrapExtras(extraRows("stats")) + '<p class="pf-note">Tap a stat to see its history. &ldquo;Entered&rdquo; is a number you typed in. &ldquo;Estimated&rdquo; is calculated from it.</p></section>';
 
     html += '<button type="button" class="btn pf-log" data-act="log">Log today&rsquo;s weight</button>';
+    if (A.staging) html += '<p class="pf-center pf-more"><a class="pf-custom" href="/body-measurements/">Body measurements &#9656;</a></p>';   // test site only for now
     html += '<p class="pf-account"><button type="button" class="pf-link" data-act="out">Sign out</button>' +
       '<button type="button" class="pf-link" data-act="delete">Delete my account</button></p>';
     root.innerHTML = html;
@@ -372,6 +373,7 @@
       data.weights = data.weights.filter(function (w) { return w.logged_on !== saved.logged_on; }).concat([saved]);
       logDlg.close(); render(); afterAction();
       A.toast("Weight logged.");
+      if (A.xpCheck) A.xpCheck("Weight logged");          // test site: "+10 XP · Weight logged" when it earned some
     }).catch(function () {
       av && av.effort(false); btn.disabled = false; err.hidden = false; err.textContent = "Couldn't save just now. Try again.";
     });

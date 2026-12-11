@@ -24,14 +24,19 @@
   // The private Habits test (/habits/) signs in to its own STAGING Supabase project, never the production one.
   // Its settings come from /api/habits/env (window.BM_HABITS_ENV), loaded by that page before this file.
   // Without them (live site, unlisted host, not configured) this file does nothing on those pages.
+  // The whole TEST SITE (preview links) uses that staging project too when its host is set up for it (layout.js loads
+  // /api/habits/env first there), so the weight tracker, profile, calculators and Habits share one account and XP.
+  // The live site (bodymath.io) never does: it always uses the production project above.
   var HABITS = /^\/habits\//.test(location.pathname);
-  if (HABITS) {
-    var HENV = window.BM_HABITS_ENV;
-    if (!HENV || !HENV.enabled || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") || HENV.supabaseUrl === SUPABASE_URL) {
-      window.BMAuth = { enabled: false, user: function () { return null; } };
-      document.dispatchEvent(new CustomEvent("bm:auth-ready"));
-      return;
-    }
+  var HENV = window.BM_HABITS_ENV;
+  var LIVE_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
+  var STAGING = !LIVE_HOST && !!(HENV && HENV.enabled && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") && HENV.supabaseUrl !== SUPABASE_URL);
+  if (HABITS && !STAGING) {
+    window.BMAuth = { enabled: false, user: function () { return null; } };
+    document.dispatchEvent(new CustomEvent("bm:auth-ready"));
+    return;
+  }
+  if (STAGING) {
     SUPABASE_URL = HENV.supabaseUrl;
     SUPABASE_KEY = HENV.supabaseKey;
     TOKEN_KEY = "sb-" + SUPABASE_URL.replace(/^https:\/\/([a-z0-9-]+)\..*$/, "$1") + "-auth-token";
@@ -137,16 +142,36 @@
     if (user) signingIn = false;
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
-      if (!HABITS) {                                     // the staging project has none of these tables
+      if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         upload();
         pendingDeletes().forEach(removeSaved);
         uploadWeighins();
       }
+      xpCheck();                                         // the XP total to compare later saves with
     }
     if (!user && was) emit("bm:signed-out", {});
     emit("bm:auth-change", {});
     renderAccount();
     refreshCards();
+  }
+
+  // ---------- XP (test site only) ----------
+  // The staging database awards XP when something is saved (a weigh-in, a measurement, a profile, a first saved
+  // result). After a save, the page asks for the account's XP total and, if it went up, says by how much. Nothing is
+  // shown on the live site, on Habits pages (they show their own), or for accounts the database won't tell.
+  var xpTotal = null, xpChain = Promise.resolve();
+  function xpCheck(label) {
+    if (!STAGING || HABITS || !user) return Promise.resolve(null);
+    var uid = user.id;
+    xpChain = xpChain.then(function () {
+      return client().then(function (c) { return c.rpc("habit_xp_state"); }).then(function (r) {
+        if (!r || r.error || !r.data || !user || user.id !== uid) return null;
+        var now = +r.data.total || 0, before = xpTotal; xpTotal = now;
+        if (label && before != null && now > before) toast("+" + (now - before) + " XP · " + label);
+        return r.data;
+      }, function () { return null; });
+    });
+    return xpChain;
   }
 
   // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
@@ -186,6 +211,7 @@
         });
       }).then(function (n) {
         del(W_LOCAL); del(W_SET);
+        if (n) xpCheck("Weight logged");
         var copy = window.BM_WEIGHT_COPY;
         if (n) toast(copy ? copy.uploaded(n) : n + " weigh-ins from this device are now in your profile.");
         emit("bm:weighins-uploaded", { count: n });
@@ -220,6 +246,7 @@
       if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
       sent.forEach(function (id) { done[id] = true; });
       refreshCards();
+      xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
       sent.forEach(function (id) { failed[id] = true; });
@@ -525,7 +552,7 @@
       var email = user.email || "";
       btn.textContent = (email.charAt(0) || "?").toUpperCase();
       btn.setAttribute("aria-label", "Account menu");
-      menu.innerHTML = '<div class="bm-acct-who"></div>' + (HABITS ? "" : '<a class="bm-acct-link" href="/profile/">Your profile</a>') +
+      menu.innerHTML = '<div class="bm-acct-who"></div>' + (HABITS && !STAGING ? "" : '<a class="bm-acct-link" href="/profile/">Your profile</a>') +
         '<button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
       menu.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
     } else {
@@ -658,6 +685,8 @@
     toast: toast,
     signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },
     habits: HABITS,
+    staging: STAGING,                                    // the test site, on the staging database
+    xpCheck: xpCheck,                                    // after a save: "+10 XP · Weight logged" when it earned some
     accessToken: function () {                           // Habits: the verified session token for its own API
       return client().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r && r.data && r.data.session ? r.data.session.access_token : null; });
     },

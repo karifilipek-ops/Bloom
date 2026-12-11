@@ -27,7 +27,8 @@ You type every secret into the Supabase or Vercel dashboards yourself. Don't pas
    again (005 adds an XP lock to one of 001's functions, 006 replaces one of 005's).
 3. **Authentication → URL Configuration**
    - Site URL: your stable staging URL (see "Stable URL" in step 3), `https://<staging host>`.
-   - Redirect URLs: `https://<staging host>/habits/` and `http://localhost:8790/habits/`.
+   - Redirect URLs: `https://<staging host>/**` (the whole test site signs in here now, not only Habits) and
+     `http://localhost:8790/**`.
 4. **Authentication → Emails → Magic Link** template: make sure the body includes `{{ .Token }}` (the 6-digit code). The Home Screen app signs in with that code, because a Google redirect can't return into an installed web app.
 5. Optional, Google sign-in in Safari: **Authentication → Providers → Google**, using the same Google OAuth client as production. In Google Cloud Console, add `https://<staging-ref>.supabase.co/auth/v1/callback` to that client's authorized redirect URIs.
 6. **Project Settings → API Keys**: note the URL, the publishable key and a secret key (for Vercel, below).
@@ -118,14 +119,26 @@ the scheduler may stop with them.
 - Amounts live in the `habit_xp_policy` row (version 1). Every reward records the policy it was given under. Level
   titles and thresholds are display only and live in `assets/js/habits/logic.js` (`LEVELS`).
 
+## The whole test site on this database
+
+On a host listed in `HABITS_ALLOWED_HOSTS` (the stable staging host), every page signs in to this staging project, not
+only `/habits/`: the weight tracker, profile, calculator saves and the body measurements page all use it, so XP is
+earned from them. `layout.js` asks `/api/habits/env` first on non-live hosts; bodymath.io never asks and always uses
+the production project. Other preview URLs (one per deployment) aren't listed, so they keep using the production
+project as before; use the stable staging host.
+
+What this project needs for that: the main site's tables (`supabase/migrations/*.sql`, in order), then `005_xp.sql`
+and `006_xp_rewards.sql`, and the redirect URL above. Accounts are separate from production: sign in again on the
+test site, and earlier test data from the production project doesn't come along.
+
 ## More XP rewards (006_xp_rewards.sql)
 
 - **+10** logging your weight (once per date of the entry), **+20** a body measurement (once per calendar month, all
   types together), **+20** creating a profile and **+20** the first saved calculator result (once each). All on top
   of the daily habit cap. Habits stay 35 each, 3 a day; the weekly goal stays 45; the level table is unchanged.
-- Decided by triggers on `weight_log`, `body_measurements` (new), `profiles` and `saved_results`, so they only work
-  when those tables are in the same project as Habits (this staging project). The test site's weight tracker,
-  profile and calculators currently save to the main project, so they don't earn XP until they use this one.
+- Decided by triggers on `weight_log`, `body_measurements` (new), `profiles` and `saved_results` in this project. The
+  page then shows "+10 XP · Weight logged" etc. (it reads the total from `habit_xp_state`, which only approved testers
+  can read; others still earn, they just don't see the message).
 - One row per (account, kind, period): repeat saves, edits, refreshes, deleting and re-creating can't pay twice.
   Weight and measurements count only for entries dated in the last 7 days, so an import (CSV, Apple Health) doesn't
   pay out its history.
