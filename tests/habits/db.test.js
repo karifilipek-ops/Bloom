@@ -26,6 +26,24 @@ try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
       read("tests/habits/xp.pre.sql") + read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
+  // the one-file setup (supabase/staging/setup-all.sql): up to date, runs twice on a fresh project, refuses production
+  execFileSync(process.execPath, [path.join(root, "tools/build-staging-setup.mjs"), "--check"], { stdio: "pipe" });
+  const SDB = DB + "_all";
+  asPg(["createdb", SDB]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/setup-all.sql") + read("supabase/staging/setup-all.sql"));
+    const got = asPg(["psql", "-tAX", SDB, "-c", "select count(*) from habit_xp_policy where version = 2 and to_regclass('public.body_measurements') is not null and to_regclass('public.weight_log') is not null"]).trim();
+    out += (got === "1" ? "t" : "f") + "|setup-all.sql: one file sets up a fresh test project, and runs again safely\n";
+  } finally { asPg(["dropdb", SDB]); }
+  const GDB = DB + "_guard";
+  asPg(["createdb", GDB]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", GDB], read("tests/habits/supabase-stub.sql") + fs.readdirSync(path.join(root, "supabase/migrations")).sort().map((f) => read("supabase/migrations/" + f)).join("\n"));
+    let refused = false;
+    try { asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", GDB], read("supabase/staging/setup-all.sql")); } catch (e) { refused = /PRODUCTION/.test(String(e.stderr || e.message)); }
+    const untouched = asPg(["psql", "-tAX", GDB, "-c", "select to_regclass('public.habits') is null"]).trim() === "t";
+    out += (refused && untouched ? "t" : "f") + "|setup-all.sql: refuses a production-like database and changes nothing\n";
+  } finally { asPg(["dropdb", GDB]); }
   // XP rewards (006): the main site's account tables in the same project, accounts from before 006, then 006 twice
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
