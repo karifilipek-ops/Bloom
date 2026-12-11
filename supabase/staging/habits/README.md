@@ -21,8 +21,10 @@ You type every secret into the Supabase or Vercel dashboards yourself. Don't pas
 
 ### 1. Create the staging Supabase project
 1. supabase.com → New project → name it e.g. `bodymath-habits-staging` (free plan is fine for testing).
-2. **SQL Editor** → paste and run `001_habits.sql`, then `005_xp.sql` (XP and levels). Both are safe to run again
-   after updates; if you re-run `001`, run `005` after it again (it adds an XP lock to one of 001's functions).
+2. **SQL Editor** → paste and run `001_habits.sql`, then `005_xp.sql` (XP and levels). For the other XP rewards, also
+   run the main site's account tables (`supabase/migrations/*.sql`, in order) on this staging project, then
+   `006_xp_rewards.sql`. All are safe to run again after updates; if you re-run `001`, run `005` and `006` after it
+   again (005 adds an XP lock to one of 001's functions, 006 replaces one of 005's).
 3. **Authentication → URL Configuration**
    - Site URL: your stable staging URL (see "Stable URL" in step 3), `https://<staging host>`.
    - Redirect URLs: `https://<staging host>/habits/` and `http://localhost:8790/habits/`.
@@ -115,6 +117,22 @@ the scheduler may stop with them.
   Running 005 again changes nothing.
 - Amounts live in the `habit_xp_policy` row (version 1). Every reward records the policy it was given under. Level
   titles and thresholds are display only and live in `assets/js/habits/logic.js` (`LEVELS`).
+
+## More XP rewards (006_xp_rewards.sql)
+
+- **+10** logging your weight (once per date of the entry), **+20** a body measurement (once per calendar month, all
+  types together), **+20** creating a profile and **+20** the first saved calculator result (once each). All on top
+  of the daily habit cap. Habits stay 35 each, 3 a day; the weekly goal stays 45; the level table is unchanged.
+- Decided by triggers on `weight_log`, `body_measurements` (new), `profiles` and `saved_results`, so they only work
+  when those tables are in the same project as Habits (this staging project). The test site's weight tracker,
+  profile and calculators currently save to the main project, so they don't earn XP until they use this one.
+- One row per (account, kind, period): repeat saves, edits, refreshes, deleting and re-creating can't pay twice.
+  Weight and measurements count only for entries dated in the last 7 days, so an import (CSV, Apple Health) doesn't
+  pay out its history.
+- Linked habits ("Log my weight", "Take body measurements") are checked off by the entry; only the larger reward
+  counts (35 instead of 35 + 10). If the habit can't earn that day (cap reached), the 10 or 20 stays.
+- **Cutover**: accounts that exist when 006 first runs get the profile and first-result rewards once if they already
+  have them; their weight and measurement history is not paid out.
 
 ## Local testing (no phone)
 

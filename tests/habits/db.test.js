@@ -17,7 +17,7 @@ let out = "";
 try {
   asPg(["createdb", DB]);
   const sql = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/001_habits.sql") +
-    read("supabase/staging/habits/005_xp.sql") + read("tests/habits/db.test.sql");
+    read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
   // XP: an account with history before XP existed (xp.pre.sql), then 005 twice (it must run safely again), then xp.test.sql
   const XDB = DB + "_xp";
@@ -26,6 +26,14 @@ try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
       read("tests/habits/xp.pre.sql") + read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
+  // XP rewards (006): the main site's account tables in the same project, accounts from before 006, then 006 twice
+  const RDB = DB + "_xr";
+  asPg(["createdb", RDB]);
+  const MAIN = fs.readdirSync(path.join(root, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort().map((f) => read("supabase/migrations/" + f)).join("\n");
+  try {
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + MAIN +
+      read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp2.pre.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("tests/habits/xp2.test.sql"));
+  } finally { asPg(["dropdb", RDB]); }
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}

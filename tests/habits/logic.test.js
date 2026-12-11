@@ -112,7 +112,7 @@ v = L.validateHabit({ name: "Train", kind: "amount", cadence: "weekly", target: 
 ok(!v.ok && v.value.kind === "binary" && v.errors.reminder_days, "weekly goals are sessions (binary); need a reminder day");
 v = L.validateHabit({ name: "", kind: "binary", cadence: "daily", days: 0, reminder_enabled: true, reminder_time: "" });
 ok(!v.ok && v.errors.name && v.errors.days && v.errors.reminder_time, "missing name, days and time");
-ok(L.TEMPLATES.length === 17 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom", target: t.target || 150 })).ok), "all 17 built-in habits are valid starting points");
+ok(L.TEMPLATES.length === 19 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom", target: t.target || 150 })).ok), "all 19 built-in habits are valid starting points");
 ok(L.TEMPLATES.every((t) => !t.options || t.options.every((o) => L.validateHabit(Object.assign({}, t, { name: o.name, template: o.template })).ok && /^[a-z][a-z0-9_]{0,23}$/.test(o.template))), "mobility focus options are valid and fit the template column");
 ok(L.TEMPLATES.every((t) => !t.template || /^[a-z][a-z0-9_]{0,23}$/.test(t.template)), "template keys fit the database check");
 ok(L.templateOf("mobility_ankles").template === "mobility" && L.templateOf("steps").name === "Steps" && L.templateOf("nope") === null, "templateOf finds the built-in habit (a focus belongs to Mobility)");
@@ -195,6 +195,26 @@ console.log("XP and levels");
   set(st, "g", L.addDays(W, 6), 1); ok(total(st) === 780 && st.xp.weeks[W].first === first, "week recheck: the same 45 comes back");
   set(st, "g2", L.addDays(W, 7), 1); set(st, "g2", L.addDays(W, 8), 1);
   ok(st.xp.weeks[L.addDays(W, 7)].goal === "g2" && st.xp.weeks[L.addDays(W, 7)].earned, "week: the new choice applies from the next Monday");
+  // the other rewards (policy 2): amounts match 006, limits, outside the cap, linked habits
+  const sql2 = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/006_xp_rewards.sql"), "utf8");
+  const m2 = sql2.match(/values \(2, (\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\);/);
+  ok(m2 && [L.XP.habit, L.XP.daily, L.XP.weekly, L.XP.weight, L.XP.measure, L.XP.profile, L.XP.result].join() === m2.slice(1).join(), "reward amounts match the database policy 2 (10 / 20 / 20 / 20)");
+  st = mk();
+  const grant = (kind, d) => { if (kind === "weight" || kind === "measure") { if (!L.xpRecent(st, d, T)) return; L.xpGrant(st, kind, kind === "measure" ? d.slice(0, 7) : d, d); } else L.xpGrant(st, kind, "once", null); };
+  grant("weight", T); grant("weight", T); eq(total(st), 10, "weight: 10 once per date");
+  grant("weight", Y); grant("weight", L.addDays(T, -7)); grant("weight", L.addDays(T, 1)); eq(total(st), 20, "weight: yesterday earns; 7 days ago and tomorrow don't");
+  grant("measure", T); grant("measure", L.addDays(T, -2)); eq(total(st), 40, "measurement: 20 once per calendar month");
+  grant("profile"); grant("profile"); grant("first_result"); grant("first_result"); eq(total(st), 80, "profile and first result: 20 once each");
+  ["a", "b", "c"].forEach((id) => set(st, id, T, 1)); eq(total(st), 185, "outside the cap: 105 from habits on top");
+  st = mk(); st.habits.push({ id: "w", template: "weigh_in", cadence: "daily", kind: "binary", start_date: "2026-11-01", sort_order: 9 });
+  st.revs.push({ habit_id: "w", effective_from: "2026-11-01", target: 1, days: 127 });
+  grant("weight", T); eq(total(st), 10, "linked, smaller first: weight 10");
+  set(st, "w", T, 1); eq(total(st), 35, "linked: checking off Log my weight adds only the difference (35, not 45)");
+  set(st, "w", T, 0); eq(total(st), 10, "linked: undo leaves the 10");
+  ["a", "b", "c"].forEach((id) => set(st, id, T, 1)); set(st, "w", T, 1); eq(total(st), 115, "linked past the cap: the habit can't earn, the 10 stays");
+  const rs = L.xpState(st, T).rewards;
+  ok(rs.weight.earned && rs.weight.xp === 10 && !rs.measure.earned && rs.xp === 10, "state: which rewards are earned");
+
   // history before the account's first XP date
   st = mk(); st.xp.from = T;
   set(st, "a", Y, 1); eq(total(st), 0, "history: a day before XP started earns nothing");

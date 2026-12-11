@@ -101,11 +101,36 @@
     pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>'
   };
+  // Habit icons: solid silhouettes, no extra detail (the Bodymath icon study). UI icons stay as outlines.
+  var F = {
+    steps: '<rect x="5" y="11" width="4.2" height="8.5" rx="2.1"/><rect x="14.3" y="4.5" width="4.2" height="8.5" rx="2.1"/>',
+    walk: '<circle cx="13.5" cy="4.5" r="2.2"/><path d="M11 8h3.2l2.9 3.8 2.6 1-1 2.1-3.4-1.4-1-1.3-.9 3.2 2.8 3V21h-2.5v-2.4l-3-3L8.9 21H6.3l2.8-7.6.6-2.3L8 12.5V15H5.6v-3.7z"/>',
+    dumbbell: '<rect x="1.8" y="9" width="2.6" height="6" rx="1.1"/><rect x="5" y="6" width="3.4" height="12" rx="1.3"/><rect x="8" y="10.7" width="8" height="2.6"/><rect x="15.6" y="6" width="3.4" height="12" rx="1.3"/><rect x="19.6" y="9" width="2.6" height="6" rx="1.1"/>',
+    heart: '<path d="M12 20.6S3.5 15.7 3.5 9.6A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3c0 6.1-8.5 11-8.5 11z"/>',
+    stretch: '<circle cx="12" cy="4.6" r="2.2"/><rect x="4" y="8.6" width="16" height="2.6" rx="1.3"/><rect x="10.7" y="10" width="2.6" height="5"/><path d="M10.4 14h3.2l5 6.6h-3.3L12 16.7l-3.3 3.9H5.4z"/>',
+    flame: '<path d="M12 2.5c1.2 3.6 6 6 6 11.2a6 6 0 0 1-12 0c0-2.9 1.7-4.6 2.9-5.8.3 2 1 3.2 2.2 3.7C10.4 8.6 10.6 5.6 12 2.5z"/>',
+    plate: '<path d="M3.2 9.5h17.6a8.8 8.8 0 0 1-17.6 0z"/>',
+    leaf: '<path d="M4 20.2C4 11 9.6 5 20.2 4 19.2 14.6 13.3 20.2 4 20.2z"/>',
+    drop: '<path d="M12 2.8c3.4 4.4 6.8 8 6.8 11.7a6.8 6.8 0 0 1-13.6 0C5.2 10.8 8.6 7.2 12 2.8z"/>',
+    apple: '<path d="M12 7.6c-2.3-1.6-7-1.2-7 4.2s3.6 9.8 7 8c3.4 1.8 7-2.6 7-8s-4.7-5.8-7-4.2z"/><path d="M12.4 6.6c0-2.4 1.6-4 4-4.2-.2 2.4-1.7 4-4 4.2z"/>',
+    jar: '<rect x="6" y="3" width="12" height="2.6" rx="1.3"/><rect x="6.5" y="7" width="11" height="14" rx="2"/>',
+    pot: '<rect x="10" y="4.5" width="4" height="2.2" rx="1.1"/><rect x="2" y="8" width="20" height="2.4" rx="1.2"/><path d="M4 11.4h16v4.1a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5z"/>',
+    book: '<path d="M2.8 5c3.2-.7 6.2 0 8.2 1.6V20.3c-2.1-1.5-5-2-8.2-1.4z"/><path d="M21.2 5c-3.2-.7-6.2 0-8.2 1.6V20.3c2.1-1.5 5-2 8.2-1.4z"/>',
+    moon: '<path d="M20.4 15.4A8.6 8.6 0 1 1 8.6 3.6a7 7 0 0 0 11.8 11.8z"/>',
+    pen: '<path d="M3.6 20.4l1.2-4.7L14.9 5.6l3.5 3.5L8.3 19.2z"/><path d="M16.3 4.2l1.3-1.3a1.5 1.5 0 0 1 2.1 0l1.4 1.4a1.5 1.5 0 0 1 0 2.1l-1.3 1.3z"/>',
+    phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/>',
+    star: '<path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9z"/>',
+    check: '<path d="M3.8 12.7l2.3-2.3 3.9 3.9 7.9-7.9 2.3 2.3L10 18.9z"/>',
+    scale: '<path fill-rule="evenodd" d="M7.6 3.5h8.8a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7.6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM8.8 7v3.2h6.4V7z"/>',
+    tape: '<path fill-rule="evenodd" d="M10 3.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 5.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/><rect x="10" y="15.9" width="11.5" height="2.6" rx="1"/>'
+  };
+  function hicon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (F[n] || F.check) + "</svg>"; }
   function icon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
-  var ICONS = ["steps", "walk", "dumbbell", "heart", "stretch", "flame", "plate", "leaf", "drop", "apple", "jar", "pot", "book", "moon", "pen", "phone", "star", "check"];
+  var ICONS = ["steps", "walk", "dumbbell", "heart", "stretch", "flame", "plate", "leaf", "drop", "apple", "jar", "pot", "book", "moon", "pen", "phone", "scale", "tape", "star", "check"];
   function fmtN(n) { return Number(n || 0).toLocaleString("en-US"); }   // 8000 -> 8,000
-  var COLORS = ["lavender", "mint", "peach", "sky", "sand", "rose"];
-  function hIcon(h) { return '<span class="hb-ic ' + esc(h.color || "lavender") + '">' + icon(h.icon) + "</span>"; }
+  // one color per category: Move, Fuel, Focus (habits you make yourself: neutral)
+  function catClass(g) { return "cat-" + (g === "Move" || g === "Fuel" || g === "Focus" ? g.toLowerCase() : "own"); }
+  function hIcon(h) { return '<span class="hb-ic ' + catClass(groupOf(h)) + '">' + hicon(h.icon) + "</span>"; }
 
   // ---------- describing a habit ----------
   function revNow(h, date) { return L.revisionAt(S.revs, h.id, date || S.today) || L.revisionAt(S.revs, h.id, h.start_date) || { target: 1, days: 127 }; }
@@ -404,7 +429,7 @@
     L.TEMPLATES.forEach(function (t, i) { if (t.group && groups.indexOf(t.group) < 0) groups.push(t.group); });
     var btn = function (t, i) {
       var on = cur ? cur === t : !t.template && !f.template;
-      return '<button type="button" data-tpl="' + i + '" aria-pressed="' + on + '"><span class="hb-ic ' + t.color + '">' + icon(t.icon) + "</span>" + esc(t.name || "Create your own") + "</button>";
+      return '<button type="button" data-tpl="' + i + '" aria-pressed="' + on + '"><span class="hb-ic ' + catClass(t.group) + '">' + hicon(t.icon) + "</span>" + esc(t.name || "Create your own") + "</button>";
     };
     groups.forEach(function (g) {
       h += '<p class="hb-tplh">' + esc(g) + '</p><div class="hb-templates" role="group" aria-label="' + esc(g) + '">' +
@@ -466,9 +491,11 @@
     }
     main += "</div>";
     if (f.reminder_enabled) main += '<p class="hb-help" style="margin-top:-12px">Only reminds you if it&rsquo;s still unfinished.</p>';
-    main += '<details class="hb-details"><summary>Icon and color (optional)</summary><div class="hb-field" style="margin-top:8px"><div class="hb-swatches" role="group" aria-label="Icon">' +
-      ICONS.map(function (n) { return '<button type="button" data-icon="' + n + '" aria-pressed="' + (f.icon === n) + '" aria-label="' + n + ' icon"><span class="hb-ic ' + esc(f.color) + '" style="width:36px;height:36px">' + icon(n, 20) + "</span></button>"; }).join("") +
-      '</div><div class="hb-swatches" role="group" aria-label="Color">' + COLORS.map(function (c) { return '<button type="button" data-color="' + c + '" aria-pressed="' + (f.color === c) + '" aria-label="' + c + '"><span class="hb-ic ' + c + '" style="width:30px;height:30px"></span></button>'; }).join("") + "</div></div></details>";
+    // the color comes from the category (Move, Fuel, Focus); only the icon is a choice
+    var fcat = catClass((L.templateOf(f.template) || {}).group);
+    main += '<details class="hb-details"><summary>Icon (optional)</summary><div class="hb-field" style="margin-top:8px"><div class="hb-swatches" role="group" aria-label="Icon">' +
+      ICONS.map(function (n) { return '<button type="button" data-icon="' + n + '" aria-pressed="' + (f.icon === n) + '" aria-label="' + n + ' icon"><span class="hb-ic ' + fcat + '" style="width:36px;height:36px">' + hicon(n, 20) + "</span></button>"; }).join("") +
+      "</div></div></details>";
     main += '<div class="hb-preview"><p class="hb-eyebrow">Your reminder</p><p>' + (S.settings && S.settings.show_names && f.name ? esc(f.name) : "Your habit reminder is ready.") + "</p></div>";
     if (S.formErr) main += '<p class="hb-fielderr" role="alert">' + esc(S.formErr) + "</p>";
     main += '<div class="hb-formfoot"><button type="submit" class="hb-btn wide' + (S.saving ? " hb-busy" : "") + '">' + esc(primary) + " " + icon(editing ? "check" : "plus", 20) + "</button></div>";
@@ -532,7 +559,14 @@
     return '<div class="hb-dxp"><span class="hb-dxplbl">Daily XP</span><span class="hb-pips" aria-hidden="true">' + pips + "</span><b>" +
       (t ? fmtN(t.xp) + " / " + fmtN(t.max) : "—") + "</b>" + '<span class="hb-sr">' + (t ? t.xp + " of " + t.max + " XP earned today" : "") + "</span></div>";
   }
-  // the account's XP after a change: show what was really earned (never after the cap, never on an undo)
+  // the account's XP after a change: show what was really earned (never after the cap, never on an undo).
+  // The gain is split into what changed: the weekly bonus on its own line, the rest with what caused it.
+  var REWARDS = [
+    ["weight", "Log your weight", "Once a day", "weight_xp", "Weight logged"],
+    ["measure", "Record a body measurement", "Once a month (waist, chest, arms…)", "measure_xp", "Measurement recorded"],
+    ["profile", "Create a profile", "Once", "profile_xp", "Profile created"],
+    ["first_result", "Save your first calculator result", "Once", "result_xp", "First result saved"]
+  ];
   function setXp(next, res) {
     var prev = S.xp; S.xp = next;
     if (!prev || !next || next.total <= prev.total) {
@@ -540,13 +574,33 @@
         toast("Done. Today's XP is maxed (" + fmtN(next.today.max) + " / " + fmtN(next.today.max) + ").");
       return;
     }
-    var gain = next.total - prev.total, hx = next.rules.habit_xp, wx = next.rules.weekly_xp, b = 0;
-    while (b * wx <= gain && (gain - b * wx) % hx) b++;                  // 35s and 45s: split the gain into its parts
-    if (b * wx > gain) b = 0;
-    var parts = [];
-    if (gain - b * wx > 0) parts.push("+" + fmtN(gain - b * wx) + " XP");
-    if (b) parts.push("Weekly goal complete! +" + fmtN(b * wx) + " XP");
+    var gain = next.total - prev.total, wk = 0, label = "";
+    if (prev.week && next.week && prev.week.start === next.week.start && !prev.week.earned && next.week.earned) wk = next.week.bonus;
+    var pr = prev.rewards || {}, nr = next.rewards || {};
+    REWARDS.forEach(function (r) {                    // a reward that became earned names the gain ("Weight logged")
+      var a = pr[r[0]], b = nr[r[0]];
+      if (b && b.earned && !(a && a.earned) && (r[0] !== "weight" || !a || a.date === b.date) && (r[0] !== "measure" || !a || a.month === b.month)) label = label || r[4];
+    });
+    var parts = [], rest = gain - wk;
+    if (rest > 0) parts.push("+" + fmtN(rest) + " XP" + (label ? " · " + label : ""));
+    if (wk) parts.push("Weekly goal complete! +" + fmtN(wk) + " XP");
     toast(parts.join(" · "));
+  }
+  // More ways to earn XP, apart from habits (on top of the daily cap): what each is worth and whether it's earned
+  function rewardsCard() {
+    var x = S.xp, rw = x && x.rewards;
+    if (!rw) return "";
+    var demo = !!D.demoReward;
+    var when = { weight: "today", measure: "this month", profile: "", first_result: "" };
+    return '<section class="hb-card hb-rewards"><div class="hb-sec" style="margin-top:0"><h2>More ways to earn XP</h2><span>On top of the daily cap</span></div><ul class="hb-rwlist">' +
+      REWARDS.map(function (r) {
+        var st = rw[r[0]] || {}, amt = x.rules[r[3]] || 0, got = !!st.earned;
+        var status = got ? (st.xp < amt ? "Earned " + when[r[0]] + " (counted in a linked habit)" : "Earned" + (when[r[0]] ? " " + when[r[0]] : "")) : "Not yet" + (when[r[0]] ? " " + when[r[0]] : "");
+        return '<li class="hb-rw' + (got ? " on" : "") + '"><b class="hb-rwamt">+' + amt + '</b><span class="hb-rwname">' + esc(r[1]) + '<small>' + esc(r[2]) + " · " + esc(status) + "</small></span>" +
+          (demo && !got ? '<button type="button" class="hb-btn2" data-act="demoreward" data-k="' + r[0] + '">Try it</button>' : got ? '<span class="hb-rwok">' + icon("check", 20) + "</span>" : "") + "</li>";
+      }).join("") + "</ul>" +
+      '<p class="hb-small" style="margin:10px 0 0">Weight and measurements count for entries dated in the last 7 days. If the entry also checks off a linked habit (Log my weight, Take body measurements), only the larger reward counts.' +
+      (demo ? " Demo: Try it acts as if you saved one on that page." : "") + "</p></section>";
   }
   var xpAsk = 0;
   function refreshXp() {
@@ -601,7 +655,7 @@
     });
     return ["Move", "Fuel", "Focus", "Other"].filter(function (g) { return g !== "Other" || acc.Other; }).map(function (g) {
       var G = GROUPS[g], x = acc[g], rate = x && x.n ? x.done / x.n : null, val = rate == null ? "—" : Math.round(rate * 100);
-      return '<li class="hb-stat' + (x ? "" : " locked") + '"><span class="hb-ab">' + icon(G.icon, 20) + "<span>" + G.label + '</span></span><span class="hb-stlbl">' + esc(x ? x.names.join(" · ") : "No " + G.label.toLowerCase() + " habits yet") + "</span><b>" + val + "</b>" +
+      return '<li class="hb-stat' + (x ? "" : " locked") + '"><span class="hb-ab ' + catClass(g) + '">' + hicon(G.icon, 20) + "<span>" + G.label + '</span></span><span class="hb-stlbl">' + esc(x ? x.names.join(" · ") : "No " + G.label.toLowerCase() + " habits yet") + "</span><b>" + val + "</b>" +
         blocks(rate) + '<span class="hb-stsub">' + (x ? (x.n ? x.done + " of " + x.n + " check-ins" : "Nothing finished yet") : "Add a " + G.label + " habit to level this up") + "</span></li>";
     }).join("");
   }
@@ -630,6 +684,7 @@
       '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
       blocks(fill, "hb-xp") + '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" + dailyXp() +
       '<div class="hb-counters"><div><b>' + fmtN(pl.xp) + "</b><span>Total XP</span></div><div><b>" + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
+    main += rewardsCard();
     main += '<section class="hb-card hb-statcard"><div class="hb-sec" style="margin-top:0"><h2>Stats</h2><span>Last 28 days</span></div><ul class="hb-stats">' + statRows() + "</ul></section>";
     main += '<section class="hb-card hb-quests"><div class="hb-sec" style="margin-top:0"><h2>Quest log</h2><span>Tap one to open it</span></div><ul class="hb-qlist">' + list.map(function (x) {
       var q = questRate(x);
@@ -659,7 +714,7 @@
     }
     main += "</section>";
     main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
-      '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. A missed day never costs XP; undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
+      '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. A missed day never costs XP; undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
     shell("progress", main, null);
     mountChar();
     levelFx(pl);
@@ -946,6 +1001,7 @@
       case "add": if (h) addAmount(h, d); return;
       case "editamt": S.editAmt = h.id + "|" + d; render(); var inp = root.querySelector(".hb-amtedit input"); if (inp) { inp.focus(); inp.select(); } return;
       case "editamt-cancel": S.editAmt = null; render(); return;
+      case "demoreward": if (D.demoReward) { var rk = b.dataset.k; mutate("rw|" + rk, function () { return D.demoReward(rk); }); } return;
       case "xpgoal": if (h && D.setXpGoal) {
         var later = S.xp && S.xp.week && S.xp.week.snapshot;
         mutate("xpgoal|" + h.id, function () { return D.setXpGoal(h.id); }, function (x) { if (x) S.xp = x; toast(later ? "From next week, " + h.name + " earns the weekly bonus." : h.name + " now earns the weekly bonus."); });

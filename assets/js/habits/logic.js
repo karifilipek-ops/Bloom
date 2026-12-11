@@ -196,6 +196,10 @@
     { group: "Focus", template: "meditate", name: "Meditate", icon: "moon", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "07:30" },
     { group: "Focus", template: "journal", name: "Journal", icon: "pen", color: "sand", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:00" },
     { group: "Focus", template: "screen_time", name: "Keep screen time under 2 hours", icon: "phone", color: "rose", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:30" },
+    // linked habits: saving a weight (or a body measurement) checks these off for that date. XP: only the larger
+    // reward counts (the habit's 35, not 35 + 10).
+    { group: "Focus", template: "weigh_in", name: "Log my weight", icon: "scale", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "07:30", link: "weight" },
+    { group: "Focus", template: "measure", name: "Take body measurements", icon: "tape", color: "lavender", kind: "binary", cadence: "weekly", target: 1, reminder_days: 64, reminder_time: "09:00", link: "measure" },
     { group: "Focus", template: "skill", name: "Practice a skill", icon: "star", color: "peach", kind: "amount", unit: "min", target: 20, quick_add: 10, cadence: "daily", days: 127, reminder_time: "18:30" },
     { group: "", template: "", name: "", icon: "check", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "18:00" }
   ];
@@ -261,7 +265,11 @@
   // for showing levels. A test checks they match the database's policy row.
   //   +35 per completed habit, at most 3 different habits a local date (105); +45 once a week (Monday–Sunday) for
   //   meeting the chosen weekly goal, outside the daily cap. A perfect week is 7 × 105 + 45 = 780.
-  var XP = { version: 1, habit: 35, daily: 3, weekly: 45 };
+  //   Outside the cap (policy 2, 006_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
+  //   measurement (once per calendar month), +20 for creating a profile and +20 for the first saved calculator
+  //   result (once each).
+  var XP = { version: 2, habit: 35, daily: 3, weekly: 45, weight: 10, measure: 20, profile: 20, result: 20 };
+  var REWARD_LINK = { weight: "weigh_in", measure: "measure" };     // the habit a reward's entry checks off
   // [cumulative XP the level starts at, title]
   var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2700, "Gym Rat"], [3700, "Sleeper Build"],
     [4800, "Built Different"], [6000, "Absolute Unit"], [7250, "Final Form"], [8600, "Final Boss"], [10000, "Legend"]];
@@ -306,6 +314,7 @@
       elig.forEach(function (id) { keep[id] = 1; });
       Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
       elig.forEach(function (id) { if (n < XP.daily && !x.awards[id + "|" + date]) { x.awards[id + "|" + date] = { xp: XP.habit, policy: XP.version, at: at }; n++; } });
+      xpLinkSync(st, date);
     }
     var ws = weekStart(date), from = ws > x.from ? ws : x.from, to = addDays(ws, 6) < today ? addDays(ws, 6) : today;
     if (addDays(ws, 6) < x.from || ws > today) return;
@@ -322,18 +331,43 @@
     if (ok && !w.first) w.first = at;
     w.earned = ok;
   }
+  // Other rewards (like 006_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
+  function xpLinkSync(st, date) {
+    var x = st.xp; if (!x.rewards) return;
+    Object.keys(x.rewards).forEach(function (k) {
+      var r = x.rewards[k], kind = k.split("|")[0], tpl = REWARD_LINK[kind];
+      if (!tpl || r.date !== date) return;
+      var best = 0;
+      st.habits.forEach(function (h) { var a = h.template === tpl && x.awards[h.id + "|" + date]; if (a && a.xp > best) best = a.xp; });
+      r.xp = Math.max(0, r.base - best);
+    });
+  }
+  // an entry dated today or in the 6 days before (and not before the account's first XP date) can earn
+  function xpRecent(st, date, today) { return !!date && date <= today && date >= addDays(today, -6) && date >= st.xp.from; }
+  function xpGrant(st, kind, period, date, now) {
+    var x = st.xp; x.rewards = x.rewards || {};
+    var k = kind + "|" + period, amt = { weight: XP.weight, measure: XP.measure, profile: XP.profile, first_result: XP.result }[kind];
+    if (!x.rewards[k]) x.rewards[k] = { base: amt, xp: amt, date: date || null, policy: XP.version, at: now || Date.now() };
+    if (date) xpLinkSync(st, date);
+  }
   function xpState(st, today) {
     var x = st.xp, total = 0, t = { date: today, xp: 0, rewards: 0, max: XP.daily * XP.habit, credited: [] }, ws = weekStart(today), cred = [];
     Object.keys(x.awards).forEach(function (k) { var a = x.awards[k], d = k.split("|")[1]; total += a.xp; if (d === today) { t.xp += a.xp; t.rewards++; cred.push([a.at, k.split("|")[0]]); } });
     Object.keys(x.weeks).forEach(function (k) { if (x.weeks[k].earned) total += x.weeks[k].bonus; });
+    var rw = x.rewards || {}, rx = 0, month = today.slice(0, 7), one = function (k) { var r = rw[k]; return { earned: !!r, xp: r ? r.xp : 0 }; };
+    Object.keys(rw).forEach(function (k) { rx += rw[k].xp; });
+    total += rx;
+    var rewards = { xp: rx, weight: Object.assign({ date: today }, one("weight|" + today)), measure: Object.assign({ month: month }, one("measure|" + month)),
+      profile: one("profile|once"), first_result: one("first_result|once") };
     t.credited = cred.sort(function (a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : 1); }).map(function (c) { return c[1]; });
     var w = x.weeks[ws], goal = w ? w.goal : xpPickGoal(st, ws), r = goal ? revisionAt(st.revs, goal, ws) || revisionAt(st.revs, goal, today) : null;
-    return { policy: XP.version, total: total, rules: { habit_xp: XP.habit, daily_rewards: XP.daily, weekly_xp: XP.weekly }, today: t,
+    return { policy: XP.version, total: total, rewards: rewards, today: t,
+      rules: { habit_xp: XP.habit, daily_rewards: XP.daily, weekly_xp: XP.weekly, weight_xp: XP.weight, measure_xp: XP.measure, profile_xp: XP.profile, result_xp: XP.result },
       week: { start: ws, goal: goal, target: w ? w.target : r ? r.target : null, sessions: goal ? xpSessions(st, goal, ws > x.from ? ws : x.from, today) : 0,
         earned: !!(w && w.earned), bonus: w ? w.bonus : XP.weekly, snapshot: !!w } };
   }
 
-  var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
+  var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
     todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,

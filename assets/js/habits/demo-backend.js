@@ -26,9 +26,10 @@
     var crea = H({ name: "Take creatine", template: "creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", reminder_enabled: true, reminder_time: "09:00:00", sort_order: 2 });
     var mob = H({ name: "Mobility: hips", template: "mobility_hips", icon: "stretch", color: "sky", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", reminder_enabled: true, reminder_time: "20:00:00", sort_order: 3 });
     var prot = H({ name: "Hit my protein goal", template: "protein_goal", icon: "plate", color: "mint", kind: "amount", unit: "g", quick_add: 25, cadence: "daily", sort_order: 4 });
+    var weigh = H({ name: "Log my weight", template: "weigh_in", icon: "scale", color: "lavender", kind: "binary", cadence: "daily", reminder_enabled: true, reminder_time: "07:30:00", sort_order: 6 });
     var train = H({ name: "Train this week", template: "train", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", reminder_enabled: true, reminder_time: "17:30:00", reminder_days: 31, sort_order: 5 });
     var TGT = {}; TGT[walk.id] = 8000; TGT[mob.id] = 10; TGT[prot.id] = 168;
-    var revs = [walk, crea, mob, prot].map(function (h) { return { habit_id: h.id, effective_from: start, target: TGT[h.id] || 1, days: 127 }; });
+    var revs = [walk, crea, mob, prot, weigh].map(function (h) { return { habit_id: h.id, effective_from: start, target: TGT[h.id] || 1, days: 127 }; });
     revs.push({ habit_id: train.id, effective_from: logic().weekStart(start), target: 3, days: 127 });
     var entries = [];
     for (var i = 1; i <= 27; i++) {
@@ -38,12 +39,13 @@
       if (i % 2 === 1) entries.push({ habit_id: mob.id, local_date: d, value: i % 7 === 0 ? 5 : 10, skipped: false, version: 1 });
       if (i % 4 !== 1) entries.push({ habit_id: crea.id, local_date: d, value: 1, skipped: false, version: 1 });
       if (i % 2 === 0) entries.push({ habit_id: train.id, local_date: d, value: 1, skipped: false, version: 1 });
+      if (i % 3 !== 2) entries.push({ habit_id: weigh.id, local_date: d, value: 1, skipped: false, version: 1 });
     }
     entries.push({ habit_id: prot.id, local_date: t, value: 168, skipped: false, version: 1 });
     entries.push({ habit_id: walk.id, local_date: t, value: 6000, skipped: false, version: 1 });
     var ws = logic().weekStart(t);
     if (ws !== t && !entries.some(function (e) { return e.habit_id === train.id && e.local_date === ws; })) entries.push({ habit_id: train.id, local_date: ws, value: 1, skipped: false, version: 1 });
-    return { settings: { time_zone: conf.tz, reminders_paused: false, show_names: false }, habits: [walk, crea, mob, prot, train], revs: revs, entries: entries, pauses: [], receipts: {}, devices: {}, tests: 0 };
+    return { settings: { time_zone: conf.tz, reminders_paused: false, show_names: false }, habits: [walk, crea, mob, prot, weigh, train], revs: revs, entries: entries, pauses: [], receipts: {}, devices: {}, tests: 0 };
   }
   function ensure() {
     if (!db) db = conf.seed && user ? seed() : { settings: null, habits: [], revs: [], entries: [], pauses: [], receipts: {}, devices: {}, tests: 0 };
@@ -158,6 +160,26 @@
       if (paused) db.pauses.push({ habit_id: id, week_start: w });
       sync(w);
       return ok({ habit_id: id, week_start: w, paused: paused });
+    },
+    // Demo only: what saving on the other pages does (like the 006_xp_rewards.sql triggers): log a weight, record a
+    // measurement, create a profile, save a first calculator result. The real page never has these.
+    demoReward: function (kind) {
+      if (!tester()) return no("not an approved tester");
+      ensure(); var t = today(), L = logic();
+      if (kind === "weight" || kind === "measure") {
+        if (L.xpRecent(xs(), t, t)) L.xpGrant(xs(), kind, kind === "measure" ? t.slice(0, 7) : t, t);
+        db.habits.forEach(function (h) {                  // check off the linked habit for the day
+          if (h.template !== L.REWARD_LINK[kind] || !L.activeOn(h, t)) return;
+          var r = L.revisionAt(db.revs, h.id, t);
+          if (h.cadence === "daily" && !(r && (r.days & L.dayBit(t)))) return;
+          var e = entry(h.id, t);
+          if (e && e.value >= 1) return;
+          if (e) { e.value = 1; e.skipped = false; e.version++; } else db.entries.push({ habit_id: h.id, local_date: t, value: 1, skipped: false, version: 1 });
+          touch(entry(h.id, t));
+        });
+        sync(t);
+      } else L.xpGrant(xs(), kind, "once", null);
+      return ok(withXp({ kind: kind }));
     },
     // XP (like habit_xp_state / habit_set_xp_goal)
     xp: function () { if (!tester()) return no("not an approved tester"); ensure(); return ok(xpNow()); },

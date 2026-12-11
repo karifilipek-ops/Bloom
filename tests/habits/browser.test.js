@@ -78,21 +78,21 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 
   console.log("2. Today");
   { const { ctx, p, errors } = await open(b);
-    ok(/1 \/ 4 done/.test(await count(p)), "1 of 4 daily done; the weekly goal isn't in that count");
+    ok(/1 \/ 5 done/.test(await count(p)), "1 of 5 daily done; the weekly goal isn't in that count");
     const wk = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits.find((x) => x.cadence === "weekly"); const w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today); return w.sessions + " of " + w.target; });
     ok((await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
     ok(/Reminders on/.test(await text(p, ".hb-sum")), "Reminders on chip only once the device is connected");
     const cr = rowOf(p, "Take creatine");
     await cr.locator(".hb-check").click(); await waitIdle(p);
-    ok(/2 \/ 4 done/.test(await count(p)) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "check button: done (2 of 4)");
+    ok(/2 \/ 5 done/.test(await count(p)) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "check button: done (2 of 5)");
     ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("hb-check")), "focus stays on the check button after saving");
     await rowOf(p, "Take creatine").locator("text=Undo").click(); await waitIdle(p);
-    ok(/1 \/ 4 done/.test(await count(p)), "Undo: back to 1 of 4");
+    ok(/1 \/ 5 done/.test(await count(p)), "Undo: back to 1 of 5");
     await rowOf(p, "Steps").locator(".hb-plus").click(); await waitIdle(p);
     ok(/7,000 \/ 8,000 steps/.test(await text(p, ".hb-row:has-text('Steps') .hb-amt")), "quick add +1,000: 7,000 / 8,000 steps");
     await rowOf(p, "Steps").locator("text=Edit amount").click();
     await p.fill(".hb-amtedit input", "9500"); await p.click(".hb-amtedit button[type=submit]"); await waitIdle(p);
-    ok(/9,500 \/ 8,000 steps/.test(await text(p, ".hb-row:has-text('Steps')")) && /2 \/ 4 done/.test(await count(p)), "edit amount: 9,500 / 8,000 kept above target, counts as done");
+    ok(/9,500 \/ 8,000 steps/.test(await text(p, ".hb-row:has-text('Steps')")) && /2 \/ 5 done/.test(await count(p)), "edit amount: 9,500 / 8,000 kept above target, counts as done");
     const bar = await rowOf(p, "Steps").locator(".hb-amt .hb-bar i").getAttribute("style");
     ok(/width:100%/.test(bar), "progress bar capped at 100%");
     ok(!(await p.$(".hb-row .hb-name[data-act=done]")), "the title opens details; completion has its own button");
@@ -128,7 +128,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
   console.log("4. Creating and editing");
   { const { ctx, p } = await open(b, { conf: { push: "not_requested" } });
     await p.click(".hb-add"); await sleep(300);
-    ok(await p.$$eval(".hb-templates button", (x) => x.length) === 17 && (await p.$$eval(".hb-tplh", (x) => x.map((e) => e.textContent).join(","))) === "Move,Fuel,Focus", "17 built-in habits in Move, Fuel and Focus");
+    ok(await p.$$eval(".hb-templates button", (x) => x.length) === 19 && (await p.$$eval(".hb-tplh", (x) => x.map((e) => e.textContent).join(","))) === "Move,Fuel,Focus", "19 built-in habits in Move, Fuel and Focus");
     ok(await p.inputValue("#hb-name") === "Steps" && await p.inputValue("#hb-target") === "8000" && await p.inputValue("#hb-unit") === "steps", "Steps first: 8,000 steps a day, adjustable");
     await p.click(".hb-templates button:has-text('Mobility')");
     ok(await p.$$eval(".hb-chips button", (x) => x.map((e) => e.textContent).join(",")) === "Hips,Upper back,Shoulders,Ankles,Full body", "Mobility: pick a focus");
@@ -200,7 +200,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
       await card().locator("text=Undo").click(); await waitIdle(p);
       ok(new RegExp(n0 + " of 3").test(await card().textContent()), "undo the session");
     } else { ok(true, "weekly session (already logged today in the fixtures)"); ok(true, "undo (n/a)"); }
-    ok(/1 \/ 4 done/.test(await count(p)), "weekly session never changes the daily count");
+    ok(/1 \/ 5 done/.test(await count(p)), "weekly session never changes the daily count");
     await p.click(".hb-aside button:has-text('Train this week')"); await sleep(500);
     ok(/Recent weeks/.test(await text(p, "#habits")) && /full Monday–Sunday weeks/.test(await text(p, "#habits")), "weekly detail: recent weeks and the rule explained");
     await p.click("text=Pause this week"); await waitIdle(p);
@@ -368,6 +368,35 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
+  console.log("XP: more ways to earn (demo)");
+  { const { ctx, p, errors } = await open(b, { path: "/habits/?view=progress" });
+    await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(500);
+    const st = () => p.evaluate(() => window.__habits.state().xp);
+    const toastText = async () => { await sleep(250); return (await text(p, ".hb-toast")); };
+    const clear = () => p.evaluate(() => { const t = document.querySelector(".hb-toast"); if (t) t.hidden = true; });
+    ok((await p.$$(".hb-rw")).length === 4 && /More ways to earn XP/.test(await text(p, ".hb-rewards")) && /\+10 ?Log your weight/.test(await text(p, ".hb-rewards")), "Progress lists the 4 other rewards with their XP");
+    let x0 = await st();
+    await p.click('[data-act="demoreward"][data-k="weight"]'); await waitIdle(p);
+    let x = await st(); let t = await toastText();
+    ok(x.total === x0.total + 35 && x.rewards.weight.earned && x.rewards.weight.xp === 0 && /\+35 XP · Weight logged/.test(t), "weight with the linked habit: Log my weight checked off, +35 (not +45) [" + t + "]");
+    ok(!(await p.$('[data-act="demoreward"][data-k="weight"]')) && /Earned today/.test(await text(p, ".hb-rewards")), "weight: shown as earned today, no second try");
+    await clear(); x0 = x;
+    await p.click('[data-act="demoreward"][data-k="measure"]'); await waitIdle(p);
+    x = await st(); t = await toastText();
+    ok(x.total === x0.total + 20 && /\+20 XP · Measurement recorded/.test(t), "measurement: +20 [" + t + "]");
+    await clear(); x0 = x;
+    await p.click('[data-act="demoreward"][data-k="profile"]'); await waitIdle(p);
+    await clear();
+    await p.click('[data-act="demoreward"][data-k="first_result"]'); await waitIdle(p);
+    x = await st();
+    ok(x.total === x0.total + 40 && x.rewards.profile.earned && x.rewards.first_result.earned, "profile and first saved result: +20 each");
+    const again = await p.evaluate(async () => { const B = window.__HABITS_BACKEND__; for (const k of ["weight", "measure", "profile", "first_result"]) await B.demoReward(k); return (await B.xp()).total; });
+    ok(again === x.total, "repeats earn nothing more (" + again + ")");
+    await p.reload(); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(500);
+    ok((await st()).total === x.total && (await p.$$(".hb-rw.on")).length === 4, "reload: the same total, all four shown earned");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
   console.log("7. Layout and accessibility");
   for (const [name, dev] of [["360", { viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ["390", PHONE], ["640 (1280 at 200% zoom)", { viewport: { width: 640, height: 450 } }], ["1280", DESK]]) {
     const { ctx, p, errors } = await open(b, { device: dev });
@@ -392,7 +421,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     // keyboard: reach the first check button and press Space
     await p.focus(".hb-row:has-text('Take creatine') .hb-check");
     await p.keyboard.press("Space"); await waitIdle(p);
-    ok(/2 \/ 4 done/.test(await count(p)) && await p.evaluate(() => document.activeElement.classList.contains("hb-check")), "keyboard: Space checks it off, focus stays");
+    ok(/2 \/ 5 done/.test(await count(p)) && await p.evaluate(() => document.activeElement.classList.contains("hb-check")), "keyboard: Space checks it off, focus stays");
     const labels = await p.$$eval(".hb-check, .hb-plus", (bs) => bs.every((x) => (x.getAttribute("aria-label") || "").length > 5));
     ok(labels, "completion controls have descriptive labels");
     const focusStyle = await p.evaluate(() => { const el = document.querySelector(".hb-plus"); el.focus(); return getComputedStyle(el).outlineStyle; });
