@@ -127,5 +127,78 @@ const rem = [Object.assign({}, walk, { reminder_enabled: true, reminder_time: "1
 eq(L.nextReminder(rem, revs, ix, [], today, "08:00").habit.id, "w", "creatine done: next is the walk at 18:00");
 eq(L.nextReminder(rem, revs, ix, [], today, "18:30"), null, "nothing later today");
 
+console.log("XP and levels");
+{
+  // the amounts match the database's policy row (005_xp.sql is the authority for real accounts)
+  const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/005_xp.sql"), "utf8");
+  const m = sql.match(/values \(1, (\d+), (\d+), (\d+)\);/);
+  ok(m && +m[1] === L.XP.habit && +m[2] === L.XP.daily && +m[3] === L.XP.weekly, "XP amounts match the database policy (35 / 3 a day / 45 a week)");
+  eq(L.LEVELS.map((x) => x[0]), [0, 300, 1200, 2700, 3700, 4800, 6000, 7250, 8600, 10000], "level thresholds");
+  eq(L.LEVELS.map((x) => x[1]).join(","), "Day One,Regular,Locked In,Gym Rat,Sleeper Build,Built Different,Absolute Unit,Final Form,Final Boss,Legend", "level titles");
+  const li = (x) => { const r = L.levelInfo(x); return [r.lvl, r.into, r.span, r.left]; };
+  eq(li(0), [1, 0, 300, 300], "0 XP: level 1, 0 / 300");
+  eq(li(299), [1, 299, 300, 1], "299 XP: still level 1");
+  eq(li(300), [2, 0, 900, 900], "300 XP exactly: level 2");
+  eq(li(290 + 35), [2, 25, 900, 875], "290 + 35 = 325: level 2, 25 / 900, overflow kept");
+  eq(li(1200), [3, 0, 1500, 1500], "1,200: level 3");
+  eq(li(2699 + 1100), [5, 99, 1100, 1001], "one gain across two thresholds (2,699 -> 3,799): level 5");
+  eq(li(9999), [9, 1399, 1400, 1], "9,999: level 9, 1 to go");
+  const top = L.levelInfo(10000), over = L.levelInfo(25000);
+  ok(top.lvl === 10 && top.title === "Legend" && top.max && top.fill === 1 && top.left === 0, "10,000: Legend, full bar");
+  ok(over.lvl === 10 && over.xp === 25000 && over.fill === 1 && isFinite(over.fill), "25,000: still Legend, total kept, no division by zero");
+  ok(L.levelInfo(-5).lvl === 1 && L.levelInfo(null).xp === 0, "bad totals read as 0");
+
+  // the ledger rules (the same cases as the database tests)
+  const T = "2026-12-11";                                       // a Friday
+  const mk = () => {
+    const hs = ["a", "b", "c", "d", "e"].map((id, i) => ({ id, cadence: "daily", kind: "binary", start_date: "2026-11-01", sort_order: i }));
+    hs.push({ id: "s", cadence: "daily", kind: "amount", start_date: "2026-11-01", sort_order: 6 });
+    hs.push({ id: "g", cadence: "weekly", kind: "binary", start_date: "2026-11-01", sort_order: 7 }, { id: "g2", cadence: "weekly", kind: "binary", start_date: "2026-11-01", sort_order: 8 });
+    const revs = hs.map((h) => ({ habit_id: h.id, effective_from: "2026-11-01", target: h.id === "s" ? 8000 : h.id === "g" ? 3 : h.id === "g2" ? 2 : 1, days: 127 }));
+    return { habits: hs, revs, entries: [], pauses: [], xp: { from: "1900-01-01", goal: null, awards: {}, weeks: {} }, n: 0 };
+  };
+  const set = (st, id, d, v) => {
+    let e = st.entries.find((x) => x.habit_id === id && x.local_date === d);
+    if (!e) st.entries.push(e = { habit_id: id, local_date: d, value: 0 });
+    e.value = v; e.at = ++st.n; L.xpSync(st, d, T, st.n);
+  };
+  const total = (st) => L.xpState(st, T).total;
+  const day = (st, d) => Object.keys(st.xp.awards).filter((k) => k.endsWith("|" + d)).length * 35;
+  let st = mk();
+  set(st, "a", T, 1); eq(total(st), 35, "cap: 1 habit = 35");
+  set(st, "b", T, 1); eq(total(st), 70, "cap: 2 habits = 70");
+  ["c", "d", "e"].forEach((id) => set(st, id, T, 1)); eq(total(st), 105, "cap: 5 habits = 105");
+  eq(L.xpState(st, T).today.credited, ["a", "b", "c"], "cap: the first 3 completed earn");
+  set(st, "a", T, 0); eq(total(st), 105, "undo: 5 -> 4 done stays 105");
+  set(st, "b", T, 0); set(st, "c", T, 0); eq(total(st), 70, "undo: 3 -> 2 done is 70");
+  set(st, "d", T, 0); eq(total(st), 35, "undo: 2 -> 1 done is 35");
+  set(st, "d", T, 1); set(st, "d", T, 1); eq(total(st), 70, "recheck, and a repeat: 70");
+  const Y = "2026-12-10";
+  set(st, "s", Y, 5000); eq(day(st, Y), 0, "partial: 5,000 of 8,000 earns nothing");
+  set(st, "s", Y, 8000); eq(day(st, Y), 35, "numeric: at the target earns 35");
+  set(st, "s", Y, 12000); eq(day(st, Y), 35, "numeric: over the target earns nothing extra");
+  ok(!(() => { try { set(st, "a", "2026-12-12", 1); return day(st, "2026-12-12"); } catch (e) { return 1; } })(), "future: tomorrow earns nothing");
+
+  // a perfect week (Mon 2026-11-23 .. Sun 11-29): 3 habits × 7 days + the weekly goal 3× = 780
+  st = mk();
+  const W = "2026-11-23";
+  for (let i = 0; i < 7; i++) ["a", "b", "c"].forEach((id) => set(st, id, L.addDays(W, i), 1));
+  eq(total(st), 735, "week: 3 habits × 7 days = 735");
+  set(st, "g", W, 1); ok(st.xp.weeks[W] && st.xp.weeks[W].target === 3 && !st.xp.weeks[W].earned, "week: first session snapshots the goal and target");
+  set(st, "g", L.addDays(W, 2), 1); set(st, "g", L.addDays(W, 6), 1);
+  eq(total(st), 780, "week: a perfect week is 780 (Sunday counts for its week)");
+  set(st, "g", L.addDays(W, 4), 1); eq(total(st), 780, "week: a 4th session doesn't pay again");
+  st.xp.goal = "g2"; set(st, "g2", L.addDays(W, 1), 1); set(st, "g2", L.addDays(W, 3), 1);
+  eq(total(st), 780, "week: switching goals mid-week doesn't pay a second bonus");
+  set(st, "g", L.addDays(W, 4), 0); set(st, "g", L.addDays(W, 6), 0); eq(total(st), 735, "week undo: below target takes the 45 back");
+  const first = st.xp.weeks[W].first;
+  set(st, "g", L.addDays(W, 6), 1); ok(total(st) === 780 && st.xp.weeks[W].first === first, "week recheck: the same 45 comes back");
+  set(st, "g2", L.addDays(W, 7), 1); set(st, "g2", L.addDays(W, 8), 1);
+  ok(st.xp.weeks[L.addDays(W, 7)].goal === "g2" && st.xp.weeks[L.addDays(W, 7)].earned, "week: the new choice applies from the next Monday");
+  // history before the account's first XP date
+  st = mk(); st.xp.from = T;
+  set(st, "a", Y, 1); eq(total(st), 0, "history: a day before XP started earns nothing");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

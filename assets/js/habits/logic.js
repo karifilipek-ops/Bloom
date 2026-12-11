@@ -256,7 +256,84 @@
     return best;
   }
 
-  var API = { addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
+  // ---------- XP and levels (policy 1) ----------
+  // The database (supabase/staging/habits/005_xp.sql) decides real XP; these are the same numbers, for the demo and
+  // for showing levels. A test checks they match the database's policy row.
+  //   +35 per completed habit, at most 3 different habits a local date (105); +45 once a week (Monday–Sunday) for
+  //   meeting the chosen weekly goal, outside the daily cap. A perfect week is 7 × 105 + 45 = 780.
+  var XP = { version: 1, habit: 35, daily: 3, weekly: 45 };
+  // [cumulative XP the level starts at, title]
+  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2700, "Gym Rat"], [3700, "Sleeper Build"],
+    [4800, "Built Different"], [6000, "Absolute Unit"], [7250, "Final Form"], [8600, "Final Boss"], [10000, "Legend"]];
+  // Level from total XP: the highest threshold reached. Progress is within the level, overflow kept
+  // (290 + 35 = 325 -> level 2, 25 / 900). At 10,000+ the bar is full and the total keeps counting.
+  function levelInfo(total) {
+    var xp = Math.max(0, Math.floor(+total || 0)), n = 1;
+    while (n < LEVELS.length && LEVELS[n][0] <= xp) n++;
+    var max = n >= LEVELS.length, base = LEVELS[n - 1][0], span = max ? 0 : LEVELS[n][0] - base, into = xp - base;
+    return { xp: xp, lvl: n, title: LEVELS[n - 1][1], max: max, into: into, span: span, left: max ? 0 : span - into,
+      fill: max ? 1 : into / span, next: max ? null : n + 1 };
+  }
+
+  // The XP ledger rules, as pure functions over a store like the database's (used by the demo backend, and tested
+  // against the same cases as the database). store = { habits, revs, entries, pauses, xp: { from, goal, awards, weeks } }
+  // awards: { "habitId|date": { xp, policy, at } }, weeks: { weekStart: { goal, target, bonus, earned, first, policy } }
+  function xpEligible(st, date) {
+    var out = [];
+    st.habits.forEach(function (h) {
+      if (h.start_date > date || (h.archived_on && date >= h.archived_on)) return;
+      var e = null; for (var i = 0; i < st.entries.length; i++) if (st.entries[i].habit_id === h.id && st.entries[i].local_date === date) { e = st.entries[i]; break; }
+      if (!e) return;
+      if (h.cadence === "weekly") { if (e.value >= 1) out.push({ id: h.id, at: e.at || 0 }); return; }
+      var r = revisionAt(st.revs, h.id, date);
+      if (r && (r.days & dayBit(date)) && e.value >= r.target) out.push({ id: h.id, at: e.at || 0 });
+    });
+    return out.sort(function (a, b) { return a.at - b.at || (a.id < b.id ? -1 : 1); }).map(function (x) { return x.id; });
+  }
+  function xpPickGoal(st, ws) {
+    var list = st.habits.filter(function (h) { return h.cadence === "weekly" && h.start_date <= addDays(ws, 6) && (!h.archived_on || h.archived_on > ws); });
+    list.sort(function (a, b) { return (b.id === st.xp.goal) - (a.id === st.xp.goal) || (a.sort_order || 0) - (b.sort_order || 0) || (a.created_at || "").localeCompare(b.created_at || ""); });
+    return list.length ? list[0].id : null;
+  }
+  function xpSessions(st, id, from, to) {
+    var h = null; st.habits.forEach(function (x) { if (x.id === id) h = x; });
+    return st.entries.filter(function (e) { return e.habit_id === id && e.local_date >= from && e.local_date <= to && e.value >= 1 && h && e.local_date >= h.start_date && (!h.archived_on || e.local_date < h.archived_on); }).length;
+  }
+  function xpSync(st, date, today, now) {
+    var x = st.xp, at = now || Date.now();
+    if (date >= x.from && date <= today) {
+      var elig = xpEligible(st, date), keep = {}, n = 0;
+      elig.forEach(function (id) { keep[id] = 1; });
+      Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+      elig.forEach(function (id) { if (n < XP.daily && !x.awards[id + "|" + date]) { x.awards[id + "|" + date] = { xp: XP.habit, policy: XP.version, at: at }; n++; } });
+    }
+    var ws = weekStart(date), from = ws > x.from ? ws : x.from, to = addDays(ws, 6) < today ? addDays(ws, 6) : today;
+    if (addDays(ws, 6) < x.from || ws > today) return;
+    var w = x.weeks[ws];
+    if (!w) {
+      var g = xpPickGoal(st, ws);
+      if (!g || !xpSessions(st, g, from, to)) return;
+      var h = null; st.habits.forEach(function (y) { if (y.id === g) h = y; });
+      var r = revisionAt(st.revs, g, ws) || revisionAt(st.revs, g, h.start_date);
+      w = x.weeks[ws] = { goal: g, target: Math.min(7, Math.max(1, r ? r.target : 1)), bonus: XP.weekly, earned: false, first: null, policy: XP.version };
+    }
+    var paused = st.pauses.some(function (p) { return p.habit_id === w.goal && p.week_start === ws; });
+    var ok = !!w.goal && xpSessions(st, w.goal, from, to) >= w.target && !paused;
+    if (ok && !w.first) w.first = at;
+    w.earned = ok;
+  }
+  function xpState(st, today) {
+    var x = st.xp, total = 0, t = { date: today, xp: 0, rewards: 0, max: XP.daily * XP.habit, credited: [] }, ws = weekStart(today), cred = [];
+    Object.keys(x.awards).forEach(function (k) { var a = x.awards[k], d = k.split("|")[1]; total += a.xp; if (d === today) { t.xp += a.xp; t.rewards++; cred.push([a.at, k.split("|")[0]]); } });
+    Object.keys(x.weeks).forEach(function (k) { if (x.weeks[k].earned) total += x.weeks[k].bonus; });
+    t.credited = cred.sort(function (a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : 1); }).map(function (c) { return c[1]; });
+    var w = x.weeks[ws], goal = w ? w.goal : xpPickGoal(st, ws), r = goal ? revisionAt(st.revs, goal, ws) || revisionAt(st.revs, goal, today) : null;
+    return { policy: XP.version, total: total, rules: { habit_xp: XP.habit, daily_rewards: XP.daily, weekly_xp: XP.weekly }, today: t,
+      week: { start: ws, goal: goal, target: w ? w.target : r ? r.target : null, sessions: goal ? xpSessions(st, goal, ws > x.from ? ws : x.from, today) : 0,
+        earned: !!(w && w.earned), bonus: w ? w.bonus : XP.weekly, snapshot: !!w } };
+  }
+
+  var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
     todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,

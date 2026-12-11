@@ -90,6 +90,10 @@
     setAmount: function (id, date, value, version) { return rpc("habit_set_amount", { p_habit: id, p_date: date, p_value: value, p_expected_version: version }); },
     setSkip: function (id, date, skip) { return rpc("habit_set_skip", { p_habit: id, p_date: date, p_skip: skip }); },
     setWeekPause: function (id, weekStart, paused) { return rpc("habit_set_week_pause", { p_habit: id, p_week_start: weekStart, p_paused: paused }); },
+    // XP: decided by the database (005_xp.sql) from check-ins; the page only reads it. Every check-in above also
+    // returns the account's XP after the change (as .xp).
+    xp: function () { return rpc("habit_xp_state"); },
+    setXpGoal: function (id) { return rpc("habit_set_xp_goal", { p_habit: id }); },
     deviceStatus: function (installation, endpointHash) { return rpc("habit_device_status", { p_installation: installation, p_endpoint_hash: endpointHash }); },
     deviceRegister: function (installation, subscription, label) { return api("/api/habits/device", { action: "register", installation_id: installation, subscription: subscription, label: label }); },
     deviceOff: function (installation) { return api("/api/habits/device", { action: "off", installation_id: installation }); },

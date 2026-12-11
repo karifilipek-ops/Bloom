@@ -42,20 +42,31 @@
     entries.push({ habit_id: prot.id, local_date: t, value: 168, skipped: false, version: 1 });
     entries.push({ habit_id: walk.id, local_date: t, value: 6000, skipped: false, version: 1 });
     var ws = logic().weekStart(t);
-    if (ws !== t) entries.push({ habit_id: train.id, local_date: ws, value: 1, skipped: false, version: 1 });
+    if (ws !== t && !entries.some(function (e) { return e.habit_id === train.id && e.local_date === ws; })) entries.push({ habit_id: train.id, local_date: ws, value: 1, skipped: false, version: 1 });
     return { settings: { time_zone: conf.tz, reminders_paused: false, show_names: false }, habits: [walk, crea, mob, prot, train], revs: revs, entries: entries, pauses: [], receipts: {}, devices: {}, tests: 0 };
   }
   function ensure() {
     if (!db) db = conf.seed && user ? seed() : { settings: null, habits: [], revs: [], entries: [], pauses: [], receipts: {}, devices: {}, tests: 0 };
+    if (!db.xp) {                                  // the XP ledger (like 005_xp.sql): built once from the demo's history
+      db.xp = { from: "1900-01-01", goal: null, awards: {}, weeks: {} }; db.seq = db.seq || 0;
+      var t = db.settings ? today() : logic().todayIn(conf.tz), seen = {};
+      db.entries.map(function (e) { return e.local_date; }).sort().forEach(function (d) { if (!seen[d] && d <= t) { seen[d] = 1; logic().xpSync(xs(), d, t, 0); } });
+    }
     save();
   }
+  // the ledger's view of the store, and a recalculation after a change (like the database's triggers)
+  function xs() { return { habits: db.habits, revs: db.revs, entries: db.entries, pauses: db.pauses, xp: db.xp }; }
+  function touch(e) { db.seq = (db.seq || 0) + 1; e.at = db.seq; }
+  function sync(d) { if (db.xp && db.settings) logic().xpSync(xs(), d, today()); }
+  function xpNow() { return db.xp && db.settings ? logic().xpState(xs(), today()) : null; }
+  function withXp(o) { o.xp = xpNow(); return o; }
   function fail() { return window.__HABITS_FAKE_FAIL__; }
   function ok(v) { return new Promise(function (res, rej) { setTimeout(function () { if (fail()) { var e = new Error("Failed to fetch"); e.offline = true; rej(e); } else { save(); res(JSON.parse(JSON.stringify(v))); } }, 40); }); }
   function no(msg) { return new Promise(function (res, rej) { setTimeout(function () { rej(new Error(msg)); }, 30); }); }
   function tester() { return user && conf.user === "tester"; }
   function habit(id) { for (var i = 0; i < db.habits.length; i++) if (db.habits[i].id === id) return db.habits[i]; return null; }
   function entry(id, d) { for (var i = 0; i < db.entries.length; i++) if (db.entries[i].habit_id === id && db.entries[i].local_date === d) return db.entries[i]; return null; }
-  function ej(id, d) { var e = entry(id, d); return e ? Object.assign({}, e) : { habit_id: id, local_date: d, value: 0, skipped: false, version: 0 }; }
+  function ej(id, d) { var e = entry(id, d); var o = e ? Object.assign({}, e) : { habit_id: id, local_date: d, value: 0, skipped: false, version: 0 }; delete o.at; return withXp(o); }
   function checkDate(h, d) {
     if (d > today()) return "future dates can't be logged yet";
     if (d < h.start_date) return "before this habit started";
@@ -99,7 +110,8 @@
         db.revs = db.revs.filter(function (r) { return !(r.habit_id === id && r.effective_from >= eff); });
         db.revs.push({ habit_id: id, effective_from: eff, target: p.target != null ? +p.target : cur.target, days: p.days != null ? +p.days : cur.days });
       }
-      h.version++; return ok({ id: id, version: h.version });
+      h.version++; if (p.target != null || p.days != null) sync(logic().editEffective(h, today()));
+      return ok({ id: id, version: h.version });
     },
     archive: function (id) { var g = guard(id); if (g) return no(g); var h = habit(id); h.archived_at = new Date().toISOString(); h.archived_on = logic().addDays(today(), 1); h.reminder_enabled = false; h.version++; return ok({ id: id }); },
     setDone: function (id, d, done, version) {
@@ -108,8 +120,9 @@
       if (e) {
         if (e.value === want) return ok(Object.assign(ej(id, d), { changed: false }));
         if (version != null && e.version !== version) return ok(Object.assign(ej(id, d), { conflict: true }));
-        e.value = want; if (done) e.skipped = false; e.version++;
-      } else if (done) db.entries.push({ habit_id: id, local_date: d, value: 1, skipped: false, version: 1 });
+        e.value = want; if (done) e.skipped = false; e.version++; touch(e);
+      } else if (done) { db.entries.push({ habit_id: id, local_date: d, value: 1, skipped: false, version: 1 }); touch(entry(id, d)); }
+      sync(d);
       return ok(Object.assign(ej(id, d), { changed: true }));
     },
     addAmount: function (id, d, delta, req) {
@@ -117,6 +130,7 @@
       if (db.receipts[req]) return ok(Object.assign({}, db.receipts[req], { replayed: true }));
       var e = entry(id, d);
       if (e) { e.value = Math.max(0, e.value + delta); e.version++; } else db.entries.push({ habit_id: id, local_date: d, value: Math.max(0, delta), skipped: false, version: 1 });
+      touch(entry(id, d)); sync(d);
       db.receipts[req] = ej(id, d);
       if (window.__HABITS_FAKE_LOSE_RESPONSE__) { window.__HABITS_FAKE_LOSE_RESPONSE__ = false; save(); var x = new Error("Failed to fetch"); x.offline = true; return new Promise(function (r, j) { setTimeout(function () { j(x); }, 40); }); }
       return ok(ej(id, d));
@@ -126,6 +140,7 @@
       var e = entry(id, d);
       if (e) { if (e.value === v) return ok(ej(id, d)); if (version != null && e.version !== version) return ok(Object.assign(ej(id, d), { conflict: true })); e.value = v; e.version++; }
       else db.entries.push({ habit_id: id, local_date: d, value: v, skipped: false, version: 1 });
+      touch(entry(id, d)); sync(d);
       return ok(ej(id, d));
     },
     setSkip: function (id, d, skip) {
@@ -134,13 +149,23 @@
       var e = entry(id, d), r = logic().revisionAt(db.revs, id, d);
       if (skip && e && e.value >= r.target) return no("already complete; undo it first");
       if (e) { e.skipped = skip; e.version++; } else db.entries.push({ habit_id: id, local_date: d, value: 0, skipped: skip, version: 1 });
+      touch(entry(id, d)); sync(d);
       return ok(ej(id, d));
     },
     setWeekPause: function (id, w, paused) {
       var g = guard(id); if (g) return no(g);
       db.pauses = db.pauses.filter(function (p) { return !(p.habit_id === id && p.week_start === w); });
       if (paused) db.pauses.push({ habit_id: id, week_start: w });
+      sync(w);
       return ok({ habit_id: id, week_start: w, paused: paused });
+    },
+    // XP (like habit_xp_state / habit_set_xp_goal)
+    xp: function () { if (!tester()) return no("not an approved tester"); ensure(); return ok(xpNow()); },
+    setXpGoal: function (id) {
+      var g = guard(id); if (g) return no(g); var h = habit(id);
+      if (h.cadence !== "weekly") return no("only a weekly goal can earn the weekly bonus");
+      if (h.archived_at) return no("habit is archived");
+      db.xp.goal = id; return ok(xpNow());
     },
     deviceStatus: function (inst) { if (!tester()) return no("not an approved tester"); var d = db.devices[inst]; return ok({ here: d ? (d.enabled ? "connected" : "disabled") : "none", disabled_reason: d && d.reason, elsewhere: 0 }); },
     deviceRegister: function (inst) { if (!tester()) return no("not an approved tester"); db.devices[inst] = { enabled: true }; return ok({ ok: true }); },

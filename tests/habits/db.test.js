@@ -16,8 +16,16 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 let out = "";
 try {
   asPg(["createdb", DB]);
-  const sql = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/001_habits.sql") + read("tests/habits/db.test.sql");
+  const sql = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/001_habits.sql") +
+    read("supabase/staging/habits/005_xp.sql") + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
+  // XP: an account with history before XP existed (xp.pre.sql), then 005 twice (it must run safely again), then xp.test.sql
+  const XDB = DB + "_xp";
+  asPg(["createdb", XDB]);
+  try {
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
+      read("tests/habits/xp.pre.sql") + read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp.test.sql"));
+  } finally { asPg(["dropdb", XDB]); }
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}
@@ -52,6 +60,35 @@ let pass = 0, fail = 0;
     return { v, errors: rs.filter((r) => r.code).map((r) => r.err.split("\n")[0]) };
   });
 })();
+(function concurrentXp() {
+  const db3 = DB + "_cx";
+  asPg(["createdb", db3]);
+  const U = "11111111-1111-1111-1111-111111111111";
+  const hid = (k) => `e000000${k}-0000-0000-0000-000000000000`;
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db3], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/005_xp.sql") + `
+    insert into auth.users values ('${U}', 't@example.test', now());
+    select habit_enroll_tester('t@example.test');
+    insert into habit_settings (user_id, time_zone) values ('${U}', 'UTC');
+    insert into habits (id, user_id, name, kind, cadence, start_date) select ('e000000' || n || '-0000-0000-0000-000000000000')::uuid, '${U}', 'H' || n, 'binary', 'daily', current_date - 5 from generate_series(1, 5) n;
+    insert into habit_revisions select id, user_id, start_date, 1, 127 from habits;`);
+  const { spawn } = require("child_process");
+  const day = "(now() at time zone 'UTC')::date";
+  const script = (k) => `set role authenticated; select set_config('request.jwt.claim.sub', '${U}', false);\n` +
+    Array.from({ length: 15 }, () => `select habit_set_done('${hid(k)}', ${day}, true); select habit_set_done('${hid(k)}', ${day}, false);`).join("\n") +
+    `\nselect habit_set_done('${hid(k)}', ${day}, true);\n`;
+  const runs = [1, 2, 3, 4, 5].map((k) => new Promise((res) => {
+    const root0 = process.getuid && process.getuid() === 0;
+    const p = root0 ? spawn("su", ["postgres", "-c", "psql -q -X -v ON_ERROR_STOP=1 " + db3]) : spawn("psql", ["-q", "-X", "-v", "ON_ERROR_STOP=1", db3]);
+    let err = ""; p.stderr.on("data", (d) => (err += d)); p.stdout.on("data", () => {});
+    p.on("close", (code) => res({ code, err }));
+    p.stdin.end(script(k));
+  }));
+  global.__concurrentXp = Promise.all(runs).then((rs) => {
+    const r = asPg(["psql", "-tAX", db3, "-c", `select count(*) || '|' || coalesce(sum(xp), 0) from habit_xp_awards`]).trim();
+    asPg(["dropdb", db3]);
+    return { r, errors: rs.filter((x) => x.code).map((x) => x.err.split("\n")[0]) };
+  });
+})();
 out.split("\n").filter((l) => /^[tf]\|/.test(l)).forEach((l) => {
   const ok = l[0] === "t", msg = l.slice(2);
   if (ok) pass++; else fail++;
@@ -61,6 +98,11 @@ global.__concurrent.then(({ v, errors }) => {
   const ok = v === 101 && !errors.length;
   if (ok) pass++; else fail++;
   console.log((ok ? "  ok   " : "  FAIL ") + `concurrent quick adds from 4 connections: ${v} (expected 101)` + (errors.length ? " " + errors.join("; ") : ""));
+  return global.__concurrentXp;
+}).then(({ r, errors }) => {
+  const ok = r === "3|105" && !errors.length;
+  if (ok) pass++; else fail++;
+  console.log((ok ? "  ok   " : "  FAIL ") + `concurrent check-ins of 5 habits from 5 connections: ${r} rewards|XP (expected 3|105)` + (errors.length ? " " + errors.join("; ") : ""));
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail || !pass ? 1 : 0);
 });

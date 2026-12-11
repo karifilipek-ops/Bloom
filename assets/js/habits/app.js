@@ -13,7 +13,7 @@
   // ---------- state ----------
   var S = { userId: null, email: "", settings: null, today: null, tz: null, habits: [], revs: [], entries: [], pauses: [], ix: {},
     loaded: false, busy: {}, errors: {}, device: { state: "unknown", elsewhere: 0 }, test: null, form: null, formErrors: {}, edit: null,
-    progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" } };
+    progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" }, xp: null };
 
   // ---------- helpers ----------
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -247,11 +247,19 @@
       '<h3 id="' + wid + '"><button type="button" data-act="open" data-h="' + h.id + '" data-d="' + date + '">' + esc(h.name) + "</button></h3>" +
       '<p class="hb-small" style="margin:6px 0 0"><b style="color:var(--hb-text)">' + w.sessions + " of " + w.target + "</b> sessions logged" + (date < S.today && ws !== L.weekStart(S.today) ? " that week" : "") + "</p>" +
       (w.practice ? '<span class="hb-practice">Practice week: doesn&rsquo;t count toward your rate</span>' : "") +
+      xpTag(h, ws) +
       '<div class="hb-sessions">' + boxes + "</div>" +
       '<p class="hb-small" style="margin:0 0 12px">Monday – Sunday<br>One check-in per day counts.</p>' + btn +
       (err ? '<p class="hb-err" role="alert">' + esc(err.msg) + ' <button type="button" class="hb-link" data-act="retry" data-k="' + k + '">Retry</button></p>' : "") +
       (!future && !compact ? '<p style="margin:8px 0 0"><button type="button" class="hb-link" data-act="weekpause" data-h="' + h.id + '" data-w="' + ws + '" data-on="' + (w.paused ? 0 : 1) + '">' + (w.paused ? "Resume this week" : "Pause this week") + "</button></p>" : "") +
       "</section>";
+  }
+  // this week's weekly XP bonus: on the goal that earns it, and a way to pick another weekly goal
+  function xpTag(h, ws) {
+    var w = S.xp && S.xp.week;
+    if (!w || ws !== w.start || h.archived_at) return "";
+    if (w.goal === h.id) return '<p class="hb-xptag' + (w.earned ? " on" : "") + '">' + icon("star", 16) + (w.earned ? " Weekly bonus earned · +" + w.bonus + " XP" : " Weekly XP goal · +" + w.bonus + " XP at " + w.target + " of " + w.target) + "</p>";
+    return '<p style="margin:8px 0 0"><button type="button" class="hb-link" data-act="xpgoal" data-h="' + h.id + '">Make this my weekly XP goal</button></p>';
   }
   function nextReminderCard() {
     var n = L.nextReminder(active(), S.revs, S.ix, S.pauses, S.today, nowHHMM());
@@ -287,7 +295,7 @@
     var pl = player();
     main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
-      '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" +
+      '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" + dailyXp() +
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
@@ -507,26 +515,48 @@
 
   // ---------- progress ----------
   // ---------- progress: a character stat screen ----------
-  // XP only goes up: 10 for each check-in (a done day or a weekly session), 5 for a partly done day, 25 more when a
-  // times-per-week goal is met. Ten levels; with about 3 check-ins a day (≈30 XP) Legend takes about a year.
-  // XP counts every day since each habit started (not a window), so it never drops as time passes. Stats are the last
-  // 28 days of each category of built-in habits (Move, Fuel, Focus; habits you make yourself are "Own").
-  var XP = { done: 10, partial: 5, session: 10, week: 25 };
+  // XP is decided by the database (005_xp.sql), never here: 35 per completed habit, up to 3 different habits a day,
+  // and 45 once a week for the weekly goal. The page shows the total it's given (S.xp) as a level (L.levelInfo, the
+  // one level table). Stats are the last 28 days of each category of built-in habits (Move, Fuel, Focus; habits
+  // you make yourself are "Own"); check-ins, perfect days and badges are counted from history.
   var GROUPS = { Move: { label: "Move", icon: "dumbbell" }, Fuel: { label: "Fuel", icon: "plate" }, Focus: { label: "Focus", icon: "book" }, Other: { label: "Own", icon: "star" } };
-  // [XP the level starts at, title]
-  var LEVELS = [[0, "Day One"], [100, "Regular"], [300, "Locked In"], [700, "Gym Rat"], [1300, "Sleeper Build"],
-    [2200, "Built Different"], [3500, "Absolute Unit"], [5200, "Final Form"], [7500, "Final Boss"], [10000, "Legend"]];
-  var MAX_LEVEL = LEVELS.length;
-  function xpFor(n) { return LEVELS[Math.min(Math.max(n, 1), MAX_LEVEL) - 1][0]; }
-  function levelFor(xp) { var n = 1; while (n < MAX_LEVEL && LEVELS[n][0] <= xp) n++; return n; }
-  function titleFor(n) { return LEVELS[n - 1][1]; }
-  // the XP line under the bar: "125 XP to level 7", or at the top level the total
-  // both lines under the XP bar: "215 / 600 XP" (what they have in this level), then what's left
-  function xpLines(pl) { return (pl.max ? "<b>Legend status.</b><br>" : "<b>" + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>") + xpLeft(pl); }
-  function xpLeft(pl) { return pl.max ? "Max level · " + fmtN(pl.xp) + " XP" : fmtN(pl.span - pl.into) + " XP to level " + (pl.lvl + 1); }
+  function titleFor(n) { return L.LEVELS[n - 1][1]; }
+  // both lines under the XP bar: "215 / 900 XP" (what they have in this level), then what's left; at the top
+  // level "Max level" and the lifetime total
+  function xpLines(pl) { return (pl.max ? "<b>Max level</b><br>" : "<b>" + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>") + xpLeft(pl); }
+  function xpLeft(pl) { return pl.max ? "Legend · " + fmtN(pl.xp) + " XP total" : fmtN(pl.left) + " XP to level " + (pl.lvl + 1); }
+  // Today's XP, apart from the level: "Daily XP 70 / 105" and one pip per habit reward
+  function dailyXp() {
+    var x = S.xp, t = x && x.today, max = x ? x.rules.daily_rewards : L.XP.daily, n = t ? t.rewards : 0, pips = "";
+    for (var i = 0; i < max; i++) pips += '<i class="' + (i < n ? "on" : "") + '"></i>';
+    return '<div class="hb-dxp"><span class="hb-dxplbl">Daily XP</span><span class="hb-pips" aria-hidden="true">' + pips + "</span><b>" +
+      (t ? fmtN(t.xp) + " / " + fmtN(t.max) : "—") + "</b>" + '<span class="hb-sr">' + (t ? t.xp + " of " + t.max + " XP earned today" : "") + "</span></div>";
+  }
+  // the account's XP after a change: show what was really earned (never after the cap, never on an undo)
+  function setXp(next, res) {
+    var prev = S.xp; S.xp = next;
+    if (!prev || !next || next.total <= prev.total) {
+      if (prev && next && res && res.value > 0 && !res.skipped && res.local_date === next.today.date && next.total === prev.total && prev.today.rewards >= next.rules.daily_rewards)
+        toast("Done. Today's XP is maxed (" + fmtN(next.today.max) + " / " + fmtN(next.today.max) + ").");
+      return;
+    }
+    var gain = next.total - prev.total, hx = next.rules.habit_xp, wx = next.rules.weekly_xp, b = 0;
+    while (b * wx <= gain && (gain - b * wx) % hx) b++;                  // 35s and 45s: split the gain into its parts
+    if (b * wx > gain) b = 0;
+    var parts = [];
+    if (gain - b * wx > 0) parts.push("+" + fmtN(gain - b * wx) + " XP");
+    if (b) parts.push("Weekly goal complete! +" + fmtN(b * wx) + " XP");
+    toast(parts.join(" · "));
+  }
+  var xpAsk = 0;
+  function refreshXp() {
+    if (!D.xp) return;
+    var n = ++xpAsk;
+    D.xp().then(function (x) { if (n === xpAsk && x) { setXp(x); render(); } }, function () {});
+  }
   function groupOf(h) { var t = L.templateOf(h.template); return t && t.group ? t.group : "Other"; }
   function player() {
-    var xp = 0, checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
+    var checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
     var mark = function (ws, g) { (weeks[ws] = weeks[ws] || {})[g] = 1; };
     S.habits.forEach(function (h) {
       var g = groupOf(h), start = h.start_date;
@@ -534,23 +564,21 @@
         for (var ws = L.weekStart(start); ws <= S.today; ws = L.addDays(ws, 7)) {
           var w = L.weekStatus(h, S.revs, S.ix, S.pauses, ws, S.today);
           if (w.state === "inactive" || w.state === "future") continue;
-          xp += XP.session * w.sessions; checks += w.sessions;
+          checks += w.sessions;
           if (w.sessions) mark(ws, g);
-          if (w.state === "met") { xp += XP.week; weekMet = true; }
+          if (w.state === "met") weekMet = true;
         }
         return;
       }
       for (var d = start; d <= S.today; d = L.addDays(d, 1)) {
         var st = L.dayStatus(h, S.revs, S.ix, d, S.today).status;
-        if (st === "done") { xp += XP.done; checks++; mark(L.weekStart(d), g); }
-        else if (st === "partial") xp += XP.partial;
+        if (st === "done") { checks++; mark(L.weekStart(d), g); }
         if (st === "done" || st === "missed" || st === "partial" || st === "pending") { var o = days[d] = days[d] || { n: 0, done: 0 }; o.n++; if (st === "done") o.done++; }
       }
     });
     Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
-    var lvl = levelFor(xp), rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
-    var max = lvl >= MAX_LEVEL;
-    return { xp: xp, lvl: lvl, max: max, into: xp - xpFor(lvl), span: max ? 0 : xpFor(lvl + 1) - xpFor(lvl), checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded };
+    var rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
+    return Object.assign(L.levelInfo(S.xp ? S.xp.total : 0), { known: !!S.xp, checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded });
   }
   function questRate(h) {
     if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, L.addDays(S.today, -83), S.today, S.today); return { rate: w.rate, text: w.met + " of " + w.eligible + " weeks" }; }
@@ -558,7 +586,8 @@
     return { rate: r.rate, text: r.done + " of " + r.eligible + " days" };
   }
   function blocks(rate, cls) {
-    var on = rate == null ? 0 : Math.round(rate * 10), h = '<span class="hb-blocks ' + (cls || "") + '" aria-hidden="true">';
+    // XP bars only show a block once it's fully earned (1,490 / 1,500 isn't a full bar); rates round
+    var xpBar = /hb-xp/.test(cls || ""), on = rate == null ? 0 : xpBar ? Math.floor(rate * 10 + 1e-9) : Math.round(rate * 10), h = '<span class="hb-blocks ' + (cls || "") + '" aria-hidden="true">';
     for (var i = 0; i < 10; i++) h += '<i class="' + (i < on ? "on" : "") + '"></i>';
     return h + "</span>";
   }
@@ -595,12 +624,12 @@
     var list = S.habits.slice();
     if (!list.length) { shell("progress", '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to start earning XP.</p>', null); return; }
     var h = habitById(S.progressHabit) || active()[0] || list[0]; S.progressHabit = h.id;
-    var weekly = h.cadence === "weekly", n = S.progressRange, pl = player(), bd = badges(pl), fill = pl.max ? 1 : pl.into / pl.span;
+    var weekly = h.cadence === "weekly", n = S.progressRange, pl = player(), bd = badges(pl), fill = pl.fill;
     var main = '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>' +
       '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
-      blocks(fill, "hb-xp") + '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" +
-      '<div class="hb-counters"><div><b>' + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
+      blocks(fill, "hb-xp") + '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" + dailyXp() +
+      '<div class="hb-counters"><div><b>' + fmtN(pl.xp) + "</b><span>Total XP</span></div><div><b>" + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
     main += '<section class="hb-card hb-statcard"><div class="hb-sec" style="margin-top:0"><h2>Stats</h2><span>Last 28 days</span></div><ul class="hb-stats">' + statRows() + "</ul></section>";
     main += '<section class="hb-card hb-quests"><div class="hb-sec" style="margin-top:0"><h2>Quest log</h2><span>Tap one to open it</span></div><ul class="hb-qlist">' + list.map(function (x) {
       var q = questRate(x);
@@ -630,7 +659,7 @@
     }
     main += "</section>";
     main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
-      '<p class="hb-help" style="margin-top:14px">XP only goes up: 10 for each check-in, 5 for a partly done day, and 25 more when you hit a times-per-week goal. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
+      '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. A missed day never costs XP; undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
     shell("progress", main, null);
     mountChar();
     levelFx(pl);
@@ -646,18 +675,20 @@
     fxT.forEach(clearTimeout); fxT = [];
     var panel = root.querySelector(".hb-game"), stage = panel && panel.querySelector(".hb-stage");
     if (!stage) return;
-    var key = "bm.habits.lv." + (S.userId || "me"), fill = pl.max ? 1 : pl.into / pl.span, saved = null;
+    var key = "bm.habits.lv." + (S.userId || "me"), fill = pl.fill, saved = null;
     try { saved = JSON.parse(get(key) || "null"); } catch (e) {}
     // demo page only: ?levelup replays the level-up once (as if the last level shown was one lower)
     if (window.BM_HABITS_DEMO && /[?&]levelup\b/.test(location.search) && !S.demoLevelUp && pl.lvl > 1) { S.demoLevelUp = true; saved = { lvl: pl.lvl - 1, fill: 0.4 }; }
     var save = function () { put(key, JSON.stringify({ lvl: pl.lvl, fill: Math.round(fill * 1000) / 1000 })); };
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var bar = panel.querySelector(".hb-xp"), txt = panel.querySelector(".hb-xptext");
-    var at = function (ms, fn) { fxT.push(setTimeout(function () { if (stage.isConnected) fn(); }, ms)); };
+    var off = 0;                                          // a redraw part way through a level-up carries on from there
+    var at = function (ms, fn) { fxT.push(setTimeout(function () { if (stage.isConnected) fn(); }, Math.max(0, ms - off))); };
     var glow = function (g, ms) { stage.style.transition = ms ? "--glow " + ms + "ms ease" : "none"; stage.style.setProperty("--glow", (Math.round(g * 1000) / 1000).toString()); };
-    var setFill = function (fl) { if (bar) [].forEach.call(bar.children, function (b, i) { b.classList.toggle("on", i < Math.round(fl * 10)); }); };
+    var blk = function (fl) { return Math.floor(fl * 10 + 1e-9); };
+    var setFill = function (fl) { if (bar) [].forEach.call(bar.children, function (b, i) { b.classList.toggle("on", i < blk(fl)); }); };
     var stepFill = function (from, to, ms) {
-      var a = Math.round(from * 10), b = Math.round(to * 10), n = Math.abs(b - a);
+      var a = blk(from), b = blk(to), n = Math.abs(b - a);
       for (var k = 1; k <= n; k++) (function (k) { at(Math.round(ms * k / n), function () { setFill((a + (b > a ? k : -k)) / 10); }); })(k);
     };
     var showLevel = function (n, flash) {
@@ -667,15 +698,21 @@
       if (lv) lv.textContent = "Level " + n + " · " + titleFor(n);
       [num, ttl, lv].forEach(function (e) { if (e && flash) { e.classList.remove("hb-newlv"); void e.offsetWidth; e.classList.add("hb-newlv"); } });
     };
+    if (!pl.known) { glow(fill); return; }               // XP didn't load: show it, but don't remember it
+    var run = S.lvAnim && Date.now() - S.lvAnim.t < 3700 && S.lvAnim.lvl === pl.lvl && !still;
+    if (run) { saved = S.lvAnim.saved; off = Date.now() - S.lvAnim.t; }
     var up = saved && saved.lvl < pl.lvl;
-    if (!saved || still || saved.lvl > pl.lvl) { glow(fill); save(); if (up) toast("Level up! You're " + titleFor(pl.lvl) + " now."); return; }
+    // a decrease (an undo) is never animated
+    if (!saved || still || saved.lvl > pl.lvl || (!up && fill < saved.fill)) { glow(fill); save(); if (up) toast("Level up! You're " + titleFor(pl.lvl) + " now."); return; }
     if (!up) {                                            // same level: slide from what was shown to now
       if (Math.abs(saved.fill - fill) < 0.002) { glow(fill); return; }
       glow(saved.fill); setFill(saved.fill); void stage.offsetWidth;
       at(80, function () { glow(fill, 700); stepFill(saved.fill, fill, 600); });
       save(); return;
     }
-    // the level-up sequence: 01 start, 02 charge, 03 full, 04 celebrate, 05 new level, 06 ready
+    // the level-up sequence: 01 start, 02 charge, 03 full, 04 celebrate, 05 new level, 06 ready. Remembered as shown
+    // right away, so a reload (or a re-render part way through) never plays it again.
+    if (!run) { S.lvAnim = { t: Date.now(), saved: saved, lvl: pl.lvl }; save(); }
     showLevel(saved.lvl); if (txt) txt.style.visibility = "hidden";
     glow(saved.fill); setFill(saved.fill); void stage.offsetWidth;
     at(300, function () { glow(1, 1000); stepFill(saved.fill, 1, 1000); });                       // charge
@@ -691,7 +728,7 @@
     });
     at(3700, function () {                                                                          // ready
       stage.classList.remove("hb-celebrate"); if (txt) txt.style.visibility = "";
-      glow(fill, 800); stepFill(0, fill, 700); save();
+      glow(fill, 800); stepFill(0, fill, 700);
       toast("Level up! You're " + titleFor(pl.lvl) + " now.");
     });
   }
@@ -859,6 +896,7 @@
           putEntry(res);
         }
         if (after) after(res);
+        if (res && res.xp) setXp(res.xp, res); else refreshXp();
         render();
       }, function (e) {
         delete S.busy[k];
@@ -908,6 +946,10 @@
       case "add": if (h) addAmount(h, d); return;
       case "editamt": S.editAmt = h.id + "|" + d; render(); var inp = root.querySelector(".hb-amtedit input"); if (inp) { inp.focus(); inp.select(); } return;
       case "editamt-cancel": S.editAmt = null; render(); return;
+      case "xpgoal": if (h && D.setXpGoal) {
+        var later = S.xp && S.xp.week && S.xp.week.snapshot;
+        mutate("xpgoal|" + h.id, function () { return D.setXpGoal(h.id); }, function (x) { if (x) S.xp = x; toast(later ? "From next week, " + h.name + " earns the weekly bonus." : h.name + " now earns the weekly bonus."); });
+      } return;
       case "skip": case "unskip": if (h) mutate(h.id + "|" + d, function () { return D.setSkip(h.id, d, act === "skip"); }); return;
       case "session": if (h) setDone(h, d, b.dataset.on === "1"); return;
       case "weekpause": if (h) { var w = b.dataset.w, on = b.dataset.on === "1"; mutate(h.id + "|" + w + "|pause", function () { return D.setWeekPause(h.id, w, on); }, function () {
@@ -1010,8 +1052,9 @@
   function refresh() {
     var goals = D.goals ? D.goals().catch(function () { return null; }) : Promise.resolve(null);
     var chr = D.character ? D.character().catch(function () { return null; }) : Promise.resolve(null);
-    return Promise.all([D.load(L.addDays(S.today, -3660)), goals, chr]).then(function (res) {   // all-time (10 years): XP never drops
-      var d = res[0]; S.character = res[2] || null;
+    var xp = D.xp ? D.xp().catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([D.load(L.addDays(S.today, -3660)), goals, chr, xp]).then(function (res) {   // all-time history (stats and badges)
+      var d = res[0]; S.character = res[2] || null; if (res[3]) S.xp = res[3];
       S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {}; reindex(); S.loaded = true;
       return syncGoals();
     });

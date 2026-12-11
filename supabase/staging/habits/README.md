@@ -21,7 +21,8 @@ You type every secret into the Supabase or Vercel dashboards yourself. Don't pas
 
 ### 1. Create the staging Supabase project
 1. supabase.com → New project → name it e.g. `bodymath-habits-staging` (free plan is fine for testing).
-2. **SQL Editor** → paste and run `001_habits.sql`. (Safe to run again after updates.)
+2. **SQL Editor** → paste and run `001_habits.sql`, then `005_xp.sql` (XP and levels). Both are safe to run again
+   after updates; if you re-run `001`, run `005` after it again (it adds an XP lock to one of 001's functions).
 3. **Authentication → URL Configuration**
    - Site URL: your stable staging URL (see "Stable URL" in step 3), `https://<staging host>`.
    - Redirect URLs: `https://<staging host>/habits/` and `http://localhost:8790/habits/`.
@@ -98,6 +99,22 @@ the scheduler may stop with them.
   well as being on the allowlist.
 - **Delivery.** "Test sent" means Apple's push service accepted it, nothing more. Focus modes, Low Power and
   connectivity can delay or hide notifications. Reminders that would be more than 30 minutes late aren't sent.
+
+## XP (005_xp.sql)
+
+- **The database decides XP**, never the page. Each check-in recalculates that day and week in the same transaction:
+  35 XP per completed habit (scheduled and at its target), at most 3 different habits per local date (105), and 45
+  once per Monday–Sunday week for the weekly XP goal (outside the daily cap). A perfect week is 780.
+- **Undo corrects it**: a day's rewards follow what is completed (4 done, 1 undone, still 105); a week that drops below
+  its target loses its 45 until it qualifies again. The goal and target are snapshotted when the week's first session
+  is logged, so switching or editing goals can't pay a week twice.
+- **Cutover**: XP was never stored before 005 (the page only showed an estimate from history). Accounts that exist when
+  005 first runs start earning on their local date that day: their earlier history is not paid out, and the
+  completions they already logged that day are credited once, within the cap. Their level therefore starts from what
+  they earn from then on (most testers start at level 1). Accounts created later earn from their first check-in.
+  Running 005 again changes nothing.
+- Amounts live in the `habit_xp_policy` row (version 1). Every reward records the policy it was given under. Level
+  titles and thresholds are display only and live in `assets/js/habits/logic.js` (`LEVELS`).
 
 ## Local testing (no phone)
 

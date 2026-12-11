@@ -292,6 +292,82 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const root = fs.readdirSync(path.join(__dirname, "..", "..")).filter((f) => /^(sw\.js|manifest\.(json|webmanifest))$/.test(f));
     ok(!root.length, "no root service worker or manifest added"); }
 
+  console.log("XP (demo backend, same rules as the database)");
+  { const { ctx, p, errors } = await open(b);
+    const st = () => p.evaluate(() => window.__habits.state().xp);
+    const toasts = [];
+    await p.exposeFunction("__toast", (t) => toasts.push(t));
+    await p.evaluate(() => new MutationObserver(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden) window.__toast(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }));
+    let x = await st();
+    const info = (t) => p.evaluate((t) => window.HabitLogic.levelInfo(t), t);
+    let li = await info(x.total);
+    ok(x && x.total > 0 && /Daily XP/.test(await text(p, ".hb-dxp")) && (await text(p, ".hb-dxp")).includes(x.today.xp + " / 105"), "Today: daily XP shown apart from the level (" + x.today.xp + " / 105)");
+    ok((await text(p, ".hb-daypanel .hb-lv")).includes("Level " + li.lvl + " · " + li.title) && (await text(p, ".hb-daypanel .hb-xptext")).includes(li.into.toLocaleString("en-US") + " / " + li.span.toLocaleString("en-US") + " XP"), "Today: level and progress from the server total (" + x.total + " XP = level " + li.lvl + ", " + li.into + " / " + li.span + ")");
+    // complete a habit: +35, exactly once
+    const before = x.total, r0 = x.today.rewards;
+    await rowOf(p, "Take creatine").locator(".hb-check").click(); await waitIdle(p); await sleep(300);
+    x = await st();
+    ok(x.total === before + 35 && x.today.rewards === r0 + 1 && toasts.some((t) => /^\+35 XP$/.test(t.trim())), "a completed habit: +35 XP, shown once");
+    // undo: the 35 goes back, no reward message
+    const clearToast = () => p.evaluate(() => { const t = document.querySelector(".hb-toast"); if (t) t.hidden = true; });
+    await clearToast(); toasts.length = 0;
+    await rowOf(p, "Take creatine").locator("text=Undo").click(); await waitIdle(p); await sleep(300);
+    x = await st();
+    ok(x.total === before && !toasts.some((t) => /XP|Level up/.test(t)), "undo: XP back to " + before + ", no reward or level-up message");
+    // fill the day to the cap through the backend, then a check-in in the page earns nothing and says so
+    await p.evaluate(async () => {
+      const S = window.__habits.state(), B = window.__HABITS_BACKEND__, L = window.HabitLogic;
+      for (const h of S.habits.filter((h) => h.cadence === "daily" && h.name !== "Take creatine")) {
+        const r = L.revisionAt(S.revs, h.id, S.today);
+        if (h.kind === "amount") await B.setAmount(h.id, S.today, r.target, null); else await B.setDone(h.id, S.today, true, null);
+      }
+    });
+    await p.reload(); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(400);
+    x = await st(); const capped = x.total;
+    ok(x.today.rewards === 3 && x.today.xp === 105 && (await text(p, ".hb-dxp")).includes("105 / 105"), "cap: 3 rewards, Daily XP 105 / 105");
+    toasts.length = 0;
+    await p.evaluate(() => new MutationObserver(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden) window.__toast(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }));
+    await rowOf(p, "Take creatine").locator(".hb-check").click(); await waitIdle(p); await sleep(300);
+    x = await st();
+    ok(x.total === capped && !toasts.some((t) => /\+\d+ XP/.test(t)) && toasts.some((t) => /maxed/.test(t)), "after the cap: no +XP, the page says today's XP is maxed");
+    // reload: same total, no level-up replay
+    toasts.length = 0;
+    await p.reload(); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(400);
+    await p.evaluate(() => new MutationObserver(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden) window.__toast(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }));
+    await sleep(4500);
+    ok((await st()).total === capped && !toasts.some((t) => /Level up/.test(t)) && !(await p.$(".hb-celebrate")), "reload: total kept, no level-up replayed");
+    // displays agree: Today vs Progress
+    const todayLv = await text(p, ".hb-daypanel .hb-lv");
+    await p.goto(BASE + "/habits/?view=progress"); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(600);
+    li = await info(capped);
+    ok(todayLv.includes("Level " + li.lvl) && (await text(p, ".hb-lvnum")) === String(li.lvl) && (await text(p, ".hb-ttl")) === li.title &&
+       new RegExp(capped.toLocaleString("en-US") + " ?Total XP").test(await text(p, ".hb-counters")), "Progress and Today agree: level " + li.lvl + " " + li.title + ", " + capped + " total XP");
+    ok(/35 XP, for up to 3 different habits a day/.test(await text(p, "#habits")), "Progress explains the XP rules");
+    // the weekly goal: reach this week's target -> one +45, itemized
+    await p.goto(BASE + "/habits/"); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(400);
+    const wk = await p.evaluate(async () => {
+      const S = window.__habits.state(), L = window.HabitLogic, B = window.__HABITS_BACKEND__, h = S.habits.find((x) => x.cadence === "weekly");
+      const w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today), ws = L.weekStart(S.today);
+      let need = w.target - w.sessions;
+      for (let d = ws; d < S.today && need > 1; d = L.addDays(d, 1)) { const e = L.entryOf(S.ix, h.id, d); if (!(e && e.value)) { await B.setDone(h.id, d, true, null); need--; } }
+      return { need, id: h.id, tag: !!document.querySelector(".hb-xptag") };
+    });
+    ok(wk.tag && /Weekly XP goal · \+45 XP/.test(await text(p, ".hb-weekly-main")), "the weekly goal is marked as this week's XP goal (+45)");
+    if (wk.need === 1) {
+      await p.reload(); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(400);
+      await p.evaluate(() => new MutationObserver(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden) window.__toast(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }));
+      toasts.length = 0; const t0 = (await st()).total;
+      await p.locator('.hb-weekly-main [data-act="session"][data-on="1"]').click(); await waitIdle(p); await sleep(300);
+      x = await st();
+      ok(x.week.earned && x.total === t0 + 45 && toasts.some((t) => /Weekly goal complete! \+45 XP/.test(t)) && /Weekly bonus earned/.test(await text(p, ".hb-weekly-main")), "weekly goal met: Weekly goal complete! +45 XP (today was capped, so no +35)");
+      await clearToast(); toasts.length = 0;
+      await p.locator('.hb-weekly-main [data-act="session"][data-on="0"]').click(); await waitIdle(p); await sleep(300);
+      x = await st();
+      ok(!x.week.earned && x.total === t0 && !toasts.some((t) => /XP/.test(t)), "weekly undo below target: the 45 goes back quietly");
+    } else ok(true, "weekly bonus in the page: not reachable today (" + wk.need + " sessions still needed), covered by the logic and database tests");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
   console.log("7. Layout and accessibility");
   for (const [name, dev] of [["360", { viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ["390", PHONE], ["640 (1280 at 200% zoom)", { viewport: { width: 640, height: 450 } }], ["1280", DESK]]) {
     const { ctx, p, errors } = await open(b, { device: dev });
