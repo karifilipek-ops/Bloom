@@ -1,0 +1,250 @@
+// The in-page camera for progress photos (loaded only when "Take photo" is tapped). Video only, never the microphone.
+//   top: Close, the angle, the timer (Off / 3s / 5s / 10s, default 10s, remembered)
+//   bottom: flip camera, a large shutter, Guides, Silhouette
+//   - Guides: thin eye-level, knee-level and centre lines (framing guides, not detected body points). Eye and knee
+//     lines can be moved ("Move lines"), remembered per angle.
+//   - Silhouette: the person from your most recent saved photo of the SAME angle, as a white outline at ~20% opacity
+//     on a transparent background, made on this device (photo-silhouette.js), then kept so it's only made once.
+//   - Countdown with Cancel; one capture; Retake / Use photo; then more angles or Save.
+//   - Guides, silhouette, countdown and buttons are only on screen: the saved photo is the clean camera image (3:4).
+//   - The camera stops when you leave, close, or the page goes to the background; a countdown is cancelled then.
+(function () {
+  var NAME = { front: "Front", side: "Side", back: "Back" }, ORDER = ["front", "side", "back"];
+  var TIMERS = [0, 3, 5, 10], TKEY = "bm.photo.timer", GKEY = "bm.photo.guides", GDEF = { eye: 0.12, knee: 0.74 };
+  var el = null, o = null, st = null;
+
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function guides(angle) { var g = get(GKEY, {}); return Object.assign({}, GDEF, g[angle] || {}); }
+  function saveGuides(angle, v) { var g = get(GKEY, {}); g[angle] = v; put(GKEY, g); }
+
+  function open(opts) {
+    o = opts;
+    var t = get(TKEY, 10);
+    st = { angle: opts.angle || "front", facing: "user", stream: null, timer: TIMERS.indexOf(t) >= 0 ? t : 10, count: 0, tick: null, review: null, shots: [],
+      guides: get("bm.photo.showGuides", true), sil: false, silState: "", silCanvas: null, silFor: null, moving: false, menu: false, ask: false, saving: false, msg: "", savedMsg: "" };
+    el = document.createElement("div");
+    el.className = "cam ph-no-capture";
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Camera");
+    document.body.appendChild(el); document.documentElement.classList.add("cam-on");
+    el.addEventListener("click", onClick);
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("keydown", onKey);
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("resize", drawSil);
+    render(); start();
+  }
+
+  // ---------- the camera stream ----------
+  function start() {
+    stop();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { st.msg = "nocam"; render(); return; }
+    st.msg = "";
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: st.facing, width: { ideal: 1440 }, height: { ideal: 1920 } } }).then(function (s) {
+      if (!el) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      st.stream = s;
+      render();
+    }, function (e) {
+      st.msg = e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "denied" : e && (e.name === "NotFoundError" || e.name === "OverconstrainedError") ? "nocam" : "error";
+      render();
+    });
+  }
+  function stop() {
+    cancelCount();
+    if (st && st.stream) { st.stream.getTracks().forEach(function (t) { t.stop(); }); st.stream = null; }
+  }
+  function onVis() { if (!el) return; if (document.hidden) { stop(); render(); } else if (!st.review) start(); }
+  function close(force) {
+    if (!force && st.shots.length && !st.ask) { st.ask = true; render(); return; }
+    stop();
+    document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", stop); window.removeEventListener("resize", drawSil);
+    st.shots.forEach(function (s) { URL.revokeObjectURL(s.url); });
+    if (el) el.remove(); el = null; document.documentElement.classList.remove("cam-on");
+  }
+
+  // ---------- timer and capture ----------
+  function shutter() {
+    if (!st.stream || st.count) return;
+    if (!st.timer) return capture();
+    st.count = st.timer; render();
+    st.tick = setInterval(function () {
+      st.count--;
+      if (st.count <= 0) { cancelCount(); capture(); return; }
+      var c = el && el.querySelector(".cam-n"); if (c) c.textContent = st.count;
+    }, 1000);
+  }
+  function cancelCount() { if (st && st.tick) { clearInterval(st.tick); st.tick = null; } if (st) st.count = 0; }
+  // the clean frame: the 3:4 area shown on screen, from the video itself (not mirrored, nothing drawn on it)
+  function capture() {
+    var v = el && el.querySelector("video"); if (!v || !v.videoWidth) { render(); return; }
+    var vw = v.videoWidth, vh = v.videoHeight, sw = vw, sh = vh, sx = 0, sy = 0;
+    if (vw / vh > 3 / 4) { sw = vh * 3 / 4; sx = (vw - sw) / 2; } else { sh = vw * 4 / 3; sy = (vh - sh) / 2; }
+    var oh = Math.min(1920, Math.round(sh)), ow = Math.round(oh * 3 / 4), c = document.createElement("canvas");
+    c.width = ow; c.height = oh; c.getContext("2d").drawImage(v, sx, sy, sw, sh, 0, 0, ow, oh);
+    c.toBlob(function (b) {
+      if (!b || !el) return;
+      st.review = { blob: b, url: URL.createObjectURL(b) }; stop(); render();
+    }, "image/jpeg", 0.92);
+  }
+  function usePhoto() {
+    var r = st.review; st.review = null;
+    st.shots = st.shots.filter(function (s) { return s.angle !== st.angle; }).concat([{ angle: st.angle, blob: r.blob, url: r.url }]);
+    if (!o.fixed) { var next = ORDER.filter(function (a) { return !st.shots.some(function (s) { return s.angle === a; }); })[0]; if (next) setAngle(next); }
+    start(); render();
+  }
+  function retake() { URL.revokeObjectURL(st.review.url); st.review = null; start(); render(); }
+  function saveAll() {
+    if (st.saving || !st.shots.length) return;
+    st.saving = true; st.savedMsg = ""; render();
+    o.save(st.shots.map(function (s) { return { angle: s.angle, blob: s.blob }; })).then(function (res) {
+      var bad = res.filter(function (r) { return !r.ok; }).map(function (r) { return r.angle; });
+      st.saving = false;
+      if (!bad.length) { st.shots = []; close(true); if (window.BMAuth && BMAuth.toast) BMAuth.toast("Photos saved."); return; }
+      st.shots = st.shots.filter(function (s) { return bad.indexOf(s.angle) >= 0; });
+      st.savedMsg = "Couldn’t save " + bad.map(function (a) { return NAME[a].toLowerCase(); }).join(" and ") + ". Check your connection and tap Save again.";
+      render();
+    });
+  }
+
+  // ---------- silhouette ----------
+  function setAngle(a) { st.angle = a; st.silCanvas = null; st.silFor = null; if (st.sil) loadSil(); }
+  function loadSil() {
+    var angle = st.angle; st.silState = "loading"; render();
+    o.previous(angle).then(function (prev) {
+      if (st.angle !== angle || !st.sil) return;
+      if (!prev) { st.silState = "none"; render(); return; }
+      var job = prev.maskUrl ? prev.maskUrl.then(BMSilhouette.fromMaskUrl) : BMSilhouette.fromPhoto(prev.url).then(function (cv) {
+        BMSilhouette.toBlob(cv).then(function (b) { return o.saveMask(prev.photo, b); }).catch(function () {});   // keep it for next time
+        return cv;
+      });
+      return job.then(function (cv) {
+        if (st.angle !== angle) return;
+        st.silCanvas = cv; st.silFor = prev.photo; st.silState = "on"; render();
+      });
+    }).catch(function (e) { if (st.angle !== angle) return; st.silState = e && e.noPerson ? "noperson" : "failed"; render(); });
+  }
+  // draw the outline into the 3:4 preview the way the photo itself is shown (cover + its saved adjustment)
+  function drawSil() {
+    var cv = el && el.querySelector(".cam-sil"); if (!cv) return;
+    var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!st.sil || st.silState !== "on" || !st.silCanvas) return;
+    var m = st.silCanvas, W = cv.width, H = cv.height, k = Math.max(W / m.width, H / m.height), a = (st.silFor && st.silFor.adjust) || {};
+    ctx.save(); ctx.translate(W / 2 + (+a.x || 0) * W, H / 2 + (+a.y || 0) * H); ctx.rotate((+a.r || 0) * Math.PI / 180); ctx.scale(+a.s || 1, +a.s || 1);
+    ctx.drawImage(m, -m.width * k / 2, -m.height * k / 2, m.width * k, m.height * k); ctx.restore();
+  }
+
+  // ---------- guides: moving the eye and knee lines ----------
+  var dragLine = null;
+  function onDown(e) {
+    var h = e.target.closest && e.target.closest(".cam-hd"); if (!h) return;
+    dragLine = h.dataset.line; h.setPointerCapture(e.pointerId); e.preventDefault();
+    h.addEventListener("pointermove", onMove); h.addEventListener("pointerup", onUp, { once: true }); h.addEventListener("pointercancel", onUp, { once: true });
+  }
+  function onMove(e) {
+    var stage = el.querySelector(".cam-stage").getBoundingClientRect(), y = Math.max(0.03, Math.min(0.97, (e.clientY - stage.top) / stage.height));
+    var g = guides(st.angle); g[dragLine] = +y.toFixed(3);
+    if (g.eye > g.knee - 0.1) { if (dragLine === "eye") g.eye = g.knee - 0.1; else g.knee = g.eye + 0.1; }
+    saveGuides(st.angle, g); placeLines();
+  }
+  function onUp(e) { dragLine = null; e.target.removeEventListener("pointermove", onMove); }
+  function placeLines() { var g = guides(st.angle); el.querySelectorAll("[data-line]").forEach(function (n) { n.style.top = (g[n.dataset.line] * 100) + "%"; }); }
+  function onKey(e) {
+    var h = e.target.classList && e.target.classList.contains("cam-hd") ? e.target : null;
+    if (h && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault(); var g = guides(st.angle); g[h.dataset.line] = Math.max(0.03, Math.min(0.97, g[h.dataset.line] + (e.key === "ArrowUp" ? -0.01 : 0.01)));
+      saveGuides(st.angle, g); placeLines(); return;
+    }
+    if (e.key === "Escape") { e.preventDefault(); if (st.count) { cancelCount(); render(); } else if (st.menu) { st.menu = false; render(); } else close(); }
+  }
+
+  // ---------- events ----------
+  function onClick(e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    switch (b.dataset.a) {
+      case "close": return close();
+      case "discard": return close(true);
+      case "keep": st.ask = false; render(); return;
+      case "angle": if (!o.fixed) { var i = ORDER.indexOf(st.angle); setAngle(ORDER[(i + 1) % 3]); render(); } return;
+      case "timer": st.timer = TIMERS[(TIMERS.indexOf(st.timer) + 1) % TIMERS.length]; put(TKEY, st.timer); render(); return;
+      case "shutter": return shutter();
+      case "cancel": cancelCount(); render(); return;
+      case "flip": st.facing = st.facing === "user" ? "environment" : "user"; start(); render(); return;
+      case "guides": st.menu = !st.menu; render(); return;
+      case "g-toggle": st.guides = !st.guides; put("bm.photo.showGuides", st.guides); if (!st.guides) st.moving = false; render(); return;
+      case "g-move": st.guides = true; st.moving = !st.moving; st.menu = false; render(); return;
+      case "g-done": st.moving = false; render(); return;
+      case "g-reset": saveGuides(st.angle, Object.assign({}, GDEF)); render(); return;
+      case "sil": st.sil = !st.sil; if (st.sil && !st.silCanvas) loadSil(); else render(); return;
+      case "retake": return retake();
+      case "use": return usePhoto();
+      case "save": return saveAll();
+      case "upload": close(true); o.upload(); return;
+      case "retry": start(); return;
+    }
+  }
+
+  function render() {
+    if (!el) return;
+    var g = guides(st.angle), mirror = st.facing === "user";
+    var silTxt = { loading: "Making silhouette…", none: "Available after your first " + NAME[st.angle].toLowerCase() + " photo.", failed: "Silhouette unavailable", noperson: "Silhouette unavailable: no person found in your last " + NAME[st.angle].toLowerCase() + " photo." }[st.silState] || "";
+    var msgs = {
+      denied: "Camera access is off. Allow the camera for this site in your browser settings, or upload photos instead.",
+      nocam: "No camera was found on this device. You can upload photos instead.",
+      error: "The camera couldn’t start. Try again, or upload photos instead."
+    };
+    var top = '<button type="button" class="cam-b" data-a="close" aria-label="Close camera">&times;</button>' +
+      '<button type="button" class="cam-pill" data-a="angle"' + (o.fixed ? " disabled" : "") + ' aria-label="Angle: ' + NAME[st.angle] + (o.fixed ? "" : ". Tap to change") + '">' + NAME[st.angle] + (o.exists(st.angle) ? " <small>replaces today’s</small>" : "") + "</button>" +
+      '<button type="button" class="cam-pill" data-a="timer" aria-label="Timer: ' + (st.timer ? st.timer + " seconds" : "off") + '. Tap to change">' + (st.timer ? "Timer " + st.timer + "s" : "Timer off") + "</button>";
+    var ov = "";
+    if (st.guides && !st.review) {
+      ov += '<div class="cam-guides' + (st.moving ? " moving" : "") + '" aria-hidden="' + !st.moving + '"><div class="cam-v"><span>Center</span></div>' +
+        ["eye", "knee"].map(function (k) {
+          return '<div class="cam-h" data-line="' + k + '" style="top:' + (g[k] * 100) + '%"><span>' + (k === "eye" ? "Eyes" : "Knees") + "</span>" +
+            (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="Move the ' + (k === "eye" ? "eye" : "knee") + ' line (arrow keys)"></button>' : "") + "</div>";
+        }).join("") + "</div>";
+    }
+    if (st.count) ov += '<div class="cam-count"><span class="cam-n" aria-live="assertive">' + st.count + '</span><button type="button" class="cam-cancel" data-a="cancel">Cancel</button></div>';
+    if (st.review) ov += '<img class="cam-shot" src="' + esc(st.review.url) + '" alt="The photo you just took">';
+    if (st.msg) ov += '<div class="cam-msg" role="alert"><p>' + esc(msgs[st.msg]) + '</p><div class="cam-msgb">' + (st.msg === "error" ? '<button type="button" class="cam-btn" data-a="retry">Try again</button>' : "") + '<button type="button" class="cam-btn" data-a="upload">Upload photos</button></div></div>';
+    if (st.ask) ov += '<div class="cam-msg" role="alert"><p>Discard ' + st.shots.length + (st.shots.length === 1 ? " photo" : " photos") + ' you haven’t saved?</p><div class="cam-msgb"><button type="button" class="cam-btn" data-a="keep">Keep</button><button type="button" class="cam-btn ghost" data-a="discard">Discard</button></div></div>';
+    var rest = "";
+    if (st.sil && silTxt) rest += '<p class="cam-note" role="status">' + esc(silTxt) + "</p>";
+    if (st.moving) rest += '<p class="cam-note">Drag the Eyes and Knees lines into place. <button type="button" class="cam-link" data-a="g-reset">Reset</button> <button type="button" class="cam-link" data-a="g-done">Done</button></p>';
+    if (st.menu) rest += '<div class="cam-menu" role="group" aria-label="Guides"><button type="button" class="cam-btn" data-a="g-toggle" aria-pressed="' + st.guides + '">' + (st.guides ? "Hide lines" : "Show lines") + '</button><button type="button" class="cam-btn" data-a="g-move">Move lines</button></div>';
+    if (st.review) {
+      rest += '<div class="cam-bottom review"><button type="button" class="cam-btn ghost" data-a="retake">Retake</button><button type="button" class="cam-btn" data-a="use">Use photo</button></div>';
+    } else {
+      rest += '<div class="cam-bottom"><button type="button" class="cam-b" data-a="flip" aria-label="Switch camera">&#8646;</button>' +
+        '<button type="button" class="cam-shutter" data-a="shutter" aria-label="Take ' + NAME[st.angle].toLowerCase() + ' photo' + (st.timer ? " in " + st.timer + " seconds" : "") + '"' + (st.stream && !st.count ? "" : " disabled") + "></button>" +
+        '<div class="cam-tg"><button type="button" class="cam-b sm" data-a="guides" aria-expanded="' + st.menu + '" aria-pressed="' + st.guides + '">Guides</button>' +
+        '<button type="button" class="cam-b sm" data-a="sil" aria-pressed="' + st.sil + '">Silhouette</button></div></div>';
+    }
+    if (st.shots.length && !st.review) {
+      rest += '<div class="cam-tray"><ul>' + ORDER.map(function (a) {
+        var s = st.shots.filter(function (x) { return x.angle === a; })[0];
+        return "<li" + (s ? ' class="on"' : "") + ">" + (s ? '<img src="' + esc(s.url) + '" alt="">' : "<span></span>") + "<small>" + NAME[a] + (s && o.exists(a) ? " (replaces)" : "") + "</small></li>";
+      }).join("") + "</ul>" + (st.savedMsg ? '<p class="cam-note" role="alert">' + esc(st.savedMsg) + "</p>" : "") +
+        '<button type="button" class="cam-btn" data-a="save"' + (st.saving ? " disabled" : "") + ">" + (st.saving ? "Saving…" : "Save " + st.shots.length + (st.shots.length === 1 ? " photo" : " photos")) + "</button></div>";
+    }
+    // the video element stays put (no flicker); only the layers around it are redrawn
+    if (!el.querySelector(".cam-stage")) {
+      el.innerHTML = '<div class="cam-top"></div><div class="cam-stage"><video playsinline muted autoplay></video><canvas class="cam-sil" aria-hidden="true"></canvas><div class="cam-ov"></div></div><div class="cam-rest"></div>';
+    }
+    var focusA = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.a : null;
+    el.querySelector(".cam-top").innerHTML = top;
+    el.querySelector(".cam-ov").innerHTML = ov;
+    el.querySelector(".cam-rest").innerHTML = rest;
+    var v = el.querySelector("video"), cv = el.querySelector(".cam-sil");
+    v.classList.toggle("mirror", mirror); cv.classList.toggle("mirror", mirror); v.hidden = !!st.review;
+    if (st.stream && v.srcObject !== st.stream) { v.srcObject = st.stream; v.play().catch(function () {}); }
+    if (!st.stream && v.srcObject) v.srcObject = null;
+    if (focusA) { var f = el.querySelector('[data-a="' + focusA + '"]'); if (f) f.focus(); }
+    drawSil();
+  }
+
+  window.BMCamera = { open: open, _state: function () { return st; } };
+})();

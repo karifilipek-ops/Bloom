@@ -233,7 +233,8 @@
     html += "</div>" + wrapExtras(extraRows("stats")) + '<p class="pf-note">Tap a stat to see its history. &ldquo;Entered&rdquo; is a number you typed in. &ldquo;Estimated&rdquo; is calculated from it.</p></section>';
 
     html += '<button type="button" class="btn pf-log" data-act="log">Log today&rsquo;s weight</button>';
-    if (A.staging) html += '<p class="pf-center pf-more"><a class="pf-custom" href="/body-measurements/">Body measurements &#9656;</a></p>';   // test site only for now
+    // test site only for now: measurements (a sheet on this page) and progress photos (their own page)
+    if (A.staging) html += '<div class="pf-more2"><button type="button" class="btn" data-act="measure">Log measurements</button><a class="btn" href="/progress-photos/">Progress photos</a></div>';
     html += '<p class="pf-account"><button type="button" class="pf-link" data-act="out">Sign out</button>' +
       '<button type="button" class="pf-link" data-act="delete">Delete my account</button></p>';
     root.innerHTML = html;
@@ -338,6 +339,15 @@
     }
   }
 
+  // ---------- log measurements (test site): loads the sheet's code the first time ----------
+  var measureLoad = null;
+  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function openMeasure(opts) {
+    if (!A.staging) return;
+    measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
+    measureLoad.then(function () { window.BMMeasurePanel.open(A, opts); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
+  }
+
   // ---------- log today's weight ----------
   var logDlg = null;
   function openLog() {
@@ -432,10 +442,25 @@
     delDlg.showModal();
     delDlg.querySelector("#pf-confirm").focus();
   }
+  // Progress photo files (test site) live in Storage, which SQL can't delete: remove the account's folder first.
+  // If that fails, the account isn't deleted either (nothing is left half done).
+  function wipePhotos(c) {
+    if (!A.staging || !c.storage) return Promise.resolve();
+    var bucket = c.storage.from("progress-photos"), uid = A.user().id;
+    function round() {
+      return bucket.list(uid, { limit: 1000 }).then(function (r) {
+        if (r.error) { if (/not found/i.test(r.error.message || "")) return; throw r.error; }
+        var names = (r.data || []).filter(function (o) { return o && o.name; }).map(function (o) { return uid + "/" + o.name; });
+        if (!names.length) return;
+        return bucket.remove(names).then(function (d) { if (d.error) throw d.error; return round(); });
+      });
+    }
+    return round();
+  }
   function deleteAccount(btn) {
     btn.disabled = true; btn.textContent = "Deleting…";
     A.client().then(function (c) {
-      return c.rpc("delete_my_account").then(function (r) {
+      return wipePhotos(c).then(function () { return c.rpc("delete_my_account"); }).then(function (r) {
         if (r.error) throw r.error;
         A.forget();
         try { sessionStorage.setItem("bm.toast", "Your account and all your data were deleted."); } catch (e) {}
@@ -456,6 +481,7 @@
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
     if (act === "log") openLog();
+    if (act === "measure") openMeasure();
     if (act === "goal-edit") { ui.editingGoal = true; render(); var i = root.querySelector("#pf-goal-in"); if (i) i.focus(); }
     if (act === "goal-cancel") { ui.editingGoal = false; render(); }
     if (act === "goal-clear") setGoal(null, null);
@@ -470,6 +496,8 @@
   function start2() {
     load().then(function () {
       render(); checkFirstFills();
+      var q = new URLSearchParams(location.search);       // /profile/?open=measurements (from the old measurements link)
+      if (q.get("open") === "measurements") { history.replaceState(history.state, "", location.pathname); openMeasure(); }
       var saved = false;                               // just saved the character on the customize screen: happy
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && av) av.happy();

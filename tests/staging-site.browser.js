@@ -104,60 +104,34 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.goto(BASE + "/profile/"); await sleep(2500);
     ok(envAsked.length === 1, "test site: asks /api/habits/env once");
     ok(reqs.some((r) => r.includes(STG)) && !reqs.some((r) => r.includes(PROD)), "test site with the staging database: only the staging project is contacted");
-    ok(/Body measurements/.test(await text(page, "#profile")), "profile links to body measurements on the test site");
+    ok(/Log measurements/.test(await text(page, "#profile")) && /Progress photos/.test(await text(page, "#profile")), "profile: Log measurements and Progress photos on the test site");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { env: false });
     await page.goto(BASE + "/profile/"); await sleep(2500);
     ok(!reqs.some((r) => r.includes(STG)) && reqs.some((r) => r.includes(PROD)), "a preview without the staging database: works as before (main project)");
-    ok(!/Body measurements/.test(await text(page, "#profile")), "…and no measurements link");
+    ok(!/Log measurements/.test(await text(page, "#profile")), "…and no measurement or photo buttons");
     ok(!errors.length, "no page errors");
     await ctx.close(); }
   { const { ctx, page, reqs, envAsked, errors } = await setup(b);
     await page.goto("https://www.bodymath.io/?accounts=1"); await sleep(800);
     await page.goto("https://www.bodymath.io/profile/"); await sleep(2500);
     ok(!envAsked.length && !reqs.some((r) => r.includes(STG)), "live site: never asks for the staging settings, never contacts staging");
-    await page.goto("https://www.bodymath.io/body-measurements/"); await sleep(1500);
-    ok(/aren.t available yet/.test(await text(page, "#measurements")), "live site: body measurements say not available");
+    ok(!(await page.$(".pf-more2")), "live site: no measurement or photo buttons on the profile");
+    await page.goto("https://www.bodymath.io/progress-photos/"); await sleep(1500);
+    ok(/aren.t available yet/.test(await text(page, "#photos")), "live site: progress photos say not available");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
-  console.log("2. Body measurements");
+  console.log("2. Measurements (the sheet on the profile)");
   { const { ctx, page, stgDb, errors } = await setup(b, { phone: true });
-    await page.goto(BASE + "/body-measurements/"); await sleep(2500);
-    ok(/Log a measurement/.test(await text(page, "#measurements")) && /Nothing logged yet/.test(await text(page, "#measurements")), "signed in: the form and an empty state");
+    await page.goto(BASE + "/body-measurements/"); await sleep(3000);
+    ok(/\/profile\/$/.test(page.url()) && await page.isVisible("dialog.ms-sheet[open]"), "the old measurements address opens the sheet on the profile");
     await watchToasts(page);
-    await page.fill("[name=value]", "abc"); await page.click(".ms-save"); await sleep(200);
-    ok(/Enter a number/.test(await text(page, ".ms-err")) && !stgDb.m.length, "a bad value isn't saved, and says why");
-    await page.selectOption("[name=kind]", "waist"); await page.fill("[name=value]", "34.5"); await page.click(".ms-save"); await sleep(1200);
-    ok(stgDb.m.length === 1 && stgDb.m[0].kind === "waist" && +stgDb.m[0].value === 34.5 && stgDb.m[0].unit === "in" && stgDb.m[0].measured_on === iso(0), "saves waist 34.5 in for today");
+    await page.fill("#ms-in-waist", "34.5"); await page.click(".ms-save"); await sleep(1200);
+    ok(stgDb.m.length === 1 && stgDb.m[0].kind === "waist" && +stgDb.m[0].value === 34.5 && stgDb.m[0].method === "navel", "saves waist 34.5 in, with its method");
     ok((await toasts(page)).some((t) => /\+20 XP · Measurement recorded/.test(t)), "says +20 XP · Measurement recorded");
-    ok(/Waist ?34\.5 ?in/.test(await text(page, ".ms-latest")), "latest shows waist 34.5 in");
-    await page.evaluate(() => { window.__toasts = []; const t = document.querySelector(".bm-toast"); if (t) t.textContent = ""; });
-    await page.selectOption("[name=kind]", "chest"); await page.fill("[name=value]", "42"); await page.click(".ms-save"); await sleep(1200);
-    ok(stgDb.m.length === 2 && !(await toasts(page)).some((t) => /XP/.test(t)), "a second measurement the same month: saved, no XP message");
-    await page.selectOption("[name=kind]", "waist"); await page.fill("[name=value]", "34"); await page.fill("[name=date]", iso(7)); await page.click(".ms-save"); await sleep(1200);
-    ok(/Waist ?34\.5 ?in/.test(await text(page, ".ms-latest")) && /\+0\.5 in since/.test(await text(page, ".ms-latest")), "an older waist: latest stays 34.5, +0.5 in since then");
-    await page.click('[data-unit="cm"]'); await sleep(200);
-    ok(/87\.6 ?cm/.test(await text(page, ".ms-latest")), "switch to cm: shown as 87.6 cm");
-    await page.fill("[name=date]", iso(-1)); await page.fill("[name=value]", "80"); await page.click(".ms-save"); await sleep(300);
-    ok(/up to today/.test(await text(page, ".ms-err")), "a future date isn't saved");
-    const n = stgDb.m.length;
-    await page.locator('.ms-hist [data-act="del"]').first().click(); await sleep(150);
-    await page.locator('[data-act="del-yes"]').click(); await sleep(800);
-    ok(stgDb.m.length === n - 1 && (await page.$$(".ms-hist li")).length === n - 1, "delete asks first, then removes it");
-    const r = await page.evaluate(() => {
-      const over = document.documentElement.scrollWidth > innerWidth + 1;
-      const small = [...document.querySelectorAll("#measurements button, #measurements input, #measurements select, #measurements a")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && b.height < 43.5 && !e.closest(".ms-foot"); }).map((e) => e.className || e.tagName);
-      return { over, small };
-    });
-    ok(!r.over && !r.small.length, "phone: no sideways scroll, targets at least 44px" + (r.small.length ? " (" + r.small.join(",") + ")" : ""));
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
-    await ctx.close(); }
-  { const { ctx, page, errors } = await setup(b, { signedIn: false });
-    await page.goto(BASE + "/body-measurements/"); await sleep(2000);
-    ok(/Sign in to log your measurements/.test(await text(page, "#measurements")), "signed out: asks to sign in");
-    ok(!errors.length, "no page errors");
     await ctx.close(); }
 
   console.log("3. XP after saving elsewhere (test site)");

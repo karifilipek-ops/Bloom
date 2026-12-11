@@ -9,3 +9,4 @@ node_modules/
 
 # private Habits test: local staging keys (never commit)
 .env.habits.local
+tests/.cache/

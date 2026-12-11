@@ -154,6 +154,20 @@ test site, and earlier test data from the production project doesn't come along.
 - **Cutover**: accounts that exist when 006 first runs get the profile and first-result rewards once if they already
   have them; their weight and measurement history is not paid out.
 
+## Measurements and progress photos (007_photos_measurements.sql)
+
+- **Log measurements** (a sheet on the profile) and **Progress photos** (`/progress-photos/`), on the test site only.
+  The habit tracker and the weight tracker aren't changed; these only READ weight_log and use trend.js for trend weight.
+- body_measurements gets `side` and `method`, so readings taken differently aren't mixed into one chart or change.
+- Photos: `progress_photo_sessions` (one per date) and `progress_photos` (front/side/back, one each per session), and a
+  private Storage bucket `progress-photos` (10 MB, images only). Rows and files are owner-only, also for direct API
+  requests; the page uses short-lived signed links. Files sit in a folder named after the account id; deleting an
+  account removes that folder first (Storage can't be cleared from SQL), then the rows go with the account.
+- The camera's silhouette runs MediaPipe Image Segmenter (DeepLab v3) in the browser, loaded from jsDelivr and Google's
+  model store only when switched on; the photo never leaves the device for this. The outline is kept as a PNG mask
+  next to the photo so it's made once.
+- Included in `setup-all.sql`: run the updated file again in this project's SQL Editor (safe to re-run).
+
 ## Local testing (no phone)
 
 ```bash

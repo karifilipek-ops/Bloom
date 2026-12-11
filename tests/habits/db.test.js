@@ -44,6 +44,15 @@ try {
     const untouched = asPg(["psql", "-tAX", GDB, "-c", "select to_regclass('public.habits') is null"]).trim() === "t";
     out += (refused && untouched ? "t" : "f") + "|setup-all.sql: refuses a production-like database and changes nothing\n";
   } finally { asPg(["dropdb", GDB]); }
+  // progress photos and measurement details (007), with a stand-in for Supabase Storage
+  const PDB = DB + "_ph";
+  asPg(["createdb", PDB]);
+  try {
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", PDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
+      fs.readdirSync(path.join(root, "supabase/migrations")).sort().map((f) => read("supabase/migrations/" + f)).join("\n") +
+      read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/006_xp_rewards.sql") +
+      read("supabase/staging/habits/007_photos_measurements.sql") + read("supabase/staging/habits/007_photos_measurements.sql") + read("tests/habits/photos.test.sql"));
+  } finally { asPg(["dropdb", PDB]); }
   // XP rewards (006): the main site's account tables in the same project, accounts from before 006, then 006 twice
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
