@@ -116,6 +116,6 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 The target is WCAG 2.2 AA on every page. Patterns already in place that must keep working:
 - Animations have reduced-motion fallbacks (typing, footer scenes, loader, hero).
-- Tap targets are 48px on phones.
+- Tap targets are 48px on phones for calculator controls. The few current exceptions are listed in DESIGN.md's Accessibility section.
 - Tabs, toggles and results use labelled ARIA state and live regions.
 - Explanations use plain language for a broad, non-specialist audience.

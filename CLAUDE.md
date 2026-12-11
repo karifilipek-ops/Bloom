@@ -1,0 +1,44 @@
+# Bodymath: instructions for Claude
+
+Bodymath.io: free fitness calculators. The site is plain HTML, CSS and JS with no build step (see `README.md`). Serve it locally with `python3 -m http.server 8000`.
+
+## Sources of truth (read before any UI/UX work)
+- `PRODUCT.md`: who it's for, purpose, positioning, voice, constraints, evidence. Never invent credentials, numbers or testimonials.
+- `DESIGN.md`: the visual system. Every rule is tagged **[Principle]** (permanent), **[Default]** (strong default, improvable), **[Calculator]** (calculator pages only) or **[Legacy]** (an exception: never copy it). Bodymath's identity in DESIGN.md beats generic advice from any plugin.
+- `.impeccable/design.json`: generated from DESIGN.md. After editing DESIGN.md, run `python3 tools/design/build-design-json.py .`. Never edit the JSON by hand.
+- Tiny (pixel mascot): art and motion come only from `tools/tiny/` (see its README). Never redraw him.
+
+## Needs Tony's explicit approval first
+- Adding, removing or swapping fonts, or changing type on existing interfaces.
+- Redesigning or restyling existing pages. That includes fixing the [Legacy] items and the accessibility gaps listed in DESIGN.md.
+- New brand-level color tokens, and changes to established characters.
+- Merging branches, deploying, or anything that touches production. Work only on the session's branch.
+
+## Design workflow
+Match the effort to the change:
+- **Small fix** (copy, a spacing nudge, a bug): Build → Inspect.
+- **New component or section:** Understand → Build → Inspect → Critique → Refine.
+- **Major new feature or redesign:** every step, including the three directions and Tony's approval before building.
+
+1. **Understand.** Read PRODUCT.md, DESIGN.md and the neighbouring code and components. State what the visitor is trying to do. Note which patterns to preserve and where there's room to improve.
+2. **Research.** Use UI/UX Pro Max for patterns, usability rules and layout approaches. Look at exceptional real products when useful; Krillion.io is the standing reference. Use research to inform original, Bodymath-native solutions, never to copy.
+3. **Design.** Use Frontend Design for creative direction and originality, and Impeccable for quality and refinement (`shape` gives you a brief before any code). For major work, present at least **three genuinely distinct directions**. They must differ in composition, hierarchy, visual language or interaction, not just color. Give each a stated reason, then **wait for Tony to pick one**.
+4. **Build.** Mobile-first, responsive, accessible (WCAG 2.2 AA, 48px targets), performant, consistent, with real interaction states. Reuse components where they fit, but build a better one when quality needs it. Read Impeccable's `reference/craft-floor.md` before UI edits.
+5. **Inspect.** Look at the rendered result in Playwright, never just the code (recipe below). Check phone and desktop, after entrance animations settle. Test the interactive states (tap, focus, selected, open, error, loading/empty), transitions and reduced motion. Run Impeccable's detector on changed files, and axe-core for accessibility.
+6. **Critique.** Run Impeccable `critique` as a senior product designer and art director. Cover hierarchy, composition and spacing, typography, color intent, interaction, information density, accessibility, brand consistency, originality, iconography and polish. Assume the first version is not the best one.
+7. **Refine.** Fix the meaningful weaknesses and inspect again. Working is not the same as finished. When you report back, say what you verified and how.
+
+## Skills (all three verified working in a cloud session, 2026-12-11)
+Load them with the Skill tool; Tony can also type them as slash commands. A skill counts as used only when it has actually loaded and run, not because its name appears in a prompt.
+- **Impeccable:** `impeccable:impeccable` with a subcommand such as `shape`, `critique`, `audit`, `polish`, `layout`, `typeset`, `animate` or `document` (`/impeccable:impeccable critique <page>`). Its first run in a session executes `scripts/impeccable context`; follow what it prints. Useful script verbs: `detect --json --changed` and `shot <url> --viewport WxH`.
+- **UI/UX Pro Max:** `ui-ux-pro-max:ui-ux-pro-max`, then `python3 <skill dir>/scripts/search.py "<2-5 terms>" --domain ux|style|color|typography|chart|icons` (the skill prints its own directory). **Never use `--persist`**: it creates a competing `design-system/MASTER.md`, and DESIGN.md is the only design system. Treat its results as input. For example, it suggests sans-serif minimalism for "retro pixel", which Bodymath rejects.
+- **Frontend Design:** `frontend-design:frontend-design`. Some of its generic "AI tells" are deliberate Bodymath choices: caps on buttons and keys, and a pixel monospace for data. Keep them.
+- **If a skill is missing:** say so plainly, then follow DESIGN.md and this workflow by hand (do your own critique against the Impeccable dimensions above). If Playwright fails, use `impeccable shot`.
+
+## Inspecting with Playwright
+- Chromium and Playwright are preinstalled in cloud sessions. `require('playwright')` works from any folder. Don't run `playwright install`. Put scripts and screenshots in the scratchpad, not the repo.
+- Serve the repo (`python3 -m http.server 8765 &`), then open `http://localhost:8765/<page>/`.
+- **Settle before you capture.** Pages fade in once their fonts are ready, then the content steps in. The home page also plays the stats count-up and the typing line. Wait about 6 seconds, or use a context with `reducedMotion: 'reduce'` when you want the final state immediately.
+- **Viewports:** 390×844 (phone), 375 or 360 wide (small phone), and 1280×900 (desktop). Use `deviceScaleFactor: 1` for your own checks and 2 for screenshots Tony will see.
+- Calculators show results only after you fill the inputs and press Calculate. Do that, then check the results state.
+- **Fonts:** confirm real rendering with CDP `CSS.getPlatformFontsForNode`, not just the CSS declarations.

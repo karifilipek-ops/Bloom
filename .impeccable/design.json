@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T22:49:32+00:00",
+  "generatedAt": "2026-12-11T23:07:13+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -18,7 +18,8 @@
           "#c8cad2",
           "#eceef5"
         ],
-        "purpose": "Page background and the starfield base."
+        "purpose": "Page background and the starfield base.",
+        "tier": "principle"
       },
       "midnight-ink": {
         "role": "neutral",
@@ -34,7 +35,8 @@
           "#c9c8d9",
           "#ededfa"
         ],
-        "purpose": "All text, accent text included; info popover fill."
+        "purpose": "All text, accent text included; info popover fill.",
+        "tier": "principle"
       },
       "dusk-ink": {
         "role": "neutral",
@@ -50,7 +52,8 @@
           "#c5c9e0",
           "#ebedfe"
         ],
-        "purpose": "Secondary copy: descriptions, answer paragraphs, FAQ bodies."
+        "purpose": "Secondary copy: descriptions, answer paragraphs, FAQ bodies.",
+        "tier": "default"
       },
       "haze": {
         "role": "neutral",
@@ -66,7 +69,8 @@
           "#c6c9df",
           "#ebedfe"
         ],
-        "purpose": "Units, hints, slider end labels, the \".io\"."
+        "purpose": "Units, hints, end labels; passes AA on Paper and Island only.",
+        "tier": "default"
       },
       "far-star": {
         "role": "neutral",
@@ -82,7 +86,8 @@
           "#c6c9db",
           "#ebeefc"
         ],
-        "purpose": "Faintest text, home footnote."
+        "purpose": "[Legacy] Home footnote only (2.60:1 on sky); decorative, non-essential marks.",
+        "tier": "legacy"
       },
       "outline-ink": {
         "role": "neutral",
@@ -98,7 +103,8 @@
           "#cacaca",
           "#eeeeee"
         ],
-        "purpose": "Pixel icons and outlines on meters, bars and pins."
+        "purpose": "Pixel icons and outlines on meters, bars and pins.",
+        "tier": "default"
       },
       "island": {
         "role": "neutral",
@@ -114,7 +120,8 @@
           "#cacacd",
           "#eeeef1"
         ],
-        "purpose": "Calculator sections and the home panel."
+        "purpose": "Calculator sections and the home panel.",
+        "tier": "default"
       },
       "paper": {
         "role": "neutral",
@@ -130,7 +137,8 @@
           "#cacaca",
           "#eeeeee"
         ],
-        "purpose": "Tiles, inputs, toggles and cards inside an island."
+        "purpose": "Tiles, inputs, toggles and cards inside an island.",
+        "tier": "default"
       },
       "orbit-track": {
         "role": "neutral",
@@ -146,7 +154,8 @@
           "#c8cad3",
           "#edeef5"
         ],
-        "purpose": "Tab tracks, slider tracks, bar backgrounds."
+        "purpose": "Tab tracks, slider tracks, bar backgrounds.",
+        "tier": "default"
       },
       "hairline": {
         "role": "neutral",
@@ -162,7 +171,8 @@
           "#c8cad3",
           "#eceef5"
         ],
-        "purpose": "Table and divider lines on the daylight theme."
+        "purpose": "Table and divider lines on the daylight theme.",
+        "tier": "default"
       },
       "starlight-lavender": {
         "role": "primary",
@@ -178,7 +188,8 @@
           "#cac4f0",
           "#eeecfe"
         ],
-        "purpose": "The accent: selection, main action, the answer."
+        "purpose": "The accent: selection, main action, the answer.",
+        "tier": "principle"
       },
       "starlight-edge": {
         "role": "primary",
@@ -194,7 +205,8 @@
           "#c9c3f8",
           "#eeecff"
         ],
-        "purpose": "1px border on lavender things; selected border; answer card border."
+        "purpose": "1px border on lavender things; selected border; answer card border.",
+        "tier": "principle"
       },
       "starlight-lip": {
         "role": "primary",
@@ -210,7 +222,8 @@
           "#c7c3fb",
           "#edecfe"
         ],
-        "purpose": "Solid lip under lavender pressables; dropdown caret."
+        "purpose": "Solid lip under lavender pressables; dropdown caret.",
+        "tier": "principle"
       },
       "nebula-wash": {
         "role": "primary",
@@ -226,7 +239,8 @@
           "#cac9d2",
           "#eeedf5"
         ],
-        "purpose": "Pale lavender fill behind the answer and selected choices."
+        "purpose": "Pale lavender fill behind the answer and selected choices.",
+        "tier": "principle"
       },
       "dusk-lavender": {
         "role": "secondary",
@@ -242,7 +256,8 @@
           "#cdc5e3",
           "#f0ebfe"
         ],
-        "purpose": "Data color: BMR bar, loader monogram."
+        "purpose": "Data color: BMR bar, loader monogram.",
+        "tier": "default"
       },
       "comet-violet": {
         "role": "secondary",
@@ -258,7 +273,8 @@
           "#c2c5fd",
           "#ecedff"
         ],
-        "purpose": "Only light-purple text: the @trainbloom handle, VO2 test toggle."
+        "purpose": "[Legacy] Only light-purple text: @trainbloom handle (3.79:1 on sky, fails AA) and VO2 test toggle.",
+        "tier": "legacy"
       },
       "island-edge": {
         "role": "neutral",
@@ -273,7 +289,8 @@
           "#a0a3b6",
           "#c7c9d9",
           "#ebeefa"
-        ]
+        ],
+        "tier": "legacy"
       },
       "island-lip": {
         "role": "neutral",
@@ -288,7 +305,8 @@
           "#9fa3bb",
           "#c6c9dd",
           "#ebedfe"
-        ]
+        ],
+        "tier": "legacy"
       },
       "tile-edge": {
         "role": "neutral",
@@ -303,7 +321,8 @@
           "#a1a3b4",
           "#c8c9d7",
           "#eceef9"
-        ]
+        ],
+        "tier": "legacy"
       },
       "tile-lip": {
         "role": "neutral",
@@ -318,7 +337,8 @@
           "#a0a3b8",
           "#c7c9db",
           "#ebedfc"
-        ]
+        ],
+        "tier": "legacy"
       },
       "tile-hover": {
         "role": "neutral",
@@ -333,7 +353,8 @@
           "#9ea2c2",
           "#c5c9e3",
           "#ebedfe"
-        ]
+        ],
+        "tier": "legacy"
       },
       "tab-lip": {
         "role": "neutral",
@@ -348,7 +369,8 @@
           "#a0a3b8",
           "#c7c9db",
           "#ebedfc"
-        ]
+        ],
+        "tier": "default"
       },
       "tile-arrow": {
         "role": "neutral",
@@ -363,7 +385,8 @@
           "#a0a3b9",
           "#c6c9dc",
           "#ebedfc"
-        ]
+        ],
+        "tier": "default"
       },
       "quiet-edge": {
         "role": "neutral",
@@ -378,7 +401,8 @@
           "#a3a4a9",
           "#c9cace",
           "#eeeef1"
-        ]
+        ],
+        "tier": "calculator"
       },
       "quiet-lip": {
         "role": "neutral",
@@ -393,7 +417,8 @@
           "#a3a4aa",
           "#c9cacf",
           "#eeeef2"
-        ]
+        ],
+        "tier": "calculator"
       },
       "quiet-hover": {
         "role": "neutral",
@@ -408,7 +433,8 @@
           "#a3a4ac",
           "#c9cad0",
           "#edeef3"
-        ]
+        ],
+        "tier": "calculator"
       },
       "quiet-line": {
         "role": "neutral",
@@ -423,7 +449,8 @@
           "#a4a4a8",
           "#cacacd",
           "#eeeef1"
-        ]
+        ],
+        "tier": "calculator"
       },
       "field-edge": {
         "role": "neutral",
@@ -438,7 +465,8 @@
           "#a3a4aa",
           "#c9cacf",
           "#eeeef2"
-        ]
+        ],
+        "tier": "calculator"
       },
       "answer-underline": {
         "role": "neutral",
@@ -453,7 +481,8 @@
           "#a3a4aa",
           "#c9cacf",
           "#eeeef2"
-        ]
+        ],
+        "tier": "calculator"
       },
       "faq-divider": {
         "role": "neutral",
@@ -468,7 +497,8 @@
           "#a4a2b3",
           "#cac8d7",
           "#eeedf8"
-        ]
+        ],
+        "tier": "calculator"
       },
       "popover-text": {
         "role": "neutral",
@@ -483,7 +513,8 @@
           "#a5a3aa",
           "#cbc9cf",
           "#efeef2"
-        ]
+        ],
+        "tier": "default"
       },
       "flare-red": {
         "role": "signal",
@@ -498,7 +529,8 @@
           "#f37b7c",
           "#fdb5b3",
           "#ffe9e7"
-        ]
+        ],
+        "tier": "default"
       },
       "flare-wash": {
         "role": "signal",
@@ -513,7 +545,8 @@
           "#ada1a2",
           "#d2c7c9",
           "#f4eced"
-        ]
+        ],
+        "tier": "default"
       },
       "flare-edge": {
         "role": "signal",
@@ -528,7 +561,8 @@
           "#c4979d",
           "#e6bfc4",
           "#ffe8eb"
-        ]
+        ],
+        "tier": "default"
       },
       "flare-field": {
         "role": "signal",
@@ -543,7 +577,8 @@
           "#a8a3a4",
           "#cdc9ca",
           "#f1edee"
-        ]
+        ],
+        "tier": "default"
       },
       "status-certified": {
         "role": "status",
@@ -558,7 +593,8 @@
           "#7fb294",
           "#add6bd",
           "#d7f8e3"
-        ]
+        ],
+        "tier": "default"
       },
       "status-certified-bg": {
         "role": "status",
@@ -573,7 +609,8 @@
           "#9aa9a0",
           "#c2cec7",
           "#e8f1eb"
-        ]
+        ],
+        "tier": "default"
       },
       "status-certified-edge": {
         "role": "status",
@@ -588,7 +625,8 @@
           "#84b195",
           "#b1d5be",
           "#daf7e4"
-        ]
+        ],
+        "tier": "default"
       },
       "status-lab": {
         "role": "status",
@@ -603,7 +641,8 @@
           "#7faacf",
           "#accfee",
           "#e1f1ff"
-        ]
+        ],
+        "tier": "default"
       },
       "status-lab-bg": {
         "role": "status",
@@ -618,7 +657,8 @@
           "#9ba6af",
           "#c3ccd3",
           "#e8f0f5"
-        ]
+        ],
+        "tier": "default"
       },
       "status-lab-edge": {
         "role": "status",
@@ -633,7 +673,8 @@
           "#89a9c2",
           "#b4cee3",
           "#e1f1fe"
-        ]
+        ],
+        "tier": "default"
       },
       "status-previous": {
         "role": "status",
@@ -648,7 +689,8 @@
           "#bda071",
           "#dfc7a0",
           "#ffeccd"
-        ]
+        ],
+        "tier": "default"
       },
       "status-previous-bg": {
         "role": "status",
@@ -663,7 +705,8 @@
           "#aca491",
           "#d1caba",
           "#f3eee1"
-        ]
+        ],
+        "tier": "default"
       },
       "status-previous-edge": {
         "role": "status",
@@ -678,7 +721,8 @@
           "#b8a36e",
           "#dac99f",
           "#fbeecc"
-        ]
+        ],
+        "tier": "default"
       },
       "status-claim": {
         "role": "status",
@@ -693,7 +737,8 @@
           "#a29cda",
           "#c8c4f8",
           "#edecfe"
-        ]
+        ],
+        "tier": "default"
       },
       "status-claim-bg": {
         "role": "status",
@@ -708,7 +753,8 @@
           "#a5a3ad",
           "#cac9d1",
           "#eeedf4"
-        ]
+        ],
+        "tier": "default"
       },
       "status-claim-edge": {
         "role": "status",
@@ -723,7 +769,8 @@
           "#a59fc3",
           "#cbc6e4",
           "#efecfe"
-        ]
+        ],
+        "tier": "default"
       },
       "status-none": {
         "role": "status",
@@ -738,7 +785,8 @@
           "#9ea3be",
           "#c5c9e0",
           "#eaeefe"
-        ]
+        ],
+        "tier": "default"
       },
       "status-none-bg": {
         "role": "status",
@@ -753,7 +801,8 @@
           "#a3a4aa",
           "#c9cacf",
           "#edeef2"
-        ]
+        ],
+        "tier": "default"
       },
       "status-none-edge": {
         "role": "status",
@@ -768,7 +817,8 @@
           "#a1a4b2",
           "#c7cad6",
           "#eceef8"
-        ]
+        ],
+        "tier": "default"
       },
       "status-na": {
         "role": "status",
@@ -783,7 +833,8 @@
           "#9fa3be",
           "#c5c9e0",
           "#ebedfe"
-        ]
+        ],
+        "tier": "default"
       },
       "status-na-bg": {
         "role": "status",
@@ -798,7 +849,8 @@
           "#a4a4a8",
           "#cacacd",
           "#eeeef1"
-        ]
+        ],
+        "tier": "default"
       },
       "status-na-edge": {
         "role": "status",
@@ -813,7 +865,8 @@
           "#a1a4b2",
           "#c7cad6",
           "#eceef8"
-        ]
+        ],
+        "tier": "default"
       }
     },
     "typographyMeta": {
@@ -875,7 +928,7 @@
       },
       "reading-sans": {
         "displayName": "Reading Sans",
-        "purpose": "Dense reference text only: Supplement Check, privacy, Google sign-in."
+        "purpose": "[Legacy] Poppins on Supplement Check, privacy and Google sign-in only. Never in new work; replacing it needs approval."
       }
     },
     "starfield": {
@@ -976,6 +1029,27 @@
         "purpose": "Required for every new animation."
       }
     ],
+    "tiers": {
+      "principle": "Brand-wide, permanent; changes need Tony's approval.",
+      "default": "Established default; better patterns welcome with a stated reason.",
+      "calculator": "Calculator-page pattern; not universal.",
+      "legacy": "Current exception; never copy; do not change existing pages without approval."
+    },
+    "references": [
+      {
+        "name": "Krillion.io",
+        "url": "https://krillion.io/",
+        "inspected": "2026-12-11",
+        "typography": "Single family VT323 (self-hosted via next/font), 11-34px, tracking ~0.06em body, 0.14em caps buttons, up to 0.3em titles; caps for UI labels.",
+        "learn": "One pixel family, deliberate tracking, quiet muted chrome, the illustrated pixel world carries the personality.",
+        "avoid": "Dark ocean palette, CRT scanlines, chromatic-aberration logo, sharp-cornered outlined boxes, 11-15px body sizes."
+      }
+    ],
+    "verification": {
+      "date": "2026-12-11",
+      "fonts": "CDP getPlatformFontsForNode on TDEE, Protein, home, Supplement Check: all calculator text renders in VT323 or Jersey 10 webfonts, zero system fallback; Poppins 400 preloaded on calculators but no visible calculator text uses it.",
+      "accessibility": "axe-core 4 (WCAG 2.2 AA tags) at 390px on 5 pages: only color-contrast violations. Keyboard order logical; slider focus ring visible in Chromium; reduced motion stops all animation. Known gaps listed in DESIGN.md Accessibility."
+    },
     "breakpoints": [
       {
         "name": "small-phone",
@@ -1075,63 +1149,63 @@
   ],
   "narrative": {
     "northStar": "The Personal Stat Screen",
-    "overview": "Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up. The home page puts the numbers on two figures like a character sheet.\n\nThe interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. The game layer adds personality to an exceptionally well-designed product. It never costs usability and never makes the platform feel childish. In practice the screen behaves like a well-made tool: answer first, one column, calm surfaces, generous tap targets. Then it earns its charm in the details: the pixel type, the drifting star sky, the lip on a button you press, the check badge on a choice, a character in the footer.\n\nThe world is a daylight observatory. A pale periwinkle sky full of pixel stars (drawn on a canvas by `assets/js/sky.js`) stays put behind every page, even across page transitions. Each calculator floats on it as a soft white island. Lavender appears only where the visitor has acted or where their answer is.\n\n**Rejected:** childish gamification, game chrome that slows down getting the answer, light-purple text, blurred floating-card shadows, and smoothed or rescaled pixel art.",
+    "overview": "Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up.\n\nThe interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. Bodymath should feel like an exceptionally well-designed fitness and nutrition platform with gaming DNA, not a video game with fitness features. The game layer adds personality and never costs usability or makes the platform feel childish.\n\n**Retro, not arcade. Minimalist, not generic. Game-inspired, not cartoonish. Distinctive, not decorative.**\n\nThe existing aesthetic is the foundation, not the ceiling. This document records what is built, and it states which parts are permanent. New work should raise Bodymath's visual quality, originality, sophistication and usability, not just reproduce today's components. Bodymath's own identity takes precedence over generic recommendations from any design plugin.\n\n**Standing reference: Krillion.io** (inspected 2026-12-11). What to learn from it:\n- It sets everything in one pixel family (VT323, self-hosted, 11–34px) with deliberate tracking: about 0.06em on body text, about 0.14em on caps buttons, up to 0.3em on titles.\n- Its chrome is quiet and muted, so the illustrated pixel world carries the personality.\n- One scene leads each screen.\n\nWhat not to copy: its dark ocean palette, CRT scanlines, chromatic-aberration logo, sharp-cornered outlined boxes, and its 11–15px body sizes. Bodymath reads larger on purpose.",
     "keyCharacteristics": [
-      "Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces run small.",
-      "One sky, many islands: a fixed animated starfield with flat panels resting on it.",
-      "Lavender means yours: your selection, your main action, your answer.",
-      "A hard, blur-free lip marks something you press, and it presses down when tapped.",
-      "Answer first and biggest; supporting numbers flat and smaller; depth goes in expandable rows.",
-      "Pixel art always renders at whole-pixel scale with crisp edges."
+      "Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces read small.",
+      "One sky, many islands: a fixed, animated pixel starfield with flat surfaces resting on it.",
+      "Lavender means yours: your selection, your main action, your result.",
+      "Tactile versus flat: a hard, blur-free lip marks what you press. Information stays clean and flat.",
+      "Answer first and biggest, supporting detail quieter, depth tucked into expandable rows.",
+      "Simple, intentional pixel art at whole-pixel scale. The characters carry the RPG layer."
     ],
     "rules": [
       {
         "name": "The Lavender Is Yours Rule",
-        "body": "Starlight Lavender marks exactly three things: what you selected, the main action, and your answer. Ordinary borders and shadows on calculator pages are neutral grey, never purple.",
+        "body": "[Principle] Starlight Lavender marks interaction and your result: what you selected, the main action, your answer. It is never decoration, never a background for information, and ordinary borders are neutral.",
         "section": "colors"
       },
       {
         "name": "The Ink-Only Text Rule",
-        "body": "There is no light-purple text. Every accent word is Midnight Ink on a lavender surface. Comet Violet on the @trainbloom handle is the single exception.",
+        "body": "[Principle] Words are set in Midnight Ink or its greys. Accent color sits behind or beside text, never in it. Comet Violet is the one current exception, and it is legacy.",
         "section": "colors"
       },
       {
         "name": "The Caps Mean Action Rule",
-        "body": "Wide-spaced caps are for things you press (buttons, tabs, toggles, menus), for result keys, and for FAQ questions. Field labels, headings and body text stay in sentence case.",
+        "body": "[Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels.",
         "section": "typography"
       },
       {
         "name": "The Lip Means Press Rule",
-        "body": "A solid lip appears only on something you can press, and pressing it moves it down. Information (stat cards, results, answer cards, explanations, FAQ, \"Next up\" on calculator pages) is flat, with a thin border. Choice toggles are pressable but flat: they show selection with the ring and check, not with a lip.",
+        "body": "[Principle] Raised, tactile elements communicate interactivity: a lip appears only on something you can press, and pressing it moves it down. Informational surfaces (results, stat cards, explanations, the FAQ) stay clean and flat with a thin border. Not every pressable needs a lip: choice toggles are flat and show selection with a ring and a check.",
         "section": "elevation"
       },
       {
         "name": "The No-Blur Rule",
-        "body": "No soft drop shadows, glows or glass. Apart from the open nav menu, depth is always a hard, pixel-honest offset.",
+        "body": "[Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is the single interface exception, because it really does sit over the page.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep Starlight Lavender (#bcb2f6) for the selection, the main action and the answer, and nothing else.",
-      "**Do** set all text in Midnight Ink (#1d1b2e) or its greys (Dusk Ink #4d5170, Haze #6c7090). On a lavender surface the text is still Midnight Ink.",
-      "**Do** give a solid, blur-free lip (`0 4px 0`) only to things you press, and make them drop on `:active` (`translateY(3px)`, 1px lip).",
-      "**Do** keep information flat: a 1px border (#dcdde3 or #c9cad2) on Paper or Island.",
-      "**Do** lead every result with one Answer Card (Jersey 10, `clamp(56px, 15vw, 72px)`) and keep supporting stats at 26px.",
-      "**Do** use the phone scale (8 / 16 / 24px), 48px minimum tap targets, and 36px between sections.",
-      "**Do** set buttons, tabs and toggles in VT323 caps tracked 0.14em (0.06em on phones), and field labels in Jersey 10 sentence case.",
-      "**Do** render every pixel asset with `image-rendering: pixelated` at whole-pixel scale, and draw small icons as `crispEdges` SVG on a grid.",
-      "**Do** give every animation a `prefers-reduced-motion` fallback that removes it (the view transitions, step-ins, FAQ open, typing and sky already do).",
-      "**Do** keep the gaming layer in the details (characters, progression, stat language, the sky) while the task itself stays fast and plain."
+      "**Do** design an exceptionally well-made fitness and nutrition product first, and let the gaming DNA show through characters, progression, stat language and the sky.",
+      "**Do** spend boldness in one place per screen, and keep the rest quiet: sophisticated simplicity, strong hierarchy, intentional whitespace.",
+      "**Do** keep Starlight Lavender (#bcb2f6) for selection, the main action and the answer.",
+      "**Do** set words in Midnight Ink (#1d1b2e) or Dusk Ink (#4d5170). Use Haze (#6c7090) only on Paper or Island.",
+      "**Do** give a solid lip only to pressables, and keep information flat.",
+      "**Do** keep the approved calculator typography (VT323 / Jersey 10 at the sizes above). Fix readability with size, spacing and contrast.",
+      "**Do** choose the layout that fits the feature, mobile-first, with 48px tap targets.",
+      "**Do** keep pixel art simple, on one grid per family, at whole-pixel scale.",
+      "**Do** introduce a secondary color only with a named job, a token, and passing contrast.",
+      "**Do** design thoughtful microinteractions that confirm what changed, each with a reduced-motion fallback."
     ],
     "donts": [
-      "**Don't** let gamification cost usability or make the platform feel childish. No game chrome between the visitor and their number.",
-      "**Don't** use light-purple text. Comet Violet (#6f69d4) on the @trainbloom handle is the one exception.",
-      "**Don't** put lips on stat cards, result cards, explanations or the FAQ. Don't use blurred drop shadows, glows or glass anywhere except the open nav menu's float.",
-      "**Don't** add a second accent color. Flare Red is only for errors and the \"move more first\" tint, and the Supplement Check status colors stay on Supplement Check.",
-      "**Don't** smooth, stretch or redraw pixel art (Tiny's rules live in `tools/tiny/README.md`).",
-      "**Don't** round the fractional type tokens (16.667px, 33.333px, 41.667px).",
-      "**Don't** reuse the legacy dark-bar header and its 0.2em-tracked uppercase labels from `site.css` (privacy and 404 still use them) on new pages. New pages are daylight pages with the sky.",
-      "**Don't** use full-pill buttons or round controls. Controls are 8–12px rounded rectangles."
+      "**Don't** make it childish or let gamification slow down getting the answer.",
+      "**Don't** use Poppins, generic modern SaaS typography, chunky arcade fonts or playful game fonts.",
+      "**Don't** add, remove or swap fonts, or restyle existing interfaces, without Tony's approval.",
+      "**Don't** build generic SaaS dashboards, repetitive grids of over-rounded cards, or cookie-cutter layouts.",
+      "**Don't** use decorative gradients, glassmorphism, glows or blurred shadows in ordinary interfaces.",
+      "**Don't** use light-purple text (Comet Violet is legacy), oversaturated colors, or palettes with no job.",
+      "**Don't** add over-detailed AI-looking pixel art, mixed icon styles, unnecessary outlines or decorative clutter.",
+      "**Don't** add labels, descriptions or elements without a clear purpose, or make an interface more complicated just to look designed."
     ]
   }
 }

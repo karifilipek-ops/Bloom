@@ -244,210 +244,290 @@ components:
 
 **Creative North Star: "The Personal Stat Screen"**
 
-Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up. The home page puts the numbers on two figures like a character sheet.
+Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up.
 
-The interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. The game layer adds personality to an exceptionally well-designed product. It never costs usability and never makes the platform feel childish. In practice the screen behaves like a well-made tool: answer first, one column, calm surfaces, generous tap targets. Then it earns its charm in the details: the pixel type, the drifting star sky, the lip on a button you press, the check badge on a choice, a character in the footer.
+The interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. Bodymath should feel like an exceptionally well-designed fitness and nutrition platform with gaming DNA, not a video game with fitness features. The game layer adds personality and never costs usability or makes the platform feel childish.
 
-The world is a daylight observatory. A pale periwinkle sky full of pixel stars (drawn on a canvas by `assets/js/sky.js`) stays put behind every page, even across page transitions. Each calculator floats on it as a soft white island. Lavender appears only where the visitor has acted or where their answer is.
+**Retro, not arcade. Minimalist, not generic. Game-inspired, not cartoonish. Distinctive, not decorative.**
 
-**Rejected:** childish gamification, game chrome that slows down getting the answer, light-purple text, blurred floating-card shadows, and smoothed or rescaled pixel art.
+The existing aesthetic is the foundation, not the ceiling. This document records what is built, and it states which parts are permanent. New work should raise Bodymath's visual quality, originality, sophistication and usability, not just reproduce today's components. Bodymath's own identity takes precedence over generic recommendations from any design plugin.
+
+**Standing reference: Krillion.io** (inspected 2026-12-11). What to learn from it:
+- It sets everything in one pixel family (VT323, self-hosted, 11–34px) with deliberate tracking: about 0.06em on body text, about 0.14em on caps buttons, up to 0.3em on titles.
+- Its chrome is quiet and muted, so the illustrated pixel world carries the personality.
+- One scene leads each screen.
+
+What not to copy: its dark ocean palette, CRT scanlines, chromatic-aberration logo, sharp-cornered outlined boxes, and its 11–15px body sizes. Bodymath reads larger on purpose.
+
+### How to read this document
+Each rule below carries one of four tags.
+- **[Principle]**: brand-wide and permanent. Changing one needs Tony's approval.
+- **[Default]**: an established default. Reuse it unless a better solution is clearly justified. New patterns are welcome when they meaningfully improve quality or function, with the reason stated.
+- **[Calculator]**: a pattern specific to the calculator pages. It is not a requirement for dashboards, trackers, profiles, games or other app-like features.
+- **[Legacy]**: a current implementation detail or exception. It is recorded so nobody copies it by accident. Existing pages that show it are not changed without Tony's approval.
+
+The frontmatter tokens are the values in use today. For existing surfaces they are binding. For new work they are the default palette and scale. New tokens are added to the frontmatter when they ship, following the rules below.
 
 **Key Characteristics:**
-- Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces run small.
-- One sky, many islands: a fixed animated starfield with flat panels resting on it.
-- Lavender means yours: your selection, your main action, your answer.
-- A hard, blur-free lip marks something you press, and it presses down when tapped.
-- Answer first and biggest; supporting numbers flat and smaller; depth goes in expandable rows.
-- Pixel art always renders at whole-pixel scale with crisp edges.
+- Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces read small.
+- One sky, many islands: a fixed, animated pixel starfield with flat surfaces resting on it.
+- Lavender means yours: your selection, your main action, your result.
+- Tactile versus flat: a hard, blur-free lip marks what you press. Information stays clean and flat.
+- Answer first and biggest, supporting detail quieter, depth tucked into expandable rows.
+- Simple, intentional pixel art at whole-pixel scale. The characters carry the RPG layer.
 
 ## Colors
 
-A cool, low-contrast daylight palette: periwinkle sky, near-white islands, one lavender accent with its own edge and lip shades, and Midnight Ink for every word.
+A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one lavender accent with its own edge and lip shades, and Midnight Ink for words.
+
+### Principles
+- **[Principle] Lavender is the brand accent.** Starlight Lavender and its edge, lip and wash shades are the primary accent, and color is always intentional.
+- **[Principle] Secondary colors are allowed when they do a job.** The legitimate jobs are habit categories, charts and data visualization, progression and XP, achievement rarity, functional feedback, and character customization. Each secondary color:
+  - is chosen to sit with the whole palette: cool daylight, softened rather than saturated, in a similar lightness band to the lavender family;
+  - has one named job;
+  - passes contrast (4.5:1 for text, 3:1 for graphics and boundaries);
+  - never carries meaning alone (pair it with a label, icon, position or pattern);
+  - is added to the frontmatter as a named token when it ships.
+- Arbitrary decorative colors, oversaturated hues and stock "AI palette" combinations are out.
 
 ### Primary
-- **Starlight Lavender** (#bcb2f6): the accent fill. Used for the main button (Calculate), the home tile you just tapped, slider handles, `+` and check badges, the selected ring on choices, and the "Short answer" tag.
-- **Starlight Edge** (#aa9ff0): the 1px border on anything lavender, the border of the selected choice, and the 2px border of the answer card.
-- **Starlight Lip** (#8c80dc): the solid shadow under lavender pressables, the dropdown caret, and the pin shadow on gauges.
-- **Nebula Wash** (#eeedfc): the pale lavender fill behind the answer, selected choices, the "Next up" card on the home-style island, and menu hover.
+- **Starlight Lavender** (#bcb2f6): [Default] the accent fill. Used for the main button, the home tile you just tapped, slider handles, `+` and check badges, the selected ring, and the "Short answer" tag.
+- **Starlight Edge** (#aa9ff0): [Default] the 1px border on lavender things, the selected border, and the 2px border of the answer card.
+- **Starlight Lip** (#8c80dc): [Default] the solid lip under lavender pressables, and the dropdown caret.
+- **Nebula Wash** (#eeedfc): [Default] the pale lavender fill behind the answer and behind selected choices, and menu hover.
 
-### Secondary
-- **Dusk Lavender** (#9d91be): the data color. It fills the BMR bar in "Where your calories go" and the loader monogram, and was the original slider-answer underline. Use it for the main share in a chart, never for UI chrome.
-- **Comet Violet** (#6f69d4): the one place light-purple text is allowed. Used only for the @trainbloom handle in the footer and the VO2 test "How to do the test" toggle.
+### Secondary (in use today)
+- **Dusk Lavender** (#9d91be): [Default] the data color. It fills the BMR share in "Where your calories go" and the loader monogram. Use it for the main series in charts, not for UI chrome.
+- **Flare Red** (#c42b3c), with **Flare Wash** (#fdecee), **Flare Edge** (#efb3bb) and **Flare Field** (#fff8f9): [Default] functional feedback. Used for form errors and the warm tint on the "Try moving more first" callout.
+- **Supplement Check status set** (`status-*` tokens: certified green, lab blue, previous amber, claim violet, none slate, n/a grey): [Default] the meaning of each level is legal and editorial, so these stay on Supplement Check.
+- **Character palettes** (Tiny, Oobi, the footer scenes, customization swatches in `assets/js/characters.js`): [Principle] these belong to the art and are never repurposed as UI colors.
+- **Comet Violet** (#6f69d4): [Legacy] light-purple text on the @trainbloom footer handle and the VO2 "How to do the test" toggle. It measures 3.79:1 on the sky and fails AA (see Accessibility).
 
 ### Neutral
-- **Daylight Sky** (#e7ebf8): the page background and the starfield's base. Star tints are in the sidecar.
-- **Island** (#f7f8fd): calculator sections and the home panel.
-- **Paper** (#ffffff): tiles, inputs, toggles and cards inside an island.
-- **Orbit Track** (#e3e6f4): segmented-tab tracks, slider tracks and bar backgrounds.
-- **Midnight Ink** (#1d1b2e): all text, accent text included, and the fill of info popovers.
-- **Dusk Ink** (#4d5170): secondary copy, such as descriptions, answer paragraphs and FAQ bodies.
-- **Haze** (#6c7090): units, hints, slider end labels and the ".io" in the wordmark.
-- **Far Star** (#8d91ab): the faintest text, such as the home "always free · no sign-up" footnote.
-- **Outline Ink** (#242424): pixel icons and the outlines on meters, bars and pins.
-- **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line** (#dcdde3 / #cfd0d8 / #b8b9c3 / #e4e5ea): the neutral greys used on calculator pages (`body.clean`) for section borders, the lip on workout picture tiles, hover borders and hairlines.
-- **Field Edge** (#c9cad2): the 1px border on inputs, toggles, "?" badges and expandable rows.
-- **FAQ Divider** (#b9b6cc): the 2px rule between FAQ questions and "How this is calculated" rows.
-- **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover** (#cdd1ea / #bfc4e4 / #d5d8ee / #c8cce8 / #c6cae6 / #aeb3dc): the lavender-tinted edges still used on the home page, the header and the nav menu.
-
-### Signal
-- **Flare Red** (#c42b3c), with **Flare Wash** (#fdecee), **Flare Edge** (#efb3bb) and **Flare Field** (#fff8f9): form errors only, plus the warm tint on the "Try moving more first" callout.
-- **Supplement Check status set:** six fixed foreground, background and edge triples (`status-certified` green, `status-lab` blue, `status-previous` amber, `status-claim` violet, `status-none` slate, `status-na` grey). They exist only on Supplement Check, where the meaning of each level is legal and editorial. Never borrow them for decoration elsewhere.
+- **Daylight Sky** (#e7ebf8): [Principle] the page background and the starfield base.
+- **Island** (#f7f8fd) and **Paper** (#ffffff): [Default] surfaces and the controls inside them.
+- **Orbit Track** (#e3e6f4): [Default] tab tracks, slider tracks, bar backgrounds.
+- **Midnight Ink** (#1d1b2e): [Principle] all text, accent text included. It is also the fill of info popovers.
+- **Dusk Ink** (#4d5170): [Default] secondary copy. It passes AA on every surface.
+- **Haze** (#6c7090): [Default] units, hints, end labels and the ".io". It passes on Paper and Island only (4.5:1 and up) and fails on Sky, Orbit Track and Nebula Wash.
+- **Far Star** (#8d91ab): [Legacy] the home "always free · no sign-up" footnote. It measures 2.60:1 on the sky. Keep it to decorative, non-essential marks.
+- **Outline Ink** (#242424): [Default] pixel icons and the outlines on meters, bars and pins.
+- **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
+- **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in tab. New informational surfaces use neutral edges.
 
 ### Named Rules
 
-**The Lavender Is Yours Rule.** Starlight Lavender marks exactly three things: what you selected, the main action, and your answer. Ordinary borders and shadows on calculator pages are neutral grey, never purple.
+**The Lavender Is Yours Rule.** [Principle] Starlight Lavender marks interaction and your result: what you selected, the main action, your answer. It is never decoration, never a background for information, and ordinary borders are neutral.
 
-**The Ink-Only Text Rule.** There is no light-purple text. Every accent word is Midnight Ink on a lavender surface. Comet Violet on the @trainbloom handle is the single exception.
+**The Ink-Only Text Rule.** [Principle] Words are set in Midnight Ink or its greys. Accent color sits behind or beside text, never in it. Comet Violet is the one current exception, and it is legacy.
 
 ## Typography
 
-**Reading and Heading Font:** VT323 (fallback Courier New, monospace). A thin terminal pixel face for titles, body copy, inputs, buttons and FAQ text.
-**Number and Label Font:** Jersey 10 (fallback VT323). A heavier pixel face for the answer number, stat values, field labels, small caps keys and the "Built by Tony" credit.
-**Reading Sans:** Poppins (fallback system-ui). Currently used only for dense reference text (Supplement Check results and hints, the privacy page, the Google sign-in button). Calculators and the home page are 100% pixel type.
+### Verified rendering (2026-12-11)
+Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE, Protein, home and Supplement Check pages:
+- Every calculator element renders in the real **VT323** or **Jersey 10** webfont, with no system fallback glyphs. Both fonts are self-hosted WOFF2 in `assets/fonts/`, preloaded, and use `font-display: block`. The page holds until the fonts are ready (1.5s at most).
+- The fallback stacks are VT323 → Courier New → monospace and Jersey 10 → VT323.
+- Calculators and the home page render no visible text in Poppins. It appears only on Supplement Check hints and results, the privacy page and the Google sign-in button.
 
-Pixel faces read small, so everything steps up: body copy sits at 21px, not 16px. The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own tokens (`--fs-xs`, `--fs-xl`). Copy them exactly rather than rounding.
+### Principles
+- **[Principle] The calculator typography is the approved reference.** That means the TDEE results (answer number, stat values), section headings and supporting text. Preserve how it looks.
+- **[Principle] No new fonts, no removed fonts, and no type changes to existing interfaces without Tony's approval.** Improve readability through size, spacing, contrast and hierarchy before considering a different family.
+- **[Principle] Refined retro, not arcade.** No Poppins and no generic modern SaaS sans in new work. Also no excessively chunky arcade faces and no overly playful game fonts.
+- **[Principle] Bodymath reads larger than its references.** Pixel faces read small, so body text sits at 21px, not Krillion's 17px or a web-default 16px. Never take sizes down to match a reference.
+
+### Families
+- **VT323** (reading and headings): [Principle] a thin terminal pixel face for titles, body, inputs, buttons and FAQ text.
+- **Jersey 10** (numbers and labels): [Principle] a heavier pixel face for the answer number, stat values, field labels, result keys and the "Built by Tony" credit. Use it for numbers and labels. Don't use it for headlines or running text, where it tips into arcade.
+- **Poppins**: [Legacy] it remains the `body` default family in `site.css`. It is still preloaded on calculator pages even though no visible calculator text uses it (about 8KB), and it is still used on the surfaces listed above. Never use it in new work. Replacing it on those surfaces needs approval.
+
+The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own tokens (`--fs-xs`, `--fs-xl`). [Default] Copy them exactly. Don't round them.
 
 ### Hierarchy
-- **Brand Title** (VT323 400, 41.667px, line-height 1): the "✦ bodymath.io" wordmark. It sits in the same place on every page and stays put through page transitions.
-- **Page Title** (VT323 400, 34px, line-height 1): a calculator's H1, centred under its pixel icon.
-- **Section Title** (VT323 400, 34px; 32px on phones): "Your body", "Your activity", "Your results", left-aligned at the top of each island.
-- **Title** (VT323 400, 28px, line-height 1.1): results sub-heads, "Next up" headings and learn-section headings (`clamp(30px, 7vw, 38px)` for the big ones).
-- **Answer** (Jersey 10 400, `clamp(56px, 15vw, 72px)`, tracking 0.06em): the one main number, such as Estimated TDEE or the daily target. Nothing else on the page is this big.
-- **Stat Value** (Jersey 10 400, 26px, tracking 0.05em): supporting numbers in stat cards (LBM, BMR).
-- **Body** (VT323 400, 21px, line-height 1.3): descriptions, FAQ answers, "How this is calculated" bodies. The lede under a page title is 21px at line-height 1.2.
-- **Label** (Jersey 10 400, 19px; 18px on phones; line-height 24px; tracking 0.03em; sentence case, centred): field labels such as "Weight" or "Body fat percentage:".
-- **Label Caps** (Jersey 10 400, 17px, uppercase, tracking 0.1em): result keys like "ESTIMATED TDEE", "DAILY TARGET", "WHERE YOUR CALORIES GO".
-- **Button / Control** (VT323 400, 26px / 20px, uppercase, tracking 0.14em; 0.06em on phones so labels stay on one line): buttons, tabs, toggles and the "calculators" menu tab.
-- **Question** (VT323 400, 21px, uppercase, tracking 0.06em): FAQ questions and "How this is calculated" rows. Their answers stay in normal case.
-- **Input** (VT323 400, 22px; 24px on phones): numbers typed into fields. Units are VT323 19–21px in Haze, pinned inside the right edge.
+- **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions.
+- **Page Title** (VT323, 34px): [Calculator] centred under the calculator's pixel icon.
+- **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
+- **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads and "Next up" headings.
+- **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
+- **Stat Value** (Jersey 10, 26px, tracking 0.05em): [Default] supporting numbers.
+- **Body** (VT323, 21px, line-height 1.3): [Default] descriptions and answers, in Dusk Ink.
+- **Label** (Jersey 10, 19px, sentence case, tracking 0.03em): [Default] field labels (centred on calculators).
+- **Label Caps** (Jersey 10, 17px, caps, tracking 0.1em): [Default] result keys like "ESTIMATED TDEE".
+- **Button / Control** (VT323, 26px / 20px, caps, tracking 0.14em; 0.06em on phones): [Default] buttons, tabs, toggles, the nav tab. The tracking matches Krillion's.
+- **Question** (VT323, 21px, caps, tracking 0.06em): [Calculator] FAQ and "How this is calculated" rows.
+- **Input** (VT323, 22px; 24px on phones): [Default] typed values, with the unit in Haze inside the field.
 
 ### Named Rules
 
-**The Caps Mean Action Rule.** Wide-spaced caps are for things you press (buttons, tabs, toggles, menus), for result keys, and for FAQ questions. Field labels, headings and body text stay in sentence case.
+**The Caps Mean Action Rule.** [Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels.
 
 ## Layout
 
-- **One centred column.** Calculator pages use `.wrap` (max-width 820px, 16px side padding). The home page is narrower (max-width 480px, 24px side padding, a 34px gap between brand, hero and panel). The header, page icon and title are centred above the column.
-- **Sections, not one long card.** A calculator is a vertical stack of separate islands ("Your body", "Your activity", "Your results") with 36px between them. Inside an island: 24px between fields, about 10px from a label to its control, and 28px above the actions.
-- **Fields** sit two-up on wide screens (`grid-template-columns: repeat(2, 1fr)`, gap 16px × 20px) and collapse to one column on phones.
-- **Phones (≤560px)** follow one 8 / 16 / 24 spacing scale. Every tap target is at least 48px tall, including slider tap areas and an invisible 48px hit area around each 24px "?" badge. The Calculate button goes full width.
-- **Small phones (≤380px, iPhone SE)** get a further step down in toggle and button type, so every label stays on one line.
-- **Order on every calculator:** inputs → results with the answer first → "Find your daily target" type follow-ups → "Next up" card → learn section → FAQ → the footer scene.
-- **The footer** reserves 96px of bottom padding for the planet curve drawn by the sky.
+- **[Principle] Layout follows function.** The centred single column is a calculator pattern, not a house style. Dashboards, trackers, the profile, games and future app-like features use whatever layout suits the job: multi-column at desktop, persistent navigation, dense data views, a full-bleed scene. Every one of them is mobile-first.
+- **[Principle] Group with space and type before boxes.** Don't chop content into a repetitive grid of rounded cards. A surface earns its border by holding something the visitor acts on, or a distinct unit of information.
+- **[Default] Phones (≤560px):** one 8 / 16 / 24px spacing scale, 36px between major sections. Every tap target is at least 48px, which is a house standard stricter than WCAG's 24px. Small phones (≤380px) step type down so labels stay on one line.
+- **[Calculator] The column:** `.wrap` is 820px max with 16px side padding. The home page column is 480px with a 34px gap. The header, icon and title are centred.
+- **[Calculator] Sections:** a vertical stack of separate sections ("Your body", "Your activity", "Your results"). Fields sit two-up on wide screens and one column on phones. About 10px from label to control, 24px between fields.
+- **[Calculator] Order:** inputs → results (answer first) → follow-up targets → "Next up" → learn section → FAQ → footer scene.
+- **[Default] The footer** reserves 96px of bottom padding for the sky's planet curve.
 
 ## Elevation & Depth
 
-Depth comes from flat tonal layering (sky → island → paper) plus a single kind of shadow: the **lip**. A lip is a hard, zero-blur offset in a darker tint of the element's own color, like a key cap seen from the front. When pressed, the element moves down the height of its lip and the lip shrinks.
-
-### Shadow Vocabulary
-- **Button lip** (`box-shadow: 0 4px 0 #8c80dc`): primary buttons. Pressed: `transform: translateY(3px); box-shadow: 0 1px 0 #8c80dc`.
-- **Tile lip** (`box-shadow: 0 4px 0 #c8cce8`): home calculator tiles and the unselected workout-hour picture tiles (`0 3px 0` on calculator pages). Pressed: `translateY(3px)` with a 1px lip.
-- **Tab lip** (`box-shadow: 0 3px 0 #c6cae6`): the "calculators" nav tab, the selected home tab, and the sign-in tab (the signed-in circle uses the lavender version, `0 3px 0 #8c80dc`).
-- **Island lip** (`box-shadow: 0 5px 0 #bfc4e4`): the home panel only. Calculator islands are flat.
-- **Selected ring** (`box-shadow: 0 0 0 3px #bcb2f6`): a selected choice or picture tile. It is a ring, not an elevation.
-- **Menu float** (`box-shadow: 0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)`): the open nav dropdown. It is the only blurred shadow in the system, because the menu really does float over the page.
+Depth comes from flat tonal layering (sky → island → paper) plus one kind of shadow, the **lip**. A lip is a hard, zero-blur offset in a darker tint of the element's own color, like a key cap seen from the front. Pressing the element moves it down the height of its lip.
 
 ### Named Rules
 
-**The Lip Means Press Rule.** A solid lip appears only on something you can press, and pressing it moves it down. Information (stat cards, results, answer cards, explanations, FAQ, "Next up" on calculator pages) is flat, with a thin border. Choice toggles are pressable but flat: they show selection with the ring and check, not with a lip.
+**The Lip Means Press Rule.** [Principle] Raised, tactile elements communicate interactivity: a lip appears only on something you can press, and pressing it moves it down. Informational surfaces (results, stat cards, explanations, the FAQ) stay clean and flat with a thin border. Not every pressable needs a lip: choice toggles are flat and show selection with a ring and a check.
 
-**The No-Blur Rule.** No soft drop shadows, glows or glass. Apart from the open nav menu, depth is always a hard, pixel-honest offset.
+**The No-Blur Rule.** [Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is the single interface exception, because it really does sit over the page.
+
+### Purposeful effects
+- **[Principle]** Glows, light, particles, gradients and bigger motion are allowed where they mean something: illustrations, pixel-art scenes, animations, celebrations and achievement unlocks. They stay inside the scene or the moment, never on routine chrome.
+
+### Shadow Vocabulary
+- **Button lip** (`0 4px 0 #8c80dc`; pressed `translateY(3px)` + `0 1px 0`): [Default] primary and small buttons.
+- **Tile lip** (`0 4px 0 #c8cce8`; `0 3px 0 #cfd0d8` on calculator picture tiles): [Default] home tiles, workout picture tiles.
+- **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the selected home tab, the sign-in tab.
+- **Selected ring** (`0 0 0 3px #bcb2f6`): [Default] selection, which is a state, not elevation.
+- **Menu float** (`0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)`): [Default] the open nav dropdown only.
+- **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. Don't copy it.
 
 ## Shapes
 
-- **Rounded rectangles, never pills or circles for controls.** The radius steps down as things nest: island 18px → section 16px → card 14px → buttons, toggles and tiles 12px → inputs and nav tab 10px → tabs, slider handle and badges 8px → check and tag badges 6px. The only full pills are slider tracks (999px). The only circle is the signed-in avatar button.
-- **Pixel geometry for detail.** Bullets are 7px squares with a 2px offset shadow. The section marker is a 10px square with a 3px offset. Checks, arrows and the ✦ logo are SVGs drawn on a tiny grid with `shape-rendering: crispEdges`.
-- **Badges** are small square tiles: `+` / `−` for expandable rows, `?` for info, numbered step badges, and the "!" on form errors (the one round badge).
-- **Dividers:** 2px solid FAQ Divider between FAQ and method rows. On calculator pages, hairline (1px) borders do the rest. The dashed dividers belong to the older island style.
-- **Pixel art and icons** render with `image-rendering: pixelated`, at whole-pixel multiples only (the workout tiles draw at 1× and 0.667× of a 4× trace). Calculator icons are near-black pixel PNGs at 0.82–0.88 opacity.
+- **[Default] Rounded rectangles, radius stepping down as things nest:** island 18px → section 16px → card 14px → buttons, toggles and tiles 12px → inputs and nav tab 10px → tabs, slider handle and badges 8px → small tags 6px. Slider tracks are the only full pills. The signed-in avatar is the only circle. Vary radius with hierarchy, not one radius on everything. A new pattern may use a different form language when it has a reason.
+- **[Default] Pixel geometry for detail:** 7px square bullets with a 2px offset, the 10px section marker, and pixel checks, arrows and the ✦ logo drawn as `crispEdges` SVG on a small grid.
+- **[Calculator] Dividers:** 2px FAQ Divider between FAQ and method rows. Elsewhere, 1px hairlines. [Legacy] Dashed dividers belong to the older island style.
+
+### Pixel art and iconography
+- **[Principle] Simple beats detailed:** clean silhouettes, minimal shading and a restrained palette. Every graphic must stay recognisable at its smallest size.
+- **[Principle] Consistent pixel density:** one art-pixel size within an icon family or a scene. Render at whole-pixel multiples with `image-rendering: pixelated`, never smoothed, resampled or stretched.
+- **[Principle] One family per job:** icons in a set share size, weight and treatment. No mixing outlined with filled, no unnecessary outlines, no decorative clutter, no AI-looking over-rendered detail.
+- **[Principle] Established characters are fixed.** Tiny's art and motion come only from `tools/tiny/` (see its README). The per-calculator footer scenes and Oobi keep their existing specifications.
+- **[Default] Calculator icons** (`assets/icons/*.png`): near-black filled silhouettes, about 32–52px tall in use, at 0.82–0.88 opacity.
+- **[Legacy] Icon density varies.** The current icons are drawn at different art-pixel sizes (about 3px to 8px blocks), and most have soft resampled edges. Only `weight.png` sits on a clean grid. New icons should match one grid. Redrawing the existing set needs approval.
 
 ## Components
 
+**[Principle]** Existing component shapes, spacing, type and sizing are strong defaults, not restrictions. Build a better component when it meaningfully improves quality or function, keep the Lip Means Press rule, and record it here once it ships.
+
 ### Buttons
-*The lavender key cap: the one thing on the page that says "press me" loudest.*
-- **Primary (Calculate, Save):** Starlight Lavender fill, 1px Starlight Edge border, Midnight Ink caps (VT323 26px, tracking 0.14em), 12px radius, padding 11px 30px 10px, with the button lip.
-  - Hover: `filter: brightness(1.03)`, nothing moves.
+*The lavender key cap: the loudest "press me" on the page.*
+- **Primary (Calculate, Save):** [Default] Starlight Lavender with a Starlight Edge border, Midnight Ink caps (VT323 26px, tracking 0.14em), 12px radius, padding 11px 30px 10px, and the button lip.
+  - Hover: `brightness(1.03)`.
   - Active: drops 3px onto a 1px lip.
-  - Phones: full width, min-height 48px, 28px type (24px at ≤380px).
-- **Small (Next up, Learn):** the same key cap at 20px type, padding 8px 18px 7px.
-- **Sign in:** a small white tab fixed top-right (10px radius, 1px Tile Edge, tab lip, VT323 20px caps). Signed in, it becomes a 38px Starlight Lavender circle with a lavender lip. Its menu is a white card with a tile lip.
+  - [Calculator] Full width with 48px height on phones.
+- **Small (Next up, Learn):** [Default] the same key cap at 20px, padding 8px 18px 7px.
+- **Sign in:** [Default] a small white tab top-right with a tab lip. Signed in, it becomes a 38px lavender circle.
 
-### Choice Toggles (segmented options)
+### Choice toggles
 *Answers you pick, shown the same way everywhere.*
-- **Resting:** white tiles in a row with an 8px gap, 1px Field Edge border, 12px radius, min-height 48px, VT323 caps.
-- **Hover:** the border darkens to Quiet Hover.
-- **Selected:** Nebula Wash fill, Starlight Edge border, a 3px Starlight Lavender ring, and a 16px lavender check badge (pixel check, 4px radius) before the label.
-- Three options to a row shrink to 16–17px type on phones and 13–14px at ≤380px.
+- [Default] White tiles with an 8px gap, a 1px Field Edge border, 12px radius, 48px tall, VT323 caps.
+- Selected: Nebula Wash fill, Starlight Edge border, a 3px lavender ring, and a 16px pixel check before the label.
 
-### Picture Tiles (workout hours)
-*Tiny gets bigger as the number goes up: progression you can see.*
-- A four-across grid of white tiles with a tile lip, each showing a Tiny build (from `tools/tiny` art only) above its label.
-- **Selected:** the ring, Nebula Wash fill, and a 20px check badge in the top-right corner.
+### Picture tiles
+*Progression you can see.*
+- [Default] A grid of white tiles with a lip, each showing a character state (the four Tiny builds for workout hours).
+- Selected: ring, wash, and a check badge in the top-right corner.
 
 ### Inputs
-- **Number field:** white, 1px Field Edge, 10px radius, padding 11px 14px, VT323 22px (24px and min-height 48px on phones), unit pinned inside the right edge in Haze.
-  - Focus: a 2px Starlight Edge outline and border.
-  - Error: a 2px Flare Red border, Flare Field fill, and the label turns Flare Red.
-- **Slider:** a 10px Orbit Track rail (999px radius, 1px edge) and a 24px Starlight Lavender handle (8px radius, lavender lip). The live answer sits in the label at 1.4em, over a fixed-width 4px Answer Underline sized to the widest value, so nothing shifts while dragging. End labels go underneath in Haze.
-- **Form error at the button:** Flare Wash panel, 2px Flare Red border, 10px radius, VT323 20px, and a round red "!" badge. It appears directly under Calculate.
+- **Number field:** [Default] white, 1px Field Edge, 10px radius, VT323 22px (24px and 48px tall on phones), unit pinned inside in Haze.
+  - Focus: 2px Starlight Edge.
+  - Error: 2px Flare Red border, Flare Field fill, red label.
+- **Slider:** [Default] a 10px Orbit Track rail and a 24px lavender handle with a lip. The live answer sits beside the label at 1.4em over a fixed-width underline, so nothing shifts while dragging.
+- **Form error:** [Default] directly under the main button. Flare Wash, 2px Flare Red border, round "!" badge, VT323 20px.
 
-### Cards and Islands
-- **Calculator Section (island):** Island fill, 1px Quiet Edge, 16px radius, padding 24px 20px (20px 16px on phones), section title top-left. Flat.
-- **Answer Card:** Nebula Wash fill, 2px Starlight Edge border, 14px radius, padding 20px 16px. A Label Caps key, the Answer number, then one line of Dusk Ink explaining it. There is only one answer card per result.
-- **Stat Card:** white, 1px border, 14px radius, 12px padding, two to a row. Label Caps key with a "?" badge, Stat Value, short description.
-- **Next Up Card:** a flat white card on calculator pages (a lavender-washed tile with a lip in the home-style island). A Label Caps "Next up", a Title, a sentence, and a small button.
-- **Info Popover:** a "?" badge (24px, white, 1px Field Edge) opens a Midnight Ink bubble with Popover Text, 10px radius and a lavender lip.
-
-### Expandable Rows and FAQ
-- **"See what each part means" rows:** white, 1px Field Edge, 12px radius, min-height 48px, with a 26px lavender `+` badge on the left that becomes `−` when open.
-- **FAQ and "How this is calculated":** a flat accordion with 2px FAQ Divider rules. Questions in VT323 caps with a `+` / `−` at the right. Answers in VT323 21px Dusk Ink, with no highlighter bars. An optional "Short answer" line has a lavender tag. An opened answer fades in from 4px above over 0.28s.
+### Results and information
+- **Answer card:** [Default] one per result. Nebula Wash, 2px Starlight Edge border, 14px radius. Label Caps key, then the Answer number, then one line of Dusk Ink.
+- **Stat card:** [Default] white, 1px border, 14px radius, flat, two to a row.
+- **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
+- **Next up card:** [Calculator] a flat white card. [Legacy] On the home-style island it is a lavender tile with a lip.
+- **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
+- **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
+- **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
 
 ### Navigation
-- **Header:** the brand title centred at the top, linking home, with a small "calculators" tab under it. The tab is white, 1px Tile Edge, 10px radius, tab lip, VT323 caps, and has a lavender caret that flips when open.
-- **Menu:** an Island panel (14px radius, menu float shadow) listing every calculator in VT323 21px. The current page and hover get Nebula Wash. "All calculators" comes first, under a dashed rule.
-- The home page has no header bar: the grid is the navigation.
+- **Header:** [Default] the wordmark, centred, linking home, with a small "calculators" tab (white, tab lip, caps) that opens an Island menu.
+- **Home grid:** [Calculator] the home page has no header bar, because the tile grid is the navigation. Future app-like areas may need persistent navigation (see Layout).
 
-### Home Calculator Tile (signature)
-*A level-select screen.*
-- White tiles in a 2-up grid, 12px radius, tile lip.
-- A pixel ↗ arrow (Tile Arrow) sits top-left and a pixel icon top-right. The name sits at the bottom in VT323, sized to the container so the longest line fits.
-- The tile you tap turns Starlight Lavender with a lavender lip as the page heads to that calculator.
-- Above the grid, a tab track ("ALL TOOLS / NUTRITION / TRAINING") filters it. The title "CHOOSE A CALCULATOR" uses wide 0.18em caps.
+### Signature components
+- **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, pixel icon top-right, the name at the bottom. It turns lavender when tapped.
+- **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in Jersey 10. Then the tagline types itself out.
+- **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
+- **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
 
-### Stat Screen Hero (signature)
-- Two outlined figures (his and hers, stroke #3d3974) on the home page.
-- Five stats light up one at a time, zig-zagging down: a glowing dot on the body, a dotted line drawing out to the side, and the number counting up in Jersey 10.
-- The tagline types itself out with a block cursor after the stats finish.
-
-### Footer Scene (signature)
-- "Built by Tony" (Jersey 10, 22px, Outline Ink) and "@trainbloom ↗" (19px, Comet Violet) sit beside a small pixel scene that changes per calculator. Each scene animates when the footer comes into view.
-
-### The Sky (signature)
-- A fixed canvas starfield on a 2px art grid.
-- Stars twinkle by stepping between fixed brightness levels (no smooth glow), and "+" sparkles grow and shrink their arms.
-- Three depth layers drift with scroll. The sky's clock and offset carry over between pages, so it never restarts.
-- With reduced motion it holds still.
+### Motion
+- **[Principle] Intentional, polished, responsive.** Motion answers an action (press, open, select, save) or marks one orchestrated moment (arriving on a page, a celebration). Avoid scattered effects that add nothing.
+- **[Default] Timing:**
+  - Presses: 80ms.
+  - Opening a FAQ answer: 280ms ease-out, from 4px above.
+  - Page content steps in: 700ms with `cubic-bezier(.22, 1, .36, 1)`.
+  - Exits: 400ms, faster than the entrances.
+- **[Principle] Reduced motion:** every animation needs a `prefers-reduced-motion` fallback.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Starlight Lavender (#bcb2f6) for the selection, the main action and the answer, and nothing else.
-- **Do** set all text in Midnight Ink (#1d1b2e) or its greys (Dusk Ink #4d5170, Haze #6c7090). On a lavender surface the text is still Midnight Ink.
-- **Do** give a solid, blur-free lip (`0 4px 0`) only to things you press, and make them drop on `:active` (`translateY(3px)`, 1px lip).
-- **Do** keep information flat: a 1px border (#dcdde3 or #c9cad2) on Paper or Island.
-- **Do** lead every result with one Answer Card (Jersey 10, `clamp(56px, 15vw, 72px)`) and keep supporting stats at 26px.
-- **Do** use the phone scale (8 / 16 / 24px), 48px minimum tap targets, and 36px between sections.
-- **Do** set buttons, tabs and toggles in VT323 caps tracked 0.14em (0.06em on phones), and field labels in Jersey 10 sentence case.
-- **Do** render every pixel asset with `image-rendering: pixelated` at whole-pixel scale, and draw small icons as `crispEdges` SVG on a grid.
-- **Do** give every animation a `prefers-reduced-motion` fallback that removes it (the view transitions, step-ins, FAQ open, typing and sky already do).
-- **Do** keep the gaming layer in the details (characters, progression, stat language, the sky) while the task itself stays fast and plain.
+- **Do** design an exceptionally well-made fitness and nutrition product first, and let the gaming DNA show through characters, progression, stat language and the sky.
+- **Do** spend boldness in one place per screen, and keep the rest quiet: sophisticated simplicity, strong hierarchy, intentional whitespace.
+- **Do** keep Starlight Lavender (#bcb2f6) for selection, the main action and the answer.
+- **Do** set words in Midnight Ink (#1d1b2e) or Dusk Ink (#4d5170). Use Haze (#6c7090) only on Paper or Island.
+- **Do** give a solid lip only to pressables, and keep information flat.
+- **Do** keep the approved calculator typography (VT323 / Jersey 10 at the sizes above). Fix readability with size, spacing and contrast.
+- **Do** choose the layout that fits the feature, mobile-first, with 48px tap targets.
+- **Do** keep pixel art simple, on one grid per family, at whole-pixel scale.
+- **Do** introduce a secondary color only with a named job, a token, and passing contrast.
+- **Do** design thoughtful microinteractions that confirm what changed, each with a reduced-motion fallback.
 
 ### Don't:
-- **Don't** let gamification cost usability or make the platform feel childish. No game chrome between the visitor and their number.
-- **Don't** use light-purple text. Comet Violet (#6f69d4) on the @trainbloom handle is the one exception.
-- **Don't** put lips on stat cards, result cards, explanations or the FAQ. Don't use blurred drop shadows, glows or glass anywhere except the open nav menu's float.
-- **Don't** add a second accent color. Flare Red is only for errors and the "move more first" tint, and the Supplement Check status colors stay on Supplement Check.
-- **Don't** smooth, stretch or redraw pixel art (Tiny's rules live in `tools/tiny/README.md`).
-- **Don't** round the fractional type tokens (16.667px, 33.333px, 41.667px).
-- **Don't** reuse the legacy dark-bar header and its 0.2em-tracked uppercase labels from `site.css` (privacy and 404 still use them) on new pages. New pages are daylight pages with the sky.
-- **Don't** use full-pill buttons or round controls. Controls are 8–12px rounded rectangles.
+- **Don't** make it childish or let gamification slow down getting the answer.
+- **Don't** use Poppins, generic modern SaaS typography, chunky arcade fonts or playful game fonts.
+- **Don't** add, remove or swap fonts, or restyle existing interfaces, without Tony's approval.
+- **Don't** build generic SaaS dashboards, repetitive grids of over-rounded cards, or cookie-cutter layouts.
+- **Don't** use decorative gradients, glassmorphism, glows or blurred shadows in ordinary interfaces.
+- **Don't** use light-purple text (Comet Violet is legacy), oversaturated colors, or palettes with no job.
+- **Don't** add over-detailed AI-looking pixel art, mixed icon styles, unnecessary outlines or decorative clutter.
+- **Don't** add labels, descriptions or elements without a clear purpose, or make an interface more complicated just to look designed.
+
+## Accessibility
+
+**[Principle]** The target is WCAG 2.2 AA on every page. Verify contrast, keyboard use, screen-reader output, touch targets and reduced motion on the rendered page rather than assuming a component complies. Fixes should preserve Bodymath's look wherever possible.
+
+### Verified 2026-12-11
+Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results), Protein, Strength Standards and Supplement Check, plus a keyboard walk, a reduced-motion check and computed token contrast.
+
+**Passes:**
+- Midnight Ink (14–17:1) and Dusk Ink (6.5–7.7:1) on every surface.
+- Flare Red on Flare Wash (4.9:1).
+- The pixel check on lavender (8.7:1).
+- Keyboard: logical tab order on TDEE, every control reachable, slider thumbs focusable with a visible ring in Chromium.
+- Reduced motion: no running animations, and the sky holds still.
+- axe found no issues other than color contrast.
+
+**Known gaps** (recorded, not fixed; fixing them changes existing interfaces, so it needs approval):
+1. **Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.
+2. **Haze text off Paper/Island:**
+   - home typing tagline 4.04:1
+   - home inactive tabs on Orbit Track 3.87:1
+   - TDEE daily-target unit on Nebula Wash 4.16:1
+   - Far Star footnote on the sky 2.60:1
+3. **Focus indicators below 3:1:**
+   - lavender outline on white: 1.94:1
+   - Starlight Edge outline: 2.35:1
+   - the "?" badge's 3px #d5d8ee ring: about 1.3:1
+4. **Component boundaries below 3:1** (WCAG 1.4.11):
+   - input and toggle borders (#c9cad2 on white): 1.63:1
+   - slider track: 1.17:1
+5. **Tap targets under the house 48px standard** (all meet WCAG's 24px minimum except where noted):
+   - home tabs: 33px
+   - calculators tab: 35px
+   - Save: 37px
+   - sign-in tab: 23px tall
+   - @trainbloom link: 22px
+
+**Not yet verified:** a real screen reader (VoiceOver or TalkBack), slider focus in Firefox and Safari, and 200% zoom / reflow.
+
+**For new work:**
+- Text 4.5:1. Graphics, boundaries and focus rings 3:1.
+- 48px targets.
+- Visible focus.
+- Labels that aren't color-only.
+- Reduced-motion fallbacks.
