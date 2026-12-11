@@ -649,3 +649,6 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 
 /* the dark Move tile on the dark game panels: an outline so it doesn't disappear */
 .hb-game .hb-ic.cat-move, .hb-game .hb-ab.cat-move { box-shadow: inset 0 0 0 2px #6a5fa8; }
+
+/* signed out, the header's account button reads "sign in" (wider than the round avatar): keep the nav clear of it */
+@media (min-width: 960px) { body:has(.bm-acct:not(.in)) .hb-top { padding-right: 140px; } }
