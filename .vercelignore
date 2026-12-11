@@ -1,2 +1,15 @@
 # Not part of the website: internal tools (e.g. the Tiny animation lab)
 tools/
+# Design and agent docs: for Claude sessions, not for visitors
+PRODUCT.md
+DESIGN.md
+CLAUDE.md
+.impeccable/
+# Supplement Check internal notes (launch checklist, outreach drafts, source report): not part of the site
+supplement-check/docs/
+# Repo-only files: database migrations (applied in Supabase), the Supplement Check pipeline (runs in
+# GitHub Actions; it publishes into supplement-check/data/, which stays deployed), tests and CI config
+supabase/
+supplement-check/pipeline/
+tests/
+.github/
