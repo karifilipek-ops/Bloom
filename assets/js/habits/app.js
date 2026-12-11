@@ -646,6 +646,8 @@
     if (!stage) return;
     var key = "bm.habits.lv." + (S.userId || "me"), fill = pl.max ? 1 : pl.into / pl.span, saved = null;
     try { saved = JSON.parse(get(key) || "null"); } catch (e) {}
+    // demo page only: ?levelup replays the level-up once (as if the last level shown was one lower)
+    if (window.BM_HABITS_DEMO && /[?&]levelup\b/.test(location.search) && !S.demoLevelUp && pl.lvl > 1) { S.demoLevelUp = true; saved = { lvl: pl.lvl - 1, fill: 0.4 }; }
     var save = function () { put(key, JSON.stringify({ lvl: pl.lvl, fill: Math.round(fill * 1000) / 1000 })); };
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var bar = panel.querySelector(".hb-xp"), txt = panel.querySelector(".hb-xptext");
