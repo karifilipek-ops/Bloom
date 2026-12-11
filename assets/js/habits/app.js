@@ -287,7 +287,7 @@
     var pl = player();
     main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
-      '<p class="hb-xptext">' + xpLeft(pl) + "</p></div></div>" +
+      '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" +
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
@@ -521,6 +521,8 @@
   function levelFor(xp) { var n = 1; while (n < MAX_LEVEL && LEVELS[n][0] <= xp) n++; return n; }
   function titleFor(n) { return LEVELS[n - 1][1]; }
   // the XP line under the bar: "125 XP to level 7", or at the top level the total
+  // both lines under the XP bar: "215 / 600 XP" (what they have in this level), then what's left
+  function xpLines(pl) { return (pl.max ? "<b>Legend status.</b><br>" : "<b>" + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>") + xpLeft(pl); }
   function xpLeft(pl) { return pl.max ? "Max level · " + fmtN(pl.xp) + " XP" : fmtN(pl.span - pl.into) + " XP to level " + (pl.lvl + 1); }
   function groupOf(h) { var t = L.templateOf(h.template); return t && t.group ? t.group : "Other"; }
   function player() {
@@ -597,7 +599,7 @@
     var main = '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>' +
       '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
-      blocks(fill, "hb-xp") + '<p class="hb-xptext">' + (pl.max ? "<b>Legend status.</b><br>" : "<b>" + fmtN(pl.into) + " / " + fmtN(pl.span) + " XP</b><br>") + xpLeft(pl) + "</p></div></div>" +
+      blocks(fill, "hb-xp") + '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" +
       '<div class="hb-counters"><div><b>' + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
     main += '<section class="hb-card hb-statcard"><div class="hb-sec" style="margin-top:0"><h2>Stats</h2><span>Last 28 days</span></div><ul class="hb-stats">' + statRows() + "</ul></section>";
     main += '<section class="hb-card hb-quests"><div class="hb-sec" style="margin-top:0"><h2>Quest log</h2><span>Tap one to open it</span></div><ul class="hb-qlist">' + list.map(function (x) {
