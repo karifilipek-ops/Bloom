@@ -120,6 +120,14 @@ the scheduler may stop with them.
 
 ## The whole test site on this database
 
+Set up (Dec 2026): staging project `bodymath-test`, test site
+`https://trainbloom-calculators-git-claude-gallant-sag-0b3b56-bloom-f5b2.vercel.app` (Vercel shortens branch hosts
+longer than 63 characters, so copy it from the deployment's Domains list, never build it by hand). Vercel variables
+`HABITS_ALLOWED_HOSTS`, `HABITS_SUPABASE_URL`, `HABITS_SUPABASE_PUBLISHABLE_KEY` are set for Preview only.
+Sign-in there: the emailed sign-in link (Supabase's built-in email can't send codes without a custom email
+sender, and only sends to members of the Supabase organization). "Continue with Google" needs the Google provider
+turned on in this project first (step 5 above). Push reminders need the remaining variables.
+
 On a host listed in `HABITS_ALLOWED_HOSTS` (the stable staging host), every page signs in to this staging project, not
 only `/habits/`: the weight tracker, profile, calculator saves and the body measurements page all use it, so XP is
 earned from them. `layout.js` asks `/api/habits/env` first on non-live hosts; bodymath.io never asks and always uses
