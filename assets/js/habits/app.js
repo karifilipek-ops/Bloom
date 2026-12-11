@@ -179,7 +179,7 @@
     var o = S.otp;
     var codeForm = o.step === "email"
       ? '<form class="hb-field" data-form="otp-email"><label for="hb-otp-email">Email</label><input class="hb-input" id="hb-otp-email" type="email" autocomplete="email" required value="' + esc(o.email) + '"><button class="hb-btn2 wide" type="submit">Email me a sign-in code</button></form>'
-      : '<form class="hb-field" data-form="otp-code"><label for="hb-otp-code">6-digit code sent to ' + esc(o.email) + '</label><input class="hb-input" id="hb-otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required><button class="hb-btn wide" type="submit">Sign in</button><button class="hb-link" type="button" data-act="otp-restart">Use a different email</button></form>';
+      : '<form class="hb-field" data-form="otp-code"><p class="hb-help" style="margin:0 0 8px">Check your email (' + esc(o.email) + '). Tap the <b>Sign in</b> link in it, in this browser. If the email has a code instead, enter it here.</p><label for="hb-otp-code">Code from the email</label><input class="hb-input" id="hb-otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required><button class="hb-btn wide" type="submit">Sign in</button><button class="hb-link" type="button" data-act="otp-restart">Use a different email</button></form>';
     gate('<p class="hb-eyebrow">Private test</p><h1 class="hb-h1">Bodymath Habits.</h1>' +
       '<p class="hb-sub">Sign in with an approved test account.</p>' +
       (S.gateMsg ? '<p class="hb-fielderr" role="alert">' + esc(S.gateMsg) + "</p>" : "") +

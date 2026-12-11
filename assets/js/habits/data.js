@@ -44,7 +44,9 @@
       email: function () { return A().email ? A().email() : ""; },
       signInGoogle: function () { A().signIn(); },
       // a 6-digit code by email: works inside the Home Screen app, where a Google redirect can't come back
-      emailCode: function (email) { return c().then(function (cl) { return cl.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }); }).then(unwrap); },
+      // (Supabase's built-in email sends a sign-in LINK unless the project has its own email sender; the link comes
+      // back to this page, in the browser it was requested from.)
+      emailCode: function (email) { return c().then(function (cl) { return cl.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }); }).then(unwrap); },
       verifyCode: function (email, code) { return c().then(function (cl) { return cl.auth.verifyOtp({ email: email, token: code, type: "email" }); }).then(unwrap); },
       signOut: function () { return A().signOut(); }
     },
