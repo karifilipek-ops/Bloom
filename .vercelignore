@@ -1,2 +1,7 @@
 # Not part of the website: internal tools (e.g. the Tiny animation lab)
 tools/
+# Design and agent docs: for Claude sessions, not for visitors
+PRODUCT.md
+DESIGN.md
+CLAUDE.md
+.impeccable/
