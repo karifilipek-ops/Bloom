@@ -67,6 +67,50 @@
   ],
   "redirects": [
     {
+      "source": "/trending-weight-tracker",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/trending-weight-tracker/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/profile",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/profile/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/about-tony",
       "destination": "/",
       "permanent": true
