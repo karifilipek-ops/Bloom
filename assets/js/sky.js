@@ -18,10 +18,9 @@
     spark: [[255, 255, 255], [255, 255, 255], [188, 178, 246]], arc: [70, 66, 110], comet: [206, 196, 255] };
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
-  // The brief for the icon handoff also describes a quieter sky on the home page and the calculators (stars only:
-  // no orbit lines, shooting stars or planet). Off, so those pages look as they always have; true tries it.
-  var QUIET = false;
-  if (QUIET && document.querySelector("main.home, body.clean main.wrap > header.hero.sm")) { SKY.arcs = null; SKY.planet = null; }
+  // The home page and the calculators have a quieter sky: the stars and the shooting stars, without the dotted
+  // lines they used to run along or the planet at the bottom of the page. Every other page keeps all of it.
+  var QUIET = !!document.querySelector("main.home, body.clean main.wrap > header.hero.sm");
 
   // One continuous sky across pages: the clock and the star scroll carry over from the page you came
   // from (sessionStorage), so moving between the home page and a calculator never restarts or jumps it.
@@ -37,22 +36,23 @@
   var GAIN = [.06, .13, .22], FOCUS = [.5, .24];
   var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") ? 1 : 0;
   var depth = DEPTH_TO, dAnim = null, dArmed = 0;
+  function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
   function armDepth() {                                 // arriving from another page: start from that page's depth
     var v = store.get("bmSkyDepth"), from = v === null || v === "" || isNaN(+v) ? DEPTH_TO : Math.max(0, Math.min(1, +v));
     dAnim = null; depth = DEPTH_TO; dArmed = 0;
-    if (!still && from !== DEPTH_TO) { depth = from; dArmed = performance.now(); root.classList.add("sky-move"); }
+    if (!still && from !== DEPTH_TO) { depth = from; dArmed = tick(); root.classList.add("sky-move"); }
   }
   window.bmSkyGo = function (move, t0) {                // the page is on screen (handoff.js calls this, with the moment it appeared): go...
     if (!dArmed) return;
     dArmed = 0;
     if (move === false) { depth = DEPTH_TO; dirty = true; root.classList.remove("sky-move"); return; }   // ...or, opened on its own, just be there
-    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || performance.now(), dur: DEPTH_TO > depth ? 600 : 480 };
+    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || tick(), out: DEPTH_TO > depth, dur: DEPTH_TO > depth ? 1050 : 480 };
   };
-  function stepDepth() {                                // the same eased clock as the flying icon
-    if (dArmed && performance.now() - dArmed > 1500) window.bmSkyGo();
+  function stepDepth() {                                // the same eased clock as the icon (handoff.js): its lift going out, its glide coming back
+    if (dArmed && tick() - dArmed > 1500) window.bmSkyGo();
     if (!dAnim) return false;
-    var t = Math.min(1, (performance.now() - dAnim.t0) / dAnim.dur);
-    depth = dAnim.from + (dAnim.to - dAnim.from) * t * t * (3 - 2 * t);
+    var t = Math.max(0, Math.min(1, (tick() - dAnim.t0) / dAnim.dur)), q = t + .28 * t * (1 - t);
+    depth = dAnim.from + (dAnim.to - dAnim.from) * (dAnim.out ? q * q * q * (10 + q * (-15 + 6 * q)) : t * t * (3 - 2 * t));
     if (t >= 1) { depth = dAnim.to; dAnim = null; root.classList.remove("sky-move"); }
     return true;
   }
@@ -196,7 +196,7 @@
     clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
       if (el.offsetParent !== undefined && !(el instanceof SVGElement)) {
         var pb = pageBox(el);
-        if (el.matches(".hero.sm img")) pb[1] -= 4;          // the header icon floats up to 4px above its place
+        if (el.matches(".hero.sm img")) { pb[1] -= 3; pb[3] += 3; }   // the header icon floats 3px either side of its place
         return pb;
       }
       // SVG pieces (the home page stats): their place within the SVG, plus where the SVG sits on the page
@@ -280,7 +280,7 @@
       }
       if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy, zs, fx, fy);   // the lines carry over too (wrapping after a very long way)
     }
-    if (SKY.planet && !T) drawPlanet(sy);
+    if (SKY.planet && !T && !QUIET) drawPlanet(sy);
   }
 
   // Daylight sky: long, gently curved dotted orbit lines whose dots slowly march along them, each with a
@@ -304,8 +304,10 @@
       function at(u) { var v = 1 - u; return [Math.round(v * v * x0 + 2 * v * u * qx + u * u * x1), Math.round(v * v * y0 + 2 * v * u * qy + u * u * y1)]; }
       function put(q) { if (q[0] >= 0 && q[1] >= 0 && q[0] < cols && q[1] < rows && !blocked(q[0], q[1])) px(q[0], q[1]); }
       var L = len * 1.08, n = Math.ceil(L / gap), i;
-      g.fillStyle = mixTo(bg, lineCol, 1);
-      for (i = 0; i <= n; i++) { var u = (i + march / gap) / n; if (u <= 1) put(at(u)); }
+      if (!QUIET) {                                                      // the dotted line itself (the quiet sky keeps only the shooting star that runs along it)
+        g.fillStyle = mixTo(bg, lineCol, 1);
+        for (i = 0; i <= n; i++) { var u = (i + march / gap) / n; if (u <= 1) put(at(u)); }
+      }
       if (still) return;
       var travel = L / A.speed, cycle = travel + A.wait;                 // glide the whole line, then rest
       var head = ((t + a[6]) % cycle) * A.speed;                         // art px along the line
@@ -484,7 +486,5 @@ window.bmTyper = function (el) {
   function go() { line(0); }
   if (document.documentElement.classList.contains("loading")) {
     document.addEventListener("bloom:shown", function () { setTimeout(go, 500); }, { once: true });
-  } else setTimeout(function () {                     // arriving from another page: let it rise in first (day.css, nav-in)
-    if (document.documentElement.classList.contains("icon-in")) go(); else setTimeout(go, 500);   // sooner when the icon flew in: that entrance is over by 600ms
-  }, 650);
+  } else setTimeout(go, 1150);                        // arriving from another page: let it rise in first (day.css, nav-in)
 })();
