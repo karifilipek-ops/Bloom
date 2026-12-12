@@ -123,7 +123,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .test-info .t-name, table.tbl th, .next-k {
   letter-spacing: .04em; text-shadow: none;
 }
-.field label, .field .label { font-size: 18px; color: var(--text); }
+.field label, .field .label { font-size: 22px; color: var(--text); }
 .label-row > span:last-child, #bf-out, #steps-out { color: var(--text); letter-spacing: 0; }
 @media (max-width: 560px) { .field .label-row { font-size: 17px; letter-spacing: .02em; } }
 .big .k, .stat .k, .goal-target .k, .lift-head .k { color: var(--text); }
@@ -555,7 +555,7 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
 
   /* bigger type: the pixel fonts run small, so everything you read inside a calculator steps up */
   .calc h2 { font-size: 32px; }
-  .field label, .field .label { font-size: 20px; }
+  .field label, .field .label { font-size: 22px; }
   .seg button { font-size: 22px; }
   .seg.hr-tiles button { font-size: 20px; }
   .seg.hr-tiles .hr-zero { font-size: 22px; }
@@ -582,16 +582,17 @@ html.nav-in main.home > .panel     { --in-at: .6s; }
   .faq .body, .method .body, .test-info ol { font-size: 16px; }
 }
 
-/* the answer you're picking with a slider (body fat, steps, reps): bigger, dark, and underlined in the
-   BMR bar's dusty lavender. The underline is a fixed length, as wide as that slider's widest answer
-   ("60%", "20,000+", "12"), so it stays still while you drag. */
+/* the answer you're picking with a slider (body fat, steps, reps): the same size as its question, in a soft
+   lavender highlight like a selected choice. The highlight is a fixed width (that slider's widest answer:
+   "60%", "20,000+", "12"), so it stays still while you drag. */
 .field label .val {
-  display: inline-block; margin-left: 8px; padding-bottom: 0; font-size: 1.4em; line-height: .8;
-  color: var(--text); text-align: left; border-bottom: 4px solid #9d91be; vertical-align: -2px;
+  display: inline-block; margin-left: 8px; padding: 3px 8px 2px; font-size: 1em; line-height: 1.1;
+  color: var(--text); text-align: center; vertical-align: 0; white-space: nowrap; box-sizing: content-box;
+  background: var(--lav-soft); border: 1.5px solid var(--accent-edge); border-radius: 8px;
 }
-.field label .val:has(#bf-out) { width: 1.7em; }
-.field label .val:has(#steps-out) { width: 2.3em; white-space: nowrap; }   /* fits up to "19,500"; the rare "20,000+" runs a little past */
-.field label .val:has(#reps-out) { width: .8em; }
+.field label .val:has(#bf-out) { min-width: 1.5em; }
+.field label .val:has(#steps-out) { min-width: 3em; }
+.field label .val:has(#reps-out) { min-width: .9em; }
 @media (max-width: 560px) {
   /* the slider keeps its 48px tap area; the end labels are pulled up so there are 8px of
      visible space between the bottom of the handle and the top of the "5%" / "60%" letters */
@@ -650,7 +651,7 @@ body.clean .lede { font-size: 21px; line-height: 1.2; margin: 0 auto 24px; }
 /* ---------- page structure: the form is a column of separate sections ---------- */
 body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; gap: 36px; }
 body.clean .calc-sec { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; padding: 24px 20px; }
-body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; }
+body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; text-transform: uppercase; letter-spacing: .08em; }   /* box titles in caps */
 body.clean .calc-sec .fields { gap: 24px; }
 body.clean .calc-sec .actions { margin-top: 28px; }
 body.clean .results.calc-sec { margin-top: 0; border-top: 1px solid var(--panel-edge); padding-top: 24px; }
@@ -660,7 +661,7 @@ body.clean .results h3, body.clean .results .res-h, body.clean .results > h2:not
 
 /* ---------- typography: centred, smaller, sentence-case field labels close to their control ---------- */
 body.clean .field label, body.clean .field .label, body.clean .goal-k {
-  display: block; text-align: center; text-transform: none; letter-spacing: 0; font-size: 19px; line-height: 24px; margin: 0 0 10px;
+  display: block; text-align: center; text-transform: none; letter-spacing: 0; font-size: 23px; line-height: 28px; margin: 0 0 10px;
 }
 body.clean .field label:has(+ input[type="range"]) { margin-bottom: 0; }   /* the handle sits 12px down in its 48px tap area */
 body.clean .field .label .info, body.clean .field label .info { margin-left: 8px; vertical-align: 1px; }
@@ -668,14 +669,13 @@ body.clean .field .hint, body.clean .calc .hint, body.clean .goal-foot, body.cle
   text-align: left; font-weight: 400; line-height: 1.45; }
 body.clean .range-ends { font-size: 19px; }
 @media (max-width: 560px) {
-  body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 18px; margin-bottom: 10px; }
+  body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 22px; margin-bottom: 10px; }
   body.clean .field label:has(+ input[type="range"]) { margin-bottom: 0; }
   body.clean .calc-sec { padding: 20px 16px; }
   body.clean .calc-sec > h2 { font-size: 32px; }
 }
 
 /* the answer under a slider: dark and big, a grey (not purple) underline */
-body.clean .field label .val { border-bottom-color: #c4c5cd; }
 
 /* ---------- visual weight: information is flat, inputs are a plain border, choices go purple, Calculate stays raised ---------- */
 body.clean .stat, body.clean .big, body.clean .tdee-fig, body.clean .part, body.clean .callout, body.clean .tbl-wrap,
@@ -836,3 +836,6 @@ body.clean .faq details:first-of-type, body.clean details.method { border-top: 2
 
 /* headings: a soft glow in the site lavender (Dec 2026 type update; no scanlines, no CRT overlay) */
 html body main :is(h1, h2, .section-title, .big .v, .next-h) { text-shadow: var(--px-drop); }   /* one solid lilac copy, down-right: heavier, higher-contrast headings */
+@media (max-width: 360px) {   /* small phones (iPhone SE): a size down so "Average daily steps: 7,000" stays on one line */
+  body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 19px; }
+}
