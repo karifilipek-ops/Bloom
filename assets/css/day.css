@@ -839,3 +839,9 @@ html body main :is(h1, h2, .section-title, .big .v, .next-h) { text-shadow: var(
 @media (max-width: 360px) {   /* small phones (iPhone SE): a size down so "Average daily steps: 7,000" stays on one line */
   body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 19px; }
 }
+
+/* TDEE results: "Where your calories go" reads as a heading, not a small label */
+body.clean .calc .sub-h { font-size: 26px; letter-spacing: .06em; line-height: 1.2; }
+@media (max-width: 560px) { body.clean .calc .sub-h { font-size: 24px; letter-spacing: .04em; } }
+/* "Goal" above Lose weight / Bulk / Recomp, styled like the "Weight-loss pace" question under it */
+body.clean .goal-ask { margin: 0 0 12px; }
