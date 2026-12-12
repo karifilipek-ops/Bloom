@@ -870,3 +870,5 @@ html body.clean main .goal-target .goal-sub { color: #fff; }
 html body.clean main .goal-target .goal-diff { border-top-color: rgba(255, 255, 255, .18); }
 html body.clean main .goal-target.low .v { color: #ffb3c1; }   /* under 1,200 cal: the warning tint, light enough to read on dark */
 html body.clean main .goal-target.low .goal-diff::after { color: #ffb3c1; }
+/* under 1,200 cal: the warning gets its own short line instead of lengthening "500 below maintenance" until it wraps */
+html body.clean main .goal-target.low .goal-diff::after { content: "Under 1,200: see note below"; display: block; margin-top: 6px; }
