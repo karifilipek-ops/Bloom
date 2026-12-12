@@ -36,7 +36,7 @@ body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offse
 }
 .hb-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--hb-text); font-family: var(--mono); font-size: 28px; line-height: 1; min-height: 44px; }
 .hb-brand .io { color: var(--hb-soft); }
-.hb-test { font-family: var(--pixel); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--hb-primary); background: var(--hb-sel); border: 1px solid var(--hb-edge); border-radius: 6px; padding: 1px 7px 0; }
+.hb-test { font-family: var(--pixel); font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-primary); background: var(--hb-sel); border: 1px solid var(--hb-edge); border-radius: 6px; padding: 1px 7px 0; }
 .hb-topnav { display: none; margin-left: auto; gap: 28px; }
 .hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 44px; display: inline-flex; align-items: center; }
 .hb-topnav a[aria-current] { color: var(--hb-text); font-weight: 600; }
@@ -66,7 +66,7 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
 }
 
 /* ---------- type ---------- */
-.hb-eyebrow { margin: 0 0 6px; font-size: 16px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-soft); }
+.hb-eyebrow { margin: 0 0 6px; font-size: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--hb-soft); }
 .hb-h1 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 40px; line-height: 1; color: var(--hb-text); text-shadow: none; letter-spacing: 0; }
 .hb-h2 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 30px; line-height: 1.05; }
 .hb-sub { margin: 8px 0 0; color: var(--hb-soft); }
@@ -260,7 +260,7 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-tip p { margin: 0; }
 .hb-bell { width: 110px; height: 110px; margin: 26px auto 18px; border-radius: 22px; background: var(--hb-sel); border: 1px solid var(--hb-edge); box-shadow: 0 4px 0 var(--hb-lip); display: grid; place-items: center; color: var(--hb-primary); }
 .hb-example { margin: 24px 0 6px; padding: 16px 18px; border-radius: 18px; background: #F1EFF5; border: 1px solid var(--hb-line); box-shadow: 0 3px 0 var(--hb-lip); }
-.hb-example .top { display: flex; justify-content: space-between; font-size: 15px; letter-spacing: .06em; color: var(--hb-soft); text-transform: uppercase; }
+.hb-example .top { display: flex; justify-content: space-between; font-size: 15px; letter-spacing: 0; color: var(--hb-soft); text-transform: uppercase; }
 .hb-example b { display: block; margin-top: 8px; font-size: 21px; }
 .hb-ticks { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 14px; }
 .hb-ticks li { display: flex; gap: 12px; align-items: center; color: var(--hb-soft); }
@@ -319,8 +319,8 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-empty { border: 2px dashed var(--hb-lav); background: #fbfaff; color: var(--hb-soft); }
 
 /* section titles in the site's pixel caps, like WEIGHT TREND */
-.hb-sec h2 { font-family: var(--pixel); font-weight: 400; font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: var(--hb-ink); }
-.hb-eyebrow { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .2em; color: var(--hb-soft); }
+.hb-sec h2 { font-family: var(--pixel); font-weight: 400; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-ink); }
+.hb-eyebrow { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .14em; color: var(--hb-soft); }
 
 /* buttons: the site's lavender button with a dark edge and a lip */
 .hb-btn { background: var(--hb-accent); color: var(--hb-ink) !important; border: 2px solid var(--hb-ink); box-shadow: 0 4px 0 var(--hb-accent-lip); font-weight: 600; }
@@ -407,11 +407,11 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-count b { font-size: 34px; }
 .hb-tile b { font-size: 34px; }
 .hb-sec h2 { font-size: 18px; }
-.hb-btn, .hb-btn2 { letter-spacing: .02em; }
+.hb-btn, .hb-btn2 { letter-spacing: 0; }
 .hb-tile span, .hb-legend2 { color: var(--hb-soft); }
 
 /* the habit picker: groups that wrap (no sideways scroll), a focus row for Mobility, a profile-goal note */
-.hb-tplh { margin: 8px 0 2px; font-family: var(--pixel); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--hb-soft); }
+.hb-tplh { margin: 8px 0 2px; font-family: var(--pixel); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--hb-soft); }
 .hb-templates { flex-wrap: wrap; overflow: visible; padding: 2px 0 4px; margin: 0; }
 .hb-templates button { white-space: normal; text-align: left; font-size: 19px; min-height: 46px; }
 .hb-tplown { margin-top: 6px; }
@@ -438,22 +438,22 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-stage { position: relative; height: 128px; display: grid; place-items: end center; }
 .hb-stage::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 14px; border-radius: 50%; background: #3a3462; box-shadow: 0 0 0 2px #4d4680; }
 .hb-char { position: relative; z-index: 1; margin-bottom: 8px; line-height: 0; }
-.hb-lv { margin: 0; font-family: var(--pixel); font-size: 15px; letter-spacing: .24em; text-transform: uppercase; color: #bcb2f6; }
+.hb-lv { margin: 0; font-family: var(--pixel); font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #bcb2f6; }
 .hb-lvnum { margin: 0; font-family: var(--pixel); font-size: 56px; line-height: .9; color: #fff; }
-.hb-ttl { margin: 2px 0 10px; font-family: var(--pixel); font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: #d9cef6; }
+.hb-ttl { margin: 2px 0 10px; font-family: var(--pixel); font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: #d9cef6; }
 .hb-game .hb-xp i { height: 14px; background: #2c2945; border-color: #4a4566; }
 .hb-game .hb-xp i.on { background: #bcb2f6; border-color: #bcb2f6; box-shadow: inset 0 -4px 0 var(--hb-primary); }
 .hb-xptext { margin: 6px 0 0; font-size: 17px; color: #b8b3d6; }
 .hb-counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .hb-counters div { padding: 8px 6px; border-radius: 10px; background: #26233a; border: 1.5px solid #4a4566; text-align: center; }
 .hb-counters b { display: block; font-size: 30px; line-height: 1; color: #fff; }
-.hb-counters span { font-family: var(--pixel); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #b8b3d6; }
+.hb-counters span { font-family: var(--pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #b8b3d6; }
 
 /* stats */
 .hb-statcard, .hb-quests, .hb-badgecard { margin-top: 16px; }
 .hb-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
 .hb-stat { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
-.hb-ab { grid-row: span 3; align-self: stretch; display: grid; place-items: center; border-radius: 10px; background: var(--hb-ink); color: #fff; font-family: var(--pixel); font-size: 20px; letter-spacing: .06em; }
+.hb-ab { grid-row: span 3; align-self: stretch; display: grid; place-items: center; border-radius: 10px; background: var(--hb-ink); color: #fff; font-family: var(--pixel); font-size: 20px; letter-spacing: 0; }
 .hb-stlbl { display: inline-flex; align-items: center; gap: 6px; color: var(--hb-soft); }
 .hb-stat > b { font-family: var(--pixel); font-size: 30px; line-height: 1; }
 .hb-stat .hb-blocks { grid-column: 2 / -1; }
@@ -484,7 +484,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 /* badges */
 .hb-badges { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .hb-badge { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 12px; text-align: center; border: 1.5px dashed var(--hb-lav); background: #fbfaff; color: var(--hb-muted); }
-.hb-badge b { font-family: var(--pixel); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--hb-muted); }
+.hb-badge b { font-family: var(--pixel); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--hb-muted); }
 .hb-badge > span:not(.hb-bicon):not(.hb-sr) { font-size: 15px; line-height: 1.1; }
 .hb-bicon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: #eef0f8; color: #9a9eba; font-family: var(--pixel); font-size: 26px; }
 .hb-badge.on { border: 2px solid var(--hb-ink); background: #fff; box-shadow: 0 3px 0 var(--hb-lip); color: var(--hb-soft); }
@@ -513,7 +513,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 
 /* category tiles on Progress: icon + word */
 .hb-ab { grid-row: span 3; width: 64px; display: grid; place-items: center; align-content: center; gap: 2px; padding: 6px 2px; }
-.hb-ab span { font-family: var(--pixel); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.hb-ab span { font-family: var(--pixel); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
 .hb-stat { grid-template-columns: 64px minmax(0, 1fr) auto; }
 .hb-stlbl { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
 
@@ -522,7 +522,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-dayhero { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 10px; }
 .hb-ministage { height: 98px; }
 .hb-ministage::after { left: 4px; right: 4px; height: 12px; }
-.hb-daypanel .hb-lv { letter-spacing: .14em; color: #d9cef6; font-size: 16px; }
+.hb-daypanel .hb-lv { letter-spacing: .08em; color: #d9cef6; font-size: 16px; }
 .hb-xpmini { margin: 8px 0 4px; }
 .hb-xpmini i { height: 10px; }
 .hb-daypanel .hb-xptext { margin: 0; font-size: 16px; }
@@ -545,12 +545,12 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-habitpanel { margin-top: 10px; }
 .hb-habitpanel .hb-head { align-items: flex-start; }
 .hb-hpic .hb-ic { width: 52px; height: 52px; border-radius: 12px; }
-.hb-habitpanel .hb-lv { letter-spacing: .14em; font-size: 15px; }
+.hb-habitpanel .hb-lv { letter-spacing: .08em; font-size: 15px; }
 .hb-habitpanel .hb-h1 { color: #fff; font-size: 36px; margin-top: 4px; }
 .hb-habitpanel .hb-sub { color: #b8b3d6; font-size: 18px; }
 .hb-habitpanel .hb-btn2 { background: #26233a; color: #ece6fa; border-color: #4a4566; }
 .hb-hprate { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; margin-top: 14px; padding-top: 12px; border-top: 1px solid #3a3654; }
-.hb-hprate span { font-family: var(--pixel); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #b8b3d6; }
+.hb-hprate span { font-family: var(--pixel); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #b8b3d6; }
 .hb-hprate b { font-family: var(--pixel); font-size: 28px; color: #fff; }
 .hb-hprate .hb-blocks { grid-column: 1 / -1; }
 
@@ -603,12 +603,12 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-game .hb-lv.hb-lvupnow { color: #fff; text-shadow: 0 0 12px rgba(167, 139, 250, .95), 0 0 2px #fff; animation: hb-lvpulse 1.4s ease-out; }
 @keyframes hb-lvpulse { 0% { transform: scale(.85); opacity: 0; } 20% { transform: scale(1.12); opacity: 1; } 35% { transform: scale(1); } 100% { transform: scale(1); } }
 .hb-game .hb-lv { transform-origin: left center; }
-.hb-game .hb-lv.hb-lvupnow { font-size: 24px; letter-spacing: .14em; }
+.hb-game .hb-lv.hb-lvupnow { font-size: 24px; letter-spacing: .08em; }
 .hb-daypanel .hb-lv.hb-lvupnow { font-size: 21px; }
 
 /* ============ XP: today's XP (apart from the level) and the weekly bonus ============ */
 .hb-dxp { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 7px 10px; border-radius: 10px; background: #26233a; border: 1.5px solid #4a4566; }
-.hb-dxplbl { font-family: var(--pixel); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #b8b3d6; }
+.hb-dxplbl { font-family: var(--pixel); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #b8b3d6; }
 .hb-pips { display: inline-flex; gap: 4px; }
 .hb-pips i { width: 16px; height: 12px; border-radius: 2px; background: #2c2945; border: 1px solid #4a4566; }
 .hb-pips i.on { background: #fff; border-color: #fff; box-shadow: inset 0 -3px 0 #bcb2f6; }
@@ -618,7 +618,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-counters b { font-size: 26px; }
 .hb-xptag { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 3px 8px; border-radius: 6px; border: 1.5px dashed var(--hb-lav); background: #fbfaff; font-size: 16px; color: var(--hb-soft); }
 .hb-xptag.on { border: 1.5px solid var(--hb-ink); background: var(--hb-sel); color: var(--hb-ink); }
-@media (max-width: 380px) { .hb-counters { gap: 6px; } .hb-counters div { padding: 8px 3px; } .hb-counters b { font-size: 22px; } .hb-counters span { font-size: 12px; letter-spacing: .04em; } }
+@media (max-width: 380px) { .hb-counters { gap: 6px; } .hb-counters div { padding: 8px 3px; } .hb-counters b { font-size: 22px; } .hb-counters span { font-size: 12px; letter-spacing: 0; } }
 
 /* ============ habit icons: solid silhouettes, one color per category ============ */
 :root { --hb-move: #1d1b2e; --hb-fuel: #e5e0ff; --hb-focus: #dfffb6; --hb-own: #eef0f8; --hb-icon-ink: #4a3f63; }

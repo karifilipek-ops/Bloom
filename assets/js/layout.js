@@ -794,7 +794,7 @@
     };
     var waits = [];
     if (document.fonts && document.fonts.load) {
-      ['16px "Jersey 10"', "16px VT323", "16px Poppins"].forEach(function (f) { waits.push(document.fonts.load(f).catch(function () {})); });
+      ['16px "BM Pixel"', "16px VT323", '16px "VT323 Native"', "16px Poppins"].forEach(function (f) { waits.push(document.fonts.load(f).catch(function () {})); });
     }
     Array.prototype.forEach.call(document.querySelectorAll("main img"), function (img) {
       if (img.getBoundingClientRect().top > window.innerHeight * 1.5) return;

@@ -19,7 +19,7 @@
 .ms-loading { margin: 24px 0; }
 
 .ms-intro { margin: 10px 0 4px; padding: 10px 12px; border: 1.5px dashed var(--accent-lip, #8c80dc); border-radius: 12px; background: var(--lav-soft, #eeedfc); }
-.ms-intro-t { margin: 0; font-family: var(--pixel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--pf-ink, #1d1b2e); }
+.ms-intro-t { margin: 0; font-family: var(--pixel); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--pf-ink, #1d1b2e); }
 .ms-intro .ms-link { padding-left: 0; margin-right: 14px; }
 .ms-tips { margin: 4px 0 2px; padding-left: 20px; font-family: var(--vt); font-size: 18px; line-height: 1.2; color: var(--ink-soft); }
 .ms-tips li + li { margin-top: 4px; }
@@ -27,7 +27,7 @@
 .ms-log { margin-top: 8px; }
 .ms-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; padding-bottom: 12px; border-bottom: 1px solid var(--line, #e1e4f3); }
 .ms-f { display: grid; gap: 4px; min-width: 0; }
-.ms-f > span { font-family: var(--pixel); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.ms-f > span { font-family: var(--pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .ms-f input, .ms-f select { min-height: 44px; box-sizing: border-box; width: 100%; padding: 6px 10px; font-family: var(--vt); font-size: 21px; color: var(--pf-ink, #1d1b2e);
   background: #fff; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; }
 .ms-seg { display: inline-grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; overflow: hidden; }
@@ -62,7 +62,7 @@
 .ms-check b { display: block; font-family: var(--vt); font-weight: 400; font-size: 21px; color: var(--pf-ink, #1d1b2e); }
 .ms-check small { font-family: var(--vt); font-size: 16px; color: var(--muted); }
 .ms-sides { border: 0; margin: 14px 0; padding: 0; }
-.ms-sides legend { font-family: var(--pixel); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+.ms-sides legend { font-family: var(--pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
 .ms-radio { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 18px; font-family: var(--vt); font-size: 21px; cursor: pointer; }
 
 .ms-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
