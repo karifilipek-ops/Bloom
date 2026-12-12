@@ -873,3 +873,11 @@ html body.clean main .goal-target.low .goal-diff::after { content: "Under 1,200:
 /* How Long to Diet has three result cards: the third spans the full width, so there's no empty slot beside it
    (any results grid with an odd number of cards does the same) */
 body.clean .results .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---------- one dark result box per calculator (a "night window": sky.js paints the moving sky inside it) ----------
+   The main result card takes the daily target's dark style. On the TDEE page, which has two big result boxes,
+   only the daily target is dark; "Estimated TDEE" stays light. */
+html body.clean main .results:not(:has(.goal-target)) .big.main { background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); margin-bottom: 18px; }
+html body.clean main .results:not(:has(.goal-target)) .big.main .v { color: #fff; }
+html body.clean main .results:not(:has(.goal-target)) .big.main :is(.k, .v small) { color: #cfc8f5; }
+html body.clean main .results:not(:has(.goal-target)) .big.main .s { color: #e3defa; }

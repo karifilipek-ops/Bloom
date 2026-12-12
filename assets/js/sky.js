@@ -12,6 +12,10 @@
   var SKY = {"bg":[231,235,248],"grid":null,"bright":[[112,106,214],[146,138,232],[120,150,222],[132,126,206]],"dim":[[178,182,228],[190,184,234],[170,188,230],[196,200,232]],"n":[330,200,100],"spark":[[255,255,255],[255,255,255],[150,144,230]],"sparks":[60,40],"drift":2,"moreTwinkle":0.35,"arcs":{"color":[184,189,226],"gap":5,"comet":[110,102,220],"speed":0.025,"tail":16,"wait":2200,"list":[[-0.02,0.3,0.48,-0.01,0.16,0,0],[-0.02,0.8,1.02,0.38,0.1,0,4300],[0.5,-8,1.02,-46,0.12,1,1500]]},"planet":{"h":26,"depth":60,"rim":"rgb(208,214,248)","band":"rgb(190,198,242)","body":"rgb(180,190,238)"}};
   var BG = SKY.bg;
   var GRID = SKY.grid;
+  // The same sky at night, seen through the site's dark boxes (see "night windows" below): same stars, same
+  // motion, drawn light on the dark-card colour instead of purple on the pale sky.
+  var NIGHT = { bg: [29, 27, 46], bright: [[188, 178, 246], [222, 216, 255], [170, 194, 250], [204, 194, 246]], dim: [[92, 86, 142], [106, 98, 154], [88, 102, 148], [110, 108, 150]],
+    spark: [[255, 255, 255], [255, 255, 255], [188, 178, 246]], arc: [70, 66, 110], comet: [206, 196, 255] };
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // One continuous sky across pages: the clock and the star scroll carry over from the page you came
@@ -43,13 +47,16 @@
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   }
-  function mix(c, k) { // blend colour c toward the background, k = 1 full colour
-    return "rgb(" + Math.round(BG[0] + (c[0] - BG[0]) * k) + "," + Math.round(BG[1] + (c[1] - BG[1]) * k) + "," + Math.round(BG[2] + (c[2] - BG[2]) * k) + ")";
+  function mixTo(bg, c, k) { // blend colour c toward a background, k = 1 full colour
+    return "rgb(" + Math.round(bg[0] + (c[0] - bg[0]) * k) + "," + Math.round(bg[1] + (c[1] - bg[1]) * k) + "," + Math.round(bg[2] + (c[2] - bg[2]) * k) + ")";
   }
+  function mix(c, k) { return mixTo(BG, c, k); }
   function shades(c) { return [mix(c, 1), mix(c, .62), mix(c, .34), mix(c, .16)]; }
+  function nightShades(c) { return [mixTo(NIGHT.bg, c, 1), mixTo(NIGHT.bg, c, .62), mixTo(NIGHT.bg, c, .34), mixTo(NIGHT.bg, c, .16)]; }
 
   var B = SKY.bright.map(shades), D = SKY.dim.map(shades);
-  function pick(arr, w) { var r = rnd() * w.reduce(function (a, b) { return a + b; }), i = 0; while ((r -= w[i]) > 0) i++; return arr[i]; }
+  var BN = NIGHT.bright.map(nightShades), DN = NIGHT.dim.map(nightShades);   // night colours, index for index
+  function pickI(w) { var r = rnd() * w.reduce(function (a, b) { return a + b; }), i = 0; while ((r -= w[i]) > 0) i++; return i; }
 
   // three layers: far (many dim stars, barely move), mid, near (brighter, sparkles)
   var LAYERS = [
@@ -61,15 +68,16 @@
     L.stars = [];
     for (var i = 0; i < L.n; i++) {
       var br = rnd() < L.bright;
+      var sx = Math.floor(rnd() * TW), sy0 = Math.floor(rnd() * TH), ci = br ? pickI([5, 2, 2, 3]) : pickI([3, 2, 3, 3]);
       var s = {
-        x: Math.floor(rnd() * TW),
-        y: Math.floor(rnd() * TH),
-        c: br ? pick(B, [5, 2, 2, 3]) : pick(D, [3, 2, 3, 3]),
+        x: sx,
+        y: sy0,
+        c: (br ? B : D)[ci], n: (br ? BN : DN)[ci],
         tw: rnd() < (br ? .55 : .3) ? 2400 + rnd() * 5200 : 0,
         ph: rnd() * 8000,
         base: br ? 0 : (rnd() < .5 ? 1 : 0)
       };
-      if (br && rnd() < .1) s.d = pick(B, [2, 3, 1, 2]); // a few side-by-side double stars
+      if (br && rnd() < .1) { var di = pickI([2, 3, 1, 2]); s.d = B[di]; s.dn = BN[di]; } // a few side-by-side double stars
       if (SKY.drift) {                                   // daylight: each star drifts on its own tiny slow loop
         s.dr = 1 + Math.floor(rnd() * SKY.drift);
         s.dp = 9000 + rnd() * 9000; s.dph = rnd() * 20000;
@@ -83,11 +91,11 @@
   var SPARK = SKY.spark;
   [1, 2].forEach(function (li) {
     for (var i = 0; i < SKY.sparks[li - 1]; i++) {
-      var col = SPARK[Math.floor(rnd() * SPARK.length)];
+      var si = Math.floor(rnd() * SPARK.length), col = SPARK[si];
       LAYERS[li].sparks.push({
         x: 3 + Math.floor(rnd() * (TW - 6)),
         y: 3 + Math.floor(rnd() * (TH - 6)),
-        s: shades(col),
+        s: shades(col), sn: nightShades(NIGHT.spark[si]),
         per: 3200 + rnd() * 4200,
         ph: rnd() * 7000,
         big: li === 2 && rnd() < .6
@@ -134,9 +142,13 @@
     }
     return true;
   }
+  var T = null;   // where draw() paints: null = the page sky, or a night window { cx, ox, oy, w, h } (device px on screen)
   function px(x, y) { // art pixel -> device rect, snapped so neighbours never gap or overlap
-    var x0 = Math.round(x * cell), y0 = Math.round(y * cell);
-    cx.fillRect(x0, y0, Math.round((x + 1) * cell) - x0, Math.round((y + 1) * cell) - y0);
+    var x0 = Math.round(x * cell), y0 = Math.round(y * cell), w = Math.round((x + 1) * cell) - x0, h = Math.round((y + 1) * cell) - y0;
+    if (!T) { cx.fillRect(x0, y0, w, h); return; }
+    x0 -= T.ox; y0 -= T.oy;                                   // the same screen position, inside the window's own canvas
+    if (x0 + w <= 0 || y0 + h <= 0 || x0 >= T.w || y0 >= T.h) return;
+    T.cx.fillRect(x0, y0, w, h);
   }
   function mod(a, n) { return ((a % n) + n) % n; }
 
@@ -167,12 +179,17 @@
   }
 
   function draw(t) {
-    cx.fillStyle = gridPat || "rgb(" + BG + ")";
-    cx.fillRect(0, 0, W, H);
-    var sy = window.scrollY || 0;
-    holes = clears.map(function (c) {
-      return [Math.floor(c[0] / P) - 2, Math.floor((c[1] - sy) / P) - 1, Math.ceil(c[2] / P) + 1, Math.ceil((c[3] - sy) / P)];
-    });
+    var g = T ? T.cx : cx, sy = window.scrollY || 0;
+    if (T) {
+      g.fillStyle = "rgb(" + NIGHT.bg + ")"; g.fillRect(0, 0, T.w, T.h);
+      holes = T.holes;                                        // keep stars off the window's own text
+    } else {
+      cx.fillStyle = gridPat || "rgb(" + BG + ")";
+      cx.fillRect(0, 0, W, H);
+      holes = clears.map(function (c) {
+        return [Math.floor(c[0] / P) - 2, Math.floor((c[1] - sy) / P) - 1, Math.ceil(c[2] / P) + 1, Math.ceil((c[3] - sy) / P)];
+      });
+    }
     for (var li = 0; li < LAYERS.length; li++) {
       var L = LAYERS[li];
       var oy = Math.round((sy + CARRY) * L.speed / P);
@@ -188,31 +205,31 @@
           y = mod(s.y - oy + k * 377, TH) + ddy;   // copies past 2200px wide shift down so they never line up
           if (y >= rows || blocked(x + ddx, y)) continue;
           if (lv < 0) lv = level(s, t);
-          cx.fillStyle = s.c[lv]; px(x + ddx, y);
-          if (s.d) { cx.fillStyle = s.d[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
+          g.fillStyle = (T ? s.n : s.c)[lv]; px(x + ddx, y);
+          if (s.d) { g.fillStyle = (T ? s.dn : s.d)[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
         }
       }
       for (i = 0; i < L.sparks.length; i++) {
         k = L.sparks[i];
         y = mod(k.y - oy, TH);
         if (y >= rows + 3) continue;
-        var st = sparkState(k, t), arm = st[0];
+        var st = sparkState(k, t), arm = st[0], ks = T ? k.sn : k.s;
         for (x = k.x; x < cols + 3; x += TW) {
           if (blocked(x - 2, y) || blocked(x + 2, y) || blocked(x, y - 2) || blocked(x, y + 2)) continue;
           if (arm >= 1) {
-            cx.fillStyle = k.s[arm >= 2 ? 1 : 2];
+            g.fillStyle = ks[arm >= 2 ? 1 : 2];
             px(x - 1, y); px(x + 1, y); px(x, y - 1); px(x, y + 1);
           }
           if (arm >= 2) {
-            cx.fillStyle = k.s[3];
+            g.fillStyle = ks[3];
             px(x - 2, y); px(x + 2, y); px(x, y - 2); px(x, y + 2);
           }
-          cx.fillStyle = k.s[st[1]]; px(x, y);
+          g.fillStyle = ks[st[1]]; px(x, y);
         }
       }
       if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy);   // the lines carry over too (wrapping after a very long way)
     }
-    if (SKY.planet) drawPlanet(sy);
+    if (SKY.planet && !T) drawPlanet(sy);
   }
 
   // Daylight sky: long, gently curved dotted orbit lines whose dots slowly march along them, each with a
@@ -221,6 +238,7 @@
   // of the screen height (anchor 0, drifting with the far stars) or art px above the page bottom (anchor 1).
   function drawArcs(t, oy, sy) {
     var vh = cv.clientHeight / P, gap = SKY.arcs.gap, A = SKY.arcs;
+    var g = T ? T.cx : cx, bg = T ? NIGHT.bg : BG, lineCol = T ? NIGHT.arc : A.color, cometCol = T ? NIGHT.comet : A.comet;
     var march = still ? 0 : (t / 300) % gap;
     var pageBottom = (document.documentElement.scrollHeight - sy) / P;
     A.list.forEach(function (a) {
@@ -232,7 +250,7 @@
       function at(u) { var v = 1 - u; return [Math.round(v * v * x0 + 2 * v * u * qx + u * u * x1), Math.round(v * v * y0 + 2 * v * u * qy + u * u * y1)]; }
       function put(q) { if (q[0] >= 0 && q[1] >= 0 && q[0] < cols && q[1] < rows && !blocked(q[0], q[1])) px(q[0], q[1]); }
       var L = len * 1.08, n = Math.ceil(L / gap), i;
-      cx.fillStyle = mix(A.color, 1);
+      g.fillStyle = mixTo(bg, lineCol, 1);
       for (i = 0; i <= n; i++) { var u = (i + march / gap) / n; if (u <= 1) put(at(u)); }
       if (still) return;
       var travel = L / A.speed, cycle = travel + A.wait;                 // glide the whole line, then rest
@@ -241,9 +259,9 @@
         var s = head - i;
         if (s < 0 || s > L) continue;
         var k = 1 - i / A.tail;
-        cx.fillStyle = mix(A.comet, .15 + .85 * k * k);
+        g.fillStyle = mixTo(bg, cometCol, .15 + .85 * k * k);
         var q = at(s / L); put(q);
-        if (i < 4) { cx.fillStyle = mix(A.comet, .45 * k); put([q[0], q[1] - 1]); }   // a slightly thicker head
+        if (i < 4) { g.fillStyle = mixTo(bg, cometCol, .45 * k); put([q[0], q[1] - 1]); }   // a slightly thicker head
       }
     });
   }
@@ -265,16 +283,77 @@
     }
   }
 
+  // ---------- night windows ----------
+  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels) are windows onto
+  // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
+  // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .hb-game, .hb-device";
+  var panes = [], scanDue = true, lastHoles = 0;
+  function scan() {
+    scanDue = false;
+    var els;
+    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .hb-game, .hb-device"); }
+    panes = [].map.call(els, function (el) {
+      var c = el.__sky;
+      if (!c || c.parentNode !== el) {
+        c = el.__sky = document.createElement("canvas");
+        c.className = "sky-pane"; c.setAttribute("aria-hidden", "true");
+        var cs = getComputedStyle(el), b = parseFloat(cs.borderTopWidth) || 0;
+        // over the box's own background and border, under everything in it
+        c.style.cssText = "position:absolute;left:" + -b + "px;top:" + -b + "px;width:calc(100% + " + 2 * b + "px);height:calc(100% + " + 2 * b + "px);border-radius:inherit;z-index:-1;pointer-events:none;display:block";
+        if (cs.position === "static") el.style.position = "relative";
+        el.style.isolation = "isolate";
+        el.appendChild(c);
+        c.__cx = c.getContext("2d", { alpha: false });
+      }
+      if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, w: 0, h: 0, x: -1, y: -1, rel: null };
+      return el.__skyPane;
+    });
+    lastHoles = 0;
+  }
+  // where the box's own text sits (relative to the canvas), so no star lands on a letter
+  function paneHoles(p, r) {
+    var out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    while ((n = w.nextNode())) {
+      if (!/\S/.test(n.nodeValue)) continue;
+      rg.selectNodeContents(n);
+      var qs = rg.getClientRects();
+      for (var i = 0; i < qs.length; i++) if (qs[i].width && qs[i].height) out.push([qs[i].left - r.left, qs[i].top - r.top, qs[i].right - r.left, qs[i].bottom - r.top]);
+    }
+    p.rel = out;
+  }
+  function drawPanes(t, all) {
+    if (scanDue) scan();
+    if (!panes.length) return;
+    var vw = window.innerWidth, vh = window.innerHeight, now = Date.now(), fresh = now - lastHoles > 600;
+    for (var i = 0; i < panes.length; i++) {
+      var p = panes[i], r = p.c.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+      var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), moved = r.left !== p.x || r.top !== p.y;
+      if (w !== p.w || h !== p.h) { p.c.width = p.w = w; p.c.height = p.h = h; moved = true; p.rel = null; }
+      if (!p.rel || fresh) paneHoles(p, r);
+      if (!all && !moved && !fresh) continue;
+      p.x = r.left; p.y = r.top;
+      T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h,
+        holes: p.rel.map(function (q) { return [Math.floor((r.left + q[0]) / P) - 1, Math.floor((r.top + q[1]) / P) - 1, Math.ceil((r.left + q[2]) / P), Math.ceil((r.top + q[3]) / P)]; }) };
+      try { draw(t); } finally { T = null; }
+    }
+    if (fresh) lastHoles = now;
+  }
+  if (window.MutationObserver) new MutationObserver(function () { scanDue = true; }).observe(document.documentElement, { childList: true, subtree: true });
+
   var lastStep = -1, lastY = -1;
   function frame() {
     var now = clock();
     var STEP = SKY.arcs ? 40 : 110;                  // twinkles step ~9x a second; shooting stars need ~25 frames a second
     var step = still ? 0 : Math.floor(now / STEP);
     var y = window.scrollY || 0;
-    if (dirty || step !== lastStep || y !== lastY) {
+    var redraw = dirty || step !== lastStep || y !== lastY;
+    if (redraw) {
       lastStep = step; lastY = y; dirty = false;
       draw(step * STEP);
     }
+    drawPanes(step * STEP, redraw);                  // night windows follow every sky frame, and any frame in which they moved
     requestAnimationFrame(frame);
   }
   size();
