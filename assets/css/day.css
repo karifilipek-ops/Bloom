@@ -885,13 +885,14 @@ html body.clean main .results:not(:has(.goal-target)) .big.main .s { color: #e3d
 /* ---------- compact unit tab (lb | kg), the - value + weight stepper, and number buttons (reps) ----------
    The units switch is a small tab at the right of the Weight label instead of two big buttons in their own row.
    Where it changes more than weight (lb / in, lb / miles) it stays in place as a "solo" row: label + tab. */
-.unit-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(min-content, 1fr); align-items: center; column-gap: 8px; min-height: 40px; margin: 0 0 8px; }
-html body.clean main .unit-row label, html body.clean main .unit-row .label { grid-column: 2; margin: 0; white-space: nowrap; }   /* centred like the other labels; slides left only if the tab needs the room */
-.unit-row .seg-tab { grid-column: 3; justify-self: end; }
-.unit-row.solo { display: flex; justify-content: center; gap: 14px; margin: 0; }
-html body.clean main .seg.seg-tab { display: inline-flex; width: auto; gap: 0; padding: 3px; border-radius: 11px; background: #ecebf6; border: 1px solid var(--panel-edge); }
-html body.clean main .seg.seg-tab button { flex: none; min-height: 32px; min-width: 42px; padding: 0 11px; border: 0; border-radius: 8px; background: transparent; box-shadow: none;
-  font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+.unit-row { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 10px; }   /* centred label, the tab centred under it */
+html body.clean main .unit-row label, html body.clean main .unit-row .label { margin: 0; white-space: nowrap; }
+.unit-row.solo { margin: 0; }
+/* the tab is about as tall as the label's own line (28px), so it never looks bigger than the words beside it */
+html body.clean main .seg.seg-tab { display: inline-flex; flex: none; width: auto; gap: 0; padding: 2px; border-radius: 9px; background: #ecebf6; border: 1px solid var(--panel-edge); }
+html body.clean main .seg.seg-tab button { position: relative; flex: none; min-height: 22px; min-width: 34px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; box-shadow: none;
+  font-size: 17px; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+html body.clean main .seg.seg-tab button::after { content: ""; position: absolute; inset: -10px -2px; }   /* a finger-sized tap area around the small tab */
 html body.clean main .seg.seg-tab button:hover { background: transparent; color: var(--text); }
 html body.clean main .seg.seg-tab button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 0 rgba(29, 27, 46, .14); }
 html body.clean main .seg.seg-tab button::before, html body.clean main .seg.seg-tab button[aria-pressed="true"]::before { content: none; display: none; }   /* no check mark in the tab */
@@ -925,6 +926,4 @@ html body.clean main .seg.chips:not(.a):not(.b) button::before { content: none; 
 
 /* 1-Rep Max: field labels on the left, as in the form mockup */
 html body.clean main .form-left .field > .label, html body.clean main .form-left .field > label, html body.clean main .form-left .unit-row label { text-align: left; }
-html body.clean main .form-left .unit-row { grid-template-columns: auto minmax(min-content, 1fr); }
-html body.clean main .form-left .unit-row label { grid-column: 1; }
-html body.clean main .form-left .unit-row .seg-tab { grid-column: 2; }
+html body.clean main .form-left .unit-row { flex-direction: row; justify-content: space-between; }   /* label left, tab right */
