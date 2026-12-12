@@ -27,6 +27,8 @@
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/layer-test.css">
+  <script src="/assets/js/layer-test.js"></script>
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
