@@ -108,12 +108,12 @@
         <div class="big main">
           <div class="k">Estimated TDEE <button class="info" type="button" aria-expanded="false" aria-controls="i-tdee" aria-label="What is TDEE?">?</button><div class="info-pop" id="i-tdee" role="note" hidden><b>Total daily energy expenditure.</b> Everything you burn in a day: your BMR plus walking, exercise and digesting food. Eat this much and your weight stays about the same.</div></div>
           <div class="v"><span id="r-tdee"></span> <small>cal</small></div>
-          <div class="s">Your estimated maintenance calories per day</div>
+          <div class="s">Maintenance calories per day</div>
         </div>
 
         <div class="stats">
           <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
-          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Calories burned at complete rest</div></div>
+          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Burned at rest</div></div>
         </div>
         <div class="sub-h">Where your calories go</div>
         <div class="stack" id="r-stack"></div>
@@ -147,7 +147,7 @@
         </div>
 
         <details class="more">
-          <summary>See how activity changes your calories</summary>
+          <summary>Compare activity levels</summary>
           <p class="sec-p">Your TDEE at five different activity levels. The highlighted row is the closest match to what you entered.</p>
           <div class="tbl-wrap">
             <table class="tbl">
@@ -441,13 +441,12 @@
         if (g.stops) {
           var st = g.stops[Math.round(v)];
           cals = T * st[1]; rate = st[0];
-          var pct = Math.round((st[1] - 1) * 100);
-          sub = (pct ? (pct > 0 ? "+" : "") + pct + "% vs maintenance &middot; " : "") + st[2];
+          sub = goal() === "recomp" ? st[0] : st[2];                     // short, one line: "Minimum fat gain", "Fat loss focus"
         } else {
           var perWk = goalState.lbs * v / 100;                          // lb per week
           cals = T - perWk * 3500 / 7;
           rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
-          sub = "About " + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/week";
+          sub = "Est. -" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/wk";
         }
         document.getElementById("g-k").textContent = { cut: "Weight-loss pace", bulk: "Weight-gain pace", recomp: "Recomp focus" }[goal()];
         document.getElementById("g-rate").textContent = rate;
@@ -509,7 +508,7 @@
         parts.splice(2, 0, ["TEF", 10, "#e2e2e8", "#242424"]);
         parts.forEach(function (p) { p[1] = Math.round(p[1]); });
         parts[0][1] += 100 - parts.reduce(function (t, p) { return t + p[1]; }, 0);   // keep total at 100%
-        var NAMES = { BMR: "Basal metabolic rate", NEAT: "Non-exercise activity (steps)", TEF: "Digesting food", EAT: "Exercise" };
+        var NAMES = { BMR: "Basal metabolic rate", NEAT: "Steps & daily movement", TEF: "Digesting food", EAT: "Exercise" };
         document.getElementById("r-stack").innerHTML = parts.filter(function (p) { return p[1] > 0.05; }).map(function (p) {
           return '<div style="flex:' + p[1] + ' 1 0;min-width:max-content;padding:0 6px;background:' + p[2] + ';color:' + p[3] + '" title="' + p[0] + ': ' + Math.round(p[1]) + '%">' +
             Math.round(p[1]) + "%</div>";

@@ -817,7 +817,8 @@ body.clean input[hidden] { display: none !important; }   /* the pace range input
 body.clean .goal-pace .goal-k { font-size: 22px; }   /* "Weight-loss pace": a step bigger than the field labels */
 /* the expected change ("About 0.9 lb/week") sits in the Daily target card, under cal / day */
 body.clean .goal-target .goal-line { margin: 14px 0 0; text-align: center; }
-body.clean .goal-target .goal-sub { font-size: 22px; color: var(--text); }
+body.clean .goal-target .goal-sub { font-size: 22px; color: var(--text); white-space: nowrap; }
+@media (max-width: 360px) { body.clean .goal-target .goal-sub { font-size: 20px; } }
 
 /* FAQ and "How this is calculated": the site's pixel font throughout. Questions in caps, answers in normal case. */
 body.clean .faq summary, body.clean .method summary {
@@ -850,3 +851,13 @@ body.clean .calc .sub-h { font-size: 26px; letter-spacing: .06em; line-height: 1
 @media (max-width: 560px) { body.clean .calc .sub-h { font-size: 24px; letter-spacing: .04em; } }
 /* "Goal" above Lose weight / Bulk / Recomp, styled like the "Weight-loss pace" question under it */
 body.clean .goal-ask { margin: 0 0 12px; }
+/* results never split a number from its unit ("1,784 cal") */
+.big .v, .stat .v { white-space: nowrap; }
+@media (max-width: 360px) {   /* small phones (iPhone SE): headings and the legend a size down so each stays on one line */
+  body.clean .calc .sub-h { font-size: 20px; letter-spacing: .02em; }
+  html body.clean main .calc-sec h2:not(.x) { font-size: 22px; letter-spacing: .02em; }
+  body.clean .legend, body.clean .legend span { font-size: 16px; }
+  html body.clean .results .big .s, html body.clean .results .stat .s { font-size: 15px; letter-spacing: 0; }
+  body.clean .hero.sm h1 { font-size: 28px; }
+  body.clean details.more > summary { font-size: 18px; }
+}
