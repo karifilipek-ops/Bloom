@@ -105,7 +105,7 @@
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
         <div class="big main">
-          <div class="k">How long you should stay in a deficit</div>
+          <div class="k">Time in a deficit</div>
           <div class="v"><span id="r-weeks"></span> <small>weeks</small></div>
           <div class="s" id="r-sentence"></div>
         </div>
@@ -225,9 +225,9 @@
         document.getElementById("r-weeks").textContent = lo === hi ? lo : lo + "–" + hi;
         document.getElementById("r-sentence").textContent = "Aim to stay in a deficit between " + lo + " and " + hi + " weeks to reach your goal without losing muscle. That's roughly " + date(minWk) + " to " + date(maxWk) + ".";
         document.getElementById("r-fat").textContent = f1(fat) + u;
-        document.getElementById("r-fat-s").textContent = "From " + bf + "% down to " + goal + "% body fat";
+        document.getElementById("r-fat-s").textContent = "Down to " + goal + "% fat";
         document.getElementById("r-goalw").textContent = f1(goalW) + u;
-        document.getElementById("r-goalw-s").textContent = "Keeping your " + f1(lbm) + u + " of lean mass";
+        document.getElementById("r-goalw-s").textContent = "Lean mass kept";
         document.getElementById("r-rate").textContent = f1(w * (0.005 + a)) + "–" + f1(w * (0.0075 + a)) + u;
 
         var tip = document.getElementById("r-tip");

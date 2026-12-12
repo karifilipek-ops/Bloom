@@ -230,7 +230,8 @@ table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }
 .next-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-lip); }
 .next-k { color: var(--lav-dark); }
 .next-h { font-family: var(--vt); font-size: 28px; letter-spacing: 0; text-transform: none; text-shadow: none; line-height: 1.05; }
-@media (max-width: 560px) { .next-h { font-size: 26px; letter-spacing: 0; } }
+@media (max-width: 560px) { .next-h { font-size: 22px; letter-spacing: 0; } }   /* one line on phones */
+@media (max-width: 360px) { .next-h { font-size: 19px; } }
 .next-card p { color: var(--ink-soft); }
 
 /* TDEE goal target */
@@ -651,7 +652,8 @@ body.clean .lede { font-size: 21px; line-height: 1.2; margin: 0 auto 24px; }
 /* ---------- page structure: the form is a column of separate sections ---------- */
 body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; gap: 36px; }
 body.clean .calc-sec { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; padding: 24px 20px; }
-body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; text-transform: uppercase; letter-spacing: .08em; }   /* box titles in caps */
+body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; }
+body.clean .calc-sec > h2:first-child { text-transform: uppercase; letter-spacing: .08em; }   /* only the box titles (Your body, Your results...) in caps, not the headings inside results, which got too long for one line */
 body.clean .calc-sec .fields { gap: 24px; }
 body.clean .calc-sec .actions { margin-top: 28px; }
 body.clean .results.calc-sec { margin-top: 0; border-top: 1px solid var(--panel-edge); padding-top: 24px; }
@@ -838,7 +840,7 @@ body.clean .faq details, body.clean details.method { border-bottom: 2px solid #b
 body.clean .faq details:first-of-type, body.clean details.method { border-top: 2px solid #b9b6cc; }
 
 /* headings: a soft glow in the site lavender (Dec 2026 type update; no scanlines, no CRT overlay) */
-html body main :is(h1, h2, .section-title, .big .v, .next-h) { text-shadow: var(--px-drop); }   /* one solid lilac copy, down-right: heavier, higher-contrast headings */
+html body main :is(h1, h2, .section-title, .next-h) { text-shadow: var(--px-drop); }   /* one solid lilac copy, down-right: heavier, higher-contrast headings */
 @media (max-width: 360px) {   /* small phones (iPhone SE): a size down so "Average daily steps: 7,000" stays on one line */
   body.clean .field label, body.clean .field .label, body.clean .goal-k { font-size: 19px; }
 }
@@ -881,3 +883,21 @@ html body main .results .stats .stat .v .rnum {
 }
 /* the space between a big result number and its unit was sized for the old, larger pixel number: keep the gap to ~12px */
 html body main .results .big.main .v, html body main .goal-target .v { word-spacing: -.19em; }
+
+/* ---------- result cards: one pattern on every calculator (Dec 2026) ----------
+   The small stat cards differed between calculators (smaller labels and tiny grey units on some, two-line captions,
+   a lone card with an empty slot beside it). Now: same label, same unit style, one-line captions, even rows. */
+html body.clean .results .stats .stat .k { font-size: 17px; letter-spacing: .04em; }   /* same as the main card's label */
+html body.clean .results .stats .stat .v { word-spacing: -2px; }                          /* number-to-unit gap ~12px, as in the mockup */
+html body.clean .results .stats .stat .v small { font-size: 1em; margin-left: 8px; color: inherit; letter-spacing: inherit; }   /* "G/DAY", "WEEKS" like "LBS" and "CAL" */
+html body.clean .results .stats .stat .s { white-space: nowrap; }
+/* a lone card on the last row spans the full width, so there's no empty slot beside it */
+html body.clean .results .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* "VO2": the pixel font has no subscript 2 (the browser borrowed one from another font, with a gap): a small pixel 2 instead */
+main sub.sub2 { font-size: .62em; line-height: 0; vertical-align: -.1em; letter-spacing: 0; margin-left: .04em; text-transform: none; }
+@media (max-width: 360px) {   /* small phones (iPhone SE): half cards are ~98px wide inside */
+  html body.clean .results .stats .stat .k { font-size: 14px; letter-spacing: .04em; }
+  html body.clean .results .stats .stat .v { font-size: 22px; }
+}
+/* notes under results (formulas, "Based on...") read as one paragraph: same tight leading as the text inside the main card */
+html body.clean .results .note { line-height: 1.25; }

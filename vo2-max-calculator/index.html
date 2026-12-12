@@ -145,7 +145,7 @@
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
         <div class="big main">
-          <div class="k">Estimated VO₂ max</div>
+          <div class="k">Estimated VO<sub class="sub2">2</sub> max</div>
           <div class="v"><span id="r-vo2"></span> <small>ml/kg/min</small></div>
           <div class="s" id="r-rating"></div>
         </div>
@@ -158,18 +158,18 @@
         </div>
         <div class="stats">
           <div class="stat hl"><div class="k">Fitness age</div><div class="v" id="r-fitage"></div><div class="s" id="r-fitage-s"></div></div>
-          <div class="stat"><div class="k">Percentile</div><div class="v" id="r-pct"></div><div class="s">vs. people your age and sex</div></div>
+          <div class="stat"><div class="k">Percentile</div><div class="v" id="r-pct"></div><div class="s">Same age &amp; sex</div></div>
         </div>
         <p class="note" id="r-method"></p>
 
-        <h2>VO₂ max by age</h2>
+        <h2>VO<sub class="sub2">2</sub> max by age</h2>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>Rating</th><th>20–29</th><th>30–39</th><th>40–49</th><th>50–59</th><th>60–69</th><th>70–79</th></tr></thead>
             <tbody id="r-norms"></tbody>
           </table>
         </div>
-        <p class="note">Minimum VO₂ max (ml/kg/min) for each rating. Superior = 95th percentile, Excellent = 80th, Good = 60th, Fair = 40th. Norms from the American College of Sports Medicine (ACSM), based on Cooper Institute data.</p>
+        <p class="note">Minimum VO<sub class="sub2">2</sub> max (ml/kg/min) for each rating. Superior = 95th percentile, Excellent = 80th, Good = 60th, Fair = 40th. Norms from the American College of Sports Medicine (ACSM), based on Cooper Institute data.</p>
         <a class="next-card" href="/strength-standards-calculator/">
           <div class="next-k">Next up</div>
           <div class="next-h">Now test your strength</div>
@@ -186,7 +186,7 @@
         <summary>What is a good VO2 max?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>It depends on your age and sex. For men in their 30s, about 44+ is good and 48+ is excellent. For women in their 30s, about 38+ is good and 42+ is excellent.</p>
-          <p>VO₂ max naturally drops with age, so “good” is a lower number at 60 than at 25. My calculator rates you against people your own age and sex, shows your percentile, and gives you a fitness age.</p>
+          <p>VO<sub class="sub2">2</sub> max naturally drops with age, so “good” is a lower number at 60 than at 25. My calculator rates you against people your own age and sex, shows your percentile, and gives you a fitness age.</p>
           <p>The full table by age is in your results above.</p>
         </div>
       </details>
@@ -218,7 +218,7 @@
         <summary>How accurate is Apple Watch VO2 max?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>It's a reasonable estimate, but it can be off by several points for any one person.</p>
-          <p>Watches estimate VO₂ max from your heart rate and pace during outdoor walks or runs, not from measuring your oxygen directly. On average they land in the right ballpark, but an individual reading can be meaningfully high or low.</p>
+          <p>Watches estimate VO<sub class="sub2">2</sub> max from your heart rate and pace during outdoor walks or runs, not from measuring your oxygen directly. On average they land in the right ballpark, but an individual reading can be meaningfully high or low.</p>
           <p>Use the watch number for tracking trends over time. For a one-off check, a hard field test like the Cooper 12-minute run in my calculator is usually more accurate. Only a lab test measures it directly.</p>
         </div>
       </details>
@@ -358,11 +358,11 @@
         document.getElementById("r-pin").style.left = ((idx + Math.max(0, Math.min(1, (vo2 - lo) / (hi - lo)))) / 5 * 100) + "%";
         document.getElementById("r-fitage").textContent = fit;
         var diff = typeof fit === "number" ? fit - age : null;
-        document.getElementById("r-fitage-s").textContent = diff === null ? "Based on average VO₂ max by age" :
-          (diff <= -1 ? Math.abs(diff) + " years younger than you" : diff >= 1 ? diff + " years older than you" : "Right on your real age");
+        document.getElementById("r-fitage-s").textContent = diff === null ? "Average for age" :
+          (diff <= -1 ? Math.abs(diff) + " yrs younger" : diff >= 1 ? diff + " yrs older" : "Your real age");
         var pr = Math.round(pct), suf = (pr % 100 >= 11 && pr % 100 <= 13) ? "th" : ["th", "st", "nd", "rd"][pr % 10] || "th";
         document.getElementById("r-pct").textContent = pr + suf;
-        document.getElementById("r-method").textContent = TESTS[m].cite;
+        document.getElementById("r-method").innerHTML = TESTS[m].cite.replace(/VO₂/g, 'VO<sub class="sub2">2</sub>');   // fixed strings from TESTS above
         document.getElementById("r-norms").innerHTML = [0, 1, 2, 3].map(function (k) {
           return "<tr><td>" + RATINGS[4 - k] + "</td>" + NORMS[s].map(function (b, a) {
             return "<td" + (a === bi && 4 - k === idx ? ' class="hl"' : a !== bi ? ' class="oa"' : "") + ">" + b[k].toFixed(1) + "</td>";

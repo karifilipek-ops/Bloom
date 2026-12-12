@@ -128,7 +128,7 @@
         </div>
         <div class="stats pair">
           <div class="stat"><div class="k">Sweet spot</div><div class="v"><span id="r-dose"></span><small>g/day</small></div><div class="s" id="r-scoop"></div></div>
-          <div class="stat"><div class="k">Fully saturated</div><div class="v">3&ndash;4<small>weeks</small></div><div class="s">Taken daily, rest days too</div></div>
+          <div class="stat"><div class="k">Saturated</div><div class="v">3&ndash;4<small>weeks</small></div><div class="s">If taken daily</div></div>
         </div>
         <div class="callout"><strong>Want it to kick in faster?</strong> Optionally load with <strong id="r-load"></strong> a day, split into 4 doses, for 5&ndash;7 days. Then drop to your daily dose. Loading saturates your muscles in about a week instead of 3&ndash;4.</div>
         <p class="note" id="r-basis"></p>
@@ -144,7 +144,7 @@
         </details>
         <a class="next-card" href="/muscle-gain-potential-calculator/">
           <div class="next-k">Next up</div>
-          <div class="next-h">How much muscle can you build?</div>
+          <div class="next-h">See your muscle potential</div>
           <p>See your natural muscle-building potential and a year-by-year timeline with my Muscle Gain calculator.</p>
           <span class="btn next-btn">See my potential &#9656;</span>
         </a>
@@ -294,14 +294,14 @@
         var d = dosing(lbmKg, hrs(), goal() === "brain", age() === "1", plant() === "1");
 
         document.getElementById("r-range").textContent = d.lo + "–" + d.hi;
-        var bits = ["your lean body mass", "training"];
+        var bits = ["lean mass", "training"];
         if (plant() === "1") bits.push("a plant-based diet");
         if (age() === "1") bits.push("age");
         if (goal() === "brain") bits.push("brain benefits");
         document.getElementById("r-why").textContent = "Based on " + bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1];
         document.getElementById("r-dose").textContent = d.dose;
         var scoops = Math.round(d.dose / 5 * 2) / 2;                  // standard scoop ≈ 5 g
-        document.getElementById("r-scoop").textContent = "About " + String(scoops).replace(".5", "½") + " scoop" + (scoops > 1 ? "s" : "") + " (5 g scoop)";
+        document.getElementById("r-scoop").textContent = "About " + String(scoops).replace(".5", "½") + " scoop" + (scoops > 1 ? "s" : "");
         var load = Math.min(30, Math.round(kg * 0.3));
         document.getElementById("r-load").textContent = load + " g";
         document.getElementById("r-basis").textContent = "Based on your lean body mass of " + B.fmt(lbm) + (metric ? " kg." : " lbs.");
