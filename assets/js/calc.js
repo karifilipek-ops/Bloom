@@ -144,8 +144,42 @@ window.Bloom = (function () {
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInfo(); });
 
+  // Result numbers in Chakra Petch (day.css, .rnum): only the digits of the primary result (main card, daily target)
+  // and of the secondary stat cards are wrapped; units and words around them ("cal", "lbs", "th") stay VT323.
+  // Calculators keep writing plain text, so a watcher re-wraps whenever a value is rewritten (also mid-animation).
+  var NUM_SCOPE = ".results .big.main .v, .goal-target .v, .results .stats .stat .v";
+  var RUN_RE = /\d[\d,]*(?:\.\d+)?(?:\s*[\u2013-]\s*\d[\d,]*(?:\.\d+)?)?/g;
+  function markNums(v) {
+    var w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) if (/\d/.test(n.nodeValue) && !(n.parentNode.closest && n.parentNode.closest(".rnum, small"))) list.push(n);
+    list.forEach(function (node) {
+      var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0;
+      text.replace(RUN_RE, function (m, at) {
+        if (at > last) frag.appendChild(document.createTextNode(text.slice(last, at)));
+        var sp = document.createElement("span"); sp.className = "rnum"; sp.textContent = m; frag.appendChild(sp);
+        last = at + m.length; return m;
+      });
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function markAll(root) { $$(NUM_SCOPE, root || document).forEach(markNums); }
+  if (window.MutationObserver) {
+    var numWatch = new MutationObserver(function (recs) {
+      recs.forEach(function (r) {
+        var t = r.target.nodeType === 3 ? r.target.parentNode : r.target, v = t && t.closest ? t.closest(NUM_SCOPE) : null;
+        if (v) markNums(v);
+      });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      markAll(document);
+      numWatch.observe(document.body, { childList: true, characterData: true, subtree: true });
+    });
+  }
+
   function show(el) {
     el.hidden = false;
+    markAll(el);
     countUp(el);
     if (el.getBoundingClientRect().top > window.innerHeight * 0.75) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });

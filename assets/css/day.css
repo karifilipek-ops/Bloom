@@ -869,3 +869,15 @@ html body.clean main .goal-target.low .v { color: #ffb3c1; }   /* under 1,200 ca
 html body.clean main .goal-target.low .goal-diff::after { color: #ffb3c1; }
 /* under 1,200 cal: the warning gets its own short line instead of lengthening "500 below maintenance" until it wraps */
 html body.clean main .goal-target.low .goal-diff::after { content: "Under 1,200: see note below"; display: block; margin-top: 6px; }
+
+/* ---------- result numbers: Chakra Petch SemiBold (var(--num)), used very sparingly ----------
+   Only the digits of the primary result (main card, daily target) and the secondary results (the small stat cards).
+   calc.js wraps those digits in .rnum; units, words and suffixes around them ("CAL", "LBS", "th", "%") stay VT323. */
+html body main .results .big.main .v .rnum, html body main .goal-target .v .rnum {
+  font-family: var(--num); font-weight: 600; font-size: 46px; letter-spacing: .015em; text-shadow: none;
+}
+html body main .results .stats .stat .v .rnum {
+  font-family: var(--num); font-weight: 600; font-size: 20px; letter-spacing: 0; text-shadow: none;
+}
+/* the space between a big result number and its unit was sized for the old, larger pixel number: keep the gap to ~12px */
+html body main .results .big.main .v, html body main .goal-target .v { word-spacing: -.19em; }

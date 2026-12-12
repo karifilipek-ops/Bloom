@@ -27,6 +27,7 @@
   --r-md: 14px;
   --r-sm: 10px;
   --pixel: "BM Pixel", "VT323", "Courier New", monospace;   /* VT323 everywhere (Jersey 10 retired, Dec 2026) */
+  --num: "Chakra Petch", "VT323", "Courier New", monospace;   /* numbers in calculator results only (primary and secondary), nowhere else */
   --vt-native: "VT323 Native", "VT323", "Courier New", monospace;
   --mono: "VT323", "Courier New", monospace; /* thin pixel type for small accessory text */
   --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
