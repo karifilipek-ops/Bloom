@@ -144,6 +144,34 @@ window.Bloom = (function () {
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInfo(); });
 
+  // "- value +" steppers around a weight field (<div class="stepper" data-step-lb data-step-kg>): a tap moves the
+  // value one step, holding keeps going, and typing in the middle still works. The first tap on an empty field
+  // starts from the example weight.
+  $$(".stepper").forEach(function (st) {
+    var input = $("input", st), timer = null, held = false;
+    function metric() { var g = $('.seg[data-name="units"]'); return !!g && g.dataset.value === "metric"; }
+    function bump(dir) {
+      var step = parseFloat(metric() ? st.dataset.stepKg : st.dataset.stepLb) || 1, v = parseFloat(input.value);
+      if (!isFinite(v)) v = parseFloat(metric() ? input.dataset.egKg : input.dataset.egLb) || 0;
+      else v = Math.max(0, v + dir * step);
+      input.value = String(Math.round(v * 100) / 100);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function stop() { clearTimeout(timer); clearInterval(timer); timer = null; }
+    $$(".st-b", st).forEach(function (b) {
+      var dir = +b.dataset.dir || 1;
+      b.addEventListener("pointerdown", function (e) {
+        if (e.button) return;
+        held = true; bump(dir); stop();
+        timer = setTimeout(function () { timer = setInterval(function () { bump(dir); }, 90); }, 420);
+      });
+      ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+      b.addEventListener("click", function () { if (held) { held = false; return; } bump(dir); });   // keyboard (Enter / Space)
+      b.addEventListener("contextmenu", function (e) { e.preventDefault(); });                      // a long press isn't a menu
+    });
+  });
+
   function show(el) {
     el.hidden = false;
     countUp(el);
