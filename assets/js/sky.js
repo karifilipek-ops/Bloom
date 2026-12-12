@@ -17,6 +17,11 @@
   var NIGHT = { bg: [29, 27, 46], bright: [[188, 178, 246], [222, 216, 255], [170, 194, 250], [204, 194, 246]], dim: [[92, 86, 142], [106, 98, 154], [88, 102, 148], [110, 108, 150]],
     spark: [[255, 255, 255], [255, 255, 255], [188, 178, 246]], arc: [70, 66, 110], comet: [206, 196, 255] };
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  // The brief for the icon handoff also describes a quieter sky on the home page and the calculators (stars only:
+  // no orbit lines, shooting stars or planet). Off, so those pages look as they always have; true tries it.
+  var QUIET = false;
+  if (QUIET && document.querySelector("main.home, body.clean main.wrap > header.hero.sm")) { SKY.arcs = null; SKY.planet = null; }
 
   // One continuous sky across pages: the clock and the star scroll carry over from the page you came
   // from (sessionStorage), so moving between the home page and a calculator never restarts or jumps it.
@@ -24,13 +29,39 @@
                 set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   var EPOCH = +store.get("bmSkyEpoch");
   if (!EPOCH || EPOCH > Date.now()) { EPOCH = Date.now(); store.set("bmSkyEpoch", EPOCH); }
-  var CARRY = +store.get("bmSkyY") || 0;               // star scroll offset handed over by the last page
+  var TOTAL = +store.get("bmSkyY") || 0;               // how far the stars had scrolled on the last page
+  var CARRY = TOTAL - (window.scrollY || 0);           // ...so this page carries on from there, wherever it opens
+  // Depth: entering a calculator the stars ease outward from a point a quarter of the way down the screen, the
+  // near layer furthest, like moving a little way into the sky; going back they ease in again. It is a state
+  // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
+  var GAIN = [.06, .13, .22], FOCUS = [.5, .24];
+  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") ? 1 : 0;
+  var depth = DEPTH_TO, dAnim = null, dArmed = 0;
+  function armDepth() {                                 // arriving from another page: start from that page's depth
+    var v = store.get("bmSkyDepth"), from = v === null || v === "" || isNaN(+v) ? DEPTH_TO : Math.max(0, Math.min(1, +v));
+    dAnim = null; depth = DEPTH_TO; dArmed = 0;
+    if (!still && from !== DEPTH_TO) { depth = from; dArmed = performance.now(); root.classList.add("sky-move"); }
+  }
+  window.bmSkyGo = function (move, t0) {                // the page is on screen (handoff.js calls this, with the moment it appeared): go...
+    if (!dArmed) return;
+    dArmed = 0;
+    if (move === false) { depth = DEPTH_TO; dirty = true; root.classList.remove("sky-move"); return; }   // ...or, opened on its own, just be there
+    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || performance.now(), dur: DEPTH_TO > depth ? 600 : 480 };
+  };
+  function stepDepth() {                                // the same eased clock as the flying icon
+    if (dArmed && performance.now() - dArmed > 1500) window.bmSkyGo();
+    if (!dAnim) return false;
+    var t = Math.min(1, (performance.now() - dAnim.t0) / dAnim.dur);
+    depth = dAnim.from + (dAnim.to - dAnim.from) * t * t * (3 - 2 * t);
+    if (t >= 1) { depth = dAnim.to; dAnim = null; root.classList.remove("sky-move"); }
+    return true;
+  }
   // Page transitions: name this page's content after its path, so leaving one page and arriving on another
   // are separate exit / entry animations (see day.css) rather than one box morphing between them.
   var main = document.querySelector("main");
   if (main) main.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home");
   function clock() { return Date.now() - EPOCH; }
-  function handOff() { store.set("bmSkyY", CARRY + (window.scrollY || 0)); }
+  function handOff() { store.set("bmSkyY", CARRY + (window.scrollY || 0)); store.set("bmSkyDepth", depth); }
   window.addEventListener("pageswap", handOff);          // fires before the next page starts (where supported)
   window.addEventListener("pagehide", handOff);
   // Links within the site: tell the next page it can skip its font-loading fade (fonts are already here),
@@ -163,7 +194,11 @@
   }
   function measure() {
     clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
-      if (el.offsetParent !== undefined && !(el instanceof SVGElement)) return pageBox(el);
+      if (el.offsetParent !== undefined && !(el instanceof SVGElement)) {
+        var pb = pageBox(el);
+        if (el.matches(".hero.sm img")) pb[1] -= 4;          // the header icon floats up to 4px above its place
+        return pb;
+      }
       // SVG pieces (the home page stats): their place within the SVG, plus where the SVG sits on the page
       var svg = el.ownerSVGElement, r = el.getBoundingClientRect(), sr = svg.getBoundingClientRect(), b = pageBox(svg);
       return [b[0] + r.left - sr.left, b[1] + r.top - sr.top, b[0] + r.right - sr.left, b[1] + r.bottom - sr.top];
@@ -190,8 +225,11 @@
         return [Math.floor(c[0] / P) - 2, Math.floor((c[1] - sy) / P) - 1, Math.ceil(c[2] / P) + 1, Math.ceil((c[3] - sy) / P)];
       });
     }
+    // depth: every star is pushed away from the focal point, further on the nearer layers; while it is changing
+    // stars may sit between art pixels (smooth), at rest they are back on the 2px grid
+    var moving = !!dAnim, fx = cv.clientWidth * FOCUS[0] / P, fy = cv.clientHeight * FOCUS[1] / P, X, Y;
     for (var li = 0; li < LAYERS.length; li++) {
-      var L = LAYERS[li];
+      var L = LAYERS[li], zs = 1 + depth * GAIN[li];
       var oy = Math.round((sy + CARRY) * L.speed / P);
       var i, s, x, y, k;
       for (i = 0; i < L.stars.length; i++) {
@@ -203,10 +241,17 @@
         }
         for (x = s.x, k = 0; x < cols; x += TW, k++) {
           y = mod(s.y - oy + k * 377, TH) + ddy;   // copies past 2200px wide shift down so they never line up
-          if (y >= rows || blocked(x + ddx, y)) continue;
+          if (y >= rows) continue;
+          X = x + ddx; Y = y;
+          if (zs !== 1) {
+            X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
+            if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            if (X < -2 || Y < -2 || X > cols || Y > rows) continue;
+          }
+          if (blocked(X, Y)) continue;
           if (lv < 0) lv = level(s, t);
-          g.fillStyle = (T ? s.n : s.c)[lv]; px(x + ddx, y);
-          if (s.d) { g.fillStyle = (T ? s.dn : s.d)[Math.min(3, lv + 1)]; px(x + ddx + 1, y); }
+          g.fillStyle = (T ? s.n : s.c)[lv]; px(X, Y);
+          if (s.d) { g.fillStyle = (T ? s.dn : s.d)[Math.min(3, lv + 1)]; px(X + 1, Y); }
         }
       }
       for (i = 0; i < L.sparks.length; i++) {
@@ -215,19 +260,25 @@
         if (y >= rows + 3) continue;
         var st = sparkState(k, t), arm = st[0], ks = T ? k.sn : k.s;
         for (x = k.x; x < cols + 3; x += TW) {
-          if (blocked(x - 2, y) || blocked(x + 2, y) || blocked(x, y - 2) || blocked(x, y + 2)) continue;
+          X = x; Y = y;
+          if (zs !== 1) {
+            X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
+            if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            if (X < -3 || Y < -3 || X > cols + 3 || Y > rows + 3) continue;
+          }
+          if (blocked(X - 2, Y) || blocked(X + 2, Y) || blocked(X, Y - 2) || blocked(X, Y + 2)) continue;
           if (arm >= 1) {
             g.fillStyle = ks[arm >= 2 ? 1 : 2];
-            px(x - 1, y); px(x + 1, y); px(x, y - 1); px(x, y + 1);
+            px(X - 1, Y); px(X + 1, Y); px(X, Y - 1); px(X, Y + 1);
           }
           if (arm >= 2) {
             g.fillStyle = ks[3];
-            px(x - 2, y); px(x + 2, y); px(x, y - 2); px(x, y + 2);
+            px(X - 2, Y); px(X + 2, Y); px(X, Y - 2); px(X, Y + 2);
           }
-          g.fillStyle = ks[st[1]]; px(x, y);
+          g.fillStyle = ks[st[1]]; px(X, Y);
         }
       }
-      if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy);   // the lines carry over too (wrapping after a very long way)
+      if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy, zs, fx, fy);   // the lines carry over too (wrapping after a very long way)
     }
     if (SKY.planet && !T) drawPlanet(sy);
   }
@@ -236,7 +287,7 @@
   // little shooting star that glides along it now and then (bright head, fading tail), like the reference.
   // Each line is [x0, y0, x1, y1, bend, anchor, delay]: x as fractions of the screen width; y as fractions
   // of the screen height (anchor 0, drifting with the far stars) or art px above the page bottom (anchor 1).
-  function drawArcs(t, oy, sy) {
+  function drawArcs(t, oy, sy, zs, fx, fy) {
     var vh = cv.clientHeight / P, gap = SKY.arcs.gap, A = SKY.arcs;
     var g = T ? T.cx : cx, bg = T ? NIGHT.bg : BG, lineCol = T ? NIGHT.arc : A.color, cometCol = T ? NIGHT.comet : A.comet;
     var march = still ? 0 : (t / 300) % gap;
@@ -244,6 +295,9 @@
     A.list.forEach(function (a) {
       var x0 = a[0] * cols, x1 = a[2] * cols, y0, y1;
       if (a[5]) { y0 = pageBottom + a[1]; y1 = pageBottom + a[3]; } else { y0 = a[1] * vh - oy; y1 = a[3] * vh - oy; }
+      if (zs !== 1 && !a[5]) {                             // the lines in the sky move out with the far stars (the one by the planet stays with it)
+        x0 = fx + (x0 - fx) * zs; x1 = fx + (x1 - fx) * zs; y0 = fy + (y0 - fy) * zs; y1 = fy + (y1 - fy) * zs;
+      }
       if (Math.max(y0, y1) < -20 || Math.min(y0, y1) > rows + 20) return;
       var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
       var qx = (x0 + x1) / 2 + dy * a[4], qy = (y0 + y1) / 2 - dx * a[4];   // control point, bowed off the chord
@@ -348,7 +402,7 @@
     var STEP = SKY.arcs ? 40 : 110;                  // twinkles step ~9x a second; shooting stars need ~25 frames a second
     var step = still ? 0 : Math.floor(now / STEP);
     var y = window.scrollY || 0;
-    var redraw = dirty || step !== lastStep || y !== lastY;
+    var redraw = stepDepth() || dirty || step !== lastStep || y !== lastY;   // every frame while the depth is changing
     if (redraw) {
       lastStep = step; lastY = y; dirty = false;
       draw(step * STEP);
@@ -358,6 +412,18 @@
   }
   size();
   measure();
+  armDepth();                                          // maybe arriving from another page of the site...
+  var ST = window.bmSkyStart;                          // ...handoff.js (home page, calculators) says when the page showed, even if that was before this script ran
+  if (ST) window.bmSkyGo(ST.move, ST.t0);
+  else if (!window.bmHandoff) window.bmSkyGo(root.classList.contains("nav-in"));   // other pages: move only when coming from a page of the site
+  // Once the page is about to show, its real scroll position is known (Back / Forward put it back): carry on from there.
+  window.addEventListener("pagereveal", function () { CARRY = TOTAL - (window.scrollY || 0); dirty = true; });
+  window.addEventListener("pageshow", function (e) {  // restored as it was left (Back / Forward): pick the sky up from the page just left
+    if (!e.persisted) return;
+    TOTAL = +store.get("bmSkyY") || 0; CARRY = TOTAL - (window.scrollY || 0);
+    armDepth(); dirty = true;
+    if (!window.bmHandoff) window.bmSkyGo(true);       // (on the home page and calculators handoff.js gives the go)
+  });
   window.bmSkyMeasure = measure;                     // other scripts can ask for a re-measure after moving text
   draw(still ? 0 : Math.floor(clock() / (SKY.arcs ? 40 : 110)) * (SKY.arcs ? 40 : 110));   // paint once right away, before the first frame
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
@@ -418,5 +484,7 @@ window.bmTyper = function (el) {
   function go() { line(0); }
   if (document.documentElement.classList.contains("loading")) {
     document.addEventListener("bloom:shown", function () { setTimeout(go, 500); }, { once: true });
-  } else setTimeout(go, 1150);                        // arriving from another page: let it rise in first (day.css, nav-in)
+  } else setTimeout(function () {                     // arriving from another page: let it rise in first (day.css, nav-in)
+    if (document.documentElement.classList.contains("icon-in")) go(); else setTimeout(go, 500);   // sooner when the icon flew in: that entrance is over by 600ms
+  }, 650);
 })();

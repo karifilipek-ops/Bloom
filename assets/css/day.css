@@ -514,6 +514,49 @@ html.nav-in main.home > .hero-box  { --in-at: .46s; }
 html.nav-in main.home > .panel     { --in-at: .6s; }
 @keyframes bm-step-in { from { opacity: 0; translate: 0 16px; } }
 
+/* ---------- Home tile -> calculator: the tile's icon flies to the calculator's header ----------
+   For that one navigation both pages give the same artwork the name "bm-icon" (sky.js), so the browser carries
+   it across, and sky.js swaps the straight line for the Glide curve. Everything else keeps its own transition,
+   retimed to finish with the flight: 600ms in, 480ms back. Nothing here applies to any other navigation. */
+::view-transition-group(bm-icon) { z-index: 10; }                                   /* above both pages */
+::view-transition-old(bm-icon):only-child { animation: bm-drop-out .4s cubic-bezier(.4, 0, 1, 1) both; }   /* nowhere to land: it leaves with its page */
+/* one picture all the way, the header's own artwork: no cross-fade, nothing on screen twice */
+html.icon-in::view-transition-old(bm-icon), html.icon-back::view-transition-new(bm-icon) { display: none; }
+html.icon-in::view-transition-new(bm-icon), html.icon-back::view-transition-old(bm-icon) { animation: none; mix-blend-mode: normal; opacity: 1; }
+html.icon-in.icon-old::view-transition-old(bm-icon) { display: block; animation: none; mix-blend-mode: normal; opacity: 1; }   /* header art still loading: the tile's copy flies */
+html.icon-in.icon-old::view-transition-new(bm-icon) { display: none; }
+html.icon-in::view-transition, html.icon-back::view-transition { pointer-events: none; }   /* taps reach the page underneath */
+html.sky-move::view-transition-old(sky) { animation-duration: .12s; }               /* the stars are moving: no lingering copy of the old sky */
+
+/* into a calculator: old page gone in 245ms; title 275ms, description 305ms, calculator 330ms, all home by 600ms, 10px rises */
+html.icon-in::view-transition-old(*.content), html.icon-in::view-transition-old(root) { animation-duration: .245s; }
+html.icon-in::view-transition-new(root) { animation: bm-fade-in .3s ease .25s both; }
+html.icon-in main.wrap > *, html.icon-in .hero.sm > *, html.icon-in.from-home .site-header .nav { animation-name: bm-step-in-s; }
+html.icon-in .hero.sm > img { animation: none; }                                    /* the icon arrives by air: its place is held from the first frame */
+html.icon-in.from-home .site-header .nav { --in-at: .2s; --in-dur: .36s; }
+html.icon-in .hero.sm > h1 { --in-at: .275s; --in-dur: .325s; }
+html.icon-in main.wrap > * { --in-at: .33s; --in-dur: .27s; }
+html.icon-in main.wrap > .lede { --in-at: .305s; --in-dur: .295s; }
+html.icon-in main.wrap > .lede-sub { --in-at: .315s; --in-dur: .285s; }
+html.icon-in main.wrap > .calc { --in-at: .33s; --in-dur: .27s; }
+@keyframes bm-step-in-s { from { opacity: 0; translate: 0 10px; } }
+
+/* back to the tile: the same, over 480ms; the home page only fades in (nothing slides), so the tile is in its final place for the landing */
+html.icon-back::view-transition-old(*.content), html.icon-back::view-transition-old(root) { animation-duration: .2s; }
+html.icon-back::view-transition-new(root) { animation: bm-fade-in .26s ease .2s both; }
+html.icon-back::view-transition-group(brand), html.icon-back::view-transition-group(navtab) { animation-duration: .45s; }
+html.icon-back::view-transition-old(navtab):only-child { animation-duration: .3s; }
+html.icon-back main.home > .brand > p { animation: bm-fade-in .28s ease .18s backwards; }   /* after the calculator has cleared (200ms), in place before the icon lands */
+html.icon-back main.home > .hero-box { animation: bm-fade-in .28s ease .18s backwards; }
+html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwards; }
+
+/* landed: only the picture floats, up 4px and back every 3.2s. Its space and the title never move. */
+@media (prefers-reduced-motion: no-preference) {
+  html.icon-float body.clean .hero.sm > img.px { animation: bm-float 3.2s ease-in-out infinite; }
+  html.icon-rest body.clean .hero.sm > img.px, html.icon-away body.clean .hero.sm > img.px { animation-play-state: paused; }   /* scrolled away, or the tab is hidden */
+}
+@keyframes bm-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
