@@ -884,3 +884,50 @@ html body.clean main .results:not(:has(.goal-target)) .big.main { background: #1
 html body.clean main .results:not(:has(.goal-target)) .big.main .v { color: #fff; }
 html body.clean main .results:not(:has(.goal-target)) .big.main :is(.k, .v small) { color: #cfc8f5; }
 html body.clean main .results:not(:has(.goal-target)) .big.main .s { color: #e3defa; }
+
+/* ---------- compact unit tab (lb | kg), the - value + weight stepper, and number buttons (reps) ----------
+   The units switch is a small tab at the right of the Weight label instead of two big buttons in their own row.
+   Where it changes more than weight (lb / in, lb / miles) it stays in place as a "solo" row: label + tab. */
+.unit-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(min-content, 1fr); align-items: center; column-gap: 8px; min-height: 40px; margin: 0 0 8px; }
+html body.clean main .unit-row label, html body.clean main .unit-row .label { grid-column: 2; margin: 0; white-space: nowrap; }   /* centred like the other labels; slides left only if the tab needs the room */
+.unit-row .seg-tab { grid-column: 3; justify-self: end; }
+.unit-row.solo { display: flex; justify-content: center; gap: 14px; margin: 0; }
+html body.clean main .seg.seg-tab { display: inline-flex; width: auto; gap: 0; padding: 3px; border-radius: 11px; background: #ecebf6; border: 1px solid var(--panel-edge); }
+html body.clean main .seg.seg-tab button { flex: none; min-height: 32px; min-width: 42px; padding: 0 11px; border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+html body.clean main .seg.seg-tab button:hover { background: transparent; color: var(--text); }
+html body.clean main .seg.seg-tab button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 0 rgba(29, 27, 46, .14); }
+html body.clean main .seg.seg-tab button::before, html body.clean main .seg.seg-tab button[aria-pressed="true"]::before { content: none; display: none; }   /* no check mark in the tab */
+html body.clean main .field-invalid > .unit-row label { color: var(--err); }
+
+/* - value + : tap the buttons (hold to keep going) or type in the middle */
+.stepper { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid #c9cad2; border-radius: 14px; background: #f4f3fa; }
+.stepper .unit-wrap { flex: 1 1 auto; min-width: 0; }
+.stepper .unit-wrap .u { display: none; }                      /* the unit is the tab right above */
+html body.clean main .stepper input[type="number"] { width: 100%; min-height: 44px; padding: 0 4px; border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  text-align: center; font-size: 30px; -moz-appearance: textfield; appearance: textfield; }
+.stepper input[type="number"]::-webkit-outer-spin-button, .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+html body.clean main .stepper input[type="number"]:focus { outline: 0; border: 0; }
+.stepper:focus-within { border-color: var(--accent-edge); box-shadow: 0 0 0 2px var(--accent-edge); }
+.stepper .st-b { flex: none; width: 48px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #e3e0f4; color: var(--text); font-family: var(--vt); font-size: 26px; line-height: 1;
+  cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.stepper .st-b:hover { background: #d9d5f2; }
+.stepper .st-b:active { background: #cdc7ee; transform: translateY(1px); }
+.stepper .st-b:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 1px; }
+html body.clean main .field-invalid .stepper { border: 2px solid var(--err); background: #fff8f9; }
+html body.clean main .field-invalid .stepper input { border: 0; background: transparent; }
+
+/* a row of number buttons (1-Rep Max: reps 1-10) */
+html body.clean main .seg.chips:not(.a):not(.b) { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+html body.clean main .seg.chips:not(.a):not(.b) button { min-height: 44px; min-width: 0; padding: 0; gap: 0; border: 0; border-radius: 9px; background: #f1f0f8; box-shadow: none;
+  font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--text); }
+html body.clean main .seg.chips:not(.a):not(.b) button:hover { background: #e7e4f6; }
+html body.clean main .seg.chips:not(.a):not(.b) button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 0 var(--accent-lip); }
+html body.clean main .seg.chips:not(.a):not(.b) button::before { content: none; }
+@media (max-width: 360px) { html body.clean main .seg.chips:not(.a):not(.b) { gap: 4px; } html body.clean main .seg.chips:not(.a):not(.b) button { font-size: 18px; } }
+
+/* 1-Rep Max: field labels on the left, as in the form mockup */
+html body.clean main .form-left .field > .label, html body.clean main .form-left .field > label, html body.clean main .form-left .unit-row label { text-align: left; }
+html body.clean main .form-left .unit-row { grid-template-columns: auto minmax(min-content, 1fr); }
+html body.clean main .form-left .unit-row label { grid-column: 1; }
+html body.clean main .form-left .unit-row .seg-tab { grid-column: 2; }
