@@ -2,7 +2,7 @@
 .tracker { gap: 18px; }
 .wt-head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-top: 10px; }
 .wt-head h1 { font-family: var(--vt); font-weight: 400; font-size: 37.5px; line-height: 1; margin: 0; color: var(--text); text-transform: none; text-shadow: none; }
-.wt-intro { margin: 0; color: var(--ink-soft); font-family: var(--vt); font-size: 20px; line-height: 1.2; max-width: 520px; }
+.wt-intro { margin: 0; color: var(--ink-soft); font-family: var(--vt); font-size: 20px; line-height: 1.45; max-width: 520px; }
 .wt-units { width: 140px; }
 .tracker .seg { margin: 0; }
 .tracker .seg button:disabled { opacity: .35; cursor: not-allowed; }
@@ -39,7 +39,7 @@
 .wt-past[open] summary h2::after { content: " ▾"; }
 .wt-past form { margin-top: 12px; }
 .wt-pastrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-.wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; margin: 18px 0 0; }
+.wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 0; }
 .wt-file { display: inline-block; margin-top: 8px; }
 .wt-preview { display: grid; gap: 8px; margin-top: 12px; }
 .wt-lbl { margin: 6px 0 0; }
@@ -53,7 +53,7 @@
 .wt-read { margin: 8px 0 0; font-family: var(--vt); font-size: 19px; line-height: 1.2; color: var(--text); }
 .wt-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 0; }
 .wt-four div { background: var(--lav-soft); border-radius: 10px; padding: 8px 6px; text-align: center; min-width: 0; }
-.wt-four dt { font-family: var(--pixel); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.wt-four dt { font-family: var(--pixel); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
 .wt-four dd { margin: 4px 0 0; font-family: var(--pixel); font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
 /* only the trend's direction is coloured, and only against the goal */
 .wt-toward, .wt-rate.wt-toward b, dd.wt-toward { color: var(--accent-lip, #8c80dc); }
@@ -98,7 +98,7 @@
 /* logbook */
 .wt-tablewrap { overflow-x: auto; }
 .wt-table { width: 100%; border-collapse: collapse; font-family: var(--vt); font-size: 18px; }
-.wt-table th { font-family: var(--pixel); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 4px 6px; }
+.wt-table th { font-family: var(--pixel); font-weight: 400; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 4px 6px; }
 .wt-table td { padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
 .wt-table td.wt-notecell { white-space: normal; color: var(--ink-soft); min-width: 120px; }
 .wt-acts { text-align: right; }
