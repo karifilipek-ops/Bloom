@@ -861,3 +861,12 @@ body.clean .goal-ask { margin: 0 0 12px; }
   body.clean .hero.sm h1 { font-size: 28px; }
   body.clean details.more > summary { font-size: 18px; }
 }
+
+/* TDEE daily target: the one dark card on the page (like the Habits panels), so the answer is what the eye lands on */
+html body.clean main .goal-target { background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); }
+html body.clean main .goal-target .v { color: #fff; font-size: clamp(72px, 21vw, 96px); text-shadow: max(3px, .06em) max(3px, .06em) 0 var(--accent-lip); }
+html body.clean main .goal-target :is(.k, .u, .goal-diff) { color: #cfc8f5; }
+html body.clean main .goal-target .goal-sub { color: #fff; }
+html body.clean main .goal-target .goal-diff { border-top-color: rgba(255, 255, 255, .18); }
+html body.clean main .goal-target.low .v { color: #ffb3c1; }   /* under 1,200 cal: the warning tint, light enough to read on dark */
+html body.clean main .goal-target.low .goal-diff::after { color: #ffb3c1; }
