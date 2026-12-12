@@ -835,4 +835,4 @@ body.clean .faq details, body.clean details.method { border-bottom: 2px solid #b
 body.clean .faq details:first-of-type, body.clean details.method { border-top: 2px solid #b9b6cc; }
 
 /* headings: a soft glow in the site lavender (Dec 2026 type update; no scanlines, no CRT overlay) */
-html body main :is(h1, h2, .section-title, .big .v, .next-h) { text-shadow: var(--glow); }
+html body main :is(h1, h2, .section-title, .big .v, .next-h) { text-shadow: var(--px-drop); }   /* one solid lilac copy, down-right: heavier, higher-contrast headings */

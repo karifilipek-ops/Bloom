@@ -32,7 +32,7 @@
   --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --track: .26em;            /* .32em before VT323 got +.06em built in (Dec 2026) */
   --px-shadow: 1px 1px 0 var(--lav-line);
-  --glow: 0 0 10px rgba(157, 145, 190, .45), 0 1px 0 rgba(17, 17, 20, .10);   /* soft heading glow, site lavender */
+  --px-drop: max(2px, .06em) max(2px, .06em) 0 var(--accent, #bcb2f6);   /* hard pixel shadow on big headings and numbers */
 }
 /* Pixel type, set thin (Dec 2026): grayscale antialiasing (on macOS the default draws text heavier), and never a
    faux bold or slant: VT323 only has a regular weight, so the browser was thickening "bold" pixel text. */
