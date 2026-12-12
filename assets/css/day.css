@@ -869,3 +869,7 @@ html body.clean main .goal-target.low .v { color: #ffb3c1; }   /* under 1,200 ca
 html body.clean main .goal-target.low .goal-diff::after { color: #ffb3c1; }
 /* under 1,200 cal: the warning gets its own short line instead of lengthening "500 below maintenance" until it wraps */
 html body.clean main .goal-target.low .goal-diff::after { content: "Under 1,200: see note below"; display: block; margin-top: 6px; }
+
+/* How Long to Diet has three result cards: the third spans the full width, so there's no empty slot beside it
+   (any results grid with an odd number of cards does the same) */
+body.clean .results .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
