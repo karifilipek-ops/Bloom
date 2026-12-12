@@ -885,14 +885,14 @@ html body.clean main .results:not(:has(.goal-target)) .big.main .s { color: #e3d
 /* ---------- compact unit tab (lb | kg), the - value + weight stepper, and number buttons (reps) ----------
    The units switch is a small tab at the right of the Weight label instead of two big buttons in their own row.
    Where it changes more than weight (lb / in, lb / miles) it stays in place as a "solo" row: label + tab. */
-.unit-row { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 10px; }   /* centred label, the tab centred under it */
+.unit-row { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 0 10px; }   /* centred label, the tab centred under it */
 html body.clean main .unit-row label, html body.clean main .unit-row .label { margin: 0; white-space: nowrap; }
 .unit-row.solo { margin: 0; }
-/* the tab is about as tall as the label's own line (28px), so it never looks bigger than the words beside it */
-html body.clean main .seg.seg-tab { display: inline-flex; flex: none; width: auto; gap: 0; padding: 2px; border-radius: 9px; background: #ecebf6; border: 1px solid var(--panel-edge); }
-html body.clean main .seg.seg-tab button { position: relative; flex: none; min-height: 22px; min-width: 34px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; box-shadow: none;
-  font-size: 17px; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
-html body.clean main .seg.seg-tab button::after { content: ""; position: absolute; inset: -10px -2px; }   /* a finger-sized tap area around the small tab */
+/* the tab is as tall as the label's letters (about 22px) and its own text is smaller, so it never looks bigger than the words beside it */
+html body.clean main .seg.seg-tab { display: inline-flex; flex: none; width: auto; gap: 0; padding: 1px; border-radius: 7px; background: #ecebf6; border: 1px solid var(--panel-edge); }
+html body.clean main .seg.seg-tab button { position: relative; flex: none; min-height: 18px; min-width: 30px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; box-shadow: none;
+  font-size: 15px; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+html body.clean main .seg.seg-tab button::after { content: ""; position: absolute; inset: -13px -2px; }   /* a finger-sized tap area around the small tab */
 html body.clean main .seg.seg-tab button:hover { background: transparent; color: var(--text); }
 html body.clean main .seg.seg-tab button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 0 rgba(29, 27, 46, .14); }
 html body.clean main .seg.seg-tab button::before, html body.clean main .seg.seg-tab button[aria-pressed="true"]::before { content: none; display: none; }   /* no check mark in the tab */
@@ -927,3 +927,10 @@ html body.clean main .seg.chips:not(.a):not(.b) button::before { content: none; 
 /* 1-Rep Max: field labels on the left, as in the form mockup */
 html body.clean main .form-left .field > .label, html body.clean main .form-left .field > label, html body.clean main .form-left .unit-row label { text-align: left; }
 html body.clean main .form-left .unit-row { flex-direction: row; justify-content: space-between; }   /* label left, tab right */
+
+/* Desktop keeps what it had: a two-button question that now has a row to itself stays the width of one column, centred;
+   on Strength Standards, Gender and Age share the first row and Bodyweight takes the second. */
+@media (min-width: 561px) {
+  html body.clean main .fields > .field.full.half-seg > .seg { width: calc((100% - 24px) / 2); margin-inline: auto; }
+  html body.clean main .fields > .field.row-2 { grid-column: 1 / -1; grid-row: 2; }
+}
