@@ -2,12 +2,16 @@
 //
 // The pixel icon on the tile you tap lifts off and becomes the icon above the calculator's title; going back to
 // a tile you can see, it returns the same way. It rides the browser's own page transition (day.css, "bm-icon"):
-// the page being left names the artwork that is leaving, the next page names where it lands, and the curve
-// below replaces the straight line between them. Links, history and the pages themselves are untouched; without
-// a visible pair, browser support or motion allowed, nothing here runs and navigation is exactly as before.
+// the page being left names the artwork that is leaving, so the next page knows exactly where it was.
 //
-// It lives in the <head> because the arriving page has to name its artwork before its very first frame, and a
-// script further down the page can load a moment too late for that.
+// Into a calculator, the header's real icon does the flying: it starts where the tile's artwork was and travels
+// to its own place on one clock, with the float it will keep doing forever already mixed into the journey. So
+// there is no hand-over between a "flight" and a "float": it is one movement that never stops. Back to a tile,
+// the picture of the header icon glides down to the tile (the browser carries it across).
+//
+// Links, history and the pages themselves are untouched; without a visible pair, browser support or motion
+// allowed, nothing here runs and navigation is exactly as before. It lives in the <head> because the arriving
+// page has to be ready before its very first frame, and a script further down can load a moment too late.
 (function () {
   window.bmHandoff = true;
   var root = document.documentElement, NAME = "bm-icon", KEY = "bmIcon", GROUP = "::view-transition-group(" + NAME + ")";
@@ -18,7 +22,8 @@
   function home() { return document.querySelector("main.home .tiles"); }
   function head() { return document.querySelector("body.clean main.wrap > header.hero.sm > img.px"); }
   // The sky moves with the icon (sky.js): tell it when this page actually appeared, whether or not it has loaded yet.
-  function sky(move, t0) { window.bmSkyStart = { move: move, t0: t0 || performance.now() }; if (window.bmSkyGo) window.bmSkyGo(move, window.bmSkyStart.t0); }
+  function now() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock
+  function sky(move) { window.bmSkyStart = { move: move, t0: now() }; if (window.bmSkyGo) window.bmSkyGo(move, window.bmSkyStart.t0); }
   function skyGo() { sky(true); }
   function norm(p) { return (p || "").replace(/index\.html$/, "").replace(/\/+$/, "") || "/"; }
   function seen(el) {                                    // is its middle on screen right now?
@@ -32,12 +37,11 @@
   }
   function unname() { var h = head(); if (h) h.style.viewTransitionName = ""; }
 
-  // Two tiles carry more art than the header's icon. Only the listed parts (in the file's own pixels) lift off;
-  // the rest (the "1RM" lettering; the arrow, crown and dumbbell) leaves with the tile. `ar` is the header
-  // artwork's width / height, so the part that flies always has the header's shape and is never stretched.
+  // A tile can carry more art than the header's icon (1RM: the barbell plus the "1RM" lettering). Only the
+  // listed parts (in the file's own pixels) lift off; the rest leaves with the tile. `ar` is the header artwork's
+  // width / height, so the part that flies always has the header's shape and is never stretched.
   var CROPS = {
-    "1rm.png": { size: [113, 91], ar: 113 / 50, head: "1rm-bar.png", parts: [[0, 0, 113, 50]] },
-    "strength.png": { size: [79, 110], ar: 13 / 10, head: "strength-bars.png", parts: [[4, 53, 21, 18], [28, 41, 22, 30], [53, 26, 23, 45]] }
+    "1rm.png": { size: [113, 91], ar: 113 / 50, head: "1rm-bar.png", parts: [[0, 0, 113, 50]] }
   };
   function cropOf(img) { return CROPS[(img.getAttribute("src") || "").split("/").pop().split("?")[0]]; }
   var prepped = null;                                    // the tile set up for a flight: { img, part }
@@ -47,9 +51,9 @@
     if (prepped.part) prepped.part.remove();
     prepped = null;
   }
-  // Names the artwork on a tile that takes part in the flight and returns it: the picture itself, or for the
-  // two tiles above a box holding just the parts that fly (those parts are cut out of the picture meanwhile, so
-  // nothing is ever on screen twice).
+  // Names the artwork on a tile that takes part in the flight and returns it: the picture itself, or for a
+  // tile listed above a box holding just the parts that fly (those parts are cut out of the picture meanwhile,
+  // so nothing is ever on screen twice).
   function prep(tile) {
     unprep();
     var img = tile.querySelector("img.ic");
@@ -114,29 +118,41 @@
     }
   });
 
-  // ----- the curve -----
-  // S and D: centre and width of the tile artwork and the header artwork. B ("Glide") moves inward early and
-  // finishes vertically; the easing is in here, so it is sampled on a linear clock.
-  function iconFrame(S, D, t, path) {
-    t = Math.max(0, Math.min(1, t));
-    var u = t * t * (3 - 2 * t);
-    var q = path === "A" ? u : path === "C" ? u * u : 1 - (1 - u) * (1 - u);
-    return { x: S.x + (D.x - S.x) * q, y: S.y + (D.y - S.y) * u, width: S.width + (D.width - S.width) * u, depth: u };
+  // ----- the two curves -----
+  var T = 1050, AMP = 3, PERIOD = 3200;                  // the lift takes 1050ms; the float is 3px either way, every 3.2s
+  // Lift: a gentle start, a long glide, a very long slow-down (about 90% of the way at 70% of the time), with
+  // speed and acceleration both zero at each end.
+  function liftProgress(u) {
+    u = Math.max(0, Math.min(1, u));
+    var q = u + .28 * u * (1 - u);
+    return q * q * q * (10 + q * (-15 + 6 * q));
   }
-  function box() {                                       // where the browser has the flying picture right now
-    var cs = getComputedStyle(root, GROUP), m = null, w = parseFloat(cs.width), h = parseFloat(cs.height);
+  // The float: one sine wave on the lift's clock. It is zero and heading up at the moment the lift ends, and its
+  // share grows with the lift's progress, so the icon is already floating as it arrives.
+  function floatAt(ms, share) { return -AMP * share * Math.sin(2 * Math.PI * (ms - T) / PERIOD); }
+  // Back to a tile: S and D are the centre and width of the tile artwork and the header artwork; the path moves
+  // inward early and finishes vertically ("Glide"), run from the header end to the tile end.
+  function glide(S, D, t) {
+    t = Math.max(0, Math.min(1, t));
+    var u = t * t * (3 - 2 * t), q = 1 - (1 - u) * (1 - u);
+    return { x: S.x + (D.x - S.x) * q, y: S.y + (D.y - S.y) * u, width: S.width + (D.width - S.width) * u };
+  }
+  function groupBox(name) {                              // where the browser has a piece of the page transition, in its own coordinates
+    var cs = getComputedStyle(root, "::view-transition-group(" + name + ")"), m = null, w = parseFloat(cs.width), h = parseFloat(cs.height);
     try { if (cs.transform && cs.transform !== "none") m = new DOMMatrixReadOnly(cs.transform); } catch (e) {}
-    return m && w > 0 && h > 0 ? { x: m.e + w / 2, y: m.f + h / 2, width: w, height: h } : null;
+    return m && w > 0 && h > 0 ? { x: m.e + w / 2, y: m.f + h / 2, width: w, height: h, left: m.e, top: m.f } : null;
   }
   function rectBox(r, dx, dy) { return { x: r[0] + r[2] / 2 + dx, y: r[1] + r[3] / 2 + dy, width: r[2], height: r[3] }; }
-  function fly(dir, el, st) {
+
+  // ----- back to the tile: the browser carries the header icon's picture, on the Glide curve, in 480ms -----
+  function flyBack(el, st) {
     // The browser already knows both ends, in its own coordinates: the page being left (the start of its own
     // animation) and this page (what is left once that animation is taken away). Use those, so scroll, the
-    // press on the tile, the float and phone toolbars are all accounted for.
+    // float and phone toolbars are all accounted for.
     var ua = null, from, to;
     try { ua = document.getAnimations().filter(function (a) { return a.effect && a.effect.pseudoElement === GROUP; })[0]; } catch (e) {}
-    from = box();
-    if (ua && from) { ua.cancel(); to = box(); }
+    from = groupBox(NAME);
+    if (ua && from) { ua.cancel(); to = groupBox(NAME); }
     else {                                               // no handle on the browser's animation: measure the pages instead
       var r = el.getBoundingClientRect(), old = st.r, dx = 0, dy = 0;
       if (!old) return;
@@ -144,27 +160,82 @@
       from = rectBox(old, dx, dy); to = rectBox([r.left, r.top, r.width, r.height], dx, dy);
     }
     if (!from || !to) return;
-    var S = dir === "in" ? from : to, D = dir === "in" ? to : from, ar = D.height / D.width, N = 48, frames = [];
+    var S = to, D = from, ar = D.height / D.width, N = 48, frames = [];
     for (var i = 0; i <= N; i++) {
-      var t = i / N, f = iconFrame(S, D, dir === "in" ? t : 1 - t, "B"), w = f.width, h = w * ar;   // back: the same curve, time run from 1 to 0
+      var f = glide(S, D, 1 - i / N), w = f.width, h = w * ar;   // the same curve, time run from 1 to 0
       frames.push({ transform: "translate(" + (f.x - w / 2).toFixed(2) + "px, " + (f.y - h / 2).toFixed(2) + "px)", width: w.toFixed(2) + "px", height: h.toFixed(2) + "px", easing: "linear" });
     }
-    root.animate(frames, { pseudoElement: GROUP, duration: dir === "in" ? 600 : 480, easing: "linear", fill: "both" });
+    root.animate(frames, { pseudoElement: GROUP, duration: 480, easing: "linear", fill: "both" });
   }
 
-  // ----- the float, once the icon is in its place -----
-  var floating = false;
-  function float() {
-    var h = head();
-    if (floating || !h || still) return;
-    floating = true;
-    root.classList.add("icon-float");                    // day.css: up 4px and back, slowly; paused when out of sight
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { root.classList.toggle("icon-rest", !es[es.length - 1].isIntersecting); }).observe(h);
-    document.addEventListener("visibilitychange", function () { root.classList.toggle("icon-away", document.hidden); });
+  // ----- the float -----
+  // One endless sine wave on the header icon (3px up, 3px down, every 3.2s), paused while it is out of sight.
+  // `at` is the moment (on the page's animation clock) the wave passes through zero heading up. With `ramp`, the
+  // wave grows in over the 1050ms before that, the same way it does during a lift; a lift mixes that part into
+  // its own travel instead.
+  var wave = null, watched = false;
+  function startFloat(h, at, ramp) {
+    if (still || !h || !h.animate) return;
+    if (wave) { try { wave.cancel(); } catch (e) {} wave = null; }
+    var frames = [], k;
+    for (k = 0; k <= 64; k++) frames.push({ transform: "translateY(" + (-AMP * Math.sin(2 * Math.PI * k / 64)).toFixed(3) + "px)", easing: "linear" });
+    wave = h.animate(frames, { duration: PERIOD, iterations: Infinity, easing: "linear" });
+    wave.startTime = at;                                 // before `at` it has no effect at all
+    if (ramp) {
+      for (frames = [], k = 0; k <= 42; k++) frames.push({ transform: "translateY(" + floatAt(T * k / 42, liftProgress(k / 42)).toFixed(3) + "px)", easing: "linear" });
+      h.animate(frames, { duration: T, easing: "linear" }).startTime = at - T;
+    }
+    root.classList.add("icon-float");
+    if (watched) return;
+    watched = true;
+    // paused and picked up again exactly where it was (play() would jump a wave that has not begun yet to its start)
+    var seenNow = true, held = null, rest = function () {
+      if (!wave) return;
+      var on = seenNow && !document.hidden;
+      if (!on && held === null && wave.playState === "running") { held = wave.currentTime; wave.pause(); }
+      else if (on && held !== null) { wave.startTime = now() - held; held = null; }
+    };
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { seenNow = es[es.length - 1].isIntersecting; rest(); }).observe(h);
+    document.addEventListener("visibilitychange", rest);
   }
-  function floatSoon() {                                 // no flight: after the page's usual entrance
-    if (root.classList.contains("loading")) document.addEventListener("bloom:shown", function () { setTimeout(float, 600); }, { once: true });
-    else setTimeout(float, root.classList.contains("nav-in") ? 1250 : 0);
+  function floatSoon() {                                 // no lift: the wave grows in as the icon makes its usual entrance
+    var h = head();
+    if (!h || still) return;
+    if (root.classList.contains("loading")) document.addEventListener("bloom:shown", function () { startFloat(h, now() + T, true); }, { once: true });
+    else startFloat(h, now() + (root.classList.contains("nav-in") ? 440 : 0) + T, true);   // (arriving from another page its entrance starts at 440ms: day.css)
+  }
+
+  // ----- into a calculator: the header's real icon lifts off from where the tile's artwork was -----
+  function startOfLift(st) {
+    // The tile artwork's place, in this page's coordinates. The browser holds it in the transition's own
+    // coordinates; this page's content layer is known in both, which gives the difference (phone toolbars).
+    var g = groupBox(NAME), m = document.querySelector("main"), mg = m && m.style.viewTransitionName ? groupBox(m.style.viewTransitionName) : null;
+    if (g && mg) {
+      var r = m.getBoundingClientRect(), dx = mg.left - r.left, dy = mg.top - r.top, b = { x: g.x - dx, y: g.y - dy, width: g.width, height: g.height };
+      if (Math.abs(dx) < 300 && Math.abs(dy) < 300 && (!st.r || (Math.abs(b.x - (st.r[0] + st.r[2] / 2)) < 160 && Math.abs(b.y - (st.r[1] + st.r[3] / 2)) < 160))) return b;
+    }
+    return st.r ? rectBox(st.r, 0, 0) : null;            // otherwise where the last page measured it
+  }
+  function lift(h, st) {
+    var S = startOfLift(st), r = h.getBoundingClientRect();   // the icon's own place: nothing is moving it yet
+    if (!S || !r.width || !r.height) return false;
+    var D = { x: r.left + r.width / 2, y: r.top + r.height / 2, width: r.width }, t0 = now(), N = 84, frames = [], clear = 0;
+    // the title sits right under the icon's place: it should not show until the icon has passed above its letters
+    var h1 = h.parentNode.querySelector("h1"), titleTop = h1 ? r.top + (h1.offsetTop - h.offsetTop) + 4 : Infinity;
+    for (var i = 0; i <= N; i++) {
+      var ms = T * i / N, p = liftProgress(i / N), qx = 1 - (1 - p) * (1 - p);   // sideways first, straight up to finish: the same gentle curve as before
+      var x = (S.x - D.x) * (1 - qx), y = (S.y - D.y) * (1 - p) + floatAt(ms, p), k = (S.width + (D.width - S.width) * p) / D.width;
+      frames.push({ translate: x.toFixed(2) + "px " + y.toFixed(2) + "px", scale: k.toFixed(4), easing: "linear" });
+      if (D.y + y + r.height * k / 2 > titleTop) clear = ms;
+    }
+    root.style.setProperty("--icon-clear", Math.round(Math.max(320, Math.min(900, clear))) + "ms");   // day.css times the title and description from this
+    root.classList.add("icon-fly");                      // day.css: above the rest of the page while it travels
+    var a = h.animate(frames, { duration: T, easing: "linear" });
+    a.startTime = t0;
+    startFloat(h, t0 + T, false);                        // the same wave carries on, from the same clock
+    var end = function () { root.classList.remove("icon-fly"); };
+    a.finished.then(end, end);
+    return true;
   }
 
   // ----- arriving -----
@@ -178,7 +249,7 @@
     store.del(KEY);
     unprep(); unname();
     if (vt && st && !still && Date.now() - st.t < 20000) {
-      if (st.dir === "in" && h && norm(location.pathname) === st.path && seen(h)) { el = h; el.style.viewTransitionName = NAME; }
+      if (st.dir === "in" && h && h.animate && norm(location.pathname) === st.path && seen(h) && h.complete && h.naturalWidth) el = h;   // (its picture must be here to fly)
       else if (st.dir === "back" && home()) { var tile = tileFor(st.path); if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile); }
     }
     if (!el) {                                           // an ordinary arrival
@@ -195,10 +266,14 @@
       document.dispatchEvent(new Event("bloom:shown"));
     }
     root.classList.add(st.dir === "in" ? "icon-in" : "icon-back");
-    root.classList.toggle("icon-old", st.dir === "in" && !(el.complete && el.naturalWidth));   // header art not loaded yet: the tile's own picture flies
-    vt.ready.then(function () { skyGo(); try { fly(st.dir, el, st); } catch (err) {} }, skyGo);
-    function done() { unprep(); unname(); float(); }
-    vt.finished.then(done, done);
+    if (st.dir === "in") {
+      var plain = function () { skyGo(); floatSoon(); };
+      vt.ready.then(function () { skyGo(); var ok = false; try { ok = lift(el, st); } catch (err) {} if (!ok) floatSoon(); }, plain);
+    } else {
+      vt.ready.then(function () { skyGo(); try { flyBack(el, st); } catch (err) {} }, skyGo);
+      var done = function () { unprep(); unname(); };
+      vt.finished.then(done, done);
+    }
   }
   if ("onpagereveal" in window) window.addEventListener("pagereveal", land);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { land(null); });   // older browsers: no flight, the usual arrival
