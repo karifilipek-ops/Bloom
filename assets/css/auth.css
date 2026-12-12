@@ -74,3 +74,5 @@
   .bm-acct:not(.in) .bm-acct-btn { font-size: 16px; padding: 3px 8px 2px; box-shadow: 0 2px 0 var(--tab-lip, #c6cae6); }
   .bm-acct.in .bm-acct-btn { width: 26px; height: 26px; font-size: 18px; box-shadow: 0 2px 0 var(--accent-lip, #8c80dc); }
 }
+@media (max-width: 560px) { .bm-save-k { font-size: 24px; } }   /* one line on phones */
+@media (max-width: 360px) { .bm-save-k { font-size: 20px; } }

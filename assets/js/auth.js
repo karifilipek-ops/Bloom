@@ -356,7 +356,7 @@
       else if (st === "changed") gh = '<div class="bm-save-k">Your goal changed</div>' + goalBlock(g) +
         '<p>Your profile still has the calorie goal you saved before.</p>' +
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="update">Update my calorie goal</button></div>';
-      else if (st === "idle") gh = '<div class="bm-save-k">Save this as your calorie goal?</div>' + goalBlock(g) +
+      else if (st === "idle") gh = '<div class="bm-save-k">Save as your calorie goal?</div>' + goalBlock(g) +
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
       if (gh) { card.innerHTML = gh; return; }
     }
