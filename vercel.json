@@ -100,6 +100,17 @@
       "permanent": false
     },
     {
+      "source": "/trending-weight-tracker/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/profile",
       "has": [
         {
@@ -123,6 +134,17 @@
     },
     {
       "source": "/profile/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?bodymath\\.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/profile/:path+/",
       "has": [
         {
           "type": "host",
