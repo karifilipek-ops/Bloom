@@ -812,10 +812,12 @@ body.clean details.more > summary::before {
 body.clean details.more[open] > summary::before { content: "\2212"; }
 /* the pace: three choices in the toggle style; the readout line keeps only the lb/week (the button shows the name) */
 body.clean .pace-seg { margin: 4px 0 12px; }
-body.clean .goal-pace .goal-rate, body.clean .goal-pace .goal-dot { display: none; }
+body.clean .goal-target .goal-rate, body.clean .goal-target .goal-dot { display: none; }
 body.clean input[hidden] { display: none !important; }   /* the pace range input stays in the page for the maths, never shown */
-body.clean .goal-pace .goal-line { margin-bottom: 12px; }
 body.clean .goal-pace .goal-k { font-size: 22px; }   /* "Weight-loss pace": a step bigger than the field labels */
+/* the expected change ("About 0.9 lb/week") sits in the Daily target card, under cal / day */
+body.clean .goal-target .goal-line { margin: 14px 0 0; text-align: center; }
+body.clean .goal-target .goal-sub { font-size: 22px; color: var(--text); }
 
 /* FAQ and "How this is calculated": the site's pixel font throughout. Questions in caps, answers in normal case. */
 body.clean .faq summary, body.clean .method summary {
