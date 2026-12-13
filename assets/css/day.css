@@ -693,7 +693,7 @@ body.clean .lede { font-size: 21px; line-height: 1.2; margin: 0 auto 24px; }
 /* ---------- page structure: the form is a column of separate sections ---------- */
 body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; gap: 36px; }
 body.clean .calc-sec { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; padding: 24px 20px; }
-body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 24px; text-transform: uppercase; letter-spacing: .08em; }   /* box titles in caps */
+body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .08em; }   /* box titles in caps; 24px of visible space down to the first question, less than between questions, so a title reads as part of its box */
 body.clean .calc-sec .fields { gap: 24px; }
 body.clean .calc-sec .actions { margin-top: 28px; }
 body.clean .results.calc-sec { margin-top: 0; border-top: 1px solid var(--panel-edge); padding-top: 24px; }
@@ -979,3 +979,4 @@ html body.clean main .form-left .unit-row { flex-direction: row; justify-content
   html body.clean main .fields > .field.full.half-seg > .seg { width: calc((100% - 24px) / 2); margin-inline: auto; }
   html body.clean main .fields > .field.row-2 { grid-column: 1 / -1; grid-row: 2; }
 }
+body.clean .calc-sec > h2 + .field { margin-top: 18px; }   /* buttons straight under a box title (VO2's test picker): the same 24px of visible space as a first question */
