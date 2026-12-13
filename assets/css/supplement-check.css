@@ -240,3 +240,8 @@ dialog.sc-dialog::backdrop { background: rgba(29, 27, 46, .35); }
   .sc-cats::-webkit-scrollbar { display: none; }
   .sc-chip { flex: none; }
 }
+
+/* ===== Type & spacing system (site.css tokens): Supplement Check ===== */
+html body .sc-title { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
+html body .sc-panel > h2, html body .sc-h2, html body .sc-results-head h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
+html body .sc-field label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); }

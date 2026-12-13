@@ -1054,3 +1054,8 @@ html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) {
 html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) button { flex: 1 1 0; min-width: max-content; white-space: nowrap; padding: 0 12px; }
 html body.clean main .seg.multi { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 html body.clean main .seg.multi button { white-space: nowrap; padding: 0 6px; }
+/* the CALCULATORS menu's list: the same size as a tool card's label */
+html body .nav-menu a { font-family: var(--f-type); font-size: var(--t-card); letter-spacing: var(--tr-card); line-height: 1.1; }
+/* plain text pages (privacy, 404): title and headings take the roles */
+html body main.wrap .privacy h1, html body .hero.sm > h1:only-child { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
+html body main.wrap .privacy h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
