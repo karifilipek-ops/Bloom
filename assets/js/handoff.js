@@ -1,4 +1,11 @@
-// Home tile -> calculator header (loaded in the <head> of the home page and the calculators).
+// Home <-> calculator page change ("Option A"; loaded in the <head> of the home page and the calculators).
+//
+// Tapping a tile: the home page's chooser panel becomes one continuous rounded surface that rises and turns into the
+// calculator's first panel, the wordmark shrinks and travels up into the calculator's header, the figures recede,
+// the tile's icon floats free and settles above the title, and the calculator's own controls appear inside the
+// rising surface. Back to a tile you can see, the same clock runs the other way. The motion math is BMOptionA below
+// (one state function, sampled once into keyframes); everything moves on the browser's own page transition, using the
+// boxes the browser measured for both pages, so scroll, toolbars and the float are all accounted for.
 //
 // The pixel icon on the tile you tap lifts off and becomes the icon above the calculator's title; going back to
 // a tile you can see, it returns the same way. It rides the browser's own page transition (day.css, "bm-icon"):
@@ -19,6 +26,57 @@
   var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
                 del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+  // Option A motion math (Bodymath-A, approved): times are ms from one origin, boxes are {left,top,width,height}.
+  var BMOptionA = (function () {
+    var duration = 1000, tau = 2 * Math.PI / 3200;
+    function clamp(x) { return Math.max(0, Math.min(1, x)); }
+    function smooth(x) { x = clamp(x); return x * x * x * (10 + x * (-15 + 6 * x)); }
+    function state(ms, back) {
+      var t = back ? 1 - clamp(ms / duration) : clamp(ms / duration);
+      var e = function (a, b) { return smooth((t - a) / (b - a)); };
+      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), grid: 1 - e(.09, .56), fields: e(.30, .72),
+        nav: e(.33, .77), heading: e(.33, .77) * e(.64, .93), wave: e(.56, 1) };
+    }
+    function mix(a, b, p) { return a + (b - a) * p; }
+    function box(a, b, p) { return { left: mix(a.left, b.left, p), top: mix(a.top, b.top, p), width: mix(a.width, b.width, p), height: mix(a.height, b.height, p) }; }
+    function pose(tile, header, ms, back, arc) {
+      var s = state(ms, back), v = s.flight;
+      var bob = back ? 0 : -3 * Math.sin((ms - duration) * tau) * s.wave;   // back starts from the captured float: never add it twice
+      return { x: mix(tile.left + tile.width / 2, header.left + header.width / 2, v) + (arc || 0) * Math.sin(Math.PI * v),
+        y: mix(tile.top + tile.height / 2, header.top + header.height / 2, v) + bob, scale: mix(tile.width / header.width, 1, v) };
+    }
+    function plan(o) {
+      var rows = [], back = !!o.back, i;
+      for (i = 0; i <= 120; i++) {
+        var offset = i / 120, ms = offset * duration, s = state(ms, back), r = s;
+        r.offset = offset; r.ms = ms; r.icon = pose(o.tile, o.header, ms, back, o.arc); r.mark = box(o.homeMark, o.calcMark, s.brand); r.panel = box(o.homePanel, o.calcPanel, s.surface);
+        rows.push(r);
+      }
+      if (isFinite(o.titleTop)) {                       // the title shows only once the icon has cleared its letters (same rule both ways)
+        var order = back ? rows.slice().reverse() : rows, last = -1;
+        order.forEach(function (r, k) { if (r.icon.y + o.header.height * r.icon.scale / 2 > o.titleTop - 1) last = k; });
+        if (last >= 119) throw Error("icon never clears the title");
+        if (last >= 0) order.forEach(function (r, k) { r.heading *= smooth((k - last) / Math.min(18, 120 - last)); });
+      }
+      return rows;
+    }
+    return { duration: duration, smooth: smooth, state: state, pose: pose, plan: plan };
+  })();
+  var M = BMOptionA;
+
+  // Is this page the far end of an Option A trip? Decided here, in the <head>, before the page's own scripts run, so
+  // they can skip what the trip replaces (the subtitle typing on a calculator, the stats intro on the way home).
+  var TRIP = null;
+  (function () {
+    var st = null; try { st = JSON.parse(store.get(KEY) || "null"); } catch (e) {}
+    if (!st || still || !st.a || !("onpagereveal" in window) || !document.startViewTransition || Date.now() - st.t > 20000) return;
+    var here = norm(location.pathname);
+    if (st.dir === "in" && here === st.path) TRIP = "in";
+    else if (st.dir === "back" && here === "/") TRIP = "back";
+    if (TRIP) { root.classList.add("bm-a", "bm-a-" + TRIP); root.classList.remove("nav-in", "from-home"); }   // the trip replaces the usual step-by-step entrance
+  })();
+  function endTrip() { root.classList.remove("bm-a", "bm-a-in", "bm-a-back"); TRIP = null; }
+
   function home() { return document.querySelector("main.home .tiles"); }
   function head() { return document.querySelector("body.clean main.wrap > header.hero.sm > img.px"); }
   // The sky moves with the icon (sky.js): tell it when this page actually appeared, whether or not it has loaded yet.
@@ -91,6 +149,43 @@
     if (h) setTimeout(function () { [].forEach.call(h.querySelectorAll("img.ic"), function (img) { var c = cropOf(img); if (c) new Image().src = img.src.replace(/[^/]+$/, c.head); }); }, 600);
   });
 
+  // ----- naming the pieces that move (both pages, both directions) -----
+  // Each piece gets its own capture: the panel (only its rounded shell: everything inside is captured separately),
+  // the panel's contents, the wordmark, the figures and tagline, the calculator's title lines and its first panel's
+  // contents. All of them carry the class "bma" so day.css can switch off the browser's own fades for them.
+  var named = [];
+  function nm(el, name) { if (!el) return; el.style.viewTransitionName = name; el.style.viewTransitionClass = "bma"; named.push(el); }
+  function unnameAll() { named.forEach(function (el) { el.style.viewTransitionName = ""; el.style.viewTransitionClass = ""; }); named = []; }
+  function homeParts() {
+    var p = document.querySelector("main.home > .panel");
+    if (!p) return false;
+    nm(p, "bm-surface");
+    [].forEach.call(p.children, function (c, i) { nm(c, "bm-g" + i); });
+    nm(document.querySelector("main.home > .brand > p"), "bm-tag");
+    nm(document.querySelector("main.home > .hero-box"), "bm-figs");
+    nm(document.querySelector("main.home > .brand > h1"), "brand");
+    return true;
+  }
+  function calcParts(h, iconName) {
+    var sec = document.querySelector("body.clean main.wrap > form.calc.split > section.calc-sec");
+    if (!sec || !h) return false;
+    nm(h, iconName);
+    nm(sec, "bm-surface");
+    [].forEach.call(sec.children, function (c, i) { nm(c, "bm-f" + i); });
+    nm(document.querySelector("body.clean main.wrap > .hero.sm > h1"), "bm-title");
+    nm(document.querySelector("body.clean main.wrap > .lede"), "bm-lede");
+    nm(document.querySelector("body.clean main.wrap > .lede-sub"), "bm-lede2");
+    nm(document.querySelector(".site-header .brand-mark"), "brand");
+    nm(document.querySelector(".site-header .nav"), "navtab");
+    return true;
+  }
+  function activeFilter() { var t = document.querySelector('.tabs .tab[aria-selected="true"]'); return t ? t.getAttribute("data-f") : "all"; }
+  function applyFilter(f) {                              // the home page's own filter (same rule as its tabs), set back before anything is measured
+    if (!f || f === "all" || !document.querySelector('.tabs .tab[data-f="' + f + '"]')) return;
+    [].forEach.call(document.querySelectorAll(".tabs .tab"), function (o) { o.setAttribute("aria-selected", o.getAttribute("data-f") === f ? "true" : "false"); });
+    [].forEach.call(document.querySelectorAll("main.home .tiles .tile"), function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || el.getAttribute("data-c") !== f; });
+  }
+
   // ----- leaving -----
   var lastLink = null;
   document.addEventListener("click", function (e) {
@@ -99,22 +194,31 @@
       ? { path: norm(a.pathname), t: Date.now() } : null;
   }, true);
   window.addEventListener("pageswap", function (e) {
-    unprep(); unname();
+    unprep(); unname(); unnameAll();
     if (!e.viewTransition || still) return;
     // a second tap can cancel this navigation; that is not an error worth reporting
     try { [e.viewTransition.ready, e.viewTransition.finished].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); } catch (err) {}
     var to = null;                                       // where this navigation is going (links, Back and Forward alike)
     try { if (e.activation && e.activation.entry && e.activation.entry.url) to = norm(new URL(e.activation.entry.url).pathname); } catch (err) {}
     if (to === null && lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path;
-    var el = null, h = head(), r;
+    var el = null, h = head(), r, rec;
     if (home()) {
       var tile = to && tileFor(to);
       if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile);
-      if (el) { r = el.getBoundingClientRect(); store.set(KEY, JSON.stringify({ dir: "in", path: to, t: Date.now(), r: [r.left, r.top, r.width, r.height] })); }
+      if (el) {
+        r = el.getBoundingClientRect();
+        rec = { dir: "in", path: to, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: homeParts() ? 1 : 0 };
+        store.set(KEY, JSON.stringify(rec));
+        store.set("bmHomeTrip", JSON.stringify({ path: to, filter: activeFilter(), y: window.scrollY || 0, t: Date.now() }));   // for the way back
+      }
     } else if (h && (to === null || to === "/") && seen(h)) {
       h.style.viewTransitionName = NAME;                 // captured as it is right now, mid-float included
       r = h.getBoundingClientRect();
-      store.set(KEY, JSON.stringify({ dir: "back", path: norm(location.pathname), t: Date.now(), r: [r.left, r.top, r.width, r.height] }));
+      var ht = null; try { ht = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
+      var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
+      var a = calcParts(h, NAME) ? 1 : 0;
+      store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a,
+        filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
     }
   });
 
@@ -238,6 +342,82 @@
     return true;
   }
 
+  // ----- Option A: every piece on one clock -----
+  function GP(n) { return "::view-transition-group(" + n + ")"; }
+  function kbox(k) {
+    var m = new DOMMatrixReadOnly(k.transform && k.transform !== "none" ? k.transform : "matrix(1,0,0,1,0,0)");
+    return { left: m.e, top: m.f, width: parseFloat(k.width), height: parseFloat(k.height) };
+  }
+  function rest(n) { var b = groupBox(n); return b ? { left: b.left, top: b.top, width: b.width, height: b.height } : null; }
+  function ends(n) {                                     // a piece on both pages: the browser's own start and end (its morph is then removed; ours replaces it)
+    var a = null;
+    try { a = document.getAnimations().filter(function (x) { return x.effect && x.effect.pseudoElement === GP(n); })[0]; } catch (e) {}
+    if (a) {
+      var k = a.effect.getKeyframes();
+      if (k.length >= 2 && k[0].width && k[k.length - 1].width) { var f = kbox(k[0]), t = kbox(k[k.length - 1]); a.cancel(); return { from: f, to: t }; }
+    }
+    var b = rest(n); return b ? { from: b, to: b } : null;
+  }
+  function pageName(path) { return "page-" + (path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); }
+  function runA(st, h) {
+    var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), ic = back ? ends(NAME) : null;
+    var tileB = back ? ic && ic.to : rest(NAME), headB = back ? ic && ic.from : rest("bm-lift");
+    if (!br || !sf || !tileB || !headB) throw Error("a piece is missing");
+    var homeMark = back ? br.to : br.from, calcMark = back ? br.from : br.to, homePanel = back ? sf.to : sf.from, calcPanel = back ? sf.from : sf.to;
+    var ti = rest("bm-title");
+    var rows = M.plan({ tile: tileB, header: headB, homeMark: homeMark, calcMark: calcMark, homePanel: homePanel, calcPanel: calcPanel,
+      titleTop: ti ? ti.top : NaN, back: back, arc: tileB.left + tileB.width / 2 < window.innerWidth / 2 ? -13 : 24 });
+    var t0 = document.timeline.currentTime;
+    function px(v) { return v.toFixed(2) + "px"; }
+    function tr(x, y) { return "translate(" + px(x) + ", " + px(y) + ")"; }
+    function play(n, fn) {
+      var frames = rows.map(function (r) { var k = fn(r); k.offset = r.offset; return k; });
+      try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
+    }
+    // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
+    play("bm-surface", function (r) { return { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
+      borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" }; });
+    // the wordmark: one picture of it (the home one), scaled about its centre into the header's
+    play("brand", function (r) { return { transform: tr(r.mark.left, r.mark.top), width: px(r.mark.width), height: px(r.mark.height) }; });
+    // the icon
+    var ar = headB.height / headB.width;
+    play(back ? NAME : "bm-lift", function (r) { var w = headB.width * r.icon.scale, hh = w * ar; return { transform: tr(r.icon.x - w / 2, r.icon.y - hh / 2), width: px(w), height: px(hh) }; });
+    // what rides the surface: the home chooser leaves up through its top edge, the calculator's first panel arrives
+    // from just below its final place; both are clipped to the moving shell
+    function ride(n, home_, clip) {
+      var R = rest(n); if (!R) return;
+      var base = home_ ? homePanel : calcPanel, bx = base.left + base.width / 2;
+      play(n, function (r) {
+        var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -80 * r.surface : 42 * (1 - r.fields));
+        var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
+        if (clip) {
+          var top = Math.max(0, r.panel.top - y), bot = Math.max(0, y + R.height - (r.panel.top + r.panel.height));
+          k.clipPath = "polygon(-40px " + px(top) + ", calc(100% + 40px) " + px(top) + ", calc(100% + 40px) calc(100% - " + px(bot) + "), -40px calc(100% - " + px(bot) + "))";
+        }
+        return k;
+      });
+    }
+    for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
+    ride(pageName(st.path), false, false);               // the rest of the calculator follows the same edge (no second wave)
+    // the tagline and figures recede
+    [["bm-tag", 55, 1], ["bm-figs", 69, .92]].forEach(function (d) {
+      var R = rest(d[0]); if (!R) return;
+      play(d[0], function (r) { var k = 1 - (1 - d[2]) * r.surface;
+        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top - d[1] * r.surface + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(r.figures) }; });
+    });
+    // the calculator's header: the menu, then the title and description once the icon has cleared them
+    [["navtab", "nav"], ["bm-title", "heading"], ["bm-lede", "heading"], ["bm-lede2", "heading"]].forEach(function (d) {
+      var R = rest(d[0]); if (!R) return;
+      play(d[0], function (r) { return { transform: tr(R.left, R.top + 8 * (1 - r.nav)), opacity: String(r[d[1]]) }; });
+    });
+    // the sky moves with the surface; the icon floats on from the end of the same clock
+    var prog = back ? function (ms) { return 1 - M.state(ms, true).surface; } : function (ms) { return M.state(ms).surface; };
+    window.bmSkyStart = { move: true, t0: t0, prog: prog };
+    if (window.bmSkyGo) window.bmSkyGo(true, t0, prog);
+    if (!back) startFloat(h, t0 + M.duration, false);
+  }
+  function navType() { try { return window.navigation && navigation.activation ? navigation.activation.navigationType : ""; } catch (e) { return ""; } }
+
   // ----- arriving -----
   function land(e) {
     var vt = e && e.viewTransition, st = null, el = null, h = head();
@@ -247,7 +427,29 @@
     if (m && !m.style.viewTransitionName) m.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home");
     try { st = JSON.parse(store.get(KEY) || "null"); } catch (err) {}
     store.del(KEY);
-    unprep(); unname();
+    unprep(); unname(); unnameAll();
+    if (TRIP) {                                          // Option A: both ends are here and visible, or a plain arrival
+      if (vt && st) {
+        try {
+          if (TRIP === "in") { if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-lift")) el = h; }
+          else {
+            applyFilter(st.filter);
+            if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were
+            var tl = tileFor(st.path);
+            if (tl && seen(tl.querySelector("img.ic") || tl) && homeParts()) el = prep(tl);
+          }
+        } catch (err) { el = null; }
+      }
+      if (el) {
+        root.classList.remove("loading", "nav-in", "from-home");
+        document.dispatchEvent(new Event("bloom:shown"));
+        var fin = function () { unprep(); unname(); unnameAll(); endTrip(); };
+        vt.ready.then(function () { try { runA(st, el); } catch (err) { fin(); try { vt.skipTransition(); } catch (x) {} skyGo(); floatSoon(); } }, function () { fin(); skyGo(); floatSoon(); });
+        vt.finished.then(fin, fin);
+        return;
+      }
+      unprep(); unnameAll(); endTrip();                 // not this time: the page is simply there, as usual
+    }
     if (vt && st && !still && Date.now() - st.t < 20000) {
       if (st.dir === "in" && h && h.animate && norm(location.pathname) === st.path && seen(h) && h.complete && h.naturalWidth) el = h;   // (its picture must be here to fly)
       else if (st.dir === "back" && home()) { var tile = tileFor(st.path); if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile); }
@@ -278,5 +480,5 @@
   if ("onpagereveal" in window) window.addEventListener("pagereveal", land);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { land(null); });   // older browsers: no flight, the usual arrival
   else land(null);
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { unprep(); unname(); } });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { unprep(); unname(); unnameAll(); } });
 })();

@@ -102,6 +102,7 @@
   (function () {
     var el = document.querySelector(".typed-line");
     if (!el || !window.bmTyper || !window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (document.documentElement.classList.contains("bm-a")) return;   // back from a calculator: the line is already there, as you left it
     var t = window.bmTyper(el);
     t.caret(true, true);
     document.addEventListener("bm:stats-done", function () {
@@ -152,6 +153,7 @@
     centre();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pinUnits(); centre(); });
     if (!window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (document.documentElement.classList.contains("bm-a")) return;   // back from a calculator: the figures and stats are already drawn, as you left them
 
     var ORDER = [0, 3, 1, 4, 2];      // zig-zag down: his TDEE, her VO2, his body fat, her protein, his squat
     var FIG = 900, FIRST = 550, GAP = 250, DOT = 220, LINE = 560, TEXT = 450, COUNT = 1100, FIG_MAX = 0.78;

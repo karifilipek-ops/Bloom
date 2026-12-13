@@ -103,6 +103,11 @@
     document.addEventListener("click", function (e) {
       if (!nav.contains(e.target)) setOpen(false);
     });
+    // choosing a page from the menu, or leaving by Back with it open: close it at once, so the next page's
+    // transition never captures it half-open
+    nav.querySelector(".nav-menu").addEventListener("click", function (e) { if (e.target.closest("a[href]")) setOpen(false); });
+    window.addEventListener("pageswap", function () { setOpen(false); });
+    window.addEventListener("pagehide", function () { setOpen(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { setOpen(false); toggle.focus(); }
     });

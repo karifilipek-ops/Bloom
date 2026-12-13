@@ -1059,3 +1059,32 @@ html body .nav-menu a { font-family: var(--f-type); font-size: var(--t-card); le
 /* plain text pages (privacy, 404): title and headings take the roles */
 html body main.wrap .privacy h1, html body .hero.sm > h1:only-child { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
 html body main.wrap .privacy h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
+
+/* =====================================================================================================
+   HOME <-> CALCULATOR, "OPTION A" (handoff.js). Only while html.bm-a is set: the browser's own fades and morphs are
+   switched off for the pieces that move, and handoff.js drives every one of them on a single clock.
+   ===================================================================================================== */
+html.bm-a::view-transition { pointer-events: none; }                                 /* taps reach the page underneath */
+html.bm-a::view-transition-old(*.bma), html.bm-a::view-transition-new(*.bma),
+html.bm-a::view-transition-old(*.content), html.bm-a::view-transition-new(*.content),
+html.bm-a::view-transition-new(root),
+html.bm-a::view-transition-old(bm-icon), html.bm-a::view-transition-new(bm-icon) { animation: none; mix-blend-mode: normal; opacity: 1; }
+html.bm-a::view-transition-old(root) { animation: bm-fade-out .3s ease both; mix-blend-mode: normal; }   /* the page background and the account button: a short cross-fade, never a gap */
+html.bm-a::view-transition-group(*.bma), html.bm-a::view-transition-group(*.content) { transform-origin: 0 0; }
+html.bm-a::view-transition-group(*.content) { animation: none; z-index: 1; }
+/* the surface: one rounded shell drawn on the transition layer itself (never a stretched picture of a panel) */
+html.bm-a::view-transition-old(bm-surface), html.bm-a::view-transition-new(bm-surface) { display: none; }
+html.bm-a::view-transition-group(bm-surface) { z-index: 2; box-sizing: border-box; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px; overflow: hidden; }
+html.bm-a::view-transition-group(*.bma) { z-index: 3; }
+html.bm-a::view-transition-group(brand), html.bm-a::view-transition-group(navtab) { z-index: 4; }
+html.bm-a::view-transition-group(bm-icon), html.bm-a::view-transition-group(bm-lift) { z-index: 10; }
+/* one wordmark only: the home one (the larger picture), both ways */
+html.bm-a-in::view-transition-new(brand), html.bm-a-back::view-transition-old(brand) { opacity: 0; }
+/* one icon only: into a calculator the header's own icon flies (the tile's copy is hidden); back, the header's picture flies */
+html.bm-a-in::view-transition-old(bm-icon), html.bm-a-back::view-transition-new(bm-icon) { display: none; }
+
+/* the home wordmark, larger than the calculators' (theirs is unchanged): about 68% of a phone's width, at most 280px,
+   its sparkle and spacing in proportion; a little lower, so the two marks are one shape at two sizes in one place */
+html body main.home > .brand > h1 { font-size: min(13.12vw, 54px); gap: .288em; }
+html body main.home > .brand > h1 svg { width: .504em; height: .504em; }
+html body main.home { padding-top: max(45px, env(safe-area-inset-top)); }
