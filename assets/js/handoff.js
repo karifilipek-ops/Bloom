@@ -42,7 +42,8 @@
     function pose(tile, header, ms, back, arc) {
       var s = state(ms, back), v = s.flight;
       var bob = back ? 0 : -3 * Math.sin((ms - duration) * tau) * s.wave;   // back starts from the captured float: never add it twice
-      return { x: mix(tile.left + tile.width / 2, header.left + header.width / 2, v) + (arc || 0) * Math.sin(Math.PI * v),
+      var qx = 1 - (1 - v) * (1 - v);                   // sideways early, then a mostly vertical finish (the original path); back runs the same path in reverse
+      return { x: mix(tile.left + tile.width / 2, header.left + header.width / 2, qx),
         y: mix(tile.top + tile.height / 2, header.top + header.height / 2, v) + bob, scale: mix(tile.width / header.width, 1, v) };
     }
     function plan(o) {
