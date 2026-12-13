@@ -1075,6 +1075,7 @@ html.bm-a::view-transition-group(bm-surface) { z-index: 2; box-sizing: border-bo
 html.bm-a::view-transition-group(*.bma) { z-index: 3; }
 html.bm-a::view-transition-group(brand), html.bm-a::view-transition-group(navtab) { z-index: 4; }
 html.bm-a::view-transition-group(bm-icon), html.bm-a::view-transition-group(bm-lift) { z-index: 10; }
+html.bm-a::view-transition-group(bm-hicon), html.bm-a::view-transition-group(bm-title), html.bm-a::view-transition-group(bm-lede), html.bm-a::view-transition-group(bm-lede2) { z-index: 1; }   /* the calculator's header lives behind the surface */
 /* one wordmark only: the home one (the larger picture), both ways */
 html.bm-a-in::view-transition-new(brand), html.bm-a-back::view-transition-old(brand) { opacity: 0; }
 /* one icon only: into a calculator the header's own icon flies (the tile's copy is hidden); back, the header's picture flies */
