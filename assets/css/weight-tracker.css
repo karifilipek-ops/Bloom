@@ -423,3 +423,11 @@
   background: #fff; border: 1.5px solid #b9a7ec; border-radius: 14px; padding: 14px 14px 12px; min-height: 52px; }
 .wt-syncbtn:active { transform: translateY(2px); }
 .wt-hklast { flex-basis: 100%; margin: -2px 0 0; text-align: center; font-family: var(--vt); font-size: 17px; color: var(--ink-soft); }
+
+/* ===== Type & spacing system (site.css tokens): Trending Weight Tracker ===== */
+html body .wt-head h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
+html body .wt-intro, html body .wt-hero .wt-intro { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); }
+html body .wt-trend .wt-ranges button, html body .wt-ranges button, html body .wt-predtabs button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
+html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
+html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 32px; }
+html body .tracker input[type="number"] { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }

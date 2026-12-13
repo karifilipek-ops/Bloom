@@ -76,3 +76,6 @@
 }
 @media (max-width: 560px) { .bm-save-k { font-size: 24px; } }   /* one line on phones */
 @media (max-width: 360px) { .bm-save-k { font-size: 20px; } }
+
+/* ===== Type & spacing system (site.css tokens): the save card under results ===== */
+html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-action); letter-spacing: var(--tr-action); }

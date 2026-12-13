@@ -151,3 +151,7 @@ html.cam-on, html.cam-on body { overflow: hidden; }
 .cam-tray li.on img { border: 1.5px solid #fff; }
 .cam-tray li.on { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .cam-shutter:active { transform: none; } }
+
+/* ===== Type & spacing system (site.css tokens): progress photos ===== */
+html body .pp-h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
+html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }

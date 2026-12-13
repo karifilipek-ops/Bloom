@@ -140,3 +140,7 @@
 .mm-hubcard h2 { font-family: var(--pixel); font-weight: 400; font-size: 34px; margin: 0; text-shadow: none; color: var(--mm-text); text-align: left; }
 .mm-hubcard p { margin: 4px 0 14px; color: var(--mm-soft); }
 @media (max-width: 420px) { .mm-hubcard { grid-template-columns: 1fr; text-align: center; } .mm-hubcard h2 { text-align: center; } }
+
+/* ===== Type & spacing system (site.css tokens): Learn / Muscle Map (its big game title stays as it is) ===== */
+html body .mm-results h3 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
+html body .mm-viewseg button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }

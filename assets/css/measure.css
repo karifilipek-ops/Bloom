@@ -107,3 +107,9 @@
 
 /* sheets live outside the page section, so they carry its colours themselves */
 .pp-sheet, .ms-sheet { --pf-ink: var(--text, #1d1b2e); --pf-edge: 2px solid var(--pf-ink); }
+
+/* ===== Type & spacing system (site.css tokens): body measurements ===== */
+html body .ms-intro-t { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
+html body .ms-lab label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); }
+html body .ms-seg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); }
+html body .ms-inwrap input, html body .ms-f input { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }

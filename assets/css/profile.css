@@ -176,3 +176,15 @@
 
 /* test site: link to body measurements under the log button */
 .pf-more { margin: -8px 0 0; }
+
+/* ===== Type & spacing system (site.css tokens): profile, character, tracker, photos ===== */
+html body .pf-name, html body .pf-title { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
+html body .pf-signin h2, html body .pf-box h2, html body .pf-sheet h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; }
+html body .pf-label { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); margin: 6px 0 -6px; }
+html body .pf-goalform label, html body .pf-zap label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); line-height: 24px; margin: 4px 0 var(--s-label); color: var(--text); }
+html body .pf-inrow input, html body .pf-zap input, html body .pf-text { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
+html body .pf-chip { font-family: var(--f-type); font-size: var(--t-choice); letter-spacing: var(--tr-choice); }
+html body a.btn.pf-btn, html body button.btn.pf-btn, html body .pf-custom { font-family: var(--f-type); font-size: var(--t-action); letter-spacing: var(--tr-action); min-height: var(--h-choice); display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; box-sizing: border-box; }
+html body .pf-log { box-sizing: border-box; max-width: 100%; min-width: 0; }
+@media (max-width: 340px) { html body .pf-log { letter-spacing: 0; padding-left: 12px; padding-right: 12px; } }   /* 320px screens: tighter letters so it fits its card (it ran 12px off screen) */
+html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is the screen's width at most (on 320px screens something inside held it at 316px) */

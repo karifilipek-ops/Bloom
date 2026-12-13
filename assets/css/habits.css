@@ -652,3 +652,9 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 
 /* signed out, the header's account button reads "sign in" (wider than the round avatar): keep the nav clear of it */
 @media (min-width: 960px) { body:has(.bm-acct:not(.in)) .hb-top { padding-right: 140px; } }
+
+/* ===== Type & spacing system (site.css tokens): Habits. Only its pixel-type roles; its Poppins text keeps its sizes ===== */
+html body .hb-h1 { font-size: var(--t-title); letter-spacing: var(--tr-title); font-family: var(--f-type); }
+@media (min-width: 960px) { html body .hb-h1 { font-size: calc(var(--t-title) * 1.25); } }   /* desktop keeps a larger page title, as before */
+html body .hb-habitpanel .hb-h1 { font-size: var(--t-title); }
+html body .hb-sec h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
