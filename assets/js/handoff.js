@@ -205,7 +205,7 @@
     var el = null, h = head(), r, rec;
     if (home()) {
       var tile = to && tileFor(to);
-      if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile);
+      if (tile && seen(tile.querySelector("img.ic") || tile)) el = tile.querySelector("img.ic") || tile;   // the tile's icon stays on its tile, leaving with the grid
       if (el) {
         r = el.getBoundingClientRect();
         rec = { dir: "in", path: to, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: homeParts() ? 1 : 0 };
@@ -213,11 +213,10 @@
         store.set("bmHomeTrip", JSON.stringify({ path: to, filter: activeFilter(), y: window.scrollY || 0, t: Date.now() }));   // for the way back
       }
     } else if (h && (to === null || to === "/") && seen(h)) {
-      h.style.viewTransitionName = NAME;                 // captured as it is right now, mid-float included
       r = h.getBoundingClientRect();
       var ht = null; try { ht = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
-      var a = calcParts(h, NAME) ? 1 : 0;
+      var a = calcParts(h, "bm-hicon") ? 1 : 0;
       store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a,
         filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
     }
@@ -361,13 +360,10 @@
   }
   function pageName(path) { return "page-" + (path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); }
   function runA(st, h) {
-    var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), ic = back ? ends(NAME) : null;
-    var tileB = back ? ic && ic.to : rest(NAME), headB = back ? ic && ic.from : rest("bm-lift");
-    if (!br || !sf || !tileB || !headB) throw Error("a piece is missing");
+    var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), headB = rest("bm-hicon");
+    if (!br || !sf || !headB) throw Error("a piece is missing");
     var homeMark = back ? br.to : br.from, calcMark = back ? br.from : br.to, homePanel = back ? sf.to : sf.from, calcPanel = back ? sf.from : sf.to;
-    var ti = rest("bm-title");
-    var rows = M.plan({ tile: tileB, header: headB, homeMark: homeMark, calcMark: calcMark, homePanel: homePanel, calcPanel: calcPanel,
-      titleTop: ti ? ti.top : NaN, back: back, arc: tileB.left + tileB.width / 2 < window.innerWidth / 2 ? -13 : 24 });
+    var rows = M.plan({ tile: headB, header: headB, homeMark: homeMark, calcMark: calcMark, homePanel: homePanel, calcPanel: calcPanel, titleTop: NaN, back: back });
     var t0 = document.timeline.currentTime;
     function px(v) { return v.toFixed(2) + "px"; }
     function tr(x, y) { return "translate(" + px(x) + ", " + px(y) + ")"; }
@@ -380,9 +376,6 @@
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" }; });
     // the wordmark: one picture of it (the home one), scaled about its centre into the header's
     play("brand", function (r) { return { transform: tr(r.mark.left, r.mark.top), width: px(r.mark.width), height: px(r.mark.height) }; });
-    // the icon
-    var ar = headB.height / headB.width;
-    play(back ? NAME : "bm-lift", function (r) { var w = headB.width * r.icon.scale, hh = w * ar; return { transform: tr(r.icon.x - w / 2, r.icon.y - hh / 2), width: px(w), height: px(hh) }; });
     // what rides the surface: the home chooser leaves up through its top edge, the calculator's first panel arrives
     // from just below its final place; both are clipped to the moving shell
     function ride(n, home_, clip) {
@@ -406,10 +399,21 @@
       play(d[0], function (r) { var k = 1 - (1 - d[2]) * r.surface;
         return { transform: tr(R.left + R.width * (1 - k) / 2, R.top - d[1] * r.surface + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(r.figures) }; });
     });
-    // the calculator's header: the menu, then the title and description once the icon has cleared them
-    [["navtab", "nav"], ["bm-title", "heading"], ["bm-lede", "heading"], ["bm-lede2", "heading"]].forEach(function (d) {
-      var R = rest(d[0]); if (!R) return;
-      play(d[0], function (r) { return { transform: tr(R.left, R.top + 8 * (1 - r.nav)), opacity: String(r[d[1]]) }; });
+    // the calculator's menu
+    var nv = rest("navtab");
+    if (nv) play("navtab", function (r) { return { transform: tr(nv.left, nv.top + 8 * (1 - r.nav)), opacity: String(r.nav) }; });
+    // the calculator's header (icon, title, description): tucked behind the surface and revealed by its rising top
+    // edge, as one group, straight up; anything below that edge is clipped away. Back runs the same in reverse.
+    var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
+    var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
+    var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
+    ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
+      var R = rest(n); if (!R) return;
+      play(n, function (r) {
+        var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24))), cut = Math.min(R.height, Math.max(0, y + R.height - r.panel.top));
+        return { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))),
+          clipPath: "polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) calc(100% - " + px(cut) + "), -40px calc(100% - " + px(cut) + "))" };
+      });
     });
     // the sky moves with the surface; the icon floats on from the end of the same clock
     var prog = back ? function (ms) { return 1 - M.state(ms, true).surface; } : function (ms) { return M.state(ms).surface; };
@@ -432,12 +436,12 @@
     if (TRIP) {                                          // Option A: both ends are here and visible, or a plain arrival
       if (vt && st) {
         try {
-          if (TRIP === "in") { if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-lift")) el = h; }
+          if (TRIP === "in") { if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-hicon")) el = h; }
           else {
             applyFilter(st.filter);
             if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were
             var tl = tileFor(st.path);
-            if (tl && seen(tl.querySelector("img.ic") || tl) && homeParts()) el = prep(tl);
+            if (tl && seen(tl.querySelector("img.ic") || tl) && homeParts()) el = tl;   // its icon comes back with the grid
           }
         } catch (err) { el = null; }
       }
