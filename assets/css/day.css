@@ -980,3 +980,77 @@ html body.clean main .form-left .unit-row { flex-direction: row; justify-content
   html body.clean main .fields > .field.row-2 { grid-column: 1 / -1; grid-row: 2; }
 }
 body.clean .calc-sec > h2 + .field { margin-top: 18px; }   /* buttons straight under a box title (VO2's test picker): the same 24px of visible space as a first question */
+
+/* =====================================================================================================
+   TYPE & SPACING SYSTEM: calculators and the home page (Dec 2026)
+   Every size below comes from a role token in site.css (--t-*, --tr-*, --s-*, --h-*). New pages reuse the
+   role, not a number. Last in the file so it is the one rule each role follows.
+   ===================================================================================================== */
+/* header: the CALCULATORS menu button (about 162 x 38) */
+html body .site-header { padding-top: max(22px, env(safe-area-inset-top)); }
+html body .site-header .nav { margin-top: 8px; }
+html body .site-header .nav-toggle { font-family: var(--f-type); font-size: var(--t-menu); letter-spacing: var(--tr-menu); line-height: 20px; padding: 7px 14px 7px 16px; }
+
+/* calculator page head: icon, title, description */
+html body.clean .hero.sm { padding-top: 14px; margin-bottom: 0; }
+html body.clean .hero.sm .px { height: var(--h-icon-hero); margin: 0 auto 9px; }
+html body.clean .hero.sm .px.ico-dumbbell { height: calc(var(--h-icon-hero) * .75); margin: 5px auto 19px; }   /* the wide barbell: same footprint */
+html body.clean .hero.sm h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); line-height: 1; }
+html body.clean main .lede { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); margin: 4px auto 15px; max-width: 340px; }   /* two balanced lines on phones: "(probably less than TikTok told you)." on its own line */
+
+/* form panels */
+html body.clean main.wrap { padding-left: var(--s-gutter); padding-right: var(--s-gutter); }
+html body.clean .calc-sec { padding: 18px var(--s-panel-x) 20px; }
+html body.clean .calc-sec > h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; margin: 0 0 12px; }
+html body.clean .calc-sec .fields { gap: var(--s-group); }
+html body.clean .calc-sec > h2 + .field { margin-top: 12px; }
+
+/* field labels: the question, centred (left on 1-Rep Max), then its control */
+html body.clean main .field label, html body.clean main .field .label, html body.clean main .goal-k {
+  font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); line-height: 24px; margin: 0 0 var(--s-label);
+}
+html body.clean main .unit-row { gap: 6px; margin-bottom: var(--s-label); }
+html body.clean main .unit-row label, html body.clean main .unit-row .label { margin: 0; }
+
+/* choice buttons (MALE / FEMALE and the like): 48px tall, 8px apart, check and text centred together */
+html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) { gap: var(--s-choice-gap); }
+html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button {
+  font-family: var(--f-type); font-size: var(--t-choice); letter-spacing: var(--tr-choice); min-height: var(--h-choice); line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* unit switch (lb / kg): about 90 x 32, centred under its label; each half has a finger-sized tap area */
+html body.clean main .seg.seg-tab { padding: 2px; border-radius: 9px; }
+html body.clean main .seg.seg-tab button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 26px; min-width: 42px; padding: 0 10px; border-radius: 7px; }
+html body.clean main .seg.seg-tab button::after { inset: -9px -1px; }
+
+/* number entry: a 56px row, 48 x 44 stepper buttons */
+html body.clean main .stepper { padding: 5px; min-height: var(--h-num); box-sizing: border-box; }
+html body.clean main .stepper input[type="number"] { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); min-height: 44px; }
+html body.clean main .stepper .st-b { width: 48px; height: 44px; font-family: var(--f-type); font-size: var(--t-step); letter-spacing: 0; }
+
+/* slider: its label, the value badge (about 56 x 32, 12px from the label), the end values */
+html body.clean main .field label:has(.val) { font-family: var(--f-type); font-size: var(--t-slider-label); letter-spacing: var(--tr-slider-label); line-height: var(--h-badge); margin-bottom: 4px; }
+html body.clean main .field label .val { font-family: var(--f-type); font-size: var(--t-slider-val); letter-spacing: var(--tr-slider-val); line-height: 29px; padding: 0 10.5px; margin-left: 0; }   /* 12px from the label: the space after its colon is most of it */
+html body.clean main .range-ends { font-family: var(--f-type); font-size: var(--t-ends); letter-spacing: var(--tr-ends); line-height: 16px; margin-top: -9px; }
+
+/* secondary action (NOT SURE? SEE EXAMPLES): left, 48px tall, as wide as its words */
+html body.clean main .bf-guide { margin-top: 22px; }
+html body.clean main .bf-guide summary { font-family: var(--f-type); font-size: var(--t-action); letter-spacing: var(--tr-action); min-height: var(--h-choice); padding: 0 16px; gap: 9px; }
+
+/* ----- home page: brand, figures, the calculator chooser ----- */
+html body main.home { --gap: 23px; padding-top: max(22px, env(safe-area-inset-top)); }
+html body main.home .brand p { margin-top: 10px; }
+html body main.home > .panel { margin-top: 18px; padding: 19px 18px 12px; }   /* 24px from the feet of the figures */
+html body main.home .ph h2 { font-family: var(--f-type); font-size: var(--t-panel-h); letter-spacing: var(--tr-panel-h); }
+html body main.home .tabs { height: var(--h-tab-strip); box-sizing: border-box; margin: 14px 0 16px; }
+html body main.home .tab { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); padding: 0 2px; display: inline-flex; align-items: center; justify-content: center; }
+html body main.home .tiles { gap: 11px 10px; }
+html body main.home .tile { font-family: var(--f-type); font-size: var(--t-card); letter-spacing: var(--tr-card); line-height: var(--lh-card); padding: 44px 12px 9px; min-height: 99px; }
+html body main.home .tile .ic { height: var(--h-icon-card); top: 10px; right: 12px; }
+/* choice rows with more options than fit on one line: the buttons flow onto a second row (each one word-whole,
+   never shrunk, never two lines of text); two-option rows like MALE / FEMALE stay equal halves */
+html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) { flex-wrap: wrap; }
+html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) button { flex: 1 1 0; min-width: max-content; white-space: nowrap; padding: 0 12px; }
+html body.clean main .seg.multi { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+html body.clean main .seg.multi button { white-space: nowrap; padding: 0 6px; }
