@@ -42,17 +42,17 @@
     dAnim = null; depth = DEPTH_TO; dArmed = 0;
     if (!still && from !== DEPTH_TO) { depth = from; dArmed = tick(); root.classList.add("sky-move"); }
   }
-  window.bmSkyGo = function (move, t0) {                // the page is on screen (handoff.js calls this, with the moment it appeared): go...
+  window.bmSkyGo = function (move, t0, prog) {          // the page is on screen (handoff.js calls this, with the moment it appeared, and on a home <-> calculator trip its own progress curve): go...
     if (!dArmed) return;
     dArmed = 0;
     if (move === false) { depth = DEPTH_TO; dirty = true; root.classList.remove("sky-move"); return; }   // ...or, opened on its own, just be there
-    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || tick(), out: DEPTH_TO > depth, dur: DEPTH_TO > depth ? 1050 : 480 };
+    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || tick(), out: DEPTH_TO > depth, dur: prog ? 1000 : DEPTH_TO > depth ? 1050 : 480, prog: prog };
   };
   function stepDepth() {                                // the same eased clock as the icon (handoff.js): its lift going out, its glide coming back
     if (dArmed && tick() - dArmed > 1500) window.bmSkyGo();
     if (!dAnim) return false;
     var t = Math.max(0, Math.min(1, (tick() - dAnim.t0) / dAnim.dur)), q = t + .28 * t * (1 - t);
-    depth = dAnim.from + (dAnim.to - dAnim.from) * (dAnim.out ? q * q * q * (10 + q * (-15 + 6 * q)) : t * t * (3 - 2 * t));
+    depth = dAnim.from + (dAnim.to - dAnim.from) * (dAnim.prog ? dAnim.prog(t * dAnim.dur) : dAnim.out ? q * q * q * (10 + q * (-15 + 6 * q)) : t * t * (3 - 2 * t));
     if (t >= 1) { depth = dAnim.to; dAnim = null; root.classList.remove("sky-move"); }
     return true;
   }
@@ -416,7 +416,7 @@
   measure();
   armDepth();                                          // maybe arriving from another page of the site...
   var ST = window.bmSkyStart;                          // ...handoff.js (home page, calculators) says when the page showed, even if that was before this script ran
-  if (ST) window.bmSkyGo(ST.move, ST.t0);
+  if (ST) window.bmSkyGo(ST.move, ST.t0, ST.prog);
   else if (!window.bmHandoff) window.bmSkyGo(root.classList.contains("nav-in"));   // other pages: move only when coming from a page of the site
   // Once the page is about to show, its real scroll position is known (Back / Forward put it back): carry on from there.
   window.addEventListener("pagereveal", function () { CARRY = TOTAL - (window.scrollY || 0); dirty = true; });
@@ -468,6 +468,7 @@ window.bmTyper = function (el) {
   var lines = Array.prototype.filter.call(document.querySelectorAll("main .lede, main .lede-sub"), function (el) { return !el.children.length; });
   if (!lines.length || !window.requestAnimationFrame) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.documentElement.classList.contains("bm-a")) return;   // arriving by the home <-> calculator trip: the description simply fades in, whole
   var key = "bmTyped:" + location.pathname;
   try { if (sessionStorage.getItem(key)) return; } catch (e) {}
   var typers = lines.map(window.bmTyper);
