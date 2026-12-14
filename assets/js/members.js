@@ -187,5 +187,27 @@
     return sh;
   }
 
+  // ---------- the calculator directory (home page, mockup 9): the eight tools stay together; members get My tools ----------
+  function homeTools(A) {
+    var tiles = document.querySelector("main.home .tiles");
+    if (!tiles) return;
+    var box = document.querySelector(".mb-mytools");
+    if (!A || !A.enabled || !A.user || !A.user()) { if (box) box.remove(); unshell(); return; }
+    shell(A, { tab: "calc" });
+    function draw(habits) {
+      if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
+      box.innerHTML = '<div class="mb-kline"><h2 class="mb-k">My tools</h2><span class="mb-small">Free with an account</span></div><div class="mb-mtgrid">' +
+        '<a class="mb-mt" href="/trending-weight-tracker/">' + ICON.weight.replace('width="26" height="26"', 'width="20" height="20"') + "<span>Weight</span>" + ICON.chev + "</a>" +
+        (habits ? '<a class="mb-mt" href="/habits/">' + ICON.habits.replace('width="26" height="26"', 'width="20" height="20"') + "<span>Habits</span>" + ICON.chev + "</a>" : "") + "</div>";
+    }
+    draw(false);
+    habitsAllowed(A).then(function (ok) { if (ok) draw(true); });
+  }
+  if (document.querySelector("main.home .tiles")) {
+    var onA = function () { homeTools(window.BMAuth); };
+    if (window.BMAuth) onA(); else document.addEventListener("bm:auth-ready", onA, { once: true });
+    document.addEventListener("bm:auth-change", onA);
+  }
+
   window.BMMembers = { shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, ICON: ICON };
 })();

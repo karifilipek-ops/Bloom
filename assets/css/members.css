@@ -173,7 +173,7 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
 @keyframes mb-fade { from { opacity: 0; } to { opacity: 1; } }
 .mb-grab { width: 58px; height: 5px; border-radius: 3px; background: #cfcfe0; margin: 0 auto 10px; }
 .mb-sheethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--mb-edge); }
-.mb-sheethead h2 { font-family: var(--vt-native); font-size: 32px; text-shadow: none; letter-spacing: .03em; margin: 0; font-weight: 400; }
+.mb-sheethead h2 { font-family: var(--vt-native); font-size: 28px; text-shadow: none; letter-spacing: .01em; margin: 0; font-weight: 400; }
 .mb-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--mb-soft); color: var(--mb-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
 .mb-x svg { width: 20px; height: 20px; }
 .mb-sheet p.mb-body { font-family: var(--vt-native); font-size: 21px; line-height: 1.45; letter-spacing: .02em; margin: 18px 0 0; }
@@ -254,3 +254,26 @@ html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-
 .mb-small { font-family: var(--vt-native); font-size: 18px; color: var(--mb-muted); letter-spacing: .03em; }
 .wc-under { fill: #ece9fb; }
 .mb-wtcard .wt-li:nth-child(3), .wt-example .wt-li:nth-child(3) { display: none; }
+
+/* ---------- calculator results: the Save control (mockups 10, 11, 16, 17), members beta only ---------- */
+.bm-save.bm-beta { background: none; border: 0; box-shadow: none; padding: 0; margin: 18px 0 4px; text-align: center; --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-muted: #5d5a78; --mb-good: #6e5eae; }
+.bm-save.bm-beta .mb-btn { margin: 0; min-height: 52px; }
+.bm-save.bm-beta .bm-savebtn svg { width: 20px; height: 20px; }
+.bm-save-free { margin: 12px 0 0; font-family: var(--vt-native); font-size: 19px; letter-spacing: .03em; color: #4a4766; }
+.bm-saved { margin: 0 0 12px; font-family: var(--vt-native); font-size: 22px; letter-spacing: .04em; color: #6e5eae; }
+.bm-save.bm-beta .bm-save-k { font-size: 22px; margin: 0 0 4px; }
+dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-good: #6e5eae; --mb-danger: #a3324a; }
+.bm-chip { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid #c9c3ef; border-radius: 12px; background: #f1effd; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
+.bm-chip img { width: 28px; height: 28px; image-rendering: pixelated; }
+.bm-chip span { flex: 1; text-align: center; }
+.bm-chip small { font-size: 19px; color: var(--mb-muted); letter-spacing: .05em; }
+.bm-google.bm-google-wide { display: flex; width: 100%; min-height: 56px; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; border-radius: 28px; font-size: 18px; }
+.bm-sheetfoot { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 0; }
+/* the directory's My tools (members only, under the eight tools) */
+.mb-mytools { margin: 22px 0 4px; --mb-ink: #1d1b2e; --mb-muted: #5d5a78; }
+.mb-mytools .mb-k { font-size: 21px; }
+.mb-mtgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.mb-mt { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; background: #fff; border: 1px solid #dcdde3; border-radius: 12px; box-shadow: 0 4px 0 #cfd0d8;
+  color: #1d1b2e; text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
+.mb-mt span { flex: 1; }
+html.mb-on main.home { padding-bottom: 12px; }

@@ -430,8 +430,51 @@
     });
   });
 
+  // ---------- members beta (window.BMMembers on the page): "Save my calorie goal", a sign-in sheet when signed out ----------
+  var BETA = !!window.BMMembers;
+  var SAVE_WORDS = { tdee: ["Save my calorie goal", "Save your calorie goal", "Calories", "Calorie goal saved"], protein: ["Save my protein goal", "Save your protein goal", "Protein", "Protein goal saved"],
+    one_rep_max: ["Save my lift", "Save your lift", "1RM", "Lift saved"] };
+  var BOOKMARK = '<svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
+  function words() { return SAVE_WORDS[calculator] || ["Save this result", "Save this result", "Result", "Result saved"]; }
+  function chipValue(card) {
+    var r = (card._snap || snapshot()).results;
+    if (calculator === "tdee") return (r.g_cal || r.r_tdee || "") + " cal / day";
+    if (calculator === "protein") return (r.r_opt || "") + " g / day";
+    if (calculator === "one_rep_max") return (r.r_1rm || "");
+    var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
+  }
+  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm-bar", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", creatine: "creatine", diet_length: "diet" };
+  function saveSheet(card, row) {
+    var w = words(), M = window.BMMembers;
+    var body = '<div class="bm-chip"><img src="/assets/icons/' + ICONS[calculator] + '.png" alt=""><span>' + esc(chipValue(card)) + "</span><small>" + esc(w[2]) + "</small></div>" +
+      (IN_APP ? '<p class="mb-body">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Copy the link and open it in Safari or Chrome, then save again there. This result isn&rsquo;t carried over.</p>' +
+        '<button type="button" class="mb-btn" data-act="copy">Copy link</button>'
+        : '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (calculator === "tdee" || calculator === "protein" ? "goal" : "result") + ' on all your devices.</p>' +
+        '<button type="button" class="bm-google bm-google-wide" data-act="google">' + G_LOGO + "<span>Continue with Google</span></button>") +
+      '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
+    var signed = false;
+    var sh = M.sheet(body, { title: w[1], onClose: function () {
+      if (signed) return;                                // on the way to Google: keep the pending save
+      var left = queue().filter(function (x) { return x.client_id !== row.client_id; });   // cancelled: nothing pending, back to the result
+      if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
+      card.dataset.state = "idle"; drawCard(card);
+    } });
+    sh.el.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b) return;
+      if (b.dataset.act === "later") sh.close();
+      if (b.dataset.act === "copy") copyLink(b);
+      if (b.dataset.act === "google") { signed = true; googleSignIn(); }
+    });
+  }
+  function justSaved(cid) {                              // the profile shows "Calorie goal saved" once, for this account
+    if (!BETA || !user || noted[cid]) return; noted[cid] = true;
+    try { sessionStorage.setItem("bm.justSaved", JSON.stringify({ calculator: calculator, uid: user.id })); } catch (e) {}
+  }
+  var noted = {};
+
   function drawCard(card) {
     var st = card.dataset.state, cid = card.dataset.cid;
+    if (BETA) return drawBeta(card);
     if (st === "stale") {
       card.innerHTML = '<div class="bm-save-k bm-save-stale">Your inputs changed</div><p>This result is from your last calculation. Recalculate to save one that matches.</p>' +
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="recalc">Recalculate</button></div>';
@@ -479,6 +522,25 @@
     card.innerHTML = html;
   }
 
+  function drawBeta(card) {
+    var st = card.dataset.state, cid = card.dataset.cid, w = words();
+    card.classList.add("bm-beta");
+    if (done[cid] && st !== "changed" && st !== "stale") st = card.dataset.state = "saved";
+    if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
+    if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
+    if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key) card.dataset.key = goalNow().key; }
+    var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
+    var html;
+    if (st === "stale") html = '<p class="bm-save-k bm-save-stale">Your inputs changed</p><p class="bm-save-free">This result is from your last calculation. Recalculate to save one that matches.</p>' + btn("Recalculate", "recalc").replace(BOOKMARK, "");
+    else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
+    else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/">View in your profile</a>';
+    else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
+    else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
+    else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">Sign in to finish saving. It&rsquo;s free.</p>';
+    else html = btn(w[0], "save") + (user ? "" : '<p class="bm-save-free">Free with a Bodymath account</p>');
+    card.innerHTML = html;
+  }
+
   function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
 
   function save(card) {
@@ -501,6 +563,13 @@
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
     var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
+    if (BETA) {                                            // members beta: ask to sign in (mockups 11, 17); cancel returns to the result
+      if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); }
+      card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
+      if (!IN_APP) client().catch(function () {});
+      saveSheet(card, row);
+      return;
+    }
     card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
     if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); return; }
     if (!IN_APP) {
@@ -631,7 +700,7 @@
   function rememberPlace() {
     var results = document.getElementById("results"), card = results && results.querySelector(".bm-save");
     if (!calculator || !results || results.hidden || !card) { del(RESUME_KEY); return; }
-    var snap = snapshot();
+    var snap = card._snap || snapshot();
     var queued = queue().some(function (x) { return x.client_id === card.dataset.cid; });
     set(RESUME_KEY, JSON.stringify({ page: page, t: Date.now(), cid: card.dataset.cid, at: card.dataset.at,
       queued: queued || card.dataset.state === "saved", inputs: snap.inputs }));
