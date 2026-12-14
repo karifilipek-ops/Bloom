@@ -279,6 +279,7 @@
         if (e.closest(".bm-save")) return;
         if (e.type === "number" || e.type === "range") { if (e.value !== "") inputs[e.id] = parseFloat(e.value); }
         else if (e.type === "checkbox") inputs[e.id] = e.checked;
+        else if (e.type === "date" && e.value) inputs[e.id] = e.value;   // a local calendar date, kept as typed (no time zone shift)
       });
     }
     if (results) {
@@ -341,14 +342,50 @@
         }
         if (b.dataset.act === "google") googleSignIn();
         if (b.dataset.act === "copy") copyLink(b);
+        if (b.dataset.act === "recalc") { var f = document.getElementById("form"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
       });
       cards.push(card);
     }
     card.dataset.cid = resume ? resume.cid : uuid();      // a new calculation = a new snapshot
     card.dataset.state = resume ? resume.state : "idle";
     card.dataset.at = resume && resume.at || new Date().toISOString();
+    // What gets saved is fixed here, when the result is drawn: the inputs and the result of THIS calculation.
+    card._snap = snapshot(); card._form = formKey();
+    delete card.dataset.prev; results.classList.remove("bm-stale");
     drawCard(card);
   }
+
+  // ---------- a result that no longer matches the form ----------
+  // Changing an input (outside the result) without recalculating makes the shown result out of date. The card then
+  // offers Recalculate instead of Save, so a saved record is always one calculation. Changing it back restores it.
+  function formKey() {
+    var form = document.getElementById("form"), results = document.getElementById("results"), parts = [];
+    if (!form) return "";
+    form.querySelectorAll(".seg[data-name], select[id], input[id]").forEach(function (e) {
+      if ((results && results.contains(e)) || e.closest(".bm-save")) return;
+      if (e.classList.contains("seg")) parts.push(e.dataset.name + "=" + (e.dataset.value || ""));
+      else if (e.type === "checkbox") parts.push(e.id + "=" + e.checked);
+      else if (e.type !== "button" && e.type !== "submit") parts.push(e.id + "=" + e.value);
+    });
+    return parts.join("&");
+  }
+  function checkStale() {
+    var results = document.getElementById("results");
+    cards.forEach(function (card) {
+      if (!card.isConnected || card._form == null || card.dataset.state === "saving") return;
+      var changed = formKey() !== card._form, st = card.dataset.state;
+      if (changed && st !== "stale") { card.dataset.prev = st; card.dataset.state = "stale"; drawCard(card); }
+      else if (!changed && st === "stale") { card.dataset.state = card.dataset.prev || "idle"; delete card.dataset.prev; drawCard(card); }
+      if (results) results.classList.toggle("bm-stale", card.dataset.state === "stale");
+    });
+  }
+  if (calculator) ["input", "change", "click"].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      var form = document.getElementById("form");
+      if (!cards.length || !form || !e.target || !form.contains(e.target)) return;
+      setTimeout(checkStale, 0);                       // after the page's own handler (unit switches rewrite numbers)
+    }, true);
+  });
 
   // ---------- TDEE: the card saves the daily target as the profile's calorie goal ----------
   var GOAL_CARD = calculator === "tdee";
@@ -382,8 +419,10 @@
     cards.forEach(function (card) {
       if (!card.isConnected) return;
       var st = card.dataset.state;
+      if (st === "stale") return;                          // the form changed: Recalculate first
+      if (st !== "saving") card._snap = snapshot();        // the pace is part of this result: one record for all of it
       if (st === "local") {                                // not uploaded yet: keep the device copy in step with the slider
-        var snap = snapshot();
+        var snap = card._snap;
         enqueue({ client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results, calculated_at: card.dataset.at });
       }
       if ((st === "saved" || st === "changed") && card.dataset.key) card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
@@ -393,6 +432,11 @@
 
   function drawCard(card) {
     var st = card.dataset.state, cid = card.dataset.cid;
+    if (st === "stale") {
+      card.innerHTML = '<div class="bm-save-k bm-save-stale">Your inputs changed</div><p>This result is from your last calculation. Recalculate to save one that matches.</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="recalc">Recalculate</button></div>';
+      return;
+    }
     if (done[cid] && st !== "changed") st = card.dataset.state = "saved";
     if (GOAL_CARD && st === "saved" && !card.dataset.key) card.dataset.key = goalNow().key;
     if (GOAL_CARD) {
@@ -421,8 +465,12 @@
             '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="copy">Copy link</button></div>'
           : '<p>Sign in to keep it in your profile. It&rsquo;s free.</p>' +
             '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+    } else if (st === "nolocal") {
+      html = '<div class="bm-save-k">Sign in to save this</div><p>This browser isn&rsquo;t letting the page keep a copy on this device, so sign in to save it to your profile.</p>' +
+        (IN_APP ? '' : '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
     } else if (st === "error") {
-      html = '<div class="bm-save-k">Couldn&rsquo;t save just now</div><p>It&rsquo;s kept on this device and will upload next time. You can also try again.</p>' +
+      var kept = queue().some(function (x) { return x.client_id === cid; });
+      html = '<div class="bm-save-k">Couldn&rsquo;t save just now</div><p>' + (kept ? "It&rsquo;s kept on this device and will upload next time. You can also try again." : "Nothing was saved. Check your connection and try again.") + '</p>' +
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>';
     } else {
       html = '<div class="bm-save-k">Save this to your profile</div><p>Keep this result so you can come back to it later.</p>' +
@@ -434,7 +482,8 @@
   function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
 
   function save(card) {
-    var snap = snapshot();
+    if (card.dataset.state === "saving" || card.dataset.state === "stale") return;   // one write per tap; never an out-of-date result
+    var snap = card._snap || snapshot();
     var row = { client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results,
                 calculated_at: card.dataset.at || new Date().toISOString() };
     emit("bm:save-clicked", { calculator: calculator, signed_in: !!user });
@@ -451,8 +500,8 @@
       return;
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
-    enqueue(row);
-    card.dataset.state = "local"; drawCard(card);
+    var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
+    card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
     if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); return; }
     if (!IN_APP) {
       client().catch(function () {});                     // warm up so "Continue with Google" is instant
