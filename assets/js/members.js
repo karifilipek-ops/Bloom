@@ -1,0 +1,191 @@
+// Members area (private beta): the shell shared by Profile, Weight and (allowlisted Habits testers only) Habits.
+//   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
+//   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
+//   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
+//   BMMembers.habitsAllowed(A)         true only for an existing allowlisted Habits tester on the test database
+// Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
+(function () {
+  var P = window.BMProfile;
+  var esc = P ? P.esc : function (s) { return String(s); };
+  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // pixel icons (8x8 art, drawn with crisp edges)
+  function px(d, size) { return '<svg viewBox="0 0 8 8" width="' + (size || 26) + '" height="' + (size || 26) + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
+  var ICON = {
+    profile: px("M3 0h2v1h1v2h-1v1h-2v-1h-1v-2h1zM3 1v2h2v-2zM1 5h6v1h1v2h-8v-2h1zM2 6v1h4v-1z"),
+    weight: px("M0 0h8v8h-8zM1 1v6h6v-6zM2 2h4v2h-4zM3 3h2v-1h-2z"),
+    habits: px("M0 1h6v1h-5v5h5v-3h1v4h-7zM7 0h1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h1v1h1v-1h1v-1h1v-1h1z"),
+    calc: px("M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"),
+    gear: '<svg viewBox="0 0 10 10" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h2v1h-2zM1 1h1v1h-1zM3 1h4v1h-4zM8 1h1v1h-1zM2 2h6v1h-6zM1 3h3v1h-3zM6 3h3v1h-3zM0 4h4v1h-4zM6 4h4v1h-4zM0 5h4v1h-4zM6 5h4v1h-4zM1 6h3v1h-3zM6 6h3v1h-3zM2 7h6v1h-6zM1 8h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM4 9h2v1h-2z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+    chev: '<svg class="mb-chev" viewBox="0 0 12 18" aria-hidden="true"><path d="M3 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+    tick: '<svg class="mb-tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6e5eae"/><path d="M7.5 13.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
+    cal: px("M1 1h6v6h-6zM2 3v3h4v-3zM2 0h1v1h-1zM5 0h1v1h-1z", 24),
+    pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
+  };
+
+  // ---------- who may see Habits: an existing allowlisted tester, on the test database only ----------
+  var habitsAsk = null;
+  function habitsAllowed(A) {
+    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
+    var key = "bm.habitsOk." + A.user().id;
+    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
+    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.tester === true);
+      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+      return ok;
+    }, function () { return false; });
+    return habitsAsk;
+  }
+
+  // ---------- header + tab bar ----------
+  var bar = null;
+  function shell(A, o) {
+    o = o || {};
+    document.documentElement.classList.add("mb-on");
+    var head = document.querySelector(".site-header");
+    if (head && !head.querySelector(".mb-gear")) {
+      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); g.innerHTML = ICON.gear;
+      head.appendChild(g);
+    }
+    var back = head && head.querySelector(".mb-back");
+    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
+    if (back) {
+      if (o.back) { back.href = o.back; back.hidden = false; } else back.hidden = true;
+    }
+    drawTabs(o.tab, false);
+    habitsAllowed(A).then(function (ok) { if (ok) drawTabs(o.tab, true); });
+  }
+  function unshell() {
+    document.documentElement.classList.remove("mb-on");
+    if (bar) { bar.remove(); bar = null; }
+    document.querySelectorAll(".mb-hbtn").forEach(function (b) { b.remove(); });
+  }
+  function drawTabs(tab, habits) {
+    var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
+    if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
+    tabs.push(["calc", "/", "Calculators", ICON.calc]);
+    if (!bar) { bar = document.createElement("nav"); bar.className = "mb-tabs ph-no-capture"; bar.setAttribute("aria-label", "Members"); document.body.appendChild(bar); }
+    if (bar.dataset.n === String(tabs.length) && bar.dataset.tab === String(tab)) return;
+    bar.dataset.n = tabs.length; bar.dataset.tab = tab;
+    bar.innerHTML = tabs.map(function (t) {
+      var on = t[0] === tab;
+      return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
+    }).join("");
+    // a tap registers once: the second tap on the way out does nothing
+    bar.onclick = function (e) {
+      var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
+      if (a.getAttribute("aria-current") === "page" && !location.search) { e.preventDefault(); return; }
+      if (bar.dataset.going) { e.preventDefault(); return; }
+      bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
+    };
+    window.addEventListener("pageshow", function () { if (bar) delete bar.dataset.going; });
+  }
+
+  // ---------- bottom sheet ----------
+  function sheet(html, o) {
+    o = o || {};
+    var d = document.createElement("dialog");
+    d.className = "mb-sheet ph-no-capture" + (o.cls ? " " + o.cls : "");
+    d.setAttribute("aria-labelledby", "mb-sh-" + (++sheetN));
+    d.innerHTML = '<div class="mb-grab" aria-hidden="true"></div><div class="mb-sheethead"><h2 id="mb-sh-' + sheetN + '">' + esc(o.title || "") + '</h2>' +
+      '<button type="button" class="mb-x" data-mb="close" aria-label="Close">' + ICON.close + "</button></div>" + html;
+    document.body.appendChild(d);
+    var opener = document.activeElement, closing = false;
+    function close(val) {
+      if (closing) return; closing = true;
+      d.classList.remove("mb-in"); d.classList.add("mb-out");
+      setTimeout(function () { d.close(); d.remove(); if (opener && opener.focus && document.contains(opener)) opener.focus(); if (o.onClose) o.onClose(val); }, reduced ? 0 : 600);
+    }
+    d.addEventListener("click", function (e) {
+      if (e.target === d) return close();                // tap outside the panel
+      var b = e.target.closest && e.target.closest("[data-mb='close']"); if (b) close();
+    });
+    d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+    d.showModal(); d.classList.add("mb-in");
+    return { el: d, close: close };
+  }
+  var sheetN = 0;
+
+  // ---------- the weigh-in sheet ----------
+  // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
+  function logWeight(o) {
+    var S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
+    var last = S.entries.length ? S.entries[S.entries.length - 1] : null;
+    var start = existing ? existing.weight : last ? (last.unit === unit ? last.weight : P.toUnit(last.weight, last.unit, unit)) : "";
+    var mode = existing ? "edit" : o.mode || "log";
+    var title = mode === "edit" ? "Edit weigh-in" : mode === "first" ? "Your first weigh-in" : "Log weight";
+    function dayWords(iso) {
+      var d = new Date(iso + "T12:00:00"), t = P.todayISO(), lab = P.day(d);
+      return iso === t ? "Today, " + lab : lab;
+    }
+    var html = '<form class="mb-logform" novalidate>' +
+      '<label class="mb-daterow">' + ICON.cal + '<span>Date</span><span class="mb-dv"><span class="mb-dtext">' + esc(dayWords(date)) + "</span>" + ICON.chev + "</span>" +
+      '<input type="date" name="date" value="' + esc(date) + '" max="' + esc(P.todayISO()) + '" aria-label="Date"></label>' +
+      '<div class="mb-wl"><span id="mb-wlab">Weight</span><div class="mb-seg" role="group" aria-label="Units">' +
+      '<button type="button" data-u="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-u="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
+      '<div class="mb-step"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><label><input name="w" type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-labelledby="mb-wlab" value="' +
+      (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '" placeholder="0.0"><span class="mb-u">' + unit + '</span></label><button type="button" data-step="1" aria-label="Increase">+</button></div>' +
+      '<div class="mb-nl"><label for="mb-note">Note</label><small>Optional</small></div>' +
+      '<input id="mb-note" class="mb-note-in" name="note" maxlength="280" autocomplete="off" placeholder="Add a note…" value="' + esc(existing ? existing.note || "" : "") + '">' +
+      '<p class="mb-err" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
+      (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(P.day(new Date(date + "T12:00:00"))) + ".</p>" : "") +
+      '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(P.day(new Date(date + "T12:00:00"))) + " weigh-in" : "Save weigh-in") + "</button>" +
+      (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del">Delete entry</button></p>' :
+        '<p class="mb-foot mb-keep">Adds this entry to ' + (o.name ? esc(o.name) + "&rsquo;s" : "your") + " logbook</p>") + "</form>";
+    var sh = sheet(html, { title: title, cls: "mb-logsheet" }), d = sh.el, f = d.querySelector("form"), busy = false;
+    var w = f.querySelector('input[name="w"]');
+    if (!reduced) setTimeout(function () { w.focus({ preventScroll: true }); }, 380);
+    function setUnit(u) {
+      if (u === unit) return;
+      var v = parseFloat(w.value); if (v > 0) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
+      unit = u; f.querySelector(".mb-u").textContent = u;
+      f.querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.u === u ? "true" : "false"); });
+    }
+    function refreshForDate(iso) {
+      date = iso; f.querySelector(".mb-dtext").textContent = dayWords(iso);
+      var e = S.find(iso);
+      var btn = f.querySelector('button[type="submit"]');
+      if (e) { w.value = (+e.weight).toFixed(1); setUnit(e.unit); f.note.value = e.note || ""; btn.textContent = "Update " + P.day(new Date(iso + "T12:00:00")) + " weigh-in"; }
+      else btn.textContent = "Save weigh-in";
+    }
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b) return;
+      if (b.dataset.u) setUnit(b.dataset.u);
+      if (b.dataset.step) {
+        var v = parseFloat(w.value); if (!(v > 0)) v = last ? +last.weight : unit === "kg" ? 80 : 180;
+        w.value = Math.max(1, Math.round((v + 0.1 * +b.dataset.step) * 10) / 10).toFixed(1);
+      }
+      if (b.dataset.act === "del") {
+        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + P.day(new Date(date + "T12:00:00")); return; }
+        b.disabled = true;
+        S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
+          function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+      }
+    });
+    f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;                                  // one write per tap
+      var v = parseFloat(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
+      if (!(v > 0 && v < 1500)) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
+      if (date > P.todayISO()) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
+      busy = true; btn.disabled = true; err.hidden = true;
+      var prev = S.find(date);
+      var entry = { date: date, weight: Math.round(v * 10) / 10, unit: unit, note: f.note.value.trim(), tags: prev ? prev.tags : [] };
+      S.upsert(entry).then(function (saved) {
+        sh.close();
+        if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
+      }, function () {
+        busy = false; btn.disabled = false;
+        err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
+        btn.textContent = "Try again";
+        var keep = f.querySelector(".mb-keep"); if (keep) keep.textContent = "Your entry is still here while this form is open.";
+      });
+    });
+    return sh;
+  }
+
+  window.BMMembers = { shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, ICON: ICON };
+})();

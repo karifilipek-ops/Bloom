@@ -1,450 +1,374 @@
-// The profile page (/profile/): the person's character, their current goals, and their stats, in that order.
-// Behind the ACCOUNTS_LIVE switch in auth.js. Data: saved_results (calculator saves), weight_log, profiles.
-//
-// Stats are labelled "entered" (a number the person typed: weight, body fat) or "estimated" (calculated: TDEE,
-// 1RM, strength level, VO2 max). Tapping a stat or goal shows its history. Entered stats show the change from the
-// previous entry (neutral, no colours); estimated ones list what each value was based on instead.
+// The profile (/profile/), members beta "B · Trace": one adaptive profile. Its layout follows the member's data:
+//   new account (nothing yet)      Welcome, a first weigh-in, Choose a calculator           (mockup 15)
+//   just saved from a calculator   Welcome, "Calorie goal saved" and the next step          (12, 18, 20)
+//   first weigh-in just logged     "Weight logged", Explore calculators                      (14)
+//   one saved result, no weights   that result in focus, its related calculator              (19, 21)
+//   established                    the room with the daily targets, Weight, recent saves     (5, 25)
+// Inner screens (?view=): goals, results, settings, privacy (40, 41, 43, 44). Character editing: /profile/character/.
+// Data: saved_results, profiles, and weigh-ins through BMWeightStore (the same store as the Weight tab).
+// Behind the accounts switch (auth.js). Measurements, photos, reminders and Apple Health stay out of this beta.
 (function () {
   var root = document.getElementById("profile");
   if (!root) return;
-  var P = window.BMProfile, esc = P.esc, A = null;
+  var P = window.BMProfile, M = window.BMMembers, S = window.BMWeightStore, esc = P.esc, A = null, I = M.ICON;
+  var VIEW = new URLSearchParams(location.search).get("view") || "";
 
-  // ---------- what each calculator save holds ----------
+  // ---------- what each saved calculator result shows ----------
   var CALC = {
-    tdee: { name: "TDEE calculator", url: "/calorie-calculator-tdee/" },
-    protein: { name: "Protein calculator", url: "/protein-calculator-1/" },
-    vo2_max: { name: "VO2 max calculator", url: "/vo2-max-calculator/" },
-    one_rep_max: { name: "1RM calculator", url: "/1-rep-max-calculator/" },
-    strength_standards: { name: "Strength standards", url: "/strength-standards-calculator/" },
-    muscle_gain: { name: "Muscle gain calculator", url: "/muscle-gain-potential-calculator/" },
-    creatine: { name: "Creatine calculator", url: "/creatine-calculator/" },
-    diet_length: { name: "Diet length calculator", url: "/how-long-should-i-diet-calculator/" }
+    tdee: { name: "Calorie goal", url: "/calorie-calculator-tdee/", icon: "tdee", group: "nutrition" },
+    protein: { name: "Protein goal", url: "/protein-calculator-1/", icon: "protein", group: "nutrition" },
+    creatine: { name: "Creatine dose", url: "/creatine-calculator/", icon: "creatine", group: "nutrition" },
+    diet_length: { name: "Diet length", url: "/how-long-should-i-diet-calculator/", icon: "diet", group: "nutrition" },
+    one_rep_max: { name: "1RM", url: "/1-rep-max-calculator/", icon: "1rm-bar", group: "training" },
+    vo2_max: { name: "VO2 Max", url: "/vo2-max-calculator/", icon: "vo2", group: "training" },
+    strength_standards: { name: "Strength level", url: "/strength-standards-calculator/", icon: "strength", group: "training" },
+    muscle_gain: { name: "Muscle potential", url: "/muscle-gain-potential-calculator/", icon: "muscle", group: "training" }
   };
-  var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
+  var RELATED = { tdee: "protein_calc", protein: "tdee_calc", one_rep_max: "strength_calc", vo2_max: "tdee_calc", strength_standards: "one_rep_max_calc",
+    muscle_gain: "protein_calc", creatine: "protein_calc", diet_length: "tdee_calc" };
+  var CALC_LINK = { protein_calc: ["Protein Calculator", "/protein-calculator-1/", "protein"], tdee_calc: ["TDEE / Calorie Calculator", "/calorie-calculator-tdee/", "tdee"],
+    strength_calc: ["Strength Standards", "/strength-standards-calculator/", "strength"], one_rep_max_calc: ["1-Rep Max Calculator", "/1-rep-max-calculator/", "1rm-bar"] };
   function unitOf(i) { return i && i.units === "metric" ? "kg" : "lb"; }
-  function num(t) { var m = String(t == null ? "" : t).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
-  function decimals(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1; }
-  function calcDate(r) { return new Date(r.calculated_at); }
-  function logDate(w) { return new Date(w.logged_on + "T12:00:00"); }   // a calendar day, shown as that day
-  function inputsLine(r) {
-    var i = r.inputs || {}, u = unitOf(i), parts = [];
-    if (i.weight != null && r.calculator !== "one_rep_max") parts.push(P.fmtNum(i.weight, decimals(i.weight)) + " " + u);
-    if (i.bw != null) parts.push("bodyweight " + i.bw + " " + u);
-    if (i.bf != null) parts.push(i.bf + "% body fat");
-    if (i.steps != null) parts.push(P.fmtNum(i.steps) + " steps");
-    if (r.calculator === "one_rep_max" && i.weight != null) parts.push(i.weight + " " + u + " × " + (i.reps || 1) + (+i.reps === 1 ? " rep" : " reps"));
-    if (i.age != null && r.calculator === "vo2_max") parts.push("age " + i.age);
-    return parts.join(" · ");
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function view(r) {                                      // label, value, unit word, and what it was based on
+    var R = r.results || {}, i = r.inputs || {}, c = CALC[r.calculator];
+    if (!c) return null;
+    var v = { key: r.calculator, label: c.name, icon: c.icon, url: c.url, date: new Date(r.calculated_at), row: r, value: "", unit: "", based: "" };
+    if (r.calculator === "tdee") { if (!(R.g_cal || R.r_tdee)) return null; v.value = R.g_cal || R.r_tdee; v.unit = "cal"; v.long = "cal / day"; v.based = [R.g_rate, R.g_sub].filter(Boolean).join(" · "); }
+    if (r.calculator === "protein") { if (!R.r_opt) return null; v.value = R.r_opt; v.unit = "g"; v.long = "g / day"; v.based = "Your target from the protein calculator"; }
+    if (r.calculator === "one_rep_max") { if (!R.r_1rm) return null; v.label = (i.lift && i.lift !== "other" ? cap(i.lift) + " 1RM" : "1RM"); v.lift = i.lift;
+      v.value = R.r_1rm; v.unit = unitOf(i); v.long = unitOf(i); v.based = i.weight != null ? "Estimated 1-rep max from " + i.weight + " " + unitOf(i) + " × " + (i.reps || 1) + (+i.reps === 1 ? " rep" : " reps") : ""; }
+    if (r.calculator === "vo2_max") { if (!R.r_vo2) return null; v.value = R.r_vo2; v.based = R.r_rating || ""; }
+    if (r.calculator === "strength_standards") { if (!R.r_overall) return null; v.value = R.r_overall; v.based = "Overall level"; }
+    if (r.calculator === "muscle_gain") { if (!R.r_pct) return null; v.value = R.r_pct + "%"; v.based = R.r_left || ""; }
+    if (r.calculator === "creatine") { if (!R.r_dose) return null; v.value = R.r_dose; v.unit = "g"; v.long = "g / day"; }
+    if (r.calculator === "diet_length") { if (!R.r_weeks) return null; v.value = R.r_weeks; v.unit = "wk"; v.long = "weeks"; }
+    return v;
   }
+  function views() { return data.rows.map(view).filter(Boolean).sort(function (a, b) { return b.date - a.date; }); }
+  function latest(key) { return views().filter(function (v) { return v.key === key; })[0] || null; }
+  function recent(n) {                                    // the newest save of each kind (each lift its own kind)
+    var seen = {}, out = [];
+    views().forEach(function (v) { var k = v.key + (v.lift ? ":" + v.lift : ""); if (!seen[k]) { seen[k] = 1; out.push(v); } });
+    return out.slice(0, n);
+  }
+  function icon(name) { return '<img src="/assets/icons/' + name + '.png" alt="">'; }
+  function valTxt(v, long) { return v.value + (v.unit ? " " + (long && v.long ? v.long : v.unit) : ""); }
 
-  // ---------- the six stats ----------
-  // Each returns its entries, newest first: { date, value (number or null), text, unit, src, kind, row | log }
-  var STATS = [
-    { key: "weight", label: "Weight", kind: "entered", url: null, unitful: true,
-      entries: function (d) {
-        // weigh-ins only: weights typed into calculators are not weigh-ins
-        return d.weights.map(function (w) {
-          return { date: logDate(w), value: +w.weight, unit: w.unit, src: "Logged", log: w };
-        });
-      } },
-    { key: "bodyfat", label: "Body fat", kind: "entered", url: "/calorie-calculator-tdee/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.inputs && r.inputs.bf != null && CALC[r.calculator]; }).map(function (r) {
-          return { date: calcDate(r), value: +r.inputs.bf, unit: "%", src: CALC[r.calculator].name, row: r };
-        });
-      } },
-    { key: "tdee", label: "TDEE", kind: "estimated", url: "/calorie-calculator-tdee/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "tdee" && r.results && r.results.r_tdee; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_tdee, unit: "cal", based: inputsLine(r), row: r };
-        });
-      } },
-    { key: "onerm", label: "1RM", kind: "estimated", url: "/1-rep-max-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "one_rep_max" && r.results && r.results.r_1rm; }).map(function (r) {
-          var lift = LIFT[(r.inputs || {}).lift];
-          return { date: calcDate(r), text: r.results.r_1rm, unit: unitOf(r.inputs), lift: lift, based: inputsLine(r), row: r };
-        });
-      } },
-    { key: "strength", label: "Strength", kind: "estimated", url: "/strength-standards-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "strength_standards" && r.results && r.results.r_overall; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_overall, unit: "", based: inputsLine(r), row: r };
-        });
-      } },
-    { key: "vo2", label: "VO2 max", kind: "estimated", url: "/vo2-max-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "vo2_max" && r.results && r.results.r_vo2; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_vo2, unit: "", based: [r.results.r_rating, inputsLine(r)].filter(Boolean).join(" · "), row: r };
-        });
-      } }
-  ];
-  var GOALS = [
-    { key: "calories", label: "Calorie goal", unit: "cal / day", url: "/calorie-calculator-tdee/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "tdee" && r.results && (r.results.g_cal || r.results.r_tdee); }).map(function (r) {
-          return { date: calcDate(r), text: r.results.g_cal || r.results.r_tdee, unit: "cal / day", based: inputsLine(r), row: r };
-        });
-      } },
-    { key: "protein", label: "Protein goal", unit: "g / day", url: "/protein-calculator-1/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "protein" && r.results && r.results.r_opt; }).map(function (r) {
-          var i = r.results; return { date: calcDate(r), text: i.r_opt, unit: "g / day", based: [i.r_min && i.r_max ? "range " + i.r_min + "–" + i.r_max + " g" : "", inputsLine(r)].filter(Boolean).join(" · "), row: r };
-        });
-      } }
-  ];
-  // Smaller "Estimated" rows: shown only once that calculator has been saved; tap for history.
-  var EXTRAS = [
-    { key: "muscle", place: "stats", label: "Muscle gain potential", url: "/muscle-gain-potential-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "muscle_gain" && r.results && r.results.r_pct; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_pct + "%", unit: "of your potential", based: [r.results.r_left, inputsLine(r)].filter(Boolean).join(" · "), row: r };
-        });
-      } }
-  ];
-  function extraRows(place) {
-    return EXTRAS.filter(function (x) { return x.place === place; }).map(function (x) {
-      var e = sorted(x.entries(data))[0];
-      if (!e) return "";
-      return '<button type="button" class="pf-extra" data-hist="x:' + x.key + '"><span class="pf-extra-l">' + esc(x.label) +
-        '<i>Estimated</i></span><b>' + esc(e.text + " " + e.unit) + "</b></button>";
-    }).join("");
-  }
-  var TREND_MIN = 3;                                    // weigh-ins before the Weight tile shows the trend
+  // ---------- weight ----------
+  function weightUnit() { var l = S.entries[S.entries.length - 1]; return (l && l.unit) || prof.preferred_unit || prof.weight_goal_unit || "lb"; }
   function trendNow() {
-    if (!window.BMTrend || data.weights.length < TREND_MIN) return null;
-    var LB = BMTrend.KG_PER_LB;
-    var r = BMTrend.compute(data.weights.map(function (w) { return { date: w.logged_on, kg: w.unit === "kg" ? +w.weight : w.weight * LB }; }), { today: P.todayISO() });
-    var last = data.weights.slice().sort(function (a, b) { return a.logged_on < b.logged_on ? 1 : -1; })[0], u = last.unit;
+    if (!window.BMTrend || S.entries.length < 3) return null;
+    var LB = BMTrend.KG_PER_LB, u = weightUnit();
+    var r = BMTrend.compute(S.entries.map(function (e) { return { date: e.date, kg: e.unit === "kg" ? +e.weight : e.weight * LB }; }), { today: P.todayISO() });
     var conv = function (kg) { return u === "kg" ? kg : kg / LB; };
-    return { value: conv(r.trend), unit: u, date: logDate(last),
-      perWeek: r.rateReady ? conv(r.weeklyRate) : null,
-      series: r.days.slice(-30).map(function (d) { return conv(d.filtered); }) };   // the day-by-day trend, as on the tracker
+    return { value: conv(r.trend), unit: u, perWeek: r.rateReady ? conv(r.weeklyRate) : null, series: r.days.slice(-30).map(function (d) { return conv(d.filtered); }) };
   }
-  // A small picture of the last 30 days of trend for the Weight tile: a soft area and a line, with a dot on today.
-  function spark(vals) {
+  function spark(vals) {                                  // the 30-day trend as a soft area and a line, a dot on today
     if (!vals || vals.length < 2) return "";
-    var W = 200, H = 60, pad = 6, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var W = 200, H = 70, pad = 6, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 1) { var mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; }
     var n = vals.length, pts = vals.map(function (v, i) { return [W * i / (n - 1), pad + (H - 2 * pad) * (hi - v) / (hi - lo)]; });
-    // monotone curve through the points (no overshoot), like the tracker's chart
     var dx = [], m = [], t = [], i;
     for (i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / dx[i]); }
     t.push(m[0]);
     for (i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
     t.push(m[n - 2]);
     var f = function (x) { return x.toFixed(1); }, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
-    for (i = 0; i < n - 1; i++) {
-      var h = dx[i] / 3;
-      d += "C" + f(pts[i][0] + h) + " " + f(pts[i][1] + t[i] * h) + " " + f(pts[i + 1][0] - h) + " " + f(pts[i + 1][1] - t[i + 1] * h) + " " + f(pts[i + 1][0]) + " " + f(pts[i + 1][1]);
-    }
-    var end = pts[n - 1];
-    return '<svg class="pf-spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path class="pf-spark-fill" d="' + d + "L" + W + " " + H + "L0 " + H + 'Z"/><path class="pf-spark-line" d="' + d + '"/>' +
-      '<path class="pf-spark-dot" d="M' + f(end[0]) + " " + f(end[1]) + 'h0"/></svg>';
+    for (i = 0; i < n - 1; i++) { var h = dx[i] / 3; d += "C" + f(pts[i][0] + h) + " " + f(pts[i][1] + t[i] * h) + " " + f(pts[i + 1][0] - h) + " " + f(pts[i + 1][1] - t[i + 1] * h) + " " + f(pts[i + 1][0]) + " " + f(pts[i + 1][1]); }
+    var e = pts[n - 1];
+    return '<svg class="mb-spark" viewBox="0 0 ' + (W + 6) + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="' + d + "L" + W + " " + H + "L0 " + H + 'Z"/>' +
+      '<path class="l" d="' + d + '"/><circle class="d" cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r="5"/></svg>';
   }
-  function sorted(list) { return list.sort(function (a, b) { return b.date - a.date; }); }
-  function statLabel(s, latest) { return s.key === "onerm" && latest && latest.lift ? "1RM " + latest.lift : s.label; }
-  function shown(e) {                                     // a value as displayed
-    if (e.text != null) return e.text + (e.unit ? " " + e.unit : "");
-    return P.fmtNum(e.value, decimals(e.value)) + (e.unit === "%" ? "%" : " " + e.unit);
-  }
-  function change(e, prev) {                              // neutral: up or down isn't good or bad
-    if (!prev || e.value == null || prev.value == null || e.unit !== prev.unit) return "";
-    var d = Math.round((e.value - prev.value) * 10) / 10;
-    if (Math.abs(d) < 0.05) return "same";
-    return (d > 0 ? "▲ " : "▼ ") + P.fmtNum(Math.abs(d), decimals(Math.abs(d))) + (e.unit === "%" ? " pts" : " " + e.unit);
-  }
+  function one(v) { return P.fmtNum(v, 1); }
 
   // ---------- state ----------
-  var data = { rows: [], weights: [] }, prof = null, av = null, state = "loading", ui = { editingGoal: false };
-
+  var data = { rows: [] }, prof = null, state = "loading", flash = null, habitsOk = false, habits = null;
   function load() {
     return A.client().then(function (c) {
       return Promise.all([
         c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).limit(1000),
-        c.from("weight_log").select("id, logged_on, weight, unit").order("logged_on", { ascending: false }).limit(2000),
-        P.loadProfile(A)
+        P.loadProfile(A), S.open(A)
       ]);
     }).then(function (res) {
       if (res[0].error) throw res[0].error;
-      if (res[1].error) throw res[1].error;
-      data = { rows: res[0].data || [], weights: res[1].data || [] };
-      prof = res[2];
-      state = "ready";
+      data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
     });
   }
 
-  // The room (assets/js/room.js) is made once and moved into each fresh render, so re-rendering the page
-  // (editing a goal, logging a weight) never resets where the character is standing.
   var room = null;
-  function dropRoom() { if (room) { room.destroy(); room = null; } av = null; }
+  function dropRoom() { if (room) { room.destroy(); room = null; } }
+  function name() { return prof.display_name || A.firstName() || "You"; }
 
-  // ---------- rendering ----------
+  // ---------- render ----------
   function render() {
     if (state !== "ready" || !A || !A.enabled || !A.user()) dropRoom();
-    if (!A || !A.enabled) return P.notAvailable(root);
+    if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
-    if (!A.user()) return P.signInPanel(root, A, "Sign in to see your profile");
+    if (!A.user()) { M.unshell(); return P.signInPanel(root, A, "Sign in to see your profile"); }
+    M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });
     if (state === "loading") return P.loading(root, "Loading your profile");
     if (state === "error") {
-      root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your profile.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
+      root.innerHTML = '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
       return;
     }
-    var name = (prof.display_name || A.firstName() || "You");
-    var filled = 0;
-    var stats = STATS.map(function (s) { var es = sorted(s.entries(data)); if (es.length) filled++; return { s: s, es: es }; });
-    var goals = GOALS.map(function (g) { return { g: g, es: sorted(g.entries(data)) }; });
-
-    var html = '<section class="pf-hero">' +
-      '<div class="pf-room-slot"></div>' +
-      '<h1 class="pf-name"></h1>' +
-      '<a class="pf-custom" href="/profile/character/">Customize character</a></section>';
-
-    // current goals
-    html += '<section class="pf-box"><div class="pf-box-h"><h2>Current goals</h2></div><div class="pf-goals">';
-    goals.forEach(function (x) {
-      var e = x.es[0];
-      html += e
-        ? '<button type="button" class="pf-goal" data-hist="g:' + x.g.key + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">' + esc(e.text) + '</span><span class="pf-u">' + x.g.unit + "</span></button>"
-        : '<a class="pf-goal pf-empty" href="' + x.g.url + '"><span class="pf-k">' + x.g.label + '</span><span class="pf-big">?</span><span class="pf-find">Find out</span></a>';
-    });
-    html += "</div>" + goalDetails(stats[0].es) + "</section>";
-
-    // your stats
-    html += '<section class="pf-box"><div class="pf-box-h"><h2>Your stats</h2><span class="pf-count">' + filled + " of 6 filled</span></div><div class=\"pf-stats\">";
-    stats.forEach(function (x) {
-      var e = x.es[0], s = x.s;
-      var tr = s.key === "weight" && trendNow();
-      if (tr) {
-        var pw = tr.perWeek, pace = pw == null ? "Trend" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "−" : "+") + P.fmtNum(Math.abs(pw), 1) + " " + tr.unit + " / week");
-        html += '<a class="pf-stat pf-wtile" href="/trending-weight-tracker/" aria-label="Weight trend ' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) + ', open the tracker">' +
-          '<span class="pf-wtxt"><span class="pf-k">Weight trend</span><span class="pf-v">' + esc(P.fmtNum(tr.value, 1) + " " + tr.unit) + "</span>" +
-          '<span class="pf-s">' + esc(pace) + "<br>Last 30 days</span></span>" + spark(tr.series) + '<span class="pf-wgo" aria-hidden="true">Open tracker &#9656;</span></a>';
-      } else if (e) {
-        html += '<button type="button" class="pf-stat" data-hist="s:' + s.key + '"><span class="pf-k">' + esc(statLabel(s, e)) + '</span><span class="pf-v">' + esc(shown(e)) +
-          '</span><span class="pf-s">' + (s.kind === "entered" ? "Entered" : "Estimated") + "<br>" + P.day(e.date) + "</span></button>";
-      } else {
-        html += s.key === "weight"
-          ? '<button type="button" class="pf-stat pf-empty" data-act="log"><span class="pf-k">' + s.label + '</span><span class="pf-v">?</span><span class="pf-find">Log it</span></button>'
-          : '<a class="pf-stat pf-empty" href="' + s.url + '"><span class="pf-k">' + s.label + '</span><span class="pf-v">?</span><span class="pf-find">Find out</span></a>';
-      }
-    });
-    html += "</div>" + wrapExtras(extraRows("stats")) + '<p class="pf-note">Tap a stat to see its history. &ldquo;Entered&rdquo; is a number you typed in. &ldquo;Estimated&rdquo; is calculated from it.</p></section>';
-
-    html += '<button type="button" class="btn pf-log" data-act="log">Log today&rsquo;s weight</button>';
-    // test site only for now: measurements (a sheet on this page) and progress photos (their own page)
-    if (A.staging) html += '<div class="pf-more2"><button type="button" class="btn" data-act="measure">Log measurements</button><a class="btn" href="/progress-photos/">Progress photos</a></div>';
-    html += '<p class="pf-account"><button type="button" class="pf-link" data-act="out">Sign out</button>' +
-      '<button type="button" class="pf-link" data-act="delete">Delete my account</button></p>';
-    root.innerHTML = html;
-    root.querySelector(".pf-name").textContent = name;
-    var spec = window.BMCharacters.normalize(prof.character || {});
-    if (!room) { room = window.BMRoom.mount(spec); room.el.id = "pf-avatar"; room.el.setAttribute("data-expression", "neutral"); }
-    else room.set(spec);                               // same room: new look, same spot
-    root.querySelector(".pf-room-slot").replaceWith(room.el);
-    av = room;
-    return stats;
+    if (VIEW === "goals") return draw(goalsView());
+    if (VIEW === "results") return draw(resultsView());
+    if (VIEW === "settings") return draw(settingsView(), mountSettingsAvatar);
+    if (VIEW === "privacy") return draw(privacyView());
+    draw(homeView(), mountRoom);
+  }
+  function draw(html, after) {
+    root.innerHTML = '<div class="mb-page">' + html + "</div>";
+    if (after) after();
   }
 
-  function wrapExtras(h) { return h ? '<div class="pf-extras">' + h + "</div>" : ""; }
-  // One line: the goal weight (or range), with Edit. How far there is to go lives on the tracker.
-  function goalDetails(weightEntries) {
-    var h = '<div class="pf-details">', wg = prof.weight_goal, wu = prof.weight_goal_unit;
-    if (prof.goal_mode === "maintain" && prof.goal_range_low != null && !ui.editingGoal) {
-      var lo = +prof.goal_range_low, hi = +prof.goal_range_high;
-      return h + '<div class="pf-row"><span>Goal weight</span><b>' + esc(P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi)) + " " + wu) +
-        ' <a class="pf-edit" href="/trending-weight-tracker/">Edit</a></b></div></div>';
+  // ---------- the main profile ----------
+  function homeView() {
+    var vs = views(), n = S.entries.length, cal = latest("tdee"), pro = latest("protein"), h = "";
+    var welcome = !!(flash && (flash.kind === "saved" || flash.kind === "first")) || (!n && !vs.length);
+    var hero = '<section class="mb-hero' + (welcome ? " mb-wide" : "") + '" id="mb-hero"><div class="mb-roomslot"></div>';
+    var focus = !welcome && !n && vs.length === 1 ? vs[0] : null;
+    if (!welcome && !focus && (cal || pro)) {
+      if (cal) hero += '<a class="mb-cal" href="/profile/?view=goals"><b>Calories</b><span>' + esc(cal.value) + "</span></a>";
+      if (pro) hero += '<a class="mb-pro" href="/profile/?view=goals"><b>Protein</b><span>' + esc(pro.value) + "<small>g</small></span></a>";
+      hero += '<svg class="mb-lines" aria-hidden="true"></svg>';
     }
-    if (ui.editingGoal) {
-      var unit = wu || (weightEntries[0] && weightEntries[0].unit) || "lb";
-      h += '<form class="pf-goalform" data-form="goal"><label for="pf-goal-in">Goal weight</label><div class="pf-inrow">' +
-        '<input id="pf-goal-in" type="number" inputmode="decimal" min="1" max="1499" step="0.1" value="' + (wg != null ? esc(wg) : "") + '" required>' +
-        '<select id="pf-goal-unit" aria-label="Unit"><option value="lb"' + (unit === "lb" ? " selected" : "") + '>lb</option><option value="kg"' + (unit === "kg" ? " selected" : "") + ">kg</option></select></div>" +
-        '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">Save</button><button type="button" class="pf-mini" data-act="goal-cancel">Cancel</button>' +
-        (wg != null ? '<button type="button" class="pf-mini" data-act="goal-clear">Remove goal</button>' : "") + "</div></form>";
-    } else if (wg != null) {
-      h += '<div class="pf-row"><span>Goal weight</span><b>' + esc(P.fmtNum(wg, decimals(+wg)) + " " + wu) + ' <button type="button" class="pf-edit" data-act="goal-edit">Edit</button></b></div>';
+    hero += welcome ? '<h1 class="mb-welcome">' + (flash && flash.kind === "first" ? "Your first weigh-in" : "Welcome, " + esc(name())) + "</h1>"
+      : '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a>";
+    h += hero + "</section>";
+
+    if (flash && flash.kind === "saved") h += savedCard(flash);
+    else if (flash && flash.kind === "first") h += firstCard();
+    else if (!n && !vs.length) {
+      h += '<section class="mb-card mb-main mb-center"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;font-size:25px">Start with a weigh-in</h2>' +
+        '<p class="mb-note">Log your weight over time to see the trend behind daily changes.</p>' +
+        '<button type="button" class="mb-btn" data-act="log" data-mode="first">+ Log my first weight</button></section>' +
+        '<a class="mb-list mb-row" style="padding:0 20px" href="/">' + I.calc.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Choose a calculator</span>' + I.chev + "</a>" +
+        '<p class="mb-center"><a class="mb-link" href="/profile/character/">Customize character</a></p>';
+      return h;
+    } else if (focus) {
+      h += focusCard(focus);
     } else {
-      h += '<div class="pf-row"><span>Goal weight</span><b><button type="button" class="pf-edit" data-act="goal-edit">Set a goal weight</button></b></div>';
-    }
-    return h + "</div>";
-  }
-
-
-  // ---------- history sheet ----------
-  var sheet = null, sheetKey = null, confirmId = null;
-  function openHistory(key) {
-    sheetKey = key; confirmId = null;
-    if (!sheet) {
-      sheet = document.createElement("dialog"); sheet.className = "pf-sheet ph-no-capture"; sheet.id = "pf-sheet";
-      document.body.appendChild(sheet);
-      sheet.addEventListener("click", onSheetClick);
-      sheet.addEventListener("close", function () { sheetKey = null; });
-    }
-    drawHistory();
-    if (!sheet.open) sheet.showModal();
-  }
-  function historyFor(key) {
-    var kind = key.slice(0, 1), k = key.slice(2);
-    var def = (kind === "g" ? GOALS : kind === "x" ? EXTRAS : STATS).filter(function (x) { return x.key === k; })[0];
-    return { def: def, kind: kind === "s" ? def.kind : "estimated", es: sorted(def.entries(data)) };
-  }
-  function drawHistory() {
-    if (!sheet || !sheetKey) return;
-    var h = historyFor(sheetKey), es = h.es;
-    if (!es.length) { sheet.close(); return; }
-    var title = sheetKey === "s:onerm" ? statLabel(h.def, es[0]) : h.def.label;
-    var html = '<div class="pf-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
-      '<p class="pf-note">' + (h.kind === "entered" ? "Entered: numbers you typed in. The change is from the entry before." : "Estimated: calculated from what you entered, shown under each value.") + "</p><ol class=\"pf-hist\">";
-    es.forEach(function (e, i) {
-      var id = e.log ? "w:" + e.log.id : "r:" + e.row.id;
-      if (confirmId === id) {
-        html += '<li class="pf-ask" data-id="' + esc(id) + '"><p>' + esc(confirmText(e)) + '</p><div class="pf-btns">' +
-          '<button type="button" class="pf-mini pf-danger" data-act="del-yes">Delete</button><button type="button" class="pf-mini" data-act="del-no">Cancel</button></div></li>';
-        return;
+      h += weightCard();
+      if (habitsOk) h += habitsRow();
+      var rec = recent(3);
+      if (rec.length) {
+        h += '<div class="mb-sechead"><h2 class="mb-sec">Saved results</h2><a href="/profile/?view=results">View all &rsaquo;</a></div><div class="mb-list">' +
+          rec.map(rowHTML).join("") + "</div>";
       }
-      var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
-      html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
-        (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
-        '<button type="button" class="pf-del" data-act="del" aria-label="Delete this entry">' + TRASH + "</button></div>" +
-        '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || CALC[e.row.calculator].name))) + "</div></li>";
+      h += '<nav class="mb-plainlist" aria-label="More">' + plain("/profile/?view=goals", "Current goals", GOAL_IC) + "</nav>";
+      return h;
+    }
+    h += '<nav class="mb-plainlist" aria-label="More">' + nextLinks() + "</nav>";
+    return h;
+  }
+  var GOAL_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM2 1v1h-1v4h1v1h4v-1h1v-4h-1v-1zM3 3h2v2h-2z"/></svg>';
+  var CALC_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"/></svg>';
+  var PEN_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
+  var BOOK_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg>';
+  var SAVE_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
+  function plain(href, label, ic) { return '<a class="mb-plain" href="' + href + '">' + ic + "<span>" + label + "</span>" + I.chev + "</a>"; }
+  function nextLinks() {
+    var cal = latest("tdee"), pro = latest("protein"), first = flash && flash.kind === "first";
+    var a = first ? plain("/profile/?view=goals", "Current goals", GOAL_IC)
+      : !pro && cal ? plain("/protein-calculator-1/", "Find my protein target", CALC_IC)
+      : plain("/", "All calculators", CALC_IC);
+    return a + plain("/profile/character/", "Customize character", PEN_IC);
+  }
+  function rowHTML(v) {
+    return '<button type="button" class="mb-row" data-res="' + esc(v.row.id) + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + '</span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</button>";
+  }
+  function weightCard() {
+    var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length, u = weightUnit();
+    var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard">';
+    if (tr) {
+      var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
+      h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series) + "</a>";
+    } else if (n) {
+      var l = S.entries[n - 1];
+      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/">Logbook &rsaquo;</a></div><div class="mb-big" style="margin-top:14px">' + one(+l.weight) + "<small>" + l.unit + "</small></div>" +
+        '<p class="mb-note">' + (3 - n === 1 ? "Log one more day to see your weight trend." : "Log a few more days to see your weight trend.") + "</p>";
+    } else {
+      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="mb-note">Log your weight over time to see the trend behind daily changes.</p>';
+    }
+    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + esc(one(+today.weight) + " " + today.unit) + ' logged today</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
+    else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ Log today&rsquo;s weight</button>";
+    return h + "</section>";
+  }
+  function habitsRow() {
+    if (!habits) return "";
+    var done = habits.done, total = habits.total, sq = "";
+    for (var i = 0; i < Math.min(total, 6); i++) sq += '<i class="' + (i < done ? "on" : "") + '">' + (i < done ? '<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>' : "") + "</i>";
+    return '<a class="mb-card mb-habrow" href="/habits/">Today&rsquo;s habits<span class="mb-sq">' + sq + '</span><span class="mb-of">' + done + "/" + total + "</span>" + I.chev + "</a>";
+  }
+  function savedCard(f) {
+    var v = latest(f.calculator) || f.view, n = S.entries.length;
+    if (!v) return "";
+    var what = f.calculator === "one_rep_max" ? (v.lift && v.lift !== "other" ? cap(v.lift) + " estimate saved" : "Estimate saved") : v.label + " saved";
+    var line = f.calculator === "tdee" ? (n ? "Your calorie goal is in Current goals." : "Want to see how this target works for you? Start with a weigh-in.")
+      : f.calculator === "protein" ? "You can find this target in your profile whenever you need it."
+      : f.calculator === "one_rep_max" ? "Your set and estimated one-rep max are in Saved results." : "You can find it in Saved results whenever you need it.";
+    var cta = f.calculator === "tdee" && !n ? '<button type="button" class="mb-btn" data-act="log" data-mode="first">Log starting weight</button>'
+      : '<a class="mb-btn" href="/profile/?view=results">View saved results</a>';
+    return '<section class="mb-card mb-main"><p class="mb-ok">' + I.tick.replace("mb-tick", "") + esc(what) + "</p>" +
+      '<div class="mb-kline" style="align-items:center;margin-top:10px"><div class="mb-big">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" + icon(v.icon).replace("<img", '<img style="width:34px;height:34px;image-rendering:pixelated"') + "</div>" +
+      '<p class="mb-note">' + esc(line) + "</p>" + cta + "</section>";
+  }
+  function firstCard() {
+    var e = S.entries[S.entries.length - 1];
+    if (!e) return "";
+    return '<section class="mb-card mb-main"><div class="mb-kline"><p class="mb-ok">' + I.tick.replace("mb-tick", "") + 'Weight logged</p></div>' +
+      '<div class="mb-kline" style="align-items:center;margin-top:10px"><div class="mb-big">' + one(+e.weight) + "<small>" + e.unit + '</small></div><button type="button" class="mb-link" data-act="log" data-date="' + e.date + '">Edit</button></div>' +
+      '<p class="mb-note">You&rsquo;ve got a starting point. Log a few more days to see your weight trend.</p><a class="mb-btn" href="/">Explore calculators</a></section>';
+  }
+  function focusCard(v) {
+    var rel = CALC_LINK[RELATED[v.key]];
+    var btn = v.key === "protein" ? "Update my protein goal" : v.key === "tdee" ? "Update my calorie goal" : v.key === "one_rep_max" ? "Calculate another lift" : "Open the calculator";
+    return '<section class="mb-card mb-main"><div class="mb-kline"><h2 class="mb-k" style="display:flex;align-items:center;gap:10px">' + icon(v.icon).replace("<img", '<img style="width:30px;height:30px;image-rendering:pixelated"') +
+      esc(v.key === "one_rep_max" && v.lift && v.lift !== "other" ? v.lift : v.key === "protein" ? "Daily protein" : v.key === "tdee" ? "Daily calories" : v.label) + '</h2><span class="mb-small">Saved ' + esc(P.day(v.date)) + "</span></div>" +
+      '<div class="mb-big" style="margin-top:12px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
+      (v.based ? '<p class="mb-note">' + esc(v.based) + "</p>" : "") + '<a class="mb-btn" href="' + v.url + '">' + btn + "</a></section>" +
+      (rel ? '<h2 class="mb-sec">Related calculator</h2><a class="mb-list mb-row" style="padding:0 20px" href="' + rel[1] + '">' + icon(rel[2]) + '<span class="mb-rl">' + rel[0] + "</span>" + I.chev + "</a>" : "") +
+      '<nav class="mb-plainlist" aria-label="More">' + plain("/profile/?view=results", "Saved results", SAVE_IC) + "</nav>";
+  }
+
+  // the room, and two quiet lines from it to the daily targets
+  function mountRoom() {
+    var slot = root.querySelector(".mb-roomslot"); if (!slot) return;
+    var spec = window.BMCharacters.normalize(prof.character || {});
+    if (!room) { room = window.BMRoom.mount(spec); room.el.id = "pf-avatar"; } else room.set(spec);
+    slot.appendChild(room.el);
+    requestAnimationFrame(lines);
+  }
+  function lines() {
+    var hero = root.querySelector("#mb-hero"), svg = hero && hero.querySelector(".mb-lines"); if (!svg || !room) return;
+    var H = hero.getBoundingClientRect(), R = room.el.getBoundingClientRect(), d = "", dots = "";
+    var c = hero.querySelector(".mb-cal"), p = hero.querySelector(".mb-pro");
+    function pt(fx, fy) { return [R.left - H.left + R.width * fx, R.top - H.top + R.height * fy]; }
+    if (c) { var cb = c.getBoundingClientRect(), y = cb.top - H.top + 30, a = pt(.3, .62); d += "M0 " + y + "H" + (R.left - H.left + R.width * .05) + "L" + a[0] + " " + a[1]; dots += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="3.5"/>'; }
+    if (p) { var pb = p.getBoundingClientRect(), y2 = pb.top - H.top + 30, b = pt(.74, .4); d += "M" + H.width + " " + y2 + "H" + (R.left - H.left + R.width * .95) + "L" + b[0] + " " + b[1]; dots += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="3.5"/>'; }
+    svg.setAttribute("viewBox", "0 0 " + H.width + " " + H.height);
+    svg.innerHTML = '<path d="' + d + '"/>' + dots;
+  }
+  window.addEventListener("resize", function () { if (!VIEW) lines(); });
+
+  // ---------- Current goals (40) ----------
+  function goalsView() {
+    var tr = trendNow(), wg = prof.weight_goal, wu = prof.weight_goal_unit || weightUnit(), h = '<h1 class="mb-title">Current goals</h1>';
+    h += '<section class="mb-card mb-main"><div class="mb-kline"><h2 class="mb-k">Weight goal</h2><a href="/trending-weight-tracker/?view=goal" style="color:var(--mb-ink);text-decoration:underline;text-underline-offset:4px">' + (wg != null || prof.goal_range_low != null ? "Edit" : "Set") + "</a></div>";
+    if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
+      h += '<div class="mb-big" style="margin-top:14px">' + one(+prof.goal_range_low) + "&ndash;" + one(+prof.goal_range_high) + "<small>" + esc(wu) + "</small></div><p class=\"mb-note\">Keep your trend weight inside this range.</p>";
+    } else if (wg != null) {
+      h += '<div class="mb-big" style="margin-top:14px">' + esc(P.fmtNum(+wg, Math.abs(wg - Math.round(wg)) > 1e-9 ? 1 : 0)) + "<small>" + esc(wu) + "</small></div>";
+      if (tr) {
+        var gap = P.toUnit(+wg, wu, tr.unit) - tr.value, pw = tr.perWeek, toward = pw != null && Math.abs(pw) >= 0.05 && (gap < 0) === (pw < 0);
+        h += '<p class="mb-note">' + one(Math.abs(gap)) + " " + tr.unit + " from your current trend weight.</p>" +
+          '<div class="mb-kline" style="border-top:1px solid var(--mb-edge);margin-top:14px;padding-top:12px"><span class="mb-note" style="margin:0;color:var(--mb-ink)">Current pace</span><span class="mb-note" style="margin:0;color:var(--mb-ink)">' +
+          (pw == null ? "Not yet" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week") + "</span></div>";
+        if (toward) {
+          var weeks = Math.abs(gap / pw), when = new Date(Date.now() + weeks * 7 * 864e5);
+          var part = when.getDate() <= 10 ? "Early" : when.getDate() <= 20 ? "Mid" : "Late";
+          h += '<div class="mb-kline"><span class="mb-note" style="margin:6px 0 0;color:var(--mb-ink)">Estimated arrival</span><span class="mb-note" style="margin:6px 0 0;color:var(--mb-ink)">' + part + " " + when.toLocaleDateString("en-US", { month: "long" }) + "</span></div>" +
+            '<p class="mb-note" style="font-size:17px">If this pace continues. This estimate changes as you log more weigh-ins.</p>';
+        } else h += '<p class="mb-note" style="font-size:17px">An arrival estimate appears once your trend is moving toward the goal.</p>';
+      } else h += '<p class="mb-note">Log a few weigh-ins to see how far you are from it.</p>';
+    } else h += '<p class="mb-note">No weight goal yet. Set one in the weight tracker.</p>';
+    h += '<a class="mb-btn" href="/trending-weight-tracker/">Open weight tracker</a></section>';
+    var cal = latest("tdee"), pro = latest("protein");
+    h += '<h2 class="mb-sec">Daily targets</h2><div class="mb-list">' +
+      (cal ? targetRow(cal) : '<a class="mb-row" href="/calorie-calculator-tdee/">' + icon("tdee") + '<span class="mb-rl">Calorie goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
+      (pro ? targetRow(pro) : '<a class="mb-row" href="/protein-calculator-1/">' + icon("protein") + '<span class="mb-rl">Protein goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
+      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>';
+    return h;
+  }
+  function targetRow(v) { return '<a class="mb-row" href="' + v.url + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + "<small>" + esc(P.day(v.date)) + '</small></span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</a>"; }
+
+  // ---------- Saved results (41) ----------
+  var filter = "all";
+  function resultsView() {
+    var vs = views().filter(function (v) { return filter === "all" || CALC[v.key].group === filter; }), h = '<h1 class="mb-title">Saved results</h1>';
+    h += '<div class="mb-seg" role="group" aria-label="Show">' + [["all", "All"], ["nutrition", "Nutrition"], ["training", "Training"]].map(function (f) {
+      return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
+    var month = null, open = false;
+    vs.forEach(function (v) {
+      var m = v.date.toLocaleDateString("en-US", { month: "long", year: v.date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
+      if (m !== month) { if (open) h += "</div>"; h += '<h2 class="mb-sec">' + esc(m) + '</h2><div class="mb-list">'; month = m; open = true; }
+      h += '<button type="button" class="mb-row" data-res="' + esc(v.row.id) + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + "<small>" + esc(P.day(v.date)) + '</small></span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</button>";
     });
-    sheet.innerHTML = html + "</ol>";
+    if (open) h += "</div>";
+    if (!vs.length) h += '<p class="mb-note" style="margin-top:18px">' + (filter === "all" ? "Nothing saved yet." : "No " + filter + " results saved yet.") + "</p>";
+    h += '<section class="mb-card" style="margin-top:22px"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;display:flex;gap:10px;align-items:center">' + SAVE_IC + 'Keep a result</h2>' +
+      '<p class="mb-note">Use Save in any calculator to find that result here later.</p><p style="margin:12px 0 0"><a class="mb-link" href="/" style="text-decoration:none">Browse calculators &rsaquo;</a></p></section>';
+    return h;
   }
-  function confirmText(e) {
-    if (e.log) return "Delete the weight you logged on " + P.day(e.date, true) + "?";
-    var r = e.row, also = STATS.filter(function (s) { return s.entries({ rows: [r], weights: [] }).length; }).map(function (s) { return s.label.toLowerCase(); });
-    GOALS.concat(EXTRAS).forEach(function (g) { if (g.entries({ rows: [r], weights: [] }).length) also.push(g.label.toLowerCase()); });
-    return "Delete the " + CALC[r.calculator].name + " save from " + P.day(e.date, true) + "?" +
-      (also.length > 1 ? " It also removes this save's " + also.join(", ") + "." : "");
-  }
-  var TRASH = '<svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h-2zM1 1h6v1h-6zM2 2h4v6h-4zM3 3v4h2v-4z"/></svg>';
-  function onSheetClick(e) {
-    if (e.target === sheet) { sheet.close(); return; }      // tap outside the panel
-    var b = e.target.closest && e.target.closest("button"); if (!b) return;
-    var li = b.closest("[data-id]"), id = li && li.dataset.id;
-    if (b.dataset.act === "close") sheet.close();
-    if (b.dataset.act === "del") { confirmId = id; drawHistory(); }
-    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); }
-    if (b.dataset.act === "del-yes") {
+  function openResult(id) {
+    var r = data.rows.filter(function (x) { return x.id === id; })[0], v = r && view(r); if (!v) return;
+    var inputs = [], i = r.inputs || {};
+    if (i.weight != null && r.calculator !== "one_rep_max") inputs.push(i.weight + " " + unitOf(i));
+    if (i.bf != null) inputs.push(i.bf + "% body fat");
+    if (i.age != null) inputs.push("age " + i.age);
+    var sh = M.sheet('<div class="mb-big" style="margin-top:18px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
+      '<p class="mb-note">Saved ' + esc(P.day(v.date, true)) + (v.based ? " · " + esc(v.based) : "") + "</p>" +
+      (inputs.length ? '<p class="mb-note">Based on ' + esc(inputs.join(" · ")) + "</p>" : "") +
+      '<a class="mb-btn" href="' + v.url + '">Open the calculator</a>' +
+      '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del-res">Delete this result</button></p>', { title: v.label });
+    sh.el.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-act='del-res']"); if (!b) return;
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete it"; return; }
       b.disabled = true;
-      var table = id.slice(0, 1) === "w" ? "weight_log" : "saved_results", rid = id.slice(2);
-      A.client().then(function (c) { return c.from(table).delete().eq("id", rid); }).then(function (r) {
-        if (r.error) throw r.error;
-        if (table === "weight_log") data.weights = data.weights.filter(function (w) { return w.id !== rid; });
-        else data.rows = data.rows.filter(function (x) { return x.id !== rid; });
-        confirmId = null; render(); drawHistory(); A.toast("Deleted.");
-      }).catch(function () { b.disabled = false; A.toast("Couldn't delete that. Try again."); });
-    }
-  }
-
-  // ---------- log measurements (test site): loads the sheet's code the first time ----------
-  var measureLoad = null;
-  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  function openMeasure(opts) {
-    if (!A.staging) return;
-    measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
-    measureLoad.then(function () { window.BMMeasurePanel.open(A, opts); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
-  }
-
-  // ---------- log today's weight ----------
-  var logDlg = null;
-  function openLog() {
-    if (!logDlg) {
-      logDlg = document.createElement("dialog"); logDlg.className = "pf-sheet ph-no-capture"; document.body.appendChild(logDlg);
-      logDlg.addEventListener("click", function (e) {
-        if (e.target === logDlg) return logDlg.close();
-        var b = e.target.closest && e.target.closest("button");
-        if (b && b.dataset.act === "close") logDlg.close();
-      });
-      logDlg.addEventListener("submit", function (e) { e.preventDefault(); saveWeight(); });
-    }
-    var last = sorted(STATS[0].entries(data))[0], unit = last ? last.unit : (prof.weight_goal_unit || "lb");
-    var today = data.weights.filter(function (w) { return w.logged_on === P.todayISO(); })[0];
-    logDlg.innerHTML = '<div class="pf-sheet-h"><h2>Log today&rsquo;s weight</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
-      '<form class="pf-goalform"><label for="pf-w-in">Weight today, ' + esc(P.day(new Date(), true)) + '</label><div class="pf-inrow">' +
-      '<input id="pf-w-in" type="number" inputmode="decimal" min="1" max="1499" step="0.1" required value="' + (today ? esc(today.weight) : "") + '">' +
-      '<select id="pf-w-unit" aria-label="Unit"><option value="lb"' + (unit === "lb" ? " selected" : "") + '>lb</option><option value="kg"' + (unit === "kg" ? " selected" : "") + ">kg</option></select></div>" +
-      (today ? '<p class="pf-note">You already logged ' + esc(today.weight + " " + today.unit) + " today. Saving replaces it.</p>" : "") +
-      '<div class="pf-btns"><button type="submit" class="btn pf-btn">Save</button></div><p class="pf-err" role="alert" hidden></p></form>';
-    logDlg.showModal();
-    logDlg.querySelector("#pf-w-in").focus();
-  }
-  function saveWeight() {
-    var v = parseFloat(logDlg.querySelector("#pf-w-in").value), unit = logDlg.querySelector("#pf-w-unit").value;
-    var err = logDlg.querySelector(".pf-err"), btn = logDlg.querySelector("button[type=submit]");
-    if (!(v > 0 && v < 1500)) { err.hidden = false; err.textContent = "Enter your weight."; return; }
-    btn.disabled = true; av && av.effort(true);
-    var row = { user_id: A.user().id, logged_on: P.todayISO(), weight: Math.round(v * 10) / 10, unit: unit };
-    A.client().then(function (c) { return c.from("weight_log").upsert(row, { onConflict: "user_id,logged_on" }).select("id, logged_on, weight, unit"); }).then(function (r) {
-      if (r.error) throw r.error;
-      var saved = (r.data && r.data[0]) || row;
-      data.weights = data.weights.filter(function (w) { return w.logged_on !== saved.logged_on; }).concat([saved]);
-      logDlg.close(); render(); afterAction();
-      A.toast("Weight logged.");
-      if (A.xpCheck) A.xpCheck("Weight logged");          // test site: "+10 XP · Weight logged" when it earned some
-    }).catch(function () {
-      av && av.effort(false); btn.disabled = false; err.hidden = false; err.textContent = "Couldn't save just now. Try again.";
+      A.client().then(function (c) { return c.from("saved_results").delete().eq("id", id); }).then(function (res) {
+        if (res.error) throw res.error;
+        data.rows = data.rows.filter(function (x) { return x.id !== id; }); sh.close(); render(); A.toast("Deleted.");
+      }).catch(function () { b.disabled = false; b.textContent = "Couldn't delete it. Try again."; });
     });
   }
 
-  // After something the person did: surprised if a "?" got filled for the first time, otherwise happy.
-  function afterAction() {
-    if (!checkFirstFills()) av && av.happy();
+  // ---------- Settings (43) and Privacy & support (44) ----------
+  function settingsView() {
+    var u = A.user(), how = (u.app_metadata && u.app_metadata.provider) === "google" ? "Signed in with Google" : "Signed in with email", wu = prof.preferred_unit || weightUnit();
+    return '<h1 class="mb-title">Settings</h1><div style="display:flex;align-items:center;gap:14px;margin:0 0 18px"><div class="mb-setav" style="width:52px;height:64px"></div>' +
+      '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" style="margin:2px 0 0;font-size:18px">' + how + "</div></div></div>" +
+      '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
+      '<a class="mb-row" href="/profile/character/">' + PEN_IC + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=goals">' + GOAL_IC + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
+      '<div class="mb-row" style="cursor:default">' + M.ICON.weight.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
+      '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
+      '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
+      '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.gear.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
+      '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
+      '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
   }
-  function checkFirstFills() {
-    var seen = prof.seen_stats || [], now = STATS.filter(function (s) { return s.entries(data).length; }).map(function (s) { return s.key; });
-    var fresh = now.filter(function (k) { return seen.indexOf(k) < 0; });
-    if (!fresh.length) return false;
-    prof.seen_stats = seen.concat(fresh);
-    P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {});
-    return false;                                      // remembered, but no "surprised" face on the profile
+  function mountSettingsAvatar() {
+    var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
+    try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 64, expression: "neutral" }); } catch (e) {}
+  }
+  function privacyView() {
+    return '<h1 class="mb-title">Privacy &amp; support</h1><section class="mb-card mb-main"><h2 class="mb-k">What gets saved?</h2>' +
+      '<p class="mb-note" style="color:var(--mb-ink)">Your saved results include the numbers you entered, the result and its date. Weight history includes entries, dates and any notes you add.</p>' +
+      '<hr style="border:0;border-top:1px solid var(--mb-edge);margin:18px 0"><h2 class="mb-k">Your choices</h2>' +
+      '<p class="mb-note" style="color:var(--mb-ink)">You can use every calculator without an account. In your profile, you can review saved results, export weigh-ins and manage your account.</p>' +
+      '<p style="margin:14px 0 0"><a class="mb-link" href="/privacy/">Read the full privacy policy</a></p></section>' +
+      '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Account settings</span>' + I.chev + "</a></div>" +
+      '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
-  // ---------- weight goal ----------
-  function saveGoal(form) {
-    var v = parseFloat(form.querySelector("#pf-goal-in").value), u = form.querySelector("#pf-goal-unit").value;
-    if (!(v > 0 && v < 1500)) { form.querySelector("#pf-goal-in").focus(); return; }
-    setGoal(Math.round(v * 10) / 10, u);
-  }
-  function setGoal(v, u) {
-    av && av.effort(true);
-    var patch = v == null ? { weight_goal: null, weight_goal_unit: null, goal_mode: null, goal_start: null, milestone_step: null, goal_range_low: null, goal_range_high: null }
-      : { weight_goal: v, weight_goal_unit: u, goal_range_low: null, goal_range_high: null };
-    P.saveProfile(A, patch).then(function () {
-      prof.weight_goal = v; prof.weight_goal_unit = u; ui.editingGoal = false; render();
-      av && av.happy(); A.toast(v == null ? "Weight goal removed." : "Weight goal saved.");
-    }).catch(function () { av && av.effort(false); A.toast("Couldn't save the goal. Try again."); });
-  }
-
-  // ---------- delete account ----------
-  var delDlg = null;
+  // ---------- delete account (unchanged behaviour: type DELETE, then everything is removed) ----------
   function openDelete() {
-    if (!delDlg) {
-      delDlg = document.createElement("dialog"); delDlg.className = "pf-sheet ph-no-capture"; document.body.appendChild(delDlg);
-      delDlg.addEventListener("click", function (e) {
-        if (e.target === delDlg) return delDlg.close();
-        var b = e.target.closest && e.target.closest("button"); if (!b) return;
-        if (b.dataset.act === "close") delDlg.close();
-        if (b.dataset.act === "acct-yes") deleteAccount(b);
-      });
-      delDlg.addEventListener("input", function (e) {
-        if (e.target.id === "pf-confirm") delDlg.querySelector("[data-act=acct-yes]").disabled = e.target.value.trim().toUpperCase() !== "DELETE";
-      });
-    }
-    delDlg.innerHTML = '<div class="pf-sheet-h"><h2>Delete my account</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
-      '<div class="pf-zap"><p><b>This permanently deletes your account and everything in it:</b> saved results, your weight log, your weight goal and your character. It can&rsquo;t be undone.</p>' +
-      '<label for="pf-confirm">Type <b>DELETE</b> to confirm</label>' +
-      '<input id="pf-confirm" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">' +
-      '<div class="pf-btns"><button type="button" class="pf-mini pf-danger" data-act="acct-yes" disabled>Delete my account</button>' +
-      '<button type="button" class="pf-mini" data-act="close">Cancel</button></div><p class="pf-err" role="alert" hidden></p></div>';
-    delDlg.showModal();
-    delDlg.querySelector("#pf-confirm").focus();
+    var sh = M.sheet('<div class="pf-zap"><p class="mb-body"><b>This permanently deletes your account and everything in it:</b> saved results, your weight log, your weight goal and your character. It can&rsquo;t be undone.</p>' +
+      '<label class="mb-nl" for="pf-confirm" style="display:block">Type DELETE to confirm</label>' +
+      '<input id="pf-confirm" class="mb-note-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">' +
+      '<button type="button" class="mb-btn" data-act="acct-yes" disabled style="background:#f3d6dc;box-shadow:0 4px 0 #d9a3ae">Delete my account</button>' +
+      '<p class="mb-err" role="alert" hidden></p></div>', { title: "Delete my account" });
+    var d = sh.el;
+    d.addEventListener("input", function (e) { if (e.target.id === "pf-confirm") d.querySelector("[data-act=acct-yes]").disabled = e.target.value.trim().toUpperCase() !== "DELETE"; });
+    d.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-act=acct-yes]"); if (b) deleteAccount(b, d); });
   }
-  // Progress photo files (test site) live in Storage, which SQL can't delete: remove the account's folder first.
-  // If that fails, the account isn't deleted either (nothing is left half done).
-  function wipePhotos(c) {
+  function wipePhotos(c) {                                // progress photo files (test site) live in Storage: remove them first
     if (!A.staging || !c.storage) return Promise.resolve();
     var bucket = c.storage.from("progress-photos"), uid = A.user().id;
     function round() {
@@ -457,7 +381,7 @@
     }
     return round();
   }
-  function deleteAccount(btn) {
+  function deleteAccount(btn, d) {
     btn.disabled = true; btn.textContent = "Deleting…";
     A.client().then(function (c) {
       return wipePhotos(c).then(function () { return c.rpc("delete_my_account"); }).then(function (r) {
@@ -468,46 +392,82 @@
       });
     }).then(function () { location.replace("/"); }).catch(function () {
       btn.disabled = false; btn.textContent = "Delete my account";
-      var m = delDlg.querySelector(".pf-err"); m.hidden = false;
+      var m = d.querySelector(".mb-err"); m.hidden = false;
       m.textContent = "Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.";
     });
   }
 
   // ---------- events ----------
   root.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-act], [data-hist]");
+    var t = e.target.closest && e.target.closest("[data-act], [data-res], [data-filter], [data-unit]");
     if (!t || !A) return;
-    if (t.dataset.hist) return openHistory(t.dataset.hist);
+    if (t.dataset.res) return openResult(t.dataset.res);
+    if (t.dataset.filter) { filter = t.dataset.filter; render(); return; }
+    if (t.dataset.unit) {
+      var u = t.dataset.unit; prof.preferred_unit = u; render();
+      S.saveSettings({ preferred_unit: u }).then(function () { A.toast("Weights will show in " + u + "."); }, function () { A.toast("Couldn't save that. Try again."); });
+      return;
+    }
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
-    if (act === "log") openLog();
-    if (act === "measure") openMeasure();
-    if (act === "goal-edit") { ui.editingGoal = true; render(); var i = root.querySelector("#pf-goal-in"); if (i) i.focus(); }
-    if (act === "goal-cancel") { ui.editingGoal = false; render(); }
-    if (act === "goal-clear") setGoal(null, null);
-    if (act === "out") { t.disabled = true; A.signOut().then(function () { A.toast("Signed out."); }); }
+    if (act === "log") {
+      var wasEmpty = !S.entries.length;
+      M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: prof.preferred_unit || weightUnit(),
+        onSaved: function () {
+          if (room && room.happy) room.happy();
+          flash = wasEmpty ? { kind: "first" } : null;
+          render(); A.toast("Weight logged."); afterLog();
+        },
+        onDeleted: function () { flash = null; render(); } });
+    }
+    if (act === "out") { t.disabled = true; A.signOut().then(function () { A.toast("Signed out."); location.href = "/"; }); }
     if (act === "delete") openDelete();
   });
-  root.addEventListener("submit", function (e) {
-    if (e.target.dataset.form === "goal") { e.preventDefault(); saveGoal(e.target); }
-  });
+  function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
+    var seen = prof.seen_stats || [];
+    if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
+  }
+
+  // the habits summary (allowlisted testers on the test database only): today's habits done, from the habit tables
+  function loadScript(src) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
+  function loadHabits() {
+    return M.habitsAllowed(A).then(function (ok) {
+      habitsOk = ok;
+      if (!ok) return;
+      var t = P.todayISO();
+      return (window.HabitLogic ? Promise.resolve() : loadScript("/assets/js/habits/logic.js")).then(function () {
+        return A.client();
+      }).then(function (c) {
+        return Promise.all([c.from("habits").select("*"), c.from("habit_revisions").select("*"), c.from("habit_entries").select("*").eq("local_date", t)]);
+      }).then(function (r) {
+        if (r.some(function (x) { return x.error; })) return;
+        var L = window.HabitLogic, sum = L.daySummary((r[0].data || []).filter(function (h) { return !h.archived_at; }), r[1].data || [], L.index(r[2].data || []), t, t);
+        habits = { done: sum.done, total: sum.total };
+        if (!sum.total) habits = null;
+      }, function () {});
+    });
+  }
 
   var lastUser = null;
   function start2() {
     load().then(function () {
-      render(); checkFirstFills();
-      var q = new URLSearchParams(location.search);       // /profile/?open=measurements (from the old measurements link)
-      if (q.get("open") === "measurements") { history.replaceState(history.state, "", location.pathname); openMeasure(); }
-      var saved = false;                               // just saved the character on the customize screen: happy
+      var q = new URLSearchParams(location.search);
+      try {                                               // one-shot: a result just saved on a calculator (12, 18, 20)
+        var js = JSON.parse(sessionStorage.getItem("bm.justSaved") || "null"); sessionStorage.removeItem("bm.justSaved");
+        if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) flash = { kind: "saved", calculator: js.calculator };
+      } catch (e) {}
+      render();
+      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); }
+      var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
-      if (saved && av) av.happy();
-    })
-      .catch(function () { state = "error"; render(); });
+      if (saved && room && room.happy) room.happy();
+      loadHabits().then(function () { if (habitsOk && !VIEW) render(); });
+    }).catch(function () { state = "error"; render(); });
   }
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== lastUser) { state = "loading"; render(); start2(); }
-    if (!uid) { state = "loading"; if (sheet && sheet.open) sheet.close(); }
+    if (uid && uid !== lastUser) { state = "loading"; flash = null; render(); start2(); }
+    if (!uid) state = "loading";
     lastUser = uid;
     if (!uid || state !== "loading") render();
   }
