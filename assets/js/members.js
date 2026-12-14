@@ -187,6 +187,65 @@
     return sh;
   }
 
+  // ---------- the small chart grows into Weight, and back (mockup 49) ----------
+  // The page being left records its card (box, plot box, markup); the page arriving draws an overlay at that box and
+  // moves it, with the 30-day path, to its own card on one 860 ms clock: motion 6t^5-15t^4+10t^3, opacity 3t^2-2t^3.
+  // The leaving card's details fade out in the first 400 ms; the arriving card's detail fades in from 450 to 950 ms.
+  var GROW = "bm.grow";
+  function boxOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  var marked = null;                                      // the card on this page right now (re-renders replace it)
+  function growMark(kind, card, plot) {
+    if (!card) return;
+    var first = !marked; marked = { kind: kind, card: card, plot: plot };
+    if (!first) return;
+    function save() {
+      var m = marked; if (!m || !m.card.isConnected) return;
+      var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // scrolled away: no grow
+      try { sessionStorage.setItem(GROW, JSON.stringify({ kind: m.kind, t: Date.now(), card: boxOf(m.card), plot: m.plot ? boxOf(m.plot) : null, html: m.card.outerHTML.slice(0, 60000) })); } catch (e) {}
+    }
+    window.addEventListener("pageswap", save);
+    window.addEventListener("pagehide", save);            // browsers without page-swap events
+  }
+  function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
+  function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function growIn(kind, card, plot) {
+    var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); sessionStorage.removeItem(GROW); } catch (e) {}
+    if (!g || !card || g.kind === kind || Date.now() - g.t > 4000 || reduced) return;
+    var to = boxOf(card), toPlot = plot ? boxOf(plot) : to, from = g.card, fromPlot = g.plot || g.card;
+    if (!(to.w > 0 && from.w > 0)) return;
+    var ov = document.createElement("div"); ov.className = "mb-grow"; ov.setAttribute("aria-hidden", "true");
+    // Into Weight: the profile card's own details fade out over the first 400 ms. Back to Profile: the big chart is gone
+    // with its page, so the 30-day line (the profile's own) travels back from where the chart was.
+    var old = document.createElement("div"); old.className = "mb-grow-old";
+    if (kind === "weight") {
+      old.innerHTML = g.html;
+      var oldCard = old.firstElementChild; if (oldCard) { oldCard.removeAttribute("id"); oldCard.style.margin = "0"; oldCard.style.width = from.w + "px"; }
+    }
+    ov.appendChild(old);
+    var pathSrc = (kind === "weight" ? old.querySelector(".mb-spark") : card.querySelector(".mb-spark")) || null, line = null;
+    if (pathSrc) { line = pathSrc.cloneNode(true); line.classList.add("mb-grow-line"); if (kind === "weight") pathSrc.style.visibility = "hidden"; ov.appendChild(line); }
+    document.body.appendChild(ov);
+    card.style.opacity = "0";
+    var N = 48, frames = [], lineFrames = [], D = 860;
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, e = ease5(t);
+      var x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e, w = from.w + (to.w - from.w) * e, h = from.h + (to.h - from.h) * e;
+      frames.push({ offset: t, transform: "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px)", width: w.toFixed(2) + "px", height: h.toFixed(2) + "px" });
+      if (line) {
+        var px = fromPlot.x + (toPlot.x - fromPlot.x) * e, py = fromPlot.y + (toPlot.y - fromPlot.y) * e, pw = fromPlot.w + (toPlot.w - fromPlot.w) * e, ph = fromPlot.h + (toPlot.h - fromPlot.h) * e;
+        lineFrames.push({ offset: t, transform: "translate(" + (px - x).toFixed(2) + "px," + (py - y).toFixed(2) + "px)", width: pw.toFixed(2) + "px", height: ph.toFixed(2) + "px", opacity: String(1 - ease3((t * D - 450) / 500)) });
+      }
+    }
+    var a = ov.animate(frames, { duration: D, easing: "linear", fill: "both" });
+    old.animate([{ opacity: 1 }, { opacity: 0, offset: 400 / D }, { opacity: 0 }], { duration: D, easing: "linear", fill: "both" });
+    if (line) line.animate(lineFrames, { duration: D, easing: "linear", fill: "both" });
+    var fadeK = []; for (var k = 0; k <= 20; k++) { var tt = 450 + 500 * k / 20; fadeK.push({ offset: k / 20, opacity: String(ease3((tt - 450) / 500)) }); }
+    var f = card.animate(fadeK, { duration: 500, delay: 450, easing: "linear", fill: "both" });
+    function done() { ov.remove(); card.style.opacity = ""; try { f.cancel(); } catch (e) {} }
+    f.finished.then(done, done);
+    window.addEventListener("pagehide", done, { once: true });
+  }
+
   // ---------- the calculator directory (home page, mockup 9): the eight tools stay together; members get My tools ----------
   function homeTools(A) {
     var tiles = document.querySelector("main.home .tiles");
@@ -209,5 +268,5 @@
     document.addEventListener("bm:auth-change", onA);
   }
 
-  window.BMMembers = { shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, ICON: ICON };
+  window.BMMembers = { shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
 })();

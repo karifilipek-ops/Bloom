@@ -156,6 +156,11 @@
   }
   function shell(view, main, aside) {
     var cur = view === "habit" || view === "new" || view === "edit" || view === "setup" ? (view === "setup" ? "reminders" : "today") : view;
+    if (S.member && (view === "today" || view === "progress")) {       // mockup 30: Habits, + ADD, Today | Progress
+      main = '<div class="mb-titlerow mb-hbtop"><h1 class="mb-title">Habits</h1><a class="mb-addbtn" href="' + href({ view: "new" }) + '" data-nav="new">+ Add</a></div>' +
+        '<nav class="mb-seg mb-hbseg" aria-label="Habits"><a href="' + href({}) + '" data-nav="today"' + (view === "today" ? ' aria-current="page"' : "") + ">Today</a>" +
+        '<a href="' + href({ view: "progress" }) + '" data-nav="progress"' + (view === "progress" ? ' aria-current="page"' : "") + ">Progress</a></nav>" + main;
+    }
     document.body.classList.toggle("hb-form-view", view === "new" || view === "edit");
     root.classList.remove("hb-gated");
     root.classList.toggle("hb-wide-off", !aside);
@@ -1139,6 +1144,9 @@
     root.innerHTML = '<p class="hb-loading" role="status">Loading&hellip;</p>';
     D.me().then(function (me) {
       if (!me || !me.tester) { booting = false; renderNoAccess(); return; }
+      // members beta: an allowlisted tester sees Habits as the fourth tab (the shared tab bar replaces this page's own)
+      S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname));
+      if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
       return P.claimOwner(u.id).then(function (switched) {
         if (switched) toast("This device was disconnected from the previous account.");
         if (!me.settings) return D.saveSettings(L.deviceTz(), false, false).then(function (m2) { applyMe(m2); });

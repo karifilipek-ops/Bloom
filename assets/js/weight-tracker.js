@@ -111,6 +111,8 @@
     }
     root.innerHTML = '<div class="mb-page wt-member">' + h + "</div>";
     afterRender();
+    var wcd = root.querySelector("#mb-wchart");
+    if (wcd) { var plot = wcd.querySelector(".wt-chart svg") || wcd.querySelector(".wt-chart"); M.growIn("weight", wcd, plot); M.growMark("weight", wcd, plot); }
     var go = null; try { go = sessionStorage.getItem("bm.afterSignin"); sessionStorage.removeItem("bm.afterSignin"); } catch (e) {}
     if (go === "weight-first" && !n && !VIEW) openSheet(null, "first");   // Start tracking free: signed in, straight to the first weigh-in
   }

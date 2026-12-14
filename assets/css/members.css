@@ -277,3 +277,17 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
   color: #1d1b2e; text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
 .mb-mt span { flex: 1; }
 html.mb-on main.home { padding-bottom: 12px; }
+/* the card that grows between Profile and Weight */
+.mb-grow { position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none; background: #fff; border: 1px solid #1d1b2e; border-radius: 17px; box-shadow: 0 5px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; }
+.mb-grow-old { position: absolute; left: 0; top: 0; }
+.mb-grow-old > * { border: 0 !important; box-shadow: none !important; background: none !important; }
+.mb-grow .mb-grow-line { position: absolute; left: 0; top: 0; min-width: 0; flex: none; }
+/* Habits as the fourth tab (allowlisted testers only): the shared tab bar replaces its own */
+body.hb-member .hb-tabs, body.hb-member .hb-side { display: none !important; }
+body.hb-member .hb-head { display: none; }
+.mb-hbtop { margin-top: 6px; }
+.mb-addbtn { display: inline-flex; align-items: center; min-height: 47px; padding: 0 18px; background: #bcb2f6; border: 1px solid #1d1b2e; border-radius: 10px; box-shadow: 0 4px 0 #8f84d6;
+  font-family: var(--vt-native); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: #1d1b2e; text-decoration: none; }
+.mb-hbseg { margin: 0 0 18px; }
+.mb-hbseg a { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #5d5a78; text-decoration: none; }
+.mb-hbseg a[aria-current="page"] { background: #fff; color: #1d1b2e; box-shadow: 0 2px 0 #c9cbe6; }

@@ -117,6 +117,8 @@
     if (VIEW === "settings") return draw(settingsView(), mountSettingsAvatar);
     if (VIEW === "privacy") return draw(privacyView());
     draw(homeView(), mountRoom);
+    var wc = root.querySelector("#mb-wcard");
+    if (wc) { M.growMark("profile", wc, wc.querySelector(".mb-spark")); M.growIn("profile", wc, wc.querySelector(".mb-spark")); }
   }
   function draw(html, after) {
     root.innerHTML = '<div class="mb-page">' + html + "</div>";

@@ -766,8 +766,9 @@
         } else add(el, d);
         d = i === 0 ? 450 : d + 180;   // the hero gets a head start
       });
+      var growing = false; try { growing = !!sessionStorage.getItem("bm.grow"); } catch (e) {}   // members: the card grows instead
       seq.forEach(function (s) {
-        if (!s[0].animate) return;
+        if (!s[0].animate || growing) return;
         if (!calm && s[0].matches("main.home > .hero-box") && s[0].querySelector("canvas[data-bm-sky-duo]")) return;   // Sky Duo draws its own entrance
         s[0].animate(
           calm ? [{ opacity: 0 }, { opacity: 1 }]

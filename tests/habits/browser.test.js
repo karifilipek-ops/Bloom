@@ -72,7 +72,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const ctx = await b.newContext({ ...PHONE }); const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
     await p.goto(BASE + "/habits/demo/"); await sleep(1500);
     ok(/Your habits/.test(await text(p, "#habits")) && /made-up data/.test(await text(p, ".hb-demo")), "demo page: Today with made-up data, clearly labelled");
-    await p.click(".hb-tabs a[data-nav=progress]"); await sleep(300);
+    await p.click(".hb-tabs a[data-nav=progress]:visible, .mb-hbseg a[data-nav=progress]:visible"); await sleep(300);
     ok(/\/habits\/demo\/\?view=progress$/.test(p.url()) && !errs.length, "demo page: navigation stays in the demo, no errors");
     await ctx.close(); }
 
@@ -127,7 +127,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 
   console.log("4. Creating and editing");
   { const { ctx, p } = await open(b, { conf: { push: "not_requested" } });
-    await p.click(".hb-add"); await sleep(300);
+    await p.click(".hb-add:visible, .mb-addbtn:visible"); await sleep(300);
     ok(await p.$$eval(".hb-templates button", (x) => x.length) === 19 && (await p.$$eval(".hb-tplh", (x) => x.map((e) => e.textContent).join(","))) === "Move,Fuel,Focus", "19 built-in habits in Move, Fuel and Focus");
     ok(await p.inputValue("#hb-name") === "Steps" && await p.inputValue("#hb-target") === "8000" && await p.inputValue("#hb-unit") === "steps", "Steps first: 8,000 steps a day, adjustable");
     await p.click(".hb-templates button:has-text('Mobility')");
