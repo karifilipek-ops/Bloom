@@ -34,8 +34,8 @@
     function state(ms, back) {
       var t = back ? 1 - clamp(ms / duration) : clamp(ms / duration);
       var e = function (a, b) { return smooth((t - a) / (b - a)); };
-      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), grid: 1 - e(.09, .56), fields: e(.30, .72),
-        nav: e(.33, .77), heading: e(.33, .77) * e(.64, .93), wave: e(.56, 1) };
+      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), grid: 1 - e(.10, .46), fields: e(.38, .73),
+        nav: e(.70, .92), heading: e(.33, .77) * e(.64, .93), wave: e(.56, 1) };
     }
     function mix(a, b, p) { return a + (b - a) * p; }
     function box(a, b, p) { return { left: mix(a.left, b.left, p), top: mix(a.top, b.top, p), width: mix(a.width, b.width, p), height: mix(a.height, b.height, p) }; }
@@ -76,7 +76,7 @@
     else if (st.dir === "back" && here === "/") TRIP = "back";
     if (TRIP) { root.classList.add("bm-a", "bm-a-" + TRIP); root.classList.remove("nav-in", "from-home"); }   // the trip replaces the usual step-by-step entrance
   })();
-  function endTrip() { root.classList.remove("bm-a", "bm-a-in", "bm-a-back"); TRIP = null; }
+  function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back"); TRIP = null; }
 
   function home() { return document.querySelector("main.home .tiles"); }
   function head() { return document.querySelector("body.clean main.wrap > header.hero.sm > img.px"); }
@@ -157,6 +157,38 @@
   var named = [];
   function nm(el, name) { if (!el) return; el.style.viewTransitionName = name; el.style.viewTransitionClass = "bma"; named.push(el); }
   function unnameAll() { named.forEach(function (el) { el.style.viewTransitionName = ""; el.style.viewTransitionClass = ""; }); named = []; }
+  // The star and text float inside a stationary h1. Measure their shared offset at capture.
+  function homeFloatY() {
+    var word = document.querySelector("main.home > .brand > h1 > span");
+    if (!word) return 0;
+    try {
+      var tx = getComputedStyle(word).transform;
+      return tx && tx !== "none" ? new DOMMatrixReadOnly(tx).m42 : 0;
+    } catch (e) { return 0; }
+  }
+  // The old cross-document bitmap can have different glyph hinting. Start with
+  // the same SVG and text, painted at the outgoing size inside the LIVE mark.
+  // This decorative, inert layer never replaces the heading or the home link.
+  var startMark = null, markFX = [];
+  function clearStartMark() {
+    markFX.forEach(function (a) { a.cancel(); });
+    markFX.length = 0;
+    if (startMark) startMark.remove();
+    startMark = null;
+  }
+  function addStartMark() {
+    clearStartMark();
+    var mark = document.querySelector(TRIP === "back" ? "main.home > .brand > h1" : ".site-header .brand-mark");
+    if (!mark || !mark.animate || mark.children.length !== 2 ||
+        !mark.children[0].matches("svg") || !mark.children[1].matches("span") ||
+        mark.querySelector("[id]") || !window.CSS || !CSS.supports("scale", "1 1")) return;
+    var temp = document.createElement("i");
+    temp.className = "bm-source";
+    temp.setAttribute("aria-hidden", "true");
+    temp.setAttribute("inert", "");
+    [].forEach.call(mark.children, function (c) { temp.appendChild(c.cloneNode(true)); });
+    startMark = mark.appendChild(temp);
+  }
   function homeParts() {
     var p = document.querySelector("main.home > .panel");
     if (!p) return false;
@@ -195,7 +227,7 @@
       ? { path: norm(a.pathname), t: Date.now() } : null;
   }, true);
   window.addEventListener("pageswap", function (e) {
-    unprep(); unname(); unnameAll();
+    clearStartMark(); unprep(); unname(); unnameAll();
     if (!e.viewTransition || still) return;
     // a second tap can cancel this navigation; that is not an error worth reporting
     try { [e.viewTransition.ready, e.viewTransition.finished].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); } catch (err) {}
@@ -208,7 +240,7 @@
       if (tile && seen(tile.querySelector("img.ic") || tile)) el = tile.querySelector("img.ic") || tile;   // the tile's icon stays on its tile, leaving with the grid
       if (el) {
         r = el.getBoundingClientRect();
-        rec = { dir: "in", path: to, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: homeParts() ? 1 : 0 };
+        rec = { dir: "in", path: to, t: Date.now(), floatY: homeFloatY(), r: [r.left, r.top, r.width, r.height], a: homeParts() ? 1 : 0 };
         store.set(KEY, JSON.stringify(rec));
         store.set("bmHomeTrip", JSON.stringify({ path: to, filter: activeFilter(), y: window.scrollY || 0, t: Date.now() }));   // for the way back
       }
@@ -374,23 +406,50 @@
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
     play("bm-surface", function (r) { return { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" }; });
-    // the wordmark: one picture of it (the home one), scaled about its centre into the header's
-    play("brand", function (r) { return { transform: tr(r.mark.left, r.mark.top), width: px(r.mark.width), height: px(r.mark.height) }; });
-    // at the calculator end the scaled home picture hands over to the header's own crisp one in a short blend (no snap when the trip ends)
-    // the calculator's own crisp wordmark and the scaled home picture blend in the trip's calculator-end tenth (no snap at the end)
-    var calcPic = back ? "old" : "new", homePic = back ? "new" : "old", w0 = back ? 0 : .8, w1 = back ? .1 : .9, c0 = back ? 1 : 0;
-    [[calcPic, c0], [homePic, 1 - c0]].forEach(function (d) {
-      var k = [{ offset: 0, opacity: d[1] }, { offset: w0, opacity: d[1] }, { offset: w1, opacity: 1 - d[1] }, { offset: 1, opacity: 1 - d[1] }];
-      if (w0 === 0) k.splice(1, 1);
-      try { var a = root.animate(k, { pseudoElement: "::view-transition-" + d[0] + "(brand)", duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
+    // The two native text sizes differ by fractions of a glyph. Blend only through
+    // the middle of the move. At either end the visible art is at its native size.
+    var mark = startMark && startMark.parentNode;
+    if (!mark || !br.from.width || !br.to.width || !br.from.height || !br.to.height) throw Error("brand unavailable");
+    var homeY = back ? homeFloatY() : st.floatY;
+    if (!Number.isFinite(homeY)) homeY = 0;
+    var B = mark.getBoundingClientRect();
+    var parts = [].map.call(mark.children, function (node) {
+      var source = node === startMark, child = node.getBoundingClientRect();
+      var offset = !source && back ? homeY : 0;
+      return { node: node, source: source, base: source ? br.from : br.to, offset: offset,
+        origin: (B.left - child.left) + "px " + (B.top - child.top + offset) + "px" };
     });
-    // what rides the surface: the home chooser leaves up through its top edge, the calculator's first panel arrives
-    // from just below its final place; both are clipped to the moving shell
+    // Cache the local drawing size. The group transform times the local scale
+    // always equals the original path, including during the blend. No resize,
+    // layout read, bitmap switch or second easing curve as the wordmark settles.
+    rows.forEach(function (r) {
+      var p = M.smooth((r.offset - (back ? .43 : .35)) / .22);
+      r.ink = { p: p, w: br.from.width + (br.to.width - br.from.width) * p,
+        h: br.from.height + (br.to.height - br.from.height) * p };
+    });
+    play("brand", function (r) {
+      var sx = r.mark.width / r.ink.w, sy = r.mark.height / r.ink.h;
+      var y = r.mark.top + homeY * (1 - r.brand);
+      return { transform: "translate(" + r.mark.left.toFixed(5) + "px," + y.toFixed(5) +
+        "px) scale(" + sx.toFixed(7) + "," + sy.toFixed(7) + ")" };
+    });
+    parts.forEach(function (part) {
+      var k = rows.map(function (r) {
+        var sx = r.ink.w / part.base.width, sy = r.ink.h / part.base.height;
+        return { offset: r.offset, opacity: part.source ? 1 - r.ink.p : r.ink.p,
+          transformOrigin: part.origin, scale: sx.toFixed(7) + " " + sy.toFixed(7),
+          translate: "0px " + (-part.offset * sy).toFixed(5) + "px" };
+      });
+      var a = part.node.animate(k, { duration: M.duration, easing: "linear", fill: "both" });
+      markFX.push(a);
+      a.startTime = t0;
+    });
+    // Keep the chooser heading inside its panel as the contents change.
     function ride(n, home_, clip) {
       var R = rest(n); if (!R) return;
       var base = home_ ? homePanel : calcPanel, bx = base.left + base.width / 2;
       play(n, function (r) {
-        var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -80 * r.surface : 42 * (1 - r.fields));
+        var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -12 * (1 - r.grid) : 42 * (1 - r.fields));
         var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
         if (clip) {
           var top = Math.max(0, r.panel.top - y), bot = Math.max(0, y + R.height - (r.panel.top + r.panel.height));
@@ -402,25 +461,29 @@
     for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
     ride(pageName(st.path), false, false);               // the rest of the calculator follows the same edge (no second wave)
     // the tagline and figures recede
-    [["bm-tag", 55, 1], ["bm-figs", 69, .92]].forEach(function (d) {
+    [["bm-tag", 0, 1], ["bm-figs", 69, .92]].forEach(function (d) {
       var R = rest(d[0]); if (!R) return;
       play(d[0], function (r) { var k = 1 - (1 - d[2]) * r.surface;
-        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top - d[1] * r.surface + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(r.figures) }; });
+        var shift = d[0] === "bm-tag" ? r.mark.top + r.mark.height - homeMark.top - homeMark.height : -d[1] * r.surface;
+        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top + shift + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(r.figures) }; });
     });
     // the calculator's menu
     var nv = rest("navtab");
-    if (nv) play("navtab", function (r) { return { transform: tr(nv.left, nv.top + 8 * (1 - r.nav)), opacity: String(r.nav) }; });
+    if (nv) play("navtab", function (r) {
+      var gap = nv.top - (r.mark.top + r.mark.height);
+      var menu = r.nav * M.smooth((gap - 2) / 4);
+      return { transform: tr(nv.left, nv.top + 4 * (1 - menu)), opacity: String(menu) };
+    });
     // the calculator's header (icon, title, description): tucked behind the surface and revealed by its rising top
-    // edge, as one group, straight up; anything below that edge is clipped away. Back runs the same in reverse.
+    // edge, as one group, straight up. The opaque surface is the only mask at that edge.
     var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
     var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
     var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
       play(n, function (r) {
-        var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24))), cut = Math.min(R.height, Math.max(0, y + R.height - r.panel.top));
-        return { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))),
-          clipPath: "polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) calc(100% - " + px(cut) + "), -40px calc(100% - " + px(cut) + "))" };
+        var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
+        return { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))) };
       });
     });
     // the sky moves with the surface; the icon floats on from the end of the same clock
@@ -456,6 +519,7 @@
       if (el) {
         root.classList.remove("loading", "nav-in", "from-home");
         document.dispatchEvent(new Event("bloom:shown"));
+        addStartMark();
         var fin = function () { unprep(); unname(); unnameAll(); endTrip(); };
         vt.ready.then(function () { try { runA(st, el); } catch (err) { fin(); try { vt.skipTransition(); } catch (x) {} skyGo(); floatSoon(); } }, function () { fin(); skyGo(); floatSoon(); });
         vt.finished.then(fin, fin);
