@@ -768,6 +768,7 @@
       });
       seq.forEach(function (s) {
         if (!s[0].animate) return;
+        if (!calm && s[0].matches("main.home > .hero-box") && s[0].querySelector("canvas[data-bm-sky-duo]")) return;   // Sky Duo draws its own entrance
         s[0].animate(
           calm ? [{ opacity: 0 }, { opacity: 1 }]
                : [{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }],

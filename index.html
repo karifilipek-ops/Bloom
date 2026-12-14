@@ -104,7 +104,7 @@
     if (!el || !window.bmTyper || !window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     if (document.documentElement.classList.contains("bm-a")) return;   // back from a calculator: the line is already there, as you left it
     var t = window.bmTyper(el);
-    t.caret(true, true);
+    t.caret(false);
     document.addEventListener("bm:stats-done", function () {
       setTimeout(function () {
         t.type(function (c) { return c === " " ? 95 : 55 + Math.random() * 30; }, function () { setTimeout(function () { t.caret(false); }, 1800); });
