@@ -294,3 +294,62 @@ body.hb-member .hb-head { display: none; }
 html.mb-on main.home .tile[data-accounts] { display: none !important; }   /* Weight lives under My tools */
 html.mb-on .pf-title.mb-title { text-align: left; }
 html.mb-on #pf-avatar.pf-stage { height: 150px; }
+
+/* ---------- follow-up pass (fixes 03-05): tighter local spacing so the next thing stays in view ---------- */
+/* Profile (05): the weight card and the section gap give back ~50 px so all three saved results clear the tabs */
+.mb-name { line-height: 1.15; }
+.mb-hero { margin-bottom: 8px; }
+#mb-wcard { padding: 14px 18px 16px; margin-bottom: 14px; }
+#mb-wcard .mb-wtop { margin-top: 6px; }
+#mb-wcard .mb-wtop .mb-pace { margin-top: 4px; }
+#mb-wcard .mb-btn { margin-top: 12px; }
+#mb-wcard .mb-logged { margin-top: 12px; }
+.mb-page .mb-sec { margin: 8px 0 8px; line-height: 1.1; }
+/* the tab bar is opaque down through the home indicator; the page reserves its real height (set from the bar) */
+.mb-tabs { background: #fff; }
+html.mb-on body { padding-bottom: calc(var(--mb-tabs-real, calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px))) + 12px); }
+html.mb-on .site-footer { display: none; }                   /* member views: no public footer between screens */
+
+/* Weight (08, 26): the trend leads; the card drops from ~446 to ~350 px so the milestone and Logbook come into view */
+.wt-member .mb-titlerow .mb-title { margin: 6px 0 10px; }
+.wt-member .mb-loggedtop { margin: 0 0 12px; }
+html.mb-on .wt-member .pf-box.mb-wtcard { padding: 12px 14px 14px; margin: 0 0 14px; }
+.mb-wtcard .wt-statrow, .wt-example .wt-statrow { border-top: 0; }
+.mb-wtcard .wt-st, .wt-example .wt-st { padding: 2px 8px 8px; }
+.mb-wtcard .wt-st:first-child, .wt-example .wt-st:first-child { padding-left: 2px; }
+html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 32px; margin-top: 4px; }
+.mb-wtcard .wt-st b small, .wt-example .wt-st b small { font-size: 18px; }
+.mb-wtcard .wt-chart, .wt-example .wt-chart { margin-top: 8px; }
+.mb-wtcard .wt-legend, .wt-example .wt-legend { margin-top: 4px; font-size: 16px; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges, .wt-example .wt-ranges { margin-top: 10px; padding-top: 0; border-top: 0; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 44px; }
+.mb-wtcard .wc-tip-dot, .wt-example .wc-tip-dot { fill: #a99be6; }
+.mb-wtcard .wc-branch, .wt-example .wc-branch { stroke: #c4baf0; stroke-width: 1.2; opacity: 1; }
+.mb-wtcard .wc-grid:not(.wc-vgrid), .wt-example .wc-grid:not(.wc-vgrid) { stroke: #e3e1f3; }
+.mb-wtcard .wc-vgrid, .wt-example .wc-vgrid { display: none; }
+.mb-wtcard .wc-plotbg, .wt-example .wc-plotbg { fill: #f7f6fe; }
+.mb-wtcard .wt-l-branch, .wt-example .wt-l-branch { opacity: .7; }
+.mb-msc { padding: 12px 16px 12px; margin-bottom: 10px; }
+.mb-msc .mb-track { height: 50px; margin-top: 0; }
+.mb-msc .mb-kline { margin-top: 4px !important; }
+.mb-msv { font-size: 28px; }
+.mb-msends { margin-top: 0; font-size: 18px; }
+.mb-booklink { min-height: 52px; }
+
+/* Signed-out example (22): title, example, caption, button and note fit in the first view at 390 x 844 */
+html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; gap: 6px; }
+.wt-example.pf-box { padding: 12px 14px 12px; }
+.wt-example .mb-exhead { padding-bottom: 8px; margin-bottom: 8px; }
+.wt-example .wt-ranges { gap: 6px; }
+.wt-example .wt-ranges button { min-height: 40px; padding: 6px 0; }
+.wt-caption { margin: 12px auto 0; font-size: 21px; line-height: 1.2; }
+.wt-caption + .wt-ctabox { margin-top: 12px; }
+.mb-msc .mb-k { line-height: 1.1; }
+.mb-msc .mb-kline { line-height: 1.1; }
+.mb-msc .mb-track { height: 40px; }
+.mb-msends { line-height: 1.2; }
+.wt-member .mb-titlerow .mb-title { margin: 4px 0 8px; }
+.mb-wtcard .wt-st b, .wt-example .wt-st b { line-height: 1; }
+.mb-wtcard .wt-st span, .wt-example .wt-st span { line-height: 1.2; }
+.wt-member .mb-loggedtop { min-height: 44px; padding: 6px 14px; }
+.mb-msc { margin-bottom: 6px; }

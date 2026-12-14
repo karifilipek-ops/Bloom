@@ -164,7 +164,9 @@
 
     // a few quiet horizontal lines with weights, and three dates (start, middle, end) with faint verticals
     var step = niceStep(hi - lo, o.expand ? Math.max(5, Math.round((H - padT - padB) / 40)) : 5), stepPx = (H - padT - padB) * step / (hi - lo);
-    if (o.fineGrid) {
+    if (o.fineGrid && o.quiet) {                         // members beta: the plot's tint and the labelled lines only
+      el("rect", { x: padL, y: padT, width: W - padR - padL, height: H - padB - padT, class: "wc-plotbg" }, pl);
+    } else if (o.fineGrid) {
       var x0 = padL, x1 = W - padR, yT = padT, yB = H - padB;
       el("rect", { x: x0, y: yT, width: x1 - x0, height: yB - yT, class: "wc-plotbg" }, pl);
       var ppd = plotW / Math.max(1, last), every = ppd >= 7 ? 1 : ppd * 7 >= 7 ? 7 : 30;
@@ -214,7 +216,7 @@
     var poly = curve + "L" + X(n - 1).toFixed(1) + " " + y0.toFixed(1) + "L" + X(0).toFixed(1) + " " + y0.toFixed(1) + "Z";
     var goodBelow = o.goodBelow == null ? end <= start : o.goodBelow;   // no goal: the side it moved to
     if (n > 1 && o.area === "under") {                   // members beta (mockups 8, 22): a soft area under the trend, no start line
-      el("path", { d: curve + "L" + X(n - 1).toFixed(1) + " " + H + "L" + X(0).toFixed(1) + " " + H + "Z", class: "wc-under" }, pl);
+      el("path", { d: curve + "L" + X(n - 1).toFixed(1) + " " + (H - padB) + "L" + X(0).toFixed(1) + " " + (H - padB) + "Z", class: "wc-under" }, pl);   // stops above the dates
     } else if (n > 1) {
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, pl);
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, pl);
@@ -226,7 +228,7 @@
       if (d.weighin == null) return;
       var yt = Y(conv(d.smoothed)), yw = Y(conv(d.weighin));
       el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" + (dense ? " thin" : "") }, pl);
-      if (!dense) dotL.push([el("circle", { cx: X(i), cy: yw, r: n > 45 ? 2 : 3, class: "wc-tip-dot" }, dg), yw]);
+      if (!dense) dotL.push([el("circle", { cx: X(i), cy: yw, r: o.softDots ? (n > 45 ? 1.6 : 2.3) : n > 45 ? 2 : 3, class: "wc-tip-dot" }, dg), yw]);
     });
     if (tl) {                                            // the trend carried on a little at the current pace, fading out
       var tg = el("linearGradient", { id: id + "t", gradientUnits: "userSpaceOnUse", x1: X(n - 1), y1: 0, x2: X(last), y2: 0 }, defs);
@@ -235,7 +237,9 @@
       el("stop", { offset: 1, class: "wc-tailstop", "stop-opacity": 0 }, tg);
       el("line", { x1: X(n - 1), y1: Y(end), x2: X(last), y2: Y(end + tl.perDay * TT), stroke: "url(#" + id + "t)", class: "wc-tail" }, pl);
     }
-    el("path", { d: curve, class: "wc-trend2" }, pl);
+    // the trend's points (date, x, y in the chart's own units) and the plot's floor: the Profile <-> Weight motion
+    // matches this line point by point (members.js)
+    el("path", { d: curve, class: "wc-trend2", "data-pts": JSON.stringify(days.map(function (d, i) { return [d.date, +X(i).toFixed(1), +Y(conv(d.smoothed)).toFixed(1)]; })), "data-base": H - padB }, pl);
     if (fu) {                                            // the trend carried forward at the current pace
       el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(nowV + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, pl);
       (fu.marks || []).forEach(function (m) {

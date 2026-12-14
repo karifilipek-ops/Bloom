@@ -426,7 +426,7 @@
         onSaved: function () {
           if (room && room.happy) room.happy();
           flash = wasEmpty ? { kind: "first" } : null;
-          render(); A.toast("Weight logged."); afterLog();
+          render(); M.announce("Weight logged."); afterLog();
         },
         onDeleted: function () { flash = null; render(); } });
     }

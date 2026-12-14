@@ -72,6 +72,7 @@
     LAND = S.mode === "local" && !S.entries.length;
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
+    root.classList.toggle("wt-landing-m", LAND && !!M);
     if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
@@ -152,7 +153,7 @@
   }
   function openSheet(date, mode) {
     M.logWeight({ S: S, A: A, date: date || undefined, mode: mode, name: profName, unit: unit,
-      onSaved: function () { recompute(); render(); A.toast(C.saved || "Weigh-in saved."); },
+      onSaved: function () { recompute(); render(); M.announce(C.saved || "Weigh-in saved."); },
       onDeleted: function () { recompute(); render(); } });
   }
   function helpSheet() {
@@ -197,6 +198,15 @@
       '<div class="wt-chart" id="wt-demo-chart"></div><p class="pf-note">' + esc(C.demoCaption) + "</p></section>";
   }
 
+  // The example's caption, from the numbers on screen (the range shown, the unit picked): the biggest one-day jump
+  // between two weigh-ins and how far the trend fell over the same days. Only said when the data shows both.
+  function exampleLine() {
+    var dd = rangeDays(), jump = 0, u = C.units[unit];
+    for (var i = 1; i < dd.length; i++) if (dd[i].weighin != null && dd[i - 1].weighin != null) jump = Math.max(jump, fromKg(dd[i].weighin) - fromKg(dd[i - 1].weighin));
+    var fell = fromKg(dd[0].smoothed) - fromKg(dd[dd.length - 1].smoothed), span = dd.length;
+    if (!(jump >= 0.5 && fell >= 0.2 && span >= 7)) return C.demoCaption;
+    return "The scale jumped " + fmt(jump) + " " + u + " in a day. The trend fell " + fmt(fell) + " " + u + " in " + span + " days.";
+  }
   // a2. the landing page: what it is, why it helps, the real chart on example data, what it does, sign up
   function landing() {
     var cta = function () {
@@ -205,10 +215,7 @@
     };
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     if (M) {                                              // members beta: the preview (mockup 22)
-      var dd = res.days.slice(-30), jump = 0;
-      for (var i = 1; i < dd.length; i++) if (dd[i].raw != null && dd[i - 1].raw != null) jump = Math.max(jump, fromKg(dd[i].raw) - fromKg(dd[i - 1].raw));
-      var fell = fromKg(dd[0].filtered) - fromKg(dd[dd.length - 1].filtered);
-      var line = jump > 0.5 && fell > 0.2 ? "Even with a " + fmt(jump) + " " + C.units[unit] + " jump in one day, the trend fell " + fmt(fell) + " " + C.units[unit] + " over the month." : C.demoCaption;
+      var line = exampleLine();
       var how = "Sign in with Google";
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
       return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (IN_APP ? whereNote() : "") + card +
@@ -340,7 +347,7 @@
     var latest = res.latest, rate = res.rateReady ? res.weeklyRate : null, days = rangeDays();
     var change = days[days.length - 1].smoothed - days[0].smoothed;
     var rateCell = rate == null ? '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="wt-soon">' + esc(C.soon) + "</b></div>"
-      : '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="' + dirClass(rate) + '">' + esc(signedNum(rate)) + " <small>" + esc(C.units[unit] + " / " + C.wk) + "</small></b></div>";
+      : '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="' + dirClass(rate) + '">' + esc(signedNum(rate)) + " <small>" + esc(M ? C.units[unit] : C.units[unit] + " / " + C.wk) + "</small></b></div>";
     return '<section class="pf-box wt-trend"><div class="wt-th"><h2>' + esc(C.trendTitle) + "</h2>" +
       (days.length > 1 ? '<span class="wt-chg">' + esc(changeWords(change)) + "</span>" : "") + "</div>" +
       '<div class="wt-statrow"><div class="wt-st"><span>' + esc(C.trendNow) + "</span><b>" + esc(fmt(fromKg(res.trend))) + " <small>" + esc(C.units[unit]) + "</small></b></div>" +
@@ -523,8 +530,9 @@
       var rKg = res.rateReady ? res.weeklyRate / 7 : lastD.filteredRate;          // kg per day
       var tail = rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
       var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22, no scroll growth
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, tail: tail,
-        height: compact ? 230 : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
+      // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
+        height: compact ? (LAND ? 150 : 160) : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
         unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
     var pj = root.querySelector("#wt-proj");

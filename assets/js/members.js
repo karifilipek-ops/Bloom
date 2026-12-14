@@ -69,6 +69,9 @@
     if (!bar) { bar = document.createElement("nav"); bar.className = "mb-tabs ph-no-capture"; bar.setAttribute("aria-label", "Members"); document.body.appendChild(bar); }
     if (bar.dataset.n === String(tabs.length) && bar.dataset.tab === String(tab)) return;
     bar.dataset.n = tabs.length; bar.dataset.tab = tab;
+    // the page keeps the bar's real height (home indicator included) clear at the bottom, so the last row is reachable
+    var setH = function () { if (bar) document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); };
+    setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
     bar.innerHTML = tabs.map(function (t) {
       var on = t[0] === tab;
       return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
@@ -81,6 +84,13 @@
       bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
     };
     window.addEventListener("pageshow", function () { if (bar) delete bar.dataset.going; });
+  }
+
+  // a save that already shows on screen (checkmark, value, Edit) is said once to screen readers, with no toast on top
+  var live = null;
+  function announce(msg) {
+    if (!live) { live = document.createElement("p"); live.className = "sr-only"; live.setAttribute("role", "status"); document.body.appendChild(live); }
+    live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 60);
   }
 
   // ---------- bottom sheet ----------
@@ -268,5 +278,5 @@
     document.addEventListener("bm:auth-change", onA);
   }
 
-  window.BMMembers = { shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
 })();
