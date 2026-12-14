@@ -112,87 +112,433 @@
     }, { once: true });
   })();
 
-  // Two figures, his and hers: both fade in, then the five stats light up one at a time, zig-zagging down:
-  // a dot on the body, a dotted line drawing out to the side, the number counting up. Then it all holds.
-  (function () {
-    var svg = document.querySelector(".hero-stage.duo");
-    if (!svg) return;
-    var figs = svg.querySelectorAll(".hm-fig"), masks = svg.querySelectorAll(".hlm");
-    var dots = svg.querySelectorAll(".hd"), stats = svg.querySelectorAll(".hs");
-    var nums = Array.prototype.map.call(stats, function (g) {
-      var v = g.querySelector(".hs-v"), node = v.firstChild, raw = node.nodeValue;
-      var dec = (raw.split(".")[1] || "").replace(/\D/g, "").length;
-      return { node: node, to: parseFloat(raw.replace(/[^\d.]/g, "")), dec: dec, pct: /%/.test(raw), raw: raw, v: v };
-    });
-    function fmt(n, x) {
-      var s = n.dec ? x.toFixed(n.dec) : Math.round(x).toLocaleString("en-US");
-      return s + (n.pct ? "%" : "");
+  // Sky Duo. Reuse the homepage drawing, five samples, font and star field.
+  ;(function () {
+    'use strict'
+    const root=document.documentElement
+    const box=document.querySelector('main.home > .hero-box')
+    const svg=box && box.querySelector('svg.hero-stage.duo')
+    if(box && box.querySelector('canvas[data-bm-sky-duo]'))return
+    let issued=false
+    function notify(){
+      if(issued)return
+      issued=true
+      document.dispatchEvent(new Event('bm:stats-done'))
     }
-    // Right column: pin each unit where it ends up so it doesn't creep sideways while the digits count.
-    function pinUnits() {
-      nums.forEach(function (n) {
-        var u = n.v.querySelector(".hs-u");
-        if (!u || n.v.getAttribute("text-anchor") !== "start") return;
-        var keep = n.node.nodeValue; n.node.nodeValue = n.raw;
-        u.setAttribute("x", +n.v.getAttribute("x") + n.v.getSubStringLength(0, n.raw.length) + 5);
-        u.removeAttribute("dx"); n.node.nodeValue = keep;
-      });
-    }
-    pinUnits();
-    // Centre the whole picture (figures + stat columns): measure it with the final numbers in place,
-    // then slide the SVG's view so its middle sits in the middle of the page.
-    function centre() {
-      var keep = nums.map(function (n) { return n.node.nodeValue; });
-      nums.forEach(function (n) { n.node.nodeValue = n.raw; });
-      pinUnits();
-      var bb = svg.getBBox(), vb = svg.viewBox.baseVal;
-      nums.forEach(function (n, i) { n.node.nodeValue = keep[i]; });
-      svg.setAttribute("viewBox", (bb.x + bb.width / 2 - vb.width / 2).toFixed(1) + " " + vb.y + " " + vb.width + " " + vb.height);
-      if (window.bmSkyMeasure) window.bmSkyMeasure();
-    }
-    centre();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pinUnits(); centre(); });
-    if (!window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    if (document.documentElement.classList.contains("bm-a")) return;   // back from a calculator: the figures and stats are already drawn, as you left them
+    if(!svg || !window.Path2D || !window.requestAnimationFrame){notify();return}
 
-    var ORDER = [0, 3, 1, 4, 2];      // zig-zag down: his TDEE, her VO2, his body fat, her protein, his squat
-    var FIG = 900, FIRST = 550, GAP = 250, DOT = 220, LINE = 560, TEXT = 450, COUNT = 1100, FIG_MAX = 0.78;
-    var lens = Array.prototype.map.call(masks, function (m) { return m.getTotalLength(); });
-    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-    function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
-    function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function render(t) {
-      var fo = FIG_MAX * easeOut(clamp(t / FIG));
-      for (var j = 0; j < figs.length; j++) figs[j].style.opacity = fo;
-      ORDER.forEach(function (i, k) {
-        var s = t - FIRST - k * GAP;
-        dots[i].style.opacity = easeOut(clamp(s / DOT));
-        masks[i].style.strokeDashoffset = lens[i] * (1 - easeInOut(clamp((s - DOT * 0.5) / LINE)));
-        var tx = clamp((s - DOT * 0.5 - LINE * 0.75) / TEXT), side = stats[i].getAttribute("data-side") === "m" ? 1 : -1;
-        stats[i].style.opacity = easeOut(tx);
-        stats[i].style.transform = "translateX(" + (side * 8 * (1 - easeOut(tx))).toFixed(2) + "px)";
-        var c = clamp((s - DOT * 0.5 - LINE * 0.75) / COUNT), n = nums[i];
-        n.node.nodeValue = c >= 1 ? n.raw : fmt(n, n.to * easeOut(c));
-      });
+    const PI=Math.PI, TAU=2*PI
+    const clamp=t=>Math.max(0,Math.min(1,t))
+    const ease=t=>(1-Math.cos(PI*clamp(t)))/2
+    const time=(t,offset,length)=>ease((t-offset)/length)
+    const blend=(a,b,t)=>a+(b-a)*t
+    const ink='#211e38', muted='#55516f'
+    const palette={
+        fill:'#e7ebf8',guide:'#d1d7e9',wire:'#696f89',light:'#d3d9ea',
+        leader:'#a5adc4',active:'#858fae',tip:'#808aa6',
+        halo:'rgba(126,138,176,0.11)',ring:'#e7ebf8',pin:'#7b84a6'
     }
-    var END = FIRST + (ORDER.length - 1) * GAP + DOT * 0.5 + LINE * 0.75 + Math.max(TEXT, COUNT);
-    for (var i = 0; i < masks.length; i++) masks[i].style.strokeDasharray = lens[i];
-    render(0);
-    var start = null;
-    function tick(now) {
-      if (start == null) start = now;
-      var t = now - start;
-      render(t);
-      if (t < END) requestAnimationFrame(tick);
-      else {
-        Array.prototype.forEach.call(stats, function (s) { s.style.transform = ""; });
-        document.dispatchEvent(new Event("bm:stats-done"));
+    // Read the original samples so there is only one source of values and units.
+    function readStats(){
+      const rows=Array.from(svg.querySelectorAll('.hs'),g=>{
+        const v=g.querySelector('.hs-v')
+        return [g.querySelector('.hs-l').textContent.trim(),v.firstChild.nodeValue.trim(),v.querySelector('.hs-u')?.textContent.trim()||'']
+      })
+      if(rows.length!==5 || rows.some(r=>!r[0] || !/^[0-9][0-9,.]*%?$/.test(r[1])))throw Error('Sky Duo needs the five original stats')
+      return rows
+    }
+    const sequence=[0,3,1,4,2]
+    // Keep each measurement on the same piece of the model at every scale.
+    const origins=[[-59,309],[-59,487],[-71,731],[48,374],[136,543]]
+    const pos=[[265,7,.251],[385,7,.251]]
+    const segments=s=>s.split('M').slice(1).map(line=>Array.from(line.matchAll(/([-\d.]+),([-\d.]+)/g),v=>[+v[1],+v[2]]))
+    // Trace the closed faces already in the two wireframes. No raster masks.
+    function faces(lines){
+      const table=new Map()
+      function node(p){
+        let k=p.join(',')
+        if(!table.has(k)) table.set(k,{p,links:new Set(),taken:new Set()})
+        return table.get(k)
+      }
+      for(const l of lines)for(let i=1;i<l.length;i++){
+        const a=node(l[i-1]), b=node(l[i])
+        a.links.add(b);b.links.add(a)
+      }
+      for(const v of table.values()){
+        const angle=o=>Math.atan2(o.p[1]-v.p[1],o.p[0]-v.p[0])
+        v.links=Array.from(v.links).sort((a,b)=>angle(a)-angle(b))
+      }
+      const shapes=[]
+      for(const v of table.values())for(const next of v.links){
+        if(v.taken.has(next))continue
+        let a=v,b=next,area=0,x=0,y=0,pts=[]
+        while(!a.taken.has(b)){
+          pts.push(a.p);a.taken.add(b)
+          area+=a.p[0]*b.p[1]-b.p[0]*a.p[1]
+          x+=a.p[0]; y+=a.p[1]
+          let ad=b.links
+          const c=ad[(ad.indexOf(a)+ad.length-1)%ad.length]
+          a=b;b=c
+        }
+        if(area>0)shapes.push({x:Math.round(x/pts.length),y:Math.round(y/pts.length),pts})
+      }
+      return shapes.sort((a,b)=>a.y-b.y || a.x-b.x)
+    }
+    function lineParts(ps){
+      let len=0
+      const dists=[0]
+      for(let i=1;i<ps.length;i++){
+        len+=Math.hypot(ps[i][0]-ps[i-1][0],ps[i][1]-ps[i-1][1])
+        dists.push(len)
+      }
+      return {ps,len,dists}
+    }
+    function trace(ctx,g,p){
+      const d=clamp(p)*g.len,pts=g.ps
+      let here=pts[0]
+      ctx.moveTo(here[0],here[1])
+      for(let j=1;j<pts.length;j++){
+        const a=pts[j-1],b=pts[j]
+        if(d<g.dists[j]){
+          const t=(d-g.dists[j-1])/(g.dists[j]-g.dists[j-1])
+          here=[blend(a[0],b[0],t),blend(a[1],b[1],t)]
+          ctx.lineTo(...here)
+          break
+        }else{
+          here=b;ctx.lineTo(...b)
+        }
+      }
+      return here
+    }
+    function makeModel(desc,Path,i){
+      const lines=segments(desc.ink)
+      const patches=faces(lines).map(f=>{
+        const path=new Path('M'+f.pts.map(p=>p.join(',')).join('L')+'Z')
+        return {...f,path}
+      })
+      const strokes=lines.map((l,j)=>{
+        const part=lineParts(l[0][1]<=l[l.length-1][1]?l:l.slice().reverse())
+        part.at=45+Math.min(...l.map(p=>p[1]))*.61+(j*23)%83+i*60
+        part.duration=265+Math.min(120,part.len*.43)
+        return part
+      })
+      return {patches,strokes,body:new Path(desc.sil),wire:new Path(desc.ink)}
+    }
+    function circle(c,x,y,r,color){
+      if(r<=0)return
+      c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill()
+    }
+    const widthOf=(str,size,track=0)=>str?str.length*size*.4+(str.length-1)*track:0
+    function type(c,str,x,y,sz,col,tr=0){
+      if(!str)return
+      c.textAlign='left';c.textBaseline='alphabetic'
+      c.fillStyle=col
+      c.font=sz+'px "VT323 Native", monospace'
+      for(let j=0;j<str.length;j++)c.fillText(str[j],x+j*(sz*.4+tr),y)
+    }
+    function value(c,row,x,y,sz,uSz,age){
+      const str=row[1],unit=row[2],gap=5,track=.35
+      const w=widthOf(str,sz,track)
+      const count=time(age,0,730)
+      let s=str
+      if(count<1){
+        const num=parseFloat(str.replace(',',''))
+        const isDecimal=str.indexOf('.')!==-1
+        const fixed=(num*count).toFixed(isDecimal?1:0).replace(/\B(?=(\d{3})+(?!\d))/g,',')
+        s=(fixed+(str.includes('%')?'%':'')).padStart(str.length,' ')
+      }
+      type(c,s,x,y,sz,ink,track)
+      if(unit)type(c,unit,x+w+gap,y-1,uSz,muted,1)
+    }
+    const shines=[[7],[10,16],[20,22],[7],[18]]
+    function tint(c,mod,j,hot){
+      for(let k=0;k<5;k++){
+        if(((k<3?0:1)!==j)||hot[k]<=0)continue
+        c.save()
+        c.globalAlpha*=hot[k]
+        c.fillStyle=palette.light
+        for(const n of shines[k]){
+          const f=mod.patches[n];if(f)c.fill(f.path)
+        }
+        c.restore()
       }
     }
-    function go() { requestAnimationFrame(tick); }
-    if (document.documentElement.classList.contains("loading")) {
-      document.addEventListener("bloom:shown", function () { setTimeout(go, 600); }, { once: true });
-    } else go();
+    function body(c,mod,j,t,hot,pos){
+      const [x,y,s]=pos
+      c.save()
+      c.translate(x,y-58*s);c.scale(s,s)
+      c.lineCap='round';c.lineJoin='round'
+      {
+        c.globalAlpha*=time(t,j*60,610)
+        c.fillStyle=palette.fill;c.fill(mod.body)
+        c.strokeStyle=palette.guide;c.lineWidth=4.4;c.stroke(mod.wire)
+        tint(c,mod,j,hot)
+        c.restore();c.save()
+        c.translate(x,y-58*s);c.scale(s,s)
+        c.lineCap='round';c.lineJoin='round'
+        c.globalAlpha*=.94*time(t,j*55,420)
+        c.strokeStyle=palette.wire; c.lineWidth=5.0
+        if(t>1240)c.stroke(mod.wire)
+        else{
+          c.beginPath()
+          for(const l of mod.strokes)if(t>=l.at)trace(c,l,time(t,l.at,l.duration))
+          c.stroke()
+        }
+      }
+      c.restore()
+    }
+
+    const ay=[46,144,242,91,193]
+    const lines=origins.map(([u,w],i)=>{
+      const left=i<3,[x,y,s]=pos[left?0:1]
+      return lineParts([[x+u*s,y+(w-58)*s],[left?(i===2?195:206):443,ay[i]],[left?45:595,ay[i]]])
+    })
+    function markers(c,i,age,active){
+      if(age<=0)return
+      c.save()
+      const line=lines[i], [x,y]=line.ps[0], p=time(age,35,615)
+      const spark=time(age,10,180)*(1-time(age,210,420))
+      c.lineCap='round';c.lineJoin='round'
+      if(p>0){
+        c.save()
+        c.globalAlpha*=time(age,35,125)
+        c.lineWidth=1.5
+        c.strokeStyle=active>0.02?palette.active:palette.leader
+        c.beginPath()
+        const end=trace(c,line,p);c.stroke()
+        if(p<1)circle(c,...end,2.35*Math.sin(p*PI),palette.tip)
+        c.restore()
+      }
+      const expansion=time(age,0,195)
+      const q=Math.max(active,spark)
+      c.globalAlpha*=expansion
+      circle(c,x,y,(7+q*5)*expansion,palette.halo)
+      circle(c,x,y,5.08*expansion,palette.ring)
+      circle(c,x,y,3.35*expansion,palette.pin)
+      c.restore()
+    }
+
+    function label(c,i,age){
+      if(age<0)return
+      const row=data[i],x=i<3?44:456,y=ay[i]
+      const p=time(age,0,335)
+      c.save()
+      c.globalAlpha*=p
+      type(c,row[0],x,y-9-4*(1-p),27,muted,1.4)
+      value(c,row,x,y+36+4*(1-p),47,25,age)
+      c.restore()
+    }
+    const starts=[], END=2540
+    sequence.forEach((i,k)=>starts[i]=415+k*235)
+    function draw(c,t,focus=-1,pulse=1){
+      const hot=starts.map((z,i)=>{
+        const local=t-z, a=time(local,-45,220)*(1-time(local,200,580))
+        return i===focus?Math.max(pulse,a):a
+      })
+      for(let j=0;j<2;j++)body(c,models[j],j,t,hot,pos[j])
+      sequence.forEach(i=>{
+        const age=t-starts[i]
+        c.save()
+        if(focus>=0 && focus!==i)c.globalAlpha*=1-.44*pulse
+        markers(c,i,age,focus===i?pulse:0)
+        label(c,i,age-332)
+        c.restore()
+      })
+    }
+    function hit(x,y){
+      for(const i of sequence){
+        const pt=lines[i].ps[0]
+        if(Math.hypot(x-pt[0],y-pt[1])<20)return i
+        if((i<3?x<196:x>445)&&Math.abs(y-ay[i]-4)<45)return i
+      }
+      return -1
+    }
+
+    // Mount only after the source artwork and both canvas APIs have been checked.
+    const canvas=document.createElement('canvas'), quiet=[]
+    const visibility=svg.style.visibility
+    const previousRole=box.getAttribute('role'), previousLabel=box.getAttribute('aria-label')
+    let data,models,ctx,reduced,observer
+    let frame=0,played=0,last=0,ready=false,running=false,failed=false,currentFocus=-1,pulse=0
+    let settled=root.classList.contains('bm-a') || root.classList.contains('nav-in')
+    function remeasure(){
+      try{window.bmSkyMeasure?.()}catch{}
+    }
+    function fallback(err){
+      if(failed)return
+      failed=true;running=false;ready=false
+      cancelAnimationFrame(frame)
+      observer?.disconnect()
+      canvas.remove()
+      quiet.forEach(el=>el.remove())
+      svg.style.visibility=visibility
+      for(const [key,val] of [['role',previousRole],['aria-label',previousLabel]]){
+        if(val===null)box.removeAttribute(key)
+        else box.setAttribute(key,val)
+      }
+      notify();remeasure()
+      console.warn('Sky Duo kept the original SVG.',err)
+    }
+    function paint(){
+      if(failed)return
+      try{
+        ctx.setTransform(1,0,0,1,0,0)
+        ctx.clearRect(0,0,canvas.width,canvas.height)
+        ctx.setTransform(canvas.width/640,0,0,canvas.height/334,0,20*canvas.height/334)
+        draw(ctx,played,currentFocus,pulse)
+      }catch(err){fallback(err)}
+    }
+    function resize(){
+      if(failed)return
+      const dpr=Math.max(2,Math.min(3,window.devicePixelRatio||1))
+      const w=Math.round(box.clientWidth*dpr),h=Math.round(w*334/640)
+      if(!w || (canvas.width===w && canvas.height===h))return
+      canvas.width=w;canvas.height=h
+      if(ready||settled||reduced.matches)paint()
+    }
+    function finish(){
+      running=false;frame=0;settled=true
+      notify();remeasure()
+    }
+    function tick(now){
+      if(!running||failed)return
+      if(last)played=Math.min(END,played+Math.max(0,now-last))
+      last=now
+      paint()
+      if(failed)return
+      if(played>=END)finish()
+      else frame=requestAnimationFrame(tick)
+    }
+    function settle(){
+      if(failed)return
+      cancelAnimationFrame(frame)
+      currentFocus=-1;pulse=0;played=END;settled=true
+      paint()
+      if(ready)finish()
+    }
+    function inspect(e){
+      if(running||!ready||failed)return
+      const rect=box.getBoundingClientRect()
+      const id=e.type==='pointerleave'?-1:hit((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*294/rect.height)
+      if(id===currentFocus&&e.type==='pointermove')return
+      if(id===-1&&currentFocus===-1)return
+      const from=pulse
+      cancelAnimationFrame(frame)
+      const startAt=performance.now(),touch=e.pointerType!=='mouse'
+      if(id>=0)currentFocus=id
+      function glow(now){
+        if(failed)return
+        const t=Math.max(0,now-startAt)
+        const a=reduced.matches?1:time(t,0,210)
+        pulse=id<0?from*(1-a):from+(1-from)*a
+        if(touch)pulse*=1-(reduced.matches?Number(t>=960):time(t,940,435))
+        paint()
+        if(t<(touch?1380:215))frame=requestAnimationFrame(glow)
+        else {if(id<0||touch)currentFocus=-1;frame=0}
+      }
+      frame=requestAnimationFrame(glow)
+    }
+    try{
+      reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+      ctx=canvas.getContext('2d')
+      if(!ctx)throw Error('Missing canvas context')
+      data=readStats()
+      models=['hero-body','hero-body-f'].map((id,j)=>{
+        const p=svg.querySelectorAll('#'+id+' path')
+        const m=makeModel({sil:p[0].getAttribute('d'),ink:p[1].getAttribute('d')},Path2D,j)
+        if(m.patches.length!==[32,33][j])throw Error('Check the wire paths in '+id)
+        return m
+      })
+      canvas.setAttribute('aria-hidden','true')
+      canvas.setAttribute('data-bm-sky-duo','')
+      canvas.style.cssText='position:absolute;inset:-6.80272109% 0 auto;width:100%;height:113.60544218%;z-index:2;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent'
+      if(settled||reduced.matches)played=END
+      resize()
+      if(failed)return
+      box.setAttribute('role','img')
+      box.setAttribute('aria-label','Two anatomical figures with example stats. '+data.map(r=>r.filter(Boolean).join(' ')).join('. ')+'.')
+      box.appendChild(canvas)
+      for(const x of [3,70]){
+        const el=document.createElement('span')
+        el.setAttribute('aria-hidden','true');el.setAttribute('data-clear','')
+        el.style.cssText='position:absolute;top:1%;width:27%;height:98%;pointer-events:none;opacity:0;left:'+x+'%'
+        quiet.push(el);box.appendChild(el)
+      }
+      svg.style.visibility='hidden'
+      remeasure()
+      canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')inspect(e)})
+      canvas.addEventListener('pointerdown',inspect)
+      canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')inspect(e)})
+      window.addEventListener('resize',resize)
+      if(window.ResizeObserver){observer=new ResizeObserver(resize);observer.observe(box)}
+      reduced.addEventListener?.('change',()=>{if(reduced.matches)settle()})
+      window.addEventListener('pageshow',e=>{if(e.persisted)settle()})
+      document.addEventListener('visibilitychange',()=>{last=0})
+      const shown=root.classList.contains('loading')?new Promise(r=>document.addEventListener('bloom:shown',r,{once:true})):Promise.resolve()
+      const fonts=document.fonts?document.fonts.load('40px "VT323 Native"','2,640 CAL'):Promise.resolve()
+      Promise.all([shown,fonts]).then(()=>{
+        if(failed)return
+        ready=true
+        resize()
+        if(settled||reduced.matches)settle()
+        else{running=true;frame=requestAnimationFrame(tick)}
+      }).catch(fallback)
+    }catch(err){fallback(err)}
+  })();
+
+  // Sky Duo wordmark. One 4px rise and return every 5.6 seconds, on the homepage only.
+  ;(function () {
+    'use strict'
+    const mark=document.querySelector('main.home > .brand > h1')
+    if(!mark || !mark.children || mark.hasAttribute('data-bm-soft-float'))return
+    const parts=Array.from(mark.children).filter(el=>el.matches('svg, span'))
+    if(parts.length!==2 || !parts.every(el=>typeof el.animate==='function'))return
+    if(!window.matchMedia || !window.MutationObserver)return
+    const root=document.documentElement
+    const tag=document.querySelector('main.home > .brand .typed-line')
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+    const frames=[{transform:'translateY(0px)'},{transform:'translateY(-4px)'}]
+    const timing={duration:2800,direction:'alternate',easing:'ease-in-out',iterations:Infinity}
+    let waves=[], incoming=null
+    mark.setAttribute('data-bm-soft-float','')
+
+    function sync(){
+      if(reduce.matches){
+        waves.forEach(a=>a.cancel())
+        waves=[]
+        return
+      }
+      const typing=tag && tag.classList.contains('typer') && !tag.classList.contains('end')
+      const hold=typing || document.hidden || incoming || root.classList.contains('bm-a') ||
+        root.classList.contains('loading')
+      if(hold){
+        waves.forEach(a=>{if(a.playState==='running')a.pause()})
+        return
+      }
+      if(waves.length){
+        waves.forEach(a=>{if(a.playState==='paused')a.play()})
+        return
+      }
+      // Both children start in the same frame. The .io suffix inherits the word's motion.
+      // The measured h1 and the tagline keep their original position and transition.
+      for(const part of parts)waves.push(part.animate(frames,timing))
+    }
+
+    const watch=new MutationObserver(sync)
+    watch.observe(root,{attributes:true,attributeFilter:['class']})
+    if(tag)watch.observe(tag,{attributes:true,attributeFilter:['class']})
+    reduce.addEventListener?.('change',sync)
+    document.addEventListener('visibilitychange',sync)
+    window.addEventListener('pageshow',sync)
+    window.addEventListener('pagereveal',e=>{
+      const trip=e.viewTransition
+      if(!trip)return
+      incoming=trip
+      sync()
+      const finish=()=>{if(incoming===trip){incoming=null;sync()}}
+      trip.finished.then(finish,finish)
+    })
+    sync()
   })();
   </script>
 </body>
