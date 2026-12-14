@@ -81,8 +81,9 @@ async function layout(p, scope) {
 
   console.log("1. Measurements: where they open");
   { const { ctx, p, errors } = await open(b);
-    ok(/Log measurements/.test(await text(p, ".pf-more2")) && /Progress photos/.test(await text(p, ".pf-more2")), "profile: two buttons, Log measurements and Progress photos, near Log today's weight");
-    await p.click('[data-act="measure"]'); await sleep(900);
+    // members beta: measurements and photos are kept out of the profile's screens; the old link still opens the sheet
+    ok(!/Log measurements|Progress photos/.test(await text(p, "#profile")), "members beta: no measurement or photo buttons on the profile");
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);
     ok(await p.isVisible("dialog.ms-sheet[open]") && /How to take measurements/.test(await text(p, ".ms-sheet")), "the sheet opens with a How to take measurements note the first time");
     const box = await p.$eval("dialog.ms-sheet", (d) => { const r = d.getBoundingClientRect(); return { bottom: Math.round(innerHeight - r.bottom), w: Math.round(r.width), vw: innerWidth }; });
     ok(box.bottom <= 1 && box.w >= box.vw - 1, "phone: a bottom sheet, full width");
@@ -96,7 +97,7 @@ async function layout(p, scope) {
     ok(!(await p.$(".pf-more2")), "a preview without the test database: no measurement or photo buttons");
     await ctx.close(); }
   { const { ctx, p } = await open(b, { desktop: true });
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     const box = await p.$eval("dialog.ms-sheet", (d) => { const r = d.getBoundingClientRect(); return { w: Math.round(r.width), top: Math.round(r.top) }; });
     ok(box.w <= 480 && box.top > 20, "desktop: a compact dialog");
     await ctx.close(); }
@@ -105,7 +106,7 @@ async function layout(p, scope) {
   { const ms = [{ kind: "waist", measured_on: iso(14), value: 34.4, unit: "in", method: "navel" }];
     const { ctx, p, db, errors } = await open(b, { ms });
     await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     ok((await p.inputValue("#ms-in-waist")) === "" && /Last: 34\.4 in/.test(await text(p, '[data-last="waist"]')), "the last reading is grey text, never prefilled");
     ok((await p.inputValue("input[name=ms-date]")) === iso(0), "date defaults to today");
     ok((await p.$$(".ms-row")).length === 5 && /Upper arm \(right\)/.test(await text(p, ".ms-rows")), "five measurements; limbs say which side");
@@ -134,14 +135,14 @@ async function layout(p, scope) {
     await p.click('[data-act="discard"]'); await sleep(200);
     ok(!(await p.isVisible("dialog.ms-sheet[open]")), "Discard closes it");
     // choose measurements, side
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     await p.click('[data-act="choose"]'); await sleep(150);
     await p.uncheck('input[name=ms-pick][value=hips]'); await p.check('input[name=ms-side][value=left]'); await sleep(100);
     await p.click('.ms-sheet [data-act="back"]'); await sleep(150);
     ok((await p.$$(".ms-row")).length === 4 && !(await p.$("#ms-in-hips")) && /Upper arm \(left\)/.test(await text(p, ".ms-rows")), "chosen measurements only; side shown");
     ok(/taken right side\. Saving replaces it/.test(await text(p, '[data-last="arm"]')) && !/Last:/.test(await text(p, '[data-last="arm"]')), "the other side's reading isn't shown as the last one; it says which side it was");
     await p.click('[data-act="close"]'); await sleep(150);
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     ok((await p.$$(".ms-row")).length === 4, "the choice is remembered");
     await p.click('[data-act="help"][data-k="thigh"]'); await sleep(100);
     ok(/crease at the top of the leg/.test(await text(p, ".ms-help")) && /same side: left/.test(await text(p, ".ms-help")) && (await p.$$(".ms-help")).length === 1, "a field's own placement help, only when opened");
@@ -156,7 +157,7 @@ async function layout(p, scope) {
     ms.push({ kind: "chest", measured_on: iso(20), value: 41, unit: "in", method: "nipple_line" });
     const { ctx, p, db, errors } = await open(b, { ms });
     await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     await p.click('[data-act="history"]'); await sleep(150);
     await p.click('[data-act="detail"][data-k="waist"]'); await sleep(200);
     const sum = await text(p, ".ms-sum");
@@ -186,7 +187,7 @@ async function layout(p, scope) {
   { const ms = [[40, 35], [0, 34]].map(([o, v]) => ({ kind: "waist", measured_on: iso(o), value: v, unit: "in", method: "navel" }));
     const { ctx, p } = await open(b, { ms, weights: false });
     await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
-    await p.click('[data-act="measure"]'); await sleep(900);
+    await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     await p.click('[data-act="history"]'); await sleep(150); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(200);
     ok(/^Over 6 weeks · Waist −1 in$/.test(await text(p, ".ms-sum")) && /Trend weight isn’t available/.test(await text(p, ".ms-sumbox")), "no trend weight for those dates: the measurement change alone, and why");
     await ctx.close(); }
@@ -413,7 +414,8 @@ async function layout(p, scope) {
   console.log("8. Account deletion removes photo files");
   { const { ctx, p, db } = await open(b, PHOTOS);
     const n0 = Object.keys(db.files).length;
-    await p.click('[data-act="delete"]'); await sleep(300);
+    await p.goto(BASE + "/profile/?view=settings"); await sleep(2500);   // members beta: Delete account lives under Settings
+    await p.click('[data-act="delete"]'); await sleep(900);
     await p.fill(".pf-zap input", "DELETE").catch(() => {});
     await p.evaluate(() => { const i = document.querySelector(".pf-zap input"); if (i) { i.value = "DELETE"; i.dispatchEvent(new Event("input", { bubbles: true })); } });
     await p.click('[data-act="acct-yes"]').catch(() => {}); await sleep(1500);

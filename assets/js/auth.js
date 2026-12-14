@@ -145,7 +145,7 @@
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         upload();
         pendingDeletes().forEach(removeSaved);
-        uploadWeighins();
+        if (!window.BMMembers) uploadWeighins();         // members beta: the Weight tab asks first (add or skip)
       }
       xpCheck();                                         // the XP total to compare later saves with
     }
@@ -809,7 +809,10 @@
       return client().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r && r.data && r.data.session ? r.data.session.access_token : null; });
     },
     forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
-    uploadingWeighins: function () { return weighinUpload; },   // after deleting the account: nothing of theirs left in this browser
+    uploadingWeighins: function () { return weighinUpload; },
+    localWeighins: function () { try { var l = JSON.parse(get(W_LOCAL) || "[]"); return Array.isArray(l) ? l.length : 0; } catch (e) { return 0; } },
+    importWeighins: function () { return uploadWeighins() || Promise.resolve(); },
+    skipWeighins: function () { del(W_LOCAL); del(W_SET); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,
     queue: queue,

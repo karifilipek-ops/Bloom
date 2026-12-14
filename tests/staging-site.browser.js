@@ -104,7 +104,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.goto(BASE + "/profile/"); await sleep(2500);
     ok(envAsked.length === 1, "test site: asks /api/habits/env once");
     ok(reqs.some((r) => r.includes(STG)) && !reqs.some((r) => r.includes(PROD)), "test site with the staging database: only the staging project is contacted");
-    ok(/Log measurements/.test(await text(page, "#profile")) && /Progress photos/.test(await text(page, "#profile")), "profile: Log measurements and Progress photos on the test site");
+    ok(!/Log measurements|Progress photos/.test(await text(page, "#profile")), "members beta: measurements and photos kept out of the profile (deferred)");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { env: false });

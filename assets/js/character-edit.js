@@ -55,7 +55,7 @@
     root.innerHTML = html;
     root.querySelector("#pf-name").value = prof.display_name || "";
     if (av) av.stop();
-    av = P.avatar(root.querySelector("#pf-avatar"), spec, 220);
+    av = P.avatar(root.querySelector("#pf-avatar"), spec, window.BMMembers ? 140 : 220);
     var ks = C.fitScales(C.list, 80, 200);               // all three about the same height, still pixel-crisp
     root.querySelectorAll("[data-art]").forEach(function (el) { C.mount(el, { id: el.dataset.art, options: (remembered[el.dataset.art] || {}).options }, { k: ks[el.dataset.art] }); });
     // antenna tips: show the tip itself on its chip

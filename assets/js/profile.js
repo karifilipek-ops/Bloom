@@ -359,6 +359,14 @@
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
+  // ---------- measurements (test site, kept out of the beta's screens): only the old /body-measurements/ link opens them ----------
+  var measureLoad = null;
+  function openMeasure() {
+    if (!A.staging) return;
+    measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
+    measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
+  }
+
   // ---------- delete account (unchanged behaviour: type DELETE, then everything is removed) ----------
   function openDelete() {
     var sh = M.sheet('<div class="pf-zap"><p class="mb-body"><b>This permanently deletes your account and everything in it:</b> saved results, your weight log, your weight goal and your character. It can&rsquo;t be undone.</p>' +
@@ -459,7 +467,7 @@
         if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) flash = { kind: "saved", calculator: js.calculator };
       } catch (e) {}
       render();
-      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); }
+      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();

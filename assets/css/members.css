@@ -291,3 +291,6 @@ body.hb-member .hb-head { display: none; }
 .mb-hbseg { margin: 0 0 18px; }
 .mb-hbseg a { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #5d5a78; text-decoration: none; }
 .mb-hbseg a[aria-current="page"] { background: #fff; color: #1d1b2e; box-shadow: 0 2px 0 #c9cbe6; }
+html.mb-on main.home .tile[data-accounts] { display: none !important; }   /* Weight lives under My tools */
+html.mb-on .pf-title.mb-title { text-align: left; }
+html.mb-on #pf-avatar.pf-stage { height: 150px; }

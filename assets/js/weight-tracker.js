@@ -91,6 +91,10 @@
     M.shell(A, { tab: "weight", back: VIEW ? "/trending-weight-tracker/" : null });
     recompute();
     var n = S.entries.length, h = "", t = S.find(today());
+    var here = A.localWeighins ? A.localWeighins() : 0;     // weigh-ins from before signing in: never added without asking
+    var ask = here ? '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
+      '<p class="mb-note">They were logged before you signed in. Add them to this account, or skip them.</p>' +
+      '<button type="button" class="mb-btn" data-act="local-add">Add to my account</button><p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="local-skip">Skip</button></p></section>' : "";
     if (VIEW === "logbook") {
       h = '<div class="mb-titlerow"><h1 class="mb-title">' + esc(C.logbookTitle) + "</h1>" + (n ? '<button type="button" class="mb-link" data-act="export">' + esc(C.exportCsv) + "</button>" : "") + "</div>" +
         (n ? memberLogbook() : '<p class="mb-note">No weigh-ins yet.</p>') +
@@ -109,7 +113,7 @@
         predictCard();
       else h += '<section class="mb-card mb-main"><p class="mb-note" style="margin:0">Log your first weigh-in to start your trend. Daily weights bounce around; the trend shows the direction.</p></section>';
     }
-    root.innerHTML = '<div class="mb-page wt-member">' + h + "</div>";
+    root.innerHTML = '<div class="mb-page wt-member">' + ask + h + "</div>";
     afterRender();
     var wcd = root.querySelector("#mb-wchart");
     if (wcd) { var plot = wcd.querySelector(".wt-chart svg") || wcd.querySelector(".wt-chart"); M.growIn("weight", wcd, plot); M.growMark("weight", wcd, plot); }
@@ -741,6 +745,8 @@
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
     if (act === "help") { helpSheet(); return; }
     if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
+    if (act === "local-add") { b.disabled = true; A.importWeighins().then(function () { load(); }); return; }
+    if (act === "local-skip") { A.skipWeighins(); render(); A.toast("Skipped. They were removed from this device."); return; }
     if (act === "hk-sync") { hkRun(); return; }
     if (act === "hk-hide") { hkSet({ hide: true }); render(); return; }
     if (act === "hk-connect") { if (HK_LINK) location.href = HK_LINK; else A.toast(C.hkNoLink); return; }
