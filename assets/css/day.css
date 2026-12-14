@@ -1076,8 +1076,10 @@ html.bm-a::view-transition-group(*.bma) { z-index: 3; }
 html.bm-a::view-transition-group(brand), html.bm-a::view-transition-group(navtab) { z-index: 4; }
 html.bm-a::view-transition-group(bm-icon), html.bm-a::view-transition-group(bm-lift) { z-index: 10; }
 html.bm-a::view-transition-group(bm-hicon), html.bm-a::view-transition-group(bm-title), html.bm-a::view-transition-group(bm-lede), html.bm-a::view-transition-group(bm-lede2) { z-index: 1; }   /* the calculator's header lives behind the surface */
-/* one wordmark only: the home one (the larger picture), both ways */
-html.bm-a-in::view-transition-new(brand), html.bm-a-back::view-transition-old(brand) { opacity: 0; }
+/* Keep the actual brand link or heading as the only live group. */
+html.bm-a::view-transition-group(brand) { transform-origin: 0 0; }
+html.bm-a::view-transition-old(brand) { display: none; }
+html.bm-a::view-transition-new(brand) { opacity: 1; }
 /* one icon only: into a calculator the header's own icon flies (the tile's copy is hidden); back, the header's picture flies */
 html.bm-a-in::view-transition-old(bm-icon), html.bm-a-back::view-transition-new(bm-icon) { display: none; }
 
@@ -1089,3 +1091,25 @@ html body main.home { padding-top: max(45px, env(safe-area-inset-top)); }
 /* the calculators' wordmark wears the home wordmark's pixel shadow (.06em, so it scales with the smaller mark):
    the two are one picture at two sizes, and the end of the home <-> calculator trip shows no change */
 html body.clean .site-header .brand-mark { text-shadow: var(--px-drop); }
+
+/* Keep the opaque panel between the calculator header and its controls. */
+html.bm-a:is(.bm-a-in, .bm-a-back)::view-transition-group(bm-surface) { z-index: 2; }
+
+/* Blend the native sizes inside one transparent, isolated group. */
+html.bm-a :is(main.home > .brand > h1, .site-header .brand-mark) { position: relative; isolation: isolate; }
+html.bm-a :is(main.home > .brand > h1, .site-header .brand-mark) > * { mix-blend-mode: plus-lighter; }
+html.bm-a .bm-source {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center;
+  pointer-events: none; font-style: normal; white-space: nowrap; width: max-content;
+  opacity: 0; transform-origin: 0 0; font-size: var(--fs-xl); gap: 12px; text-shadow: var(--px-drop);
+}
+html.bm-a-back body main.home > .brand > h1 .bm-source svg { width: 21px; height: 21px; }
+html.bm-a-in .bm-source { font-size: min(13.12vw, 54px); gap: .288em; }
+html.bm-a-in .bm-source svg { width: .504em; height: .504em; }
+html.bm-a-back .bm-source svg { transform: translateZ(0); }
+/* Align the calculator center to the same CSS pixel as its captured box.
+   This is zero at even widths and at most half a CSS pixel otherwise. */
+html body.clean:has(main.wrap > form.calc.split) .site-header .brand-mark {
+  position: relative;
+  left: calc(round(nearest, 50%, 1px) - 50%);
+}
