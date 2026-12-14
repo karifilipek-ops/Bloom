@@ -213,7 +213,9 @@
     var curve = smoothPath(days.map(function (d, i) { return [X(i), Y(conv(d.smoothed))]; }));
     var poly = curve + "L" + X(n - 1).toFixed(1) + " " + y0.toFixed(1) + "L" + X(0).toFixed(1) + " " + y0.toFixed(1) + "Z";
     var goodBelow = o.goodBelow == null ? end <= start : o.goodBelow;   // no goal: the side it moved to
-    if (n > 1) {
+    if (n > 1 && o.area === "under") {                   // members beta (mockups 8, 22): a soft area under the trend, no start line
+      el("path", { d: curve + "L" + X(n - 1).toFixed(1) + " " + H + "L" + X(0).toFixed(1) + " " + H + "Z", class: "wc-under" }, pl);
+    } else if (n > 1) {
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-bad" : "wc-fill-good"), "clip-path": "url(#" + id + "u)" }, pl);
       el("path", { d: poly, class: "wc-fill " + (goodBelow ? "wc-fill-good" : "wc-fill-bad"), "clip-path": "url(#" + id + "d)" }, pl);
       el("line", { x1: padL, x2: fu ? X(n - 1) : W - padR, y1: y0, y2: y0, class: "wc-base" }, pl);

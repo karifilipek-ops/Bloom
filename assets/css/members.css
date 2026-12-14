@@ -215,3 +215,42 @@ html body .mb-step input:focus { box-shadow: none; border: 0; }
   .mb-step input { font-size: 40px; }
   .mb-btn { font-size: 20px; letter-spacing: .07em; }
 }
+
+/* ---------- Weight tab (mockups 8, 26-29) ---------- */
+.mb-help { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c9cbe6; background: #fff; font-family: var(--vt-native); font-size: 24px; color: var(--mb-ink); cursor: pointer; flex: none; }
+.wt-member .mb-loggedtop { margin: 0 0 18px; }
+.wt-member .mb-logfirst { margin: 0 0 22px; }
+html.mb-on .wt-member .pf-box.mb-wtcard { border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 16px 18px 18px; margin: 0 0 22px; background: #fff; }
+html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges { background: #e7e8f6; border-radius: 12px; padding: 4px; gap: 4px; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges button { border: 0; background: none; box-shadow: none; min-height: 44px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-muted); border-radius: 9px; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { background: #fff; color: var(--mb-ink); box-shadow: 0 2px 0 #c9cbe6; }
+.mb-msc { margin-bottom: 14px; }
+.mb-msv { font-family: var(--vt-native); font-size: 30px; letter-spacing: .02em; }
+.mb-togo { font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; }
+.mb-msc .mb-track { margin: 4px 6px 0; height: 52px; }
+.mb-msends { font-family: var(--vt-native); font-size: 19px; letter-spacing: .03em; margin-top: 2px; }
+.mb-booklink { border-bottom: 0; }
+.wt-member .wt-predict { margin-top: 12px; }
+.wt-member .wt-logbook .pf-box-h { display: none; }
+.wt-member .wt-logbook { border-color: var(--mb-ink); border-radius: 17px; }
+.wt-caption { margin: 18px auto 0; max-width: 340px; text-align: center; }
+.mb-signin { margin-top: 18px; }
+.mb-signin .bm-acct-note { display: none; }
+.mb-signin .bm-google { width: 100%; min-height: 52px; justify-content: center; }
+.mb-book { padding: 10px 18px 12px; }
+.mb-book table { width: 100%; border-collapse: collapse; font-family: var(--vt-native); }
+.mb-book th { text-align: left; font-weight: 400; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; color: var(--mb-muted); padding: 10px 0 12px; border-bottom: 1px solid var(--mb-edge); }
+.mb-book td { font-size: 21px; letter-spacing: .03em; padding: 14px 0; border-bottom: 1px solid var(--mb-edge); vertical-align: top; }
+.mb-book tr:last-child td { border-bottom: 0; }
+.mb-book td small { display: block; font-size: 18px; color: var(--mb-muted); margin-top: 6px; }
+.mb-book .mb-tr { color: #6e5eae; }
+.mb-book td:last-child { width: 44px; text-align: right; }
+.mb-pen { width: 40px; height: 32px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
+html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
+html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #6e5eae; }
+.wt-example .wt-th { display: none; }
+.mb-exhead { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--mb-edge); }
+.mb-small { font-family: var(--vt-native); font-size: 18px; color: var(--mb-muted); letter-spacing: .03em; }
+.wc-under { fill: #ece9fb; }
+.mb-wtcard .wt-li:nth-child(3), .wt-example .wt-li:nth-child(3) { display: none; }
