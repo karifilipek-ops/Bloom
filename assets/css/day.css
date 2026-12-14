@@ -1086,3 +1086,6 @@ html.bm-a-in::view-transition-old(bm-icon), html.bm-a-back::view-transition-new(
 html body main.home > .brand > h1 { font-size: min(13.12vw, 54px); gap: .288em; }
 html body main.home > .brand > h1 svg { width: .504em; height: .504em; }
 html body main.home { padding-top: max(45px, env(safe-area-inset-top)); }
+/* the calculators' wordmark wears the home wordmark's pixel shadow (.06em, so it scales with the smaller mark):
+   the two are one picture at two sizes, and the end of the home <-> calculator trip shows no change */
+html body.clean .site-header .brand-mark { text-shadow: var(--px-drop); }

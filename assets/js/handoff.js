@@ -376,6 +376,14 @@
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" }; });
     // the wordmark: one picture of it (the home one), scaled about its centre into the header's
     play("brand", function (r) { return { transform: tr(r.mark.left, r.mark.top), width: px(r.mark.width), height: px(r.mark.height) }; });
+    // at the calculator end the scaled home picture hands over to the header's own crisp one in a short blend (no snap when the trip ends)
+    // the calculator's own crisp wordmark and the scaled home picture blend in the trip's calculator-end tenth (no snap at the end)
+    var calcPic = back ? "old" : "new", homePic = back ? "new" : "old", w0 = back ? 0 : .8, w1 = back ? .1 : .9, c0 = back ? 1 : 0;
+    [[calcPic, c0], [homePic, 1 - c0]].forEach(function (d) {
+      var k = [{ offset: 0, opacity: d[1] }, { offset: w0, opacity: d[1] }, { offset: w1, opacity: 1 - d[1] }, { offset: 1, opacity: 1 - d[1] }];
+      if (w0 === 0) k.splice(1, 1);
+      try { var a = root.animate(k, { pseudoElement: "::view-transition-" + d[0] + "(brand)", duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
+    });
     // what rides the surface: the home chooser leaves up through its top edge, the calculator's first panel arrives
     // from just below its final place; both are clipped to the moving shell
     function ride(n, home_, clip) {
