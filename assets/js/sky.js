@@ -33,23 +33,25 @@
   // Depth: entering a calculator the stars ease outward from a point a quarter of the way down the screen, the
   // near layer furthest, like moving a little way into the sky; going back they ease in again. It is a state
   // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
-  var GAIN = [.06, .13, .22], FOCUS = [.5, .24];
+  var GAIN = QUIET ? [0.085, 0.4, 0.86] : [.06, .13, .22], FOCUS = [.5, .24];
+  var RISE = [5, 25, 68];
   var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") ? 1 : 0;
-  var depth = DEPTH_TO, dAnim = null, dArmed = 0;
+  // 0 ms is a valid timeline timestamp on the first paint. Only null means idle.
+  var depth = DEPTH_TO, dAnim = null, dArmed = null;
   function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
   function armDepth() {                                 // arriving from another page: start from that page's depth
     var v = store.get("bmSkyDepth"), from = v === null || v === "" || isNaN(+v) ? DEPTH_TO : Math.max(0, Math.min(1, +v));
-    dAnim = null; depth = DEPTH_TO; dArmed = 0;
+    dAnim = null; depth = DEPTH_TO; dArmed = null;
     if (!still && from !== DEPTH_TO) { depth = from; dArmed = tick(); root.classList.add("sky-move"); }
   }
   window.bmSkyGo = function (move, t0, prog) {          // the page is on screen (handoff.js calls this, with the moment it appeared, and on a home <-> calculator trip its own progress curve): go...
-    if (!dArmed) return;
-    dArmed = 0;
+    if (dArmed === null) return;
+    dArmed = null;
     if (move === false) { depth = DEPTH_TO; dirty = true; root.classList.remove("sky-move"); return; }   // ...or, opened on its own, just be there
-    dAnim = { from: depth, to: DEPTH_TO, t0: t0 || tick(), out: DEPTH_TO > depth, dur: prog ? 1000 : DEPTH_TO > depth ? 1050 : 480, prog: prog };
+    dAnim = { from: depth, to: DEPTH_TO, t0: t0 == null ? tick() : t0, out: DEPTH_TO > depth, dur: prog ? 1000 : DEPTH_TO > depth ? 1050 : 480, prog: prog };
   };
   function stepDepth() {                                // the same eased clock as the icon (handoff.js): its lift going out, its glide coming back
-    if (dArmed && tick() - dArmed > 1500) window.bmSkyGo();
+    if (dArmed !== null && tick() - dArmed > 1500) window.bmSkyGo();
     if (!dAnim) return false;
     var t = Math.max(0, Math.min(1, (tick() - dAnim.t0) / dAnim.dur)), q = t + .28 * t * (1 - t);
     depth = dAnim.from + (dAnim.to - dAnim.from) * (dAnim.prog ? dAnim.prog(t * dAnim.dur) : dAnim.out ? q * q * q * (10 + q * (-15 + 6 * q)) : t * t * (3 - 2 * t));
@@ -213,6 +215,59 @@
     return false;
   }
 
+  // A few fixed reference stars in the clear sky around the header.
+  // Coordinates on a 414 px phone, depth plane, size and tint.
+  var guide = [
+    [38, 49, 1, 1, 1], [342, 25, 1, 1, 2], [391, 113, 2, 0, 0],
+    [99, 22, 0, 0, 2], [155, 31, 1, 0, 0], [248, 16, 2, 0, 1],
+    [291, 33, 0, 0, 2], [380, 74, 0, 0, 0], [26, 100, 2, 0, 2],
+    [65, 128, 1, 1, 1], [114, 146, 2, 2, 0], [294, 145, 2, 2, 1],
+    [337, 114, 1, 1, 0], [196, 145, 0, 0, 2], [311, 134, 0, 0, 2],
+    [86, 104, 2, 0, 0], [72, 145, 1, 0, 2], [40, 137, 0, 0, 2],
+    [127, 232, 2, 0, 0], [285, 235, 1, 0, 2], [136, 276, 2, 0, 1],
+    [133, 299, 1, 1, 1], [308, 316, 2, 0, 0], [47, 349, 1, 0, 2],
+    [320, 351, 0, 0, 1], [189, 351, 2, 0, 2], [396, 271, 2, 0, 1],
+    [102, 184, 2, 1, 2], [311, 200, 2, 1, 0], [125, 197, 0, 0, 0],
+    [104, 127, 0, 0, 1], [320, 190, 1, 0, 2]
+  ];
+  var ink = ["#8981d9", "#ffffff", "#9196ce"];
+
+  function drawLandmarks(g, fx, fy, sy, moving) {
+    var w = Math.min(cv.clientWidth, 580), off = cv.clientWidth / 2;
+    for (var i = 0; i < guide.length; ++i) {
+      var s = guide[i], li = s[2], span = s[3], col = s[4];
+      var x = Math.round((off + (s[0] - 207) * w / 414) / P);
+      var y = Math.round((s[1] - (sy + CARRY) * LAYERS[li].speed) / P);
+      var rise = RISE[li] / P;
+      var dx = Math.round((x - fx) * GAIN[li]), dy = Math.round((y - fy) * GAIN[li] - rise);
+      var X = x + dx * depth, Y = y + dy * depth;
+      if (X < -4 || X > cols + 4 || Y < -4 || Y > rows + 4) continue;
+      var a = 1;
+      // Points hidden behind the home stats emerge with the figures' fade.
+      if (i >= 26) a = Math.min(1, depth*2.75);
+      if (i===10 || i===11) a *= .80;
+      for (var j=0; j<holes.length; ++j) {
+        var h = holes[j], gap = Math.max(h[0]-X, X-h[2], h[1]-Y, Y-h[3]) - span;
+        if (!isFinite(gap)) continue; // e.g. an inline SVG with no measured bounds yet
+        a = Math.min(a, Math.max(0, gap/(span === 2 ? 1 : 4)) + (DEPTH_TO ? 1-depth : depth)*2);
+      }
+      if (a <= 0) continue;
+      g.globalAlpha = a;
+
+      var size = (span===2 ? 1.24 : 1) * (1 + depth * Math.min(GAIN[li]*.60,.50));
+      var u = Math.max(1, Math.round(cell*size)), ix=Math.round(X*cell-u*.5), iy=Math.round(Y*cell-u*.5);
+      g.fillStyle = ink[col];
+      g.globalAlpha = a * (col===1 ? 1 : span ? .92 : .62);
+      g.fillRect(ix, iy, u, u);
+      for (var k=1; k<=span; k++) {
+        g.globalAlpha = a * (k===1 ? .67 : .25);
+        g.fillRect(ix-k*u, iy, u, u); g.fillRect(ix+k*u, iy, u, u);
+        g.fillRect(ix, iy-k*u, u, u); g.fillRect(ix, iy+k*u, u, u);
+      }
+      g.globalAlpha = 1;
+    }
+  }
+
   function draw(t) {
     var g = T ? T.cx : cx, sy = window.scrollY || 0;
     if (T) {
@@ -228,8 +283,10 @@
     // depth: every star is pushed away from the focal point, further on the nearer layers; while it is changing
     // stars may sit between art pixels (smooth), at rest they are back on the 2px grid
     var moving = !!dAnim, fx = cv.clientWidth * FOCUS[0] / P, fy = cv.clientHeight * FOCUS[1] / P, X, Y;
+    if (QUIET) fy = Math.min(fy, 195 / P);
     for (var li = 0; li < LAYERS.length; li++) {
       var L = LAYERS[li], zs = 1 + depth * GAIN[li];
+      var rise = QUIET ? RISE[li] / P : 0;
       var oy = Math.round((sy + CARRY) * L.speed / P);
       var i, s, x, y, k;
       for (i = 0; i < L.stars.length; i++) {
@@ -244,8 +301,14 @@
           if (y >= rows) continue;
           X = x + ddx; Y = y;
           if (zs !== 1) {
-            X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
-            if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            if (QUIET) {
+              // Ease between grid-aligned endpoints. Never round a second time on landing.
+              X += depth * Math.round((X - fx) * GAIN[li]);
+              Y += depth * Math.round((Y - fy) * GAIN[li] - rise);
+            } else {
+              X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
+              if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            }
             if (X < -2 || Y < -2 || X > cols || Y > rows) continue;
           }
           if (blocked(X, Y)) continue;
@@ -262,8 +325,14 @@
         for (x = k.x; x < cols + 3; x += TW) {
           X = x; Y = y;
           if (zs !== 1) {
-            X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
-            if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            if (QUIET) {
+              // Ease between grid-aligned endpoints. Never round a second time on landing.
+              X += depth * Math.round((X - fx) * GAIN[li]);
+              Y += depth * Math.round((Y - fy) * GAIN[li] - rise);
+            } else {
+              X = fx + (X - fx) * zs; Y = fy + (Y - fy) * zs;
+              if (!moving) { X = Math.round(X); Y = Math.round(Y); }
+            }
             if (X < -3 || Y < -3 || X > cols + 3 || Y > rows + 3) continue;
           }
           if (blocked(X - 2, Y) || blocked(X + 2, Y) || blocked(X, Y - 2) || blocked(X, Y + 2)) continue;
@@ -280,6 +349,7 @@
       }
       if (li === 0 && SKY.arcs) drawArcs(t, oy % Math.round(cv.clientHeight * 1.5 / P), sy, zs, fx, fy);   // the lines carry over too (wrapping after a very long way)
     }
+    if (QUIET && !T) drawLandmarks(g, fx, fy, sy, moving);
     if (SKY.planet && !T && !QUIET) drawPlanet(sy);
   }
 
@@ -297,6 +367,7 @@
       if (a[5]) { y0 = pageBottom + a[1]; y1 = pageBottom + a[3]; } else { y0 = a[1] * vh - oy; y1 = a[3] * vh - oy; }
       if (zs !== 1 && !a[5]) {                             // the lines in the sky move out with the far stars (the one by the planet stays with it)
         x0 = fx + (x0 - fx) * zs; x1 = fx + (x1 - fx) * zs; y0 = fy + (y0 - fy) * zs; y1 = fy + (y1 - fy) * zs;
+        if (QUIET) { y0 -= depth * RISE[0] / P; y1 -= depth * RISE[0] / P; }
       }
       if (Math.max(y0, y1) < -20 || Math.min(y0, y1) > rows + 20) return;
       var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
