@@ -140,6 +140,7 @@
     authKnown = true;
     user = session && session.user ? session.user : null;
     if (user) signingIn = false;
+    if (was && (!user || user.id !== was.id)) leaveWeight();   // their weigh-in never stays for the next person
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
@@ -152,6 +153,7 @@
           if (!user || user.id !== signedAs) return;
           memberState = m.member ? "member" : m.error ? "unknown" : "not";
           if (!m.member) { refreshCards(); return; }
+          fillWeight(signedAs);
           upload().catch(function () {});                // kept on this device; the card says so
           pendingDeletes().forEach(removeSaved);
         });
@@ -819,6 +821,77 @@
         card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
         drawCard(card);
       }
+    });
+  }
+
+  // ---------- body weight from the weight tracker (members beta) ----------
+  // On a calculator that asks for the person's own body weight, a signed-in member's empty field starts at their
+  // latest logged weigh-in (by date; never the trend or the goal), in the units the calculator shows. It is only a
+  // starting value: it never replaces anything typed or restored (also while the account is still loading), it's
+  // read-only (nothing here writes to the log), and it leaves with the account: signing out or switching accounts
+  // clears it while it's still the untouched weigh-in. Weights lifted (1RM, the strength standards lifts) are never filled.
+  var BODY_WEIGHT = { tdee: "weight", protein: "weight", creatine: "weight", diet_length: "weight", muscle_gain: "weight",
+    strength_standards: "bw", vo2_max: "weight" };
+  var LB_PER_KG = 2.2046226218;                          // as the weight tracker converts (profile-common.js)
+  var bw = { touched: false, filled: null, seq: 0, setting: false };
+  function bwField() { var id = calculator && BODY_WEIGHT[calculator]; return id ? document.getElementById(id) : null; }
+  function bwUnit() { var g = document.querySelector('.seg[data-name="units"]'); return g && g.dataset.value === "metric" ? "kg" : "lb"; }
+  function bwText(e, unit) {
+    var w = e.unit === unit ? e.weight : unit === "kg" ? e.weight / LB_PER_KG : e.weight * LB_PER_KG;
+    return String(Math.round(w * 10) / 10);
+  }
+  function bwSet(el, v) {                                // through the page's own listeners, like a restored value
+    bw.setting = true;
+    try { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
+    finally { bw.setting = false; }
+  }
+  function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
+  function fillWeight(uid) {
+    var seq = ++bw.seq;
+    if (!BETA || !bwField() || bw.touched) return;
+    client().then(function (c) {
+      return c.from("weight_log").select("weight, unit, logged_on").eq("user_id", uid).order("logged_on", { ascending: false }).limit(1);
+    }).then(function (r) {
+      if (seq !== bw.seq || !user || user.id !== uid || memberState !== "member") return;   // another account by now
+      var e = r && !r.error && r.data && r.data[0], el = bwField(), results = document.getElementById("results");
+      if (!e || !(+e.weight > 0) || (e.unit !== "lb" && e.unit !== "kg") || !el) return;
+      if (bw.touched || el.value !== "" || document.activeElement === el || resumedCid || (results && !results.hidden)) return;
+      var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
+      bwSet(el, v);
+      bw.filled = { value: v, entry: entry, uid: uid };
+    }).catch(function () {});
+  }
+  function leaveWeight() {
+    bw.seq++;                                            // a weigh-in still on its way is dropped
+    var el = bwField();
+    if (el && bwHeld(el)) bwSet(el, "");
+    bw.filled = null;
+  }
+  if (calculator && BODY_WEIGHT[calculator]) {
+    ["input", "change"].forEach(function (t) {
+      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
+    });
+    document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
+      var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = bwField();
+      if (!b || !el || !bwHeld(el)) return;
+      var v = bwText(bw.filled.entry, bwUnit());
+      if (v !== el.value) bwSet(el, v);
+      bw.filled.value = v;
+    });
+    // Leaving the page, the browser keeps no copy of the weigh-in (Back can restore form fields, or the whole page,
+    // after a sign-out elsewhere). The same page back from memory gets it again only for the same account.
+    addEventListener("pagehide", function () {
+      var el = bwField();
+      if (el && bwHeld(el)) { el.value = ""; bw.away = true; }
+    });
+    addEventListener("pageshow", function (e) {
+      var el = bwField(), back = bw.away;
+      bw.away = false;
+      if (!back || !el || !bw.filled) return;
+      var uid = null;
+      try { uid = JSON.parse(get(TOKEN_KEY) || "null").user.id; } catch (x) {}
+      if (e.persisted && el.value === "" && uid === bw.filled.uid) el.value = bw.filled.value;
+      else bw.filled = null;
     });
   }
 
