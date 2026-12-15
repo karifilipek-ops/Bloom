@@ -522,3 +522,8 @@ html.mb-gin .mb-page > * { opacity: 0; }
 .mb-hbundo { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--mb-tabs-real, 75px) + 10px); z-index: 58; display: flex; align-items: center; gap: 14px;
   padding: 8px 8px 8px 16px; border-radius: 12px; background: #1d1b2e; color: #fff; font-family: var(--vt-native, VT323), monospace; font-size: 19px; letter-spacing: .03em; box-shadow: 0 6px 18px rgba(29,27,46,.25); max-width: calc(100vw - 32px); }
 .mb-hbundo button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: #bcb2f6; color: #1d1b2e; font-family: inherit; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+/* the invite-only screen sits outside the member layout (no tabs), so it carries its own colours */
+.mb-invite { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-good: #6e5eae;
+  max-width: 440px; margin: 28px auto 0; }
+.mb-invite .mb-card { background: var(--mb-card); border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 22px 20px 20px; }
+.mb-invite .mb-btn + .mb-btn { margin-top: 12px; }
