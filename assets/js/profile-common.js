@@ -48,7 +48,9 @@
       if (b.dataset.act === "copy") A.copyLink(b);
     });
   }
-  function loading(root, text) { root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
+  function loading(root, text) {
+    if (window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root)) return;   // the last view stays until the real one is ready
+    root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
 
   // ---------- the profile row ----------
   function loadProfile(A) {

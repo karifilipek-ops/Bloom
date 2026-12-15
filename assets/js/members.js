@@ -5,8 +5,9 @@
 //   BMMembers.habitsAllowed(A)         true only for an existing allowlisted Habits tester on the test database
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
-  var P = window.BMProfile;
-  var esc = P ? P.esc : function (s) { return String(s); };
+  // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
+  // are looked up when used, not now
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // pixel icons (8x8 art, drawn with crisp edges)
@@ -40,27 +41,98 @@
   }
 
   // ---------- header + tab bar ----------
-  var bar = null;
-  function shell(A, o) {
-    o = o || {};
-    document.documentElement.classList.add("mb-on");
+  // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
+  // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
+  // tab bar and, on Habits, the same header as the other tabs. shell() confirms it once sign-in is known; unshell()
+  // takes it all back (signed out, another person, accounts off).
+  var SHELL = "bm.mbShell";
+  function tabFor(p) {
+    p = p || location.pathname;
+    return /^\/profile\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
+  }
+  var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
+    '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+  function header() {
     var head = document.querySelector(".site-header");
+    if (!head && document.querySelector(".hb-top")) {     // Habits draws its own app header: members get the shared one
+      head = document.createElement("header"); head.className = "site-header mb-header";
+      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip">Test</span>';
+      document.body.insertBefore(head, document.body.firstChild);
+    }
     if (head && !head.querySelector(".mb-gear")) {
       var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); g.innerHTML = ICON.gear;
       head.appendChild(g);
     }
+    return head;
+  }
+  function early() {
+    var de = document.documentElement, s = null;
+    try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (!s || !s.uid) return;
+    if (!de.classList.contains("mb-pre") && !de.classList.contains("mb-on")) {
+      // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
+      var on = window.BM_ACCOUNTS_ON, p = location.pathname;
+      if (on === undefined) { on = !/^(www\.)?bodymath\.io$/.test(location.hostname); try { on = on || localStorage.getItem("bm.accounts") === "1"; } catch (e) {} }
+      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
+      de.classList.add("mb-on", "mb-pre");
+    }
+    if (!de.classList.contains("mb-pre")) return;
+    // the page doesn't hide itself for the public fade-in: the member chrome and last view are already there
+    if (de.classList.contains("loading") && window.bloomShow) window.bloomShow();
+    header();
+    // the screen's content is its own layer in the page transition from the first frame (otherwise it sits under the
+    // sky's layer until the transition is over); the same name the site's other scripts give it
+    var mm = document.querySelector("main") || rootEl();
+    if (mm && !mm.style.viewTransitionName) { mm.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); mm.style.viewTransitionClass = "content"; }
+    var tab = tabFor();
+    if (tab && !bar) drawTabs(tab, s.n === 4);
+    if (growPending()) growLayer();
+    if (!early.done) { early.done = 1; restore(s.uid); }
+  }
+  var habitsAsk = null;
+  function habitsAllowed(A) {
+    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
+    var key = "bm.habitsOk." + A.user().id;
+    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
+    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.tester === true);
+      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+      return ok;
+    }, function () { return false; });
+    return habitsAsk;
+  }
+  var bar = null;
+  function remember(uid, n) { try { sessionStorage.setItem(SHELL, JSON.stringify({ uid: uid, n: n })); } catch (e) {} }
+  function shell(A, o) {
+    o = o || {};
+    var de = document.documentElement, uid = A && A.user && A.user() ? A.user().id : null;
+    var was = null; try { was = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (was && was.uid !== uid) { forget(); was = null; }  // someone else signed in on this tab: nothing of theirs stays
+    de.classList.add("mb-on"); de.classList.remove("mb-pre");
+    var head = header();
     var back = head && head.querySelector(".mb-back");
     if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
     if (back) {
       if (o.back) { back.href = o.back; back.hidden = false; } else back.hidden = true;
     }
-    drawTabs(o.tab, false);
-    habitsAllowed(A).then(function (ok) { if (ok) drawTabs(o.tab, true); });
+    var known = (bar && bar.dataset.n) ? +bar.dataset.n : was && was.n ? was.n : 3;
+    drawTabs(o.tab, known === 4);
+    if (uid) remember(uid, known);
+    habitsAllowed(A).then(function (ok) { drawTabs(o.tab, ok); if (uid) remember(uid, ok ? 4 : 3); });
+  }
+  function forget() {
+    try {
+      sessionStorage.removeItem(SHELL);
+      for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf(SNAP) === 0) sessionStorage.removeItem(k); }
+    } catch (e) {}
   }
   function unshell() {
-    document.documentElement.classList.remove("mb-on");
+    var de = document.documentElement;
+    de.classList.remove("mb-on", "mb-pre");
     if (bar) { bar.remove(); bar = null; }
-    document.querySelectorAll(".mb-hbtn").forEach(function (b) { b.remove(); });
+    document.querySelectorAll(".mb-hbtn, .mb-header").forEach(function (b) { b.remove(); });
+    release(true);
+    forget();
   }
   function drawTabs(tab, habits) {
     var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
@@ -71,11 +143,11 @@
     bar.dataset.n = tabs.length; bar.dataset.tab = tab;
     // the page keeps the bar's real height (home indicator included) clear at the bottom, so the last row is reachable
     var setH = function () { if (bar) document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); };
-    setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
     bar.innerHTML = tabs.map(function (t) {
       var on = t[0] === tab;
       return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
     }).join("");
+    setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
     // a tap registers once: the second tap on the way out does nothing
     bar.onclick = function (e) {
       var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
@@ -83,8 +155,79 @@
       if (bar.dataset.going) { e.preventDefault(); return; }
       bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
     };
-    window.addEventListener("pageshow", function () { if (bar) delete bar.dataset.going; });
   }
+  window.addEventListener("pageshow", function () { if (bar) delete bar.dataset.going; });
+
+  // ---------- the screen stays until the next one is ready ----------
+  // Leaving a member screen keeps a copy of what it showed (this tab only, this person only). Coming back, that copy is
+  // shown at once while the real data loads, then replaced. A tap on one of its buttons in that moment is kept and
+  // made once on the real screen; links work as links. Signing out (or another person) clears every copy.
+  var SNAP = "bm.mbSnap:", ROOTS = "#profile, #tracker, #habits", held = null;
+  function rootEl() { return document.querySelector(ROOTS); }
+  function snapKey() { return SNAP + location.pathname + location.search; }
+  function capture() {
+    var r = rootEl(), de = document.documentElement;
+    if (!r || held || !de.classList.contains("mb-on") || !r.querySelector(".mb-page, .hb-main, .hb-wrap, main")) return;
+    var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (!s) return;
+    var copy = r.cloneNode(true);
+    // canvases (the room, characters) travel as pictures
+    var live = r.querySelectorAll("canvas"), dead = copy.querySelectorAll("canvas");
+    for (var i = 0; i < live.length && i < dead.length; i++) {
+      try {
+        var bx = live[i].getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
+        var small = document.createElement("canvas"); small.width = Math.max(1, Math.round(bx.width * k)); small.height = Math.max(1, Math.round(bx.height * k));
+        var cx = small.getContext("2d"); cx.imageSmoothingEnabled = false; cx.drawImage(live[i], 0, 0, small.width, small.height);
+        var img = document.createElement("img"); img.src = small.toDataURL(); img.alt = "";
+        img.className = live[i].className; img.setAttribute("style", (live[i].getAttribute("style") || "") + ";width:" + live[i].getBoundingClientRect().width + "px;height:" + live[i].getBoundingClientRect().height + "px");
+        dead[i].parentNode.replaceChild(img, dead[i]);
+      } catch (e) {}
+    }
+    copy.querySelectorAll("dialog, .mb-grow, .bm-toast").forEach(function (x) { x.remove(); });
+    var html = copy.innerHTML;
+    try { if (html.length < 900000) sessionStorage.setItem(snapKey(), JSON.stringify({ uid: s.uid, t: Date.now(), html: html })); else sessionStorage.removeItem(snapKey()); } catch (e) { try { sessionStorage.removeItem(snapKey()); } catch (x) {} }
+  }
+  window.addEventListener("pageswap", capture);
+  window.addEventListener("pagehide", capture);
+  function restore(uid) {
+    var r = rootEl(), snap = null; if (!r) return;
+    try { snap = JSON.parse(sessionStorage.getItem(snapKey()) || "null"); } catch (e) {}
+    if (!snap || snap.uid !== uid || Date.now() - snap.t > 30 * 60 * 1000) return;
+    r.innerHTML = snap.html; r.setAttribute("aria-busy", "true"); r.classList.add("mb-held");
+    held = { root: r, tap: null };
+    // one tap on a button while it's a copy: kept, then made on the real screen
+    held.onTap = function (e) {
+      var b = e.target.closest && e.target.closest("button, [role=button], input, select, textarea");
+      if (!b || !r.contains(b)) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!held.tap) held.tap = tapKey(b);
+    };
+    r.addEventListener("click", held.onTap, true);
+    held.mo = new MutationObserver(function () { release(false); });
+    held.mo.observe(r, { childList: true });
+    var card = r.querySelector("#mb-wcard, #mb-wchart");
+    if (card) growIn(card.id === "mb-wchart" ? "weight" : "profile", card, null);
+  }
+  function tapKey(b) {
+    var k = { tag: b.tagName, attrs: {} };
+    ["data-act", "data-date", "data-mode", "data-range", "data-demo", "data-id", "data-h", "name", "value"].forEach(function (a) { if (b.hasAttribute(a)) k.attrs[a] = b.getAttribute(a); });
+    k.text = (b.textContent || "").trim().slice(0, 40);
+    return k;
+  }
+  function release(drop) {
+    if (!held) return;
+    var h = held; held = null;
+    h.mo.disconnect(); h.root.removeEventListener("click", h.onTap, true);
+    h.root.removeAttribute("aria-busy"); h.root.classList.remove("mb-held");
+    if (drop || !h.tap) return;
+    setTimeout(function () {                              // after the page's own handlers have drawn the real screen
+      var sel = h.tap.tag.toLowerCase() + Object.keys(h.tap.attrs).map(function (a) { return "[" + a + '="' + String(h.tap.attrs[a]).replace(/"/g, '\\"') + '"]'; }).join("");
+      var hit = Array.prototype.filter.call(h.root.querySelectorAll(sel), function (x) { return (x.textContent || "").trim().slice(0, 40) === h.tap.text; })[0] || h.root.querySelector(sel);
+      if (hit && !hit.disabled) hit.click();
+    }, 0);
+  }
+  // pages ask before drawing a "loading" placeholder: while the copy is up, it stays
+  function holding(r) { return !!held && (!r || held.root === r); }
 
   // a save that already shows on screen (checkmark, value, Edit) is said once to screen readers, with no toast on top
   var live = null;
@@ -121,7 +264,7 @@
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
   function logWeight(o) {
-    var S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
+    var P = window.BMProfile, S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
     var last = S.entries.length ? S.entries[S.entries.length - 1] : null;
     var start = existing ? existing.weight : last ? (last.unit === unit ? last.weight : P.toUnit(last.weight, last.unit, unit)) : "";
     var mode = existing ? "edit" : o.mode || "log";
@@ -197,63 +340,165 @@
     return sh;
   }
 
-  // ---------- the small chart grows into Weight, and back (mockup 49) ----------
-  // The page being left records its card (box, plot box, markup); the page arriving draws an overlay at that box and
-  // moves it, with the 30-day path, to its own card on one 860 ms clock: motion 6t^5-15t^4+10t^3, opacity 3t^2-2t^3.
-  // The leaving card's details fade out in the first 400 ms; the arriving card's detail fades in from 450 to 950 ms.
-  var GROW = "bm.grow";
+  // ---------- the small chart grows into Weight, and back (mockup 49, fixes page 2) ----------
+  // One card frame (one background, border and shadow) moves from the card being left to the card arriving, on one
+  // 860 ms clock with 6t^5-15t^4+10t^3. The 30-day trend is the same line on both screens: each day's point moves in
+  // screen pixels from where it was to where it lands, with its soft fill down to the plot's floor, a stroke of fixed
+  // width and a round end dot, at full strength the whole way. Only the details fade: the leaving card's over
+  // 0-400 ms, the arriving card's over 450-950 ms (3t^2-2t^3). At the end the frame and line sit exactly on the real
+  // card, which takes over in the same frame. When the two lines don't cover the same days (another range on Weight,
+  // missing days), nothing pretends to match: the frame moves and the details cross-fade.
+  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950;
   function boxOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
-  var marked = null;                                      // the card on this page right now (re-renders replace it)
+  function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
+  function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function lerp(a, b, e) { return a + (b - a) * e; }
+  function rgb(c) { var m = String(c).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function mix(a, b, e) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(lerp(a[i], b[i], e)); }).join(",") + ")"; }
+  // the trend line of a card, in screen pixels: points by date, the fill's floor, stroke, end dot and colours
+  function lineOf(card) {
+    var path = card.querySelector("path[data-pts]"); if (!path || !path.getScreenCTM) return null;
+    var M = path.getScreenCTM(); if (!M) return null;
+    var raw; try { raw = JSON.parse(path.getAttribute("data-pts")); } catch (e) { return null; }
+    var P = function (x, y) { return [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f]; };
+    var pts = raw.map(function (q) { var p = P(q[1], q[2]); return [q[0], p[0], p[1]]; });
+    var base = P(0, +path.getAttribute("data-base"))[1];
+    var cs = getComputedStyle(path), fill = card.querySelector(".mb-spark .f, .wc-under"), dot = card.querySelector(".mb-sparkdot, .wc-end");
+    var sw = parseFloat(cs.strokeWidth) || 3; if (cs.vectorEffect !== "non-scaling-stroke") sw *= Math.abs(M.d) || 1;
+    var dr = 4; if (dot) { var b = dot.getBoundingClientRect(); dr = Math.max(2, Math.min(b.width, b.height) / 2); }
+    var dc = dot ? (dot instanceof SVGElement ? getComputedStyle(dot).fill : getComputedStyle(dot).backgroundColor) : cs.stroke;
+    return { pts: pts, base: base, sw: sw, dr: dr, line: rgb(cs.stroke), fill: rgb(fill ? getComputedStyle(fill).fill : "rgb(236,233,251)"), dot: rgb(dc) };
+  }
+  // a smooth curve through [x, y] points (the same monotone cubic both charts draw, so the ends match exactly)
+  function curve(p) {
+    var n = p.length, f = function (v) { return v.toFixed(2); };
+    if (n < 3) return p.map(function (q, i) { return (i ? "L" : "M") + f(q[0]) + " " + f(q[1]); }).join("");
+    var dx = [], m = [], t = [], i;
+    for (i = 0; i < n - 1; i++) { dx.push(p[i + 1][0] - p[i][0]); m.push((p[i + 1][1] - p[i][1]) / (dx[i] || 1)); }
+    t.push(m[0]);
+    for (i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    t.push(m[n - 2]);
+    var d = "M" + f(p[0][0]) + " " + f(p[0][1]);
+    for (i = 0; i < n - 1; i++) { var h = dx[i] / 3; d += "C" + f(p[i][0] + h) + " " + f(p[i][1] + t[i] * h) + " " + f(p[i + 1][0] - h) + " " + f(p[i + 1][1] - t[i + 1] * h) + " " + f(p[i + 1][0]) + " " + f(p[i + 1][1]); }
+    return d;
+  }
+  // the same days on both lines, in order, or null
+  function matched(a, b) {
+    if (!a || !b || a.pts.length !== b.pts.length || a.pts.length < 2) return null;
+    for (var i = 0; i < a.pts.length; i++) if (a.pts[i][0] !== b.pts[i][0]) return null;
+    return true;
+  }
+  var marked = null, run = null;                          // the card on this page now; the motion in progress
+  function snapshotOf(card) {                             // the card's markup without its own trend (the shared line)
+    var c = card.cloneNode(true); c.removeAttribute("id");
+    c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
+    return c.outerHTML.slice(0, 80000);
+  }
   function growMark(kind, card, plot) {
     if (!card) return;
-    var first = !marked; marked = { kind: kind, card: card, plot: plot };
+    var first = !marked; marked = { kind: kind, card: card };
     if (!first) return;
     function save() {
       var m = marked; if (!m || !m.card.isConnected) return;
-      var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // scrolled away: no grow
-      try { sessionStorage.setItem(GROW, JSON.stringify({ kind: m.kind, t: Date.now(), card: boxOf(m.card), plot: m.plot ? boxOf(m.plot) : null, html: m.card.outerHTML.slice(0, 60000) })); } catch (e) {}
+      var g;
+      if (run && run.cur) g = { kind: m.kind, t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
+      else {
+        var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;  // scrolled away: no grow
+        g = { kind: m.kind, t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), html: snapshotOf(m.card) };
+      }
+      try { sessionStorage.setItem(GROW, JSON.stringify(g)); } catch (e) {}
     }
     window.addEventListener("pageswap", save);
     window.addEventListener("pagehide", save);            // browsers without page-swap events
   }
-  function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
-  function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
-  function growIn(kind, card, plot) {
+  function hideLine(el) { el.querySelectorAll(".mb-spark .l, .mb-spark .f, .mb-sparkdot, .wc-trend2, .wc-under, .wc-end").forEach(function (x) { x.style.visibility = "hidden"; }); }
+  // The layer has to exist before the page's first frame to be its own layer in the page transition, so it's made as
+  // soon as a grow is on its way (early()), and filled when the card is there.
+  function growLayer() {
+    var l = document.querySelector(".mb-growlayer");
+    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
+    return l;
+  }
+  function growPending() {
+    var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); } catch (e) {}
+    return !!(g && Date.now() - g.t < 4000 && !reduced && g.kind !== tabFor());
+  }
+  function growIn(kind, card) {
+    if (run && !run.done && run.kind === kind) return adopt(card);   // the real screen replaced the copy mid-motion
     var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); sessionStorage.removeItem(GROW); } catch (e) {}
     if (!g || !card || g.kind === kind || Date.now() - g.t > 4000 || reduced) return;
-    var to = boxOf(card), toPlot = plot ? boxOf(plot) : to, from = g.card, fromPlot = g.plot || g.card;
-    if (!(to.w > 0 && from.w > 0)) return;
+    var to = boxOf(card), from = g.card;
+    if (!(to.w > 0 && from && from.w > 0)) return;
     var ov = document.createElement("div"); ov.className = "mb-grow"; ov.setAttribute("aria-hidden", "true");
-    // Into Weight: the profile card's own details fade out over the first 400 ms. Back to Profile: the big chart is gone
-    // with its page, so the 30-day line (the profile's own) travels back from where the chart was.
-    var old = document.createElement("div"); old.className = "mb-grow-old";
-    if (kind === "weight") {
-      old.innerHTML = g.html;
-      var oldCard = old.firstElementChild; if (oldCard) { oldCard.removeAttribute("id"); oldCard.style.margin = "0"; oldCard.style.width = from.w + "px"; }
+    var NS = "http://www.w3.org/2000/svg";
+    var under = document.createElementNS(NS, "svg"); under.setAttribute("class", "mb-grow-under");
+    var area = document.createElementNS(NS, "path"); under.appendChild(area);
+    var old = document.createElement("div"); old.className = "mb-grow-old wt-member"; old.innerHTML = g.html || "";
+    var oc = old.firstElementChild; if (oc) { oc.style.margin = "0"; oc.style.width = from.w + "px"; }
+    var nu = document.createElement("div"); nu.className = "mb-grow-new wt-member";
+    ov.appendChild(under); ov.appendChild(old); ov.appendChild(nu);
+    var top = document.createElementNS(NS, "svg"); top.setAttribute("class", "mb-grow-line"); top.setAttribute("aria-hidden", "true");
+    var ln = document.createElementNS(NS, "path"), dt = document.createElementNS(NS, "circle"); top.appendChild(ln); top.appendChild(dt);
+    // one full-screen layer holds both: during the page transition it is its own named layer, drawn above the sky
+    // and the arriving page (a plain overlay would sit under the sky's layer until the transition ends)
+    var layer = growLayer();
+    layer.appendChild(ov); layer.appendChild(top);
+    // the one clock: an animation on the frame (so slowed-down replays and the page's timeline apply to all of it)
+    var clock = ov.animate([{ opacity: 1 }, { opacity: 1 }], { duration: IN_B, fill: "forwards" });
+    run = { kind: kind, clock: clock, layer: layer, from: from, src: g.line, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false };
+    adopt(card);
+    var tick = function () {
+      if (!run || run.done) return;
+      var ms = +run.clock.currentTime || 0; frame(Math.min(ms, IN_B));
+      if (ms >= IN_B || run.clock.playState === "finished") finish(); else requestAnimationFrame(tick);
+    };
+    frame(0);
+    requestAnimationFrame(tick);
+    window.addEventListener("pagehide", function () { if (run && !run.done) finish(); }, { once: true });
+  }
+  function adopt(card) {                                  // take over this card as the target (first time, or the real one)
+    if (!run) return;
+    if (run.card && run.card !== card) run.card.style.opacity = "";
+    run.card = card; run.to = boxOf(card); run.dst = lineOf(card);
+    run.match = !!(run.src && run.dst && matched(run.src, run.dst));
+    if (!run.match && run.src) run.src = run.src;        // kept: a quiet cross-fade uses the details only
+    card.style.opacity = "0";                             // still takes taps; shown again in the frame the overlay goes
+    var c = card.cloneNode(true); c.removeAttribute("id"); c.style.opacity = ""; c.style.margin = "0"; c.style.width = run.to.w + "px";
+    c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
+    if (run.match) hideLine(c);
+    run.nu.innerHTML = ""; run.nu.appendChild(c);
+    if (run.match) hideLine(run.old);
+    run.top.style.display = run.match ? "" : "none"; run.area.parentNode.style.display = run.match ? "" : "none";
+  }
+  function frame(ms) {
+    var r = run, e = ease5(ms / D), a = r.from, b = r.to;
+    var box = { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), w: lerp(a.w, b.w, e), h: lerp(a.h, b.h, e) };
+    var st = r.ov.style;
+    st.transform = "translate(" + box.x.toFixed(2) + "px," + box.y.toFixed(2) + "px)"; st.width = box.w.toFixed(2) + "px"; st.height = box.h.toFixed(2) + "px";
+    r.old.style.opacity = String(1 - ease3(ms / FADE_OUT));
+    r.nu.style.opacity = String(ease3((ms - IN_A) / (IN_B - IN_A)));
+    r.nu.style.transform = "translate(" + (b.x - box.x).toFixed(2) + "px," + (b.y - box.y).toFixed(2) + "px)";
+    var cur = { box: box, line: null };
+    if (r.match) {
+      var S = r.src, T = r.dst, pts = S.pts.map(function (p, i) { return [p[0], lerp(p[1], T.pts[i][1], e), lerp(p[2], T.pts[i][2], e)]; });
+      var xy = pts.map(function (p) { return [p[1], p[2]]; }), base = lerp(S.base, T.base, e), d = curve(xy);
+      var first = xy[0], last = xy[xy.length - 1], sw = lerp(S.sw, T.sw, e), dr = lerp(S.dr, T.dr, e);
+      r.area.setAttribute("d", d + "L" + last[0].toFixed(2) + " " + base.toFixed(2) + "L" + first[0].toFixed(2) + " " + base.toFixed(2) + "Z");
+      r.area.setAttribute("fill", mix(S.fill, T.fill, e));
+      r.area.setAttribute("transform", "translate(" + (-box.x - 1).toFixed(2) + " " + (-box.y - 1).toFixed(2) + ")");   // inside the 1 px border
+      r.ln.setAttribute("d", d); r.ln.setAttribute("stroke", mix(S.line, T.line, e)); r.ln.setAttribute("stroke-width", sw.toFixed(2));
+      r.dt.setAttribute("cx", last[0].toFixed(2)); r.dt.setAttribute("cy", last[1].toFixed(2)); r.dt.setAttribute("r", dr.toFixed(2)); r.dt.setAttribute("fill", mix(S.dot, T.dot, e));
+      cur.line = { pts: pts, base: base, sw: sw, dr: dr, line: S.line.map(function (v, i) { return lerp(v, T.line[i], e); }), fill: S.fill.map(function (v, i) { return lerp(v, T.fill[i], e); }), dot: S.dot.map(function (v, i) { return lerp(v, T.dot[i], e); }) };
     }
-    ov.appendChild(old);
-    var pathSrc = (kind === "weight" ? old.querySelector(".mb-spark") : card.querySelector(".mb-spark")) || null, line = null;
-    if (pathSrc) { line = pathSrc.cloneNode(true); line.classList.add("mb-grow-line"); if (kind === "weight") pathSrc.style.visibility = "hidden"; ov.appendChild(line); }
-    document.body.appendChild(ov);
-    card.style.opacity = "0";
-    var N = 48, frames = [], lineFrames = [], D = 860;
-    for (var i = 0; i <= N; i++) {
-      var t = i / N, e = ease5(t);
-      var x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e, w = from.w + (to.w - from.w) * e, h = from.h + (to.h - from.h) * e;
-      frames.push({ offset: t, transform: "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px)", width: w.toFixed(2) + "px", height: h.toFixed(2) + "px" });
-      if (line) {
-        var px = fromPlot.x + (toPlot.x - fromPlot.x) * e, py = fromPlot.y + (toPlot.y - fromPlot.y) * e, pw = fromPlot.w + (toPlot.w - fromPlot.w) * e, ph = fromPlot.h + (toPlot.h - fromPlot.h) * e;
-        lineFrames.push({ offset: t, transform: "translate(" + (px - x).toFixed(2) + "px," + (py - y).toFixed(2) + "px)", width: pw.toFixed(2) + "px", height: ph.toFixed(2) + "px", opacity: String(1 - ease3((t * D - 450) / 500)) });
-      }
-    }
-    var a = ov.animate(frames, { duration: D, easing: "linear", fill: "both" });
-    old.animate([{ opacity: 1 }, { opacity: 0, offset: 400 / D }, { opacity: 0 }], { duration: D, easing: "linear", fill: "both" });
-    if (line) line.animate(lineFrames, { duration: D, easing: "linear", fill: "both" });
-    var fadeK = []; for (var k = 0; k <= 20; k++) { var tt = 450 + 500 * k / 20; fadeK.push({ offset: k / 20, opacity: String(ease3((tt - 450) / 500)) }); }
-    var f = card.animate(fadeK, { duration: 500, delay: 450, easing: "linear", fill: "both" });
-    function done() { ov.remove(); card.style.opacity = ""; try { f.cancel(); } catch (e) {} }
-    f.finished.then(done, done);
-    window.addEventListener("pagehide", done, { once: true });
+    r.cur = cur;
+    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
+  }
+  function finish() {
+    var r = run; if (!r || r.done) return;
+    r.done = true;
+    if (r.card) r.card.style.opacity = "";                // same frame: the real card where the overlay was
+    r.layer.innerHTML = "";
+    run = null;
   }
 
   // ---------- the calculator directory (home page, mockup 9): the eight tools stay together; members get My tools ----------
@@ -261,7 +506,9 @@
     var tiles = document.querySelector("main.home .tiles");
     if (!tiles) return;
     var box = document.querySelector(".mb-mytools");
-    if (!A || !A.enabled || !A.user || !A.user()) { if (box) box.remove(); unshell(); return; }
+    if (!A || !A.enabled) { if (box) box.remove(); unshell(); return; }
+    if (A.known && !A.known()) return;                    // sign-in not known yet: keep what's on screen
+    if (!A.user || !A.user()) { if (box) box.remove(); unshell(); return; }
     shell(A, { tab: "calc" });
     function draw(habits) {
       if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
@@ -278,5 +525,6 @@
     document.addEventListener("bm:auth-change", onA);
   }
 
-  window.BMMembers = { announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  early();
 })();

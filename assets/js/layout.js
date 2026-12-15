@@ -24,6 +24,18 @@
   window.BM_LEARN_ON = LEARN_LIVE || !/^(www\.)?bodymath\.io$/.test(location.hostname);
   // ==============================================================================================================
 
+  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu,
+  // no footer) from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public
+  // header or footer in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
+  (function () {
+    if (!window.BM_ACCOUNTS_ON) return;
+    try {
+      var s = JSON.parse(sessionStorage.getItem("bm.mbShell") || "null"), p = location.pathname;
+      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
+        document.documentElement.classList.add("mb-on", "mb-pre");
+    } catch (e) {}
+  })();
+
   // Coming back from the Apple Health shortcut: its weigh-ins ride in the address (#hk=...). Move them out before
   // anything (analytics included) can read the URL; the tracker picks them up from sessionStorage.
   // Also when the page is already open and only the #hk= part changes (no reload): these listeners are added before
@@ -126,6 +138,7 @@
         '<ul class="nav-menu" id="nav-menu">' + items + "</ul>" +
         "</nav></div>";
     document.body.insertBefore(header, document.body.firstChild);
+    if (window.BMMembers && window.BMMembers.early) window.BMMembers.early();   // members beta: settings button from the first frame
 
     var nav = header.querySelector(".nav");
     var toggle = header.querySelector(".nav-toggle");

@@ -62,9 +62,10 @@
     var LB = BMTrend.KG_PER_LB, u = weightUnit();
     var r = BMTrend.compute(S.entries.map(function (e) { return { date: e.date, kg: e.unit === "kg" ? +e.weight : e.weight * LB }; }), { today: P.todayISO() });
     var conv = function (kg) { return u === "kg" ? kg : kg / LB; };
-    return { value: conv(r.trend), unit: u, perWeek: r.rateReady ? conv(r.weeklyRate) : null, series: r.days.slice(-30).map(function (d) { return conv(d.filtered); }) };
+    var last = r.days.slice(-30);
+    return { value: conv(r.trend), unit: u, perWeek: r.rateReady ? conv(r.weeklyRate) : null, series: last.map(function (d) { return conv(d.filtered); }), dates: last.map(function (d) { return d.date; }) };
   }
-  function spark(vals) {                                  // the 30-day trend as a soft area and a line, a dot on today
+  function spark(vals, dates) {                           // the 30-day trend as a soft area and a line, a dot on today
     if (!vals || vals.length < 2) return "";
     var W = 200, H = 70, pad = 6, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 1) { var mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; }
@@ -76,9 +77,12 @@
     t.push(m[n - 2]);
     var f = function (x) { return x.toFixed(1); }, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
     for (i = 0; i < n - 1; i++) { var h = dx[i] / 3; d += "C" + f(pts[i][0] + h) + " " + f(pts[i][1] + t[i] * h) + " " + f(pts[i + 1][0] - h) + " " + f(pts[i + 1][1] - t[i + 1] * h) + " " + f(pts[i + 1][0]) + " " + f(pts[i + 1][1]); }
-    var e = pts[n - 1];
-    return '<svg class="mb-spark" viewBox="0 0 ' + (W + 6) + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="' + d + "L" + W + " " + H + "L0 " + H + 'Z"/>' +
-      '<path class="l" d="' + d + '"/><circle class="d" cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r="5"/></svg>';
+    var e = pts[n - 1], VW = W + 6;
+    // the points carry their dates so the Profile <-> Weight motion can move each day's point (members.js); the end dot
+    // is drawn outside the stretched SVG so it stays round at any card width
+    var data = dates ? ' data-pts="' + esc(JSON.stringify(pts.map(function (p, i) { return [dates[i], +p[0].toFixed(1), +p[1].toFixed(1)]; }))) + '" data-base="' + H + '"' : "";
+    return '<span class="mb-sparkbox"><svg class="mb-spark" viewBox="0 0 ' + VW + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="' + d + "L" + W + " " + H + "L0 " + H + 'Z"/>' +
+      '<path class="l" d="' + d + '"' + data + '/></svg><i class="mb-sparkdot" style="left:' + (100 * e[0] / VW).toFixed(2) + "%;top:" + (100 * e[1] / H).toFixed(2) + '%"></i></span>';
   }
   function one(v) { return P.fmtNum(v, 1); }
 
@@ -187,7 +191,7 @@
     if (tr) {
       var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series) + "</a>";
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
     } else if (n) {
       var l = S.entries[n - 1];
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/">Logbook &rsaquo;</a></div><div class="mb-big" style="margin-top:14px">' + one(+l.weight) + "<small>" + l.unit + "</small></div>" +

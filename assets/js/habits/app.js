@@ -175,7 +175,10 @@
   }
 
   // ---------- gates ----------
-  function gate(html) { document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off", "hb-gated"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
+  function gate(html) {
+    // signed out, not set up, or not on the Habits list: no member tab bar here (the page's own header shows)
+    if (window.BMMembers && !(S.member && S.loaded)) { var Mm = window.BMMembers; if (D.auth.user && !D.auth.user()) Mm.unshell(); else if (Mm.holding()) Mm.unshell(); }
+    document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off", "hb-gated"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
   function renderUnavailable() {
     var why = ENV && ENV.reason === "config" ? "This test site isn't configured yet." : "Habits isn't available here.";
     gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(why) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
@@ -1141,7 +1144,7 @@
     var u = D.auth.user();
     if (!u) { booting = false; S.userId = null; if (D.auth.known()) renderSignIn(); return; }
     S.userId = u.id; S.email = D.auth.email();
-    root.innerHTML = '<p class="hb-loading" role="status">Loading&hellip;</p>';
+    if (!(window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root))) root.innerHTML = '<p class="hb-loading" role="status">Loading&hellip;</p>';
     D.me().then(function (me) {
       if (!me || !me.tester) { booting = false; renderNoAccess(); return; }
       // members beta: an allowlisted tester sees Habits as the fourth tab (the shared tab bar replaces this page's own)

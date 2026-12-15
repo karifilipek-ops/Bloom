@@ -277,11 +277,21 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
   color: #1d1b2e; text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
 .mb-mt span { flex: 1; }
 html.mb-on main.home { padding-bottom: 12px; }
-/* the card that grows between Profile and Weight */
-.mb-grow { position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none; background: #fff; border: 1px solid #1d1b2e; border-radius: 17px; box-shadow: 0 5px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; }
-.mb-grow-old { position: absolute; left: 0; top: 0; }
-.mb-grow-old > * { border: 0 !important; box-shadow: none !important; background: none !important; }
-.mb-grow .mb-grow-line { position: absolute; left: 0; top: 0; min-width: 0; flex: none; }
+/* the card that grows between Profile and Weight: one frame, the details inside it, the shared trend line on top */
+.mb-growlayer { position: fixed; inset: 0; z-index: 55; pointer-events: none; view-transition-name: mb-grow; contain: strict; }
+::view-transition-group(mb-grow) { animation: none; z-index: 52; }
+::view-transition-old(mb-grow) { display: none; }
+::view-transition-new(mb-grow) { animation: none; }
+.mb-grow { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box; background: #fff; border: 1px solid #1d1b2e; border-radius: 17px; box-shadow: 0 5px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; contain: layout; }
+.mb-grow-old, .mb-grow-new { position: absolute; left: 0; top: 0; }
+.mb-grow-old > *, .mb-grow-new > * { border-color: transparent !important; box-shadow: none !important; background: none !important; margin: -1px 0 0 -1px !important; }
+.mb-grow-under { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+svg.mb-grow-line { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+svg.mb-grow-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.mb-sparkbox { position: relative; flex: 1 1 0; width: 0; min-width: 110px; display: block; align-self: center; }
+.mb-sparkbox .mb-spark { width: 100%; }
+.mb-sparkdot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #7b6ad8; }
+.mb-held { cursor: progress; }
 /* Habits as the fourth tab (allowlisted testers only): the shared tab bar replaces its own */
 body.hb-member .hb-tabs, body.hb-member .hb-side { display: none !important; }
 body.hb-member .hb-head { display: none; }
@@ -299,11 +309,12 @@ html.mb-on #pf-avatar.pf-stage { height: 150px; }
 /* Profile (05): the weight card and the section gap give back ~50 px so all three saved results clear the tabs */
 .mb-name { line-height: 1.15; }
 .mb-hero { margin-bottom: 8px; }
-#mb-wcard { padding: 14px 18px 16px; margin-bottom: 14px; }
-#mb-wcard .mb-wtop { margin-top: 6px; }
-#mb-wcard .mb-wtop .mb-pace { margin-top: 4px; }
-#mb-wcard .mb-btn { margin-top: 12px; }
-#mb-wcard .mb-logged { margin-top: 12px; }
+
+.mb-wcard { padding: 14px 18px 16px; margin-bottom: 14px; }
+.mb-wcard .mb-wtop { margin-top: 6px; }
+.mb-wcard .mb-wtop .mb-pace { margin-top: 4px; }
+html.mb-on .mb-wcard .mb-btn { margin-top: 12px; }
+html.mb-on .mb-wcard .mb-logged { margin-top: 12px; }
 .mb-page .mb-sec { margin: 8px 0 8px; line-height: 1.1; }
 /* the tab bar is opaque down through the home indicator; the page reserves its real height (set from the bar) */
 .mb-tabs { background: #fff; }
@@ -353,3 +364,33 @@ html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; ga
 .mb-wtcard .wt-st span, .wt-example .wt-st span { line-height: 1.2; }
 .wt-member .mb-loggedtop { min-height: 44px; padding: 6px 14px; }
 .mb-msc { margin-bottom: 6px; }
+
+/* Habits as a member tab: the same header as Profile and Weight (Habits doesn't load the daylight styles, so the
+   wordmark's look is spelled out here), its own app header hidden, the TEST marker beside the wordmark */
+html.mb-on .hb-top { display: none; }
+.site-header.mb-header { position: relative; top: auto; display: block; background: none; border: 0; text-align: center; padding: max(22px, env(safe-area-inset-top)) 16px 0; min-height: 76px; z-index: 20; box-sizing: border-box; }
+.mb-header .brand-mark { display: inline-flex; align-items: center; gap: 12px; font-family: "VT323 Native", VT323, "Courier New", monospace; font-size: 41.667px; line-height: 41.667px; font-weight: 400; color: #1d1b2e; text-decoration: none; view-transition-name: brand; }
+.mb-header .brand-mark svg { flex: none; display: block; margin-top: -2px; }
+.mb-header .brand-mark .io { color: #6c7090; }
+.mb-testchip { position: absolute; left: 50%; top: calc(max(22px, env(safe-area-inset-top)) + 44px); transform: translateX(-50%); font-family: "VT323 Native", VT323, monospace; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6e5eae; background: #efe9ff; border: 1px solid #c9c3ef; border-radius: 6px; padding: 0 6px; line-height: 18px; }
+html.mb-on body.habits .hb { padding-top: 8px; }
+/* Habits doesn't load the daylight styles: members get the same page transition and the same sky there */
+@view-transition { navigation: auto; }
+html.mb-on #sky { view-transition-name: sky; }
+/* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 220 ms
+   while the new one (or its last view) is already there underneath; no second fade-in, no 0.9 s step-in */
+@media (prefers-reduced-motion: no-preference) {
+  html.mb-on.nav-in main.wrap > *, html.mb-on.nav-in .hero.sm > * { animation: none; }
+}
+html.mb-on::view-transition-old(root) { animation: bm-fade-out .22s ease both; }
+html.mb-on::view-transition-new(root) { animation: none; }
+html.mb-on::view-transition-old(*.content) { animation: bm-fade-out .22s ease both; }
+html.mb-on::view-transition-new(*.content) { animation: none; }
+@keyframes bm-fade-out { to { opacity: 0; } }
+
+/* the member header (wordmark, settings, back) is one layer that stays put between member screens */
+html.mb-on .site-header { view-transition-name: mb-head; }
+html.mb-on .site-header .brand-mark { view-transition-name: none; }
+::view-transition-group(mb-head) { animation: none; z-index: 51; }
+/* the leaving header stays on top of the arriving one (they match); it covers the moment before the new page draws its own */
+::view-transition-old(mb-head), ::view-transition-new(mb-head) { animation: none; }
