@@ -825,12 +825,20 @@
   document.addEventListener("bm:hk", function () { if (loaded) hkApply(); });   // weigh-ins arrived while the page was open
   function load() {
     loaded = false;
+    var uid = A.user() ? A.user().id : null, same = function () { return (A.user() ? A.user().id : null) === uid; };
     var wait = A.uploadingWeighins && A.uploadingWeighins();
-    return Promise.resolve(wait).then(function () { return S.open(A); }).then(function () {
+    // members beta: a signed-in account that isn't in the beta gets the invite-only screen (signed out: the example)
+    var gate = M && uid ? M.memberAllowed(A) : Promise.resolve({ member: true });
+    return gate.then(function (m) {
+      if (!same()) throw { stale: true };
+      if (!m.member) { M.inviteOnly(root, m.error); throw { stale: true }; }
+      return wait;
+    }).then(function () { return S.open(A); }).then(function () {
+      if (!same()) throw { stale: true };                // answered after a sign-out or switch: dropped
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(function () { loaded = true; render(); hkApply(); }, function () { root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) { if (e && e.stale) return; root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
   }
   function onAuth() {
     if (!A.known()) return;

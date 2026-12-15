@@ -144,8 +144,17 @@
       emit("bm:signed-in", { id: user.id });
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         dropOthers(user.id);                             // a pending save from another account never goes into this one
-        upload().catch(function () {});                  // kept on this device; the card says so
-        pendingDeletes().forEach(removeSaved);
+        claimQueue(user.id);                             // one saved while signed out is this account's from now on
+        memberState = null;
+        var signedAs = user.id;
+        // members beta: only an invited account saves (the database enforces it too); otherwise nothing is sent
+        (BETA && window.BMMembers && window.BMAuth ? window.BMMembers.memberAllowed(window.BMAuth) : Promise.resolve({ member: true })).then(function (m) {
+          if (!user || user.id !== signedAs) return;
+          memberState = m.member ? "member" : "not";
+          if (!m.member) { refreshCards(); return; }
+          upload().catch(function () {});                // kept on this device; the card says so
+          pendingDeletes().forEach(removeSaved);
+        });
         if (!window.BMMembers) uploadWeighins();         // members beta: the Weight tab asks first (add or skip)
       }
       xpCheck();                                         // the XP total to compare later saves with
@@ -229,7 +238,7 @@
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
     if (uploading) return uploading.then(function () { return upload(extra); });
     var q = queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); });
-    var rows = q.concat(extra ? [extra] : []).filter(function (r) { return r && r.client_id && NAME_OK.test(r.calculator || ""); });
+    var seen = {}, rows = (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });   // one row per save
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
     var sent = rows.map(function (r) { return r.client_id; });
     var body = rows.map(function (r) {
@@ -263,6 +272,12 @@
 
   // Each pending save remembers whose it is: saved while signed in, it's that account's; saved signed out, it goes to
   // whoever signs in next on this device. When someone else signs in, another account's pending saves are dropped.
+  var memberState = null;                              // members beta: "member" | "not" | null (not known yet)
+  function claimQueue(uid) {
+    var q = queue(), n = 0;
+    q.forEach(function (x) { if (!x.owner) { x.owner = uid; n++; } });
+    if (n) set(QUEUE_KEY, JSON.stringify(q));
+  }
   function dropOthers(uid) {
     var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
     if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
@@ -547,6 +562,10 @@
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
+    if (user && memberState === "not") {               // signed in, not in the invite-only beta: the result stays, nothing is saved
+      card.innerHTML = '<p class="bm-save-free">Saving is part of the members beta, which is invite-only for now. This calculator stays free.</p>';
+      return;
+    }
     if (st === "stale") html = '<p class="bm-save-k bm-save-stale">Your inputs changed</p><p class="bm-save-free">This result is from your last calculation. Recalculate to save one that matches.</p>' + btn("Recalculate", "recalc").replace(BOOKMARK, "");
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/">View in your profile</a>';
@@ -561,6 +580,7 @@
 
   function save(card) {
     if (card.dataset.state === "saving" || card.dataset.state === "stale") return;   // one write per tap; never an out-of-date result
+    if (BETA && user && memberState === "not") return;
     var snap = card._snap || snapshot();
     var row = { client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results,
                 calculated_at: card.dataset.at || new Date().toISOString() };

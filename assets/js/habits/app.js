@@ -1315,6 +1315,7 @@
         applyMe(me);
       }).then(refresh).then(function () {
         booting = false;
+        if (!D.auth.user() || D.auth.user().id !== u.id) return;   // answered after a sign-out or switch: dropped
         P.registerWorker().then(function (r) { S.swReady = !!r; if (q().view === "setup") render(); });
         render(true);
         checkDevice();

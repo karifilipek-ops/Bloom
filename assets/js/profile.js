@@ -89,13 +89,19 @@
   // ---------- state ----------
   var data = { rows: [] }, prof = null, state = "loading", flash = null, habitsOk = false, habits = null;
   function load() {
-    return A.client().then(function (c) {
+    var uid = A.user() && A.user().id;
+    // members beta: invite-only (the database refuses anyone else's reads and writes; this picks the screen)
+    return M.memberAllowed(A).then(function (m) {
+      if (!m.member) { var e = new Error("invite"); e.invite = m.error ? "error" : "invite"; throw e; }
+      return A.client();
+    }).then(function (c) {
       return Promise.all([
         c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).limit(1000),
         P.loadProfile(A), S.open(A)
       ]);
     }).then(function (res) {
       if (res[0].error) throw res[0].error;
+      if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
       data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
     });
   }
@@ -110,8 +116,9 @@
     if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
     if (!A.user()) { M.unshell(); return P.signInPanel(root, A, "Sign in to see your profile"); }
+    if (state === "invite" || state === "inviteerr") return M.inviteOnly(root, state === "inviteerr");
+    if (state === "loading") return P.loading(root, "Loading your profile");   // the tabs wait for the membership answer
     M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });
-    if (state === "loading") return P.loading(root, "Loading your profile");
     if (state === "error") {
       root.innerHTML = '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
       return;
@@ -476,7 +483,10 @@
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();
       loadHabits().then(function () { if (habitsOk && !VIEW) render(); });
-    }).catch(function () { state = "error"; render(); });
+    }).catch(function (e) {
+      if (e && e.stale) return;
+      state = e && e.invite ? (e.invite === "error" ? "inviteerr" : "invite") : "error"; render();
+    });
   }
   function onAuth() {
     var u = A.user(), uid = u && u.id;

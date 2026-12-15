@@ -69,7 +69,7 @@ async function run(name, url, setup, read, calc, unit) {
     ok([...seen].every((t) => !/goal saved/i.test(t)) && /Couldn.t save just now/.test([...seen].pop()), "failed save on the return: never shown as saved (" + [...seen].pop() + ")");
     ok(m.db.saved_results.length === 0, "failed save: nothing in the account yet");
     await p.click(".bm-save [data-act=save]"); await sleep(1500);
-    ok(/Calorie goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "tdee").length === 1, "Try again: saved once");
+    ok(/Calorie goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "tdee").length === 1, "Try again: saved once (" + (await p.textContent(".bm-save")).trim() + ", " + m.db.saved_results.length + ")");
     await p.locator("#g-pace button").first().click(); await sleep(500);
     ok(/still has the goal you saved before/.test(await p.textContent(".bm-save")) && /Update my calorie goal/i.test(await p.textContent(".bm-save")), "a real change (Slow pace): Update is offered");
     await p.locator("#g-pace button").last().click(); await sleep(500);

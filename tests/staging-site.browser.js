@@ -29,6 +29,7 @@ async function fake(ctx, host, db, reqs) {
     if (u.includes("/auth/v1/token")) return json(200, session);
     if (u.includes("/auth/v1/user")) return json(200, session.user);
     if (u.includes("/rest/v1/rpc/habit_xp_state")) return json(200, { total: db.xp });
+    if (u.includes("/rest/v1/rpc/member_me")) return json(200, { member: true, tester: true });   // an invited account (invite-only members beta)
     if (u.includes("/rest/v1/body_measurements")) {
       if (m === "GET") return json(200, db.m.slice().sort((a, b) => (a.measured_on < b.measured_on ? 1 : -1)));
       if (m === "POST") {

@@ -51,6 +51,7 @@ async function install(ctx, host, db, uid) {
     if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
     if (p.startsWith("/auth/v1/logout")) return route.fulfill({ status: 204, body: "" });
     if (p === "/rest/v1/rpc/habit_xp_state") return json(200, { total: db.xp });
+    if (p === "/rest/v1/rpc/member_me") return json(200, { member: true, tester: true });   // an invited account (invite-only members beta)
     if (p === "/rest/v1/rpc/delete_my_account") { Object.keys(db.tables).forEach((t) => (db.tables[t] = [])); return json(200, null); }
     // ---------- Storage ----------
     const S = "/storage/v1/object";

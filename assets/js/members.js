@@ -65,10 +65,22 @@
     }
     return head;
   }
+  // whose sign-in this browser holds right now, read straight from the sign-in library's storage (before it loads)
+  function sessionUid() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-[a-z0-9-]+-auth-token$/.test(k)) { var v = JSON.parse(localStorage.getItem(k) || "null"); var u = v && (v.user || (v.currentSession && v.currentSession.user)); if (u && u.id) return u.id; }
+      }
+    } catch (e) {}
+    return null;
+  }
   function early() {
     var de = document.documentElement, s = null;
     try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
     if (!s || !s.uid) return;
+    // signed out, or someone else signed in (another tab, an expired session): nothing of the last person shows
+    if (sessionUid() !== s.uid) { forget(); de.classList.remove("mb-on", "mb-pre"); return; }
     if (!de.classList.contains("mb-pre") && !de.classList.contains("mb-on")) {
       // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
       var on = window.BM_ACCOUNTS_ON, p = location.pathname;
@@ -101,6 +113,33 @@
     }, function () { return false; });
     return habitsAsk;
   }
+  // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
+  // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
+  // once; this only picks the screen). Before the test database has the invite rule (migration 008), the answer is
+  // "member" so the preview keeps working; result.rule says which.
+  var memberAsk = {};
+  function memberAllowed(A) {
+    if (!A || !A.user || !A.user()) return Promise.resolve({ member: false, rule: true });
+    var uid = A.user().id;
+    if (!A.staging) return Promise.resolve({ member: true, rule: false });
+    memberAsk[uid] = memberAsk[uid] || A.client().then(function (c) { return c.rpc("member_me"); }).then(function (r) {
+      if (r && r.error) {
+        var missing = r.error.code === "PGRST202" || /could not find the function|does not exist/i.test(r.error.message || "") || r.status === 404;
+        return missing ? { member: true, rule: false } : { member: false, rule: true, error: true };
+      }
+      return { member: !!(r && r.data && r.data.member), tester: !!(r && r.data && r.data.tester), rule: true };
+    }, function () { return { member: false, rule: true, error: true }; });
+    return memberAsk[uid];
+  }
+  // the screen an account that isn't (or is no longer) in the beta sees: the calculators stay free
+  function inviteOnly(root, error) {
+    unshell();
+    root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
+      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
+      (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
+      '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a><p class="mb-foot">The calculators are free for everyone.</p></section></div>';
+  }
+
   var bar = null;
   function remember(uid, n) { try { sessionStorage.setItem(SHELL, JSON.stringify({ uid: uid, n: n })); } catch (e) {} }
   function shell(A, o) {
@@ -122,7 +161,7 @@
   }
   function forget() {
     try {
-      sessionStorage.removeItem(SHELL);
+      sessionStorage.removeItem(SHELL); sessionStorage.removeItem("bm.grow");
       for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf(SNAP) === 0) sessionStorage.removeItem(k); }
     } catch (e) {}
   }
@@ -156,7 +195,14 @@
       bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
     };
   }
-  window.addEventListener("pageshow", function () { if (bar) delete bar.dataset.going; });
+  window.addEventListener("pageshow", function (e) {
+    if (bar) delete bar.dataset.going;
+    // back/forward from the browser's page cache: if the account changed since, this page is someone else's; reload it
+    if (e.persisted && document.documentElement.classList.contains("mb-on")) {
+      var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (x) {}
+      if (!s || sessionUid() !== s.uid) { document.documentElement.style.visibility = "hidden"; location.reload(); }
+    }
+  });
 
   // ---------- the screen stays until the next one is ready ----------
   // Leaving a member screen keeps a copy of what it showed (this tab only, this person only). Coming back, that copy is
@@ -194,7 +240,7 @@
     try { snap = JSON.parse(sessionStorage.getItem(snapKey()) || "null"); } catch (e) {}
     if (!snap || snap.uid !== uid || Date.now() - snap.t > 30 * 60 * 1000) return;
     r.innerHTML = snap.html; r.setAttribute("aria-busy", "true"); r.classList.add("mb-held");
-    held = { root: r, tap: null };
+    held = { root: r, tap: null, uid: uid };
     // one tap on a button while it's a copy: kept, then made on the real screen
     held.onTap = function (e) {
       var b = e.target.closest && e.target.closest("button, [role=button], input, select, textarea");
@@ -222,7 +268,9 @@
     h.mo.disconnect(); h.root.removeEventListener("click", h.onTap, true);
     h.root.removeAttribute("aria-busy"); h.root.classList.remove("mb-held");
     if (drop || !h.tap) return;
-    setTimeout(function () {                              // after the page's own handlers have drawn the real screen
+    setTimeout(function () {
+      var A = window.BMAuth;
+      if (!A || !A.user || !A.user() || A.user().id !== h.uid) return;   // never replay a tap for another account                              // after the page's own handlers have drawn the real screen
       var sel = h.tap.tag.toLowerCase() + Object.keys(h.tap.attrs).map(function (a) { return "[" + a + '="' + String(h.tap.attrs[a]).replace(/"/g, '\\"') + '"]'; }).join("");
       var hit = Array.prototype.filter.call(h.root.querySelectorAll(sel), function (x) { return (x.textContent || "").trim().slice(0, 40) === h.tap.text; })[0] || h.root.querySelector(sel);
       if (hit && !hit.disabled) hit.click();
@@ -266,6 +314,7 @@
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
   function logWeight(o) {
+    var openedBy = o.A && o.A.user && o.A.user() ? o.A.user().id : null;   // the account this sheet belongs to
     var P = window.BMProfile, S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
     var last = S.entries.length ? S.entries[S.entries.length - 1] : null;
     var start = existing ? existing.weight : last ? (last.unit === unit ? last.weight : P.toUnit(last.weight, last.unit, unit)) : "";
@@ -315,6 +364,7 @@
       if (b.dataset.act === "del") {
         if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + P.day(new Date(date + "T12:00:00")); return; }
         b.disabled = true;
+        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
         S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
           function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
       }
@@ -326,6 +376,7 @@
       var v = parseFloat(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
       if (!(v > 0 && v < 1500)) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
       if (date > P.todayISO()) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
+      if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. This weigh-in wasn’t saved; reload the page."; return; }
       busy = true; btn.disabled = true; err.hidden = true;
       var prev = S.find(date);
       var entry = { date: date, weight: Math.round(v * 10) / 10, unit: unit, note: f.note.value.trim(), tags: prev ? prev.tags : [] };
@@ -403,10 +454,10 @@
     function save() {
       var m = marked; if (!m || !m.card.isConnected) return;
       var g;
-      if (run && run.cur) g = { kind: m.kind, t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
+      if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
       else {
         var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;  // scrolled away: no grow
-        g = { kind: m.kind, t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), html: snapshotOf(m.card) };
+        g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), html: snapshotOf(m.card) };
       }
       try { sessionStorage.setItem(GROW, JSON.stringify(g)); } catch (e) {}
     }
@@ -423,7 +474,7 @@
   }
   function growPending() {
     var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); } catch (e) {}
-    return !!(g && Date.now() - g.t < 4000 && !reduced && g.kind !== tabFor());
+    return !!(g && g.uid && g.uid === sessionUid() && Date.now() - g.t < 4000 && !reduced && g.kind !== tabFor());   // the same person's card only
   }
   // The frame starts where the leaving card was, from the arriving page's first frame (growStart, called by early()),
   // and waits there with the leaving card's details until this page's card exists; then the one clock starts.
@@ -540,6 +591,10 @@
     if (!A || !A.enabled) { if (box) box.remove(); unshell(); return; }
     if (A.known && !A.known()) return;                    // sign-in not known yet: keep what's on screen
     if (!A.user || !A.user()) { if (box) box.remove(); unshell(); return; }
+    memberAllowed(A).then(function (m) { if (!m.member) { if (box) box.remove(); box = null; unshell(); return; } homeMember(A); });
+  }
+  function homeMember(A) {
+    var tiles = document.querySelector("main.home .tiles"), box = document.querySelector(".mb-mytools");
     shell(A, { tab: "calc" });
     function draw(habits) {
       if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
@@ -556,6 +611,6 @@
     document.addEventListener("bm:auth-change", onA);
   }
 
-  window.BMMembers = { early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
   early();
 })();
