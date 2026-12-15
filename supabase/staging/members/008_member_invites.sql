@@ -11,12 +11,25 @@
 --     Revoking takes effect on the next request, even in an open session.
 --   * member_me(): what the signed-in user may see ({member, tester}); the site uses it to choose the screen.
 -- Undo: 008_member_invites_down.sql removes all of it and leaves every table exactly as before.
--- Runs safely more than once.
+-- Runs safely more than once. One transaction: all of it or none of it.
 
+-- All or nothing: the whole file is one transaction. If any statement fails, nothing is changed.
+begin;
+set local lock_timeout = '10s';                         -- never sit waiting behind a busy table
+set local statement_timeout = '60s';
+
+-- Safety: run only on the TEST project. Production never has the Habits tables; the test project always has them,
+-- along with the member tables this rule protects. Anything else stops here with nothing changed.
 do $guard$
+declare need text[] := array['public.habits', 'public.habit_testers', 'public.profiles', 'public.weight_log', 'public.saved_results'];
+        t text; missing text[] := '{}';
 begin
   if to_regclass('public.profiles') is not null and to_regclass('public.habits') is null then
     raise exception 'This looks like the PRODUCTION database (it has profiles but no Habits). Stopped: nothing was changed. Run this only on the staging project.';
+  end if;
+  foreach t in array need loop if to_regclass(t) is null then missing := missing || t; end if; end loop;
+  if array_length(missing, 1) > 0 then
+    raise exception 'This is not the set-up test project (missing: %). Stopped: nothing was changed. Run setup-all.sql on the test project first.', array_to_string(missing, ', ');
   end if;
 end $guard$;
 
@@ -77,6 +90,29 @@ begin
 end $$;
 revoke all on function public.member_invite(text, text), public.member_revoke(text) from public, anon, authenticated;
 
+-- administrator only (SQL editor): everything about one person's access, read-only, no private data
+--   select public.member_access_status('them@example.com');
+create or replace function public.member_access_status(p_email text) returns jsonb
+language plpgsql stable security definer set search_path = public, auth as $$
+declare e text := lower(btrim(p_email)); a auth.users; i public.member_invites; t boolean := false;
+begin
+  select * into a from auth.users where lower(email) = e limit 1;
+  select * into i from public.member_invites where email = e;
+  if a.id is not null and to_regclass('public.habit_testers') is not null then
+    execute 'select exists (select 1 from public.habit_testers x where x.user_id = $1)' into t using a.id;
+  end if;
+  return jsonb_build_object(
+    'email', e,
+    'has_account', a.id is not null,
+    'email_confirmed', a.email_confirmed_at is not null,
+    'invited', i.email is not null and i.revoked_at is null,
+    'revoked', i.revoked_at is not null,
+    'habits_tester', coalesce(t, false),
+    'profile_and_weight_access', a.id is not null and a.email_confirmed_at is not null and ((i.email is not null and i.revoked_at is null) or coalesce(t, false)),
+    'habits_access', coalesce(t, false));
+end $$;
+revoke all on function public.member_access_status(text) from public, anon, authenticated;
+
 -- members only, on top of "own rows only"
 do $$
 declare t text;
@@ -93,3 +129,5 @@ begin
       using (bucket_id <> 'progress-photos' or (select public.is_member())) with check (bucket_id <> 'progress-photos' or (select public.is_member()))$p$;
   end if;
 end $$;
+
+commit;

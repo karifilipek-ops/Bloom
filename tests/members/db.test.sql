@@ -112,5 +112,29 @@ reset role; select t_ok((select count(*) from weight_log where user_id = 'aaaaaa
 select member_invite('member-a@example.test');
 set role authenticated; select as_user('aaaaaaaa-0000-0000-0000-000000000001');
 select t_ok(t_count('select * from weight_log') = 1, 'invited again: A''s data is back');
--- deleting one's own account still works for anyone
+-- ===== an existing Habits tester who is also invited, then revoked =====
+reset role;
+select member_invite('tester@example.test');
+select t_ok((member_access_status('tester@example.test')->>'invited')::boolean and (member_access_status('tester@example.test')->>'habits_tester')::boolean, 'tester also invited: status shows both');
+select member_revoke('tester@example.test');
+set role authenticated; select as_user('dddddddd-0000-0000-0000-000000000004');
+select t_ok(is_member() and (member_me()->>'tester')::boolean and t_count('select * from weight_log') = 1, 'invitation revoked, still a Habits tester: Profile, Weight and Habits stay (the tester rule is separate)');
+reset role;
+select t_ok((member_access_status('tester@example.test')->>'profile_and_weight_access')::boolean and (member_access_status('tester@example.test')->>'revoked')::boolean, 'status says: invitation revoked, access kept through the Habits list');
+-- removing ALL access without deleting data: revoke the invitation AND take them off the Habits list
+select habit_remove_tester('tester@example.test');
+set role authenticated; select as_user('dddddddd-0000-0000-0000-000000000004');
+select t_ok(not is_member() and not (member_me()->>'tester')::boolean, 'revoked and off the Habits list: no member access, no Habits access');
+select t_ok(t_count('select * from weight_log') = 0 and t_count('select * from habits') = 0, 'they read nothing (weigh-ins, habits)');
+reset role;
+select t_ok((select count(*) from weight_log where user_id = 'dddddddd-0000-0000-0000-000000000004') = 1, 'their data is kept (nothing deleted)');
+select t_ok(not (member_access_status('tester@example.test')->>'profile_and_weight_access')::boolean and not (member_access_status('tester@example.test')->>'habits_access')::boolean, 'status: no access of any kind');
+-- giving it back: Habits list again restores both, exactly as before
+select habit_enroll_tester('tester@example.test');
+set role authenticated; select as_user('dddddddd-0000-0000-0000-000000000004');
+select t_ok(is_member() and t_count('select * from weight_log') = 1, 'back on the Habits list: access and data back');
+set role anon; select as_user(null);
+select t_err($q$ select member_access_status('tester@example.test') $q$, 'signed out: cannot ask anyone''s access status', 'permission denied');
+set role authenticated; select as_user('cccccccc-0000-0000-0000-000000000003');
+select t_err($q$ select member_access_status('tester@example.test') $q$, 'signed in: cannot ask anyone''s access status', 'permission denied');
 reset role;
