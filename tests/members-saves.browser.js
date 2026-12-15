@@ -21,12 +21,20 @@ async function run(name, url, setup, read, calc, unit) {
   await p.click(".bm-save [data-act=save]"); await sleep(1100);
   const chip = await p.textContent("dialog.mb-sheet[open] .bm-chip");
   ok(chip.includes(shown.value), name + ": the sheet shows the same value (" + shown.value + ")");
-  await p.click("dialog.mb-sheet[open] .bm-google"); await sleep(3500);
+  await p.click("dialog.mb-sheet[open] .bm-google");
+  // what the person sees on the way back, sampled every 100 ms until it settles: never "Update", never two answers
+  const seen = new Set(); const t0 = Date.now();
+  while (Date.now() - t0 < 4000) { try { const t = await p.evaluate(() => { const c = document.querySelector(".bm-save"); const tt = document.querySelector(".bm-toast.on"); return (c ? c.innerText.replace(/\s+/g, " ").trim() : "") + (tt ? " [toast: " + tt.textContent + "]" : ""); }); if (t) seen.add(t); } catch (e) {} await sleep(100); }
+  console.log("    seen after return:", [...seen].join(" || "));
+  ok([...seen].every((t) => !/still has|Update/i.test(t)) && [...seen].every((t) => !/\[toast/.test(t)), name + ": after return, never 'Update' and no second answer in a toast");
+  const settled = await p.evaluate(() => document.querySelector(".bm-save").innerText.replace(/\s+/g, " ").trim());
+  ok(new RegExp(calc === "tdee" ? "Calorie goal saved" : "Protein goal saved").test(settled) && /View in your profile/i.test(settled), name + ": settled: " + settled);
   const rows = m.db.saved_results.filter((r) => r.calculator === calc);
   ok(rows.length === 1, name + ": signed in, one saved record (" + rows.length + ")");
   const saved = rows[0] || {}; console.log("    inputs:", JSON.stringify(saved.inputs), "| shown pace:", shown.pace);
   ok(/saved/i.test(await p.textContent(".bm-save")), name + ": the result says it's saved");
-  await p.goto(m.BASE + "/profile/"); await sleep(2600);
+  await p.click(".bm-save a:has-text('View in your profile')"); await sleep(2600);
+  ok(new URL(p.url()).pathname === "/profile/", name + ": the real View button opens Profile");
   const prof = await p.textContent("#profile"); console.log("    profile:", prof.slice(0, 220));
   ok(prof.includes(shown.value) && new RegExp(unit).test(prof), name + ": Profile shows " + shown.value + " " + unit);
   if (shown.pace) { await p.goto(m.BASE + "/profile/"); await sleep(2400); const gt = await p.textContent("#profile"); console.log("    profile again:", gt.slice(0, 200)); ok(gt.includes(shown.pace) && gt.includes(shown.value), name + ": Profile (next visit) shows " + shown.value + " at the " + shown.pace + " pace"); }
@@ -48,5 +56,30 @@ async function run(name, url, setup, read, calc, unit) {
   }, async (p) => ({ value: (await p.textContent("#g-cal")).trim(), pace: (await p.textContent("#g-rate")).trim(), paceKey: "pace" }), "tdee", "cal");
   await run("save-protein", "/protein-calculator-1/", async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); },
     async (p) => ({ value: (await p.textContent("#r-opt")).trim() }), "protein", "g");
+  // TDEE after the return: a real change offers Update (and putting it back says saved again); a failed save on the
+  // return never looks saved, and Try again saves it once
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", fail: { "saved_results:POST": 1 } }); const p = m.page;
+    await m.ctx.route("**/auth/v1/authorize**", (r) => { const u = new URL(r.request().url()); r.fulfill({ status: 302, headers: { location: u.searchParams.get("redirect_to") + "?code=simulated" } }); });
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1500); await p.fill("#weight", "193"); await p.click("#form button[type=submit]"); await sleep(1300);
+    await p.locator("#g-pace button").last().click(); await sleep(400);
+    await p.click(".bm-save [data-act=save]"); await sleep(1000); await p.click("dialog.mb-sheet[open] .bm-google");
+    const seen = new Set(); const t0 = Date.now();
+    while (Date.now() - t0 < 3500) { try { seen.add(await p.evaluate(() => document.querySelector(".bm-save").innerText.replace(/\s+/g, " ").trim())); } catch (e) {} await sleep(100); }
+    ok([...seen].every((t) => !/goal saved/i.test(t)) && /Couldn.t save just now/.test([...seen].pop()), "failed save on the return: never shown as saved (" + [...seen].pop() + ")");
+    ok(m.db.saved_results.length === 0, "failed save: nothing in the account yet");
+    await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    ok(/Calorie goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "tdee").length === 1, "Try again: saved once");
+    await p.locator("#g-pace button").first().click(); await sleep(500);
+    ok(/still has the goal you saved before/.test(await p.textContent(".bm-save")) && /Update my calorie goal/i.test(await p.textContent(".bm-save")), "a real change (Slow pace): Update is offered");
+    await p.locator("#g-pace button").last().click(); await sleep(500);
+    ok(/Calorie goal saved/.test(await p.textContent(".bm-save")), "back to the saved pace: saved again, no Update");
+    await p.locator("#g-pace button").first().click(); await sleep(400);
+    await p.click(".bm-save [data-act=update]"); await p.click(".bm-save [data-act=update]").catch(() => {}); await sleep(1500);
+    const rows = m.db.saved_results.filter((r) => r.calculator === "tdee");
+    ok(rows.length === 1 && rows[0].inputs["g-slider"] !== 1 && /Calorie goal saved/.test(await p.textContent(".bm-save")), "Update (double tap): one record, the new pace (" + rows.length + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await b.close();
+  }
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();

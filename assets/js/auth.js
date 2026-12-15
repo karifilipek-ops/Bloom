@@ -143,7 +143,8 @@
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
-        upload();
+        dropOthers(user.id);                             // a pending save from another account never goes into this one
+        upload().catch(function () {});                  // kept on this device; the card says so
         pendingDeletes().forEach(removeSaved);
         if (!window.BMMembers) uploadWeighins();         // members beta: the Weight tab asks first (add or skip)
       }
@@ -227,7 +228,7 @@
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
     if (uploading) return uploading.then(function () { return upload(extra); });
-    var q = queue();
+    var q = queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); });
     var rows = q.concat(extra ? [extra] : []).filter(function (r) { return r && r.client_id && NAME_OK.test(r.calculator || ""); });
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
     var sent = rows.map(function (r) { return r.client_id; });
@@ -242,7 +243,9 @@
       // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
       var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
       if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
-      var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0; }).length;
+      rows.forEach(function (r) { savedRows[r.client_id] = r; });
+      var onPage = function (id) { return (pendingResume && pendingResume.cid === id) || resumedCid === id || cards.some(function (c) { return c.isConnected && c.dataset.cid === id; }); };
+      var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0 && !(BETA && onPage(x.client_id)); }).length;   // the card itself says it's saved
       if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
       sent.forEach(function (id) { done[id] = true; });
       refreshCards();
@@ -258,7 +261,14 @@
     return uploading;
   }
 
+  // Each pending save remembers whose it is: saved while signed in, it's that account's; saved signed out, it goes to
+  // whoever signs in next on this device. When someone else signs in, another account's pending saves are dropped.
+  function dropOthers(uid) {
+    var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
+    if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
+  }
   function enqueue(row) {
+    if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
     var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
     q.push(row);
     if (q.length > MAX_QUEUE) q = q.slice(q.length - MAX_QUEUE);   // keep the newest
@@ -395,9 +405,15 @@
     return {
       cal: el ? (el.dataset.final || el.textContent || "").trim() : "",
       sub: [rate && rate.textContent.trim(), sub && sub.textContent.trim()].filter(Boolean).join(" · "),
-      key: [seg && seg.dataset.value, sl && sl.value, el && el.dataset.final].join("|")
+      key: goalKey(seg && seg.dataset.value, sl && sl.value, el && (el.dataset.final || el.textContent))
     };
   }
+  // The same calorie goal is the same key however it was read: goal, pace stop, calories as digits. The source of truth
+  // for "saved" is the record the database confirmed (savedRows), not whatever the screen showed at that moment.
+  function goalKey(goal, pace, cal) { return [goal || "", pace == null || pace === "" ? "" : String(+pace), String(cal || "").replace(/\D/g, "")].join("|"); }
+  function rowKey(r) { return r && r.inputs ? goalKey(r.inputs.goal, r.inputs["g-slider"], r.results && r.results.g_cal) : ""; }
+  var savedRows = {}, resuming = false;
+  function keyFor(card) { var r = savedRows[card.dataset.cid]; return r ? rowKey(r) : goalNow().key; }
   function goalBlock(g) {
     return '<div class="bm-save-num">' + esc(g.cal) + " <small>cal / day</small></div>" + (g.sub ? '<p class="bm-save-sub">' + esc(g.sub) + "</p>" : "");
   }
@@ -425,7 +441,7 @@
         var snap = card._snap;
         enqueue({ client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results, calculated_at: card.dataset.at });
       }
-      if ((st === "saved" || st === "changed") && card.dataset.key) card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
+      if (!resuming && (st === "saved" || st === "changed") && card.dataset.key) card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
       if (st !== "saving") drawCard(card);
     });
   });
@@ -481,7 +497,7 @@
       return;
     }
     if (done[cid] && st !== "changed") st = card.dataset.state = "saved";
-    if (GOAL_CARD && st === "saved" && !card.dataset.key) card.dataset.key = goalNow().key;
+    if (GOAL_CARD && st === "saved" && !card.dataset.key && !resuming) card.dataset.key = keyFor(card);
     if (GOAL_CARD) {
       var g = goalNow(), gh = null;
       if (st === "saved") gh = '<div class="bm-save-k">Saved &#10003;</div><p>Your calorie goal:</p>' + goalBlock(g) +
@@ -528,7 +544,7 @@
     if (done[cid] && st !== "changed" && st !== "stale") st = card.dataset.state = "saved";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
-    if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key) card.dataset.key = goalNow().key; }
+    if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
     if (st === "stale") html = '<p class="bm-save-k bm-save-stale">Your inputs changed</p><p class="bm-save-free">This result is from your last calculation. Recalculate to save one that matches.</p>' + btn("Recalculate", "recalc").replace(BOOKMARK, "");
@@ -554,7 +570,7 @@
       delete failed[row.client_id];
       upload(row).then(function () {
         done[row.client_id] = true; card.dataset.state = "saved";
-        if (GOAL_CARD) card.dataset.key = goalNow().key;
+        if (GOAL_CARD) card.dataset.key = rowKey(row);
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
@@ -738,11 +754,13 @@
       if (state === "saving" && !queue().some(function (x) { return x.client_id === r.cid; }) && !done[r.cid]) {
         done[r.cid] = true;                            // already uploaded (this page beat us to it)
       }
-      pendingResume = { cid: r.cid, at: r.at, state: state };
+      pendingResume = { cid: r.cid, at: r.at, state: state }; resumedCid = r.cid;
+      resuming = GOAL_CARD;                            // the goal and pace inside the result are restored below
       if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       setTimeout(function () {
         apply(true);                                   // controls inside the result (TDEE goal and pace)
         var card = results && results.querySelector(".bm-save");
+        if (resuming) { resuming = false; settleGoal(); }
         if (card && !results.hidden) {
           if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();
           card.scrollIntoView({ block: "center" });
@@ -750,7 +768,20 @@
       }, 120);
     } catch (e) { pendingResume = null; }
   }
-  var pendingResume = null;
+  var pendingResume = null, resumedCid = null;
+  // after the return has restored the result: a saved goal that matches the screen says "saved"; only a real change
+  // offers Update. If the upload is still running, the card settles when it lands (refreshCards).
+  function settleGoal() {
+    cards.forEach(function (card) {
+      if (!card.isConnected) return;
+      var st = card.dataset.state;
+      if (st === "saved" || st === "changed" || done[card.dataset.cid]) {
+        if (!card.dataset.key) card.dataset.key = keyFor(card);
+        card.dataset.state = goalNow().key === card.dataset.key ? "saved" : "changed";
+        drawCard(card);
+      }
+    });
+  }
 
   // ---------- wiring ----------
   if (calculator) {
