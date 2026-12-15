@@ -266,7 +266,13 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const m = await member(b, { seed: "notToday" }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     const pf = await p.evaluate(() => { const rows = [...document.querySelectorAll(".mb-list .mb-row")]; return { rows: rows.length, last: rows[2].getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, card: document.querySelector("#mb-wcard").getBoundingClientRect().height, bg: getComputedStyle(document.querySelector(".mb-tabs")).backgroundColor }; });
-    ok(pf.last <= pf.tabs, "Profile: the third saved result ends above the tabs (" + Math.round(pf.last) + " ≤ " + Math.round(pf.tabs) + ")");
+    // the room keeps its original size (358 px box, 331 px of walls on a 390 px phone); Profile scrolls instead
+    const rm = await p.evaluate(() => Math.round(document.querySelector(".pf-room-cv").getBoundingClientRect().width));
+    ok(rm === 358, "Profile: the room is at its original size on a 390 px phone (" + rm + " px box)");
+    await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
+    const sc = await p.evaluate(() => { const rows = [...document.querySelectorAll(".mb-list .mb-row")]; return { last: rows[2].getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }; });
+    ok(sc.last <= sc.tabs, "Profile: scrolled down, the third saved result ends above the tabs (" + Math.round(sc.last) + " ≤ " + Math.round(sc.tabs) + ")");
+    await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);

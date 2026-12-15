@@ -133,7 +133,7 @@
     var cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), msg = el.querySelector(".pf-room-msg");
     cv.setAttribute("aria-label", "Your character's room. Tap the floor to send them there. While the room is selected, arrow keys or W A S D move them.");
 
-    var M = null, room = null, sprite = null, cur = null, token = 0, dead = false;
+    var M = null, room = null, sprite = null, cur = null, token = 0, dead = false, settled = false;   // settled: the character has loaded (or couldn't)
     var me = { x: 620, y: 927, face: "front", hop: 0, moving: false };
     var path = [], auto = !reduced, wait = 1, marker = null, keys = new Set();
     var raf = 0, last = null, onScreen = true, hopOnce = false, starClock = 0, lastPaint = -1e9;
@@ -203,7 +203,7 @@
     }
 
     function draw() {
-      if (!room) return;
+      if (!room || !settled) return;                   // the first picture is the room with its character, never an empty room
       ctx.clearRect(0, 0, SIZE, SIZE);
       ctx.drawImage(room, 0, 0);
       if (!reduced) drawStars(ctx, starClock);
@@ -282,16 +282,19 @@
 
     // ---------- loading ----------
     function set(spec) {
-      var want = appearanceFor(spec), my = ++token;
+      var want = appearanceFor(spec);
+      // the same look again (the page redrew while it was still loading): keep the load that's on its way. Counting
+      // this call as "newer" made that load look stale, so the character was never drawn on a slow first visit.
       if (cur && cur.art === want.art && JSON.stringify(cur.look) === JSON.stringify(want.look)) return;
+      var my = ++token;
       cur = want;
       el.setAttribute("data-character", want.art);
       manifest().then(function (m) { M = m; return atlas(m, want.art, want.look); }).then(function (a) {
         if (my !== token || dead) return;              // a newer choice arrived first: ignore this one
-        sprite = { art: want.art, atlas: a }; say(""); draw(); wake();
+        sprite = { art: want.art, atlas: a }; settled = true; say(""); draw(); wake();
       }).catch(function () {
         if (my !== token || dead) return;
-        sprite = null; draw(); say("Your character couldn't load. Refresh to try again.");   // never stands in a different character
+        sprite = null; settled = true; draw(); say("Your character couldn't load. Refresh to try again.");   // never stands in a different character
       });
     }
     image(ROOM_IMG).then(function (i) { if (dead) return; room = i; el.classList.add("is-ready"); draw(); wake(); })

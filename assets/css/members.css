@@ -18,7 +18,7 @@ html.mb-on .bm-acct { display: none !important; }               /* account lives
   position: absolute; top: 18px; width: 44px; height: 44px; display: grid; place-items: center;
   color: var(--mb-ink); border-radius: 50%; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer;
 }
-.mb-hbtn svg { width: 22px; height: 22px; display: block; }
+.mb-hbtn svg { width: 24px; height: 24px; display: block; }
 .mb-gear { right: 10px; }
 .mb-back { left: 8px; }
 .mb-hbtn:focus-visible { outline: 3px solid var(--mb-action); outline-offset: 2px; }
@@ -80,7 +80,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
   background: none; border-left: 0; border-right: 0; border-bottom: 0; width: 100%; text-align: left; cursor: pointer;
 }
 .mb-row:first-child { border-top: 0; }
-.mb-row img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; flex: none; }
+.mb-row img { width: 26px; height: 26px; object-fit: contain; flex: none; }   /* smooth, as on the home tiles: these 100px+ icons lose strokes when shrunk with pixelated */
 .mb-row .mb-rl { flex: 1; min-width: 0; }
 .mb-row .mb-rl small { display: block; font-size: 17px; color: var(--mb-muted); margin-top: 2px; }
 .mb-row .mb-rv { white-space: nowrap; }
@@ -88,8 +88,10 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-plain { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 2px; border-bottom: 1px solid #cfd1e8;
   color: var(--mb-ink); text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .05em; }
 .mb-plain:last-child { border-bottom: 0; }
-.mb-page svg.mb-ic { width: 18px; height: 18px; flex: none; }
+.mb-page svg.mb-ic { width: 16px; height: 16px; flex: none; }
 .mb-row > svg:not(.mb-chev) { width: 20px; height: 20px; flex: none; }
+/* pixel icons at a whole number of screen pixels per art pixel (8-pixel art: 16/24px; the 12-pixel gear and lock: 24px) */
+.mb-row > svg[shape-rendering]:not(.mb-chev) { width: 24px; height: 24px; }
 .mb-plain span { flex: 1; }
 
 /* segmented control (lb/kg, filters, Today/Progress) */
@@ -101,8 +103,9 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 /* ---------- Profile: the room with two quiet lines to the daily targets ---------- */
 .mb-hero { position: relative; text-align: center; margin: 0 0 12px; }
 .mb-hero .mb-roomslot { display: block; }
-.mb-hero .pf-room { width: 188px; margin: 0 auto; }
-.mb-hero.mb-wide .pf-room { width: 237px; }                    /* welcome screens: the room is the picture */            /* the room canvas is cropped to 81% of its width: 152 px of room */
+/* the room at its original size: as wide as the column, up to the 560px box (518px of visible walls; 331px on a
+   390px phone), the same rule as before the members redesign (profile.css .pf-room). Profile scrolls to keep it. */
+.mb-hero .pf-room { width: 100%; max-width: 560px; margin: 0 auto; }
 .mb-cal, .mb-pro { position: absolute; top: 40px; font-family: var(--vt-native); text-align: left; color: var(--mb-ink); text-decoration: none; }
 .mb-cal { left: 0; } .mb-pro { right: 0; text-align: right; }
 .mb-cal b, .mb-pro b { display: block; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; color: var(--mb-muted); }
@@ -141,7 +144,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
   position: relative; flex: 1; max-width: 156px; height: 55px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   color: #5b5875; text-decoration: none; font-family: var(--vt-native); font-size: 19px; letter-spacing: .05em; border-radius: 14px; -webkit-tap-highlight-color: transparent;
 }
-.mb-tab svg { width: 26px; height: 26px; position: relative; z-index: 1; }
+.mb-tab svg { width: 24px; height: 24px; position: relative; z-index: 1; }
 .mb-tab span { position: relative; z-index: 1; }
 .mb-tab[aria-current="page"] { color: var(--mb-ink); }
 .mb-pill { position: absolute; inset: 0; border-radius: 14px; background: #e6e3fa; view-transition-name: mb-pill; }
@@ -264,7 +267,7 @@ html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-
 .bm-save.bm-beta .bm-save-k { font-size: 22px; margin: 0 0 4px; }
 dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-good: #6e5eae; --mb-danger: #a3324a; }
 .bm-chip { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid #c9c3ef; border-radius: 12px; background: #f1effd; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
-.bm-chip img { width: 28px; height: 28px; image-rendering: pixelated; }
+.bm-chip img { width: 28px; height: 28px; object-fit: contain; }
 .bm-chip span { flex: 1; text-align: center; }
 .bm-chip small { font-size: 19px; color: var(--mb-muted); letter-spacing: .05em; }
 .bm-google.bm-google-wide { display: flex; width: 100%; min-height: 56px; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; border-radius: 28px; font-size: 18px; }
@@ -558,3 +561,13 @@ html.mb-gin .mb-page > * { opacity: 0; }
 .mb-habrow { white-space: nowrap; font-size: 21px; gap: 10px; }
 .mb-habrow .mb-sq i { width: 22px; height: 22px; }
 @media (max-width: 360px) { .mb-habrow { font-size: 18px; } .mb-habrow .mb-sq i { width: 18px; height: 18px; } }
+
+/* the daily-target labels beside the full-size room: in the space outside the 560px column on wide screens. Where
+   that space isn't there (720-899px), they're left off, as on phones; both numbers stay in Saved results and Current goals. */
+@media (min-width: 900px) { .mb-hero:has(.mb-cal, .mb-pro) { margin-left: -150px; margin-right: -150px; } }
+@media (max-width: 899px) { .mb-hero .mb-cal, .mb-hero .mb-pro, .mb-hero svg.mb-lines { display: none; } }
+
+/* Settings: the avatar row holds the whole character (its box grows to the sprite) with clear space before PROFILE */
+.mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
+.mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
+.mb-setav canvas { display: block; }

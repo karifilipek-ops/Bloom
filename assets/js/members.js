@@ -11,13 +11,15 @@
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // pixel icons (8x8 art, drawn with crisp edges)
-  function px(d, size) { return '<svg viewBox="0 0 8 8" width="' + (size || 26) + '" height="' + (size || 26) + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
+  function px(d, size) { return '<svg viewBox="0 0 8 8" width="' + (size || 24) + '" height="' + (size || 24) + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
   var ICON = {
     profile: px("M3 0h2v1h1v2h-1v1h-2v-1h-1v-2h1zM3 1v2h2v-2zM1 5h6v1h1v2h-8v-2h1zM2 6v1h4v-1z"),
     weight: px("M0 0h8v8h-8zM1 1v6h6v-6zM2 2h4v2h-4zM3 3h2v-1h-2z"),
     habits: px("M0 1h6v1h-5v5h5v-3h1v4h-7zM7 0h1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h1v1h1v-1h1v-1h1v-1h1z"),
     calc: px("M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"),
-    gear: '<svg viewBox="0 0 10 10" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h2v1h-2zM1 1h1v1h-1zM3 1h4v1h-4zM8 1h1v1h-1zM2 2h6v1h-6zM1 3h3v1h-3zM6 3h3v1h-3zM0 4h4v1h-4zM6 4h4v1h-4zM0 5h4v1h-4zM6 5h4v1h-4zM1 6h3v1h-3zM6 6h3v1h-3zM2 7h6v1h-6zM1 8h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM4 9h2v1h-2z"/></svg>',
+    // a 12-pixel gear (clear teeth, open centre), drawn at 24px: 2 screen pixels per art pixel, so every tooth is even
+    gear: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM4 1h4v1h-4zM1 2h2v1h-2zM4 2h4v1h-4zM9 2h2v1h-2zM1 3h10v1h-10zM2 4h3v1h-3zM7 4h3v1h-3zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM2 7h3v1h-3zM7 7h3v1h-3zM1 8h10v1h-10zM1 9h2v1h-2zM4 9h4v1h-4zM9 9h2v1h-2zM4 10h4v1h-4zM4 11h4v1h-4z"/></svg>',
+    lock: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM3 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM9 4h1v1h-1zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h4v1h-4zM7 7h4v1h-4zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h5v1h-5zM7 9h4v1h-4zM1 10h10v1h-10zM1 11h10v1h-10z"/></svg>',
     back: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
     chev: '<svg class="mb-chev" viewBox="0 0 12 18" aria-hidden="true"><path d="M3 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
@@ -602,8 +604,8 @@
     function draw(habits) {
       if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
       box.innerHTML = '<div class="mb-kline"><h2 class="mb-k">My tools</h2><span class="mb-small">Free with an account</span></div><div class="mb-mtgrid">' +
-        '<a class="mb-mt" href="/trending-weight-tracker/">' + ICON.weight.replace('width="26" height="26"', 'width="20" height="20"') + "<span>Weight</span>" + ICON.chev + "</a>" +
-        (habits ? '<a class="mb-mt" href="/habits/">' + ICON.habits.replace('width="26" height="26"', 'width="20" height="20"') + "<span>Habits</span>" + ICON.chev + "</a>" : "") + "</div>";
+        '<a class="mb-mt" href="/trending-weight-tracker/">' + ICON.weight.replace('width="24" height="24"', 'width="16" height="16"') + "<span>Weight</span>" + ICON.chev + "</a>" +
+        (habits ? '<a class="mb-mt" href="/habits/">' + ICON.habits.replace('width="24" height="24"', 'width="16" height="16"') + "<span>Habits</span>" + ICON.chev + "</a>" : "") + "</div>";
     }
     draw(false);
     habitsAllowed(A).then(function (ok) { if (ok) draw(true); });

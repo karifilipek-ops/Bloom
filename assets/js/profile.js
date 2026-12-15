@@ -160,7 +160,7 @@
       h += '<section class="mb-card mb-main mb-center"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;font-size:25px">Start with a weigh-in</h2>' +
         '<p class="mb-note">Log your weight over time to see the trend behind daily changes.</p>' +
         '<button type="button" class="mb-btn" data-act="log" data-mode="first">+ Log my first weight</button></section>' +
-        '<a class="mb-list mb-row" style="padding:0 20px" href="/">' + I.calc.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Choose a calculator</span>' + I.chev + "</a>" +
+        '<a class="mb-list mb-row" style="padding:0 20px" href="/">' + I.calc + '<span class="mb-rl">Choose a calculator</span>' + I.chev + "</a>" +
         '<p class="mb-center"><a class="mb-link" href="/profile/character/">Customize character</a></p>';
       return h;
     } else if (focus) {
@@ -346,22 +346,22 @@
   // ---------- Settings (43) and Privacy & support (44) ----------
   function settingsView() {
     var u = A.user(), how = (u.app_metadata && u.app_metadata.provider) === "google" ? "Signed in with Google" : "Signed in with email", wu = prof.preferred_unit || weightUnit();
-    return '<h1 class="mb-title">Settings</h1><div style="display:flex;align-items:center;gap:14px;margin:0 0 18px"><div class="mb-setav" style="width:52px;height:64px"></div>' +
+    return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
       '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" style="margin:2px 0 0;font-size:18px">' + how + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
       '<a class="mb-row" href="/profile/character/">' + PEN_IC + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=goals">' + GOAL_IC + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
-      '<div class="mb-row" style="cursor:default">' + M.ICON.weight.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
+      '<div class="mb-row" style="cursor:default">' + M.ICON.weight + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.gear.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
+      '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
   }
   function mountSettingsAvatar() {
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
-    try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 64, expression: "neutral" }); } catch (e) {}
+    try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 88, expression: "neutral" }); } catch (e) {}   // 88: Tiny's art height, so it is drawn at a whole-pixel scale on every screen (64 gave 88 px on 1x screens, 44 px on 2x)
   }
   function privacyView() {
     return '<h1 class="mb-title">Privacy &amp; support</h1><section class="mb-card mb-main"><h2 class="mb-k">What gets saved?</h2>' +
@@ -371,7 +371,7 @@
       '<p style="margin:14px 0 0"><a class="mb-link" href="/privacy/">Read the full privacy policy</a></p></section>' +
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear.replace('width="26" height="26"', 'width="22" height="22"') + '<span class="mb-rl">Account settings</span>' + I.chev + "</a></div>" +
+      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a></div>" +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
