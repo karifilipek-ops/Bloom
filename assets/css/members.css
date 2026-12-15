@@ -506,3 +506,4 @@ html.mb-on { scrollbar-gutter: stable; }
 .mb-tab { min-width: 0; }
 .mb-tab span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 html.mb-on, html.mb-on body { overflow-x: clip; }
+.mb-tab { flex: 1 1 auto; }
