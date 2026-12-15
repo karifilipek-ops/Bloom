@@ -53,8 +53,12 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.page.goto(m.BASE + "/profile/"); await sleep(3200);
     const tabs = await m.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent));
     ok(tabs.join(",") === "Profile,Weight,Habits,Calculators", "allowlisted: tabs " + tabs.join(", "));
-    const hab = await m.page.locator(".mb-habrow").textContent().catch(() => "");
-    ok(/1\/2/.test(hab), "allowlisted: Today's habits shows the real count (" + hab.replace(/\s+/g, " ").trim() + ")");
+    // Profile keeps the three-tab layout (no habits row); today's real count is on the Habits tab
+    const prof4 = await m.page.evaluate(() => [...document.querySelectorAll("#profile .mb-page > *")].map((e) => e.className.split(" ")[0]).join(","));
+    ok(prof4 === "mb-hero,mb-card,mb-sechead,mb-list,mb-sechead,mb-list" && !(await m.page.locator(".mb-habrow").count()), "allowlisted: Profile has the same layout as with three tabs (" + prof4 + ")");
+    await m.page.click(".mb-tab:has-text('Habits')"); await sleep(2600);
+    const hday = await m.page.getAttribute(".mb-hbday", "aria-label").catch(() => "");
+    ok(/1 of 2 done/.test(hday || ""), "allowlisted: Habits shows today's real count (" + hday + ")");
     await m.ctx.close();
   }
 
@@ -62,13 +66,13 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
   {
     const m = await member(b, { seed: "empty" }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
-    ok(/Welcome, Alex/.test(await p.textContent(".mb-hero")) && await p.locator("[data-act=log][data-mode=first]").count() > 0, "empty account: Welcome and Log my first weight, no fake chart");
+    ok(/Alex/.test(await p.textContent(".mb-hero")) && /Your first weigh-in/.test(await p.textContent("#mb-wcard")) && /Log my first weight/.test(await p.textContent("#mb-wcard [data-act=log][data-mode=first]")), "empty account: the name, Your first weigh-in and Log my first weight, no fake chart");
     ok(!(await p.locator(".mb-spark, .mb-habrow").count()), "empty account: no fake chart, no placeholder streaks");
     await openLog(p);
     ok(/Your first weigh-in/.test(await p.textContent("dialog.mb-sheet[open] h2")), "first weigh-in sheet");
     await p.fill("dialog.mb-sheet[open] input[name=w]", "207.8"); await p.fill("#mb-note", "Start"); await submitLog(p); await sleep(1300);
     ok(rowsFor(m.db, today()).length === 1 && +rowsFor(m.db, today())[0].weight === 207.8 && rowsFor(m.db, today())[0].note === "Start", "first weigh-in saved with its note");
-    ok(/Weight logged/.test(await p.textContent(".mb-page")), "profile confirms: Weight logged (mockup 14)");
+    ok(/Logged today/.test(await p.textContent("#mb-wcard .mb-logged")) && await p.locator("#mb-wcard .mb-logged [data-act=log]").count() === 1 && !(await p.locator("#mb-wcard .mb-btn").count()), "profile confirms once: Logged today, with Edit, in place of the button");
     // same-day correction: Update [date] weigh-in, one row
     await p.reload(); await sleep(2200); await openLog(p);
     ok(/Edit weigh-in/.test(await p.textContent("dialog.mb-sheet[open] h2")) && /Update .* weigh-in/i.test(await p.textContent("dialog.mb-sheet[open] button[type=submit]")), "same day: the sheet says Update [date] weigh-in");
@@ -262,16 +266,17 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m2.ctx.close();
   }
   {
-    // c) spacing at 390 x 844: three saved results clear the tabs; the Weight card leaves room for the milestone and Logbook
+    // c) spacing at 390 x 844: the weight panel clears the tabs on arrival, the page ends 24-32 px above them; the Weight card leaves room for the milestone and Logbook
     const m = await member(b, { seed: "notToday" }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
-    const pf = await p.evaluate(() => { const rows = [...document.querySelectorAll(".mb-list .mb-row")]; return { rows: rows.length, last: rows[2].getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, card: document.querySelector("#mb-wcard").getBoundingClientRect().height, bg: getComputedStyle(document.querySelector(".mb-tabs")).backgroundColor }; });
+    const pf = await p.evaluate(() => { const rows = [...document.querySelectorAll(".pf-statlist .mb-row")]; return { rows: rows.length, wcard: document.querySelector("#mb-wcard").getBoundingClientRect().bottom + 5, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, card: document.querySelector("#mb-wcard").getBoundingClientRect().height, bg: getComputedStyle(document.querySelector(".mb-tabs")).backgroundColor }; });
     // the room keeps its original size (358 px box, 331 px of walls on a 390 px phone); Profile scrolls instead
     const rm = await p.evaluate(() => Math.round(document.querySelector(".pf-room-cv").getBoundingClientRect().width));
     ok(rm === 358, "Profile: the room is at its original size on a 390 px phone (" + rm + " px box)");
     await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
-    const sc = await p.evaluate(() => { const rows = [...document.querySelectorAll(".mb-list .mb-row")]; return { last: rows[2].getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }; });
-    ok(sc.last <= sc.tabs, "Profile: scrolled down, the third saved result ends above the tabs (" + Math.round(sc.last) + " ≤ " + Math.round(sc.tabs) + ")");
+    ok(pf.rows === 5 && pf.wcard <= pf.tabs, "Profile: on arrival the chart and Log today's weight end above the tabs (" + Math.round(pf.wcard) + " ≤ " + Math.round(pf.tabs) + "); five stat rows");
+    const sc = await p.evaluate(() => ({ end: document.querySelector(".pf-goalrow").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }));
+    ok(sc.tabs - sc.end >= 24 && sc.tabs - sc.end <= 32, "Profile: scrolled to the end, Current goals ends " + Math.round(sc.tabs - sc.end) + " px above the tabs (24-32)");
     await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
@@ -292,8 +297,43 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const m = await member(b, { seed: "calorieOnly" }); const p = m.page;
     await m.ctx.addInitScript(() => { if (!sessionStorage.getItem("__js")) { sessionStorage.setItem("bm.justSaved", JSON.stringify({ calculator: "tdee" })); sessionStorage.setItem("__js", "1"); } });
     await p.goto(m.BASE + "/profile/"); await sleep(2400); await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "207.8"); await submitLog(p); await sleep(1400);
-    ok(/Weight logged/.test(await p.textContent("#profile")) && !(await p.locator(".bm-toast.on").count()), "first weigh-in: the card says it, no 'Weight logged.' toast");
+    ok(/Logged today/.test(await p.textContent("#mb-wcard")) && !(await p.locator(".bm-toast.on").count()), "first weigh-in: the card says it, no 'Weight logged.' toast");
     ok(/Weight logged/.test(await p.evaluate(() => [...document.querySelectorAll("[role=status].sr-only")].map((x) => x.textContent).join(" "))), "first weigh-in: said once to screen readers");
+    await m.ctx.close();
+  }
+  {
+    // d2) Save, then "View in your profile": the saved value is fully in view (above the tabs) before its ring begins;
+    // a smooth, minimal scroll when needed (one jump with reduced motion); History-only results ring History; no
+    // scroll on any other visit
+    const watch = () => { window.__hl = []; window.__sc = 0; addEventListener("scroll", () => window.__sc++, { passive: true });
+      new MutationObserver(() => { document.querySelectorAll(".pf-hl").forEach((e) => { if (e.__seen) return; e.__seen = 1; const r = e.getBoundingClientRect(), tb = document.querySelector(".mb-tabs");
+        window.__hl.push({ key: e.dataset.hl, top: r.top, bottom: r.bottom, vis: innerHeight - (tb ? tb.getBoundingClientRect().height : 0), y: scrollY, scrolls: window.__sc }); }); })
+        .observe(document, { attributes: true, subtree: true, attributeFilter: ["class"] }); };
+    const viewSaved = async (o, url, fill, how) => {
+      const m = await member(b, Object.assign({ seed: "notToday" }, o)); const p = m.page; await m.ctx.addInitScript(watch);
+      await p.goto(m.BASE + url); await sleep(1500); await fill(p); await sleep(1300);
+      await p.evaluate(() => { const c = document.querySelector(".bm-save"); scrollBy({ top: c.getBoundingClientRect().top - 300, behavior: "instant" }); });
+      await p.click(".bm-save [data-act=save]"); await sleep(1500);
+      if (how === "direct") await p.goto(m.BASE + "/profile/"); else await p.click(".bm-save a:has-text('View in your profile')");
+      await p.waitForSelector(".pf-goalrow"); await sleep(3600);
+      const r = await p.evaluate(() => ({ hl: window.__hl, y: scrollY, left: document.querySelectorAll(".pf-hl").length })); await m.ctx.close(); return r;
+    };
+    const protein = async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); };
+    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.click("#form button[type=submit]"); };
+    const seen = (h) => h && h.top >= 0 && h.bottom <= h.vis;
+    let r = await viewSaved({ width: 390, height: 844 }, "/protein-calculator-1/", protein);
+    let h = r.hl[0];
+    ok(h && h.key === "g:protein" && seen(h) && h.y > 0 && h.scrolls > 2 && h.bottom >= h.vis - 24 && r.left === 0, "View in your profile: the protein goal scrolls smoothly just into view, then rings, then the ring clears (" + (h ? Math.round(h.top) + "-" + Math.round(h.bottom) + " of " + Math.round(h.vis) + ", " + h.scrolls + " scroll steps" : "no ring") + ")");
+    r = await viewSaved({ width: 390, height: 844, reduced: true }, "/protein-calculator-1/", protein); h = r.hl[0];
+    ok(h && seen(h) && h.scrolls <= 2, "View in your profile, reduced motion: one jump, then the ring (" + (h ? h.scrolls + " scroll events" : "no ring") + ")");
+    r = await viewSaved({ width: 320, height: 568 }, "/muscle-gain-potential-calculator/", muscle); h = r.hl[0];
+    ok(h && h.key === "results" && seen(h), "View in your profile, a History-only result (muscle gain) at 320 x 568: History is brought into view and rung");
+    r = await viewSaved({ width: 390, height: 844 }, "/protein-calculator-1/", protein, "direct");
+    ok(r.hl.length && r.hl[0].y === 0 && r.hl[0].scrolls === 0, "Profile opened another way after a save: no scroll (the value is still rung in place)");
+    const m = await member(b, { seed: "notToday" }); const p = m.page; await m.ctx.addInitScript(watch);
+    await p.goto(m.BASE + "/profile/"); await p.waitForSelector(".pf-goalrow"); await sleep(2400);
+    const plain = await p.evaluate(() => ({ y: scrollY, n: window.__hl.length }));
+    ok(plain.y === 0 && plain.n === 0, "a plain Profile visit: no scroll, no ring");
     await m.ctx.close();
   }
   {

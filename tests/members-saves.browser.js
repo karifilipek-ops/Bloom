@@ -37,7 +37,14 @@ async function run(name, url, setup, read, calc, unit) {
   ok(new URL(p.url()).pathname === "/profile/", name + ": the real View button opens Profile");
   const prof = await p.textContent("#profile"); console.log("    profile:", prof.slice(0, 220));
   ok(prof.includes(shown.value) && new RegExp(unit).test(prof), name + ": Profile shows " + shown.value + " " + unit);
-  if (shown.pace) { await p.goto(m.BASE + "/profile/"); await sleep(2400); const gt = await p.textContent("#profile"); console.log("    profile again:", gt.slice(0, 200)); ok(gt.includes(shown.pace) && gt.includes(shown.value), name + ": Profile (next visit) shows " + shown.value + " at the " + shown.pace + " pace"); }
+  if (shown.pace) {   // the goal column shows the number; the pace it was saved at stays with the result in History
+    await p.goto(m.BASE + "/profile/"); await sleep(2400); const gt = await p.textContent("#profile"); console.log("    profile again:", gt.slice(0, 200));
+    ok(gt.includes(shown.value), name + ": Profile (next visit) shows " + shown.value);
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2000); await p.click("#profile [data-res]"); await sleep(800);
+    const sh = await p.textContent("dialog.mb-sheet[open]"); console.log("    history:", sh.replace(/\s+/g, " ").slice(0, 160));
+    ok(sh.includes(shown.value) && sh.includes(shown.pace), name + ": History keeps " + shown.value + " at the " + shown.pace + " pace");
+    await p.keyboard.press("Escape"); await sleep(400);
+  }
   await p.goto(m.BASE + "/profile/?view=results"); await sleep(2000);
   ok((await p.textContent("#profile")).includes(shown.value), name + ": Saved results lists it");
   await p.reload(); await sleep(2400);

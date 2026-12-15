@@ -356,6 +356,7 @@
       else if (next) results.insertBefore(card, next);
       else results.appendChild(card);
       card.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a[data-view]")) { viewSaved(); return; }   // the link goes on to Profile as usual
         var b = e.target.closest && e.target.closest("button");
         if (!b) return;
         e.preventDefault();                               // the card sits inside the calculator <form>
@@ -505,11 +506,16 @@
       if (b.dataset.act === "google") { signed = true; googleSignIn(); }
     });
   }
-  function justSaved(cid) {                              // the profile shows "Calorie goal saved" once, for this account
+  function justSaved(cid) {                              // the profile briefly highlights the saved value once, for this account
     if (!BETA || !user || noted[cid]) return; noted[cid] = true;
     try { sessionStorage.setItem("bm.justSaved", JSON.stringify({ calculator: calculator, uid: user.id })); } catch (e) {}
   }
   var noted = {};
+  // "View in your profile", tapped: Profile brings the saved value into view before ringing it (only for this tap)
+  function viewSaved() {
+    if (!BETA || !user || !calculator) return;
+    try { sessionStorage.setItem("bm.justSaved", JSON.stringify({ calculator: calculator, uid: user.id, view: true })); } catch (e) {}
+  }
 
   function drawCard(card) {
     var st = card.dataset.state, cid = card.dataset.cid;
@@ -581,7 +587,7 @@
     }
     if (st === "stale") html = '<p class="bm-save-k bm-save-stale">Your inputs changed</p><p class="bm-save-free">This result is from your last calculation. Recalculate to save one that matches.</p>' + btn("Recalculate", "recalc").replace(BOOKMARK, "");
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
-    else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/">View in your profile</a>';
+    else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
     else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">Sign in to finish saving. It&rsquo;s free.</p>';

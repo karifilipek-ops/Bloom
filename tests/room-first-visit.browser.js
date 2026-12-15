@@ -6,7 +6,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log("  o
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // pixels on the floor (below the window, where the stars twinkle) that differ from the empty room picture
 const FLOOR_DIFF = async (p) => p.evaluate(async () => {
-  const cv = document.querySelector(".pf-room-cv"); if (!cv) return -1;
+  const cv = document.querySelector(".pf-room-cv"); if (!cv || !cv.getContext) return -1;   // not drawn yet, or the held copy (a picture of the last view)
   const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = "/assets/room/observatory.png?v=2"; });
   const ref = document.createElement("canvas"); ref.width = cv.width; ref.height = cv.height; const rc = ref.getContext("2d"); rc.drawImage(img, 0, 0);
   const a = cv.getContext("2d").getImageData(0, 480, cv.width, cv.height - 480).data, b = rc.getImageData(0, 480, cv.width, cv.height - 480).data;

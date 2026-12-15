@@ -1,10 +1,9 @@
-// The profile (/profile/), members beta "B · Trace": one adaptive profile. Its layout follows the member's data:
-//   new account (nothing yet)      Welcome, a first weigh-in, Choose a calculator           (mockup 15)
-//   just saved from a calculator   Welcome, "Calorie goal saved" and the next step          (12, 18, 20)
-//   first weigh-in just logged     "Weight logged", Explore calculators                      (14)
-//   one saved result, no weights   that result in focus, its related calculator              (19, 21)
-//   established                    the room with the daily targets, Weight, recent saves     (5, 25)
-// Inner screens (?view=): goals, results, settings, privacy (40, 41, 43, 44). Character editing: /profile/character/.
+// The profile (/profile/): one page, the same however someone arrives (the Profile tab, "View in your profile" after a
+// calculator save, a refresh). The room and the editable name, then the original two sections: Current goals (calorie
+// and protein targets, goal weight) and Your stats (the weight trend and the stat tiles; tap one for its history),
+// then Log today's weight. A save just made on a calculator only gets a brief highlight on the value it changed; the
+// confirmation itself stays on the calculator.
+// Inner screens (?view=): goals, results (the full history), settings, privacy. Character editing: /profile/character/.
 // Data: saved_results, profiles, and weigh-ins through BMWeightStore (the same store as the Weight tab).
 // Behind the accounts switch (auth.js). Measurements, photos, reminders and Apple Health stay out of this beta.
 (function () {
@@ -24,10 +23,6 @@
     strength_standards: { name: "Strength level", url: "/strength-standards-calculator/", icon: "strength", group: "training" },
     muscle_gain: { name: "Muscle potential", url: "/muscle-gain-potential-calculator/", icon: "muscle", group: "training" }
   };
-  var RELATED = { tdee: "protein_calc", protein: "tdee_calc", one_rep_max: "strength_calc", vo2_max: "tdee_calc", strength_standards: "one_rep_max_calc",
-    muscle_gain: "protein_calc", creatine: "protein_calc", diet_length: "tdee_calc" };
-  var CALC_LINK = { protein_calc: ["Protein Calculator", "/protein-calculator-1/", "protein"], tdee_calc: ["TDEE / Calorie Calculator", "/calorie-calculator-tdee/", "tdee"],
-    strength_calc: ["Strength Standards", "/strength-standards-calculator/", "strength"], one_rep_max_calc: ["1-Rep Max Calculator", "/1-rep-max-calculator/", "1rm-bar"] };
   function unitOf(i) { return i && i.units === "metric" ? "kg" : "lb"; }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function view(r) {                                      // label, value, unit word, and what it was based on
@@ -47,10 +42,98 @@
   }
   function views() { return data.rows.map(view).filter(Boolean).sort(function (a, b) { return b.date - a.date; }); }
   function latest(key) { return views().filter(function (v) { return v.key === key; })[0] || null; }
-  function recent(n) {                                    // the newest save of each kind (each lift its own kind)
-    var seen = {}, out = [];
-    views().forEach(function (v) { var k = v.key + (v.lift ? ":" + v.lift : ""); if (!seen[k]) { seen[k] = 1; out.push(v); } });
-    return out.slice(0, n);
+
+  // ---------- the original Current goals and Your stats (as before the members redesign) ----------
+  // Stats are "entered" (a number the person typed: weight, body fat) or "estimated" (calculated: TDEE, 1RM, strength,
+  // VO2 max). Tapping one shows its history. Weigh-ins come from BMWeightStore, the same store as the Weight tab.
+  var SRC = { tdee: "TDEE calculator", protein: "Protein calculator", vo2_max: "VO2 max calculator", one_rep_max: "1RM calculator",
+    strength_standards: "Strength standards", muscle_gain: "Muscle gain calculator", creatine: "Creatine calculator", diet_length: "Diet length calculator" };
+  var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
+  function decimals(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1; }
+  function calcDate(r) { return new Date(r.calculated_at); }
+  function logDate(iso) { return new Date(iso + "T12:00:00"); }   // a calendar day, shown as that day
+  function inputsLine(r) {
+    var i = r.inputs || {}, u = unitOf(i), parts = [];
+    if (i.weight != null && r.calculator !== "one_rep_max") parts.push(P.fmtNum(i.weight, decimals(i.weight)) + " " + u);
+    if (i.bw != null) parts.push("bodyweight " + i.bw + " " + u);
+    if (i.bf != null) parts.push(i.bf + "% body fat");
+    if (i.steps != null) parts.push(P.fmtNum(i.steps) + " steps");
+    if (r.calculator === "one_rep_max" && i.weight != null) parts.push(i.weight + " " + u + " × " + (i.reps || 1) + (+i.reps === 1 ? " rep" : " reps"));
+    if (i.age != null && r.calculator === "vo2_max") parts.push("age " + i.age);
+    return parts.join(" · ");
+  }
+  // Each returns its entries, newest first: { date, value (number or null), text, unit, src, row | log }
+  var STATS = [
+    { key: "weight", label: "Weight", kind: "entered", url: null,
+      entries: function (d) {                             // weigh-ins only: weights typed into calculators are not weigh-ins
+        return d.weights.map(function (w) { return { date: logDate(w.date), value: +w.weight, unit: w.unit, src: w.note ? "Logged · " + w.note : "Logged", log: w }; });
+      } },
+    { key: "bodyfat", label: "Body fat", kind: "entered", url: "/calorie-calculator-tdee/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.inputs && r.inputs.bf != null && SRC[r.calculator]; }).map(function (r) {
+          return { date: calcDate(r), value: +r.inputs.bf, unit: "%", src: SRC[r.calculator], row: r };
+        });
+      } },
+    { key: "tdee", label: "TDEE", kind: "estimated", url: "/calorie-calculator-tdee/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "tdee" && r.results && r.results.r_tdee; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_tdee, unit: "cal", based: inputsLine(r), row: r };
+        });
+      } },
+    { key: "onerm", label: "1RM", kind: "estimated", url: "/1-rep-max-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "one_rep_max" && r.results && r.results.r_1rm; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_1rm, unit: unitOf(r.inputs), lift: LIFT[(r.inputs || {}).lift], based: inputsLine(r), row: r };
+        });
+      } },
+    { key: "strength", label: "Strength", kind: "estimated", url: "/strength-standards-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "strength_standards" && r.results && r.results.r_overall; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_overall, unit: "", based: inputsLine(r), row: r };
+        });
+      } },
+    { key: "vo2", label: "VO2 max", kind: "estimated", url: "/vo2-max-calculator/",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "vo2_max" && r.results && r.results.r_vo2; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_vo2, unit: "", based: [r.results.r_rating, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } }
+  ];
+  var GOALS = [
+    { key: "calories", label: "Calorie goal", unit: "cal / day", url: "/calorie-calculator-tdee/", set: "Set calorie goal",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "tdee" && r.results && (r.results.g_cal || r.results.r_tdee); }).map(function (r) {
+          return { date: calcDate(r), text: r.results.g_cal || r.results.r_tdee, unit: "cal / day", based: inputsLine(r), row: r };
+        });
+      } },
+    { key: "protein", label: "Protein goal", unit: "g / day", url: "/protein-calculator-1/", set: "Set protein goal",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "protein" && r.results && r.results.r_opt; }).map(function (r) {
+          var i = r.results; return { date: calcDate(r), text: i.r_opt, unit: "g / day", based: [i.r_min && i.r_max ? "range " + i.r_min + "–" + i.r_max + " g" : "", inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } }
+  ];
+  // a smaller "Estimated" row, shown once that calculator has been saved; tap for history
+  var EXTRAS = [
+    { key: "muscle", label: "Muscle gain potential",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "muscle_gain" && r.results && r.results.r_pct; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_pct + "%", unit: "of your potential", based: [r.results.r_left, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } }
+  ];
+  function D() { return { rows: data.rows, weights: S.entries }; }
+  function sorted(list) { return list.sort(function (a, b) { return b.date - a.date; }); }
+  function statLabel(s, e) { return s.key === "onerm" && e && e.lift ? "1RM " + e.lift : s.label; }
+  function shown(e) {                                     // a value as displayed
+    if (e.text != null) return e.text + (e.unit ? " " + e.unit : "");
+    return P.fmtNum(e.value, decimals(e.value)) + (e.unit === "%" ? "%" : " " + e.unit);
+  }
+  function change(e, prev) {                              // neutral: up or down isn't good or bad
+    if (!prev || e.value == null || prev.value == null || e.unit !== prev.unit) return "";
+    var d = Math.round((e.value - prev.value) * 10) / 10;
+    if (Math.abs(d) < 0.05) return "same";
+    return (d > 0 ? "▲ " : "▼ ") + P.fmtNum(Math.abs(d), decimals(Math.abs(d))) + (e.unit === "%" ? " pts" : " " + e.unit);
   }
   function icon(name) { return '<img src="/assets/icons/' + name + '.png" alt="">'; }
   function valTxt(v, long) { return v.value + (v.unit ? " " + (long && v.long ? v.long : v.unit) : ""); }
@@ -87,7 +170,8 @@
   function one(v) { return P.fmtNum(v, 1); }
 
   // ---------- state ----------
-  var data = { rows: [] }, prof = null, state = "loading", flash = null, habitsOk = false, habits = null;
+  // hl: the tile a calculator save (or a weigh-in) just changed, highlighted briefly in place: { key, at }
+  var data = { rows: [] }, prof = null, state = "loading", hl = null;
   function load() {
     var uid = A.user() && A.user().id;
     // members beta: invite-only (the database refuses anyone else's reads and writes; this picks the screen)
@@ -127,150 +211,199 @@
     if (VIEW === "results") return draw(resultsView());
     if (VIEW === "settings") return draw(settingsView(), mountSettingsAvatar);
     if (VIEW === "privacy") return draw(privacyView());
-    draw(homeView(), mountRoom);
+    draw(homeView(), mountRoom, "pf-page");
     var wc = root.querySelector("#mb-wcard");
     if (wc) { M.growMark("profile", wc, wc.querySelector(".mb-spark")); M.growIn("profile", wc, wc.querySelector(".mb-spark")); }
+    showHighlight();
   }
-  function draw(html, after) {
-    root.innerHTML = '<div class="mb-page">' + html + "</div>";
+  function draw(html, after, cls) {
+    root.classList.toggle("pf-home", cls === "pf-page");  // the main view ends 28px above the tab bar
+    root.innerHTML = '<div class="mb-page' + (cls ? " " + cls : "") + '">' + html + "</div>";
     if (after) after();
   }
 
-  // ---------- the main profile ----------
+  // ---------- the main profile: the room and name, then the weight panel, Your stats and Current goals ----------
+  // One page whichever way it is reached (a calculator save, a tab, a refresh); a value just saved is ringed briefly.
   function homeView() {
-    var vs = views(), n = S.entries.length, cal = latest("tdee"), pro = latest("protein"), h = "";
-    var welcome = !!(flash && (flash.kind === "saved" || flash.kind === "first")) || (!n && !vs.length);
-    // phones: the room is the picture, at the Welcome size, every time (the two goals are in Saved results and
-    // Current goals); wider screens keep the two goals beside the room
-    var phone = PHONE.matches;
-    var hero = '<section class="mb-hero' + (welcome || phone ? " mb-wide" : "") + (phone && !welcome ? " mb-phone" : "") + '" id="mb-hero"><div class="mb-roomslot"></div>';
-    var focus = !welcome && !n && vs.length === 1 ? vs[0] : null;
-    if (!welcome && !focus && !phone && (cal || pro)) {
-      if (cal) hero += '<a class="mb-cal" href="/profile/?view=goals"><b>Calories</b><span>' + esc(cal.value) + "</span></a>";
-      if (pro) hero += '<a class="mb-pro" href="/profile/?view=goals"><b>Protein</b><span>' + esc(pro.value) + "<small>g</small></span></a>";
-      hero += '<svg class="mb-lines" aria-hidden="true"></svg>';
-    }
-    hero += welcome ? '<h1 class="mb-welcome">' + (flash && flash.kind === "first" ? "Your first weigh-in" : "Welcome, " + esc(name())) + "</h1>"
-      : '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a>";
-    h += hero + "</section>";
+    var d = D();
+    var h = '<section class="mb-hero" id="mb-hero"><div class="mb-roomslot"></div>' +
+      '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
+    h += weightCard();
 
-    if (flash && flash.kind === "saved") h += savedCard(flash);
-    else if (flash && flash.kind === "first") h += firstCard();
-    else if (!n && !vs.length) {
-      h += '<section class="mb-card mb-main mb-center"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;font-size:25px">Start with a weigh-in</h2>' +
-        '<p class="mb-note">Log your weight over time to see the trend behind daily changes.</p>' +
-        '<button type="button" class="mb-btn" data-act="log" data-mode="first">+ Log my first weight</button></section>' +
-        '<a class="mb-list mb-row" style="padding:0 20px" href="/">' + I.calc + '<span class="mb-rl">Choose a calculator</span>' + I.chev + "</a>" +
-        '<p class="mb-center"><a class="mb-link" href="/profile/character/">Customize character</a></p>';
-      return h;
-    } else if (focus) {
-      h += focusCard(focus);
-    } else {
-      h += weightCard();
-      if (habitsOk) h += habitsRow();
-      var rec = recent(3);
-      if (rec.length) {
-        h += '<div class="mb-sechead"><h2 class="mb-sec">Saved results</h2><a href="/profile/?view=results">View all &rsaquo;</a></div><div class="mb-list">' +
-          rec.map(rowHTML).join("") + "</div>";
-      }
-      h += '<nav class="mb-plainlist" aria-label="More">' + plain("/profile/?view=goals", "Current goals", GOAL_IC) + "</nav>";
-      return h;
-    }
-    h += '<nav class="mb-plainlist" aria-label="More">' + nextLinks() + "</nav>";
+    // your stats: the same five rows from the first visit; a value opens its history, a + opens its calculator
+    h += '<div class="mb-sechead"><h2 class="mb-sec">Your stats</h2>' + (data.rows.length ? '<a class="pf-headlink" href="/profile/?view=results"><span data-hl="results">History &rsaquo;</span></a>' : "") + "</div>";
+    h += '<div class="mb-list pf-statlist">';
+    STATS.forEach(function (s) {
+      if (s.key === "weight") return;                     // weight has its own panel above
+      var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
+      var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
+      h += e
+        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '" aria-label="' + esc(label + ": " + shown(e) + ". Show history") + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + "</span>" + I.chev + "</button>"
+        : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
+    });
+    h += "</div>";
+
+    // current goals: weight, calories and protein, one column each; each opens its own editor
+    var cols = goalCols(d);
+    h += '<div class="mb-sechead"><h2 class="mb-sec">Current goals</h2>' + (cols.some(function (c) { return c.on; }) ? '<a class="pf-headlink" href="/profile/?view=goals">Edit &rsaquo;</a>' : "") + "</div>";
+    h += '<div class="mb-list pf-goalrow">' + cols.map(function (c) {
+      return '<a class="pf-gcol' + (c.on ? "" : " pf-gset") + '" href="' + c.url + '" data-hl="' + c.hl + '">' + '<span class="pf-gk">' + c.label + "</span>" +
+        (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
+              : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
+    }).join("") + "</div>";
     return h;
   }
-  var GOAL_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM2 1v1h-1v4h1v1h4v-1h1v-4h-1v-1zM3 3h2v2h-2z"/></svg>';
-  var CALC_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"/></svg>';
-  var PEN_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
-  var BOOK_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg>';
-  var SAVE_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
-  function plain(href, label, ic) { return '<a class="mb-plain" href="' + href + '">' + ic + "<span>" + label + "</span>" + I.chev + "</a>"; }
-  function nextLinks() {
-    var cal = latest("tdee"), pro = latest("protein"), first = flash && flash.kind === "first";
-    var a = first ? plain("/profile/?view=goals", "Current goals", GOAL_IC)
-      : !pro && cal ? plain("/protein-calculator-1/", "Find my protein target", CALC_IC)
-      : plain("/", "All calculators", CALC_IC);
-    return a + plain("/profile/character/", "Customize character", PEN_IC);
-  }
-  function rowHTML(v) {
-    return '<button type="button" class="mb-row" data-res="' + esc(v.row.id) + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + '</span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</button>";
-  }
+  // The weight panel: the trend once the tracker has one (until then the latest weigh-in), and the day's action under it.
+  // It is the card that grows into Weight's chart and back (#mb-wcard). A trend and a scale reading are never mixed up:
+  // with a trend, today's confirmation names the scale weight.
   function weightCard() {
-    var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length, u = weightUnit();
-    var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard">';
+    var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
+    var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
       var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
         '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
     } else if (n) {
       var l = S.entries[n - 1];
-      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/">Logbook &rsaquo;</a></div><div class="mb-big" style="margin-top:14px">' + one(+l.weight) + "<small>" + l.unit + "</small></div>" +
-        '<p class="mb-note">' + (3 - n === 1 ? "Log one more day to see your weight trend." : "Log a few more days to see your weight trend.") + "</p>";
+      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
+        '<div class="mb-big pf-wlast">' + one(+l.weight) + "<small>" + esc(l.unit) + "</small></div>" +
+        '<p class="mb-note pf-wnote">' + (n === 2 ? "Log one more day to see your trend." : "Log a few more days to see your trend.") + "</p>";
     } else {
-      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="mb-note">Log your weight over time to see the trend behind daily changes.</p>';
+      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="pf-wfirst">Your first weigh-in</p><p class="mb-note pf-wnote">Log a few days to see your trend.</p>';
     }
-    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + esc(one(+today.weight) + " " + today.unit) + ' logged today</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
-    else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ Log today&rsquo;s weight</button>";
+    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(+today.weight) + " " + today.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
+    else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ " + (n ? "Log today&rsquo;s weight" : "Log my first weight") + "</button>";
     return h + "</section>";
   }
-  function habitsRow() {
-    if (!habits) return "";
-    var done = habits.done, total = habits.total, sq = "";
-    for (var i = 0; i < Math.min(total, 6); i++) sq += '<i class="' + (i < done ? "on" : "") + '">' + (i < done ? '<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>' : "") + "</i>";
-    return '<a class="mb-card mb-habrow" href="/habits/">Today&rsquo;s habits<span class="mb-sq">' + sq + '</span><span class="mb-of">' + done + "/" + total + "</span>" + I.chev + "</a>";
+  function valHTML(e) {                                   // "18%", "2,740 cal", "297 lb", "Intermediate": the unit in small type
+    if (e.text == null) return esc(P.fmtNum(e.value, decimals(e.value))) + (e.unit === "%" ? "%" : " <small>" + esc(e.unit) + "</small>");
+    return esc(e.text) + (e.unit ? " <small>" + esc(e.unit) + "</small>" : "");
   }
-  function savedCard(f) {
-    var v = latest(f.calculator) || f.view, n = S.entries.length;
-    if (!v) return "";
-    var what = f.calculator === "one_rep_max" ? (v.lift && v.lift !== "other" ? cap(v.lift) + " estimate saved" : "Estimate saved") : v.label + " saved";
-    var line = f.calculator === "tdee" ? (n ? "Your calorie goal is in Current goals." : "Want to see how this target works for you? Start with a weigh-in.")
-      : f.calculator === "protein" ? "You can find this target in your profile whenever you need it."
-      : f.calculator === "one_rep_max" ? "Your set and estimated one-rep max are in Saved results." : "You can find it in Saved results whenever you need it.";
-    var cta = f.calculator === "tdee" && !n ? '<button type="button" class="mb-btn" data-act="log" data-mode="first">Log starting weight</button>'
-      : '<a class="mb-btn" href="/profile/?view=results">View saved results</a>';
-    return '<section class="mb-card mb-main"><p class="mb-ok">' + I.tick.replace("mb-tick", "") + esc(what) + "</p>" +
-      '<div class="mb-kline" style="align-items:center;margin-top:10px"><div class="mb-big">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" + icon(v.icon).replace("<img", '<img style="width:34px;height:34px;image-rendering:pixelated"') + "</div>" +
-      '<p class="mb-note">' + esc(line) + "</p>" + cta + "</section>";
+  // Goal weight (or a maintain range) from the tracker, calories and protein from their latest saves.
+  function goalCols(d) {
+    var wu = prof.weight_goal_unit || weightUnit(), wg = prof.weight_goal, w = { label: "Weight", url: "/trending-weight-tracker/?view=goal", hl: "g:weight", unit: wu };
+    if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
+      var lo = +prof.goal_range_low, hi = +prof.goal_range_high;
+      w.on = true; w.range = true; w.value = P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi));
+    } else if (wg != null) { w.on = true; w.value = P.fmtNum(+wg, decimals(+wg)); }
+    var out = [w];
+    GOALS.forEach(function (g) {
+      var e = sorted(g.entries(d))[0];
+      out.push({ label: g.key === "calories" ? "Calories" : "Protein", url: g.url, hl: "g:" + g.key, on: !!e, value: e ? e.text : "", unit: g.unit });
+    });
+    return out;
   }
-  function firstCard() {
-    var e = S.entries[S.entries.length - 1];
-    if (!e) return "";
-    return '<section class="mb-card mb-main"><div class="mb-kline"><p class="mb-ok">' + I.tick.replace("mb-tick", "") + 'Weight logged</p></div>' +
-      '<div class="mb-kline" style="align-items:center;margin-top:10px"><div class="mb-big">' + one(+e.weight) + "<small>" + e.unit + '</small></div><button type="button" class="mb-link" data-act="log" data-date="' + e.date + '">Edit</button></div>' +
-      '<p class="mb-note">You&rsquo;ve got a starting point. Log a few more days to see your weight trend.</p><a class="mb-btn" href="/">Explore calculators</a></section>';
-  }
-  function focusCard(v) {
-    var rel = CALC_LINK[RELATED[v.key]];
-    var btn = v.key === "protein" ? "Update my protein goal" : v.key === "tdee" ? "Update my calorie goal" : v.key === "one_rep_max" ? "Calculate another lift" : "Open the calculator";
-    return '<section class="mb-card mb-main"><div class="mb-kline"><h2 class="mb-k" style="display:flex;align-items:center;gap:10px">' + icon(v.icon).replace("<img", '<img style="width:30px;height:30px;image-rendering:pixelated"') +
-      esc(v.key === "one_rep_max" && v.lift && v.lift !== "other" ? v.lift : v.key === "protein" ? "Daily protein" : v.key === "tdee" ? "Daily calories" : v.label) + '</h2><span class="mb-small">Saved ' + esc(P.day(v.date)) + "</span></div>" +
-      '<div class="mb-big" style="margin-top:12px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
-      (v.based ? '<p class="mb-note">' + esc(v.based) + "</p>" : "") + '<a class="mb-btn" href="' + v.url + '">' + btn + "</a></section>" +
-      (rel ? '<h2 class="mb-sec">Related calculator</h2><a class="mb-list mb-row" style="padding:0 20px" href="' + rel[1] + '">' + icon(rel[2]) + '<span class="mb-rl">' + rel[0] + "</span>" + I.chev + "</a>" : "") +
-      '<nav class="mb-plainlist" aria-label="More">' + plain("/profile/?view=results", "Saved results", SAVE_IC) + "</nav>";
+  // the five stat rows' pixel glyphs: 12 x 12 art drawn at 24px (two screen pixels per art pixel, like the gear and lock)
+  var STAT_IC = {"bodyfat": "M1 1h3v1h-3zM9 1h2v1h-2zM1 2h1v1h-1zM3 2h1v1h-1zM8 2h2v1h-2zM1 3h3v1h-3zM7 3h2v1h-2zM6 4h2v1h-2zM5 5h2v1h-2zM4 6h2v1h-2zM3 7h2v1h-2zM2 8h2v1h-2zM7 8h3v1h-3zM1 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM7 10h3v1h-3z", "tdee": "M5 0h1v1h-1zM5 1h2v1h-2zM4 2h3v1h-3zM4 3h4v1h-4zM3 4h5v1h-5zM9 4h1v1h-1zM3 5h7v1h-7zM2 6h4v1h-4zM7 6h3v1h-3zM2 7h3v1h-3zM8 7h3v1h-3zM1 8h4v1h-4zM8 8h3v1h-3zM1 9h4v1h-4zM8 9h3v1h-3zM2 10h3v1h-3zM8 10h2v1h-2zM3 11h6v1h-6z", "onerm": "M1 3h2v1h-2zM9 3h2v1h-2zM0 4h3v1h-3zM9 4h3v1h-3zM0 5h12v1h-12zM0 6h3v1h-3zM9 6h3v1h-3zM1 7h2v1h-2zM9 7h2v1h-2z", "strength": "M1 1h10v1h-10zM0 2h2v1h-2zM3 2h6v1h-6zM10 2h2v1h-2zM0 3h1v1h-1zM3 3h6v1h-6zM11 3h1v1h-1zM0 4h1v1h-1zM3 4h6v1h-6zM11 4h1v1h-1zM1 5h1v1h-1zM3 5h6v1h-6zM10 5h1v1h-1zM2 6h8v1h-8zM4 7h4v1h-4zM5 8h2v1h-2zM5 9h2v1h-2zM3 10h6v1h-6zM3 11h6v1h-6z", "vo2": "M4 1h4v1h-4zM2 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM5 8h2v1h-2zM11 8h1v1h-1z"};
+  function ic12(d) { return '<svg class="pf-sic" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
+  var GOAL_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM2 1v1h-1v4h1v1h4v-1h1v-4h-1v-1zM3 3h2v2h-2z"/></svg>';
+  var PEN_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
+  var BOOK_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg>';
+  var SAVE_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
+
+  // ---------- the brief highlight on a value just saved (a calculator save, or a weigh-in) ----------
+  // Calculators without a row here (muscle gain, creatine, diet length) point at History (all saved results).
+  var HL_FOR = { tdee: "g:calories", protein: "g:protein", one_rep_max: "s:onerm", strength_standards: "s:strength", vo2_max: "s:vo2" }, HL_MS = 2600;
+  function showHighlight() {
+    if (!hl) return;
+    var el = root.querySelector('[data-hl="' + hl.key + '"]');
+    if (hl.at == null) {                                  // from "View in your profile": in view first, then the ring
+      if (!el) { hl = null; return; }
+      if (!hl.revealing) { hl.revealing = true; reveal(el, function () { if (hl) { hl.at = Date.now(); showHighlight(); } }); }
+      return;
+    }
+    var gone = Date.now() - hl.at;
+    if (gone >= HL_MS) { hl = null; return; }
+    if (!el) return;
+    el.classList.add("pf-hl"); el.style.animationDelay = -gone + "ms";   // a redraw mid-way carries on where it was
+    setTimeout(function () { el.classList.remove("pf-hl"); el.style.animationDelay = ""; }, HL_MS - gone);   // reduced motion: the ring is still, so it is taken off here
   }
 
-  // the room, and two quiet lines from it to the daily targets
+  // The least scroll that shows the whole element above the tab bar (16px clear), smooth unless reduced motion; then go on.
+  function reveal(el, then) {
+    var tabs = document.querySelector(".mb-tabs"), low = innerHeight - (tabs ? tabs.getBoundingClientRect().height : 0) - 16, high = 16;
+    var r = el.getBoundingClientRect(), dy = r.bottom > low ? Math.min(r.bottom - low, r.top - high) : r.top < high ? r.top - high : 0;
+    if (Math.abs(dy) < 1) return then();
+    var smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches, done = false;
+    function fin() { if (done) return; done = true; window.removeEventListener("scrollend", fin); then(); }
+    window.addEventListener("scrollend", fin);
+    window.scrollBy({ top: dy, behavior: smooth ? "smooth" : "auto" });
+    setTimeout(fin, smooth ? 1000 : 50);                  // browsers without scrollend
+  }
+
+  // ---------- history sheet: tap a goal or a stat ----------
+  var sheet = null, sheetKey = null, confirmId = null;
+  function openHistory(key) {
+    sheetKey = key; confirmId = null;
+    if (!sheet) {
+      sheet = document.createElement("dialog"); sheet.className = "pf-sheet ph-no-capture"; sheet.id = "pf-sheet";
+      document.body.appendChild(sheet);
+      sheet.addEventListener("click", onSheetClick);
+      sheet.addEventListener("close", function () { sheetKey = null; });
+    }
+    drawHistory();
+    if (sheetKey && !sheet.open) sheet.showModal();
+  }
+  function historyFor(key) {
+    var kind = key.slice(0, 1), k = key.slice(2);
+    var def = (kind === "g" ? GOALS : kind === "x" ? EXTRAS : STATS).filter(function (x) { return x.key === k; })[0];
+    return { def: def, kind: kind === "s" ? def.kind : "estimated", es: def ? sorted(def.entries(D())) : [] };
+  }
+  function drawHistory() {
+    if (!sheet || !sheetKey) return;
+    var h = historyFor(sheetKey), es = h.es;
+    if (!es.length) { if (sheet.open) sheet.close(); sheetKey = null; return; }
+    var title = sheetKey === "s:onerm" ? statLabel(h.def, es[0]) : h.def.label;
+    var html = '<div class="pf-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
+      '<p class="pf-note">' + (h.kind === "entered" ? "Entered: numbers you typed in. The change is from the entry before." : "Estimated: calculated from what you entered, shown under each value.") + "</p><ol class=\"pf-hist\">";
+    es.forEach(function (e, i) {
+      var id = e.log ? "w:" + e.log.date : "r:" + e.row.id;
+      if (confirmId === id) {
+        html += '<li class="pf-ask" data-id="' + esc(id) + '"><p>' + esc(confirmText(e)) + '</p><div class="pf-btns">' +
+          '<button type="button" class="pf-mini pf-danger" data-act="del-yes">Delete</button><button type="button" class="pf-mini" data-act="del-no">Cancel</button></div></li>';
+        return;
+      }
+      var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
+      html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
+        (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
+        '<button type="button" class="pf-del" data-act="del" aria-label="Delete this entry">' + TRASH + "</button></div>" +
+        '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || SRC[e.row.calculator]))) + "</div></li>";
+    });
+    sheet.innerHTML = html + "</ol>";
+  }
+  function confirmText(e) {
+    if (e.log) return "Delete the weight you logged on " + P.day(e.date, true) + "?";
+    var r = e.row, also = STATS.filter(function (s) { return s.entries({ rows: [r], weights: [] }).length; }).map(function (s) { return s.label.toLowerCase(); });
+    GOALS.concat(EXTRAS).forEach(function (g) { if (g.entries({ rows: [r], weights: [] }).length) also.push(g.label.toLowerCase()); });
+    return "Delete the " + SRC[r.calculator] + " save from " + P.day(e.date, true) + "?" +
+      (also.length > 1 ? " It also removes this save's " + also.join(", ") + "." : "");
+  }
+  var TRASH = '<svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h-2zM1 1h6v1h-6zM2 2h4v6h-4zM3 3v4h2v-4z"/></svg>';
+  function onSheetClick(e) {
+    if (e.target === sheet) { sheet.close(); return; }      // tap outside the panel
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    var li = b.closest("[data-id]"), id = li && li.dataset.id;
+    if (b.dataset.act === "close") sheet.close();
+    if (b.dataset.act === "del") { confirmId = id; drawHistory(); }
+    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); }
+    if (b.dataset.act === "del-yes") {
+      b.disabled = true;
+      var rid = id.slice(2);
+      // weigh-ins go through the shared weight store (the Weight tab sees the change too)
+      (id.slice(0, 1) === "w" ? S.remove(rid) : A.client().then(function (c) { return c.from("saved_results").delete().eq("id", rid); }).then(function (r) {
+        if (r.error) throw r.error;
+        data.rows = data.rows.filter(function (x) { return x.id !== rid; });
+      })).then(function () { confirmId = null; render(); drawHistory(); A.toast("Deleted."); })
+        .catch(function () { b.disabled = false; A.toast("Couldn't delete that. Try again."); });
+    }
+  }
+
   function mountRoom() {
     var slot = root.querySelector(".mb-roomslot"); if (!slot) return;
     var spec = window.BMCharacters.normalize(prof.character || {});
     if (!room) { room = window.BMRoom.mount(spec); room.el.id = "pf-avatar"; } else room.set(spec);
     slot.appendChild(room.el);
-    requestAnimationFrame(lines);
   }
-  function lines() {
-    var hero = root.querySelector("#mb-hero"), svg = hero && hero.querySelector(".mb-lines"); if (!svg || !room) return;
-    var H = hero.getBoundingClientRect(), R = room.el.getBoundingClientRect(), d = "", dots = "";
-    var c = hero.querySelector(".mb-cal"), p = hero.querySelector(".mb-pro");
-    function pt(fx, fy) { return [R.left - H.left + R.width * fx, R.top - H.top + R.height * fy]; }
-    if (c) { var cb = c.getBoundingClientRect(), y = cb.top - H.top + 30, a = pt(.3, .62); d += "M0 " + y + "H" + (R.left - H.left + R.width * .05) + "L" + a[0] + " " + a[1]; dots += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="3.5"/>'; }
-    if (p) { var pb = p.getBoundingClientRect(), y2 = pb.top - H.top + 30, b = pt(.74, .4); d += "M" + H.width + " " + y2 + "H" + (R.left - H.left + R.width * .95) + "L" + b[0] + " " + b[1]; dots += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="3.5"/>'; }
-    svg.setAttribute("viewBox", "0 0 " + H.width + " " + H.height);
-    svg.innerHTML = '<path d="' + d + '"/>' + dots;
-  }
-  window.addEventListener("resize", function () { if (!VIEW) lines(); });
-  var PHONE = window.matchMedia ? matchMedia("(max-width: 719px)") : { matches: false };
-  if (PHONE.addEventListener) PHONE.addEventListener("change", function () { if (!VIEW && state === "ready") render(); });
 
   // ---------- Current goals (40) ----------
   function goalsView() {
@@ -425,8 +558,9 @@
 
   // ---------- events ----------
   root.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-act], [data-res], [data-filter], [data-unit]");
+    var t = e.target.closest && e.target.closest("[data-act], [data-hist], [data-res], [data-filter], [data-unit]");
     if (!t || !A) return;
+    if (t.dataset.hist) return openHistory(t.dataset.hist);
     if (t.dataset.res) return openResult(t.dataset.res);
     if (t.dataset.filter) { filter = t.dataset.filter; render(); return; }
     if (t.dataset.unit) {
@@ -437,14 +571,13 @@
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
     if (act === "log") {
-      var wasEmpty = !S.entries.length;
       M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: prof.preferred_unit || weightUnit(),
         onSaved: function () {
           if (room && room.happy) room.happy();
-          flash = wasEmpty ? { kind: "first" } : null;
+          hl = { key: "s:weight", at: Date.now() };   // the same page, with the new weight picked out for a moment
           render(); M.announce("Weight logged."); afterLog();
         },
-        onDeleted: function () { flash = null; render(); } });
+        onDeleted: function () { render(); } });
     }
     if (act === "out") { t.disabled = true; A.signOut().then(function () { A.toast("Signed out."); location.href = "/"; }); }
     if (act === "delete") openDelete();
@@ -454,40 +587,21 @@
     if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
   }
 
-  // the habits summary (allowlisted testers on the test database only): today's habits done, from the habit tables
   function loadScript(src) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
-  function loadHabits() {
-    return M.habitsAllowed(A).then(function (ok) {
-      habitsOk = ok;
-      if (!ok) return;
-      var t = P.todayISO();
-      return (window.HabitLogic ? Promise.resolve() : loadScript("/assets/js/habits/logic.js")).then(function () {
-        return A.client();
-      }).then(function (c) {
-        return Promise.all([c.from("habits").select("*"), c.from("habit_revisions").select("*"), c.from("habit_entries").select("*").eq("local_date", t)]);
-      }).then(function (r) {
-        if (r.some(function (x) { return x.error; })) return;
-        var L = window.HabitLogic, sum = L.daySummary((r[0].data || []).filter(function (h) { return !h.archived_at; }), r[1].data || [], L.index(r[2].data || []), t, t);
-        habits = { done: sum.done, total: sum.total };
-        if (!sum.total) habits = null;
-      }, function () {});
-    });
-  }
 
   var lastUser = null;
   function start2() {
     load().then(function () {
       var q = new URLSearchParams(location.search);
-      try {                                               // one-shot: a result just saved on a calculator (12, 18, 20)
+      try {                                               // one-shot: a result just saved on a calculator gets a brief highlight
         var js = JSON.parse(sessionStorage.getItem("bm.justSaved") || "null"); sessionStorage.removeItem("bm.justSaved");
-        if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) flash = { kind: "saved", calculator: js.calculator };
+        if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) hl = { key: HL_FOR[js.calculator] || "results", at: js.view ? null : Date.now(), reveal: !!js.view };
       } catch (e) {}
       render();
       if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();
-      loadHabits().then(function () { if (habitsOk && !VIEW) render(); });
     }).catch(function (e) {
       if (e && e.stale) return;
       state = e && e.invite ? (e.invite === "error" ? "inviteerr" : "invite") : "error"; render();
@@ -495,8 +609,8 @@
   }
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== lastUser) { state = "loading"; flash = null; render(); start2(); }
-    if (!uid) state = "loading";
+    if (uid && uid !== lastUser) { state = "loading"; hl = null; render(); start2(); }
+    if (!uid) { state = "loading"; if (sheet && sheet.open) sheet.close(); }
     lastUser = uid;
     if (!uid || state !== "loading") render();
   }
