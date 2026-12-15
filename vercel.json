@@ -71,7 +71,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -82,7 +82,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -93,7 +93,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -104,7 +104,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -115,7 +115,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -126,7 +126,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -137,7 +137,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -148,7 +148,51 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
