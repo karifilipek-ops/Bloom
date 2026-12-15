@@ -389,6 +389,9 @@
     }
     main += list(isToday ? "Done today" : "Done", isToday && dx ? fmtN(dx.got) + " / " + fmtN(dx.cap) + " daily XP" : "", done);
     main += list("Skipped", "not counted", skipped);
+    // reminders (their own screen; the page's own tabs are replaced by the member tab bar)
+    var rs = reminderChip().replace(/<[^>]+>/g, "").trim();
+    main += '<a class="mb-plain mb-hbrem" href="' + href({ view: "reminders" }) + '" data-nav="reminders">' + icon("bell", 20) + "<span>Reminders" + (rs ? ' <small class="mb-small">· ' + esc(rs) + "</small>" : "") + "</span>" + icon("next", 18) + "</a>";
     shell("today", main, null); mountChar(true); levelFx(pl);
     flipRow();
   }
@@ -397,13 +400,16 @@
     return { got: x.xp || 0, cap: x.max || 105 };
   }
   // the row just checked moves to its new place (520 ms) instead of jumping
+  // (the screen redraws when the save answers: the move carries on from where it is, on the same 520 ms)
   function flipRow() {
-    var f = S.flip; S.flip = null;
-    if (!f || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var f = S.flip;
+    if (!f || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { S.flip = null; return; }
+    var gone = performance.now() - f.t0; if (gone >= 520) { S.flip = null; return; }
     var el = root.querySelector('[data-row="' + f.k + '"]'); if (!el || !el.animate) return;
-    var r = el.getBoundingClientRect(), dy = f.top - r.top;
-    if (Math.abs(dy) < 2) return;
-    el.animate([{ transform: "translateY(" + dy + "px)", boxShadow: "0 8px 20px rgba(29,27,46,.14)" }, { transform: "none", boxShadow: "none" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
+    if (f.dy == null) { f.dy = f.top - el.getBoundingClientRect().top; }
+    if (Math.abs(f.dy) < 2) { S.flip = null; return; }
+    var a = el.animate([{ transform: "translateY(" + f.dy + "px)", boxShadow: "0 8px 20px rgba(29,27,46,.14)" }, { transform: "none", boxShadow: "none" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
+    a.currentTime = gone;
   }
 
   // members beta (mockup 35): the 28-day grid leads, then the character and XP, then three counts
@@ -1108,7 +1114,7 @@
     var e = L.entryOf(S.ix, h.id, date), k = h.id + "|" + date;
     if (S.member) {                                      // members: the tick shows at once; a failed save puts it back
       var row0 = root.querySelector('[data-row="' + k + '"]');
-      if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top };
+      if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top, t0: performance.now() };
       var before = e ? { habit_id: e.habit_id || h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version } : null;
       putEntry({ habit_id: h.id, local_date: date, value: on ? 1 : 0, skipped: false, version: e ? e.version : 0 });
       mutate(k, function () {
@@ -1296,7 +1302,7 @@
     D.me().then(function (me) {
       if (!me || !me.tester) { booting = false; renderNoAccess(); return; }
       // members beta: an allowlisted tester sees Habits as the fourth tab (the shared tab bar replaces this page's own)
-      S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname));
+      S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname) && !window.__BM_HABITS_CLASSIC);   // (the flag: tests of the classic layout only)
       if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
       return P.claimOwner(u.id).then(function (switched) {
         if (switched) toast("This device was disconnected from the previous account.");

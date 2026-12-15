@@ -417,8 +417,7 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-hbsec h2 { font-family: var(--vt-native, VT323), monospace; font-weight: 400; font-size: 21px; letter-spacing: .1em; text-transform: uppercase; }
 .mb-hbsec span { font-family: var(--vt-native, VT323), monospace; font-size: 17px; letter-spacing: .04em; }
 .mb-hblist .hb-row { min-height: 62px; padding-top: 8px; padding-bottom: 8px; }
-.mb-hblist .hb-rowact { display: none; }                       /* the box itself undoes; Undo stays for amounts via Edit */
-.mb-hblist .hb-row.done .hb-rowact { display: flex; }
+.mb-hblist .hb-rowact { margin-top: 2px; }
 .mb-hbweek .mb-hbgo { width: 44px; height: 44px; border: 0; background: none; color: #5d5a78; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
 /* Progress: the 28-day grid first */
 .mb-pchead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
@@ -473,3 +472,7 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 .mb-hbform .mb-btn svg { width: 20px; height: 20px; }
 .mb-testchip { left: calc(50% + 104px); top: max(6px, env(safe-area-inset-top)); font-size: 12px; line-height: 14px; padding: 0 4px; letter-spacing: .1em; }
 .mb-tpl { font-size: 18px; line-height: 1.15; }
+.wt-member .mb-logfirst { margin: 0 0 12px; min-height: 46px; }
+/* desktop browsers: the page keeps its width whether or not it scrolls, so moving between member screens never
+   changes the viewport (that also stopped the page transition there) */
+html.mb-on { scrollbar-gutter: stable; }

@@ -205,8 +205,13 @@
     r.addEventListener("click", held.onTap, true);
     held.mo = new MutationObserver(function () { release(false); });
     held.mo.observe(r, { childList: true });
+    // the copy's card starts the grow on the next frame (starting it before the page's first frame stopped the
+    // browser's page transition); until then the card waits unseen under the leaving page
     var card = r.querySelector("#mb-wcard, #mb-wchart");
-    if (card) growIn(card.id === "mb-wchart" ? "weight" : "profile", card, null);
+    if (card && growPending()) {
+      card.style.opacity = "0";
+      requestAnimationFrame(function () { var c = held && held.root.querySelector("#mb-wcard, #mb-wchart") || r.querySelector("#mb-wcard, #mb-wchart"); if (c) growIn(c.id === "mb-wchart" ? "weight" : "profile", c, null); });
+    }
   }
   function tapKey(b) {
     var k = { tag: b.tagName, attrs: {} };

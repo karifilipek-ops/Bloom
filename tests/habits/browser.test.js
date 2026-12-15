@@ -16,6 +16,9 @@ const PHONE = devices["iPhone 13"], DESK = { viewport: { width: 1280, height: 90
 async function open(b, o = {}) {
   const ctx = await b.newContext({ ...(o.device || PHONE), timezoneId: o.tz || "America/Los_Angeles", ...(o.ctx || {}) });
   if (o.fake !== false) await ctx.addInitScript(([conf, src]) => { window.__HABITS_FAKE_CONF__ = conf; (0, eval)(src); }, [Object.assign({ user: "tester", tz: o.tz || "America/Los_Angeles", seed: true, push: "connected" }, o.conf || {}), FAKE]);
+  // this file covers the Habits app itself in its classic layout; the members-beta layout for testers (mockups 30-39)
+  // is covered in tests/members.browser.js
+  if (!o.member) await ctx.addInitScript(() => { window.__BM_HABITS_CLASSIC = true; });
   const reqs = [];
   ctx.on("request", (r) => reqs.push(r.url()));
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.env || ENV_ON }));
@@ -28,7 +31,8 @@ async function open(b, o = {}) {
   return { ctx, p, errors, reqs };
 }
 const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
-const count = (p) => text(p, ".hb-count");
+// the count on Today: "1 / 5 done" (public and demo layout) or "1 of 5 done" (member testers, mockup 30)
+const count = async (p) => (await text(p, (await p.$(".mb-hbcount")) ? ".mb-hbcount" : ".hb-count")).replace(/ of /, " / ");
 async function waitIdle(p) { await p.waitForFunction(() => !document.querySelector(".hb-busy"), null, { timeout: 5000 }).catch(() => {}); await sleep(80); }
 const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 
@@ -45,7 +49,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await p.isVisible("text=Continue with Google") && await p.isVisible("#hb-otp-email"), "signed out: Google and email-code sign-in");
     await p.fill("#hb-otp-email", "tester@example.test"); await p.click("text=Email me a sign-in code"); await sleep(300);
     await p.fill("#hb-otp-code", "123456"); await p.click("button:has-text('Sign in')"); await sleep(900);
-    ok(/Your habits/.test(await text(p, "#habits")), "email code sign-in lands on Today");
+    ok(/Your habits|Up next/i.test(await text(p, "#habits")), "email code sign-in lands on Today");
     await ctx.close(); }
   { const { ctx, p } = await open(b, { conf: { user: "ordinary" } });
     ok(/No access/.test(await text(p, "#habits")) && /someone@example.test/.test(await text(p, "#habits")) && !(await p.$(".hb-row")), "ordinary account: No access, nothing loaded");
@@ -80,8 +84,8 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
   { const { ctx, p, errors } = await open(b);
     ok(/1 \/ 5 done/.test(await count(p)), "1 of 5 daily done; the weekly goal isn't in that count");
     const wk = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits.find((x) => x.cadence === "weekly"); const w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today); return w.sessions + " of " + w.target; });
-    ok((await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
-    ok(/Reminders on/.test(await text(p, ".hb-sum")), "Reminders on chip only once the device is connected");
+    ok((await p.$(".mb-hbweek")) ? (await text(p, ".mb-hbweek")).includes(wk + " days logged") : (await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
+    ok(/Reminders on/.test(await text(p, (await p.$(".mb-hbrem")) ? ".mb-hbrem" : ".hb-sum")), "Reminders on chip only once the device is connected");
     const cr = rowOf(p, "Take creatine");
     await cr.locator(".hb-check").click(); await waitIdle(p);
     ok(/2 \/ 5 done/.test(await count(p)) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "check button: done (2 of 5)");
@@ -100,7 +104,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const tomorrow = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, 1); });
     const wd = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.isoDow(S.today); });
     if (wd < 7) {
-      await p.click(`.hb-day[data-d="${tomorrow}"]`); await sleep(200);
+      await p.click(`:is(.hb-day, .mb-hbnav button)[data-d="${tomorrow}"]`); await sleep(200);
       ok(/You can check these off on the day/.test(await text(p, "#habits")) && await p.$$eval(".hb-row .hb-check, .hb-row .hb-plus", (bs) => bs.every((x) => x.disabled)), "future day: plans shown, can't complete early");
     } else ok(true, "future day (skipped: today is Sunday)");
     const yday = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, -1); });

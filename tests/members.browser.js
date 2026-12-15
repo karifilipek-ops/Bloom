@@ -200,6 +200,141 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.ctx.close();
   }
 
+  console.log("9. Follow-up fixes: continuity, chart motion, spacing, the example, Habits for testers");
+  const habitsSeed = () => { const s = SEEDS.notToday(), t = day(0), st = day(30), H = (id, name, tpl, icon, kind, unit, qa, cad, so) => ({ id, user_id: "U", name, template: tpl, icon, color: "lavender", kind, unit, quick_add: qa, cadence: cad, start_date: st, archived_at: null, archived_on: null, reminder_enabled: false, sort_order: so, version: 1 });
+    s.habits = [H("h1", "Steps", "steps", "steps", "amount", "steps", 1000, "daily", 1), H("h2", "Take creatine", "creatine", "jar", "binary", null, null, "daily", 2), H("h3", "Read", "read", "book", "binary", null, null, "daily", 3), H("h4", "Train", "train", "dumbbell", "binary", null, null, "weekly", 4)];
+    s.habit_revisions = [["h1", 8000], ["h2", 1], ["h3", 1], ["h4", 3]].map((x) => ({ habit_id: x[0], user_id: "U", effective_from: st, target: x[1], days: 127 }));
+    s.habit_entries = [{ habit_id: "h1", user_id: "U", local_date: t, value: 6200, skipped: false, version: 1 }, { habit_id: "h3", user_id: "U", local_date: t, value: 1, skipped: false, version: 1 }];
+    s.habit_week_pauses = []; return s; };
+  {
+    // a) from the first frame of every member screen: the tab bar, no public menu or footer, no Habits app header;
+    //    a screen seen before in this tab shows its last view at once (no empty frame)
+    const m = await member(b, { seed: "established", tester: true }); const p = m.page;
+    await m.ctx.addInitScript(() => {
+      const log = []; let n = 0; const vis = (s) => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0; };
+      const st = () => { const r = document.querySelector("#profile, #tracker, #habits, main.home"); log.push({ tabs: document.querySelectorAll(".mb-tab").length, pub: vis(".site-header .nav") || vis(".site-footer") || vis(".hb-top"), h: r ? r.getBoundingClientRect().height : 0, held: !!document.querySelector(".mb-held") }); if (++n < 40) requestAnimationFrame(st); else sessionStorage.setItem("__fl" + location.pathname, JSON.stringify(log)); };
+      requestAnimationFrame(st);
+    });
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    for (const s of ["/trending-weight-tracker/", "/habits/", "/", "/profile/", "/trending-weight-tracker/"]) { await p.click(`.mb-tab[href='${s}']`); await sleep(1700); }
+    const logs = await p.evaluate(() => ["/trending-weight-tracker/", "/habits/", "/", "/profile/"].map((u) => JSON.parse(sessionStorage.getItem("__fl" + u) || "[]")));
+    ok(logs.every((l) => l.length && l.every((x) => x.tabs >= 3)), "every frame of every member screen has the tab bar");
+    ok(logs.every((l) => l.every((x) => !x.pub)), "no frame shows the public Calculators menu, the footer or the Habits app header");
+    ok(logs[3][0] && logs[3][0].held && logs[3][0].h > 300, "coming back to Profile: its last view is there in the first frame (" + Math.round(logs[3][0].h) + " px)");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // b) the chart: one frame, the same days moving point by point, ending exactly on the real card; timing 0-400 / 450-950
+    const m = await member(b, { seed: "established", tester: true }); const p = m.page;
+    await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
+    const real = () => { const c = document.querySelector("#mb-wcard, #mb-wchart"), path = c.querySelector("path[data-pts]"), M = path.getScreenCTM(), raw = JSON.parse(path.getAttribute("data-pts")), r = c.getBoundingClientRect(); const P = (q) => [M.a * q[1] + M.c * q[2] + M.e, M.b * q[1] + M.d * q[2] + M.f]; return { box: [r.x, r.y, r.width, r.height], a: P(raw[0]), z: P(raw[raw.length - 1]) }; };
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    for (const [name, s] of [["into Weight", "/trending-weight-tracker/"], ["back to Profile", "/profile/"]]) {
+      await p.click(`.mb-tab[href='${s}']`); await sleep(1700);
+      const log = await p.evaluate(() => window.__BM_GROW_LOG), r = await p.evaluate(real), L = log[log.length - 1];
+      const dl = Math.max(Math.abs(L.pts[0][1] - r.a[0]), Math.abs(L.pts[0][2] - r.a[1]), Math.abs(L.pts[1][1] - r.z[0]), Math.abs(L.pts[1][2] - r.z[1]));
+      const db = Math.max(Math.abs(L.box.x - r.box[0]), Math.abs(L.box.y - r.box[1]), Math.abs(L.box.w - r.box[2]), Math.abs(L.box.h - r.box[3]));
+      ok(L.match && dl < 0.5 && db < 0.5, name + ": the same 30 days, line ends on the real chart (" + dl.toFixed(2) + " px), frame on the real card (" + db.toFixed(2) + " px)");
+      const at = (ms) => log.find((x) => x.ms >= ms) || {};
+      ok(L.ms === 950 && at(400).old < 0.01 && at(450).nu < 0.01 && L.nu === 1 && log[0].old === 1, name + ": details out over 0-400 ms, in over 450-950 ms");
+      ok(await p.locator(".mb-grow, .mb-grow-line").count() === 0, name + ": the overlay is gone, one card left");
+    }
+    // another range on Weight: the lines don't cover the same days, so nothing pretends to match
+    await p.click(".mb-tab[href='/trending-weight-tracker/']"); await sleep(1700);
+    await p.locator(".wt-ranges button", { hasText: "90" }).click(); await sleep(600);
+    await p.evaluate(() => { sessionStorage.setItem("__x", "1"); });
+    await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
+    await p.click(".mb-tab[href='/profile/']"); await sleep(1700);
+    const lq = await p.evaluate(() => window.__BM_GROW_LOG);
+    ok(lq.length && lq.every((x) => !x.match) && await p.locator(".mb-grow").count() === 0, "90 days on Weight: a quiet cross-fade, no line drawn between different days");
+    await m.ctx.close();
+    // very little history (3 days): still the same days on both
+    const m2 = await member(b, { seed: () => { const s = SEEDS.empty(); s.weight_log = SEEDS.established().weight_log.slice(-3); return s; } }); const p2 = m2.page;
+    await m2.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
+    await p2.goto(m2.BASE + "/profile/"); await sleep(2400); await p2.click(".mb-tab[href='/trending-weight-tracker/']", { force: true }); await sleep(1700);
+    const l2 = await p2.evaluate(() => window.__BM_GROW_LOG);
+    ok(l2.length && l2[l2.length - 1].match, "three days of history: the line still moves point by point");
+    await m2.ctx.close();
+  }
+  {
+    // c) spacing at 390 x 844: three saved results clear the tabs; the Weight card leaves room for the milestone and Logbook
+    const m = await member(b, { seed: "notToday" }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const pf = await p.evaluate(() => { const rows = [...document.querySelectorAll(".mb-list .mb-row")]; return { rows: rows.length, last: rows[2].getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, card: document.querySelector("#mb-wcard").getBoundingClientRect().height, bg: getComputedStyle(document.querySelector(".mb-tabs")).backgroundColor }; });
+    ok(pf.last <= pf.tabs, "Profile: the third saved result ends above the tabs (" + Math.round(pf.last) + " ≤ " + Math.round(pf.tabs) + ")");
+    ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
+    ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    const wt = await p.evaluate(() => ({ card: document.querySelector("#mb-wchart").getBoundingClientRect().height, book: document.querySelector(".mb-booklink").getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, fine: document.querySelectorAll("#mb-wchart .wc-fine, #mb-wchart .wc-band").length, tail: document.querySelectorAll("#mb-wchart .wc-tail").length,
+      fill: (() => { const u = document.querySelector("#mb-wchart .wc-under"), t = document.querySelector("#mb-wchart path[data-pts]"); return u && t ? u.getBBox().y + u.getBBox().height <= +t.getAttribute("data-base") + 0.5 : false; })(), unit: document.querySelector("#mb-wchart .wt-st:last-child b").textContent }));
+    ok(wt.card <= 360 && wt.book <= wt.tabs, "Weight: chart card " + Math.round(wt.card) + " px (was 446); Logbook ends above the tabs");
+    ok(wt.fine === 0 && wt.tail === 0 && wt.fill, "Weight: no minor grid or dashed tail in the card; the fill stops above the dates");
+    ok(!/wk/.test(wt.unit), "Weight: units once per value (" + wt.unit.trim() + ")");
+    // settings: the last row clears the tabs when scrolled to the end
+    await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2200); await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
+    const st = await p.evaluate(() => { const all = [...document.querySelectorAll("#profile a, #profile button")].filter((e) => e.getBoundingClientRect().height > 0); const l = all[all.length - 1]; return [l.getBoundingClientRect().bottom, document.querySelector(".mb-tabs").getBoundingClientRect().top]; });
+    ok(st[0] <= st[1], "Settings: the last action clears the tab bar (" + Math.round(st[0]) + " ≤ " + Math.round(st[1]) + ")");
+    await m.ctx.close();
+  }
+  {
+    // d) a first weigh-in is confirmed once: the card, no toast on top
+    const m = await member(b, { seed: "calorieOnly" }); const p = m.page;
+    await m.ctx.addInitScript(() => { if (!sessionStorage.getItem("__js")) { sessionStorage.setItem("bm.justSaved", JSON.stringify({ calculator: "tdee" })); sessionStorage.setItem("__js", "1"); } });
+    await p.goto(m.BASE + "/profile/"); await sleep(2400); await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "207.8"); await submitLog(p); await sleep(1400);
+    ok(/Weight logged/.test(await p.textContent("#profile")) && !(await p.locator(".bm-toast.on").count()), "first weigh-in: the card says it, no 'Weight logged.' toast");
+    ok(/Weight logged/.test(await p.evaluate(() => [...document.querySelectorAll("[role=status].sr-only")].map((x) => x.textContent).join(" "))), "first weigh-in: said once to screen readers");
+    await m.ctx.close();
+  }
+  {
+    // e) the signed-out example fits the first screen and its caption uses the numbers on screen
+    const m = await member(b, { signedIn: false }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    const ex = await p.evaluate(() => ({ note: document.querySelector(".wt-ctanote").getBoundingClientRect().bottom, cap: document.querySelector(".wt-caption").textContent }));
+    ok(ex.note <= 844, "example: title, example, caption, button and note in the first 844 px (" + Math.round(ex.note) + ")");
+    ok(/^The scale jumped [\d.]+ lb in a day\. The trend fell [\d.]+ lb in 30 days\.$/.test(ex.cap), "example caption from its own numbers: " + ex.cap);
+    await p.locator(".wt-ranges button", { hasText: "7" }).first().click(); await sleep(500);
+    const c7 = await p.textContent(".wt-caption");
+    ok(/in 7 days\.$/.test(c7) || /dots jump/.test(c7), "the caption follows the range shown: " + c7);
+    await m.ctx.close();
+  }
+  {
+    // f) who sees what: signed out, a member without Habits, an existing tester, an account not on the Habits list
+    const out = await member(b, { signedIn: false }); await out.page.goto(out.BASE + "/profile/"); await sleep(2200);
+    ok(!(await out.page.locator(".mb-tabs").count()) && /Sign in|Continue with Google/i.test(await out.page.textContent("#profile")), "signed out: sign-in, no member tabs");
+    await out.ctx.close();
+    const three = await member(b, { seed: "established" }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
+    const t3 = await three.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+    ok(/No access/.test(await three.page.textContent("#habits")) && !/Habits/.test(t3), "signed in, not on the Habits list: /habits/ says No access; tabs " + (t3 || "none"));
+    await three.ctx.close();
+  }
+  {
+    // g) Habits for an existing tester: today first, instant check-off that moves into Done once, Undo, progress grid first
+    const m = await member(b, { seed: habitsSeed, tester: true, slow: 400 }); const p = m.page;
+    await p.goto(m.BASE + "/habits/"); await sleep(3200);
+    const head = await p.evaluate(() => ({ panel: document.querySelector(".mb-hbday").getBoundingClientRect().height, order: [...document.querySelectorAll(".mb-hbsec h2")].map((x) => x.textContent).join(","), chip: !!document.querySelector(".mb-header .mb-testchip"), brand: !!document.querySelector(".mb-header .brand-mark") }));
+    ok(head.panel <= 110, "Today: the day panel is " + Math.round(head.panel) + " px (was 414)");
+    ok(/^Up next,This week,Done today/.test(head.order), "Today: " + head.order);
+    ok(head.chip && head.brand, "Habits: the shared header with the wordmark and the TEST marker");
+    const before = m.log.filter((x) => /habit_set_done/.test(x.path)).length;
+    await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(60);
+    const instant = await p.evaluate(() => { const r = [...document.querySelectorAll(".hb-row")].find((x) => /Take creatine/.test(x.textContent)); return { pressed: r.querySelector(".hb-check").getAttribute("aria-pressed"), inDone: /Done/.test(r.closest(".hb-list").previousElementSibling.textContent), moving: r.getAnimations().length > 0 }; });
+    ok(instant.pressed === "true" && instant.inDone && instant.moving, "check-off shows at once (before the save answers) and the row moves into Done " + JSON.stringify(instant));
+    await sleep(1200);
+    ok(m.log.filter((x) => /habit_set_done/.test(x.path)).length - before === 1, "one tap, one save");
+    await p.locator(".hb-row", { hasText: "Take creatine" }).locator("text=Undo").click(); await sleep(1200);
+    ok(await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo takes it back");
+    await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(1200);
+    const pr = await p.evaluate(() => [...document.querySelectorAll("#hb-main > *")].map((x) => x.className.split(" ").find((c) => /^mb-p/.test(c)) || "").filter(Boolean).slice(0, 4).join(","));
+    ok(/^mb-pchead,mb-pcard,mb-plv,mb-pcounts/.test(pr), "Progress: the 28-day grid first, then the character and XP, then the counts");
+    await p.click(".mb-addbtn"); await sleep(700);
+    ok(await p.locator(".mb-tpl").count() >= 12 && /Move[\s\S]*Fuel[\s\S]*Focus/.test(await p.textContent("#hb-main")), "New habit: Create your own, then Move, Fuel and Focus");
+    await p.locator(".mb-tpl", { hasText: "protein" }).click(); await sleep(500);
+    ok(/Linked to your saved protein goal|No protein goal on your profile yet/.test(await p.textContent("#hb-main")) && /Hit .* of protein every day/.test(await p.textContent(".mb-hbpreview")), "protein habit: linked to the saved target, with a plain preview of the habit");
+    ok(!m.errors.length, "Habits: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
