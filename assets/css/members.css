@@ -507,3 +507,8 @@ html.mb-on { scrollbar-gutter: stable; }
 .mb-tab span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 html.mb-on, html.mb-on body { overflow-x: clip; }
 .mb-tab { flex: 1 1 auto; }
+
+/* QA pass: while the card moves in, the arriving screen's details wait (members.js reveals each piece once the
+   card has cleared it); the moving tab highlight sits behind the tab labels (it tints, never covers them) */
+html.mb-gin .mb-page > * { opacity: 0; }
+::view-transition-group(mb-pill) { mix-blend-mode: multiply; }

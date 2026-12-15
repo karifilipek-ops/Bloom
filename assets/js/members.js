@@ -86,7 +86,7 @@
     if (mm && !mm.style.viewTransitionName) { mm.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); mm.style.viewTransitionClass = "content"; }
     var tab = tabFor();
     if (tab && !bar) drawTabs(tab, s.n === 4);
-    if (growPending()) growLayer();
+    if (growPending()) growStart();
     if (!early.done) { early.done = 1; restore(s.uid); }
   }
   var habitsAsk = null;
@@ -208,10 +208,7 @@
     // the copy's card starts the grow on the next frame (starting it before the page's first frame stopped the
     // browser's page transition); until then the card waits unseen under the leaving page
     var card = r.querySelector("#mb-wcard, #mb-wchart");
-    if (card && growPending()) {
-      card.style.opacity = "0";
-      requestAnimationFrame(function () { var c = held && held.root.querySelector("#mb-wcard, #mb-wchart") || r.querySelector("#mb-wcard, #mb-wchart"); if (c) growIn(c.id === "mb-wchart" ? "weight" : "profile", c, null); });
-    }
+    if (card && run && !run.done) growIn(card.id === "mb-wchart" ? "weight" : "profile", card);
   }
   function tapKey(b) {
     var k = { tag: b.tagName, attrs: {} };
@@ -353,7 +350,7 @@
   // 0-400 ms, the arriving card's over 450-950 ms (3t^2-2t^3). At the end the frame and line sit exactly on the real
   // card, which takes over in the same frame. When the two lines don't cover the same days (another range on Weight,
   // missing days), nothing pretends to match: the frame moves and the details cross-fade.
-  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950;
+  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950, END = 1700;
   function boxOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
   function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
   function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -428,38 +425,50 @@
     var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); } catch (e) {}
     return !!(g && Date.now() - g.t < 4000 && !reduced && g.kind !== tabFor());
   }
-  function growIn(kind, card) {
-    if (run && !run.done && run.kind === kind) return adopt(card);   // the real screen replaced the copy mid-motion
+  // The frame starts where the leaving card was, from the arriving page's first frame (growStart, called by early()),
+  // and waits there with the leaving card's details until this page's card exists; then the one clock starts.
+  function growStart() {
+    if (run || !growPending()) return null;
     var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); sessionStorage.removeItem(GROW); } catch (e) {}
-    if (!g || !card || g.kind === kind || Date.now() - g.t > 4000 || reduced) return;
-    var to = boxOf(card), from = g.card;
-    if (!(to.w > 0 && from && from.w > 0)) return;
+    var kind = tabFor(); if (!g || !g.card || !(g.card.w > 0) || kind !== "weight" && kind !== "profile" || /[?&]view=/.test(location.search)) return null;
+    var from = g.card, NS = "http://www.w3.org/2000/svg";
     var ov = document.createElement("div"); ov.className = "mb-grow"; ov.setAttribute("aria-hidden", "true");
-    var NS = "http://www.w3.org/2000/svg";
     var under = document.createElementNS(NS, "svg"); under.setAttribute("class", "mb-grow-under");
     var area = document.createElementNS(NS, "path"); under.appendChild(area);
     var old = document.createElement("div"); old.className = "mb-grow-old wt-member"; old.innerHTML = g.html || "";
     var oc = old.firstElementChild; if (oc) { oc.style.margin = "0"; oc.style.width = from.w + "px"; }
+    // arriving at Weight: its own "logged today" row is above the card, so the leaving card's copy of it isn't shown
+    if (kind === "weight") old.querySelectorAll(".mb-logged").forEach(function (x) { x.style.visibility = "hidden"; });
     var nu = document.createElement("div"); nu.className = "mb-grow-new wt-member";
     ov.appendChild(under); ov.appendChild(old); ov.appendChild(nu);
     var top = document.createElementNS(NS, "svg"); top.setAttribute("class", "mb-grow-line"); top.setAttribute("aria-hidden", "true");
     var ln = document.createElementNS(NS, "path"), dt = document.createElementNS(NS, "circle"); top.appendChild(ln); top.appendChild(dt);
-    // one full-screen layer holds both: during the page transition it is its own named layer, drawn above the sky
-    // and the arriving page (a plain overlay would sit under the sky's layer until the transition ends)
-    var layer = growLayer();
-    layer.appendChild(ov); layer.appendChild(top);
-    // the one clock: an animation on the frame (so slowed-down replays and the page's timeline apply to all of it)
-    var clock = ov.animate([{ opacity: 1 }, { opacity: 1 }], { duration: IN_B, fill: "forwards" });
-    run = { kind: kind, clock: clock, layer: layer, from: from, src: g.line, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false };
-    adopt(card);
-    var tick = function () {
-      if (!run || run.done) return;
-      var ms = +run.clock.currentTime || 0; frame(Math.min(ms, IN_B));
-      if (ms >= IN_B || run.clock.playState === "finished") finish(); else requestAnimationFrame(tick);
-    };
+    var layer = growLayer(); layer.appendChild(ov); layer.appendChild(top);
+    document.documentElement.classList.add("mb-gin");    // the arriving screen's details wait (they reveal on the clock)
+    run = { kind: kind, waiting: true, t: Date.now(), layer: layer, from: from, to: from, src: g.line, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false, reveal: [] };
+    if (g.line) { run.match = true; run.dst = g.line; }   // until the target is known, the line sits where it was
     frame(0);
-    requestAnimationFrame(tick);
+    run.match = false;
+    setTimeout(function () { if (run && run.waiting) finish(); }, 3500);   // the screen never came: no frame left behind
     window.addEventListener("pagehide", function () { if (run && !run.done) finish(); }, { once: true });
+    return run;
+  }
+  function growIn(kind, card) {
+    if (!card) return;
+    if (!run || run.done) { if (!growPending()) return; growStart(); }
+    if (!run || run.kind !== kind) return;
+    adopt(card);
+    if (run.waiting) {
+      run.waiting = false;
+      // the one clock: an animation on the frame (so slowed-down replays and the page's timeline apply to all of it)
+      run.clock = run.ov.animate([{ opacity: 1 }, { opacity: 1 }], { duration: END, fill: "forwards" });
+      var tick = function () {
+        if (!run || run.done) return;
+        var ms = +run.clock.currentTime || 0; frame(ms);
+        if (ms >= END || run.clock.playState === "finished" || (ms >= IN_B && run.reveal.every(function (x) { return x.at != null && ms - x.at >= 500; }))) finish(); else requestAnimationFrame(tick);
+      };
+      frame(0); requestAnimationFrame(tick);
+    }
   }
   function adopt(card) {                                  // take over this card as the target (first time, or the real one)
     if (!run) return;
@@ -474,9 +483,17 @@
     run.nu.innerHTML = ""; run.nu.appendChild(c);
     if (run.match) hideLine(run.old);
     run.top.style.display = run.match ? "" : "none"; run.area.parentNode.style.display = run.match ? "" : "none";
+    // the rest of the arriving screen: each piece fades in over 500 ms from 450 ms, but only once the moving card
+    // has cleared it (the room and the name wait for the card to pass)
+    var page = card.closest(".mb-page"), was = run.reveal; run.reveal = [];
+    if (page) Array.prototype.forEach.call(page.children, function (el, i) {
+      if (el === card || el.contains(card)) return;
+      var r = el.getBoundingClientRect();
+      run.reveal.push({ el: el, box: { x: r.left, y: r.top, w: r.width, h: r.height }, at: was[i] ? was[i].at : null });
+    });
   }
   function frame(ms) {
-    var r = run, e = ease5(ms / D), a = r.from, b = r.to;
+    var r = run, e = ease5(ms / D), a = r.from, b = r.to || r.from;
     var box = { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), w: lerp(a.w, b.w, e), h: lerp(a.h, b.h, e) };
     var st = r.ov.style;
     st.transform = "translate(" + box.x.toFixed(2) + "px," + box.y.toFixed(2) + "px)"; st.width = box.w.toFixed(2) + "px"; st.height = box.h.toFixed(2) + "px";
@@ -496,12 +513,21 @@
       cur.line = { pts: pts, base: base, sw: sw, dr: dr, line: S.line.map(function (v, i) { return lerp(v, T.line[i], e); }), fill: S.fill.map(function (v, i) { return lerp(v, T.fill[i], e); }), dot: S.dot.map(function (v, i) { return lerp(v, T.dot[i], e); }) };
     }
     r.cur = cur;
+    (r.reveal || []).forEach(function (x) {
+      if (x.at == null && ms >= IN_A) {
+        var o = box.x < x.box.x + x.box.w && x.box.x < box.x + box.w && box.y < x.box.y + x.box.h && x.box.y < box.y + box.h + 6;
+        if (!o) x.at = ms;
+      }
+      x.el.style.opacity = x.at == null ? "0" : String(ease3((ms - x.at) / 500));
+    });
     if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
   }
   function finish() {
     var r = run; if (!r || r.done) return;
     r.done = true;
     if (r.card) r.card.style.opacity = "";                // same frame: the real card where the overlay was
+    (r.reveal || []).forEach(function (x) { x.el.style.opacity = ""; });
+    document.documentElement.classList.remove("mb-gin");
     r.layer.innerHTML = "";
     run = null;
   }
