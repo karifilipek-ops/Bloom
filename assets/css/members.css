@@ -476,3 +476,33 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 /* desktop browsers: the page keeps its width whether or not it scrolls, so moving between member screens never
    changes the viewport (that also stopped the page transition there) */
 html.mb-on { scrollbar-gutter: stable; }
+.mb-tplgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mb-tpl span:last-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .mb-tpl { font-size: 17px; gap: 8px; padding: 6px 8px; }
+  .mb-tpl .hb-ic { width: 30px; height: 30px; }
+  .mb-tabs { gap: 2px; padding-left: 4px; padding-right: 4px; }
+  .mb-tab { font-size: 16px; letter-spacing: .02em; min-width: 0; }
+}
+/* wide screens: Habits as one column like the other member screens (its sidebar and aside belong to the classic layout) */
+@media (min-width: 960px) {
+  body.hb-member .hb { display: block; max-width: 600px; padding: 0 24px 48px; }
+}
+.mb-hbday .mb-hbstage, .mb-plv .mb-hbstage { overflow: hidden; }
+.mb-hbdaytxt { min-width: 0; }
+@media (max-width: 360px) {
+  html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 24px; }
+  .mb-wtcard .wt-st b small, .wt-example .wt-st b small { font-size: 15px; }
+  .mb-wtcard .wt-st, .wt-example .wt-st { padding-left: 4px; padding-right: 4px; }
+  .mb-hbday { grid-template-columns: 52px 1fr auto; column-gap: 10px; padding: 10px 12px 12px; }
+  .mb-hbday .mb-hbstage { width: 52px; height: 52px; }
+  .mb-hbdate { font-size: 13px; letter-spacing: .08em; }
+  .mb-hbcount { font-size: 24px; }
+  .mb-hblvl { font-size: 16px; }
+}
+/* the tab bar never gets wider than the screen, even for the moment before the pixel font has loaded (a wider bar
+   made phones zoom out, which also cancelled the page transition) */
+.mb-tabs { max-width: 100vw; box-sizing: border-box; overflow: hidden; }
+.mb-tab { min-width: 0; }
+.mb-tab span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+html.mb-on, html.mb-on body { overflow-x: clip; }

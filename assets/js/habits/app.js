@@ -947,7 +947,7 @@
     if (!el || !C) return;
     var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
     var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
-    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small && S.member ? (window.matchMedia && matchMedia("(max-width: 360px)").matches ? 46 : 56) : small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
     if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());
