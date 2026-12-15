@@ -785,11 +785,13 @@ body.clean .goal-sub { display: inline; margin: 0; font-size: 21px; color: var(-
 body.clean .goal-dot { color: var(--muted); }
 body.clean .goal-target { background: var(--lav-soft); border: 2px solid var(--accent-edge); padding: 20px 16px; }
 body.clean .goal-target .v { font-size: clamp(56px, 15vw, 72px); }
+/* "Try moving more first": a light tint of the same red as the form errors */
+body.clean .callout-warn { background: var(--err-soft); border-color: #efb3bb; }
 
 /* ---------- education and FAQ: one sentence visible, the rest expandable; FAQ is a flat accordion ---------- */
 body.clean .learn-h { text-align: left; }
 body.clean .learn-sub { text-align: left; margin-bottom: 16px; }
-body.clean .learn-p { font-family: var(--mono); font-size: 21px; line-height: 1.45; color: var(--text); text-align: left; margin: 20px 0 12px; }
+body.clean .tdee-fig { margin-bottom: 16px; }   /* "See what each part means" sits right under the figure */
 body.clean .tf-cap { text-align: left; }
 body.clean details.more { margin-top: 16px; }
 body.clean details.more > summary {
@@ -854,6 +856,7 @@ body.clean details.more[open] > summary::before { content: "\2212"; }
 body.clean .pace-seg { margin: 4px 0 12px; }
 body.clean .goal-target .goal-rate, body.clean .goal-target .goal-dot { display: none; }
 body.clean input[hidden] { display: none !important; }   /* the pace range input stays in the page for the maths, never shown */
+body.clean .goal-pace .goal-k { font-size: 22px; }   /* "Weight-loss pace": a step bigger than the field labels */
 /* the expected change ("About 0.9 lb/week") sits in the Daily target card, under cal / day */
 body.clean .goal-target .goal-line { margin: 14px 0 0; text-align: center; }
 body.clean .goal-target .goal-sub { font-size: 22px; color: var(--text); white-space: nowrap; }
