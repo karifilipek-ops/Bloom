@@ -140,9 +140,12 @@
   function homeView() {
     var vs = views(), n = S.entries.length, cal = latest("tdee"), pro = latest("protein"), h = "";
     var welcome = !!(flash && (flash.kind === "saved" || flash.kind === "first")) || (!n && !vs.length);
-    var hero = '<section class="mb-hero' + (welcome ? " mb-wide" : "") + '" id="mb-hero"><div class="mb-roomslot"></div>';
+    // phones: the room is the picture, at the Welcome size, every time (the two goals are in Saved results and
+    // Current goals); wider screens keep the two goals beside the room
+    var phone = PHONE.matches;
+    var hero = '<section class="mb-hero' + (welcome || phone ? " mb-wide" : "") + (phone && !welcome ? " mb-phone" : "") + '" id="mb-hero"><div class="mb-roomslot"></div>';
     var focus = !welcome && !n && vs.length === 1 ? vs[0] : null;
-    if (!welcome && !focus && (cal || pro)) {
+    if (!welcome && !focus && !phone && (cal || pro)) {
       if (cal) hero += '<a class="mb-cal" href="/profile/?view=goals"><b>Calories</b><span>' + esc(cal.value) + "</span></a>";
       if (pro) hero += '<a class="mb-pro" href="/profile/?view=goals"><b>Protein</b><span>' + esc(pro.value) + "<small>g</small></span></a>";
       hero += '<svg class="mb-lines" aria-hidden="true"></svg>';
@@ -266,6 +269,8 @@
     svg.innerHTML = '<path d="' + d + '"/>' + dots;
   }
   window.addEventListener("resize", function () { if (!VIEW) lines(); });
+  var PHONE = window.matchMedia ? matchMedia("(max-width: 719px)") : { matches: false };
+  if (PHONE.addEventListener) PHONE.addEventListener("change", function () { if (!VIEW && state === "ready") render(); });
 
   // ---------- Current goals (40) ----------
   function goalsView() {

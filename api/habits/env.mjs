@@ -21,6 +21,9 @@ export function GET(request) {
     supabaseUrl: c.url,
     supabaseKey: c.publishable,
     vapidPublicKey: c.vapidPublic || null,            // null = reminders can't be set up yet (page says so)
-    pushReady: !missing(c, ["secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length
+    pushReady: !missing(c, ["secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length,
+    // members beta: set HABITS_MEMBERS_RULE=required once 008_member_invites.sql is on this project. From then on the
+    // site never falls back to "member" when the membership check is missing: it shows "couldn't check" instead.
+    membersRule: process.env.HABITS_MEMBERS_RULE === "required"
   });
 }

@@ -392,7 +392,8 @@
     // push reminders stay out of the members beta (the classic test layout keeps them)
     if (S.undo && S.undo.until > Date.now()) {          // a quick Undo right above the tabs, without scrolling
       var uh = habitById(S.undo.h);
-      if (uh) main += '<div class="mb-hbundo" role="status"><span>' + esc(uh.name) + ' done</span><button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button></div>';
+      if (uh) main += '<div class="mb-hbundo" role="status"><span class="mb-hbundo-n">' + esc(uh.name) + '</span><span class="mb-hbundo-d">done</span>' +
+        (S.undo.xp ? '<span class="mb-hbundo-x">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button></div>';
     }
     shell("today", main, null); mountChar(true); levelFx(pl);
     flipRow();
@@ -720,6 +721,12 @@
   ];
   function setXp(next, res) {
     var prev = S.xp; S.xp = next;
+    // members beta: a check-off has one confirmation, the Undo bar, which shows the XP that tap really earned
+    if (S.member && S.undo && res && res.habit_id === S.undo.h && res.local_date === S.undo.d && res.value > 0) {
+      var g = prev && next ? next.total - prev.total : 0;
+      S.undo.xp = g > 0 ? "+" + fmtN(g) + " XP" : prev && next && prev.today.rewards >= next.rules.daily_rewards ? "XP maxed" : "";
+      return;
+    }
     if (!prev || !next || next.total <= prev.total) {
       if (prev && next && res && res.value > 0 && !res.skipped && res.local_date === next.today.date && next.total === prev.total && prev.today.rewards >= next.rules.daily_rewards)
         toast("Done. Today's XP is maxed (" + fmtN(next.today.max) + " / " + fmtN(next.today.max) + ").");
@@ -1119,7 +1126,7 @@
       var row0 = root.querySelector('[data-row="' + k + '"]');
       if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top, t0: performance.now() };
       if (on) { S.undo = { h: h.id, d: date, until: Date.now() + 5000 }; clearTimeout(S.undoT); S.undoT = setTimeout(function () { S.undo = null; var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }, 5000); }
-      else S.undo = null;
+      else { S.undo = null; var tn = document.querySelector(".hb-toast"); if (tn) tn.hidden = true; }   // the reward goes with it
       var before = e ? { habit_id: e.habit_id || h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version } : null;
       putEntry({ habit_id: h.id, local_date: date, value: on ? 1 : 0, skipped: false, version: e ? e.version : 0 });
       mutate(k, function () {

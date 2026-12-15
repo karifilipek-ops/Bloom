@@ -34,6 +34,38 @@ select t_err($q$ select member_invite('x@example.test') $q$, 'member: cannot inv
 select t_err($q$ select member_revoke('member-b@example.test') $q$, 'member: cannot revoke', 'permission denied');
 select t_ok((member_me()->>'member')::boolean and not (member_me()->>'tester')::boolean, 'member A: member, not a Habits tester');
 
+-- ===== nobody but the administrator can grant or change invitations =====
+-- an ordinary signed-in account (uninvited C), straight at the table and through every function
+select as_user('cccccccc-0000-0000-0000-000000000003');
+select t_err($q$ insert into member_invites (email) values ('uninvited@example.test') $q$, 'signed in: cannot insert itself into the invitation list', 'permission denied');
+select t_err($q$ update member_invites set revoked_at = null $q$, 'signed in: cannot un-revoke or edit invitations', 'permission denied');
+select t_err($q$ delete from member_invites $q$, 'signed in: cannot delete invitations', 'permission denied');
+select t_err($q$ select member_invite('uninvited@example.test') $q$, 'signed in: cannot call member_invite for itself', 'permission denied');
+select t_err($q$ select member_revoke('member-b@example.test') $q$, 'signed in: cannot revoke someone else', 'permission denied');
+select t_err($q$ update auth.users set email = 'member-b@example.test', email_confirmed_at = now() where id = 'cccccccc-0000-0000-0000-000000000003' $q$, 'signed in: cannot rewrite its own account email to an invited one', 'permission denied');
+select t_err($q$ insert into habit_testers (user_id) values ('cccccccc-0000-0000-0000-000000000003') $q$, 'signed in: cannot add itself to the Habits list', 'permission denied');
+select t_ok(not is_member(), 'signed in, uninvited: still not a member after all of that');
+-- signed out
+set role anon; select as_user(null);
+select t_err($q$ select * from member_invites $q$, 'signed out: cannot read the invitation list', 'permission denied');
+select t_err($q$ insert into member_invites (email) values ('anyone@example.test') $q$, 'signed out: cannot insert an invitation', 'permission denied');
+select t_err($q$ update member_invites set revoked_at = null $q$, 'signed out: cannot edit invitations', 'permission denied');
+select t_err($q$ delete from member_invites $q$, 'signed out: cannot delete invitations', 'permission denied');
+select t_err($q$ select member_invite('anyone@example.test') $q$, 'signed out: cannot call member_invite', 'permission denied');
+select t_err($q$ select member_revoke('member-a@example.test') $q$, 'signed out: cannot call member_revoke', 'permission denied');
+select t_err($q$ select is_member() $q$, 'signed out: cannot call is_member', 'permission denied');
+set role authenticated;
+reset role;
+select t_ok((select count(*) from member_invites) = 3 and (select count(*) from member_invites where revoked_at is null) = 3, 'the invitation list is exactly what the administrator wrote');
+-- an email change that isn't confirmed yet never counts (Supabase keeps the old address until the new one is confirmed;
+-- here the address is set directly with no confirmation, which is the worst case)
+update auth.users set email = 'member-b@example.test', email_confirmed_at = null where id = 'cccccccc-0000-0000-0000-000000000003';
+set role authenticated; select as_user('cccccccc-0000-0000-0000-000000000003');
+select t_ok(not is_member(), 'an invited address without a confirmed email: not a member');
+reset role;
+update auth.users set email = 'uninvited@example.test', email_confirmed_at = now() where id = 'cccccccc-0000-0000-0000-000000000003';
+set role authenticated; select as_user('aaaaaaaa-0000-0000-0000-000000000001');
+
 -- ===== A and B each write their own records =====
 insert into profiles (user_id, display_name, weight_goal, weight_goal_unit) values ('aaaaaaaa-0000-0000-0000-000000000001', 'A', 180, 'lb');
 insert into weight_log (user_id, logged_on, weight, unit, note) values ('aaaaaaaa-0000-0000-0000-000000000001', current_date, 200.0, 'lb', 'A note');

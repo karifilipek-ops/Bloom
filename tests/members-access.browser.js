@@ -119,6 +119,23 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     ok(await p.locator("#mb-wcard").count() === 1 && await p.locator(".mb-tabs").count() === 1, "member_me missing: Profile works (the database rule isn't there to enforce yet)");
     await m.ctx.close(); }
+  console.log("7. The membership check fails or is unavailable: nothing private shows, nothing is saved");
+  { const m = await member(b, { seed: "established", memberDown: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2200);
+    const t = await p.textContent("main");
+    ok(/couldn.t check your account/i.test(t) && !/205\.\d|Alex/.test(t) && !(await p.locator(".mb-tabs").count()) && !m.log.some((x) => x.m === "GET" && /weight_log|saved_results/.test(x.path)), "check down: Profile says it couldn't check, shows no data, no tabs, reads nothing");
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
+    ok(/couldn.t check your account/i.test(await p.textContent(".bm-save")) && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "check down: the calculator works, its save card says it couldn't check, nothing sent");
+    m.setMemberDown(false);
+    await p.click(".bm-save [data-act=recheck]"); await sleep(1500);
+    ok(/Save my calorie goal/i.test(await p.textContent(".bm-save")), "check back up: Try again brings back Save");
+    await p.goto(m.BASE + "/profile/"); await sleep(2200);
+    ok(await p.locator("#mb-wcard").count() === 1, "check back up: Profile loads again");
+    await m.ctx.close(); }
+  { const m = await member(b, { seed: "established", noMemberRule: true, membersRule: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2200);
+    ok(/couldn.t check your account/i.test(await p.textContent("main")) && !(await p.locator("#mb-wcard").count()), "after 008 (HABITS_MEMBERS_RULE=required): a missing check fails closed");
+    await m.ctx.close(); }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();

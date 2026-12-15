@@ -150,7 +150,7 @@
         // members beta: only an invited account saves (the database enforces it too); otherwise nothing is sent
         (BETA && window.BMMembers && window.BMAuth ? window.BMMembers.memberAllowed(window.BMAuth) : Promise.resolve({ member: true })).then(function (m) {
           if (!user || user.id !== signedAs) return;
-          memberState = m.member ? "member" : "not";
+          memberState = m.member ? "member" : m.error ? "unknown" : "not";
           if (!m.member) { refreshCards(); return; }
           upload().catch(function () {});                // kept on this device; the card says so
           pendingDeletes().forEach(removeSaved);
@@ -360,6 +360,14 @@
         if (!b) return;
         e.preventDefault();                               // the card sits inside the calculator <form>
         if (b.dataset.act === "save") save(card);
+        if (b.dataset.act === "recheck" && user && window.BMMembers && window.BMAuth) {   // ask again, then upload if it says member
+          b.disabled = true;
+          window.BMMembers.memberAllowed(window.BMAuth, true).then(function (m) {
+            memberState = m.member ? "member" : m.error ? "unknown" : "not";
+            if (m.member) upload().catch(function () {});
+            refreshCards();
+          });
+        }
         if (b.dataset.act === "update") {                  // a new snapshot that replaces the saved one
           if (!card.dataset.replaces) card.dataset.replaces = card.dataset.cid;
           card.dataset.cid = uuid(); card.dataset.at = new Date().toISOString();
@@ -566,6 +574,11 @@
       card.innerHTML = '<p class="bm-save-free">Saving is part of the members beta, which is invite-only for now. This calculator stays free.</p>';
       return;
     }
+    if (user && memberState === "unknown") {           // the membership check failed: nothing is saved until it answers
+      card.innerHTML = '<p class="bm-save-free">We couldn&rsquo;t check your account just now, so nothing was saved. Your result is still here.</p>' +
+        '<button type="button" class="mb-btn bm-savebtn mb-ghost" data-act="recheck">Try again</button>';
+      return;
+    }
     if (st === "stale") html = '<p class="bm-save-k bm-save-stale">Your inputs changed</p><p class="bm-save-free">This result is from your last calculation. Recalculate to save one that matches.</p>' + btn("Recalculate", "recalc").replace(BOOKMARK, "");
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/">View in your profile</a>';
@@ -580,7 +593,7 @@
 
   function save(card) {
     if (card.dataset.state === "saving" || card.dataset.state === "stale") return;   // one write per tap; never an out-of-date result
-    if (BETA && user && memberState === "not") return;
+    if (BETA && user && (memberState === "not" || memberState === "unknown")) return;
     var snap = card._snap || snapshot();
     var row = { client_id: card.dataset.cid, calculator: calculator, inputs: snap.inputs, results: snap.results,
                 calculated_at: card.dataset.at || new Date().toISOString() };

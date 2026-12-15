@@ -118,17 +118,20 @@
   // once; this only picks the screen). Before the test database has the invite rule (migration 008), the answer is
   // "member" so the preview keeps working; result.rule says which.
   var memberAsk = {};
-  function memberAllowed(A) {
+  function memberAllowed(A, again) {
     if (!A || !A.user || !A.user()) return Promise.resolve({ member: false, rule: true });
     var uid = A.user().id;
+    if (again) delete memberAsk[uid];
     if (!A.staging) return Promise.resolve({ member: true, rule: false });
     memberAsk[uid] = memberAsk[uid] || A.client().then(function (c) { return c.rpc("member_me"); }).then(function (r) {
       if (r && r.error) {
         var missing = r.error.code === "PGRST202" || /could not find the function|does not exist/i.test(r.error.message || "") || r.status === 404;
-        return missing ? { member: true, rule: false } : { member: false, rule: true, error: true };
+        var required = !!(window.BM_HABITS_ENV && window.BM_HABITS_ENV.membersRule);
+        return missing && !required ? { member: true, rule: false } : { member: false, rule: true, error: true };   // after 008: fail closed
       }
       return { member: !!(r && r.data && r.data.member), tester: !!(r && r.data && r.data.tester), rule: true };
     }, function () { return { member: false, rule: true, error: true }; });
+    memberAsk[uid].then(function (m) { if (m.error) delete memberAsk[uid]; });
     return memberAsk[uid];
   }
   // the screen an account that isn't (or is no longer) in the beta sees: the calculators stay free

@@ -12,7 +12,8 @@ What it does
 - Existing Habits testers count as members (their four tabs keep working). An invitation never adds anyone to Habits.
 - Signed out, and signed in without an invitation: every calculator stays free; nothing private can be read or saved.
 
-Tested on throwaway local databases: `node tests/members/db.test.js` (31 checks).
+Tested on throwaway local databases: `node tests/members/db.test.js` (48 checks), and in the browser against a
+stand-in with the same rules: `node tests/members-access.browser.js` (31 checks).
 
 ## Turn it on (about 5 minutes, on a computer)
 1. Go to supabase.com and open the **bodymath-test** project. Check the project name at the top says **bodymath-test**.
@@ -21,13 +22,32 @@ Tested on throwaway local databases: `node tests/members/db.test.js` (31 checks)
    **Copy raw file**, paste it into the editor, click **Run**. Expected: "Success. No rows returned".
 4. Invite yourself (and only who you choose) in a new query, one line per person, then **Run**:
    `select public.member_invite('you@example.com');`
-5. Done. Anyone signed in on the test site without an invitation now sees "Members beta: invite-only".
+5. Vercel → the **trainbloom-calculators** project → **Settings** → **Environment Variables** → **Add Environment
+   Variable**: Key `HABITS_MEMBERS_RULE`, Value `required`, Environments **Preview** only. **Save**, then redeploy the
+   branch (Deployments → the latest `claude/gallant-sagan-rn0rsd` build → **⋯** → **Redeploy**).
+   This tells the site the rule is installed, so it never falls back to the open preview behaviour (see below).
+6. Done. Anyone signed in on the test site without an invitation now sees "Members beta: invite-only".
 
 Revoke someone: `select public.member_revoke('them@example.com');`  (their data stays; inviting again restores access)
 See the list: `select * from public.member_invites order by invited_at;`
 
+## If the membership check fails
+The database is the real gate: every private read and write runs the "members only" rule itself, so nothing on
+the site can let an uninvited account in. The site's own check (`member_me()`) only picks which screen to show.
+- **The check errors or can't be reached** (network, timeout, a 5xx): Profile and Weight say "We couldn't check your
+  account just now" with **Try again**, show no data and no tabs, and read nothing. Calculators keep working; their save
+  card says it couldn't check and sends nothing until a retry succeeds. Nothing is cached from a failed check.
+- **The check function doesn't exist on the project**:
+  - before 008 (today's preview): treated as "member", so the preview works as it does now; the database has no invite
+    rule either, so this changes nothing about who can read what;
+  - after 008 with `HABITS_MEMBERS_RULE=required` (step 5): treated as a failed check (closed), as above.
+- **Removing the rule by accident**: the database refuses to drop `is_member()` while the "members only" rules use it
+  ("cannot drop function is_member() because other objects depend on it"). Only the undo file removes them together.
+- Signed out: no member data is ever requested.
+
 ## Undo (rollback)
-Same steps as above with `008_member_invites_down.sql`. Every table is back to exactly how it was before 008; the
+Same steps as above with `008_member_invites_down.sql`, then delete the `HABITS_MEMBERS_RULE` variable in Vercel and
+redeploy. Every table is back to exactly how it was before 008; the
 invitation list is deleted (run `select * from public.member_invites;` first if you want a copy).
 
 ## Real Google sign-in on the test project (needed for the real sign-in checks)

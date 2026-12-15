@@ -38,13 +38,13 @@ async function member(browser, o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
   const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
   Object.keys(db).forEach((t) => db[t].forEach((r) => { if (r.user_id === "U" || (r.user_id == null && ["profiles", "weight_log", "saved_results", "body_measurements"].includes(t))) r.user_id = uid; }));
-  const log = []; let fail = o.fail || {}; let slow = o.slow || 0, current = uid;
+  const log = []; let fail = o.fail || {}; let slow = o.slow || 0, current = uid, memberDown = !!o.memberDown;
   const session = sessionFor(uid, o.email || "member@example.com", o.provider);
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
   const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]);
   const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];
   const caller = (r) => { const h = r.headers()["authorization"] || ""; const tok = h.replace(/^Bearer /, "").split("."); try { return JSON.parse(Buffer.from(tok[1], "base64url").toString()).sub || null; } catch (e) { return null; } };
-  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false })};` }));
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
   await ctx.route(SB + "/**", async (route) => {
     const r = route.request(), u = new URL(r.url()), m = r.method(), json = (s, d) => route.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(d) });
@@ -52,6 +52,7 @@ async function member(browser, o = {}) {
     const who = caller(r), meS = sessions[who] || session;
     if (u.pathname.startsWith("/auth/v1/user")) return json(200, meS.user);
     if (u.pathname.startsWith("/auth/v1/token")) return json(200, sessions[current] || session);
+    if (u.pathname === "/rest/v1/rpc/member_me" && memberDown) return json(503, { message: "upstream unavailable" });
     if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: !!o.tester && who === uid });
     if (u.pathname.startsWith("/auth/v1/")) return json(200, {});
     const tzToday = (() => { const d = new Date(); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); })();
@@ -118,6 +119,6 @@ async function member(browser, o = {}) {
   };
   const signOut = async () => { await page.evaluate((k) => localStorage.removeItem(k), KEY); };
   return { ctx, page, db, log, errors, BASE, setFail: (f) => { fail = f; }, setSlow: (ms) => { slow = ms; }, signInAs, signOut,
-    setMember: (id, on) => { if (on) members.add(id); else members.delete(id); }, invite: (id) => members.add(id) };
+    setMemberDown: (on) => { memberDown = on; }, setMember: (id, on) => { if (on) members.add(id); else members.delete(id); }, invite: (id) => members.add(id) };
 }
 module.exports = { member, SEEDS, R, day, weights, BASE };
