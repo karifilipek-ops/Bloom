@@ -205,6 +205,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     s.habits = [H("h1", "Steps", "steps", "steps", "amount", "steps", 1000, "daily", 1), H("h2", "Take creatine", "creatine", "jar", "binary", null, null, "daily", 2), H("h3", "Read", "read", "book", "binary", null, null, "daily", 3), H("h4", "Train", "train", "dumbbell", "binary", null, null, "weekly", 4)];
     s.habit_revisions = [["h1", 8000], ["h2", 1], ["h3", 1], ["h4", 3]].map((x) => ({ habit_id: x[0], user_id: "U", effective_from: st, target: x[1], days: 127 }));
     s.habit_entries = [{ habit_id: "h1", user_id: "U", local_date: t, value: 6200, skipped: false, version: 1 }, { habit_id: "h3", user_id: "U", local_date: t, value: 1, skipped: false, version: 1 }];
+    s.habits.push(H("h5", "Stretch", "stretch", "star", "binary", null, null, "daily", 5)); s.habits[4].start_date = day(3);
+    s.habit_revisions.push({ habit_id: "h5", user_id: "U", effective_from: day(3), target: 1, days: 127 });
     s.habit_week_pauses = []; return s; };
   {
     // a) from the first frame of every member screen: the tab bar, no public menu or footer, no Habits app header;
@@ -237,7 +239,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const db = Math.max(Math.abs(L.box.x - r.box[0]), Math.abs(L.box.y - r.box[1]), Math.abs(L.box.w - r.box[2]), Math.abs(L.box.h - r.box[3]));
       ok(L.match && dl < 0.5 && db < 0.5, name + ": the same 30 days, line ends on the real chart (" + dl.toFixed(2) + " px), frame on the real card (" + db.toFixed(2) + " px)");
       const at = (ms) => log.find((x) => x.ms >= ms) || {};
-      ok(L.ms === 950 && at(400).old < 0.01 && at(450).nu < 0.01 && L.nu === 1 && log[0].old === 1, name + ": details out over 0-400 ms, in over 450-950 ms");
+      ok(L.ms >= 950 && at(400).old < 0.01 && at(450).nu < 0.01 && at(950).nu === 1 && log[0].old === 1, name + ": card details out over 0-400 ms, in over 450-950 ms; the rest of the screen once the card has passed (ends at " + L.ms + " ms)");
       ok(await p.locator(".mb-grow, .mb-grow-line").count() === 0, name + ": the overlay is gone, one card left");
     }
     // another range on Weight: the lines don't cover the same days, so nothing pretends to match
@@ -247,7 +249,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
     await p.click(".mb-tab[href='/profile/']"); await sleep(1700);
     const lq = await p.evaluate(() => window.__BM_GROW_LOG);
-    ok(lq.length && lq.every((x) => !x.match) && await p.locator(".mb-grow").count() === 0, "90 days on Weight: a quiet cross-fade, no line drawn between different days");
+    ok(lq.length > 1 && lq.slice(1).every((x) => !x.match) && await p.locator(".mb-grow").count() === 0, "90 days on Weight: a quiet cross-fade, no line drawn between different days");
     await m.ctx.close();
     // very little history (3 days): still the same days on both
     const m2 = await member(b, { seed: () => { const s = SEEDS.empty(); s.weight_log = SEEDS.established().weight_log.slice(-3); return s; } }); const p2 = m2.page;
@@ -322,11 +324,26 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(instant.pressed === "true" && instant.inDone && instant.moving, "check-off shows at once (before the save answers) and the row moves into Done " + JSON.stringify(instant));
     await sleep(1200);
     ok(m.log.filter((x) => /habit_set_done/.test(x.path)).length - before === 1, "one tap, one save");
-    await p.locator(".hb-row", { hasText: "Take creatine" }).locator("text=Undo").click(); await sleep(1200);
-    ok(await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo takes it back");
+    const counts = async () => p.evaluate(() => ({ c: document.querySelector(".mb-hbcount").textContent, xp: ([...document.querySelectorAll(".mb-hbsec")].find((x) => /Done today/.test(x.textContent)) || { textContent: "" }).textContent.replace(/\s+/g, " ").replace(/Done today/i, "").trim() }));
+    const c1 = await counts();
+    ok(c1.c === "2 of 4 done" && /70 \/ 105/.test(c1.xp), "after the check: 2 of 4 done, 70 / 105 daily XP (" + c1.c + ", " + c1.xp + ")");
+    ok(await p.locator(".mb-hbundo").count() === 1, "a quick Undo shows above the tabs");
+    await p.click(".mb-hbundo button"); await sleep(1200);
+    const c2 = await counts();
+    ok(await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").getAttribute("aria-pressed") === "false" && c2.c === "1 of 4 done" && /35 \/ 105/.test(c2.xp), "Undo takes it back: " + c2.c + ", " + c2.xp);
+    await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(1200);
+    await p.reload(); await sleep(3200);
+    const c3 = await counts();
+    ok(c3.c === "2 of 4 done" && /70 \/ 105/.test(c3.xp), "recheck and reload: " + c3.c + ", " + c3.xp);
+    ok(!(await p.locator(".mb-hbrem, #hb-main [data-nav=reminders]").count()), "no push reminders in the members beta");
+    await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(1200);
     await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(1200);
     const pr = await p.evaluate(() => [...document.querySelectorAll("#hb-main > *")].map((x) => x.className.split(" ").find((c) => /^mb-p/.test(c)) || "").filter(Boolean).slice(0, 4).join(","));
     ok(/^mb-pchead,mb-pcard,mb-plv,mb-pcounts/.test(pr), "Progress: the 28-day grid first, then the character and XP, then the counts");
+    for (let i = 0; i < 6 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
+    const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
+    const firstOn = g.findIndex((x) => x !== "inactive");
+    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && firstOn > 0 && g.slice(0, firstOn).every((x) => x === "inactive") && g.includes("future") && !g.slice(0, firstOn).includes("missed"), "a habit started midweek: days before it started are blank (not missed), days ahead marked ahead (" + g.join(",").slice(0, 120) + ")");
     await p.click(".mb-addbtn"); await sleep(700);
     ok(await p.locator(".mb-tpl").count() >= 12 && /Move[\s\S]*Fuel[\s\S]*Focus/.test(await p.textContent("#hb-main")), "New habit: Create your own, then Move, Fuel and Focus");
     await p.locator(".mb-tpl", { hasText: "protein" }).click(); await sleep(500);

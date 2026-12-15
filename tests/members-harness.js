@@ -53,7 +53,21 @@ async function member(browser, o = {}) {
     if (u.pathname === "/rest/v1/rpc/habit_me") return o.noHabits ? json(404, { message: "Could not find the function public.habit_me" }) : json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_save_settings") return json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_device_status") return json(200, { state: "none" });
-    if (u.pathname === "/rest/v1/rpc/habit_xp_state") return json(200, { total: 1460, today: { xp: 35, rewards: 1, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45 } });
+    // a small stand-in for the XP ledger (the real rules are tested in tests/habits/db.test.js): 35 XP for each habit
+    // done today, up to 3 a day; undo takes it back. 1,390 XP from earlier days.
+    const xpState = () => {
+      const doneToday = new Set(db.habit_entries.filter((e) => e.local_date === tzToday && !e.skipped && e.value >= (((db.habit_revisions || []).find((r) => r.habit_id === e.habit_id) || {}).target || 1)).map((e) => e.habit_id));
+      const n = Math.min(doneToday.size, 3);
+      return { total: 1390 + 35 * n, today: { date: tzToday, xp: 35 * n, rewards: n, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45 } };
+    };
+    if (u.pathname === "/rest/v1/rpc/habit_xp_state") return json(200, xpState());
+    if (u.pathname === "/rest/v1/rpc/habit_set_done" || u.pathname === "/rest/v1/rpc/habit_add_amount") {
+      if (slow) await new Promise((res) => setTimeout(res, slow));
+      const a = JSON.parse(r.postData() || "{}"); let e = db.habit_entries.find((x) => x.habit_id === a.p_habit && x.local_date === a.p_date);
+      if (!e) { e = { habit_id: a.p_habit, user_id: uid, local_date: a.p_date, value: 0, skipped: false, version: 0 }; db.habit_entries.push(e); }
+      e.value = u.pathname.endsWith("set_done") ? (a.p_done ? 1 : 0) : e.value + (a.p_delta || 0); e.version++;
+      return json(200, Object.assign({}, e, { xp: xpState() }));
+    }
     if (u.pathname.startsWith("/rest/v1/rpc/")) return json(200, null);
     const t = u.pathname.replace("/rest/v1/", "");
     if (slow) await new Promise((res) => setTimeout(res, slow));

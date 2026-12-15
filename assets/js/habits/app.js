@@ -389,9 +389,11 @@
     }
     main += list(isToday ? "Done today" : "Done", isToday && dx ? fmtN(dx.got) + " / " + fmtN(dx.cap) + " daily XP" : "", done);
     main += list("Skipped", "not counted", skipped);
-    // reminders (their own screen; the page's own tabs are replaced by the member tab bar)
-    var rs = reminderChip().replace(/<[^>]+>/g, "").trim();
-    main += '<a class="mb-plain mb-hbrem" href="' + href({ view: "reminders" }) + '" data-nav="reminders">' + icon("bell", 20) + "<span>Reminders" + (rs ? ' <small class="mb-small">· ' + esc(rs) + "</small>" : "") + "</span>" + icon("next", 18) + "</a>";
+    // push reminders stay out of the members beta (the classic test layout keeps them)
+    if (S.undo && S.undo.until > Date.now()) {          // a quick Undo right above the tabs, without scrolling
+      var uh = habitById(S.undo.h);
+      if (uh) main += '<div class="mb-hbundo" role="status"><span>' + esc(uh.name) + ' done</span><button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button></div>';
+    }
     shell("today", main, null); mountChar(true); levelFx(pl);
     flipRow();
   }
@@ -415,7 +417,9 @@
   // members beta (mockup 35): the 28-day grid leads, then the character and XP, then three counts
   function progressLead(h, pl, bd) {
     var list = active().length ? active() : S.habits, i = list.indexOf(h), next = list[(i + 1) % list.length];
-    var ws = L.addDays(L.weekStart(S.today), -21), end = L.addDays(ws, 27), cells = "", done = 0, elig = 0, MARK = { done: icon("check", 16), partial: "½", missed: "×", skipped: "–", pending: "", off: "", future: "", inactive: "" };
+    // done, part done and missed are clearly marked; a rest day (not scheduled), today not finished yet, days still to
+    // come and days before the habit started each look different, and none of them count as missed
+    var ws = L.addDays(L.weekStart(S.today), -21), end = L.addDays(ws, 27), cells = "", done = 0, elig = 0, MARK = { done: icon("check", 16), partial: "½", missed: "×", skipped: "–", pending: "", off: "·", future: "", inactive: "" };
     var weekly = h.cadence === "weekly";
     for (var k = 0; k < 28; k++) {
       var d = L.addDays(ws, k), st = weekly ? null : d > S.today ? "future" : L.dayStatus(h, S.revs, S.ix, d, S.today).status;
@@ -429,7 +433,7 @@
       '<span class="mb-small">' + esc(L.shortDate(ws) + " – " + L.shortDate(end)) + "</span></div>" +
       '<section class="hb-card mb-pcard" aria-label="' + esc(h.name) + ', 28 days"><div class="mb-pctop"><p><b>' + done + "</b> of 28 days</p><p class=\"mb-pcpct\">" + (pct == null ? "" : pct + "% complete") + "</p></div>" +
       '<ol class="mb-pcdow" aria-hidden="true">' + L.DOW.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol><ol class="mb-pcgrid">' + cells + "</ol>" +
-      '<p class="mb-pclegend"><span><i class="mb-pc done"></i>Done</span><span><i class="mb-pc partial"></i>Partial</span><span><i class="mb-pc missed"></i>Missed</span></p></section>' +
+      '<p class="mb-pclegend"><span><i class="mb-pc done"></i>Done</span><span><i class="mb-pc partial"></i>Partial</span><span><i class="mb-pc missed"></i>Missed</span><span><i class="mb-pc off"></i>Rest</span><span><i class="mb-pc future"></i>Ahead</span></p></section>' +
       '<section class="hb-game mb-plv" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-stage hb-ministage mb-hbstage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div>' +
       '<div><p class="mb-plvt">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") + '<p class="mb-plvx">' + esc(xpLeft(pl)) + "</p></div></section>" +
       '<div class="mb-pcounts"><div><b>' + fmtN(pl.xp) + "</b><span>Total XP</span></div><div><b>" + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + bd.got + " / " + bd.total + "</b><span>Badges</span></div></div>" +
@@ -644,8 +648,7 @@
     if (t && t.goal === "protein") main += '<p class="hb-goalnote">' + (S.goals && S.goals.protein ? "Linked to your saved protein goal: <b>" + fmtN(S.goals.protein) + " g a day</b>. It follows your profile when you change it there." : 'No protein goal on your profile yet. Get one from the <a href="/protein-calculator-1/">protein calculator</a>, or type your own above.') + "</p>";
     if (t && t.goal === "calories") main += '<p class="hb-goalnote">' + (S.goals && S.goals.calories ? "Linked to your saved calorie goal: <b>" + fmtN(S.goals.calories) + " cal a day</b>. It follows your profile." : 'No calorie goal on your profile yet. Get one from the <a href="/calorie-calculator-tdee/">calorie calculator</a>.') + "</p>";
     main += '<div class="mb-hbpreview"><p class="mb-k">Your habit</p><p>' + esc(habitSentence(f)) + "</p></div></section>";
-    main += '<div class="hb-remind"><div class="hb-switchrow"><span class="hb-label" id="lbl-remind">' + icon("bell", 20) + ' Remind me</span><button type="button" class="hb-switch" role="switch" aria-labelledby="lbl-remind" aria-checked="' + !!f.reminder_enabled + '" data-act="toggle-remind"></button></div>' +
-      (f.reminder_enabled ? '<hr><div class="hb-switchrow"><label for="hb-time">At</label><input class="hb-time" type="time" id="hb-time" data-f="reminder_time" value="' + esc(f.reminder_time) + '" step="60"></div>' + ferr("reminder_time") + deviceLine() : "") + "</div>";
+    f.reminder_enabled = false;                          // push reminders are not part of the members beta
     if (S.formErr) main += '<p class="hb-fielderr" role="alert">' + esc(S.formErr) + "</p>";
     main += '<button type="submit" class="mb-btn' + (S.saving ? " hb-busy" : "") + '">Create habit ' + icon("check", 20) + "</button>" +
       '<p class="mb-center" style="margin:12px 0 0"><button type="button" class="mb-link" data-act="repick">Choose a different habit</button></p></form>';
@@ -1115,6 +1118,8 @@
     if (S.member) {                                      // members: the tick shows at once; a failed save puts it back
       var row0 = root.querySelector('[data-row="' + k + '"]');
       if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top, t0: performance.now() };
+      if (on) { S.undo = { h: h.id, d: date, until: Date.now() + 5000 }; clearTimeout(S.undoT); S.undoT = setTimeout(function () { S.undo = null; var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }, 5000); }
+      else S.undo = null;
       var before = e ? { habit_id: e.habit_id || h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version } : null;
       putEntry({ habit_id: h.id, local_date: date, value: on ? 1 : 0, skipped: false, version: e ? e.version : 0 });
       mutate(k, function () {

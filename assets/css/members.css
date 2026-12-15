@@ -512,3 +512,13 @@ html.mb-on, html.mb-on body { overflow-x: clip; }
    card has cleared it); the moving tab highlight sits behind the tab labels (it tints, never covers them) */
 html.mb-gin .mb-page > * { opacity: 0; }
 ::view-transition-group(mb-pill) { mix-blend-mode: multiply; }
+/* Habits grid: rest days and days still to come never look missed; days before the habit started are blank */
+.mb-pc.off { background: #f3f3fa; border-color: transparent; color: #8d8aa8; border-style: solid; }
+.mb-pc.future { background: transparent; border: 1px dashed #c9cbe6; }
+.mb-pc.inactive { background: transparent; border-color: transparent; }
+.mb-pc.pending { background: #fff; border: 1px dashed #8a77e6; }
+.mb-pclegend { flex-wrap: wrap; gap: 6px 14px; }
+/* a quick Undo above the tab bar for five seconds after a check-off */
+.mb-hbundo { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--mb-tabs-real, 75px) + 10px); z-index: 58; display: flex; align-items: center; gap: 14px;
+  padding: 8px 8px 8px 16px; border-radius: 12px; background: #1d1b2e; color: #fff; font-family: var(--vt-native, VT323), monospace; font-size: 19px; letter-spacing: .03em; box-shadow: 0 6px 18px rgba(29,27,46,.25); max-width: calc(100vw - 32px); }
+.mb-hbundo button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: #bcb2f6; color: #1d1b2e; font-family: inherit; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
