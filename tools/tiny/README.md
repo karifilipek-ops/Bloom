@@ -37,12 +37,15 @@ Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.v
 - `Tiny-Animation-Lab.html`: the lab, extracted unchanged from the v1.1 handoff (lines between BEGIN/END markers). Open it directly in a browser; no server needed.
 - `tiny-master-reference-v01.webp`: master reference sheet (8 views, 6 expressions).
 
-Calculator footers (Tiny V4, 2026-12-17): the eight calculator footers (calorie, protein, 1-rep max, VO2 max, strength
-standards, muscle gain, creatine, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
+Calculator footers (Tiny V4, 2026-12-17): seven calculator footers (calorie, protein, VO2 max, strength standards,
+muscle gain, creatine, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
 `assets/js/layout.js` between `// BEGIN Bodymath Tiny V4 calculators` and `// END Bodymath Tiny V4 calculators`.
 It draws each scene on one `canvas[data-tiny]` via `window.BodymathTiny.mount(footer, pathname)`. That code came from
 the V4 handoff's installer and matches its approved hash: never redraw or retime it here. Artwork changes start from
 Tony's reviewed V4 preview and arrive as a new handoff.
+
+The 1-rep max page keeps its original deadlift sprite footer: Tony chose it over the V4 scene, so it is left out of
+the V4 route list (the installer's --verify reports that list as customized; that is expected).
 
 Every other page keeps the original pop-up footer (Tony reverted Tiny there: his version read as his head popping
 off and an odd wave). `assets/js/tiny/` (TINY_DATA, the v1.1 runtime and `tiny-site.js`, copied from the lab) is no

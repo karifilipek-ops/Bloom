@@ -114,7 +114,7 @@
   }
 
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/1-rep-max-calculator","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
@@ -1035,9 +1035,89 @@
   } else {
     var footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML = '<div class="by-wrap"><i class="peek-hole" aria-hidden="true"></i><div class="peek-clip" aria-hidden="true"><div class="peek"></div></div><i class="peek-shadow" aria-hidden="true"></i><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
+    // 1RM page: keeps its original deadlift footer (Tony chose it over the V4 scene on 2026-12-17). The code from
+    // here to the pop-up is the pre-V4 1RM footer, unchanged.
+    var DEADLIFT = here.replace(/\/$/, "") === "/1-rep-max-calculator";
+    footer.innerHTML = DEADLIFT
+      ? '<div class="by-wrap dl-wrap"><div class="dl" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
+      : '<div class="by-wrap"><i class="peek-hole" aria-hidden="true"></i><div class="peek-clip" aria-hidden="true"><div class="peek"></div></div><i class="peek-shadow" aria-hidden="true"></i><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
     document.body.appendChild(footer);
-    (function () {
+    if (DEADLIFT) {
+      // Pixel sprites stay crisp only when each sprite pixel covers a whole number of screen pixels. Otherwise
+      // a 1-pixel feature (like an eye) comes out 3 screen pixels wide on one side and 4 on the other.
+      // crisp(s): the nearest scale to s that is a whole number of screen pixels per sprite pixel.
+      var DPR = window.devicePixelRatio || 1;
+      function crisp(s) { return Math.max(1, Math.round(s * DPR)) / DPR; }
+      // Lay a sprite out at its native size (whole CSS px, so its frames step by whole pixels) and enlarge it
+      // with an exact CSS scale: layout units can't hold sizes like 4/3 px exactly, a scale can.
+      function sprite(el, w, h, sc) {
+        el.style.width = w + "px"; el.style.height = h + "px";
+        el.style.transformOrigin = "0 0"; el.style.scale = String(sc); el.dataset.sc = sc;
+      }
+      // ...and the sprites have to start on a screen pixel: nudge the footer text block onto the pixel grid and
+      // pin sprites that hang off its right edge by their left instead, rounded to a whole screen pixel.
+      function gridAlign() {
+        var wrap = footer.querySelector(".by-wrap");
+        if (!wrap || footer.querySelector(".peek")) return;     // the pop-up guy snaps himself
+        wrap.style.transform = "";
+        var r = wrap.getBoundingClientRect(), y = r.top + (window.scrollY || 0);
+        var dx = Math.round(r.left * DPR) / DPR - r.left, dy = Math.round(y * DPR) / DPR - y;
+        if (dx || dy) wrap.style.transform = "translate(" + dx + "px," + dy + "px)";
+        Array.prototype.forEach.call(wrap.querySelectorAll(".tm, .tm-guy, .sp, .cr, .cr-props, .dl, .vo, .rk, .rk-meter"), function (el) {
+          if (el.dataset.right == null) { var cr = getComputedStyle(el).right; el.dataset.right = cr === "auto" ? "" : parseFloat(cr); }
+          if (el.dataset.right === "") return;
+          el.style.right = "auto";
+          el.style.left = Math.round((wrap.clientWidth - el.offsetWidth * (+el.dataset.sc || 1) - +el.dataset.right) * DPR) / DPR + "px";
+        });
+      }
+
+      // 1RM page: pixel me beside the text pulling a 1 rep max deadlift. Once he's on screen he shakes out
+      // and psyches up, grips the bar, grinds it up squinting, holds the lockout shaking, sets it down, jumps
+      // to celebrate, then wobbles, falls back and passes out with X eyes, breathing hard with stars circling
+      // his head (that last part loops). One clean barbell is drawn into every frame so it never changes shape.
+      (function () {
+        var dl = footer.querySelector(".dl"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
+        var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
+        var W = 42 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
+        sprite(dl, 42, 40, sc);
+        wrap.style.paddingRight = Math.ceil(W + 12) + "px";
+        function frame(n) { dl.style.backgroundPosition = ((n - 1) * 100 / 30) + "% 0"; }
+        function place() {                                   // the plates rest on the baseline of "@trainbloom"
+          var mark = document.createElement("span");
+          mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+          ig.insertBefore(mark, ig.firstChild);
+          var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
+          ig.removeChild(mark);
+          dl.style.top = snap(base - H) + "px";
+        }
+        place();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+        window.addEventListener("resize", place);
+        frame(1);
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var SEQ = [[1, 500], [2, 220], [3, 220], [2, 220], [3, 300],              // shake out, psych up
+          [4, 260], [5, 450],                                                       // bend down, grip
+          [6, 320], [7, 280], [8, 280], [9, 280], [10, 300],                        // grind it up, squinting
+          [11, 280], [12, 280], [11, 280], [12, 280],                               // lockout, shaking
+          [13, 200], [14, 200], [15, 250], [16, 300],                               // set it down
+          [17, 180], [18, 260], [19, 220], [20, 400],                               // jump to celebrate
+          [21, 450], [22, 180], [23, 180], [24, 220], [25, 600]];                   // wobble, fall back, out
+        var k = 0, LOOP = 26;                                                       // 26-31: breathing, stars circling
+        function step() {
+          if (k < SEQ.length) { var s = SEQ[k++]; frame(s[0]); setTimeout(step, s[1]); return; }
+          frame(LOOP + (k++ - SEQ.length) % 6); setTimeout(step, 260);
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
+          io.observe(dl);
+        } else step();
+      })();
+
+      gridAlign();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(gridAlign);
+      window.addEventListener("resize", gridAlign);
+      window.addEventListener("load", gridAlign);
+    } else (function () {
       var clip = footer.querySelector(".peek-clip"), peek = footer.querySelector(".peek");
       var wrap = footer.querySelector(".by-wrap"), shadow = footer.querySelector(".peek-shadow");
       var hole = footer.querySelector(".peek-hole");
