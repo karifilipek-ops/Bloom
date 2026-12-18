@@ -753,6 +753,14 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
       const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
       ok(sent.length === 1 && sent[0].logged_on === day(50) && !m.db.weight_log.some((w) => /^(1999|2001)-/.test(w.logged_on) || w.logged_on > today()), "only " + day(50) + " is sent; nothing in 1999, 2001 or the future reaches the database");
+      // nothing left to import: the lines left out are still counted under 'No weigh-ins found', and there is no Import
+      if (!(await p.locator("#wt-paste").count())) { await p.click("[data-act=past-toggle]").catch(() => {}); await sleep(300); }
+      await p.fill("#wt-paste", ["1999-12-31, 180", tomorrow + ", 181", "March 2026, 182", "2026-03, 183"].join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const tx = (await p.textContent("details.wt-past", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(/No weigh-ins found/.test(tx) && /2 lines have a date before 2000, in the future or that doesn.t exist/.test(tx) && /2 lines couldn.t be read/.test(tx) && !(await p.locator("[data-act=import]").count()),
+        "every line left out: 'No weigh-ins found' still counts the 2 refused dates and the 2 lines with no day ('March 2026', '2026-03'), and offers no Import (" + (tx.match(/No weigh-ins[^.]*\.|\d+ lines?[^.]*\./g) || []).join(" | ") + ")");
+      ok(posts(m).length === 1 && !m.errors.length, "nothing left to import: no further POST, no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
     // c) 1,200 rows, the second 500-row part fails: the first 500 show, the message says so, a retry finishes; a

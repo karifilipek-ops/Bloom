@@ -682,16 +682,17 @@
   function importPreview() {
     if (!ui.imp) return "";
     var got = importEntries(), list = got.list, imp = ui.imp, lock = impLocked() ? " disabled" : "";
-    if (!list.length) return '<p class="pf-err">' + esc(C.importNothing) + "</p>";
+    // every line left out is counted, also when nothing is left to import: dates the database would refuse (not a real
+    // day, before 2000, after today), then lines that couldn't be read or have a weight outside the one weight rule
+    var left = (got.badDate ? '<p class="pf-note">' + esc(C.importBadDates(got.badDate)) + "</p>" : "") +
+      (got.skipped - got.badDate ? '<p class="pf-note">' + esc(C.importSkipped(got.skipped - got.badDate)) + "</p>" : "");
+    if (!list.length) return '<p class="pf-err">' + esc(C.importNothing) + "</p>" + left;
     var h = '<div class="wt-preview">' + '<div class="pf-label wt-lbl" id="wt-implbl">' + esc(C.importUnit) + '</div><div class="seg" role="group" aria-labelledby="wt-implbl"><button type="button" data-impunit="lb" aria-pressed="' + (imp.unit === "lb") + '"' + lock + '>lb</button><button type="button" data-impunit="kg" aria-pressed="' + (imp.unit === "kg") + '"' + lock + ">kg</button></div>";
     if (imp.ambiguous) h += '<div class="pf-label wt-lbl">' + esc(C.importAmbiguous) + '</div><div class="seg" role="group" aria-label="' + esc(C.dateOrder) + '"><button type="button" data-order="md" aria-pressed="' + (imp.order === "md") + '"' + lock + ">" + esc(C.monthFirst) + '</button><button type="button" data-order="dm" aria-pressed="' + (imp.order === "dm") + '"' + lock + ">" + esc(C.dayFirst) + "</button></div>";
     h += '<table class="wt-table"><tbody>' + list.slice(0, 8).map(function (e) {
       return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + "</td></tr>";
     }).join("") + (list.length > 8 ? '<tr><td colspan="3">… +' + (list.length - 8) + "</td></tr>" : "") + "</tbody></table>";
-    // every line left out is counted: dates the database would refuse (not a real day, before 2000, after today),
-    // then lines that couldn't be read or have a weight outside the one weight rule for the chosen unit
-    if (got.badDate) h += '<p class="pf-note">' + esc(C.importBadDates(got.badDate)) + "</p>";
-    if (got.skipped - got.badDate) h += '<p class="pf-note">' + esc(C.importSkipped(got.skipped - got.badDate)) + "</p>";
+    h += left;
     if (ui.busy) h += '<p class="pf-note wt-impprog" role="status">' + esc(C.importProgress(ui.busy.saved, ui.busy.total)) + "</p>";
     else if (ui.impNote) h += '<p class="pf-note wt-impnote" role="status">' + esc(ui.impNote) + "</p>";   // a part saved, the rest not: stays until the next try
     return h + '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="import"' + lock + ">" + esc(C.importSave(list.length)) + '</button><button type="button" class="pf-mini" data-act="import-cancel">' + esc(C.cancel) + "</button></div></div>";
