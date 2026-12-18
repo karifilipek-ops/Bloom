@@ -324,6 +324,22 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("8. The Undo bar: contrast and size");
+  for (const w of [360, 390, 1280]) {
+    const m = await open(b, { width: w }); const p = m.page;
+    await row(p, "Take creatine").locator(".hb-check").click();
+    await p.waitForSelector(".mb-hbundo button", { timeout: 3000 });
+    const st = await p.evaluate(() => { const u = document.querySelector(".mb-hbundo button"), cs = getComputedStyle(u); return { fg: cs.color, bg: cs.backgroundColor, h: u.getBoundingClientRect().height }; });
+    const cr = contrast(st.fg, st.bg);
+    ok(cr >= 4.5 && st.h >= 48, w + " px: Undo is " + st.fg + " on " + st.bg + " (" + cr.toFixed(2) + ":1), " + st.h + " px tall");
+    if (w === 390) {
+      await p.addScriptTag({ content: fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8") });
+      const v = await p.evaluate(() => window.axe.run(document, { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on Today with the Undo bar visible" + (v.length ? " (" + v.join(", ") + ")" : ""));
+    }
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
