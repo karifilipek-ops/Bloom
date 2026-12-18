@@ -1,0 +1,105 @@
+@font-face{font-family:VT323;src:url("/assets/fonts/vt323-400.woff2") format("woff2");font-display:swap;font-weight:400}
+:root{
+ --sky:#e7ebf8;--ink:#1d1b2e;--faded:#545674;--violet:#6753b1;--lilac:#bcb2f6;--edge:#cdd1ea;--blue:#85dfff;--mint:#92ebc8;
+ color:var(--ink);font:400 100%/1.1 VT323,monospace;background:var(--sky);font-synthesis:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{min-height:100svh;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #7866d9;outline-offset:3px}
+h1:focus{outline:none}
+main{position:relative;z-index:1}
+h1,h2,th,strong{font-weight:400}
+svg{display:block}
+.brand{text-align:center;line-height:1}
+.wordmark{display:inline-flex;align-items:center;font-size:2.23rem;line-height:1;gap:.28em;text-shadow:.06em .06em #bcb2f6;animation:drift 5.6s ease-in-out infinite}
+.brand .io{color:#6c7090}
+.brand svg{width:.52em;height:.52em;margin-top:-2px}
+
+#landing{
+ text-align:center;max-width:580px;margin:auto;
+ min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+ padding:max(clamp(20px,3.8svh,44px),env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom));
+}
+#landing .brand{width:fit-content;margin:0 auto}
+.wordmark{font-size:clamp(2.3rem,9.9vw,2.75rem)}
+.presentation{margin:auto;width:100%;padding:clamp(22px,3.6svh,52px) 0 clamp(12px,4svh,52px)}
+#construction{width:clamp(115px,18svh,180px);margin:0 auto clamp(14px,2.2svh,23px);pointer-events:none}
+#construction svg{width:100%;height:auto;overflow:visible}
+#name{width:fit-content;margin-inline:auto}
+.status,.title{display:block;line-height:1}
+.status{font-size:clamp(1.2rem,5.2vw,1.47rem);color:#6450ae;letter-spacing:.12em;text-transform:uppercase;padding-left:.12em}
+.title{font-size:clamp(3.25rem,14.5vw,4.35rem);letter-spacing:-.01em;margin-top:4px;text-shadow:.045em .045em #c7c7ee}
+.pitch{font-size:clamp(1.2rem,5.3vw,1.43rem);line-height:1.15;color:#494a65;max-width:17.6em;margin:12px auto 0;text-wrap:balance}
+.all{margin:clamp(20px,3.1svh,30px) auto 0;display:flex;justify-content:center}
+.alltools{
+ display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:11px 23px 10px;
+ min-height:49px;border-radius:12px;border:1px solid #c1c5e3;background:#fff;color:#393654;
+ box-shadow:0 4px 0 #bdc2e1;font-size:1.32rem;letter-spacing:.01em
+}
+.alltools span{color:#6c5ab5}
+.alltools:hover{border-color:#a499d9;background:#f7f6ff}
+.alltools:active{transform:translateY(2px);box-shadow:0 1px 0 #b5b9d7}
+.jar{animation:float 4.2s ease-in-out infinite}
+#construction .shadow{animation:shade 4.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.glow{animation:shine 3.9s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.glow.delay{animation-delay:-1.9s}
+@keyframes drift{50%{transform:translateY(-3px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes shade{0%,100%{opacity:1}50%{opacity:.6;transform:scaleX(.86)}}
+@keyframes shine{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.05)}}
+/* One noninteractive, miniature illustration. No hidden controls or live results. */
+.peek{width:min(100%,clamp(326px,50svh,455px));margin:clamp(19px,3.2svh,32px) auto 0}
+.deck{pointer-events:none;user-select:none;filter:drop-shadow(0 7px 7px #3636711c);line-height:0}
+.deck svg{width:100%;height:auto;overflow:visible}
+.deck .chart-title,.deck .side-title{fill:#fbfbff;letter-spacing:.045em;font-size:20px}
+.deck .side-title{font-size:19px;letter-spacing:.07em}
+.card-front,.card-left,.card-right{transform-box:fill-box;transform-origin:center}
+.card-front{animation:arrive .6s cubic-bezier(.17,.7,.26,1) .08s backwards}
+.card-left,.card-right{animation:spread .8s cubic-bezier(.25,.7,.22,1) .16s backwards}
+.card-left{--x:55%;--angle:9deg}
+.card-right{--x:-55%;--angle:-9deg}
+.focus-ring{transform-box:fill-box;transform-origin:center;animation:pin 3.4s ease-in-out infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(6%) scale(.92)}}
+@keyframes spread{from{opacity:0;transform:translateX(var(--x)) rotate(var(--angle)) scale(.92)}25%{opacity:1}}
+@keyframes pin{50%{opacity:.42;transform:scale(.84)}}
+figcaption{font-size:1.07rem;letter-spacing:.025em;color:#5b5b7a;margin:13px auto 0;width:fit-content}
+figcaption span{padding-inline:3px;color:#8779bc}
+@media(max-height:760px){
+ #landing{padding-block:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
+ .presentation{padding:19px 0 7px}
+ #construction{width:127px;margin-bottom:14px}
+ .title{font-size:clamp(3.15rem,13.6vw,3.75rem)}
+ .pitch{margin-top:9px;font-size:1.23rem}
+ .peek{margin-top:18px;max-width:335px}
+ figcaption{margin-top:10px}
+ .all{margin-top:19px}
+}
+@media(max-height:690px){
+ #landing{padding-block:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
+ .presentation{padding:14px 0 5px}
+ #construction{width:116px}
+ .all{margin-top:16px}
+}
+@media(max-height:630px){
+ #landing{padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+ .wordmark{font-size:2rem}
+ .pitch{font-size:1.14rem;margin-top:6px}
+ .alltools{min-height:44px;padding-block:9px}
+
+ #construction{width:98px;margin-bottom:12px}
+ .presentation{padding:10px 0 2px}
+ .peek{width:min(100%,275px);margin-top:11px}
+ .title{font-size:2.9rem}
+ .all{margin-top:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Match Bodymath's cross-document opt-in. The live SVG and logo handle motion. */
+@view-transition{navigation:auto}
+::view-transition{pointer-events:none}
+::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}
+::view-transition-old(*){display:none}

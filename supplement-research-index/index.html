@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7ebf8">
+<link rel="icon" href="/assets/img/favicon-32.png?v=3">
+<title>Supplement Research Index · Coming soon · bodymath.io</title>
+<meta name="description" content="I’m building a free supplement research index that lets you compare hundreds of supplements based on the actual science.">
+<link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/supplement-research-index/sri.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="details" data-sri-page>
+ <div id="landing">
+  <header class="brand"><a href="/" class="wordmark" aria-label="bodymath.io – All tools"><span class="star"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></svg></span><span>bodymath<span class="io">.io</span></span></a></header>
+  <div class="presentation">
+   <div id="construction" aria-hidden="true"><svg viewBox="0 0 64 55" shape-rendering="crispEdges" aria-hidden="true"><g class="shadow"><path fill="#cbd0ec" d="M18 50h28v1h3v2h-3v1H18v-1h-3v-2h3z"/><path fill="#b4b8dd" d="M21 51h22v2H21z"/></g><g class="jar"><path fill="#29253f" d="M19 16h26v5h-1v1h2v2h2v20h-2v2H18v-2h-2V24h2v-2h2v-1h-1z"/><path fill="#fff" d="M22 21h20v2h2v2h2v18H18V25h2v-2h2z"/><path fill="#d4d5ef" d="M40 21h2v2h2v2h2v18h-4V25h-2zM18 42h28v2H18z"/><path fill="#aaaacb" d="M42 42h4v2h-4z"/><path fill="#b9affd" d="M18 26h28v14H18z"/><path fill="#e0dafe" d="M18 26h3v14h-3z"/><path fill="#8775d9" d="M43 26h3v14h-3z"/><path fill="#524d69" d="M21 17h22v2H21z"/><path fill="#29253f" d="M24 17h1v2h-1zM29 17h1v2h-1zM34 17h1v2h-1zM39 17h1v2h-1z"/><g transform="translate(31 32)"><path fill="#29253f" d="M0 -6h2v2h2v2h2v2h2v2H6v2H4v2H2v2H0V6h-2V4h-2V2h-2V0h2v-2h2v-2h2Z"/><path fill="#fff" d="M0 -4h2v2h2v2h2v2H4v2H2v2H0V4h-2V2h-2V0h2v-2h2Z"/><path fill="#29253f" d="M0 -2h2v6H0zM-2 0h6v2h-6z"/></g><path fill="#29253f" d="M28 2h8v1h4v2h3v2h2v3h2v4h3v4H14v-4h3v-4h2V7h2V5h3V3h4z"/><path fill="#ffbc46" d="M29 3h6v2h5v1h2v2h2v3h1v3H19v-3h1V8h2V6h2V5h5z"/><path fill="#fff0a9" d="M29 3h4v2h-4zM24 5h3v2h-3zM22 7h2v2h-2zM21 9h2v3h-2z"/><path fill="#e7842f" d="M35 5h2v6h-2zM27 5h2v6h-2zM40 7h2v2h2v2h1v3h-4v-4h-1z"/><path fill="#ffdb78" d="M29 5h2v5h-2z"/><path fill="#a85c2e" d="M19 13h26v1H19z"/><path fill="#ffda6c" d="M16 14h32v2H16z"/><path fill="#eb8d36" d="M16 16h32v1H16zM43 14h5v2h-5z"/><path fill="#fff2b5" d="M17 14h10v1H17z"/></g><g transform="translate(4 12)"><g class="glow"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></g></g><g transform="translate(54 29) scale(.8)"><g class="glow delay"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></g></g></svg></div>
+   <h1 id="name" tabindex="-1">
+    <span class="status">Supplement Research Index</span>
+    <span class="title">Coming soon</span>
+   </h1>
+   <p class="pitch">I’m building a free supplement research index that lets you compare hundreds of supplements based on the actual science.</p>
+   <figure class="peek">
+    <div class="deck" role="img" aria-label="A sneak peek at the research chart, price curve and evidence grades. All data shown is illustrative.">
+     <svg aria-hidden="true" viewBox="0 0 440 234" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <linearGradient id="valueFill" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#85ddff" stop-opacity=".68"/>
+        <stop offset="1" stop-color="#85ddff" stop-opacity=".045"/>
+       </linearGradient>
+       <linearGradient id="shadeLeft">
+        <stop offset=".28" stop-color="#131323" stop-opacity="0"/>
+        <stop offset=".57" stop-color="#0d0b19" stop-opacity=".55"/>
+       </linearGradient>
+       <linearGradient id="shadeRight">
+        <stop offset=".43" stop-color="#0d0b19" stop-opacity=".55"/>
+        <stop offset=".72" stop-color="#131323" stop-opacity="0"/>
+       </linearGradient>
+       <path id="priceLine" d="M14 150C29 150 32 95 54 91S89 117 111 130S145 147 181 150"/>
+      </defs>
+      <!-- Glimpses of the serving price and the evidence table, from the same sample profile. -->
+      <g transform="translate(20,35) rotate(-9 95 90)">
+       <g class="card-left">
+        <rect width="190" height="183" y="3" rx="15" fill="#a4a6c9"/>
+        <rect width="190" height="183" rx="15" fill="#2d2c47"/>
+        <text x="15" y="28" class="side-title">PRICE</text>
+        <text x="14" y="56" fill="#8ae1ff" font-size="30">$0.28</text>
+        <text x="15" y="73" fill="#cecee7" font-size="17">per 5 g</text>
+        <rect x="37" y="85" height="65" width="39" fill="#80ebc8" opacity=".13" rx="3"/>
+        <path d="M14 150C29 150 32 95 54 91S89 117 111 130S145 147 181 150Z" fill="url(#valueFill)"/>
+        <use href="#priceLine" fill="none" stroke="#84dbff" stroke-width="2.6"/>
+        <path d="M13 150H180" stroke="#706f8b"/>
+        <path d="M54 84V150" stroke="#86daff" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <circle cx="54" cy="91" r="4.4" fill="#7ce1ff" stroke="#fff" stroke-width="1.8"/>
+        <path d="M14 155v4m20-4v4m20-4v4m20-4v4m20-4v4" stroke="#9999b3" stroke-width="1.5"/>
+        <rect width="190" height="183" rx="15" fill="url(#shadeLeft)"/>
+       </g>
+      </g>
+      <g transform="translate(230,35) rotate(9 95 90)">
+       <g class="card-right">
+        <rect width="190" height="183" y="3" rx="15" fill="#a4a6c9"/>
+        <rect width="190" height="183" rx="15" fill="#2d2c47"/>
+        <text x="175" y="28" class="side-title" text-anchor="end">GRADES</text>
+        <path stroke="#4d4b6a" d="M13 36H176 M13 70H176 M13 104H176 M13 138H176"/>
+        <g fill="#444365">
+         <rect x="81" y="49" width="58" height="7" rx="1.5"/><rect x="81" y="83" width="58" height="7" rx="1.5"/>
+         <rect x="81" y="117" width="58" height="7" rx="1.5"/><rect x="81" y="151" width="58" height="7" rx="1.5"/>
+        </g>
+        <path fill="#7bd4ff" d="M81 49h52v7H81zM81 83h51v7H81zM81 117h49v7H81zM81 151h48v7H81z"/>
+        <path fill="#ffbb76" d="M133 49h6v7h-6zM132 83h5v7h-5zM130 117h6v7h-6zM129 151h7v7h-7z"/>
+        <g fill="#245347"><rect x="151" y="41" width="24" height="24" rx="4"/><rect x="151" y="75" width="24" height="24" rx="4"/></g>
+        <g fill="#324d72"><rect x="151" y="109" width="24" height="24" rx="4"/><rect x="151" y="143" width="24" height="24" rx="4"/></g>
+        <g text-anchor="middle" font-size="22">
+         <text x="163" y="60" fill="#99f1cc">A</text><text x="163" y="94" fill="#99f1cc">A</text>
+         <text x="163" y="128" fill="#aaddff">B</text><text x="163" y="162" fill="#aaddff">B</text>
+        </g>
+        <rect width="190" height="183" rx="15" fill="url(#shadeRight)"/>
+       </g>
+      </g>
+      <g transform="translate(102,4)">
+       <g class="card-front">
+        <rect width="236" height="207" y="5" rx="16" fill="#a5a7c8"/>
+        <rect width="236" height="207" rx="16" fill="#201f34" stroke="#403e5a" stroke-width="1.6"/>
+        <text x="118" y="29" class="chart-title" text-anchor="middle">RESEARCH VS. BENEFITS</text>
+        <g fill="none" stroke="#45445f" stroke-dasharray="3 4">
+         <path d="M23 48H215M23 79H215M23 110H215M23 141H215M23 172H215"/>
+         <path d="M87 48V172M151 48V172M215 48V172"/>
+        </g>
+        <path d="M23 46V172H216" fill="none" stroke="#747390" stroke-width="1.4"/>
+        <path d="M23 85H194V172" stroke="#89e1ff" stroke-dasharray="3 4" opacity=".45" fill="none"/>
+        <g fill="#737493">
+         <circle cx="33" cy="160" r="3"/><circle cx="47" cy="132" r="4.5"/><circle cx="56" cy="149" r="3.5"/>
+         <circle cx="74" cy="137" r="5"/><circle cx="91" cy="159" r="3.5"/><circle cx="104" cy="131" r="4"/>
+         <circle cx="117" cy="145" r="5"/><circle cx="142" cy="101" r="6"/><circle cx="161" cy="127" r="4"/>
+         <circle cx="185" cy="151" r="4.6"/><circle cx="210" cy="49" r="6.8"/>
+        </g>
+        <g fill="#9faeff"><circle cx="167" cy="64" r="7"/><circle cx="124" cy="110" r="5.5"/><circle cx="152" cy="149" r="5"/></g>
+        <g fill="#eeeefe" font-size="16" text-anchor="end"><text x="154" y="69">Caffeine</text><text x="113" y="115">Ashwagandha</text></g>
+        <path d="M194 98V106" fill="none" stroke="#82ddff"/>
+        <circle cx="194" cy="85" r="12.5" stroke="#80ddff" fill="#80ddff" fill-opacity=".1" stroke-opacity=".7" class="focus-ring"/>
+        <circle cx="194" cy="85" r="7.2" fill="#80ddff"/>
+        <rect x="157" y="106" width="69" height="23" rx="5" stroke="#70bfde" fill="#28495f"/>
+        <text x="191.5" y="122" font-size="17.5" fill="#bcefff" text-anchor="middle">Creatine</text>
+        <text x="119" y="193" font-size="16" fill="#c9c9df" text-anchor="middle">Human studies</text>
+       </g>
+      </g>
+     </svg>
+    </div>
+    <figcaption data-clear>Sneak peek <span aria-hidden="true">·</span> Sample data</figcaption>
+   </figure>
+   <div class="all"><a href="/" class="alltools"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>Back to all tools</a></div>
+  </div>
+ </div>
+</main>
+<script src="/supplement-research-index/trip.js"></script>
+<script src="/supplement-research-index/sri-sky.js"></script>
+</body>
+</html>
