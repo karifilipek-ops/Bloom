@@ -1,16 +1,30 @@
 name: CI
 
+# The one workflow that runs the test suites. Each job runs a script in tests/ci/, so the same steps can be run
+# locally (see README, "Running the tests"). main-checks is the gate: it fails if any other job failed or was
+# cancelled.
+
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: UTC
+  CI: true
+  REQUIRE_PG: 1
+
 jobs:
-  main-checks:
-    name: main-checks
+  static-unit:
+    name: static-unit
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -19,11 +33,137 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - name: Serve the site
+      - run: npm ci --no-audit --no-fund
+      - run: bash tests/ci/static.sh
+      - name: Upload test-output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-static-unit
+          path: test-output/
+          if-no-files-found: ignore
+
+  db:
+    name: db (${{ matrix.pg }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: [15, 17]
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install the Postgres ${{ matrix.pg }} client
         run: |
-          python3 -m http.server 8765 >/dev/null 2>&1 &
-          for i in $(seq 1 20); do curl -sf http://localhost:8765/ >/dev/null && break; sleep 0.5; done
-      - run: node tests/accounts-switch.browser.js
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-${{ matrix.pg }}
+          echo "/usr/lib/postgresql/${{ matrix.pg }}/bin" >> "$GITHUB_PATH"
+      - run: psql --version && psql -tAc 'select version()'
+      - run: bash tests/ci/db.sh
+      - name: Upload test-output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-db-${{ matrix.pg }}
+          path: test-output/
+          if-no-files-found: ignore
+
+  browser:
+    name: browser (${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [members, flows, tools, habits, launch]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium and its system libraries (CI runners only)
+        run: npx playwright install --with-deps chromium
+      - name: Cache the MediaPipe model used by the body suite
+        uses: actions/cache@v4
+        with:
+          path: tests/.cache
+          key: mediapipe-0.10.21-deeplab
+      - run: bash tests/ci/browser.sh ${{ matrix.shard }}
+      - name: Upload test-output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-browser-${{ matrix.shard }}
+          path: test-output/
+          if-no-files-found: ignore
+
+  behind-main:
+    name: behind-main
+    if: github.event_name == 'pull_request' && (github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'launch'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: The branch contains every commit on main
+        run: |
+          git fetch --no-tags origin main
+          behind=$(git rev-list --count HEAD..origin/main)
+          echo "commits on main that this branch does not have: $behind"
+          if [ "$behind" -gt 0 ]; then
+            echo "::error::merge main first ($behind commits on main are not in this branch)"
+            exit 1
+          fi
+
+  main-checks:
+    name: main-checks
+    if: always()
+    needs: [static-unit, db, browser, behind-main]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download every job's test-output
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: test-output-*
+          path: test-output-all
+      - name: List the downloaded logs
+        run: find test-output-all -type f 2>/dev/null | sort || true
+      - name: Every needed job passed (behind-main may be skipped)
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          test "${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}" = true

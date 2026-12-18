@@ -1,9 +1,10 @@
 // Invite-only members beta: the staging migration 008 (and its undo) on throwaway LOCAL Postgres databases.
 // Never a Supabase project. Run: node tests/members/db.test.js  (skips when there's no local Postgres)
+// With CI, REQUIRE_PG or REQUIRE_DB set, a missing Postgres fails ("FAIL: Postgres required") instead of skipping.
 const { execFileSync } = require("child_process"); const path = require("path"); const fs = require("fs");
 const root = path.join(__dirname, "..", ".."); const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const asPg = (args, input) => { const cmd = process.getuid && process.getuid() === 0 ? ["su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]] : [args[0], args.slice(1)]; return execFileSync(cmd[0], cmd[1], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }); };
-try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { console.log("SKIP: no local Postgres"); process.exit(0); }
+try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres"); process.exit(0); }
 const MAIN = fs.readdirSync(path.join(root, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort().map((f) => read("supabase/migrations/" + f)).join("\n");
 const STAGING = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + MAIN + read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("supabase/staging/habits/007_photos_measurements.sql");
 const UP = read("supabase/staging/members/008_member_invites.sql"), DOWN = read("supabase/staging/members/008_member_invites_down.sql");

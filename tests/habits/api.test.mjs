@@ -1,7 +1,7 @@
 // API tests for /api/habits/* against a REAL local Postgres (Supabase stand-ins + the staging migration).
 // Supabase's REST/Auth calls are routed to that database (as service_role / a verified test user), and the
 // push service is faked after real Web Push encryption, so nothing leaves this machine.
-//   node tests/habits/api.test.mjs
+//   node tests/habits/api.test.mjs   (skips without local Postgres; with CI, REQUIRE_PG or REQUIRE_DB set it fails instead)
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,7 +14,7 @@ const isRoot = process.getuid && process.getuid() === 0;
 const pg = (args, input) => isRoot
   ? execFileSync("su", ["postgres", "-c", args.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(" ")], { input, encoding: "utf8" })
   : execFileSync(args[0], args.slice(1), { input, encoding: "utf8" });
-try { pg(["psql", "-tAc", "select 1"]); } catch { console.log("SKIP: no local Postgres"); process.exit(0); }
+try { pg(["psql", "-tAc", "select 1"]); } catch { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres"); process.exit(0); }
 const read = (p) => readFileSync(path.join(root, p), "utf8");
 const sql = (q) => pg(["psql", "-qtAX", "-v", "ON_ERROR_STOP=1", DB], q).trim();
 

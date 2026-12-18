@@ -1,6 +1,7 @@
 // Guards what the members branch took from main when the two were merged, so a later merge or edit can't quietly lose
 // it: the Option A trip (incl. the Supplement Research Index way back), the Tiny V4 calculators block (byte for byte,
-// as main has it) and the 1RM sprite, the home page's stylesheets and "choose a tool" heading, the pinned Playwright,
+// as main has it) and the 1RM sprite, the home page's stylesheets and "choose a tool" heading, the pinned Playwright
+// (and the other exact test pins: axe-core, path-to-regexp),
 // the vercel.json routes (the old-alias redirect first, the widened live-host rules, the /habits redirects), and the
 // weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js. Run: node tests/merge-guard.test.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
@@ -48,6 +49,14 @@ const pkg = JSON.parse(read("package.json")), lock = JSON.parse(read("package-lo
 ok((pkg.devDependencies || {}).playwright === "1.63.0", "playwright pinned to 1.63.0 in package.json");
 ok(((lock.packages || {})["node_modules/playwright"] || {}).version === "1.63.0", "the lock resolves playwright 1.63.0");
 ok(((lock.packages || {})[""] || {}).devDependencies && lock.packages[""].devDependencies.playwright === "1.63.0", "the lock's root entry agrees");
+// The other test-only pins (exact versions, one root package.json): axe-core for accessibility scans and
+// path-to-regexp for matching vercel.json route patterns the way Vercel does.
+const TEST_PINS = { "axe-core": "4.14.1", "path-to-regexp": "6.3.0" };
+Object.keys(TEST_PINS).forEach((d) => {
+  ok((pkg.devDependencies || {})[d] === TEST_PINS[d], `${d} pinned to ${TEST_PINS[d]} in package.json`);
+  ok(((lock.packages || {})["node_modules/" + d] || {}).version === TEST_PINS[d], `the lock resolves ${d} ${TEST_PINS[d]}`);
+  ok((((lock.packages || {})[""] || {}).devDependencies || {})[d] === TEST_PINS[d], `the lock's root entry agrees on ${d}`);
+});
 Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["node_modules/" + d], `the lock has the dependency ${d}`));
 
 console.log("- vercel.json");
