@@ -113,6 +113,15 @@
     });
   }
 
+  // Legal links under the footer credit, on every page that has the site footer. Kept outside .by-wrap so the
+  // footer art (Tiny V4, the pop-up and the deadlift scene) is positioned exactly as before.
+  function addLegalLinks(f) {
+    var p = document.createElement("p");
+    p.className = "by-legal";
+    p.innerHTML = '<a href="/privacy/">Privacy</a>';
+    f.appendChild(p);
+  }
+
   // BEGIN Bodymath Tiny V4 calculators
   if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
@@ -1223,6 +1232,8 @@
     })();
   }
   // END Bodymath Tiny V4 calculators
+  var siteFooter = document.querySelector("body > footer.site-footer");
+  if (siteFooter) addLegalLinks(siteFooter);
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.
