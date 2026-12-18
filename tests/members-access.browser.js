@@ -124,6 +124,10 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     const t = await p.textContent("main");
     ok(/couldn.t check your account/i.test(t) && !/205\.\d|Alex/.test(t) && !(await p.locator(".mb-tabs").count()) && !m.log.some((x) => x.m === "GET" && /weight_log|saved_results/.test(x.path)), "check down: Profile says it couldn't check, shows no data, no tabs, reads nothing");
+    { const btn = p.locator(".mb-invite [data-act=reload]"); const inline = (await btn.count()) === 1 ? await btn.getAttribute("onclick") : "missing";
+      const loaded = p.waitForEvent("load", { timeout: 5000 }).then(() => true, () => false);
+      if (inline !== "missing") await btn.click();
+      ok(inline === null && await loaded && (await sleep(2200), /couldn.t check your account/i.test(await p.textContent("main"))), "check down: Try again (no inline handler) reloads the page" + (inline ? " [onclick: " + inline + "]" : "")); }
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
     ok(/couldn.t check your account/i.test(await p.textContent(".bm-save")) && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "check down: the calculator works, its save card says it couldn't check, nothing sent");
     m.setMemberDown(false);
