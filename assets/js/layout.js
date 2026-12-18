@@ -94,6 +94,8 @@
   var HABITS_PAGE = /^\/habits\//.test(location.pathname);
   var NO_ANALYTICS = /^\/(profile|progress-photos|body-measurements|habits)(\/|$)/.test(location.pathname);
   var SIGNED_OUT_ONLY = /^\/trending-weight-tracker(\/|$)/.test(location.pathname);
+  // Analytics is cookieless and stores nothing: remove the visitor id earlier versions kept (PostHog's ph_* keys).
+  try { [localStorage, sessionStorage].forEach(function (st) { Object.keys(st).forEach(function (k) { if (/^(ph_|__ph_)/.test(k)) st.removeItem(k); }); }); } catch (e) {}
   function loadAnalytics() {
     var an = document.createElement("script");
     an.src = "/assets/js/analytics.js";

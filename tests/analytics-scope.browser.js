@@ -4,7 +4,8 @@
 //   - /trending-weight-tracker/: only for signed-out visitors (one page view); never with a session or a Google return;
 //     signing in on the page after it loaded sends nothing more, and identify() is never called
 //   - still on home and the calculators; ?notrack=1 and Global Privacy Control turn it off
-//   - cookieless: no ph_* (or any PostHog) key in localStorage or sessionStorage, no cookie, every event anonymous
+//   - cookieless: no ph_* (or any PostHog) key in localStorage or sessionStorage, no cookie, every event anonymous;
+//     keys an earlier version stored are removed on the next visit to any page
 // The real posthog-js library (root devDependency, pinned) is served at /ingest/static/array.js; every other /ingest
 // request is answered locally and recorded. No network. Needs the site served on BASE (default http://localhost:8765).
 // Run: node tests/analytics-scope.browser.js
@@ -205,6 +206,31 @@ async function waitFor(fn, ms) { const end = Date.now() + ms; while (Date.now() 
       ok(!s.rec.all.length && !s.rec.scripts.length && !(await posthogState(s.page)).defined, "GPC on " + p + ": no analytics.js, no /ingest request");
     }
     await s.ctx.close();
+  }
+
+  console.log("9. A returning browser: the visitor id an earlier version stored is removed, on every page");
+  {
+    const s = await plain(b);
+    const seed = () => s.page.evaluate(() => {
+      localStorage.setItem("ph_phc_old_posthog", '{"distinct_id":"old-visitor"}');
+      localStorage.setItem("__ph_opt_in_out_phc_old", "1");
+      sessionStorage.setItem("ph_phc_old_window_id", "w");
+      localStorage.setItem("bm.notrack", "0");          // the site's own keys stay
+    });
+    for (const p of ["/profile/", "/", "/trending-weight-tracker/", "/?notrack=1"]) {
+      await s.page.goto(BASE + "/terms/"); await seed();
+      await s.page.goto(BASE + p); await sleep(2500);
+      const sto = await phStorage(s.ctx);
+      const kept = await s.page.evaluate(() => localStorage.getItem("bm.notrack") !== null);
+      ok(!sto.bad.length && kept, p + ": no ph_* key left in local or session storage, the site's own keys kept" + (sto.bad.length ? ": " + sto.bad.join(", ") : ""));
+    }
+    await s.ctx.close();
+    const g = await plain(b, { gpc: true });
+    await g.page.goto(BASE + "/terms/");
+    await g.page.evaluate(() => localStorage.setItem("ph_phc_old_posthog", "{}"));
+    await g.page.goto(BASE + "/calorie-calculator-tdee/"); await sleep(1500);
+    ok(!(await phStorage(g.ctx)).bad.length, "with Global Privacy Control on: the old ph_* key is removed too");
+    await g.ctx.close();
   }
 
   await b.close();
