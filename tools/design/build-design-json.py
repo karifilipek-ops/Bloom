@@ -106,7 +106,7 @@ dd = body.split("## Do's and Don'ts")[1]
 dos = [l[2:].strip() for l in dd.split('### Do:')[1].split("### Don't:")[0].strip().splitlines() if l.startswith('- ')]
 donts = [l[2:].strip() for l in dd.split("### Don't:")[1].split('\n## ')[0].strip().splitlines() if l.startswith('- ')]
 
-CHECK = '<svg viewBox="0 0 12 12" width="10" height="10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1b2f" d="M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z"/></svg>'
+CHECK = '<svg viewBox="0 0 12 12" width="10" height="10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1b2e" d="M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z"/></svg>'
 ARROW = '<svg class="ds-tile-ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg>'
 VT = '"VT323", "Courier New", monospace'; J10 = '"Jersey 10", "VT323", "Courier New", monospace'
 components = [
