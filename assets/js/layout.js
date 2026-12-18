@@ -6,19 +6,24 @@
   // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
   // ==============================================================================================================
-  // The public hosts: the live site and the production deployment's own alias.
+  // The public hosts: the live site and the production deployment's own alias. Production Supabase is used only
+  // there. Every copy of this host rule must agree, and tests/hosts.test.js checks that they do:
+  //   assets/js/layout.js   BM_PUBLIC_HOST (here)
+  //   assets/js/auth.js     LIVE_HOST (and ONE_TAP_HOST, bodymath.io only, until One Tap is removed)
+  //   assets/js/members.js  early() fallback for pages that load it before this file
+  //   habits/demo/index.html, api/_lib/habits.mjs PRODUCTION_HOSTS (these two also list the legacy trainbloom.com)
   window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
-  window.BM_ACCOUNTS_ON = (function () {
-    try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
-    return ACCOUNTS_LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  })();
+  try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
+  // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
+  // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
+  window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
   //        just say "not available yet" (no override), and nothing links to them: no menu entry, no tool listing,
   //        no sitemap entry. Flip to true only when Tony approves the public launch (see learn/README.md).
   var LEARN_LIVE = false;
-  window.BM_LEARN_ON = LEARN_LIVE || !/^(www\.)?bodymath\.io$/.test(location.hostname);
+  window.BM_LEARN_ON = LEARN_LIVE || !window.BM_PUBLIC_HOST;
   // ==============================================================================================================
 
   // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu,
@@ -58,13 +63,23 @@
   // Accounts and saving results (see assets/js/auth.js).
   // The TEST SITE (preview links, never bodymath.io) signs in to the staging database, where Habits and XP live:
   // /api/habits/env says whether this host has it (and its public URL and key). The live site never asks.
+  // When auth.js turns accounts off on this host (a preview or local copy without a staging database), take back
+  // the member UI shown early below: the tracker tile, its menu entry and the member chrome. Registered before
+  // auth.js can load, so the event can't be missed.
+  document.addEventListener("bm:auth-ready", function () {
+    if (window.BMAuth && window.BMAuth.enabled) return;
+    window.BM_ACCOUNTS_ON = false;
+    document.querySelectorAll("[data-accounts]").forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
+    document.documentElement.classList.remove("mb-on", "mb-pre");
+  }, { once: true });
   function loadAuth() {
     var au = document.createElement("script");
     au.src = "/assets/js/auth.js";
     au.async = true;
     document.head.appendChild(au);
   }
-  if (/^(www\.)?bodymath\.io$/.test(location.hostname) || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
+  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
   else {
     var env = document.createElement("script");
     env.src = "/api/habits/env";

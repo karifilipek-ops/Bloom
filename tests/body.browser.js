@@ -6,7 +6,7 @@
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const F = require("./fake-supabase.js");
-const BASE = "http://localhost:8765", STG = "https://stagingtestref.supabase.co", UID = "11111111-2222-3333-4444-555555555555";
+const BASE = process.env.BASE || "http://localhost:8765", STG = "https://stagingtestref.supabase.co", UID = "11111111-2222-3333-4444-555555555555";
 const FIX = path.join(__dirname, "fixtures/photos"), CACHE = path.join(__dirname, ".cache"), MPV = "0.10.21";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };

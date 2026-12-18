@@ -3,7 +3,7 @@
 // (and /learn/): real taps on region shapes, Learn/Challenge rules,
 // timing, pause, input safety, keyboard play, storage, failures and the live-site switch.
 const { chromium, devices } = require('playwright');
-const BASE = 'http://localhost:8765';
+const BASE = process.env.BASE || 'http://localhost:8765';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok  ', m); } else { fail++; console.log('  FAIL', m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

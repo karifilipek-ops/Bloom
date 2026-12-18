@@ -5,7 +5,7 @@
 // tested against a real database in tests/habits/db.test.js and api.test.mjs.
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path");
-const BASE = "http://localhost:8765";
+const BASE = process.env.BASE || "http://localhost:8765";
 const FAKE = fs.readFileSync(path.join(__dirname, "..", "..", "assets/js/habits/demo-backend.js"), "utf8");
 const ENV_ON = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"test","supabaseKey":"test","vapidPublicKey":"BAx","pushReady":true};';
 let pass = 0, fail = 0;

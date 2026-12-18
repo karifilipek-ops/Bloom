@@ -4,7 +4,11 @@
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/save-consistency.browser.js
 const { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8765";
-const SB = "https://ibuoklisbfeomrtjedui.supabase.co", KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
+// The local copy is a test host: it signs in to the staging project named by /api/habits/env (faked here), never to
+// production. Every case also checks that nothing went to the production project.
+const SB = "https://bmsave.supabase.co", KEY = "sb-bmsave-auth-token";
+const PROD = "ibuoklisbfeomrtjedui.supabase.co";
+let caseNo = 0;
 const UID = "11111111-2222-3333-4444-555555555555";
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const now = Math.floor(Date.now() / 1000);
@@ -29,13 +33,18 @@ const CASES = [
 async function setup(browser, o = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const posts = []; let failWrites = o.failWrites || 0;
-  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: "window.BM_HABITS_ENV={enabled:false};" }));
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"' + SB + '",supabaseKey:"k"};' }));
+  const prodReqs = [], n = ++caseNo;
+  ctx.on("request", (q) => { if (q.url().includes(PROD)) prodReqs.push(q.method() + " " + q.url()); });
+  const close = ctx.close.bind(ctx);
+  ctx.close = async () => { ok(prodReqs.length === 0, `case ${n}: no request to the production project` + (prodReqs.length ? " (" + prodReqs[0] + ")" : "")); return close(); };
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.posthog={init(){},register(){},capture(){},identify(){},reset(){},get_distinct_id(){return 'a'}};" }));
   await ctx.route(SB + "/**", async (route) => {
     const r = route.request(), u = r.url(), m = r.method();
     const json = (s, d) => route.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(d) });
     if (u.includes("/auth/v1/user")) return json(200, session.user);
     if (u.includes("/auth/v1/token")) return json(200, session);
+    if (u.includes("/rest/v1/rpc/member_me")) return json(200, { member: true, tester: true });   // staging: an invited member
     if (u.includes("/rest/v1/saved_results") && m === "POST") {
       if (o.slow) await new Promise((res) => setTimeout(res, o.slow));
       if (failWrites > 0) { failWrites--; return json(500, { message: "down" }); }

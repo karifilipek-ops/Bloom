@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/assets/css/habits.css">
   <script>
     (function () {
-      var live = /(^|\.)bodymath\.io$|^(www\.)?trainbloom\.com$|^trainbloom-calculators\.vercel\.app$/.test(location.hostname);
+      var live = /^((www\.)?bodymath\.io|(www\.)?trainbloom\.com|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
       window.BM_HABITS_DEMO = !live;
       window.BM_HABITS_ENV = live ? { enabled: false, reason: "host" } : { enabled: true, supabaseUrl: "demo", supabaseKey: "demo", vapidPublicKey: "demo", pushReady: true };
       var tz = "UTC"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) {}

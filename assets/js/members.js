@@ -86,7 +86,7 @@
     if (!de.classList.contains("mb-pre") && !de.classList.contains("mb-on")) {
       // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
       var on = window.BM_ACCOUNTS_ON, p = location.pathname;
-      if (on === undefined) { on = !/^(www\.)?bodymath\.io$/.test(location.hostname); try { on = on || localStorage.getItem("bm.accounts") === "1"; } catch (e) {} }
+      if (on === undefined) on = !/^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
       if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
       de.classList.add("mb-on", "mb-pre");
     }

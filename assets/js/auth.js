@@ -29,7 +29,7 @@
   // The live site (bodymath.io) never does: it always uses the production project above.
   var HABITS = /^\/habits\//.test(location.pathname);
   var HENV = window.BM_HABITS_ENV;
-  var LIVE_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
+  var LIVE_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);   // the public hosts (see layout.js)
   var STAGING = !LIVE_HOST && !!(HENV && HENV.enabled && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") && HENV.supabaseUrl !== SUPABASE_URL);
   if (HABITS && !STAGING) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
@@ -40,6 +40,15 @@
     SUPABASE_URL = HENV.supabaseUrl;
     SUPABASE_KEY = HENV.supabaseKey;
     TOKEN_KEY = "sb-" + SUPABASE_URL.replace(/^https:\/\/([a-z0-9-]+)\..*$/, "$1") + "-auth-token";
+  }
+  // Fail closed: only the public hosts use the production project. Any other host (a preview link or local copy)
+  // without a staging database has accounts off, and never contacts either project.
+  if (!LIVE_HOST && !STAGING) {
+    window.BM_ACCOUNTS_ON = false;
+    window.BMAuth = { enabled: false, user: function () { return null; } };
+    document.dispatchEvent(new CustomEvent("bm:auth-ready"));
+    console.info("Bodymath: accounts are off on this host (no staging database configured).");
+    return;
   }
   var QUEUE_KEY = "bm.saveQueue";
   var MAX_QUEUE = 20;
@@ -73,7 +82,7 @@
 
   // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
   var accountsOn = window.BM_ACCOUNTS_ON;
-  if (accountsOn === undefined) accountsOn = !/^(www\.)?bodymath\.io$/.test(location.hostname);   // a page without layout.js
+  if (accountsOn === undefined) accountsOn = !LIVE_HOST;   // a page without layout.js (the same rule as layout.js)
   if (HABITS) accountsOn = true;                       // already checked above: staging settings are present
   if (!accountsOn) {
     window.BMAuth = { enabled: false, user: function () { return null; } };

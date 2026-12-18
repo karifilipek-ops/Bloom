@@ -2,7 +2,7 @@
 //   python3 -m http.server 8765 (in the repo), then node tests/staging-site.browser.js
 // Both Supabase projects are replaced by fakes; nothing real is contacted. /api/habits/env is answered by the test.
 const { chromium, devices } = require("playwright");
-const BASE = "http://localhost:8765";
+const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const STG = "https://stagingtestref.supabase.co";
 const UID = "11111111-2222-3333-4444-555555555555";
@@ -69,23 +69,24 @@ async function setup(b, o = {}) {
   const reqs = [], prodDb = fakeDb(), stgDb = fakeDb(), envAsked = [];
   await fake(ctx, PROD, prodDb, reqs);
   await fake(ctx, STG, stgDb, reqs);
-  await ctx.route("**/api/habits/env", (r) => { envAsked.push(r.request().url()); r.fulfill({ contentType: "application/javascript", body: o.env === false ? ENV_OFF : ENV_ON }); });
+  await ctx.route("**/api/habits/env", (r) => { envAsked.push(r.request().url()); if (o.env === 404) return r.fulfill({ status: 404, body: "" }); r.fulfill({ contentType: "application/javascript", body: o.env === false ? ENV_OFF : ENV_ON }); });
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
-  // the live host, served from the local copy
-  await ctx.route("https://www.bodymath.io/**", async (route) => {
+  // the live host and the production alias, served from the local copy
+  for (const host of ["https://www.bodymath.io", "https://trainbloom-calculators.vercel.app"]) await ctx.route(host + "/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith("/api/habits/env")) return route.fallback();
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
     route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) });
   });
-  await ctx.addInitScript(({ s, signed }) => {
+  await ctx.addInitScript(({ s, signed, stale }) => {
     window.__BM_ANALYTICS_TEST = true;
+    if (stale && !sessionStorage.getItem("staleSeeded")) { localStorage.setItem("bm.accounts", "1"); sessionStorage.setItem("staleSeeded", "1"); }
     if (signed && !sessionStorage.getItem("seeded")) {
       localStorage.setItem("sb-stagingtestref-auth-token", JSON.stringify(s));
       localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s));
       sessionStorage.setItem("seeded", "1");
     }
-  }, { s: session, signed: o.signedIn !== false });
+  }, { s: session, signed: o.signedIn !== false, stale: !!o.stale });
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, reqs, errors, stgDb, prodDb, envAsked };
 }
@@ -108,19 +109,82 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(!/Log measurements|Progress photos/.test(await text(page, "#profile")), "members beta: measurements and photos kept out of the profile (deferred)");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
+  // A host where accounts end up off: no Supabase at all, and the early member UI is taken back after bm:auth-ready.
+  async function offState(page) {
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    return page.evaluate(() => ({ on: window.BM_ACCOUNTS_ON, key: localStorage.getItem("bm.accounts"),
+      save: !!document.querySelector(".bm-save"), google: /Continue with Google/.test(document.body.innerText),
+      mb: document.documentElement.classList.contains("mb-on") || document.documentElement.classList.contains("mb-pre") }));
+  }
+  async function homeHidesTracker(page, label) {
+    await page.goto(BASE + "/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    const tile = page.locator('a.tile[href="/trending-weight-tracker/"]');
+    const hiddenNow = (await tile.count()) === 0 || ((await tile.evaluate((e) => e.hidden)) && !(await tile.isVisible()));
+    ok(hiddenNow, label + ": the Trending Weight tile is hidden after bm:auth-ready");
+    let stays = true;
+    for (const f of ["nutrition", "training", "all"]) {
+      await page.click(`.tab[data-f="${f}"]`, { force: true }).catch(() => {}); await sleep(250);
+      if ((await tile.count()) && await tile.isVisible()) stays = false;
+    }
+    ok(stays, label + ": it stays hidden after switching each filter tab");
+    const cls = await page.evaluate(() => document.documentElement.className);
+    ok(!/\bmb-(on|pre)\b/.test(cls), label + ": <html> has neither mb-on nor mb-pre");
+    // the home page has no Calculators menu; a calculator page does
+    await page.goto(BASE + "/protein-calculator-1/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+    ok(!!(await page.$(".nav-menu a")) && !(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), label + ": the open Calculators menu has no tracker link");
+  }
   { const { ctx, page, reqs, errors } = await setup(b, { env: false });
-    await page.goto(BASE + "/profile/"); await sleep(2500);
-    ok(!reqs.some((r) => r.includes(STG)) && reqs.some((r) => r.includes(PROD)), "a preview without the staging database: works as before (main project)");
-    ok(!/Log measurements/.test(await text(page, "#profile")), "…and no measurement or photo buttons");
-    ok(!errors.length, "no page errors");
+    await page.goto(BASE + "/profile/");
+    const st = await offState(page);
+    ok(st.on === false, "a preview without the staging database: accounts off");
+    ok(!reqs.some((r) => r.includes(STG) || r.includes(PROD)), "…zero requests to either project" + (reqs.length ? " (" + reqs[0] + ")" : ""));
+    ok(!st.google && !st.save, "…no Continue with Google button and no .bm-save card");
+    await homeHidesTracker(page, "…home");
+    ok(!reqs.length, "…still no Supabase request after the home page");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
-  { const { ctx, page, reqs, envAsked, errors } = await setup(b);
-    await page.goto("https://www.bodymath.io/?accounts=1"); await sleep(800);
-    await page.goto("https://www.bodymath.io/profile/"); await sleep(2500);
-    ok(!envAsked.length && !reqs.some((r) => r.includes(STG)), "live site: never asks for the staging settings, never contacts staging");
-    ok(!(await page.$(".pf-more2")), "live site: no measurement or photo buttons on the profile");
-    await page.goto("https://www.bodymath.io/progress-photos/"); await sleep(1500);
-    ok(/aren.t available yet/.test(await text(page, "#photos")), "live site: progress photos say not available");
+  { const { ctx, page, reqs, errors } = await setup(b, { env: 404 });
+    await page.goto(BASE + "/profile/");
+    const st = await offState(page);
+    ok(st.on === false, "localhost with /api/habits/env answering 404: accounts off");
+    ok(!reqs.some((r) => r.includes(PROD)), "…zero requests to the production project");
+    ok(!reqs.length, "…zero Supabase requests at all");
+    await homeHidesTracker(page, "…home");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { const { ctx, page, reqs, errors } = await setup(b, { signedIn: false });   // signed out: the public home grid
+    await page.goto(BASE + "/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    ok(await page.isVisible('a.tile[href="/trending-weight-tracker/"]'), "staging: the Trending Weight tile stays visible");
+    await page.goto(BASE + "/protein-calculator-1/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+    ok(!!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), "staging: the Calculators menu keeps the tracker link");
+    ok(!reqs.some((r) => r.includes(PROD)), "staging: no request to the production project");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  for (const host of ["https://www.bodymath.io", "https://trainbloom-calculators.vercel.app"]) {
+    const { ctx, page, reqs, envAsked, errors } = await setup(b, { stale: true });
+    await page.goto(host + "/?accounts=1"); await sleep(800);
+    await page.goto(host + "/profile/");
+    const st = await offState(page);
+    const name = host.replace("https://", "");
+    ok(st.on === false, name + " with ?accounts=1 and a stale override: BM_ACCOUNTS_ON is false");
+    ok(st.key === null, name + ": the old bm.accounts key is removed");
+    ok(!st.save && !st.google, name + ": no Save card and no sign-in UI");
+    ok(!reqs.length, name + ": zero Supabase requests" + (reqs.length ? " (" + reqs[0] + ")" : ""));
+    ok(!envAsked.length, name + ": never asks for the staging settings");
+    ok(!(await page.$(".pf-more2")), name + ": no measurement or photo buttons on the profile");
+    await page.goto(host + "/progress-photos/"); await sleep(1500);
+    ok(/aren.t available yet/.test(await text(page, "#photos")) && !reqs.length, name + ": progress photos say not available, still no Supabase request");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 

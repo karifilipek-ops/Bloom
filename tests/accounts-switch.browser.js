@@ -78,16 +78,50 @@ async function offCase(b, label, start, second) {
     await offCase(b, "the production alias with ?accounts=1", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
     await offCase(b, "a preview link", HOSTS.preview + "/?accounts=1", HOSTS.preview + "/protein-calculator-1/");
 
-    console.log("local development (localhost)");
-    const { ctx, page, sb, errors } = await setup(b);
-    await page.goto(BASE + "/", { waitUntil: "load" });
-    const s = await state(page);
-    ok(s.on === true, "BM_ACCOUNTS_ON is true on localhost");
-    ok(s.enabled === true, "BMAuth is enabled on localhost");
-    ok(s.key === null, "the old bm.accounts key is removed here too");
-    ok(sb.every((r) => r.includes(PROD)), "only the (faked) project is contacted");
-    ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
-    await ctx.close();
+    // On the members branch the local copy is a test host: it uses the staging database that /api/habits/env names,
+    // and with no staging settings accounts are off (it never falls back to production).
+    async function homeTracker(page) {
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
+      await sleep(500);
+      const tile = await page.locator('a.tile[href="/trending-weight-tracker/"]').isVisible().catch(() => false);
+      // the home page has no Calculators menu; a calculator page does
+      await page.goto(BASE + "/protein-calculator-1/", { waitUntil: "load" });
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
+      await sleep(500);
+      await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+      const menu = !!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]'));
+      return { tile, menu };
+    }
+    console.log("localhost with the staging settings (members branch)");
+    {
+      const { ctx, page, sb, errors } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"https://bmstaging.supabase.co",supabaseKey:"k"};' }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const s = await state(page);
+      ok(s.on === true && s.enabled === true, "accounts are on (staging database)");
+      ok(s.key === null, "the old bm.accounts key is removed here too");
+      const t = await homeTracker(page);
+      ok(t.tile && t.menu, "the Trending Weight tile and its menu link are visible");
+      ok(!sb.some((r) => r.includes(PROD)), "zero requests to the production project");
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
+    console.log("localhost with /api/habits/env answering 404 (members branch)");
+    {
+      const { ctx, page, sb, errors } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ status: 404, body: "" }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const s = await state(page);
+      ok(s.on === false && s.enabled === false, "accounts are off");
+      ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
+      const t = await homeTracker(page);
+      ok(!t.tile && !t.menu, "no Trending Weight tile and no menu link after bm:auth-ready");
+      ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb[0] + ")" : ""));
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
   } finally {
     await b.close();
   }
