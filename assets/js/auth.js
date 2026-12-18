@@ -98,6 +98,9 @@
   function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function set(key, v) { try { localStorage.setItem(key, v); return true; } catch (e) { return false; } }
   function del(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  // a failed Supabase result as an error with its HTTP status attached (BMErrors.withStatus, sb-errors.js, where the
+  // page loads it; this file also runs on pages without it)
+  function sbErr(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     var b = crypto.getRandomValues(new Uint8Array(16));
@@ -211,7 +214,7 @@
       var dates = local.map(function (e) { return e.date; });
       var existing = dates.length ? c.from("weight_log").select("logged_on, updated_at").in("logged_on", dates) : Promise.resolve({ data: [] });
       return Promise.resolve(existing).then(function (r) {
-        if (r.error) throw r.error;
+        if (r.error) throw sbErr(r);
         var remote = {}; (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
         var send = local.filter(function (e) {
           return e && e.date && e.weight > 0 && (!remote[e.date] || (e.edited && new Date(e.edited) > new Date(remote[e.date])));
@@ -219,16 +222,16 @@
           return { user_id: user.id, logged_on: e.date, weight: e.weight, unit: e.unit === "kg" ? "kg" : "lb", note: e.note || null, tags: e.tags || [] };
         });
         if (!send.length) return 0;
-        return c.from("weight_log").upsert(send, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw u.error; return send.length; });
+        return c.from("weight_log").upsert(send, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw sbErr(u); return send.length; });
       }).then(function (n) {
         if (!settings) return n;
         return c.from("profiles").select("weight_goal, goal_mode, goal_range_low").maybeSingle().then(function (p) {
-          if (p.error) throw p.error;
+          if (p.error) throw sbErr(p);
           var d = p.data || {};
           if (d.weight_goal != null || d.goal_mode != null || d.goal_range_low != null) return n;
           var row = { user_id: user.id };
           W_SETTING_KEYS.forEach(function (k) { if (settings[k] != null) row[k] = settings[k]; });
-          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw u.error; return n; });
+          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw sbErr(u); return n; });
         });
       }).then(function (n) {
         del(W_LOCAL); del(W_SET);
@@ -259,7 +262,7 @@
     uploading = client().then(function (c) {
       return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true });
     }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw sbErr(r);
       // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
       var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
       if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
@@ -457,7 +460,7 @@
   var DEL_KEY = "bm.pendingDelete";
   function removeSaved(cid) {
     return client().then(function (c) { return c.from("saved_results").delete().eq("client_id", cid); }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw sbErr(r);
       var left = pendingDeletes().filter(function (x) { return x !== cid; });
       if (left.length) set(DEL_KEY, JSON.stringify(left)); else del(DEL_KEY);
     }).catch(function () {                                  // try again on the next sign-in or page load
@@ -649,7 +652,7 @@
     rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
-    }).then(function (r) { if (r && r.error) throw r.error; }).catch(function () {
+    }).then(function (r) { if (r && r.error) throw sbErr(r); }).catch(function () {
       toast("Sign-in didn't start. Check your connection and try again.");
     });
   }
@@ -962,8 +965,9 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function localRowOk(r) {
-    return !!r && validDay(r.date) && r.date >= "2000-01-01" && r.date <= localToday() && (r.unit === "lb" || r.unit === "kg") &&
-      typeof r.weight === "number" && isFinite(r.weight) && okWeight(r.weight, r.unit);
+    if (window.BMWeightValidate && window.BMWeightValidate.rowOk) return window.BMWeightValidate.rowOk(r, localToday());
+    return !!r && validDay(r.date) && r.date >= /* first date: keep equal to weight-validate.js */ "2000-01-01" && r.date <= localToday() &&
+      (r.unit === "lb" || r.unit === "kg") && typeof r.weight === "number" && isFinite(r.weight) && okWeight(r.weight, r.unit);
   }
   function localWeighins() {                            // distinct dates among the rows an upload would send
     try {

@@ -125,5 +125,40 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
     "assets/js/profile.js: saved results (capped at 1,000 by the database) are read with .range(0, 999)");
 }
 
+console.log("5. sb-errors.js (BMErrors, C27) loads synchronously before the area scripts on every member page");
+{
+  const ERR = "/assets/js/sb-errors.js";
+  const MEMBER_PAGES = ["profile/index.html", "profile/character/index.html", "trending-weight-tracker/index.html", "progress-photos/index.html", "habits/index.html", "habits/demo/index.html"];
+  // everything first-party except the classifier itself and the env script is an area script here
+  MEMBER_PAGES.forEach((f) => {
+    const list = scripts(read(f)).filter((s) => s.src);
+    const at = list.findIndex((s) => s.src === ERR);
+    ok(at >= 0, f + " loads " + ERR);
+    if (at < 0) return;
+    ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[at].attrs), f + ": sb-errors.js is a plain synchronous script");
+    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR);
+    ok(firstArea > at, f + ": sb-errors.js comes before the first area script (" + (list[firstArea] || {}).src + ")");
+  });
+  ok(files(/^assets\/js\/.*\.js$/).filter((f) => /\bkind\s*:\s*kind\b/.test(read(f)) && /\bwithStatus\b/.test(read(f))).join() === "assets/js/sb-errors.js", "one classifier: only sb-errors.js defines kind + withStatus");
+}
+
+console.log("6. Weigh-in writes keep their HTTP status, and the weigh-in sheet has its rule and words");
+{
+  ["assets/js/weight-store.js", "assets/js/auth.js", "assets/js/profile-common.js"].forEach((f) => {
+    const src = read(f);
+    const bare = src.split("\n").map((l, i) => [i + 1, l]).filter(([, l]) => /throw\s+[\w.\[\]]+\.error\b/.test(l));
+    ok(!bare.length, f + ": every failed Supabase result is thrown with its status (sbErr / BMErrors.withStatus)" + (bare.length ? " (bare at line " + bare.map((x) => x[0]).join(", ") + ")" : ""));
+    ok(/function sbErr\(r\) \{ return window\.BMErrors \? window\.BMErrors\.withStatus\(r\) : Object\.assign\(r\.error, \{ status: r\.status \}\); \}/.test(src), f + ": sbErr hands over to BMErrors.withStatus, with the same rule inline");
+  });
+  // the pages that open BMMembers.logWeight load the weight rule and the weight words before the script that opens it
+  [["profile/index.html", "/assets/js/profile.js"], ["trending-weight-tracker/index.html", "/assets/js/weight-tracker.js"]].forEach(([f, opener]) => {
+    const list = scripts(read(f)), at = list.findIndex((s) => s.src === opener);
+    ["/assets/js/weight-validate.js", "/assets/js/weight-copy.js"].forEach((need) => {
+      const i = list.findIndex((s) => s.src === need);
+      ok(i >= 0 && i < at, f + ": " + need + " is loaded before " + opener);
+    });
+  });
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

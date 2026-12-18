@@ -12,6 +12,9 @@
   function writeLocal(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
   // the shared pager (assets/js/fetch-all.js, loaded by the page before this file); never a capped single query
   function fetchAll() { if (typeof window.BMFetchAll !== "function") throw new Error("fetch-all.js not loaded"); return window.BMFetchAll; }
+  // a failed Supabase result as an error with its HTTP status attached (sb-errors.js, C27), so callers can tell a
+  // refused value from a lost connection
+  function sbErr(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
   function fromRow(r) {
     return { id: r.id, date: r.logged_on, weight: +r.weight, unit: r.unit, note: r.note || "", tags: r.tags || [], edited: r.updated_at };
@@ -41,7 +44,7 @@
         c.from("saved_results").select("inputs, calculated_at").eq("calculator", "tdee").order("calculated_at", { ascending: false }).limit(1)
       ]);
     }).then(function (res) {
-      if (res[1].error) throw res[1].error;
+      if (res[1].error) throw sbErr(res[1]);
       S.entries = res[0].map(fromRow).sort(byDate);
       S.settings = res[1].data || {};
       var t = res[2] && !res[2].error && res[2].data && res[2].data[0];
@@ -74,7 +77,7 @@
     return S.A.client().then(function (c) {
       return parts.reduce(function (p, part) {
         return p.then(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
-          .then(function (r) { if (r.error) throw r.error; out = out.concat((r.data || []).map(fromRow)); });
+          .then(function (r) { if (r.error) throw sbErr(r); out = out.concat((r.data || []).map(fromRow)); });
       }, Promise.resolve());
     }).then(function () { if (S.A.xpCheck) S.A.xpCheck("Weight logged"); return merge(out); });   // test site: XP message
   };
@@ -89,7 +92,7 @@
       drop(); return Promise.resolve();
     }
     return S.A.client().then(function (c) { return c.from("weight_log").delete().eq("logged_on", date); }).then(function (r) {
-      if (r.error) throw r.error; drop();
+      if (r.error) throw sbErr(r); drop();
     });
   };
 

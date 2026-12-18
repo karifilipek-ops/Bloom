@@ -565,6 +565,107 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
   }
 
+  console.log("12. One weight rule, one date bound, and words that match the failure (W2: weight-validate.js, sb-errors.js)");
+  const VALIDATION = "That weight or date can’t be saved. Check it and try again.", FUTURE = "That date is in the future. Pick today or earlier.";
+  const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+  const sheetErr = async (p) => ((await p.locator("dialog.mb-sheet[open] .mb-err:not([hidden])").count()) ? (await p.textContent("dialog.mb-sheet[open] .mb-err")).trim() : "");
+  {
+    // a) the sheet: a value that rounds to 1500.0 gets the range words and never leaves the page; 44.0 lb is saved
+    const m = await member(b, { seed: "notToday" }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "1499.96"); await submitLog(p); await sleep(700);
+    const msg = await sheetErr(p), inv = await p.getAttribute("dialog.mb-sheet[open] input[name=w]", "aria-invalid"), desc = await p.getAttribute("dialog.mb-sheet[open] input[name=w]", "aria-describedby");
+    ok(msg === "Enter a weight between 44 and 1,499 lb." && !posts(m).length, "sheet, 1499.96 lb: '" + msg + "' and no POST (" + posts(m).length + ")");
+    ok(inv === "true" && desc === "mb-logerr" && (await p.getAttribute("dialog.mb-sheet[open] .mb-err", "id")) === "mb-logerr", "sheet, 1499.96 lb: the field is aria-invalid and described by the message");
+    await p.fill("dialog.mb-sheet[open] input[name=w]", "43.9"); await submitLog(p); await sleep(500);
+    ok(!posts(m).length && /between 44 and 1,499 lb/.test(await sheetErr(p)), "sheet, 43.9 lb: range words, no POST");
+    await p.click("dialog.mb-sheet[open] [data-u=kg]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "700.1"); await submitLog(p); await sleep(500);
+    ok(!posts(m).length && (await sheetErr(p)) === "Enter a weight between 20 and 700 kg.", "sheet, 700.1 kg: the kg range words, no POST");
+    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(1200);
+    const row = rowsFor(m.db, today())[0];
+    ok(posts(m).length === 1 && row && +row.weight === 44 && row.unit === "lb", "sheet, 44.0 lb: saved as 44 lb (" + JSON.stringify(row && { w: row.weight, u: row.unit }) + ")");
+    ok(!m.errors.length, "range checks: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // b) the database refuses: its check (23514) and its future-date guard get their own words, not "check your connection"
+    for (const [body, want, label] of [
+      [{ code: "23514", message: "new row for relation \"weight_log\" violates check constraint \"weight_log_weight_check\"", details: null, hint: null }, VALIDATION, "a check constraint (23514)"],
+      [{ code: "23514", message: "logged_on is in the future", details: null, hint: "logged_on_future" }, FUTURE, "the future-date guard (hint logged_on_future)"],
+      [{ code: "21000", message: "ON CONFLICT DO UPDATE command cannot affect row a second time", details: null, hint: null }, VALIDATION, "a date twice in one write (21000)"]]) {
+      const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 400, body } } }); const p = m.page;
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6"); await submitLog(p); await sleep(1100);
+      const msg = await sheetErr(p);
+      ok(msg === want, "sheet, " + label + ": '" + msg + "'");
+      ok(!/connection|constraint|relation|ON CONFLICT/i.test(msg), "sheet, " + label + ": no connection words and no server text");
+      ok(!/Try again/i.test(await p.textContent("dialog.mb-sheet[open] button[type=submit]")), "sheet, " + label + ": the button doesn't offer 'Try again' for a value the database would refuse again");
+      await m.ctx.close();
+    }
+    // a lost connection still says so
+    const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 503, body: { message: "down" } } } }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6"); await submitLog(p); await sleep(1100);
+    ok(/Check your connection/.test(await sheetErr(p)), "sheet, 503: the connection words stay (" + (await sheetErr(p)) + ")");
+    await m.ctx.close();
+  }
+  {
+    // c) Delete refused by the database: its words, and the entry is still there
+    const m = await member(b, { seed: "established", fail: { "weight_log:DELETE": { count: 1, status: 400, body: { code: "22P02", message: "invalid input syntax for type date", details: null, hint: null } } } }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.click("dialog.mb-sheet[open] [data-act=del]"); await p.click("dialog.mb-sheet[open] [data-act=del]"); await sleep(1100);
+    ok((await sheetErr(p)) === VALIDATION && rowsFor(m.db, today()).length === 1, "sheet Delete refused (22P02): '" + (await sheetErr(p)) + "', entry kept");
+    await m.ctx.close();
+  }
+  {
+    // d) the tracker's own past rows, signed in (Logbook > Import previous weigh-ins): the future-date guard's words in the toast
+    const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 400, body: { code: "23514", message: "violates check constraint", hint: "logged_on_future" } } } }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    const row = p.locator("form[data-form=past] .wt-pastrow").first();
+    await row.locator("input[type=date]").fill(day(50)); await row.locator("input").nth(1).fill("209.1");
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(1100);
+    const t = (await p.textContent(".bm-toast")).trim();
+    ok(t === FUTURE && !rowsFor(m.db, day(50)).length, "tracker past rows, future-date guard: toast '" + t + "', nothing saved");
+    ok(!m.errors.length, "tracker past rows: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // e) the local log form and past rows (signed out, saved on this device): the same rule, said, and nothing dropped
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { signedIn: false, local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    if (!(await p.locator("#wt-weight").count())) { await p.click("[data-act=log-open]"); await sleep(400); }
+    const stored = () => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+    const logErr = async () => (await p.textContent("form[data-form=log] .pf-err")).trim();
+    await p.fill("#wt-weight", "1500"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
+    ok((await logErr()) === "Enter a weight between 44 and 1,499 lb." && (await p.getAttribute("#wt-weight", "aria-invalid")) === "true", "local log form, 1500 lb: range words, field marked invalid");
+    await p.fill("#wt-weight", ""); await p.click("form[data-form=log] button[type=submit]"); await sleep(300);
+    ok((await logErr()) === "Enter a weight.", "local log form, empty: 'Enter a weight.'");
+    await p.fill("#wt-weight", "182.4"); await p.fill("#wt-date", "1999-12-31"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
+    ok((await logErr()) === VALIDATION && (await stored()).length === 1, "local log form, 1999-12-31: '" + (await logErr()) + "', nothing saved");
+    // past rows: one good row and one out-of-range row -> the bad row is named, every value stays, nothing is saved
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    const rows = p.locator("form[data-form=past] .wt-pastrow");
+    await rows.nth(0).locator("input[type=date]").fill(day(5)); await rows.nth(0).locator("input").nth(1).fill("208.2");
+    await rows.nth(1).locator("input[type=date]").fill(day(6)); await rows.nth(1).locator("input").nth(1).fill("2000");
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(500);
+    const pe = (await p.textContent("form[data-form=past] .pf-err")).trim();
+    ok(pe === "Row 2: pick a date on or before today and a weight between 44 and 1,499 lb.", "past rows, row 2 at 2000 lb: '" + pe + "'");
+    ok((await rows.nth(0).locator("input").nth(1).inputValue()) === "208.2" && (await rows.nth(1).locator("input").nth(1).inputValue()) === "2000" && (await stored()).length === 1,
+      "past rows: every typed value stays and nothing is saved");
+    ok((await rows.nth(1).locator("input").nth(1).getAttribute("aria-invalid")) === "true" && !(await rows.nth(0).locator("input").nth(1).getAttribute("aria-invalid")), "past rows: only the bad field is marked invalid");
+    await rows.nth(1).locator("input").nth(1).fill("207.9"); await p.click("form[data-form=past] button[type=submit]"); await sleep(700);
+    const after = await stored();
+    ok(after.length === 3 && after.some((e) => e.date === day(6) && e.weight === 207.9), "past rows fixed: both saved (" + after.length + " on this device)");
+    // all rows empty: said, not silent
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(300);
+    ok((await p.textContent("form[data-form=past] .pf-err")).trim() === "Enter a weight.", "past rows, all empty: 'Enter a weight.' (was silent)");
+    ok(!m.errors.length, "local forms: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

@@ -76,6 +76,9 @@ window.BM_WEIGHT_COPY = {
   enterWeight: "Enter a weight.",
   futureDate: "That date is in the future.",
   saveFailed: "Couldn’t save just now. Try again.",
+  // the database refused the value or the date (BMMembers.errText picks these; a lost connection keeps the message above)
+  errValidation: "That weight or date can’t be saved. Check it and try again.",
+  errFuture: "That date is in the future. Pick today or earlier.",
   notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
 
   // tags (keys are stored; labels can change freely)
@@ -90,6 +93,9 @@ window.BM_WEIGHT_COPY = {
   addRow: "Add another row",
   saveRows: "Save these",
   rowsSaved: function (n) { return n === 1 ? "1 weigh-in saved." : n + " weigh-ins saved."; },
+  pastRowBad: function (row, u) {                          // the first row that can't be saved; = BMWeightValidate.okDate and BOUNDS
+    return "Row " + row + ": pick a date on or before today and a weight between " + (u === "kg" ? "20 and 700 kg." : "44 and 1,499 lb.");
+  },
   importTitle: "Import a CSV or Apple Health",
   importHealth: "From Apple Health: open the Health app, tap your picture (top right), then Export All Health Data. Save it to Files, tap the zip to unzip it, then choose export.xml here.",
   importReading: function (p) { return "Reading your Apple Health export… " + p + "%"; },

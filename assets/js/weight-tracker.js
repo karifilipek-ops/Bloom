@@ -316,7 +316,7 @@
       var x = days[d]; return { date: d, weight: Math.round((x.u === "kg" ? x.kg : x.kg / LB) * 10) / 10, unit: x.u };
     });
     if (!add.length) { render(); A.toast(raw && !keys.length ? C.hkBad : C.hkNone); return; }
-    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function () { A.toast(C.saveFailed); });
+    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
   }
 
   // c. past weigh-ins + CSV import
@@ -324,7 +324,7 @@
     var rows = "";
     for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
-      '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + "</button></div></form>" +
+      '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + '</button></div><p class="pf-err" role="alert" hidden></p></form>' +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
       '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain,.xml,text/xml,application/xml,.zip,application/zip" id="wt-file" hidden></label>' +
       '<p class="pf-note wt-hk">' + esc(C.importHealth) + "</p>" + (ui.impMsg ? '<p class="pf-note wt-impmsg" role="status">' + esc(ui.impMsg) + "</p>" : "") +
@@ -562,11 +562,23 @@
 
   // ---------- actions ----------
   function setErr(form, msg) { var e = form.querySelector(".pf-err"); if (e) { e.hidden = !msg; e.textContent = msg || ""; } }
+  // a failed save or delete in words: the database refused the weight or date (BMMembers.errText, C27), else `fallback`
+  function failText(e, fallback) { return M && M.errText ? M.errText(e, fallback) : fallback; }
+  // one field's state for assistive tech: invalid fields point at the form's message
+  function markBad(form, els) {
+    var er = form.querySelector(".pf-err");
+    form.querySelectorAll("input[aria-invalid]").forEach(function (x) { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); });
+    els.forEach(function (el) { if (!el) return; el.setAttribute("aria-invalid", "true"); if (er) { if (!er.id) er.id = "wt-err-" + form.dataset.form; el.setAttribute("aria-describedby", er.id); } });
+  }
   function saveLog(form) {
-    var date = form.querySelector("#wt-date").value, w = parseFloat(form.querySelector("#wt-weight").value);
-    if (!V.validWeight(w, unit)) return setErr(form, C.enterWeight);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return setErr(form, C.enterWeight);
-    if (date > today()) return setErr(form, C.futureDate);
+    var wEl = form.querySelector("#wt-weight"), date = form.querySelector("#wt-date").value, raw = wEl.value, w = V.parseWeight(raw);
+    markBad(form, []);
+    // the one weight rule (weight-validate.js): lb 44-1,499.9, kg 20-700 on the rounded value; dates 2000-01-01 to today
+    if (!String(raw).trim()) { markBad(form, [wEl]); return setErr(form, C.enterWeight); }
+    if (!V.validWeight(w, unit)) { markBad(form, [wEl]); return setErr(form, C.weightRange(unit)); }
+    if (V.validDate(date) && date > today()) return setErr(form, C.futureDate);
+    if (!V.okDate(date, today())) return setErr(form, C.errValidation);
+    w = V.round1(w);
     var tags = (S.find(date) || {}).tags || [];             // tags from before notes were plain text: kept as they were
     var note = (form.querySelector("#wt-notetext") || {}).value || "";
     var existed = !!S.find(date), hasNote = !!(note.trim() || tags.length);
@@ -577,17 +589,25 @@
       if (hasNote && S.mode === "account" && !S.settings.notes_notice_seen) { ui.notice = true; S.saveSettings({ notes_notice_seen: true }).catch(function () {}); }
       render(); if (av) av.happy();
       A.toast(existed ? C.updated : C.saved);
-    }).catch(function () { btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, C.saveFailed); });
+    }).catch(function (e) { btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, failText(e, C.saveFailed)); });
   }
   function savePast(form) {
-    var list = [];
-    form.querySelectorAll(".wt-pastrow").forEach(function (r) {
-      var d = r.children[0].value, w = parseFloat(r.children[1].value);
-      if (T.validDate(d) && d <= today() && V.validWeight(w, unit)) list.push({ date: d, weight: w, unit: unit, note: (S.find(d) || {}).note || "", tags: (S.find(d) || {}).tags || [] });
+    // every filled row must pass the weight rule and the date bound; one that doesn't stops the save and is named,
+    // and every typed value stays where it is (nothing is dropped without a word)
+    var list = [], bad = [], badEls = [], t = today();
+    form.querySelectorAll(".wt-pastrow").forEach(function (r, i) {
+      var dEl = r.children[0], wEl = r.children[1], d = dEl.value, raw = wEl.value, w = V.parseWeight(raw);
+      if (!d && !String(raw).trim()) return;                 // an empty row
+      var dOk = V.okDate(d, t), wOk = V.validWeight(w, unit);
+      if (dOk && wOk) list.push({ date: d, weight: V.round1(w), unit: unit, note: (S.find(d) || {}).note || "", tags: (S.find(d) || {}).tags || [] });
+      else { bad.push(i + 1); if (!dOk) badEls.push(dEl); if (!wOk) badEls.push(wEl); }
     });
-    if (!list.length) return;
+    markBad(form, badEls);
+    if (bad.length) { setErr(form, C.pastRowBad(bad[0], unit)); if (badEls[0]) badEls[0].focus(); return; }
+    if (!list.length) { setErr(form, C.enterWeight); return; }
+    setErr(form, "");
     S.upsert(list).then(function () { ui.pastRows = 3; ui.pastOpen = false; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); })
-      .catch(function () { A.toast(C.saveFailed); });
+      .catch(function (e) { A.toast(failText(e, C.saveFailed)); });
   }
   function saveGoal(form) {
     var mode = ui.formMode || lockedMode() || goalNumbers().mode || "lose", trend = Math.round(fromKg(res.trend) * 10) / 10;
@@ -616,13 +636,13 @@
     bad(null, "");
     S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
       .catch(function (err) {                              // the database's own number checks: say what to fix, not "try again"
-        var code = err && err.code;
-        setErr(form, code === "23514" || code === "22P02" ? (mode === "maintain" ? C.rangeBad : C.weightRange(unit)) : C.saveFailed);
+        var k = M && M.errKind ? M.errKind(err) : "network";
+        setErr(form, k === "validation" ? (mode === "maintain" ? C.rangeBad : C.weightRange(unit)) : C.saveFailed);
       });
   }
   function clearGoal() {
     S.saveSettings({ goal_mode: null, weight_goal: null, goal_start: null, milestone_step: null, goal_range_low: null, goal_range_high: null })
-      .then(function () { ui.goalEdit = false; render(); A.toast(C.goalRemoved); }).catch(function () { A.toast(C.saveFailed); });
+      .then(function () { ui.goalEdit = false; render(); A.toast(C.goalRemoved); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
   }
   function exportCsv() {
     if (!S.entries.length) return A.toast(C.exportEmpty);
@@ -793,7 +813,7 @@
     if (act === "import") {
       var list = importEntries();
       list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
-      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
+      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
     }
     if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
@@ -803,7 +823,7 @@
     if (act === "del") { ui.confirmDel = b.dataset.date; render(); }
     if (act === "del-no") { ui.confirmDel = null; render(); }
 
-    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
+    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function (e) { b.disabled = false; A.toast(failText(e, C.saveFailed)); }); }
     if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });

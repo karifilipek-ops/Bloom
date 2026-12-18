@@ -53,11 +53,13 @@
     root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
 
   // ---------- the profile row ----------
+  // a failed Supabase result as an error with its HTTP status attached (BMErrors.withStatus, sb-errors.js, C27)
+  function sbErr(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function loadProfile(A) {
     return A.client().then(function (c) {
       return c.from("profiles").select("display_name, character, weight_goal, weight_goal_unit, seen_stats, goal_mode, goal_range_low, goal_range_high").maybeSingle();
     }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw sbErr(r);
       return r.data || { display_name: null, character: {}, weight_goal: null, weight_goal_unit: null, seen_stats: [] };
     });
   }
@@ -66,7 +68,7 @@
     Object.keys(patch).forEach(function (k) { row[k] = patch[k]; });
     return A.client().then(function (c) {
       return c.from("profiles").upsert(row, { onConflict: "user_id" });
-    }).then(function (r) { if (r.error) throw r.error; if (A.xpCheck) A.xpCheck("Profile created"); });   // test site: first save earns XP
+    }).then(function (r) { if (r.error) throw sbErr(r); if (A.xpCheck) A.xpCheck("Profile created"); });   // test site: first save earns XP
   }
 
   // ---------- the animated character ----------

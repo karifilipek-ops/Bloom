@@ -39,5 +39,72 @@ console.log("3. auth.js keeps the same bounds inline (pages without weight-valid
   ok(/Math\.round\(w \* 10\) \/ 10/.test(src.slice(at - 300, at)), "auth.js rounds to one decimal before checking, like validWeight");
 }
 
+console.log("4. plausible(): a weigh-in worth a second look (trend or last weigh-in as the reference)");
+{
+  const LB = 0.45359237, kg = (lb) => lb * LB;
+  ok(V.KG_PER_LB === require("../assets/js/trend.js").KG_PER_LB, "KG_PER_LB equals trend.js's");
+  const j = V.plausible(kg(220), kg(200), null, "lb");
+  ok(j && j.kind === "jump" && Math.abs(j.diffKg - kg(20)) < 1e-9, "220 lb against a 200 lb trend: jump of +20 lb (" + JSON.stringify(j) + ")");
+  const down = V.plausible(kg(180), kg(200), null, "lb");
+  ok(down && down.kind === "jump" && down.diffKg < 0, "180 lb against 200 lb: a jump down too");
+  ok(V.plausible(kg(201), kg(200), null, "lb") === null, "201 lb against 200 lb: null");
+  const u = V.plausible(kg(90.7), 90.7, null, "lb");
+  ok(u && u.kind === "unit" && u.suggestUnit === "kg" && u.value === 90.7, "90.7 typed in lb against a 90.7 kg trend: unit, suggest kg, value 90.7 (" + JSON.stringify(u) + ")");
+  const u2 = V.plausible(200, kg(200), null, "kg");
+  ok(u2 && u2.kind === "unit" && u2.suggestUnit === "lb" && u2.value === 200, "200 typed in kg against a 200 lb trend: unit, suggest lb (" + JSON.stringify(u2) + ")");
+  // the limit is max(2.5 kg, 4 x swing)
+  ok(V.plausible(80 + 2.4, 80, null, "kg") === null && V.plausible(80 + 2.6, 80, null, "kg").kind === "jump", "no swing yet: 2.4 kg is fine, 2.6 kg is a jump (2.5 kg floor)");
+  ok(V.plausible(80 + 3.9, 80, 1, "kg") === null && V.plausible(80 + 4.1, 80, 1, "kg").kind === "jump", "a 1 kg swing: the limit is 4 kg");
+  ok(V.plausible(80 + 2.6, 80, 0.3, "kg").kind === "jump", "a small swing (0.3 kg) never lowers the limit below 2.5 kg");
+  // the unit check needs the other reading within 3% AND the typed one more than 15% off
+  ok(V.plausible(kg(93), 90.7, null, "lb").kind === "unit", "93 lb against 90.7 kg: within 3% read as kg, so unit");
+  ok(V.plausible(kg(95), 90.7, null, "lb").kind !== "unit", "95 lb against 90.7 kg: 4.7% off read as kg, so not unit (a jump)");
+  ok(V.plausible(kg(200), kg(200), null, "lb") === null, "the same as the trend: null");
+  ok([[NaN, 80], [80, NaN], [80, null], [0, 80], [80, 0], [-5, 80]].every(([a, b]) => V.plausible(a, b, null, "kg") === null), "no usable weight or reference: null");
+  ok(V.plausible(kg(90.7), 90.7, null).kind === "jump", "unit not given: no unit check, only the jump check");
+}
+
+console.log("5. Dates: the person's own today, real calendar dates, 2000-01-01 to today");
+{
+  ok(V.MIN_DATE === "2000-01-01", "MIN_DATE is 2000-01-01 (weight_log_logged_on_check)");
+  ok(V.localToday(new Date(2026, 11, 18, 23, 59)) === "2026-12-18" && V.localToday(new Date(2026, 0, 1, 0, 0)) === "2026-01-01", "localToday uses the local calendar day, not UTC");
+  const d = new Date(); const want = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  ok(V.localToday() === want, "localToday() with no argument is today here (" + want + ", TZ=" + (process.env.TZ || "system") + ")");
+  ok(["2026-02-28", "2024-02-29", "2000-01-01"].every(V.validDate), "real dates are valid");
+  ok(["2026-02-29", "2026-04-31", "2026-13-01", "2026-00-10", "26-01-01", "2026-1-1", "", null, 20260101].every((s) => !V.validDate(s)), "impossible or badly written dates are not");
+  const T = "2026-12-18";
+  ok(V.okDate("2026-12-18", T) && V.okDate("2000-01-01", T) && V.okDate("2026-12-17", T), "today, 2000-01-01 and yesterday are ok");
+  ok(!V.okDate("2026-12-19", T) && !V.okDate("1999-12-31", T) && !V.okDate("2026-04-31", T), "tomorrow, before 2000 and impossible dates are not");
+  ok(V.okDate(want) && !V.okDate("2999-01-01"), "okDate without today uses localToday()");
+  const r = { date: "2026-12-01", weight: 180, unit: "lb" };
+  ok(V.rowOk(r, T) && V.rowOk({ date: T, weight: 80.5, unit: "kg" }, T), "rowOk: a good row in lb and in kg");
+  ok(![null, {}, { ...r, unit: "st" }, { ...r, weight: 1500 }, { ...r, weight: "180" }, { ...r, date: "2026-12-19" }, { ...r, date: "1999-12-31" }, { ...r, date: "2026-02-30" }].some((x) => V.rowOk(x, T)),
+    "rowOk: no row with a bad unit, weight, future, pre-2000 or impossible date");
+  const trend = require("../assets/js/trend.js");
+  ok(["2026-02-28", "2024-02-29", "2026-02-29", "2026-04-31", "x"].every((s) => V.validDate(s) === trend.validDate(s)), "validDate agrees with trend.js's validDate");
+}
+
+console.log("6. auth.js's localRowOk: the same rule, inline where weight-validate.js isn't loaded");
+{
+  const src = fs.readFileSync(path.join(__dirname, "../assets/js/auth.js"), "utf8");
+  const marker = "/* first date: keep equal to weight-validate.js */";
+  const at = src.indexOf(marker);
+  ok(at >= 0 && src.indexOf(marker, at + 1) < 0, "auth.js has the first-date marker exactly once");
+  const m = /^ "(\d{4}-\d{2}-\d{2})"/.exec(src.slice(at + marker.length));
+  ok(!!m && m[1] === V.MIN_DATE, "auth.js's inline first date (" + (m && m[1]) + ") equals BMWeightValidate.MIN_DATE");
+  const fn = /function localRowOk\(r\) \{\n\s*if \(window\.BMWeightValidate && window\.BMWeightValidate\.rowOk\) return window\.BMWeightValidate\.rowOk\(r, localToday\(\)\);/.test(src);
+  ok(fn, "auth.js's localRowOk hands over to BMWeightValidate.rowOk when the page loads it");
+  // run auth.js's inline rule (without weight-validate.js) and the shared one on the same rows
+  const start = src.indexOf("  function validDay(s) {"), end = src.indexOf("  function localWeighins()");
+  const body = src.slice(start, end);
+  const make = (withV) => new Function("window", body + "; return localRowOk;")(withV ? { BMWeightValidate: V } : {});
+  const inline = make(false), shared = make(true), t = V.localToday();
+  const rows = [{ date: t, weight: 180, unit: "lb" }, { date: "2000-01-01", weight: 44, unit: "lb" }, { date: "1999-12-31", weight: 180, unit: "lb" },
+    { date: "2026-02-30", weight: 80, unit: "kg" }, { date: "2999-01-01", weight: 80, unit: "kg" }, { date: t, weight: 700.04, unit: "kg" },
+    { date: t, weight: 700.1, unit: "kg" }, { date: t, weight: 1499.96, unit: "lb" }, { date: t, weight: "80", unit: "kg" }, { date: t, weight: 80, unit: "st" }, null];
+  const a = rows.map(inline), b = rows.map(shared), c = rows.map((r) => V.rowOk(r));
+  ok(JSON.stringify(a) === JSON.stringify(c) && JSON.stringify(b) === JSON.stringify(c), "inline, handed-over and BMWeightValidate.rowOk agree on " + rows.length + " rows (" + c.map(Number).join("") + ")");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
