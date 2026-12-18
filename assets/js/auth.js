@@ -725,7 +725,7 @@
   function mmss(ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function siHTML(m) {
     var id = "bm-si-" + m.id, h = "", open = IN_APP || em.open || em.step === 2;
-    if (IN_APP) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";
+    if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
     else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
     if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
       '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';

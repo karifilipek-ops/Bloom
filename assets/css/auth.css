@@ -113,7 +113,7 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 }
 .bm-si-input::placeholder { color: var(--si-soft); }
 .bm-si-input[aria-invalid="true"] { border: 2px solid var(--si-red); background: #fff8f9; }
-.bm-si-code { font-size: 30px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
+.bm-si-code { font-size: 28px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
 .bm-si-sent { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.3; color: var(--si-soft); overflow-wrap: anywhere; }
 .bm-si-sent b { font-weight: 400; color: var(--si-ink); }
 .bm-si-err { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.25; color: var(--si-red); }
@@ -132,7 +132,7 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 .bm-legal a { position: relative; display: inline-block; color: var(--si-ink); text-decoration: underline; text-underline-offset: 3px; }
 .bm-legal a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: 48px; transform: translate(-50%, -50%); }
 .bm-signin :is(.bm-si-alt, .bm-si-go, .bm-si-input, .bm-si-link, .bm-legal a):focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
-@media (max-width: 480px) { .bm-si-input { font-size: 24px; } .bm-si-code { font-size: 30px; } }
+@media (max-width: 480px) { .bm-si-input { font-size: 24px; } .bm-si-code { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .bm-si-alt, .bm-si-go { transition: none; } }
 /* where it sits */
 .bm-acct-menu .bm-signin { width: 288px; max-width: 100%; }

@@ -208,8 +208,11 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const m = await visit(b, { ua: UA.instagram }); const p = m.page;
     await settle(p, BASE + CALC); await calcAndSave(p);
     ok(!(await googleShown(p, "dialog.mb-sheet[open]")), "the save sheet has no Google button in Instagram");
+    const note = await p.evaluate(() => (document.querySelector("dialog.mb-sheet[open] .bm-si-note") || {}).textContent || "");
+    ok(note === "Google sign-in doesn\u2019t work inside Instagram\u2019s browser. Sign in with your email instead: we\u2019ll send you a 6-digit code." && !!(await p.$('dialog.mb-sheet[open] [data-si="copy"]')), "step 1 explains the in-app browser by name and keeps 'Copy link' as a secondary link");
     ok(await sendCode(p, "dialog.mb-sheet[open]", "new@example.com"), "Send code: step 2, the code field has focus " + (await p.evaluate(() => document.activeElement && document.activeElement.name)));
     ok(await p.evaluate(() => document.activeElement && document.activeElement.autocomplete === "one-time-code"), "focus moved to the code field");
+    ok(!(await p.$("dialog.mb-sheet[open] .bm-si-note")), "step 2 drops the in-app explanation: the code is what matters");
     ok(m.otp.length === 1 && !/redirect/i.test(m.otp[0]) && /"create_user":true/.test(m.otp[0]), "one OTP request, shouldCreateUser, no redirect link (" + m.otp[0] + ")");
     await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
     await p.click('dialog.mb-sheet[open] [data-si="verify"]');
