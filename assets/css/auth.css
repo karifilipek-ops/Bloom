@@ -141,3 +141,7 @@ html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; t
 dialog.mb-sheet .bm-signin { margin-top: 18px; }
 .pf-signin .bm-signin { max-width: 380px; margin: 0 auto; }
 .wt-where .bm-signin { flex: 1 1 100%; max-width: 420px; }
+
+/* A3b: invisible 48x48 hit areas on the sign-in tab (DESIGN.md gap 5) and Google's button. Nothing looks different. */
+.bm-acct-btn, .bm-google { position: relative; }
+.bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
