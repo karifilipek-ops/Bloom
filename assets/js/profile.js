@@ -189,7 +189,7 @@
     }).then(function (res) {
       if (res[0].error) throw res[0].error;
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
-      data = { rows: res[0].data || [] }; data.capped = data.rows.length >= SAVED_CAP; prof = res[1]; state = "ready";
+      data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
     });
   }
 
@@ -445,7 +445,8 @@
     var vs = views().filter(function (v) { return filter === "all" || CALC[v.key].group === filter; }), h = '<h1 class="mb-title">Saved results</h1>';
     h += '<div class="mb-seg" role="group" aria-label="Show">' + [["all", "All"], ["nutrition", "Nutrition"], ["training", "Training"]].map(function (f) {
       return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
-    if (data.capped) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
+    // only while the list is at the cap (after a delete, what is left is everything there is)
+    if (data.rows.length >= SAVED_CAP) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
     var month = null, open = false;
     vs.forEach(function (v) {
       var m = v.date.toLocaleDateString("en-US", { month: "long", year: v.date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });

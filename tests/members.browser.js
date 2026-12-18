@@ -450,6 +450,18 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, n + " saved results: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // exactly 1,000 (the cap): the note shows; after deleting one, 999 are all there is, so the note goes
+    {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1000); return s; }, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
+      ok(await p.locator(".pf-capnote").count() === 1, "1,000 saved results: the note shows");
+      await p.click(".mb-row[data-res]"); await sleep(400);
+      await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1100);
+      const left = await p.locator(".mb-row[data-res]").count(), note = await p.locator(".pf-capnote").count();
+      ok(left === 999 && note === 0, "after deleting one of 1,000 saved results: 999 listed and no 'Showing your latest 1,000' note (" + left + " listed, " + note + " note)");
+      ok(!m.errors.length, "delete at the cap: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   await b.close();
