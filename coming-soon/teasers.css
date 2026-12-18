@@ -1,0 +1,76 @@
+/* Load after the existing Supplement Research Index stylesheet on these two teaser pages. */
+main[data-preview-tool] .pitch{
+ max-width:20.7em;line-height:1.2;margin:clamp(12px,1.7svh,18px) auto 0;text-wrap:balance
+}
+main[data-preview-tool] .deck text{font-family:VT323,monospace;font-weight:400}
+@media(max-height:760px){
+ main[data-preview-tool] .pitch{margin-top:9px}
+}
+@media(max-height:630px){
+ main[data-preview-tool] .pitch{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .needle{transform-origin:32px 29px;animation:bm-dial 4.2s ease-in-out infinite}
+ .trend-draw{stroke-dasharray:1;animation:bm-plot 1.03s cubic-bezier(.24,.62,.28,1) .42s backwards}
+ .done-check,.big-check{transform-box:fill-box;transform-origin:center;animation:bm-check .31s cubic-bezier(.2,.8,.4,1.3) backwards}
+ .big-check{animation-delay:.25s}
+ .c0{animation-delay:.48s}.c1{animation-delay:.68s}.c2{animation-delay:.88s}
+ .xp-fill,.check-progress{transform-box:fill-box;transform-origin:left center}
+ .check-progress{animation:bm-goal .6s steps(3,end) .35s backwards}
+ .xp-fill{animation:bm-xp .48s ease-out .95s backwards}
+}
+@keyframes bm-check{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@keyframes bm-xp{from{transform:scaleX(.48)}}
+@keyframes bm-goal{from{transform:scaleX(0)}}
+@keyframes bm-plot{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bm-dial{0%,64%,100%{transform:rotate(0)}35%{transform:rotate(-44deg)}52%{transform:rotate(6deg)}}
+
+/* Both descriptive paragraphs stay together on the shared home transition. */
+main[data-preview-tool] .pitch-more{margin:.7em auto 0;text-wrap:balance}
+main[data-preview-tool] #landing{min-height:min(94svh,940px);padding-block:max(clamp(16px,2.65svh,34px),env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}
+main[data-preview-tool] .presentation{padding-block:clamp(14px,2.35svh,26px) 6px}
+main[data-preview-tool] #construction{width:clamp(112px,15svh,152px);margin-bottom:clamp(10px,1.45svh,20px)}
+main[data-preview-tool] .peek{margin-top:clamp(17px,2.5svh,32px)}
+main[data-preview-tool] .all{margin-top:clamp(16px,2svh,26px)}
+main[data-preview-tool] figcaption{margin-top:9px}
+main[data-preview-tool="trending-weight-tracker"]{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+.weight-guide{
+ margin:0 auto;width:min(788px,calc(100% - 48px));padding:18px 19px 20px;
+ background:white;color:#424159;border:2px solid #1d1b2e;border-radius:16px;
+ box-shadow:0 5px 0 #bcb2f6;text-align:left;line-height:1.5;letter-spacing:.045em;font-size:1.125rem
+}
+.weight-guide h2{margin:0 0 11px;color:#1d1b2e;font:inherit;font-size:1.45rem;line-height:1.12;letter-spacing:.1em;text-transform:uppercase;text-shadow:.07em .07em 0 #c9c6ec}
+.weight-guide ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.weight-guide li{position:relative;padding-left:29px}
+.weight-guide strong{color:#1d1b2e;font-weight:400}
+.weight-guide li::before,.weight-guide li::after{content:"";position:absolute;display:block}
+.weight-guide li::before{box-sizing:border-box;left:1px;top:.235em;width:16px;height:16px;background:#c1b7f7;border:1.5px solid #8775d0;border-radius:5px;box-shadow:inset 0 -2px #aa9cee}
+.weight-guide li::after{box-sizing:border-box;left:6px;top:calc(.235em + 3px);width:6px;height:10px;border:solid #7660c9;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media(max-width:600px){
+ .weight-guide{width:calc(100% - 32px);line-height:1.3;letter-spacing:.015em;padding:17px 16px 19px;font-size:1.16rem}
+ .weight-guide li{padding-left:26px}
+ .weight-guide ul{gap:15px}
+ .weight-guide h2{margin-bottom:15px}
+}
+@media(max-height:760px){
+ main[data-preview-tool] #landing{padding-block:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
+ main[data-preview-tool] .presentation{padding-block:10px 2px}
+ main[data-preview-tool] #construction{width:96px;margin-bottom:8px}
+ main[data-preview-tool] .pitch{line-height:1.12;font-size:1.14rem}
+ main[data-preview-tool] .pitch-more{margin-top:.55em}
+ main[data-preview-tool] .peek{margin-top:15px}
+ main[data-preview-tool] .all{margin-top:13px}
+ main[data-preview-tool] figcaption{margin-top:6px}
+ main[data-preview-tool] .alltools{min-height:44px;padding-block:9px}
+}
+@media(max-height:630px){
+ main[data-preview-tool] #landing{padding-block:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
+ main[data-preview-tool] #construction{width:76px;margin-bottom:6px}
+ main[data-preview-tool] .presentation{padding-block:6px 0}
+ main[data-preview-tool] .pitch{font-size:1.085rem;line-height:1.09}
+ main[data-preview-tool] .pitch-more{margin-top:.4em}
+ main[data-preview-tool] .title{font-size:2.67rem}
+ main[data-preview-tool] figcaption{margin-top:4px}
+ main[data-preview-tool] .all{margin-top:10px}
+ main[data-preview-tool] .peek{margin-top:10px}
+}
