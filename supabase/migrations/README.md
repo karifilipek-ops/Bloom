@@ -6,7 +6,10 @@ Rules for every file:
 - a unique 14-digit version prefix, then `_name.sql` (lower case, digits and underscores);
 - idempotent (safe to run again) and applied in one transaction (the Supabase CLI wraps each file in one);
 - never refuses by environment, has no invite gate and never calls `cron.schedule` (schedulers live outside migrations);
-- a file that creates a health table ends with the guarded consent attach block.
+- a file that creates a health table ends with the guarded consent attach block;
+- a Habits file that adds a function ends with a copy of the closing grants block from `20261220000900_habits_ops.sql`
+  (with the function added to its client list if pages call it). Rollback of the Habits files:
+  `supabase/rollback/habits_down.sql`.
 
 The table lists the files in version order. It is the manifest: the sorted file list must equal it.
 
@@ -19,9 +22,13 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261219000000 | 20261219000000_weight_log_guards.sql | W9 | weight_log_date_guard: refuses weigh-ins dated after tomorrow (UTC), 23514 with hint logged_on_future; the only weight_log date trigger |
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
+| 20261220000500 | 20261220000500_habits_access.sql | H7 | Who may use Habits: habit_config (mode off/testers/members/everyone, starts off), habit_testers, habit_access_ok_id/habit_access_ok, habit_status |
+| 20261220000600 | 20261220000600_habits.sql | H7 (H1, H3, H4, H5) | Habits tables, own-rows-with-access policies, client and service functions, habit_require_user, habit_cleanup |
+| 20261220000700 | 20261220000700_habits_xp.sql | H7 (H4, H10) | XP and levels (policy 1): awards, weekly bonus, the recalculation triggers |
+| 20261220000800 | 20261220000800_habits_xp_rewards.sql | H7 | XP for weight, measurements, profile and first result (policy 2): triggers only, nothing stored outside the Habits mode |
+| 20261220000900 | 20261220000900_habits_ops.sql | H7 (H6, H11) | habit_rate limits, habit_ops_status (reads the marker), habit_launch_stats, and last the closing grants for every habit_ function |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
 20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
-20261220000400 (progress photos and measurements), 20261220000500 to 20261220000900 (Habits: access, habits, XP,
-XP rewards, ops) and 20261220001000 (delete_my_account v3). A file not in the manifest takes the next free version
+20261220000400 (progress photos and measurements) and 20261220001000 (delete_my_account v3). A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.
