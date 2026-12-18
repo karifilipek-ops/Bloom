@@ -1,0 +1,273 @@
+{
+  "about": [
+    "Progress photos fix-to-test map, read by tests/photos-coverage.check.mjs (run it after the suites; it reads their test-output logs).",
+    "Each fix of the photos plan is F<part>.<n>, numbered in the order of that part's Fixes list. Its value lists the named checks that prove it: suite is the log name (the run-suite name in package.json, or the run-browser suite name), name the check's text after 'ok'.",
+    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed."
+  ],
+  "fixes": {
+    "F12.2": [
+      {
+        "suite": "fake-supabase",
+        "name": "a read of 1,500 measurements without a range returns 1,000 (maxRows default 1000)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "with maxRows 500 the same read returns 500"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "Range 1000-1499 returns 500 rows with content-range 1000-1499/*"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an or=(measured_on.gt.X,and(measured_on.eq.X,id.gt.Y)) cursor returns exactly the rows after (X, Y)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert on (user_id, kind, side, measured_on) keeps the left and right readings of one day"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a null side is one value (nulls not distinct): the second waist reading of the day updates the first"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "makeDb() has photo_consents and health_consents"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "two upserts of photo_consents (versions a, then b) leave one row, version b"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "health_consents is unique on user_id too"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "list returns names relative to the prefix"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "each entry has created_at and metadata.size"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "limit and offset page through the folder (offset 200 starts at f200.jpg)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "sortBy created_at desc puts the newest first"
+      }
+    ],
+    "F12.3": [
+      {
+        "suite": "fake-supabase",
+        "name": "two signings of the same path give different, increasing tokens"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "batch signing gives fresh tokens too, and another account's path is not found"
+      }
+    ],
+    "F12.4": [
+      {
+        "suite": "fake-supabase",
+        "name": "db.member unset: member_me returns {member: true, tester: true}"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "db.member false: member_me returns member false (tester follows db.tester)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext['rpc/member_me'] = 1: the first call answers 503, the second answers normally"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "flipping db.member between two calls changes the answer"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: a members-only table reads []"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: a write is 403 42501 and nothing is written"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: Storage list returns []"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: Storage upload is 403"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: batch and single signing are 403"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: Storage delete is 403 and the file stays"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: the photo rpcs answer 403 42501"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: delete_my_account still works (SECURITY DEFINER) and clears the account's rows"
+      }
+    ],
+    "F12.5": [
+      {
+        "suite": "fake-supabase",
+        "name": "consent:false: save_progress_photo answers P0001 consent_required with no consent rows, and saves nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "consent:false: a measurement insert without health consent is refused"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a photo still needs the photo_consents row too"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "with both consent rows save_progress_photo succeeds"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "by default consent is given and nothing is checked"
+      }
+    ],
+    "F12.6": [
+      {
+        "suite": "fake-supabase",
+        "name": "failNext {count:1, status:403, body} on 'storage-upload' answers that status and body once"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext 'storage-delete' fails the delete only (500, file kept)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext 'rpc/<name>' with a chosen body answers it once, then the rpc runs"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext on a table name answers 500 XX000"
+      }
+    ],
+    "F12.7": [
+      {
+        "suite": "fake-supabase",
+        "name": "delay 'store-then-respond': the object is in db.files before the answer arrives"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an aborted upload still leaves the object stored, is listed in db.unanswered, and raises no unhandled rejection"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "delay 'respond-late': nothing is applied during the wait, and the rpc is applied after an abort"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "delay 'commit-then-respond': the rpc is committed before the answer"
+      }
+    ],
+    "F12.8": [
+      {
+        "suite": "fake-supabase",
+        "name": "usageSeq [a, b] gives a, then b, then b"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "without usageSeq photo_usage counts the caller's own sessions, files and bytes, with the limits"
+      }
+    ],
+    "F12.9": [
+      {
+        "suite": "fake-supabase",
+        "name": "save_progress_photo creates the date and the photo in one call and returns {session, photo, old: []}"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "without p_replace a second save of that date and angle answers photo_exists and changes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "p_prior_paths holding the stored path replaces it and returns the old paths, mask included"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "p_replace true replaces the stored photo"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "at the date limit a new date answers photo_session_limit, while a new angle or a replacement on an existing date still saves"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "delete_progress_photos with an angle deletes that photo and returns its paths, mask included"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "deleting the last angle removes the date too"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "delete_progress_photos without an angle deletes the date and returns every path"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "withdraw_photo_consent deletes the caller's dates, photos and photo consent and returns their paths; another account's stay"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "/api/photos/wipe removes only the token's account's files (not the uid in the body) and answers {removed}"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "/api/account/delete wipes the files, clears the account's rows, logs admin-delete and answers {deleted: true, removed}"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext delete_failed: the files are wiped, the rows stay, removed is reported"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "failNext auth_delete_failed: files and rows are gone, the sign-in isn't"
+      }
+    ],
+    "F12.11": [
+      {
+        "suite": "habits-db",
+        "name": "the Supabase stub has storage.objects.metadata jsonb, like real Storage"
+      }
+    ],
+    "F12.14": [
+      {
+        "suite": "photos-coverage",
+        "name": "lines with leading spaces ('  ok   name') are matched, and a ' (measured value)' suffix is allowed"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "a mapping renamed in a copy of the map exits 1 (the name is not in the log)"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "a missing test-output/<suite>.log for a mapped suite exits 1"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "a mapped name on a '  FAIL' line exits 1"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
+      }
+    ]
+  }
+}
