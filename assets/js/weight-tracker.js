@@ -97,9 +97,18 @@
     recompute();
     var n = S.entries.length, h = "", t = S.find(today());
     var here = A.localWeighins ? A.localWeighins() : 0;     // weigh-ins from before signing in: never added without asking
-    var ask = here ? '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
-      '<p class="mb-note">They were logged before you signed in. Add them to this account, or skip them.</p>' +
-      '<button type="button" class="mb-btn" data-act="local-add">Add to my account</button><p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="local-skip">Skip</button></p></section>' : "";
+    if (!here) { ui.localAsk = null; ui.localErr = false; }
+    var ask = !here ? "" : ui.localAsk === "remove"
+      // Skip, second step: nothing is removed until this explicit tap; Keep them is the default focus
+      ? '<section class="mb-card mb-main mb-import" aria-labelledby="mb-importq"><h2 class="mb-k" id="mb-importq" style="text-transform:none;letter-spacing:.04em">' + esc(C.localRemoveQ(here)) + "</h2>" +
+        '<button type="button" class="mb-btn" data-act="local-remove" style="background:#fdecee;box-shadow:0 4px 0 #efb3bb">' + esc(C.localRemoveYes) + "</button>" +
+        '<button type="button" class="mb-btn mb-ghost" data-act="local-keep">' + esc(C.localKeep) + "</button>" +
+        '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="local-export">' + esc(C.localExport) + "</button></p></section>"
+      : '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
+        '<p class="mb-note">They were logged before you signed in. Add them to this account, or skip them.</p>' +
+        '<button type="button" class="mb-btn" data-act="local-add">Add to my account</button>' +
+        (ui.localErr ? '<p class="mb-err" role="alert">' + esc(C.localAddFailed) + "</p>" : "") +
+        '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="local-skip">Skip</button></p></section>';
     if (VIEW === "logbook") {
       h = '<div class="mb-titlerow"><h1 class="mb-title">' + esc(C.logbookTitle) + "</h1>" + (n ? '<button type="button" class="mb-link" data-act="export">' + esc(C.exportCsv) + "</button>" : "") + "</div>" +
         (n ? memberLogbook() : '<p class="mb-note">No weigh-ins yet.</p>') +
@@ -638,12 +647,18 @@
     S.saveSettings({ goal_mode: null, weight_goal: null, goal_start: null, milestone_step: null, goal_range_low: null, goal_range_high: null })
       .then(function () { ui.goalEdit = false; render(); A.toast(C.goalRemoved); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
   }
-  function exportCsv() {
-    if (!S.entries.length) return A.toast(C.exportEmpty);
+  function focusAct(act) { var x = root.querySelector('[data-act="' + act + '"]'); if (x) x.focus(); }
+  function localList() {                                 // the weigh-ins kept in this browser, oldest first, for "Export them first"
+    var l = []; try { l = JSON.parse(localStorage.getItem("bm.weighins") || "[]"); } catch (e) {}
+    return (Array.isArray(l) ? l : []).filter(function (e) { return e && typeof e === "object"; }).slice().sort(function (a, b2) { return String(a.date) < String(b2.date) ? -1 : String(a.date) > String(b2.date) ? 1 : 0; });
+  }
+  function exportCsv(list) {                             // list: other weigh-ins to export (this device's, no trend); default the shown ones
+    var own = !list; list = list || S.entries;
+    if (!list.length) return A.toast(C.exportEmpty);
     var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(S.entries.map(function (e) {
-      var d = dayOf(e.date);
-      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
+    var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(list.map(function (e) {
+      var d = own ? dayOf(e.date) : null;
+      return [q(e.date), q(e.weight), q(e.unit), d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((Array.isArray(e.tags) ? e.tags : []).join(";"))].join(",");
     }));
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "weigh-ins-" + today() + ".csv"; document.body.appendChild(a); a.click();
@@ -751,8 +766,19 @@
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
     if (act === "help") { helpSheet(); return; }
     if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
-    if (act === "local-add") { b.disabled = true; A.importWeighins().then(function () { load(); }); return; }
-    if (act === "local-skip") { A.skipWeighins(); render(); A.toast("Skipped. They were removed from this device."); return; }
+    if (act === "local-add") {
+      b.disabled = true; ui.localErr = false; var le = root.querySelector(".mb-import .mb-err"); if (le) le.remove();
+      A.importWeighins().then(function () { load(); }, function () {
+        b.disabled = false; ui.localErr = true;
+        var e2 = document.createElement("p"); e2.className = "mb-err"; e2.setAttribute("role", "alert"); e2.textContent = C.localAddFailed;
+        b.insertAdjacentElement("afterend", e2);               // the same words a re-render would show; the button keeps focus
+      });
+      return;
+    }
+    if (act === "local-skip") { ui.localAsk = "remove"; ui.localErr = false; render(); focusAct("local-keep"); return; }
+    if (act === "local-keep") { ui.localAsk = null; render(); focusAct("local-skip"); return; }
+    if (act === "local-export") { exportCsv(localList()); return; }
+    if (act === "local-remove") { A.skipWeighins(); ui.localAsk = null; render(); A.toast(C.localRemoved); return; }
     if (act === "hk-sync") { hkRun(); return; }
     if (act === "hk-hide") { hkSet({ hide: true }); render(); return; }
     if (act === "hk-connect") { if (HK_LINK) location.href = HK_LINK; else A.toast(C.hkNoLink); return; }
@@ -829,6 +855,7 @@
     loaded = false;
     var uid = A.user() ? A.user().id : null, same = function () { return (A.user() ? A.user().id : null) === uid; };
     var wait = A.uploadingWeighins && A.uploadingWeighins();
+    if (wait) wait = wait.catch(function () {});           // a failed Add says so on its own prompt; the page still loads
     // members beta: a signed-in account that isn't in the beta gets the invite-only screen (signed out: the example)
     var gate = M && uid ? M.memberAllowed(A) : Promise.resolve({ member: true });
     return gate.then(function (m) {

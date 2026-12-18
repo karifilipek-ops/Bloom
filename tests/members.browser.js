@@ -11,6 +11,17 @@ const today = () => day(0);
 async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
+// the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
+// a request carrying one bad row is refused whole, as on Postgres
+const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
+const dbRules = { weight_log: (row, op) => {
+  if (op === "delete") return null;
+  if (!realDay(row.logged_on)) return { status: 400, code: "22008", message: "date/time field value out of range" };
+  if (row.logged_on < "2000-01-01") return { status: 400, code: "23514", message: 'new row for relation "weight_log" violates check constraint "weight_log_logged_on_check"' };
+  if (row.logged_on > today()) return { status: 400, code: "23514", message: "logged_on_future", hint: "logged_on_future" };
+  if (!(+row.weight > 0 && +row.weight < 1500)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_weight_check"' };
+  return null;
+} };
 
 (async () => {
   const b = await chromium.launch();
@@ -137,13 +148,38 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     ok(!m.db.weight_log.length, "browser-only weigh-ins are not attached to the account on sign-in");
     ok(/1 weigh-in saved on this device/.test(await p.textContent(".mb-page")), "the Weight tab asks to add or skip them");
-    await p.click("[data-act=local-skip]"); await sleep(600);
-    ok(!m.db.weight_log.length && !(await p.evaluate(() => localStorage.getItem("bm.weighins"))), "Skip: removed from this device, nothing uploaded");
+    // Skip asks first (W7): nothing leaves this device until the second, explicit tap
+    const held = () => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]").length);
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
+    const q = ((await p.textContent(".mb-import").catch(() => "")) || "").replace(/\s+/g, " ");
+    ok(/Remove 1 weigh-in from this device\? This can.t be undone\./.test(q) && await p.locator(".mb-import [data-act=local-remove]").count() === 1 && await p.locator(".mb-import [data-act=local-keep]").count() === 1 && await p.locator(".mb-import [data-act=local-export]").count() === 1,
+      "Skip: the prompt turns into 'Remove 1 weigh-in from this device? This can’t be undone.' with Remove, Keep them and Export them first (" + q.trim().slice(0, 120) + ")");
+    ok(await held() === 1 && !m.db.weight_log.length, "Skip: after the first tap the entry is still on this device");
+    const focused = await p.evaluate(() => document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act : "");
+    ok(focused === "local-keep", "Skip: focus moves to Keep them, the safe choice (" + focused + ")");
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }).catch(() => null), p.click("[data-act=local-export]", { timeout: 3000 }).catch(() => {})]);
+    const lcsv = dl ? await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()) : "";
+    ok(/^date,weight,unit/.test(lcsv) && lcsv.includes(day(3) + ",210,lb") && lcsv.includes("from this device") && await held() === 1, "Export them first: a CSV of the entries on this device, and they stay (" + lcsv.split("\n").length + " lines)");
+    await p.click("[data-act=local-keep]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    ok(/1 weigh-in saved on this device/.test(await p.textContent(".mb-page")) && await p.locator("[data-act=local-add]").count() === 1 && await held() === 1, "Keep them: the Add or Skip prompt comes back, the entry stays");
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    await p.click("[data-act=local-remove]", { timeout: 3000 }).catch(() => {}); await sleep(600);
+    ok(!m.db.weight_log.length && !(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.log.some((x) => x.m === "POST" && /weight_log/.test(x.path)), "Remove from this device: removed, nothing uploaded, no POST");
+    ok(!(await p.locator(".mb-import").count()), "Remove from this device: the prompt is gone");
     await m.ctx.close();
     const m2 = await member(b, { seed: "empty", local }); const p2 = m2.page;
     await p2.goto(m2.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await p2.click("[data-act=local-add]"); await sleep(1800);
-    ok(m2.db.weight_log.length === 1 && m2.db.weight_log[0].logged_on === day(3), "Add to my account: uploaded once, to this account");
+    // a failed Add says so and keeps the entry; the next tap works
+    m2.setFail({ "weight_log:POST": 1 });
+    await p2.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+    const er = ((await p2.textContent(".mb-import .mb-err:not([hidden])").catch(() => "")) || "").trim();
+    ok(er === "Couldn’t add them just now. They’re still on this device. Try again.", "a failed Add shows '" + er + "'");
+    ok(!m2.db.weight_log.length && await p2.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]").length) === 1, "a failed Add keeps the entry on this device and adds no rows");
+    ok(!(await p2.locator("[data-act=local-add]").isDisabled({ timeout: 3000 }).catch(() => true)), "a failed Add: the button works again");
+    await p2.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1800);
+    ok(m2.db.weight_log.length === 1 && m2.db.weight_log[0].logged_on === day(3), "Add to my account (second try): uploaded once, to this account");
+    ok(!(await p2.evaluate(() => localStorage.getItem("bm.weighins"))) && !(await p2.locator(".mb-import").count()), "after the upload: nothing left on this device, no prompt");
+    ok(!m2.errors.length, "Add and retry: no page errors " + m2.errors.join("; "));
     await m2.ctx.close();
   }
   {
@@ -707,17 +743,6 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
 
   console.log("13. Import (W5): the date and weight rules on every path, #hk needs a tap, partial saves, progress and Cancel");
   {
-    // the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
-    // a request carrying one bad row is refused whole, as on Postgres
-    const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
-    const dbRules = { weight_log: (row, op) => {
-      if (op === "delete") return null;
-      if (!realDay(row.logged_on)) return { status: 400, code: "22008", message: "date/time field value out of range" };
-      if (row.logged_on < "2000-01-01") return { status: 400, code: "23514", message: 'new row for relation "weight_log" violates check constraint "weight_log_logged_on_check"' };
-      if (row.logged_on > today()) return { status: 400, code: "23514", message: "logged_on_future", hint: "logged_on_future" };
-      if (!(+row.weight > 0 && +row.weight < 1500)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_weight_check"' };
-      return null;
-    } };
     const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
     const openImport = async (p) => { await p.goto(BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400); await p.click("[data-act=past-toggle]"); await sleep(400); };
     const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
@@ -934,6 +959,67 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       fs.rmSync(dir, { recursive: true, force: true });
       await m.ctx.close();
     }
+  }
+
+  console.log("14. Moving weigh-ins from this device into the account (W7): cleaned, chunked, newest edit wins");
+  {
+    // a) 3,650 entries on this device; 1,100 of those dates are already in the account (the read cap is 1,000 rows),
+    //    50 of them edited more recently there. Every read URL stays short and the newer edit wins for every date.
+    const now = Date.now(), H = 3600e3, N = 3650;
+    const local = []; for (let k = N; k >= 1; k--) local.push({ date: day(k), weight: 150 + (k % 40) / 10, unit: "lb", note: "", tags: [], edited: new Date(now - 24 * H).toISOString() });
+    const overlap = local.slice(0, 1100).map((e) => e.date), newer = new Set(overlap.slice(1050, 1100));   // the last 50 the account holds: past a single 1,000-row read
+    const seed = () => ({ profiles: [SEEDS.empty().profiles[0]], saved_results: [], weight_log: overlap.map((d, i) => ({ id: "s" + i, user_id: "U", logged_on: d, weight: newer.has(d) ? 199.9 : 111.1, unit: "lb", note: newer.has(d) ? "server" : null, tags: [],
+      updated_at: new Date(now + (newer.has(d) ? H : -48 * H)).toISOString() })) });
+    const m = await member(b, { seed, local, maxRows: 1000, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(3000);
+    ok(new RegExp(N.toLocaleString("en-US").replace(",", ",?") + " weigh-ins saved on this device").test(await p.textContent(".mb-page")), "3,650 entries: the prompt counts them all");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {});
+    await p.waitForFunction(() => !document.querySelector(".mb-import"), null, { timeout: 60000 }).catch(() => {});
+    await sleep(800);
+    const gets = m.log.filter((x) => x.m === "GET" && x.path === "/rest/v1/weight_log");
+    const longest = Math.max.apply(null, gets.map((x) => ("https://bmreview.supabase.co" + x.path + x.q).length).concat([0]));
+    ok(gets.length && gets.every((x) => ("https://bmreview.supabase.co" + x.path + x.q).length < 8000), "every weight_log read URL is under 8,000 characters (" + gets.length + " reads, longest about " + longest + ")");
+    const byDate = {}; m.db.weight_log.forEach((w) => { byDate[w.logged_on] = w; });
+    const keptServer = [...newer].filter((d) => byDate[d] && +byDate[d].weight === 199.9 && byDate[d].note === "server").length;
+    ok(keptServer === 50, "the 50 dates edited later in the account keep the account's values (" + keptServer + " of 50)");
+    const tookLocal = overlap.filter((d) => !newer.has(d)).filter((d) => byDate[d] && +byDate[d].weight !== 111.1).length;
+    ok(tookLocal === 1050, "the 1,050 dates edited later on this device take this device's values (" + tookLocal + " of 1,050)");
+    ok(m.db.weight_log.length === N, "every date is in the account once (" + m.db.weight_log.length + " rows)");
+    const postSizes = m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log").map((x) => JSON.parse(x.body || "[]").length);
+    ok(postSizes.length >= 2 && postSizes.every((n) => n <= 500), "the upload is sent in parts of at most 500 rows (" + postSizes.join(", ") + ")");
+    ok(!statuses.some((s) => s >= 400) && !m.errors.length, "no request refused, no page errors (" + statuses.filter((s) => s >= 400).join(",") + ") " + m.errors.join("; "));
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))), "after every part succeeded, nothing is left on this device");
+    await m.ctx.close();
+  }
+  {
+    // b) rows the database would refuse are never sent, and the prompt counts exactly the rows that are
+    const now = Date.now(), H = 3600e3;
+    const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+    const local = [
+      { date: day(5), weight: 182.4, unit: "lb", edited: new Date(now - 3 * H).toISOString() },
+      { date: "2026-02-30", weight: 180, unit: "lb" }, { date: "2026-13-01", weight: 180, unit: "lb" },
+      { date: day(6), weight: 0.0, unit: "lb" }, { date: day(7), weight: 43.9, unit: "lb" },
+      { date: day(8), weight: 81.2, unit: "kg", edited: new Date(now - 5 * H).toISOString() },
+      { date: day(5), weight: 182.9, unit: "lb", note: "newer", edited: new Date(now - 1 * H).toISOString() },   // the same date, edited later
+      { date: tomorrow, weight: 181, unit: "lb" },
+      { date: day(9), weight: 183, unit: "lb" },
+    ];
+    const m = await member(b, { seed: "empty", local, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(/3 weigh-ins saved on this device/.test(await p.textContent(".mb-page")), "mixed data: the prompt says 3 weigh-ins");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    const toast = ((await p.textContent(".bm-toast", { timeout: 4000 }).catch(() => "")) || "").replace(/\s+/g, " ").trim();
+    await sleep(1200);
+    const sent = m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log").map((x) => JSON.parse(x.body || "[]")).flat();
+    ok(sent.length === 3 && sent.map((r) => r.logged_on).sort().join() === [day(9), day(8), day(5)].sort().join(), "mixed data: the 3 rows the prompt counted are the 3 sent (" + sent.map((r) => r.logged_on).join(", ") + ")");
+    const d5 = m.db.weight_log.find((w) => w.logged_on === day(5));
+    ok(m.db.weight_log.length === 3 && d5 && +d5.weight === 182.9 && d5.note === "newer", "mixed data: 3 rows saved; for the repeated date the later edit is the one kept (" + (d5 && d5.weight) + ")");
+    ok(!statuses.some((s) => s === 400) && statuses.length > 0, "mixed data: the database's rules refused nothing (statuses " + statuses.join(",") + ")");
+    ok(/6\b/.test(toast) && /3 weigh-ins/.test(toast), "mixed data: the toast says 3 were added and mentions the 6 left out ('" + toast + "')");
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.errors.length, "mixed data: everything removed from this device after the upload, including the rows left out; no page errors " + m.errors.join("; "));
+    await m.ctx.close();
   }
 
   await b.close();

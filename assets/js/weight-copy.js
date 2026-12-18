@@ -58,6 +58,20 @@ window.BM_WEIGHT_COPY = {
   copyLink: "Copy link",
   linkCopied: "Link copied",
   uploaded: function (n) { return n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile."; },
+  // weigh-ins saved on this device before signing in (the Weight tab's Add / Skip prompt)
+  localRemoveQ: function (n) { return "Remove " + n + " weigh-in" + (n === 1 ? "" : "s") + " from this device? This can’t be undone."; },
+  localRemoveYes: "Remove from this device",
+  localKeep: "Keep them",
+  localExport: "Export them first",
+  localRemoved: "Skipped. They were removed from this device.",
+  localAddFailed: "Couldn’t add them just now. They’re still on this device. Try again.",
+  // after Add: rows the account can't take (an impossible date or weight, a date after today, a second entry for the
+  // same date) are left out and counted. Wording waits for Tony's OK (W7).
+  uploadedSkipped: function (n, skipped) {
+    var head = n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile.";
+    if (!skipped) return head;
+    return head + " " + skipped + " couldn’t be added (an impossible date or weight, or a repeat of a date) and " + (skipped === 1 ? "was" : "were") + " left out.";
+  },
 
   // quick log
   logTitle: "Log a weigh-in",
