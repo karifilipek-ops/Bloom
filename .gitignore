@@ -10,3 +10,6 @@ node_modules/
 # private Habits test: local staging keys (never commit)
 .env.habits.local
 tests/.cache/
+
+# Test logs (tests/run-suite.mjs, tests/run-browser.js)
+test-output/
