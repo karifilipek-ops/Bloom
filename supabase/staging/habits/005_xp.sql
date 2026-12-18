@@ -21,6 +21,19 @@
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
 -- total this database returns.
 
+-- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
+do $x5a$
+begin
+  if to_regclass('bm_private.environment') is null then
+    if to_regclass('public.profiles') is not null then
+      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
+    end if;
+    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
+  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+end $x5a$;
+
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
   version int primary key,

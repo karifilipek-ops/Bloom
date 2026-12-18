@@ -10,6 +10,20 @@
 --
 -- Every minute Supabase Cron asks the sender to process due reminders (one HTTP call a minute, ~43,000 a
 -- month). The sender itself re-checks the allowlist and every condition before each send.
+
+-- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
+do $x5a$
+begin
+  if to_regclass('bm_private.environment') is null then
+    if to_regclass('public.profiles') is not null then
+      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
+    end if;
+    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
+  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+end $x5a$;
+
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 

@@ -22,6 +22,19 @@
 --     exists. Weight and measurement history is not paid out.
 --   * The time zone is the one saved for Habits; accounts without one use UTC.
 
+-- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
+do $x5a$
+begin
+  if to_regclass('bm_private.environment') is null then
+    if to_regclass('public.profiles') is not null then
+      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
+    end if;
+    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
+  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+end $x5a$;
+
 -- ---------- the amounts (a new policy row; grants keep the policy they were given under) ----------
 alter table public.habit_xp_policy add column if not exists weight_xp int check (weight_xp > 0);
 alter table public.habit_xp_policy add column if not exists measure_xp int check (measure_xp > 0);

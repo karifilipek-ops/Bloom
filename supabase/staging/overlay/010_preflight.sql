@@ -1,12 +1,27 @@
--- 008 preflight: READ-ONLY checks to run on the bodymath-test project BEFORE applying 008_member_invites.sql.
+-- Staging gate preflight: READ-ONLY checks to run on the bodymath-test project BEFORE applying the staging gate
+-- (supabase/staging/overlay/010_staging_gate.sql, part of setup-all.sql).
 -- One SELECT over the database catalog (table definitions, security switches, rules, privileges). It changes nothing,
 -- reads no one's rows and shows no secrets. Each line is a check with a result:
 --   OK    as expected
---   STOP  do not apply 008 here
---   FAIL  a protection 008 relies on is missing: fix it first (or ask)
+--   STOP  do not apply the staging gate here
+--   FAIL  a protection the staging gate relies on is missing: fix it first (or ask)
 --   SKIP  an optional part that isn't on this project (nothing to protect there)
 --   INFO  for your information
 -- Expected on the test project: every line OK, SKIP or INFO, and none STOP or FAIL.
+-- It runs only on a project marked 'staging'; anywhere else the guard below stops it before any check.
+-- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
+do $x5a$
+begin
+  if to_regclass('bm_private.environment') is null then
+    if to_regclass('public.profiles') is not null then
+      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
+    end if;
+    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
+  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+end $x5a$;
+
 with
 private(tbl, required, cmds) as (values
   ('profiles', true, array['SELECT', 'INSERT', 'UPDATE', 'DELETE']),
@@ -42,17 +57,17 @@ bucket(state) as (                                       -- the photo bucket, re
 checks(ord, area, result, detail) as (
   -- 1. which project this is
   select 1, 'Project',
-    case when to_regclass('public.profiles') is not null and to_regclass('public.habits') is null then 'STOP'
+    case when (select name from bm_private.environment) is distinct from 'staging' then 'STOP'
          when to_regclass('public.habits') is not null and to_regclass('public.habit_testers') is not null then 'OK'
          else 'STOP' end,
-    case when to_regclass('public.profiles') is not null and to_regclass('public.habits') is null then 'Looks like PRODUCTION (profiles but no Habits). Do not apply 008 here.'
-         when to_regclass('public.habits') is not null and to_regclass('public.habit_testers') is not null then 'Looks like the test project (Habits tables present).'
+    case when (select name from bm_private.environment) is distinct from 'staging' then 'Not marked staging. Do not apply the staging gate here.'
+         when to_regclass('public.habits') is not null and to_regclass('public.habit_testers') is not null then 'Looks like the test project (marked staging, Habits tables present).'
          else 'Habits tables missing: not the set-up test project. Run setup-all.sql here first.' end
   union all
   select 2, 'Already applied?',
     'INFO',
-    case when to_regclass('public.member_invites') is not null then '008 is already applied (member_invites exists). Running it again is safe; it changes nothing that is already there.'
-         else '008 not applied yet.' end
+    case when to_regclass('public.member_invites') is not null then 'The staging gate is already applied (member_invites exists). Running it again is safe; it changes nothing that is already there.'
+         else 'Staging gate not applied yet.' end
   -- 2. each private table: present, row-level security on, signed-out visitors have no access
   union all
   select 10, 'Table ' || t.tbl,
@@ -61,7 +76,7 @@ checks(ord, area, result, detail) as (
   from tbls t
   union all
   select 11, 'Row-level security on ' || t.tbl, case when t.rls then 'OK' else 'FAIL' end,
-    case when t.rls then 'On.' else 'OFF: every signed-in user could reach every row. Turn it on before 008.' end
+    case when t.rls then 'On.' else 'OFF: every signed-in user could reach every row. Turn it on before the staging gate.' end
   from tbls t where t.oid is not null
   union all
   select 12, 'Own-rows rule on ' || o.tbl || ' (' || lower(o.cmd) || ')', case when o.ok then 'OK' else 'FAIL' end,
@@ -79,7 +94,7 @@ checks(ord, area, result, detail) as (
     case when (select oid from tbls where tbl = 'saved_results') is null then 'SKIP'
          when has_table_privilege('authenticated', (select oid from tbls where tbl = 'saved_results'), 'UPDATE') then 'INFO' else 'OK' end,
     'Saved results are snapshots: signed-in users can save and delete, not edit.'
-  -- 3. the Habits list (its own rule; 008 never adds anyone to it)
+  -- 3. the Habits list (its own rule; the staging gate never adds anyone to it)
   union all
   select 20, 'Habits list (habit_testers)',
     case when to_regclass('public.habit_testers') is null then 'FAIL'
@@ -103,7 +118,7 @@ checks(ord, area, result, detail) as (
           and (select relrowsecurity from pg_class where oid = to_regclass('storage.objects')) then 'OK' else 'FAIL' end,
     'Each person reaches only files in their own folder (read, upload, change, delete).'
   from bucket b
-  -- 5. the pieces 008 depends on
+  -- 5. the pieces the staging gate depends on
   union all
   select 40, 'Account emails', case when exists (select 1 from information_schema.columns where table_schema = 'auth' and table_name = 'users' and column_name = 'email_confirmed_at') then 'OK' else 'FAIL' end,
     'auth.users has email_confirmed_at (an invitation only counts for a confirmed email).'
