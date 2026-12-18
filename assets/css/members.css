@@ -601,7 +601,10 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 
 /* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; ?a9a=1|2|3 while Tony picks) ---------- */
 /* A9a-1: "Your body" list, the same rows as Your stats, at the end of the profile */
-.a9a-1 .mb-list { margin: 0; }
+.a9a-1 .mb-list { margin: 0; padding: 0 16px; }   /* the Your stats row metrics, without its class (tests read .pf-statlist as Your stats) */
+.a9a-1 .mb-row { min-height: 50px; gap: 12px; font-size: 20px; }
+.a9a-1 .mb-row > .mb-chev { width: 9px; height: 14px; }
+@media (max-width: 360px) { .a9a-1 .mb-list { padding: 0 12px; } .a9a-1 .mb-row { font-size: 18px; gap: 9px; } }
 /* A9a-2: check-in keys, two pressable keys right under the weight card */
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
 .a9a-2 .mb-btn { margin: 0; min-height: 52px; }

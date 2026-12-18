@@ -106,7 +106,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.goto(BASE + "/profile/"); await sleep(2500);
     ok(envAsked.length === 1, "test site: asks /api/habits/env once");
     ok(reqs.some((r) => r.includes(STG)) && !reqs.some((r) => r.includes(PROD)), "test site with the staging database: only the staging project is contacted");
-    ok(!/Log measurements|Progress photos/.test(await text(page, "#profile")), "members beta: measurements and photos kept out of the profile (deferred)");
+    ok(/Progress photos|Photos/.test(await text(page, "#profile")), "test site: the profile shows the Progress photos and Measurements entry (A9a)");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   // A host where accounts end up off: no Supabase at all, and the early member UI is taken back after bm:auth-ready.

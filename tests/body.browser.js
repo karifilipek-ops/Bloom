@@ -82,7 +82,8 @@ async function layout(p, scope) {
   console.log("1. Measurements: where they open");
   { const { ctx, p, errors } = await open(b);
     // members beta: measurements and photos are kept out of the profile's screens; the old link still opens the sheet
-    ok(!/Log measurements|Progress photos/.test(await text(p, "#profile")), "members beta: no measurement or photo buttons on the profile");
+    // A9a: the test site shows the profile's photo and measurement entry (body-entry.js); its taps are checked there
+    ok(/Progress photos|Photos/.test(await text(p, "#profile")) && !!(await p.$('#profile [data-act="measure"]')), "test site: the profile shows the Progress photos and Measurements entry");
     await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);
     ok(await p.isVisible("dialog.ms-sheet[open]") && /How to take measurements/.test(await text(p, ".ms-sheet")), "the sheet opens with a How to take measurements note the first time");
     const box = await p.$eval("dialog.ms-sheet", (d) => { const r = d.getBoundingClientRect(); return { bottom: Math.round(innerHeight - r.bottom), w: Math.round(r.width), vw: innerWidth }; });

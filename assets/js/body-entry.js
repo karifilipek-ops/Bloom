@@ -23,7 +23,7 @@
   var D1 = {
     at: { goals: function () {
       return '<section class="a9a-1" data-a9a="1" aria-labelledby="a9a-h"><div class="mb-sechead"><h2 class="mb-sec" id="a9a-h">Your body</h2></div>' +
-        '<div class="mb-list pf-statlist">' +
+        '<div class="mb-list">' +
         '<a class="mb-row" href="/progress-photos/">' + glyph(CAMERA) + '<span class="mb-rl">Progress photos</span>' + chev() + "</a>" +
         '<button type="button" class="mb-row" data-act="measure">' + glyph(RULER) + '<span class="mb-rl">Measurements</span>' + chev() + "</button>" +
         "</div></section>";
