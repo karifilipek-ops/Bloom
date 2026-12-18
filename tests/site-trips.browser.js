@@ -14,13 +14,17 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fail++; console.log("  FAIL " + m); } };
 
 // Every class the <html> element carries from its first script on, so a trip class that is gone a second later still counts.
+// Init scripts run before <html> exists, so the observer watches the document itself (the <html> element arriving
+// and every class change on it) rather than an element that is not there yet.
 const WATCH = () => {
-  if (window !== window.top || !document.documentElement) return;   // only the page itself (not frames or blank documents)
+  if (window !== window.top) return;   // only the page itself, not frames
   window.__cls = [];
-  const rec = () => { const c = document.documentElement.className; if (c && window.__cls[window.__cls.length - 1] !== c) window.__cls.push(c); };
-  new MutationObserver(rec).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  const rec = () => { const el = document.documentElement, c = el && el.className; if (c && window.__cls[window.__cls.length - 1] !== c) window.__cls.push(c); };
+  new MutationObserver(rec).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
   document.addEventListener("DOMContentLoaded", rec);
 };
+// A self-check that the watcher really runs (it once silently did not): the home page's first class is recorded.
+const watching = (page) => page.evaluate(() => Array.isArray(window.__cls) && window.__cls.length > 0);
 const seen = (page, cls) => page.evaluate((c) => (window.__cls || []).concat(document.documentElement.className).some((s) => s.split(/\s+/).includes(c)), cls);
 const settle = (page) => page.waitForFunction(() => !document.documentElement.classList.contains("bm-a"), null, { timeout: 8000 }).catch(() => {});
 
@@ -51,6 +55,7 @@ async function round(browser, o) {
   console.log(`- ${label}`);
 
   await home();
+  ok(await watching(page), `${label}: the class watcher is running (trip classes are recorded, not just sampled)`);
   ok(await page.locator("#pick").textContent().then((t) => t.trim()) === "choose a tool", `${label}: home heading reads "choose a tool"`);
   const sheets = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => new URL(l.href).pathname));
   ok(sheets.includes("/supplement-research-index/tile.css"), `${label}: home loads the Supplement Research Index tile stylesheet`);
