@@ -1,8 +1,9 @@
 # Members beta: invite-only (test project only)
 
-`008_member_invites.sql` makes Profile and Weight invite-only on the **test** Supabase project (`bodymath-test`).
-`008_member_invites_down.sql` undoes it exactly. Neither ever runs on the production project; 008 stops by itself if
-it sees a production-like database.
+The staging gate, `010_staging_gate.sql`, makes Profile and Weight invite-only on the **test** Supabase project
+(`bodymath-test`). It is part of `supabase/staging/setup-all.sql` (it replaces the old 008 and 009 files, which are
+gone: never run them again). `010_staging_gate_down.sql` undoes it exactly. Every file here runs only on a project
+marked 'staging' (see `supabase/staging/README.md`) and stops with nothing changed anywhere else.
 
 What it does
 - `member_invites`: the invitation list, by email. Only you (SQL editor) can add or revoke. The site can't read it.
@@ -11,17 +12,22 @@ What it does
   even for someone already signed in.
 - Existing Habits testers count as members (their four tabs keep working). An invitation never adds anyone to Habits.
 - Signed out, and signed in without an invitation: every calculator stays free; nothing private can be read or saved.
+- Deleting an account by any route (Settings > Delete account, or Authentication > Users > Delete user) also removes
+  its invitation.
+- `is_member_id()` gets the invitation rule (the production migration says "every account is a member"); the undo file
+  gives the production rule back.
 
 Files in this folder
-- `008_preflight.sql`: read-only checks to run **before** 008. One SELECT over table definitions and security
+- `010_preflight.sql`: read-only checks to run **before** the gate. One SELECT over table definitions and security
   settings; it changes nothing, reads no one's rows and shows no secrets.
-- `008_member_invites.sql`: turns the rule on. One transaction (all of it or none of it). It stops with nothing changed
-  on a production-like database, or on a project missing any of the Habits or member tables.
-- `008_member_invites_down.sql`: turns it off again. One transaction, with the same production guard.
+- `010_staging_gate.sql`: turns the rule on. One transaction (all of it or none of it). It stops with nothing changed
+  on a project not marked 'staging', or on a project missing the member tables. You normally run it as part of
+  `setup-all.sql`.
+- `010_staging_gate_down.sql`: turns it off again. One transaction, with the same guard.
 
-Tested on throwaway local databases: `node tests/members/db.test.js` (69 checks: invites, ownership, revocation,
-testers, the preflight on good and deliberately broken projects, both guards, and a forced failure part-way through
-each file leaving nothing changed). In the browser against a stand-in with the same rules:
+Tested on throwaway local databases: `node tests/members/db.test.js` (invites, ownership, revocation, testers, the
+invite-cleanup trigger, the preflight on good and deliberately broken projects, the guards, and a forced failure
+part-way through each file leaving nothing changed). In the browser against a stand-in with the same rules:
 `node tests/members-access.browser.js` (31 checks).
 
 ## Who does what
@@ -44,19 +50,21 @@ minutes; the test checklist (parts 7 and 8) about 1.5 to 2 hours across computer
 ## Part 2: run the read-only preflight (5 minutes)
 1. Left sidebar: click the `>_` icon (**SQL Editor**). In the panel next to it, click **+** then **Create a new snippet**
    (or **+ New query**, depending on your screen).
-2. Open `supabase/staging/members/008_preflight.sql` on GitHub (branch `claude/gallant-sagan-rn0rsd`), click the
+2. Open `supabase/staging/overlay/010_preflight.sql` on GitHub (branch `claude/gallant-sagan-rn0rsd`), click the
    **Copy raw file** icon (two overlapping squares, top right of the file), paste into the editor.
 3. Check the top bar still says **bodymath-test**, then click **Run** (bottom right).
 4. The **Results** tab shows about 48 rows with three columns: `result`, `area`, `detail`.
-   - Expected: every `result` is **OK**, **SKIP** or **INFO**, and the second row says "008 not applied yet."
+   - Expected: every `result` is **OK**, **SKIP** or **INFO**, and the second row says "Staging gate not applied yet."
+     (After a `setup-all.sql` run it says "already applied": that's expected too.)
    - Any **STOP** or **FAIL**: don't continue. Screenshot the results and send them to Claude.
 
-## Part 3: apply 008 (3 minutes)
+## Part 3: apply the staging gate (3 minutes)
 1. In the SQL Editor, start another new query (same as Part 2, step 1).
-2. Copy `008_member_invites.sql` from GitHub the same way, paste, check **bodymath-test**, click **Run**.
-3. Expected: "Success. No rows returned". Anything in red: screenshot it and stop. Because the file is one
-   transaction, an error means nothing was changed.
-4. Run the preflight (Part 2) once more. The second row should now say "008 is already applied", with still no STOP
+2. Copy `supabase/staging/setup-all.sql` from GitHub the same way (it includes the gate), paste, check
+   **bodymath-test**, click **Run**.
+3. Expected: "Success. No rows returned". Anything in red: screenshot it and stop. The gate is one transaction, so
+   an error in it means the gate changed nothing.
+4. Run the preflight (Part 2) once more. The second row should now say "The staging gate is already applied", with still no STOP
    or FAIL.
 
 ## Part 4: invite your own test accounts (3 minutes)
@@ -140,8 +148,8 @@ Use the preview address above. A private/incognito window per account avoids mix
     button a few times: A's data shouldn't reappear. If it does, screenshot it for Claude.
 14. Deletion, with account A at the very end: sign in as A → Profile → gear icon → **Delete account** → follow the
     confirmation. Expected: you're signed out, and signing in again starts an empty profile. In Supabase,
-    **Authentication** (person-with-lock icon) → **Users**: A's old account is gone. A's invitation row stays (it's by
-    email), so revoke it too if they shouldn't come back. Uninvited accounts can't reach Settings in the beta, so they
+    **Authentication** (person-with-lock icon) → **Users**: A's old account is gone. A's invitation row is gone too
+    (deleting an account removes its invitation), so invite them again if they should come back. Uninvited accounts can't reach Settings in the beta, so they
     can't delete from the site; remove them in **Authentication → Users** (the **⋯** on their row → **Delete user**).
 
 ## Part 8: real phones (30 to 45 minutes)
@@ -183,17 +191,18 @@ the site can let an uninvited account in. The site's own check (`member_me()`) o
   account just now" with **Try again**, show no data and no tabs, and read nothing. Calculators keep working; their save
   card says it couldn't check and sends nothing until a retry succeeds. Nothing is cached from a failed check.
 - **The check function doesn't exist on the project**:
-  - before 008 (today's preview): treated as "member", so the preview works as it does now; the database has no invite
-    rule either, so this changes nothing about who can read what;
-  - after 008 with `HABITS_MEMBERS_RULE=required` (step 5): treated as a failed check (closed), as above.
+  - before the gate: treated as "member"; the database has no invite rule either, so this changes nothing about who
+    can read what;
+  - after the gate with `HABITS_MEMBERS_RULE=required` (step 5): treated as a failed check (closed), as above.
 - **Removing the rule by accident**: the database refuses to drop `is_member()` while the "members only" rules use it
   ("cannot drop function is_member() because other objects depend on it"). Only the undo file removes them together.
 - Signed out: no member data is ever requested.
 
 ## Undo (rollback)
-Part 1, then run `008_member_invites_down.sql` the way Part 3 runs 008 (one transaction; it stops with nothing
-changed on a production-like database, and says "nothing to undo" if 008 isn't applied). Then in Vercel delete the
-`HABITS_MEMBERS_RULE` variable (its **⋯** → **Remove**) and redeploy (Part 5, step 4). Every table is back to exactly how it was before 008; the
+Part 1, then run `010_staging_gate_down.sql` the way Part 2 runs the preflight (one transaction; it stops with
+nothing changed on a project not marked 'staging', and says "nothing to undo" if the gate isn't applied). Running
+`setup-all.sql` again turns the gate back on. Then in Vercel delete the
+`HABITS_MEMBERS_RULE` variable (its **⋯** → **Remove**) and redeploy (Part 5, step 4). Every table is back to exactly how it was before the gate; the
 invitation list is deleted (run `select * from public.member_invites;` first if you want a copy).
 
 ## Real Google sign-in on the test project (needed for the real sign-in checks)

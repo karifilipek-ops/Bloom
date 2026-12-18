@@ -22,7 +22,7 @@ export function GET(request) {
     supabaseKey: c.publishable,
     vapidPublicKey: c.vapidPublic || null,            // null = reminders can't be set up yet (page says so)
     pushReady: !missing(c, ["secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length,
-    // members beta: set HABITS_MEMBERS_RULE=required once 008_member_invites.sql is on this project. From then on the
+    // members beta: set HABITS_MEMBERS_RULE=required once the staging gate (supabase/staging/overlay) is on this project. From then on the
     // site never falls back to "member" when the membership check is missing: it shows "couldn't check" instead.
     membersRule: process.env.HABITS_MEMBERS_RULE === "required"
   });

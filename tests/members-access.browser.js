@@ -1,6 +1,6 @@
 // Members beta access (invite-only): signed out, uninvited or revoked, invited, existing Habits tester; two members on one
 // device; held screens and late answers across a switch. In-browser, against the stand-in database in
-// tests/members-harness.js, which applies the same rules as supabase/staging/members/008_member_invites.sql (own rows
+// tests/members-harness.js, which applies the same rules as supabase/staging/overlay/010_staging_gate.sql (own rows
 // only, members only). The real rule itself is tested in tests/members/db.test.js. Run: node tests/members-access.browser.js
 const { chromium } = require("playwright"); const { member, SEEDS, R, day } = require("./members-harness");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail = 0;
