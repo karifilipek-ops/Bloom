@@ -8,6 +8,7 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('33333333-3333-3333-3333-333333333333', 'east@example.test', now()),
   ('44444444-4444-4444-4444-444444444444', 'west@example.test', now()),
   ('55555555-5555-5555-5555-555555555555', 'other@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 select habit_enroll_tester(e) from (values ('legacy@example.test'), ('new@example.test'), ('east@example.test'), ('west@example.test'), ('other@example.test')) v(e);
 insert into habit_settings (user_id, time_zone) values ('11111111-1111-1111-1111-111111111111', 'UTC');
 

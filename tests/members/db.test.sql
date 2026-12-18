@@ -20,6 +20,9 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('cccccccc-0000-0000-0000-000000000003', 'uninvited@example.test', now()),
   ('dddddddd-0000-0000-0000-000000000004', 'tester@example.test', now()),
   ('eeeeeeee-0000-0000-0000-000000000005', 'unverified@example.test', null);
+-- health-data consent for every account that writes health rows (tests/lib/consent-helper.sql), so the checks below
+-- test the members-only rule, not the consent trigger
+select t_consent(id) from auth.users where id in ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000002', 'cccccccc-0000-0000-0000-000000000003', 'dddddddd-0000-0000-0000-000000000004', 'eeeeeeee-0000-0000-0000-000000000005');
 -- administrator: invites (case and spaces don't matter), the unverified address too (it must still not count)
 select member_invite(' Member-A@Example.test ');
 select member_invite('member-b@example.test');

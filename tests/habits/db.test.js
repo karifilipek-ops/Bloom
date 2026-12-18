@@ -21,6 +21,8 @@ const STAGING = shapes.staging();
 // the staging shape up to (not including) the first --list part matching re, and that part
 const before = (re) => shapes.stub() + shapes.markStaging() + shapes.join(FILES.slice(0, shapes.partIndex(re)));
 const part = (re) => read(FILES[shapes.partIndex(re)]);
+// t_consent(uid): health-data consent for test users (tests/lib/consent-helper.sql), loaded in front of each test file
+const CONSENT = read("tests/lib/consent-helper.sql");
 const XP = /_xp\.sql$/, XP_REWARDS = /_xp_rewards\.sql$/, PHOTOS = /photos_measurements\.sql$/;
 // schema-only dump, for "nothing changed" (pg_dump 16.10+ adds a random \restrict key per run)
 const dump = (db) => asPg(["pg_dump", "--schema-only", "--no-owner", db]).split("\n").filter((l) => !/^\\(un)?restrict /.test(l)).join("\n");
@@ -29,13 +31,13 @@ let out = "";
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
-  const sql = STAGING + shapes.join(FILES) + read("tests/habits/db.test.sql");
+  const sql = STAGING + shapes.join(FILES) + CONSENT + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
   // XP: an account with history before XP existed (xp.pre.sql), then the XP part twice (it must run safely again), then xp.test.sql
   const XDB = DB + "_xp";
   asPg(["createdb", XDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + CONSENT + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
   // the one-file setup (supabase/staging/setup-all.sql): up to date, marks and sets up a brand-new project, runs twice
   execFileSync(process.execPath, [path.join(root, "tools/build-staging-setup.mjs"), "--check"], { stdio: "pipe" });
@@ -104,13 +106,13 @@ try {
   const PDB = DB + "_ph";
   asPg(["createdb", PDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", PDB], before(PHOTOS) + part(PHOTOS) + part(PHOTOS) + read("tests/habits/photos.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", PDB], before(PHOTOS) + part(PHOTOS) + part(PHOTOS) + CONSENT + read("tests/habits/photos.test.sql"));
   } finally { asPg(["dropdb", PDB]); }
   // XP rewards: the main site's account tables in the same project, accounts from before the rewards part, then it twice
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + CONSENT + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
