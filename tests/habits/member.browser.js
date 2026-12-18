@@ -92,6 +92,83 @@ function contrast(fg, bg) {
     sb.setNow(Date.parse(L.addDays(today, 1) + "T00:00:05Z"));
     r = await rpc("habit_me");
     ok(r.body.today === L.addDays(today, 1), "setNow moves habit_me.today (" + r.body.today + ")");
+    ok(r.body.access === true && r.body.mode === "everyone" && r.body.log_max === r.body.today && "tz_locked_until" in r.body && r.body.push_enabled === false,
+      "habit_me carries access, mode, log_max, tz_locked_until and push_enabled " + JSON.stringify(r.body).slice(0, 120));
+    // H12: an RPC the stand-in doesn't model is PostgREST's 404, and lands in errors (no silent 200 null)
+    ok(!sb.errors.length, "no stand-in errors so far");
+    r = await rpc("habit_not_a_function", { p_habit: "h1" });
+    ok(r.status === 404 && r.body.code === "PGRST202", "an unmodelled RPC answers 404 PGRST202 (" + r.status + " " + r.body.code + ")");
+    ok(sb.errors.length === 1 && /unknown RPC habit_not_a_function/.test(sb.errors[0]), "and is recorded in the harness errors " + JSON.stringify(sb.errors));
+    // habit_status tells anyone only the mode, signed out too
+    const anon = async (fn) => { const x = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/rpc/" + fn, headers: { "content-type": "application/json" }, body: "{}" }); return { status: x.status, body: JSON.parse(x.body) }; };
+    r = await anon("habit_status");
+    ok(r.status === 200 && JSON.stringify(r.body) === '{"mode":"everyone"}', "habit_status returns only {mode}: " + JSON.stringify(r.body));
+    r = await anon("habit_xp_state");
+    ok(r.status === 401 && r.body.code === "42501", "signed out, other habit RPCs are refused (" + r.status + ")");
+    // the mode: outside it every habit RPC says 'habits unavailable' and the tables are empty
+    sb.setMode("testers"); sb.removeTester(sb.uid);
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: L.addDays(today, 1), p_done: false });
+    const me = await rpc("habit_me");
+    const rows = await sb.handle({ method: "GET", url: "https://bmreview.supabase.co/rest/v1/habits?select=id", headers: H });
+    ok(r.status === 403 && r.body.message === "habits unavailable" && me.body.access === false && rows.body === "[]", "mode 'testers' without the account: 'habits unavailable', access false, no habit rows (" + r.status + ")");
+    sb.addTester(sb.uid);
+    r = await rpc("habit_status");
+    ok(r.body.mode === "testers" && (await rpc("habit_me")).body.access === true, "on the testers list: access again");
+    sb.setMode("everyone");
+    // a time-zone ceiling (log_max) below today has its own message
+    sb.setLogMax(today);
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: L.addDays(today, 1), p_done: false });
+    ok(r.status === 400 && /time zone changed recently/.test(r.body.message), "a date above log_max: 'time zone changed recently: date not open yet' (" + r.body.message + ")");
+    sb.setLogMax(null);
+    // throttles
+    sb.setRateLimit("writes", 2, 60000);
+    await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: false });
+    r = await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    sb.advanceNow(61000);
+    const r3 = await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    ok(r.body.message === "too many requests" && r3.status === 200, "the third write in a minute: 'too many requests'; a minute later it works (" + r.body.message + ", " + r3.status + ")");
+    // response bytes are counted
+    ok(sb.bytes.total > 1000 && sb.bytes.byPath["/rest/v1/rpc/habit_me"] > 0, "response bytes are counted (" + sb.bytes.total + " in total)");
+  }
+  {
+    // H12: consent: false -> habit_create raises consent_required until a health_consents row exists
+    const today = utcDay(Date.now()), sb = standIn({ tester: true, consent: false, seed: seedFor(today) });
+    const H = { authorization: "Bearer " + sb.session.access_token, "content-type": "application/json" };
+    const rpc = async (fn, args) => { const r = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/rpc/" + fn, headers: H, body: JSON.stringify(args || {}) }); return { status: r.status, body: JSON.parse(r.body) }; };
+    const p = { name: "Meal prep", template: "meal-prep", icon: "check", kind: "binary", cadence: "daily", days: 127, request_id: "bbbbbbbb-0000-4000-8000-000000000001" };
+    let r = await rpc("habit_create", { p });
+    ok(r.status === 400 && r.body.code === "P0001" && r.body.message === "consent_required" && sb.db.habits.length === 4, "consent: false: habit_create raises consent_required and creates nothing (" + r.status + " " + r.body.message + ")");
+    const w = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/health_consents", headers: H, body: JSON.stringify({ policy_version: "test" }) });
+    ok(w.status === 201 && sb.db.health_consents.length === 1 && sb.db.health_consents[0].user_id === sb.uid, "a health_consents write is stored for the account (" + w.status + ")");
+    r = await rpc("habit_create", { p });
+    const again = await rpc("habit_create", { p });
+    const made = sb.db.habits.filter((h) => h.name === "Meal prep");
+    ok(r.status === 200 && r.body.start_date === today && made.length === 1 && again.body.id === r.body.id, "after consent: created once, today, and a retried request id returns the same habit");
+    ok(sb.db.habit_revisions.some((x) => x.habit_id === r.body.id && x.effective_from === today && x.target === 1), "with its first revision from today");
+    // archive, undo the archive, then delete
+    r = await rpc("habit_archive", { p_habit: made[0].id });
+    ok(r.body.archived_on === L.addDays(today, 1), "habit_archive stops it from tomorrow");
+    r = await rpc("habit_unarchive", { p_habit: made[0].id });
+    ok(r.status === 200 && made[0].archived_on === null, "habit_unarchive on the same day restores it");
+    r = await rpc("habit_unarchive", { p_habit: made[0].id });
+    ok(r.status === 400 && r.body.message === "can only undo today", "habit_unarchive on an active habit: 'can only undo today'");
+    await rpc("habit_set_done", { p_habit: made[0].id, p_date: today, p_done: true });
+    r = await rpc("habit_delete", { p_habit: made[0].id });
+    ok(r.body.deleted === true && !sb.db.habits.some((h) => h.id === made[0].id) && !sb.db.habit_entries.some((e) => e.habit_id === made[0].id), "habit_delete removes the habit and its check-ins");
+    r = await rpc("habit_delete", { p_habit: made[0].id });
+    ok(r.status === 500 && r.body.message === "habit not found", "deleting it again: 'habit not found' (PostgREST answers P0002 with " + r.status + ")");
+    // lifetime stats over the days before a Monday, with logic.js's rules
+    const mon = L.weekStart(today), d1 = L.addDays(mon, -2), d2 = L.addDays(mon, -3);
+    ["h1", "h2", "h4"].forEach((id) => { sb.db.habit_entries.push({ habit_id: id, user_id: sb.uid, local_date: d1, value: 1, skipped: false, version: 1 }); });
+    sb.db.habit_entries.push({ habit_id: "h1", user_id: sb.uid, local_date: d2, value: 1, skipped: false, version: 1 }, { habit_id: "h1", user_id: sb.uid, local_date: mon, value: 1, skipped: false, version: 1 });
+    sb.db.habit_entries.push({ habit_id: "h3", user_id: sb.uid, local_date: d1, value: 9000, skipped: false, version: 1 });
+    r = await rpc("habit_lifetime_stats", { p_before: mon });
+    ok(r.body.before === mon && r.body.checks === 5 && r.body.perfect_days === 1 && r.body.rounded_week === true && r.body.week_met === false,
+      "habit_lifetime_stats counts only days before " + mon + ": " + JSON.stringify(r.body));
+    r = await rpc("habit_lifetime_stats", { p_before: L.addDays(mon, 1) });
+    ok(r.status === 400 && r.body.code === "22023", "habit_lifetime_stats refuses a p_before that isn't a Monday");
+    ok(!sb.errors.length, "no stand-in errors " + JSON.stringify(sb.errors));
   }
 
   console.log("1. Check and Undo end on the last intent (600 ms latency)");
