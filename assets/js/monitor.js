@@ -4,7 +4,8 @@
 //
 // What it catches:
 //   - window 'error' (capture phase): uncaught exceptions; and a <script> that failed to load, only when that script
-//     is on this site (other resources and other sites' scripts are ignored)
+//     is on this site and nothing handles its failure (other resources, other sites' scripts and a script with its own
+//     onerror handler, such as layout.js's optional /api/habits/env, are ignored; a loader that cares calls BMReport)
 //   - window 'unhandledrejection'
 //   - document 'securitypolicyviolation' (kind "csp-dom")
 //   - window.BMReport(name, detail): a known failure point (a save that failed, a sign-in that didn't finish)
@@ -13,7 +14,7 @@
 // navigator.sendBeacon (fetch keepalive when sendBeacon is missing or refuses). The server (api/monitor/report.mjs)
 // validates exactly these fields; nothing else is sent:
 //   kind       "error" | "rejection" | "csp-dom" | "report"
-//   message    string, at most 200 characters, scrubbed (below). For kind "report" it is the failure name passed to
+//   message    string, at most 200 characters, scrubbed (below), without the browser's "Uncaught " prefix. For kind "report" it is the failure name passed to
 //              BMReport, e.g. "weight_save" (lower-case letters, digits and _ only, at most 40). For "csp-dom" it is
 //              "<effectiveDirective> <blocked origin | inline | eval>".
 //   source     string or null: the script's path when it is on this site ("/assets/js/auth.js"), or only the origin
@@ -99,13 +100,13 @@
     try {
       var t = e.target;
       if (t && t !== window && t.tagName) {                      // a resource failed to load: same-site scripts only
-        if (String(t.tagName).toUpperCase() !== "SCRIPT" || !t.src) return;
+        if (String(t.tagName).toUpperCase() !== "SCRIPT" || !t.src || typeof t.onerror === "function") return;
         var s = where(t.src);
         if (!s || s.charAt(0) !== "/") return;
         report("error", "script failed to load", t.src, null);
         return;
       }
-      var msg = e.message || (e.error && e.error.message) || "error";
+      var msg = String(e.message || (e.error && e.error.message) || "error").replace(/^Uncaught /, "");
       report("error", msg, e.filename || (e.error && frame(e.error.stack).url), e.lineno || (e.error && frame(e.error.stack).line));
     } catch (x) {}
   }, true);
