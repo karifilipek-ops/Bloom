@@ -64,7 +64,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      PGHOST: dead-host.invalid
+      PGHOST: localhost
       PGUSER: postgres
       PGPASSWORD: postgres
     steps:
