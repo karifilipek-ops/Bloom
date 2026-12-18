@@ -379,7 +379,9 @@
       e.preventDefault();
       if (busy) return;                                  // one write per tap
       var v = parseFloat(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
-      if (!(v > 0 && v < 1500)) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
+      // the one weight rule (weight-validate.js, through BMAuth where that file isn't loaded): lb 44-1,499.9, kg 20-700
+      var okW = window.BMWeightValidate ? window.BMWeightValidate.validWeight(v, unit) : !!(o.A && o.A.okWeight && o.A.okWeight(v, unit));
+      if (!okW) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
       if (date > P.todayISO()) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
       if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. This weigh-in wasn’t saved; reload the page."; return; }
       busy = true; btn.disabled = true; err.hidden = true;

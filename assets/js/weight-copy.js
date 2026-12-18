@@ -136,6 +136,12 @@ window.BM_WEIGHT_COPY = {
     if (more > 0) return "Weekly rate shows after " + more + " more weigh-in" + (more === 1 ? "" : "s") + ".";
     return "Weekly rate shows after " + days + " more day" + (days === 1 ? "" : "s") + " of weigh-ins.";
   },
+  // when weigh-ins stop: the trend holds, its age shows from 2 days, pace and predictions hide after 14 (D30, A8)
+  latestAgo: function (n) { return n + " days ago"; },
+  lastWeighinAgo: function (n) { return "Your last weigh-in was " + n + " days ago."; },
+  rateStale: "Log a weigh-in to update your pace.",
+  predictStale: "Predictions pick up again after your next weigh-in.",
+  almost: "Almost there",
   gapAbove: function (gap) { return gap + " above your trend."; },
   gapBelow: function (gap) { return gap + " below your trend."; },
   gapOn: "Right on your trend.",
@@ -168,6 +174,8 @@ window.BM_WEIGHT_COPY = {
   targetWrongSide: function (mode) { return mode === "lose" ? "Your target is above your trend. Set a target below it to lose." : "Your target is below your trend. Set a target above it to gain."; },
   targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
   rangeBad: "The first number should be lower than the second.",
+  weightRange: function (u) { return u === "kg" ? "Enter a weight between 20 and 700 kg." : "Enter a weight between 44 and 1,499 lb."; },   // = BMWeightValidate.BOUNDS
+  stepBad: "Enter a milestone step between 0.5 and 100.",    // NEW, not in the plans: waiting for Tony's OK (W1 goal form)
 
   // progress card
   progressTitle: { lose: "Weight loss progress", gain: "Weight gain progress", maintain: "Staying in range" },

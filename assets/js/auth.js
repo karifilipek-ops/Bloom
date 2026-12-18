@@ -938,6 +938,42 @@
   // A message carried over a page change (e.g. after deleting an account), shown once.
   try { var carried = sessionStorage.getItem("bm.toast"); if (carried) { sessionStorage.removeItem("bm.toast"); setTimeout(function () { toast(carried); }, 300); } } catch (e) {}
 
+  // ---------- this browser's weigh-ins (signed out): which rows an account would accept ----------
+  // This file runs on every page, but trend.js and weight-validate.js only on some, so these use them when they're
+  // there and otherwise apply the same rules inline. None of them throws, whatever is in local storage.
+  function validDay(s) {
+    if (window.BMTrend && window.BMTrend.validDate) return window.BMTrend.validDate(s);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === "string" ? s : "");
+    if (!m) return false;
+    var y = +m[1], mo = +m[2], d = +m[3], t = new Date(Date.UTC(y, mo - 1, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
+  }
+  function okWeight(w, unit) {
+    if (window.BMWeightValidate) return window.BMWeightValidate.validWeight(w, unit);
+    if (typeof w !== "number" || !isFinite(w)) return false;
+    var r = Math.round(w * 10) / 10;
+    /* weight bounds: keep equal to weight-validate.js */
+    if (unit === "lb") return r >= 44 && r <= 1499.9;
+    if (unit === "kg") return r >= 20 && r <= 700;
+    return false;
+  }
+  function localToday() {                               // the person's own calendar day (profile-common's todayISO)
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function localRowOk(r) {
+    return !!r && validDay(r.date) && r.date >= "2000-01-01" && r.date <= localToday() && (r.unit === "lb" || r.unit === "kg") &&
+      typeof r.weight === "number" && isFinite(r.weight) && okWeight(r.weight, r.unit);
+  }
+  function localWeighins() {                            // distinct dates among the rows an upload would send
+    try {
+      var l = JSON.parse(get(W_LOCAL) || "[]"), seen = {}, n = 0;
+      if (!Array.isArray(l)) return 0;
+      l.forEach(function (r) { if (localRowOk(r) && !seen[r.date]) { seen[r.date] = true; n++; } });
+      return n;
+    } catch (e) { return 0; }
+  }
+
   window.BMAuth = {
     user: function () { return user ? { id: user.id } : null; },
     // For the profile page (profile.js):
@@ -962,7 +998,9 @@
     },
     forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
     uploadingWeighins: function () { return weighinUpload; },
-    localWeighins: function () { try { var l = JSON.parse(get(W_LOCAL) || "[]"); return Array.isArray(l) ? l.length : 0; } catch (e) { return 0; } },
+    localWeighins: localWeighins,
+    localRowOk: localRowOk,                              // the same rule for the upload's clean step (W7)
+    okWeight: okWeight,                                  // the weight rule, for pages without weight-validate.js
     importWeighins: function () { return uploadWeighins() || Promise.resolve(); },
     skipWeighins: function () { del(W_LOCAL); del(W_SET); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
