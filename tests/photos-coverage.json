@@ -409,6 +409,10 @@
       {
         "suite": "body",
         "name": "after the sheet closes every object URL is revoked"
+      },
+      {
+        "suite": "body",
+        "name": "camera: 3 shots (one taken again), a save that half failed, then saved: every object URL is revoked"
       }
     ],
     "F2.13": [

@@ -61,6 +61,7 @@
     stop();
     document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", stop); window.removeEventListener("resize", drawSil);
     st.shots.forEach(function (s) { URL.revokeObjectURL(s.url); });
+    if (st.review) { URL.revokeObjectURL(st.review.url); st.review = null; }
     if (el) el.remove(); el = null; document.documentElement.classList.remove("cam-on");
   }
 
@@ -90,6 +91,7 @@
   }
   function usePhoto() {
     var r = st.review; st.review = null;
+    st.shots.forEach(function (s) { if (s.angle === st.angle) URL.revokeObjectURL(s.url); });    // a new shot of an angle replaces the old one
     st.shots = st.shots.filter(function (s) { return s.angle !== st.angle; }).concat([{ angle: st.angle, blob: r.blob, url: r.url }]);
     if (!o.fixed) { var next = ORDER.filter(function (a) { return !st.shots.some(function (s) { return s.angle === a; }); })[0]; if (next) setAngle(next); }
     start(); render();
@@ -101,9 +103,9 @@
     o.save(st.shots.map(function (s) { return { angle: s.angle, blob: s.blob }; })).then(function (res) {
       var bad = res.filter(function (r) { return !r.ok; }).map(function (r) { return r.angle; });
       st.saving = false;
-      if (!bad.length) { st.shots = []; close(true); if (window.BMAuth && BMAuth.toast) BMAuth.toast("Photos saved."); return; }
+      if (!bad.length) { close(true); st.shots = []; if (window.BMAuth && BMAuth.toast) BMAuth.toast("Photos saved."); return; }
       if (!el) return;                                   // closed meanwhile (the account left the beta: the page shows why)
-      st.shots = st.shots.filter(function (s) { return bad.indexOf(s.angle) >= 0; });
+      st.shots = st.shots.filter(function (s) { if (bad.indexOf(s.angle) >= 0) return true; URL.revokeObjectURL(s.url); return false; });
       // what went wrong, from the page's own error copy (photos.js), per angle
       st.savedMsg = res.filter(function (r) { return !r.ok; }).map(function (r) { return NAME[r.angle] + ": " + (r.msg || ""); }).join(" ");
       render();

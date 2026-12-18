@@ -900,6 +900,24 @@ async function layout(p, scope) {
     ok(db.tables.progress_photos.length === 3 && n.close >= 3, "uploading 3 photos closes their decoded bitmaps (ImageBitmap.close called " + n.close + " times)");
     ok(!(await p.$("dialog.pp-sheet[open]")) && n.revoke >= n.create, "after the sheet closes every object URL is revoked (created " + n.create + ", revoked " + n.revoke + ")");
     await ctx.close(); }
+  { // the camera's shots: every object URL it made is revoked (a shot taken again, a partly failed save, the save itself)
+    const spy = `(() => { const n = window.__bmSpy = { create: 0, revoke: 0 }; const cr = URL.createObjectURL, rv = URL.revokeObjectURL;
+      URL.createObjectURL = function (o) { n.create++; return cr.call(URL, o); }; URL.revokeObjectURL = function (u) { n.revoke++; return rv.call(URL, u); }; })();`;
+    const { ctx, p, db, errors } = await open(b, { path: "/progress-photos/", init: spy });
+    await p.click('[data-act="add"]'); await sleep(150); await p.click('[data-act="camera"]'); await sleep(2500);
+    await p.evaluate(() => { localStorage.setItem("bm.photo.timer", "0"); window.BMCamera._state().timer = 0; });
+    const shoot = async () => { await p.click('[data-a="shutter"]'); await until(async () => !!(await p.$('[data-a="use"]')), 4000, 100); await p.click('[data-a="use"]'); await sleep(800); };
+    await shoot();                                                                  // front
+    await shoot();                                                                  // side (the next angle)
+    for (let i = 0; i < 3 && !/Front/.test(await text(p, '[data-a="angle"]')); i++) { await p.click('[data-a="angle"]'); await sleep(100); }
+    await shoot();                                                                  // front again: replaces the first front shot
+    db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } };
+    await p.click('[data-a="save"]'); await until(async () => !!(await p.$(".cam-note")), 8000);
+    await p.click('[data-a="save"]'); await until(async () => !(await p.$(".cam")), 8000); await sleep(300);
+    const n = await p.evaluate(() => window.__bmSpy);
+    ok(db.tables.progress_photos.length === 2 && n.create >= 3 && n.revoke >= n.create, "camera: 3 shots (one taken again), a save that half failed, then saved: every object URL is revoked (created " + n.create + ", revoked " + n.revoke + ")");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
   { // two devices save the same date and angle at the same moment
     const db = seed();
     const A1 = await open(b, { db, path: "/progress-photos/" }), A2 = await open(b, { db, path: "/progress-photos/" });
