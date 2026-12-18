@@ -182,6 +182,36 @@ try {
   ok(h.status === 200 && h.body.ok === true && h.body.environment === "staging" && h.body.projectRef === "abc" && h.body.habits && h.body.habits.projectRef === "abc" && Array.isArray(h.body.reasons) && !h.body.reasons.length && h.cc === "no-store",
     "right bearer: the detail JSON with environment 'staging', projectRef 'abc' (top level and habits.projectRef), no-store");
   ok("client_errors_1h" in h.body && "csp_reports_24h" in h.body && "open_alerts" in h.body && "db_size" in h.body && "scheduler_age_s" in h.body, "detail carries the counts (errors, CSP, alerts, db size, scheduler age)");
+
+  // The digest fixture: a REAL /api/health detail (ops_health() plus what health.mjs adds), with a few errors, CSP
+  // reports, one stored object and an open alert. tests/ops/watch.test.js feeds it to the ops-watch digest, so the
+  // digest and the function cannot drift apart. UPDATE_FIXTURES=1 rewrites it; otherwise its shape must match.
+  {
+    const FIXTURE = new URL("./fixtures/ops-health.json", import.meta.url);
+    sql(`delete from ops.client_errors; delete from ops.error_counts;
+         alter table storage.objects add column if not exists metadata jsonb;
+         insert into storage.buckets (id, name) values ('ops-fixture', 'ops-fixture') on conflict do nothing;
+         insert into storage.objects (bucket_id, name, metadata) values ('ops-fixture', 'a/b.jpg', '{"size": 53687091}');
+         insert into ops.alerts (key) values ('backlog');`);
+    for (let i = 0; i < 3; i++) await call("ops_report", { p_kind: "error", p_message: "TypeError: x is undefined", p_path: "/habits/" });
+    await call("ops_report", { p_kind: "rejection", p_message: "Failed to fetch", p_path: "/profile/" });
+    for (let i = 0; i < 2; i++) await call("ops_report", { p_kind: "csp", p_message: "script-src-elem https://evil.example", p_path: "/" });
+    const live = (await H("", HEALTH)).body;
+    const raw = await (await call("ops_health")).json();
+    sql("delete from storage.objects where bucket_id = 'ops-fixture'; delete from storage.buckets where id = 'ops-fixture'; alter table storage.objects drop column metadata; delete from ops.alerts; delete from ops.client_errors; delete from ops.error_counts;");
+    const shape = (o) => JSON.stringify(Object.keys(o).sort());
+    if (process.env.UPDATE_FIXTURES === "1") (await import("node:fs")).writeFileSync(FIXTURE, JSON.stringify(live, null, 2) + "\n");
+    const fixture = JSON.parse(readFileSync(FIXTURE, "utf8"));
+    ok(shape(fixture) === shape(live), "the committed digest fixture has exactly the live /api/health detail keys (" + Object.keys(live).sort().join(", ") + ")");
+    ok(Object.keys(raw).every((k) => k in fixture), "every key public.ops_health() returns is in the fixture");
+    ok(live.top_errors.length === 2 && shape(live.top_errors[0]) === '["count","kind","message","path"]' && live.top_errors[0].count === 3 && live.top_errors[0].message === "TypeError: x is undefined" &&
+      fixture.top_errors.length && shape(fixture.top_errors[0]) === shape(live.top_errors[0]), "top_errors: [{count, kind, message, path}] by count, CSP left out (fixture matches)");
+    ok(live.csp_by_directive["script-src-elem https://evil.example"] === 2 && shape(fixture.csp_by_directive) === shape(live.csp_by_directive), "csp_by_directive: last 24 h counts by message");
+    ok(live.storage_pct === 5 && typeof fixture.storage_pct === "number", "storage_pct: storage bytes as a percent of the plan quota (" + live.storage_pct + ")");
+    ok(live.open_alerts.length === 1 && live.open_alerts[0].key === "backlog" && shape(fixture.open_alerts[0] || {}) === shape(live.open_alerts[0]), "open_alerts: [{key, opened_at}]");
+    const after = await (await call("ops_health")).json();
+    ok(after.storage_pct === null && Array.isArray(after.top_errors) && !after.top_errors.length && JSON.stringify(after.csp_by_directive) === "{}", "with nothing stored: storage_pct null (no sizes readable), empty top_errors and csp_by_directive");
+  }
   sql("select cron.schedule('habits-dispatch', '* * * * *', 'select 1'); update ops.heartbeats set last_ok_at = now() - interval '6 minutes' where name = 'dispatch';");
   h = await H("");
   ok(h.status === 503 && JSON.stringify(h.body) === '{"ok":false}', "dispatch heartbeat 6 min old with an active habits-dispatch job: 503 {ok:false}");
