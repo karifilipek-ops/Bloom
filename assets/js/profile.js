@@ -537,6 +537,7 @@
     var bucket = c.storage.from("progress-photos"), uid = A.user().id;
     function round() {
       return bucket.list(uid, { limit: 1000 }).then(function (r) {
+        if (r.error && !/not found/i.test(r.error.message || "")) window.BMReport && window.BMReport("photo_wipe", { stage: "list", status: r.error.status });
         if (r.error) { if (/not found/i.test(r.error.message || "")) return; throw r.error; }
         var names = (r.data || []).filter(function (o) { return o && o.name; }).map(function (o) { return uid + "/" + o.name; });
         if (!names.length) return;
@@ -555,6 +556,7 @@
         return c.auth.signOut({ scope: "local" }).catch(function () {});
       });
     }).then(function () { location.replace("/"); }).catch(function () {
+      window.BMReport && window.BMReport("account_delete", { stage: "delete" });
       btn.disabled = false; btn.textContent = "Delete my account";
       var m = d.querySelector(".mb-err"); m.hidden = false;
       m.textContent = "Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.";
