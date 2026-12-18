@@ -117,7 +117,7 @@
   }
   // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
   // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
-  // once; this only picks the screen). Before the test database has the invite rule (migration 008), the answer is
+  // once; this only picks the screen). Before the test database has the invite rule (the staging gate), the answer is
   // "member" so the preview keeps working; result.rule says which.
   var memberAsk = {};
   function memberAllowed(A, again) {
@@ -129,7 +129,7 @@
       if (r && r.error) {
         var missing = r.error.code === "PGRST202" || /could not find the function|does not exist/i.test(r.error.message || "") || r.status === 404;
         var required = !!(window.BM_HABITS_ENV && window.BM_HABITS_ENV.membersRule);
-        return missing && !required ? { member: true, rule: false } : { member: false, rule: true, error: true };   // after 008: fail closed
+        return missing && !required ? { member: true, rule: false } : { member: false, rule: true, error: true };   // with the gate: fail closed
       }
       return { member: !!(r && r.data && r.data.member), tester: !!(r && r.data && r.data.tester), rule: true };
     }, function () { return { member: false, rule: true, error: true }; });

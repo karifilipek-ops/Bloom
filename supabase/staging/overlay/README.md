@@ -46,6 +46,8 @@ minutes; the test checklist (parts 7 and 8) about 1.5 to 2 hours across computer
 2. Top-left bar: click the project name (next to the small cube icon) and pick **bodymath-test**.
 3. Check both: the top bar says **bodymath-test**, and your browser address contains `ybhxqpeylfomfprdbkud`.
    If it says **bodymath** (no "-test") or the address has `ibuoklisbfeomrtjedui`, that's production: stop and switch.
+4. If the project isn't marked 'staging' yet, do the one-time marker step first (`supabase/staging/README.md`, steps
+   1 to 3). Until then the preflight below stops with "UNMARKED existing database" and changes nothing.
 
 ## Part 2: run the read-only preflight (5 minutes)
 1. Left sidebar: click the `>_` icon (**SQL Editor**). In the panel next to it, click **+** then **Create a new snippet**

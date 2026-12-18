@@ -134,7 +134,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await m.ctx.close(); }
   { const m = await member(b, { seed: "established", noMemberRule: true, membersRule: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
-    ok(/couldn.t check your account/i.test(await p.textContent("main")) && !(await p.locator("#mb-wcard").count()), "after 008 (HABITS_MEMBERS_RULE=required): a missing check fails closed");
+    ok(/couldn.t check your account/i.test(await p.textContent("main")) && !(await p.locator("#mb-wcard").count()), "with the staging gate (HABITS_MEMBERS_RULE=required): a missing check fails closed");
     await m.ctx.close(); }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;

@@ -26,7 +26,8 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
   `production` or with an empty marker table ("STAGING ONLY"), and, as a second check, any project with the member
   tables but no Habits tables ("This looks like the PRODUCTION database").
 - Every other file in this folder (habits/, overlay/) runs only on a project already marked `staging`.
-- A refusal changes nothing.
+- A refusal changes nothing in the SQL Editor (it stops at the first error). From the command line, always run these
+  files with `psql -v ON_ERROR_STOP=1`: without it psql carries on after the refusal and runs the rest of the file.
 
 ## Tony: mark the existing staging project, then re-run setup-all.sql (about 10 minutes)
 The existing staging project was set up before the marker existed, so the new `setup-all.sql` refuses it until it is
