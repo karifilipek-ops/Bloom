@@ -49,11 +49,59 @@
     stale();
   });
 
-  // ---- units, with measurements converted at full precision ----
-  // Each measurement remembers its exact metric value and the text last shown for it. Switching units back and
-  // forth reuses the exact value (180 lb -> 81.6 kg -> 180 lb), but once the shown text is edited, the edit wins.
-  var weightIn = $("weight"), ftIn = $("height-ft"), inIn = $("height-in"), cmIn = $("height-cm");
-  var w = null, h = null, curUnits = null;      // w: {kg, shown, u}; h: {cm, ft, inch, cmShown, u}: u is the units shown
+  // ---- height: one "- 5'9" +" stepper, 1 in (or 1 cm) a step ----
+  // It starts at the average adult height for the sex picked (CDC: men about 5'9", women about 5'4") and follows
+  // a change of sex until the user moves it. Height is always a whole number of inches or centimeters.
+  var AVG = { imperial: { male: 69, female: 64, "": 67 }, metric: { male: 175, female: 162, "": 170 } };
+  var LIMIT = { imperial: [32, 108], metric: [80, 275] };          // about 2'8" to 9'0": the same bounds in both
+  var hEl = $("height"), hu = "imperial", hv = AVG.imperial[""], hTouched = false;
+  function showH() {
+    var t;
+    if (hu === "metric") { hEl.textContent = hv + " cm"; t = hv + " centimeters"; }
+    else {
+      var ft = Math.floor(hv / 12), inch = hv % 12;
+      hEl.textContent = ft + "'" + inch + '"';
+      t = ft + (ft === 1 ? " foot " : " feet ") + inch + (inch === 1 ? " inch" : " inches");
+    }
+    hEl.setAttribute("aria-valuenow", hv);
+    hEl.setAttribute("aria-valuetext", t);
+    hEl.setAttribute("aria-valuemin", LIMIT[hu][0]);
+    hEl.setAttribute("aria-valuemax", LIMIT[hu][1]);
+  }
+  function stepH(dir) {
+    var v = Math.min(LIMIT[hu][1], Math.max(LIMIT[hu][0], hv + dir));
+    hTouched = true;
+    if (v !== hv) { hv = v; showH(); stale(); }
+  }
+  function heightCm() { return hu === "metric" ? hv : F.ftInToCm(0, hv); }
+  // the buttons work like the site's steppers: a tap moves one step, holding keeps going
+  B.$$(".fb-hb").forEach(function (b) {
+    var dir = +b.dataset.dir, timer = null, held = false;
+    function stop() { clearTimeout(timer); clearInterval(timer); timer = null; }
+    b.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      held = true; stepH(dir); stop();
+      timer = setTimeout(function () { timer = setInterval(function () { stepH(dir); }, 90); }, 420);
+    });
+    ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener("click", function () { if (held) { held = false; return; } stepH(dir); });   // keyboard (Enter / Space)
+    b.addEventListener("contextmenu", function (e) { e.preventDefault(); });                      // a long press isn't a menu
+  });
+  hEl.addEventListener("keydown", function (e) {
+    var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 3, PageDown: -3 }[e.key];
+    if (!d) return;
+    e.preventDefault(); stepH(d);
+  });
+  // picking a sex moves an untouched height to that sex's average
+  B.$$("button", $("sex")).forEach(function (b) {
+    b.addEventListener("click", function () { if (!hTouched) { hv = AVG[hu][sex.get()]; showH(); } });
+  });
+  showH();
+
+  // ---- units (Imperial / Metric): weight converted at full precision, height to the nearest inch or cm ----
+  // Weight remembers its exact metric value and the text last shown for it, so switching back and forth reuses
+  // the exact value (180 lb -> 81.6 kg -> 180 lb); once the shown text is edited, the edit wins.
+  var weightIn = $("weight"), w = null, curUnits = null;    // w: {kg, shown, u}: u is the units shown
   function weightKg(u) {
     var s = weightIn.value.trim();
     if (s === "") return NaN;
@@ -61,38 +109,20 @@
     var v = parse(s);
     return u === "metric" ? v : F.lbToKg(v);
   }
-  function heightCm(u) {
-    if (u === "metric") {
-      var c = cmIn.value.trim();
-      if (c === "") return NaN;
-      return h && h.u === u && c === h.cmShown ? h.cm : parse(c);
-    }
-    var ft = ftIn.value.trim(), inch = inIn.value.trim();
-    if (ft === "") return NaN;
-    if (h && h.u === u && ft === h.ft && inch === h.inch) return h.cm;
-    return F.ftInToCm(parse(ft), inch === "" ? 0 : parse(inch));
-  }
   function showWeight(kg, u) {
     if (!isFinite(kg)) { w = null; return; }
     var shown = trim1(u === "metric" ? kg : F.kgToLb(kg));
     weightIn.value = shown; w = { kg: kg, shown: shown, u: u };
   }
-  function showHeight(cm, u) {
-    if (!isFinite(cm)) { h = null; return; }
-    var t = F.cmToFtIn(cm), ft = t.ft, inch = Math.round(t.inches * 10) / 10;
-    if (inch >= 12) { ft += 1; inch = 0; }
-    h = { cm: cm, ft: String(ft), inch: trim1(inch), cmShown: trim1(cm), u: u };
-    if (u === "metric") cmIn.value = h.cmShown; else { ftIn.value = h.ft; inIn.value = h.inch; }
-  }
   var units = B.unitSystem(function (u) {
     if (curUnits && curUnits !== u) {
-      var kg = weightKg(curUnits), cm = heightCm(curUnits);
-      // Only convert what parses; anything half-typed is left for the user to fix.
-      if (weightIn.value.trim() !== "" && isFinite(kg)) showWeight(kg, u);
-      if (isFinite(cm)) {
-        showHeight(cm, u);
-        if (u === "metric") { ftIn.value = ""; inIn.value = ""; } else cmIn.value = "";
-      }
+      var kg = weightKg(curUnits);
+      if (weightIn.value.trim() !== "" && isFinite(kg)) showWeight(kg, u);   // anything half-typed is left to fix
+      var cm = heightCm();
+      hu = u;
+      hv = hTouched ? Math.round(u === "metric" ? cm : cm / 2.54) : AVG[u][sex.get()];
+      hv = Math.min(LIMIT[u][1], Math.max(LIMIT[u][0], hv));
+      showH();
     }
     curUnits = u;
     stale();
@@ -116,18 +146,7 @@
     var kg = weightKg(u);
     if (!isFinite(kg)) return ["Please enter your weight.", "weight"];
     if (kg < 20 || kg > 500) return [metric ? "Enter a weight from 20 to 500 kg." : "Enter a weight from 44.1 to 1,102.3 lb.", "weight"];
-    var cm;
-    if (metric) {
-      cm = heightCm(u);
-      if (!isFinite(cm)) return ["Please enter your height.", "height-cm"];
-    } else {
-      var ft = parse(text("height-ft")), inS = text("height-in"), inch = inS === "" ? 0 : parse(inS);
-      if (text("height-ft") === "" || !isFinite(ft)) return ["Please enter your height in feet and inches.", "height-ft"];
-      if (!Number.isInteger(ft) || ft < 0) return ["Enter whole feet, then the rest in inches.", "height-ft"];
-      if (!isFinite(inch) || inch < 0 || inch >= 12) return ["Inches should be at least 0 and under 12.", "height-in"];
-      cm = heightCm(u);
-    }
-    if (!(cm >= 80 && cm <= 275)) return [metric ? "Enter a height from 80 to 275 cm." : "Enter a height from 2 ft 7.5 in to 9 ft 0.2 in.", metric ? "height-cm" : "height-ft"];
+    var cm = heightCm();                                     // always set, and always within the bounds above
     var act = activity.get();
     if (!act) return ["Choose your activity level.", "activity"];
     var kcal;
@@ -168,10 +187,10 @@
     range.appendChild(document.createElement("wbr"));
     range.appendChild(document.createTextNode(g(p.high)));
     $("r-cal").textContent = B.fmt(kcal);
-    $("r-cal-k").textContent = est ? "Maintenance" : "Calories used";
-    $("r-cal-s").textContent = est ? "An estimate, not a target" : "Your average day";
+    $("r-cal-k").textContent = est ? "Est. current calorie intake" : "Calories used";
+    $("r-cal-s").textContent = est ? "If you think you\u2019re eating more or less than this, adjust the number above" : "Your average day";
 
-    // Planning range graphic: the range fills the middle 60% of the track, so both ends and a marker sitting
+    // Optimal range graphic: the range fills the middle 60% of the track, so both ends and a marker sitting
     // exactly on either end stay clear of the panel's edges. The marker sits at (target - low) / (high - low).
     var gauge = $("gauge");
     gauge.hidden = p.collapsed;
@@ -209,29 +228,6 @@
     var r = mode() === "estimate" ? checkEstimate() : checkCalories();
     if (Array.isArray(r)) { results.hidden = true; fail(r[0], r[1]); return; }
     render(r.kcal, r.act || null);
-  });
-
-  // ---- Try example / Clear ----
-  var EXAMPLES = {
-    imperial: { sex: "male", age: "30", weight: "180", ft: "5", inch: "10", act: "moderate" },
-    metric: { sex: "female", age: "35", weight: "65", cm: "165", act: "moderate" }
-  };
-  $("fb-example").addEventListener("click", function () {
-    if (mode() === "estimate") {
-      var u = units(), ex = EXAMPLES[u];
-      sex.set(ex.sex); activity.set(ex.act);
-      $("age").value = ex.age; weightIn.value = ex.weight; w = null; h = null;
-      if (u === "metric") cmIn.value = ex.cm; else { ftIn.value = ex.ft; inIn.value = ex.inch; }
-    } else $("kcal").value = "2500";
-    stale();
-    form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true }));
-  });
-  $("fb-clear").addEventListener("click", function () {
-    sex.set(""); activity.set("");
-    [$("age"), weightIn, ftIn, inIn, cmIn].forEach(function (el) { el.value = ""; });
-    w = null; h = null;
-    stale();
-    $("sex").querySelector("button").focus();
   });
 
   // ---- "How I work this out": open that FAQ answer and go to it, without touching the URL ----

@@ -75,7 +75,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | `assets/js/fiber.js` | The form and results |
 | `assets/js/fiber-foods.js` | The food table (loads `foods.json` once) |
 | `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
-| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Raspberry tile/header icon and share image |
+| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
 | `tests/fiber.test.js` | Every check from the handoff's verifier, run against the real module and `foods.json` |
 
 Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny
@@ -91,7 +91,7 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   `floor((200 x round(fiberG x 10) + kcal) / (2 x kcal)) / 10`. Then update the frozen pairs in
   `tests/fiber.test.js` and run `npm test`.
 - **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
-  http://localhost:8765/fiber-calculator/, press Try example in each mode.
+  http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 
 ## Tiny (character artwork & animation)
 

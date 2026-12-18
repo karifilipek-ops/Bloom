@@ -64,8 +64,6 @@ html body.clean.fiber main .fb-foods .fb-empty {
 }
 html body.clean.fiber main .fb-foods .fb-empty p { margin: 0; font-family: var(--mono); font-size: 21px; line-height: 1.2; color: var(--text); overflow-wrap: anywhere; min-width: 0; }
 
-/* Show all 25 / Show fewer */
-html body.clean.fiber main .fb-foods .fb-more { display: flex; justify-content: center; }
 html body.clean.fiber main .fb-foods .fb-src { margin: 16px 0 0; }
 
 /* ---------- phones: each food is a card. Name and serving on top, three labelled numbers under it ---------- */
@@ -97,6 +95,5 @@ html body.clean.fiber main .fb-foods .fb-src { margin: 16px 0 0; }
   html body.clean.fiber main .fb-foods .fb-v { font-family: var(--mono); font-size: 22px; line-height: 1.1; }
 
   html body.clean.fiber main .fb-foods .fb-empty { flex-direction: column; align-items: stretch; }
-  html body.clean.fiber main .fb-foods .fb-empty .fb-ghost,
-  html body.clean.fiber main .fb-foods .fb-more .fb-ghost { width: 100%; }
+  html body.clean.fiber main .fb-foods .fb-empty .fb-ghost { width: 100%; }
 }

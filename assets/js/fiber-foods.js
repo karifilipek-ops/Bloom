@@ -8,19 +8,18 @@
   var root = document.getElementById("fb-foods");
   if (!root) return;
   var F = window.BloomFiber;
-  var COLLAPSED = 7;
 
   function $(sel) { return root.querySelector(sel); }
   var ctl = $(".fb-foods-ctl"), q = $("#fb-q"), sortSel = $("#fb-sort"), count = $("#fb-count"), status = $("#fb-status");
   var wrap = $(".tbl-wrap"), tbody = $("#fb-rows"), empty = $(".fb-empty"), emptyT = $("#fb-empty-t"), clearQ = $("#fb-clear-q");
-  var moreBox = $(".fb-more"), more = $("#fb-more"), src = $(".fb-src"), fail = $(".fb-fail");
+  var src = $(".fb-src"), fail = $(".fb-fail");
   var ths = Array.prototype.slice.call(root.querySelectorAll("thead th[data-sort]"));
 
   var SORT_NAMES = { fiber: "fiber per serving", density: "fiber per 100 calories", kcal: "calories, low to high", name: "name, A to Z" };
   var SORT_DIR = { fiber: "descending", density: "descending", kcal: "ascending", name: "ascending" };
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  var foods = [], palette = {}, expanded = false, announceTimer = 0;
+  var foods = [], palette = {}, announceTimer = 0;
 
   // On phones the rows are laid out as cards (CSS grid). Some browsers drop table semantics when a
   // table's display changes, so the roles are stated explicitly; they match the native ones.
@@ -34,7 +33,7 @@
   })();
 
   function showFail() {
-    [ctl, count, wrap, empty, moreBox, src].forEach(function (el) { if (el) el.hidden = true; });
+    [ctl, count, wrap, empty, src].forEach(function (el) { if (el) el.hidden = true; });
     if (fail) fail.hidden = false;
   }
 
@@ -119,10 +118,9 @@
     var list = F.sortFoods(F.filterFoods(foods, query), key);
     var total = foods.length;
     var searching = query !== "";
-    var shown = searching || expanded ? list : list.slice(0, COLLAPSED);
 
     var frag = document.createDocumentFragment();
-    shown.forEach(function (f) { frag.appendChild(row(f)); });
+    list.forEach(function (f) { frag.appendChild(row(f)); });
     tbody.textContent = "";
     tbody.appendChild(frag);
 
@@ -136,15 +134,10 @@
     empty.hidden = !none;
     if (none) emptyT.textContent = "No foods match " + quote(query) + ".";
 
-    moreBox.hidden = searching || total <= COLLAPSED;
-    more.setAttribute("aria-expanded", expanded ? "true" : "false");
-    more.textContent = expanded ? "Show fewer" : "Show all " + total;
-
     var line;
     if (none) line = "No foods match " + quote(query) + ".";
     else if (searching) line = list.length === 1 ? "1 food matches " + quote(query) + "." : list.length + " foods match " + quote(query) + ".";
-    else if (shown.length === total) line = "Showing all " + total + " foods.";
-    else line = "Showing " + shown.length + " of " + total + " foods.";
+    else line = "Showing all " + total + " foods.";
     count.textContent = line;
     count.hidden = none;   // the empty state says it already
 
@@ -160,16 +153,6 @@
     q.addEventListener("input", function () { render("search"); });
     q.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
     sortSel.addEventListener("change", function () { render("sort"); });
-    more.addEventListener("click", function () {
-      // Show all: the new rows appear where the list ended (row 8 straight under row 7) and the button moves down.
-      // Show fewer: rows above the button disappear, so scroll by however far it moved to keep it under the
-      // finger or pointer instead of leaving the reader far below the table.
-      var before = more.getBoundingClientRect().top;
-      expanded = !expanded;
-      render("toggle");
-      var after = more.getBoundingClientRect().top;
-      if (!expanded && after !== before) window.scrollBy(0, after - before);
-    });
     clearQ.addEventListener("click", function () {
       q.value = "";
       render("search");
@@ -183,7 +166,6 @@
       if (!data || !Array.isArray(data.foods) || !data.foods.length) throw new Error("No foods");
       foods = data.foods;
       palette = data.iconPalette || {};
-      more.textContent = "Show all " + foods.length;
       ctl.hidden = false; count.hidden = false; wrap.hidden = false; src.hidden = false;
       wire();
       render(false);

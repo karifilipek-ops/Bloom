@@ -40,8 +40,7 @@ html body.clean.fiber main #activity .fb-act-e {
   html body.clean.fiber main #activity button[aria-pressed="true"]::before { right: 4px; top: 4px; width: 16px; height: 16px; background-size: 10px; }
 }
 
-/* Try example / Clear: the site's secondary action (the "Not sure? See examples" chip on Protein and TDEE) */
-body.fiber .fb-aux { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 24px; }
+/* the site's secondary button (the "Not sure? See examples" chip on Protein and TDEE): Clear search in the food table */
 html body.clean.fiber main .fb-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
   min-height: var(--h-choice); padding: 0 16px; border: 1px solid #c9cad2; border-radius: 10px; background: #fff;
@@ -50,9 +49,36 @@ html body.clean.fiber main .fb-ghost {
 }
 html body.clean.fiber main .fb-ghost:hover { border-color: var(--tile-hover); }
 html body.clean.fiber main .fb-ghost:active { transform: translateY(1px); }
-body.fiber .fb-aux + .actions { margin-top: 16px; }
 
-/* planning range: Protein's gauge with one lavender zone. The range fills the middle 60% (fiber.js puts the
+/* the Imperial / Metric tab under Weight: caps, like the site's other buttons */
+html body.clean.fiber main .seg.seg-tab[data-name="units"] button { text-transform: uppercase; }
+
+/* height: the site's - value + stepper (day.css), showing 5'9" or 175 cm. Its buttons are the stepper's buttons;
+   they're not .st-b because calc.js would treat the middle as a number input. */
+html body.clean.fiber main .fb-hstep .fb-hb {
+  flex: none; width: 48px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #e3e0f4; color: var(--text);
+  font-family: var(--f-type); font-size: var(--t-step); letter-spacing: 0; line-height: 1; box-shadow: none;
+  cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+html body.clean.fiber main .fb-hstep .fb-hb:hover { background: #d9d5f2; }
+html body.clean.fiber main .fb-hstep .fb-hb:active { background: #cdc7ee; transform: translateY(1px); }
+html body.clean.fiber main .fb-hstep .fb-hb:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 1px; }
+html body.clean.fiber main .fb-hval {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); color: var(--text);
+  outline: 0; cursor: default; -webkit-user-select: none; user-select: none; white-space: nowrap;
+}
+
+/* the marker over the range: the word TARGET above the number (in place of an icon) */
+html body.clean.fiber .fb-gauge .gauge-pin .fb-pin-k {
+  font-family: var(--pixel); font-size: 14px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase;
+  font-weight: 400; color: var(--ink-soft); margin-bottom: 3px;
+}
+
+/* Next up: after the food table, as its own card */
+html body.clean.fiber main > .next-card.fb-next { max-width: 760px; margin: 0 auto 56px; }   /* the width and gap of the sections around it (.learn) */
+
+/* optimal range: Protein's gauge with one lavender zone. The range fills the middle 60% (fiber.js puts the
    ends at 20% and 80%), so the end labels and a marker on either end never reach the panel's edges. */
 body.fiber .fb-gauge .z-low, body.fiber .fb-gauge .z-high { flex: 20 1 0; }
 body.fiber .fb-gauge .z-target { flex: 60 1 0; }
@@ -63,7 +89,7 @@ html body.clean.fiber .results .stats.pair:has(> .stat[hidden]) > .stat { grid-c
 html body.clean.fiber .results .stats.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html body.clean.fiber .results .stats.pair > .stat { min-width: 0; }
 html body.clean.fiber .results .stats.pair .v { white-space: normal; }          /* only breaks: before the unit, after the dash */
-/* the two cards share their rows, so the values line up even when "Daily planning range" takes two lines */
+/* the two cards share their rows, so the values line up even when "Daily optimal range" takes two lines */
 html body.clean.fiber .results .stats.pair { grid-template-rows: auto auto auto; row-gap: 0; }
 html body.clean.fiber .results .stats.pair > .stat { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
 

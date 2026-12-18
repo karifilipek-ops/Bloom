@@ -51,7 +51,7 @@
       <h2 id="sec-1">Your calories</h2>
       <div class="fields">
         <div class="field full half-seg">
-          <span class="label" id="mode-l">Do you know your daily calories?</span>
+          <span class="label" id="mode-l">What&rsquo;s your average calorie intake per day?</span>
           <div class="seg" data-name="mode" role="group" aria-labelledby="mode-l">
             <button data-value="enter" aria-pressed="true">Enter calories</button>
             <button data-value="estimate">Estimate</button>
@@ -61,8 +61,8 @@
         <!-- Enter calories -->
         <div class="field full" data-mode="enter">
           <label for="kcal">Average daily calories</label>
-          <div class="unit-wrap"><input type="number" id="kcal" inputmode="numeric" min="1" max="99999" step="1" placeholder="e.g. 2500" autocomplete="off" aria-describedby="kcal-hint"><span class="u">cal</span></div>
-          <div class="hint" id="kcal-hint">What you eat on an average day. Cutting or bulking? Use what you&rsquo;re eating now or plan to eat. It&rsquo;s only used for the fiber math, not as a calorie target.</div>
+          <div class="stepper" data-step-lb="100" data-step-kg="100"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease calories by 100">-</button><div class="unit-wrap"><input type="number" id="kcal" inputmode="numeric" min="0" max="99999" step="100" value="2400" autocomplete="off" aria-describedby="kcal-hint"><span class="u">cal</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase calories by 100">+</button></div>
+          <div class="hint" id="kcal-hint">Just an estimate of what you eat on an average day, it doesn&rsquo;t need to be exact.</div>
         </div>
 
         <!-- Estimate: maintenance calories from Mifflin-St Jeor and one activity factor -->
@@ -75,22 +75,17 @@
         </div>
         <div class="field" data-mode="estimate" hidden>
           <label for="age">Age</label>
-          <div class="unit-wrap"><input type="number" id="age" inputmode="numeric" min="19" max="120" step="1" placeholder="e.g. 30" autocomplete="off"><span class="u">yrs</span></div>
+          <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease age">-</button><div class="unit-wrap"><input type="number" id="age" inputmode="numeric" min="19" max="120" step="1" value="30" autocomplete="off"><span class="u">yrs</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase age">+</button></div>
         </div>
         <!-- Weight uses the same stepper and unit tab as Protein and TDEE; the tab also sets the height units below. -->
         <div class="field full" data-mode="estimate" hidden>
-          <div class="unit-row"><label for="weight">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units for weight and height"><button data-value="imperial" aria-pressed="true">lb / ft</button><button data-value="metric">kg / cm</button></div></div>
+          <div class="unit-row"><label for="weight">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units for weight and height"><button data-value="imperial" aria-pressed="true">Imperial</button><button data-value="metric">Metric</button></div></div>
           <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease weight">-</button><div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" step="any" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82" autocomplete="off"><span class="u" data-wu>lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase weight">+</button></div>
         </div>
         <div class="field full" data-mode="estimate" hidden>
           <span class="label" id="height-l">Height</span>
-          <div class="row" data-unit="imperial">
-            <div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" min="0" step="1" aria-label="Height, feet" aria-describedby="height-l" placeholder="e.g. 5" autocomplete="off"><span class="u">ft</span></div>
-            <div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" min="0" max="11.99" step="any" aria-label="Height, inches" aria-describedby="height-l" placeholder="e.g. 10" autocomplete="off"><span class="u">in</span></div>
-          </div>
-          <div data-unit="metric" hidden>
-            <div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" min="0" step="any" aria-label="Height, centimeters" aria-describedby="height-l" placeholder="e.g. 175" autocomplete="off"><span class="u">cm</span></div>
-          </div>
+          <!-- Height steps 1 in (or 1 cm) at a time and starts at the average adult height for the sex picked above. fiber.js drives it. -->
+          <div class="stepper fb-hstep"><button type="button" class="fb-hb" data-dir="-1" aria-label="Decrease height">-</button><div class="fb-hval" id="height" role="spinbutton" tabindex="0" aria-labelledby="height-l"></div><button type="button" class="fb-hb" data-dir="1" aria-label="Increase height">+</button></div>
         </div>
         <div class="field full" data-mode="estimate" hidden>
           <span class="label" id="act-l">Activity level</span>
@@ -103,10 +98,6 @@
           <div class="hint">This gives a rough estimate of your maintenance calories. If you&rsquo;re cutting or bulking and know your calories, enter them instead.</div>
         </div>
       </div>
-      <div class="fb-aux">
-        <button type="button" class="fb-ghost" id="fb-example">Try example</button>
-        <button type="button" class="fb-ghost" id="fb-clear" data-mode="estimate" hidden>Clear</button>
-      </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
       </section>
 
@@ -118,14 +109,14 @@
           <div class="s" id="r-target-s"></div>
         </div>
         <div class="stats pair">
-          <div class="stat" id="r-range-stat"><div class="k">Daily planning range</div><div class="v"><span id="r-range"></span><wbr><small>g/day</small></div><div class="s">12&ndash;16&nbsp;g per 1,000&nbsp;calories</div></div>
+          <div class="stat" id="r-range-stat"><div class="k">Daily optimal range</div><div class="v"><span id="r-range"></span><wbr><small>g/day</small></div><div class="s">12&ndash;16&nbsp;g per 1,000&nbsp;calories</div></div>
           <div class="stat"><div class="k" id="r-cal-k">Calories used</div><div class="v"><span id="r-cal"></span><wbr><small>cal</small></div><div class="s" id="r-cal-s"></div></div>
         </div>
         <div class="gauge fb-gauge" id="gauge" aria-hidden="true">
-          <div class="gauge-pin" id="g-pin"><img class="px" src="/assets/icons/fiber.png" alt=""><span id="g-pin-t"></span></div>
+          <div class="gauge-pin" id="g-pin"><b class="fb-pin-k">Target</b><span id="g-pin-t"></span></div>
           <div class="gauge-track">
             <span class="z-low"></span>
-            <span class="z-target"><em>Planning range</em></span>
+            <span class="z-target"><em>Optimal range</em></span>
             <span class="z-high"></span>
           </div>
           <div class="gauge-tick" id="g-min"></div>
@@ -135,12 +126,6 @@
         <div class="callout" id="r-high" hidden></div>
         <p class="note" id="r-basis"></p>
         <p class="fb-note">For generally healthy adults 19 and older. Eating a lot less fiber than this now? Add it gradually over a few weeks and drink enough fluids as you go. <a href="#faq-how" id="r-method">How I work this out</a></p>
-        <a class="next-card" href="/protein-calculator-1/">
-          <div class="next-k">Next up</div>
-          <div class="next-h">Now set your protein</div>
-          <p>Fiber&rsquo;s sorted. Find how much protein you need a day with my Protein calculator.</p>
-          <span class="btn next-btn">Get my protein target &#9656;</span>
-        </a>
       </div>
     </form>
 
@@ -184,14 +169,18 @@
           <p id="fb-empty-t"></p>
           <button type="button" class="fb-ghost" id="fb-clear-q">Clear search</button>
         </div>
-        <div class="fb-more" hidden>
-          <button type="button" class="fb-ghost" id="fb-more" aria-expanded="false" aria-controls="fb-tbl">Show all 25</button>
-        </div>
         <p class="note fb-src" hidden>Values are per serving shown, from <a href="https://www.dietaryguidelines.gov/sites/default/files/2019-05/2015-2020_Dietary_Guidelines.pdf#page=133" target="_blank" rel="noopener">USDA table A13-1</a>, and USDA FoodData Central for <a href="https://fdc.nal.usda.gov/food-details/169967/nutrients" target="_blank" rel="noopener">broccoli</a> and <a href="https://fdc.nal.usda.gov/food-details/173905/nutrients" target="_blank" rel="noopener">oatmeal</a>. Portions and preparation vary.</p>
         <p class="note fb-fail" hidden>The food table didn&rsquo;t load. Refresh the page to try again.</p>
       </div>
     </section>
     <!-- END fiber foods -->
+
+    <a class="next-card fb-next" href="/protein-calculator-1/">
+      <div class="next-k">Next up</div>
+      <div class="next-h">Now set your protein</div>
+      <p>Fiber&rsquo;s sorted. Find how much protein you need a day with my Protein calculator.</p>
+      <span class="btn next-btn">Get my protein target &#9656;</span>
+    </a>
 
     <section class="learn faq" aria-labelledby="learn-h">
       <h2 class="learn-h" id="learn-h">Fiber FAQ</h2>
