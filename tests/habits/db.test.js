@@ -236,6 +236,85 @@ function opsCases() {
   } finally { asPg(["dropdb", O]); }
 }
 
+// ================= supabase/ops/ops_cron_enable.sql and ops_cron_disable.sql (with tests/lib/cron-stub.sql) =================
+// psql with stdout, stderr (NOTICEs) and exit status, whatever happens
+const pgRun = (db, sql) => {
+  const { spawnSync } = require("child_process");
+  const args = ["psql", "-q", "-X", "-tA", "-v", "ON_ERROR_STOP=1", db];
+  const r = process.getuid && process.getuid() === 0 ? spawnSync("su", ["postgres", "-c", args.map((a) => `'${a}'`).join(" ")], { input: sql, encoding: "utf8" })
+    : spawnSync(args[0], args.slice(1), { input: sql, encoding: "utf8" });
+  return { status: r.status, out: r.stdout || "", err: r.stderr || "" };
+};
+function opsCronCases() {
+  let o = "";
+  const ENABLE = read("supabase/ops/ops_cron_enable.sql"), DISABLE = read("supabase/ops/ops_cron_disable.sql"), CRON = read("tests/lib/cron-stub.sql");
+  const JOBS = "select coalesce(string_agg(jobname || ' ' || schedule || ' ' || command, '; ' order by jobname, jobid), '') from cron.job";
+  const count = (db, name) => one(db, `select count(*) from cron.job where jobname = '${name}'`);
+  // stand-ins for the X4 ops functions (that track owns the real ones)
+  const OPS_STANDINS = "create schema if not exists ops;\ncreate or replace function ops.ops_check() returns void language sql as 'select';\ncreate or replace function ops.ops_retention() returns void language sql as 'select';\n";
+  const cases = [
+    ["production", shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" + CRON, false],
+    ["staging", shapes.staging() + CRON + OPS_STANDINS +
+      "insert into cron.job (jobname, schedule, command) values ('habits-dispatch', '* * * * *', 'select 1');\n", true]];
+  cases.forEach(([label, schema, withOps], i) => {
+    const C = DB + "_cron" + i;
+    asPg(["createdb", C]);
+    try {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", C], schema);
+      const reasons = () => { const r = pgRun(C, "set role service_role;\nselect habit_ops_status()->'reasons';"); return r.status === 0 ? r.out.trim() : "ERROR " + r.err.split("\n")[0]; };
+      const st0 = reasons();
+      const r1 = pgRun(C, ENABLE), r2 = pgRun(C, ENABLE);
+      const jobs = one(C, JOBS);
+      o += (r1.status === 0 && r2.status === 0 && count(C, "habits-cleanup") === "1" &&
+        one(C, "select schedule || '|' || command from cron.job where jobname = 'habits-cleanup'") === "17 4 * * *|select public.habit_cleanup()" ? "t" : "f") +
+        `|ops_cron_enable.sql on a database marked ${label}, run twice: exactly one habits-cleanup job, 17 4 * * *, select public.habit_cleanup() (${jobs})${r1.status || r2.status ? " " + (r1.err + r2.err).split("\n").find((l) => /ERROR/.test(l)) : ""}\n`;
+      o += (withOps ? count(C, "ops-check") === "1" && count(C, "ops-retention") === "1" &&
+          one(C, "select string_agg(schedule || '|' || command, ';' order by jobname) from cron.job where jobname in ('ops-check', 'ops-retention')") === "*/5 * * * *|select ops.ops_check();41 3 * * *|select ops.ops_retention()"
+        : count(C, "ops-check") === "0" && count(C, "ops-retention") === "0" && /NOTICE:.*ops\.ops_check\(\) does not exist/.test(r1.err) && /NOTICE:.*ops\.ops_retention\(\) does not exist/.test(r1.err) ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): ${withOps ? "ops.ops_check() and ops.ops_retention() exist, so ops-check */5 * * * * and ops-retention 41 3 * * * are scheduled once each" : "no ops.ops_check()/ops_retention() yet: those jobs are skipped with a NOTICE"}\n`;
+      o += (count(C, "habits-dispatch") === (withOps ? "1" : "0") ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): schedules no habits-dispatch job (${withOps ? "the one already there is left alone" : "none exists"})\n`;
+      const st = reasons();
+      o += (/cleanup_not_scheduled/.test(st0) && /^\[/.test(st) && !/cleanup_not_scheduled/.test(st) ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): habit_ops_status reported cleanup_not_scheduled before it and no longer does after (${st0} -> ${st})\n`;
+      const d1 = pgRun(C, DISABLE), d2 = pgRun(C, DISABLE);
+      o += (d1.status === 0 && d2.status === 0 && one(C, "select count(*) from cron.job where jobname in ('ops-check', 'ops-retention', 'habits-cleanup')") === "0" &&
+        count(C, "habits-dispatch") === (withOps ? "1" : "0") ? "t" : "f") +
+        `|ops_cron_disable.sql (${label}), run twice: removes ops-check, ops-retention and habits-cleanup, leaves habits-dispatch alone (${one(C, JOBS)})\n`;
+    } finally { asPg(["dropdb", C]); }
+  });
+  // refusals: an unmarked database, a database with an empty marker table, and a marked one without pg_cron
+  const U = DB + "_cronu";
+  asPg(["createdb", U]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], shapes.production() + "\ndrop schema bm_private cascade;\n" + CRON);
+    const e = pgRun(U, ENABLE);
+    o += (e.status !== 0 && /UNMARKED/.test(e.err) && one(U, "select count(*) from cron.job") === "0" ? "t" : "f") + "|ops_cron_enable.sql refuses an unmarked database (UNMARKED), no job scheduled\n";
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], "create schema bm_private; create table bm_private.environment(id boolean primary key default true check (id), name text not null check (name in ('production','staging')));");
+    const e2 = pgRun(U, ENABLE), e3 = pgRun(U, DISABLE);
+    o += (e2.status !== 0 && /UNMARKED/.test(e2.err) && e3.status !== 0 && one(U, "select count(*) from cron.job") === "0" ? "t" : "f") + "|ops_cron_enable.sql and ops_cron_disable.sql refuse a database with an empty marker table, no job scheduled\n";
+  } finally { asPg(["dropdb", U]); }
+  const N = DB + "_cronn";
+  asPg(["createdb", N]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", N], shapes.production() + "\ninsert into bm_private.environment values (true, 'staging');\n");
+    const d0 = dump(N);
+    const e = pgRun(N, ENABLE);
+    o += (e.status !== 0 && /Database -> Extensions -> pg_cron/.test(e.err) && dump(N) === d0 ? "t" : "f") + "|ops_cron_enable.sql without pg_cron: refuses, naming Database -> Extensions -> pg_cron, nothing changed\n";
+  } finally { asPg(["dropdb", N]); }
+  // a marked database without the Habits files: habits-cleanup is skipped with a NOTICE
+  const H = DB + "_cronh";
+  asPg(["createdb", H]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", H], shapes.stub() + read("supabase/migrations/20261220000000_environment.sql") +
+      "\ninsert into bm_private.environment values (true, 'production');\n" + CRON);
+    const e = pgRun(H, ENABLE);
+    o += (e.status === 0 && /NOTICE:.*habit_cleanup\(\) does not exist/.test(e.err) && one(H, "select count(*) from cron.job") === "0" ? "t" : "f") +
+      "|ops_cron_enable.sql on a marked database without the Habits migrations: habits-cleanup skipped with a NOTICE, no error\n";
+  } finally { asPg(["dropdb", H]); }
+  return o;
+}
+
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
@@ -333,6 +412,7 @@ try {
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
   out += opsCases();
+  out += opsCronCases();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}
