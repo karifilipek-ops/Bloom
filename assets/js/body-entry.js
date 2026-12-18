@@ -52,25 +52,24 @@
   function fmt(v) { var n = +v; return window.BMProfile.fmtNum(n, Math.abs(n * 10 - Math.round(n * 10)) > 1e-9 ? 2 : Math.abs(n - Math.round(n)) > 1e-9 ? 1 : 0); }   // 34.75 stays 34.75 (quarter inches)
   function cols() {
     var ph = glance.photos, ms = glance.ms;
-    var p = { key: "Photos", label: "Progress photos" }, m = { key: "Measurements", label: "Measurements" };
-    if (ph.data && ph.data.last) { p.value = esc(dayOf(ph.data.last)); p.unit = ph.data.count === 1 ? "1 photo date" : fmt(ph.data.count) + " photo dates"; p.say = "last photos " + dayOf(ph.data.last) + ", " + p.unit; }
-    else if (ph.data) { p.add = true; p.unit = "Add your first"; p.say = "none yet, add your first"; }
-    else if (ph.state === "error") { p.value = "&ndash;"; p.unit = "Couldn&rsquo;t load"; p.say = "couldn't load, open to try again"; }
+    var p = { key: "Photos" }, m = { key: "Measurements" };   // each column's name is its visible text
+    if (ph.data && ph.data.last) { p.value = esc(dayOf(ph.data.last)); p.unit = ph.data.count === 1 ? "1 photo date" : fmt(ph.data.count) + " photo dates"; }
+    else if (ph.data) { p.add = true; p.unit = "Add your first"; }
+    else if (ph.state === "error") { p.value = "&ndash;"; p.unit = "Couldn&rsquo;t load"; }
     else { p.value = "&nbsp;"; p.unit = "&nbsp;"; }
     if (ms.data && ms.data.kind) {                        // the key stays "Measurements" (the entry's name); the reading names its kind
       var x = ms.data, what = (KIND[x.kind] || x.kind).toLowerCase() + (x.side ? " (" + x.side + ")" : "");
-      m.value = esc(fmt(x.value)); m.unit = esc(x.unit + " " + what + " · " + dayOf(x.measured_on)); m.say = "latest " + what + " " + fmt(x.value) + " " + x.unit + ", " + dayOf(x.measured_on);
+      m.value = esc(fmt(x.value)); m.unit = esc(x.unit + " " + what + " · " + dayOf(x.measured_on));
     }
-    else if (ms.data) { m.add = true; m.unit = "Log your first"; m.say = "none yet, log your first"; }
-    else if (ms.state === "error") { m.value = "&ndash;"; m.unit = "Couldn&rsquo;t load"; m.say = "couldn't load, open to try again"; }
+    else if (ms.data) { m.add = true; m.unit = "Log your first"; }
+    else if (ms.state === "error") { m.value = "&ndash;"; m.unit = "Couldn&rsquo;t load"; }
     else { m.value = "&nbsp;"; m.unit = "&nbsp;"; }
     function col(c, open) {
-      var aria = ' aria-label="' + esc(c.label + (c.say ? ": " + c.say : "")) + '"';
-      return open.replace("%A", aria) + glyph(c === p ? CAMERA : RULER) + '<span class="pf-gk">' + esc(c.key) + "</span>" +
+      return open + glyph(c === p ? CAMERA : RULER) + '<span class="pf-gk">' + esc(c.key) + "</span>" +
         (c.add ? '<span class="pf-gv pf-plus" aria-hidden="true">+</span>' : '<span class="pf-gv">' + c.value + "</span>") + '<span class="pf-gu">' + c.unit + "</span>";
     }
-    return col(p, '<a class="pf-gcol' + (p.add ? " pf-gset" : "") + '" href="/progress-photos/"%A>') + "</a>" +
-      col(m, '<button type="button" class="pf-gcol' + (m.add ? " pf-gset" : "") + '" data-act="measure"%A>') + "</button>";
+    return col(p, '<a class="pf-gcol' + (p.add ? " pf-gset" : "") + '" href="/progress-photos/">') + "</a>" +
+      col(m, '<button type="button" class="pf-gcol' + (m.add ? " pf-gset" : "") + '" data-act="measure">') + "</button>";
   }
   function busy() { return !!((glance.photos.state === "loading" && !glance.photos.data) || (glance.ms.state === "loading" && !glance.ms.data)); }
   function esc(s) { return window.BMProfile.esc(String(s)); }

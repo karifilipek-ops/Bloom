@@ -245,7 +245,7 @@
       var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
       var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
       h += e
-        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '" aria-label="' + esc(label + ": " + shown(e) + ". Show history") + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + "</span>" + I.chev + "</button>"
+        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + '</span><span class="sr-only">, show history</span>' + I.chev + "</button>"
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
@@ -271,7 +271,7 @@
     if (tr) {
       var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Open your weight trend: </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
     } else if (n) {
       var l = S.entries[n - 1];
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
