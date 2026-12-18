@@ -85,8 +85,9 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
 
 - **Math.** Target = round(max(25, kcal x rate / 1000)) for 12, 14 and 16 g per 1,000 calories (halves round up).
   Estimate = (10 kg + 6.25 cm - 5 age + 5 or -161) x 1.2 / 1.375 / 1.55 / 1.725, rounded half up.
-- **Privacy.** Inputs stay in page memory: no storage, no URL changes, no requests. The page is deliberately not in
-  `analytics.js`'s calculator list, so it sends no `calculator_used` events (add it there only if that changes).
+- **Privacy.** Inputs stay in page memory: no storage, no URL changes, never sent anywhere. The page is in `analytics.js`'s
+  calculator list as `fiber`, so it sends `calculator_used` and `calculator_error` with the calculator's name only,
+  never what was entered or the result.
 - **Updating the food data.** Edit `fiber-calculator/foods.csv` only (columns `food, serving_size, calories,
   fiber_g, fiber_g_per_100_cal`). The page shows the values as written and never recalculates them; it only drops
   trailing zeros (`15.0` shows as 15) and shows 1/2, 1/4 and 1 1/2 as fraction glyphs in the serving line.
