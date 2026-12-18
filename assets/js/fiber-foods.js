@@ -1,174 +1,152 @@
-// Fiber in common foods (/fiber-calculator/): the searchable, sortable table under the calculator.
-// Reads the one copy of the food data (/fiber-calculator/foods.json, preloaded by the page) and the sort,
-// search and rounding helpers in assets/js/fiber-math.js (window.BloomFiber). It never touches the
-// calculator form, stores nothing and makes no other network call.
-(function () {
+// High Fiber Foods (/fiber-calculator/): the ranked list of 40 foods under the calculator.
+// The only data source is /fiber-calculator/foods.csv (preloaded by the page), shipped exactly as supplied:
+// food, serving_size, calories, fiber_g, fiber_g_per_100_cal. Values are shown as written, never recalculated.
+// "Per serving" (the default) ranks by fiber_g, "Per 100 cal" by fiber_g_per_100_cal, most first; equal values
+// keep the CSV order. Bars are value / the largest value. Tapping a row shows its serving details.
+// The pure helpers (CSV parsing, ranking, serving text) are exported for tests/fiber.test.js. The list never
+// touches the calculator form, stores nothing and makes no other network call.
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else { root.BloomFiberFoods = api; api.mount(); }
+})(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var root = document.getElementById("fb-foods");
-  if (!root) return;
-  var F = window.BloomFiber;
+  var COLUMNS = ["food", "serving_size", "calories", "fiber_g", "fiber_g_per_100_cal"];
+  var METRICS = { serving: "fiber_g", cal: "fiber_g_per_100_cal" };
 
-  function $(sel) { return root.querySelector(sel); }
-  var ctl = $(".fb-foods-ctl"), q = $("#fb-q"), sortSel = $("#fb-sort"), count = $("#fb-count"), status = $("#fb-status");
-  var wrap = $(".tbl-wrap"), tbody = $("#fb-rows"), empty = $(".fb-empty"), emptyT = $("#fb-empty-t"), clearQ = $("#fb-clear-q");
-  var src = $(".fb-src"), fail = $(".fb-fail");
-  var ths = Array.prototype.slice.call(root.querySelectorAll("thead th[data-sort]"));
-
-  var SORT_NAMES = { fiber: "fiber per serving", density: "fiber per 100 calories", kcal: "calories, low to high", name: "name, A to Z" };
-  var SORT_DIR = { fiber: "descending", density: "descending", kcal: "ascending", name: "ascending" };
-  var SVG_NS = "http://www.w3.org/2000/svg";
-
-  var foods = [], palette = {}, announceTimer = 0;
-
-  // On phones the rows are laid out as cards (CSS grid). Some browsers drop table semantics when a
-  // table's display changes, so the roles are stated explicitly; they match the native ones.
-  (function () {
-    var t = $("#fb-tbl");
-    if (!t) return;
-    t.setAttribute("role", "table");
-    Array.prototype.forEach.call(t.querySelectorAll("thead, tbody"), function (g) { g.setAttribute("role", "rowgroup"); });
-    Array.prototype.forEach.call(t.querySelectorAll("thead tr"), function (r) { r.setAttribute("role", "row"); });
-    ths.forEach(function (th) { th.setAttribute("role", "columnheader"); });
-  })();
-
-  function showFail() {
-    [ctl, count, wrap, empty, src].forEach(function (el) { if (el) el.hidden = true; });
-    if (fail) fail.hidden = false;
-  }
-
-  if (!F || typeof F.sortFoods !== "function" || !window.fetch) { showFail(); return; }
-
-  // Whole calories with a thousands comma (calc.js's Bloom.fmt when it's there).
-  function fmtKcal(n) { return window.Bloom && window.Bloom.fmt ? window.Bloom.fmt(n) : Math.round(n).toLocaleString("en-US"); }
-
-  // A 12x12 pixel icon as crisp SVG: one <rect> per horizontal run of one colour; "." is transparent.
-  function iconSvg(rows) {
-    var svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 12 12");
-    svg.setAttribute("width", "36");
-    svg.setAttribute("height", "36");
-    svg.setAttribute("shape-rendering", "crispEdges");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    svg.setAttribute("class", "fb-ico");
-    (rows || []).forEach(function (row, y) {
-      var x = 0;
-      while (x < row.length) {
-        var ch = row.charAt(x), end = x + 1;
-        while (end < row.length && row.charAt(end) === ch) end++;
-        if (ch !== "." && palette[ch]) {
-          var r = document.createElementNS(SVG_NS, "rect");
-          r.setAttribute("x", x); r.setAttribute("y", y);
-          r.setAttribute("width", end - x); r.setAttribute("height", 1);
-          r.setAttribute("fill", palette[ch]);
-          svg.appendChild(r);
-        }
-        x = end;
-      }
-    });
-    return svg;
-  }
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-
-  // A number cell: a small label for phones (hidden from screen readers, which get the column header) and the value.
-  function numCell(label, value) {
-    var td = el("td", "fb-n");
-    td.setAttribute("role", "cell");
-    var k = el("span", "fb-k", label);
-    k.setAttribute("aria-hidden", "true");
-    td.appendChild(k);
-    td.appendChild(el("span", "fb-v", value));
-    return td;
-  }
-
-  function serving(f) { return f.preparation ? f.serving + ", " + f.preparation : f.serving; }
-
-  function row(f) {
-    var tr = document.createElement("tr");
-    tr.setAttribute("role", "row");
-    tr.setAttribute("data-id", f.id);
-    var th = el("th", "fb-food");
-    th.setAttribute("scope", "row");
-    th.setAttribute("role", "rowheader");
-    var cell = el("div", "fb-cell");
-    cell.appendChild(iconSvg(f.icon));
-    var name = el("span", "fb-name", f.name);
-    name.appendChild(el("small", "lvl-sub", serving(f)));
-    cell.appendChild(name);
-    th.appendChild(cell);
-    tr.appendChild(th);
-    tr.appendChild(numCell("Calories", fmtKcal(f.kcal) + " cal"));
-    tr.appendChild(numCell("Fiber", F.fmtGrams(f.fiberG) + " g"));
-    tr.appendChild(numCell("Per 100 cal", F.fmtDensity(f) + " g"));
-    return tr;
-  }
-
-  function quote(s) { return "\u201c" + s + "\u201d"; }
-
-  function render(announce) {
-    var key = sortSel.value in SORT_DIR ? sortSel.value : "fiber";
-    var query = q.value.trim();
-    var list = F.sortFoods(F.filterFoods(foods, query), key);
-    var total = foods.length;
-    var searching = query !== "";
-
-    var frag = document.createDocumentFragment();
-    list.forEach(function (f) { frag.appendChild(row(f)); });
-    tbody.textContent = "";
-    tbody.appendChild(frag);
-
-    ths.forEach(function (th) {
-      if (th.getAttribute("data-sort") === key) th.setAttribute("aria-sort", SORT_DIR[key]);
-      else th.removeAttribute("aria-sort");
-    });
-
-    var none = searching && !list.length;
-    wrap.hidden = none;
-    empty.hidden = !none;
-    if (none) emptyT.textContent = "No foods match " + quote(query) + ".";
-
-    var line;
-    if (none) line = "No foods match " + quote(query) + ".";
-    else if (searching) line = list.length === 1 ? "1 food matches " + quote(query) + "." : list.length + " foods match " + quote(query) + ".";
-    else line = "Showing all " + total + " foods.";
-    count.textContent = line;
-    count.hidden = none;   // the empty state says it already
-
-    if (announce) {
-      var said = announce === "sort" ? "Sorted by " + SORT_NAMES[key] + ". " + line : line;
-      clearTimeout(announceTimer);
-      // Typing: wait for a pause so each keystroke doesn't interrupt the last announcement.
-      announceTimer = setTimeout(function () { status.textContent = said; }, announce === "search" ? 600 : 50);
+  // RFC 4180 CSV: quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF or LF.
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", i = 0, q = false, c;
+    text = String(text).replace(/^\uFEFF/, "");
+    for (; i < text.length; i++) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += c;
     }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) { return r.length > 1 || r[0] !== ""; });
   }
 
-  function wire() {
-    q.addEventListener("input", function () { render("search"); });
-    q.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
-    sortSel.addEventListener("change", function () { render("sort"); });
-    clearQ.addEventListener("click", function () {
-      q.value = "";
-      render("search");
-      q.focus();
+  // The CSV as food records. The number columns keep their text for display; sorting and bars use Number().
+  function readFoods(text) {
+    var rows = parseCSV(text), head = (rows.shift() || []).map(function (h) { return h.trim(); });
+    var at = COLUMNS.map(function (c) { return head.indexOf(c); });
+    if (at.some(function (n) { return n < 0; })) throw new Error("foods.csv is missing a column");
+    return rows.map(function (r, order) {
+      var f = { order: order };
+      COLUMNS.forEach(function (c, k) { f[c] = (r[at[k]] || "").trim(); });
+      ["calories", "fiber_g", "fiber_g_per_100_cal"].forEach(function (c) {
+        if (!/^\d+(\.\d+)?$/.test(f[c])) throw new Error("foods.csv: bad " + c + " for " + f.food);
+      });
+      return f;
     });
   }
 
-  fetch("/fiber-calculator/foods.json")
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.foods) || !data.foods.length) throw new Error("No foods");
-      foods = data.foods;
-      palette = data.iconPalette || {};
-      ctl.hidden = false; count.hidden = false; wrap.hidden = false; src.hidden = false;
-      wire();
-      render(false);
-    })
-    .catch(function () { showFail(); });
-})();
+  // A number as written in the CSV, without trailing zeros: "15.0" -> "15", "9.5" -> "9.5".
+  function show(v) { return String(Number(v)); }
+
+  // Most first; equal values keep the CSV order.
+  function rank(foods, metric) {
+    var col = METRICS[metric] || METRICS.serving;
+    return foods.slice().sort(function (a, b) { return Number(b[col]) - Number(a[col]) || a.order - b.order; });
+  }
+
+  // Fraction glyphs for display only (the reference's substitutions, first match of each).
+  function servingText(s) { return s.replace("1 1/2", "1\u00BD").replace("1/2", "\u00BD").replace("1/4", "\u00BC"); }
+
+  function mount() {
+    if (typeof document === "undefined") return;
+    var box = document.getElementById("fb-foods");
+    if (!box) return;
+    var panel = box.querySelector(".fbl"), list = box.querySelector(".fbl-list"), fail = box.querySelector(".fbl-fail");
+    var buttons = Array.prototype.slice.call(box.querySelectorAll(".fbl-switch button"));
+    var foods = [], metric = "serving";
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    function render() {
+      var col = METRICS[metric], ranked = rank(foods, metric);
+      var max = Math.max.apply(null, ranked.map(function (f) { return Number(f[col]); }));
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-metric") === metric)); });
+      var frag = document.createDocumentFragment();
+      ranked.forEach(function (f, i) {
+        var id = "fbl-info-" + i;
+        var row = el("button", "fbl-row");
+        row.type = "button";
+        row.setAttribute("aria-expanded", "false");
+        row.setAttribute("aria-controls", id);
+
+        var name = el("span", "fbl-name"), title = el("span", "fbl-title"), words = el("span");
+        title.appendChild(el("span", "fbl-rank", (i + 1) + "."));
+        words.appendChild(el("span", "fbl-food", f.food));
+        words.appendChild(el("small", null, servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal"));
+        title.appendChild(words);
+        name.appendChild(title);
+        row.appendChild(name);
+
+        var rail = el("span", "fbl-rail"), bar = el("span", "fbl-bar");
+        bar.style.setProperty("--w", (100 * Number(f[col]) / max) + "%");
+        rail.appendChild(bar);
+        row.appendChild(rail);
+
+        var val = el("span", "fbl-val", show(f[col]));
+        val.appendChild(el("span", "fbl-unit", "g"));
+        row.appendChild(val);
+
+        var info = el("div", "fbl-details");
+        info.id = id;
+        info.hidden = true;
+        info.appendChild(document.createTextNode(f.serving_size + " \u00B7 " + f.calories + " cal"));
+        info.appendChild(document.createElement("br"));
+        info.appendChild(document.createTextNode(show(f.fiber_g) + " g per serving \u00B7 " + show(f.fiber_g_per_100_cal) + " g per 100 cal"));
+
+        frag.appendChild(row);
+        frag.appendChild(info);
+      });
+      list.textContent = "";
+      list.appendChild(frag);
+    }
+
+    list.addEventListener("click", function (e) {
+      var row = e.target.closest ? e.target.closest(".fbl-row") : null;
+      if (!row || !list.contains(row)) return;
+      var info = row.nextElementSibling, open = info.hidden;
+      info.hidden = !open;
+      row.setAttribute("aria-expanded", String(open));
+    });
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-metric");
+        if (m === metric) return;
+        metric = m;
+        render();
+        // If the list was scrolled past its top, bring the top (and the switch) back into view.
+        var top = panel.getBoundingClientRect().top + window.pageYOffset;
+        if (window.pageYOffset > top) window.scrollTo(0, top);
+      });
+    });
+
+    function showFail() { panel.hidden = true; if (fail) fail.hidden = false; }
+    if (!window.fetch) { showFail(); return; }
+    fetch("/fiber-calculator/foods.csv")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) { foods = readFoods(text); if (!foods.length) throw new Error("empty"); render(); })
+      .catch(showFail);
+  }
+
+  return { COLUMNS: COLUMNS, METRICS: METRICS, parseCSV: parseCSV, readFoods: readFoods, rank: rank, show: show, servingText: servingText, mount: mount };
+});

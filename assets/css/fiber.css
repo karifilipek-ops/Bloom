@@ -21,16 +21,6 @@ html body.clean.fiber main .field-invalid .fb-pick button[aria-pressed="false"] 
 html body.clean.fiber main .field-invalid .bm-labels button[aria-checked="false"] { border-color: var(--err); background: #fff8f9; }
 html body.clean.fiber main :is(#results) .fb-nw, html body.clean.fiber #r-method { white-space: nowrap; }   /* "Mifflin–St Jeor" and the method link never split */
 
-/* the site's secondary button (the "Not sure? See examples" chip on Protein and TDEE): Clear search in the food table */
-html body.clean.fiber main .fb-ghost {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
-  min-height: var(--h-choice); padding: 0 16px; border: 1px solid #c9cad2; border-radius: 10px; background: #fff;
-  color: var(--text); box-shadow: none; font-family: var(--f-type); font-size: var(--t-action);
-  letter-spacing: var(--tr-action); line-height: 1; text-transform: uppercase;
-}
-html body.clean.fiber main .fb-ghost:hover { border-color: var(--tile-hover); }
-html body.clean.fiber main .fb-ghost:active { transform: translateY(1px); }
-
 /* the Imperial / Metric tab under Weight: caps, like the site's other buttons */
 html body.clean.fiber main .seg.seg-tab[data-name="units"] button { text-transform: uppercase; }
 
@@ -76,7 +66,7 @@ body.fiber .fb-note { font-family: var(--mono); font-size: 17px; line-height: 1.
 @media (max-width: 560px) { body.fiber .fb-note { font-size: 19px; } }
 
 /* keyboard focus: a clear ring on everything you can press here (the site's "Back to all tools" focus style) */
-html body.clean.fiber main :is(.fb-ghost, .seg button, .btn, .next-card, summary, .note a, .fb-note a, .fb-sources a):focus-visible {
+html body.clean.fiber main :is(.seg button, .btn, .next-card, summary, .note a, .fb-note a, .fb-sources a):focus-visible {
   outline: 3px solid #7866d9; outline-offset: 2px;
 }
 
@@ -88,5 +78,4 @@ body.fiber .faq .fb-sources li::before { top: 50%; margin-top: -3.5px; }   /* th
 
 @media (prefers-reduced-motion: reduce) {
   body.fiber .gauge-pin { transition: none; }
-  html body.clean.fiber main .fb-ghost:active { transform: none; }
 }

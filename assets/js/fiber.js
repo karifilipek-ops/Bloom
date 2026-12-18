@@ -1,5 +1,5 @@
 // Fiber Calculator page (/fiber-calculator/): the form, the results and the mode switch.
-// The math lives in fiber-math.js (window.BloomFiber) and the food table in fiber-foods.js.
+// The math lives in fiber-math.js (window.BloomFiber) and the High Fiber Foods list in fiber-foods.js.
 //
 // Privacy: everything typed here stays in this page's memory. Nothing is saved (no localStorage, cookies or
 // URL changes) and nothing is sent anywhere. analytics.js never sees the inputs: #form and #results are kept

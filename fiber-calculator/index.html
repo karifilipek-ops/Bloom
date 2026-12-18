@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fiber Calculator: How Much Fiber Do I Need Per Day? | Bodymath.io</title>
-  <meta name="description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.">
+  <meta name="description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 40 high-fiber foods.">
   <link rel="canonical" href="https://www.bodymath.io/fiber-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bodymath.io">
   <meta property="og:title" content="Fiber Calculator: How Much Fiber Do I Need Per Day?">
-  <meta property="og:description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.">
+  <meta property="og:description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 40 high-fiber foods.">
   <meta property="og:url" content="https://www.bodymath.io/fiber-calculator/">
   <meta property="og:image" content="https://www.bodymath.io/assets/img/og/fiber-calculator.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fiber-calculator/foods.json" as="fetch" type="application/json" crossorigin>
+  <link rel="preload" href="/fiber-calculator/foods.csv" as="fetch" type="text/csv" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
@@ -35,7 +35,7 @@
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
-  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fiber Calculator", "url": "https://www.bodymath.io/fiber-calculator/", "description": "Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.", "image": "https://www.bodymath.io/assets/img/og/fiber-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Fiber Calculator", "item": "https://www.bodymath.io/fiber-calculator/"}]}]
+  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fiber Calculator", "url": "https://www.bodymath.io/fiber-calculator/", "description": "Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 40 high-fiber foods.", "image": "https://www.bodymath.io/assets/img/og/fiber-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Fiber Calculator", "item": "https://www.bodymath.io/fiber-calculator/"}]}]
   </script>
 </head>
 <body class="clean fiber">
@@ -123,48 +123,21 @@
       </div>
     </form>
 
-    <!-- BEGIN fiber foods (owned by assets/js/fiber-foods.js) -->
+    <!-- BEGIN fiber foods (owned by assets/js/fiber-foods.js; data: fiber-calculator/foods.csv) -->
     <section class="learn fb-foods" id="foods" aria-labelledby="foods-h">
-      <h2 class="learn-h" id="foods-h">Fiber in common foods</h2>
-      <p class="learn-sub">How much fiber you get from a serving of 25 everyday foods. Search for a food or change the order.</p>
+      <h2 class="learn-h" id="foods-h">High Fiber Foods</h2>
       <div id="fb-foods">
-        <div class="fb-foods-ctl" hidden>
-          <div class="field">
-            <label for="fb-q">Search foods</label>
-            <input type="search" id="fb-q" placeholder="e.g. beans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="fbl">
+          <div class="fbl-head">
+            <h3 class="fbl-h">40 high-fiber foods</h3>
+            <div class="fbl-switch" role="group" aria-label="Rank foods by">
+              <button type="button" data-metric="cal" aria-pressed="false">Per 100 cal</button>
+              <button type="button" data-metric="serving" aria-pressed="true">Per serving</button>
+            </div>
           </div>
-          <div class="field">
-            <label for="fb-sort">Sort by</label>
-            <select id="fb-sort">
-              <option value="fiber" selected>Fiber per serving</option>
-              <option value="density">Fiber per 100 calories</option>
-              <option value="kcal">Calories (low to high)</option>
-              <option value="name">Name (A&ndash;Z)</option>
-            </select>
-          </div>
+          <div class="fbl-list"></div>
         </div>
-        <p class="note fb-count" id="fb-count" hidden></p>
-        <p class="sr-only" id="fb-status" role="status" aria-live="polite"></p>
-        <div class="tbl-wrap" hidden>
-          <table class="tbl fb-tbl" id="fb-tbl">
-            <caption class="sr-only">Fiber in common foods, per serving</caption>
-            <thead>
-              <tr>
-                <th scope="col" data-sort="name">Food</th>
-                <th scope="col" data-sort="kcal">Calories</th>
-                <th scope="col" data-sort="fiber">Fiber</th>
-                <th scope="col" data-sort="density">Fiber per 100&nbsp;cal</th>
-              </tr>
-            </thead>
-            <tbody id="fb-rows"></tbody>
-          </table>
-        </div>
-        <div class="fb-empty" hidden>
-          <p id="fb-empty-t"></p>
-          <button type="button" class="fb-ghost" id="fb-clear-q">Clear search</button>
-        </div>
-        <p class="note fb-src" hidden>Values are per serving shown, from <a href="https://www.dietaryguidelines.gov/sites/default/files/2019-05/2015-2020_Dietary_Guidelines.pdf#page=133" target="_blank" rel="noopener">USDA table A13-1</a>, and USDA FoodData Central for <a href="https://fdc.nal.usda.gov/food-details/169967/nutrients" target="_blank" rel="noopener">broccoli</a> and <a href="https://fdc.nal.usda.gov/food-details/173905/nutrients" target="_blank" rel="noopener">oatmeal</a>. Portions and preparation vary.</p>
-        <p class="note fb-fail" hidden>The food table didn&rsquo;t load. Refresh the page to try again.</p>
+        <p class="note fb-fail fbl-fail" hidden>The food list didn&rsquo;t load. Refresh the page to try again.</p>
       </div>
     </section>
     <!-- END fiber foods -->
@@ -210,7 +183,7 @@
         </div>
       </details>
       <details id="faq-sources">
-        <summary>Sources and serving sizes</summary>
+        <summary>Sources</summary>
         <div class="body">
           <ul class="fb-sources">
             <li><a href="https://ers.usda.gov/sites/default/files/_laserfiche/publications/86105/CCR-28.pdf#page=66" target="_blank" rel="noopener">USDA review of fiber targets</a></li>
@@ -219,7 +192,6 @@
             <li><a href="https://goldringcenter.tulane.edu/wp-content/uploads/sites/10/2025/04/CME-Module-2-Weight-Mgmt-In-Class-PPT.pdf#page=3" target="_blank" rel="noopener">Activity factors</a></li>
             <li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition" target="_blank" rel="noopener">Adding fiber gradually</a></li>
           </ul>
-          <p>Food values use <a href="https://www.dietaryguidelines.gov/sites/default/files/2019-05/2015-2020_Dietary_Guidelines.pdf#page=133" target="_blank" rel="noopener">USDA table A13-1</a> and USDA FoodData Central entries for <a href="https://fdc.nal.usda.gov/food-details/169967/nutrients" target="_blank" rel="noopener">broccoli</a> and <a href="https://fdc.nal.usda.gov/food-details/173905/nutrients" target="_blank" rel="noopener">oatmeal</a>. I scale calories and fiber together for the serving shown. Preparation and portion sizes vary.</p>
         </div>
       </details>
     </section>

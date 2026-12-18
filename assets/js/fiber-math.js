@@ -74,43 +74,10 @@
   function ftInToCm(ft, inches) { return (ft * 12 + inches) * IN_TO_CM; }
   function cmToFtIn(cm) { var t = cm / IN_TO_CM, ft = Math.floor(t / 12); return { ft: ft, inches: t - ft * 12 }; }
 
-  // ---- Foods ----
-  // Each food's kcal and fiberG already describe the serving shown (the source values times
-  // reference.multiplier, applied once when the data was made). Density = 100 x fiberG / kcal.
-  function density(food) { return 100 * food.fiberG / food.kcal; }
-  // Fiber per 100 calories to one decimal, halves up, in integer math on tenths of a gram.
-  function densityTenths(food) { var t = Math.round(food.fiberG * 10); return Math.floor((200 * t + food.kcal) / (2 * food.kcal)); }
-  function fmtDensity(food) { return (densityTenths(food) / 10).toFixed(1); }
-  function fmtGrams(g) { return (Math.round(g * 10) / 10).toFixed(1); }
-
-  var SORTS = {
-    fiber: function (a, b) { return b.fiberG - a.fiberG; },          // fiber per serving, most first
-    density: function (a, b) { return density(b) - density(a); },   // fiber per 100 calories, most first (unrounded)
-    kcal: function (a, b) { return a.kcal - b.kcal; },               // calories, fewest first
-    name: function () { return 0; }                                  // A-Z (the name tie-break below)
-  };
-  function byName(a, b) { var x = a.name.toLowerCase(), y = b.name.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; }
-  function sortFoods(foods, key) {
-    var cmp = SORTS[key] || SORTS.fiber;
-    return foods.slice().sort(function (a, b) { return cmp(a, b) || byName(a, b); });
-  }
-  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim(); }
-  // Every word of the query has to appear in the food's name, category, preparation or serving.
-  function filterFoods(foods, query) {
-    var words = norm(query).split(" ").filter(Boolean);
-    if (!words.length) return foods.slice();
-    return foods.filter(function (f) {
-      var hay = norm([f.name, f.category, f.preparation, f.serving].join(" "));
-      return words.every(function (w) { return hay.indexOf(w) > -1; });
-    });
-  }
-
   return {
     RATES: RATES, FLOOR_G: FLOOR_G, EVIDENCE_G: EVIDENCE_G, MAX_KCAL: MAX_KCAL, ACTIVITY: ACTIVITY,
     LB_TO_KG: LB_TO_KG, IN_TO_CM: IN_TO_CM,
     fiberPlan: fiberPlan, maintenance: maintenance, restingKcal: restingKcal, roundHalfUp: roundHalfUp,
-    isKcal: isKcal, lbToKg: lbToKg, kgToLb: kgToLb, ftInToCm: ftInToCm, cmToFtIn: cmToFtIn,
-    density: density, densityTenths: densityTenths, fmtDensity: fmtDensity, fmtGrams: fmtGrams,
-    sortFoods: sortFoods, filterFoods: filterFoods
+    isKcal: isKcal, lbToKg: lbToKg, kgToLb: kgToLb, ftInToCm: ftInToCm, cmToFtIn: cmToFtIn
   };
 });

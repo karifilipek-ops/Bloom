@@ -1,11 +1,12 @@
-// Tests for assets/js/fiber-math.js and fiber-calculator/foods.json. Run: node tests/fiber.test.js   (no installs needed)
+// Tests for assets/js/fiber-math.js, the food list helpers in assets/js/fiber-foods.js and fiber-calculator/foods.csv. Run: node tests/fiber.test.js   (no installs needed)
 // Ports every check from the handoff's Fiber-Checks.mjs against the real page module, then adds the
 // unit, sorting and search rules the page relies on.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const F = require("../assets/js/fiber-math.js");
-const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../fiber-calculator/foods.json"), "utf8"));
+const L = require("../assets/js/fiber-foods.js");
+const csv = fs.readFileSync(path.join(__dirname, "../fiber-calculator/foods.csv"), "utf8");
 let pass = 0, fail = 0;
 function ok(cond, msg) { if (cond) { pass++; } else { fail++; console.log("  FAIL", msg); } }
 function throws(fn, msg) { let t = false; try { fn(); } catch (e) { t = true; } ok(t, msg); }
@@ -72,48 +73,39 @@ let x = 177.8; for (let i = 0; i < 50; i++) { const fi = F.cmToFtIn(x); x = F.ft
 ok(Math.abs(x - 177.8) < 1e-9, "50 cm <-> ft/in round trips stay exact");
 eq(F.cmToFtIn(177.8).ft, 5, "177.8 cm is 5 ft"); ok(Math.abs(F.cmToFtIn(177.8).inches - 10) < 1e-9, "and 10 in");
 
-// ---------- the shipped food data ----------
-const pairs = {
-  "navy-beans":[127,96],bulgur:[152,82],"split-peas":[114,81],raspberries:[64,80],
-  lentils:[115,78],"pinto-beans":[122,77],blackberries:[62,76],"black-beans":[114,75],
-  "whole-wheat-spaghetti":[174,64],"pearled-barley":[194,60],"kidney-beans":[112,57],
-  pear:[101,55],quinoa:[222,52],broccoli:[55,51],avocado:[120,50],apple:[95,44],
-  "chia-seeds":[58,41],oatmeal:[166,40],"sweet-potato":[103,38],"dried-figs":[93,37],
-  potato:[163,36],pumpkin:[42,36],almonds:[164,35],popcorn:[93,35],banana:[105,31]
-};
-eq(data.foods.map(f => f.id).sort(), Object.keys(pairs).sort(), "the 25 food ids");
-for (const f of data.foods) {
-  const ref = f.reference;
-  ok(f.serving && f.name && data.sources[ref.source] && /^https:\/\//.test(data.sources[ref.source].url), f.id + " source link");
-  eq([f.kcal, Math.round(f.fiberG * 10)], pairs[f.id], f.id + " serving pair");
-  ok(f.kcal === ref.kcal * ref.multiplier && f.fiberG === ref.fiberG * ref.multiplier, f.id + " multiplier applied once");
-  const n = 100 * Math.round(f.fiberG * 10);
-  eq(f.fiberGPer100Kcal, Math.floor((2 * n + f.kcal) / (2 * f.kcal)) / 10, f.id + " density in JSON");
-  eq(F.fmtDensity(f), f.fiberGPer100Kcal.toFixed(1), f.id + " page density matches JSON");
-  ok(Math.abs(F.density(f) - 100 * f.fiberG / f.kcal) < 1e-12, f.id + " density is 100 x fiber / kcal");
-  ok(f.icon.length === 12 && f.icon.every(l => l.length === 12 && [...l].every(p => p === "." || /^#[0-9a-f]{6}$/i.test(data.iconPalette[p]))), f.id + " 12x12 icon");
+// ---------- the food list: fiber-calculator/foods.csv, shown as supplied ----------
+const foods = L.readFoods(csv);
+const names = list => list.map(f => f.food);
+eq(foods.length, 40, "40 foods");
+eq(new Set(names(foods)).size, 40, "40 different names");
+eq(L.COLUMNS, ["food", "serving_size", "calories", "fiber_g", "fiber_g_per_100_cal"], "the CSV's five columns");
+// The page shows the CSV's own values: every field round-trips from the raw file, nothing recalculated.
+const raw = csv.trim().split(/\r?\n/).slice(1).map(l => l.split(","));
+eq(foods.map(f => [f.food, f.serving_size, f.calories, f.fiber_g, f.fiber_g_per_100_cal]), raw, "every record is the CSV row, unchanged");
+// Per serving (the default): CSV order holds for ties, ranking runs most first.
+const bySrv = L.rank(foods, "serving");
+eq(names(bySrv), names(foods), "per serving keeps the CSV order (the file is already in that order)");
+eq(bySrv.slice(0, 4).map(f => [f.food, L.show(f.fiber_g)]), [["Mission Carb-Smart Tortilla", "15"], ["Navy beans", "9.5"], ["OLIPOP", "9"], ["Green peas", "9"]], "per serving starts Mission 15, Navy beans 9.5, OLIPOP 9, Green peas 9");
+eq([bySrv[39].food, L.show(bySrv[39].fiber_g)], ["Kiwi", "2.5"], "per serving ends with Kiwi 2.5");
+ok(bySrv.every((f, i) => i === 0 || Number(bySrv[i - 1].fiber_g) >= Number(f.fiber_g)), "per serving descending");
+// Per 100 cal
+const byCal = L.rank(foods, "cal");
+eq(byCal.slice(0, 3).map(f => [f.food, L.show(f.fiber_g_per_100_cal)]), [["Mission Carb-Smart Tortilla", "21.5"], ["OLIPOP", "18"], ["Turnip greens", "17.5"]], "per 100 cal starts Mission 21.5, OLIPOP 18, Turnip greens 17.5");
+eq([byCal[39].food, L.show(byCal[39].fiber_g_per_100_cal)], ["Pistachios", "1.5"], "per 100 cal ends with Pistachios 1.5");
+ok(byCal.every((f, i) => i === 0 || Number(byCal[i - 1].fiber_g_per_100_cal) >= Number(f.fiber_g_per_100_cal)), "per 100 cal descending");
+// Ties keep the CSV order in both modes.
+for (const [m, col, list] of [["serving", "fiber_g", bySrv], ["cal", "fiber_g_per_100_cal", byCal]]) {
+  ok(list.every((f, i) => i === 0 || Number(list[i - 1][col]) !== Number(f[col]) || list[i - 1].order < f.order), m + ": equal values keep the CSV order");
 }
-
-// ---------- sorting and search ----------
-const ids = list => list.map(f => f.id);
-const byFiber = F.sortFoods(data.foods, "fiber");
-eq(byFiber[0].id, "navy-beans", "fiber sort leads with navy beans");
-ok(byFiber.every((f, i) => i === 0 || byFiber[i - 1].fiberG >= f.fiberG), "fiber sort descending");
-const byDensity = F.sortFoods(data.foods, "density");
-eq(ids(byDensity).slice(0, 3), ["raspberries", "blackberries", "broccoli"], "density sort leads with raspberries 12.5");
-eq(F.fmtDensity(byDensity[0]), "12.5", "raspberries show 12.5 g per 100 cal");
-const byKcal = F.sortFoods(data.foods, "kcal");
-ok(byKcal.every((f, i) => i === 0 || byKcal[i - 1].kcal <= f.kcal), "calorie sort ascending");
-const byName = F.sortFoods(data.foods, "name");
-ok(byName.every((f, i) => i === 0 || byName[i - 1].name.toLowerCase() <= f.name.toLowerCase()), "name sort A-Z");
-// Ties break by name: popcorn (3.5 g) and almonds (3.5 g) share fiber per serving.
-const tie = byFiber.filter(f => Math.round(f.fiberG * 10) === 35).map(f => f.name);
-eq(tie, tie.slice().sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1), "equal fiber breaks ties by name");
-const before = ids(data.foods).join(); F.sortFoods(data.foods, "name");
-ok(F.sortFoods(data.foods, "fiber") !== data.foods && ids(data.foods).join() === before, "sort returns a copy and leaves the data order alone");
-eq(ids(F.filterFoods(data.foods, "")), ids(data.foods), "blank search keeps all");
-ok(F.filterFoods(data.foods, "BERRIES").length >= 2, "search is case-insensitive");
-eq(F.filterFoods(data.foods, "zzzz").length, 0, "no-match search is empty");
+eq(names(L.rank(foods, "serving")), names(bySrv), "switching back restores the first order");
+ok(L.rank(foods, "cal") !== foods && names(foods).join() === names(L.readFoods(csv)).join(), "ranking returns a copy and leaves the data alone");
+// Display only: values without trailing zeros, fraction glyphs in the serving line.
+eq(["15.0", "9.5", "2.0", "21.5", "18"].map(L.show), ["15", "9.5", "2", "21.5", "18"], "values drop trailing zeros only");
+eq(["1/2 cup cooked", "1 1/2 cups", "1/4 cup", "28 g"].map(L.servingText), ["\u00BD cup cooked", "1\u00BD cups", "\u00BC cup", "28 g"], "fraction glyphs for display");
+// The parser handles quoted fields, commas, doubled quotes and CRLF, so later edits to the file can't break it.
+eq(L.parseCSV('a,b\r\n"x, y","say ""hi"""\n'), [["a", "b"], ["x, y", 'say "hi"']], "quoted CSV fields");
+throws(() => L.readFoods("food,calories\nA,1\n"), "a missing column fails loudly");
+throws(() => L.readFoods("food,serving_size,calories,fiber_g,fiber_g_per_100_cal\nA,1 cup,ten,1,1\n"), "a non-number value fails loudly");
 
 console.log("fiber: " + pass + " passed, " + fail + " failed");
 if (fail) process.exit(1);
