@@ -35,6 +35,7 @@ svg{display:block}
 .status{font-size:clamp(1.2rem,5.2vw,1.47rem);color:#6450ae;letter-spacing:.12em;text-transform:uppercase;padding-left:.12em}
 .title{font-size:clamp(3.25rem,14.5vw,4.35rem);letter-spacing:-.01em;margin-top:4px;text-shadow:.045em .045em #c7c7ee}
 .pitch{font-size:clamp(1.2rem,5.3vw,1.43rem);line-height:1.15;color:#494a65;max-width:17.6em;margin:12px auto 0;text-wrap:balance}
+.pitch-more{display:block;margin-top:.45em}
 .all{margin:clamp(20px,3.1svh,30px) auto 0;display:flex;justify-content:center}
 .alltools{
  display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:11px 23px 10px;
