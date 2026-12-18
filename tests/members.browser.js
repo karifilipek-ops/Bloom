@@ -705,6 +705,229 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.ctx.close();
   }
 
+  console.log("13. Import (W5): the date and weight rules on every path, #hk needs a tap, partial saves, progress and Cancel");
+  {
+    // the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
+    // a request carrying one bad row is refused whole, as on Postgres
+    const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
+    const dbRules = { weight_log: (row, op) => {
+      if (op === "delete") return null;
+      if (!realDay(row.logged_on)) return { status: 400, code: "22008", message: "date/time field value out of range" };
+      if (row.logged_on < "2000-01-01") return { status: 400, code: "23514", message: 'new row for relation "weight_log" violates check constraint "weight_log_logged_on_check"' };
+      if (row.logged_on > today()) return { status: 400, code: "23514", message: "logged_on_future", hint: "logged_on_future" };
+      if (!(+row.weight > 0 && +row.weight < 1500)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_weight_check"' };
+      return null;
+    } };
+    const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+    const openImport = async (p) => { await p.goto(BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400); await p.click("[data-act=past-toggle]"); await sleep(400); };
+    const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+    const dmy = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+
+    // a) day-first paste: two real days and 31 April (no such day). The dates decide day-first by themselves.
+    {
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const d1 = day(60), d2 = day(61);
+      await p.fill("#wt-paste", [dmy(d1) + ", 180.2", dmy(d2) + ", 180.6", "31/04/2026, 181"].filter((l) => l).join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      const rows = await p.locator(".wt-preview .wt-table tr").count();
+      ok(rows === 2 && /1 line [^.]*skipped/.test(pv) && /Import 2 weigh-ins/.test(pv), "day-first paste: 2 rows previewed and '1 line … skipped' (" + rows + " rows; " + (pv.match(/1 line[^.]*\./) || [""])[0] + ")");
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 2 && sent.every((r) => realDay(r.logged_on) && r.logged_on >= "2000-01-01" && r.logged_on <= today()) && sent.map((r) => r.logged_on).sort().join() === [d2, d1].sort().join(),
+        "day-first paste: the POST carries only the 2 real days (" + sent.map((r) => r.logged_on).join(", ") + ")");
+      ok(m.db.weight_log.filter((w) => w.logged_on === d1 || w.logged_on === d2).length === 2, "day-first paste: both saved (the database's rules accepted the request)");
+      ok(!m.errors.length, "day-first paste: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // b) every date the database would refuse is held back and counted; a year-less date is never read as 2001
+    {
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      await p.fill("#wt-paste", [day(50) + ", 180", "1999-12-31, 180", "12/31, 181", tomorrow + ", 182", "2026-02-29, 183", "March 4, 184"].join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(/Import 1 weigh-in(?!s)/.test(pv) && /3 lines have a date before 2000, in the future or that doesn.t exist/.test(pv) && /2 lines couldn.t be read/.test(pv),
+        "1999, tomorrow and 2026-02-29 counted as refused dates; '12/31' and 'March 4' (no year) as unreadable; 1 to import (" + (pv.match(/\d+ lines?[^.]*\.|Import \d+ weigh-ins?/g) || []).join(" | ") + ")");
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 1 && sent[0].logged_on === day(50) && !m.db.weight_log.some((w) => /^(1999|2001)-/.test(w.logged_on) || w.logged_on > today()), "only " + day(50) + " is sent; nothing in 1999, 2001 or the future reaches the database");
+      await m.ctx.close();
+    }
+    // c) 1,200 rows, the second 500-row part fails: the first 500 show, the message says so, a retry finishes; a
+    //    double tap sends nothing extra; the progress count shows while saving
+    {
+      const m = await member(b, { seed: "empty", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const lines = []; for (let k = 1300; k > 100; k--) lines.push(day(k) + ", " + (200 - k / 100).toFixed(1));
+      await p.fill("#wt-paste", lines.join("\n"));
+      await p.click("[data-act=parse]"); await sleep(600);
+      ok(/Import 1200 weigh-ins/.test(await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")), "1,200 lines previewed");
+      m.setFail({ "weight_log:POST": { skip: 1, fail: 1 } }); m.setSlow(700);
+      const box = (await p.locator("[data-act=import]").boundingBox({ timeout: 3000 }).catch(() => null)) || { x: 0, y: 0, width: 0, height: 0 };
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);   // two taps in a row
+      await sleep(250);
+      const prog = (await p.textContent(".wt-impprog", { timeout: 2000 }).catch(() => "")).trim();
+      const st = await p.evaluate(() => { const b = document.querySelector("[data-act=import]"); if (!b) return false; const dis = b.disabled; b.disabled = false; b.click(); return dis; });   // and a tap that gets past the disabled button
+      ok(/^Importing… 0 of 1,200$/.test(prog) && st, "while saving: '" + prog + "' and the Import button is disabled");
+      await sleep(900);
+      const prog2 = (await p.textContent(".wt-impprog", { timeout: 2000 }).catch(() => "")).trim();
+      ok(/^Importing… 500 of 1,200$/.test(prog2), "after the first part: '" + prog2 + "'");
+      await p.waitForFunction(() => !document.querySelector(".wt-impprog"), null, { timeout: 8000 }).catch(() => {});
+      const toast = (await p.textContent(".bm-toast", { timeout: 2000 }).catch(() => "")).trim();
+      const shown = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(posts(m).length === 2, "the double tap and the forced tap sent nothing extra: 2 POSTs (part 1 saved, part 2 failed), no part 3 (" + posts(m).length + ")");
+      ok(/Saved 500 of 1,200\. Try again to finish\./.test(toast) && m.db.weight_log.length === 500 && shown === 500,
+        "part 2 fails: '" + toast + "'; the database has " + m.db.weight_log.length + " and the screen holds " + shown);
+      ok(await p.locator(".mb-book [data-act=edit][data-date]").count() > 0 && !/No weigh-ins yet/.test(await p.textContent("#tracker")), "the logbook shows the 500 saved weigh-ins");
+      ok((await p.textContent(".wt-impnote", { timeout: 3000 }).catch(() => "")).trim() === "Saved 500 of 1,200. Try again to finish.", "the same words stay under the preview after the toast goes");
+      ok(!(await p.locator("[data-act=import]").isDisabled({ timeout: 3000 }).catch(() => true)) && /Import 1200 weigh-ins/.test(await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")), "the preview stays, Import is enabled again for the retry");
+      m.setFail({}); m.setSlow(0);
+      const before = posts(m).length;
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(2500);
+      const shown2 = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(m.db.weight_log.length === 1200 && shown2 === 1200 && posts(m).length - before === 3 && !(await p.locator(".wt-preview").count()), "the retry finishes: 1,200 in the database and on screen, 3 parts sent, the preview closes");
+      ok(!m.errors.length, "1,200 rows: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // d) Cancel while saving: stops after the part being sent; what was saved shows
+    {
+      const m = await member(b, { seed: "empty", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const lines = []; for (let k = 1300; k > 100; k--) lines.push(day(k) + ", 190");
+      await p.fill("#wt-paste", lines.join("\n")); await p.click("[data-act=parse]"); await sleep(600);
+      m.setSlow(800);
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(200);
+      await p.click("[data-act=import-cancel]", { timeout: 3000 }).catch(() => {});
+      await p.waitForFunction(() => !document.querySelector(".wt-impprog"), null, { timeout: 8000 }).catch(() => {});
+      const toast = (await p.textContent(".bm-toast", { timeout: 2000 }).catch(() => "")).trim();
+      const shown = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(posts(m).length === 1 && m.db.weight_log.length === 500 && shown === 500 && /Saved 500 of 1,200/.test(toast), "Cancel while saving: 1 part sent, 500 saved and shown ('" + toast + "')");
+      await m.ctx.close();
+    }
+    // e) keyboard: Tab reaches the file input, Enter and Space open the chooser; the paste box has a label
+    {
+      const m = await member(b, { seed: "established" }); const p = m.page;
+      await openImport(p);
+      await p.focus("form[data-form=past] button[type=submit]");
+      await p.keyboard.press("Tab");
+      ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-file", "Tab from 'Save these' reaches the file input");
+      const ring = await p.evaluate(() => { const s = getComputedStyle(document.querySelector(".wt-file")); return s.outlineStyle + " " + s.outlineWidth + " " + s.outlineColor; });
+      ok(ring === "solid 3px rgb(29, 27, 46)", "the 'Choose a file' label shows a 3px Midnight Ink ring while the input has focus (" + ring + ")");
+      for (const key of ["Enter", "Space"]) {
+        const fc = p.waitForEvent("filechooser", { timeout: 3000 }).then(() => true, () => false);
+        await p.keyboard.press(key);
+        ok(await fc, key + " on the focused file input opens the file chooser");
+      }
+      ok(await p.getByLabel("or paste it here").count() === 1 && await p.getByLabel("or paste it here").getAttribute("id") === "wt-paste", "the paste box is labelled 'or paste it here'");
+      await p.fill("#wt-paste", "03/04/2026, 180\n05/04/2026, 181"); await p.click("[data-act=parse]"); await sleep(400);
+      const groups = await p.$$eval(".wt-preview [role=group]", (gs) => gs.map((g) => g.getAttribute("aria-label") || (document.getElementById(g.getAttribute("aria-labelledby")) || {}).textContent));
+      ok(groups.join(" | ") === "These weights are in | Date order", "the unit and date-order groups are named (" + groups.join(" | ") + ")");
+      await m.ctx.close();
+    }
+    // f) Apple Health off (HK_LINK empty, D33): no card and no Sync button on an iPhone, and a #hk= link writes nothing
+    const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+    {
+      const m = await member(b, { seed: "established", signedIn: false, ua: IPHONE, local: [{ date: day(3), weight: 181, unit: "lb", note: "", tags: [] }] }); const p = m.page;
+      await p.addInitScript(() => localStorage.setItem("bm.hk", JSON.stringify({ on: true, last: Date.now() })));
+      await p.goto(BASE + "/trending-weight-tracker/"); await sleep(2400);
+      ok(await p.locator(".wt-log").count() > 0 && !(await p.locator(".wt-hkcard").count()) && !(await p.locator(".wt-syncbtn").count()), "iPhone, browser-only: no 'Connect Apple Health' card and no Sync button");
+      await m.ctx.close();
+    }
+    {
+      const m = await member(b, { seed: "established", ua: IPHONE, constraints: dbRules }); const p = m.page;
+      const n0 = m.db.weight_log.length;
+      await p.goto(BASE + "/trending-weight-tracker/#hk=" + day(4) + "|350|lb"); await sleep(2600);
+      await p.evaluate((d) => { location.hash = "hk=" + d + "|351|lb"; }, day(13)); await sleep(1200);   // and while the page is open
+      ok(!posts(m).length && m.db.weight_log.length === n0 && !m.db.weight_log.some((w) => +w.weight >= 350), "a #hk= link (on arrival and while open) sends no weight_log POST and adds nothing");
+      ok(!/#hk=/.test(p.url()) && !(await p.locator("dialog.mb-sheet[open]").count()) && await p.evaluate(() => sessionStorage.getItem("bm.hk.in")) === null, "the address loses '#hk=', no sheet opens, nothing is left in sessionStorage");
+      ok(!m.errors.length, "#hk off: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // g) Apple Health on (HK_LINK set, as if Tony built the Shortcut): the #hk= link opens a preview; Cancel saves
+    //    nothing, Save sends only the valid rows
+    {
+      const m = await member(b, { seed: "established", ua: IPHONE, constraints: dbRules }); const p = m.page;
+      await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
+      const n0 = m.db.weight_log.length, hk = [day(4) + "T07:10|181.2|lb", day(13) + "T07:00|82.4|kg", "1999-12-31|180|lb", tomorrow + "|180|lb", day(22) + "|5|lb"].join(";");
+      await p.goto(BASE + "/trending-weight-tracker/#hk=" + encodeURIComponent(hk)); await sleep(2800);
+      const title = (await p.textContent("dialog.mb-sheet[open] h2", { timeout: 3000 }).catch(() => "")).trim();
+      const body = (await p.textContent("dialog.mb-sheet[open]", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(title === "Add 2 weigh-ins from Apple Health?" && /3 lines couldn.t be read/.test(body) && !/#hk=/.test(p.url()), "#hk on: the preview asks 'Add 2 weigh-ins from Apple Health?' and counts the 3 refused lines ('" + title + "')");
+      ok(!posts(m).length, "#hk on: nothing is sent before a tap");
+      const tg = await p.$$eval("dialog.mb-sheet[open] [data-act=hk-save], dialog.mb-sheet[open] .mb-link[data-mb=close]", (bs) => bs.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+      ok(tg.length === 2 && tg.every(([w, h]) => w >= 48 && h >= 48), "#hk preview: Save and Cancel are 48px targets (" + tg.map((t) => t.join("x")).join(", ") + ")");
+      await p.click("dialog.mb-sheet[open] .mb-link[data-mb=close]", { timeout: 3000 }).catch(() => {}); await sleep(900);
+      ok(!posts(m).length && m.db.weight_log.length === n0 && !(await p.locator("dialog.mb-sheet[open]").count()), "#hk on: Cancel closes the preview and saves nothing");
+      await p.evaluate((h) => { location.hash = "hk=" + h; }, encodeURIComponent(hk)); await sleep(1400);
+      await p.click("dialog.mb-sheet[open] [data-act=hk-save]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 2 && sent.map((r) => r.logged_on + "|" + r.weight + "|" + r.unit).sort().join() === [day(4) + "|181.2|lb", day(13) + "|82.4|kg"].sort().join() && m.db.weight_log.length === n0 + 2,
+        "#hk on: Save sends only the 2 valid rows (" + sent.map((r) => r.logged_on + " " + r.weight + " " + r.unit).join(", ") + ")");
+      ok(!m.errors.length, "#hk on: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // h) Apple Health export.xml: Cancel while a slice is in flight (a test-only gate holds the second 4 MB slice).
+    //    Nothing stale leaks back: no preview, no 'Reading' text, no POST, the controls work. Five times on one page.
+    {
+      const os = require("os"), fs = require("fs"), path = require("path");
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-health-")), big = path.join(dir, "export.xml"), small = path.join(dir, "small", "export.xml");
+      fs.mkdirSync(path.dirname(small));
+      const rec = (d, v) => ' <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" device="&lt;&lt;HKDevice: 0x1&gt;, name:Scale&gt;" unit="lb" creationDate="' + d + ' 08:00:00 -0800" startDate="' + d + ' 07:10:00 -0800" endDate="' + d + ' 07:10:00 -0800" value="' + v + '"/>\n';
+      const filler = ' <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Phone" unit="count" creationDate="2026-01-01 08:00:00 -0800" startDate="2026-01-01 07:00:00 -0800" endDate="2026-01-01 07:30:00 -0800" value="812"/>\n';
+      let x = '<?xml version="1.0" encoding="UTF-8"?>\n<HealthData locale="en_US">\n';
+      for (let k = 400; k > 300; k--) x += rec(day(k), (190 - k / 100).toFixed(1));
+      x += filler.repeat(Math.ceil(12.5 * 1024 * 1024 / filler.length)) + "</HealthData>\n";
+      fs.writeFileSync(big, x);
+      fs.writeFileSync(small, '<?xml version="1.0"?>\n<HealthData>\n' + rec(day(30), 181.2) + rec(day(31), 181.6) + rec(day(32), 182) + "</HealthData>\n");
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await m.ctx.addInitScript(() => {
+        const orig = FileReader.prototype.readAsArrayBuffer;
+        window.__bmArm = () => { window.__bmCalls = 0; window.__bmGate = new Promise((r) => { window.__bmRelease = r; }); };
+        window.__bmArm();
+        FileReader.prototype.readAsArrayBuffer = function (blob) {
+          const self = this;
+          if (window.__bmCalls++ === 0) return orig.call(self, blob);
+          window.__bmGate.then(() => orig.call(self, blob));
+        };
+      });
+      await openImport(p);
+      const settle = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 300)))));
+      let good = 0;
+      for (let i = 1; i <= 5; i++) {
+        await p.evaluate(() => window.__bmArm());
+        await p.setInputFiles("#wt-file", big);
+        await p.waitForFunction(() => /Reading your Apple Health export/.test((document.querySelector(".wt-impmsg") || {}).textContent || "") && window.__bmCalls >= 2, null, { timeout: 8000 }).catch(() => {});
+        const held = await p.evaluate(() => window.__bmCalls);
+        if (i === 1) {
+          const cbox = await p.locator("[data-act=read-cancel]").boundingBox().catch(() => null);
+          ok(!!cbox && cbox.height >= 48 && cbox.width >= 48, "the export.xml Cancel is a 48px target (" + (cbox ? Math.round(cbox.width) + "x" + Math.round(cbox.height) : "missing") + ")");
+        }
+        const clicked = await p.click("[data-act=read-cancel]", { timeout: 3000 }).then(() => true, () => false);
+        await p.evaluate(() => window.__bmRelease()); await settle();
+        const st = await p.evaluate(() => ({ prev: !!document.querySelector(".wt-preview"), reading: /Reading/.test(document.getElementById("tracker").textContent), file: document.getElementById("wt-file") && !document.getElementById("wt-file").disabled, parse: !document.querySelector("[data-act=parse]").disabled }));
+        const okI = held >= 2 && clicked && !st.prev && !st.reading && st.file && st.parse && !posts(m).length && !m.errors.length;
+        if (okI) good++;
+        else console.log("    iteration " + i + ": " + JSON.stringify({ held, clicked, st, posts: posts(m).length, errors: m.errors }));
+      }
+      ok(good === 5, "export.xml Cancel with a slice in flight: no preview, no 'Reading', no POST, controls enabled, no page error, 5 of 5 times (" + good + ")");
+      // variant: Cancel, release the stale slice, then at once choose a small export: its preview lists exactly its 3 days
+      await p.evaluate(() => window.__bmArm());
+      await p.setInputFiles("#wt-file", big);
+      await p.waitForFunction(() => window.__bmCalls >= 2, null, { timeout: 8000 }).catch(() => {});
+      await p.click("[data-act=read-cancel]", { timeout: 3000 }).catch(() => {});
+      await p.evaluate(() => window.__bmRelease());
+      await p.setInputFiles("#wt-file", small);
+      await p.waitForSelector(".wt-preview", { timeout: 6000 }).catch(() => {}); await settle();
+      const days = await p.$$eval(".wt-preview .wt-table tr", (rs) => rs.map((r) => r.textContent));
+      ok(days.length === 3 && !days.some((t) => /\+/.test(t)) && /Found 3 days/.test(await p.textContent(".wt-impmsg", { timeout: 3000 }).catch(() => "")), "a new file chosen right after Cancel: its preview lists exactly its 3 days (" + days.length + ")");
+      ok(!posts(m).length && !m.errors.length, "export.xml: no POST before Import, no page errors " + m.errors.join("; "));
+      fs.rmSync(dir, { recursive: true, force: true });
+      await m.ctx.close();
+    }
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

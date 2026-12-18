@@ -26,6 +26,7 @@ window.BM_WEIGHT_COPY = {
   hkBad: "Couldn’t read what Apple Health sent. Try Sync again.",
   hkNoApp: "Shortcuts didn’t open? Check the Shortcuts app is on your iPhone and the shortcut is named “Bodymath Sync”.",
   hkNoLink: "The Apple Health shortcut isn’t ready yet. Check back soon.",
+  hkAsk: function (n) { return n === 1 ? "Add 1 weigh-in from Apple Health?" : "Add " + n.toLocaleString("en-US") + " weigh-ins from Apple Health?"; },
 
   // the landing page (signed out, nothing saved yet)
   landHook: "See the progress your daily weigh-ins can hide",
@@ -113,7 +114,12 @@ window.BM_WEIGHT_COPY = {
   monthFirst: "Month first (03/04 = Mar 4)",
   dayFirst: "Day first (03/04 = 3 Apr)",
   importSkipped: function (n) { return n === 1 ? "1 line couldn’t be read and will be skipped." : n + " lines couldn’t be read and will be skipped."; },
+  // W5: lines whose date the database would refuse (no such day, before 2000, after today). Wording waits on Tony.
+  importBadDates: function (n) { return n === 1 ? "1 line has a date before 2000, in the future or that doesn’t exist, and will be skipped." : n.toLocaleString("en-US") + " lines have a date before 2000, in the future or that doesn’t exist, and will be skipped."; },
+  dateOrder: "Date order",
   importSave: function (n) { return n === 1 ? "Import 1 weigh-in" : "Import " + n + " weigh-ins"; },
+  importProgress: function (n, total) { return "Importing… " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US"); },
+  importPartial: function (n, total) { return "Saved " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + ". Try again to finish."; },
   importNothing: "No weigh-ins found. Check the file has a date and a weight on each line.",
   cancel: "Cancel",
 

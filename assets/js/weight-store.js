@@ -56,7 +56,12 @@
   S.find = function (date) { return S.entries.filter(function (e) { return e.date === date; })[0] || null; };
 
   // add or replace the entry for each date
-  S.upsert = function (list) {
+  // opts (optional): onProgress(saved, total) after each part is saved; stop() -> true to stop before the next part.
+  // An account saves in parts of 500 rows, one after another. Whatever happens, S.entries ends up holding exactly the
+  // rows the database has: a part that fails rejects with err.saved (rows saved before it) and err.total, after the
+  // saved rows are merged in; a stop resolves with the saved rows, marked .stopped and .total.
+  S.upsert = function (list, opts) {
+    opts = opts || {};
     list = (Array.isArray(list) ? list : [list]).map(clean);
     if (!list.length) return Promise.resolve([]);
     function combine(base, add) {                          // newest wins per date (a map, so thousands of rows stay quick)
@@ -66,20 +71,34 @@
       return Object.keys(by).map(function (k) { return by[k]; }).sort(byDate);
     }
     function merge(saved) { S.entries = combine(S.entries, saved); return saved; }
+    function progress(n) { if (opts.onProgress) { try { opts.onProgress(n, list.length); } catch (e) {} } }
     if (S.mode === "local") {
       if (!writeLocal(LOCAL, combine(S.entries, list))) return Promise.reject(new Error("storage"));
+      progress(list.length);
       return Promise.resolve(merge(list));
     }
     var uid = S.A.user().id;
     var rows = list.map(function (e) { return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: e.note || null, tags: e.tags }; });
-    var parts = [], out = [];
+    var parts = [], out = [], stopped = false;
     for (var i = 0; i < rows.length; i += 500) parts.push(rows.slice(i, i + 500));
     return S.A.client().then(function (c) {
-      return parts.reduce(function (p, part) {
-        return p.then(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
-          .then(function (r) { if (r.error) throw sbErr(r); out = out.concat((r.data || []).map(fromRow)); });
+      return parts.reduce(function (p, part, k) {
+        return p.then(function () {
+          if (stopped || k > 0 && opts.stop && opts.stop()) { stopped = true; return; }
+          return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS)
+            .then(function (r) { if (r.error) throw sbErr(r); out = out.concat((r.data || []).map(fromRow)); progress(out.length); });
+        });
       }, Promise.resolve());
-    }).then(function () { if (S.A.xpCheck) S.A.xpCheck("Weight logged"); return merge(out); });   // test site: XP message
+    }).then(function () {
+      if (out.length && S.A.xpCheck) S.A.xpCheck("Weight logged");   // test site: XP message
+      merge(out);
+      if (stopped) { out.stopped = true; out.total = rows.length; }
+      return out;
+    }, function (err) {
+      merge(out);                                          // the parts saved before the failure stay saved: show them
+      if (err && typeof err === "object") { err.saved = out.length; err.total = rows.length; }
+      throw err;
+    });
   };
 
   S.remove = function (date) {

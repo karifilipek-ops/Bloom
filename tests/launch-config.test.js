@@ -160,5 +160,14 @@ console.log("6. Weigh-in writes keep their HTTP status, and the weigh-in sheet h
   });
 }
 
+console.log("7. The tracker loads the import rules (weight-import.js) after the weight rule and before the page script");
+{
+  const list = scripts(read("trending-weight-tracker/index.html")), at = (src) => list.findIndex((s) => s.src === src);
+  const v = at("/assets/js/weight-validate.js"), imp = at("/assets/js/weight-import.js"), page = at("/assets/js/weight-tracker.js");
+  ok(v >= 0 && imp > v && imp < page && imp >= 0 && !/\b(async|defer|type)\b/i.test(list[imp].attrs), "trending-weight-tracker: weight-validate.js < weight-import.js < weight-tracker.js, a plain synchronous script");
+  const src = read("assets/js/weight-tracker.js");
+  ok(!/function (parseCsv|hkParse)\b|Date\.parse/.test(src), "weight-tracker.js keeps no parser of its own (no parseCsv, hkParse or Date.parse): every import path goes through BMWeightImport");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

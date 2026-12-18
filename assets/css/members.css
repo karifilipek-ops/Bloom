@@ -61,6 +61,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-btn.mb-ghost { background: var(--mb-card); border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }
 .mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
+.mb-link--btn, .tracker .pf-link.mb-link--btn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; }   /* a standalone text button: a 48px target */
 .mb-center { text-align: center; }
 
 /* "205.6 lb logged today · Edit" */

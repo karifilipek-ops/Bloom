@@ -8,19 +8,23 @@
   var root = document.getElementById("tracker");
   if (!root) return;
   var C = window.BM_WEIGHT_COPY, S = window.BMWeightStore, T = window.BMTrend, P = window.BMProfile, CH = window.BMWeightChart, V = window.BMWeightValidate;
+  var WI = window.BMWeightImport;                        // reading CSV, paste, export.xml and #hk lines (weight-import.js)
   var LAND = false;                                      // the signed-out landing page (example data, no saving)
   var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null, profName = "";
   // members beta: signed in, the tracker is the Weight tab (BMMembers shell). ?view=logbook | goal are its inner screens.
   var M = window.BMMembers, VIEW = new URLSearchParams(location.search).get("view") || "";
-  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current" };
+  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current",
+             impReadId: 0, reading: false, busy: null, impStop: false };
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
   var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
 
   // ---------- Apple Health (iPhone) ----------
   // A Shortcut named HK_NAME reads recent weigh-ins from Apple Health and opens this page with them in the address
-  // (#hk=date|value|unit lines). layout.js moves them into sessionStorage before analytics loads; hkApply() saves the
-  // days that aren't logged yet (a weigh-in typed here always wins). HK_LINK: the shortcut's iCloud share link.
+  // (#hk=date|value|unit lines). layout.js moves them into sessionStorage before analytics loads; hkApply() shows the
+  // days that aren't logged yet (a weigh-in typed here always wins) and saves them only after a tap on Save.
+  // HK_LINK: the shortcut's iCloud share link. While it is empty the feature is off (D33): no card, no Sync button,
+  // and anything arriving in #hk= is thrown away unread.
   var HK_NAME = "Bodymath Sync", HK_LINK = "";
   var IOS = !IN_APP && (/iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
   function hkState() { try { return JSON.parse(localStorage.getItem("bm.hk") || "{}") || {}; } catch (e) { return {}; } }
@@ -238,7 +242,7 @@
       var hk = IOS && hkState();
       return '<section class="pf-box wt-log wt-log-closed"><div class="wt-avatar wt-avatar-s" id="wt-avatar"></div>' +
         '<button type="button" class="wt-logbtn" data-act="log-open" aria-expanded="false">+ ' + esc(C.logWeight) + "</button>" +
-        (hk && hk.on ? '<button type="button" class="wt-syncbtn" data-act="hk-sync">' + HEART + esc(C.hkSync) + "</button>" +
+        (HK_LINK && hk && hk.on ? '<button type="button" class="wt-syncbtn" data-act="hk-sync">' + HEART + esc(C.hkSync) + "</button>" +
           '<p class="wt-hklast">' + esc(C.hkLast(hkAgo(hk.last))) + "</p>" : "") + "</section>";
     }
     var d = ui.editDate || today(), e = S.find(d), note = e ? e.note : "";
@@ -265,7 +269,7 @@
   // b2. Apple Health: Connect (until the first sync), then the Sync button lives in the log bar
   function hkCard() {
     var hk = hkState();
-    if (!IOS || hk.on || hk.hide) return "";
+    if (!IOS || !HK_LINK || hk.on || hk.hide) return "";
     return '<section class="pf-box wt-hkcard"><div class="wt-hkrow"><div class="wt-hkicon">' + HEART + '</div><p><b>' + esc(C.hkTitle) + "</b>" + esc(C.hkPitch) + "</p></div>" +
       '<button type="button" class="btn pf-log wt-hkbtn" data-act="hk-connect">' + esc(C.hkConnect) + "</button>" +
       '<p class="wt-hknote">' + esc(C.hkNote) + "</p>" +
@@ -282,41 +286,26 @@
     }, 5000);
     location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(HK_NAME);
   }
-  // "2026-12-08T07:10:00-08:00|182.4|lb" lines -> { "2026-12-08": { t, kg, u } }, keeping each day's first weigh-in
-  function hkParse(raw) {
-    var txt = raw, days = {};
-    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(txt); i++) { try { txt = decodeURIComponent(txt); } catch (e) { break; } }
-    txt.split(/\r?\n|;/).forEach(function (line) {
-      var f = line.split("|");
-      if (f.length < 2) return;
-      var ds = f[0].trim(), v = parseFloat(f[1].replace(",", ".").replace(/[^\d.]/g, "")), us = (f[2] || f[1]).trim().toLowerCase();
-      var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(ds), date, tm;
-      if (m) { date = m[1] + "-" + m[2] + "-" + m[3]; tm = (m[4] || "99") + ":" + (m[5] || "99"); }
-      else {
-        var t = Date.parse(ds.replace(/\s+at\s+/i, " "));
-        if (!isFinite(t)) return;
-        var d = new Date(t);
-        date = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-        tm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-      }
-      var u = /kg/.test(us) ? "kg" : /\bst\b|stone/.test(us) ? "st" : "lb";
-      var kg = u === "kg" ? v : u === "st" ? v * 14 * LB : v * LB;
-      if (!(kg > 20 && kg < 700)) return;
-      if (!days[date] || tm < days[date].t) days[date] = { t: tm, kg: kg, u: u === "kg" ? "kg" : "lb" };
-    });
-    return days;
-  }
+  // Weigh-ins from the shortcut. Feature off (HK_LINK empty): dropped unread. On: the same date and weight rules as
+  // every import (weight-import.js), then a preview sheet; nothing is saved without a tap on Save.
   function hkApply() {
     var raw = null;
     try { raw = sessionStorage.getItem("bm.hk.in"); sessionStorage.removeItem("bm.hk.in"); } catch (e) {}
-    if (raw == null) return;
+    if (raw == null || !HK_LINK) return;
     hkSet({ on: true, last: Date.now() });
-    var days = hkParse(raw), keys = Object.keys(days).filter(function (d) { return d <= today() && T.validDate(d); });
-    var add = keys.filter(function (d) { return !S.find(d); }).map(function (d) {
-      var x = days[d]; return { date: d, weight: Math.round((x.u === "kg" ? x.kg : x.kg / LB) * 10) / 10, unit: x.u };
+    var got = WI.hkRows(raw, today()), add = got.list.filter(function (x) { return !S.find(x.date); });
+    if (!add.length) { render(); A.toast(!got.list.length ? C.hkBad : C.hkNone); return; }
+    var rows = add.slice(-8).reverse().map(function (e) { return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td></tr>"; }).join("");
+    var sh = M.sheet('<table class="wt-table wt-hkprev"><tbody>' + rows + (add.length > 8 ? '<tr><td colspan="2">… +' + (add.length - 8) + "</td></tr>" : "") + "</tbody></table>" +
+      (got.skipped ? '<p class="mb-note">' + esc(C.importSkipped(got.skipped)) + "</p>" : "") +
+      '<button type="button" class="mb-btn" data-act="hk-save">' + esc(C.save) + '</button><p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-mb="close">' + esc(C.cancel) + "</button></p>",
+      { title: C.hkAsk(add.length), cls: "wt-hksheet" });
+    sh.el.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-act=hk-save]"); if (!b || b.disabled) return;
+      b.disabled = true;
+      S.upsert(add).then(function () { sh.close(); render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); })
+        .catch(function (err) { b.disabled = false; if (err && err.saved) render(); A.toast(err && err.saved ? C.importPartial(err.saved, err.total) : failText(err, C.saveFailed)); });
     });
-    if (!add.length) { render(); A.toast(raw && !keys.length ? C.hkBad : C.hkNone); return; }
-    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
   }
 
   // c. past weigh-ins + CSV import
@@ -326,10 +315,12 @@
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + '</button></div><p class="pf-err" role="alert" hidden></p></form>' +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
-      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain,.xml,text/xml,application/xml,.zip,application/zip" id="wt-file" hidden></label>' +
+      // sr-only, not hidden: the file input stays in the tab order (Enter or Space opens the chooser)
+      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain,.xml,text/xml,application/xml,.zip,application/zip" id="wt-file" class="sr-only"' + (impLocked() ? " disabled" : "") + "></label>" +
       '<p class="pf-note wt-hk">' + esc(C.importHealth) + "</p>" + (ui.impMsg ? '<p class="pf-note wt-impmsg" role="status">' + esc(ui.impMsg) + "</p>" : "") +
-      '<p class="pf-note">' + esc(C.importOr) + '</p><textarea id="wt-paste" rows="3" placeholder="2026-03-01, 182.4"></textarea>' +
-      '<div class="pf-btns"><button type="button" class="pf-mini" data-act="parse">' + esc(C.importPreview) + "</button></div>" + importPreview() + "</details>";
+      (ui.reading ? '<p class="wt-readcancel"><button type="button" class="' + (S.mode === "account" ? "mb-link" : "pf-link") + ' mb-link--btn" data-act="read-cancel">' + esc(C.cancel) + "</button></p>" : "") +
+      '<p class="pf-note"><label for="wt-paste">' + esc(C.importOr) + '</label></p><textarea id="wt-paste" rows="3" placeholder="2026-03-01, 182.4"></textarea>' +
+      '<div class="pf-btns"><button type="button" class="pf-mini" data-act="parse"' + (impLocked() ? " disabled" : "") + ">" + esc(C.importPreview) + "</button></div>" + importPreview() + "</details>";
     return h;
   }
 
@@ -659,118 +650,76 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  // ---------- CSV import ----------
-  function parseCsv(text) {
-    var lines = String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    if (!lines.length) return null;
-    // tab, then semicolon (files that use decimal commas like "80,5" separate columns with ";"), then comma
-    var delim = ["\t", ";", ","].filter(function (d) { return lines[0].indexOf(d) >= 0; })[0] || ",";
-    var rows = lines.map(function (l) { return l.split(delim).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); });
-    var head = rows[0].map(function (c) { return c.toLowerCase(); }), hasHeader = !head.some(function (c) { return /^-?\d+([.,]\d+)?$/.test(c); });
-    var dc = 0, wc = 1, unitHint = null;
-    if (hasHeader) {
-      head.forEach(function (c, i) { if (/date|day|time/.test(c)) dc = i; });
-      var wi = head.findIndex(function (c) { return /weight|kg|lb|lbs|pounds|kilo/.test(c); });
-      if (wi >= 0) wc = wi; else wc = dc === 0 ? 1 : 0;
-      var hw = head[wc] || "";
-      if (/\bkg|kilo/.test(hw)) unitHint = "kg"; else if (/\blb|pound/.test(hw)) unitHint = "lb";
-      var uc = head.findIndex(function (c) { return /^unit/.test(c); });
-      rows = rows.slice(1);
-      if (uc >= 0 && rows.length) { var u0 = (rows[0][uc] || "").toLowerCase(); if (/kg/.test(u0)) unitHint = "kg"; if (/lb/.test(u0)) unitHint = "lb"; }
-    }
-    var parsed = [], skipped = 0, ambiguous = false;
-    rows.forEach(function (r) {
-      var raw = r[dc] || "", w = parseFloat(String(r[wc] || "").replace(",", ".").replace(/[^\d.]/g, ""));
-      var m, d = null;
-      if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(raw))) d = { y: +m[1], a: +m[2], b: +m[3], iso: true };
-      else if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/.exec(raw))) { d = { y: +m[3] < 100 ? 2000 + +m[3] : +m[3], a: +m[1], b: +m[2] }; if (d.a <= 12 && d.b <= 12 && d.a !== d.b) ambiguous = true; }
-      else { var t = Date.parse(raw); if (isFinite(t)) { var dt = new Date(t); d = { y: dt.getFullYear(), a: dt.getMonth() + 1, b: dt.getDate(), iso: true }; } }
-      if (!d || !(w > 0 && isFinite(w))) { skipped++; return; }      // the weight rule needs the unit: importEntries
-      parsed.push({ d: d, w: w });
-    });
-    var ws = parsed.map(function (p) { return p.w; }).sort(function (a, b) { return a - b; }), med = ws[Math.floor(ws.length / 2)] || 0;
-    var unitGuess = unitHint || (med > 140 ? "lb" : med && med < 90 ? "kg" : null);
-    return { rows: parsed, skipped: skipped, ambiguous: ambiguous, order: "md", unit: unitGuess || unit, unitSure: !!unitGuess };
-  }
-  // Apple Health's export.xml: every weight is a <Record type="HKQuantityTypeIdentifierBodyMass" ... unit="lb"
-  // startDate="2024-01-02 07:10:00 -0800" value="182.4">. Read in 4 MB slices; keep each day's first (morning) weigh-in.
+  // ---------- CSV and Apple Health import (parsing and the rules: weight-import.js) ----------
+  // ui.reading: an export.xml is being read (ui.impReadId names the read; Cancel moves it on, so a slice still in
+  // flight finds itself stale and touches nothing). ui.busy: an import is being saved; ui.impStop asks it to stop
+  // after the 500-row part being sent now. While either is on, the file, paste and Import controls are disabled.
+  function impLocked() { return !!(ui.reading || ui.busy); }
+  // Read in 4 MB slices so a 0.5-3 GB export never has to fit in memory at once.
   function readHealthXml(file) {
-    var SL = 4 * 1024 * 1024, pos = 0, carry = "", dec = new TextDecoder("utf-8"), days = {}, units = { lb: 0, kg: 0 };
-    // The device attribute holds "<<HKDevice ...>" (angle brackets inside quotes), so attributes are read one quoted
-    // pair at a time rather than up to the first ">".
-    var KEY = 'type="HKQuantityTypeIdentifierBodyMass"', AT = /\s+([\w:]+)="([^"]*)"/y;
-    function take(at) {
-      var u = (at.unit || "").toLowerCase(), v = parseFloat(at.value), dm = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(at.startDate || "");
-      u = u === "kg" ? "kg" : u === "lb" ? "lb" : null;
-      if (!dm || !u || !(v > 0)) return;
-      units[u]++;
-      var key = dm[1] + "-" + dm[2] + "-" + dm[3];
-      if (!days[key] || dm[4] < days[key].t) days[key] = { t: dm[4], kg: u === "kg" ? v : v * LB };
-    }
-    // reads the weight records in text; returns the part to carry into the next slice (a record cut in half, or the
-    // last few hundred characters in case the cut fell inside "<Record type=...")
-    function scan(text, final) {
-      var i = 0, keep = Math.max(0, text.length - 600);
-      while ((i = text.indexOf(KEY, i)) >= 0) {
-        var st = text.lastIndexOf("<Record", i);
-        if (st < 0) { i += KEY.length; continue; }
-        var p = st + 7, at = {}, m;
-        for (;;) { AT.lastIndex = p; m = AT.exec(text); if (!m) break; at[m[1]] = m[2]; p = AT.lastIndex; }
-        if (!/^\s*\/?>/.test(text.substr(p, 4))) { if (!final) return text.slice(st); break; }
-        take(at);
-        i = p; keep = Math.max(keep, p);
-      }
-      return final ? "" : text.slice(keep);
-    }
+    var SL = 4 * 1024 * 1024, pos = 0, dec = new TextDecoder("utf-8"), sc = WI.healthScanner(), id = ++ui.impReadId;
+    var stale = function () { return id !== ui.impReadId; };
     return new Promise(function (resolve, reject) {
       function next() {
-        if (pos >= file.size) { scan(carry + dec.decode(), true); return resolve(); }
+        if (stale()) return reject({ cancelled: true });
+        if (pos >= file.size) return resolve(sc.end(dec.decode()));
         var blob = file.slice(pos, pos + SL); pos += SL;
         var rd = new FileReader();
         rd.onload = function () {
-          carry = scan(carry + dec.decode(new Uint8Array(rd.result), { stream: true }));
+          if (stale()) return reject({ cancelled: true });
+          sc.push(dec.decode(new Uint8Array(rd.result), { stream: true }));
           ui.impMsg = C.importReading(Math.min(99, Math.round(pos / file.size * 100)));
           var m = root.querySelector(".wt-impmsg"); if (m) m.textContent = ui.impMsg;
           setTimeout(next, 0);
         };
-        rd.onerror = function () { reject(rd.error); };
+        rd.onerror = function () { reject(stale() ? { cancelled: true } : rd.error); };
         rd.readAsArrayBuffer(blob);
       }
       next();
-    }).then(function () {
-      var u = units.kg > units.lb ? "kg" : "lb";
-      var rows = Object.keys(days).sort().map(function (k) {
-        var p = k.split("-"), w = u === "kg" ? days[k].kg : days[k].kg / LB;
-        return { d: { y: +p[0], a: +p[1], b: +p[2], iso: true }, w: Math.round(w * 10) / 10 };
-      });
-      return { rows: rows, skipped: 0, ambiguous: false, order: "md", unit: u, unitSure: true, health: true };
     });
   }
-  function importEntries() {
-    var imp = ui.imp; if (!imp) return [];
-    var seen = {};
-    imp.rows.forEach(function (p) {
-      var month = p.d.iso || imp.order === "md" ? p.d.a : p.d.b, day = p.d.iso || imp.order === "md" ? p.d.b : p.d.a;
-      if (month < 1 || month > 12 || day < 1 || day > 31) return;
-      var iso = p.d.y + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
-      if (iso > today() || !T.validDate(iso) || !V.validWeight(p.w, imp.unit)) return;
-      seen[iso] = { date: iso, weight: p.w, unit: imp.unit };
-    });
-    return Object.keys(seen).sort().map(function (k) { return seen[k]; });
-  }
+  function importEntries() { return WI.importEntries(ui.imp, today()); }
   function importPreview() {
     if (!ui.imp) return "";
-    var list = importEntries(), imp = ui.imp;
+    var got = importEntries(), list = got.list, imp = ui.imp, lock = impLocked() ? " disabled" : "";
     if (!list.length) return '<p class="pf-err">' + esc(C.importNothing) + "</p>";
-    var h = '<div class="wt-preview">' + '<div class="pf-label wt-lbl">' + esc(C.importUnit) + '</div><div class="seg" role="group"><button type="button" data-impunit="lb" aria-pressed="' + (imp.unit === "lb") + '">lb</button><button type="button" data-impunit="kg" aria-pressed="' + (imp.unit === "kg") + '">kg</button></div>';
-    if (imp.ambiguous) h += '<div class="pf-label wt-lbl">' + esc(C.importAmbiguous) + '</div><div class="seg" role="group"><button type="button" data-order="md" aria-pressed="' + (imp.order === "md") + '">' + esc(C.monthFirst) + '</button><button type="button" data-order="dm" aria-pressed="' + (imp.order === "dm") + '">' + esc(C.dayFirst) + "</button></div>";
+    var h = '<div class="wt-preview">' + '<div class="pf-label wt-lbl" id="wt-implbl">' + esc(C.importUnit) + '</div><div class="seg" role="group" aria-labelledby="wt-implbl"><button type="button" data-impunit="lb" aria-pressed="' + (imp.unit === "lb") + '"' + lock + '>lb</button><button type="button" data-impunit="kg" aria-pressed="' + (imp.unit === "kg") + '"' + lock + ">kg</button></div>";
+    if (imp.ambiguous) h += '<div class="pf-label wt-lbl">' + esc(C.importAmbiguous) + '</div><div class="seg" role="group" aria-label="' + esc(C.dateOrder) + '"><button type="button" data-order="md" aria-pressed="' + (imp.order === "md") + '"' + lock + ">" + esc(C.monthFirst) + '</button><button type="button" data-order="dm" aria-pressed="' + (imp.order === "dm") + '"' + lock + ">" + esc(C.dayFirst) + "</button></div>";
     h += '<table class="wt-table"><tbody>' + list.slice(0, 8).map(function (e) {
       return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + "</td></tr>";
     }).join("") + (list.length > 8 ? '<tr><td colspan="3">… +' + (list.length - 8) + "</td></tr>" : "") + "</tbody></table>";
-    // lines that couldn't be read, plus weights outside the one weight rule for the chosen unit (importEntries drops them)
-    var skip = imp.skipped + imp.rows.filter(function (p) { return !V.validWeight(p.w, imp.unit); }).length;
-    if (skip) h += '<p class="pf-note">' + esc(C.importSkipped(skip)) + "</p>";
-    return h + '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="import">' + esc(C.importSave(list.length)) + '</button><button type="button" class="pf-mini" data-act="import-cancel">' + esc(C.cancel) + "</button></div></div>";
+    // every line left out is counted: dates the database would refuse (not a real day, before 2000, after today),
+    // then lines that couldn't be read or have a weight outside the one weight rule for the chosen unit
+    if (got.badDate) h += '<p class="pf-note">' + esc(C.importBadDates(got.badDate)) + "</p>";
+    if (got.skipped - got.badDate) h += '<p class="pf-note">' + esc(C.importSkipped(got.skipped - got.badDate)) + "</p>";
+    if (ui.busy) h += '<p class="pf-note wt-impprog" role="status">' + esc(C.importProgress(ui.busy.saved, ui.busy.total)) + "</p>";
+    else if (ui.impNote) h += '<p class="pf-note wt-impnote" role="status">' + esc(ui.impNote) + "</p>";   // a part saved, the rest not: stays until the next try
+    return h + '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="import"' + lock + ">" + esc(C.importSave(list.length)) + '</button><button type="button" class="pf-mini" data-act="import-cancel">' + esc(C.cancel) + "</button></div></div>";
+  }
+  // Saves the preview in 500-row parts (weight-store.js), one after another, with the count on screen. A second tap
+  // while it saves does nothing. If a part fails, or Cancel stops it, the parts already saved stay saved and show on
+  // screen; the message says how many, and Import again finishes the rest (saving a day twice just replaces it).
+  function runImport() {
+    if (ui.busy) return;
+    var list = importEntries().list;
+    if (!list.length) return;
+    list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
+    ui.busy = { saved: 0, total: list.length }; ui.impStop = false; ui.impNote = null; render();
+    var done = function () { ui.busy = null; ui.impStop = false; };
+    S.upsert(list, {
+      onProgress: function (n, total) {
+        if (!ui.busy) return;
+        ui.busy.saved = n; var el = root.querySelector(".wt-impprog"); if (el) el.textContent = C.importProgress(n, total);
+      },
+      stop: function () { return ui.impStop; }
+    }).then(function (saved) {
+      done();
+      if (saved.stopped) { ui.impNote = C.importPartial(saved.length, saved.total); render(); A.toast(ui.impNote); return; }
+      ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length));
+    }).catch(function (e) {
+      done(); ui.impNote = e && e.saved ? C.importPartial(e.saved, e.total) : null; render();
+      A.toast(ui.impNote || failText(e, C.saveFailed));
+    });
   }
 
   // ---------- events ----------
@@ -783,8 +732,8 @@
     if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
     if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
-    if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
-    if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
+    if (b.dataset.impunit) { if (!impLocked()) { ui.imp.unit = b.dataset.impunit; render(); } return; }
+    if (b.dataset.order) { if (!impLocked()) { ui.imp.order = b.dataset.order; render(); } return; }
     if (act === "signin") A.signIn();
     if (act === "start") {                                 // Start tracking free: sign in, then the first weigh-in (never the example data)
       var sh = M.sheet('<p class="mb-body">Sign in to save weigh-ins and see your trend across devices.</p><div class="mb-signin">' + A.signInHTML() + "</div>" +
@@ -811,13 +760,13 @@
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
     if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
     if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
-    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); ui.impMsg = null; render(); }
-    if (act === "import-cancel") { ui.imp = null; ui.impMsg = null; render(); }
-    if (act === "import") {
-      var list = importEntries();
-      list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
-      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function (e) { A.toast(failText(e, C.saveFailed)); });
+    if (act === "parse" && !impLocked()) { var txt = root.querySelector("#wt-paste").value; ui.imp = WI.parseCsv(txt, unit); ui.impMsg = null; ui.impNote = null; render(); }
+    if (act === "import-cancel") {
+      if (ui.busy) { ui.impStop = true; b.disabled = true; return; }   // stops after the part being sent now
+      ui.imp = null; ui.impMsg = null; ui.impNote = null; render();
     }
+    if (act === "read-cancel") { ui.impReadId++; ui.reading = false; ui.impMsg = null; render(); var fi = root.querySelector("#wt-file"); if (fi) fi.focus(); return; }
+    if (act === "import") runImport();
     if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
     if (act === "goal-clear") clearGoal();
@@ -847,21 +796,25 @@
       if (S.find(d)) render();                             // shows that day's weigh-in, note and tags
       else if (hint) hint.textContent = "";                // a new date: keep whatever was typed
     }
-    if (e.target.id === "wt-file" && e.target.files[0]) {
+    if (e.target.id === "wt-file" && e.target.files[0] && !impLocked()) {
       var file = e.target.files[0], nm = (file.name || "").toLowerCase();
-      ui.pastOpen = true; ui.imp = null;
+      ui.pastOpen = true; ui.imp = null; ui.impNote = null;
       if (/\.zip$/.test(nm) || file.type === "application/zip") { ui.impMsg = C.importUnzip; render(); return; }
       if (/\.xml$/.test(nm) || /xml/.test(file.type)) {
-        ui.impMsg = C.importReading(0); render();
+        ui.reading = true; ui.impMsg = C.importReading(0); render();
         readHealthXml(file).then(function (imp) {
+          ui.reading = false;
           ui.impMsg = imp.rows.length ? C.importFoundHealth(imp.rows.length) : C.importNoHealth;
           ui.imp = imp.rows.length ? imp : null; render();
-        }).catch(function () { ui.impMsg = C.importNoHealth; render(); });
+        }).catch(function (err) {
+          if (err && err.cancelled) return;                // Cancel already put the page back
+          ui.reading = false; ui.impMsg = C.importNoHealth; render();
+        });
         return;
       }
       ui.impMsg = null;
-      var rd = new FileReader();
-      rd.onload = function () { ui.imp = parseCsv(rd.result); render(); };
+      var rd = new FileReader(), id = ++ui.impReadId;
+      rd.onload = function () { if (id !== ui.impReadId) return; ui.imp = WI.parseCsv(rd.result, unit); render(); };
       rd.readAsText(file);
     }
   });
