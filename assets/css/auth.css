@@ -132,7 +132,6 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 .bm-legal a { position: relative; display: inline-block; color: var(--si-ink); text-decoration: underline; text-underline-offset: 3px; }
 .bm-legal a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: 48px; transform: translate(-50%, -50%); }
 .bm-signin :is(.bm-si-alt, .bm-si-go, .bm-si-input, .bm-si-link, .bm-legal a):focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
-@media (max-width: 480px) { .bm-si-input { font-size: 24px; } .bm-si-code { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .bm-si-alt, .bm-si-go { transition: none; } }
 /* where it sits */
 .bm-acct-menu .bm-signin { width: 288px; max-width: 100%; }
