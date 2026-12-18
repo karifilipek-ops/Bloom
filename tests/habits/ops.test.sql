@@ -1,4 +1,4 @@
--- Habits ops tests: habit_ops_status() (what /api/health reports about Habits) and habit_cleanup(). Run by
+-- Habits ops tests: habit_ops_status() (what /api/health reports about Habits), habit_cleanup() and the per-account limits. Run by
 -- tests/habits/db.test.js on its own throwaway database: the production build (stub + supabase/migrations), marked
 -- 'production'. The runner replaces the line "-- @cron-stub" with tests/lib/cron-stub.sql, so the checks above that
 -- line run with no cron schema at all. Each check records a row in t_results; the runner prints them.
@@ -129,6 +129,83 @@ select t_ok((select count(*) from habit_dispatch where user_id = 'e2222222-2222-
 select t_ok((select count(*) from habit_rate_hits where user_id = 'e2222222-2222-2222-2222-222222222222') = 1
   and (select min(at) from habit_rate_hits where user_id = 'e2222222-2222-2222-2222-222222222222') > now() - interval '2 days',
   'habit_cleanup deletes rate hits older than 2 days and keeps newer ones');
+
+-- ================= per-account limits (habit_rate), called by the Habits functions =================
+-- 50 new habits a day, 200 check-in writes a minute (set_done, add_amount, set_amount and set_skip share one bucket),
+-- 10 device registrations an hour. Over the limit: 'too many requests', errcode 54000. The loops run as the database
+-- owner with the account's id set, so they can archive between creates (30 active habits is a separate limit).
+update habit_config set mode = 'everyone';
+insert into auth.users (id, email, email_confirmed_at) values ('e5555555-5555-5555-5555-555555555555', 'rate@ops.test', now());
+insert into habit_settings (user_id, time_zone) values ('e5555555-5555-5555-5555-555555555555', 'UTC');
+select as_user('e5555555-5555-5555-5555-555555555555');
+do $$ begin
+  for i in 1..50 loop
+    perform habit_create('{"name":"R","kind":"binary","cadence":"daily"}');
+    update habits set archived_at = now() where user_id = 'e5555555-5555-5555-5555-555555555555' and archived_at is null;
+  end loop;
+end $$;
+select t_ok((select count(*) from habits where user_id = 'e5555555-5555-5555-5555-555555555555') = 50, 'limits: 50 habit_create calls in a day all work');
+set role authenticated;
+select t_errcode($q$ select habit_create('{"name":"R","kind":"binary","cadence":"daily"}') $q$, '54000', '^too many requests$',
+  'limits: the 51st habit_create in a day raises too many requests (54000)');
+reset role;
+update habit_rate_hits set at = at - interval '1 day 1 minute' where user_id = 'e5555555-5555-5555-5555-555555555555' and bucket = 'create';
+set role authenticated;
+select t_ok(habit_create('{"name":"R","kind":"binary","cadence":"daily"}') ? 'id', 'limits: once the day has passed, habit_create works again');
+reset role;
+-- check-ins: a binary habit (done), another binary habit (skip) and an amount habit
+insert into habits (id, user_id, name, kind, unit, quick_add, cadence, start_date) values
+  ('e6000000-0000-0000-0000-000000000001', 'e5555555-5555-5555-5555-555555555555', 'Done', 'binary', null, null, 'daily', (now() at time zone 'UTC')::date - 3),
+  ('e6000000-0000-0000-0000-000000000002', 'e5555555-5555-5555-5555-555555555555', 'Skip', 'binary', null, null, 'daily', (now() at time zone 'UTC')::date - 3),
+  ('e6000000-0000-0000-0000-000000000003', 'e5555555-5555-5555-5555-555555555555', 'Water', 'amount', 'cups', 1, 'daily', (now() at time zone 'UTC')::date - 3);
+insert into habit_revisions select id, user_id, start_date, case when kind = 'amount' then 8 else 1 end, 127 from habits where id::text like 'e6000000-%';
+do $$
+declare d date := (now() at time zone 'UTC')::date;
+begin
+  for i in 1..50 loop
+    perform habit_set_done('e6000000-0000-0000-0000-000000000001', d, i % 2 = 1);
+    perform habit_add_amount('e6000000-0000-0000-0000-000000000003', d, 1, gen_random_uuid());
+    perform habit_set_amount('e6000000-0000-0000-0000-000000000003', d, i);
+    perform habit_set_skip('e6000000-0000-0000-0000-000000000002', d, i % 2 = 1);
+  end loop;
+end $$;
+select t_ok((select count(*) from habit_rate_hits where user_id = 'e5555555-5555-5555-5555-555555555555' and bucket = 'writes') = 200,
+  'limits: 200 check-in writes in a minute all work, 50 each of set_done, add_amount, set_amount and set_skip');
+set role authenticated;
+select t_errcode($q$ select habit_set_done('e6000000-0000-0000-0000-000000000001', (now() at time zone 'UTC')::date, true) $q$, '54000', '^too many requests$',
+  'limits: the 201st check-in write in a minute (habit_set_done) raises too many requests (54000)');
+select t_errcode($q$ select habit_add_amount('e6000000-0000-0000-0000-000000000003', (now() at time zone 'UTC')::date, 1, gen_random_uuid()) $q$, '54000', '^too many requests$',
+  'limits: habit_add_amount over the write limit raises too many requests');
+select t_errcode($q$ select habit_set_amount('e6000000-0000-0000-0000-000000000003', (now() at time zone 'UTC')::date, 3) $q$, '54000', '^too many requests$',
+  'limits: habit_set_amount over the write limit raises too many requests');
+select t_errcode($q$ select habit_set_skip('e6000000-0000-0000-0000-000000000002', (now() at time zone 'UTC')::date, false) $q$, '54000', '^too many requests$',
+  'limits: habit_set_skip over the write limit raises too many requests');
+reset role;
+update habit_rate_hits set at = at - interval '61 seconds' where user_id = 'e5555555-5555-5555-5555-555555555555' and bucket = 'writes';
+set role authenticated;
+select t_ok(habit_set_done('e6000000-0000-0000-0000-000000000001', (now() at time zone 'UTC')::date, true) ? 'value', 'limits: a minute later, check-in writes work again');
+reset role;
+-- devices (the service registers them for the account)
+set role service_role;
+select habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-' || g, 'p', 'a') from generate_series(1, 10) g;
+select t_errcode($q$ select habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-11', 'p', 'a') $q$, '54000', '^too many requests$',
+  'limits: the 11th habit_device_register in an hour raises too many requests (54000)');
+reset role;
+update habit_rate_hits set at = at - interval '61 minutes' where user_id = 'e5555555-5555-5555-5555-555555555555' and bucket = 'device';
+set role service_role;
+select t_ok(habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-12', 'p', 'a') ? 'device_id',
+  'limits: an hour later, device registration works again');
+reset role;
+-- no client can fill a bucket (its own or anyone else's)
+set role authenticated;
+select as_user('e5555555-5555-5555-5555-555555555555');
+select t_err($q$ select habit_rate('e5555555-5555-5555-5555-555555555555', 'create', 1, interval '1 day') $q$, 'limits: authenticated calling habit_rate directly is permission denied', 'permission denied');
+reset role;
+set role anon;
+select as_user(null);
+select t_err($q$ select habit_rate('e5555555-5555-5555-5555-555555555555', 'create', 1, interval '1 day') $q$, 'limits: anon calling habit_rate directly is permission denied', 'permission denied');
+reset role;
+update habit_config set mode = 'off';
 
 -- ================= the marker: empty, then gone =================
 delete from bm_private.environment;

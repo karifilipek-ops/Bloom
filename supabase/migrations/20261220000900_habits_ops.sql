@@ -1,38 +1,12 @@
--- bodymath.io Habits, file 5 of 5: limits, the status the health check reads, launch numbers, and the closing grants.
---
--- * habit_rate(p_user, p_bucket, p_max, p_window): a per-account limit kept in the database (the API's own limits
---   are per server instance; these are the ones that count). Raises 'too many requests' (errcode 54000) when the
---   account already has p_max hits in that bucket within p_window; otherwise records one. Service role and the
---   Habits functions only: no client can fill another account's bucket. habit_cleanup() prunes hits after 2 days.
+-- bodymath.io Habits, file 5 of 5: the status the health check reads, launch numbers, and the closing grants.
+-- (The per-account limits, habit_rate and habit_rate_hits, are in 20261220000600_habits.sql, next to the functions
+-- that call them.)
 -- * habit_ops_status(): what /api/health reports about Habits (service role only). Which database answered
 --   (bm_private.environment), the mode, counts and table sizes, whether the daily cleanup is scheduled and ran, and
 --   when push is on the sender's backlog and failures. 'reasons' lists what is wrong; empty means healthy.
 -- * habit_launch_stats: a read-only view of adoption numbers by day (no personal data), service role only.
 -- * Last: every habit_ function (and is_member_id) is closed to clients, then exactly the client list is opened.
 -- No pg_cron here: the cleanup is scheduled by supabase/ops/ops_cron_enable.sql. Safe to run more than once.
-
-create table if not exists public.habit_rate_hits (
-  user_id uuid not null references auth.users (id) on delete cascade,
-  bucket  text not null check (char_length(bucket) between 1 and 40),
-  at      timestamptz not null default now()
-);
-create index if not exists habit_rate_hits_idx on public.habit_rate_hits (user_id, bucket, at);
-alter table public.habit_rate_hits enable row level security;                 -- no policies: no client access
-revoke all on table public.habit_rate_hits from public, anon, authenticated;
-grant select, insert, update, delete on table public.habit_rate_hits to service_role;
-
-create or replace function public.habit_rate(p_user uuid, p_bucket text, p_max int, p_window interval) returns void
-language plpgsql security definer set search_path = '' as $$
-declare n int;
-begin
-  if p_user is null or p_bucket is null or p_max is null or p_window is null then return; end if;
-  -- one count-and-record per account and bucket at a time, so simultaneous requests can't all slip under the limit
-  perform pg_advisory_xact_lock(hashtextextended('habit_rate:' || p_user::text || ':' || p_bucket, 0));
-  select count(*) into n from public.habit_rate_hits h
-   where h.user_id = p_user and h.bucket = p_bucket and h.at > now() - p_window;
-  if n >= p_max then raise exception 'too many requests' using errcode = '54000'; end if;
-  insert into public.habit_rate_hits (user_id, bucket) values (p_user, p_bucket);
-end $$;
 
 create or replace function public.habit_ops_status() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$

@@ -23,10 +23,10 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
 | 20261220000500 | 20261220000500_habits_access.sql | H7 | Who may use Habits: habit_config (mode off/testers/members/everyone, starts off), habit_testers, habit_access_ok_id/habit_access_ok, habit_status |
-| 20261220000600 | 20261220000600_habits.sql | H7 (H1, H3, H4, H5) | Habits tables, own-rows-with-access policies, client and service functions, habit_require_user, habit_cleanup |
+| 20261220000600 | 20261220000600_habits.sql | H7 (H1, H3, H4, H5) | Habits tables, own-rows-with-access policies, client and service functions, habit_require_user, the per-account limits (habit_rate, habit_rate_hits) they call, habit_cleanup |
 | 20261220000700 | 20261220000700_habits_xp.sql | H7 (H4, H10) | XP and levels (policy 1): awards, weekly bonus, the recalculation triggers |
 | 20261220000800 | 20261220000800_habits_xp_rewards.sql | H7 | XP for weight, measurements, profile and first result (policy 2): triggers only, nothing stored outside the Habits mode |
-| 20261220000900 | 20261220000900_habits_ops.sql | H7 (H6, H11) | habit_rate limits, habit_ops_status (reads the marker), habit_launch_stats, and last the closing grants for every habit_ function |
+| 20261220000900 | 20261220000900_habits_ops.sql | H7 (H6, H11) | habit_ops_status (reads the marker), habit_launch_stats, and last the closing grants for every habit_ function |
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:

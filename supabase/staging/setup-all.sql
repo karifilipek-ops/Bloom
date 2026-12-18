@@ -801,6 +801,37 @@ revoke all on public.habit_settings, public.habits, public.habit_revisions, publ
 grant select on public.habit_settings, public.habits, public.habit_revisions, public.habit_entries, public.habit_week_pauses to authenticated;
 
 -- =============================================================================================================
+-- Per-account limits, kept in the database (the API's own limits are per server instance; these are the ones that
+-- count). habit_rate(p_user, p_bucket, p_max, p_window) raises 'too many requests' (errcode 54000) when the account
+-- already has p_max hits in that bucket within p_window; otherwise it records one. Called by the functions below:
+-- 'create' 50 a day (habit_create), 'writes' 200 a minute (habit_set_done, habit_add_amount, habit_set_amount,
+-- habit_set_skip), 'device' 10 an hour (habit_device_register). Service role and the Habits functions only: no client
+-- can fill a bucket. habit_cleanup() prunes hits after 2 days.
+-- =============================================================================================================
+create table if not exists public.habit_rate_hits (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  bucket  text not null check (char_length(bucket) between 1 and 40),
+  at      timestamptz not null default now()
+);
+create index if not exists habit_rate_hits_idx on public.habit_rate_hits (user_id, bucket, at);
+alter table public.habit_rate_hits enable row level security;                 -- no policies: no client access
+revoke all on table public.habit_rate_hits from public, anon, authenticated;
+grant select, insert, update, delete on table public.habit_rate_hits to service_role;
+
+create or replace function public.habit_rate(p_user uuid, p_bucket text, p_max int, p_window interval) returns void
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if p_user is null or p_bucket is null or p_max is null or p_window is null then return; end if;
+  -- one count-and-record per account and bucket at a time, so simultaneous requests can't all slip under the limit
+  perform pg_advisory_xact_lock(hashtextextended('habit_rate:' || p_user::text || ':' || p_bucket, 0));
+  select count(*) into n from public.habit_rate_hits h
+   where h.user_id = p_user and h.bucket = p_bucket and h.at > now() - p_window;
+  if n >= p_max then raise exception 'too many requests' using errcode = '54000'; end if;
+  insert into public.habit_rate_hits (user_id, bucket) values (p_user, p_bucket);
+end $$;
+
+-- =============================================================================================================
 -- Shared internal helpers (not callable by clients)
 -- =============================================================================================================
 
@@ -927,6 +958,7 @@ begin
     select result into prior from public.habit_receipts where request_id = rid and user_id = u;
     if found then return prior; end if;
   end if;
+  perform public.habit_rate(u, 'create', 50, '1 day');
   if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
     raise exception 'too many habits' using errcode = '54000';
   end if;
@@ -1018,6 +1050,7 @@ declare
   h public.habits := public.habit_owned(u, p_habit);
   e public.habit_entries; want int := case when p_done then 1 else 0 end;
 begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'binary' then raise exception 'use amounts for this habit' using errcode = '22023'; end if;
   perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
@@ -1045,6 +1078,7 @@ begin
   h := public.habit_owned(u, p_habit);                -- row lock: requests for one habit run one at a time
   select result into prior from public.habit_receipts where request_id = p_request and user_id = u;
   if found then return prior || '{"replayed": true}'; end if;
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_delta is null or p_delta = 0 or abs(p_delta) > 100000 then raise exception 'invalid amount' using errcode = '22023'; end if;
   perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
@@ -1072,6 +1106,7 @@ declare
   h public.habits := public.habit_owned(u, p_habit);
   e public.habit_entries;
 begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_value is null or p_value < 0 or p_value > 1000000 then raise exception 'invalid amount' using errcode = '22023'; end if;
   perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
@@ -1096,6 +1131,7 @@ declare
   h public.habits := public.habit_owned(u, p_habit);
   r public.habit_revisions; e public.habit_entries;
 begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.cadence <> 'daily' then raise exception 'weekly goals use Pause this week' using errcode = '22023'; end if;
   perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
   r := public.habit_revision_at(h.id, p_date);
@@ -1156,6 +1192,7 @@ language plpgsql security definer set search_path = public, extensions as $$
 declare d public.habit_devices; h text := encode(digest(p_endpoint, 'sha256'), 'hex');
 begin
   if not public.habit_access_ok_id(p_user) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  perform public.habit_rate(p_user, 'device', 10, '1 hour');
   delete from public.habit_devices where endpoint = p_endpoint and (user_id <> p_user or installation_id <> p_installation);
   delete from public.habit_devices where installation_id = p_installation and user_id <> p_user;
   insert into public.habit_devices as x (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret, label)
@@ -1345,9 +1382,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   delete from public.habit_dispatch where created_at < now() - interval '30 days';
   delete from public.habit_receipts where created_at < now() - interval '3 days';
-  if to_regclass('public.habit_rate_hits') is not null then          -- 20261220000900_habits_ops.sql
-    execute $q$delete from public.habit_rate_hits where at < now() - interval '2 days'$q$;
-  end if;
+  delete from public.habit_rate_hits where at < now() - interval '2 days';
 end $$;
 
 -- =============================================================================================================
@@ -2011,41 +2046,15 @@ end $$;
 -- ============================================================================================================
 -- supabase/migrations/20261220000900_habits_ops.sql
 -- ============================================================================================================
--- bodymath.io Habits, file 5 of 5: limits, the status the health check reads, launch numbers, and the closing grants.
---
--- * habit_rate(p_user, p_bucket, p_max, p_window): a per-account limit kept in the database (the API's own limits
---   are per server instance; these are the ones that count). Raises 'too many requests' (errcode 54000) when the
---   account already has p_max hits in that bucket within p_window; otherwise records one. Service role and the
---   Habits functions only: no client can fill another account's bucket. habit_cleanup() prunes hits after 2 days.
+-- bodymath.io Habits, file 5 of 5: the status the health check reads, launch numbers, and the closing grants.
+-- (The per-account limits, habit_rate and habit_rate_hits, are in 20261220000600_habits.sql, next to the functions
+-- that call them.)
 -- * habit_ops_status(): what /api/health reports about Habits (service role only). Which database answered
 --   (bm_private.environment), the mode, counts and table sizes, whether the daily cleanup is scheduled and ran, and
 --   when push is on the sender's backlog and failures. 'reasons' lists what is wrong; empty means healthy.
 -- * habit_launch_stats: a read-only view of adoption numbers by day (no personal data), service role only.
 -- * Last: every habit_ function (and is_member_id) is closed to clients, then exactly the client list is opened.
 -- No pg_cron here: the cleanup is scheduled by supabase/ops/ops_cron_enable.sql. Safe to run more than once.
-
-create table if not exists public.habit_rate_hits (
-  user_id uuid not null references auth.users (id) on delete cascade,
-  bucket  text not null check (char_length(bucket) between 1 and 40),
-  at      timestamptz not null default now()
-);
-create index if not exists habit_rate_hits_idx on public.habit_rate_hits (user_id, bucket, at);
-alter table public.habit_rate_hits enable row level security;                 -- no policies: no client access
-revoke all on table public.habit_rate_hits from public, anon, authenticated;
-grant select, insert, update, delete on table public.habit_rate_hits to service_role;
-
-create or replace function public.habit_rate(p_user uuid, p_bucket text, p_max int, p_window interval) returns void
-language plpgsql security definer set search_path = '' as $$
-declare n int;
-begin
-  if p_user is null or p_bucket is null or p_max is null or p_window is null then return; end if;
-  -- one count-and-record per account and bucket at a time, so simultaneous requests can't all slip under the limit
-  perform pg_advisory_xact_lock(hashtextextended('habit_rate:' || p_user::text || ':' || p_bucket, 0));
-  select count(*) into n from public.habit_rate_hits h
-   where h.user_id = p_user and h.bucket = p_bucket and h.at > now() - p_window;
-  if n >= p_max then raise exception 'too many requests' using errcode = '54000'; end if;
-  insert into public.habit_rate_hits (user_id, bucket) values (p_user, p_bucket);
-end $$;
 
 create or replace function public.habit_ops_status() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
