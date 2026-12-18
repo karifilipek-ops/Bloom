@@ -150,6 +150,8 @@ declare
   goal uuid; tgt int; ok boolean;
 begin
   if p_user is null or p_date is null then return; end if;
+  -- an account being deleted has nothing left to recalculate (and nothing may be added back for it)
+  if not exists (select 1 from auth.users where id = p_user) then return; end if;
   -- one recalculation per account at a time (released at commit): concurrent check-ins can't pass the cap
   perform public.habit_xp_lock(p_user);
   select * into pol from public.habit_xp_policy order by version desc limit 1;
@@ -234,9 +236,12 @@ begin
 end $$;
 
 -- triggers: any change to a day's entries or a week's pause recalculates that date and week
+-- (a row removed together with its habit, or with the whole account, recalculates nothing: whoever deletes a habit
+-- recalculates the account's XP itself)
 create or replace function public.habit_xp_on_entry() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if tg_op = 'DELETE' and not exists (select 1 from public.habits where id = old.habit_id) then return null; end if;
   if tg_op in ('INSERT', 'UPDATE') then perform public.habit_xp_sync(new.user_id, new.local_date); end if;
   if tg_op = 'DELETE' or (tg_op = 'UPDATE' and (old.local_date, old.user_id) is distinct from (new.local_date, new.user_id)) then
     perform public.habit_xp_sync(old.user_id, old.local_date);
@@ -250,6 +255,7 @@ create trigger habit_entries_xp after insert or update or delete on public.habit
 create or replace function public.habit_xp_on_pause() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if tg_op = 'DELETE' and not exists (select 1 from public.habits where id = old.habit_id) then return null; end if;
   if tg_op = 'INSERT' then perform public.habit_xp_sync(new.user_id, new.week_start); end if;
   if tg_op = 'DELETE' then perform public.habit_xp_sync(old.user_id, old.week_start); end if;
   return null;
