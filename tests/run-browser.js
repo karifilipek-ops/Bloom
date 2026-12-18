@@ -29,7 +29,6 @@ const SHARDS = {
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
-  "tests/habits/paging.browser.js": "H3",
 };
 const MAY_BE_EMPTY = new Set(["launch"]);
 

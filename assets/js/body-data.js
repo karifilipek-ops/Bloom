@@ -40,15 +40,18 @@
   }
 
   // ---------- reading ----------
+  // Every row, page by page (Supabase answers at most 1,000 rows per request), through the shared pager
+  // (assets/js/fetch-all.js, loaded by the page before this file). Oldest first.
+  function fetchAll() { if (typeof window.BMFetchAll !== "function") throw new Error("fetch-all.js not loaded"); return window.BMFetchAll; }
   function loadMeasurements(A) {
     return A.client().then(function (c) {
-      return c.from("body_measurements").select("id, kind, measured_on, value, unit, side, method").order("measured_on", { ascending: true }).limit(5000);
-    }).then(function (r) { if (r.error) throw r.error; return r.data || []; });
+      return fetchAll()(function () { return c.from("body_measurements").select("id, kind, measured_on, value, unit, side, method"); }, ["measured_on", "id"]);
+    });
   }
   function loadWeights(A) {
     return A.client().then(function (c) {
-      return c.from("weight_log").select("logged_on, weight, unit").order("logged_on", { ascending: true }).limit(5000);
-    }).then(function (r) { if (r.error) throw r.error; return r.data || []; });
+      return fetchAll()(function () { return c.from("weight_log").select("logged_on, weight, unit"); }, ["logged_on"]);
+    });
   }
 
   // ---------- trend weight on a date (from trend.js) ----------

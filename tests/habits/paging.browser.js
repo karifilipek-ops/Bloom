@@ -225,6 +225,50 @@ function standIn(db, today) {
   ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join(" | ") : ""));
   if (sb.unknown.length) console.log("  (functions the stand-in doesn't model, answered 404: " + [...new Set(sb.unknown)].join(", ") + ")");
   await ctx.close();
+
+  console.log("5. A history too large to page through (50 requests per table)");
+  {
+    // the same 1,500 rows behind a cap of 10 rows per read: habit_entries would need 151 requests
+    const small = standIn(db, today), cap = 10;
+    const handle = small.handle;
+    small.handle = (req) => {
+      const u = new URL(req.url);
+      if (!u.pathname.startsWith("/rest/v1/habit_entries")) return handle(req);
+      const out = PG.handle({ method: req.method.toUpperCase(), url: u, headers: req.headers, body: req.body }, db.habit_entries, { table: "habit_entries", maxRows: cap, visible: (row) => row.user_id === UID });
+      small.log.push({ m: req.method.toUpperCase(), table: "habit_entries", rows: Array.isArray(out.json) ? out.json.length : null });
+      return { status: out.status, headers: Object.assign({ "access-control-allow-origin": "*", "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
+    };
+    const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, timezoneId: "UTC", serviceWorkers: "block", reducedMotion: "reduce" });
+    await c2.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+      body: "window.BM_HABITS_ENV = " + JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_hbpage", vapidPublicKey: null, pushReady: false, membersRule: true }) + ";" }));
+    await c2.route(SB + "/**", (route) => { const r = route.request(); return route.fulfill(small.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() })); });
+    await c2.addInitScript(({ s, key }) => { if (!sessionStorage.getItem("__seeded")) { localStorage.setItem(key, JSON.stringify(s)); sessionStorage.setItem("__seeded", "1"); } }, { s: session(), key: KEY });
+    const p2 = await c2.newPage(); const errs2 = [];
+    p2.on("pageerror", (e) => errs2.push(e.message));
+    await p2.goto(BASE + "/habits/", { waitUntil: "load" });
+    const shown = await p2.waitForFunction(() => /Couldn.t load all of your history\. Try again\./.test(document.body.innerText), null, { timeout: 20000 }).then(() => true, () => false);
+    const pages = small.log.filter((x) => x.m === "GET" && x.table === "habit_entries").length;
+    ok(shown, "the page says 'Couldn\u2019t load all of your history. Try again.' instead of showing part of it");
+    ok(pages === 50, "habit_entries stops after 50 requests (" + pages + ")");
+    ok(await p2.locator("[data-act=reload]").isVisible().catch(() => false), "with a Retry button");
+    ok(await p2.evaluate(() => !(window.__habits && window.__habits.state().loaded)), "nothing partial was loaded");
+    ok(!errs2.length, "no page errors" + (errs2.length ? ": " + errs2.join(" | ") : ""));
+    if (process.env.SHOTS) {
+      for (const [w, h] of [[390, 844], [1280, 900]]) {
+        const c3 = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, timezoneId: "UTC", serviceWorkers: "block", reducedMotion: "reduce" });
+        await c3.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: "window.BM_HABITS_ENV = " + JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_hbpage", vapidPublicKey: null, pushReady: false, membersRule: true }) + ";" }));
+        await c3.route(SB + "/**", (route) => { const r = route.request(); return route.fulfill(small.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() })); });
+        await c3.addInitScript(({ s, key }) => { localStorage.setItem(key, JSON.stringify(s)); }, { s: session(), key: KEY });
+        const p3 = await c3.newPage();
+        await p3.goto(BASE + "/habits/", { waitUntil: "load" });
+        await p3.waitForFunction(() => /Couldn.t load all of your history/.test(document.body.innerText), null, { timeout: 20000 }).catch(() => {});
+        await sleep(800);
+        await p3.screenshot({ path: require("path").join(process.env.SHOTS, "habits-history-too-large-" + w + ".png") });
+        await c3.close();
+      }
+    }
+    await c2.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

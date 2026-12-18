@@ -2,7 +2,7 @@
 // Synthetic data on an in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/members.browser.js
 const { chromium } = require("playwright");
-const { member, SEEDS, day, BASE } = require("./members-harness");
+const { member, SEEDS, R, day, BASE } = require("./members-harness");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -411,6 +411,45 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(/Linked to your saved protein goal|No protein goal on your profile yet/.test(await p.textContent("#hb-main")) && /Hit .* of protein every day/.test(await p.textContent(".mb-hbpreview")), "protein habit: linked to the saved target, with a plain preview of the habit");
     ok(!m.errors.length, "Habits: no page errors " + m.errors.join("; "));
     await m.ctx.close();
+  }
+
+  console.log("10. Over 1,000 rows: Supabase answers at most 1,000 rows per request (BMFetchAll pages through)");
+  {
+    const T = require("../assets/js/trend.js");
+    // n daily weigh-ins ending today, trending down from 230 lb to 180 lb (the oldest 1,000 alone end months ago)
+    const longLog = (n) => { const w = []; for (let k = n - 1; k >= 0; k--) w.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: +(180 + 50 * k / n + Math.sin(k) * 0.8).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() }); return w; };
+    const num = (s) => parseFloat(String(s).replace(/[^0-9.]/g, ""));
+    for (const [n, most] of [[1200, 3], [3650, 5]]) {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.weight_log = longLog(n); return s; }, maxRows: 1000 }); const p = m.page;
+      const r = T.compute(m.db.weight_log.map((w) => ({ date: w.logged_on, kg: w.weight * T.KG_PER_LB })), { today: today() });
+      const want = Math.round(r.trend / T.KG_PER_LB * 10) / 10;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      const gets = m.log.filter((x) => x.m === "GET" && x.path === "/rest/v1/weight_log");
+      ok(gets.length >= 2 && gets.length <= most && gets.every((x) => /order=logged_on\.asc/.test(x.q) && /limit=1000/.test(x.q) && !/offset=/.test(x.q)), n + " weigh-ins: the Weight tab reads them in " + gets.length + " keyset pages (at most " + most + ")");
+      ok(/logged today/.test(await p.textContent(".mb-loggedtop").catch(() => "")), n + " weigh-ins: the Weight tab says logged today");
+      const trk = num(await p.textContent(".mb-wtcard .wt-st b").catch(() => ""));
+      ok(trk === want, n + " weigh-ins: the Weight tab's trend is the trend over all " + n + " (" + want + " lb), saw " + trk);
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2200);
+      ok((await p.getAttribute(".mb-book [data-act=edit][data-date]", "data-date").catch(() => null)) === today(), n + " weigh-ins: the logbook's first row is today");
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      const prof = num(await p.textContent("#mb-wcard .mb-big").catch(() => ""));
+      ok(prof === trk && /logged today/.test(await p.textContent(".mb-logged").catch(() => "")), n + " weigh-ins: Profile shows the same trend (" + prof + ") and logged today");
+      ok(!m.errors.length, n + " weigh-ins: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // saved results: the database keeps at most 1,000 per account; one request of 1,000 shows the note
+    const results = (n) => { const out = []; for (let i = 0; i < n; i++) out.push(Object.assign(R.tdee(i % 300), { id: "r-many-" + i, calculated_at: new Date(Date.now() - i * 3600000).toISOString() })); return out; };
+    for (const [n, note] of [[1200, true], [999, false]]) {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(n); return s; }, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
+      const reads = m.log.filter((x) => x.m === "GET" && x.path === "/rest/v1/saved_results" && /select=id%2Ccalculator|select=id,calculator/.test(x.q));   // the History list (not the latest-TDEE lookup)
+      ok(reads.length >= 1 && reads.every((x) => /offset=0/.test(x.q) && /limit=1000/.test(x.q)), n + " saved results: read once with .range(0, 999) (" + (reads[0] ? decodeURIComponent(reads[0].q).slice(0, 110) : "no read") + ")");
+      const shown = await p.locator(".pf-capnote").count() ? (await p.textContent(".pf-capnote")).trim() : "";
+      ok(note ? shown === "Showing your latest 1,000 saved results." : shown === "", n + " saved results: " + (note ? "the note says 'Showing your latest 1,000 saved results.'" : "no note") + (shown ? " (" + shown + ")" : ""));
+      ok(await p.locator(".mb-row[data-res]").count() === Math.min(n, 1000), n + " saved results: History lists " + Math.min(n, 1000));
+      ok(!m.errors.length, n + " saved results: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   await b.close();

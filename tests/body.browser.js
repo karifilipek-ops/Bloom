@@ -422,6 +422,52 @@ async function layout(p, scope) {
     ok(n0 > 0 && Object.keys(db.files).filter((k) => k.startsWith(UID + "/")).length === 0 && db.log.some((l) => l.includes("rpc/delete_my_account")), "Delete my account: the photo files are removed first, then the account");
     await ctx.close(); }
 
+  console.log("9. Over 1,000 rows: Supabase answers at most max-rows rows per request (BMFetchAll pages through)");
+  {
+    // 1,200 daily weigh-ins ending today, trending down; 1,100 measurements (5 kinds a day); a photo session today
+    const weights = [];
+    for (let k = 1199; k >= 0; k--) weights.push({ id: "w" + k, user_id: UID, logged_on: iso(k), weight: +(180 + 50 * k / 1200 + Math.sin(k) * 0.8).toFixed(1), unit: "lb" });
+    const KINDS = [["waist", "navel", null], ["hips", "widest", null], ["chest", "nipple_line", null], ["arm", "mid_relaxed", "right"], ["thigh", "mid_relaxed", "right"]];
+    const measures = (n) => { const out = []; for (let i = 0; i < n; i++) { const [kind, method, side] = KINDS[i % 5], k = Math.floor(i / 5); out.push({ id: "m" + String(i).padStart(5, "0"), user_id: UID, kind, method, side, measured_on: iso(k), value: +(30 + k / 100 + (i % 5)).toFixed(1), unit: "in" }); } return out; };
+    const T = require("../assets/js/trend.js");
+    const r = T.compute(weights.map((w) => ({ date: w.logged_on, kg: w.weight * T.KG_PER_LB })), { today: iso(0) });
+    const trendToday = r.days.find((x) => x.date === iso(0)).smoothed / T.KG_PER_LB;
+    const fmt1 = (v) => (Math.round(v * 10) / 10).toLocaleString("en-US", { maximumFractionDigits: 1 });
+    const gets = (db, t) => db.log.filter((l) => l.startsWith("GET /rest/v1/" + t + "?"));
+    const mk = (maxRows, nMs) => F.makeDb({ maxRows, tables: { weight_log: weights.map((w) => Object.assign({}, w)), body_measurements: measures(nMs),
+      progress_photo_sessions: [{ id: "s-today", user_id: UID, taken_on: iso(0) }],
+      progress_photos: [{ id: "ph-today", user_id: UID, session_id: "s-today", angle: "front", path: UID + "/s-today_front.jpg", thumb_path: UID + "/s-today_front_t.jpg", mask_path: null, width: 450, height: 600, adjust: {}, source: "upload", captured_at: null }],
+      profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] },
+      files: { [UID + "/s-today_front.jpg"]: { type: "image/jpeg", body: img("fig0.jpg") }, [UID + "/s-today_front_t.jpg"]: { type: "image/jpeg", body: img("fig0.jpg") } } });
+    { const db = mk(1000, 1100);
+      const { ctx, p, errors } = await open(b, { db, path: "/progress-photos/", wait: 3000 });
+      ok(await text(p, ".pp-w") === "Trend weight " + fmt1(trendToday) + " lb", "progress photos, 1,200 weigh-ins at max-rows 1,000: today's photo shows the trend weight over all rows, " + fmt1(trendToday) + " lb (saw '" + await text(p, ".pp-w") + "')");
+      const wl = gets(db, "weight_log"), bm = gets(db, "body_measurements");
+      ok(wl.length >= 2 && wl.every((l) => /order=logged_on\.asc/.test(l) && /limit=1000/.test(l) && !/offset=/.test(l)), "weight_log read in " + wl.length + " keyset pages (order=logged_on.asc, limit=1000, no offset)");
+      ok(bm.length >= 2 && bm.slice(1).every((l) => /order=measured_on\.asc,id\.asc/.test(decodeURIComponent(l)) && /or=\(measured_on\.gt\./.test(decodeURIComponent(l))), "body_measurements (1,100 rows) read in " + bm.length + " pages with the two-key cursor");
+      ok(gets(db, "progress_photo_sessions").some((l) => /order=taken_on\.asc,id\.asc/.test(decodeURIComponent(l))) && gets(db, "progress_photos").some((l) => /order=id\.asc/.test(l)), "photo sessions and photos are read through the pager too");
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close(); }
+    { const db = mk(500, 1300);
+      const { ctx, p, errors } = await open(b, { db });
+      await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
+      await p.goto(BASE + "/profile/?open=measurements"); await sleep(3000);
+      const lastWaist = await text(p, '[data-last="waist"]'), dayTxt = await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(0));
+      ok(/^Saved for this date: /.test(lastWaist) || new RegExp("· " + dayTxt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$").test(lastWaist), "measurements sheet, 1,300 rows at max-rows 500: the newest waist reading (today) is the latest: " + lastWaist);
+      await p.click('[data-act="history"]'); await sleep(200);
+      const hist = await p.$$eval(".ms-item small", (e) => e.map((x) => x.textContent));
+      ok(hist.length === 5 && hist.every((h) => /· 260 readings$/.test(h)), "History counts every reading: 5 kinds x 260 (" + hist.join(" | ") + ")");
+      const bm = gets(db, "body_measurements");
+      ok(bm.length === 4 && bm.every((l) => /order=measured_on\.asc,id\.asc/.test(decodeURIComponent(l)) && !/offset=/.test(l)), "measurements: " + bm.length + " keyset requests (3 pages of at most 500, then the empty stop page), no offset paging");
+      await p.click('[data-act="detail"][data-k="waist"]'); await sleep(250);
+      const sum = await text(p, ".ms-sum");
+      const at = (d) => r.days.find((x) => x.date === d).smoothed / T.KG_PER_LB, dt = Math.round((at(iso(0)) - at(iso(259))) * 10) / 10;
+      const want = "Trend weight " + (dt > 0 ? "+" : "\u2212") + fmt1(Math.abs(dt)) + " lb";
+      ok(sum.endsWith(want), "the waist detail's change uses the trend weights of all 1,200 weigh-ins (" + want + "): " + sum);
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close(); }
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
