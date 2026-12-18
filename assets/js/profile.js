@@ -580,7 +580,7 @@
         try { window.open(URL.createObjectURL(blob), "_blank"); } catch (e) {}
         return EXPORT_COPY.inApp;
       }
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.hidden = true; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
       return EXPORT_COPY.ready;
     }).then(function (msg) { exporting = false; if (st) st.textContent = msg; }, function (e) {
