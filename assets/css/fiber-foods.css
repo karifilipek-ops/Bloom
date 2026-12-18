@@ -1,0 +1,76 @@
+/* High Fiber Foods (/fiber-calculator/): the ranked list of 40 foods under the calculator (assets/js/fiber-foods.js).
+   An approved design (Bodymath-Fiber-v2): the dark navy panel, its sticky title and Per 100 cal / Per serving switch,
+   numbered rows with lavender bars and white values. Sizes, colours and breakpoints are the reference's own, in the
+   site's unscaled VT323 ("VT323 Native"). Every rule is scoped to this section, so nothing else on the site changes.
+   On phones the panel runs edge to edge, as in the 390px reference; from 600px it is a rounded card. */
+
+html body.clean.fiber main .fb-foods .learn-h { margin-bottom: 18px; }   /* the section title, now straight above the panel */
+
+html body.clean.fiber main .fb-foods .fbl {
+  --fbl-lav: #b9adff; --fbl-coral: #ff948b;
+  margin: 0 -16px;   /* the page gutter: full-bleed on phones */
+  padding: 0 14px 26px; background: #1d1e36; color: #faf9ff;
+  font-family: var(--vt-native); font-weight: 400; font-size: 21px; line-height: 1; letter-spacing: 0; text-align: left;
+}
+html body.clean.fiber main .fb-foods .fbl * { box-sizing: border-box; }
+
+/* title and switch: stay at the top of the screen while you scroll the list */
+html body.clean.fiber main .fb-foods .fbl-head {
+  position: sticky; top: 0; z-index: 2; background: #1d1e36; padding: 20px 0 12px; border-bottom: 1px solid #393a54;
+}
+html body.clean.fiber main .fb-foods .fbl-h {
+  font-family: inherit; font-weight: 400; font-size: 35px; line-height: 1; letter-spacing: -.4px; margin: 0 0 15px;
+  color: inherit; text-transform: none; text-shadow: none; text-align: left;
+}
+html body.clean.fiber main .fb-foods .fbl-switch { display: flex; justify-content: center; gap: 0; background: #121329; border-radius: 9px; padding: 3px; }
+html body.clean.fiber main .fb-foods button {
+  font: inherit; letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: none; color: inherit;
+  background: none; border: 0; border-radius: 0; margin: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html body.clean.fiber main .fb-foods .fbl-switch button { flex: 1; font-size: 19px; min-height: 38px; border-radius: 7px; color: #cacbe0; }
+html body.clean.fiber main .fb-foods .fbl-switch button[aria-pressed="true"] { color: #1b1c34; background: #c5b9ff; }
+html body.clean.fiber main .fb-foods button:focus-visible { outline: 2px solid var(--fbl-coral); outline-offset: 1px; }
+
+/* the rows: name and serving, bar, value */
+html body.clean.fiber main .fb-foods .fbl-list { padding-top: 4px; }
+html body.clean.fiber main .fb-foods .fbl-row {
+  display: grid; grid-template-columns: 44% 1fr 62px; align-items: center; column-gap: 10px;
+  width: 100%; min-height: 64px; padding: 9px 0; text-align: left; scroll-margin-top: 140px;
+}
+html body.clean.fiber main .fb-foods .fbl-name { font-size: 22px; line-height: 1; }
+html body.clean.fiber main .fb-foods .fbl-title { display: flex; gap: 5px; }
+html body.clean.fiber main .fb-foods .fbl-title > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+html body.clean.fiber main .fb-foods .fbl-rank { flex: none; color: #a7a7ca; font-size: 19px; line-height: 23px; }
+html body.clean.fiber main .fb-foods .fbl-row small {
+  display: block; font-size: 18px; line-height: 1.1; color: #c3c5df; margin-top: 4px; word-spacing: 1px; letter-spacing: 0;
+}
+html body.clean.fiber main .fb-foods .fbl-rail { display: block; height: 8px; border-radius: 3px; background: #40415f; overflow: hidden; }
+html body.clean.fiber main .fb-foods .fbl-bar { display: block; height: 100%; width: var(--w); background: var(--fbl-lav); border-radius: 3px; }
+html body.clean.fiber main .fb-foods .fbl-val { font-size: 29px; text-align: right; white-space: nowrap; letter-spacing: -.4px; }
+html body.clean.fiber main .fb-foods .fbl-unit { font-size: 21px; margin-left: 3px; color: #d8d9f0; }
+html body.clean.fiber main .fb-foods .fbl-row[aria-expanded="true"] .fbl-title { color: #c9bcff; }
+html body.clean.fiber main .fb-foods .fbl-details {
+  font-size: 18px; line-height: 1.25; background: #2a2c49; color: #e1dffa; padding: 10px 12px; border-radius: 7px; margin: 2px 0 8px;
+}
+html body.clean.fiber main .fb-foods .fbl-details[hidden] { display: none; }
+
+/* the load-failure line sits on the page background */
+html body.clean.fiber main .fb-foods .fb-fail { color: var(--ink-soft); }
+
+@media (max-width: 370px) {
+  html body.clean.fiber main .fb-foods .fbl { padding: 0 10px 20px; }
+  html body.clean.fiber main .fb-foods .fbl-row { grid-template-columns: 45% 1fr 55px; column-gap: 7px; }
+  html body.clean.fiber main .fb-foods .fbl-name { font-size: 21px; }
+  html body.clean.fiber main .fb-foods .fbl-rank { font-size: 17px; line-height: 21px; }
+  html body.clean.fiber main .fb-foods .fbl-title { gap: 4px; }
+  html body.clean.fiber main .fb-foods .fbl-row small { font-size: 17px; word-spacing: 0; }
+  html body.clean.fiber main .fb-foods .fbl-val { font-size: 25px; }
+  html body.clean.fiber main .fb-foods .fbl-h { font-size: 31px; }
+}
+@media (min-width: 600px) {
+  html body.clean.fiber main .fb-foods .fbl { margin: 0; padding: 0 32px 30px; border-radius: 18px; }
+  html body.clean.fiber main .fb-foods .fbl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 24px; }
+  html body.clean.fiber main .fb-foods .fbl-h { margin: 0; font-size: 36px; }
+  html body.clean.fiber main .fb-foods .fbl-switch { width: 260px; }
+  html body.clean.fiber main .fb-foods .fbl-row { grid-template-columns: 36% 1fr 70px; column-gap: 18px; }
+}

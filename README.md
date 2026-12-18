@@ -14,6 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
+fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -59,6 +60,49 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Fiber Calculator
+
+`/fiber-calculator/` gives a daily fiber target from calories (typed in, or estimated with Mifflin-St Jeor and one
+activity level) and a ranked list of 40 high-fiber foods. It is built on the Protein page's shell and reuses the
+site's components (sections, segmented buttons, weight stepper and unit tab, result hero, gauge, FAQ).
+
+| File | What it does |
+|---|---|
+| `fiber-calculator/index.html` | The page: form, results, High Fiber Foods block, FAQ, head tags |
+| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), exactly as supplied in Bodymath-Fiber-v2 |
+| `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion (`window.BloomFiber`, or `require` in Node) |
+| `assets/js/fiber.js` | The form and results |
+| `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
+| `assets/js/tiny-trail.js`, `assets/css/tiny-trail.css` | Tiny's Trail, the activity picker in Estimate mode |
+| `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
+| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
+| `tests/fiber.test.js` | Every check from the handoff's verifier, plus the food list against the real `foods.csv` |
+
+Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny
+V4 footer gate in `layout.js` (Fiber reuses the approved protein scene, passed as `{ key: "protein" }`; the runtime
+is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
+
+- **Math.** Target = round(max(25, kcal x rate / 1000)) for 12, 14 and 16 g per 1,000 calories (halves round up).
+  Estimate = (10 kg + 6.25 cm - 5 age + 5 or -161) x 1.2 / 1.375 / 1.55 / 1.725, rounded half up.
+- **Privacy.** Inputs stay in page memory: no storage, no URL changes, no requests. The page is deliberately not in
+  `analytics.js`'s calculator list, so it sends no `calculator_used` events (add it there only if that changes).
+- **Updating the food data.** Edit `fiber-calculator/foods.csv` only (columns `food, serving_size, calories,
+  fiber_g, fiber_g_per_100_cal`). The page shows the values as written and never recalculates them; it only drops
+  trailing zeros (`15.0` shows as 15) and shows 1/2, 1/4 and 1 1/2 as fraction glyphs in the serving line.
+  "Per serving" ranks by `fiber_g`, "Per 100 cal" by `fiber_g_per_100_cal`, most first, with ties in file order;
+  bars are each value over the largest. If you add or remove foods, update the "40" in the panel title, the
+  page's meta descriptions and the expected first/last foods in `tests/fiber.test.js`, then run `npm test`.
+- **Tiny's Trail (activity picker).** Ported from Tony's approved handoff (`component/tiny-trail.mjs` and
+  `.css`, Fiber Calculator v2) as a classic script, with the pixel art, scene, timing and easing unchanged. Every
+  site-specific change is marked `Bodymath:` in the file: it starts on Light (position 1), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it
+  and maps positions 0-3 to `sedentary`, `light`, `moderate`, `very`; the multipliers stay in `fiber-math.js`.
+  To tune motion, change the numbers in `travel()` (trip lengths), `step()` (74 ms stride) or `ease()`; to tune
+  the look, edit `tiny-trail.css`. To revert, remove the two `tiny-trail` includes from
+  `fiber-calculator/index.html`, put back the old `#activity` buttons and the `picker("activity")` line in
+  `fiber.js`, and restore the `#activity` rules in `fiber.css` (all in the commit that added the trail).
+- **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
+  http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 
 ## Tiny (character artwork & animation)
 
