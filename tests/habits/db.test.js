@@ -1,7 +1,8 @@
 // Runs the Habits database tests on a throwaway LOCAL Postgres database (never a Supabase project):
 // Supabase stand-ins + the staging migration (twice, to prove it can be re-run) + tests/habits/db.test.sql.
 //   node tests/habits/db.test.js         (needs psql and a local server; set PGDATABASE_ADMIN to override)
-// Skips (exit 0 with a notice) when no local Postgres is available.
+// Skips (exit 0 with a notice) when no local Postgres is available, unless CI, REQUIRE_PG or REQUIRE_DB is set: then a
+// missing Postgres fails with "FAIL: Postgres required".
 const { execFileSync } = require("child_process");
 const path = require("path");
 const root = path.join(__dirname, "..", "..");
@@ -10,7 +11,7 @@ const asPg = (args, input) => {
   const cmd = process.getuid && process.getuid() === 0 ? ["su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]] : [args[0], args.slice(1)];
   return execFileSync(cmd[0], cmd[1], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
 };
-try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { console.log("SKIP: no local Postgres (" + e.message.split("\n")[0] + ")"); process.exit(0); }
+try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres (" + e.message.split("\n")[0] + ")"); process.exit(0); }
 const fs = require("fs");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 let out = "";
