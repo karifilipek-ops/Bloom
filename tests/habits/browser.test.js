@@ -1,4 +1,5 @@
-// Browser tests for /habits/ (private Habits test). Needs Playwright and the site served locally:
+// Habits browser tests: classic/demo layout (the demo backend, window.__BM_HABITS_CLASSIC). The member layout that
+// signed-in users see is tested in tests/habits/member.browser.js. Needs Playwright and the site served locally:
 //   python3 -m http.server 8765   (in the repo), then   node tests/habits/browser.test.js
 // The server side is replaced by tests/habits/fake-backend.js (injected before the page's scripts) and
 // /api/habits/env is answered by the test, so nothing talks to a real project. Access rules themselves are
