@@ -8,6 +8,9 @@
 --       daily habit, a weekly goal with a session and a paused week, a device, reminder rows, receipts, every XP table,
 --       profile, saved result, body measurement and the consent record
 --   (c) 30 habits x 400 days of check-ins, under statement_timeout 8s
+--   (d), (e) each XP guard on its own (the cases above pass with either one, so these pin both, whatever order the
+--       account's cascade runs in): no XP recalculation for an account that is gone, or for a habit's rows removed
+--       with the habit
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 create table t_results (n serial, ok boolean, msg text);
@@ -84,6 +87,7 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('d0000000-0000-0000-0000-00000000000a', 'delete-a@example.test', now()),
   ('d0000000-0000-0000-0000-00000000000b', 'delete-b@example.test', now()),
   ('d0000000-0000-0000-0000-00000000000c', 'delete-c@example.test', now()),
+  ('d0000000-0000-0000-0000-00000000000e', 'delete-e@example.test', now()),
   ('d0000000-0000-0000-0000-0000000000ff', 'delete-other@example.test', now());
 select t_consent(id) from auth.users where email like 'delete-%@example.test';
 -- the staging shape admits invited members only (the overlay's "members only" rule) and Habits testers only
@@ -168,8 +172,39 @@ select t_ok((select bool_and(n > 0) from t_rows_of('d0000000-0000-0000-0000-0000
 select t_ok((select count(*) from habit_entries where user_id = 'd0000000-0000-0000-0000-00000000000c') = 12000
   and (select count(*) from habit_xp_awards where user_id = 'd0000000-0000-0000-0000-00000000000c') > 0,
   :'build' || ' (c) fixture: 30 habits x 400 days = 12000 check-ins, with XP awards');
+
+-- (d) recalculating XP for an account that no longer exists (as the cascade may, before or after the XP rows are
+-- gone) adds nothing back and raises nothing
+create function t_try(q text) returns text language plpgsql as $$
+begin execute q; return ''; exception when others then return sqlerrm; end $$;
+select t_ok(e = '' and not exists (select 1 from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-0000000000dd'),
+  :'build' || ' (d): habit_xp_sync for an account that is gone adds no XP row and raises nothing' || t_why(e))
+  from (select t_try($q$select public.habit_xp_sync('d0000000-0000-0000-0000-0000000000dd', (now() at time zone 'UTC')::date)$q$) e) s;
+-- (e) a habit's check-ins and paused weeks removed together with the habit recalculate nothing (whoever deletes a
+-- habit recalculates XP itself). Probe: with the account's XP row removed, a recalculation would add it back.
+select t_ok(e = '', :'build' || ' (e): a daily habit checked today and a weekly goal with a paused week, made as the user' || t_why(e)) from (select t_try_as('d0000000-0000-0000-0000-00000000000e', $q$
+  select habit_save_settings('UTC');
+  insert into ids select 'e_daily', (habit_create('{"name":"Walk","kind":"binary","cadence":"daily","days":127}')->>'id')::uuid;
+  insert into ids select 'e_weekly', (habit_create('{"name":"Train","kind":"binary","cadence":"weekly","target":1}')->>'id')::uuid;
+  select habit_set_done((select id from ids where k = 'e_daily'), (now() at time zone 'UTC')::date, true);
+  select habit_set_week_pause((select id from ids where k = 'e_weekly'), date_trunc('week', now() at time zone 'UTC')::date, true);
+$q$) e) s;
+select t_ok((select count(*) from habit_entries where user_id = 'd0000000-0000-0000-0000-00000000000e') = 1
+  and (select count(*) from habit_week_pauses where user_id = 'd0000000-0000-0000-0000-00000000000e') = 1
+  and (select count(*) from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-00000000000e') = 1,
+  :'build' || ' (e) fixture: 1 check-in, 1 paused week, the XP row');
+delete from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-00000000000e';
+delete from habits where id = (select id from ids where k = 'e_weekly');
+select t_ok(not exists (select 1 from habit_week_pauses where user_id = 'd0000000-0000-0000-0000-00000000000e')
+  and not exists (select 1 from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-00000000000e'),
+  :'build' || ' (e): a paused week removed with its habit recalculates no XP');
+delete from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-00000000000e';
+delete from habits where id = (select id from ids where k = 'e_daily');
+select t_ok(not exists (select 1 from habit_entries where user_id = 'd0000000-0000-0000-0000-00000000000e')
+  and not exists (select 1 from habit_xp_accounts where user_id = 'd0000000-0000-0000-0000-00000000000e'),
+  :'build' || ' (e): a check-in removed with its habit recalculates no XP');
 \else
-\echo 'n|production-only build: no Habits tables in supabase/migrations yet, so cases (a) and (c) and the Habits rows of (b) run on the staging build; they run here as soon as the Habits migrations exist'
+\echo 'n|production-only build: no Habits tables in supabase/migrations yet, so cases (a), (c), (d) and (e) and the Habits rows of (b) run on the staging build; they run here as soon as the Habits migrations exist'
 \endif
 
 select t_ok(t_left('d0000000-0000-0000-0000-00000000000b') <> '' and t_left('d0000000-0000-0000-0000-0000000000ff') <> '',
