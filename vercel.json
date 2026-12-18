@@ -175,11 +175,22 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trainbloom-calculators.vercel.app"
+        }
+      ],
+      "destination": "https://www.bodymath.io/:path*",
+      "permanent": true
+    },
+    {
       "source": "/trending-weight-tracker",
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -190,7 +201,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -201,7 +212,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -212,7 +223,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -223,7 +234,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -234,7 +245,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -245,7 +256,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",
@@ -256,7 +267,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?bodymath\\.io"
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
       "destination": "/",

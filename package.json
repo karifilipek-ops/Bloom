@@ -9,5 +9,8 @@
   "scripts": {
     "test": "node tests/trend.test.js && node tests/muscle-map.test.js",
     "test:habits": "node tests/habits/logic.test.js && node tests/habits/db.test.js && node tests/habits/api.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

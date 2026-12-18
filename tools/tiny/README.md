@@ -37,10 +37,16 @@ Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.v
 - `Tiny-Animation-Lab.html`: the lab, extracted unchanged from the v1.1 handoff (lines between BEGIN/END markers). Open it directly in a browser; no server needed.
 - `tiny-master-reference-v01.webp`: master reference sheet (8 views, 6 expressions).
 
-On the website: `assets/js/tiny/tiny-data.js` (TINY_DATA, image data unchanged) and `assets/js/tiny/tiny.js` (runtime,
-unchanged) are copied from the lab; `assets/js/tiny/tiny-site.js` draws him at whole device pixels and adds two
-site motions built from existing parts and fields (`shaker-hold`, `shaker-shake`). `assets/js/layout.js` loads them
-for the footers that use Tiny: protein (shake + drink) and diet length (hourglass). The other footers keep the
-older sprite art on purpose: the pop-up footer (home and most pages) was reverted to the original at the user's
-request (Tiny's version there read as his head popping off and an odd wave), and the treadmill, sitting, lifting and
-creatine footers stay as they are. Tiny is for new work going forward.
+Calculator footers (Tiny V4, 2026-12-17): seven calculator footers (calorie, protein, VO2 max, strength standards,
+muscle gain, creatine, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
+`assets/js/layout.js` between `// BEGIN Bodymath Tiny V4 calculators` and `// END Bodymath Tiny V4 calculators`.
+It draws each scene on one `canvas[data-tiny]` via `window.BodymathTiny.mount(footer, pathname)`. That code came from
+the V4 handoff's installer and matches its approved hash: never redraw or retime it here. Artwork changes start from
+Tony's reviewed V4 preview and arrive as a new handoff.
+
+The 1-rep max page keeps its original deadlift sprite footer: Tony chose it over the V4 scene, so it is left out of
+the V4 route list (the installer's --verify reports that list as customized; that is expected).
+
+Every other page keeps the original pop-up footer (Tony reverted Tiny there: his version read as his head popping
+off and an odd wave). `assets/js/tiny/` (TINY_DATA, the v1.1 runtime and `tiny-site.js`, copied from the lab) is no
+longer loaded by any page; `assets/js/characters.js` keeps its own split of the same front-view artwork.

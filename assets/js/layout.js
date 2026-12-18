@@ -1,19 +1,16 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
   // ===================== LAUNCH SWITCH (accounts, profile and the Trending Weight Tracker) =====================
-  // false: all of it only shows on Vercel preview links, and on the live site for a browser that has opened any page
-  //        with ?accounts=1 (?accounts=0 undoes it).
-  // true:  it shows for everyone on the live site.
+  // false: accounts, profile and the Trending Weight Tracker are off everywhere except local development (localhost).
+  //        No URL override. Member features are tested on the members branch staging host.
+  // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
   // ==============================================================================================================
+  // The public hosts: the live site and the production deployment's own alias.
+  window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
   window.BM_ACCOUNTS_ON = (function () {
-    var liveHost = /^(www\.)?bodymath\.io$/.test(location.hostname), flag = new URLSearchParams(location.search).get("accounts"), sticky = false;
-    try {
-      if (flag === "1") localStorage.setItem("bm.accounts", "1");   // sticky, so it survives page changes and the trip to Google
-      if (flag === "0") localStorage.removeItem("bm.accounts");
-      sticky = localStorage.getItem("bm.accounts") === "1";
-    } catch (e) {}
-    return ACCOUNTS_LIVE || !liveHost || sticky;
+    try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
+    return ACCOUNTS_LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   })();
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
@@ -163,555 +160,1116 @@
     });
   }
 
-  var footer = document.createElement("footer");
-  footer.className = "site-footer";
-  var TREADMILL = here === "/vo2-max-calculator/";      // VO2 max page: me running on a treadmill
-  var SHAKE = here === "/protein-calculator-1/";          // the protein page: me with a protein shake
-  var DONUT = here === "/calorie-calculator-tdee/";      // TDEE page: me sitting on "Built by Tony" eating donuts
-  var DEADLIFT = here === "/1-rep-max-calculator/";       // 1RM page: me pulling a 1 rep max deadlift
-  var RANKUP = here === "/strength-standards-calculator/"; // strength standards: me ranking up on a strength meter
-  var CREATINE = here === "/creatine-calculator/";        // creatine page: me taking creatine and hulking out
-  var MONSTER = here === "/muscle-gain-potential-calculator/"; // muscle gain page: me sitting on the text sipping a white Monster
-  var HOURGLASS = here === "/how-long-should-i-diet-calculator/";   // diet length page: me and an hourglass running out
-  footer.innerHTML = HOURGLASS
-    ? '<div class="by-wrap hg-wrap"><div class="hg" aria-hidden="true"></div><div class="hg-me" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : MONSTER
-    ? '<div class="by-wrap mo-wrap"><div class="mo" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : CREATINE
-    ? '<div class="by-wrap cr-wrap"><div class="cr-props" aria-hidden="true"></div><div class="cr" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : RANKUP
-    ? '<div class="by-wrap rk-wrap"><div class="rk" aria-hidden="true"></div><div class="rk-meter" aria-hidden="true"><b>PRO</b><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : DEADLIFT
-    ? '<div class="by-wrap dl-wrap"><div class="dl" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : DONUT
-    ? '<div class="by-wrap mo-wrap"><div class="ds" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : SHAKE
-    ? '<div class="by-wrap sp-wrap"><div class="sp" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : TREADMILL
-    ? '<div class="by-wrap tm-wrap"><div class="tm" aria-hidden="true"></div><div class="tm-guy" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
-    : '<div class="by-wrap"><i class="peek-hole" aria-hidden="true"></i><div class="peek-clip" aria-hidden="true"><div class="peek"></div></div><i class="peek-shadow" aria-hidden="true"></i><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
-  document.body.appendChild(footer);
+  // BEGIN Bodymath Tiny V4 calculators
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+/* Tiny • Bodymath footer animations
+   The original 22 × 27 homepage poses are the source of truth. Every scene shares
+   their native pixel grid. Creatine switches to Bodymath’s original demon cels.
+   Standalone, no external imports. Call BodymathTiny.mount(footer, pathname).
+*/
+(function (global) {
+  'use strict';
+  const FPS = 12, H = 48, FLOOR = 44;
+  const routes = {
+    'calorie-calculator-tdee':'calorie', 'protein-calculator-1':'protein',
+    '1-rep-max-calculator':'max', 'vo2-max-calculator':'vo2',
+    'strength-standards-calculator':'strength', 'muscle-gain-potential-calculator':'muscle',
+    'creatine-calculator':'creatine', 'how-long-should-i-diet-calculator':'diet'
+  };
+  const scenes = {
+    // width, first pass in ticks, loop-in, reduced-motion frame, showcase
+    home:     [24,116,46, 42,34],
+    calorie:  [32, 96, 0, 10,21],
+    protein:  [31, 84, 0,  6,19],
+    max:      [44,137,101,  0,47],
+    vo2:      [52,106,26, 21,35],
+    strength: [72,184, 0,  0,148],
+    muscle:   [32,264, 0,  4,53],
+    creatine: [72,160, 0, 30,117],
+    diet:     [43,128, 0, 44,98]
+  };
+  const ink='#090808', shirt='#1e1e1e', skin='#e8a667', shade='#c78044',
+        olive='#b8a868', khaki='#837537', white='#fffefa', lilac='#b9adfa',
+        violet='#7068cd', light='#e7e5fc', steel='#8b899e', blue='#72ccf7',
+        pink='#ff94b2', gold='#ffce64';
+  function load(src) {
+    const im=new Image();
+    return new Promise((ok,fail)=>{ im.onload=()=>ok(im); im.onerror=fail; im.src='data:image/png;base64,'+src; });
+  }
+  let sheet,hole,demonSheet;
+  const ready=Promise.all([load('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'),load('iVBORw0KGgoAAAANSUhEUgAAAEIAAAAHCAYAAAC8wZs3AAAAbElEQVR4nGNkGAagoqThPynqO3oaGNHFMARoDYh1NDbH4jJn1pxpJLkhLSULwx6CAYHL4YQcisscYh0Ncyy6PaSaQ6w9BEMdl4VpKVlEBwY+cwgBdHsoMQufHaMpgpgUQQswZMuIoQCoUWsAAF53UkktGsbRAAAAAElFTkSuQmCC'),load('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')]).then(a=>{[sheet,hole,demonSheet]=a;});
+  const round=Math.round, min=Math.min, max=Math.max;
+  function between(t,a,b){return t>=a&&t<b;}
+  function ramp(t,a,b,x,y) {return round(x+(y-x)*max(0,min(1,(t-a)/(b-a))));}
+  function curve(t,keys) {
+    let i=0;while(i+1<keys.length && t>=keys[i+1][0])i++;
+    const a=keys[i], b=keys[i+1];
+    return a.slice(1).map((v,j)=>!b || t<=a[0]?v:ramp(t,a[0],b[0],v,b[j+1]));
+  }
+  function localTime(key,t) {
+    const [,n,loop]=scenes[key];t=max(0,Math.floor(t));
+    return t<n?t:loop+(t-loop)%(n-loop);
+  }
+  // Whole-pixel character cels. Only the small can and its grip use a finer grid.
+  let ctx;
+  function block(x,y,w,h,color=ink) {ctx.fillStyle=color;ctx.fillRect(round(x),round(y),w,h);}
+  function box(x,y,w,h,color) {block(x,y,w,h); if(w>2&&h>2)block(x+1,y+1,w-2,h-2,color);}
+  function at(x,y,fn,flip=false) {
+    ctx.save();ctx.translate(round(x),round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+  }
+  function tile(n=0,start=0,end=27,dy=0) {
+    ctx.drawImage(sheet,n*22,start,22,end-start,-11,start-27+dy,22,end-start);
+  }
+  function line(x,y,u,v,w,color) {
+    const n=max(Math.abs(u-x),Math.abs(v-y),1), off=Math.floor(w/2);
+    for(let i=0;i<=n;i++)block(x+(u-x)*i/n-off,y+(v-y)*i/n-off,w,w,color);
+  }
+  function limb(points,width,color,edge) {
+    for(let i=1;i<points.length;i++)line(...points[i-1],...points[i],width+(edge?2:0),edge?ink:color);
+  }
+  function fist(x,y){box(x-2,y-2,4,4,skin);block(x-1,y,1,1,shade);}
+  function arm(s,x,y,ex,ey,sy=-12) {
+    const points=[[s*4,sy],[ex,ey],[x,y]];
+    limb(points,2,shirt,true);limb(points,2,shirt,false);
+    if(Math.abs(y-ey)>=2 || Math.abs(x-ex)>=2)line(ex,ey,x,y,2,skin);
+    fist(x,y);
+  }
+  function eyes(e) {
+    if(!e||e==='open')return;
+    block(-2,-19,7,2,skin);
+    for(const x of [-1,3]){
+      if(e==='blink'||e==='tired')block(x-1,-18,3,1);
+      if(e==='happy'){block(x,-19,1,1);block(x-1,-18,1,1);block(x+1,-18,1,1);}
+      if(e==='effort'){const s=x<0?-1:1;block(x+s,-20,1,1);block(x,-19,1,1);block(x+s,-18,1,1);}
+      if(e==='out'){block(x,-19,1,1);for(let d of [-1,1]){block(x-1,-19+d,1,1);block(x+1,-19+d,1,1);}}
+      if(e==='wow')block(x,-20,1,3);
+    }
+    if(e==='wow')block(1,-16,1,1);
+  }
+  function head(e,dx=0,dy=0,turn=false){
+    at(dx,dy,()=>{tile(0,0,14);eyes(e);},turn);
+  }
+  function shoe(x,y,w=6){box(x-3,y-3,w,3,white);}
+  // Eight contacts, compression, flight and passing poses. The stance foot travels
+  // back under the hip, then the knee lifts as the opposite leg swings through.
+  const strides=[
+    [[3,-4,6,0],[-4,-5,-7,-3]], [[2,-4,4,0],[-4,-5,-6,-5]],
+    [[0,-4,1,0], [2,-6,-3,-4]], [[-2,-4,-3,0],[5,-7,4,-3]],
+    [[-4,-5,-7,-3],[3,-4,6,0]], [[-4,-5,-6,-5],[2,-4,4,0]],
+    [[2,-6,-3,-4],[0,-4,1,0]], [[5,-7,4,-3],[-2,-4,-3,0]]
+  ];
+  function legs(step,walk=false) {
+    const pair=strides[step%8];
+    pair.forEach(([kx,ky,fx,fy],i)=>{
+      if(walk){kx=round(kx*.64);ky=-4;fx=round(fx*.65);fy=fy<-2?-1:0;}
+      const pants=[[i? -1:1,-6],[kx,ky],[fx-1,fy-2]];
+      limb(pants,2,olive,true);limb(pants,2,i?olive:'#998c50',false);
+      block(kx-1,ky-1,1,1,khaki);shoe(fx,fy);
+    });
+    box(-4,-8,8,4,olive);block(-3,-6,2,1,khaki);block(1,-7,2,1,'#d1c085');
+  }
+  function body(x,y,o={}) {
+    const {flip=false,bend=0,e='',dx=0,dy=0,step=-1,walk=false,left,right,look=false}=o;
+    at(x,y,()=>{
+      if(step>=0)legs(step,walk);
+      else if(bend>=2){
+        const d=bend>=4?1:0;
+        box(-5-d,-6,10+d*2,5,olive);block(-4-d,-5,2,1,khaki);
+        block(1,-4,2,1,khaki);block(-1,-3,2,2);shoe(-3-d,0);shoe(3+d,0);
+      }else tile(0,21,27);
+      if(!left&&!right&&bend===0&&step<0) tile(0,14,21);
+      else {
+        const bottom=min(-4,-7+bend);
+        box(-5,-14+bend,10,bottom+15-bend,shirt);
+        block(-4,-13+bend,8,1,shirt);
+        const hand=(s,a)=>{
+          if(a===false)return;
+          if(a){arm(s,...a,-12+bend);return;}
+          const z=s<0?4:14;
+          ctx.drawImage(sheet,z,14,4,7,z-11,-13+bend,4,7);
+        };
+        hand(-1,left);hand(1,right);
+      }
+      head(e,dx,bend+dy,look);
+    },flip);
+  }
+  function glint(x,y,size=2,color=gold){
+    if(size<=0)return;
+    block(x-size+1,y,2*size-1,1,color);block(x,y-size+1,1,2*size-1,color);
+    if(size>1)block(x,y,1,1,white);
+  }
+  function sweat(x,y) {
+    block(x,y-2,1,1,violet);block(x-1,y-1,3,3,violet);block(x,y-1,1,2,blue);block(x,y-1,1,1,white);
+  }
+  function puff(x,y,n) {
+    if(n<0||n>6)return;
+    for(const s of [-1,1]){
+      const d=n<3?2:1;
+      block(x+s*(7+n),y-2-Math.floor(n/3),d,d,white);
+      if(n>1&&n<6)block(x+s*(10+n),y-1,2,1,'#9c95ca');
+    }
+  }
+  function home(t) {
+    const n=t<12?0:t<14?3:t<15?2:t<30?0:t<41?[4,5,4,5,4,0][Math.floor((t-30)/2)]:t===57||t===58||t===103||t===104?1:Math.floor((t-41)/7)%2===1?2:0;
+    const h=[1,2,3,3,3,3,3,2,1][t-2]||0;
+    if(h)ctx.drawImage(hole,(h-1)*22,0,22,7,-11,-3,22,7);
+    if(t<5)return;
+    const y=[18,7,-2,-5,-6,-5,-2][t-5]||0;
+    if(t>=12)block(-6,-1,12,2,'rgba(57,48,107,.19)');
+    ctx.save();if(y>0){ctx.beginPath();ctx.rect(-12,-40,24,40);ctx.clip();}
+    at(0,y,()=>tile(n),t>=19);ctx.restore();
+  }
+  // The seat sits on the last letter of "Tony". Shoes swing out past the type.
+  function seated(t,e,x,y){
+    const kick=[0,1,1,0,0,-1,-1,0][Math.floor(t/4)%8], bob=(t%48>=27&&t%48<39)?1:0;
+    box(0,-8,9,6,'#96874b');shoe(7,-1-kick);
+    box(-5,-9,10,4,olive);box(1,-8,6,7,olive);
+    block(-4,-8,7,2,olive);block(1,-7,2,1,khaki);block(-3,-7,2,1,khaki);
+    block(3,-5,3,1,'#d0bb7a');shoe(5+kick,0);
+    box(-5,-15,10,8,shirt);
+    box(-7,-13,4,6,shirt);box(-8,-9,5,4,skin);block(-7,-7,3,1,shade);
+    head(e,0,-1+bob);
+    arm(1,x,y,6,-11,-13);
+  }
+  const pen={H:"#481a02",q:khaki,y:olive,R:"#ff3022",S:"#c9c9d1",k:ink,a:skin,o:shade,h:'#bb682c',b:'#efac56',p:pink,r:'#d66087',w:white,
+    l:light,v:violet,V:lilac,s:steel,c:blue,d:'#404054',t:shirt,g:gold,m:'#87b0ca'};
+  function stamp(x,y,arr){
+    for(let j=0;j<arr.length;j++)for(let i=0;i<arr[j].length;i++){
+      const color=pen[arr[j][i]];if(color)block(x+i,y+j,1,1,color);
+    }
+  }
+  // Keep the doughnut whole through the loop. Only Tiny's hand, eyes and crumbs move.
+  function donut(x,y) {
+    stamp(x-5,y-5,[
+      '...kkkkk...',
+      '..kpppppk..',
+      '.kpwwppppk.',
+      'kppppppwppk',
+      'kpwpkhkpppk',
+      'kpphk.khwpk',
+      'kppprkrpppk',
+      'kprppppprbk',
+      '.kbrrprbbk.',
+      '..khbbbhk..',
+      '...kkkkk...'
+    ]);
+  }
+  function calorie(t) {
+    const a=t%48;
+    const [x,y]=curve(a,[[0,8,-10],[10,8,-10],[13,7,-11],[17,4,-13],
+      [20,4,-13],[21,4,-12],[22,4,-13],[24,4,-13],[27,6,-11],[31,8,-10]]);
+    const bite=between(a,17,26);
+    const e=bite?'happy':between(t,39,41)||between(t,57,59)?'blink':'';
+    seated(t,e,x+3,y+3);
+    donut(x,y);fist(x+4,y+3);
+    const d=a-22;
+    if(d>=0&&d<7){
+      block(10+Math.floor(d/2),-15+Math.floor(d*d/5),1,1,'#b8622c');
+      if(d>=1&&d<=5)block(10+d,-14+Math.floor(d*d/4),1,1,pink);
+    }
+  }
+  // All poses share this one can and grip. The finer grid lets the three
+  // claws remain separate even with the can only five Tiny pixels wide.
+  let drinkArt;
+  function canWithGrip(){
+    if(drinkArt)return drinkArt;
+    const bitmap=document.createElement('canvas');
+    bitmap.width=16;bitmap.height=20;
+    const pen=bitmap.getContext('2d');
+    const colors={x:'#18171c',b:'#444353',m:'#868995',s:'#c5c7d0',l:'#eceef3',w:'#fff',a:skin,h:shade,t:shirt,c:'#82c9dc'};
+    [
+      '.....xxxxxxxx...',
+      '.....xmssbbmx...',
+      '....xslwwwwlsx..',
+      '....xswwwwwwsx..',
+      '....xlwwwwwlsx..',
+      '....xlxwxwxwsx..',
+      '....xlxwxwxwlx..',
+      '....xlxwxwxwlx..',
+      '....xlxwxwxwlx..',
+      '....xlxwxwxwlx..',
+      '....xlwwxwwwsx..',
+      '..xxxxwwxwwwsx..',
+      '.xaaaaxwwwwwsx..',
+      '.xaaaaxwwwwwsx..',
+      '.xaaaaxmmbmmsx..',
+      '.xhaaaxwwwwwsx..',
+      '.xhhaxwwccwlsx..',
+      '..xxxxlwwwwlsx..',
+      '.....xmssmmmx...',
+      '.....xxxxxxxx...'
+    ].forEach((row,y)=>[...row].forEach((a,x)=>{
+      if(colors[a]){pen.fillStyle=colors[a];pen.fillRect(x,y,1,1);}
+    }));
+    drinkArt=pen.getImageData(0,0,16,20).data;return drinkArt;
+  }
+  // Keep the outer edge hard on the half-pixel grid. Estimate coverage inside
+  // each pixel to avoid the three narrow marks popping on and off on diagonals.
+  const sipCels=new Map();
+  const offsets=[.15,.38,.62,.85];
+  function tippedCan(theta){
+    if(sipCels.has(theta))return sipCels.get(theta);
+    const src=canWithGrip(), n=48;
+    const dst=document.createElement('canvas');dst.width=n;dst.height=n;
+    const c=dst.getContext('2d'),im=c.createImageData(n,n);
+    const co=Math.cos(theta),si=Math.sin(theta);
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      let r=0,g=0,b=0,k=0;
+      for(const dx of offsets)for(const dy of offsets){
+        const X=x-24+dx,Y=y-24+dy;
+        const i=Math.floor(9+co*X-si*Y),j=Math.floor(si*X+co*Y);
+        if(i<0||i>=16||j<0||j>=20)continue;
+        const p=(j*16+i)*4;
+        if(!src[p+3])continue;
+        r+=src[p];g+=src[p+1];b+=src[p+2];k++;
+      }
+      if(k<7)continue;
+      const p=4*(y*n+x);
+      // A narrow mid-tone range keeps the label sharp at footer size.
+      const delta=Math.abs(b-r)<24*k?Math.max(-45,Math.min(45,(g/k-142)*.42)):0;
+      im.data[p]=r/k+delta;im.data[p+1]=g/k+delta;im.data[p+2]=b/k+delta;im.data[p+3]=255;
+    }
+    c.putImageData(im,0,0);
+    sipCels.set(theta,dst);return dst;
+  }
+  function muscle(t){
+    // Coordinates describe the silver lip. Rotate the entire cylinder and
+    // fingers with the wrist. The lip stays put as the base rises for the sip.
+    const a=t%132;
+    const path=[
+      [0,  9,-16,   0, 4.5,-10],
+      [3,  9,-16.5, 0, 5,-10],
+      [6,  9,-17,   6, 5.5,-10],
+      [10, 8,-17,20, 6,-10],
+      [14, 6,-16.5,42, 7,-10.5],
+      [18, 4,-16,  62, 7.5,-11],
+      [21, 2.5,-15.5,77, 8,-11.5],
+      [24, 2.5,-15,  86, 8,-12],
+      [28, 2.5,-15,  97, 8,-12.5],
+      [32, 2.5,-15, 105, 7.5,-13],
+      [35, 2.5,-15, 108, 7.5,-13]
+    ];
+    const u=Math.max(0,Math.min(a-12,100-a,35));
+    let j=0;
+    while(j<path.length-2&&u>path[j+1][0])j++;
+    const p=path[j],q=path[j+1],f=(u-p[0])/(q[0]-p[0]);
+    const [x,y,angle,ex,ey]=p.slice(1).map((v,i)=>v+f*(q[i+1]-v));
+    const th=angle*Math.PI/180,sn=Math.sin(th),cs=Math.cos(th);
+    const gx=x-2.5*cs+7*sn,gy=y+2.5*sn+7*cs;
+    // Hold the seated pose through the lift. Only the right arm and eyes move.
+    box(2,-9,8,6,'#97894f');shoe(8,-1);
+    box(-5,-9,12,4,olive);box(1,-8,6,7,olive);
+    block(-4,-8,10,2,olive);block(-3,-7,2,1,khaki);
+    block(1,-7,2,1,khaki);block(4,-5,2,1,'#cebe80');shoe(4,0);
+    box(-5,-15,10,8,shirt);
+    box(-7,-13,4,6,shirt);box(-8,-9,5,4,skin);
+    block(-7,-7,3,1,shade);
+    const blink=between(a,32,81)||between(a,119,122);
+    const expression=blink?'blink':between(a,99,113)&&t<132?'happy':'';
+    head(expression,0,-1);
+    // The elbow stays between the sleeve and the same point on the grip.
+    ctx.save();ctx.scale(.5,.5);
+    const joints=[[8,-24],[round(2*ex),round(2*ey)],[round(2*gx),round(2*gy)]];
+    limb(joints,6,shirt,true);limb(joints,4,shirt,false);
+    ctx.drawImage(tippedCan(th),round(x*2)-24,round(y*2)-24);
+    ctx.restore();
+  }
+  function shaker(x,y,k) {
+    if(k===2){stamp(x-4,y-4,['..kk......','.kwwkk....','.kkllwkk..','kdkwwllvkk','kdkVwlVvvk','.kdklVVvvk','..kkkVVvk.','.....kkk..']);}
+    else if(k===1){stamp(x-4,y-5,['..kk.....','.kwwk....','kddkkk...','kkdddlk..','.klkwwlk.','.kwwlVVk.','..klVVVvk','..kVVvvvk','...kvvkk.','....kk...']);}
+    else stamp(x-3,y-6,['..kkk..','..kwk..','.kkkkk.','kdddddk','kkkkkkk','klwwwlk','klwlllk','kwVVVVk','kVVVvvk','.kVVvk.','.kvvvk.','.kkkkk.']);
+  }
+  function protein(t){
+    const shake=between(t,11,35), a=(t-11)%4;
+    let [x,y,k]=curve(t,[[0,9,-9,0],[7,9,-9,0],[10,9,-13,0],[35,9,-13,0],[39,9,-9,0],[44,9,-9,0],[49,9,-13,1],[53,7,-15,2],[63,7,-15,2],[67,9,-13,1],[72,9,-9,0]]);
+    if(shake)y=[-15,-12,-9,-12][a];
+    const e=shake?'effort':between(t,54,64)||between(t,4,6)?'blink':between(t,72,80)?'happy':'';
+    body(0,0,{e,right:[x-2,y+1,6,-10],dy:shake&&a===2?1:0});
+    shaker(x,y,k);fist(x-2,y+1);
+    if(shake&&a%2===0){
+      const d=a===0?-1:1;
+      block(9,y+7*d,2,1,violet);block(13,y+5*d,1,2,lilac);
+    }
+  }
+  function plate(x,y,heavy=true){
+    const h=heavy?10:8;
+    box(x-2,y-h/2,4,h,heavy?'#59596a':'#9796a9');
+    block(x-1,y-h/2+1,2,2,heavy?'#9696a5':'#d6d7e1');
+    block(x-1,y+h/2-2,2,1,'#38374a');
+  }
+  function bar(y,weights=3,grip=false){
+    box(-18,y-1,36,3,'#dcdcec');
+    for(let s of [-1,1]){
+      plate(s*11,y,false);
+      if(weights&(s<0?1:2))plate(s*14,y);
+      if(grip)fist(5*s,y);
+    }
+  }
+  function jump(t,x=0){
+    const [y,h]=curve(t,[[0,0,0],[2,0,2],[3,-3,6],[5,-7,8],[7,-8,8],[9,-6,7],[11,0,3],[13,0,0]]);
+    const k=h>0;
+    body(x,y,{e:'happy',bend:t===1||t===2||t===11?2:0,
+      left:k?[-6-round(h*.5),-10-h,-7,-12]:null,right:k?[6+round(h*.5),-10-h,7,-12]:null});
+    if(t>3&&t<11){
+      glint(x-13,-26, t<8?2:1);glint(x+12,-30,t<6?1:2);
+      if(t>=6)glint(x+15,-24,1,violet);
+    }
+    puff(x,0,t-11);
+  }
+  function lift(t,heavy) {
+    const [c,y]=curve(t,[[0,0,-5],[4,4,-5],[9,4,-5],[13,3,-6],[16,3,-7],[20,2,-8],[23,1,-9],[25,0,-10],[34,0,-10],[37,1,-9],[39,3,-7],[41,4,-5],[44,4,-5],[48,0,-5]]);
+    const strain=heavy&&between(t,7,34),shake=strain&&t>=16&&t%4>=2?1:0;
+    const hold=between(t,3,45);
+    body(0,0,{bend:c,dx:shake,e:strain?'effort':between(t,3,6)?'blink':'',
+      left:hold?[-5,y,-5,y-2]:null,right:hold?[5,y,5,y-2]:null});
+    bar(y,heavy?3:0,hold);puff(0,0,t-41);
+    if(heavy&&between(t,16,29))sweat(-9,-18+Math.floor((t-16)/2));
+  }
+  // The three falling poses line up with frames 22-24 on the site. Whole cels
+  // preserve Tiny's outline at native resolution, including his two hair tips.
+  const fallPoses=[
+    [-12,-28,[
+      '.........kk.........',
+      '....kk...kHkkk......',
+      '....kHkkkHHHHk......',
+      '....kHHHHHHHHHk.....',
+      '.kkkHHHHHHkkHHk.....',
+      '.kHHHHHHkkaakHk.....',
+      '.kHHHHHkaaaaak......',
+      'kHHHHkkaaaaaakk.....',
+      'kHHHHkaaaaakaak.....',
+      'kHHHkaakaaakaak.....',
+      '.kHHaaakaaaaaak.....',
+      '.kHHyaaaaaaaaak.....',
+      '..kHaaaaaaaykk.kkkk.',
+      '...kkkoaaakkk.kkaak.',
+      '....kkkkkkttkkttaak.',
+      '....kttttttttttkkkk.',
+      '.....kkkkkttttkk....',
+      '.....ktttkaakttk....',
+      '.....ktttkaakttk....',
+      '......kkkkkktttk....',
+      '......kttttttkkk....',
+      '......kkkkkkkyyk....',
+      '......kkyyyyyyykk...',
+      '.......kyqyqqkyyk...',
+      '.......kyyyyykyyk...',
+      '.......kkkkkkkkkkk..',
+      '.......kwwwwkkwwwk..',
+      '.......kkkkkkkkkkk..'
+    ]],
+    [-16,-26,[
+      '.........kk.............',
+      '......kk.kHk............',
+      '......kHHHHkk...........',
+      '..kk.kHHHHHHk...........',
+      '..kHkkHHHHHHHk..........',
+      '..kHHHHHkkakk...........',
+      '..kHHHHkaaaak...........',
+      '.kHHHHkaaaaaak..........',
+      'kHHHHHaaaakkaak.........',
+      '.kHHHkaaaaaaaak..kkkk...',
+      'kHHHHaaakaaaaykkkkaaak..',
+      'kHHHHaakaaaaakttttaaak..',
+      '.kHHHaaaaaaakttttkkkk...',
+      '.kkHayaaaaakttttkk......',
+      '..kkkHoakkktkkkkk.......',
+      '...kkHHkkktkkaakk.......',
+      '.....kkkktkttaakttk.....',
+      '.......kkkttttkttkykkk..',
+      '........ktttkkttkyykwwk.',
+      '.........kkkttkkyykwwwk.',
+      '...........kkkyyykwwwkk.',
+      '............kqyykwwwkk..',
+      '.............kkkykwkk...',
+      '...............kkkk.....'
+    ]],
+    [-18,-24,[
+      '.....kk.....................',
+      '.....kHkkk..................',
+      '..kkkHHHHHk.................',
+      '..kHHHHHHHHk................',
+      '...kHHHkkkakkk..............',
+      '...kHHkaaaaaak..............',
+      'kk.kHHkaaakaak..............',
+      'kHHHHkaaaakaaykk............',
+      '.kHHHkaaaaaaaaktkkk....kkkk.',
+      '.kHHHkaaakaaakttttkkk..kwwk.',
+      '.kHHHkaaakaaakttttttkkkwwwwk',
+      '.kHHHHkaaaaakkttttttkykwwwk.',
+      '.kHHHHHaaaaaktttttttkykkwwk.',
+      '..kHHHkyaaaokkkttttkyykkwwk.',
+      '..kkHHkkHokkkttkkktkyyqkwk..',
+      '...kkkkkHHkkktttakkkyyykwk..',
+      '......kkkk..kkttaaakyykwkk..',
+      '..............kkkaokyykkk...',
+      '.................kkkyyk.....',
+      '...................kkk......'
+    ]]
+  ];
+  function fallBack(t) {
+    if(t<93){
+      const [x,y,rows]=fallPoses[Math.floor((t-87)/2)];
+      stamp(x,y,rows);return;
+    }
+    // One unchanged lying pose. Just the upper edge of the shirt breathes.
+    const breath=t>=101&&((t-101)%18)>=9;
+    stamp(-4,-15,[
+      '.............',
+      'kkkkkkkkkkk..',
+      'kttttttkyqyk.',
+      'kttttttkyyyk.',
+      'kttttttkyyyk.',
+      'kkkkkkkkyqyk.',
+      'kttttaakyyyk.',
+      'kttttaakyyyk.',
+      'kkkkkkkkkkk..'
+    ]);
+    stamp(6,-15,['..kkk.','.kwwwk','.kwwkk','.kwkk.','kwwk..','kwwk..','kwwk..','kkk...']);
+    if(breath){block(-4,-15,7,1);block(-4,-14,7,1,shirt);}
+    at(-10,-11,()=>{ctx.rotate(-Math.PI/2);head('out',0,20);});
+    if(t>=101)for(let i=0;i<3;i++){
+      const phi=((t-101)/36+i/3)*2*Math.PI;
+      glint(-10+round(Math.cos(phi)*7),-22+round(Math.sin(phi)*2),
+            Math.sin(phi)>0?2:1,i===2?'#e6a438':gold);
+    }
+  }
+  // Follow the public animation's 31 beats. The shaft always clears the white
+  // shoes, and both hands track its height before the plates touch down.
+  function maxLift(t){
+    const grip=between(t,20,64);
+    const [height]=curve(t,[[0,-4],[25,-4],[28,-5],[33,-6],[37,-7],[41,-8],
+      [44,-9],[56,-9],[57,-8],[59,-6],[62,-4]]);
+    function iron(){
+      block(-20,height-1,40,3);block(-19,height,38,1,'#d2d1e0');
+      for(const mirrored of [false,true])at(0,height,()=>{
+        box(13,-5,4,10,'#555561');block(14,-4,2,3,'#9898a7');
+        block(14,3,2,1,'#383743');
+        box(16,-4,3,8,'#757585');block(17,-3,1,2,'#b1b2bf');
+        if(grip)fist(5,0);
+      },mirrored);
+    }
+    function shoes(){shoe(-3,0);shoe(3,0);}
+    function upright(face='',n=0){
+      tile(n,14);shoes();head(face,0,n===3?2:n===2?1:0);
+    }
+    function brace(){
+      if(t<6){upright();return;}
+      const low=between(t,9,11)||t>=14;
+      tile(0,21);shoes();box(-5,-14,10,8,shirt);
+      for(const mirrored of [false,true])at(0,0,()=>{
+        stamp(4,low?-13:-14,low?
+          ['.kkk..','ktttk.','ktttk.','ktttk.','.kaak.','.koak.','.kkkk.']:
+          ['......','.kk...','kttkkk','kttaak','kttaak','.kkkkk','......']);
+      },mirrored);
+      head(t>=14?'blink':'',0,low?1:0);
+    }
+    function deadlift(){
+      const [d]=curve(t,[[17,1],[18,2],[21,5],[25,5],[28,4],[33,3],
+          [37,2],[41,1],[44,0],[56,0],[57,1],[59,3],[62,5],[63,5],[65,0]]);
+      const lean=round(d*.4),effort=between(t,25,56);
+      const strain=(t===36||t===37||t===47||t===48||t===54||t===55)?1:0;
+      tile(0,21);shoes();
+      if(d>1){
+        box(-6,-7,11,5,olive);block(-5,-6,3,2,khaki);shoes();
+      }
+      const top=-13+min(4,d),hand=grip?height:min(-6,-8+d);
+      box(-5,top-1,10,-5-top+(d>=3?1:0),shirt);
+      for(const s of [-1,1]){
+        const x=s*5;
+        box(x-2,top,4,hand-top,shirt);
+        if(!grip)fist(x,hand);
+      }
+      head(effort?'effort':between(t,19,22)||between(t,60,63)?'blink':'',lean,min(d,4)+strain);
+      if(between(t,33,44))sweat(-9,-20+Math.floor((t-33)/2));
+      if(between(t,48,56)){
+        block(9,-21,2,1,blue);
+        if(t<52)block(11,-23,1,1,blue);
+      }
+    }
+    function celebrate(){
+      if(t<68){upright(t===65?'blink':'');return;}
+      if(t<70||t===76){upright('happy',3);return;}
+      if(t>=77){upright('happy',t===77?2:0);return;}
+      const rise=[3,6,7,7,6,3][t-70];
+      at(0,-rise,()=>{
+        tile(0,21,24);shoe(-3,-1);shoe(3,0);
+        box(-5,-14,10,8,shirt);
+        for(const mirrored of [false,true])at(0,0,()=>{
+          stamp(4,rise>4?-15:-13,[
+            '..kkkk','..kaak','.kkoak','kttttk','ktttk.','.kkk..'
+          ]);
+        },mirrored);
+        head('happy');
+      });
+      if(rise>4){glint(-12,-24,2);glint(12,-27,t>=72?2:1);}
+    }
+    at(0,-1,()=>{
+      if(t<17)brace();
+      else if(t<65)deadlift();
+      else if(t<81)celebrate();
+      else if(t<87)upright(t<83?'blink':'wow',t<85?0:2);
+      else fallBack(t);
+      iron();
+    });
+  }
+  function meter(x,n,t) {
+    const full=n===6;
+    box(x-4,-20,8,20,white);
+    for(let i=0;i<6;i++)block(x-2,-4-i*3,4,2,i<n?(full?i===5?gold:violet:lilac):light);
+    if(!full)stamp(x-5,-26,['kk..kk..kkk','k.k.k.k.k.k','kk..kk..k.k','k...k.k.k.k','k...k.k.kkk']);
+    if(full){
+      stamp(x-4,-27,['g...g...g','gg.ggg.gg','gkgkgkgkg','.ggggggg.','.kkkkkkk.']);
+      if(t%16<9)glint(x-6,-28,2);
+    }
+  }
+  function carry(t,s){
+    const [x,h]=curve(t,[[0,0,0],[11,18,0],[15,19,3],[19,18,0],[24,14,0],[27,10,1],[30,10,0]]);
+    const walk=t<11||between(t,19,25),grip=between(t,13,28);
+    const [px,py]=curve(t,[[0,23,-5],[15,23,-5],[19,23,-10],[24,19,-10],[27,14,-5]]);
+    body(x*s,0,{step:walk?Math.floor(t/1.5)%8:-1,walk:true,bend:h,flip:s<0,
+      e:between(t,14,19)?'effort':'',right:grip?[px-x,py,5,py-1]:null});
+    if(t<28){plate(s*px,py);if(grip)fist(s*(px-2),py);}
+  }
+  function strength(t) {
+    let n=t<11?0:t<18?1:t<129?2:t<133?3:t<139?4:t<145?5:6;
+    if(t>180)n=0;
+    if(t<55)plate(-23,-5);
+    if(t<94)plate(23,-5);
+    if(t<5){body(0,0);bar(-5,0);}
+    else if(t<36)lift(Math.floor((t-5)*48/31),false);
+    else if(t<55){
+      body(0,0,{e:t>=40&&t<52?'wow':'',dx:1});
+      if(t>=39&&t<53)stamp(8,-31,['.kkk.','k...k','...k.','..k..','.....','..k..']);
+      bar(-5,0);
+    }else if(t<122){
+      if(t<85)carry(t-55,-1);
+      else if(t<94)body(-10+ramp(t,85,94,0,10),0,{step:(t-85)%8,walk:true});
+      else carry(t-94,1);
+      bar(-5,t<83?0:t<121?1:3);
+    }else if(t<126) {
+      body(ramp(t,122,126,10,0),0,{flip:true,step:t%8,walk:true});bar(-5,3);
+    }else if(t<164){lift(Math.floor((t-126)*48/38),true);}
+    else {if(t<178)jump(t-164);else body(0,0,{e:'happy'});bar(-5,3);}
+    meter(35,n,t);
+  }
+  // VO2: a side-on, eight-cel run. The shoes move from +5 to +1 to -3
+  // in stance. On the fourth cel both shoes clear the belt for one tick.
+  function beltRun(phase,lift=0) {
+    const step=phase%8;
+    const offset=[0,1,0,-1][step%4];
+    const legArt=[
+      [ -2,0,['kkkkk','kcccmk','kmmccck','.kkkccck','....kkkkkk','....kwwwwk','....kkkkkk'] ],
+      [ -2,0,['kkkkk','kcccmk','kmccck','.kkkkkk','.kwwwwk','.kkkkkk'] ],
+      [ -5,0,['...kkkkk','..kcmcck','.kcccmkk','.kcckk','kkkkkk','kwwwwk','kkkkkk'] ],
+      [ -9,0,['......kkkkk','.....kccmck','...kkcccmkk','kkkcccmkk','kwkcckk','kwkkk','kkk'] ],
+      [ -9,-1,['......kkkk','kkk..kccmck','kwkkkccmck','kwkcccmkk','kwkkkkk','kkk'] ],
+      [ -7,0,['...kkkkkk','kkkkcmcck','kwkcccmkk','kwkcckk','kwkkk','kkk'] ],
+      [ -2,-1,['.kkkkkkkk','.kmccccck','.kcccmmck','..kkccck','..kkkkkk','..kwwwwk','..kkkkkk'] ],
+      [ -2,0,['kkkkkkkkk','kcmccccck','kccccmmck','.kkkkkcck','.....kkkkkk','.....kwwwwk','.....kkkkkk'] ]
+    ];
+    const armArt=[
+      [-8,-13,['...kkkkk','..kttttk','.kttttk','kttkkk','ktaaak','.kaaak','..kkk']],
+      [-6,-13,['..kkkkk','.kttttk','.ktttk','ktttkk','ktaaak','.kaaak','..kkk']],
+      [-4,-13,['.kkkk','.kttk','.kttk','.kttkk','.kkaak','..kaak','..kkkk']],
+      [-3,-13,['.kkkk','.kttkk.kkk','.kttttkaak','.ktttaaaak','..kkkkkkk']],
+      [-2,-13,['kkkk..kkkk','kttkk.kaak','ktttkkkaak','.ktttaakk','..kkkkkk']],
+    ];
+    function leg(n,far) {
+      const [x,y,rows]=legArt[n];
+      const colours={k:ink,c:far?'#928648':olive,m:far?'#766a33':khaki,w:far?'#e3e2f1':white};
+      rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=colours[row[i]];if(c)block(x+i,y+j-7,1,1,c);}});
+    }
+    function swing(n,far) {
+      const [x,y,rows]=armArt[[0,1,2,3,4,3,2,1][n]];
+      stamp(x+(far?(n===0?0:n===1||n===7?1:2):0),y,rows);
+    }
+    at(0,offset+lift,()=>{
+      leg((step+4)%8,true);
+      leg(step,false);
+      swing((step+4)%8,true);
+      stamp(-4,-14,['..kkkkkkkk','..kttttttk','.ktttttttk','.ktttttttk','.kttttttk.','ktttttttk.','ktttttttk.','kkkkkkkkk.']);
+      swing(step,false);
+      beltProfile();
+    });
+  }
+  function beltProfile() {
+    head('',2);
+    const hair='#481800',deep='#391201';
+    block(-3,-21,6,1,hair);block(-3,-20,5,1,hair);block(-3,-19,4,1,hair);block(-3,-18,3,1,hair);block(0,-18,1,1,ink);block(1,-19,1,1,ink);block(2,-20,1,1,ink);block(3,-21,1,1,ink);
+    block(-3,-17,2,2,deep);block(-2,-17,1,1,ink);block(-1,-17,2,1,skin);block(1,-17,1,1,skin);
+    block(-1,-16,1,1,ink);block(0,-16,1,1,shade);block(0,-15,1,1,shade);
+    block(1,-18,1,1,skin);
+  }
+  function treadmill(t) {
+    const lit=t>=19,run=between(t,26,69);
+    box(-15,-5,32,4,'#666678');
+    const cycle=t<63?t-26:37+Math.floor((t-63)/2);
+    const belt=run?(cycle*4)%12:0;
+    for(let x=-14;x<16;x++)if((x+14+belt)%12<4)block(x,-4,1,1,'#b8b4cd');
+    block(-13,-1,4,1);block(11,-1,4,1);
+    box(11,-16,4,12,'#9896ab');
+    stamp(8,-20,['..kkkkkkk','.kllllllk','klllllllk','kllllllkk','kkkkkkk..']);
+    block(11,-19,4,2,lit?violet:steel);if(lit)block(12,-19,2,1,white);
+    block(9,-17,1,1,lit?'#4faf8c':'#fa8869');
+    if(t<15){
+      const [x,y,c]=curve(t,[[0,-24,0,0],[4,-24,0,0],[6,-24,0,2],[7,-22,-4,0],[9,-16,-8,0],[11,-9,-9,0],[13,-3,-7,0],[14,-2,-5,2]]);
+      if(t>6&&t<14)at(x,y,()=>beltRun(t===7?2:t===13?4:3,0));
+      else body(x,y,{bend:c,e:t===6?'blink':''});
+    }else if(t<26||t>=99) {
+      const tap=between(t,17,22)||between(t,100,104);
+      body(-2,-5,{right:tap?[9,-13,6,-11]:null,dx:tap?1:0});
+      if(t>=19&&t<24)glint(15,-23,2,blue);
+    }else if(t<69) {
+      at(-3,-5,()=>beltRun(cycle));
+      if(t>=39&&t%12<7)sweat(-10-Math.floor((t%12)/2),-22+Math.floor((t%12)/2));
+    }else if(t<88){
+      const [h]=curve(t,[[69,0],[72,3],[76,2],[80,3],[84,2],[86,2],[88,0]]);
+      at(-2,-5,()=>{
+        tile(0,21);
+        stamp(-5,-13,['...kkkkkkkk','..ktttttttk','.kttttttttk','kttttttttk.','ktttttttk..','ktttttttk..','kkkkkkkk...']);
+        for(let s of [-1,1]){
+          const x=s<0?-4:3;
+          box(x,-12,4,6,shirt);
+          box(x,-9,4,5,skin);
+        }
+        head('tired',min(2,h),h);
+      });
+      if(t>71&&t<83)sweat(-9,-22+Math.floor((t-72)/2));
+    }else{
+      // Assemble the torso from the centre and right side of the standing cel.
+      // Only the fixed far arm is included. One bent arm carries the towel.
+      at(-2,-5,()=>{
+        tile(0,21);
+        ctx.drawImage(sheet,8,14,10,7,-3,-13,10,7);
+        block(-5,-13,2,7);block(-4,-13,2,6,shirt);
+        const i=t-88;
+        const [x,y,elbow,h]=[
+          [-5,-9,-5,0],[-7,-10,-6,0],[-7,-12,-7,1],
+          [-6,-14,-7,1],[-5,-15,-7,2],[-4,-15,-7,2],
+          [-3,-15,-7,2],[-4,-15,-7,2],[-6,-14,-7,1],
+          [-7,-12,-6,0],[-6,-10,-5,0]
+        ][i];
+        head(i>=2&&i<9?'tired':'',0,h);
+        const ey=y<-12?-12:-10;
+        limb([[-4,-12],[elbow,ey],[x,y]],2,shirt,true);
+        limb([[-4,-12],[elbow,ey],[x,y]],2,shirt,false);
+        if(i>0&&i<10){
+          const high=i>=3&&i<=8;
+          stamp(x-2,y-(high?5:3),high?
+            ['.kkkk.','kwwwwk','kwwwwk','klllwk','kwwwwk','.kkkk.']:
+            ['.kkk.','kwwwk','klwlk','.kkk.']);
+        }
+        fist(x,y);
+      });
+    }
+  }
 
-  // Pixel sprites stay crisp only when each sprite pixel covers a whole number of screen pixels. Otherwise
-  // a 1-pixel feature (like an eye) comes out 3 screen pixels wide on one side and 4 on the other.
-  // crisp(s): the nearest scale to s that is a whole number of screen pixels per sprite pixel.
-  var DPR = window.devicePixelRatio || 1;
-  function crisp(s) { return Math.max(1, Math.round(s * DPR)) / DPR; }
-  // Tiny (the pixel me): his artwork and animation runtime, copied unchanged from the Tiny Animation Lab
-  // (tools/tiny/), live in /assets/js/tiny/. Loaded only on pages whose footer uses him.
-  var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var TINY_PX = Math.max(1, Math.round(DPR)) / DPR;       // CSS px per Tiny art pixel (same rule as tiny-site.js)
-  var tinyP = null;
-  function loadTiny() {
-    if (!tinyP) tinyP = ["tiny-data.js", "tiny.js", "tiny-site.js"].reduce(function (p, f) {
-      return p.then(function () {
-        return new Promise(function (res, rej) {
-          var s = document.createElement("script");
-          s.src = "/assets/js/tiny/" + f + "?v=1.1"; s.onload = res; s.onerror = rej;
-          document.head.appendChild(s);
+  // A fixed glass. Drain slowly, then settle the sand back into the top chamber
+  // over several small changes, keeping the seam and both caps anchored.
+  function hourglass(t){
+    const z=t<94?t/94:t<105?1:t<125?.5+.5*Math.cos((t-105)*Math.PI/20):0;
+    const sizes=[6,6,6,5,5,4,3,2,1];
+    const top=[],low=[];
+    for(let i=0;i<=8;i++){
+      const w=sizes[i];
+      for(let s of [-1,1]){
+        const y=-11+s*(8-i);
+        block(-w,y,2*w+1,1,'#39355b');block(-w+1,y,2*w-1,1,'#f8f9ff');
+        if(w>2)block(-w+1,y,1,1,'#d9d7f5');
+        if(i<8)for(let j=1-w;j<w;j++){
+          const p={x:j,y};
+          if(s<0)top.push({...p,order:-i+Math.abs(j)*.04});
+          else low.push({...p,order:i+Math.abs(j)*.52});
+        }
+      }
+    }
+    top.sort((a,b)=>a.order-b.order);low.sort((a,b)=>a.order-b.order);
+    function pile(list,n){
+      for(let j=0;j<n;j++){
+        const {x,y}=list[j];block(x,y,1,1,x===1-sizes[8-Math.abs(y+11)]?'#8074cc':'#a497ee');
+      }
+    }
+    const moved=round(47*z);
+    pile(top,47-moved);pile(low,moved);
+    if(t<94||t>=125){
+      const phase=(t+1)%4;
+      for(let j=0;j<8;j++)if(j%4===phase)block(0,-11+j,1,1,'#8173ce');
+    }
+    for(const y of [-22,-3]){box(-8,y,17,3,lilac);block(-6,y+1,3,1,white);}
+  }
+  function diet(t){
+    at(19,0,()=>hourglass(t));
+    // Only the eyes change. Hair, shoulders and feet stay perfectly still.
+    const e=between(t,19,21)||between(t,72,74)||between(t,110,112)?'blink':between(t,95,104)?'wow':'';
+    body(0,0,{e});
+  }
+  function glass(x,y,k,empty=false){
+    if(!k){
+      box(x-3,y-4,6,8,white);block(x-2,y-2,4,5,empty?'#c7c0f6':'#9cdef8');block(x-2,y-2,1,3,white);
+    }else{
+      stamp(x-3,y-3,['.kk.....','kwlkk...','klwllkk.','klwVVVlk','.kVVVVlk','..kkVlk.','....kk..']);
+    }
+  }
+  function creatine(t,runWidth){
+    const tub=ramp(t,84,94,-17,-23),cup=ramp(t,82,94,12,23);
+    box(tub-6,-9,12,9,white);
+    block(tub-5,-6,10,4,lilac);block(tub-2,-5,4,2,violet);
+    block(tub-4,-8,8,1,light);
+    const [lidX,lidY]=curve(t,[[0,tub,-9],[4,tub,-9],[7,tub-2,-13],[13,tub-6,-2]]);
+    box(lidX-6,lidY-1,12,3,'#514b6a');
+    if(t<40 || t>=66)glass(cup,-4,0,t>=37&&t<40);
+    if(t<40) {
+      const [x,c]=curve(t,[[0,-3,0],[5,-6,2],[9,-7,3],[13,-5,1],[18,-2,0],[24,1,0],[35,1,0],[39,0,0]]);
+      const [sx,sy]=curve(t,[[0,-9,-9],[4,-13,-9],[9,-15,-9],[13,-15,-14],[19,-3,-12],[24,6,-13],[28,11,-13],[39,11,-13]]);
+      const scooping=t>=7&&t<38, pour=t>=28&&t<38;
+      body(x,0,{bend:c,look:t<18,e:between(t,10,12)?'blink':'',left:t<18?false:null,right:t>=18?false:null});
+      const hx=sx+ramp(t,16,22,3,-4);
+      if(t<38){
+        at(x,0,()=>arm(t<18?-1:1,hx-x,sy+1,t<18?-5:5,-9,-12+c));
+        if(scooping){
+          block(min(hx,sx),sy,Math.abs(hx-sx)+1,1);
+          box(sx-2,sy-1,5,3,white);
+          if(!pour&&t>=10)block(sx-1,sy-2,3,1,white);
+          if(pour)for(let j=0;j<3;j++)block(sx+(j%2),sy+2+(t+2*j)%5,1,1,j===1?white:violet);
+        }
+        fist(hx,sy+1);
+      }
+    }else if(t<68){
+      const [x,y,k,c]=curve(t,[[40,12,-4,0,3],[43,11,-6,0,2],[47,9,-11,0,0],[51,7,-15,1,0],[58,7,-15,1,0],[61,10,-10,0,0],[65,12,-4,0,3],[67,12,-4,0,2]]);
+      body(0,0,{bend:c,e:between(t,51,59)?'blink':'',right:[x-2,y+1,6,-8]});
+      if(t<66){glass(x,y,k,true);fist(x-2,y+1);}
+    }else if(t<78){
+      const x=t<75&&t%4>1?-1:0;
+      body(x,0,{bend:t<75?1:0,e:t<74?'effort':''});
+      if(t>=74){
+        at(x,0,()=>{
+          block(-2,-19,7,2,skin);
+          stamp(-3,-20,['kk.....kk','.kk...kk.','.kRRkRRk.','..kk.kk..']);
         });
-      });
-    }, Promise.resolve()).then(function () { return window.BloomTiny.ready(); });
-    return tinyP;
-  }
-  // Lay a sprite out at its native size (whole CSS px, so its frames step by whole pixels) and enlarge it
-  // with an exact CSS scale: layout units can't hold sizes like 4/3 px exactly, a scale can.
-  function sprite(el, w, h, sc) {
-    el.style.width = w + "px"; el.style.height = h + "px";
-    el.style.transformOrigin = "0 0"; el.style.scale = String(sc); el.dataset.sc = sc;
-  }
-  // ...and the sprites have to start on a screen pixel: nudge the footer text block onto the pixel grid and
-  // pin sprites that hang off its right edge by their left instead, rounded to a whole screen pixel.
-  function gridAlign() {
-    var wrap = footer.querySelector(".by-wrap");
-    if (!wrap || footer.querySelector(".peek")) return;     // the pop-up guy snaps himself
-    wrap.style.transform = "";
-    var r = wrap.getBoundingClientRect(), y = r.top + (window.scrollY || 0);
-    var dx = Math.round(r.left * DPR) / DPR - r.left, dy = Math.round(y * DPR) / DPR - y;
-    if (dx || dy) wrap.style.transform = "translate(" + dx + "px," + dy + "px)";
-    Array.prototype.forEach.call(wrap.querySelectorAll(".tm, .tm-guy, .sp, .cr, .cr-props, .dl, .vo, .rk, .rk-meter"), function (el) {
-      if (el.dataset.right == null) { var cr = getComputedStyle(el).right; el.dataset.right = cr === "auto" ? "" : parseFloat(cr); }
-      if (el.dataset.right === "") return;
-      el.style.right = "auto";
-      el.style.left = Math.round((wrap.clientWidth - el.offsetWidth * (+el.dataset.sc || 1) - +el.dataset.right) * DPR) / DPR + "px";
-    });
-  }
-
-  // VO2 max page: pixel me and a treadmill beside the text. The first time the footer comes into view he's
-  // standing on the ground next to it: he hops on, presses start (the screen lights up), and runs for a
-  // few seconds, then slows down, stops and bends over to catch his breath, wipes his brow, and starts
-  // running again, on a loop. He and the treadmill are separate sprites (35x35 frames drawn at 2x) and he
-  // only ever moves in whole 2px steps at 15fps, so everything stays crisp.
-  if (TREADMILL) (function () {
-    var tm = footer.querySelector(".tm"), guy = footer.querySelector(".tm-guy"), wrap = footer.querySelector(".by-wrap");
-    var ig = footer.querySelector(".by-ig-text");
-    function frame(n) { guy.style.backgroundPosition = ((n - 1) * 100 / 23) + "% 0"; }
-    function pos(dx, dy) { guy.style.transform = "translate(" + dx * 2 + "px," + dy * 2 + "px)"; }
-    function screen(on) { tm.style.backgroundPosition = on ? "100% 0" : "0 0"; }
-    function place() {                                   // wheels on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      tm.style.top = guy.style.top = Math.round(base - 70) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { frame(14); screen(true); return; }
-    var GROUND = [-22, 6];                               // standing on the ground just left of the treadmill
-    frame(14); pos(GROUND[0], GROUND[1]); screen(false);
-    var TICK = 1000 / 15, RUN = [], i;
-    for (i = 1; i <= 12; i++) RUN.push([i, 90]);
-    var LOOP = [[23, 110], [24, 110]].concat(RUN, RUN, RUN, [[13, 120], [14, 260], [15, 160], [16, 260], [17, 260],
-      [18, 260], [17, 260], [18, 260], [19, 220], [20, 420], [21, 450], [22, 320]]);
-    function play(seq, k, done) {
-      if (k >= seq.length) return done();
-      var s = seq[k]; frame(s[0]); if (s[2]) s[2]();
-      setTimeout(function () { play(seq, k + 1, done); }, s[1]);
-    }
-    function loop() { play(LOOP, 0, loop); }
-    function hop() {                                     // [dx, dy] in sprite pixels, one per 15fps tick
-      var path = [[-19, 3], [-16, 0], [-13, -2], [-10, -3], [-7, -3], [-4, -2], [-2, -1]], k = 0;
-      frame(5);
-      (function step() {
-        if (k < path.length) { pos(path[k][0], path[k][1]); k++; setTimeout(step, TICK); return; }
-        pos(0, 0);
-        play([[13, TICK], [14, 450], [20, 380, function () { setTimeout(function () { screen(true); }, 120); }], [14, 300]], 0, loop);
-      })();
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(hop, 900); } });
-      io.observe(footer);
-    } else setTimeout(hop, 900);
-  })();
-
-  // Pixel me in the footer: he pops up out of the ground beside "Built by Tony / @trainbloom" (like
-  // popping out of a hole), lands, turns to face the text, and idles there breathing and blinking.
-  // Protein page: Tiny beside the text with his shaker. Once the footer comes into view he shakes it hard,
-  // takes a long drink (his own drink move: raise, sip, lower), and waits a moment before going again.
-  if (SHAKE) (function () {
-    var sp = footer.querySelector(".sp"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    function place() {                                   // feet on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      sp.style.top = Math.round(base - 66) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    loadTiny().then(function () {
-      var tiny = BloomTiny.actor(sp, 22, 66);            // his floor anchor on the bottom of the box (the baseline)
-      tiny.hold("shaker-hold", 0);
-      if (REDUCED) return;
-      function loop() {
-        tiny.play("shaker-shake")
-          .then(function () { return tiny.play("shaker-hold", { duration: 0.4 }); })
-          .then(function () { return tiny.play("drink"); })
-          .then(function () { return tiny.play("shaker-hold", { duration: 1.8 }); })
-          .then(loop);
       }
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loop(); } }, { threshold: 0.6 });
-        io.observe(sp);                                  // start the moment he's actually on screen
-      } else loop();
-    });
-  })();
-
-  // TDEE page: pixel me sitting on the right end of "Built by Tony" (same seat as the Monster guy), eating a
-  // donut: he lifts it, takes a bite with his eyes shut, chews, finishes it in a second bite, sits back
-  // happy, and a little later there's another one in his hand.
-  if (DONUT) (function () {
-    var ds = footer.querySelector(".ds"), wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name");
-    var REST = 0, BLINK = 1, MID = 2, UP = 3, BITE = 4, MID_B = 5, CHEW_A = 6, CHEW_B = 7, REST_B = 8, BLINK_B = 9,
-      UP_B = 10, BITE2 = 11, CHEW2_A = 12, CHEW2_B = 13, DONE = 14, BLINK_E = 15;
-    function frame(n) { ds.style.backgroundPosition = (n * 100 / 15) + "% 0"; }
-    function place() {
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      name.insertBefore(mark, name.firstChild);
-      var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
-      name.removeChild(mark);
-      var cs = getComputedStyle(name), c = document.createElement("canvas").getContext("2d");
-      c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      var top = base - c.measureText("B").actualBoundingBoxAscent;
-      var dpr = DPR, sc = crisp(1.35), snap = function (v) { return Math.round(v * dpr) / dpr; };
-      sprite(ds, 22, 38, sc);
-      var nr = name.getBoundingClientRect();
-      ds.style.top = snap(top - 30 * sc) + "px";                       // his seat (sprite row 30) on the letter tops
-      ds.style.left = snap(nr.right - w.left - 8 * sc + sc) + "px";      // legs (from sprite column 8) just past the word
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(REST);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var SEQ = [[REST, 1300], [BLINK, 140], [REST, 800], [MID, 180], [UP, 380], [BITE, 520], [MID_B, 180],
-      [CHEW_B, 240], [CHEW_A, 240], [CHEW_B, 240], [CHEW_A, 240], [REST_B, 1300], [BLINK_B, 140], [REST_B, 700],
-      [UP_B, 380], [BITE2, 520], [CHEW2_B, 240], [CHEW2_A, 240], [CHEW2_B, 240], [CHEW2_A, 600], [DONE, 1200],
-      [BLINK_E, 140], [DONE, 1400]];
-    var k = 0;
-    function step() { var s = SEQ[k]; frame(s[0]); k = (k + 1) % SEQ.length; setTimeout(step, s[1]); }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(ds);
-    } else step();
-  })();
-
-  // Diet length page: Tiny standing beside the text with an hourglass draining next to him. He stands there
-  // breathing and blinking, turns to look at it, looks back at you; as the last of the sand drops he's surprised,
-  // turns to the empty glass looking tired, and when it's turned over it all goes again.
-  if (HOURGLASS) (function () {
-    var hg = footer.querySelector(".hg"), me = footer.querySelector(".hg-me");
-    var wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name"), ig = footer.querySelector(".by-ig");
-    var dpr = DPR, sc = crisp(1.75), snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(hg, 13, 21, sc);
-    var ME_W = 26 * TINY_PX, ME_H = 48 * TINY_PX;           // Tiny's standing box: 26 x 48 art pixels
-    me.style.width = ME_W + "px"; me.style.height = ME_H + "px";
-    var GAP = 8, BETWEEN = 3 * TINY_PX;
-    wrap.style.paddingRight = Math.ceil(GAP + ME_W + BETWEEN + 13 * sc + 4) + "px";
-    function glass(level, phase) { hg.style.backgroundPosition = ((level * 2 + phase) * 100 / 15) + "% 0"; }
-    function place() {                                   // both standing on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
-      ig.removeChild(mark);
-      var right = Math.max(name.getBoundingClientRect().right, ig.getBoundingClientRect().right) - w.left;
-      me.style.left = snap(right + GAP) + "px";
-      hg.style.left = snap(right + GAP + ME_W + BETWEEN) + "px";
-      me.style.top = snap(base - ME_H) + "px";
-      hg.style.top = snap(base - 21 * sc) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    glass(0, 0);
-    loadTiny().then(function () {
-      var tiny = BloomTiny.actor(me, 13 * TINY_PX, ME_H);
-      tiny.hold("idle", 0);
-      if (REDUCED) { glass(3, 0); return; }
-      function look(from, to) { return function () { tiny.play("turn", { duration: 0.5, fromFacing: from, toFacing: to, fullTurn: false }); }; }
-      function stand(facing, expression) { return function () { tiny.play("idle", { facing: facing, expression: expression }); }; }
-      // one turn of the hourglass: 8 sand levels ~1.1s apart, then a pause with it empty. [ms from the start, cue]
-      var TICK = 160, LEVEL = 1100, CYCLE = 8 * LEVEL + 1800;
-      var CUES = [[0, stand("front")], [2300, look("front", "right")], [2800, stand("right")], [5300, look("right", "front")],
-        [5800, stand("front")], [7600, stand("front", "surprised")], [8600, look("front", "right")],
-        [9100, stand("right", "tired")], [10100, look("right", "front")]];
-      var t = 0, phase = 0, ci = 0;
-      function step() {
-        var level = Math.min(7, Math.floor(t / LEVEL));
-        phase ^= 1;
-        glass(level, level < 7 ? phase : 0);
-        while (ci < CUES.length && CUES[ci][0] <= t) CUES[ci++][1]();
-        t += TICK; if (t >= CYCLE) { t = 0; ci = 0; }    // turned over: full again
-        setTimeout(step, TICK);
+    }else{
+      // Reuse the site's actual red-eyed transformation and running cels.
+      // Each pose is pinned to its own stance. Never scale, warp or tween the anatomy.
+      const anchors={
+        9:[28,62],10:[28,62],11:[28,62],12:[29,62],13:[31,61],14:[33,62],15:[33,61],
+        16:[33,61],17:[32,61],18:[29,61],19:[31,61],20:[32,61],21:[33,61],
+        22:[31,61],23:[32,57],24:[33,55]
+      };
+      function form(n,x=0){
+        const [cx,cy]=anchors[n];
+        const skip=n===15?16:0;
+        ctx.drawImage(demonSheet,64*(n-1)+skip,0,64-skip,cy,x-cx+skip,-cy,64-skip,cy);
+        if(skip)ctx.drawImage(demonSheet,64*(n-1),0,skip,53,x-cx,-cy,skip,53);
       }
+      if(t<129){
+        const id=t<80?9:t<83?10:t<86?11:t<90?12:t<93?13:t<96?14:t<100?15:
+          t<105?16:t<109?17:t<113?18:t<119?19:t<125?20:21;
+        form(id);
+        if(t>=96&&t<=102)puff(0,0,t-96);
+      }else{
+        const d=t-129;
+        if(d<20){
+          const distance=(runWidth+28)*Math.pow(d/19,1.25);
+          form(22+d%3,round(distance));
+          if(d<7)puff(2,0,d);
+        }
+      }
+      if(t>=96){
+        for(let s of [-1,1]){
+          const q=min(t-96,6),x=s*(20+q),y=-22+round(21*q*q/36);
+          if(q<6){block(x,y,3,2,shirt);block(x+s*2,y-1,2,1,shirt);}
+          else {block(s*13-2,-1,6,1,shirt);block(s*14,-2,2,1,ink);}
+        }
+      }
+    }
+  }
+  const draw={home,calorie,protein,max:maxLift,vo2:treadmill,strength,muscle,creatine,diet};
+  const origins={home:12,calorie:13,protein:13,max:22,vo2:33,strength:29,muscle:13,creatine:36,diet:11};
+  function height(key){return key==='creatine'?64:H;}
+  function rate(key){return key==='muscle'?24:FPS;}
+  function render(canvas,key,t,exit) {
+    if(key==='muscle'){
+      const w=scenes[key][0]*2, h=height(key)*2;
+      if(canvas.width!==w)canvas.width=w;
+      if(canvas.height!==h)canvas.height=h;
+      ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+      ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(2,2);
+      at(origins[key],height(key)-4,()=>muscle(localTime(key,t)));
+      ctx.restore();return;
+    }
+    const w=scenes[key][0], x=origins[key];
+    if(canvas.width!==w+(exit||0))canvas.width=w+(exit||0);
+    if(canvas.height!==height(key))canvas.height=height(key);
+    ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    at(x,canvas.height-4,()=>draw[key](localTime(key,t),canvas.width-x));
+  }
+  // Position against real text metrics after the pixel font is available.
+  function mount(footer,pathname,options={}) {
+    if(footer._tiny)footer._tiny.destroy();
+    const slug=pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
+    const key=options.key||routes[slug]||'home';
+    const seated=key==='calorie'||key==='muscle';
+    const [w,,,still]=scenes[key];
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    footer.innerHTML='<div class="by-wrap"><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
+    const wrap=footer.firstElementChild, name=wrap.querySelector('.by-name'), ig=wrap.querySelector('.by-ig-text');
+    const canvas=document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');canvas.dataset.tiny=key;
+    canvas.style.cssText='position:absolute;display:block;pointer-events:none;image-rendering:pixelated;max-width:none;z-index:2';
+    wrap.style.whiteSpace='nowrap';
+    wrap.appendChild(canvas);
+    if(key==='creatine')footer.style.overflowX='clip';
+    let tick=0, timer=0, inView=false, initialized=false, closed=false, extra=0;
+    function show(){if(initialized&&!closed)render(canvas,key,options.manual?tick:motion.matches?still:tick,extra);}
+    function place(){
+      if(closed)return;
+      const dpr=window.devicePixelRatio||1, snap=x=>Math.round(x*dpr)/dpr;
+      const r=footer.getBoundingClientRect(), nr=name.getBoundingClientRect();
+      const scale=Math.max(1,Math.min(round(2*dpr),Math.floor((r.width-nr.width-40)*dpr/(seated?w-origins[key]:w))))/dpr;
+      wrap.style.paddingRight=(seated?(w-origins[key])*scale:w*scale+8)+'px';
+      wrap.style.paddingTop=(seated?24*scale:key==='creatine'?max(0,round(58*scale)-48):key==='vo2'?max(0,round(42*scale)-45):key==='strength'||key==='max'?max(0,round(38*scale)-52):max(0,round(28*scale)-50))+'px';
+      const el=seated?name:ig, mark=document.createElement('span');
+      mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+      el.insertBefore(mark,el.firstChild);
+      const base=mark.getBoundingClientRect().top;
+      mark.remove();
+      const box=wrap.getBoundingClientRect(),nr2=name.getBoundingClientRect();
+      const cs=getComputedStyle(name), m=document.createElement('canvas').getContext('2d');
+      m.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+      const asc=m.measureText('B').actualBoundingBoxAscent||Math.round(parseFloat(cs.fontSize)*.6);
+      const startX=nr2.right+(seated?-(origins[key])*scale:8);
+      const startY=base-(seated?asc+(FLOOR-5)*scale:(height(key)-4)*scale);
+      extra=key==='creatine'?max(0,Math.ceil((r.right-startX)/scale-w)):0;
+      canvas.style.width=(w+extra)*scale+'px';canvas.style.height=height(key)*scale+'px';
+      canvas.style.left=(snap(startX+window.scrollX)-window.scrollX-box.left)+'px';
+      canvas.style.top=(snap(startY+window.scrollY)-window.scrollY-box.top)+'px';
+      show();
+    }
+    function run(){
+      clearTimeout(timer);
+      if(closed||!initialized||options.manual)return;
+      show();
+      if(document.hidden||!inView||motion.matches)return;
+      timer=setTimeout(()=>{tick++;run();},1000/rate(key));
+    }
+    const io=!options.manual&&typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+      inView=entries[entries.length-1].isIntersecting;run();
+    }):null;
+    if(io)io.observe(wrap);else inView=true;
+    window.addEventListener('resize',place);
+    window.addEventListener('pageshow',place);
+    document.addEventListener('visibilitychange',run);
+    if(motion.addEventListener)motion.addEventListener('change',run);
+    place();
+    if(document.fonts)document.fonts.ready.then(place);
+    ready.then(()=>{if(!closed){initialized=true;place();run();}});
+    return footer._tiny={key,canvas,seek(t){tick=t;show();},place,destroy(){
+      closed=true;clearTimeout(timer);if(io)io.disconnect();
+      window.removeEventListener('resize',place);window.removeEventListener('pageshow',place);
+      document.removeEventListener('visibilitychange',run);
+      if(motion.removeEventListener)motion.removeEventListener('change',run);
+      footer.style.overflowX='';delete footer._tiny;
+    }};
+  }
+  global.BodymathTiny = {ready, mount, render, scenes, height, origins, routes, localTime, rate, FPS, H, FLOOR};
+})(window);
+    var calculatorFooter = document.createElement('footer');
+    calculatorFooter.className = 'site-footer';
+    document.body.appendChild(calculatorFooter);
+    window.BodymathTiny.mount(calculatorFooter, location.pathname);
+  } else {
+    var footer = document.createElement("footer");
+    footer.className = "site-footer";
+    // 1RM page: keeps its original deadlift footer (Tony chose it over the V4 scene on 2026-12-17). The code from
+    // here to the pop-up is the pre-V4 1RM footer, unchanged.
+    var DEADLIFT = here.replace(/\/$/, "") === "/1-rep-max-calculator";
+    footer.innerHTML = DEADLIFT
+      ? '<div class="by-wrap dl-wrap"><div class="dl" aria-hidden="true"></div><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>'
+      : '<div class="by-wrap"><i class="peek-hole" aria-hidden="true"></i><div class="peek-clip" aria-hidden="true"><div class="peek"></div></div><i class="peek-shadow" aria-hidden="true"></i><p class="by"><span class="by-name">Built by Tony</span><a class="by-ig" href="https://www.instagram.com/trainbloom" target="_blank" rel="noopener"><span class="by-ig-text">@trainbloom</span><span class="by-arrow" aria-hidden="true">↗</span></a></p></div>';
+    document.body.appendChild(footer);
+    if (DEADLIFT) {
+      // Pixel sprites stay crisp only when each sprite pixel covers a whole number of screen pixels. Otherwise
+      // a 1-pixel feature (like an eye) comes out 3 screen pixels wide on one side and 4 on the other.
+      // crisp(s): the nearest scale to s that is a whole number of screen pixels per sprite pixel.
+      var DPR = window.devicePixelRatio || 1;
+      function crisp(s) { return Math.max(1, Math.round(s * DPR)) / DPR; }
+      // Lay a sprite out at its native size (whole CSS px, so its frames step by whole pixels) and enlarge it
+      // with an exact CSS scale: layout units can't hold sizes like 4/3 px exactly, a scale can.
+      function sprite(el, w, h, sc) {
+        el.style.width = w + "px"; el.style.height = h + "px";
+        el.style.transformOrigin = "0 0"; el.style.scale = String(sc); el.dataset.sc = sc;
+      }
+      // ...and the sprites have to start on a screen pixel: nudge the footer text block onto the pixel grid and
+      // pin sprites that hang off its right edge by their left instead, rounded to a whole screen pixel.
+      function gridAlign() {
+        var wrap = footer.querySelector(".by-wrap");
+        if (!wrap || footer.querySelector(".peek")) return;     // the pop-up guy snaps himself
+        wrap.style.transform = "";
+        var r = wrap.getBoundingClientRect(), y = r.top + (window.scrollY || 0);
+        var dx = Math.round(r.left * DPR) / DPR - r.left, dy = Math.round(y * DPR) / DPR - y;
+        if (dx || dy) wrap.style.transform = "translate(" + dx + "px," + dy + "px)";
+        Array.prototype.forEach.call(wrap.querySelectorAll(".tm, .tm-guy, .sp, .cr, .cr-props, .dl, .vo, .rk, .rk-meter"), function (el) {
+          if (el.dataset.right == null) { var cr = getComputedStyle(el).right; el.dataset.right = cr === "auto" ? "" : parseFloat(cr); }
+          if (el.dataset.right === "") return;
+          el.style.right = "auto";
+          el.style.left = Math.round((wrap.clientWidth - el.offsetWidth * (+el.dataset.sc || 1) - +el.dataset.right) * DPR) / DPR + "px";
+        });
+      }
+
+      // 1RM page: pixel me beside the text pulling a 1 rep max deadlift. Once he's on screen he shakes out
+      // and psyches up, grips the bar, grinds it up squinting, holds the lockout shaking, sets it down, jumps
+      // to celebrate, then wobbles, falls back and passes out with X eyes, breathing hard with stars circling
+      // his head (that last part loops). One clean barbell is drawn into every frame so it never changes shape.
+      (function () {
+        var dl = footer.querySelector(".dl"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
+        var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
+        var W = 42 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
+        sprite(dl, 42, 40, sc);
+        wrap.style.paddingRight = Math.ceil(W + 12) + "px";
+        function frame(n) { dl.style.backgroundPosition = ((n - 1) * 100 / 30) + "% 0"; }
+        function place() {                                   // the plates rest on the baseline of "@trainbloom"
+          var mark = document.createElement("span");
+          mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+          ig.insertBefore(mark, ig.firstChild);
+          var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
+          ig.removeChild(mark);
+          dl.style.top = snap(base - H) + "px";
+        }
+        place();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+        window.addEventListener("resize", place);
+        frame(1);
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var SEQ = [[1, 500], [2, 220], [3, 220], [2, 220], [3, 300],              // shake out, psych up
+          [4, 260], [5, 450],                                                       // bend down, grip
+          [6, 320], [7, 280], [8, 280], [9, 280], [10, 300],                        // grind it up, squinting
+          [11, 280], [12, 280], [11, 280], [12, 280],                               // lockout, shaking
+          [13, 200], [14, 200], [15, 250], [16, 300],                               // set it down
+          [17, 180], [18, 260], [19, 220], [20, 400],                               // jump to celebrate
+          [21, 450], [22, 180], [23, 180], [24, 220], [25, 600]];                   // wobble, fall back, out
+        var k = 0, LOOP = 26;                                                       // 26-31: breathing, stars circling
+        function step() {
+          if (k < SEQ.length) { var s = SEQ[k++]; frame(s[0]); setTimeout(step, s[1]); return; }
+          frame(LOOP + (k++ - SEQ.length) % 6); setTimeout(step, 260);
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
+          io.observe(dl);
+        } else step();
+      })();
+
+      gridAlign();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(gridAlign);
+      window.addEventListener("resize", gridAlign);
+      window.addEventListener("load", gridAlign);
+    } else (function () {
+      var clip = footer.querySelector(".peek-clip"), peek = footer.querySelector(".peek");
+      var wrap = footer.querySelector(".by-wrap"), shadow = footer.querySelector(".peek-shadow");
+      var hole = footer.querySelector(".peek-hole");
+      function holeSize(n) {                               // 0 = gone, 1..3 = opening sizes
+        hole.style.display = n ? "block" : "none";
+        if (n) hole.style.backgroundPosition = ((n - 1) * 50) + "% 0";
+      }
+      peek.innerHTML = '<div class="peek-guy"></div>';
+      var guy = peek.firstChild;
+      var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
+      var PAD = 50, H = 54, TICK = 1000 / 15;
+      // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
+      // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
+      var ig = footer.querySelector(".by-ig-text");
+      var DROP = 0;
+      function inkBox(el, sample) {
+        // a zero-size marker sitting on the text's baseline gives the exact baseline position
+        var mark = document.createElement("span");
+        mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+        el.insertBefore(mark, el.firstChild);
+        var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
+        el.removeChild(mark);
+        var cs = getComputedStyle(el), c = document.createElement("canvas").getContext("2d");
+        c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+        return { top: base - c.measureText(sample).actualBoundingBoxAscent, base: base, right: el.getBoundingClientRect().right - w.left };
+      }
+      function geometry() {
+        var b = inkBox(ig, "t");
+        clip.style.bottom = "auto";
+        clip.style.top = Math.round(b.base - 140) + "px";              // clip edge = the ground line beside the text
+        DROP = 0;
+        shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
+      }
+      function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
+      var bx = 0, by = 0;
+      function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
+      function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
+      function measure() { peek.style.transform = "none"; var r = peek.getBoundingClientRect(); bx = r.left; by = r.top; }
+      var textW = function () { return wrap.offsetWidth - PAD; };
+
+      function idle() {                                    // breathe in/out; now and then a blink
+        var n = 0, nextBlink = 6 + Math.floor(Math.random() * 6);
+        (function step() {
+          n++;
+          if (n === nextBlink) { frame(BLINK); nextBlink = n + 6 + Math.floor(Math.random() * 6); setTimeout(function () { frame(STAND); }, 140); }
+          else frame(n % 2 ? BREATHE : STAND);
+          setTimeout(step, 520);
+        })();
+      }
+      function wave() {                                    // arm up, wiggle the hand twice, arm down
+        var seq = [WAVE_A, WAVE_B, WAVE_A, WAVE_B, WAVE_A, STAND], i = 0;
+        (function next() {
+          frame(seq[i]);
+          if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
+        })();
+      }
+      function land(x2, quick) {
+        clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
+        if (quick) { guy.classList.add("flip"); idle(); return; }
+        frame(CROUCH);
+        setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
+        setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
+        setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
+        setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
+      }
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
+      }
+      function run() {
+        geometry(); measure();
+        var x2 = textW() + 4;
+        var wr = wrap.getBoundingClientRect();              // centred under his feet, on the ground line (pixel-snapped)
+        hole.style.left = snap(x2 + 22 - 22, wr.left) + "px";
+        hole.style.top = snap(parseFloat(clip.style.top) + 140 - 7, wr.top) + "px";
+        // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
+        // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
+        var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
+        frame(STAND);
+        pose(x2, H + 4);                                   // park him out of sight below the ground first
+        // (measure() clears his transform, which would otherwise flash him at the left edge of the text)
+        // A hole opens in the ground, he shoots up out of it, and it closes behind him while he's in the air.
+        var holeAt = { 0: 1, 1: 2, 2: 3, 6: 2, 7: 1, 8: 0 }, LEAD = 3;   // path frame -> hole size
+        var f = -LEAD;
+        (function step() {
+          var hf = f + LEAD;
+          if (f < 0) { holeSize(holeAt[hf]); f++; setTimeout(step, TICK); return; }
+          if (hf in holeAt) holeSize(holeAt[hf]);
+          if (f >= path.length) { holeSize(0); land(x2); return; }
+          var pt = path[f++];
+          peek.style.opacity = 1;
+          if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground
+          pose(pt[0], pt[1]);
+          setTimeout(step, TICK);
+        })();
+      }
+      pose(0, H + 2);
       if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 400); } }, { threshold: 0.6 });
-        io.observe(me);
-      } else step();
-    });
-  })();
-
-  // Muscle gain page: pixel me sitting on the right end of "Built by Tony", legs hanging off past the end of
-  // the word, sipping a white Monster. His body stays still; only the can and his arm move (resting on
-  // his leg, half way up, at his mouth), with a blink now and then and a content eyes-closed "ahh".
-  if (MONSTER) (function () {
-    var mo = footer.querySelector(".mo"), wrap = footer.querySelector(".by-wrap"), name = footer.querySelector(".by-name");
-    var REST = 0, BLINK = 1, MID = 2, UP = 3, SIP = 4, AHH = 5;
-    function frame(n) { mo.style.backgroundPosition = (n * 100 / 5) + "% 0"; }
-    function place() {
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      name.insertBefore(mark, name.firstChild);
-      var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
-      name.removeChild(mark);
-      var cs = getComputedStyle(name), c = document.createElement("canvas").getContext("2d");
-      c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      var top = base - c.measureText("B").actualBoundingBoxAscent;
-      // 1.35 CSS px per sprite pixel, snapped to whole screen pixels where it can be
-      var dpr = DPR, sc = crisp(1.35);
-      var snap = function (v) { return Math.round(v * dpr) / dpr; };
-      sprite(mo, 23, 38, sc);
-      var nr = name.getBoundingClientRect();
-      mo.style.top = snap(top - 30 * sc) + "px";                       // his seat (sprite row 30) on the letter tops
-      mo.style.left = snap(nr.right - w.left - 8 * sc + sc) + "px";      // legs (from sprite column 8) just past the word
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(REST);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var SEQ = [[MID, 180], [UP, 450], [SIP, 1000], [UP, 250], [MID, 180], [AHH, 800], [REST, 1300], [BLINK, 140],
-      [REST, 1500], [MID, 180], [UP, 450], [SIP, 800], [UP, 250], [MID, 180], [REST, 1800], [BLINK, 140], [REST, 900]];
-    var k = 0;
-    function step() { var s = SEQ[k]; frame(s[0]); k = (k + 1) % SEQ.length; setTimeout(step, s[1]); }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(mo);
-    } else step();
-  })();
-
-  // Creatine page: pixel me beside the text with a tub of creatine. Once he's on screen he scoops some into
-  // his water, drinks it, starts shaking, his eyes go red, he bulks up and rips through his shirt, looks
-  // around as a jacked monster, then sprints off the side of the screen. A beat later it starts over.
-  if (CREATINE) (function () {
-    var cr = footer.querySelector(".cr"), props = footer.querySelector(".cr-props");
-    var wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
-    var W = 64 * sc, H = 63 * sc, FLOOR = 62 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(cr, 64, 63, sc); sprite(props, 64, 63, sc);
-    wrap.style.paddingRight = Math.ceil(W + 6) + "px";
-    footer.style.overflowX = "clip";                     // so running off the side never makes the page scroll
-    function frame(n) { cr.style.backgroundPosition = ((n - 1) * 100 / 29) + "% 0"; }
-    function scene(n) { props.style.backgroundPosition = (n * 100 / 4) + "% 0"; }   // 0 shut tub, 1-2 lid off, 3 + shirt scraps, 4 cup in his hand
-    function place() {                                   // the floor of the scene on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      cr.style.top = props.style.top = snap(base - FLOOR) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(1); scene(0);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { frame(16); scene(3); return; }
-    // [frame, ms, scene]
-    var SEQ = [[1, 700, 0], [2, 650, 1],                                                   // scoops some out of the tub
-      [29, 170, 1], [30, 170, 1], [29, 170, 1], [30, 170, 1], [29, 170, 1], [30, 220, 1],          // pours it in his water
-      [6, 750, 4], [7, 400, 4], [8, 500, 1],                                                      // drinks it
-      [9, 220, 1], [10, 220, 1], [9, 220, 1], [10, 260, 1], [11, 300, 1], [12, 320, 2], [13, 260, 2], [14, 340, 2],
-      [15, 600, 3], [16, 450, 3], [17, 550, 3], [18, 550, 3], [19, 450, 3], [20, 550, 3], [21, 140, 3]];
-    var k = 0, run = 0, x = 0;
-    function sprint() {                                  // he keeps running, right off the side of the screen
-      frame(22 + run % 3); run++;
-      x += 14 * sc; cr.style.translate = snap(x) + "px 0";
-      if (cr.getBoundingClientRect().left < window.innerWidth + 10) return setTimeout(sprint, 75);
-      setTimeout(function () {                           // gone; a beat later he's back, tiny again
-        cr.style.translate = ""; x = 0; run = 0; k = 0; step();
-      }, 1500);
-    }
-    function step() {
-      if (k >= SEQ.length) return sprint();
-      var s = SEQ[k++]; frame(s[0]); scene(s[2]); setTimeout(step, s[1]);
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(cr);
-    } else step();
-  })();
-
-  // Strength standards page: pixel me beside a little strength meter. He deadlifts a light bar (the meter
-  // barely moves), looks up at it confused, loads big plates on, grinds out a heavy pull that maxes the
-  // meter out, then jumps to celebrate. Then it all resets and plays again.
-  if (RANKUP) (function () {
-    var rk = footer.querySelector(".rk"), meter = footer.querySelector(".rk-meter"), segs = meter.querySelectorAll("i");
-    var wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
-    var W = 80 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(rk, 80, 40, sc);
-    meter.style.right = "0px"; rk.style.right = "18px";
-    wrap.style.paddingRight = Math.ceil(W + 18 + 10) + "px";
-    function frame(n) { rk.style.backgroundPosition = ((n - 1) * 100 / 58) + "% 0"; }
-    function fill(n) {
-      for (var i = 0; i < segs.length; i++) segs[i].className = i < n ? "on" : "";
-      meter.classList.toggle("max", n >= segs.length);
-    }
-    function place() {                                   // plates (and the meter) on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      rk.style.top = snap(base - H) + "px";
-      meter.style.top = snap(base - meter.offsetHeight) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(1); fill(0);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { frame(59); fill(6); return; }
-    // [sprite frame, ms, meter level]
-    var SEQ = [[1, 600, 0], [2, 250, 0], [3, 400, 0], [4, 250, 0], [5, 250, 1], [6, 250, 1], [7, 250, 1], [8, 350, 2],
-      [9, 700, 2], [10, 200, 2], [11, 200, 2], [12, 200, 2], [13, 400, 2],             // light pull: barely moves it
-      [14, 500, 2], [15, 1100, 2],                                                      // looks up at it... ?
-      [16, 160, 2], [17, 160, 2], [18, 160, 2], [19, 160, 2],                           // walks to the left plate
-      [20, 400, 2], [21, 300, 2], [22, 200, 2], [23, 220, 2],                           // picks it up, carries it over
-      [24, 300, 2], [25, 250, 2], [26, 450, 2],                                         // slides it on
-      [27, 160, 2], [28, 160, 2], [29, 160, 2], [30, 160, 2], [31, 160, 2],             // walks across
-      [32, 160, 2], [33, 160, 2], [34, 400, 2], [35, 300, 2], [36, 200, 2], [37, 220, 2],
-      [38, 300, 2], [39, 250, 2], [40, 450, 2],                                         // right side loaded
-      [41, 160, 2], [42, 160, 2], [43, 350, 2],                                         // back to the middle
-      [44, 400, 2], [45, 320, 3], [46, 300, 3], [47, 300, 4], [48, 300, 4], [49, 350, 5],
-      [50, 300, 6], [51, 300, 6], [50, 300, 6], [51, 300, 6],                           // heavy pull: maxed out
-      [52, 200, 6], [53, 200, 6], [54, 250, 6], [55, 350, 6],
-      [56, 180, 6], [57, 260, 6], [58, 220, 6], [59, 400, 6], [56, 180, 6], [57, 260, 6], [58, 220, 6], [59, 1400, 6]];
-    var k = 0;
-    function step() { var s = SEQ[k]; frame(s[0]); fill(s[2]); k = (k + 1) % SEQ.length; setTimeout(step, s[1]); }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(rk);
-    } else step();
-  })();
-
-  // 1RM page: pixel me beside the text pulling a 1 rep max deadlift. Once he's on screen he shakes out
-  // and psyches up, grips the bar, grinds it up squinting, holds the lockout shaking, sets it down, jumps
-  // to celebrate, then wobbles, falls back and passes out with X eyes, breathing hard with stars circling
-  // his head (that last part loops). One clean barbell is drawn into every frame so it never changes shape.
-  if (DEADLIFT) (function () {
-    var dl = footer.querySelector(".dl"), wrap = footer.querySelector(".by-wrap"), ig = footer.querySelector(".by-ig-text");
-    var dpr = DPR, sc = crisp(1.3);           // CSS px per sprite pixel
-    var W = 42 * sc, H = 40 * sc, snap = function (v) { return Math.round(v * dpr) / dpr; };
-    sprite(dl, 42, 40, sc);
-    wrap.style.paddingRight = Math.ceil(W + 12) + "px";
-    function frame(n) { dl.style.backgroundPosition = ((n - 1) * 100 / 30) + "% 0"; }
-    function place() {                                   // the plates rest on the baseline of "@trainbloom"
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      ig.insertBefore(mark, ig.firstChild);
-      var base = mark.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      ig.removeChild(mark);
-      dl.style.top = snap(base - H) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-    frame(1);
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var SEQ = [[1, 500], [2, 220], [3, 220], [2, 220], [3, 300],              // shake out, psych up
-      [4, 260], [5, 450],                                                       // bend down, grip
-      [6, 320], [7, 280], [8, 280], [9, 280], [10, 300],                        // grind it up, squinting
-      [11, 280], [12, 280], [11, 280], [12, 280],                               // lockout, shaking
-      [13, 200], [14, 200], [15, 250], [16, 300],                               // set it down
-      [17, 180], [18, 260], [19, 220], [20, 400],                               // jump to celebrate
-      [21, 450], [22, 180], [23, 180], [24, 220], [25, 600]];                   // wobble, fall back, out
-    var k = 0, LOOP = 26;                                                       // 26-31: breathing, stars circling
-    function step() {
-      if (k < SEQ.length) { var s = SEQ[k++]; frame(s[0]); setTimeout(step, s[1]); return; }
-      frame(LOOP + (k++ - SEQ.length) % 6); setTimeout(step, 260);
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(step, 300); } }, { threshold: 0.6 });
-      io.observe(dl);
-    } else step();
-  })();
-
-  if (!TREADMILL && !SHAKE && !DONUT && !DEADLIFT && !HOURGLASS && !RANKUP && !CREATINE && !MONSTER) (function () {
-    var clip = footer.querySelector(".peek-clip"), peek = footer.querySelector(".peek");
-    var wrap = footer.querySelector(".by-wrap"), shadow = footer.querySelector(".peek-shadow");
-    var hole = footer.querySelector(".peek-hole");
-    function holeSize(n) {                               // 0 = gone, 1..3 = opening sizes
-      hole.style.display = n ? "block" : "none";
-      if (n) hole.style.backgroundPosition = ((n - 1) * 50) + "% 0";
-    }
-    peek.innerHTML = '<div class="peek-guy"></div>';
-    var guy = peek.firstChild;
-    var STAND = 0, BLINK = 1, BREATHE = 2, CROUCH = 3, WAVE_A = 4, WAVE_B = 5;
-    var PAD = 50, H = 54, TICK = 1000 / 15;
-    // Where the text's ink actually sits (from the font metrics), relative to the top of .by-wrap:
-    // he pops out from behind the top line ("Built by Tony") and lands on the bottom line's baseline.
-    var ig = footer.querySelector(".by-ig-text");
-    var DROP = 0;
-    function inkBox(el, sample) {
-      // a zero-size marker sitting on the text's baseline gives the exact baseline position
-      var mark = document.createElement("span");
-      mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      el.insertBefore(mark, el.firstChild);
-      var w = wrap.getBoundingClientRect(), base = mark.getBoundingClientRect().top - w.top;
-      el.removeChild(mark);
-      var cs = getComputedStyle(el), c = document.createElement("canvas").getContext("2d");
-      c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      return { top: base - c.measureText(sample).actualBoundingBoxAscent, base: base, right: el.getBoundingClientRect().right - w.left };
-    }
-    function geometry() {
-      var b = inkBox(ig, "t");
-      clip.style.bottom = "auto";
-      clip.style.top = Math.round(b.base - 140) + "px";              // clip edge = the ground line beside the text
-      DROP = 0;
-      shadow.style.bottom = "auto"; shadow.style.top = Math.round(b.base - 1) + "px";
-    }
-    function frame(n) { guy.style.backgroundPosition = (n * 20) + "% 0"; }
-    var bx = 0, by = 0;
-    function snap(v, base) { return Math.round((base + v) / 2) * 2 - base; }
-    function pose(x, y) { peek.style.transform = "translate(" + snap(x, bx) + "px," + snap(y, by) + "px)"; }
-    function measure() { peek.style.transform = "none"; var r = peek.getBoundingClientRect(); bx = r.left; by = r.top; }
-    var textW = function () { return wrap.offsetWidth - PAD; };
-
-    function idle() {                                    // breathe in/out; now and then a blink
-      var n = 0, nextBlink = 6 + Math.floor(Math.random() * 6);
-      (function step() {
-        n++;
-        if (n === nextBlink) { frame(BLINK); nextBlink = n + 6 + Math.floor(Math.random() * 6); setTimeout(function () { frame(STAND); }, 140); }
-        else frame(n % 2 ? BREATHE : STAND);
-        setTimeout(step, 520);
-      })();
-    }
-    function wave() {                                    // arm up, wiggle the hand twice, arm down
-      var seq = [WAVE_A, WAVE_B, WAVE_A, WAVE_B, WAVE_A, STAND], i = 0;
-      (function next() {
-        frame(seq[i]);
-        if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
-      })();
-    }
-    function land(x2, quick) {
-      clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-      if (quick) { guy.classList.add("flip"); idle(); return; }
-      frame(CROUCH);
-      setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
-      setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
-      setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
-      setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
-    }
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
-    }
-    function run() {
-      geometry(); measure();
-      var x2 = textW() + 4;
-      var wr = wrap.getBoundingClientRect();              // centred under his feet, on the ground line (pixel-snapped)
-      hole.style.left = snap(x2 + 22 - 22, wr.left) + "px";
-      hole.style.top = snap(parseFloat(clip.style.top) + 140 - 7, wr.top) + "px";
-      // 15fps frames, [x, y]: y = 0 is the ground line (the bottom text line's baseline) right beside
-      // the words. He shoots up out of the ground (hidden below that line), hops, and drops back down.
-      var path = [[x2, 36], [x2, 14], [x2, -4], [x2, -10], [x2, -12], [x2, -10], [x2, -5]];
-      frame(STAND);
-      pose(x2, H + 4);                                   // park him out of sight below the ground first
-      // (measure() clears his transform, which would otherwise flash him at the left edge of the text)
-      // A hole opens in the ground, he shoots up out of it, and it closes behind him while he's in the air.
-      var holeAt = { 0: 1, 1: 2, 2: 3, 6: 2, 7: 1, 8: 0 }, LEAD = 3;   // path frame -> hole size
-      var f = -LEAD;
-      (function step() {
-        var hf = f + LEAD;
-        if (f < 0) { holeSize(holeAt[hf]); f++; setTimeout(step, TICK); return; }
-        if (hf in holeAt) holeSize(holeAt[hf]);
-        if (f >= path.length) { holeSize(0); land(x2); return; }
-        var pt = path[f++];
-        peek.style.opacity = 1;
-        if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground
-        pose(pt[0], pt[1]);
-        setTimeout(step, TICK);
-      })();
-    }
-    pose(0, H + 2);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
-      });
-      io.observe(footer);
-    } else setTimeout(run, 1000);
-  })();
-
-  gridAlign();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gridAlign);
-  window.addEventListener("resize", gridAlign);
-  window.addEventListener("load", gridAlign);
+        var io = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { io.disconnect(); setTimeout(run, 950); }
+        });
+        io.observe(footer);
+      } else setTimeout(run, 1000);
+    })();
+  }
+  // END Bodymath Tiny V4 calculators
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.
