@@ -1,0 +1,26 @@
+# Production migrations
+
+Every file here is part of the production schema and also of the staging build (`tools/build-staging-setup.mjs`).
+Rules for every file:
+
+- a unique 14-digit version prefix, then `_name.sql` (lower case, digits and underscores);
+- idempotent (safe to run again) and applied in one transaction (the Supabase CLI wraps each file in one);
+- never refuses by environment, has no invite gate and never calls `cron.schedule` (schedulers live outside migrations);
+- a file that creates a health table ends with the guarded consent attach block.
+
+The table lists the files in version order. It is the manifest: the sorted file list must equal it.
+
+| Version | File | Owner part | Purpose |
+|---|---|---|---|
+| 20261202000000 | 20261202000000_saved_results.sql | existing | Saved calculator results, own-rows policies |
+| 20261203000000 | 20261203000000_delete_my_account.sql | existing | First delete_my_account() (superseded by a later definition) |
+| 20261203120000 | 20261203120000_profiles_weight_log.sql | existing | Profiles and the weight log, own-rows policies |
+| 20261204000000 | 20261204000000_weight_tracker.sql | existing | Weight log notes, tags and edit time; the tracker's goal settings on profiles |
+| 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
+| 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
+
+Later files take the versions the manifest reserves for them, even when they land in a different order:
+20261218000000 (limits), 20261219000000 (weight log guards), 20261220000100 (ops), 20261220000200 (consent),
+20261220000400 (progress photos and measurements), 20261220000500 to 20261220000900 (Habits: access, habits, XP,
+XP rewards, ops) and 20261220001000 (delete_my_account v3). A file not in the manifest takes the next free version
+after the last one listed. Each file joins this table in the PR that adds it.
