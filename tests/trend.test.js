@@ -56,7 +56,7 @@ const mean = k => runs.reduce((a, r) => a + r[k], 0) / runs.length;
 const m = { trend: mean("trend"), raw: mean("raw"), avg7: mean("avg7"), bias: mean("bias") };
 console.log(`      average error (lb): trend ${m.trend.toFixed(2)}, raw weigh-in ${m.raw.toFixed(2)}, 7-day average ${m.avg7.toFixed(2)}`);
 console.log(`      average bias during steady 1 lb/week loss: ${m.bias >= 0 ? "+" : ""}${m.bias.toFixed(2)} lb (worst run ${Math.max(...runs.map(r => Math.abs(r.bias))).toFixed(2)})`);
-ok(m.trend > m.raw, "trend beats the raw weigh-ins");
+ok(m.trend < m.raw, "trend beats the raw weigh-ins");
 ok(m.trend < m.avg7, "trend beats a 7-day average");
 ok(Math.abs(m.bias) < 0.6, "bias during steady loss under 0.6 lb");
 ok(runs.every(r => r.trend < r.raw), "trend beats raw in every one of the 20 runs");
