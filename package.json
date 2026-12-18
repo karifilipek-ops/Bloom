@@ -7,7 +7,7 @@
     "web-push": "3.6.7"
   },
   "scripts": {
-    "test": "node tests/trend.test.js && node tests/muscle-map.test.js",
+    "test": "node tests/trend.test.js && node tests/muscle-map.test.js && node tests/hosts.test.js && node tests/merge-guard.test.js",
     "test:habits": "node tests/habits/logic.test.js && node tests/habits/db.test.js && node tests/habits/api.test.mjs"
   },
   "devDependencies": {
