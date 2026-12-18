@@ -13,15 +13,33 @@
   var A = function () { return root.BMAuth; };
   function c() { return A().client(); }
   function unwrap(r) {
-    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.offline = isOffline(r.error); throw e; }
+    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status; e.offline = isOffline(r.error); throw e; }
     return r.data;
   }
   function isOffline(err) { return !navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err))); }
   function rpc(fn, args) {
     return c().then(function (cl) { return cl.rpc(fn, args || {}); }).then(unwrap, function (e) { e.offline = isOffline(e); throw e; });
   }
-  function select(table, q) {
-    return c().then(function (cl) { var b = cl.from(table).select("*"); return q ? q(b) : b; }).then(unwrap);
+  // Shown when the history needs more than HISTORY_MAX_PAGES requests (or the pager can't finish).
+  var HISTORY_TOO_LARGE = "Couldn\u2019t load all of your history. Try again.";
+  var HISTORY_MAX_PAGES = 50;
+  // Every row of a table, page by page (Supabase answers at most 1,000 rows per request), through the shared pager
+  // (assets/js/fetch-all.js, loaded before this file). cols: the columns the page uses; keys: the table's primary key;
+  // filter: extra conditions (the history window). Rows come back in key order; display order is applied by the caller.
+  function selectAll(table, cols, keys, filter) {
+    if (typeof root.BMFetchAll !== "function") return Promise.reject(new Error("fetch-all.js not loaded"));
+    return c().then(function (cl) {
+      return root.BMFetchAll(function () { var b = cl.from(table).select(cols); return filter ? filter(b) : b; }, keys, { maxPages: HISTORY_MAX_PAGES });
+    }).catch(function (err) {
+      if (err && (err.code === "too_many_pages" || err.code === "bad_cursor" || err.code === "missing_key")) { var e = new Error(HISTORY_TOO_LARGE); e.code = "history_too_large"; throw e; }
+      if (err && !(err instanceof Error)) { var x = new Error(err.message || "Couldn't load"); x.code = err.code; x.status = err.status; x.offline = isOffline(err); throw x; }
+      if (err && err.offline === undefined) err.offline = isOffline(err);
+      throw err;
+    });
+  }
+  function bySortOrder(a, b) {
+    var x = a.sort_order == null ? Infinity : a.sort_order, y = b.sort_order == null ? Infinity : b.sort_order;
+    return x !== y ? (x < y ? -1 : 1) : (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
   }
   function api(path, body) {
     return A().accessToken().then(function (token) {
@@ -50,16 +68,17 @@
       verifyCode: function (email, code) { return c().then(function (cl) { return cl.auth.verifyOtp({ email: email, token: code, type: "email" }); }).then(unwrap); },
       signOut: function () { return A().signOut(); }
     },
+    HISTORY_TOO_LARGE: HISTORY_TOO_LARGE,
     me: function () { return rpc("habit_me"); },
     saveSettings: function (tz, showNames, paused) { return rpc("habit_save_settings", { p_time_zone: tz, p_show_names: showNames, p_reminders_paused: paused }); },
     // everything the page draws, for a window of days
     load: function (since) {
       return Promise.all([
-        select("habits", function (b) { return b.order("sort_order"); }),
-        select("habit_revisions"),
-        select("habit_entries", function (b) { return b.gte("local_date", since); }),
-        select("habit_week_pauses")
-      ]).then(function (r) { return { habits: r[0], revisions: r[1], entries: r[2], pauses: r[3] }; });
+        selectAll("habits", "*", ["id"]),
+        selectAll("habit_revisions", "habit_id, effective_from, target, days", ["habit_id", "effective_from"]),
+        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], function (b) { return b.gte("local_date", since); }),
+        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"])
+      ]).then(function (r) { return { habits: r[0].sort(bySortOrder), revisions: r[1], entries: r[2], pauses: r[3] }; });
     },
     // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
     // "Meet my calorie target" and "Hit my protein goal" habits. Null when there's none, or the project has no

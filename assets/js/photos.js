@@ -40,16 +40,17 @@
 
   // ---------- loading ----------
   function load() {
+    // every row, page by page, through the shared pager (assets/js/fetch-all.js, loaded before this file)
+    var all = window.BMFetchAll;
+    if (typeof all !== "function") return Promise.reject(new Error("fetch-all.js not loaded"));
     return client().then(function (c) {
       return Promise.all([
-        c.from("progress_photo_sessions").select("id, taken_on").order("taken_on", { ascending: true }),
-        c.from("progress_photos").select("id, session_id, angle, path, thumb_path, mask_path, width, height, adjust, source, captured_at, created_at"),
+        all(function () { return c.from("progress_photo_sessions").select("id, taken_on"); }, ["taken_on", "id"]),
+        all(function () { return c.from("progress_photos").select("id, session_id, angle, path, thumb_path, mask_path, width, height, adjust, source, captured_at, created_at"); }, ["id"]),
         B.loadMeasurements(A), B.loadWeights(A)
       ]);
     }).then(function (res) {
-      if (res[0].error) throw res[0].error;
-      if (res[1].error) throw res[1].error;
-      S.sessions = res[0].data || []; S.photos = res[1].data || []; S.ms = res[2]; S.weights = res[3];
+      S.sessions = res[0]; S.photos = res[1]; S.ms = res[2]; S.weights = res[3];
       sortSessions(); S.wi = B.weightIndex(S.weights, today());
       var last = S.sessions[S.sessions.length - 1];
       if (!S.sel || !sessionById(S.sel)) S.sel = last ? last.id : null;

@@ -10,6 +10,8 @@
 
   function readLocal(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function writeLocal(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  // the shared pager (assets/js/fetch-all.js, loaded by the page before this file); never a capped single query
+  function fetchAll() { if (typeof window.BMFetchAll !== "function") throw new Error("fetch-all.js not loaded"); return window.BMFetchAll; }
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
   function fromRow(r) {
     return { id: r.id, date: r.logged_on, weight: +r.weight, unit: r.unit, note: r.note || "", tags: r.tags || [], edited: r.updated_at };
@@ -33,14 +35,14 @@
     }
     return A.client().then(function (c) {
       return Promise.all([
-        c.from("weight_log").select(COLS).order("logged_on", { ascending: true }).limit(5000),
+        // every weigh-in, page by page (Supabase answers at most 1,000 rows per request): fetch-all.js
+        fetchAll()(function () { return c.from("weight_log").select(COLS); }, ["logged_on"]),
         c.from("profiles").select(SETTING_KEYS.join(", ")).maybeSingle(),
         c.from("saved_results").select("inputs, calculated_at").eq("calculator", "tdee").order("calculated_at", { ascending: false }).limit(1)
       ]);
     }).then(function (res) {
-      if (res[0].error) throw res[0].error;
       if (res[1].error) throw res[1].error;
-      S.entries = (res[0].data || []).map(fromRow).sort(byDate);
+      S.entries = res[0].map(fromRow).sort(byDate);
       S.settings = res[1].data || {};
       var t = res[2] && !res[2].error && res[2].data && res[2].data[0];
       S.calorieGoal = t && t.inputs && t.inputs.goal || null;
