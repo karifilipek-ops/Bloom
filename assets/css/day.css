@@ -988,11 +988,23 @@ body.clean .calc-sec > h2 + .field { margin-top: 18px; }   /* buttons straight u
    ===================================================================================================== */
 /* header: the CALCULATORS menu button (about 162 x 38) */
 html body .site-header { padding-top: max(22px, env(safe-area-inset-top)); }
-html body .site-header .nav { margin-top: 8px; }
+html body .site-header .nav { margin-top: 12px; }
 html body .site-header .nav-toggle { font-family: var(--f-type); font-size: var(--t-menu); letter-spacing: var(--tr-menu); line-height: 20px; padding: 7px 14px 7px 16px; }
+/* header: "Back to all tools" (the Supplement Research Index's button, same size and colours; about 49px tall) */
+html body .site-header .alltools {
+  display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 11px 23px 10px;
+  min-height: 49px; border-radius: 12px; border: 1px solid #c1c5e3; background: #fff; color: #393654;
+  box-shadow: 0 4px 0 #bdc2e1; font-family: var(--f-type); font-size: 1.32rem; line-height: 1.1; letter-spacing: .01em;
+  text-decoration: none; text-transform: none; touch-action: manipulation;
+}
+html body .site-header .alltools > span { color: #6c5ab5; display: block; }
+html body .site-header .alltools svg { display: block; }
+html body .site-header .alltools:hover { border-color: #a499d9; background: #f7f6ff; }
+html body .site-header .alltools:active { transform: translateY(2px); box-shadow: 0 1px 0 #b5b9d7; }
+html body .site-header .alltools:focus-visible { outline: 3px solid #7866d9; outline-offset: 3px; }
 
 /* calculator page head: icon, title, description */
-html body.clean .hero.sm { padding-top: 14px; margin-bottom: 0; }
+html body.clean .hero.sm { padding-top: 22px; margin-bottom: 0; }   /* clears the 49px "Back to all tools" button */
 html body.clean .hero.sm .px { height: var(--h-icon-hero); margin: 0 auto 9px; }
 html body.clean .hero.sm .px.ico-dumbbell { height: calc(var(--h-icon-hero) * .75); margin: 5px auto 19px; }   /* the wide barbell: same footprint */
 html body.clean .hero.sm h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); line-height: 1; }

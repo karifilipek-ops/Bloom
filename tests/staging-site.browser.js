@@ -132,8 +132,8 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(stays, label + ": it stays hidden after switching each filter tab");
     const cls = await page.evaluate(() => document.documentElement.className);
     ok(!/\bmb-(on|pre)\b/.test(cls), label + ": <html> has neither mb-on nor mb-pre");
-    // the home page has no Calculators menu; a calculator page does
-    await page.goto(BASE + "/protein-calculator-1/"); await sleep(600);
+    // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/
+    await page.goto(BASE + "/privacy/"); await sleep(600);
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
@@ -163,7 +163,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     ok(await page.isVisible('a.tile[href="/trending-weight-tracker/"]'), "staging: the Trending Weight tile stays visible");
-    await page.goto(BASE + "/protein-calculator-1/"); await sleep(600);
+    await page.goto(BASE + "/privacy/"); await sleep(600);
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
