@@ -26,6 +26,143 @@ const XP = /_xp\.sql$/, XP_REWARDS = /_xp_rewards\.sql$/, PHOTOS = /photos_measu
 const dump = (db) => asPg(["pg_dump", "--schema-only", "--no-owner", db]).split("\n").filter((l) => !/^\\(un)?restrict /.test(l)).join("\n");
 const errOf = (fn) => { try { fn(); return ""; } catch (e) { return String(e.stderr || e.message); } };
 let out = "";
+
+// ================= Habits migrations (20261220000500 to 0900) on both builds =================
+// The functions a signed-in page may call: the ONE expected list for both builds. It must equal the client list in the
+// closing grants block (between "-- BEGIN client_functions" and "-- END client_functions") of the last Habits file.
+const CLIENT_FUNCTIONS = [
+  "public.habit_status()", "public.habit_am_i_tester()", "public.habit_access_ok()", "public.habit_me()",
+  "public.habit_save_settings(text, boolean, boolean)", "public.habit_create(jsonb)", "public.habit_update(uuid, jsonb, integer)",
+  "public.habit_archive(uuid)", "public.habit_set_done(uuid, date, boolean, integer)", "public.habit_add_amount(uuid, date, integer, uuid)",
+  "public.habit_set_amount(uuid, date, integer, integer)", "public.habit_set_skip(uuid, date, boolean)",
+  "public.habit_set_week_pause(uuid, date, boolean)", "public.habit_device_status(uuid, text)", "public.habit_valid_tz(text)",
+  "public.habit_xp_state()", "public.habit_set_xp_goal(uuid)"];
+const ANON_FUNCTIONS = ["public.habit_status()"];
+// never callable by anon or authenticated (whatever the list above says)
+const NEVER_CLIENT = ["public.habit_access_ok_id(uuid)", "public.is_member_id(uuid)", "public.habit_rate(uuid, text, integer, interval)",
+  "public.habit_ops_status()", "public.habit_xp_sync(uuid, date)", "public.habit_enroll_tester(text, text)", "public.habit_remove_tester(text)",
+  "public.habit_device_register(uuid, uuid, text, text, text, text)", "public.habit_dispatch_claim(timestamp with time zone, integer, integer)",
+  "public.habit_cleanup()"];
+const sqlArr = (a) => "array[" + a.map((f) => `'${f}'`).join(", ") + "]::text[]";
+const grantsSql = () => `
+create function t_callable(r text) returns text[] language sql as $$
+  select coalesce(array_agg(p.oid::regprocedure::text order by p.oid::regprocedure::text), '{}') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id') and has_function_privilege(r, p.oid, 'execute') $$;
+create function t_norm(a text[]) returns text[] language sql as $$
+  select coalesce(array_agg(coalesce(to_regprocedure(x)::text, 'MISSING ' || x) order by coalesce(to_regprocedure(x)::text, 'MISSING ' || x)), '{}') from unnest(a) x $$;
+select t_ok(t_callable('anon') = t_norm(${sqlArr(ANON_FUNCTIONS)}), 'grants: anon can call exactly habit_status() (got ' || array_to_string(t_callable('anon'), ', ') || ')');
+select t_ok(t_callable('authenticated') = t_norm(${sqlArr(CLIENT_FUNCTIONS)}), 'grants: authenticated can call exactly the client list (got ' || array_to_string(t_callable('authenticated'), ', ') || ')');
+select t_ok(not exists (select 1 from unnest(t_norm(${sqlArr(NEVER_CLIENT)})) f where f like 'MISSING %' or has_function_privilege('authenticated', f::regprocedure, 'execute') or has_function_privilege('anon', f::regprocedure, 'execute')),
+  'grants: habit_access_ok_id, is_member_id, habit_rate, habit_ops_status, habit_xp_sync and the sender/admin functions are not client-callable');
+select t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and has_function_privilege('public', p.oid, 'execute')), 'grants: no habit_ function (nor is_member_id) is executable by PUBLIC');
+select t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and not has_function_privilege('service_role', p.oid, 'execute')), 'grants: service_role can call every habit_ function and is_member_id');
+`;
+const UID = { T: "b1111111-1111-1111-1111-111111111111", M: "b2222222-2222-2222-2222-222222222222", O: "b3333333-3333-3333-3333-333333333333" };
+const WHO = { T: "the tester", M: "a member", O: "an account neither tester nor invited" };
+// who may use Habits: 'members' is every account on production, the invite allowlist (plus testers) on staging
+const allowed = (build, mode, who) => mode === "everyone" || (mode === "testers" && who === "T") || (mode === "members" && (build === "production" || who !== "O"));
+const matrixSql = (build) => ["off", "testers", "members", "everyone"].map((mode) => `reset role;\nupdate habit_config set mode = '${mode}';\n` +
+  Object.keys(UID).map((who) => {
+    const ok = allowed(build, mode, who), u = UID[who], tag = `mode ${mode}, ${WHO[who]}`;
+    return `set role authenticated;\nselect as_user('${u}');\n` +
+      `select t_ok(habit_access_ok() = ${ok}, '${tag}: client habit_access_ok() is ${ok}');\n` +
+      `select t_ok((habit_me()->>'access')::boolean = ${ok} and (habit_me()->>'tester')::boolean = ${ok} and habit_me()->>'mode' = '${mode}', '${tag}: client habit_me() says access ${ok}, mode ${mode}');\n` +
+      `select t_ok(((select count(*) from habits) > 0) = ${ok} and (select count(*) from habit_settings) = ${ok ? 1 : 0}, '${tag}: client sees ${ok ? "its own rows" : "no rows (RLS)"}');\n` +
+      (ok ? `select t_ok(habit_save_settings('UTC') is not null and habit_create('{"name":"x","kind":"binary","cadence":"daily"}') is not null, '${tag}: client RPCs work');\n`
+          : `select t_err($q$ select habit_save_settings('UTC') $q$, '${tag}: client habit_save_settings raises habits unavailable', '^habits unavailable$');\n` +
+            `select t_err($q$ select habit_create('{"name":"x","kind":"binary","cadence":"daily"}') $q$, '${tag}: client habit_create raises habits unavailable', '^habits unavailable$');\n` +
+            `select t_err($q$ select habit_xp_state() $q$, '${tag}: client habit_xp_state raises habits unavailable', '^habits unavailable$');\n`) +
+      `reset role;\nset role service_role;\n` +
+      `select t_ok(habit_access_ok_id('${u}') = ${ok}, '${tag}: service habit_access_ok_id is ${ok}');\n` +
+      (ok ? `select t_ok(habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') ? 'device_id', '${tag}: service may register a device');\n`
+          : `select t_err($q$ select habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') $q$, '${tag}: service refuses to register a device (habits unavailable)', '^habits unavailable$');\n`) +
+      `reset role;\n`;
+  }).join("")).join("") + "reset role;\nupdate habit_config set mode = 'testers';\n";
+const psqlT = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
+const sorted = (s) => s.split("\n").sort().join("\n");
+const one = (db, q) => asPg(["psql", "-tAX", db, "-c", q]).trim();
+const LEFTOVER = `select (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and (c.relname like 'habit\\_%' or c.relname = 'habits'))
+  + (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'habit\\_%')
+  + (select count(*) from pg_trigger where not tgisinternal and tgname in ('weight_log_xp', 'profiles_xp', 'saved_results_xp', 'body_measurements_xp'))
+  + (select count(*) from pg_policies where coalesce(qual, '') || coalesce(with_check, '') like '%habit%')`;
+const COUNTS = "select (select count(*) from weight_log) || ':' || (select count(*) from profiles) || ':' || (select count(*) from saved_results)";
+const SEED = `update habit_config set mode = 'everyone';
+insert into auth.users (id, email, email_confirmed_at) values ('c1111111-1111-1111-1111-111111111111', 'r1@rollback.test', now()), ('c2222222-2222-2222-2222-222222222222', 'r2@rollback.test', now());
+select habit_enroll_tester('r1@rollback.test');
+insert into profiles (user_id, display_name) select id, 'R' from auth.users where email like '%@rollback.test';
+insert into saved_results (user_id, calculator, client_id) select id, 'tdee', gen_random_uuid() from auth.users where email like '%@rollback.test';
+insert into weight_log (user_id, logged_on, weight, unit) select u.id, current_date - g, 180, 'lb' from auth.users u, generate_series(0, 4) g where u.email like '%@rollback.test';
+insert into habit_settings (user_id, time_zone) select id, 'UTC' from auth.users where email like '%@rollback.test';
+insert into habits (id, user_id, name, kind, cadence, start_date) select gen_random_uuid(), id, 'Walk', 'binary', 'daily', current_date - 3 from auth.users where email like '%@rollback.test';
+insert into habit_revisions select id, user_id, start_date, 1, 127 from habits;
+insert into habit_entries (habit_id, user_id, local_date, value) select id, user_id, current_date, 1 from habits;
+select habit_rate('c1111111-1111-1111-1111-111111111111', 'test', 5, interval '1 minute');
+`;
+function habitsAccessCases() {
+  let o = "";
+  const MIG = shapes.join(shapes.migrationFiles());
+  // the client list in the closing grants block is the same list this test expects
+  const block = (read("supabase/migrations/20261220000900_habits_ops.sql").match(/-- BEGIN client_functions([\s\S]*?)-- END client_functions/) || [, ""])[1];
+  const fromBlock = [...block.matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/\s+/g, "")).sort().join(",");
+  o += (fromBlock === CLIENT_FUNCTIONS.map((f) => f.replace(/\s+/g, "")).sort().join(",") ? "t" : "f") + "|grants: the closing grants block's client list equals the test's expected list\n";
+  // (1) twice on a fresh unmarked stub, on one marked production and on one marked staging: the second run changes nothing
+  const twice = [
+    ["unmarked", shapes.production(), MIG],
+    ["marked production", shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" + MIG, MIG],
+    ["marked staging", shapes.stub() + shapes.markStaging() + MIG, MIG]];
+  twice.forEach(([label, first, again], i) => {
+    const T2 = DB + "_tw" + i;
+    asPg(["createdb", T2]);
+    try {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", T2], first);
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", T2], "update habit_config set mode = 'everyone', push_enabled = true;");
+      const d1 = sorted(dump(T2));
+      const e = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", T2], again));
+      const d2 = sorted(dump(T2));
+      const row = one(T2, "select count(*) || ':' || min(mode) || ':' || bool_and(push_enabled) from habit_config");
+      o += (!e && d1 === d2 ? "t" : "f") + `|migrations twice (${label}): the second run succeeds and the schema dump is identical${e ? " " + e.split("\n")[0] : ""}\n`;
+      o += (row === "1:everyone:true" ? "t" : "f") + `|migrations twice (${label}): habit_config keeps one row and a mode set by hand (${row})\n`;
+    } finally { asPg(["dropdb", T2]); }
+  });
+  // (2) the access matrix, grants and fixed checks, on the production build and on the staging build
+  [["production", shapes.production() + MIG], ["staging", STAGING]].forEach(([build, schema]) => {
+    const A = DB + "_ac_" + build;
+    asPg(["createdb", A]);
+    try {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", A], schema);
+      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() +
+        "select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;");
+    } finally { asPg(["dropdb", A]); }
+  });
+  // (3) rollback: every Habits object goes, weight_log/profiles/saved_results rows stay, is_member_id stays; runs twice;
+  // the migrations install Habits again afterwards. On both builds.
+  [["production", shapes.production(), MIG], ["staging", STAGING, shapes.join(FILES)]].forEach(([build, schema, reinstall]) => {
+    const R = DB + "_rb_" + build;
+    asPg(["createdb", R]);
+    try {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", R], schema + SEED);
+      const before = one(R, COUNTS), habitsBefore = one(R, "select count(*) from habit_xp_rewards");
+      const e1 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", R], read("supabase/rollback/habits_down.sql")));
+      const left = one(R, LEFTOVER), after = one(R, COUNTS);
+      const member = one(R, "select to_regprocedure('public.is_member_id(uuid)') is not null and to_regprocedure('public.is_member()') is not null");
+      o += (!e1 && left === "0" ? "t" : "f") + `|[${build}] rollback removes every habit_ table, view, function (habit_status too), XP trigger and habit policy (${left} left)${e1 ? " " + e1.split("\n")[0] : ""}\n`;
+      o += (before === after && before === "10:2:2" && +habitsBefore > 0 ? "t" : "f") + `|[${build}] rollback keeps weight_log/profiles/saved_results rows unchanged (${before} -> ${after})\n`;
+      o += (member === "t" ? "t" : "f") + `|[${build}] rollback keeps is_member_id and is_member (they belong to 20261220000300_members.sql)\n`;
+      const d1 = dump(R);
+      const e2 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", R], read("supabase/rollback/habits_down.sql")));
+      o += (!e2 && dump(R) === d1 ? "t" : "f") + `|[${build}] rollback runs again safely with nothing to undo${e2 ? " " + e2.split("\n")[0] : ""}\n`;
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", R], "insert into weight_log (user_id, logged_on, weight, unit) values ('c1111111-1111-1111-1111-111111111111', current_date - 9, 181, 'lb');");
+      const e3 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", R], reinstall));
+      const back = one(R, "select (select count(*) from habit_config) || ':' || (select count(*) from habits) || ':' || (to_regprocedure('public.habit_status()') is not null)");
+      const expectBack = "1:0:true";
+      o += (!e3 && back === expectBack ? "t" : "f") + `|[${build}] after a rollback the migrations install Habits again, empty (${back})${e3 ? " " + e3.split("\n")[0] : ""}\n`;
+    } finally { asPg(["dropdb", R]); }
+  });
+  return o;
+}
+
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
@@ -112,6 +249,7 @@ try {
   try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
+  out += habitsAccessCases();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}
