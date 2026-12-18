@@ -17,14 +17,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 // four daily habits, nothing logged on `today` (the account's time zone in the stand-in is UTC)
-function seedFor(today, extra) {
+function seedFor(today, extra, weekly) {
   return () => {
     const s = SEEDS.notToday(), st = L.addDays(today, -30);
     const H = (id, name, tpl, icon, kind, unit, qa, so) => ({ id, user_id: "U", name, template: tpl, icon, color: "lavender", kind, unit, quick_add: qa, cadence: "daily", start_date: st,
       archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: so, version: 1 });
     s.habits = [H("h1", "Take creatine", "creatine", "jar", "binary", null, null, 1), H("h2", "Read", "read", "book", "binary", null, null, 2),
       H("h3", "Steps", "steps", "steps", "amount", "steps", 1000, 3), H("h4", "Journal", "journal", "pen", "binary", null, null, 4)];
-    s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : 1, days: 127 }));
+    if (weekly) s.habits.push(Object.assign(H("h5", "Gym", "gym", "dumbbell", "binary", null, null, 5), { cadence: "weekly" }));   // a weekly goal (3 sessions)
+    s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : h.cadence === "weekly" ? 3 : 1, days: 127 }));
     s.habit_entries = (extra || []).map((e) => Object.assign({ user_id: "U", skipped: false, version: 1 }, e));
     s.habit_week_pauses = [];
     return s;
@@ -32,10 +33,11 @@ function seedFor(today, extra) {
 }
 async function open(b, o = {}) {
   const today = o.today || utcDay(o.clockAt != null ? o.clockAt : Date.now());
-  const m = await member(b, Object.assign({ tester: true, reduced: true, seed: seedFor(today, o.entries) }, o));
+  const m = await member(b, Object.assign({ tester: true, reduced: true, seed: seedFor(today, o.entries, o.weekly) }, o));
   if (o.clockAt != null) await m.clock(o.clockAt);
-  await m.page.goto(m.BASE + "/habits/");
-  await m.page.waitForSelector(".mb-hbday", { timeout: 15000 });
+  if (o.init) await m.page.addInitScript(o.init);
+  await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
+  await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
   await sleep(500);
   m.today = today;
   // what the page shows, sampled every 25 ms: toasts, and (when asked) a row's check state and the Daily XP figure
@@ -55,6 +57,7 @@ const entry = (m, id) => m.db.habit_entries.find((e) => e.habit_id === id && e.l
 const calls = (m, fn) => m.log.filter((x) => x.path === "/rest/v1/rpc/" + fn).map((x) => JSON.parse(x.body || "{}"));
 const seen = (p) => p.evaluate(() => window.__seen);
 // a real tap at the control's place on screen (no waiting for it to be "ready", as a finger doesn't)
+async function tapIn(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); await tap(p, loc); }   // (scrolled clear of the tab bar first)
 async function tap(p, loc) { const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
 async function settle(m, ms) { await sleep(ms || 300); await m.page.waitForFunction(() => !document.querySelector(".hb-busy, [aria-busy=true]"), null, { timeout: 10000 }).catch(() => {}); await sleep(200); }
 const conflictToast = (s) => s.toasts.some((t) => /another device/i.test(t));
@@ -138,6 +141,22 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
+  {
+    // a weekly goal on its own page: Log a session, then its "Logged today · Undo" 150 ms later (the tap must not be lost
+    // while the first save is on its way)
+    const m = await open(b, { weekly: true, qs: "?view=habit&habit=h5", wait: "[data-act=session]" }); const p = m.page;
+    m.setLatency("habit_set_done", 600);
+    await tapIn(p, p.locator("[data-act=session]").first()); await sleep(150);
+    const mid = await p.locator("[data-act=session]").first().textContent();
+    await tapIn(p, p.locator("[data-act=session]").first());
+    await settle(m, 1500);
+    const s = await seen(p);
+    ok(/Logged today/.test(mid) && entry(m, "h5").value === 0 && /Log a session/.test(await p.locator("[data-act=session]").first().textContent()), "weekly: Log a session, then Undo 150 ms later: ends not logged (value " + entry(m, "h5").value + ", sent " + JSON.stringify(calls(m, "habit_set_done").map((c) => [c.p_done, c.p_expected_version])) + ")");
+    ok(!conflictToast(s), "weekly log then Undo: no conflict notice");
+    noErrors(m, "weekly log then Undo");
+    await m.ctx.close();
+  }
+
   console.log("2. 'Changed on another device' only for a real second writer");
   {
     const m = await open(b, { entries: [{ habit_id: "h2", local_date: utcDay(Date.now()), value: 0, version: 1 }, { habit_id: "h3", local_date: utcDay(Date.now()), value: 6000, version: 1 }] }); const p = m.page;
@@ -156,6 +175,20 @@ function contrast(fg, bg) {
     s = await seen(p);
     ok(conflictToast(s) && entry(m, "h3").value === 7000 && /7,000/.test(await row(p, "Steps").textContent()), "amount: Edit amount over another device's change shows the notice and the server's 7,000");
     noErrors(m, "real conflicts");
+    await m.ctx.close();
+  }
+
+  {
+    // the same device: Skip today, then the check 150 ms later while the skip is on its way. The check waits for the
+    // skip's answer and uses its version: done, and no false 'Changed on another device'
+    const m = await open(b, { qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }); const p = m.page;
+    m.setLatency("habit_set_skip", 600);
+    await tapIn(p, p.locator("[data-act=skip]").first()); await sleep(150);
+    await tapIn(p, p.locator(".hb-check").first());
+    await settle(m, 1500);
+    const s = await seen(p), e = entry(m, "h1");
+    ok(e.value === 1 && !e.skipped && !conflictToast(s), "Skip today, then the check 150 ms later: ends done, no conflict notice (value " + e.value + ", skipped " + !!e.skipped + ", toasts " + JSON.stringify(s.toasts) + ")");
+    noErrors(m, "skip then check");
     await m.ctx.close();
   }
 
@@ -251,6 +284,42 @@ function contrast(fg, bg) {
       ok(!calls(m, "habit_set_done").some((c) => c.p_date === oldDay), "the tap sent nothing for " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_done")) + ")");
       ok(await p.textContent(".mb-hbdate") === L.longDate(newDay), "and Today moved on to " + await p.textContent(".mb-hbdate"));
       noErrors(m, "tap after midnight");
+      await m.ctx.close();
+    }
+    // (c) the other writes on the old day's rows just after midnight: Unskip, and an Edit amount form opened before it
+    {
+      const m = await open(b, { clockAt: T, sample: false, entries: [{ habit_id: "h1", local_date: oldDay, value: 0, skipped: true }, { habit_id: "h3", local_date: oldDay, value: 2000 }] }); const p = m.page;
+      await row(p, "Steps").locator("[data-act=editamt]").click();
+      await p.fill(".hb-amtedit input", "5000");
+      await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
+      await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
+      await p.click(".hb-amtedit button[type=submit]"); await sleep(1200);
+      ok(!calls(m, "habit_set_amount").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Edit amount saved at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_amount")) + "), Today moved on");
+      await m.ctx.close();
+    }
+    {
+      const m = await open(b, { clockAt: T, sample: false, entries: [{ habit_id: "h1", local_date: oldDay, value: 0, skipped: true }] }); const p = m.page;
+      await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
+      await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
+      const un = p.locator("[data-act=unskip]").first();
+      ok(await un.getAttribute("data-d") === oldDay, "00:00:02, the old day's Unskip still on screen");
+      await tapIn(p, un); await sleep(1200);
+      ok(!calls(m, "habit_set_skip").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Unskip at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_skip")) + "), Today moved on");
+      noErrors(m, "old-day writes after midnight");
+      await m.ctx.close();
+    }
+    // (d) back to the page on a new day: Today moves on and this device's reminder status is checked again, as before
+    {
+      const spy = () => { let hp; Object.defineProperty(window, "HabitPush", { configurable: true, get() { return hp; }, set(v) { const c = v.check; v.check = function () { window.__pushChecks = (window.__pushChecks || 0) + 1; return c.apply(this, arguments); }; hp = v; } }); };
+      const m = await open(b, { clockAt: T, sample: false, init: spy }); const p = m.page;
+      await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
+      await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
+      const n0 = await p.evaluate(() => window.__pushChecks || 0);
+      await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await sleep(1000);
+      const n1 = await p.evaluate(() => window.__pushChecks || 0);
+      ok(n0 > 0 && n1 > n0 && await p.textContent(".mb-hbdate") === L.longDate(newDay), "visible again after midnight: Today moves on and the device check runs again (" + n0 + " -> " + n1 + ")");
+      noErrors(m, "visible on a new day");
       await m.ctx.close();
     }
   }

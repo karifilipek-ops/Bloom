@@ -14,7 +14,7 @@
   var S = { userId: null, email: "", settings: null, today: null, tz: null, habits: [], revs: [], entries: [], pauses: [], ix: {},
     loaded: false, busy: {}, errors: {}, device: { state: "unknown", elsewhere: 0 }, test: null, form: null, formErrors: {}, edit: null,
     progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" }, xp: null,
-    q: {}, known: {}, xpSeq: 0, xpApplied: 0, xpStale: false };
+    q: {}, known: {}, mut: {}, xpSeq: 0, xpApplied: 0, xpStale: false };
   // copy shown by the check-off queue and the midnight rollover
   var COPY_NOT_SAVED = "Not saved. Check your connection.";
   var COPY_NEW_DAY = "It\u2019s a new day. Here\u2019s today\u2019s list.";
@@ -1118,6 +1118,7 @@
     S.busy[k] = true; delete S.errors[k]; render();
     var run = function () {
       var seq = ++S.xpSeq;
+      S.mut[k] = (S.mut[k] || 0) + 1;
       return fn().then(function (res) {
         delete S.busy[k];
         if (res && res.habit_id) {
@@ -1127,10 +1128,12 @@
         }
         if (after) after(res);
         if (res && res.xp) applyXp(res.xp, seq, res); else refreshXp();
+        mutDone(k, res);
         render();
       }, function (e) {
         delete S.busy[k];
         S.errors[k] = { msg: errText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
+        mutDone(k, null);
         render();
       });
     };
@@ -1162,8 +1165,17 @@
   }
   function showQ(Q) { if (S.member) putEntry(shownQ(Q)); }      // the classic layout shows only what the server confirmed
   function dropEntry(id, date) { S.entries = S.entries.filter(function (x) { return !(x.habit_id === id && x.local_date === date); }); reindex(); }
+  // a check-off tapped while another write for the same habit and day (a skip) is on its way waits for its answer,
+  // then goes with that answer's version
+  function mutDone(k, res) {
+    if (S.mut[k] > 1) { S.mut[k]--; return; }
+    delete S.mut[k];
+    var Q = S.q[k]; if (!Q) return;
+    if (res && res.habit_id) Q.confirmed = entryCopy(res);
+    showQ(Q); pump(Q);
+  }
   function pump(Q) {
-    if (Q.inflight) return;
+    if (Q.inflight || S.mut[Q.k]) return;
     if (Q.want !== null) { var want = Q.want; Q.want = null; return send(Q, { fn: "done", want: want }); }
     if (Q.setTo !== null) { var to = Q.setTo; Q.setTo = null; return send(Q, { fn: "amount", value: to }); }
     if (Q.addPend > 0) { var dl = Q.addPend; Q.addPend = 0; return send(Q, { fn: "add", delta: dl, req: uuid() }); }
@@ -1287,7 +1299,7 @@
     }
     var b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
     var act = b.dataset.act, h = b.dataset.h ? habitById(b.dataset.h) : null, d = b.dataset.d;
-    if (act === "done" || act === "undo" || act === "add" || act === "session" || act === "skip") {
+    if (act === "done" || act === "undo" || act === "add" || act === "session" || act === "skip" || act === "unskip") {
       var was = S.today;                                 // past midnight: the day moves on first, and a tap on the old
       if (rollover() && d === was && !q().date) return;  // day's row (still on screen) is not logged to that date
     }
@@ -1364,6 +1376,8 @@
     if (kind === "amount") {
       var h = habitById(f.dataset.h), d = f.dataset.d, v = f.querySelector("input").value.trim();
       if (!/^\d+$/.test(v) || +v > 1000000) { toast("Use a whole number."); return; }
+      var was = S.today;                                 // past midnight: an edit of the old day's row is not saved to it
+      if (rollover() && d === was && !q().date) { S.editAmt = null; return; }
       S.editAmt = null;
       setAmount(h, d, +v);                               // sent with the version of the last answer, after any add on its way
     }
@@ -1479,7 +1493,7 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-act=retry-online]")) { if (navigator.onLine) { onlineBar(); boot(); } } });
   document.addEventListener("visibilitychange", function () {
     rollTimer();
-    if (document.visibilityState === "visible" && S.loaded && !rollover()) refresh().then(function () { render(); checkDevice(); });
+    if (document.visibilityState === "visible" && S.loaded) { if (rollover()) checkDevice(); else refresh().then(function () { render(); checkDevice(); }); }
   });
   rollTimer();
   // the account system (auth.js) tells us when sign-in state is known or changes
