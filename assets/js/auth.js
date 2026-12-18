@@ -7,9 +7,10 @@
 //   but only after the upload succeeded. Works the same for new and existing accounts.
 // - Every save is a snapshot: its own row, never edited.
 // - "Continue with Google" uses Supabase's redirect flow, so it works on preview links and the live site.
-//   Google One Tap is extra, only on bodymath.io / www.bodymath.io, and only after someone taps Save.
-// - In-app browsers (Instagram, TikTok, Facebook) block Google sign-in, so there we hide it and ask people to
-//   open the page in Safari or Chrome instead.
+// - "Continue with email" sends a 6-digit code (never a link: a link opens in Safari, which doesn't have this tab's
+//   pending save). One sign-in component (mountSignIn) draws both on every surface.
+// - In-app browsers (Instagram, TikTok, Facebook, Snapchat, ...) block Google sign-in, so there we hide it and open the
+//   email code form instead.
 // - Analytics never gets an account id, email, name, inputs or results (see analytics.js: cookieless, no identify).
 //
 // The Supabase library (assets/js/vendor/) is only downloaded when it's needed: someone is signed in, is
@@ -17,7 +18,6 @@
 (function () {
   var SUPABASE_URL = "https://ibuoklisbfeomrtjedui.supabase.co";
   var SUPABASE_KEY = "sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD";   // public by design; the database's RLS rules protect the data
-  var GOOGLE_CLIENT_ID = "597421461456-tovsaoo1o4q713pk1kcfv97pfpa82haj.apps.googleusercontent.com";
   var LIB = "/assets/js/vendor/supabase-js-2.119.0.js";
   var TOKEN_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
 
@@ -30,9 +30,18 @@
   var HABITS = /^\/habits\//.test(location.pathname);
   var HENV = window.BM_HABITS_ENV;
   var LIVE_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);   // the public hosts (see layout.js)
+  // In-app browsers: one rule, decided before anything else so every BMAuth object (the stubs too) carries it.
+  // Embedded webviews: Android '; wv)', and iOS WebKit without a 'Safari/' token (WKWebView).
+  var UA = navigator.userAgent || "";
+  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_|Snapchat|LinkedInApp|Pinterest|Barcelona|; wv\)/i.test(UA) ||
+    /\bLine\//.test(UA) || (/iPhone|iPad|iPod/.test(UA) && /AppleWebKit/.test(UA) && !/Safari\//.test(UA));
+  var APP_NAME = !IN_APP ? "" : /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok"
+    : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : /Snapchat/i.test(UA) ? "Snapchat" : /LinkedInApp/i.test(UA) ? "LinkedIn"
+    : /Pinterest/i.test(UA) ? "Pinterest" : /Barcelona/i.test(UA) ? "Threads" : /\bLine\//.test(UA) ? "LINE" : "this app";
+  function stub() { return { enabled: false, user: function () { return null; }, inApp: IN_APP, appName: APP_NAME }; }
   var STAGING = !LIVE_HOST && !!(HENV && HENV.enabled && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") && HENV.supabaseUrl !== SUPABASE_URL);
   if (HABITS && !STAGING) {
-    window.BMAuth = { enabled: false, user: function () { return null; } };
+    window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;
   }
@@ -45,7 +54,7 @@
   // without a staging database has accounts off, and never contacts either project.
   if (!LIVE_HOST && !STAGING) {
     window.BM_ACCOUNTS_ON = false;
-    window.BMAuth = { enabled: false, user: function () { return null; } };
+    window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     console.info("Bodymath: accounts are off on this host (no staging database configured).");
     return;
@@ -74,18 +83,12 @@
   var calculator = CALCULATORS[page] || null;
   if (calculator && !NAME_OK.test(calculator)) calculator = null;
 
-  var UA = navigator.userAgent || "";
-  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
-  var APP_NAME = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok"
-    : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : "this app";
-  var ONE_TAP_HOST = /^(www\.)?bodymath\.io$/.test(location.hostname);
-
   // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
   var accountsOn = window.BM_ACCOUNTS_ON;
   if (accountsOn === undefined) accountsOn = !LIVE_HOST;   // a page without layout.js (the same rule as layout.js)
   if (HABITS) accountsOn = true;                       // already checked above: staging settings are present
   if (!accountsOn) {
-    window.BMAuth = { enabled: false, user: function () { return null; } };
+    window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;                                            // nothing else from this file runs: no UI, no Supabase, no Google
   }
@@ -115,8 +118,8 @@
   var params = new URLSearchParams(location.search);
   var oauth = null;
   try { oauth = JSON.parse(sessionStorage.getItem("bm.oauth") || "null"); sessionStorage.removeItem("bm.oauth"); } catch (e) {}
-  if (!oauth && (params.has("code") || params.has("error_description"))) {
-    oauth = { code: params.get("code"), error: params.get("error_description") };
+  if (!oauth && (params.has("code") || params.has("error") || params.has("error_code") || params.has("error_description"))) {
+    oauth = { code: params.get("code"), error: params.get("error"), error_code: params.get("error_code"), error_description: params.get("error_description") };
     ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { params.delete(k); });
     var qs = params.toString();
     history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
@@ -129,7 +132,7 @@
     sbP = new Promise(function (res, rej) {
       if (window.supabase && window.supabase.createClient) return res();
       var s = document.createElement("script");
-      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; rej(new Error("Couldn't load sign-in")); };
+      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; var e = new Error("Couldn't load sign-in"); e.load = true; rej(e); };
       document.head.appendChild(s);
     }).then(function () {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -385,8 +388,6 @@
           card.dataset.cid = uuid(); card.dataset.at = new Date().toISOString();
           save(card);
         }
-        if (b.dataset.act === "google") googleSignIn();
-        if (b.dataset.act === "copy") copyLink(b);
         if (b.dataset.act === "recalc") { var f = document.getElementById("form"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
       });
       cards.push(card);
@@ -495,26 +496,32 @@
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
   var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm-bar", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", creatine: "creatine", diet_length: "diet" };
+  // The sign-in sheet after Save while signed out. The result waits in bm.saveQueue. Closing the sheet drops it only
+  // before sign-in started ('Maybe later', X or Escape at the email step); once a code was sent, closing keeps it
+  // queued and the card says how to finish; after a verified code the sheet closes itself and the upload runs.
   function saveSheet(card, row) {
     var w = words(), M = window.BMMembers;
     var body = '<div class="bm-chip"><img src="/assets/icons/' + ICONS[calculator] + '.png" alt=""><span>' + esc(chipValue(card)) + "</span><small>" + esc(w[2]) + "</small></div>" +
-      (IN_APP ? '<p class="mb-body">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Copy the link and open it in Safari or Chrome, then save again there. This result isn&rsquo;t carried over.</p>' +
-        '<button type="button" class="mb-btn" data-act="copy">Copy link</button>'
-        : '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (calculator === "tdee" || calculator === "protein" ? "goal" : "result") + ' on all your devices.</p>' +
-        '<button type="button" class="bm-google bm-google-wide" data-act="google">' + G_LOGO + "<span>Continue with Google</span></button>") +
+      '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (calculator === "tdee" || calculator === "protein" ? "goal" : "result") + ' on all your devices.</p>' +
+      '<div class="bm-si-host"></div>' +
       '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
-    var signed = false;
+    var signed = null, verified = false, si = null;
     var sh = M.sheet(body, { title: w[1], onClose: function () {
-      if (signed) return;                                // on the way to Google: keep the pending save
+      if (si) { si.destroy(); si = null; }
+      if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
+      if (signed === "email" && em.step === 2 && !user) {  // a code is on its way: keep it, and say how to finish
+        card._finish = true; card.dataset.state = "local"; drawCard(card); return;
+      }
       var left = queue().filter(function (x) { return x.client_id !== row.client_id; });   // cancelled: nothing pending, back to the result
       if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
       card.dataset.state = "idle"; drawCard(card);
     } });
+    si = mountSignIn(sh.el.querySelector(".bm-si-host"), { context: "save",
+      onStart: function (how) { signed = how; },
+      onDone: function () { verified = true; card._finish = false; card.dataset.state = "saving"; drawCard(card); sh.close(); } });
     sh.el.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
       if (b.dataset.act === "later") sh.close();
-      if (b.dataset.act === "copy") copyLink(b);
-      if (b.dataset.act === "google") { signed = true; googleSignIn(); }
     });
   }
   function justSaved(cid) {                              // the profile briefly highlights the saved value once, for this account
@@ -558,15 +565,9 @@
     } else if (st === "saving") {
       html = '<div class="bm-save-k">Saving&hellip;</div><p>One second.</p>';
     } else if (st === "local") {
-      html = '<div class="bm-save-k">Saved on this device</div>' +
-        (IN_APP
-          ? '<p>To keep it in your profile, open this page in Safari or Chrome and sign in there. Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser.</p>' +
-            '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="copy">Copy link</button></div>'
-          : '<p>Sign in to keep it in your profile. It&rsquo;s free.</p>' +
-            '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+      html = '<div class="bm-save-k">Saved on this device</div><p>Sign in to keep it in your profile. It&rsquo;s free.</p><div class="bm-si-host"></div>';
     } else if (st === "nolocal") {
-      html = '<div class="bm-save-k">Sign in to save this</div><p>This browser isn&rsquo;t letting the page keep a copy on this device, so sign in to save it to your profile.</p>' +
-        (IN_APP ? '' : '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+      html = '<div class="bm-save-k">Sign in to save this</div><p>This browser isn&rsquo;t letting the page keep a copy on this device, so sign in to save it to your profile.</p><div class="bm-si-host"></div>';
     } else if (st === "error") {
       var kept = queue().some(function (x) { return x.client_id === cid; });
       html = '<div class="bm-save-k">Couldn&rsquo;t save just now</div><p>' + (kept ? "It&rsquo;s kept on this device and will upload next time. You can also try again." : "Nothing was saved. Check your connection and try again.") + '</p>' +
@@ -576,6 +577,8 @@
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
     }
     card.innerHTML = html;
+    var host = card.querySelector(".bm-si-host");
+    if (host) mountSignIn(host, { context: "save" });
   }
 
   function drawBeta(card) {
@@ -601,7 +604,7 @@
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
-    else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">Sign in to finish saving. It&rsquo;s free.</p>';
+    else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">' + (card._finish ? "Finish signing in to save this result." : "Sign in to finish saving. It&rsquo;s free.") + "</p>";
     else html = btn(w[0], "save") + (user ? "" : '<p class="bm-save-free">Free with a Bodymath account</p>');
     card.innerHTML = html;
   }
@@ -638,18 +641,18 @@
     }
     card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
     if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); return; }
-    if (!IN_APP) {
-      client().catch(function () {});                     // warm up so "Continue with Google" is instant
-      oneTap();
-    }
+    if (!IN_APP) client().catch(function () {});          // warm up so "Continue with Google" is instant
   }
 
+  // Google sign-in is Supabase's redirect flow only. The privacy page says this site keeps nothing in the browser for
+  // third parties: that statement must change before Google One Tap or any other third-party widget is added here.
   function googleSignIn() {
     if (IN_APP) return;
     rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
-    }).then(function (r) { if (r && r.error) throw r.error; }).catch(function () {
+    }).then(function (r) { if (r && r.error) throw r.error; }).catch(function (e) {
+      if (e && e.load) report({ method: "google", step: "load", status: 0 });
       toast("Sign-in didn't start. Check your connection and try again.");
     });
   }
@@ -661,52 +664,202 @@
     else window.prompt("Copy this link:", url);
   }
 
-  // ---------- Google One Tap (bodymath.io only, after Save) ----------
-  var tapShown = false;
-  function oneTap() {
-    if (!ONE_TAP_HOST || IN_APP || tapShown || user) return;
-    tapShown = true;
-    var raw = uuid() + uuid();
-    var hashP = crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return (x + 256).toString(16).slice(1); }).join("");
+  // ---------- the sign-in component: Google plus a 6-digit email code, the same on every surface ----------
+  // BMAuth.mountSignIn(container, { context: "menu"|"save"|"panel"|"weight"|"habits", note, onStart(method), onDone() })
+  // draws it into container and returns { el, destroy }. The email flow's state lives here, not in the surface, so a
+  // re-render (an auth event, a page redraw, a cold Supabase client firing INITIAL_SESSION) never loses step 2.
+  // Codes only: never a link (a link opens in Safari, without this tab's pending save or sign-in verifier).
+  var SI = {
+    inApp: function () { return "Google sign-in doesn\u2019t work inside " + APP_NAME + "\u2019s browser. Sign in with your email instead: we\u2019ll send you a 6-digit code."; },
+    badCode: "That code didn\u2019t work or has expired. Check it, or send a new one.",
+    tooMany: "Too many tries. Wait a minute, then send a new code.",
+    paused: "New sign-ups are paused right now. The calculators are still free, and your result is kept on this device.",
+    network: "Couldn\u2019t reach Bodymath. Check your connection and try again.",
+    other: "Sign-in didn\u2019t finish. Try again.",
+    noEmail: "Enter your email address.",
+    noCode: "Enter the 6-digit code from the email.",
+    cancelled: "Sign-in was cancelled.",
+    oauthOther: "Sign-in didn\u2019t finish. Try again, or sign in with your email."
+  };
+  var SEND_WAIT = 60000;                                  // Supabase's per-address wait between two codes
+  var em = { step: 1, email: "", draft: "", code: "", open: IN_APP, busy: false, error: "", cool: {}, announce: "" };
+  var mounts = [], siSeq = 0, siTick = 0;
+  function report(d) { try { if (window.BMReport) window.BMReport("signin", d); } catch (e) {} }   // never the email or the code
+  // The legal line's age and links come only from assets/js/legal.js (loaded here when the page doesn't have it).
+  function legalReady() {
+    if (window.BMLegal || document.querySelector('script[data-bm-legal]')) return;
+    var s = document.createElement("script");
+    s.src = "/assets/js/legal.js"; s.async = true; s.setAttribute("data-bm-legal", "1");
+    s.onload = function () { mounts.forEach(siRender); };
+    document.head.appendChild(s);
+  }
+  function legalHTML() {
+    var L = window.BMLegal;
+    if (!L) return "";
+    return '<p class="bm-legal">By continuing you confirm you&rsquo;re ' + esc(L.MIN_AGE) + ' or older and agree to <span class="bm-legal-links">the <a href="' + esc(L.TERMS_URL) +
+      '">Terms</a> and <a href="' + esc(L.PRIVACY_URL) + '">Privacy Policy</a>.</span></p>';
+  }
+  function emailCode(email) {
+    return client().then(function (c) { return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }); })
+      .then(function (r) { if (r && r.error) throw r.error; return r && r.data; });
+  }
+  function verifyCode(email, code) {
+    return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "email" }); })
+      .then(function (r) { if (r && r.error) throw r.error; return r && r.data; });
+  }
+  // OTP errors -> copy. Supabase answers disabled sign-ups with 422 signup_disabled / otp_disabled or the message
+  // "Signups not allowed for otp". Failures that aren't the person's (429, 5xx, network, the library not loading) are reported.
+  function otpError(e, step) {
+    var st = +(e && e.status) || 0, code = String(e && (e.code || e.error_code) || ""), msg = String(e && (e.message || e.msg) || "");
+    var kind = null;
+    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(e) : null; } catch (x) {}
+    if ((st === 422 && (code === "signup_disabled" || code === "otp_disabled")) || /signups? not allowed/i.test(msg)) return SI.paused;
+    var rep = function () { report({ method: "email", step: step === "verify" ? "otp_verify" : "otp_send", status: st }); };
+    if (st === 429 || /rate_limit/.test(code)) { rep(); return SI.tooMany; }
+    if (!st || (e && e.load) || kind === "offline") { rep(); return SI.network; }
+    if (st >= 500) { rep(); return SI.other; }
+    if (step === "verify") return SI.badCode;            // otp_expired, an invalid code: the person's, not reported
+    return SI.other;
+  }
+  function coolLeft(email) { var t = em.cool[String(email || "").trim().toLowerCase()]; return t ? Math.max(0, t - Date.now()) : 0; }
+  function mmss(ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function siHTML(m) {
+    var id = "bm-si-" + m.id, h = "", open = IN_APP || em.open || em.step === 2;
+    if (IN_APP) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";
+    else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
+    if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
+      '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
+    if (open) {
+      var err = em.error ? ' aria-invalid="true"' : "";
+      h += '<div class="bm-si-form" id="' + id + '-f" role="group" aria-label="Sign in with email">';
+      if (em.step === 1) {
+        h += '<label class="bm-si-label" for="' + id + '-e">Email</label>' +
+          '<input class="bm-si-input" id="' + id + '-e" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.draft) + '">' +
+          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
+          '<button type="button" class="bm-si-go" data-si="send"' + (em.busy ? ' aria-disabled="true"' : "") + ">Send code</button>";
+      } else {
+        h += '<p class="bm-si-sent">We sent a 6-digit code to <b>' + esc(em.email) + "</b>.</p>" +
+          '<label class="bm-si-label" for="' + id + '-c">Code</label>' +
+          '<input class="bm-si-input bm-si-code" id="' + id + '-c" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" enterkeyhint="go" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.code) + '">' +
+          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
+          '<button type="button" class="bm-si-go" data-si="verify"' + (em.busy ? ' aria-disabled="true"' : "") + ">" + (em.busy ? "Checking&hellip;" : "Verify") + "</button>" +
+          '<div class="bm-si-more"><button type="button" class="bm-si-link" data-si="change">Use a different email</button>' +
+          '<button type="button" class="bm-si-link" data-si="resend">Send a new code</button></div>';
+      }
+      h += "</div>";
+    }
+    if (IN_APP) h += '<p class="bm-si-copy"><button type="button" class="bm-si-link" data-si="copy">Copy link</button></p>';
+    return h + legalHTML();
+  }
+  // the send buttons' wait, updated in place every second (no redraw, so typing and focus are never disturbed)
+  function siTimers() {
+    mounts.forEach(function (m) {
+      var go = m.body.querySelector('[data-si="send"]'), rs = m.body.querySelector('[data-si="resend"]'), left;
+      if (go) { left = coolLeft(em.draft); go.disabled = left > 0; go.innerHTML = em.busy ? "Sending&hellip;" : left ? "Send code (" + mmss(left) + ")" : "Send code"; }
+      if (rs) { left = coolLeft(em.email); rs.disabled = left > 0 || em.busy; rs.textContent = left ? "Send a new code (" + mmss(left) + ")" : "Send a new code"; }
     });
-    var gsiP = new Promise(function (res, rej) {
-      if (window.google && window.google.accounts && window.google.accounts.id) return res();
-      var s = document.createElement("script");
-      s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
+    var now = Date.now(), any = mounts.length && Object.keys(em.cool).some(function (k) { return em.cool[k] > now; });
+    if (any && !siTick) siTick = setInterval(siTimers, 1000);
+    if (!any && siTick) { clearInterval(siTick); siTick = 0; }
+  }
+  function siRender(m) {
+    var a = document.activeElement, key = null, sel = null;
+    if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
+    m.body.innerHTML = siHTML(m);
+    siTimers();
+    var want = m.focus || key; m.focus = null;
+    if (!want) return;
+    var t = m.body.querySelector('[data-si="' + want + '"], [name="' + want + '"]');
+    if (!t || t.disabled) t = m.body.querySelector(".bm-si-input");
+    if (!t) return;
+    t.focus({ preventScroll: true });
+    if (sel && t === m.body.querySelector('[name="' + key + '"]') && sel[0] != null) try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {}
+  }
+  function siAll() {
+    mounts = mounts.filter(function (m) { return m.root.isConnected; });
+    mounts.forEach(siRender);
+    if (em.announce) { var say = em.announce; em.announce = ""; mounts.forEach(function (m) { m.status.textContent = say; }); }
+  }
+  function siSend(m, email) {
+    email = String(email || "").trim();
+    if (em.busy) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { em.error = SI.noEmail; m.focus = "email"; siAll(); return; }
+    if (coolLeft(email) > 0) return;
+    em.busy = true; em.error = ""; siAll();
+    emailCode(email).then(function () {
+      em.busy = false; em.step = 2; em.email = email; em.code = ""; em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;
+      em.announce = "Code sent. Enter the 6-digit code from the email.";
+      m.focus = "code"; siAll();
+      if (m.o.onStart) m.o.onStart("email");
+    }, function (e) {
+      em.busy = false; em.error = otpError(e, "send");
+      if (+(e && e.status) > 0) em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;   // the server saw it: its per-address wait applies
+      siAll();
     });
-    Promise.all([hashP, gsiP, client()]).then(function (v) {
-      window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        nonce: v[0],                                      // Google gets the hash; Supabase gets the raw nonce to check it
-        use_fedcm_for_prompt: true,
-        itp_support: true,
-        cancel_on_tap_outside: true,
-        callback: function (resp) {
-          v[2].auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: raw }).then(function (r) {
-            if (r.error) toast("Sign-in didn't work. Try Continue with Google.");
-          });
-        }
-      });
-      window.google.accounts.id.prompt();
-    }).catch(function () { /* One Tap is a bonus; the Google button still works */ });
+  }
+  function siVerify(m) {
+    var code = String(em.code || "").replace(/\D/g, "");
+    if (em.busy) return;
+    if (code.length < 6) { em.error = SI.noCode; m.focus = "code"; siAll(); return; }
+    em.busy = true; em.error = ""; siAll();
+    verifyCode(em.email, code).then(function () {
+      if (!user) signingIn = true;                        // the session is saved; onAuth picks it up in a moment
+      em.busy = false; em.step = 1; em.email = ""; em.code = ""; em.draft = ""; em.open = IN_APP; em.error = "";
+      em.announce = "Signed in.";
+      siAll();
+      if (m.o.onDone) m.o.onDone();
+    }, function (e) {
+      em.busy = false; em.error = otpError(e, "verify"); m.focus = "code"; siAll();
+    });
+  }
+  function mountSignIn(container, o) {
+    var m = { id: ++siSeq, o: o || {}, root: el("div", "bm-signin ph-no-capture"), focus: null };
+    m.root.setAttribute("data-context", m.o.context || "panel");
+    m.body = el("div", "bm-si-body"); m.status = el("p", "sr-only"); m.status.setAttribute("role", "status");
+    m.root.appendChild(m.body); m.root.appendChild(m.status);
+    container.appendChild(m.root);
+    m.root.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-si]");
+      if (!b || b.tagName !== "BUTTON" || b.disabled) return;
+      e.preventDefault();                                 // a card's component sits inside the calculator form
+      var act = b.getAttribute("data-si");
+      if (b.getAttribute("aria-disabled") === "true") return;
+      if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
+      if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; siAll(); }
+      if (act === "send") siSend(m, em.draft);
+      if (act === "verify") siVerify(m);
+      if (act === "resend") { m.focus = "code"; siSend(m, em.email); }
+      if (act === "change") { em.step = 1; em.draft = em.email; em.code = ""; em.error = ""; m.focus = "email"; siAll(); }
+      if (act === "copy") copyLink(b);
+    });
+    m.root.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.name === "email") em.draft = t.value;
+      else if (t.name === "code") { var d = t.value.replace(/\D/g, "").slice(0, 10); if (d !== t.value) t.value = d; em.code = d; }
+      else return;
+      if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
+      siTimers();
+    });
+    m.root.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || !e.target.name) return;
+      e.preventDefault();                                 // never submits the page's own form
+      if (e.target.name === "email") siSend(m, em.draft);
+      if (e.target.name === "code") siVerify(m);
+    });
+    mounts.push(m);
+    legalReady();
+    siRender(m);
+    return { el: m.root, destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); siTimers(); } };
   }
 
   // ---------- top right: "sign in" when signed out, their initial when signed in ----------
-  var acct = null, authKnown = !get(TOKEN_KEY);           // with a stored session, wait to hear if it's still valid
-  function signInHTML() {
-    return IN_APP
-      ? '<p class="bm-acct-note">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Open this page in Safari or Chrome to sign in.</p>' +
-        '<button type="button" class="bm-acct-out" data-act="copy">Copy link</button>'
-      : '<p class="bm-acct-note">' + (HABITS ? "Sign in to use the Habits test." : "Sign in to see and save results to your profile.") + '</p>' +
-        '<button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button>';
-  }
+  // Redrawn only when the signed-in account actually changes, so an auth event never resets the open menu.
+  var acct = null, authKnown = !get(TOKEN_KEY), acctShown = null, acctSignIn = null;   // with a stored session, wait to hear if it's still valid
   function renderAccount() {
     if (!authKnown) return;
     if (!acct) {
       acct = el("div", "bm-acct ph-no-capture");
-      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-haspopup="true"></button><div class="bm-acct-menu" hidden></div>';
+      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu"></button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
       document.body.appendChild(acct);
       var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
       acct.open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
@@ -715,13 +868,16 @@
         if (menu.hidden && !user && !IN_APP) client().catch(function () {});   // warm up so the Google button is instant
         acct.open(menu.hidden);
       });
-      document.addEventListener("click", function (e) { if (acct && !acct.contains(e.target)) acct.open(false); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && acct) acct.open(false); });
+      // a click outside closes it (by the event's path: a control inside may have been redrawn by then)
+      document.addEventListener("click", function (e) { if (acct && (e.composedPath ? e.composedPath() : [e.target]).indexOf(acct) < 0 && !acct.contains(e.target)) acct.open(false); });
+      // Escape closes it and gives focus back to the button, only when it was open
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && acct && !menu.hidden) { acct.open(false); btn.focus(); } });
+      // focus moving to something else on the page closes it; switching apps (blur, a hidden tab) never does,
+      // so the code screen is still there after fetching the code from Mail
+      acct.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t.nodeType === 1 && !acct.contains(t)) acct.open(false); });
       menu.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("button");
         if (!b) return;
-        if (b.dataset.act === "google") googleSignIn();
-        if (b.dataset.act === "copy") copyLink(b);
         if (b.dataset.act === "out") {
           acct.open(false);
           var before = HABITS && window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : Promise.resolve();
@@ -730,7 +886,11 @@
         }
       });
     }
+    var shown = user ? "in:" + user.id + ":" + (user.email || "") : "out";
+    if (shown === acctShown) return;
+    acctShown = shown;
     var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
+    if (acctSignIn) { acctSignIn.destroy(); acctSignIn = null; }
     acct.classList.toggle("in", !!user);
     if (user) {
       var email = user.email || "";
@@ -742,7 +902,8 @@
     } else {
       btn.textContent = "sign in";
       btn.removeAttribute("aria-label");
-      menu.innerHTML = signInHTML();
+      menu.innerHTML = "";
+      acctSignIn = mountSignIn(menu, { context: "menu", note: HABITS ? "Sign in to use the Habits test." : "Sign in to see and save results to your profile." });
     }
   }
 
@@ -921,12 +1082,20 @@
   // Load Supabase now only if it has something to do.
   function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
   function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
+  // Coming back from Google with an error, in this order: disabled sign-ups get the paused copy; access_denied alone
+  // (they pressed Cancel) is "cancelled"; anything else didn't finish, and is reported.
+  function oauthMessage(o) {
+    if (o.error_code === "signup_disabled" || /signups? not allowed/i.test(o.error_description || "")) return SI.paused;
+    if (o.error === "access_denied") return SI.cancelled + keptNote();
+    report({ method: "google", step: "oauth_return", status: 0 });
+    return SI.oauthOther + keptNote();
+  }
   if (oauth && oauth.code) {
     client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
-      if (r.error) signInFailed("Sign-in didn't finish." + keptNote());
-    }).catch(function () { signInFailed("Sign-in didn't finish." + keptNote()); });
-  } else if (oauth && oauth.error) {
-    toast("Sign-in was cancelled." + keptNote());
+      if (r.error) { report({ method: "google", step: "oauth_exchange", status: +r.error.status || 0 }); signInFailed(SI.oauthOther + keptNote()); }
+    }).catch(function (e) { report({ method: "google", step: e && e.load ? "load" : "oauth_exchange", status: 0 }); signInFailed(SI.oauthOther + keptNote()); });
+  } else if (oauth && (oauth.error || oauth.error_code || oauth.error_description)) {
+    toast(oauthMessage(oauth));
   }
   // The calculator page's own script runs after this file may have loaded, so wait for it before refilling the form.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(resumePlace, 0); });
@@ -949,7 +1118,9 @@
       return String(n).slice(0, 40);
     },
     client: client,
-    signInHTML: signInHTML,
+    mountSignIn: mountSignIn,                            // the only sign-in UI (menu, save sheet, profile panels, weight)
+    emailCode: emailCode,                                // a 6-digit code by email (never a link)
+    verifyCode: verifyCode,
     signIn: googleSignIn,
     copyLink: copyLink,
     toast: toast,
@@ -967,6 +1138,7 @@
     skipWeighins: function () { del(W_LOCAL); del(W_SET); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,
+    appName: APP_NAME,
     queue: queue,
     calculator: calculator
   };

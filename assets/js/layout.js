@@ -9,7 +9,7 @@
   // The public hosts: the live site and the production deployment's own alias. Production Supabase is used only
   // there. Every copy of this host rule must agree, and tests/hosts.test.js checks that they do:
   //   assets/js/layout.js   BM_PUBLIC_HOST (here)
-  //   assets/js/auth.js     LIVE_HOST (and ONE_TAP_HOST, bodymath.io only, until One Tap is removed)
+  //   assets/js/auth.js     LIVE_HOST (its only host rule)
   //   assets/js/members.js  early() fallback for pages that load it before this file
   //   habits/demo/index.html, api/_lib/habits.mjs PRODUCTION_HOSTS (these two also list the legacy trainbloom.com)
   window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
@@ -54,8 +54,9 @@
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
   // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
   var qp = new URLSearchParams(location.search);
-  if (qp.has("code") || qp.has("error_description")) {
-    try { sessionStorage.setItem("bm.oauth", JSON.stringify({ code: qp.get("code"), error: qp.get("error_description") })); } catch (e) {}
+  // An error return can carry only ?error= or ?error_code= (disabled sign-ups: error=access_denied&error_code=signup_disabled).
+  if (qp.has("code") || qp.has("error") || qp.has("error_code") || qp.has("error_description")) {
+    try { sessionStorage.setItem("bm.oauth", JSON.stringify({ code: qp.get("code"), error: qp.get("error"), error_code: qp.get("error_code"), error_description: qp.get("error_description") })); } catch (e) {}
     ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { qp.delete(k); });
     var rest = qp.toString();
     history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
@@ -195,7 +196,7 @@
     window.addEventListener("pageswap", function () { setOpen(false); });
     window.addEventListener("pagehide", function () { setOpen(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { setOpen(false); toggle.focus(); }
+      if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); toggle.focus(); }   // only when the menu is open: never pull focus out of a field or sheet
     });
     }
   }

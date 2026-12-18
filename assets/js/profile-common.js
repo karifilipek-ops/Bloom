@@ -38,15 +38,15 @@
     root.innerHTML = '<div class="pf-box pf-center"><p>Profiles aren&rsquo;t available yet.</p>' +
       '<p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>';
   }
+  // The sign-in panel (profile, character, photos): BMAuth.mountSignIn inside it. Asked again while still signed out
+  // (every auth event redraws these pages), it keeps the panel already there, so the email step is never reset.
   function signInPanel(root, A, title) {
-    root.innerHTML = '<div class="pf-box pf-center pf-signin"><h2>' + esc(title) + "</h2>" + A.signInHTML() + "</div>";
+    var have = root.querySelector(":scope > .pf-signin");
+    if (have && have.getAttribute("data-title") === title && have.querySelector(".bm-signin")) return;
+    root.innerHTML = '<div class="pf-box pf-center pf-signin"><h2>' + esc(title) + "</h2></div>";
     var box = root.querySelector(".pf-signin");
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button");
-      if (!b) return;
-      if (b.dataset.act === "google") A.signIn();
-      if (b.dataset.act === "copy") A.copyLink(b);
-    });
+    box.setAttribute("data-title", title);
+    if (A.mountSignIn) A.mountSignIn(box, { context: "panel" });
   }
   function loading(root, text) {
     if (window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root)) return;   // the last view stays until the real one is ready

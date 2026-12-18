@@ -2,8 +2,8 @@
 //   node tests/hosts.test.js
 // The canonical public set is {bodymath.io, www.bodymath.io, trainbloom-calculators.vercel.app}. Production Supabase
 // is used only there. The only extra hosts allowed anywhere are the legacy redirect hosts {trainbloom.com,
-// www.trainbloom.com}, and only in habits/demo/index.html and api/_lib/habits.mjs. The only narrower rule allowed is
-// auth.js ONE_TAP_HOST (exactly bodymath.io and www.bodymath.io), and only while it exists.
+// www.trainbloom.com}, and only in habits/demo/index.html and api/_lib/habits.mjs. No narrower rule is allowed: Google
+// One Tap and its ONE_TAP_HOST were removed (P1), so auth.js has exactly one host rule, LIVE_HOST.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -54,15 +54,8 @@ console.log("every host rule is a named one, and they agree");
 const files = ["assets/js/layout.js", "assets/js/auth.js", "assets/js/members.js", "habits/demo/index.html", "api/_lib/habits.mjs"];
 const all = files.flatMap(rules);
 const authSrc = read("assets/js/auth.js");
-const hasOneTap = /\bONE_TAP_HOST\b/.test(authSrc);
 for (const r of all) {
   const named = NAMED.find(([f, re]) => f === r.file && re.test(r.text));
-  const oneTap = r.file === "assets/js/auth.js" && /ONE_TAP_HOST\s*=/.test(r.text);
-  if (oneTap) {
-    ok(PUBLIC.slice(0, 2).every((h) => r.test(h)), `${r.file}:${r.line} ONE_TAP_HOST accepts bodymath.io and www.bodymath.io`);
-    ok(![PUBLIC[2], ...LEGACY, ...REJECT].some((h) => r.test(h)), `${r.file}:${r.line} ONE_TAP_HOST rejects the alias and every other host`);
-    continue;
-  }
   ok(!!named, `${r.file}:${r.line} is a named rule (${r.src.slice(0, 60)})`);
   if (!named) continue;
   const extra = named[2];
@@ -73,9 +66,9 @@ for (const r of all) {
   ok(legacy.every((h) => extra.includes(h)), `${r.file}:${r.line} accepts no legacy host unless allowed here` + (legacy.length ? " (" + legacy.join(", ") + ")" : ""));
 }
 for (const [f, re] of NAMED) ok(all.some((r) => r.file === f && re.test(r.text)), `${f} has its named rule`);
-if (!hasOneTap) console.log("  ONE_TAP_HOST absent (P1)");
 const authRules = all.filter((r) => r.file === "assets/js/auth.js");
-ok(authRules.length === (hasOneTap ? 2 : 1), `auth.js has exactly ${hasOneTap ? "LIVE_HOST and ONE_TAP_HOST" : "one host rule, LIVE_HOST"} (found ${authRules.length})`);
+ok(authRules.length === 1, `auth.js has exactly one host rule, LIVE_HOST (found ${authRules.length})`);
+ok(!/\bONE_TAP_HOST\b/.test(authSrc), "auth.js has no ONE_TAP_HOST (One Tap removed, P1)");
 
 console.log("no URL override is left");
 const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n")
