@@ -145,6 +145,21 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     await s.ctx.close();
   }
 
+  console.log("4c. A URL-encoded email and a relative path's query inside a message are scrubbed");
+  {
+    const s = await plainCtx(b);
+    await inject(s.ctx, "/creatine-calculator/", '<script>throw new Error("Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5");</script>' +
+      '<script>Promise.reject(new Error("GET (/api/x#JOHN%40X.COM) failed"));</script>');
+    await s.page.goto(BASE + "/creatine-calculator/"); await sleep(2000);
+    leaks.push(...s.got);
+    const msgs = s.got.map((g) => g.body.message);
+    console.log("    messages:", JSON.stringify(msgs));
+    ok(msgs.includes("Error: Failed /rest/v1/profiles"), "'Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5' arrives as 'Error: Failed /rest/v1/profiles'");
+    ok(msgs.includes("GET (/api/x) failed"), "a hash on a relative path in brackets is dropped too (upper-case %40)");
+    ok(s.got.every((g) => !/john|%40|@|email=|id=eq/i.test(g.raw)), "no beacon carries the encoded email or the query");
+    await s.ctx.close();
+  }
+
   console.log("5. analytics.js registers no error or unhandledrejection listener (calculator page, real PostHog library)");
   {
     let DIST = null; try { DIST = path.dirname(require.resolve("posthog-js/dist/array.js")); } catch (e) {}

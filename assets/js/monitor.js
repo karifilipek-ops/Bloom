@@ -29,8 +29,8 @@
 //              code?: string <= 40 }. Any other key, and any value that isn't a short scalar, is dropped.
 // The server adds release, env and the browser family from its own request headers.
 //
-// Scrubbing (message and detail strings): email addresses -> "[email]"; UUIDs -> "[id]"; runs of more than 6 digits
-// -> "[n]"; URLs keep only origin + path; long token-like strings (32+ letters/digits) -> "[token]"; cut to 200.
+// Scrubbing (message and detail strings): email addresses (also URL-encoded, %40) -> "[email]"; UUIDs -> "[id]"; runs
+// of more than 6 digits -> "[n]"; URLs keep only origin + path, and a relative path ("/rest/v1/x?a=b") only the path; long token-like strings (32+ letters/digits) -> "[token]"; cut to 200.
 // No input values, habit names or user ids are ever read: only the error text the browser gives.
 // Limits: at most 5 reports per page load; the same kind + message + source + line is sent once.
 (function () {
@@ -41,8 +41,10 @@
 
   function scrub(s, max) {
     s = String(s == null ? "" : s);
+    s = s.replace(/%40/gi, "@");                                 // a URL-encoded email is still an email
     s = s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email]");
     s = s.replace(/\b(https?:\/\/[^\s?#'"<>)]+)[?#][^\s'"<>)]*/g, "$1");
+    s = s.replace(/(^|[\s'"(=:])(\/[^\s?#'"<>)]*)[?#][^\s'"<>)]*/g, "$1$2");   // a relative path keeps no query or hash
     s = s.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "[id]");
     s = s.replace(/[A-Za-z0-9_-]{32,}/g, function (t) { return /^[a-z_]+$/.test(t) ? t : "[token]"; });
     s = s.replace(/\d{7,}/g, "[n]");

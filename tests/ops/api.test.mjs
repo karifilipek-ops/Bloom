@@ -121,6 +121,13 @@ try {
     "a beacon from /Profile_X/ is stored with area 'profile_x' whatever area the browser sent ('Bad Area', 'habits', a number, null): 4 rows");
   r = await report.POST(beacon({ ...valid, message: "home check", path: "/", area: "profile" }));
   ok(sql("select area from ops.client_errors where message = 'home check'") === "home", "a beacon from / is stored with area 'home' (client said 'profile')");
+  // URL-encoded emails and queries inside a message are scrubbed too.
+  r = await report.POST(beacon({ ...valid, message: "Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5", detail: { stage: "load /x?e=a%40b.co" } }));
+  const scrubbed = sql("select message || '|' || (detail->>'stage') from ops.client_errors where message like 'Failed %'");
+  ok(scrubbed === "Failed /rest/v1/profiles|load /x", "'Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5' arrives with no email and no query (" + scrubbed + ")");
+  ok(!/john|%40|@|email=|id=eq/.test(sql("select string_agg(t::text, ' ') from ops.client_errors t")), "nothing of the encoded email or the query is stored anywhere in the row");
+  r = await report.POST(beacon({ ...valid, message: "GET https://abc.supabase.co/rest/v1/x?select=*&email=eq.A%40B.CO failed" }));
+  ok(sql("select count(*) from ops.client_errors where message = 'GET https://abc.supabase.co/rest/v1/x failed'") === "1", "an absolute URL in a message keeps no query (encoded email upper-case %40 too)");
   sql("delete from ops.client_errors where message like 'area check %' or message in ('home check') or message like 'Failed %' or message like 'GET %';");
   r = await report.GET(new Request("https://www.bodymath.io/api/monitor/report"));
   ok(r.status === 405, "GET: 405");

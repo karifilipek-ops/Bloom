@@ -61,8 +61,15 @@ export function serverFields(request) {
   return { release: (process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 7) || null, env: process.env.VERCEL_ENV || null, ua_family };
 }
 
-// Scrubbing applied on the server as well as in the browser: emails and long digit runs never get stored.
-export const scrub = (s, max) => String(s).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email]").replace(/\d{7,}/g, "[n]").slice(0, max);
+// Scrubbing applied on the server as well as in the browser: emails (also URL-encoded, %40) and long digit runs never
+// get stored, and a URL or a relative path inside a message keeps no query or hash ('/rest/v1/profiles?email=...').
+export const scrub = (s, max) => String(s)
+  .replace(/%40/gi, "@")
+  .replace(/\b(https?:\/\/[^\s?#'"<>)]+)[?#][^\s'"<>)]*/g, "$1")
+  .replace(/(^|[\s'"(=:])(\/[^\s?#'"<>)]*)[?#][^\s'"<>)]*/g, "$1$2")
+  .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email]")
+  .replace(/\d{7,}/g, "[n]")
+  .slice(0, max);
 
 // A path without query or hash ('/x/' from '/x/?a=1#b'); null when it is not a path.
 export function cleanPath(p) {
