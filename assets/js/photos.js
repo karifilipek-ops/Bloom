@@ -87,6 +87,15 @@
     return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // A request on the way to saving a photo that has to answer within the attempt timeout, so a stalled phone network
+  // never leaves a photo 'Saving…' or 'Checking whether it saved…' for good. run(signal) gets its own abort signal
+  // (never the shared client's); past the time it's aborted and this rejects with e.timeout.
+  function within(ms, run) {
+    var ctrl = new AbortController(), timer = null;
+    var late = new Promise(function (res, rej) { timer = setTimeout(function () { ctrl.abort(); var e = new Error("timeout"); e.timeout = true; rej(e); }, ms); });
+    return Promise.race([Promise.resolve().then(function () { return run(ctrl.signal); }), late])
+      .then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+  }
   function noop() {}
   function failed(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function sessionById(id) { return S.sessions.filter(function (s) { return s.id === id; })[0] || null; }
@@ -167,11 +176,14 @@
     if (ids.length) c.from("progress_photo_sessions").delete().in("id", ids).then(noop, noop);
   }
   // the latest rows for one date (after another device saved it, or to check whether a save went through)
-  function readDate(c, date) {
-    return c.from("progress_photo_sessions").select("id, taken_on").eq("taken_on", date).then(function (r) {
+  // signal (optional): a within() read's own abort signal
+  function readDate(c, date, signal) {
+    var sq = c.from("progress_photo_sessions").select("id, taken_on").eq("taken_on", date);
+    return (signal ? sq.abortSignal(signal) : sq).then(function (r) {
       if (r.error) throw failed(r);
       var s = r.data && r.data[0]; if (!s) return { session: null, photos: [] };
-      return c.from("progress_photos").select(COLS).eq("session_id", s.id).then(function (q) {
+      var pq = c.from("progress_photos").select(COLS).eq("session_id", s.id);
+      return (signal ? pq.abortSignal(signal) : pq).then(function (q) {
         if (q.error) throw failed(q);
         return { session: s, photos: q.data || [] };
       });
@@ -463,7 +475,7 @@
     if (d.running) return;
     d.items.forEach(function (it) {
       if (it.state === "saved" || it.state === "unsupported") return;
-      it.err = "";
+      it.err = ""; it.consentAsked = false;
       if (!it.date || it.date > today() || it.date < "2000-01-01") { it.err = "Pick the date this was taken."; bad = bad || it; }
       else if (!d.replace && existingFor(it.date, it.angle) && !it.rep) { it.err = "Tick Replace, or pick another angle or date."; bad = bad || it; }
     });
@@ -493,6 +505,9 @@
       if (d.stopped) return;
       explain(e, it).then(function (out) {
         if (out.action === "consent") {
+          // asked once per Save or Retry: refused again after agreeing, it stops here instead of uploading again and again
+          if (it.consentAsked) { it.state = "failed"; it.err = COPY.fail; return nextUpload(d); }
+          it.consentAsked = true;
           return askConsent().then(function (yes) {
             if (yes) { it.state = "ready"; d.queue.unshift(it); } else { it.state = "failed"; it.err = ""; }
             nextUpload(d);
@@ -511,8 +526,9 @@
     (d.items || []).forEach(function (it) { if (it.t) cancel(it.t, "stop"); });
   }
   // Before the first upload of a batch: would it go past a limit? (the limits themselves are enforced by the database)
+  // A preflight that doesn't answer in time stops the batch with the timeout copy (Retry asks again).
   function preflight(items) {
-    return client().then(function (c) { return c.rpc("photo_usage"); }).then(function (r) {
+    return within(timeoutMs(), function (sig) { return client().then(function (c) { return c.rpc("photo_usage").abortSignal(sig); }); }).then(function (r) {
       if (!r || r.error || !r.data || !r.data.limits) return null;
       var u = r.data, l = u.limits, n = items.length, dates = {};
       items.forEach(function (it) { if (!sessionByDate(it.date)) dates[it.date] = 1; });
@@ -521,18 +537,19 @@
       if (+u.sessions + Object.keys(dates).length > +l.sessions) return COPY.sessionLimit(l.sessions);
       if (+u.files + 2 * n > +l.files || +u.bytes + bytes > +l.bytes) return COPY.storageFull;
       return null;
-    }, function () { return null; });
+    }, function (e) { return e && e.timeout ? COPY.timeout : null; });
   }
   // what a failure means, asking the database what it needs to know (still a member? storage full?)
   function explain(e, it) {
     var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, storage: !!(e && e.storage), usage: S.usage };
     var pre = Promise.resolve();
-    if (e && e.hint === "photo_exists") pre = client().then(function (c) { return readDate(c, it.date); }).then(mergeDate).catch(noop);
+    var ms = timeoutMs();                    // each question answers in time, or the copy goes without it
+    if (e && e.hint === "photo_exists") pre = within(ms, function (sig) { return client().then(function (c) { return readDate(c, it.date, sig); }); }).then(mergeDate).catch(noop);
     else if (k === "auth" || /row-level security/i.test(String((e && e.message) || ""))) {
-      pre = (window.BMMembers ? window.BMMembers.memberAllowed(A, true) : Promise.resolve({ member: true })).then(function (m) {
+      pre = within(ms, function () { return window.BMMembers ? window.BMMembers.memberAllowed(A, true) : { member: true }; }).then(function (m) {
         if (!m.error) ctx.member = !!m.member;
         if (m.member && ctx.storage) {      // the preflight can be stale: ask again
-          return client().then(function (c) { return c.rpc("photo_usage"); }).then(function (r) { if (r && !r.error && r.data) ctx.usage = S.usage = r.data; }, noop);
+          return within(ms, function (sig) { return client().then(function (c) { return c.rpc("photo_usage").abortSignal(sig); }); }).then(function (r) { if (r && !r.error && r.data) ctx.usage = S.usage = r.data; }, noop);
         }
       }, noop);
     }
@@ -636,7 +653,7 @@
     it.prior = it.prior || [];
     return client().then(function (c) {
       // Retry: if an earlier attempt of this photo committed after all, it's saved; nothing is uploaded again
-      var first = it.prior.length ? readDate(c, it.date).then(function (got) {
+      var first = it.prior.length ? within(timeoutMs(), function (sig) { return readDate(c, it.date, sig); }).then(function (got) {
         var p = got.photos.filter(function (x) { return x.angle === it.angle; })[0];
         return p && it.prior.indexOf(p.path) >= 0 ? { session: got.session, photo: p } : null;
       }) : Promise.resolve(null);
@@ -683,7 +700,7 @@
       if (e && e.rpc && rolledBack(e) && !t.cancelled) { removeFiles(c, uid, t.planned); throw e; }   // the database refused: nothing references them
       if (e && e.savedLocally) throw e;
       it.state = "checking"; onState();
-      return sleep(1500).then(function () { return readDate(c, it.date); }).then(function (got) {
+      return sleep(1500).then(function () { return within(timeoutMs(), function (sig) { return readDate(c, it.date, sig); }); }).then(function (got) {
         var p = got.photos.filter(function (x) { return x.angle === it.angle; })[0];
         if (p && p.path === t.planned[0]) return saved(c, uid, { session: got.session, photo: p });
         throw null;
@@ -869,6 +886,7 @@
       case "up-save": saveUploads(); return;
       case "up-retry": {
         var it = S.sd.items[+b.dataset.i]; if (!it || it.state !== "failed") return;
+        it.consentAsked = false;
         if (S.sd.running) { it.state = "ready"; S.sd.queue.push(it); renderSheet(); return; }
         it.state = "ready"; saveUploads(); return;
       }

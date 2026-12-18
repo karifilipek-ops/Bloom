@@ -818,6 +818,42 @@ async function layout(p, scope) {
     ok(loose.length === 2 && mineFiles(db).every((k) => used.has(k)), "after a reconcile (the leftovers made 2 h old) no unreferenced file remains (" + loose.length + " removed)");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
+  { // a stalled network after the save call: the re-read and the Retry's first read each give up in time too
+    const db = seed(); db.delay["rpc/save_progress_photo"] = { ms: 5000, count: 1, mode: "respond-late" };
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.delay.progress_photo_sessions = { ms: 20000, count: 1 };        // the re-read after the timeout hangs
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took = Date.now() - t0;
+    ok(took < 8000 && await p.isVisible('[data-act="up-retry"]') && /^Didn’t upload\. This is taking too long\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")),
+      "the save call timed out and the check that follows hangs too: the photo still ends with Retry and the timeout copy, not 'Checking whether it saved…' for good (" + took + " ms)");
+    await sleep(Math.max(0, 6000 - (Date.now() - t0)));               // the first attempt has committed meanwhile
+    db.delay.progress_photo_sessions = { ms: 20000, count: 1 };        // Retry's first read (did it save after all?) hangs
+    const t1 = Date.now(); await p.click('[data-act="up-retry"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took2 = Date.now() - t1;
+    ok(took2 < 5000 && /This is taking too long/.test(await text(p, ".pp-ust")), "Retry's check for a late save hangs: it fails with the timeout copy in time, never 'Uploading…' for good (" + took2 + " ms)");
+    const u1 = uploads(db).length;
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    ok((await states(p))[0] === "saved" && uploads(db).length === u1 && db.tables.progress_photos.length === 1 && !db.log.some((l) => l.startsWith("DELETE /storage/v1/object/progress-photos")),
+      "once the network answers, Retry finds the late save: Saved, no new upload, one row, nothing deleted");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // the usage check before the first upload hangs: the batch stops with the timeout copy, and Retry goes through
+    const db = seed();
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.delay["rpc/photo_usage"] = { ms: 20000, count: 1 };
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took = Date.now() - t0;
+    ok(took < 5000 && /^Didn’t upload\. This is taking too long\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")) && uploads(db).length === 0,
+      "photo_usage doesn't answer: the photo fails within the timeout with Retry and the timeout copy, nothing uploaded, never 'Saving…' for good (" + took + " ms)");
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    ok((await states(p))[0] === "saved" && db.tables.progress_photos.length === 1, "Retry, with the network back: saved");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
   { // cancelling an upload never aborts the page's other requests
     const db = seed({ sessions: [[30, "s1"]], photos: [["s1", "front", "fig0.jpg"]] }); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
     const { ctx, p } = await open(b, Object.assign({ db }, E));
@@ -895,6 +931,20 @@ async function layout(p, scope) {
     const rows = db.tables.progress_photos, first = bodies[0] || {};
     ok((await p.evaluate(() => window.__asked)) === 1 && bodies.length === 2, "consent_required on the save call: the photo consent sheet is asked for once, then the save retries by itself");
     ok(rows.length === 1 && rows[0].path === bodies[1].p_path && !db.files[first.p_path] && !db.files[first.p_thumb_path] && (await states(p))[0] === "saved", "the refused attempt's two files are removed, and the retry saves the photo");
+    await ctx.close(); }
+
+  { // agreeing doesn't help (the database still says consent_required): asked once, then it stops, never a loop of uploads
+    const db = F.makeDb({ consent: false, tables: { profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    await p.evaluate(() => { window.__asked = 0; window.BMAuth.photoConsent = () => { window.__asked++; return Promise.resolve(true); }; });
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 10000);
+    await sleep(3000); await db.idle();
+    const asked = await p.evaluate(() => window.__asked), n = calls(db, "save_progress_photo");
+    ok((await states(p))[0] === "failed" && asked === 1 && n === 2 && /^Didn’t upload\. Couldn’t save this photo\. Try again\.$/.test(await text(p, ".pp-ust")) && mineFiles(db).length === 0,
+      "consent_required again right after agreeing: the sheet is asked for once, 2 save calls in all, then 'Couldn’t save this photo. Try again.' and no files left (asked " + asked + ", " + n + " save calls)");
+    await p.click('[data-act="up-retry"]'); await until(async () => (await p.evaluate(() => window.__asked)) === 2, 6000); await until(async () => (await states(p))[0] === "failed", 10000);
+    ok((await p.evaluate(() => window.__asked)) === 2 && calls(db, "save_progress_photo") === 4, "a Retry asks once more (asked 2 times, 4 save calls)");
     await ctx.close(); }
 
   console.log("15. Sessions and angles on the client (F7)");
@@ -1004,6 +1054,14 @@ async function layout(p, scope) {
     const body = bodies[0] || {};
     ok(body.p_captured_at && new Date(body.p_captured_at).toISOString() === want && body.p_taken_on === "2026-11-20" && date === "2026-11-20",
       "no EXIF offset, device in " + tz + ": captured_at is 08:15:30 local time as UTC (" + body.p_captured_at + "), the date taken stays Nov 20");
+    // the same photo with OffsetTimeOriginal +02:00: the exact instant whatever the device's own zone
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    await openUpload(p); await pick(p, [file("offset.jpg", "image/jpeg", jpegWith(base.land, { offset: "+02:00", gps: false }))]);
+    await p.click('[data-act="up-angle"][data-v="side"]'); await sleep(80);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    const body2 = bodies[1] || {};
+    ok(body2.p_captured_at && new Date(body2.p_captured_at).toISOString() === "2026-11-20T06:15:30.000Z" && body2.p_taken_on === "2026-11-20",
+      "with OffsetTimeOriginal +02:00, device in " + tz + ": captured_at is the exact instant 06:15:30Z (" + body2.p_captured_at + "), the date taken stays Nov 20");
     await ctx.close();
   }
 

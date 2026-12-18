@@ -211,6 +211,14 @@
       {
         "suite": "body",
         "name": "at the date limit, a photo for a new date is stopped before upload with the date-limit copy"
+      },
+      {
+        "suite": "body",
+        "name": "photo_usage doesn't answer: the photo fails within the timeout with Retry and the timeout copy, nothing uploaded, never 'Saving…' for good"
+      },
+      {
+        "suite": "body",
+        "name": "Retry, with the network back: saved"
       }
     ],
     "F2.8": [
@@ -289,6 +297,14 @@
       {
         "suite": "photos-unit",
         "name": "none of the other classes says 'Check your connection'"
+      },
+      {
+        "suite": "body",
+        "name": "a Retry asks once more"
+      },
+      {
+        "suite": "body",
+        "name": "consent_required again right after agreeing: the sheet is asked for once, 2 save calls in all, then 'Couldn’t save this photo. Try again.' and no files left"
       }
     ],
     "F2.9": [
@@ -331,6 +347,10 @@
       {
         "suite": "body",
         "name": "the late commit's row has both of its files"
+      },
+      {
+        "suite": "body",
+        "name": "the save call timed out and the check that follows hangs too: the photo still ends with Retry and the timeout copy, not 'Checking whether it saved…' for good"
       }
     ],
     "F2.10": [
@@ -353,6 +373,14 @@
       {
         "suite": "body",
         "name": "after a reconcile (the leftovers made 2 h old) no unreferenced file remains"
+      },
+      {
+        "suite": "body",
+        "name": "Retry's check for a late save hangs: it fails with the timeout copy in time, never 'Uploading…' for good"
+      },
+      {
+        "suite": "body",
+        "name": "once the network answers, Retry finds the late save: Saved, no new upload, one row, nothing deleted"
       }
     ],
     "F2.11": [
@@ -437,6 +465,14 @@
       {
         "suite": "body",
         "name": "no EXIF offset, device in Asia/Tokyo: captured_at is 08:15:30 local time as UTC"
+      },
+      {
+        "suite": "body",
+        "name": "with OffsetTimeOriginal +02:00, device in America/Los_Angeles: captured_at is the exact instant 06:15:30Z"
+      },
+      {
+        "suite": "body",
+        "name": "with OffsetTimeOriginal +02:00, device in Asia/Tokyo: captured_at is the exact instant 06:15:30Z"
       }
     ],
     "F3.3": [
