@@ -401,6 +401,33 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("8. Member-layout smoke: create, tick, Undo, Progress");
+  {
+    const m = await open(b, { sample: false }); const p = m.page;
+    const checkins = async () => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, -1])[1];
+    await p.click(".mb-addbtn"); await sleep(600);
+    await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+    await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {});
+    await settle(m, 400);
+    const made = m.db.habits.find((h) => /screen time/.test(h.name));
+    ok(!!made && calls(m, "habit_create").length === 1 && made.start_date === m.today && await row(p, "screen time").count() === 1, "create: one habit_create, the habit starts today and is on Today");
+    await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+    const e1 = m.db.habit_entries.find((e) => made && e.habit_id === made.id && e.local_date === m.today);
+    ok(e1 && e1.value === 1 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "true", "tick: saved done and shown done");
+    await tapIn(p, p.locator(".mb-hbundo button")); await settle(m, 500);
+    ok(e1 && e1.value === 0 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo: back to not done in the database and on screen");
+    await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(900);
+    const c0 = await checkins();
+    await p.click(".mb-hbseg a[data-nav=today]").catch(() => p.goto(m.BASE + "/habits/")); await p.waitForSelector(".mb-hbday"); await sleep(400);
+    await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+    await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(900);
+    const c1 = await checkins();
+    ok(c0 === 0 && c1 === 1, "Progress counts the check-in: " + c0 + " after Undo, " + c1 + " after ticking again");
+    noErrors(m, "member smoke (and no unmodelled RPCs)");
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
