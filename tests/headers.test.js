@@ -29,21 +29,6 @@ const GLOBAL = {
 const PUBLIC_PATHS = ["/", "/protein-calculator-1/", "/calorie-calculator-tdee/", "/privacy/", "/learn/"];
 const MEMBER_PATHS = ["/habits", "/habits/", "/habits/today/", "/body-measurements", "/body-measurements/", "/profile/", "/trending-weight-tracker/"];
 
-// https:// hosts referenced in assets/js and api that the browser never loads from, so the CSP does not list them.
-// Anything not here and not in the CSP fails the coverage check: a new third party cannot be added silently.
-const NOT_LOADED = {
-  "schema.org": "JSON-LD @context value",
-  "www.w3.org": "XML/SVG namespace",
-  "www.instagram.com": "profile link",
-  "openstax.org": "source links in the muscle map",
-  "dsld.od.nih.gov": "label links in Supplement Check",
-  "github.com": "documentation links in vendored error text",
-  "developer.mozilla.org": "documentation link in vendored error text",
-  "us.posthog.com": "PostHog ui_host (links to the PostHog app; data goes through the same-origin /ingest proxy)",
-  "api.github.com": "server-side fetch in api/ (CSP governs the browser only)",
-  "www.bodymath.io": "this site ('self')",
-};
-
 // ---------------------------------------------------------------- resolver
 const v = JSON.parse(read("vercel.json"));
 const rules = v.headers || [];
@@ -108,7 +93,87 @@ ok(JSON.stringify(csp["report-uri"]) === JSON.stringify([REPORT_PATH]), `report-
 ok(JSON.stringify(csp["report-to"]) === JSON.stringify(["csp"]), "report-to csp (the Reporting-Endpoints group)");
 ok(!Object.values(csp).some((vals) => vals.some((s) => s === "*" || s === "https:" || s === "http:")), "no wildcard or scheme-only sources");
 
-// Every https:// host in browser code and functions is either allowed by the CSP or listed as never loaded.
+// ---------------------------------------------------------------- what the code references, both directions
+// Sources: every .js/.mjs under assets/js and api, plus every served *.html (tracked, not excluded by .vercelignore): its
+// inline <script> bodies and the src/href of tags that load something. Patterns: https:// and wss:// hosts, protocol-
+// relative "//host" (after a quote, "(", "=" or url( ), http:// hosts, and URLs built from strings ("https://" + x,
+// `https://${x}`), whose host the scan cannot see. Forward: every host is in the CSP or NOT_LOADED (http:// hosts must
+// be in NOT_LOADED: the CSP lists no http sources), and every string-built URL is listed in STRING_BUILT. Reverse:
+// every host in the CSP is referenced by the code or listed in CSP_EXTRA, so the allowlist cannot grow silently.
+console.log("- hosts the code references");
+const HOST = "[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*[A-Za-z0-9]";
+const URL_PATTERNS = [
+  ["https", new RegExp("https://(" + HOST + ")", "g")],
+  ["wss", new RegExp("wss://(" + HOST + ")", "g")],
+  ["protocol-relative", new RegExp("(?:[\"'`(=]|url\\()\\s*//(" + HOST.replace("*", "+") + ")", "g")],
+  ["http", new RegExp("http://(" + HOST + ")", "g")],
+];
+const BUILT = /["'`]\s*(?:https?|wss?):\/\/\s*["'`]\s*\+|`(?:https?|wss?):\/\/\$\{/g;
+// Hosts the code names but the browser never loads from, so the CSP does not list them (each with its reason).
+// Anything not here and not in the CSP fails: a new third party cannot be added silently.
+const NOT_LOADED = {
+  "schema.org": "JSON-LD @context value",
+  "www.w3.org": "XML/SVG namespace",
+  "www.instagram.com": "profile link",
+  "www.tiktok.com": "profile link (JSON-LD sameAs)",
+  "openstax.org": "source links in the muscle map",
+  "dsld.od.nih.gov": "label links in Supplement Check",
+  "github.com": "documentation links in vendored error text",
+  "developer.mozilla.org": "documentation link in vendored error text",
+  "us.posthog.com": "PostHog ui_host (links to the PostHog app; data goes through the same-origin /ingest proxy)",
+  "api.github.com": "server-side fetch in api/ (CSP governs the browser only)",
+  "www.bodymath.io": "this site ('self')",
+  "localhost": "vendored supabase-js default URL, replaced by the project URL when the client is created",
+};
+// Files that build a URL from strings, with how many such places and why the host is covered. Empty today.
+const STRING_BUILT = {};
+// CSP hosts no file names, each with its reason.
+const CSP_EXTRA = {
+  "ybhxqpeylfomfprdbkud.supabase.co": "staging project: its URL reaches the browser at runtime from /api/habits/env (Preview deployments)",
+};
+
+function scanText(text) {
+  const hosts = new Map(); // host -> Set of kinds
+  for (const [kind, re] of URL_PATTERNS) for (const m of text.matchAll(re)) {
+    const h = m[1].toLowerCase();
+    if (!hosts.has(h)) hosts.set(h, new Set());
+    hosts.get(h).add(kind);
+  }
+  return { hosts, built: (text.match(BUILT) || []).length };
+}
+const LOADING_ATTR = /<(?:script|img|iframe|source|video|audio|embed|track)\b[^>]*?\bsrc\s*=\s*["']?([^"'\s>]+)|<link\b(?=[^>]*\brel\s*=\s*["']?(?:stylesheet|preload|modulepreload|prefetch|preconnect|dns-prefetch|icon|manifest))[^>]*?\bhref\s*=\s*["']?([^"'\s>]+)/gi;
+function servedHtmlText(html) {
+  const parts = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) if (!/\bsrc\s*=/i.test(m[1])) parts.push(m[2]);
+  for (const m of html.matchAll(LOADING_ATTR)) parts.push('"' + (m[1] || m[2]) + '"');
+  return parts.join("\n");
+}
+
+// Scanner self-checks: each pattern is caught, so a weakened regex fails here and not silently.
+{
+  const t = scanText(`a="//evil.example.com/x.js"; b=url(//cdn.example.net/f.woff); c='http://plain.example.org/'; d=wss://ws.example.io; e = "https://" + host; f = \`https://\${host}/p\`; // just a comment //not.a.host`);
+  ok(t.hosts.get("evil.example.com")?.has("protocol-relative") && t.hosts.get("cdn.example.net")?.has("protocol-relative"), "scanner: protocol-relative //host in quotes and url() is caught");
+  ok(t.hosts.get("plain.example.org")?.has("http"), "scanner: http:// host is caught");
+  ok(t.hosts.get("ws.example.io")?.has("wss"), "scanner: wss:// host is caught");
+  ok(t.built === 2, `scanner: "https://" + x and \`https://\${x}\` are counted as string-built URLs (${t.built})`);
+  ok(!t.hosts.has("not.a.host"), "scanner: a // comment is not a protocol-relative URL");
+  const h = scanText(servedHtmlText(`<script type="application/ld+json">{"u":"https://inline.example.com"}</script><script src="//ext.example.com/a.js"></script><img src="http://img.example.com/a.png"><a href="https://link.example.com">x</a><script>fetch("//api.example.com")</script>`));
+  ok(h.hosts.has("inline.example.com") && h.hosts.has("api.example.com"), "scanner: inline <script> bodies of HTML are scanned");
+  ok(h.hosts.has("ext.example.com") && h.hosts.has("img.example.com"), "scanner: src of loading tags in HTML is scanned");
+  ok(!h.hosts.has("link.example.com"), "scanner: plain <a href> links are not loads");
+}
+
+// .vercelignore (gitignore subset): "name" / "name/" match that path segment anywhere, "a/b/" is anchored at the root.
+const ignorePatterns = read(".vercelignore").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+ignorePatterns.forEach((pt) => { if (/[*?[!\\]/.test(pt)) throw new Error(`headers.test.js: .vercelignore pattern "${pt}" needs glob support here`); });
+const vercelIgnored = (f) => ignorePatterns.some((pt) => {
+  const dirOnly = pt.endsWith("/"), body = pt.replace(/^\/|\/$/g, ""), segs = f.split("/");
+  if (body.includes("/")) return f === body ? !dirOnly : f.startsWith(body + "/");
+  return segs.some((s, i) => s === body && (i < segs.length - 1 || !dirOnly));
+});
+ok(vercelIgnored("tools/tiny/index.html") && vercelIgnored("docs/x.html") && vercelIgnored("supplement-check/docs/a.html") &&
+  !vercelIgnored("supplement-check/index.html") && !vercelIgnored("index.html"), ".vercelignore matcher: tools/, docs/, supplement-check/docs/ excluded; pages kept");
+
 const files = [];
 const walk = (dir) => {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -117,15 +182,45 @@ const walk = (dir) => {
   }
 };
 walk("assets/js"); walk("api");
+const htmlFiles = require("child_process").execFileSync("git", ["ls-files", "-z", "--", "*.html"], { cwd: ROOT }).toString()
+  .split("\0").filter(Boolean).filter((f) => !vercelIgnored(f));
+ok(htmlFiles.includes("index.html") && !htmlFiles.some((f) => f.startsWith("tools/") || f.startsWith("docs/")), `served HTML: ${htmlFiles.length} files (.vercelignore exclusions respected)`);
+
 const cspHosts = new Set();
-Object.values(csp).forEach((vals) => vals.forEach((s) => { const m = /^(?:https|wss):\/\/([^/]+)/.exec(s); if (m) cspHosts.add(m[1]); }));
-const found = new Map();
-files.forEach((f) => { for (const m of read(f).matchAll(/https:\/\/([A-Za-z0-9.-]+[A-Za-z0-9])/g)) if (!found.has(m[1])) found.set(m[1], f); });
-ok(found.size > 0, `scanned ${files.length} files in assets/js and api, ${found.size} distinct https hosts`);
-const uncovered = [...found].filter(([h]) => !cspHosts.has(h) && !NOT_LOADED[h]);
-ok(uncovered.length === 0, "every https host the code references is in the CSP or in NOT_LOADED" +
-  (uncovered.length ? ": " + uncovered.map(([h, f]) => `${h} (${f})`).join(", ") : ""));
+Object.values(csp).forEach((vals) => vals.forEach((s) => { const m = /^(?:https|wss):\/\/([^/:]+)/.exec(s); if (m) cspHosts.add(m[1].toLowerCase()); }));
+const found = new Map(); // host -> { kinds, file }
+const builtIn = {};
+const scanFile = (f, text) => {
+  const r = scanText(text);
+  for (const [h, kinds] of r.hosts) {
+    if (!found.has(h)) found.set(h, { kinds: new Set(), file: f });
+    kinds.forEach((k) => found.get(h).kinds.add(k));
+  }
+  if (r.built) builtIn[f] = r.built;
+};
+files.forEach((f) => scanFile(f, read(f)));
+htmlFiles.forEach((f) => scanFile(f, servedHtmlText(read(f))));
+ok(found.size > 0, `scanned ${files.length} files in assets/js and api and ${htmlFiles.length} served HTML files, ${found.size} distinct hosts`);
+const uncovered = [...found].filter(([h, x]) => !NOT_LOADED[h] && (x.kinds.has("http") || !cspHosts.has(h)));
+ok(uncovered.length === 0, "every host the code references (https, wss, //host, http) is in the CSP or in NOT_LOADED (http only via NOT_LOADED)" +
+  (uncovered.length ? ": " + uncovered.map(([h, x]) => `${h} [${[...x.kinds].join(",")}] (${x.file})`).join(", ") : ""));
+const builtBad = Object.keys(builtIn).filter((f) => !STRING_BUILT[f] || STRING_BUILT[f].count !== builtIn[f])
+  .concat(Object.keys(STRING_BUILT).filter((f) => !builtIn[f]));
+ok(builtBad.length === 0, "every string-built URL is listed in STRING_BUILT with its count and reason" +
+  (builtBad.length ? ": " + builtBad.map((f) => `${f} (${builtIn[f] || 0} found, ${(STRING_BUILT[f] || {}).count || 0} listed)`).join(", ") : ""));
+ok(Object.values(STRING_BUILT).every((x) => typeof x.reason === "string" && x.reason.length > 10), "every STRING_BUILT entry has a reason");
 ok(found.has("ibuoklisbfeomrtjedui.supabase.co") && found.has("cdn.jsdelivr.net"), "the scan sees the known hosts (production Supabase, jsDelivr)");
+
+console.log("- CSP hosts the code uses (reverse)");
+const unused = [...cspHosts].filter((h) => !found.has(h) && !CSP_EXTRA[h]);
+ok(unused.length === 0, "every CSP host is referenced by the code or listed in CSP_EXTRA with a reason" + (unused.length ? ": " + unused.join(", ") : ""));
+const staleExtra = Object.keys(CSP_EXTRA).filter((h) => !cspHosts.has(h) || found.has(h));
+ok(staleExtra.length === 0, "CSP_EXTRA lists only CSP hosts the code does not name" + (staleExtra.length ? ": " + staleExtra.join(", ") : ""));
+ok(Object.values(CSP_EXTRA).every((r) => typeof r === "string" && r.length > 10), "every CSP_EXTRA entry has a reason");
+const contradict = Object.keys(NOT_LOADED).filter((h) => cspHosts.has(h));
+ok(contradict.length === 0, "no NOT_LOADED host is also allowed by the CSP" + (contradict.length ? ": " + contradict.join(", ") : ""));
+const staleNot = Object.keys(NOT_LOADED).filter((h) => !found.has(h));
+ok(staleNot.length === 0, "every NOT_LOADED host is still referenced (stale entries removed)" + (staleNot.length ? ": " + staleNot.join(", ") : ""));
 
 // ---------------------------------------------------------------- resolved values per path
 console.log("- resolved per path (host " + SITE + ")");
@@ -152,6 +247,11 @@ const later = rules.filter((r, i) => !(globals[0] && i === globals[0].i));
 const isPhotos = (r) => /^\/progress-photos(\/|$)/.test(r.source);
 const setsKey = (r, k) => (r.headers || []).some((h) => h.key.toLowerCase() === k);
 ok(later.filter((r) => !isPhotos(r) && setsKey(r, "content-security-policy-report-only")).length === 0, "no rule after the global block overrides Content-Security-Policy-Report-Only");
+ok(rules.filter((r) => !isPhotos(r) && setsKey(r, "content-security-policy")).length === 0,
+  "no rule other than F4's /progress-photos rule sets an enforced Content-Security-Policy (site-wide enforcement is L17)");
+ok(resolve("/progress-photos/")["content-security-policy-report-only"] === globalCsp &&
+  resolve("/progress-photos")["content-security-policy-report-only"] === globalCsp,
+  "/progress-photos/: the resolved Content-Security-Policy-Report-Only is the global value (no rule replaces or removes it)");
 ok(later.every((r) => (r.headers || []).every((h) => !(h.key.toLowerCase() in g) || String(h.value).trim() !== "")), "no rule blanks a global header");
 ok(later.every((r) => !setsKey(r, "x-frame-options") || (r.headers.find((h) => h.key.toLowerCase() === "x-frame-options").value === "DENY")), "no rule loosens X-Frame-Options");
 ok(later.every((r) => !setsKey(r, "strict-transport-security")), "no rule restates HSTS");
