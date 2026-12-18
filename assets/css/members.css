@@ -522,6 +522,9 @@ html.mb-gin .mb-page > * { opacity: 0; }
   max-width: 440px; margin: 28px auto 0; }
 .mb-invite .mb-card { background: var(--mb-card); border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 22px 20px 20px; }
 .mb-invite .mb-btn + .mb-btn { margin-top: 12px; }
+/* A6 (staging only: the invite screen never shows in production): the footer keeps "Built by Tony" but not the handle.
+   visibility, not display, so the footer's line box (and where Tiny lands on it) doesn't move */
+body:has(.mb-invite) .site-footer .by-ig { visibility: hidden; }
 
 /* one confirmation per check-off: a full-width bar above the tabs (16 px sides): name (shortened first), "done", the XP
    that tap earned, and Undo pinned at the end */

@@ -39,6 +39,11 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       await p.goto(m.BASE + u); await sleep(1800);
       const tx = await p.textContent("main"); ok(/invite-only/i.test(tx) && !(await p.locator(".mb-tabs").count()), u + ": invite-only screen, no member tabs" + (/invite-only/i.test(tx) ? "" : " [" + tx.replace(/\s+/g, " ").slice(0, 120) + "]"));
     }
+    { const foot = () => p.evaluate(() => { const f = document.querySelector(".site-footer"), v = (s) => { const e = f && f.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden"; }; return { name: v(".by-name"), handle: v(".by-ig") }; });
+      const onInvite = await foot();
+      await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1500);
+      const onCalc = await foot();
+      ok(onInvite.name && !onInvite.handle && onCalc.handle, "A6: the uninvited screen's footer keeps 'Built by Tony' without the handle; a calculator's footer still has it " + JSON.stringify({ onInvite, onCalc })); }
     await p.goto(m.BASE + "/"); await sleep(1800);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "home: no My tools, no tabs");
     // later invited: the save kept on this device belongs to this account only
