@@ -80,7 +80,11 @@ jobs:
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-client-${{ matrix.pg }}
           echo "/usr/lib/postgresql/${{ matrix.pg }}/bin" >> "$GITHUB_PATH"
-      - run: psql --version && psql -tAc 'select version()'
+      # Diagnostic only: a server that is not reachable must fail in db.sh with the harnesses' own
+      # "FAIL: Postgres required" (REQUIRE_PG), not here.
+      - run: |
+          psql --version
+          psql -tAc 'select version()' || echo "Postgres is not reachable; db.sh will fail with FAIL: Postgres required"
       - run: bash tests/ci/db.sh
       - name: Upload test-output
         if: always()
