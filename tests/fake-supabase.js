@@ -48,8 +48,14 @@ async function handle(db, uid, req) {
   if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
   if (p.startsWith("/auth/v1/logout")) return { status: 204, body: "" };
   if (p === "/rest/v1/rpc/habit_xp_state") return json(200, { total: db.xp });
-  if (p === "/rest/v1/rpc/member_me") return json(200, { member: true, tester: true });   // an invited account (invite-only members beta)
-  if (p === "/rest/v1/rpc/delete_my_account") { Object.keys(db.tables).forEach((t) => (db.tables[t] = [])); return json(200, null); }
+  // an invited account (invite-only members beta), unless db.member is false (not invited, or revoked)
+  if (p === "/rest/v1/rpc/member_me") return json(200, db.member === false ? { member: false, tester: false } : { member: true, tester: true });
+  // delete_my_account v3, in small: refused while the account's photo files remain (55000), else every row and the user
+  if (p === "/rest/v1/rpc/delete_my_account") {
+    if (Object.keys(db.files).some((k) => k.startsWith(uid + "/"))) return json(400, { code: "55000", message: "photos remain", details: null, hint: null });
+    Object.keys(db.tables).forEach((t) => (db.tables[t] = [])); db.deleted = true; return { status: 204, body: "" };
+  }
+  if (p.startsWith("/auth/v1/admin/users/") && m === "DELETE") return db.deleted && p.endsWith("/" + uid) ? json(404, { message: "User not found" }) : json(200, {});
   // ---------- Storage ----------
   const S = "/storage/v1/object";
   if (p.startsWith(S)) {
@@ -110,10 +116,17 @@ async function handle(db, uid, req) {
   if (m === "DELETE" && out.status < 300 && t === "progress_photo_sessions") { const ids = new Set(db.tables[t].map((s) => s.id)); db.tables.progress_photos = db.tables.progress_photos.filter((ph) => ids.has(ph.session_id)); }
   return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
 }
+// The page's Supabase project, plus the account endpoints (POST /api/account/delete, /api/photos/wipe): the real modules
+// from api/ run against this stand-in (tests/lib/account-api.js), with Photos live on the server unless db.photosLive
+// is false. db.apiPlan: scripted endpoint answers used first; db.apiLog: what the page sent and got.
 async function install(ctx, host, db, uid) {
   await ctx.route(host + "/**", async (route) => {
     const r = route.request();
     return route.fulfill(await handle(db, uid, { method: r.method(), url: r.url(), headers: r.headers(), body: r.postDataBuffer() }));
   });
+  db.apiPlan = db.apiPlan || []; db.apiLog = db.apiLog || [];
+  await require("./lib/account-api.js").route(ctx, { plan: db.apiPlan, log: db.apiLog,
+    env: { SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: "sb_secret_test_fake", PHOTOS_LIVE: db.photosLive === false ? "" : "1" },
+    project: (req) => handle(db, uid, req) });
 }
 module.exports = { session, makeDb, install, handle, UNIQUE };

@@ -509,7 +509,9 @@
       '<p style="margin:14px 0 0"><a class="mb-link" href="/privacy/">Read the full privacy policy</a></p></section>' +
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a></div>" +
+      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
+      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button></div>" +
+      '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
@@ -521,43 +523,76 @@
     measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
 
-  // ---------- delete account (unchanged behaviour: type DELETE, then everything is removed) ----------
-  function openDelete() {
-    var sh = M.sheet('<div class="pf-zap"><p class="mb-body"><b>This permanently deletes your account and everything in it:</b> saved results, your weight log, your weight goal and your character. It can&rsquo;t be undone.</p>' +
-      '<label class="mb-nl" for="pf-confirm" style="display:block">Type DELETE to confirm</label>' +
-      '<input id="pf-confirm" class="mb-note-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">' +
-      '<button type="button" class="mb-btn" data-act="acct-yes" disabled style="background:#f3d6dc;box-shadow:0 4px 0 #d9a3ae">Delete my account</button>' +
-      '<p class="mb-err" role="alert" hidden></p></div>', { title: "Delete my account" });
-    var d = sh.el;
-    d.addEventListener("input", function (e) { if (e.target.id === "pf-confirm") d.querySelector("[data-act=acct-yes]").disabled = e.target.value.trim().toUpperCase() !== "DELETE"; });
-    d.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-act=acct-yes]"); if (b) deleteAccount(b, d); });
-  }
-  function wipePhotos(c) {                                // progress photo files (test site) live in Storage: remove them first
-    if (!A.staging || !c.storage) return Promise.resolve();
-    var bucket = c.storage.from("progress-photos"), uid = A.user().id;
-    function round() {
-      return bucket.list(uid, { limit: 1000 }).then(function (r) {
-        if (r.error) { if (/not found/i.test(r.error.message || "")) return; throw r.error; }
-        var names = (r.data || []).filter(function (o) { return o && o.name; }).map(function (o) { return uid + "/" + o.name; });
-        if (!names.length) return;
-        return bucket.remove(names).then(function (d) { if (d.error) throw d.error; return round(); });
+  // ---------- download my data (Privacy & support): everything in the account, as one JSON file ----------
+  // Every table is read in full through BMFetchAll (more than 1,000 rows each is fine). The photo files themselves
+  // and the Habits CSV are separate downloads; this file has their details (dates, angles, check-ins).
+  var EXPORT_COPY = {
+    row: "Download my data",
+    preparing: "Preparing your data\u2026",
+    ready: "Your data is downloading.",
+    inApp: "Open this page in Safari or Chrome to download your data.",
+    failed: "Couldn't prepare your data. Check your connection and try again."
+  };
+  var exporting = false;
+  function exportData(btn) {
+    if (exporting || !A.user()) return;
+    var uid = A.user().id, all = window.BMFetchAll, st = root.querySelector("#pf-export-status"), er = root.querySelector("#pf-export-err");
+    exporting = true; if (er) er.hidden = true; if (st) st.textContent = EXPORT_COPY.preparing;
+    var c, out = { format: "bodymath-export-1", exported_at: new Date().toISOString() };
+    function every(table, keys) { return all(function () { return c.from(table).select("*").eq("user_id", uid); }, keys); }
+    function one(table) { return c.from(table).select("*").eq("user_id", uid).then(function (r) { if (r.error) throw Object.assign(r.error, { status: r.status }); return r.data || []; }); }
+    // a table this project doesn't have (yet): left out of the file, not an error
+    function maybe(p) { return p.catch(function (e) { if (e && (e.status === 404 || e.code === "PGRST205" || e.code === "42P01")) return undefined; throw e; }); }
+    var habits = M.habitsAllowed(A);
+    A.client().then(function (cl) { c = cl; return Promise.all([c.auth.getSession(), habits]); }).then(function (r) {
+      var u = (r[0] && r[0].data && r[0].data.session && r[0].data.session.user) || {}, h = r[1];
+      if (u.id && u.id !== uid) throw new Error("account changed");
+      out.account = { email: u.email || A.email(), provider: (u.app_metadata && u.app_metadata.provider) || null, created_at: u.created_at || null };
+      var jobs = {
+        profile: one("profiles").then(function (x) { return x[0] || null; }),
+        saved_results: every("saved_results", ["id"]),
+        weight_log: every("weight_log", ["logged_on"]),
+        health_consents: maybe(one("health_consents")),
+        photo_consents: maybe(one("photo_consents")),
+        // XP for weigh-ins, measurements and the profile is earned by every account, Habits or not
+        habit_xp_rewards: maybe(every("habit_xp_rewards", ["kind", "period"]))
+      };
+      if (A.photos) {
+        jobs.body_measurements = every("body_measurements", ["measured_on", "id"]);
+        jobs.progress_photo_sessions = every("progress_photo_sessions", ["taken_on", "id"]);
+        jobs.progress_photos = every("progress_photos", ["id"]);
+      }
+      if (h) {
+        jobs.habit_settings = maybe(one("habit_settings").then(function (x) { return x[0] || null; }));
+        jobs.habits = every("habits", ["id"]);
+        jobs.habit_revisions = every("habit_revisions", ["habit_id", "effective_from"]);
+        jobs.habit_entries = every("habit_entries", ["habit_id", "local_date"]);
+        jobs.habit_week_pauses = every("habit_week_pauses", ["habit_id", "week_start"]);
+        jobs.habit_xp_accounts = maybe(one("habit_xp_accounts"));
+        jobs.habit_xp_awards = maybe(every("habit_xp_awards", ["habit_id", "local_date"]));
+        jobs.habit_xp_weeks = maybe(every("habit_xp_weeks", ["week_start"]));
+      }
+      var names = Object.keys(jobs);
+      return Promise.all(names.map(function (k) { return jobs[k]; })).then(function (vals) {
+        names.forEach(function (k, i) { if (vals[i] !== undefined) out[k] = vals[i]; });
       });
-    }
-    return round();
-  }
-  function deleteAccount(btn, d) {
-    btn.disabled = true; btn.textContent = "Deleting…";
-    A.client().then(function (c) {
-      return wipePhotos(c).then(function () { return c.rpc("delete_my_account"); }).then(function (r) {
-        if (r.error) throw r.error;
-        A.forget();
-        try { sessionStorage.setItem("bm.toast", "Your account and all your data were deleted."); } catch (e) {}
-        return c.auth.signOut({ scope: "local" }).catch(function () {});
-      });
-    }).then(function () { location.replace("/"); }).catch(function () {
-      btn.disabled = false; btn.textContent = "Delete my account";
-      var m = d.querySelector(".mb-err"); m.hidden = false;
-      m.textContent = "Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.";
+    }).then(function () {
+      if (!A.user() || A.user().id !== uid) throw new Error("account changed");
+      var name = "bodymath-data-" + P.todayISO() + ".json", text = JSON.stringify(out, null, 2), blob = new Blob([text], { type: "application/json" });
+      var file = null; try { file = new File([blob], name, { type: "application/json" }); } catch (e) {}
+      if (A.inApp) {
+        // in-app browsers (Instagram, TikTok) usually block downloads: share the file, or show it in a new tab
+        if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name }).catch(function () {}).then(function () { return EXPORT_COPY.inApp; });
+        try { window.open(URL.createObjectURL(blob), "_blank"); } catch (e) {}
+        return EXPORT_COPY.inApp;
+      }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.hidden = true; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      return EXPORT_COPY.ready;
+    }).then(function (msg) { exporting = false; if (st) st.textContent = msg; }, function (e) {
+      exporting = false; if (st) st.textContent = "";
+      if (window.BMReport) { try { window.BMReport("export", { status: (e && e.status) || 0 }); } catch (x) {} }
+      if (er) { er.hidden = false; er.textContent = EXPORT_COPY.failed; }
     });
   }
 
@@ -584,8 +619,9 @@
         },
         onDeleted: function () { render(); } });
     }
-    if (act === "out") { t.disabled = true; A.signOut().then(function () { A.toast("Signed out."); location.href = "/"; }); }
-    if (act === "delete") openDelete();
+    if (act === "out") { t.disabled = true; A.signOut().then(function (r) { if (r && r.cancelled) { t.disabled = false; return; } A.toast("Signed out."); location.href = "/"; }); }
+    if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
+    if (act === "export") { e.preventDefault(); exportData(t); }
   });
   function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
     var seen = prof.seen_stats || [];

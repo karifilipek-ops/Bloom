@@ -99,6 +99,15 @@ try {
     const twice = asPg(["psql", "-tAX", G3, "-c", "select string_agg(name, ',') || '|' || (to_regclass('public.habits') is not null and to_regclass('public.member_invites') is not null) from bm_private.environment"]).trim();
     out += (once === "staging" && twice === "staging|true" ? "t" : "f") + "|guard (3): setup-all.sql marks a brand-new database 'staging' and applies, twice (" + once + ", " + twice + ")\n";
   } finally { asPg(["dropdb", G3]); }
+  // account deletion with Habits data (tests/habits/delete.test.sql), on BOTH shapes: the production-only build and the
+  // staging build; each in its own database so the fixtures meet nothing else
+  for (const [tag, shape] of [["_dp", shapes.production()], ["_ds", STAGING]]) {
+    const DDB = DB + tag;
+    asPg(["createdb", DDB]);
+    try {
+      out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DDB], shape + read("tests/habits/delete.test.sql"));
+    } finally { asPg(["dropdb", DDB]); }
+  }
   // progress photos and measurement details, with a stand-in for Supabase Storage: the --list up to the photos part,
   // then that part twice (the members-only gate after it is tested in tests/members/db.test.js)
   const PDB = DB + "_ph";
@@ -175,6 +184,8 @@ let pass = 0, fail = 0;
     return { r, errors: rs.filter((x) => x.code).map((x) => x.err.split("\n")[0]) };
   });
 })();
+// notes (n|...) are printed, not counted
+out.split("\n").filter((l) => /^n\|/.test(l)).forEach((l) => console.log("  note " + l.slice(2)));
 out.split("\n").filter((l) => /^[tf]\|/.test(l)).forEach((l) => {
   const ok = l[0] === "t", msg = l.slice(2);
   if (ok) pass++; else fail++;
