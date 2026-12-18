@@ -226,9 +226,11 @@ jobs:
           const fs = require("fs"), dir = process.env.RUNNER_TEMP;
           const safe = (v) => typeof v === "string" ? (v.includes("@") ? "[dropped]" : v.replace(/\s+/g, " ").slice(0, 120)) : v;
           const fmt = (v) => v === null || v === undefined ? "n/a" : typeof v === "object" ? "`" + JSON.stringify(v, (k, x) => safe(x)).slice(0, 300) + "`" : String(safe(v));
+          // The keys public.ops_health() returns through /api/health (tests/ops/fixtures/ops-health.json is a real one).
           const KNOWN = ["environment", "reasons", "scheduler_age_s", "dispatch_backlog", "failed_sends_1h", "net_http_errors_1h",
-            "client_errors_1h", "client_errors_median_1h", "csp_reports_24h", "signups_24h", "db_size", "storage_bytes", "storage_pct", "jobs"];
-          const SKIP = new Set(["ok", "alerts", "top_errors", "csp_by_directive", "habits", "projectRef"]);
+            "client_errors_1h", "client_errors_hourly_median_7d", "csp_reports_24h", "signups_24h", "db_size", "storage_bytes", "storage_pct",
+            "dispatch_job_active", "ops_check_job", "habits_cleanup_job"];
+          const SKIP = new Set(["ok", "open_alerts", "top_errors", "csp_by_directive", "habits", "projectRef"]);
           const out = [`Ops digest, ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Run: ${process.env.RUN_URL}`, ""];
           for (const name of ["production", "staging"]) {
             const f = `${dir}/${name}.json`;
@@ -240,14 +242,15 @@ jobs:
             out.push(`- ok: ${d.ok}`);
             for (const k of KNOWN) if (k in d) out.push(`- ${k}: ${fmt(d[k])}`);
             for (const [k, v] of Object.entries(d)) if (!KNOWN.includes(k) && !SKIP.has(k) && (v === null || typeof v !== "object")) out.push(`- ${k}: ${fmt(v)}`);
-            const alerts = Array.isArray(d.alerts) ? d.alerts : [];
+            const alerts = Array.isArray(d.open_alerts) ? d.open_alerts : [];
             out.push(`- open alerts: ${alerts.length ? alerts.map((a) => fmt(a && (a.key || a))).join(", ") : "none"}`);
             const top = Array.isArray(d.top_errors) ? d.top_errors.slice(0, 5) : [];
             if (top.length) {
               out.push("", "Top errors (last 24 h):", "", "| count | kind | message | path |", "|---|---|---|---|");
               for (const e of top) out.push(`| ${fmt(e.count)} | ${fmt(e.kind)} | ${fmt(e.message).replace(/\|/g, "/")} | ${fmt(e.path)} |`);
             }
-            if (d.csp_by_directive && typeof d.csp_by_directive === "object") out.push("", `CSP reports by directive and origin: ${fmt(d.csp_by_directive)}`);
+            const csp = d.csp_by_directive && typeof d.csp_by_directive === "object" ? Object.entries(d.csp_by_directive) : [];
+            out.push("", "CSP reports by directive and origin (last 24 h): " + (csp.length ? csp.map(([m, n]) => `${fmt(m)} ${fmt(n)}`).join("; ") : "none"));
             if (d.habits && typeof d.habits === "object") {
               const h = Object.entries(d.habits).filter(([, v]) => v === null || typeof v !== "object" || Array.isArray(v));
               out.push("", "Habits: " + (h.length ? h.map(([k, v]) => `${k} ${fmt(v)}`).join("; ") : "n/a"));
