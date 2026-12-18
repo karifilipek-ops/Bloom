@@ -1,7 +1,45 @@
-// A small in-memory stand-in for a Supabase project (REST tables, auth, an XP rpc, Storage), for Playwright tests.
-// Only what the site's pages use. Tests only; never talks to a real project. Table reads and writes (filters,
-// order, paging, the 1,000-row cap, upserts) go through tests/lib/postgrest-fake.js; install() routes a browser
-// context to it, and handle() answers one request without a browser.
+// A small in-memory stand-in for a Supabase project (REST tables, auth, rpc stubs, Storage) and the site's two photo
+// endpoints, for Playwright tests. Only what the site's pages use. Tests only; never talks to a real project. Table
+// reads and writes (filters, order, paging, the 1,000-row cap, upserts) go through tests/lib/postgrest-fake.js;
+// install() routes a browser context to it, and handle() answers one request without a browser.
+//
+// makeDb(seed) options (the same names as tests/members-harness.js where both have them):
+//   tables, files       seed rows and Storage objects ({ "<uid>/<name>": { type, body, created_at? } }; a seeded
+//                       object without created_at is 30 days old, an uploaded one is stamped now)
+//   maxRows             rows per read (default 1000, like Supabase's db-max-rows)
+//   constraints         per-table row rules (see tests/lib/postgrest-fake.js)
+//   member: false       not in the members beta: rpc/member_me says so, members-only tables read [] and refuse
+//                       writes with 403 42501, Storage lists [] and refuses upload, sign and delete with 403, and the
+//                       photo rpcs answer 403 42501. delete_my_account still works (SECURITY DEFINER). db.member can
+//                       be flipped between requests. tester: false makes member_me report tester false.
+//   consent: false      the health-consent gate (C9): inserts into body_measurements, weight_log, saved_results,
+//                       habits, progress_photo_sessions and progress_photos, and save_progress_photo, answer 400
+//                       P0001 consent_required while the account has no health_consents row (photo writes also need
+//                       a photo_consents row). Default: consent given, nothing is checked.
+//   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
+//                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
+//                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
+//                       '/api/photos/wipe' and '/api/account/delete' (see below). A bare count answers the key's
+//                       default failure (tables and rpcs 500 XX000, member_me 503, Storage 500, the endpoints 502).
+//   delay               { key: ms | { ms, count, mode } }, same keys as failNext. mode 'respond-late' (default):
+//                       wait, then apply the request and answer (it is applied even if the browser gave up);
+//                       'store-then-respond' (Storage uploads) and 'commit-then-respond' (rpcs): apply first, then
+//                       wait before answering. count: how many requests to delay (default: all).
+//   usageSeq            photo_usage answers, one per call; the last one repeats. Without it photo_usage counts the
+//                       caller's sessions, files and bytes against db.limits.
+//   limits              { sessions, files, bytes } (default 1100, 10000, 5 GB, C36); uploads past files or bytes
+//                       are refused like the Storage limit policy, a new date past sessions like the session guard.
+// db.log lists every request ("METHOD /path?query"); db.unanswered lists requests the browser abandoned before the
+// answer arrived; await db.idle() waits for requests still being handled (delays).
+//
+// rpc stubs with the real rules (F7, F10): save_progress_photo (photo_exists unless p_replace, or p_prior_paths holds
+// the stored path; returns { session, photo, old }), delete_progress_photos (returns every file path of the deleted
+// rows; the last angle takes its date with it), photo_usage, withdraw_photo_consent, member_me, delete_my_account.
+// Endpoints on the site's origin (install(..., { site })): POST /api/photos/wipe removes the files under the bearer
+// token's account and answers { removed }; POST /api/account/delete wipes them, clears that account's rows, logs
+// "admin-delete <uid>" and answers { deleted: true, removed }. A failNext answer for /api/account/delete whose body
+// is { error: 'delete_failed' } or { error: 'auth_delete_failed' } without removed first does the stages before
+// that failure (the wipe; for auth_delete_failed also the rows) and reports removed; 'wipe_failed' changes nothing.
 const PG = require("./lib/postgrest-fake"), { failurePlan } = PG;
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 function session(uid, email) {
@@ -10,8 +48,17 @@ function session(uid, email) {
   return { access_token: token, refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600,
     user: { id: uid, aud: "authenticated", role: "authenticated", email, app_metadata: {}, user_metadata: { given_name: "Tony" }, created_at: new Date().toISOString() } };
 }
-// unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent
-const UNIQUE = { body_measurements: ["user_id", "kind", "measured_on"], weight_log: ["user_id", "logged_on"], progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"] };
+// unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent.
+// body_measurements: one reading per kind, side and day, with a null side counted as one value (NULLS NOT DISTINCT, F9).
+const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "measured_on"], nullsNotDistinct: true }, weight_log: ["user_id", "logged_on"],
+  progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"],
+  photo_consents: ["user_id"], health_consents: ["user_id"] };
+// tables behind the members-only policies (C2), and the tables the consent trigger guards (C9; photos need both rows)
+const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
+const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
+const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
+const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
+const BUCKET = "progress-photos";
 let seq = 0;
 // an upload body: raw bytes, or (what supabase-js sends for a Blob) multipart form data with the file in one part
 function fileFrom(ct, buf) {
@@ -29,72 +76,243 @@ function fileFrom(ct, buf) {
   }
   return { type: "application/octet-stream", body: buf };
 }
-// seed: { tables, files, xp, maxRows (rows per read, default 1000 like Supabase), failNext, constraints (see tests/lib/postgrest-fake.js) }
 function makeDb(seed = {}) {
-  return { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [] }, seed.tables || {}),
-    files: Object.assign({}, seed.files || {}), xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), log: [],
-    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null };
+  const old = new Date(Date.now() - 30 * 86400000).toISOString(), files = {};
+  Object.keys(seed.files || {}).forEach((k) => { files[k] = Object.assign({ created_at: old }, seed.files[k]); });
+  const db = { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [], photo_consents: [], health_consents: [] }, seed.tables || {}),
+    files, xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), delay: Object.assign({}, seed.delay || {}), log: [], unanswered: [],
+    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null,
+    member: seed.member, tester: seed.tester, consent: seed.consent === false ? false : true,
+    usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set() };
+  db.idle = async () => { while (db.pending.size) await Promise.allSettled([...db.pending]); };
+  return db;
 }
-// One request to the stand-in project, without a browser. req: { method, url, headers, body (Buffer or string or null) }.
-// Returns what route.fulfill takes: { status, contentType?, headers?, body }.
-async function handle(db, uid, req) {
+
+// ---------- small helpers ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const json = (st, d, h) => ({ status: st, contentType: "application/json", headers: h, body: JSON.stringify(d) });
+const pgErr = (status, code, message, hint) => json(status, { code, message, details: null, hint: hint || null });
+const rls = (table) => pgErr(403, "42501", 'new row violates row-level security policy for table "' + table + '"');
+const storageDenied = () => json(403, { statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" });
+const utcDay = (plus) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + (plus || 0)); return d.toISOString().slice(0, 10); };
+const sizeOf = (f) => (f && f.body ? f.body.length : 0);
+const mine = (db, uid) => Object.keys(db.files).filter((k) => k.startsWith(uid + "/"));
+const has = (db, t, uid) => (db.tables[t] || []).some((r) => r.user_id === uid);
+function bearerSub(headers) {
+  const parts = String(headers.authorization || "").replace(/^Bearer\s+/i, "").split(".");
+  if (parts.length !== 3) return null;
+  try { const pl = JSON.parse(Buffer.from(parts[1], "base64url").toString()); return pl.sub && (!pl.exp || pl.exp * 1000 > Date.now()) ? pl.sub : null; } catch (e) { return null; }
+}
+// the request's route name, the key used by failNext and delay
+function routeOf(m, p) {
+  if (p.startsWith("/rest/v1/rpc/")) return "rpc/" + p.slice(13);
+  if (p.startsWith("/rest/v1/")) return p.slice(9);
+  if (p === "/api/photos/wipe" || p === "/api/account/delete") return p;
+  const S = "/storage/v1/object";
+  if (!p.startsWith(S)) return "auth";
+  if (p.startsWith(S + "/sign/")) return m === "GET" ? "storage-download" : "storage-sign";
+  if (p.startsWith(S + "/list/")) return "storage-list";
+  if (m === "DELETE") return "storage-delete";
+  return "storage-upload";
+}
+const DEFAULT_FAIL = {
+  storage: { status: 500, body: { statusCode: "500", error: "fail", message: "Simulated failure" } },
+  "rpc/member_me": { status: 503, body: { message: "upstream unavailable" } },
+  api: { status: 502, body: { error: "wipe_failed", removed: 0 } },
+  other: { status: 500, body: { message: "Simulated failure", code: "XX000" } },
+};
+function takeFail(db, key) {
+  const d = key.startsWith("storage") ? DEFAULT_FAIL.storage : key.startsWith("/api/") ? DEFAULT_FAIL.api : DEFAULT_FAIL[key] || DEFAULT_FAIL.other;
+  return failurePlan(db.failNext, d).take(key);
+}
+function takeDelay(db, key) {
+  const e = db.delay && db.delay[key];
+  if (e == null) return null;
+  if (typeof e === "number") return { ms: e, mode: "respond-late" };
+  if (e.count !== undefined) { if (e.count <= 0) return null; e.count--; }
+  return { ms: e.ms || 0, mode: e.mode || "respond-late" };
+}
+// the consent trigger: null when the write may go ahead
+function consentRefusal(db, uid, photos) {
+  if (db.consent !== false) return null;
+  if (has(db, "health_consents", uid) && (!photos || has(db, "photo_consents", uid))) return null;
+  return pgErr(400, "P0001", "consent_required", "consent_required");
+}
+// every file path a photo row names
+const pathsOf = (ph) => [ph.path, ph.thumb_path, ph.mask_path].filter(Boolean);
+function dropSessions(db, uid, ids) {
+  const T = db.tables, gone = new Set(ids), out = [];
+  T.progress_photos = T.progress_photos.filter((ph) => { if (gone.has(ph.session_id) && ph.user_id === uid) { out.push(...pathsOf(ph)); return false; } return true; });
+  T.progress_photo_sessions = T.progress_photo_sessions.filter((s) => !(gone.has(s.id) && s.user_id === uid));
+  return out;
+}
+function wipeFiles(db, uid) { const ks = mine(db, uid); ks.forEach((k) => delete db.files[k]); return ks.length; }
+function clearRows(db, uid) { Object.keys(db.tables).forEach((t) => { db.tables[t] = db.tables[t].filter((r) => r.user_id !== uid); }); }
+
+// ---------- rpc stubs ----------
+const RPC = {
+  // F7: one call saves a date and an angle; an existing photo is replaced only on request
+  save_progress_photo(db, uid, a) {
+    const refused = consentRefusal(db, uid, true); if (refused) return refused;
+    if (!["front", "side", "back"].includes(a.p_angle)) return pgErr(400, "23514", 'new row for relation "progress_photos" violates check constraint "progress_photos_angle_check"');
+    if ([a.p_path, a.p_thumb_path].some((x) => typeof x !== "string" || !x.startsWith(uid + "/"))) return rls("progress_photos");
+    if (!a.p_taken_on || a.p_taken_on > utcDay(1)) return pgErr(400, "P0001", "That date is in the future", "photo_future_date");
+    const T = db.tables, now = new Date().toISOString();
+    let sess = T.progress_photo_sessions.find((s) => s.user_id === uid && s.taken_on === a.p_taken_on);
+    if (!sess && T.progress_photo_sessions.filter((s) => s.user_id === uid).length >= db.limits.sessions) return pgErr(400, "P0001", "Photo date limit reached", "photo_session_limit");
+    const o = sess && T.progress_photos.find((ph) => ph.session_id === sess.id && ph.angle === a.p_angle);
+    const mayReplace = !!a.p_replace || !!(o && o.path && (a.p_prior_paths || []).includes(o.path));
+    if (o && !mayReplace) return pgErr(400, "P0001", "A photo for this date and angle is already saved", "photo_exists");
+    if (!sess) { sess = { id: "s" + (++seq) + "-rpc", user_id: uid, taken_on: a.p_taken_on, created_at: now }; T.progress_photo_sessions.push(sess); }
+    const fields = { path: a.p_path, thumb_path: a.p_thumb_path, mask_path: null, width: a.p_width, height: a.p_height, adjust: {}, source: a.p_source, captured_at: a.p_captured_at == null ? null : a.p_captured_at };
+    let row, old = [];
+    if (o) { old = pathsOf(o); Object.assign(o, fields, { updated_at: now }); row = o; }
+    else { row = Object.assign({ id: "ph" + (++seq) + "-rpc", user_id: uid, session_id: sess.id, angle: a.p_angle, created_at: now }, fields); T.progress_photos.push(row); }
+    return json(200, { session: { id: sess.id, taken_on: sess.taken_on }, photo: Object.assign({}, row), old });
+  },
+  // F7: returns every file path of the deleted rows
+  delete_progress_photos(db, uid, a) {
+    const T = db.tables, sess = T.progress_photo_sessions.find((s) => s.id === a.p_session && s.user_id === uid);
+    if (!sess) return json(200, []);
+    if (a.p_angle == null) return json(200, dropSessions(db, uid, [sess.id]));
+    const ph = T.progress_photos.find((x) => x.session_id === sess.id && x.angle === a.p_angle);
+    if (!ph) return json(200, []);
+    T.progress_photos = T.progress_photos.filter((x) => x !== ph);
+    if (!T.progress_photos.some((x) => x.session_id === sess.id)) T.progress_photo_sessions = T.progress_photo_sessions.filter((s) => s !== sess);
+    return json(200, pathsOf(ph));
+  },
+  // F5: the caller's usage and the limits
+  photo_usage(db, uid) {
+    if (db.usageSeq && db.usageSeq.length) return json(200, db.usageSeq.length > 1 ? db.usageSeq.shift() : db.usageSeq[0]);
+    const ks = mine(db, uid);
+    return json(200, { sessions: db.tables.progress_photo_sessions.filter((s) => s.user_id === uid).length, files: ks.length,
+      bytes: ks.reduce((n, k) => n + sizeOf(db.files[k]), 0), limits: Object.assign({}, db.limits) });
+  },
+  // F10: deletes every date and photo row of the caller and the photo consent; returns their file paths
+  withdraw_photo_consent(db, uid) {
+    const out = dropSessions(db, uid, db.tables.progress_photo_sessions.filter((s) => s.user_id === uid).map((s) => s.id));
+    db.tables.photo_consents = db.tables.photo_consents.filter((r) => r.user_id !== uid);
+    return json(200, out);
+  },
+};
+const PHOTO_RPCS = Object.keys(RPC);
+
+// ---------- one request ----------
+// One request to the stand-in project (or one of the site's photo endpoints), without a browser.
+// req: { method, url, headers, body (Buffer or string or null) }. Returns what route.fulfill takes.
+function handle(db, uid, req) {
+  if (!db.pending) db.pending = new Set();
+  const pr = answer(db, uid, req);
+  db.pending.add(pr);
+  pr.then(() => db.pending.delete(pr), () => db.pending.delete(pr));
+  return pr;
+}
+async function answer(db, uid, req) {
   const url = new URL(req.url), m = String(req.method || "GET").toUpperCase(), p = decodeURIComponent(url.pathname);
   const headers = {}; Object.keys(req.headers || {}).forEach((k) => { headers[k.toLowerCase()] = req.headers[k]; });
   const raw = req.body == null ? null : Buffer.isBuffer(req.body) ? req.body : Buffer.from(String(req.body));
-  const text = () => (raw ? raw.toString("utf8") : null);
-  const json = (st, d, h) => ({ status: st, contentType: "application/json", headers: h, body: JSON.stringify(d) });
   db.log.push(m + " " + p + url.search);
   if (p.startsWith("/auth/v1/token")) return json(200, session(uid, "tester@example.com"));
   if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
   if (p.startsWith("/auth/v1/logout")) return { status: 204, body: "" };
-  if (p === "/rest/v1/rpc/habit_xp_state") return json(200, { total: db.xp });
-  if (p === "/rest/v1/rpc/member_me") return json(200, { member: true, tester: true });   // an invited account (invite-only members beta)
-  if (p === "/rest/v1/rpc/delete_my_account") { Object.keys(db.tables).forEach((t) => (db.tables[t] = [])); return json(200, null); }
+  const key = routeOf(m, p);
+  const failed = (key.startsWith("storage") && takeFail(db, "storage")) || takeFail(db, key);
+  if (failed && !key.startsWith("/api/")) return json(failed.status, failed.body, failed.headers);   // the endpoints check the token first
+  const delay = takeDelay(db, key);
+  const run = () => route(db, uid, { url, m, p, key, headers, raw, failed });
+  if (!delay) return run();
+  if (delay.mode === "store-then-respond" || delay.mode === "commit-then-respond") { const out = await run(); await sleep(delay.ms); return out; }
+  await sleep(delay.ms);
+  return run();
+}
+async function route(db, uid, r) {
+  const { url, m, p, key, headers, raw } = r;
+  const text = () => (raw ? raw.toString("utf8") : null);
+  const denied = db.member === false;
+  // ---------- the site's photo endpoints (service role: membership doesn't matter) ----------
+  if (key === "/api/photos/wipe" || key === "/api/account/delete") {
+    if (m !== "POST") return json(405, { error: "method_not_allowed" });
+    const sub = bearerSub(headers);
+    if (!sub) return json(401, { error: "unauthorized" });
+    if (key === "/api/photos/wipe") return r.failed ? json(r.failed.status, r.failed.body) : json(200, { removed: wipeFiles(db, sub) });
+    if (r.failed) {
+      const body = Object.assign({}, r.failed.body);
+      if (body.removed === undefined) {
+        body.removed = 0;
+        if (body.error === "delete_failed" || body.error === "auth_delete_failed") body.removed = wipeFiles(db, sub);
+        if (body.error === "auth_delete_failed") clearRows(db, sub);
+      }
+      return json(r.failed.status, body);
+    }
+    const removed = wipeFiles(db, sub);
+    clearRows(db, sub);
+    db.log.push("admin-delete " + sub);
+    return json(200, { deleted: true, removed });
+  }
+  // ---------- rpc ----------
+  if (key === "rpc/habit_xp_state") return json(200, { total: db.xp });
+  if (key === "rpc/member_me") return json(200, { member: db.member !== false, tester: db.tester !== false });   // invite-only members beta
+  if (key === "rpc/delete_my_account") { clearRows(db, uid); return json(200, null); }
+  if (key.startsWith("rpc/") && RPC[key.slice(4)]) {
+    if (denied) return pgErr(403, "42501", "permission denied: members only");
+    let args = {}; try { args = JSON.parse(text() || "{}") || {}; } catch (e) { return pgErr(400, "PGRST102", "Empty or invalid json"); }
+    return RPC[key.slice(4)](db, uid, args);
+  }
   // ---------- Storage ----------
   const S = "/storage/v1/object";
   if (p.startsWith(S)) {
-    if (db.failNext.storage) { db.failNext.storage--; return json(500, { statusCode: "500", error: "fail", message: "Simulated failure" }); }
-    if (m === "POST" && p.startsWith(S + "/sign/progress-photos") && p === S + "/sign/progress-photos") {
+    if (denied && key !== "storage-download") return key === "storage-list" ? json(200, []) : storageDenied();
+    const signed = (x) => "/object/sign/" + BUCKET + "/" + x + "?token=" + (++db.signSeq);
+    const readable = (x) => !!db.files[x] && x.startsWith(uid + "/");
+    if (m === "POST" && p === S + "/sign/" + BUCKET) {
       const body = JSON.parse(text() || "{}");
-      return json(200, (body.paths || []).map((x) => db.files[x] ? { path: x, signedURL: "/object/sign/progress-photos/" + x + "?token=t", error: null } : { path: x, signedURL: null, error: "Object not found" }));
+      return json(200, (body.paths || []).map((x) => readable(x) ? { path: x, signedURL: signed(x), error: null } : { path: x, signedURL: null, error: "Object not found" }));
     }
-    if (m === "POST" && p.startsWith(S + "/sign/progress-photos/")) {
-      const x = p.slice((S + "/sign/progress-photos/").length);
-      return db.files[x] ? json(200, { signedURL: "/object/sign/progress-photos/" + x + "?token=t" }) : json(400, { statusCode: "404", error: "not_found", message: "Object not found" });
+    if (m === "POST" && p.startsWith(S + "/sign/" + BUCKET + "/")) {
+      const x = p.slice((S + "/sign/" + BUCKET + "/").length);
+      return readable(x) ? json(200, { signedURL: signed(x) }) : json(400, { statusCode: "404", error: "not_found", message: "Object not found" });
     }
-    if (m === "GET" && p.startsWith(S + "/sign/progress-photos/")) {
-      const x = p.slice((S + "/sign/progress-photos/").length), f = db.files[x];
+    if (m === "GET" && p.startsWith(S + "/sign/" + BUCKET + "/")) {
+      const x = p.slice((S + "/sign/" + BUCKET + "/").length), f = db.files[x];
       return f ? { status: 200, contentType: f.type, body: f.body } : json(404, { message: "Object not found" });
     }
-    if (m === "POST" && p.startsWith(S + "/list/progress-photos")) {
-      const body = JSON.parse(text() || "{}"), pre = (body.prefix || "").replace(/\/?$/, "/");
-      return json(200, Object.keys(db.files).filter((k) => k.startsWith(pre)).map((k) => ({ name: k.slice(pre.length), id: k })));
+    if (m === "POST" && p.startsWith(S + "/list/" + BUCKET)) return json(200, list(db, uid, JSON.parse(text() || "{}")));
+    if (m === "DELETE" && p === S + "/" + BUCKET) {
+      const body = JSON.parse(text() || "{}"), now = new Date().toISOString();
+      const gone = (body.prefixes || []).filter((k) => k.startsWith(uid + "/") && db.files[k]);
+      gone.forEach((k) => delete db.files[k]);
+      return json(200, gone.map((k) => ({ name: k, bucket_id: BUCKET, updated_at: now })));
     }
-    if (m === "DELETE" && p === S + "/progress-photos") {
-      const body = JSON.parse(text() || "{}"); (body.prefixes || []).forEach((k) => delete db.files[k]);
-      return json(200, (body.prefixes || []).map((k) => ({ name: k })));
-    }
-    if ((m === "POST" || m === "PUT") && p.startsWith(S + "/progress-photos/")) {
-      const x = p.slice((S + "/progress-photos/").length);
-      if (!x.startsWith(uid + "/")) return json(403, { statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" });
+    if ((m === "POST" || m === "PUT") && p.startsWith(S + "/" + BUCKET + "/")) {
+      const x = p.slice((S + "/" + BUCKET + "/").length);
+      if (!x.startsWith(uid + "/")) return storageDenied();
       if (db.files[x] && m === "POST" && headers["x-upsert"] !== "true") return json(400, { statusCode: "409", error: "Duplicate", message: "The resource already exists" });
-      db.files[x] = fileFrom(headers["content-type"] || "", raw || Buffer.alloc(0));
-      return json(200, { Key: "progress-photos/" + x, Id: "id-" + (++seq) });
+      // the storage limit policy (F5): within the account's file count and byte total
+      const ks = mine(db, uid);
+      if (!db.files[x] && (ks.length >= db.limits.files || ks.reduce((n, k) => n + sizeOf(db.files[k]), 0) >= db.limits.bytes)) return storageDenied();
+      db.files[x] = Object.assign(fileFrom(headers["content-type"] || "", raw || Buffer.alloc(0)), { created_at: new Date().toISOString() });
+      return json(200, { Key: BUCKET + "/" + x, Id: "id-" + (++seq) });
     }
     return json(404, { message: "not handled " + m + " " + p });
   }
   // ---------- REST tables: rows, filters, order, paging and upserts come from the shared PostgREST fake ----------
-  const t = p.replace("/rest/v1/", "");
+  const t = key;
   if (!db.tables[t]) return { status: 404, body: "" };
-  const failed = failurePlan(db.failNext).take(t);
-  if (failed) return json(failed.status, failed.body, failed.headers);
+  if (denied && MEMBERS_ONLY.includes(t)) {
+    if (m === "GET" || m === "HEAD") return json(200, [], { "content-range": "*/*", "access-control-expose-headers": "Content-Range" });
+    return rls(t);
+  }
   let body = raw;
   if (m === "POST") {
     // the policies, in small: a row is written for the signed-in account (user_id defaults to it), never for another
-    let list; try { list = [].concat(JSON.parse(text() || "[]")); } catch (e) { list = null; }
-    if (list) {
-      for (const x of list) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
-      body = JSON.stringify(list.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
+    let rows; try { rows = [].concat(JSON.parse(text() || "[]")); } catch (e) { rows = null; }
+    if (rows) {
+      for (const x of rows) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
+      // the consent trigger fires on insert; a saved result that is already stored (same client_id) passes, like a retry
+      if (CONSENTED.includes(t) && !(t === "saved_results" && rows.every((x) => x && x.client_id != null && db.tables[t].some((s) => s.user_id === uid && s.client_id === x.client_id)))) {
+        const refused = consentRefusal(db, uid, PHOTO_TABLES.includes(t)); if (refused) return refused;
+      }
+      body = JSON.stringify(rows.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
       // a body that named columns must name user_id too, now that every row has it
       if (url.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(url.searchParams.get("columns"))) url.searchParams.set("columns", url.searchParams.get("columns") + ',"user_id"');
     }
@@ -110,10 +328,39 @@ async function handle(db, uid, req) {
   if (m === "DELETE" && out.status < 300 && t === "progress_photo_sessions") { const ids = new Set(db.tables[t].map((s) => s.id)); db.tables.progress_photos = db.tables.progress_photos.filter((ph) => ids.has(ph.session_id)); }
   return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
 }
-async function install(ctx, host, db, uid) {
-  await ctx.route(host + "/**", async (route) => {
-    const r = route.request();
-    return route.fulfill(await handle(db, uid, { method: r.method(), url: r.url(), headers: r.headers(), body: r.postDataBuffer() }));
+// Storage list, like the real API: only the caller's own folder (RLS), names relative to the prefix, sub-folders as
+// entries with id null, sortBy { column: name | created_at | updated_at, order }, search, limit (default 100), offset.
+function list(db, uid, body) {
+  const pre = body.prefix ? String(body.prefix).replace(/\/?$/, "/") : "";
+  const seen = new Set(), out = [];
+  Object.keys(db.files).filter((k) => k.startsWith(uid + "/") && k.startsWith(pre)).forEach((k) => {
+    const rest = k.slice(pre.length), slash = rest.indexOf("/");
+    if (slash >= 0) { const name = rest.slice(0, slash); if (!seen.has(name)) { seen.add(name); out.push({ name, id: null, updated_at: null, created_at: null, last_accessed_at: null, metadata: null }); } return; }
+    const f = db.files[k];
+    out.push({ name: rest, id: "obj-" + k, updated_at: f.created_at, created_at: f.created_at, last_accessed_at: f.created_at,
+      metadata: { size: sizeOf(f), mimetype: f.type, cacheControl: "max-age=3600" } });
   });
+  const search = body.search ? String(body.search).toLowerCase() : "";
+  const sort = body.sortBy || {}, col = ["name", "created_at", "updated_at"].includes(sort.column) ? sort.column : "name", desc = String(sort.order || "asc").toLowerCase() === "desc";
+  const v = (e) => (e[col] == null ? "" : e[col]);
+  const sorted = out.filter((e) => !search || e.name.toLowerCase().startsWith(search))
+    .sort((a, b) => (v(a) < v(b) ? -1 : v(a) > v(b) ? 1 : a.name < b.name ? -1 : 1) * (desc ? -1 : 1));
+  const offset = Math.max(0, Number(body.offset) || 0), limit = body.limit == null ? 100 : Math.max(0, Number(body.limit));
+  return sorted.slice(offset, offset + limit);
 }
-module.exports = { session, makeDb, install, handle, UNIQUE };
+// Routes a browser context's requests for the project (host) to the stand-in, and with opts.site the site's
+// /api/photos/wipe and /api/account/delete too. A request the browser gave up on (an abort, a closed page) is
+// still applied; its path goes to db.unanswered.
+async function install(ctx, host, db, uid, opts = {}) {
+  const serve = async (rt) => {
+    const r = rt.request();
+    const out = await handle(db, uid, { method: r.method(), url: r.url(), headers: r.headers(), body: r.postDataBuffer() });
+    try { await rt.fulfill(out); } catch (e) { db.unanswered.push(r.method() + " " + new URL(r.url()).pathname); }
+  };
+  await ctx.route(host + "/**", serve);
+  if (opts.site) {
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    await ctx.route(new RegExp("^" + esc(opts.site.replace(/\/$/, "")) + "/api/(photos/wipe|account/delete)(\\?.*)?$"), serve);
+  }
+}
+module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS };
