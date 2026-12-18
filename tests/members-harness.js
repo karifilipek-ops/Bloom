@@ -33,7 +33,7 @@ const SEEDS = {
   oneWeight: () => ({ profiles: [profile({ weight_goal: null, goal_mode: null, goal_start: null })], saved_results: [], weight_log: weights(0, 207.8, 207.8, true) }),
 };
 // The stand-in staging project, without a browser: its tables, accounts and request handler.
-// Options (shared names with tests/fake-supabase.js): seed, uid, email, provider, member (false: not invited),
+// Options (shared names with tests/fake-supabase.js): seed, ua (member() only: the browser's user agent), uid, email, provider, member (false: not invited),
 // failNext (alias fail): { "table:METHOD": n | { count, status, body } | { skip, fail } }, delay (alias slow): ms
 // before each table write or read, maxRows (rows per read, default 1000 like Supabase), constraints (per-table
 // row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits.
@@ -204,8 +204,8 @@ function standIn(o = {}) {
 }
 async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
-  const ctx = await browser.newContext(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" });
+  const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.ua ? { userAgent: o.ua } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
@@ -227,7 +227,7 @@ async function member(browser, o = {}) {
   // one clock for the page and the stand-in: clock(ms) pins both (call it before page.goto), advance(ms) moves both on
   const clock = async (ms) => { sb.setNow(ms); await page.clock.install({ time: ms }); };
   const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
-  return { ctx, page, db, log, errors, BASE, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
+  return { ctx, page, db, log, errors, BASE, SB, session, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
     setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }
