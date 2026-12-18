@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiber Calculator: How Much Fiber Do I Need Per Day? | Bodymath.io</title>
+  <meta name="description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.">
+  <link rel="canonical" href="https://www.bodymath.io/fiber-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bodymath.io">
+  <meta property="og:title" content="Fiber Calculator: How Much Fiber Do I Need Per Day?">
+  <meta property="og:description" content="Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.">
+  <meta property="og:url" content="https://www.bodymath.io/fiber-calculator/">
+  <meta property="og:image" content="https://www.bodymath.io/assets/img/og/fiber-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.bodymath.io/assets/img/og/fiber-calculator.png">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fiber-calculator/foods.json" as="fetch" type="application/json" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <script src="/assets/js/handoff.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/fiber.css">
+  <link rel="stylesheet" href="/assets/css/fiber-foods.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+  <script type="application/ld+json" data-seo>
+  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fiber Calculator", "url": "https://www.bodymath.io/fiber-calculator/", "description": "Find your daily fiber target in grams from the calories you eat, or estimate them from your age, sex, height, weight and activity. Then compare fiber in 25 common foods.", "image": "https://www.bodymath.io/assets/img/og/fiber-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Fiber Calculator", "item": "https://www.bodymath.io/fiber-calculator/"}]}]
+  </script>
+</head>
+<body class="clean fiber">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <header class="hero sm">
+      <img class="px" src="/assets/icons/fiber.png" alt="" height="64">
+      <h1>Fiber Calculator</h1>
+    </header>
+    <p class="lede">Find your daily fiber target and compare&nbsp;foods.</p>
+
+    <form class="calc split" id="form" novalidate>
+      <section class="calc-sec" aria-labelledby="sec-1">
+      <h2 id="sec-1">Your calories</h2>
+      <div class="fields">
+        <div class="field full half-seg">
+          <span class="label" id="mode-l">Do you know your daily calories?</span>
+          <div class="seg" data-name="mode" role="group" aria-labelledby="mode-l">
+            <button data-value="enter" aria-pressed="true">Enter calories</button>
+            <button data-value="estimate">Estimate</button>
+          </div>
+        </div>
+
+        <!-- Enter calories -->
+        <div class="field full" data-mode="enter">
+          <label for="kcal">Average daily calories</label>
+          <div class="unit-wrap"><input type="number" id="kcal" inputmode="numeric" min="1" max="99999" step="1" placeholder="e.g. 2500" autocomplete="off" aria-describedby="kcal-hint"><span class="u">cal</span></div>
+          <div class="hint" id="kcal-hint">What you eat on an average day. Cutting or bulking? Use what you&rsquo;re eating now or plan to eat. It&rsquo;s only used for the fiber math, not as a calorie target.</div>
+        </div>
+
+        <!-- Estimate: maintenance calories from Mifflin-St Jeor and one activity factor -->
+        <div class="field" data-mode="estimate" hidden>
+          <span class="label" id="sex-l">Sex</span>
+          <div class="seg fb-pick" id="sex" data-name="fb-sex" role="group" aria-labelledby="sex-l">
+            <button type="button" data-value="male" aria-pressed="false">Male</button>
+            <button type="button" data-value="female" aria-pressed="false">Female</button>
+          </div>
+        </div>
+        <div class="field" data-mode="estimate" hidden>
+          <label for="age">Age</label>
+          <div class="unit-wrap"><input type="number" id="age" inputmode="numeric" min="19" max="120" step="1" placeholder="e.g. 30" autocomplete="off"><span class="u">yrs</span></div>
+        </div>
+        <!-- Weight uses the same stepper and unit tab as Protein and TDEE; the tab also sets the height units below. -->
+        <div class="field full" data-mode="estimate" hidden>
+          <div class="unit-row"><label for="weight">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units for weight and height"><button data-value="imperial" aria-pressed="true">lb / ft</button><button data-value="metric">kg / cm</button></div></div>
+          <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease weight">-</button><div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" step="any" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82" autocomplete="off"><span class="u" data-wu>lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase weight">+</button></div>
+        </div>
+        <div class="field full" data-mode="estimate" hidden>
+          <span class="label" id="height-l">Height</span>
+          <div class="row" data-unit="imperial">
+            <div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" min="0" step="1" aria-label="Height, feet" aria-describedby="height-l" placeholder="e.g. 5" autocomplete="off"><span class="u">ft</span></div>
+            <div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" min="0" max="11.99" step="any" aria-label="Height, inches" aria-describedby="height-l" placeholder="e.g. 10" autocomplete="off"><span class="u">in</span></div>
+          </div>
+          <div data-unit="metric" hidden>
+            <div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" min="0" step="any" aria-label="Height, centimeters" aria-describedby="height-l" placeholder="e.g. 175" autocomplete="off"><span class="u">cm</span></div>
+          </div>
+        </div>
+        <div class="field full" data-mode="estimate" hidden>
+          <span class="label" id="act-l">Activity level</span>
+          <div class="seg multi fb-pick fb-act" id="activity" data-name="fb-activity" role="group" aria-labelledby="act-l">
+            <button type="button" data-value="sedentary" aria-pressed="false"><span class="fb-act-t">Sedentary</span><span class="fb-act-e">Mostly sitting: a desk job, little walking, no workouts.</span></button>
+            <button type="button" data-value="light" aria-pressed="false"><span class="fb-act-t">Lightly active</span><span class="fb-act-e">Some walking, or easy exercise <span class="fb-nw">1&ndash;3 days</span> a week.</span></button>
+            <button type="button" data-value="moderate" aria-pressed="false"><span class="fb-act-t">Moderately active</span><span class="fb-act-e">On your feet a lot, or exercise <span class="fb-nw">3&ndash;5 days</span> a week.</span></button>
+            <button type="button" data-value="very" aria-pressed="false"><span class="fb-act-t">Very active</span><span class="fb-act-e">Hard exercise <span class="fb-nw">6&ndash;7 days</span> a week, or a physical job.</span></button>
+          </div>
+          <div class="hint">This gives a rough estimate of your maintenance calories. If you&rsquo;re cutting or bulking and know your calories, enter them instead.</div>
+        </div>
+      </div>
+      <div class="fb-aux">
+        <button type="button" class="fb-ghost" id="fb-example">Try example</button>
+        <button type="button" class="fb-ghost" id="fb-clear" data-mode="estimate" hidden>Clear</button>
+      </div>
+      <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      </section>
+
+      <div class="results calc-sec" id="results" hidden aria-live="polite">
+        <h2>Your results</h2>
+        <div class="big main">
+          <div class="k">Daily fiber target</div>
+          <div class="v"><span id="r-target"></span> <small>g/day</small></div>
+          <div class="s" id="r-target-s"></div>
+        </div>
+        <div class="stats pair">
+          <div class="stat" id="r-range-stat"><div class="k">Daily planning range</div><div class="v"><span id="r-range"></span><wbr><small>g/day</small></div><div class="s">12&ndash;16&nbsp;g per 1,000&nbsp;calories</div></div>
+          <div class="stat"><div class="k" id="r-cal-k">Calories used</div><div class="v"><span id="r-cal"></span><wbr><small>cal</small></div><div class="s" id="r-cal-s"></div></div>
+        </div>
+        <div class="gauge fb-gauge" id="gauge" aria-hidden="true">
+          <div class="gauge-pin" id="g-pin"><img class="px" src="/assets/icons/fiber.png" alt=""><span id="g-pin-t"></span></div>
+          <div class="gauge-track">
+            <span class="z-low"></span>
+            <span class="z-target"><em>Planning range</em></span>
+            <span class="z-high"></span>
+          </div>
+          <div class="gauge-tick" id="g-min"></div>
+          <div class="gauge-tick" id="g-max"></div>
+        </div>
+        <div class="callout" id="r-floor" hidden></div>
+        <div class="callout" id="r-high" hidden></div>
+        <p class="note" id="r-basis"></p>
+        <p class="fb-note">For generally healthy adults 19 and older. Eating a lot less fiber than this now? Add it gradually over a few weeks and drink enough fluids as you go. <a href="#faq-how" id="r-method">How I work this out</a></p>
+        <a class="next-card" href="/protein-calculator-1/">
+          <div class="next-k">Next up</div>
+          <div class="next-h">Now set your protein</div>
+          <p>Fiber&rsquo;s sorted. Find how much protein you need a day with my Protein calculator.</p>
+          <span class="btn next-btn">Get my protein target &#9656;</span>
+        </a>
+      </div>
+    </form>
+
+    <!-- BEGIN fiber foods (owned by assets/js/fiber-foods.js) -->
+    <section class="learn fb-foods" id="foods" aria-labelledby="foods-h">
+      <h2 class="learn-h" id="foods-h">Fiber in common foods</h2>
+      <p class="learn-sub">How much fiber you get from a serving of 25 everyday foods. Search for a food or change the order.</p>
+      <div id="fb-foods">
+        <div class="fb-foods-ctl" hidden>
+          <div class="field">
+            <label for="fb-q">Search foods</label>
+            <input type="search" id="fb-q" placeholder="e.g. beans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          </div>
+          <div class="field">
+            <label for="fb-sort">Sort by</label>
+            <select id="fb-sort">
+              <option value="fiber" selected>Fiber per serving</option>
+              <option value="density">Fiber per 100 calories</option>
+              <option value="kcal">Calories (low to high)</option>
+              <option value="name">Name (A&ndash;Z)</option>
+            </select>
+          </div>
+        </div>
+        <p class="note fb-count" id="fb-count" hidden></p>
+        <p class="sr-only" id="fb-status" role="status" aria-live="polite"></p>
+        <div class="tbl-wrap" hidden>
+          <table class="tbl fb-tbl" id="fb-tbl">
+            <caption class="sr-only">Fiber in common foods, per serving</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-sort="name">Food</th>
+                <th scope="col" data-sort="kcal">Calories</th>
+                <th scope="col" data-sort="fiber">Fiber</th>
+                <th scope="col" data-sort="density">Fiber per 100&nbsp;cal</th>
+              </tr>
+            </thead>
+            <tbody id="fb-rows"></tbody>
+          </table>
+        </div>
+        <div class="fb-empty" hidden>
+          <p id="fb-empty-t"></p>
+          <button type="button" class="fb-ghost" id="fb-clear-q">Clear search</button>
+        </div>
+        <div class="fb-more" hidden>
+          <button type="button" class="fb-ghost" id="fb-more" aria-expanded="false" aria-controls="fb-tbl">Show all 25</button>
+        </div>
+        <p class="note fb-src" hidden>Values are per serving shown, from <a href="https://www.dietaryguidelines.gov/sites/default/files/2019-05/2015-2020_Dietary_Guidelines.pdf#page=133" target="_blank" rel="noopener">USDA table A13-1</a>, and USDA FoodData Central for <a href="https://fdc.nal.usda.gov/food-details/169967/nutrients" target="_blank" rel="noopener">broccoli</a> and <a href="https://fdc.nal.usda.gov/food-details/173905/nutrients" target="_blank" rel="noopener">oatmeal</a>. Portions and preparation vary.</p>
+        <p class="note fb-fail" hidden>The food table didn&rsquo;t load. Refresh the page to try again.</p>
+      </div>
+    </section>
+    <!-- END fiber foods -->
+
+    <section class="learn faq" aria-labelledby="learn-h">
+      <h2 class="learn-h" id="learn-h">Fiber FAQ</h2>
+      <p class="learn-sub">Tap a question to open it.</p>
+      <details id="faq-how">
+        <summary>How is my daily target calculated?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>My calculator uses 14 g of fiber per 1,000 calories.</p>
+          <p>For adults, it applies a 25 g minimum based on WHO guidance for naturally occurring fiber from foods. It rounds to whole grams. At 2,500 calories, that gives you 35 g a day.</p>
+          <p>The range of 30&ndash;40 g gives you room to plan. Bodymath uses 12&ndash;16 g per 1,000 calories for that range. Its upper end isn&rsquo;t a safety limit.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if I don&rsquo;t track calories?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>Choose Estimate.</p>
+          <p>My calculator uses your age, sex, height and weight to estimate resting calorie needs with Mifflin&ndash;St Jeor. It multiplies that by a rough activity factor to estimate maintenance.</p>
+          <p>If you&rsquo;re cutting or bulking and know your daily calories, enter those instead.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I add more fiber?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>Try adding berries to breakfast or beans to lunch.</p>
+          <p>Increase fiber gradually and drink enough fluids as you go.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Who is this for?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>This guide is for generally healthy adults aged 19 and older.</p>
+          <p>The original equation was studied in adults ages 19&ndash;78. For pregnancy, breastfeeding or a medically prescribed diet, follow guidance specific to your situation.</p>
+        </div>
+      </details>
+      <details id="faq-sources">
+        <summary>Sources and serving sizes</summary>
+        <div class="body">
+          <ul class="fb-sources">
+            <li><a href="https://ers.usda.gov/sites/default/files/_laserfiche/publications/86105/CCR-28.pdf#page=66" target="_blank" rel="noopener">USDA review of fiber targets</a></li>
+            <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO guidance</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin&ndash;St Jeor</a></li>
+            <li><a href="https://goldringcenter.tulane.edu/wp-content/uploads/sites/10/2025/04/CME-Module-2-Weight-Mgmt-In-Class-PPT.pdf#page=3" target="_blank" rel="noopener">Activity factors</a></li>
+            <li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition" target="_blank" rel="noopener">Adding fiber gradually</a></li>
+          </ul>
+          <p>Food values use <a href="https://www.dietaryguidelines.gov/sites/default/files/2019-05/2015-2020_Dietary_Guidelines.pdf#page=133" target="_blank" rel="noopener">USDA table A13-1</a> and USDA FoodData Central entries for <a href="https://fdc.nal.usda.gov/food-details/169967/nutrients" target="_blank" rel="noopener">broccoli</a> and <a href="https://fdc.nal.usda.gov/food-details/173905/nutrients" target="_blank" rel="noopener">oatmeal</a>. I scale calories and fiber together for the serving shown. Preparation and portion sizes vary.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script src="/assets/js/calc.js"></script>
+  <script src="/assets/js/fiber-math.js"></script>
+  <script src="/assets/js/fiber.js"></script>
+  <script src="/assets/js/fiber-foods.js"></script>
+</body>
+</html>

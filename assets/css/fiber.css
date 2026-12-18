@@ -1,0 +1,89 @@
+/* Fiber Calculator (/fiber-calculator/): only what the page needs on top of site.css and day.css.
+   Everything is scoped to body.fiber, so no other page changes. The form, results, gauge, FAQ and footer are the
+   shared calculator components; these rules only cover the pieces the fiber page adds. The food table has its
+   own file (fiber-foods.css). */
+
+/* hidden means hidden, even on elements the site gives a display value (stats, callouts, the gauge) */
+body.fiber main [hidden] { display: none !important; }
+
+/* the mode switch: day.css makes a two-button question half the row on wide screens. "Enter calories" is longer
+   than Protein's two-button labels, so between phone and desktop widths (and at 200% zoom) it takes the full row,
+   keeping both buttons side by side. */
+@media (min-width: 561px) and (max-width: 860px) {
+  html body.clean.fiber main .fields > .field.full.half-seg > .seg[data-name="mode"] { width: 100%; }
+}
+
+/* a choice group that still needs an answer: the same red edge and tint as an invalid input or stepper (day.css) */
+html body.clean.fiber main .field-invalid .fb-pick button[aria-pressed="false"] { border: 2px solid var(--err); background: #fff8f9; }
+
+/* activity level: four choice toggles (the site's selected look: tint, ring and check), each with a short
+   plain-language example under its name. Two across on wide screens, one per row on phones. */
+html body.clean.fiber main #activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-choice-gap); }
+html body.clean.fiber main #activity button {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 76px; padding: 12px 34px; white-space: normal; text-align: center;
+}
+/* the check sits top right, as on the workout-hours tiles (.hr-tiles) */
+html body.clean.fiber main #activity button[aria-pressed="true"]::before {   /* the .hr-tiles check badge */
+  position: absolute; right: 6px; top: 6px; margin: 0; width: 20px; height: 20px; border-radius: 6px;
+  border: 1px solid var(--accent-edge); background-size: 12px;
+}
+html body.clean.fiber main :is(#activity, #results) .fb-nw, html body.clean.fiber #r-method { white-space: nowrap; }   /* "1–3 days", "Mifflin–St Jeor" and the method link never split */
+html body.clean.fiber main #activity .fb-act-e {
+  font-family: var(--mono); font-size: 17px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink-soft);
+  text-wrap: balance;   /* no one-word last lines ("week.") */
+}
+@media (max-width: 560px) {
+  html body.clean.fiber main #activity { grid-template-columns: minmax(0, 1fr); }
+  html body.clean.fiber main #activity .fb-act-e { font-size: 19px; }
+  html body.clean.fiber main #activity button { padding: 12px 26px; }   /* the check badge is 16px here: more room for the example */
+  html body.clean.fiber main #activity button[aria-pressed="true"]::before { right: 4px; top: 4px; width: 16px; height: 16px; background-size: 10px; }
+}
+
+/* Try example / Clear: the site's secondary action (the "Not sure? See examples" chip on Protein and TDEE) */
+body.fiber .fb-aux { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 24px; }
+html body.clean.fiber main .fb-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
+  min-height: var(--h-choice); padding: 0 16px; border: 1px solid #c9cad2; border-radius: 10px; background: #fff;
+  color: var(--text); box-shadow: none; font-family: var(--f-type); font-size: var(--t-action);
+  letter-spacing: var(--tr-action); line-height: 1; text-transform: uppercase;
+}
+html body.clean.fiber main .fb-ghost:hover { border-color: var(--tile-hover); }
+html body.clean.fiber main .fb-ghost:active { transform: translateY(1px); }
+body.fiber .fb-aux + .actions { margin-top: 16px; }
+
+/* planning range: Protein's gauge with one lavender zone. The range fills the middle 60% (fiber.js puts the
+   ends at 20% and 80%), so the end labels and a marker on either end never reach the panel's edges. */
+body.fiber .fb-gauge .z-low, body.fiber .fb-gauge .z-high { flex: 20 1 0; }
+body.fiber .fb-gauge .z-target { flex: 60 1 0; }
+/* the calories card fills the row when the range card is hidden (a target that is the 25 g minimum) */
+html body.clean.fiber .results .stats.pair:has(> .stat[hidden]) > .stat { grid-column: 1 / -1; }
+/* very large calorie entries (up to 99,999) give long numbers: let the pair shrink and the unit drop under the
+   number instead of pushing the page sideways on a 320px phone */
+html body.clean.fiber .results .stats.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html body.clean.fiber .results .stats.pair > .stat { min-width: 0; }
+html body.clean.fiber .results .stats.pair .v { white-space: normal; }          /* only breaks: before the unit, after the dash */
+/* the two cards share their rows, so the values line up even when "Daily planning range" takes two lines */
+html body.clean.fiber .results .stats.pair { grid-template-rows: auto auto auto; row-gap: 0; }
+html body.clean.fiber .results .stats.pair > .stat { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+
+/* the fixed adults-only line under the results: the site's .note look, kept out of the results count-up
+   (calc.js animates every number in a .note, which would count "19" up from 0) */
+body.fiber .fb-note { font-family: var(--mono); font-size: 17px; line-height: 1.45; font-weight: 400; text-align: left; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 560px) { body.fiber .fb-note { font-size: 19px; } }
+
+/* keyboard focus: a clear ring on everything you can press here (the site's "Back to all tools" focus style) */
+html body.clean.fiber main :is(.fb-ghost, .seg button, .btn, .next-card, summary, .note a, .fb-note a, .fb-sources a):focus-visible {
+  outline: 3px solid #7866d9; outline-offset: 2px;
+}
+
+/* sources list in the FAQ */
+body.fiber .faq .fb-sources { margin: 0 0 12px; }
+body.fiber .faq .fb-sources a { display: inline-flex; align-items: center; min-height: 48px; }   /* 48px tap targets */
+body.fiber .faq .fb-sources li { margin: 0; }
+body.fiber .faq .fb-sources li::before { top: 50%; margin-top: -3.5px; }   /* the bullet stays on the text's centre line */
+
+@media (prefers-reduced-motion: reduce) {
+  body.fiber .gauge-pin { transition: none; }
+  html body.clean.fiber main .fb-ghost:active { transform: none; }
+}

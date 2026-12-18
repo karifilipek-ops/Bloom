@@ -14,6 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
+fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -59,6 +60,38 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Fiber Calculator
+
+`/fiber-calculator/` gives a daily fiber target from calories (typed in, or estimated with Mifflin-St Jeor and one
+activity level) and a table of fiber in 25 common foods. It is built on the Protein page's shell and reuses the
+site's components (sections, segmented buttons, weight stepper and unit tab, result hero, gauge, `.tbl` table, FAQ).
+
+| File | What it does |
+|---|---|
+| `fiber-calculator/index.html` | The page: form, results, food table block, FAQ, head tags |
+| `fiber-calculator/foods.json` | The only app copy of the food data (25 foods, sources, 12x12 icons) |
+| `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion, food sort/search (`window.BloomFiber`, or `require` in Node) |
+| `assets/js/fiber.js` | The form and results |
+| `assets/js/fiber-foods.js` | The food table (loads `foods.json` once) |
+| `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
+| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Raspberry tile/header icon and share image |
+| `tests/fiber.test.js` | Every check from the handoff's verifier, run against the real module and `foods.json` |
+
+Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny
+V4 footer gate in `layout.js` (Fiber reuses the approved protein scene, passed as `{ key: "protein" }`; the runtime
+is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
+
+- **Math.** Target = round(max(25, kcal x rate / 1000)) for 12, 14 and 16 g per 1,000 calories (halves round up).
+  Estimate = (10 kg + 6.25 cm - 5 age + 5 or -161) x 1.2 / 1.375 / 1.55 / 1.725, rounded half up.
+- **Privacy.** Inputs stay in page memory: no storage, no URL changes, no requests. The page is deliberately not in
+  `analytics.js`'s calculator list, so it sends no `calculator_used` events (add it there only if that changes).
+- **Updating the food data.** Edit `fiber-calculator/foods.json` only. `kcal` and `fiberG` are per displayed
+  serving (already multiplied: never apply `reference.multiplier` again), and `fiberGPer100Kcal` must equal
+  `floor((200 x round(fiberG x 10) + kcal) / (2 x kcal)) / 10`. Then update the frozen pairs in
+  `tests/fiber.test.js` and run `npm test`.
+- **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
+  http://localhost:8765/fiber-calculator/, press Try example in each mode.
 
 ## Tiny (character artwork & animation)
 
