@@ -144,3 +144,5 @@ dialog.mb-sheet .bm-signin { margin-top: 18px; }
 /* A3b: invisible 48x48 hit areas on the sign-in tab (DESIGN.md gap 5) and Google's button. Nothing looks different. */
 .bm-acct-btn, .bm-google { position: relative; }
 .bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
+/* the account button sits 8px from the screen edge when signed in (26px wide): grow its area leftwards only, never past the edge */
+.bm-acct-btn::before { left: auto; right: 0; transform: translateY(-50%); }
