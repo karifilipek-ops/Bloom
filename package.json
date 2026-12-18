@@ -11,6 +11,7 @@
     "test:db": "node tests/run-suite.mjs habits-db node tests/habits/db.test.js && node tests/run-suite.mjs habits-api node tests/habits/api.test.mjs && node tests/run-suite.mjs members-db node tests/members/db.test.js && node tests/run-suite.mjs weight-db node tests/weight/db.test.js",
     "test:habits": "node tests/run-suite.mjs habits-logic node tests/habits/logic.test.js && node tests/run-suite.mjs habits-db node tests/habits/db.test.js && node tests/run-suite.mjs habits-api node tests/habits/api.test.mjs",
     "test:browser": "node tests/run-browser.js all",
+    "test:live": "node tests/live-smoke.browser.js",
     "serve": "python3 -m http.server ${PORT:-8765}"
   },
   "devDependencies": {
