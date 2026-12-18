@@ -8,7 +8,7 @@
 -- An existing project must be marked 'staging' first (supabase/staging/README.md); only a brand-new, empty project
 -- is marked here.
 --
--- Contents, in order: 001_habits.sql, 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261220000000_environment.sql, 20261220000300_members.sql, 005_xp.sql, 006_xp_rewards.sql, 007_photos_measurements.sql, 010_staging_gate.sql
+-- Contents, in order: 001_habits.sql, 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000300_members.sql, 005_xp.sql, 006_xp_rewards.sql, 007_photos_measurements.sql, 010_staging_gate.sql
 -- ============================================================================================================
 do $guard$
 begin
@@ -1144,6 +1144,45 @@ alter table public.profiles add constraint goal_numbers_have_unit check (
   weight_goal_unit is not null or
   (weight_goal is null and goal_start is null and milestone_step is null and goal_range_low is null and goal_range_high is null)
 );
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261219000000_weight_log_guards.sql
+-- ============================================================================================================
+-- bodymath.io: weight_log date guard. The ONLY date trigger on weight_log.
+--
+-- A weigh-in may be dated at most one day after today in UTC (the day after covers every time zone that is
+-- already on tomorrow). A later date is refused with errcode 23514 (check_violation) and hint 'logged_on_future',
+-- which the client maps to its future-date message. 23514 is used, not 22008, so the client can tell a future date
+-- from an impossible one (Postgres itself answers 22008 for 2026-04-31). The lower bound (2000-01-01) stays the
+-- table's own check constraint.
+--
+-- Idempotent: safe to run again. No other file adds a date trigger to weight_log.
+
+create or replace function public.weight_log_date_guard()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.logged_on > (now() at time zone 'utc')::date + 1 then
+    raise exception 'weigh-in date is in the future'
+      using errcode = '23514', hint = 'logged_on_future';
+  end if;
+  return new;
+end;
+$$;
+
+comment on function public.weight_log_date_guard() is
+  'Refuses weight_log rows dated more than one day after today (UTC): errcode 23514, hint logged_on_future.';
+
+-- A trigger function is never called directly by clients.
+revoke all on function public.weight_log_date_guard() from public, anon, authenticated;
+
+drop trigger if exists weight_log_date_guard on public.weight_log;
+create trigger weight_log_date_guard
+  before insert or update on public.weight_log
+  for each row execute function public.weight_log_date_guard();
 
 
 -- ============================================================================================================
