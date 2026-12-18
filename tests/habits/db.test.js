@@ -163,6 +163,20 @@ function habitsAccessCases() {
   return o;
 }
 
+// ================= ops: habit_ops_status, habit_cleanup and the per-account limits (production build) =================
+// tests/habits/ops.test.sql on the production build marked 'production'; its "-- @cron-stub" line becomes
+// tests/lib/cron-stub.sql, so the first checks run without a cron schema.
+function opsCases() {
+  const O = DB + "_ops";
+  asPg(["createdb", O]);
+  try {
+    const sql = shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" +
+      read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
+      "\nselect case when ok then 't' else 'f' end || '|' || msg from t_results order by n;";
+    return psqlT(O, sql);
+  } finally { asPg(["dropdb", O]); }
+}
+
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
@@ -259,6 +273,7 @@ try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
+  out += opsCases();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}

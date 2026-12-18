@@ -47,7 +47,7 @@ begin
   if to_regclass('bm_private.environment') is not null then
     execute 'select name from bm_private.environment' into env;
   end if;
-  if env is null then reasons := reasons || 'environment_unmarked'; end if;
+  if env is null then reasons := array_append(reasons, 'environment_unmarked'); end if;
   select * into c from public.habit_config;
 
   select count(distinct user_id) into accounts from public.habits;
@@ -57,7 +57,7 @@ begin
     'habit_dispatch', (select count(*) from public.habit_dispatch),
     'habit_receipts', (select count(*) from public.habit_receipts),
     'habit_rate_hits', (select count(*) from public.habit_rate_hits));
-  if (rows->>'habit_receipts')::bigint > 1000000 then reasons := reasons || 'receipts'; end if;
+  if (rows->>'habit_receipts')::bigint > 1000000 then reasons := array_append(reasons, 'receipts'); end if;
 
   -- the daily cleanup (pg_cron), whatever push does
   if to_regclass('cron.job') is not null then
@@ -71,8 +71,8 @@ begin
                   where j.jobname = 'habits-dispatch'$q$ into last_disp;
     end if;
   end if;
-  if not job then reasons := reasons || 'cleanup_not_scheduled';
-  elsif last_ok is null or last_ok < now() - interval '26 hours' then reasons := reasons || 'cleanup'; end if;
+  if not job then reasons := array_append(reasons, 'cleanup_not_scheduled');
+  elsif last_ok is null or last_ok < now() - interval '26 hours' then reasons := array_append(reasons, 'cleanup'); end if;
 
   -- reminders, only when push is on
   if coalesce(c.push_enabled, false) then
@@ -83,9 +83,9 @@ begin
     if to_regclass('net._http_response') is not null then
       execute $q$select count(*) from net._http_response where created > now() - interval '1 hour' and (status_code is null or status_code not between 200 and 299)$q$ into net_bad;
     end if;
-    if backlog > 200 then reasons := reasons || 'backlog'; end if;
-    if total24 > 0 and failed24 * 20 > total24 then reasons := reasons || 'failures'; end if;
-    if last_disp is null or last_disp < now() - interval '10 minutes' then reasons := reasons || 'dispatch'; end if;
+    if backlog > 200 then reasons := array_append(reasons, 'backlog'); end if;
+    if total24 > 0 and failed24 * 20 > total24 then reasons := array_append(reasons, 'failures'); end if;
+    if last_disp is null or last_disp < now() - interval '10 minutes' then reasons := array_append(reasons, 'dispatch'); end if;
     push := jsonb_build_object('backlog', backlog, 'failed_24h', failed24, 'expired_24h', expired24, 'last_sent', last_sent,
       'dispatch_scheduled', disp_job, 'last_dispatch_run', last_disp, 'net_errors_1h', net_bad);
   end if;
