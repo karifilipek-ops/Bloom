@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DRAFT: noindex and unlinked until the owner approves the text. The categories below are the 'health: yes'
+       rows of docs/data-inventory.md (data-inv = the row's slug); the consent trigger and consent sheet use the same list. -->
+  <meta name="robots" content="noindex">
+  <title>Consumer Health Data Privacy Policy | Bodymath.io</title>
+  <meta name="description" content="Which health information Bodymath.io collects, why, who it's shared with, and how to access, delete or withdraw consent.">
+  <link rel="canonical" href="https://www.bodymath.io/consumer-health-data/">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>(function(h){h.classList.add("loading");window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .privacy { max-width: 680px; margin: 40px auto 64px; font-size: 15px; line-height: 1.65; }
+    .privacy h1 { font-size: 30px; font-weight: 600; margin: 0 0 4px; }
+    .privacy h2 { font-size: 18px; font-weight: 600; margin: 28px 0 6px; }
+    .privacy .updated { color: var(--ink-soft); margin: 0 0 20px; }
+    .privacy ul { padding-left: 20px; }
+    .privacy li { margin-bottom: 6px; }
+    .privacy a { color: var(--lav-dark); }
+    .draft-note { border: 2px solid var(--lav-line); border-radius: var(--r-sm); background: var(--lav-soft); padding: 12px 14px; margin: 0 0 20px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="privacy">
+      <p class="draft-note" role="note"><strong>DRAFT, not yet reviewed by counsel.</strong> Not in force. It describes the consent step and analytics rules decided for launch, which aren&rsquo;t built yet. Lines starting with TONY: are still to be filled in.</p>
+
+      <h1>Consumer Health Data Privacy Policy</h1>
+      <p class="updated">Effective: <span data-effective>TONY: effective date</span> &middot; Version <span data-policy-version>2027-01-a</span> &middot; <a href="#changes-log">What changed</a></p>
+
+      <p>This policy is for people in Washington (My Health My Data Act), Nevada and Connecticut, and it applies to everyone who uses Bodymath. It covers the health information Bloom Training LLC collects through Bodymath.io. Our <a href="/privacy/">Privacy Policy</a> covers everything else.</p>
+
+      <h2 id="categories">1. The health information we collect</h2>
+      <p>Only if you make an account, agree to us storing health information, and add it yourself:</p>
+      <ul>
+        <li data-inv="saved-results"><strong>Saved calculator results:</strong> the numbers you entered (for example weight, height or body fat percentage) and the result.</li>
+        <li data-inv="weigh-ins"><strong>Weigh-ins:</strong> your weights and dates, and any notes and tags you add.</li>
+        <li data-inv="weight-goal"><strong>Weight goal:</strong> your target weight or range, and whether you&rsquo;re losing, gaining or maintaining.</li>
+        <li data-inv="body-measurements"><strong>Body measurements:</strong> which measurement, the side, the method, the value and the date.</li>
+        <li data-inv="progress-photo-sessions"><strong>Progress photo dates:</strong> the date of each set of photos.</li>
+        <li data-inv="progress-photos"><strong>Progress photo details:</strong> the angle, size, position adjustments and the date the photo was taken.</li>
+        <li data-inv="progress-photo-files"><strong>Progress photos:</strong> the photos themselves, their thumbnails and the outline used by the camera guide (18 or older only).</li>
+        <li data-inv="habits"><strong>Habits:</strong> the habits you create and your check-ins. A habit&rsquo;s name can reveal a health condition (for example a medication).</li>
+      </ul>
+      <p>We don&rsquo;t collect health information from other sources, and we don&rsquo;t infer health conditions from what you enter.</p>
+
+      <h2 id="sources">2. Where it comes from</h2>
+      <p>From you, when you type it in, save a result, import weigh-ins (from a CSV file or the Apple Health shortcut) or upload a photo.</p>
+
+      <h2 id="purposes">3. Why we collect it</h2>
+      <p>Only to run the features you use: to save your results, work out your trend weight, show your progress, photos and habits back to you, and send reminders you turn on. We never sell it, use it for ads, or use your photos to train AI.</p>
+
+      <h2 id="sharing">4. Who we share it with</h2>
+      <p>Only with the companies that process it for us, under contract, to run the site:</p>
+      <ul>
+        <li><strong>Supabase</strong> stores it (database and photo storage).</li>
+        <li><strong>Vercel</strong> hosts the website and its server functions, so your requests pass through it.</li>
+        <li><strong>Apple, Google, Mozilla and Microsoft push services</strong> deliver reminders you turn on. Reminders are encrypted for your device; they see delivery details only.</li>
+      </ul>
+      <p>Our analytics (PostHog) doesn&rsquo;t run on the pages that show health information, so it doesn&rsquo;t receive it. We don&rsquo;t share health information with anyone else unless the law requires it. TONY/counsel: confirm this list against the signed Data Processing Agreements.</p>
+
+      <h2 id="consent">5. Your consent</h2>
+      <p>We ask before storing any of the information above, and we record when you agreed and to which version of this policy. Without your consent, the database refuses to store it. You can withdraw consent any time in Settings &gt; Health data consent; we then stop saving new health information and offer to download and delete what&rsquo;s there.</p>
+
+      <h2 id="rights">6. Your rights</h2>
+      <ul>
+        <li><strong>Confirm and access:</strong> ask whether we hold your health information and get a copy, with the list of every company we&rsquo;ve shared it with.</li>
+        <li><strong>Delete:</strong> delete any item in the app, or your whole account in Settings &gt; Delete account.</li>
+        <li><strong>Withdraw consent:</strong> Settings &gt; Health data consent &gt; Withdraw.</li>
+      </ul>
+      <p>To use these rights, use Settings in the app, or email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a> from the address you sign in with. We answer within 45 days.</p>
+
+      <h2 id="appeal">7. If we say no</h2>
+      <p>If we turn down your request, reply to our answer with the word &ldquo;appeal&rdquo;. We&rsquo;ll answer the appeal within 45 days and explain our decision. If we still say no, you can contact your state Attorney General. In Washington, that&rsquo;s the Washington State Office of the Attorney General (atg.wa.gov).</p>
+
+      <h2 id="contact">8. Contact</h2>
+      <p>Bloom Training LLC, TONY: postal address. Email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>.</p>
+
+      <h2 id="changes-log">What changed</h2>
+      <ul>
+        <li><span data-effective>TONY: effective date</span> &middot; Version 2027-01-a &middot; First version.</li>
+      </ul>
+    </article>
+  </main>
+  <script src="/assets/js/legal.js"></script>
+  <script src="/assets/js/layout.js"></script>
+</body>
+</html>

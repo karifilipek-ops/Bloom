@@ -13,3 +13,11 @@ supabase/
 supplement-check/pipeline/
 tests/
 .github/
+# Local test logs (git-ignored; kept out of CLI deploys from a working copy too)
+test-output/
+# Private Habits test: its database files and tests are not part of the website
+# (already covered by supabase/ and tests/ above; kept so the beta's own exclusions stay explicit)
+supabase/staging/
+tests/habits/
+# Internal docs (inventory, legal sign-off, ops, runbook): not part of the site
+docs/

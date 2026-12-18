@@ -35,6 +35,25 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
+
+## Running the tests
+
+Test dependencies are pinned in the root `package.json` (exact versions, `package-lock.json` committed). Install them once:
+
+```bash
+npm ci
+```
+
+- `npm test`: the Node unit tests (no database, no browser). CI runs them in three time zones (UTC, America/Los_Angeles, Pacific/Auckland).
+- `npm run test:db`: the suites that need a real local Postgres (`psql` and `createdb` on the PATH, or the local `postgres` user when run as root; the usual `PGHOST`, `PGUSER`, `PGPASSWORD` apply). Each suite creates and drops its own throwaway database. Without Postgres they skip, unless `CI`, `REQUIRE_PG` or `REQUIRE_DB` is set: then they fail with "FAIL: Postgres required".
+- `node tests/run-browser.js <shard>`: the Playwright suites of one shard (`members`, `flows`, `tools`, `habits`, `launch`), or `all`. It serves the repo with `python3 -m http.server` on `PORT` (default 8765) and passes `BASE=http://localhost:$PORT` to each suite. `node tests/run-browser.js --list` prints the shards. A single suite can also be run by hand against a server you started: `npm run serve`, then `BASE=http://localhost:8765 node tests/<suite>.browser.js`.
+- Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
+- The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
+- Logs go to `test-output/` (git-ignored), one file per suite.
+
+CI (`.github/workflows/ci.yml`) is the gate: it runs static-unit, db on Postgres 15 and 17, the five browser shards and behind-main, and the `main-checks` job fails if any of them failed. A new test file must be added to `npm test`, `test:db` or one browser shard in the same change, or static-unit fails naming it.
+
 ## Deploy
 
 Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, The live domain is www.bodymath.io (bodymath.io redirects to it).

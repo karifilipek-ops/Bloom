@@ -1,21 +1,56 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
   // ===================== LAUNCH SWITCH (accounts, profile and the Trending Weight Tracker) =====================
-  // false: all of it only shows on Vercel preview links, and on the live site for a browser that has opened any page
-  //        with ?accounts=1 (?accounts=0 undoes it).
-  // true:  it shows for everyone on the live site.
+  // false: accounts, profile and the Trending Weight Tracker are off everywhere except local development (localhost).
+  //        No URL override. Member features are tested on the members branch staging host.
+  // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
   // ==============================================================================================================
-  window.BM_ACCOUNTS_ON = (function () {
-    var liveHost = /^(www\.)?bodymath\.io$/.test(location.hostname), flag = new URLSearchParams(location.search).get("accounts"), sticky = false;
+  // The public hosts: the live site and the production deployment's own alias. Production Supabase is used only
+  // there. Every copy of this host rule must agree, and tests/hosts.test.js checks that they do:
+  //   assets/js/layout.js   BM_PUBLIC_HOST (here)
+  //   assets/js/auth.js     LIVE_HOST (and ONE_TAP_HOST, bodymath.io only, until One Tap is removed)
+  //   assets/js/members.js  early() fallback for pages that load it before this file
+  //   habits/demo/index.html, api/_lib/habits.mjs PRODUCTION_HOSTS (these two also list the legacy trainbloom.com)
+  window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
+  try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
+  // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
+  // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
+  window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
+
+  // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
+  // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
+  //        just say "not available yet" (no override), and nothing links to them: no menu entry, no tool listing,
+  //        no sitemap entry. Flip to true only when Tony approves the public launch (see learn/README.md).
+  var LEARN_LIVE = false;
+  window.BM_LEARN_ON = LEARN_LIVE || !window.BM_PUBLIC_HOST;
+  // ==============================================================================================================
+
+  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu,
+  // no footer) from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public
+  // header or footer in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
+  (function () {
+    if (!window.BM_ACCOUNTS_ON) return;
     try {
-      if (flag === "1") localStorage.setItem("bm.accounts", "1");   // sticky, so it survives page changes and the trip to Google
-      if (flag === "0") localStorage.removeItem("bm.accounts");
-      sticky = localStorage.getItem("bm.accounts") === "1";
+      var s = JSON.parse(sessionStorage.getItem("bm.mbShell") || "null"), p = location.pathname;
+      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
+        document.documentElement.classList.add("mb-on", "mb-pre");
     } catch (e) {}
-    return ACCOUNTS_LIVE || !liveHost || sticky;
   })();
 
+  // Coming back from the Apple Health shortcut: its weigh-ins ride in the address (#hk=...). Move them out before
+  // anything (analytics included) can read the URL; the tracker picks them up from sessionStorage.
+  // Also when the page is already open and only the #hk= part changes (no reload): these listeners are added before
+  // analytics loads, so they run first and the address is clean by the time anything else looks.
+  function takeHealth() {
+    if (location.hash.slice(0, 4) !== "#hk=") return;
+    try { sessionStorage.setItem("bm.hk.in", location.hash.slice(4)); } catch (e) {}
+    history.replaceState(history.state, "", location.pathname + location.search);
+    document.dispatchEvent(new Event("bm:hk"));
+  }
+  takeHealth();
+  window.addEventListener("popstate", takeHealth);
+  window.addEventListener("hashchange", takeHealth);
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
   // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
   var qp = new URLSearchParams(location.search);
@@ -26,15 +61,59 @@
     history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
   }
   // Accounts and saving results (see assets/js/auth.js).
-  var au = document.createElement("script");
-  au.src = "/assets/js/auth.js";
-  au.async = true;
-  document.head.appendChild(au);
-  // Analytics on every page (see assets/js/analytics.js).
-  var an = document.createElement("script");
-  an.src = "/assets/js/analytics.js";
-  an.async = true;
-  document.head.appendChild(an);
+  // The TEST SITE (preview links, never bodymath.io) signs in to the staging database, where Habits and XP live:
+  // /api/habits/env says whether this host has it (and its public URL and key). The live site never asks.
+  // When auth.js turns accounts off on this host (a preview or local copy without a staging database), take back
+  // the member UI shown early below: the tracker tile, its menu entry and the member chrome. Registered before
+  // auth.js can load, so the event can't be missed.
+  document.addEventListener("bm:auth-ready", function () {
+    if (window.BMAuth && window.BMAuth.enabled) return;
+    window.BM_ACCOUNTS_ON = false;
+    document.querySelectorAll("[data-accounts]").forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
+    document.documentElement.classList.remove("mb-on", "mb-pre");
+  }, { once: true });
+  function loadAuth() {
+    var au = document.createElement("script");
+    au.src = "/assets/js/auth.js";
+    au.async = true;
+    document.head.appendChild(au);
+  }
+  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
+  else {
+    var env = document.createElement("script");
+    env.src = "/api/habits/env";
+    env.async = true;
+    env.onload = env.onerror = loadAuth;
+    document.head.appendChild(env);
+  }
+  // Analytics (see assets/js/analytics.js). Never on the member health pages (Profile, Progress photos, Body
+  // measurements, Habits): nothing from them (page views, clicks, names) goes to analytics. The Trending Weight
+  // Tracker counts only its signed-out landing: a browser holding a session, or one coming back from Google, is
+  // skipped before anything loads; otherwise it waits until sign-in is known. Global Privacy Control turns it off.
+  var HABITS_PAGE = /^\/habits\//.test(location.pathname);
+  var NO_ANALYTICS = /^\/(profile|progress-photos|body-measurements|habits)(\/|$)/.test(location.pathname);
+  var SIGNED_OUT_ONLY = /^\/trending-weight-tracker(\/|$)/.test(location.pathname);
+  // Analytics is cookieless and stores nothing: remove the visitor id earlier versions kept (PostHog's ph_* keys).
+  try { [localStorage, sessionStorage].forEach(function (st) { Object.keys(st).forEach(function (k) { if (/^(ph_|__ph_)/.test(k)) st.removeItem(k); }); }); } catch (e) {}
+  function loadAnalytics() {
+    var an = document.createElement("script");
+    an.src = "/assets/js/analytics.js";
+    an.async = true;
+    document.head.appendChild(an);
+  }
+  function sessionHint() {
+    try {
+      if (sessionStorage.getItem("bm.mbShell") || sessionStorage.getItem("bm.oauth")) return true;
+      for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token(-code-verifier)?$/.test(localStorage.key(i))) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (NO_ANALYTICS || navigator.globalPrivacyControl === true) { /* none */ }
+  else if (!SIGNED_OUT_ONLY) loadAnalytics();
+  else if (!sessionHint()) document.addEventListener("bm:auth-ready", function () {
+    if (!(window.BMAuth && window.BMAuth.user && window.BMAuth.user()) && !sessionHint()) loadAnalytics();
+  }, { once: true });
   // FAQ structured data on pages with an FAQ section (see assets/js/seo-faq.js).
   if (document.querySelector("section.faq > details")) {
     var faq = document.createElement("script");
@@ -67,7 +146,7 @@
   // Home page: no header bar (every calculator is linked right there on the page).
   // Calculator pages: just the "Calculators" menu, with a link back to the full list first.
   var isHome = here === "/" || here.indexOf("/lab/") === 0;   // /lab/ pages are test versions of the home page
-  if (!isHome) {
+  if (!isHome && !HABITS_PAGE) {                             // Habits draws its own compact app header
     var items = '<li class="nav-home"><a href="/">All calculators</a></li>' + CALCULATORS.map(function (c) {
       var cur = c[0] === here ? ' aria-current="page"' : "";
       return '<li><a href="' + c[0] + '"' + cur + ">" + c[1] + "</a></li>";
@@ -94,6 +173,7 @@
         '<ul class="nav-menu" id="nav-menu">' + items + "</ul>" +
         "</nav></div>";
     document.body.insertBefore(header, document.body.firstChild);
+    if (window.BMMembers && window.BMMembers.early) window.BMMembers.early();   // members beta: settings button from the first frame
 
     var nav = header.querySelector(".nav");
     var toggle = header.querySelector(".nav-toggle");
@@ -1297,8 +1377,9 @@
         } else add(el, d);
         d = i === 0 ? 450 : d + 180;   // the hero gets a head start
       });
+      var growing = false; try { growing = !!sessionStorage.getItem("bm.grow"); } catch (e) {}   // members: the card grows instead
       seq.forEach(function (s) {
-        if (!s[0].animate) return;
+        if (!s[0].animate || growing) return;
         if (!calm && s[0].matches("main.home > .hero-box") && s[0].querySelector("canvas[data-bm-sky-duo]")) return;   // Sky Duo draws its own entrance
         s[0].animate(
           calm ? [{ opacity: 0 }, { opacity: 1 }]

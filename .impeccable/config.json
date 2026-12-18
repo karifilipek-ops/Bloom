@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "consumer-health-data/index.html",
+          "docs/drafts/privacy.html",
+          "terms/index.html"
+        ],
+        "createdAt": "2026-12-18T17:37:46.591Z",
+        "reason": "Agent: the match is site.css 1px #cfc8ff star dots of the pixel starfield, a DESIGN.md [Principle] (One sky, many islands), not a halo wash"
+      }
+    ]
+  }
+}

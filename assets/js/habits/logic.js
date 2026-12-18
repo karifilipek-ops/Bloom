@@ -1,0 +1,376 @@
+// Bodymath Habits: the rules, as pure functions over plain data (no DOM, no network), shared by the page and
+// the Node tests (tests/habits/logic.test.js). Dates are local calendar dates as "YYYY-MM-DD" strings in the
+// account's saved time zone; weeks run Monday-Sunday. Weekdays are a 7-bit mask, Monday = 1 ... Sunday = 64.
+//
+// Shapes (as stored in the database):
+//   habit    {id, name, kind:'binary'|'amount', unit, quick_add, cadence:'daily'|'weekly', start_date,
+//             archived_on, reminder_enabled, reminder_time:'HH:MM[:SS]', reminder_days, reminder_paused, icon, color}
+//   revision {habit_id, effective_from, target, days}     (sorted or not; the latest one <= a date applies)
+//   entry    {habit_id, local_date, value, skipped, version}
+//   pause    {habit_id, week_start}
+(function (root) {
+  "use strict";
+
+  // ---------- dates ----------
+  var DAY = 86400000;
+  function toUTC(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function fromUTC(t) { return new Date(t).toISOString().slice(0, 10); }
+  function addDays(s, n) { return fromUTC(toUTC(s) + n * DAY); }
+  function diffDays(a, b) { return Math.round((toUTC(a) - toUTC(b)) / DAY); }   // a - b
+  function isoDow(s) { var d = new Date(toUTC(s)).getUTCDay(); return d === 0 ? 7 : d; }
+  function dayBit(s) { return 1 << (isoDow(s) - 1); }
+  function weekStart(s) { return addDays(s, 1 - isoDow(s)); }
+  function isDate(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && fromUTC(toUTC(s)) === s; }
+  // today's date in an IANA time zone
+  function todayIn(tz, now) {
+    var f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+    var parts = {}; f.formatToParts(now || new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+  function validTz(tz) { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return /^(UTC|[A-Za-z]+(\/[A-Za-z0-9_+-]+){1,2})$/.test(tz); } catch (e) { return false; } }
+  function deviceTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } }
+  function tzLabel(tz) { if (tz === "UTC") return "UTC"; var c = String(tz).split("/"); return c[c.length - 1].replace(/_/g, " "); }
+
+  var DOW = ["M", "T", "W", "T", "F", "S", "S"], DOW_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function longDate(s) { var p = s.split("-"); return DOW_LONG[isoDow(s) - 1] + ", " + MONTHS[+p[1] - 1] + " " + (+p[2]); }
+  function shortDate(s) { var p = s.split("-"); return MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
+  // "Today", "Yesterday", "Tomorrow", else the weekday and date
+  function relDay(s, today) {
+    var d = diffDays(s, today);
+    if (d === 0) return "Today"; if (d === -1) return "Yesterday"; if (d === 1) return "Tomorrow";
+    return longDate(s);
+  }
+  function timeLabel(t) {                       // "18:00:00" -> "6:00 PM"
+    if (!t) return ""; var p = String(t).split(":"), h = +p[0], m = p[1];
+    return ((h % 12) || 12) + ":" + m + " " + (h < 12 ? "AM" : "PM");
+  }
+  function daysLabel(mask) {
+    if (mask === 127) return "Every day";
+    if (mask === 31) return "Weekdays";
+    if (mask === 96) return "Weekends";
+    var out = []; for (var i = 0; i < 7; i++) if (mask & (1 << i)) out.push(DOW_LONG[i].slice(0, 3));
+    return out.join(", ");
+  }
+
+  // ---------- revisions and entries ----------
+  function revisionAt(revs, habitId, date) {
+    var best = null;
+    for (var i = 0; i < revs.length; i++) {
+      var r = revs[i];
+      if (r.habit_id === habitId && r.effective_from <= date && (!best || r.effective_from > best.effective_from)) best = r;
+    }
+    return best;
+  }
+  function index(entries) {                       // "habitId|date" -> entry
+    var m = {}; (entries || []).forEach(function (e) { m[e.habit_id + "|" + e.local_date] = e; }); return m;
+  }
+  function entryOf(ix, habitId, date) { return ix[habitId + "|" + date] || null; }
+  function pausedWeeks(pauses, habitId) {
+    var s = {}; (pauses || []).forEach(function (p) { if (p.habit_id === habitId) s[p.week_start] = true; }); return s;
+  }
+  function activeOn(h, date) { return date >= h.start_date && (!h.archived_on || date < h.archived_on); }
+
+  // ---------- one habit on one date ----------
+  // daily: done | partial | missed | skipped | pending (today, not finished) | future | off (not scheduled) | inactive
+  // weekly: session | none | future | inactive   (weekly goals never fail on a single day)
+  function dayStatus(h, revs, ix, date, today) {
+    if (!activeOn(h, date)) return { status: "inactive" };
+    var r = revisionAt(revs, h.id, date), e = entryOf(ix, h.id, date), v = e ? e.value : 0;
+    if (!r) return { status: "inactive" };
+    if (h.cadence === "weekly") {
+      if (date > today) return { status: "future", value: 0, target: r.target };
+      return { status: v >= 1 ? "session" : "none", value: v, target: r.target };
+    }
+    var scheduled = (r.days & dayBit(date)) !== 0;
+    var base = { value: v, target: r.target, skipped: !!(e && e.skipped) };
+    if (date > today) return Object.assign(base, { status: scheduled ? "future" : "off" });
+    if (!scheduled) return Object.assign(base, { status: "off" });
+    if (v >= r.target) return Object.assign(base, { status: "done" });
+    if (e && e.skipped) return Object.assign(base, { status: "skipped" });
+    if (date === today) return Object.assign(base, { status: "pending" });
+    return Object.assign(base, { status: v > 0 ? "partial" : "missed" });
+  }
+
+  // ---------- one weekly goal in one week ----------
+  // state: met | not_met | paused | practice | in_progress | future | inactive
+  function weekStatus(h, revs, ix, pauses, ws, today) {
+    var we = addDays(ws, 6);
+    if (we < h.start_date || (h.archived_on && ws >= h.archived_on)) return { state: "inactive", week_start: ws };
+    var r = revisionAt(revs, h.id, ws) || revisionAt(revs, h.id, h.start_date);
+    var sessions = 0, days = [];
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(ws, i), e = entryOf(ix, h.id, d), on = !!(e && e.value >= 1 && activeOn(h, d) && d <= today);
+      if (on) sessions++;
+      days.push({ date: d, session: on });
+    }
+    var target = r ? r.target : 1, paused = !!pausedWeeks(pauses, h.id)[ws];
+    var practice = h.start_date > ws;            // created after Monday: a practice week
+    var state;
+    if (ws > today) state = "future";
+    else if (today <= we) state = paused ? "paused" : "in_progress";
+    else if (paused) state = "paused";
+    else if (practice) state = "practice";
+    else state = sessions >= target ? "met" : "not_met";
+    return { state: state, week_start: ws, sessions: sessions, target: target, paused: paused, practice: practice, days: days,
+      loggedToday: !!(entryOf(ix, h.id, today) && entryOf(ix, h.id, today).value >= 1) };
+  }
+
+  // ---------- metrics ----------
+  // Daily completion rate = completed eligible dates / (eligible closed dates + completed current-day dates).
+  // Eligible: scheduled, habit active, not skipped, not in the future. Today counts only once it's completed.
+  function dailyRate(h, revs, ix, from, to, today) {
+    var done = 0, den = 0, missed = 0, skipped = 0, partial = 0;
+    var start = from > h.start_date ? from : h.start_date, end = to < today ? to : today;
+    for (var d = start; d <= end; d = addDays(d, 1)) {
+      var s = dayStatus(h, revs, ix, d, today).status;
+      if (s === "done") { done++; den++; }
+      else if (s === "missed" || s === "partial") { den++; missed++; if (s === "partial") partial++; }
+      else if (s === "skipped") skipped++;
+    }
+    return { done: done, eligible: den, missed: missed, partial: partial, skipped: skipped, rate: den ? done / den : null };
+  }
+  // Weekly success rate = closed full weeks meeting the goal / closed full eligible weeks. A week belongs to a
+  // range when its Sunday falls in the range. Paused and practice weeks are left out.
+  function weeklyRate(h, revs, ix, pauses, from, to, today) {
+    var met = 0, den = 0, paused = 0, practice = 0;
+    for (var ws = weekStart(from < h.start_date ? h.start_date : from); addDays(ws, 6) <= to; ws = addDays(ws, 7)) {
+      var sun = addDays(ws, 6);
+      if (sun < from || sun > to) continue;
+      var w = weekStatus(h, revs, ix, pauses, ws, today);
+      if (w.state === "met") { met++; den++; }
+      else if (w.state === "not_met") den++;
+      else if (w.state === "paused") paused++;
+      else if (w.state === "practice") practice++;
+    }
+    return { met: met, eligible: den, paused: paused, practice: practice, rate: den ? met / den : null };
+  }
+  // the last n days ending today (oldest first), with each day's status
+  function grid(h, revs, ix, today, n) {
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) { var d = addDays(today, -i); out.push(Object.assign({ date: d }, dayStatus(h, revs, ix, d, today))); }
+    return out;
+  }
+
+  // ---------- Today ----------
+  // Daily habits scheduled on the date (done / total); weekly goals listed separately, never in this count.
+  function daySummary(habits, revs, ix, date, today) {
+    var daily = [], weekly = [], off = 0;
+    habits.forEach(function (h) {
+      if (!activeOn(h, date)) return;
+      if (h.cadence === "weekly") { weekly.push(h); return; }
+      var s = dayStatus(h, revs, ix, date, today);
+      if (s.status === "off") off++; else daily.push({ habit: h, s: s });
+    });
+    var done = daily.filter(function (x) { return x.s.status === "done"; }).length;
+    var counted = daily.filter(function (x) { return x.s.status !== "skipped"; }).length;
+    return { daily: daily, weekly: weekly, done: done, total: counted, off: off };
+  }
+
+  // ---------- creation ----------
+  // The built-in habits, in groups. Amounts are starting points the person can change. `goal` habits take their
+  // number from the person's profile (their saved TDEE / protein results) instead of a number of ours; `options`
+  // are specific versions to pick from (the mobility focus areas lifting coaches name most: hips, upper back,
+  // shoulders, ankles). Meal prep starts on Sundays only (bit 64): any "Choose days" habit counts only its days, and a
+  // "Times per week" habit counts as met once it has that many sessions in the week.
+  var TEMPLATES = [
+    { group: "Move", template: "steps", name: "Steps", icon: "steps", color: "lavender", kind: "amount", unit: "steps", target: 8000, quick_add: 1000, cadence: "daily", days: 127, reminder_time: "19:00" },
+    { group: "Move", template: "train", name: "Train", icon: "dumbbell", color: "sky", kind: "binary", cadence: "weekly", target: 3, reminder_days: 31, reminder_time: "17:30" },
+    { group: "Move", template: "cardio", name: "Do cardio", icon: "heart", color: "rose", kind: "binary", cadence: "weekly", target: 3, reminder_days: 31, reminder_time: "07:00" },
+    { group: "Move", template: "mobility", name: "Mobility", icon: "stretch", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "20:00",
+      options: [
+        { template: "mobility_hips", label: "Hips", name: "Mobility: hips", tip: "90/90 switches, hip flexor and adductor stretches." },
+        { template: "mobility_upper_back", label: "Upper back", name: "Mobility: upper back", tip: "Open books, cat-cow, foam roller extensions." },
+        { template: "mobility_shoulders", label: "Shoulders", name: "Mobility: shoulders", tip: "Wall slides, band pull-aparts, overhead reaches." },
+        { template: "mobility_ankles", label: "Ankles", name: "Mobility: ankles", tip: "Knee-to-wall rocks and calf stretches." },
+        { template: "mobility_full", label: "Full body", name: "Mobility: full body", tip: "A short flow: world's greatest stretch, deep squat hold, cat-cow." }
+      ] },
+    { group: "Fuel", template: "calorie_target", name: "Meet my calorie target", icon: "flame", color: "peach", kind: "binary", cadence: "daily", days: 127, reminder_time: "20:30", goal: "calories" },
+    { group: "Fuel", template: "protein_goal", name: "Hit my protein goal", icon: "plate", color: "mint", kind: "amount", unit: "g", quick_add: 25, cadence: "daily", days: 127, reminder_time: "19:30", goal: "protein" },
+    { group: "Fuel", template: "fiber", name: "Hit my fiber goal", icon: "leaf", color: "mint", kind: "amount", unit: "g", target: 30, quick_add: 5, cadence: "daily", days: 127, reminder_time: "19:30" },
+    { group: "Fuel", template: "water", name: "Drink water", icon: "drop", color: "sky", kind: "amount", unit: "cups", target: 8, quick_add: 1, cadence: "daily", days: 127, reminder_time: "14:00" },
+    { group: "Fuel", template: "fruit_veg", name: "Eat 5 servings of fruit & veg", icon: "apple", color: "mint", kind: "amount", unit: "servings", target: 5, quick_add: 1, cadence: "daily", days: 127, reminder_time: "19:00" },
+    { group: "Fuel", template: "creatine", name: "Take creatine", icon: "jar", color: "peach", kind: "binary", cadence: "daily", days: 127, reminder_time: "09:00" },
+    { group: "Fuel", template: "meal_prep", name: "Meal prep", icon: "pot", color: "sand", kind: "binary", cadence: "daily", days: 64, reminder_time: "16:00" },
+    { group: "Focus", template: "read", name: "Read", icon: "book", color: "lavender", kind: "amount", unit: "pages", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "21:30" },
+    { group: "Focus", template: "meditate", name: "Meditate", icon: "moon", color: "sky", kind: "amount", unit: "min", target: 10, quick_add: 5, cadence: "daily", days: 127, reminder_time: "07:30" },
+    { group: "Focus", template: "journal", name: "Journal", icon: "pen", color: "sand", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:00" },
+    { group: "Focus", template: "screen_time", name: "Keep screen time under 2 hours", icon: "phone", color: "rose", kind: "binary", cadence: "daily", days: 127, reminder_time: "21:30" },
+    // linked habits: saving a weight (or a body measurement) checks these off for that date. XP: only the larger
+    // reward counts (the habit's 35, not 35 + 10).
+    { group: "Focus", template: "weigh_in", name: "Log my weight", icon: "scale", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "07:30", link: "weight" },
+    { group: "Focus", template: "measure", name: "Take body measurements", icon: "tape", color: "lavender", kind: "binary", cadence: "weekly", target: 1, reminder_days: 64, reminder_time: "09:00", link: "measure" },
+    { group: "Focus", template: "skill", name: "Practice a skill", icon: "star", color: "peach", kind: "amount", unit: "min", target: 20, quick_add: 10, cadence: "daily", days: 127, reminder_time: "18:30" },
+    { group: "", template: "", name: "", icon: "check", color: "lavender", kind: "binary", cadence: "daily", days: 127, reminder_time: "18:00" }
+  ];
+  // the built-in habit a saved template key belongs to (a mobility focus belongs to Mobility)
+  function templateOf(key) {
+    key = key || "";
+    for (var i = 0; i < TEMPLATES.length; i++) {
+      var t = TEMPLATES[i];
+      if (t.template === key) return t;
+      if (t.options && t.options.some(function (o) { return o.template === key; })) return t;
+    }
+    return null;
+  }
+  function wholeNumber(v, min, max) { var s = String(v == null ? "" : v).trim(); if (!/^\d+$/.test(s)) return null; var n = +s; return n >= min && n <= max ? n : null; }
+  // returns { ok, errors: {field: message}, value }
+  function validateHabit(d) {
+    var e = {}, v = {};
+    v.name = String(d.name || "").trim();
+    if (!v.name) e.name = "Give your habit a name."; else if (v.name.length > 60) e.name = "Keep the name under 60 characters.";
+    v.kind = d.kind === "amount" ? "amount" : "binary";
+    v.cadence = d.cadence === "weekly" ? "weekly" : "daily";
+    if (v.cadence === "weekly") v.kind = "binary";
+    if (v.kind === "amount") {
+      v.unit = String(d.unit || "").trim();
+      if (!v.unit) e.unit = "Add a unit, like min or servings."; else if (v.unit.length > 16) e.unit = "Keep the unit short.";
+      v.target = wholeNumber(d.target, 1, 100000); if (v.target == null) e.target = "Use a whole number from 1.";
+      v.quick_add = wholeNumber(d.quick_add, 1, 100000); if (v.quick_add == null) e.quick_add = "Use a whole number from 1.";
+    } else if (v.cadence === "weekly") {
+      v.target = wholeNumber(d.target, 1, 7); if (v.target == null) e.target = "Pick 1 to 7 sessions a week.";
+    } else v.target = 1;
+    if (v.cadence === "daily") { v.days = +d.days || 0; if (v.days < 1 || v.days > 127) e.days = "Pick at least one day."; }
+    v.reminder_enabled = !!d.reminder_enabled;
+    v.reminder_time = d.reminder_time || null;
+    if (v.reminder_enabled && !/^([01]\d|2[0-3]):[0-5]\d$/.test(v.reminder_time || "")) e.reminder_time = "Pick a reminder time.";
+    if (v.cadence === "weekly") { v.reminder_days = +d.reminder_days || 0; if (v.reminder_enabled && (v.reminder_days < 1 || v.reminder_days > 127)) e.reminder_days = "Pick at least one reminder day."; if (!v.reminder_days) v.reminder_days = 127; }
+    v.icon = d.icon || "check"; v.color = d.color || "lavender"; v.template = d.template || "";
+    return { ok: !Object.keys(e).length, errors: e, value: v };
+  }
+  // when an edit to target/schedule starts to apply
+  function editEffective(h, today) { return h.cadence === "weekly" ? addDays(weekStart(today), 7) : addDays(today, 1); }
+
+  // ---------- reminders ----------
+  // the next reminder among habits (local wall time today, else tomorrow): for the "Next reminder" card
+  function nextReminder(habits, revs, ix, pauses, today, nowHHMM) {
+    var best = null;
+    habits.forEach(function (h) {
+      if (!h.reminder_enabled || h.reminder_paused || !h.reminder_time || !activeOn(h, today)) return;
+      var t = String(h.reminder_time).slice(0, 5);
+      if (t <= nowHHMM) return;
+      var s = h.cadence === "weekly" ? null : dayStatus(h, revs, ix, today, today);
+      if (s && s.status !== "pending") return;
+      if (h.cadence === "weekly") {
+        var w = weekStatus(h, revs, ix, pauses, weekStart(today), today);
+        if (w.paused || w.loggedToday || w.sessions >= w.target || !(h.reminder_days & dayBit(today))) return;
+      }
+      if (!best || t < best.time) best = { habit: h, time: t };
+    });
+    return best;
+  }
+
+  // ---------- XP and levels (policy 1) ----------
+  // The database (supabase/staging/habits/005_xp.sql) decides real XP; these are the same numbers, for the demo and
+  // for showing levels. A test checks they match the database's policy row.
+  //   +35 per completed habit, at most 3 different habits a local date (105); +45 once a week (Monday–Sunday) for
+  //   meeting the chosen weekly goal, outside the daily cap. A perfect week is 7 × 105 + 45 = 780.
+  //   Outside the cap (policy 2, 006_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
+  //   measurement (once per calendar month), +20 for creating a profile and +20 for the first saved calculator
+  //   result (once each).
+  var XP = { version: 2, habit: 35, daily: 3, weekly: 45, weight: 10, measure: 20, profile: 20, result: 20 };
+  var REWARD_LINK = { weight: "weigh_in", measure: "measure" };     // the habit a reward's entry checks off
+  // [cumulative XP the level starts at, title]
+  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2700, "Gym Rat"], [3700, "Sleeper Build"],
+    [4800, "Built Different"], [6000, "Absolute Unit"], [7250, "Final Form"], [8600, "Final Boss"], [10000, "Legend"]];
+  // Level from total XP: the highest threshold reached. Progress is within the level, overflow kept
+  // (290 + 35 = 325 -> level 2, 25 / 900). At 10,000+ the bar is full and the total keeps counting.
+  function levelInfo(total) {
+    var xp = Math.max(0, Math.floor(+total || 0)), n = 1;
+    while (n < LEVELS.length && LEVELS[n][0] <= xp) n++;
+    var max = n >= LEVELS.length, base = LEVELS[n - 1][0], span = max ? 0 : LEVELS[n][0] - base, into = xp - base;
+    return { xp: xp, lvl: n, title: LEVELS[n - 1][1], max: max, into: into, span: span, left: max ? 0 : span - into,
+      fill: max ? 1 : into / span, next: max ? null : n + 1 };
+  }
+
+  // The XP ledger rules, as pure functions over a store like the database's (used by the demo backend, and tested
+  // against the same cases as the database). store = { habits, revs, entries, pauses, xp: { from, goal, awards, weeks } }
+  // awards: { "habitId|date": { xp, policy, at } }, weeks: { weekStart: { goal, target, bonus, earned, first, policy } }
+  function xpEligible(st, date) {
+    var out = [];
+    st.habits.forEach(function (h) {
+      if (h.start_date > date || (h.archived_on && date >= h.archived_on)) return;
+      var e = null; for (var i = 0; i < st.entries.length; i++) if (st.entries[i].habit_id === h.id && st.entries[i].local_date === date) { e = st.entries[i]; break; }
+      if (!e) return;
+      if (h.cadence === "weekly") { if (e.value >= 1) out.push({ id: h.id, at: e.at || 0 }); return; }
+      var r = revisionAt(st.revs, h.id, date);
+      if (r && (r.days & dayBit(date)) && e.value >= r.target) out.push({ id: h.id, at: e.at || 0 });
+    });
+    return out.sort(function (a, b) { return a.at - b.at || (a.id < b.id ? -1 : 1); }).map(function (x) { return x.id; });
+  }
+  function xpPickGoal(st, ws) {
+    var list = st.habits.filter(function (h) { return h.cadence === "weekly" && h.start_date <= addDays(ws, 6) && (!h.archived_on || h.archived_on > ws); });
+    list.sort(function (a, b) { return (b.id === st.xp.goal) - (a.id === st.xp.goal) || (a.sort_order || 0) - (b.sort_order || 0) || (a.created_at || "").localeCompare(b.created_at || ""); });
+    return list.length ? list[0].id : null;
+  }
+  function xpSessions(st, id, from, to) {
+    var h = null; st.habits.forEach(function (x) { if (x.id === id) h = x; });
+    return st.entries.filter(function (e) { return e.habit_id === id && e.local_date >= from && e.local_date <= to && e.value >= 1 && h && e.local_date >= h.start_date && (!h.archived_on || e.local_date < h.archived_on); }).length;
+  }
+  function xpSync(st, date, today, now) {
+    var x = st.xp, at = now || Date.now();
+    if (date >= x.from && date <= today) {
+      var elig = xpEligible(st, date), keep = {}, n = 0;
+      elig.forEach(function (id) { keep[id] = 1; });
+      Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+      elig.forEach(function (id) { if (n < XP.daily && !x.awards[id + "|" + date]) { x.awards[id + "|" + date] = { xp: XP.habit, policy: XP.version, at: at }; n++; } });
+      xpLinkSync(st, date);
+    }
+    var ws = weekStart(date), from = ws > x.from ? ws : x.from, to = addDays(ws, 6) < today ? addDays(ws, 6) : today;
+    if (addDays(ws, 6) < x.from || ws > today) return;
+    var w = x.weeks[ws];
+    if (!w) {
+      var g = xpPickGoal(st, ws);
+      if (!g || !xpSessions(st, g, from, to)) return;
+      var h = null; st.habits.forEach(function (y) { if (y.id === g) h = y; });
+      var r = revisionAt(st.revs, g, ws) || revisionAt(st.revs, g, h.start_date);
+      w = x.weeks[ws] = { goal: g, target: Math.min(7, Math.max(1, r ? r.target : 1)), bonus: XP.weekly, earned: false, first: null, policy: XP.version };
+    }
+    var paused = st.pauses.some(function (p) { return p.habit_id === w.goal && p.week_start === ws; });
+    var ok = !!w.goal && xpSessions(st, w.goal, from, to) >= w.target && !paused;
+    if (ok && !w.first) w.first = at;
+    w.earned = ok;
+  }
+  // Other rewards (like 006_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
+  function xpLinkSync(st, date) {
+    var x = st.xp; if (!x.rewards) return;
+    Object.keys(x.rewards).forEach(function (k) {
+      var r = x.rewards[k], kind = k.split("|")[0], tpl = REWARD_LINK[kind];
+      if (!tpl || r.date !== date) return;
+      var best = 0;
+      st.habits.forEach(function (h) { var a = h.template === tpl && x.awards[h.id + "|" + date]; if (a && a.xp > best) best = a.xp; });
+      r.xp = Math.max(0, r.base - best);
+    });
+  }
+  // an entry dated today or in the 6 days before (and not before the account's first XP date) can earn
+  function xpRecent(st, date, today) { return !!date && date <= today && date >= addDays(today, -6) && date >= st.xp.from; }
+  function xpGrant(st, kind, period, date, now) {
+    var x = st.xp; x.rewards = x.rewards || {};
+    var k = kind + "|" + period, amt = { weight: XP.weight, measure: XP.measure, profile: XP.profile, first_result: XP.result }[kind];
+    if (!x.rewards[k]) x.rewards[k] = { base: amt, xp: amt, date: date || null, policy: XP.version, at: now || Date.now() };
+    if (date) xpLinkSync(st, date);
+  }
+  function xpState(st, today) {
+    var x = st.xp, total = 0, t = { date: today, xp: 0, rewards: 0, max: XP.daily * XP.habit, credited: [] }, ws = weekStart(today), cred = [];
+    Object.keys(x.awards).forEach(function (k) { var a = x.awards[k], d = k.split("|")[1]; total += a.xp; if (d === today) { t.xp += a.xp; t.rewards++; cred.push([a.at, k.split("|")[0]]); } });
+    Object.keys(x.weeks).forEach(function (k) { if (x.weeks[k].earned) total += x.weeks[k].bonus; });
+    var rw = x.rewards || {}, rx = 0, month = today.slice(0, 7), one = function (k) { var r = rw[k]; return { earned: !!r, xp: r ? r.xp : 0 }; };
+    Object.keys(rw).forEach(function (k) { rx += rw[k].xp; });
+    total += rx;
+    var rewards = { xp: rx, weight: Object.assign({ date: today }, one("weight|" + today)), measure: Object.assign({ month: month }, one("measure|" + month)),
+      profile: one("profile|once"), first_result: one("first_result|once") };
+    t.credited = cred.sort(function (a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : 1); }).map(function (c) { return c[1]; });
+    var w = x.weeks[ws], goal = w ? w.goal : xpPickGoal(st, ws), r = goal ? revisionAt(st.revs, goal, ws) || revisionAt(st.revs, goal, today) : null;
+    return { policy: XP.version, total: total, rewards: rewards, today: t,
+      rules: { habit_xp: XP.habit, daily_rewards: XP.daily, weekly_xp: XP.weekly, weight_xp: XP.weight, measure_xp: XP.measure, profile_xp: XP.profile, result_xp: XP.result },
+      week: { start: ws, goal: goal, target: w ? w.target : r ? r.target : null, sessions: goal ? xpSessions(st, goal, ws > x.from ? ws : x.from, today) : 0,
+        earned: !!(w && w.earned), bonus: w ? w.bonus : XP.weekly, snapshot: !!w } };
+  }
+
+  var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
+    todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
+    timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
+    dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
+    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
+  if (typeof module === "object" && module.exports) module.exports = API; else root.HabitLogic = API;
+})(typeof globalThis !== "undefined" ? globalThis : this);

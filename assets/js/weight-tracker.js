@@ -1,17 +1,30 @@
 // The Trending Weight Tracker page (/trending-weight-tracker/). Behind the same launch switch as accounts.
 // Data: BMWeightStore (browser or account). Math: BMTrend (recomputed from the weigh-ins every time, never stored).
 // Charts: BMWeightChart. Words: BM_WEIGHT_COPY (weight-copy.js).
-// Rules: single weigh-ins stay neutral (no red, no up/down chips); only the trend's direction is coloured, and only
-// against the goal (in gain mode up is the good direction). No streaks. The character reacts to logging, not numbers.
+// Rules: colour only ever follows the trend's direction against the goal (mint toward it, coral away; in gain mode up
+// is the good direction; no goal = neutral). Single weigh-ins are never judged. No streaks, no BMI. The character
+// reacts to logging, and walks the milestone line with the trend.
 (function () {
   var root = document.getElementById("tracker");
   if (!root) return;
   var C = window.BM_WEIGHT_COPY, S = window.BMWeightStore, T = window.BMTrend, P = window.BMProfile, CH = window.BMWeightChart;
-  var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, charSpec = null;
-  var ui = { range: "3M", demo: "trend", noteOpen: false, editDate: null, goalEdit: false, confirmDel: null, logLimit: 30, pastRows: 3, imp: null, notice: false };
-  var RANGES = { "1M": 30, "3M": 91, "6M": 182, "1Y": 365, All: Infinity };
+  var LAND = false;                                      // the signed-out landing page (example data, no saving)
+  var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null, profName = "";
+  // members beta: signed in, the tracker is the Weight tab (BMMembers shell). ?view=logbook | goal are its inner screens.
+  var M = window.BMMembers, VIEW = new URLSearchParams(location.search).get("view") || "";
+  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current" };
+  var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
   var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
+
+  // ---------- Apple Health (iPhone) ----------
+  // A Shortcut named HK_NAME reads recent weigh-ins from Apple Health and opens this page with them in the address
+  // (#hk=date|value|unit lines). layout.js moves them into sessionStorage before analytics loads; hkApply() saves the
+  // days that aren't logged yet (a weigh-in typed here always wins). HK_LINK: the shortcut's iCloud share link.
+  var HK_NAME = "Bodymath Sync", HK_LINK = "";
+  var IOS = !IN_APP && (/iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  function hkState() { try { return JSON.parse(localStorage.getItem("bm.hk") || "{}") || {}; } catch (e) { return {}; } }
+  function hkSet(patch) { var s = hkState(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); try { localStorage.setItem("bm.hk", JSON.stringify(s)); } catch (e) {} }
 
   // ---------- units and formatting ----------
   function toKg(w, u) { return u === "kg" ? w : w * LB; }
@@ -29,7 +42,7 @@
   // ---------- goal mode (the calorie goal leads when there is one) ----------
   var FROM_CALORIE = { cut: "lose", bulk: "gain", recomp: "maintain" };
   function lockedMode() { return S.mode === "account" && S.calorieGoal && FROM_CALORIE[S.calorieGoal] || null; }
-  function goalMode() { return lockedMode() || S.settings.goal_mode || null; }
+  function goalMode() { return LAND ? "lose" : lockedMode() || S.settings.goal_mode || null; }
   // +1 when that direction of trend is toward the goal, -1 away, 0 neutral
   function towards(deltaKg) {
     var m = goalMode();
@@ -37,6 +50,9 @@
     return (m === "lose" ? -deltaKg : deltaKg) > 0 ? 1 : -1;
   }
   function dirClass(deltaKg) { var t = towards(deltaKg); return t > 0 ? "wt-toward" : t < 0 ? "wt-away" : ""; }
+  function pillClass(deltaKg) { var t = towards(deltaKg); return t > 0 ? "wt-pill wt-good" : t < 0 ? "wt-pill wt-bad" : "wt-pill"; }
+  function arrow(deltaKg) { var v = fromKg(deltaKg) - fromKg(0); return Math.abs(v) < 0.05 ? "" : v < 0 ? "↓ " : "↑ "; }
+  function rateTxt(kgPerWeek) { return arrow(kgPerWeek) + fmt(Math.abs(fromKg(kgPerWeek) - fromKg(0))); }
 
   // ---------- compute ----------
   function recompute() {
@@ -44,24 +60,109 @@
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
+  // The trend chart's full height: about half the screen (it starts at 58% of this and grows as the page scrolls)
+  function EXP_H() { return Math.max(320, Math.min(440, Math.round((window.innerHeight || 800) * 0.5))); }
+
   // ---------- page ----------
   function render() {
     if (!A || !A.enabled) {
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
       return;
     }
+    LAND = S.mode === "local" && !S.entries.length;
+    if (S.mode === "account" && M) return renderMember();
+    if (M) M.unshell();
+    root.classList.toggle("wt-landing-m", LAND && !!M);
+    if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
-    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p>" +
-      '<div class="seg wt-units" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></header>';
+    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
     h += whereNote();
-    if (!n) h += demoCard();
-    h += logCard();
-    h += pastCard();
-    if (n) h += trendCard() + goalCard() + changeCard() + chartCard() + logbookCard() +
-      '<p class="wt-export"><button type="button" class="pf-link" data-act="export">' + esc(C.exportCsv) + "</button></p>";
+    if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
+    if (n) h += trendCard();
+    h += logCard() + hkCard();
+    if (n) h += goalCard() + predictCard() + logbookCard();
+    if (n) h += '<p class="wt-export"><button type="button" class="pf-link" data-act="export">' + esc(C.exportCsv) + "</button></p>";
     root.innerHTML = h;
     afterRender();
+  }
+
+  // ---------- members beta: the Weight tab (mockups 8, 26-29) ----------
+  function renderMember() {
+    M.shell(A, { tab: "weight", back: VIEW ? "/trending-weight-tracker/" : null });
+    recompute();
+    var n = S.entries.length, h = "", t = S.find(today());
+    var here = A.localWeighins ? A.localWeighins() : 0;     // weigh-ins from before signing in: never added without asking
+    var ask = here ? '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
+      '<p class="mb-note">They were logged before you signed in. Add them to this account, or skip them.</p>' +
+      '<button type="button" class="mb-btn" data-act="local-add">Add to my account</button><p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="local-skip">Skip</button></p></section>' : "";
+    if (VIEW === "logbook") {
+      h = '<div class="mb-titlerow"><h1 class="mb-title">' + esc(C.logbookTitle) + "</h1>" + (n ? '<button type="button" class="mb-link" data-act="export">' + esc(C.exportCsv) + "</button>" : "") + "</div>" +
+        (n ? memberLogbook() : '<p class="mb-note">No weigh-ins yet.</p>') +
+        '<button type="button" class="mb-btn" data-act="sheet">Add a weigh-in</button>' +
+        '<p class="mb-center" style="margin:14px 0 0"><button type="button" class="mb-link" data-act="past-toggle" aria-expanded="' + !!ui.pastOpen + '">Import previous weigh-ins</button></p>' +
+        (ui.pastOpen ? pastCard() : "");
+    } else if (VIEW === "goal") {
+      if (ui.goalEdit == null || ui.goalEdit === false && !ui.goalShown) { ui.goalEdit = true; ui.goalShown = true; }
+      h = '<h1 class="mb-title">' + esc(C.goalTitle) + "</h1>" + (n ? goalCard() : '<p class="mb-note">Log a weigh-in first, then set a goal from your trend.</p>');
+    } else {
+      h = '<div class="mb-titlerow"><h1 class="mb-title">Trending weight</h1><button type="button" class="mb-help" data-act="help" aria-label="How the trend works">?</button></div>';
+      h += t ? '<div class="mb-logged mb-loggedtop">' + M.ICON.tick + "<span>" + esc(fmtW(goalUnitConv(t.weight, t.unit))) + ' logged today</span><button type="button" data-act="sheet" data-date="' + t.date + '">Edit</button></div>'
+        : '<button type="button" class="mb-btn mb-logfirst" data-act="sheet">+ Log today&rsquo;s weight</button>';
+      if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + milestoneCard() +
+        '<a class="mb-plain mb-booklink" href="/trending-weight-tracker/?view=logbook"><svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg><span>' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a>" +
+        predictCard();
+      else h += '<section class="mb-card mb-main"><p class="mb-note" style="margin:0">Log your first weigh-in to start your trend. Daily weights bounce around; the trend shows the direction.</p></section>';
+    }
+    root.innerHTML = '<div class="mb-page wt-member">' + ask + h + "</div>";
+    afterRender();
+    var wcd = root.querySelector("#mb-wchart");
+    if (wcd) { var plot = wcd.querySelector(".wt-chart svg") || wcd.querySelector(".wt-chart"); M.growIn("weight", wcd, plot); M.growMark("weight", wcd, plot); }
+    var go = null; try { go = sessionStorage.getItem("bm.afterSignin"); sessionStorage.removeItem("bm.afterSignin"); } catch (e) {}
+    if (go === "weight-first" && !n && !VIEW) openSheet(null, "first");   // Start tracking free: signed in, straight to the first weigh-in
+  }
+  function memberLogbook() {                             // mockup 28: one table, newest first, a pencil on each row
+    var list = S.entries.slice().reverse().slice(0, ui.logLimit), P8 = '<svg viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
+    var h = '<section class="mb-card mb-main mb-book"><table><thead><tr><th>' + esc(C.colDate) + "</th><th>Weight</th><th>" + esc(C.colTrend) + '</th><th><span class="sr-only">Edit</span></th></tr></thead><tbody>';
+    list.forEach(function (e) {
+      var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
+      h += "<tr><td>" + esc(dayLabel(e.date)) + (note ? '<small>' + esc(note) + "</small>" : "") + "</td><td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="mb-tr">' + (d ? esc(fmtKg(d.filtered)) : "") +
+        '</td><td><button type="button" class="mb-pen" data-act="edit" data-date="' + e.date + '" aria-label="Edit ' + esc(dayLabel(e.date, true)) + '">' + P8 + "</button></td></tr>";
+    });
+    return h + "</tbody></table>" + (S.entries.length > ui.logLimit ? '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+  }
+  function milestoneCard() {
+    var g = goalNumbers(), trend = fromKg(res.trend);
+    var hasGoal = g.mode === "maintain" ? g.lo != null && g.hi != null : g.mode && g.target != null;
+    var h = '<section class="mb-card mb-msc">';
+    if (!hasGoal) return h + '<h2 class="mb-k">Next milestone</h2><p class="mb-note">Set a weight goal to see milestones on the way.</p><p style="margin:8px 0 0"><a class="mb-link" href="/trending-weight-tracker/?view=goal">Set a goal</a></p></section>';
+    if (g.mode === "maintain") {
+      var inside = trend >= g.lo && trend <= g.hi;
+      return h + '<h2 class="mb-k">Your range</h2><div class="mb-big" style="margin-top:10px;font-size:34px">' + esc(fmt(g.lo) + "–" + fmt(g.hi)) + "<small>" + esc(C.units[unit]) + "</small></div>" +
+        '<p class="mb-note">' + esc(inside ? "Your trend is inside your range." : trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p></section>";
+    }
+    var p = progress(g, trend);
+    if (p.wrongSide) return h + '<h2 class="mb-k">Next milestone</h2><p class="mb-note">' + esc(C.targetWrongSide(g.mode)) + ' <a class="mb-link" href="/trending-weight-tracker/?view=goal">Edit goal</a></p></section>';
+    if (p.reached >= p.stones.length) return h + '<h2 class="mb-k">Goal reached</h2><p class="mb-note">' + esc(C.goalReached) + "</p></section>";
+    return h + '<h2 class="mb-k">Next milestone</h2><div class="mb-kline" style="align-items:center;margin-top:8px"><div class="mb-msv">' + esc(fmtW(p.next)) + '</div><div class="mb-togo">' + esc(fmt(Math.abs(trend - p.next)) + " " + C.units[unit]) + " to go</div></div>" +
+      '<div class="wt-track mb-track" role="img" aria-label="' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length) + ", " + p.pct + "% " + C.complete) + '">' +
+      '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div><span class="wt-node on" style="left:0"></span>' +
+      p.stones.map(function (x, k) { return '<span class="wt-node' + (k < p.reached ? " on" : "") + (k === p.stones.length - 1 ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>'; }).join("") +
+      '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div></div>' +
+      '<div class="mb-kline mb-msends"><span>Start ' + esc(fmt(p.start, 0) + " " + C.units[unit]) + "</span><span>Goal " + esc(fmt(g.target, 0) + " " + C.units[unit]) + "</span></div></section>";
+  }
+  function openSheet(date, mode) {
+    M.logWeight({ S: S, A: A, date: date || undefined, mode: mode, name: profName, unit: unit,
+      onSaved: function () { recompute(); render(); M.announce(C.saved || "Weigh-in saved."); },
+      onDeleted: function () { recompute(); render(); } });
+  }
+  function helpSheet() {
+    var d = res ? res.days.slice(-30) : [], from = d.length ? fromKg(d[0].filtered) : null, to = res ? fromKg(res.trend) : null;
+    var line = from != null && d.length > 1 ? "Over the last " + d.length + " days, your trend went from " + fmt(from) + " to " + fmt(to) + " " + C.units[unit] + ". That&rsquo;s " +
+      (Math.abs(to - from) < 0.05 ? "no change" : fmt(Math.abs(to - from)) + " " + C.units[unit] + (to < from ? " down" : " up")) + ", even with a few higher weigh-ins." : "Log a few days to see what your trend is doing.";
+    var sh = M.sheet('<p class="mb-body">Each dot is a weigh-in. Your trend line smooths out daily changes so you can see the direction over time.</p><p class="mb-body">' + line + "</p>" +
+      '<button type="button" class="mb-btn" data-mb="close">Got it</button>', { title: "How the trend works" });
+    return sh;
   }
 
   function whereNote() {
@@ -74,6 +175,12 @@
   var DEMO = null;
   function demoDays() {
     if (DEMO) return DEMO;
+    if (M) {
+      var lb = [207.8, 207.2, 206.6, 208.3, 206.8, 206.1, 207.8, 207.1, 207.0, 207.2, 206.6, 206.2, 205.6, 206.9, 206.1, 205.3, 205.8, 206.6, 205.7, 206.7, 206.2, 205.3, 205.1, 204.3, 206.5, 205.1, 204.8, 205.2, 204.9, 205.6];
+      var t1 = T.dayNum(today()) - lb.length + 1;
+      DEMO = T.compute(lb.map(function (v, i) { return { date: T.dateStr(t1 + i), kg: v * LB }; }), { today: today() });
+      return DEMO;
+    }
     var r = 7, w = 196, e = 0, out = [], t0 = T.dayNum(today()) - 89;
     function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
     for (var i = 0; i < 90; i++) {
@@ -91,57 +198,169 @@
       '<div class="wt-chart" id="wt-demo-chart"></div><p class="pf-note">' + esc(C.demoCaption) + "</p></section>";
   }
 
-  // b. quick log
+  // The example's caption, from the numbers on screen (the range shown, the unit picked): the biggest one-day jump
+  // between two weigh-ins and how far the trend fell over the same days. Only said when the data shows both.
+  function exampleLine() {
+    var dd = rangeDays(), jump = 0, u = C.units[unit];
+    for (var i = 1; i < dd.length; i++) if (dd[i].weighin != null && dd[i - 1].weighin != null) jump = Math.max(jump, fromKg(dd[i].weighin) - fromKg(dd[i - 1].weighin));
+    var fell = fromKg(dd[0].smoothed) - fromKg(dd[dd.length - 1].smoothed), span = dd.length;
+    if (!(jump >= 0.5 && fell >= 0.2 && span >= 7)) return C.demoCaption;
+    return "The scale jumped " + fmt(jump) + " " + u + " in a day. The trend fell " + fmt(fell) + " " + u + " in " + span + " days.";
+  }
+  // a2. the landing page: what it is, why it helps, the real chart on example data, what it does, sign up
+  function landing() {
+    var cta = function () {
+      return '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="signin">' + esc(C.landCta) + "</button>" +
+        '<p class="wt-ctanote">' + esc(C.landCtaNote) + "</p></div>";
+    };
+    var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
+    if (M) {                                              // members beta: the preview (mockup 22)
+      var line = exampleLine();
+      var how = "Sign in with Google";
+      card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
+      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (IN_APP ? whereNote() : "") + card +
+        '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
+        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">Free account required · ' + how + "</p></div>" +
+        '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
+        C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>";
+    }
+    return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
+      (IN_APP ? whereNote() : "") + cta() + card +
+      '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
+      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta();
+  }
+
+  // b. log a weigh-in: date, weight, notes. Nothing else.
   function logCard() {
-    var d = ui.editDate || today(), e = S.find(d), tags = e ? e.tags : [], note = e ? e.note : "";
-    var open = ui.noteOpen || !!(e && (e.note || (e.tags && e.tags.length)));
-    var h = '<section class="pf-box wt-log"><div class="wt-log-top"><div class="wt-avatar" id="wt-avatar"></div><h2>' + esc(C.logTitle) + "</h2></div>" +
+    if (!ui.logOpen && !ui.imp) {
+      var hk = IOS && hkState();
+      return '<section class="pf-box wt-log wt-log-closed"><div class="wt-avatar wt-avatar-s" id="wt-avatar"></div>' +
+        '<button type="button" class="wt-logbtn" data-act="log-open" aria-expanded="false">+ ' + esc(C.logWeight) + "</button>" +
+        (hk && hk.on ? '<button type="button" class="wt-syncbtn" data-act="hk-sync">' + HEART + esc(C.hkSync) + "</button>" +
+          '<p class="wt-hklast">' + esc(C.hkLast(hkAgo(hk.last))) + "</p>" : "") + "</section>";
+    }
+    var d = ui.editDate || today(), e = S.find(d), note = e ? e.note : "";
+    return '<section class="pf-box wt-log"><div class="wt-log-top"><div class="wt-avatar" id="wt-avatar"></div><h2>' + esc(C.logTitle) + "</h2>" +
+      (S.entries.length ? '<button type="button" class="pf-link wt-logclose" data-act="log-close" aria-expanded="true">' + esc(C.hide) + "</button>" : "") + "</div>" +
       '<form data-form="log" novalidate><div class="wt-logrow">' +
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
-      '<label class="wt-f wt-f-w"><span>' + esc(C.weight) + " (" + esc(C.units[unit]) + ')</span><input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
-      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></label></div>' +
+      '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
+      '<div class="wt-unitseg" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
+      '<input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></div></div>' +
+      '<label class="wt-f wt-notes"><span>' + esc(C.notes) + '</span><textarea id="wt-notetext" rows="2" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '">' + esc(note) + "</textarea></label>" +
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
-      '<button type="button" class="pf-link wt-notebtn" data-act="note">' + esc(open ? C.hideNote : C.addNote) + "</button>" +
-      '<div class="wt-note"' + (open ? "" : " hidden") + '><div class="wt-tags">' +
-      Object.keys(C.tags).map(function (k) { return '<button type="button" class="wt-tag" data-tag="' + k + '" aria-pressed="' + (tags.indexOf(k) >= 0) + '">' + esc(C.tags[k]) + "</button>"; }).join("") +
-      '</div><input type="text" id="wt-notetext" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '" value="' + esc(note) + '"></div>' +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
-      '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p></form></section>';
-    return h;
+      '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p></form>' + pastCard() + "</section>";
+  }
+
+  var HEART = '<svg class="wt-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.4h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>';
+  function hkAgo(ms) {
+    if (!ms) return C.hkNever;
+    var m = Math.round((Date.now() - ms) / 60000);
+    return m < 2 ? C.agoNow : m < 60 ? C.agoMin(m) : m < 60 * 36 ? C.agoHr(Math.round(m / 60)) : C.agoDay(Math.round(m / 1440));
+  }
+  // b2. Apple Health: Connect (until the first sync), then the Sync button lives in the log bar
+  function hkCard() {
+    var hk = hkState();
+    if (!IOS || hk.on || hk.hide) return "";
+    return '<section class="pf-box wt-hkcard"><div class="wt-hkrow"><div class="wt-hkicon">' + HEART + '</div><p><b>' + esc(C.hkTitle) + "</b>" + esc(C.hkPitch) + "</p></div>" +
+      '<button type="button" class="btn pf-log wt-hkbtn" data-act="hk-connect">' + esc(C.hkConnect) + "</button>" +
+      '<p class="wt-hknote">' + esc(C.hkNote) + "</p>" +
+      '<p class="wt-hklinks"><button type="button" class="pf-link" data-act="hk-sync">' + esc(C.hkHaveIt) + '</button><button type="button" class="pf-link" data-act="hk-hide">' + esc(C.hkNotNow) + "</button></p></section>";
+  }
+  // Runs the shortcut. If Safari is still showing this page a few seconds later, Shortcuts probably didn't open.
+  function hkRun() {
+    var left = false, off = function () { if (document.visibilityState === "hidden") left = true; };
+    document.addEventListener("visibilitychange", off);
+    window.addEventListener("pagehide", off);
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", off); window.removeEventListener("pagehide", off);
+      if (!left && document.visibilityState === "visible") A.toast(C.hkNoApp);
+    }, 5000);
+    location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(HK_NAME);
+  }
+  // "2026-12-08T07:10:00-08:00|182.4|lb" lines -> { "2026-12-08": { t, kg, u } }, keeping each day's first weigh-in
+  function hkParse(raw) {
+    var txt = raw, days = {};
+    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(txt); i++) { try { txt = decodeURIComponent(txt); } catch (e) { break; } }
+    txt.split(/\r?\n|;/).forEach(function (line) {
+      var f = line.split("|");
+      if (f.length < 2) return;
+      var ds = f[0].trim(), v = parseFloat(f[1].replace(",", ".").replace(/[^\d.]/g, "")), us = (f[2] || f[1]).trim().toLowerCase();
+      var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(ds), date, tm;
+      if (m) { date = m[1] + "-" + m[2] + "-" + m[3]; tm = (m[4] || "99") + ":" + (m[5] || "99"); }
+      else {
+        var t = Date.parse(ds.replace(/\s+at\s+/i, " "));
+        if (!isFinite(t)) return;
+        var d = new Date(t);
+        date = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        tm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+      var u = /kg/.test(us) ? "kg" : /\bst\b|stone/.test(us) ? "st" : "lb";
+      var kg = u === "kg" ? v : u === "st" ? v * 14 * LB : v * LB;
+      if (!(kg > 20 && kg < 700)) return;
+      if (!days[date] || tm < days[date].t) days[date] = { t: tm, kg: kg, u: u === "kg" ? "kg" : "lb" };
+    });
+    return days;
+  }
+  function hkApply() {
+    var raw = null;
+    try { raw = sessionStorage.getItem("bm.hk.in"); sessionStorage.removeItem("bm.hk.in"); } catch (e) {}
+    if (raw == null) return;
+    hkSet({ on: true, last: Date.now() });
+    var days = hkParse(raw), keys = Object.keys(days).filter(function (d) { return d <= today() && isFinite(T.dayNum(d)); });
+    var add = keys.filter(function (d) { return !S.find(d); }).map(function (d) {
+      var x = days[d]; return { date: d, weight: Math.round((x.u === "kg" ? x.kg : x.kg / LB) * 10) / 10, unit: x.u };
+    });
+    if (!add.length) { render(); A.toast(raw && !keys.length ? C.hkBad : C.hkNone); return; }
+    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function () { A.toast(C.saveFailed); });
   }
 
   // c. past weigh-ins + CSV import
   function pastCard() {
     var rows = "";
     for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
-    var h = '<details class="pf-box wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary><h2>' + esc(C.pastTitle) + "</h2></summary>" +
+    var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + "</button></div></form>" +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
-      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain" id="wt-file" hidden></label>' +
+      '<label class="pf-mini wt-file">' + esc(C.importPick) + '<input type="file" accept=".csv,text/csv,text/plain,.xml,text/xml,application/xml,.zip,application/zip" id="wt-file" hidden></label>' +
+      '<p class="pf-note wt-hk">' + esc(C.importHealth) + "</p>" + (ui.impMsg ? '<p class="pf-note wt-impmsg" role="status">' + esc(ui.impMsg) + "</p>" : "") +
       '<p class="pf-note">' + esc(C.importOr) + '</p><textarea id="wt-paste" rows="3" placeholder="2026-03-01, 182.4"></textarea>' +
       '<div class="pf-btns"><button type="button" class="pf-mini" data-act="parse">' + esc(C.importPreview) + "</button></div>" + importPreview() + "</details>";
     return h;
   }
 
-  // d1. trend card
-  function trendCard() {
-    var latest = res.latest, ld = dayOf(latest.date), gap = latest.kg - ld.smoothed;
-    var rate = res.rateReady ? res.weeklyRate : null, rateTxt;
-    if (rate == null) rateTxt = '<p class="wt-rate wt-muted">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>";
-    else if (Math.abs(fromKg(rate) - fromKg(0)) < 0.1) rateTxt = '<p class="wt-rate">' + esc(C.steady) + "</p>";
-    else rateTxt = '<p class="wt-rate ' + dirClass(rate) + '"><b>' + esc(signed(rate)) + "</b> " + esc(C.perWeek) + "</p>";
-    var gapTxt = Math.abs(fromKg(gap) - fromKg(0)) < 0.05 ? C.gapOn : gap > 0 ? C.gapAbove(fmtDelta(gap)) : C.gapBelow(fmtDelta(gap));
-    var swingTxt = res.swing != null ? C.swing(fmt(fromKg(res.swing) - fromKg(0)) + " " + C.units[unit]) : C.swingSoon;
-    var recent = res.days.slice(-14), raw = recent.filter(function (d) { return d.weighin != null; }).map(function (d) { return d.weighin; });
-    var four = raw.length ? [[C.recentHigh, Math.max.apply(null, raw)], [C.latestWeighin, latest.kg], [C.trendNow, res.trend], [C.recentLow, Math.min.apply(null, raw)]] : [];
-    return '<section class="pf-box wt-trend"><div class="pf-box-h"><h2>' + esc(C.trendTitle) + "</h2></div>" +
-      '<div class="wt-big">' + esc(fmtKg(res.trend)) + "</div>" +
-      '<p class="wt-sub">' + esc(C.latest(fmtKg(latest.kg), dayLabel(latest.date))) + "</p>" + rateTxt +
-      (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : '<p class="wt-read">' + esc(gapTxt) + " " + esc(swingTxt) + "</p>") +
-      '<div class="wt-chart wt-mini" id="wt-mini"></div>' +
-      (four.length ? '<dl class="wt-four">' + four.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(fmtKg(f[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
-      "</section>";
+  // d1. weight trend: trend, latest, this week's rate, the change over the range, and the chart
+  // The chart follows the day-by-day trend: each point is the trend as it stood that day (what the Trend number
+  // showed then), so the line bends with real changes like a moving average, instead of the after-the-fact smoothed curve.
+  function rangeDays() {
+    var nDays = RANGES[ui.range], d = isFinite(nDays) ? res.days.slice(-nDays) : res.days;
+    return d.map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
   }
+  function changeWords(kg) {
+    var v = fromKg(kg) - fromKg(0);
+    if (Math.abs(v) < 0.05) return C.noChange;
+    return fmt(Math.abs(v)) + " " + C.units[unit] + " " + (v < 0 ? C.down : C.up);
+  }
+  function trendCard() {
+    var latest = res.latest, rate = res.rateReady ? res.weeklyRate : null, days = rangeDays();
+    var change = days[days.length - 1].smoothed - days[0].smoothed;
+    var rateCell = rate == null ? '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="wt-soon">' + esc(C.soon) + "</b></div>"
+      : '<div class="wt-st"><span>' + esc(C.rateShort) + '</span><b class="' + dirClass(rate) + '">' + esc(signedNum(rate)) + " <small>" + esc(M ? C.units[unit] : C.units[unit] + " / " + C.wk) + "</small></b></div>";
+    return '<section class="pf-box wt-trend"><div class="wt-th"><h2>' + esc(C.trendTitle) + "</h2>" +
+      (days.length > 1 ? '<span class="wt-chg">' + esc(changeWords(change)) + "</span>" : "") + "</div>" +
+      '<div class="wt-statrow"><div class="wt-st"><span>' + esc(C.trendNow) + "</span><b>" + esc(fmt(fromKg(res.trend))) + " <small>" + esc(C.units[unit]) + "</small></b></div>" +
+      '<div class="wt-st"><span>' + esc(C.latestShort) + "</span><b>" + esc(fmt(fromKg(latest.kg))) + " <small>" + esc(C.units[unit]) + "</small></b></div>" + rateCell + "</div>" +
+      (rate == null ? '<p class="wt-sub">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>" : "") +
+      (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : "") +
+      '<div class="wt-chart wt-main" id="wt-chart"></div>' +
+      '<p class="wt-legend"><span class="wt-li"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '</span><span class="wt-li"><span class="wt-l-branch"></span>' + esc(C.legendDaily) +
+      '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
+      '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
+      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div></section>";
+  }
+  function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
 
   // d2. goal / next milestone
   function goalNumbers() {
@@ -149,9 +368,30 @@
     return {
       mode: goalMode(), target: s.weight_goal != null ? goalUnitConv(+s.weight_goal, u) : null,
       start: s.goal_start != null ? goalUnitConv(+s.goal_start, u) : null,
-      step: s.milestone_step != null ? goalUnitConv(+s.milestone_step, u) : (unit === "kg" ? 5 : 10),
+      step: s.milestone_step != null ? goalUnitConv(+s.milestone_step, u) : null,          // null = picked to fit the goal
       lo: s.goal_range_low != null ? goalUnitConv(+s.goal_range_low, u) : null, hi: s.goal_range_high != null ? goalUnitConv(+s.goal_range_high, u) : null
     };
+  }
+  // milestones from the start toward the target, how many the trend has passed, and the overall percentage
+  // The milestone step: the saved one, unless it would give fewer than 3 milestones for this goal; then a round
+  // step that gives about 4 to 8 (a 6 lb goal: every 1 lb; 30 lb: every 5 lb).
+  function stepFor(total, saved) {
+    if (saved > 0 && total / saved >= 3) return saved;
+    var nice = unit === "kg" ? [0.5, 1, 2, 2.5, 5, 10, 20] : [0.5, 1, 2, 2.5, 5, 10, 20, 25];
+    var pick = nice[0];
+    nice.forEach(function (x) { if (total / x >= 4) pick = x; });
+    return pick;
+  }
+  function progress(g, trend) {
+    var down = g.mode === "lose", start = g.start != null ? g.start : fromKg(res.days[0].smoothed);
+    if (down ? g.target >= start : g.target <= start) return { wrongSide: true };
+    g = Object.assign({}, g, { step: stepFor(Math.abs(start - g.target), g.step) });
+    var stones = [], m = start;
+    while (true) { m = down ? m - g.step : m + g.step; if (down ? m <= g.target : m >= g.target) { stones.push(g.target); break; } stones.push(m); if (stones.length > 200) break; }
+    var reached = stones.filter(function (x) { return down ? trend <= x : trend >= x; }).length, total = Math.abs(start - g.target);
+    var pct = Math.max(0, Math.min(100, Math.round((down ? start - trend : trend - start) / total * 100)));
+    return { stones: stones, reached: reached, next: stones[Math.min(reached, stones.length - 1)], pct: pct, start: start, step: g.step,
+      pos: stones.map(function (x) { return Math.round(Math.abs(x - start) / total * 1000) / 10; }) };
   }
   function goalCard() {
     var g = goalNumbers(), lock = lockedMode(), trend = fromKg(res.trend);
@@ -162,7 +402,7 @@
         (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "") +
         '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="goal-edit">' + esc(C.setGoal) + "</button></div></section>";
     }
-    var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(g.mode === "maintain" ? C.goalTitle : C.milestoneTitle) + "</h2></div>";
+    var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(C.progressTitle[g.mode]) + "</h2></div>";
     if (g.mode === "maintain") {
       var inside = trend >= g.lo && trend <= g.hi;
       if (inside) {                                       // how long the trend has stayed inside
@@ -172,23 +412,24 @@
       } else h += '<p class="wt-goalbig">' + esc(trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p>";
       h += '<p class="pf-note">' + esc(C.rangeLine(fmtW(g.lo), fmtW(g.hi))) + "</p>";
     } else {
-      var down = g.mode === "lose", start = g.start != null ? g.start : trend;
-      if (down ? g.target >= start : g.target <= start) {           // target on the wrong side (e.g. the calorie goal changed direction)
+      var p = progress(g, trend);
+      if (p.wrongSide) {
         h += '<p class="wt-goalbig">' + esc(lock && S.settings.goal_mode && S.settings.goal_mode !== lock ? C.targetMismatch : C.targetWrongSide(g.mode)) + "</p>";
       } else {
-        var stones = [], m = start;
-        while (true) { m = down ? m - g.step : m + g.step; if (down ? m <= g.target : m >= g.target) { stones.push(g.target); break; } stones.push(m); if (stones.length > 200) break; }
-        var reached = stones.filter(function (x) { return down ? trend <= x : trend >= x; }).length;
-        if (reached >= stones.length) h += '<p class="wt-goalbig wt-toward">' + esc(C.goalReached) + "</p>";
-        else {
-          var next = stones[reached], prev = reached ? stones[reached - 1] : start;
-          var pct = Math.max(0, Math.min(100, Math.round((down ? prev - trend : trend - prev) / Math.abs(prev - next) * 100)));
-          h += '<p class="wt-goalbig">' + esc(C.milestoneNext(fmtW(next))) + "</p>" +
-            '<div class="wt-bar" role="img" aria-label="' + pct + '%"><i style="width:' + pct + '%"></i></div>' +
-            '<p class="wt-sub">' + esc(C.milestoneToGo(fmtW(Math.abs(trend - next)), pct)) + "</p>";
-        }
-        h += '<div class="wt-dots" aria-label="' + esc(C.milestoneDone(reached, stones.length)) + '">' + stones.map(function (x, i) { return '<i class="' + (i < reached ? "on" : "") + '" title="' + esc(fmtW(x)) + '"></i>'; }).join("") + "</div>" +
-          '<p class="pf-note">' + esc(C.milestoneDone(Math.min(reached, stones.length), stones.length)) + " · " + esc(C.targetLine(fmtW(g.target))) + "</p>";
+        var weekAgo = res.days.length > 7 ? fromKg(res.days[res.days.length - 8].filtered) : null;
+        if (p.reached >= p.stones.length) h += '<p class="wt-goalbig wt-toward">' + esc(C.goalReached) + "</p>";
+        else h += '<p class="wt-ms">' + esc(C.milestoneN(p.reached + 1, p.stones.length)) + '</p><p class="wt-msbig">' + esc(fmtW(p.next)) + "</p>";
+        h += '<dl class="wt-three"><div><dd>' + (weekAgo != null ? esc(fmt(weekAgo)) : "—") + "</dd><dt>" + esc(C.weekAgo) + "</dt></div>" +
+          "<div><dd>" + p.pct + "%</dd><dt>" + esc(C.complete) + "</dt></div>" +
+          "<div><dd>" + (p.reached >= p.stones.length ? "0" : esc(fmt(Math.abs(trend - p.next)))) + "</dd><dt>" + esc(C.toGo) + "</dt></div></dl>";
+        // the milestone line, with the character standing at the current progress
+        h += '<div class="wt-track" role="img" aria-label="' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length) + ", " + p.pct + "% " + C.complete) + '">' +
+          '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div>' +
+          '<span class="wt-node on" style="left:0"></span>' +
+          p.stones.map(function (x, k) { return '<span class="wt-node' + (k < p.reached ? " on" : "") + (k === p.stones.length - 1 ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>'; }).join("") +
+          '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div></div>' +
+          '<p class="wt-msdone">' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length)) + "</p>" +
+          '<p class="pf-note wt-center">' + esc(C.targetLine(fmtW(g.target))) + " · " + esc(C.stepLine(fmtW(p.step))) + "</p>";
       }
     }
     if (lock) h += '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>";
@@ -207,43 +448,73 @@
         '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
     } else {
       h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-target" value="' + v(g.target) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" value="' + v(g.step) + '"></label></div>';
+        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
     }
     return h + '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">' + esc(C.save) + '</button><button type="button" class="pf-mini" data-act="goal-cancel">' + esc(C.cancel) + "</button>" +
       (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
   }
 
-  // d3. change
-  function changeCard() {
-    var c = res.change, cells = [[C.change7, c.d7], [C.change30, c.d30], [C.change90, c.d90], [C.changeStart, res.count > 1 ? c.start : null]];
-    return '<section class="pf-box wt-change"><div class="pf-box-h"><h2>' + esc(C.changeTitle) + '</h2></div><dl class="wt-four">' +
-      cells.map(function (x) { return "<div><dt>" + esc(x[0]) + '</dt><dd class="' + (x[1] != null ? dirClass(x[1]) : "") + '">' + esc(x[1] != null ? signed(x[1]) : C.notYet) + "</dd></div>"; }).join("") + "</dl></section>";
-  }
-
-  // d4. chart
-  function chartCard() {
-    return '<section class="pf-box wt-chartcard"><div class="pf-box-h"><h2>' + esc(C.chartTitle) + '</h2></div><div class="seg wt-ranges" role="group">' +
-      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") +
-      '</div><div class="wt-chart" id="wt-chart"></div><p class="wt-legend"><span class="wt-l-dot"></span>' + esc(C.legendScale) + '<span class="wt-l-line"></span>' + esc(C.legendTrend) +
-      (res.swing != null ? '<span class="wt-l-band"></span>' + esc(C.legendSwing) : "") + "</p></section>";
-  }
-
-  // d5. logbook
+  // d3. logbook, by month: date, weight, trend. The newest weigh-in is highlighted. Tap a date to edit or delete.
   function logbookCard() {
-    var list = S.entries.slice().reverse(), shown = list.slice(0, ui.logLimit);
-    var rows = shown.map(function (e) {
-      var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
-      if (ui.confirmDel === e.date) {
-        return '<tr class="wt-ask"><td colspan="6">' + esc(C.confirmDelete(dayLabel(e.date, true))) + ' <button type="button" class="pf-mini pf-danger" data-act="del-yes" data-date="' + e.date + '">' + esc(C.del) +
-          '</button> <button type="button" class="pf-mini" data-act="del-no">' + esc(C.cancel) + "</button></td></tr>";
+    var list = S.entries.slice().reverse().slice(0, ui.logLimit), months = [], cur = null;
+    list.forEach(function (e) { var k = e.date.slice(0, 7); if (!cur || cur.k !== k) { cur = { k: k, rows: [] }; months.push(cur); } cur.rows.push(e); });
+    var h = '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
+    months.forEach(function (m) {
+      var label = new Date(m.k + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      h += '<h3 class="wt-month">' + esc(label) + '</h3><table class="wt-table"><thead><tr><th>' + esc(C.colDate) + "</th><th>" + esc(C.colWeighin) + "</th><th>" + esc(C.colTrend) + "</th></tr></thead><tbody>";
+      m.rows.forEach(function (e) {
+        var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
+        var open = ui.openRow === e.date, cls = (firstRow ? " latest" : "") + (open ? " open" : "");
+        firstRow = false;
+        h += '<tr class="wt-row' + cls + '"><td><button type="button" class="wt-daybtn" data-act="row" data-date="' + e.date + '" aria-expanded="' + open + '">' +
+          esc(dayLabel(e.date)) + (note ? '<span class="wt-hasnote" aria-label="' + esc(C.hasNote) + '" title="' + esc(note) + '">✎</span>' : "") + "</button></td>" +
+          "<td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-trendcell">' + (d ? esc(fmtKg(d.filtered)) : "") + "</td></tr>";
+        if (open) {
+          h += '<tr class="wt-ask"><td colspan="3">' + (note ? '<p class="wt-fullnote">' + esc(note) + "</p>" : "") +
+            (ui.confirmDel === e.date
+              ? esc(C.confirmDelete(dayLabel(e.date, true))) + ' <button type="button" class="pf-mini pf-danger" data-act="del-yes" data-date="' + e.date + '">' + esc(C.del) + '</button> <button type="button" class="pf-mini" data-act="del-no">' + esc(C.cancel) + "</button>"
+              : '<button type="button" class="pf-mini" data-act="edit" data-date="' + e.date + '">' + esc(C.edit) + '</button> <button type="button" class="pf-mini" data-act="del" data-date="' + e.date + '">' + esc(C.del) + "</button>") + "</td></tr>";
+        }
+      });
+      h += "</tbody></table>";
+    });
+    return h + (S.entries.length > ui.logLimit ? '<p class="wt-center"><button type="button" class="pf-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+  }
+
+  // d4. predictions, small: the next milestone and the goal (or 4 and 12 weeks out) at the current or overall rate
+  function predictCard() {
+    var rate = res.rateReady ? res.weeklyRate : null, trend = fromKg(res.trend);
+    var h = '<section class="pf-box wt-predict"><div class="pf-box-h"><h2>' + esc(C.predictTitle) + "</h2></div>" +
+      '<div class="wt-predtop"><div><span>' + esc(C.currentTrend) + "</span><b>" + esc(fmtW(trend)) + "</b></div>" +
+      (rate != null ? "<div><span>" + esc(C.pace) + "</span><b>" + esc(signedNum(rate) + " " + C.units[unit] + " / " + C.wk) + "</b></div>" : "") + "</div>";
+    ui.proj = null;
+    if (rate == null) return h + '<p class="wt-prednote">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
+    var perWeek = fromKg(rate) - fromKg(0), g = goalNumbers(), rows = [], t0 = T.dayNum(today()), head = "", away = false;
+    var daysTo = function (v) { var w = (v - trend) / perWeek; return w > 0 && w < 520 ? Math.max(1, Math.round(w * 7)) : null; };
+    var dateIn = function (d) { return dayLabel(T.dateStr(t0 + d), d > 300); };
+    if ((g.mode === "lose" || g.mode === "gain") && g.target != null) {
+      var p = progress(g, trend);
+      if (p.wrongSide || p.reached >= p.stones.length) return h + '<p class="wt-prednote">' + esc(p.wrongSide ? C.targetWrongSide(g.mode) : C.goalReached) + "</p></section>";
+      away = g.mode === "lose" ? perWeek > -0.05 : perWeek < 0.05;
+      if (!away) {
+        var nd = daysTo(p.next), gd = daysTo(g.target);
+        if (nd != null) rows.push([C.nextMilestone, fmtW(p.next), nd]);
+        if (p.stones.length - p.reached > 1 && gd != null) rows.push([C.goalLabel, fmtW(g.target), gd]);
+        head = gd != null ? C.predictHead(fmtW(g.target), C.howLong(gd)) : "";
       }
-      return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + "</td><td>" + (d ? esc(fmtKg(d.smoothed)) : "") +
-        "</td><td>" + (res.rateReady && d ? esc(signed(d.rate * 7)) : "—") + '</td><td class="wt-notecell">' + esc(note) + "</td>" +
-        '<td class="wt-acts"><button type="button" class="pf-link" data-act="edit" data-date="' + e.date + '">' + esc(C.edit) + '</button><button type="button" class="pf-link" data-act="del" data-date="' + e.date + '">' + esc(C.del) + "</button></td></tr>";
-    }).join("");
-    return '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + '</h2></div><div class="wt-tablewrap"><table class="wt-table"><thead><tr><th>' +
-      [C.colDate, C.colWeighin, C.colTrend, C.colRate, C.colNote, ""].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      (list.length > ui.logLimit ? '<p><button type="button" class="pf-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+    } else {
+      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
+    }
+    // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
+    ui.proj = { perDay: perWeek / 7, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
+      marks: [7, 30].map(function (d) { return { v: trend + perWeek * d / 7, days: d, label: fmtW(trend + perWeek * d / 7) }; }) };
+    if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
+    h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
+    if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
+    if (!rows.length) return h + "</section>";
+    return h + '<ul class="wt-predlist">' + rows.map(function (r) {
+      return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
+    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(ui.proj.noGoal ? C.predictNoteNoGoal : C.predictNote) + "</p></section>";
   }
 
   // ---------- charts and character after the HTML is in place ----------
@@ -253,15 +524,31 @@
     var base = { conv: fromKg, unit: unit, fmtDay: dayLabel, fmtW: fmtW, copy: C };
     var demo = root.querySelector("#wt-demo-chart");
     if (demo) { var dd = demoDays(); CH.draw(demo, Object.assign({}, base, { days: dd.days, swing: ui.demo === "trend" ? dd.swing : null, showTrend: ui.demo === "trend", showRaw: true, interactive: true, label: C.demoLabel })); }
-    var mini = root.querySelector("#wt-mini");
-    if (mini && res) CH.draw(mini, Object.assign({}, base, { days: res.days.slice(-14), mini: true, trendClass: res.rateReady ? dirClass(res.weeklyRate) : "" }));
     var big = root.querySelector("#wt-chart");
     if (big && res) {
-      var nDays = RANGES[ui.range], days = isFinite(nDays) ? res.days.slice(-nDays) : res.days;
-      CH.draw(big, Object.assign({}, base, { days: days, swing: res.swing, notes: notes, interactive: true, trendClass: res.rateReady ? dirClass(res.weeklyRate) : "", label: C.chartTitle }));
+      var days = rangeDays(), m = goalMode(), lastD = res.days[res.days.length - 1];
+      var rKg = res.rateReady ? res.weeklyRate / 7 : lastD.filteredRate;          // kg per day
+      var tail = rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
+      var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22, no scroll growth
+      // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
+        height: compact ? (LAND ? 150 : 160) : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
+        unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
+    var pj = root.querySelector("#wt-proj");
+    if (pj && res && ui.proj) {
+      var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
+      var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
+      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
+        goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
+        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
+          endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));
+    }
+    var wk = root.querySelector("#wt-walker");
+    if (walker) { walker.stop(); walker = null; }
+    if (wk && window.BMCharacters) walker = P.avatar(wk, charSpec || { id: "tiny" }, 42);
     var a = root.querySelector("#wt-avatar");
-    if (a && window.BMCharacters) { if (av) av.stop(); av = P.avatar(a, charSpec || { id: "tiny" }, 84); }
+    if (a && window.BMCharacters) { if (av) av.stop(); av = P.avatar(a, charSpec || { id: "tiny" }, a.classList.contains("wt-avatar-s") ? 52 : 84); }
   }
 
   // ---------- actions ----------
@@ -271,13 +558,13 @@
     if (!(w > 0 && w < 1500)) return setErr(form, C.enterWeight);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return setErr(form, C.enterWeight);
     if (date > today()) return setErr(form, C.futureDate);
-    var tags = Array.prototype.map.call(form.querySelectorAll(".wt-tag[aria-pressed=true]"), function (b) { return b.dataset.tag; });
+    var tags = (S.find(date) || {}).tags || [];             // tags from before notes were plain text: kept as they were
     var note = (form.querySelector("#wt-notetext") || {}).value || "";
     var existed = !!S.find(date), hasNote = !!(note.trim() || tags.length);
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = C.saving;
     if (av) av.effort(true);
     S.upsert({ date: date, weight: w, unit: unit, note: note.trim(), tags: tags }).then(function () {
-      ui.editDate = null; ui.noteOpen = false;
+      ui.editDate = null; ui.openRow = null;
       if (hasNote && S.mode === "account" && !S.settings.notes_notice_seen) { ui.notice = true; S.saveSettings({ notes_notice_seen: true }).catch(function () {}); }
       render(); if (av) av.happy();
       A.toast(existed ? C.updated : C.saved);
@@ -305,7 +592,7 @@
       var target = num("#wt-target"), step = num("#wt-step");
       if (!(target > 0 && target < 1500)) return setErr(form, C.enterWeight);
       if (mode === "lose" ? target >= trend : target <= trend) return setErr(form, C.targetWrongSide(mode));
-      Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step > 0 ? Math.min(100, step) : (unit === "kg" ? 5 : 10), goal_range_low: null, goal_range_high: null });
+      Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step > 0 ? Math.min(100, step) : null, goal_range_low: null, goal_range_high: null });
     }
     S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
       .catch(function () { setErr(form, C.saveFailed); });
@@ -319,7 +606,7 @@
     var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(S.entries.map(function (e) {
       var d = dayOf(e.date);
-      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.smoothed)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
+      return [e.date, e.weight, e.unit, d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((e.tags || []).join(";"))].join(",");
     }));
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "weigh-ins-" + today() + ".csv"; document.body.appendChild(a); a.click();
@@ -359,6 +646,60 @@
     var unitGuess = unitHint || (med > 140 ? "lb" : med && med < 90 ? "kg" : null);
     return { rows: parsed, skipped: skipped, ambiguous: ambiguous, order: "md", unit: unitGuess || unit, unitSure: !!unitGuess };
   }
+  // Apple Health's export.xml: every weight is a <Record type="HKQuantityTypeIdentifierBodyMass" ... unit="lb"
+  // startDate="2024-01-02 07:10:00 -0800" value="182.4">. Read in 4 MB slices; keep each day's first (morning) weigh-in.
+  function readHealthXml(file) {
+    var SL = 4 * 1024 * 1024, pos = 0, carry = "", dec = new TextDecoder("utf-8"), days = {}, units = { lb: 0, kg: 0 };
+    // The device attribute holds "<<HKDevice ...>" (angle brackets inside quotes), so attributes are read one quoted
+    // pair at a time rather than up to the first ">".
+    var KEY = 'type="HKQuantityTypeIdentifierBodyMass"', AT = /\s+([\w:]+)="([^"]*)"/y;
+    function take(at) {
+      var u = (at.unit || "").toLowerCase(), v = parseFloat(at.value), dm = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(at.startDate || "");
+      u = u === "kg" ? "kg" : u === "lb" ? "lb" : null;
+      if (!dm || !u || !(v > 0)) return;
+      units[u]++;
+      var key = dm[1] + "-" + dm[2] + "-" + dm[3];
+      if (!days[key] || dm[4] < days[key].t) days[key] = { t: dm[4], kg: u === "kg" ? v : v * LB };
+    }
+    // reads the weight records in text; returns the part to carry into the next slice (a record cut in half, or the
+    // last few hundred characters in case the cut fell inside "<Record type=...")
+    function scan(text, final) {
+      var i = 0, keep = Math.max(0, text.length - 600);
+      while ((i = text.indexOf(KEY, i)) >= 0) {
+        var st = text.lastIndexOf("<Record", i);
+        if (st < 0) { i += KEY.length; continue; }
+        var p = st + 7, at = {}, m;
+        for (;;) { AT.lastIndex = p; m = AT.exec(text); if (!m) break; at[m[1]] = m[2]; p = AT.lastIndex; }
+        if (!/^\s*\/?>/.test(text.substr(p, 4))) { if (!final) return text.slice(st); break; }
+        take(at);
+        i = p; keep = Math.max(keep, p);
+      }
+      return final ? "" : text.slice(keep);
+    }
+    return new Promise(function (resolve, reject) {
+      function next() {
+        if (pos >= file.size) { scan(carry + dec.decode(), true); return resolve(); }
+        var blob = file.slice(pos, pos + SL); pos += SL;
+        var rd = new FileReader();
+        rd.onload = function () {
+          carry = scan(carry + dec.decode(new Uint8Array(rd.result), { stream: true }));
+          ui.impMsg = C.importReading(Math.min(99, Math.round(pos / file.size * 100)));
+          var m = root.querySelector(".wt-impmsg"); if (m) m.textContent = ui.impMsg;
+          setTimeout(next, 0);
+        };
+        rd.onerror = function () { reject(rd.error); };
+        rd.readAsArrayBuffer(blob);
+      }
+      next();
+    }).then(function () {
+      var u = units.kg > units.lb ? "kg" : "lb";
+      var rows = Object.keys(days).sort().map(function (k) {
+        var p = k.split("-"), w = u === "kg" ? days[k].kg : days[k].kg / LB;
+        return { d: { y: +p[0], a: +p[1], b: +p[2], iso: true }, w: Math.round(w * 10) / 10 };
+      });
+      return { rows: rows, skipped: 0, ambiguous: false, order: "md", unit: u, unitSure: true, health: true };
+    });
+  }
   function importEntries() {
     var imp = ui.imp; if (!imp) return [];
     var seen = {};
@@ -391,29 +732,54 @@
     if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); render(); return; }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
+    if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
     if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
     if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
     if (act === "signin") A.signIn();
+    if (act === "start") {                                 // Start tracking free: sign in, then the first weigh-in (never the example data)
+      var sh = M.sheet('<p class="mb-body">Sign in to save weigh-ins and see your trend across devices.</p><div class="mb-signin">' + A.signInHTML() + "</div>" +
+        '<p class="mb-center"><a class="mb-link" href="/privacy/">Privacy</a></p>', { title: "Start tracking free" });
+      sh.el.addEventListener("click", function (e) {
+        var x = e.target.closest && e.target.closest("button"); if (!x) return;
+        try { sessionStorage.setItem("bm.afterSignin", "weight-first"); } catch (er) {}
+        if (x.dataset.act === "google") A.signIn();
+        if (x.dataset.act === "copy") A.copyLink(x);
+      });
+      if (A.bindSignIn) A.bindSignIn(sh.el);
+      return;
+    }
+    if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
+    if (act === "help") { helpSheet(); return; }
+    if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
+    if (act === "local-add") { b.disabled = true; A.importWeighins().then(function () { load(); }); return; }
+    if (act === "local-skip") { A.skipWeighins(); render(); A.toast("Skipped. They were removed from this device."); return; }
+    if (act === "hk-sync") { hkRun(); return; }
+    if (act === "hk-hide") { hkSet({ hide: true }); render(); return; }
+    if (act === "hk-connect") { if (HK_LINK) location.href = HK_LINK; else A.toast(C.hkNoLink); return; }
     if (act === "copy") A.copyLink(b);
-    if (act === "note") { var box = root.querySelector(".wt-note"); box.hidden = !box.hidden; ui.noteOpen = !box.hidden; b.textContent = box.hidden ? C.addNote : C.hideNote; }
+    if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
+    if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
+    if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
     if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
-    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); render(); }
-    if (act === "import-cancel") { ui.imp = null; render(); }
+    if (act === "parse") { var txt = root.querySelector("#wt-paste").value; ui.imp = parseCsv(txt); ui.impMsg = null; render(); }
+    if (act === "import-cancel") { ui.imp = null; ui.impMsg = null; render(); }
     if (act === "import") {
       var list = importEntries();
       list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
-      S.upsert(list).then(function () { ui.imp = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
+      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
     }
     if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
     if (act === "goal-clear") clearGoal();
-    if (act === "edit") { ui.editDate = b.dataset.date; ui.noteOpen = true; render(); var w = root.querySelector("#wt-weight"); if (w) { w.scrollIntoView({ block: "center" }); w.focus(); } }
+    if (act === "edit" && S.mode === "account" && M) { openSheet(b.dataset.date); return; }
+    if (act === "edit") { ui.editDate = b.dataset.date; ui.logOpen = true; render(); var w = root.querySelector("#wt-weight"); if (w) { w.scrollIntoView({ block: "center" }); w.focus(); } }
     if (act === "del") { ui.confirmDel = b.dataset.date; render(); }
     if (act === "del-no") { ui.confirmDel = null; render(); }
-    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
-    if (act === "more") { ui.logLimit += 60; render(); }
+
+    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
+    if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });
   var pastKeep = [];
@@ -434,23 +800,45 @@
       else if (hint) hint.textContent = "";                // a new date: keep whatever was typed
     }
     if (e.target.id === "wt-file" && e.target.files[0]) {
+      var file = e.target.files[0], nm = (file.name || "").toLowerCase();
+      ui.pastOpen = true; ui.imp = null;
+      if (/\.zip$/.test(nm) || file.type === "application/zip") { ui.impMsg = C.importUnzip; render(); return; }
+      if (/\.xml$/.test(nm) || /xml/.test(file.type)) {
+        ui.impMsg = C.importReading(0); render();
+        readHealthXml(file).then(function (imp) {
+          ui.impMsg = imp.rows.length ? C.importFoundHealth(imp.rows.length) : C.importNoHealth;
+          ui.imp = imp.rows.length ? imp : null; render();
+        }).catch(function () { ui.impMsg = C.importNoHealth; render(); });
+        return;
+      }
+      ui.impMsg = null;
       var rd = new FileReader();
-      rd.onload = function () { ui.imp = parseCsv(rd.result); ui.pastOpen = true; render(); };
-      rd.readAsText(e.target.files[0]);
+      rd.onload = function () { ui.imp = parseCsv(rd.result); render(); };
+      rd.readAsText(file);
     }
   });
   var lastW = 0;
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
   // ---------- start ----------
-  var lastUser;
+  var lastUser, loaded = false;
+  document.addEventListener("bm:hk", function () { if (loaded) hkApply(); });   // weigh-ins arrived while the page was open
   function load() {
+    loaded = false;
+    var uid = A.user() ? A.user().id : null, same = function () { return (A.user() ? A.user().id : null) === uid; };
     var wait = A.uploadingWeighins && A.uploadingWeighins();
-    return Promise.resolve(wait).then(function () { return S.open(A); }).then(function () {
+    // members beta: a signed-in account that isn't in the beta gets the invite-only screen (signed out: the example)
+    var gate = M && uid ? M.memberAllowed(A) : Promise.resolve({ member: true });
+    return gate.then(function (m) {
+      if (!same()) throw { stale: true };
+      if (!m.member) { M.inviteOnly(root, m.error); throw { stale: true }; }
+      return wait;
+    }).then(function () { return S.open(A); }).then(function () {
+      if (!same()) throw { stale: true };                // answered after a sign-out or switch: dropped
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
-      if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); }).catch(function () {});
+      if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(render, function () { root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) { if (e && e.stale) return; root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
   }
   function onAuth() {
     if (!A.known()) return;
