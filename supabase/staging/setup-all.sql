@@ -1525,7 +1525,11 @@ begin
   return true;
 end $$;
 
--- The current state for /api/health. Counts only: no personal data, no keys, no URLs.
+-- The current state for /api/health and the ops-watch digest. Counts and scrubbed error text only: no personal data,
+-- no keys, no URLs. Keys: environment, the ops_signals() numbers, db_size, db_quota_bytes, storage_quota_bytes,
+-- storage_pct (null when storage.objects is not readable), signups_24h, open_alerts [{key, opened_at}],
+-- top_errors [{count, kind, message, path}] (last 24 h, at most 5), csp_by_directive {message: count} (last 24 h),
+-- habits, reasons. tests/ops/fixtures/ops-health.json is a real response; tests/ops/api.test.mjs keeps it in step.
 -- reasons: environment_unmarked (no marker row), every firing signal and open alert key, and, when Habits' own
 -- public.habit_ops_status() exists, its reasons (its whole result is under 'habits').
 create or replace function public.ops_health()
@@ -1542,6 +1546,9 @@ declare
   v_alerts jsonb;
   v_habits jsonb;
   v_signups numeric;
+  v_top jsonb;
+  v_csp jsonb;
+  v_storage_quota constant bigint := 1073741824;
 begin
   if to_regclass('bm_private.environment') is not null then
     execute 'select (select name from bm_private.environment)' into v_env;
@@ -1567,13 +1574,37 @@ begin
 
   v_signups := ops.try_number($q$select count(*) from auth.users where created_at > now() - interval '24 hours'$q$);
 
+  -- The five most frequent browser error fingerprints seen in the last 24 hours (CSP reports are counted apart).
+  -- Scrubbed text only: count, kind, message, path. No source, release or browser details.
+  select coalesce(jsonb_agg(jsonb_build_object('count', t.count, 'kind', t.kind, 'message', t.message, 'path', t.path)
+           order by t.count desc, t.message), '[]'::jsonb)
+    into v_top
+  from (
+    select e.count, e.kind, e.message, e.path from ops.client_errors e
+    where e.last_seen > now() - interval '24 hours' and e.kind <> 'csp'
+    order by e.count desc, e.message limit 5
+  ) t;
+
+  -- CSP reports seen in the last 24 hours, by message ('<directive> <blocked origin>'), at most 20 entries.
+  select coalesce(jsonb_object_agg(t.message, t.n), '{}'::jsonb)
+    into v_csp
+  from (
+    select e.message, sum(e.count) as n from ops.client_errors e
+    where e.last_seen > now() - interval '24 hours' and e.kind = 'csp'
+    group by e.message order by n desc, e.message limit 20
+  ) t;
+
   return (v_s - 'firing') || jsonb_build_object(
     'environment', v_env,
     'db_size', pg_database_size(current_database()),
     'db_quota_bytes', 524288000,
-    'storage_quota_bytes', 1073741824,
+    'storage_quota_bytes', v_storage_quota,
+    'storage_pct', case when v_s->>'storage_bytes' is null then null
+                        else round((v_s->>'storage_bytes')::numeric * 100 / v_storage_quota, 1) end,
     'signups_24h', v_signups,
     'open_alerts', v_alerts,
+    'top_errors', v_top,
+    'csp_by_directive', v_csp,
     'habits', v_habits,
     'reasons', to_jsonb(array(select distinct r from unnest(v_reasons) r order by r))
   );
