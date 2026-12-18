@@ -81,3 +81,5 @@
 html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-action); letter-spacing: var(--tr-action); }
 /* the result no longer matches the form (an input changed, not recalculated): dim it until Recalculate */
 #results.bm-stale > :not(.bm-save) { opacity: .45; transition: opacity .2s; }
+/* Health-data consent sheet (auth.js): the policy link is a full 48px tap target */
+.bm-hc .bm-hc-foot .mb-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
