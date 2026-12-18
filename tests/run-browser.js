@@ -31,6 +31,9 @@ const SHARDS = {
 const EXPECTED_FAIL = {
 };
 const MAY_BE_EMPTY = new Set(["launch"]);
+// Suites that are in no shard on purpose (C19): the live smoke runs against the deployed site after a deploy and
+// is registered by package.json "test:live", which tests/ci/list-tests.js reads.
+const NOT_IN_A_SHARD = new Set(["tests/live-smoke.browser.js"]);
 
 // --- self-check: every browser suite in exactly one shard, every registered suite present ---
 function walk(dir, out) {
@@ -47,7 +50,7 @@ function selfCheck() {
   const where = {};
   for (const [shard, files] of Object.entries(SHARDS)) for (const f of files) (where[f] = where[f] || []).push(shard);
   for (const f of browserFiles) {
-    if (!where[f]) problems.push(`orphan: ${f} is in no shard (add it to one shard in tests/run-browser.js)`);
+    if (!where[f] && !NOT_IN_A_SHARD.has(f)) problems.push(`orphan: ${f} is in no shard (add it to one shard in tests/run-browser.js)`);
   }
   for (const [f, shards] of Object.entries(where)) {
     if (shards.length > 1) problems.push(`duplicate: ${f} is in more than one shard (${shards.join(", ")})`);

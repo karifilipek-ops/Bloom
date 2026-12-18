@@ -16,13 +16,14 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261203000000 | 20261203000000_delete_my_account.sql | existing | First delete_my_account() (superseded by a later definition) |
 | 20261203120000 | 20261203120000_profiles_weight_log.sql | existing | Profiles and the weight log, own-rows policies |
 | 20261204000000 | 20261204000000_weight_tracker.sql | existing | Weight log notes, tags and edit time; the tracker's goal settings on profiles |
+| 20261218000000 | 20261218000000_limits.sql | P8 (P4, P5) | saved_results_guard and trigger bm_20_saved_results_cap (1,000 per account, calculated_at at most a day ahead, retries of a saved client_id pass); profiles_display_name_chars (no control or bidi characters, existing names cleaned). No weight_log trigger |
 | 20261219000000 | 20261219000000_weight_log_guards.sql | W9 | weight_log_date_guard: refuses weigh-ins dated after tomorrow (UTC), 23514 with hint logged_on_future; the only weight_log date trigger |
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
-20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
+20261220000100 (ops), 20261220000200 (consent),
 20261220000400 (progress photos and measurements), 20261220000500 to 20261220000900 (Habits: access, habits, XP,
 XP rewards, ops). A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.

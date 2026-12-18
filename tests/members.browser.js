@@ -756,6 +756,68 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
   }
 
+
+  console.log("12. Stored text is shown as text, never as markup (P8)");
+  {
+    // the same markup in every free-text field a member can store: the name, a result value, an input and a weigh-in note
+    const X = "<img src=x onerror=window.__x=1>";
+    const seed = () => {
+      const s = SEEDS.established();
+      s.profiles[0].display_name = X;
+      const t = R.tdee(1); t.id = "r-xss-tdee"; t.results.r_tdee = X; t.inputs.weight = X;
+      const pr = R.protein(1); pr.id = "r-xss-pro"; pr.inputs.weight = X;
+      s.saved_results = [t, pr].concat(s.saved_results);
+      s.weight_log[s.weight_log.length - 1].note = X;
+      return s;
+    };
+    const m = await member(b, { seed, reduced: true }); const p = m.page;
+    await p.addInitScript(() => { window.__x = undefined; });
+    const state = () => p.evaluate((x) => ({ fired: window.__x !== undefined, img: !!document.querySelector('img[src="x"], img[onerror]'),
+      text: document.body.innerText.includes(x) }), X);
+    const seen = {};
+    const check = async (label, mustShow) => {
+      await sleep(300);
+      const st = await state();
+      seen[label] = st.text;
+      ok(!st.fired && !st.img && (!mustShow || st.text), label + ": no element made from stored text, nothing ran" + (mustShow ? ", the text is shown as typed" : "")
+        + (st.fired || st.img || (mustShow && !st.text) ? " (fired " + st.fired + ", img " + st.img + ", text " + st.text + ")" : ""));
+    };
+    await p.goto(m.BASE + "/profile/"); await sleep(2600);
+    await check("/profile/ (the name)", true);
+    // every history sheet on the home view (stats and goals)
+    const hist = await p.locator("[data-hist]").evaluateAll((els) => els.map((e) => e.getAttribute("data-hist")));
+    for (const h of hist) {
+      await p.click(`[data-hist="${h}"]`).catch(() => {}); await sleep(500);
+      await check("/profile/ history sheet " + h, false);
+      await p.keyboard.press("Escape"); await sleep(300);
+    }
+    ok(hist.length > 0, "the home view has history sheets to open (" + hist.join(", ") + ")");
+    for (const v of ["goals", "results", "settings", "privacy"]) {
+      await p.goto(m.BASE + "/profile/?view=" + v); await sleep(2200);
+      await check("/profile/?view=" + v, false);
+    }
+    // the result sheets on the History list, including the two carrying the markup
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2200);
+    const res = await p.locator(".mb-row[data-res]").evaluateAll((els) => els.map((e) => e.getAttribute("data-res")));
+    let shownInSheet = false;
+    for (const id of res) {
+      await p.click(`.mb-row[data-res="${id}"]`); await sleep(500);
+      await check("result sheet " + id, false);
+      if (/xss/.test(id) && seen["result sheet " + id]) shownInSheet = true;
+      await p.keyboard.press("Escape"); await sleep(300);
+    }
+    ok(res.includes("r-xss-tdee") && res.includes("r-xss-pro") && shownInSheet, "the result sheets with markup in a value or an input open and show it as text");
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2200);
+    const nameField = await p.inputValue("#pf-name").catch(() => null);
+    await check("/profile/character/", false);
+    ok(nameField === X, "the name field holds the stored name as plain text" + (nameField !== X ? " (" + nameField + ")" : ""));
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await check("/trending-weight-tracker/", false);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await check("/trending-weight-tracker/?view=logbook (the note)", true);
+    ok(!m.errors.length, "markup in stored fields: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
