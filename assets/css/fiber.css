@@ -16,29 +16,10 @@ body.fiber main [hidden] { display: none !important; }
 /* a choice group that still needs an answer: the same red edge and tint as an invalid input or stepper (day.css) */
 html body.clean.fiber main .field-invalid .fb-pick button[aria-pressed="false"] { border: 2px solid var(--err); background: #fff8f9; }
 
-/* activity level: four choice toggles (the site's selected look: tint, ring and check), each with a short
-   plain-language example under its name. Two across on wide screens, one per row on phones. */
-html body.clean.fiber main #activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-choice-gap); }
-html body.clean.fiber main #activity button {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  min-height: 76px; padding: 12px 34px; white-space: normal; text-align: center;
-}
-/* the check sits top right, as on the workout-hours tiles (.hr-tiles) */
-html body.clean.fiber main #activity button[aria-pressed="true"]::before {   /* the .hr-tiles check badge */
-  position: absolute; right: 6px; top: 6px; margin: 0; width: 20px; height: 20px; border-radius: 6px;
-  border: 1px solid var(--accent-edge); background-size: 12px;
-}
-html body.clean.fiber main :is(#activity, #results) .fb-nw, html body.clean.fiber #r-method { white-space: nowrap; }   /* "1–3 days", "Mifflin–St Jeor" and the method link never split */
-html body.clean.fiber main #activity .fb-act-e {
-  font-family: var(--mono); font-size: 17px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink-soft);
-  text-wrap: balance;   /* no one-word last lines ("week.") */
-}
-@media (max-width: 560px) {
-  html body.clean.fiber main #activity { grid-template-columns: minmax(0, 1fr); }
-  html body.clean.fiber main #activity .fb-act-e { font-size: 19px; }
-  html body.clean.fiber main #activity button { padding: 12px 26px; }   /* the check badge is 16px here: more room for the example */
-  html body.clean.fiber main #activity button[aria-pressed="true"]::before { right: 4px; top: 4px; width: 16px; height: 16px; background-size: 10px; }
-}
+/* activity level (Tiny's Trail, tiny-trail.css): a level not yet picked when Calculate is pressed gets the same
+   red edge and tint as an invalid input or stepper */
+html body.clean.fiber main .field-invalid .bm-labels button[aria-checked="false"] { border-color: var(--err); background: #fff8f9; }
+html body.clean.fiber main :is(#results) .fb-nw, html body.clean.fiber #r-method { white-space: nowrap; }   /* "Mifflin–St Jeor" and the method link never split */
 
 /* the site's secondary button (the "Not sure? See examples" chip on Protein and TDEE): Clear search in the food table */
 html body.clean.fiber main .fb-ghost {

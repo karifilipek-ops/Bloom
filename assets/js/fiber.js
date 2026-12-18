@@ -41,7 +41,17 @@
     set("");
     return { get: function () { return group.dataset.value || ""; }, set: set };
   }
-  var sex = picker("sex"), activity = picker("activity");
+  var sex = picker("sex");
+
+  // ---- activity: Tiny's Trail (tiny-trail.js) ----
+  // Four levels in order; the trail only reports a position (0-3), and the multiplier still comes from
+  // BloomFiber.ACTIVITY. Nothing is picked to start, as before: Calculate asks for it until a level is chosen.
+  var LEVELS = ["sedentary", "light", "moderate", "very"], act = "";
+  var activity = { get: function () { return act; } };
+  if (window.BloomTinyTrail) window.BloomTinyTrail.mount($("activity-trail"), {
+    index: null, labelId: "act-l", groupId: "activity",
+    onChange: function (i) { act = LEVELS[i]; stale(); }
+  });
 
   // ---- mode: Enter calories / Estimate ----
   var mode = B.seg("mode", function (m) {

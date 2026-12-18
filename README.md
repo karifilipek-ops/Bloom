@@ -74,6 +74,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion, food sort/search (`window.BloomFiber`, or `require` in Node) |
 | `assets/js/fiber.js` | The form and results |
 | `assets/js/fiber-foods.js` | The food table (loads `foods.json` once) |
+| `assets/js/tiny-trail.js`, `assets/css/tiny-trail.css` | Tiny's Trail, the activity picker in Estimate mode |
 | `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
 | `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
 | `tests/fiber.test.js` | Every check from the handoff's verifier, run against the real module and `foods.json` |
@@ -90,6 +91,15 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   serving (already multiplied: never apply `reference.multiplier` again), and `fiberGPer100Kcal` must equal
   `floor((200 x round(fiberG x 10) + kcal) / (2 x kcal)) / 10`. Then update the frozen pairs in
   `tests/fiber.test.js` and run `npm test`.
+- **Tiny's Trail (activity picker).** Ported from Tony's approved handoff (`component/tiny-trail.mjs` and
+  `.css`, Fiber Calculator v2) as a classic script, with the pixel art, scene, timing and easing unchanged. Every
+  site-specific change is marked `Bodymath:` in the file: nothing is picked to start (so Calculate still asks for
+  activity), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it
+  and maps positions 0-3 to `sedentary`, `light`, `moderate`, `very`; the multipliers stay in `fiber-math.js`.
+  To tune motion, change the numbers in `travel()` (trip lengths), `step()` (74 ms stride) or `ease()`; to tune
+  the look, edit `tiny-trail.css`. To revert, remove the two `tiny-trail` includes from
+  `fiber-calculator/index.html`, put back the old `#activity` buttons and the `picker("activity")` line in
+  `fiber.js`, and restore the `#activity` rules in `fiber.css` (all in the commit that added the trail).
 - **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
   http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 

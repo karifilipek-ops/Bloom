@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/assets/css/day.css">
   <link rel="stylesheet" href="/assets/css/fiber.css">
   <link rel="stylesheet" href="/assets/css/fiber-foods.css">
+  <link rel="stylesheet" href="/assets/css/tiny-trail.css">
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
@@ -88,13 +89,8 @@
           <div class="stepper fb-hstep"><button type="button" class="fb-hb" data-dir="-1" aria-label="Decrease height">-</button><div class="fb-hval" id="height" role="spinbutton" tabindex="0" aria-labelledby="height-l"></div><button type="button" class="fb-hb" data-dir="1" aria-label="Increase height">+</button></div>
         </div>
         <div class="field full" data-mode="estimate" hidden>
-          <span class="label" id="act-l">Activity level</span>
-          <div class="seg multi fb-pick fb-act" id="activity" data-name="fb-activity" role="group" aria-labelledby="act-l">
-            <button type="button" data-value="sedentary" aria-pressed="false"><span class="fb-act-t">Sedentary</span><span class="fb-act-e">Mostly sitting: a desk job, little walking, no workouts.</span></button>
-            <button type="button" data-value="light" aria-pressed="false"><span class="fb-act-t">Lightly active</span><span class="fb-act-e">Some walking, or easy exercise <span class="fb-nw">1&ndash;3 days</span> a week.</span></button>
-            <button type="button" data-value="moderate" aria-pressed="false"><span class="fb-act-t">Moderately active</span><span class="fb-act-e">On your feet a lot, or exercise <span class="fb-nw">3&ndash;5 days</span> a week.</span></button>
-            <button type="button" data-value="very" aria-pressed="false"><span class="fb-act-t">Very active</span><span class="fb-act-e">Hard exercise <span class="fb-nw">6&ndash;7 days</span> a week, or a physical job.</span></button>
-          </div>
+          <!-- Tiny's Trail (assets/js/tiny-trail.js) builds the activity picker here: its label, the trail and four buttons -->
+          <div id="activity-trail"></div>
           <div class="hint">This gives a rough estimate of your maintenance calories. If you&rsquo;re cutting or bulking and know your calories, enter them instead.</div>
         </div>
       </div>
@@ -235,6 +231,7 @@
   <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
   <script src="/assets/js/fiber-math.js"></script>
+  <script src="/assets/js/tiny-trail.js"></script>
   <script src="/assets/js/fiber.js"></script>
   <script src="/assets/js/fiber-foods.js"></script>
 </body>
