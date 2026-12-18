@@ -75,11 +75,15 @@
     if (st.dir === "in" && here === st.path) TRIP = "in";
     else if (st.dir === "back" && here === "/") TRIP = "back";
     if (TRIP) { root.classList.add("bm-a", "bm-a-" + TRIP); root.classList.remove("nav-in", "from-home"); }   // the trip replaces the usual step-by-step entrance
+    if (TRIP === "back" && st.k === "sri") root.classList.add("bm-a-sri");   // back from the Supplement Research Index (its wordmark is a different size: tile.css)
   })();
-  function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back"); TRIP = null; }
+  function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri"); TRIP = null; }
 
   function home() { return document.querySelector("main.home .tiles"); }
   function head() { return document.querySelector("body.clean main.wrap > header.hero.sm > img.px"); }
+  // The Supplement Research Index (a Coming soon page, not a calculator) takes the same trip: its tub is the header art,
+  // its headline and paragraph the title and description, and the charts and button ride in on the surface.
+  function sriHead() { return document.querySelector("main[data-sri-page] #construction"); }
   // The sky moves with the icon (sky.js): tell it when this page actually appeared, whether or not it has loaded yet.
   function now() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock
   function sky(move) { window.bmSkyStart = { move: move, t0: now() }; if (window.bmSkyGo) window.bmSkyGo(move, window.bmSkyStart.t0); }
@@ -178,9 +182,9 @@
   }
   function addStartMark() {
     clearStartMark();
-    var mark = document.querySelector(TRIP === "back" ? "main.home > .brand > h1" : ".site-header .brand-mark");
+    var mark = document.querySelector(TRIP === "back" ? "main.home > .brand > h1" : ".site-header .brand-mark, main[data-sri-page] .wordmark");
     if (!mark || !mark.animate || mark.children.length !== 2 ||
-        !mark.children[0].matches("svg") || !mark.children[1].matches("span") ||
+        !mark.children[0].matches("svg, span.star:has(> svg:only-child)") || !mark.children[1].matches("span") ||
         mark.querySelector("[id]") || !window.CSS || !CSS.supports("scale", "1 1")) return;
     var temp = document.createElement("i");
     temp.className = "bm-source";
@@ -210,6 +214,17 @@
     nm(document.querySelector("body.clean main.wrap > .lede-sub"), "bm-lede2");
     nm(document.querySelector(".site-header .brand-mark"), "brand");
     nm(document.querySelector(".site-header .nav"), "navtab");
+    return true;
+  }
+  function sriParts(h) {
+    var sf = document.querySelector("main[data-sri-page] .sri-surface");
+    if (!sf || !h) return false;
+    nm(h, "bm-hicon");
+    nm(sf, "bm-surface");
+    [].forEach.call(sf.children, function (c, i) { nm(c, "bm-f" + i); });
+    nm(document.querySelector("main[data-sri-page] #name"), "bm-title");
+    nm(document.querySelector("main[data-sri-page] .pitch"), "bm-lede");
+    nm(document.querySelector("main[data-sri-page] .wordmark"), "brand");
     return true;
   }
   function activeFilter() { var t = document.querySelector('.tabs .tab[aria-selected="true"]'); return t ? t.getAttribute("data-f") : "all"; }
@@ -251,6 +266,12 @@
       var a = calcParts(h, "bm-hicon") ? 1 : 0;
       store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a,
         filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
+    } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
+      r = h.getBoundingClientRect();
+      var hs = null; try { hs = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
+      var sp = norm(location.pathname), okSri = hs && hs.path === sp && Date.now() - hs.t < 6 * 3600 * 1000;
+      store.set(KEY, JSON.stringify({ dir: "back", path: sp, k: "sri", t: Date.now(), r: [r.left, r.top, r.width, r.height], a: sriParts(h) ? 1 : 0,
+        filter: okSri ? hs.filter : null, y: okSri ? hs.y : null }));
     }
   });
 
@@ -404,8 +425,12 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    play("bm-surface", function (r) { return { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
-      borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" }; });
+    var sri = back ? st.k === "sri" : !!sriHead();
+    play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
+      borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
+      // the Supplement Research Index has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
+      if (sri) k.opacity = String(1 - M.smooth(((back ? 1 - r.offset : r.offset) - .7) / .28));
+      return k; });
     // The two native text sizes differ by fractions of a glyph. Blend only through
     // the middle of the move. At either end the visible art is at its native size.
     var mark = startMark && startMark.parentNode;
@@ -490,7 +515,7 @@
     var prog = back ? function (ms) { return 1 - M.state(ms, true).surface; } : function (ms) { return M.state(ms).surface; };
     window.bmSkyStart = { move: true, t0: t0, prog: prog };
     if (window.bmSkyGo) window.bmSkyGo(true, t0, prog);
-    if (!back) startFloat(h, t0 + M.duration, false);
+    if (!back && !sri) startFloat(h, t0 + M.duration, false);   // (the tub floats on its own)
   }
   function navType() { try { return window.navigation && navigation.activation ? navigation.activation.navigationType : ""; } catch (e) { return ""; } }
 
@@ -507,7 +532,10 @@
     if (TRIP) {                                          // Option A: both ends are here and visible, or a plain arrival
       if (vt && st) {
         try {
-          if (TRIP === "in") { if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-hicon")) el = h; }
+          if (TRIP === "in") {
+            if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-hicon")) el = h;
+            else if (!h && (h = sriHead()) && seen(h) && sriParts(h)) el = h;
+          }
           else {
             applyFilter(st.filter);
             if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were

@@ -98,8 +98,43 @@ figcaption span{padding-inline:3px;color:#8779bc}
  .all{margin-top:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Match Bodymath's cross-document opt-in. The live SVG and logo handle motion. */
+/* Match Bodymath's cross-document opt-in. */
 @view-transition{navigation:auto}
+#sky{view-transition-name:sky}
+main{view-transition-class:content}
 ::view-transition{pointer-events:none}
-::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}
-::view-transition-old(*){display:none}
+/* Ordinary arrivals (direct visits, browsers without the trip): the live SVG and logo handle motion (trip.js). */
+html:not(.bm-a)::view-transition-group(*),html:not(.bm-a)::view-transition-new(*),html:not(.bm-a)::view-transition-old(*){animation:none}
+html:not(.bm-a)::view-transition-old(*){display:none}
+
+/* From a home tile: the same "Option A" trip as the calculators (handoff.js drives it; these are day.css's rules for
+   it). The chooser panel rises, the tub, headline and paragraph rise from behind its top edge, the charts and button
+   ride in on it, and the panel melts into the sky at the end, because this page has no card at rest.
+   The invisible .sri-surface is the panel's landing place: the calculators' card inset, with no change to layout. */
+.sri-surface{margin:-18px 0 -20px;padding:18px 0 20px}
+:root{--panel-lip:#bfc4e4}
+html.bm-a .wordmark{animation-play-state:paused;position:relative;isolation:isolate}
+html.bm-a .wordmark>*{mix-blend-mode:plus-lighter}
+html.bm-a .bm-source{
+ position:absolute;left:0;top:0;display:inline-flex;align-items:center;pointer-events:none;font-style:normal;white-space:nowrap;
+ width:max-content;opacity:0;transform-origin:0 0;font-size:min(13.12vw,54px);gap:.288em;text-shadow:max(2px,.06em) max(2px,.06em) 0 #bcb2f6
+}
+html.bm-a .wordmark .bm-source svg{width:.504em;height:.504em;margin:0}
+html.bm-a::view-transition-group(sky){animation-duration:0s}
+html.bm-a::view-transition-old(sky){animation:sri-out .25s ease both}
+html.bm-a.sky-move::view-transition-old(sky){animation-duration:.12s}
+html.bm-a::view-transition-new(sky){animation:none}
+html.bm-a::view-transition-old(*.bma),html.bm-a::view-transition-new(*.bma),
+html.bm-a::view-transition-old(*.content),html.bm-a::view-transition-new(*.content),
+html.bm-a::view-transition-new(root){animation:none;mix-blend-mode:normal;opacity:1}
+html.bm-a::view-transition-old(root){animation:sri-out .3s ease both;mix-blend-mode:normal}
+html.bm-a::view-transition-group(*.bma),html.bm-a::view-transition-group(*.content){transform-origin:0 0}
+html.bm-a::view-transition-group(*.content){animation:none;z-index:1}
+html.bm-a::view-transition-old(bm-surface),html.bm-a::view-transition-new(bm-surface){display:none}
+html.bm-a::view-transition-group(bm-surface){z-index:2;box-sizing:border-box;background:#f7f8fd;border:1px solid #cdd1ea;border-radius:18px;overflow:hidden}
+html.bm-a::view-transition-group(*.bma){z-index:3}
+html.bm-a::view-transition-group(brand){z-index:4;transform-origin:0 0}
+html.bm-a::view-transition-group(bm-hicon),html.bm-a::view-transition-group(bm-title),html.bm-a::view-transition-group(bm-lede){z-index:1}
+html.bm-a::view-transition-old(brand){display:none}
+html.bm-a::view-transition-new(brand){animation:none;opacity:1}
+@keyframes sri-out{to{opacity:0}}

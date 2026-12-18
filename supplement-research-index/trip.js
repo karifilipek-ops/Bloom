@@ -12,6 +12,10 @@
    return b.width>0&&b.bottom>0&&b.top<innerHeight?[b.x+b.width/2,b.y+b.height/2,b.width]:null;
  };
  const motion=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // When the site's own home <-> tool trip runs (handoff.js, html.bm-a), it moves everything: this script only keeps
+ // its bookkeeping and focus then. Checked when this script first runs, while that trip is surely still set.
+ let shared=document.documentElement.classList.contains('bm-a');
+ const tripRunning=()=>{const r=shared||document.documentElement.classList.contains('bm-a');shared=false;return r};
  const read=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}};
  const write=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}};
  const forget=k=>{try{sessionStorage.removeItem(k)}catch{}};
@@ -34,15 +38,16 @@
      {duration:from?510:335,easing:'cubic-bezier(.37,0,.23,1)'});
  }
  function arrive(){
-   const t=read(key);
+   const t=read(key),handled=tripRunning();
    forget(key);
    if(!t||t.to!==(home?'home':'page')||Math.abs(Date.now()-t.time)>12000){
      if(!home && performance.getEntriesByType('navigation')[0]?.type!=='reload')forget(key+'.origin');
      return;
    }
    if(home){
-     document.documentElement.classList.add('sri-return');
+     if(!handled)document.documentElement.classList.add('sri-return');
      forget(key+'.origin');
+     if(handled){tile.focus({preventScroll:true});return}   // handoff.js has already set the filter and scroll
      if(t.returnState){
        const category=t.returnState.category;
        if(category==='nutrition'||category==='all'){
@@ -54,8 +59,9 @@
      }
    }else{
      write(key+'.origin',t.returnState);
-     document.documentElement.classList.add('nav-in');
      forget('bmNav');
+     if(handled)return;
+     document.documentElement.classList.add('nav-in');
    }
    if(!motion())return;
    carry(art,t.art,true);

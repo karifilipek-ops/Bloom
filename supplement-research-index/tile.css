@@ -37,3 +37,6 @@ html.sri-return::view-transition-old(*){animation:none}
 html.sri-return::view-transition-old(*){display:none}
 html.sri-return main.home > :is(.hero-box,.panel),
 html.sri-return main.home > .brand > p{animation:none}
+/* Back from this page on the site's home <-> tool trip (handoff.js): the wordmark leaves at this page's size. */
+html.bm-a-sri .bm-source{font-family:"VT323 Native",VT323,monospace;font-size:clamp(2.3rem,9.9vw,2.75rem);gap:.28em;text-shadow:.06em .06em #bcb2f6}
+html.bm-a-sri body main.home > .brand > h1 .bm-source svg{width:.52em;height:.52em}
