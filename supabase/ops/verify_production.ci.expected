@@ -1,0 +1,16 @@
+rls on profiles|f|t
+rls on saved_results|f|t
+rls on weight_log|f|t
+anon has no access to profiles|f|t
+anon has no access to saved_results|f|t
+anon has no access to weight_log|f|t
+own-rows policies on profiles|f|t
+own-rows policies on saved_results|f|t
+own-rows policies on weight_log|f|t
+delete_my_account is security definer with search_path pinned|f|t
+delete_my_account callable by authenticated, not by anon|f|t
+trigger bm_20_saved_results_cap enabled on saved_results|f|t
+saved_results_guard has search_path pinned|f|t
+constraint profiles_display_name_chars validated|f|t
+every function in public and bm_private pins search_path|f|t
+authenticated can call only the client_functions list|f|t
