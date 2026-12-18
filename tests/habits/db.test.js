@@ -61,9 +61,50 @@ select t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p
 `;
 const UID = { T: "b1111111-1111-1111-1111-111111111111", M: "b2222222-2222-2222-2222-222222222222", O: "b3333333-3333-3333-3333-333333333333" };
 const WHO = { T: "the tester", M: "a member", O: "an account neither tester nor invited" };
+// each account's own push installation (made directly in the matrix set-up), e.g. f1111111-... for T
+const INST = Object.fromEntries(Object.entries(UID).map(([k, u]) => [k, "f" + u.slice(1)]));
 // who may use Habits: 'members' is every account on production, the invite allowlist (plus testers) on staging
 const allowed = (build, mode, who) => mode === "everyone" || (mode === "testers" && who === "T") || (mode === "members" && (build === "production" || who !== "O"));
-const matrixSql = (build) => ["off", "testers", "members", "everyone"].map((mode) => `reset role;\nupdate habit_config set mode = '${mode}';\n` +
+// Every client function, and what the matrix calls for it. Outside the mode each one raises 'habits unavailable',
+// except the few that only answer questions about access (they return the no-access answer and nothing else):
+// habit_status (the mode, for anyone), habit_access_ok / habit_am_i_tester (false), habit_me (access false) and
+// habit_valid_tz (a pure time zone check that reads no data).
+const CLIENT_CALLS = {
+  "public.habit_status()": { call: "habit_status()", answers: (ok, mode) => `habit_status() = '{"mode":"${mode}"}'::jsonb` },
+  "public.habit_access_ok()": { call: "habit_access_ok()", answers: (ok) => `habit_access_ok() = ${ok}` },
+  "public.habit_am_i_tester()": { call: "habit_am_i_tester()", answers: (ok) => `habit_am_i_tester() = ${ok}` },
+  "public.habit_me()": { call: "habit_me()", answers: (ok, mode) => `(habit_me()->>'access')::boolean = ${ok} and habit_me()->>'mode' = '${mode}'` },
+  "public.habit_valid_tz(text)": { call: "habit_valid_tz('UTC')", answers: () => `habit_valid_tz('UTC') and not habit_valid_tz('+05:00')` },
+  "public.habit_save_settings(text, boolean, boolean)": { call: "habit_save_settings('UTC')" },
+  "public.habit_create(jsonb)": { call: `habit_create('{"name":"x","kind":"binary","cadence":"daily"}')` },
+  "public.habit_update(uuid, jsonb, integer)": { call: `habit_update(gen_random_uuid(), '{"name":"y"}'::jsonb, null)` },
+  "public.habit_archive(uuid)": { call: "habit_archive(gen_random_uuid())" },
+  "public.habit_set_done(uuid, date, boolean, integer)": { call: "habit_set_done(gen_random_uuid(), current_date, true, null)" },
+  "public.habit_add_amount(uuid, date, integer, uuid)": { call: "habit_add_amount(gen_random_uuid(), current_date, 1, gen_random_uuid())" },
+  "public.habit_set_amount(uuid, date, integer, integer)": { call: "habit_set_amount(gen_random_uuid(), current_date, 1, null)" },
+  "public.habit_set_skip(uuid, date, boolean)": { call: "habit_set_skip(gen_random_uuid(), current_date, true)" },
+  "public.habit_set_week_pause(uuid, date, boolean)": { call: "habit_set_week_pause(gen_random_uuid(), current_date, true)" },
+  "public.habit_device_status(uuid, text)": { call: "habit_device_status(gen_random_uuid(), null)" },
+  "public.habit_xp_state()": { call: "habit_xp_state()" },
+  "public.habit_set_xp_goal(uuid)": { call: "habit_set_xp_goal(gen_random_uuid())" },
+};
+// the service functions that must use habit_access_ok_id, and that the matrix calls for every mode and account
+const SERVICE_CALLED = ["public.habit_access_ok_id(uuid)", "public.habit_device_register(uuid, uuid, text, text, text, text)",
+  "public.habit_dispatch_claim(timestamp with time zone, integer, integer)", "public.habit_test_claim(uuid, uuid)",
+  "public.habit_reminder_block(uuid, date, uuid)"];
+const MATRIX_CALLED = [...Object.keys(CLIENT_CALLS), ...SERVICE_CALLED];
+// set-up for the matrix: each account's Walk habit reminds at 11:55 UTC and each account has one enabled device;
+// the scheduler runs as if it were 12:00 UTC today (t_now)
+const matrixSetup = () => `reset role;
+update habits set reminder_enabled = true, reminder_time = '11:55' where name = 'Walk' and user_id in (${Object.values(UID).map((u) => `'${u}'`).join(", ")});
+insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret) values
+${Object.keys(UID).map((k) => `  ('${UID[k]}', '${INST[k]}', 'https://web.push.apple.com/matrix-${k}', md5('matrix-${k}'), 'p', 'a')`).join(",\n")};
+create table t_now as select (((now() at time zone 'UTC')::date + time '12:00') at time zone 'UTC') as at;
+grant select on t_now to authenticated, anon, service_role;
+`;
+const matrixSql = (build) => matrixSetup() + ["off", "testers", "members", "everyone"].map((mode) => `reset role;\nupdate habit_config set mode = '${mode}';\n` +
+  // the scheduler, once per mode, on an empty outbox: which accounts' due reminders does it queue?
+  `delete from habit_dispatch;\nset role service_role;\nselect count(*) from habit_dispatch_claim((select at from t_now));\nreset role;\n` +
   Object.keys(UID).map((who) => {
     const ok = allowed(build, mode, who), u = UID[who], tag = `mode ${mode}, ${WHO[who]}`;
     return `set role authenticated;\nselect as_user('${u}');\n` +
@@ -71,15 +112,30 @@ const matrixSql = (build) => ["off", "testers", "members", "everyone"].map((mode
       `select t_ok((habit_me()->>'access')::boolean = ${ok} and (habit_me()->>'tester')::boolean = ${ok} and habit_me()->>'mode' = '${mode}', '${tag}: client habit_me() says access ${ok}, mode ${mode}');\n` +
       `select t_ok(((select count(*) from habits) > 0) = ${ok} and (select count(*) from habit_settings) = ${ok ? 1 : 0}, '${tag}: client sees ${ok ? "its own rows" : "no rows (RLS)"}');\n` +
       (ok ? `select t_ok(habit_save_settings('UTC') is not null and habit_create('{"name":"x","kind":"binary","cadence":"daily"}') is not null, '${tag}: client RPCs work');\n`
-          : `select t_err($q$ select habit_save_settings('UTC') $q$, '${tag}: client habit_save_settings raises habits unavailable', '^habits unavailable$');\n` +
-            `select t_err($q$ select habit_create('{"name":"x","kind":"binary","cadence":"daily"}') $q$, '${tag}: client habit_create raises habits unavailable', '^habits unavailable$');\n` +
-            `select t_err($q$ select habit_xp_state() $q$, '${tag}: client habit_xp_state raises habits unavailable', '^habits unavailable$');\n`) +
+          : Object.entries(CLIENT_CALLS).map(([f, c]) => c.answers
+            ? `select t_ok(${c.answers(false, mode)}, '${tag}: client ${f.replace("public.", "")} gives only the no-access answer');\n`
+            : `select t_err($q$ select ${c.call} $q$, '${tag}: client ${f.replace("public.", "")} raises habits unavailable', '^habits unavailable$');\n`).join("")) +
       `reset role;\nset role service_role;\n` +
       `select t_ok(habit_access_ok_id('${u}') = ${ok}, '${tag}: service habit_access_ok_id is ${ok}');\n` +
+      `select t_ok(exists (select 1 from habit_dispatch where user_id = '${u}' and kind = 'reminder') = ${ok}, '${tag}: service habit_dispatch_claim ${ok ? "queues" : "does not queue"} the due reminder');\n` +
+      `select t_ok(habit_reminder_block((select id from habits where user_id = '${u}' and name = 'Walk'), (select (at at time zone 'UTC')::date from t_now), (select id from habit_devices where installation_id = '${INST[who]}')) ${ok ? "is null" : "= 'not_tester'"}, '${tag}: service habit_reminder_block says ${ok ? "send (null)" : "not_tester"}');\n` +
+      (ok ? `select t_ok((select count(*) from habit_test_claim('${u}', '${INST[who]}')) = 1, '${tag}: service habit_test_claim queues a test notification');\n`
+          : `select t_err($q$ select * from habit_test_claim('${u}', '${INST[who]}') $q$, '${tag}: service habit_test_claim raises habits unavailable', '^habits unavailable$');\n`) +
       (ok ? `select t_ok(habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') ? 'device_id', '${tag}: service may register a device');\n`
           : `select t_err($q$ select habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') $q$, '${tag}: service refuses to register a device (habits unavailable)', '^habits unavailable$');\n`) +
       `reset role;\n`;
-  }).join("")).join("") + "reset role;\nupdate habit_config set mode = 'testers';\n";
+  }).join("") +
+  (mode === "members" ? (build === "production"
+    ? `select t_ok(exists (select 1 from habit_dispatch where user_id = '${UID.O}' and kind = 'reminder'), 'mode members on production: an account that is not invited still gets its reminder');\n`
+    : `select t_ok(not exists (select 1 from habit_dispatch where user_id = '${UID.O}' and kind = 'reminder') and exists (select 1 from habit_dispatch where user_id = '${UID.M}' and kind = 'reminder'), 'mode members on staging: the invited member gets its reminder, the account that is not invited does not');\n`) : "")
+).join("") +
+  "reset role;\nupdate habit_config set mode = 'testers';\n";
+// coverage (after grantsSql, which defines t_norm): every Habits function a client role can execute is called by the matrix
+const coverageSql = () => `reset role;\nselect t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
+  and not (p.oid::regprocedure::text = any (t_norm(${sqlArr(MATRIX_CALLED)})))),
+  'coverage: every Habits function anon or authenticated can execute is called by the mode matrix (not covered: ' || coalesce((select string_agg(p.oid::regprocedure::text, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) and not (p.oid::regprocedure::text = any (t_norm(${sqlArr(MATRIX_CALLED)})))), 'none') || ')');\n`;
 const psqlT = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
 const sorted = (s) => s.split("\n").sort().join("\n");
 const one = (db, q) => asPg(["psql", "-tAX", db, "-c", q]).trim();
@@ -106,6 +162,9 @@ function habitsAccessCases() {
   // the client list in the closing grants block is the same list this test expects
   const block = (read("supabase/migrations/20261220000900_habits_ops.sql").match(/-- BEGIN client_functions([\s\S]*?)-- END client_functions/) || [, ""])[1];
   const fromBlock = [...block.matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/\s+/g, "")).sort().join(",");
+  const callKeys = Object.entries(CLIENT_CALLS).filter(([f, c]) => c.call.startsWith(f.replace(/^public\./, "").replace(/\(.*$/, "") + "(")).map(([f]) => f).sort().join(","),
+    clientKeys = [...CLIENT_FUNCTIONS].sort().join(",");
+  o += (callKeys === clientKeys ? "t" : "f") + "|coverage: the mode matrix has a call for every client function, each raising habits unavailable outside the mode unless it only answers about access" + (callKeys === clientKeys ? "" : " (" + callKeys + " vs " + clientKeys + ")") + "\n";
   o += (fromBlock === CLIENT_FUNCTIONS.map((f) => f.replace(/\s+/g, "")).sort().join(",") ? "t" : "f") + "|grants: the closing grants block's client list equals the test's expected list\n";
   // (1) twice on a fresh unmarked stub, on one marked production and on one marked staging: the second run changes nothing
   const twice = [
@@ -132,7 +191,7 @@ function habitsAccessCases() {
     asPg(["createdb", A]);
     try {
       asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", A], schema);
-      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() +
+      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
         "select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;");
     } finally { asPg(["dropdb", A]); }
   });
