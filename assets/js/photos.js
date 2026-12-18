@@ -6,19 +6,89 @@
 //   - Compare: two dates, the same angle, in one frame with a draggable divider
 //   - photos are private (owner-only rows and files, short-lived signed links), kept as taken; position, size and
 //     rotation adjustments are saved as numbers and applied when shown
+//   - a photo is saved in one step: its two files go to Storage first, then save_progress_photo writes the date and
+//     the photo row in one transaction (a date never exists without a photo)
 // The camera (photo-camera.js) and the silhouette maker (photo-silhouette.js) load only when used.
 (function () {
+  // ---------- what a failed save says (F2, with the F5 limit copy); window.BMPhotos.userMessage for unit tests ----------
+  var COPY = {
+    offline: "You’re offline. Check your connection and retry.",
+    tooLarge: "This photo is too large to save.",
+    sessionLimit: function (n) { return "You’ve reached the limit of " + Number(n || 1100).toLocaleString("en-US") + " photo dates. Delete some older dates to add new ones."; },
+    storageFull: "Your photo storage is full. Delete some photos to add new ones.",
+    futureDate: "Pick a date up to today.",
+    exists: function (angle, date) { return "A " + angle + " photo for " + date + " is already saved (maybe from another device). Tick Replace to swap it."; },
+    account: "Your account can’t save photos right now. Try again later.",
+    timeout: "This is taking too long. Check your connection and retry.",
+    fail: "Couldn’t save this photo. Try again.",
+    pickTooLarge: "This file is too large to use (over 40 MB).",
+    heic: "This browser can’t open HEIC photos. On iPhone, choose the photo from Photos in Safari (it’s converted automatically), or save it as a JPEG first.",
+    notPhoto: "This file couldn’t be opened as a photo. Use a JPEG or PNG.",
+    prepare: "This photo couldn’t be prepared on this device. Close other apps and try again, or use a smaller photo.",
+    tooMany: function (n) { return "You picked " + n + " photos. Only the first 3 were added: one front, one side and one back per date."; },
+    pickNote: "JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.",
+    checking: "Checking whether it saved…",
+    stop: "Stop uploading? The photo being saved now will be cancelled."
+  };
+  function shortDay(iso) {
+    var p = String(iso || "").split("-");
+    return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : String(iso || "");
+  }
+  function atLimit(u) {
+    var l = u && u.limits; if (!l) return false;
+    return (l.files != null && +u.files >= +l.files) || (l.bytes != null && +u.bytes >= +l.bytes);
+  }
+  // err: a thrown or returned error (supabase-js, Storage, or this file's own); ctx: { angle, date, storage (the
+  // failure came from a Storage upload), member (from member_me: false = not in the beta), usage (photo_usage), limits }.
+  // Returns the copy to show, or { action: "consent" } (open the photo consent sheet, then retry) or
+  // { action: "invite" } (show the invite screen). Checked in this order; nothing shows raw server text.
+  function userMessage(err, ctx) {
+    err = err || {}; ctx = ctx || {};
+    if (err.userMsg) return err.userMsg;                                   // this file's own (decode, prepare)
+    var E = window.BMErrors, k = E ? E.kind(err) : "network", msg = String(err.message || "");
+    var st = Number(err.status) || Number(err.statusCode) || 0;
+    if (k === "offline") return COPY.offline;
+    if (k === "consent") return { action: "consent" };
+    if (err.hint === "photo_exists") return COPY.exists(String(ctx.angle || "").toLowerCase(), shortDay(ctx.date));
+    if (st === 413 || /too large|exceeded the maximum/i.test(msg)) return COPY.tooLarge;
+    if (err.hint === "photo_session_limit") return COPY.sessionLimit(ctx.usage && ctx.usage.limits && ctx.usage.limits.sessions);
+    if (err.hint === "photo_storage_limit") return COPY.storageFull;
+    if (err.hint === "photo_future_date") return COPY.futureDate;
+    if (k === "auth" || /row-level security/i.test(msg)) {
+      if (ctx.member === false) return { action: "invite" };
+      if (ctx.storage && atLimit(ctx.usage)) return COPY.storageFull;      // a full account is refused by the same policy
+      return COPY.account;
+    }
+    if (err.timeout) return COPY.timeout;
+    return COPY.fail;
+  }
+  window.BMPhotos = Object.assign(window.BMPhotos || {}, { userMessage: userMessage, COPY: COPY });
+
   var root = document.getElementById("photos");
+  if (!root) return;
   var P = window.BMProfile, B = window.BMBody, esc = P.esc, A = null;
   var BUCKET = "progress-photos", ANGLES = [["front", "Front"], ["side", "Side"], ["back", "Back"]], NAME = { front: "Front", side: "Side", back: "Back" };
+  var ORDER = ["front", "side", "back"];
+  var COLS = "id, session_id, angle, path, thumb_path, mask_path, width, height, adjust, source, captured_at, created_at";
+  var MAX_PICK = 40 * 1024 * 1024, MAX_JPEG = 3.8 * 1024 * 1024;   // a picked file we try to open; a stored photo (bucket cap 4 MB)
   var S = { state: "loading", sessions: [], photos: [], ms: [], weights: [], wi: null, sel: null, angle: "front", mode: "view",
     cmp: { a: null, b: null, x: 50, active: "b" }, sheet: null, adjust: null, lastUser: null };
   var urls = {};                                    // path -> { url, exp }: short-lived signed links, this page only
+  var inflight = [];                                // save attempts in progress (see attempt())
 
   // ---------- helpers ----------
   function today() { return P.todayISO(); }
   function day(d) { return P.day(B.parseDay(d)); }
   function rand() { return Math.random().toString(36).slice(2, 10); }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = [].map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function noop() {}
+  function failed(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function sessionById(id) { return S.sessions.filter(function (s) { return s.id === id; })[0] || null; }
   function sessionByDate(d) { return S.sessions.filter(function (s) { return s.taken_on === d; })[0] || null; }
   function photo(sid, angle) { return S.photos.filter(function (p) { return p.session_id === sid && p.angle === angle; })[0] || null; }
@@ -38,26 +108,111 @@
   }
   function url(p) { return p && urls[p] ? urls[p].url : ""; }
 
+  // ---------- files to remove, kept until Storage confirms (the F8 retry queue) ----------
+  // The page removes only (a) the paths save_progress_photo returned as replaced ('old'), the paths
+  // delete_progress_photos returned, and (b) its own planned paths of an attempt whose save call was never sent.
+  // When Storage can't remove them now, they wait in localStorage and go on the next load.
+  function pendingKey(uid) { return "bm.photos.pendingRemove." + uid; }
+  function pending(uid) { try { var l = JSON.parse(localStorage.getItem(pendingKey(uid)) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function setPending(uid, list) {
+    try { if (list.length) localStorage.setItem(pendingKey(uid), JSON.stringify(list)); else localStorage.removeItem(pendingKey(uid)); } catch (e) {}
+  }
+  function removeFiles(c, uid, paths) {
+    paths = (paths || []).filter(function (p) { return typeof p === "string" && p.indexOf(uid + "/") === 0; });
+    if (!paths.length) return Promise.resolve();
+    var later = function () { setPending(uid, pending(uid).concat(paths.filter(function (p) { return pending(uid).indexOf(p) < 0; }))); };
+    return bucket(c).remove(paths).then(function (r) { if (r && r.error) later(); }, later);
+  }
+  function flushRemoves(c, uid) {
+    var list = pending(uid);
+    if (!list.length) return Promise.resolve();
+    return bucket(c).remove(list).then(function (r) {
+      if (r && r.error) return;
+      setPending(uid, pending(uid).filter(function (p) { return list.indexOf(p) < 0; }));
+    }, noop);
+  }
+
   // ---------- loading ----------
   function load() {
     // every row, page by page, through the shared pager (assets/js/fetch-all.js, loaded before this file)
     var all = window.BMFetchAll;
     if (typeof all !== "function") return Promise.reject(new Error("fetch-all.js not loaded"));
+    var cRef = null;
     return client().then(function (c) {
+      cRef = c;
       return Promise.all([
-        all(function () { return c.from("progress_photo_sessions").select("id, taken_on"); }, ["taken_on", "id"]),
-        all(function () { return c.from("progress_photos").select("id, session_id, angle, path, thumb_path, mask_path, width, height, adjust, source, captured_at, created_at"); }, ["id"]),
+        all(function () { return c.from("progress_photo_sessions").select("id, taken_on, created_at"); }, ["taken_on", "id"]),
+        all(function () { return c.from("progress_photos").select(COLS); }, ["id"]),
         B.loadMeasurements(A), B.loadWeights(A)
       ]);
     }).then(function (res) {
-      S.sessions = res[0]; S.photos = res[1]; S.ms = res[2]; S.weights = res[3];
+      // a date with no photo is never shown; one left over from before saves were atomic is removed once it's an hour old
+      var has = {}; res[1].forEach(function (p) { has[p.session_id] = 1; });
+      var empty = res[0].filter(function (s) { return !has[s.id]; });
+      S.sessions = res[0].filter(function (s) { return has[s.id]; }); S.photos = res[1]; S.ms = res[2]; S.weights = res[3];
+      dropEmpty(cRef, empty);
       sortSessions(); S.wi = B.weightIndex(S.weights, today());
       var last = S.sessions[S.sessions.length - 1];
       if (!S.sel || !sessionById(S.sel)) S.sel = last ? last.id : null;
       if (S.sel && !photo(S.sel, S.angle)) { var any = photosOf(S.sel)[0]; if (any) S.angle = any.angle; }
       S.state = "ready";
+      var uid = A.user() && A.user().id;
+      if (uid) flushRemoves(cRef, uid).then(function () { return reconcile(cRef, uid); }).catch(noop);
       return signed(S.photos.map(function (p) { return p.thumb_path; }));
     });
+  }
+  function dropEmpty(c, empty) {
+    var hour = Date.now() - 3600000;
+    var ids = empty.filter(function (s) { var t = Date.parse(s.created_at || ""); return !(t > hour); }).map(function (s) { return s.id; });
+    if (ids.length) c.from("progress_photo_sessions").delete().in("id", ids).then(noop, noop);
+  }
+  // the latest rows for one date (after another device saved it, or to check whether a save went through)
+  function readDate(c, date) {
+    return c.from("progress_photo_sessions").select("id, taken_on").eq("taken_on", date).then(function (r) {
+      if (r.error) throw failed(r);
+      var s = r.data && r.data[0]; if (!s) return { session: null, photos: [] };
+      return c.from("progress_photos").select(COLS).eq("session_id", s.id).then(function (q) {
+        if (q.error) throw failed(q);
+        return { session: s, photos: q.data || [] };
+      });
+    });
+  }
+  function mergeDate(got) {
+    if (!got.session) return;
+    if (!sessionById(got.session.id)) { S.sessions = S.sessions.filter(function (s) { return s.taken_on !== got.session.taken_on; }).concat([got.session]); sortSessions(); }
+    S.photos = S.photos.filter(function (p) { return p.session_id !== got.session.id; }).concat(got.photos);
+  }
+  // Client reconcile (F5), at most once a day per account on this device and never while a save is in flight: files
+  // in the account's folder that no photo row names and that are over an hour old (a save whose call never committed)
+  // are removed. Storage lists names relative to the folder, in pages until an empty one.
+  function reconcile(c, uid) {
+    var key = "bm.photos.reconciled." + uid, last = 0;
+    try { last = +localStorage.getItem(key) || 0; } catch (e) {}
+    if (Date.now() - last < 86400000 || busy()) return Promise.resolve();
+    var names = [];
+    function page(offset) {
+      return bucket(c).list(uid, { limit: 1000, offset: offset, sortBy: { column: "name", order: "asc" } }).then(function (r) {
+        if (r.error) throw r.error;
+        var got = r.data || [];
+        got.forEach(function (o) { if (o && o.id) names.push(o); });
+        return got.length ? page(offset + got.length) : null;
+      });
+    }
+    return page(0).then(function () {
+      if (busy()) return;
+      var used = {}, hour = Date.now() - 3600000;
+      S.photos.forEach(function (p) { [p.path, p.thumb_path, p.mask_path].forEach(function (x) { if (x) used[x] = 1; }); });
+      var loose = names.filter(function (o) { var full = uid + "/" + o.name, t = Date.parse(o.created_at || ""); return !used[full] && t && t < hour; })
+        .map(function (o) { return uid + "/" + o.name; });
+      var batches = [];
+      for (var i = 0; i < loose.length; i += 100) batches.push(loose.slice(i, i + 100));
+      return batches.reduce(function (pr, b) { return pr.then(function () { return removeFiles(c, uid, b); }); }, Promise.resolve()).then(function () {
+        try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+      });
+    }).catch(noop);
+  }
+  function busy() {
+    return inflight.length > 0 || !!(S.sd && (S.sd.items || []).some(function (i) { return i.state === "uploading" || i.state === "checking"; }));
   }
 
   // ---------- rendering ----------
@@ -149,9 +304,11 @@
     return h + note();
   }
 
+
   // ---------- sheets (add, upload, menu, date, delete, adjust) ----------
   var sheet = null;
   function openSheet(kind, data) {
+    if (S.sheet === "upload" && kind !== "upload") dropItems(S.sd);
     S.sheet = kind; S.sd = data || {};
     if (!sheet) {
       sheet = document.createElement("dialog"); sheet.className = "pf-sheet ms-sheet pp-sheet ph-no-capture"; document.body.appendChild(sheet);
@@ -171,8 +328,10 @@
   }
   function closeSheet(force) {
     if (!sheet) return;
-    if (!force && S.sheet === "upload" && (S.sd.items || []).some(function (i) { return i.state === "uploading"; })) return;     // finish first
+    // the sheet can always be closed: while a photo is uploading it asks first, and Stop cancels it (see stopUploads)
+    if (!force && S.sheet === "upload" && uploadBusy(S.sd)) { S.sd.stop = true; S.sd.ask = false; renderSheet(); return; }
     if (!force && S.sheet === "upload" && (S.sd.items || []).some(function (i) { return i.state === "ready" || i.state === "failed"; }) && !S.sd.ask) { S.sd.ask = true; renderSheet(); return; }
+    if (S.sheet === "upload") dropItems(S.sd);
     if (S.sheet === "adjust") { S.adjust = null; render(); }
     S.sheet = null; sheet.close();
   }
@@ -220,27 +379,36 @@
   }
 
   // ---------- upload ----------
+  // d.replace: a fixed angle and date (the menu's Replace sheet, or d.adding for 'Add <angle> photo' on a date without it)
   function uploadHTML() {
     var d = S.sd, items = d.items || [];
-    var h = sheetHead(d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos");
-    if (d.ask) h += '<div class="ms-ask" role="alert"><p>Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
-    h += '<label class="btn pp-sec pp-pick">' + (items.length ? "Choose different photos" : "Choose photos") + '<input type="file" accept="image/*"' + (d.replace ? "" : " multiple") + ' class="sr-only" data-files></label>';
-    if (!items.length) return h + '<p class="ms-note">JPEG, PNG or HEIC from your camera roll. ' + (d.replace ? "" : "Pick up to 3: front, side and back.") + "</p>";
+    var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos");
+    if (d.adding) h += '<p class="ms-note">For ' + esc(day(d.replace.date)) + ".</p>";
+    if (d.stop) h += '<div class="ms-ask" role="alert"><p>' + esc(COPY.stop) + '</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-stop">Stop</button><button type="button" class="ms-link" data-act="up-go">Keep uploading</button></div></div>';
+    else if (d.ask) h += '<div class="ms-ask" role="alert"><p>Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
+    if (!uploadBusy(d)) h += '<label class="btn pp-sec pp-pick">' + (items.length ? "Choose different photos" : "Choose photos") + '<input type="file" accept="image/*"' + (d.replace ? "" : " multiple") + ' class="sr-only" data-files></label>';
+    if (d.note) h += '<p class="ms-note" role="status">' + esc(d.note) + "</p>";
+    if (!items.length) return h + '<p class="ms-note">' + esc(COPY.pickNote) + (d.replace ? "" : " Pick up to 3: front, side and back.") + "</p>";
     h += '<ul class="pp-up">' + items.map(function (it, i) {
-      var conflict = !d.replace && it.date && it.angle && existingFor(it.date, it.angle);
-      return '<li class="pp-ui ' + it.state + '"><img src="' + esc(it.preview) + '" alt=""><div class="pp-uif">' +
-        (d.replace ? '<p class="ms-note">' + esc(NAME[d.replace.angle] + " · " + day(d.replace.date)) + "</p>" :
-          '<div class="pp-seg pp-seg-s" role="group" aria-label="Angle for photo ' + (i + 1) + '">' + ANGLES.map(function (a) { return '<button type="button" data-act="up-angle" data-i="' + i + '" data-v="' + a[0] + '" aria-pressed="' + (it.angle === a[0]) + '">' + a[1] + "</button>"; }).join("") + "</div>" +
-          '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>') +
+      var open = it.state === "ready" || it.state === "failed" || it.state === "unsupported";
+      var conflict = (!d.replace || d.adding) && it.state !== "saved" && it.state !== "unsupported" && it.date && it.angle && existingFor(it.date, it.angle);
+      var pic = it.preview ? '<img src="' + esc(it.preview) + '" alt="">' : '<span class="pp-noprev" aria-hidden="true"></span>';
+      var fields = it.state === "unsupported" || it.state === "reading" ? "" : d.replace ? '<p class="ms-note">' + esc(NAME[d.replace.angle] + " · " + day(d.replace.date)) + "</p>" :
+        '<div class="pp-seg pp-seg-s" role="group" aria-label="Angle for photo ' + (i + 1) + '">' + ANGLES.map(function (a) { return '<button type="button" data-act="up-angle" data-i="' + i + '" data-v="' + a[0] + '" aria-pressed="' + (it.angle === a[0]) + '">' + a[1] + "</button>"; }).join("") + "</div>" +
+        '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>';
+      var status = it.state === "uploading" ? "Uploading…" : it.state === "checking" ? COPY.checking : it.state === "saved" ? "Saved" : it.state === "failed" ? "Didn’t upload. " + (it.err || "") : it.err || "";
+      return '<li class="pp-ui ' + it.state + '">' + pic + '<div class="pp-uif">' + fields +
         (conflict ? '<label class="pp-rep"><input type="checkbox" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
-        '<p class="pp-ust" role="status">' + esc(it.state === "uploading" ? "Uploading…" : it.state === "saved" ? "Saved" : it.state === "failed" ? "Didn’t upload. " + (it.err || "") : it.err || "") + "</p>" +
-        (it.state === "failed" ? '<button type="button" class="ms-link" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") + "</div></li>";
+        '<p class="pp-ust" role="status">' + esc(status) + "</p>" +
+        (it.state === "failed" ? '<button type="button" class="ms-link" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") +
+        (open && !d.running ? '<button type="button" class="ms-link pp-rm" data-act="up-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">Remove</button>' : "") + "</div></li>";
     }).join("") + "</ul>";
-    var busy = items.some(function (x) { return x.state === "uploading"; }), left = items.filter(function (x) { return x.state !== "saved"; }).length;
+    var run = uploadBusy(d), left = items.filter(function (x) { return x.state !== "saved" && x.state !== "unsupported"; }).length;
     h += (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
-      (left ? '<button type="button" class="btn pf-log" data-act="up-save"' + (busy ? " disabled" : "") + ">" + (busy ? "Saving&hellip;" : "Save photos") + "</button>" : '<button type="button" class="btn pf-log" data-act="sclose">Done</button>');
+      (left ? '<button type="button" class="btn pf-log" data-act="up-save"' + (run || items.some(function (x) { return x.state === "reading"; }) ? " disabled" : "") + ">" + (run ? "Saving&hellip;" : d.adding ? "Save photo" : "Save photos") + "</button>" : '<button type="button" class="btn pf-log" data-act="sclose">Done</button>');
     return h;
   }
+  function uploadBusy(d) { return !!(d && (d.running || (d.items || []).some(function (i) { return i.state === "uploading" || i.state === "checking"; }))); }
   function existingFor(date, angle) { var s = sessionByDate(date); return s ? photo(s.id, angle) : null; }
   function onSheetChange(e) {
     var t = e.target, d = S.sd;
@@ -249,41 +417,142 @@
     if (t.name === "up-rep") { d.items[+t.dataset.i].rep = t.checked; }
     if (t.name === "pp-date") { d.date = t.value; }
   }
+  // free what an upload sheet holds (encoded copies, any object URL) when it closes or its photos are swapped
+  function dropItems(d) { ((d && d.items) || []).forEach(dropItem); }
+  function dropItem(it) { if (it.url) { URL.revokeObjectURL(it.url); it.url = null; } it.enc = null; }
+
+  // Picking: each photo gets its angle from its place in the pick (front, side, back), then the photos are opened one
+  // at a time, so a file this browser can't open (HEIC outside Safari, not an image) says so now, not at Save.
   function pickFiles(files) {
-    var d = S.sd, list = [].slice.call(files || [], 0, d.replace ? 1 : 3);
-    d.items = []; d.err = ""; d.ask = false;
-    var taken = {};
-    Promise.all(list.map(function (f, i) {
-      return exifDate(f).then(function (ex) {
-        var angle = d.replace ? d.replace.angle : ANGLES.map(function (a) { return a[0]; }).filter(function (a) { return !taken[a]; })[0] || "front";
-        taken[angle] = 1;
-        return { file: f, preview: URL.createObjectURL(f), angle: angle, date: d.replace ? d.replace.date : ex ? ex.date : "", exif: ex, captured: ex ? ex.at : null, state: "ready", rep: !!d.replace };
-      });
-    })).then(function (items) { d.items = items; renderSheet(); });
+    var d = S.sd, all = [].slice.call(files || []), list = all.slice(0, d.replace ? 1 : 3);
+    dropItems(d);
+    d.items = list.map(function (f, i) {
+      return { file: f, angle: d.replace ? d.replace.angle : ORDER[i], date: d.replace ? d.replace.date : "", exif: null, captured: null,
+        state: "reading", rep: !!(d.replace && !d.adding), prior: [], source: "upload" };
+    });
+    d.note = !d.replace && all.length > 3 ? COPY.tooMany(all.length) : "";
+    d.err = ""; d.ask = false;
+    var batch = d.items;
+    renderSheet();
+    batch.reduce(function (pr, it) {
+      return pr.then(function () { if (S.sd !== d || d.items !== batch) return; return inspect(it).then(function () { if (S.sd === d && d.items === batch && S.sheet === "upload") renderSheet(); }); });
+    }, Promise.resolve());
   }
+  function isHeic(f) { return /hei[cf]/i.test(f.type || "") || /\.hei[cf]$/i.test(f.name || ""); }
+  function inspect(it) {
+    var f = it.file;
+    if (f.size > MAX_PICK) { it.state = "unsupported"; it.err = COPY.pickTooLarge; return Promise.resolve(); }
+    return decode(f).then(function (bmp) {
+      it.preview = preview(bmp); release(bmp);
+      return exifDate(f).then(function (ex) {
+        it.exif = ex; it.captured = ex ? ex.at : null;
+        if (!it.date && ex) it.date = ex.date;
+        it.state = "ready";
+      });
+    }, function () { it.state = "unsupported"; it.err = isHeic(f) ? COPY.heic : COPY.notPhoto; });
+  }
+  function removeItem(i) {
+    var d = S.sd, it = d.items[i]; if (!it || it.state === "uploading" || it.state === "checking" || it.state === "saved") return;
+    dropItem(it); d.items.splice(i, 1);
+    if (!d.items.length) d.note = "";
+    renderSheet();
+  }
+
   function saveUploads() {
     var d = S.sd, bad = null;
+    if (d.running) return;
     d.items.forEach(function (it) {
-      if (it.state === "saved") return;
+      if (it.state === "saved" || it.state === "unsupported") return;
       it.err = "";
       if (!it.date || it.date > today() || it.date < "2000-01-01") { it.err = "Pick the date this was taken."; bad = bad || it; }
       else if (!d.replace && existingFor(it.date, it.angle) && !it.rep) { it.err = "Tick Replace, or pick another angle or date."; bad = bad || it; }
     });
-    var keys = d.items.filter(function (x) { return x.state !== "saved"; }).map(function (x) { return x.date + "|" + x.angle; });
+    var open = d.items.filter(function (x) { return x.state === "ready" || x.state === "failed"; });
+    var keys = open.map(function (x) { return x.date + "|" + x.angle; });
     if (keys.some(function (k, i) { return keys.indexOf(k) !== i; })) { d.err = "Two photos have the same date and angle."; renderSheet(); return; }
     d.err = "";
-    if (bad) { renderSheet(); return; }
-    var queue = d.items.filter(function (x) { return x.state !== "saved"; });
-    function next() {
-      var it = queue.shift(); if (!it) { renderSheet(); render(); return; }
-      it.state = "uploading"; renderSheet();
-      savePhoto(it.file, it.angle, it.date, "upload", it.captured).then(function () { it.state = "saved"; }, function (e) { it.state = "failed"; it.err = e && e.userMsg || "Check your connection and retry."; })
-        .then(next);
+    if (bad || !open.length) { renderSheet(); return; }
+    d.queue = open.slice(); d.running = true; d.stopped = false; renderSheet();
+    preflight(d.queue).then(function (block) {
+      if (d.stopped) return;
+      if (block) { d.queue.forEach(function (it) { it.state = "failed"; it.err = block; }); d.queue = []; d.running = false; refreshUpload(d); return; }
+      nextUpload(d);
+    });
+  }
+  function refreshUpload(d) { if (S.sd === d && S.sheet === "upload") renderSheet(); }
+  function nextUpload(d) {
+    if (d.stopped) return;
+    var it = d.queue.shift();
+    if (!it) { d.running = false; refreshUpload(d); render(); return; }
+    it.state = "uploading"; it.err = ""; refreshUpload(d);
+    savePhoto(it, function () { refreshUpload(d); }).then(function () {
+      it.state = "saved"; it.file = null; dropItem(it);
+      if (d.stopped) { render(); return; }
+      nextUpload(d);
+    }, function (e) {
+      if (d.stopped) return;
+      explain(e, it).then(function (out) {
+        if (out.action === "consent") {
+          return askConsent().then(function (yes) {
+            if (yes) { it.state = "ready"; d.queue.unshift(it); } else { it.state = "failed"; it.err = ""; }
+            nextUpload(d);
+          });
+        }
+        if (out.action === "invite") { d.stopped = true; d.running = false; it.state = "failed"; return showInvite(); }
+        it.state = "failed"; it.err = out.msg;
+        nextUpload(d);
+      });
+    });
+  }
+  // Stop (or closing the sheet while it uploads): nothing more is sent, and the photo being saved is cancelled the
+  // same way the timeout cancels it (attempt(): before its save call, its files are removed; after it, they're kept)
+  function stopUploads() {
+    var d = S.sd; d.stopped = true; d.running = false; d.queue = [];
+    (d.items || []).forEach(function (it) { if (it.t) cancel(it.t, "stop"); });
+  }
+  // Before the first upload of a batch: would it go past a limit? (the limits themselves are enforced by the database)
+  function preflight(items) {
+    return client().then(function (c) { return c.rpc("photo_usage"); }).then(function (r) {
+      if (!r || r.error || !r.data || !r.data.limits) return null;
+      var u = r.data, l = u.limits, n = items.length, dates = {};
+      items.forEach(function (it) { if (!sessionByDate(it.date)) dates[it.date] = 1; });
+      var bytes = items.reduce(function (s, it) { return s + Math.min((it.file || it.blob || {}).size || 0, MAX_JPEG) + 60000; }, 0);
+      S.usage = u;
+      if (+u.sessions + Object.keys(dates).length > +l.sessions) return COPY.sessionLimit(l.sessions);
+      if (+u.files + 2 * n > +l.files || +u.bytes + bytes > +l.bytes) return COPY.storageFull;
+      return null;
+    }, function () { return null; });
+  }
+  // what a failure means, asking the database what it needs to know (still a member? storage full?)
+  function explain(e, it) {
+    var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, storage: !!(e && e.storage), usage: S.usage };
+    var pre = Promise.resolve();
+    if (e && e.hint === "photo_exists") pre = client().then(function (c) { return readDate(c, it.date); }).then(mergeDate).catch(noop);
+    else if (k === "auth" || /row-level security/i.test(String((e && e.message) || ""))) {
+      pre = (window.BMMembers ? window.BMMembers.memberAllowed(A, true) : Promise.resolve({ member: true })).then(function (m) {
+        if (!m.error) ctx.member = !!m.member;
+        if (m.member && ctx.storage) {      // the preflight can be stale: ask again
+          return client().then(function (c) { return c.rpc("photo_usage"); }).then(function (r) { if (r && !r.error && r.data) ctx.usage = S.usage = r.data; }, noop);
+        }
+      }, noop);
     }
-    next();
+    return pre.then(function () { var m = userMessage(e, ctx); return typeof m === "string" ? { msg: m } : m; });
+  }
+  // the photo consent sheet (F10: BMAuth.photoConsent, when auth.js has it); resolves true once agreed
+  function askConsent() {
+    var ask = A && A.photoConsent;
+    if (typeof ask !== "function") return Promise.resolve(false);
+    return Promise.resolve().then(function () { return ask.call(A); }).then(function (y) { return y === true; }, function () { return false; });
+  }
+  function showInvite() {
+    if (sheet && sheet.open) closeSheet(true);
+    if (window.BMCamera && window.BMCamera.close) window.BMCamera.close(true);
+    S.state = "invite"; render();
   }
 
-  // read the date the photo was taken from its EXIF data (JPEG); null when there's none
+  // read the date the photo was taken from its EXIF data (JPEG); null when there's none.
+  // at: the instant, as UTC. With OffsetTimeOriginal (0x9011) it's exact; without one the time is the device's own
+  // local time, like the camera that took it. date stays the calendar date the photo shows (the default date taken).
   function exifDate(file) {
     if (!/jpe?g$/i.test(file.type || file.name)) return Promise.resolve(null);
     return file.slice(0, 256 * 1024).arrayBuffer().then(function (buf) {
@@ -301,72 +570,158 @@
       var le = v.getUint16(t) === 0x4949, u16 = function (p) { return v.getUint16(p, le); }, u32 = function (p) { return v.getUint32(p, le); };
       function ifd(p) { var n = u16(p), out = {}; for (var i = 0; i < n; i++) { var e = p + 2 + i * 12; out[u16(e)] = { type: u16(e + 2), count: u32(e + 4), val: u32(e + 8), at: e + 8 }; } return out; }
       function str(en) { if (!en) return null; var s = "", p = en.count > 4 ? t + en.val : en.at; for (var i = 0; i < en.count - 1; i++) s += String.fromCharCode(v.getUint8(p + i)); return s; }
-      var i0 = ifd(t + u32(t + 4)), dt = null;
-      if (i0[0x8769]) { var ex = ifd(t + i0[0x8769].val); dt = str(ex[0x9003]) || str(ex[0x9004]); }
+      var i0 = ifd(t + u32(t + 4)), dt = null, off = null;
+      if (i0[0x8769]) { var ex = ifd(t + i0[0x8769].val); dt = str(ex[0x9003]); off = dt ? str(ex[0x9011]) : null; dt = dt || str(ex[0x9004]); }
       dt = dt || str(i0[0x0132]);
-      var m = dt && /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})/.exec(dt);
+      var m = dt && /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(dt);
       if (!m || +m[1] < 2000) return null;
-      return { date: m[1] + "-" + m[2] + "-" + m[3], at: m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00" };
+      var date = m[1] + "-" + m[2] + "-" + m[3], sec = m[6] || "00", at;
+      if (off && /^[+-]\d{2}:\d{2}$/.test(off)) at = date + "T" + m[4] + ":" + m[5] + ":" + sec + off;
+      else at = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +sec).toISOString();
+      return { date: date, at: at };
     }
   }
 
-  // ---------- saving a photo (from a file or the camera) ----------
-  // resize to sensible limits (2000 px long side, thumbnail 360 px), keep the whole image (no crop), JPEG
-  function encode(blob) {
-    var dec = window.createImageBitmap ? createImageBitmap(blob, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(blob); }) :
-      new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = URL.createObjectURL(blob); });
-    return dec.then(function (bmp) {
-      var w = bmp.width, h = bmp.height;
-      function out(max, q) {
-        var k = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas");
-        c.width = Math.round(w * k); c.height = Math.round(h * k);
-        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-        return new Promise(function (res, rej) { c.toBlob(function (b) { b ? res(b) : rej(new Error("encode")); }, "image/jpeg", q); });
-      }
-      return Promise.all([out(2000, 0.9), out(360, 0.8)]).then(function (r) { return { full: r[0], thumb: r[1], w: Math.round(w * Math.min(1, 2000 / Math.max(w, h))), h: Math.round(h * Math.min(1, 2000 / Math.max(w, h))) }; });
-    }, function () { var e = new Error("decode"); e.userMsg = "This file couldn’t be opened as a photo."; throw e; });
-  }
-  function ensureSession(c, date) {
-    var s = sessionByDate(date);
-    if (s) return Promise.resolve(s);
-    return c.from("progress_photo_sessions").insert({ user_id: A.user().id, taken_on: date }).select("id, taken_on").then(function (r) {
-      if (r.error) {
-        return c.from("progress_photo_sessions").select("id, taken_on").eq("taken_on", date).then(function (q) {
-          if (q.error || !q.data || !q.data[0]) throw r.error; return q.data[0];
-        });
-      }
-      return r.data[0];
-    }).then(function (row) { if (!sessionById(row.id)) { S.sessions.push(row); sortSessions(); } return row; });
-  }
-  function savePhoto(blob, angle, date, source, capturedAt) {
-    var uid = A.user().id, made = [], cRef;
-    return Promise.all([encode(blob), client()]).then(function (r) {
-      var enc = r[0], c = cRef = r[1];
-      return ensureSession(c, date).then(function (sess) {
-        var base = uid + "/" + sess.id + "_" + angle + "_" + rand(), path = base + ".jpg", tpath = base + "_t.jpg";
-        return bucket(c).upload(path, enc.full, { contentType: "image/jpeg", upsert: false }).then(function (u) {
-          if (u.error) throw u.error; made.push(path);
-          return bucket(c).upload(tpath, enc.thumb, { contentType: "image/jpeg", upsert: false });
-        }).then(function (u) {
-          if (u.error) throw u.error; made.push(tpath);
-          var old = photo(sess.id, angle);
-          var row = { path: path, thumb_path: tpath, mask_path: null, width: enc.w, height: enc.h, adjust: {}, source: source, captured_at: capturedAt || null };
-          var q = old ? c.from("progress_photos").update(row).eq("id", old.id) : c.from("progress_photos").insert(Object.assign({ user_id: uid, session_id: sess.id, angle: angle }, row));
-          return q.select("id, session_id, angle, path, thumb_path, mask_path, width, height, adjust, source, captured_at, created_at").then(function (res) {
-            if (res.error) throw res.error;
-            var saved = res.data[0];
-            S.photos = S.photos.filter(function (p) { return !(p.session_id === sess.id && p.angle === angle); }).concat([saved]);
-            if (old) bucket(c).remove([old.path, old.thumb_path].concat(old.mask_path ? [old.mask_path] : [])).catch(function () {});   // the replaced files
-            S.sel = sess.id; S.angle = angle;
-            urls[path] = urls[tpath] = null;
-            return signed([path, tpath]);
-          });
-        });
+  // ---------- opening and re-encoding a photo ----------
+  // Stored bytes are always canvas output, never the original file: drawing to a canvas and encoding a new JPEG drops
+  // EXIF (location, camera make and model), XMP and IPTC, and bakes the orientation into the pixels.
+  function decode(blob) {
+    var viaImage = function () {
+      return new Promise(function (res, rej) {
+        var u = URL.createObjectURL(blob), im = new Image();
+        im.onload = function () { URL.revokeObjectURL(u); res(im); };
+        im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("decode")); };
+        im.src = u;
       });
-    }).catch(function (e) {
-      if (made.length && cRef) bucket(cRef).remove(made).catch(function () {});        // nothing half-saved
-      throw e;
+    };
+    if (!window.createImageBitmap) return viaImage();
+    return createImageBitmap(blob, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(blob); }).catch(viaImage);
+  }
+  function release(x) { if (x && x.close) x.close(); }                  // an ImageBitmap's memory goes now, not at GC
+  function dims(x) { return { w: x.naturalWidth || x.width, h: x.naturalHeight || x.height }; }
+  function canvas(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; }
+  function free(c) { if (c) c.width = c.height = 0; }                   // iOS keeps canvas memory until it's sized to 0
+  function preview(bmp) {                                               // a small copy for the sheet (84 x 112 on screen)
+    var s = dims(bmp), k = Math.min(1, Math.max(168 / s.w, 224 / s.h)), c = canvas(Math.round(s.w * k), Math.round(s.h * k));
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    var u = c.toDataURL("image/jpeg", 0.8); free(c); return u;
+  }
+  function jpeg(c, q) {
+    return new Promise(function (res, rej) {
+      c.toBlob(function (b) { if (b) return res(b); var e = new Error("prepare"); e.userMsg = COPY.prepare; rej(e); }, "image/jpeg", q);
     });
+  }
+  // the full photo (2000 px long side, under the 4 MB file cap) and a 360 px thumbnail, whole image (no crop), JPEG
+  function encode(blob) {
+    return decode(blob).catch(function () { var e = new Error("decode"); e.userMsg = COPY.notPhoto; throw e; }).then(function (bmp) {
+      var s = dims(bmp), k = Math.min(1, 2000 / Math.max(s.w, s.h)), full = canvas(Math.round(s.w * k), Math.round(s.h * k));
+      full.getContext("2d").drawImage(bmp, 0, 0, full.width, full.height);
+      release(bmp);
+      var tk = Math.min(1, 360 / Math.max(full.width, full.height)), th = canvas(Math.round(full.width * tk), Math.round(full.height * tk));
+      th.getContext("2d").drawImage(full, 0, 0, th.width, th.height);
+      var out = { w: full.width, h: full.height };
+      return jpeg(th, 0.8).then(function (b) {
+        free(th); out.thumb = b;
+        return jpeg(full, 0.9).then(function (b) { return b.size <= MAX_JPEG ? b : jpeg(full, 0.75); }).then(function (b) { return b.size <= MAX_JPEG ? b : jpeg(full, 0.6); });
+      }).then(function (b) { free(full); out.full = b; return out; }, function (e) { free(th); free(full); throw e; });
+    });
+  }
+
+  // ---------- saving a photo (from a file or the camera) ----------
+  // it: { file | blob, angle, date, source, captured, rep (replace the saved photo), prior (paths of its earlier
+  // attempts that may have committed late), state }. onState: called when it.state changes on the way.
+  // Resolves once saved; rejects with the error to explain.
+  function savePhoto(it, onState) {
+    var uid = A.user().id;
+    it.prior = it.prior || [];
+    return client().then(function (c) {
+      // Retry: if an earlier attempt of this photo committed after all, it's saved; nothing is uploaded again
+      var first = it.prior.length ? readDate(c, it.date).then(function (got) {
+        var p = got.photos.filter(function (x) { return x.angle === it.angle; })[0];
+        return p && it.prior.indexOf(p.path) >= 0 ? { session: got.session, photo: p } : null;
+      }) : Promise.resolve(null);
+      return first.then(function (late) {
+        if (late) return saved(c, uid, late);
+        return (it.enc ? Promise.resolve(it.enc) : encode(it.file || it.blob)).then(function (enc) { it.enc = enc; return attempt(c, uid, it, enc, onState || noop); });
+      });
+    });
+  }
+  function timeoutMs() { return +window.BM_PHOTO_TIMEOUT || 90000; }
+  function cancel(t, why) { if (t.cancelled) return; t.cancelled = true; t.why = why; t.ctrl.abort(); }
+  function cancelledError(t) { var e = new Error(t.why === "stop" ? "stopped" : "timeout"); e.timeout = t.why !== "stop"; e.stopped = t.why === "stop"; return e; }
+  // One try: both paths are fixed before the first upload; the uploads and the save call share one AbortController
+  // (this attempt's only, never the shared client's), and a timer cancels all of it.
+  //   (a) cancelled or failed before the save call was sent: remove every planned path, whether or not its upload
+  //       answered (Storage may have stored a file whose answer was lost); if that fails they're queued for later.
+  //   (b) after the save call was sent, without a clear answer (timeout, abort, network): it may still commit, so the
+  //       files are never deleted here. Re-read once; saved if the row has this attempt's path, otherwise Retry with
+  //       this path in it.prior. Unreferenced files are removed by the reconcile (or the server sweep).
+  // Invariant: this page removes only paths the save call returned as 'old' (already unreferenced under its row lock)
+  // and its own planned paths when the save call was never sent.
+  function attempt(c, uid, it, enc, onState) {
+    var base = uid + "/" + uuid() + "_" + it.angle;
+    var t = { cancelled: false, why: "", planned: [base + ".jpg", base + "_t.jpg"], rpcSent: false, ctrl: new AbortController() };
+    it.t = t; inflight.push(t);
+    var timer = setTimeout(function () { cancel(t, "timeout"); }, timeoutMs());
+    function done() { clearTimeout(timer); inflight = inflight.filter(function (x) { return x !== t; }); if (it.t === t) it.t = null; }
+    var args = { p_taken_on: it.date, p_angle: it.angle, p_path: t.planned[0], p_thumb_path: t.planned[1], p_width: enc.w, p_height: enc.h,
+      p_source: it.source, p_captured_at: it.captured || null, p_replace: !!it.rep, p_prior_paths: it.prior.slice() };
+    return put(t, t.planned[0], enc.full).then(function () {
+      if (t.cancelled) throw cancelledError(t);
+      return put(t, t.planned[1], enc.thumb);
+    }).then(function () {
+      if (t.cancelled) throw cancelledError(t);
+      t.rpcSent = true;                                  // synchronously, right before the call: never sent once cancelled
+      return c.rpc("save_progress_photo", args).abortSignal(t.ctrl.signal);
+    }).then(function (r) {
+      if (r.error) { var e = failed(r); e.rpc = true; throw e; }
+      done();
+      return saved(c, uid, r.data);
+    }).catch(function (e) {
+      done();
+      if (!t.rpcSent) { removeFiles(c, uid, t.planned); throw t.cancelled ? cancelledError(t) : e; }
+      if (e && e.rpc && rolledBack(e) && !t.cancelled) { removeFiles(c, uid, t.planned); throw e; }   // the database refused: nothing references them
+      if (e && e.savedLocally) throw e;
+      it.state = "checking"; onState();
+      return sleep(1500).then(function () { return readDate(c, it.date); }).then(function (got) {
+        var p = got.photos.filter(function (x) { return x.angle === it.angle; })[0];
+        if (p && p.path === t.planned[0]) return saved(c, uid, { session: got.session, photo: p });
+        throw null;
+      }).catch(function (x) {
+        if (x && x.savedLocally) throw x;
+        it.prior.push(t.planned[0]);
+        throw t.cancelled ? cancelledError(t) : e;
+      });
+    });
+  }
+  // an answer from the database itself (a PostgREST error with a code, or a 4xx): the transaction rolled back
+  function rolledBack(e) { var st = Number(e.status) || 0; return st > 0 && (!!e.code || st < 500); }
+  // the Storage upload, straight to the Storage API with this attempt's own abort signal
+  function put(t, path, blob) {
+    return A.accessToken().then(function (tok) {
+      if (!tok) { var e = new Error("not signed in"); e.status = 401; throw e; }
+      return fetch(A.supabaseUrl + "/storage/v1/object/" + BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"), {
+        method: "POST", signal: t.ctrl.signal, body: blob,
+        headers: { Authorization: "Bearer " + tok, apikey: A.publishableKey, "content-type": blob.type || "image/jpeg", "x-upsert": "false", "cache-control": "max-age=300" }
+      });
+    }).then(function (resp) {
+      if (resp.ok) return;
+      return resp.json().catch(function () { return {}; }).then(function (b) {
+        var e = new Error(String((b && (b.message || b.error)) || "upload failed")); e.status = Number(b && b.statusCode) || resp.status; e.storage = true; throw e;
+      });
+    });
+  }
+  // a saved photo: into the page's state; the files of the photo it replaced are removed
+  function saved(c, uid, res) {
+    try {
+      var sess = res.session, ph = res.photo;
+      if (!sessionById(sess.id)) { S.sessions = S.sessions.filter(function (s) { return s.taken_on !== sess.taken_on; }).concat([{ id: sess.id, taken_on: sess.taken_on }]); sortSessions(); }
+      S.photos = S.photos.filter(function (p) { return !(p.session_id === sess.id && p.angle === ph.angle); }).concat([ph]);
+      S.sel = sess.id; S.angle = ph.angle;
+      urls[ph.path] = urls[ph.thumb_path] = null;
+    } catch (x) { x.savedLocally = true; throw x; }
+    if (res.old && res.old.length) removeFiles(c, uid, res.old);
+    return signed([res.photo.path, res.photo.thumb_path]).catch(noop);
   }
 
   // ---------- menu actions ----------
@@ -385,25 +740,23 @@
     if (sessionByDate(nd)) { d.err = "You already have photos for " + day(nd) + ". Pick another date."; renderSheet(); return; }
     d.busy = true; renderSheet();
     client().then(function (c) { return c.from("progress_photo_sessions").update({ taken_on: nd }).eq("id", sess.id).select("id, taken_on"); }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw failed(r);
       sess.taken_on = nd; sortSessions(); closeSheet(true); render(); A.toast("Date changed.");
-    }).catch(function () { d.busy = false; d.err = "Couldn’t change the date. Try again."; renderSheet(); });
+    }).catch(function (e) { d.busy = false; d.err = e && e.hint === "photo_future_date" ? COPY.futureDate : "Couldn’t change the date. Try again."; renderSheet(); });
   }
+  // through delete_progress_photos: it returns every file path of the rows it deleted, and exactly those are removed
+  // (even when this page's copy of the rows was out of date)
   function doDelete() {
-    var d = S.sd, sess = sessionById(S.sel), list = d.what === "session" ? photosOf(sess.id) : [photo(sess.id, S.angle)];
-    var last = d.what === "session" || photosOf(sess.id).length === 1;
+    var d = S.sd, sess = sessionById(S.sel), uid = A.user().id, whole = d.what === "session";
     d.busy = true; d.err = ""; renderSheet();
     client().then(function (c) {
-      var q = last ? c.from("progress_photo_sessions").delete().eq("id", sess.id) : c.from("progress_photos").delete().eq("id", list[0].id);
-      return q.then(function (r) {
-        if (r.error) throw r.error;
-        var files = []; list.forEach(function (p) { files.push(p.path, p.thumb_path); if (p.mask_path) files.push(p.mask_path); });
-        return bucket(c).remove(files).catch(function () {});           // the account wipe catches anything left
+      return c.rpc("delete_progress_photos", whole ? { p_session: sess.id } : { p_session: sess.id, p_angle: S.angle }).then(function (r) {
+        if (r.error) throw failed(r);
+        removeFiles(c, uid, r.data || []);             // the account wipe and the sweep catch anything left
       });
     }).then(function () {
-      var ids = list.map(function (p) { return p.id; });
-      S.photos = S.photos.filter(function (p) { return ids.indexOf(p.id) < 0; });
-      if (last) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
+      S.photos = S.photos.filter(function (p) { return !(p.session_id === sess.id && (whole || p.angle === S.angle)); });
+      if (whole || !photosOf(sess.id).length) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
       closeSheet(true); render(); A.toast("Deleted.");
     }).catch(function () { d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
   }
@@ -429,8 +782,9 @@
     }).catch(function () { S.sd.busy = false; S.sd.err = "Couldn’t save. Try again."; renderSheet(); });
   }
 
+
   // ---------- camera ----------
-  var camLoad = null;
+  var camLoad = null, camPrior = typeof WeakMap === "function" ? new WeakMap() : null;   // a shot -> paths of its earlier attempts
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function openCamera(fixedAngle) {
     camLoad = camLoad || loadScript("/assets/js/photo-silhouette.js").then(function () { return loadScript("/assets/js/photo-camera.js"); });
@@ -455,11 +809,35 @@
           });
         },
         exists: function (angle) { var s = sessionByDate(today()); return !!(s && photo(s.id, angle)); },
-        save: function (captures) {                                       // [{ angle, blob }] -> saved one by one, in order
-          var res = [];
-          return captures.reduce(function (pr, c) {
-            return pr.then(function () { return savePhoto(c.blob, c.angle, today(), "camera", new Date().toISOString()).then(function () { res.push({ angle: c.angle, ok: true }); }, function () { res.push({ angle: c.angle, ok: false }); }); });
-          }, Promise.resolve()).then(function () { render(); return res; });
+        // [{ angle, blob }] -> saved one by one, in order, through the same save and error copy as uploads. A shot
+        // replaces today's photo of its angle only when the camera showed it would ('replaces today's').
+        save: function (captures) {
+          var res = [], date = today();
+          var items = captures.map(function (c) {
+            var prior = camPrior && camPrior.get(c.blob);
+            if (!prior) { prior = []; if (camPrior) camPrior.set(c.blob, prior); }
+            var s = sessionByDate(date);
+            return { blob: c.blob, angle: c.angle, date: date, source: "camera", captured: new Date().toISOString(), rep: !!(s && photo(s.id, c.angle)), prior: prior };
+          });
+          var stop = false;
+          return preflight(items).then(function (block) {
+            return items.reduce(function (pr, it) {
+              return pr.then(function () {
+                if (stop) return;
+                if (block) { res.push({ angle: it.angle, ok: false, msg: block }); return; }
+                var one = function (again) {
+                  return savePhoto(it).then(function () { it.enc = null; res.push({ angle: it.angle, ok: true }); }, function (e) {
+                    return explain(e, it).then(function (out) {
+                      if (out.action === "consent" && !again) return askConsent().then(function (yes) { if (yes) return one(true); res.push({ angle: it.angle, ok: false, msg: COPY.fail }); });
+                      if (out.action === "invite") { stop = true; res.push({ angle: it.angle, ok: false, msg: "" }); return showInvite(); }
+                      res.push({ angle: it.angle, ok: false, msg: out.msg || COPY.fail });
+                    });
+                  });
+                };
+                return one(false);
+              });
+            }, Promise.resolve());
+          }).then(function () { if (S.state !== "invite") render(); return res; });
         },
         upload: function () { openSheet("upload", fixedAngle ? { replace: { angle: fixedAngle, date: (sessionById(S.sel) || {}).taken_on || today() } } : {}); }
       });
@@ -481,16 +859,24 @@
       case "compare": S.mode = "compare"; cmpDefaults(); render(); return;
       case "view": S.mode = "view"; render(); return;
       case "add": openSheet("add"); return;
-      case "add-angle": { var s = sessionById(S.sel); openSheet("upload", { replace: { angle: S.angle, date: s.taken_on } }); return; }
+      // a date without this angle: 'Add <angle> photo', which never replaces anything
+      case "add-angle": { var s = sessionById(S.sel); openSheet("upload", { replace: { angle: S.angle, date: s.taken_on }, adding: true }); return; }
       case "menu": openSheet("menu"); return;
       case "sclose": closeSheet(); return;
       case "camera": openCamera(); return;
       case "upload": openSheet("upload", {}); return;
       case "up-angle": S.sd.items[+b.dataset.i].angle = b.dataset.v; S.sd.items[+b.dataset.i].rep = false; renderSheet(); return;
       case "up-save": saveUploads(); return;
-      case "up-retry": S.sd.items[+b.dataset.i].state = "ready"; saveUploads(); return;
+      case "up-retry": {
+        var it = S.sd.items[+b.dataset.i]; if (!it || it.state !== "failed") return;
+        if (S.sd.running) { it.state = "ready"; S.sd.queue.push(it); renderSheet(); return; }
+        it.state = "ready"; saveUploads(); return;
+      }
+      case "up-remove": removeItem(+b.dataset.i); return;
       case "up-keep": S.sd.ask = false; renderSheet(); return;
       case "up-discard": closeSheet(true); return;
+      case "up-stop": stopUploads(); closeSheet(true); render(); return;
+      case "up-go": S.sd.stop = false; renderSheet(); return;
       case "m-date": openSheet("date", { date: sessionById(S.sel).taken_on }); return;
       case "date-save": saveDate(); return;
       case "m-adjust": startAdjust(); return;
@@ -510,6 +896,7 @@
     sheet.innerHTML = sheetHead("Replace " + NAME[S.angle].toLowerCase() + " photo") + '<p class="ms-note">The new photo takes its place for ' + esc(day(s.taken_on)) + ". The old one is deleted when the new one is saved.</p>" +
       '<div class="pp-addopts">' + (isToday ? '<button type="button" class="btn pf-log" data-act="rep-camera">Take photo</button>' : "") + '<button type="button" class="btn ' + (isToday ? "pp-sec" : "pf-log") + '" data-act="rep-upload">Upload photo</button></div>';
   }
+
   function keepThumb() { var t = root.querySelector('.pp-th[aria-pressed="true"]'); if (t) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" }); }
 
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && root.contains(b) && b.dataset.act) act(b.dataset.act, b); });
@@ -551,10 +938,12 @@
     e.preventDefault(); setDiv(Math.max(0, Math.min(100, x)));
   });
 
+
   function render() {
     if (!A || !A.enabled || !A.staging) { root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p><p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to see your progress photos");
+    if (S.state === "invite" && window.BMMembers) return window.BMMembers.inviteOnly(root);   // no longer in the members beta
     if (S.state === "loading") return P.loading(root, "Loading your photos");
     if (S.state === "error") { root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your photos.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>'; return; }
     root.innerHTML = !S.sessions.length ? viewEmpty() : S.mode === "compare" ? viewCompare() : viewViewer();
@@ -579,5 +968,5 @@
     A = auth; render();
     if (A && A.enabled && A.staging) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
   });
-  window.BMPhotos = { state: function () { return S; } };       // for tests
+  window.BMPhotos.state = function () { return S; };       // for tests
 })();

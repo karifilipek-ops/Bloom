@@ -155,3 +155,6 @@ html.cam-on, html.cam-on body { overflow: hidden; }
 /* ===== Type & spacing system (site.css tokens): progress photos ===== */
 html body .pp-h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
 html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
+/* upload sheet: a photo this browser can't open has no preview; each unsaved photo can be removed (48px target) */
+.pp-noprev { display: block; width: 84px; height: 112px; border-radius: 8px; background: #d9dbee; }
+.pp-rm { min-height: 48px; justify-self: start; }

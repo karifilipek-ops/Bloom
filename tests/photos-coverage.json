@@ -83,6 +83,372 @@
         "name": "upgraded staging: the progress-photos bucket is 4 MB, JPEG and PNG"
       }
     ],
+    "F2.1": [
+      {
+        "suite": "body",
+        "name": "angles follow the pick order (Front, Side, Back) in 5 of 5 picks of PNG, WebP, JPEG"
+      },
+      {
+        "suite": "body",
+        "name": "angles follow the pick order (Front, Side, Back) in 5 of 5 picks of JPEG, PNG, WebP"
+      },
+      {
+        "suite": "body",
+        "name": "a HEIC file is flagged when picked, with the HEIC message"
+      },
+      {
+        "suite": "body",
+        "name": "a text file named .jpg is flagged when picked: couldn’t be opened as a photo"
+      },
+      {
+        "suite": "body",
+        "name": "an unsupported photo has no angle or date to fill in"
+      },
+      {
+        "suite": "body",
+        "name": "Save uploads only the photo that opened (2 files: full and thumbnail); the flagged ones send nothing"
+      }
+    ],
+    "F2.2": [
+      {
+        "suite": "body",
+        "name": "removing the last photo shows the empty picker again, with 'JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.'"
+      }
+    ],
+    "F2.3": [
+      {
+        "suite": "body",
+        "name": "picking 4 photos keeps 3 and says so: You picked 4 photos. Only the first 3 were added: one front, one side and one back per date."
+      }
+    ],
+    "F2.4": [
+      {
+        "suite": "body",
+        "name": "each unsaved photo has a Remove button (aria-label 'Remove photo N'): Remove photo 1, Remove photo 2, Remove photo 3"
+      },
+      {
+        "suite": "body",
+        "name": "Remove is at least 48px"
+      },
+      {
+        "suite": "body",
+        "name": "Remove takes a photo out of the list; a saved photo has no Remove"
+      },
+      {
+        "suite": "body",
+        "name": "removing the last photo shows the empty picker again, with 'JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.'"
+      }
+    ],
+    "F2.5": [
+      {
+        "suite": "body",
+        "name": "the save call fails (500): no new date row, no file left behind, and the photo shows Retry"
+      },
+      {
+        "suite": "body",
+        "name": "Retry saves it: a date row and its photo in one call, files at <uid>/<uuid>_front.jpg and _t.jpg"
+      },
+      {
+        "suite": "body",
+        "name": "after a reload the timeline has no date without a photo"
+      },
+      {
+        "suite": "body",
+        "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
+      },
+      {
+        "suite": "body",
+        "name": "the other device's photo and files are untouched; this attempt's files are gone"
+      },
+      {
+        "suite": "body",
+        "name": "Replace ticked: one row with the new photo; the replaced files are removed"
+      },
+      {
+        "suite": "body",
+        "name": "two devices, same date and angle, Save at the same moment: exactly one row"
+      },
+      {
+        "suite": "body",
+        "name": "the other one says it's already saved, with the Replace box"
+      },
+      {
+        "suite": "body",
+        "name": "the winning photo's two files stay; the other's two uploaded files are gone"
+      },
+      {
+        "suite": "body",
+        "name": "ticking Replace on the other: one row with its photo, and the replaced photo's files are removed"
+      },
+      {
+        "suite": "body",
+        "name": "after a reload both show the same photo"
+      }
+    ],
+    "F2.6": [
+      {
+        "suite": "photos-unit",
+        "name": "photos.js never wraps or replaces fetch, and makes no client of its own"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "the save call and the Storage uploads use the attempt's own AbortController"
+      },
+      {
+        "suite": "body",
+        "name": "a signing request on the shared client during the stalled upload (and its timeout) completes with 200"
+      },
+      {
+        "suite": "body",
+        "name": "the only request that failed is the upload's own"
+      }
+    ],
+    "F2.7": [
+      {
+        "suite": "body",
+        "name": "photo_usage at the file limit before the first upload: the limit copy, and 0 upload requests"
+      },
+      {
+        "suite": "body",
+        "name": "at the date limit, a photo for a new date is stopped before upload with the date-limit copy"
+      }
+    ],
+    "F2.8": [
+      {
+        "suite": "body",
+        "name": "413 from Storage: 'Didn’t upload. This photo is too large to save.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "the date limit (photo_session_limit): 'Didn’t upload. You’ve reached the limit of 1,100 photo dates. Delete some older dates to add new ones.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "a future date (photo_future_date): 'Didn’t upload. Pick a date up to today.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "an unknown server error: 'Didn’t upload. Couldn’t save this photo. Try again.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "offline: 'You’re offline. Check your connection and retry.'"
+      },
+      {
+        "suite": "body",
+        "name": "offline: nothing reached Storage or the database"
+      },
+      {
+        "suite": "body",
+        "name": "a 403 from Storage while still a member and at the file limit: 'Your photo storage is full. Delete some photos to add new ones.'"
+      },
+      {
+        "suite": "body",
+        "name": "it asked photo_usage twice (before, and again after the refusal), member_me once (asked again, not cached), and never sent the save call"
+      },
+      {
+        "suite": "body",
+        "name": "a 403 on the save call when member_me says not a member: the invite screen, the sheet closed, never 'Check your connection'"
+      },
+      {
+        "suite": "body",
+        "name": "the invite screen offers no upload"
+      },
+      {
+        "suite": "body",
+        "name": "a member revoked mid-session (Storage refuses, member_me says no) lands on the invite screen"
+      },
+      {
+        "suite": "body",
+        "name": "consent_required on the save call: the photo consent sheet is asked for once, then the save retries by itself"
+      },
+      {
+        "suite": "body",
+        "name": "the refused attempt's two files are removed, and the retry saves the photo"
+      },
+      {
+        "suite": "body",
+        "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "consent_required: no copy, the 'open the consent sheet' action"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "413: 'This photo is too large to save.'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "timeout: 'This is taking too long. Check your connection and retry.'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "still a member, a Storage upload, photo_usage at the byte limit: storage full"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "none of the other classes says 'Check your connection'"
+      }
+    ],
+    "F2.9": [
+      {
+        "suite": "body",
+        "name": "a stalled upload fails within 3 s with Retry and 'This is taking too long. Check your connection and retry.'"
+      },
+      {
+        "suite": "body",
+        "name": "the timed-out attempt never sent its save call: exactly one reached the database"
+      },
+      {
+        "suite": "body",
+        "name": "Storage holds exactly the Retry's two files"
+      },
+      {
+        "suite": "body",
+        "name": "the timed-out attempt's file, stored after the browser gave up, was removed"
+      },
+      {
+        "suite": "body",
+        "name": "the removal failed: the attempt's two planned paths are queued in bm.photos.pendingRemove.<uid>"
+      },
+      {
+        "suite": "body",
+        "name": "the next load removes them and clears the key"
+      },
+      {
+        "suite": "body",
+        "name": "the save call committed but answered after the timeout: the re-read finds it, the photo is Saved (not Retry), one row, its files kept"
+      },
+      {
+        "suite": "body",
+        "name": "the save call sent but no answer: 'Checking whether it saved…', then Retry"
+      },
+      {
+        "suite": "body",
+        "name": "after the save call was sent, the page never deletes its files (no DELETE to Storage)"
+      },
+      {
+        "suite": "body",
+        "name": "the late commit's row has both of its files"
+      }
+    ],
+    "F2.10": [
+      {
+        "suite": "body",
+        "name": "Retry finds the late commit: Saved, no new upload, exactly one row"
+      },
+      {
+        "suite": "body",
+        "name": "Retry before the late commit: exactly one row, and its files exist"
+      },
+      {
+        "suite": "body",
+        "name": "no row names a missing file"
+      },
+      {
+        "suite": "body",
+        "name": "the Retry's save call carries the first attempt's path in p_prior_paths (and no Replace)"
+      },
+      {
+        "suite": "body",
+        "name": "after a reconcile (the leftovers made 2 h old) no unreferenced file remains"
+      }
+    ],
+    "F2.11": [
+      {
+        "suite": "body",
+        "name": "closing while a photo uploads asks: 'Stop uploading? The photo being saved now will be cancelled.'"
+      },
+      {
+        "suite": "body",
+        "name": "Esc asks too, and the sheet stays open until you choose"
+      },
+      {
+        "suite": "body",
+        "name": "Stop closes the sheet (it can always be closed)"
+      },
+      {
+        "suite": "body",
+        "name": "the stopped photo never sent its save call, and its stored file was removed"
+      }
+    ],
+    "F2.12": [
+      {
+        "suite": "body",
+        "name": "uploading 3 photos closes their decoded bitmaps"
+      },
+      {
+        "suite": "body",
+        "name": "after the sheet closes every object URL is revoked"
+      }
+    ],
+    "F2.13": [
+      {
+        "suite": "body",
+        "name": "after saving over an existing photo with Replace ticked, no Replace box is left in the list"
+      }
+    ],
+    "F2.14": [
+      {
+        "suite": "body",
+        "name": "a camera save that fails shows the page's message for that failure, per angle: 'Front: This photo is too large to save.'"
+      },
+      {
+        "suite": "body",
+        "name": "saving today's front again from the camera sends p_replace true and replaces it (old files removed)"
+      }
+    ],
+    "F3.1": [
+      {
+        "suite": "body",
+        "name": "JPEG (40x20 pixels, Orientation 6, GPS, Make, Model, XMP, IPTC, offset +02:00): the stored photo and thumbnail have no Exif, XMP or IPTC block, and no 'Apple' or 'iPhone'"
+      },
+      {
+        "suite": "body",
+        "name": "PNG (eXIf and tEXt chunks): the stored photo and thumbnail have no Exif, XMP or IPTC block, and no 'Apple' or 'iPhone'"
+      },
+      {
+        "suite": "body",
+        "name": "WebP (EXIF chunk): the stored photo and thumbnail have no Exif, XMP or IPTC block, and no 'Apple' or 'iPhone'"
+      },
+      {
+        "suite": "body",
+        "name": "a photo encoded 40x20 with Orientation 6 is stored upright, taller than wide"
+      },
+      {
+        "suite": "body",
+        "name": "the stored camera capture has no APP1 (Exif or XMP) or APP13 block"
+      },
+      {
+        "suite": "body",
+        "name": "the outline PNG has no text or eXIf chunks"
+      }
+    ],
+    "F3.2": [
+      {
+        "suite": "body",
+        "name": "with OffsetTimeOriginal +02:00, captured_at is the exact instant"
+      },
+      {
+        "suite": "body",
+        "name": "no EXIF offset, device in America/Los_Angeles: captured_at is 08:15:30 local time as UTC"
+      },
+      {
+        "suite": "body",
+        "name": "no EXIF offset, device in Asia/Tokyo: captured_at is 08:15:30 local time as UTC"
+      }
+    ],
+    "F3.3": [
+      {
+        "suite": "body",
+        "name": "uploading 3 photos closes their decoded bitmaps"
+      },
+      {
+        "suite": "body",
+        "name": "after the sheet closes every object URL is revoked"
+      }
+    ],
     "F5.1": [
       {
         "suite": "habits-db",
@@ -345,6 +711,52 @@
         "name": "photos race, two connections: the second save of the same date and angle waits for the first, then ends with photo_exists; one photo, the first one's"
       }
     ],
+    "F7.3": [
+      {
+        "suite": "body",
+        "name": "it saves with p_replace false (adding never replaces)"
+      },
+      {
+        "suite": "body",
+        "name": "the menu's Replace sends p_replace true and replaces the photo (old files removed)"
+      },
+      {
+        "suite": "body",
+        "name": "saving today's front again from the camera sends p_replace true and replaces it (old files removed)"
+      },
+      {
+        "suite": "body",
+        "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
+      },
+      {
+        "suite": "body",
+        "name": "the other device's photo and files are untouched; this attempt's files are gone"
+      },
+      {
+        "suite": "body",
+        "name": "Replace ticked: one row with the new photo; the replaced files are removed"
+      },
+      {
+        "suite": "body",
+        "name": "two devices, same date and angle, Save at the same moment: exactly one row"
+      },
+      {
+        "suite": "body",
+        "name": "the other one says it's already saved, with the Replace box"
+      },
+      {
+        "suite": "body",
+        "name": "the winning photo's two files stay; the other's two uploaded files are gone"
+      },
+      {
+        "suite": "body",
+        "name": "ticking Replace on the other: one row with its photo, and the replaced photo's files are removed"
+      },
+      {
+        "suite": "body",
+        "name": "after a reload both show the same photo"
+      }
+    ],
     "F7.4": [
       {
         "suite": "habits-db",
@@ -361,6 +773,10 @@
       {
         "suite": "habits-db",
         "name": "production: delete: account B deleting A's date removes nothing"
+      },
+      {
+        "suite": "body",
+        "name": "Delete goes through delete_progress_photos and removes exactly the files it returns (a mask this page didn't know about too); the date keeps its side photo"
       }
     ],
     "F7.5": [
@@ -379,6 +795,74 @@
       {
         "suite": "habits-db",
         "name": "production: signed out: delete_progress_photos is denied"
+      }
+    ],
+    "F7.6": [
+      {
+        "suite": "body",
+        "name": "the save call fails (500): no new date row, no file left behind, and the photo shows Retry"
+      },
+      {
+        "suite": "body",
+        "name": "Retry saves it: a date row and its photo in one call, files at <uid>/<uuid>_front.jpg and _t.jpg"
+      },
+      {
+        "suite": "body",
+        "name": "Replace ticked: one row with the new photo; the replaced files are removed"
+      }
+    ],
+    "F7.7": [
+      {
+        "suite": "body",
+        "name": "dates with no photo are never shown"
+      },
+      {
+        "suite": "body",
+        "name": "an empty date over an hour old is deleted after load; a newer one is left alone"
+      },
+      {
+        "suite": "body",
+        "name": "after a reload the timeline has no date without a photo"
+      }
+    ],
+    "F7.8": [
+      {
+        "suite": "body",
+        "name": "angles follow the pick order (Front, Side, Back) in 5 of 5 picks of PNG, WebP, JPEG"
+      },
+      {
+        "suite": "body",
+        "name": "angles follow the pick order (Front, Side, Back) in 5 of 5 picks of JPEG, PNG, WebP"
+      }
+    ],
+    "F7.9": [
+      {
+        "suite": "body",
+        "name": "'Add side photo' opens a sheet titled 'Add side photo' with the date it adds to"
+      },
+      {
+        "suite": "body",
+        "name": "its button says 'Save photo'"
+      },
+      {
+        "suite": "body",
+        "name": "it saves with p_replace false (adding never replaces)"
+      },
+      {
+        "suite": "body",
+        "name": "the menu's Replace keeps its 'Replace front photo' title (a photo exists)"
+      }
+    ],
+    "F7.10": [
+      {
+        "suite": "body",
+        "name": "after saving over an existing photo with Replace ticked, no Replace box is left in the list"
+      }
+    ],
+    "F7.11": [
+      {
+        "suite": "body",
+        "name": "Edit date refused by the database's future-date guard: 'Pick a date up to today.'"
       }
     ],
     "F8.11": [

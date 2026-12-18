@@ -102,8 +102,10 @@
       var bad = res.filter(function (r) { return !r.ok; }).map(function (r) { return r.angle; });
       st.saving = false;
       if (!bad.length) { st.shots = []; close(true); if (window.BMAuth && BMAuth.toast) BMAuth.toast("Photos saved."); return; }
+      if (!el) return;                                   // closed meanwhile (the account left the beta: the page shows why)
       st.shots = st.shots.filter(function (s) { return bad.indexOf(s.angle) >= 0; });
-      st.savedMsg = "Couldn’t save " + bad.map(function (a) { return NAME[a].toLowerCase(); }).join(" and ") + ". Check your connection and tap Save again.";
+      // what went wrong, from the page's own error copy (photos.js), per angle
+      st.savedMsg = res.filter(function (r) { return !r.ok; }).map(function (r) { return NAME[r.angle] + ": " + (r.msg || ""); }).join(" ");
       render();
     });
   }
@@ -246,5 +248,5 @@
     drawSil();
   }
 
-  window.BMCamera = { open: open, _state: function () { return st; } };
+  window.BMCamera = { open: open, close: function () { if (el) close(true); }, _state: function () { return st; } };
 })();
