@@ -48,7 +48,9 @@
       if (b.dataset.act === "copy") A.copyLink(b);
     });
   }
-  function loading(root, text) { root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
+  function loading(root, text) {
+    if (window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root)) return;   // the last view stays until the real one is ready
+    root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
 
   // ---------- the profile row ----------
   function loadProfile(A) {
@@ -64,7 +66,7 @@
     Object.keys(patch).forEach(function (k) { row[k] = patch[k]; });
     return A.client().then(function (c) {
       return c.from("profiles").upsert(row, { onConflict: "user_id" });
-    }).then(function (r) { if (r.error) throw r.error; });
+    }).then(function (r) { if (r.error) throw r.error; if (A.xpCheck) A.xpCheck("Profile created"); });   // test site: first save earns XP
   }
 
   // ---------- the animated character ----------

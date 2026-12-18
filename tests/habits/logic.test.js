@@ -1,0 +1,224 @@
+// Unit tests for assets/js/habits/logic.js (dates, schedules, statuses, metrics). Fixtures only.
+const L = require("../../assets/js/habits/logic.js");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + (JSON.stringify(a) === JSON.stringify(b) ? "" : `  (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`));
+
+console.log("Dates");
+eq(L.isoDow("2026-12-07"), 1, "2026-12-07 is a Monday");
+eq(L.weekStart("2026-12-13"), "2026-12-07", "Sunday belongs to the week starting Monday");
+eq(L.addDays("2026-02-28", 1), "2026-03-01", "month rollover");
+eq(L.addDays("2028-02-28", 1), "2028-02-29", "leap day");
+eq(L.dayBit("2026-12-13"), 64, "Sunday bit is 64");
+eq(L.todayIn("America/Los_Angeles", new Date("2026-12-08T07:30:00Z")), "2026-12-07", "today in LA just before local midnight");
+eq(L.todayIn("Pacific/Auckland", new Date("2026-12-08T07:30:00Z")), "2026-12-08", "today in Auckland");
+eq(L.todayIn("America/Los_Angeles", new Date("2026-03-08T10:30:00Z")), "2026-03-08", "today on a DST change day");
+ok(L.validTz("America/Los_Angeles") && L.validTz("UTC") && !L.validTz("+05:00") && !L.validTz("Mars/Base"), "time zone validation");
+eq(L.relDay("2026-12-06", "2026-12-07"), "Yesterday", "relative label: yesterday");
+eq(L.relDay("2026-12-01", "2026-12-07"), "Tuesday, December 1", "relative label: older date");
+eq(L.timeLabel("18:00:00"), "6:00 PM", "time label PM");
+eq(L.timeLabel("00:05"), "12:05 AM", "time label midnight");
+eq(L.daysLabel(31), "Weekdays", "weekday label");
+
+const today = "2026-12-07";                                   // Monday
+const walk = { id: "w", name: "Go for a walk", kind: "amount", unit: "min", cadence: "daily", start_date: "2026-11-01" };
+const crea = { id: "c", name: "Take creatine", kind: "binary", cadence: "daily", start_date: "2026-11-01" };
+const weekdaysOnly = { id: "k", name: "Fruit", kind: "binary", cadence: "daily", start_date: "2026-11-01" };
+const train = { id: "t", name: "Train", kind: "binary", cadence: "weekly", start_date: "2026-11-04", reminder_days: 127 };   // created on a Wednesday
+const revs = [
+  { habit_id: "w", effective_from: "2026-11-01", target: 20, days: 127 },
+  { habit_id: "w", effective_from: "2026-12-08", target: 30, days: 127 },     // edit applies tomorrow
+  { habit_id: "c", effective_from: "2026-11-01", target: 1, days: 127 },
+  { habit_id: "k", effective_from: "2026-11-01", target: 1, days: 31 },
+  { habit_id: "t", effective_from: "2026-11-02", target: 3, days: 127 },
+  { habit_id: "t", effective_from: "2026-11-23", target: 2, days: 127 }       // weekly edit from a Monday
+];
+const entries = [
+  { habit_id: "w", local_date: "2026-12-07", value: 12 },
+  { habit_id: "w", local_date: "2026-12-06", value: 45 },                    // above target kept
+  { habit_id: "w", local_date: "2026-12-05", value: 10 },                    // partial
+  { habit_id: "w", local_date: "2026-12-04", value: 0, skipped: true },
+  { habit_id: "c", local_date: "2026-12-07", value: 1 }
+];
+let ix = L.index(entries);
+
+console.log("Daily statuses");
+eq(L.dayStatus(walk, revs, ix, "2026-12-07", today).status, "pending", "today unfinished (12 of 20) is pending, not missed");
+eq(L.dayStatus(walk, revs, ix, "2026-12-06", today).status, "done", "45 of 20 is done");
+eq(L.dayStatus(walk, revs, ix, "2026-12-06", today).value, 45, "amount above the target is preserved");
+eq(L.dayStatus(walk, revs, ix, "2026-12-05", today).status, "partial", "past day 10 of 20 is partial");
+eq(L.dayStatus(walk, revs, ix, "2026-12-04", today).status, "skipped", "skipped day");
+eq(L.dayStatus(walk, revs, ix, "2026-12-03", today).status, "missed", "past day with nothing is missed");
+eq(L.dayStatus(walk, revs, ix, "2026-12-08", today), { value: 0, target: 30, skipped: false, status: "future" }, "tomorrow is future with the new target");
+eq(L.dayStatus(walk, revs, ix, "2026-10-31", today).status, "inactive", "before the habit started");
+eq(L.dayStatus(weekdaysOnly, revs, ix, "2026-12-06", today).status, "off", "off-day (Sunday, weekdays only) is not a failure");
+eq(L.dayStatus(crea, revs, ix, today, today).status, "done", "binary done today");
+
+console.log("Today summary");
+const s = L.daySummary([walk, crea, weekdaysOnly, train], revs, ix, today, today);
+eq([s.done, s.total], [1, 3], "1 of 3 daily done; the weekly goal is not in the daily count");
+eq(s.weekly.map((h) => h.id), ["t"], "weekly goal listed separately");
+const sun = L.daySummary([walk, crea, weekdaysOnly], revs, ix, "2026-12-06", today);
+eq([sun.done, sun.total, sun.off], [1, 2, 1], "Sunday: off-day habit left out of the count");
+
+console.log("Daily completion rate");
+const crea2 = { id: "c2", name: "Protein", kind: "binary", cadence: "daily", start_date: "2026-11-30" };
+const r2 = [{ habit_id: "c2", effective_from: "2026-11-30", target: 1, days: 127 }];
+let ix2 = L.index([
+  { habit_id: "c2", local_date: "2026-11-30", value: 1 }, { habit_id: "c2", local_date: "2026-12-01", value: 1 },
+  { habit_id: "c2", local_date: "2026-12-02", value: 0 }, { habit_id: "c2", local_date: "2026-12-03", value: 0, skipped: true },
+  { habit_id: "c2", local_date: "2026-12-04", value: 1 }]);
+let dr = L.dailyRate(crea2, r2, ix2, "2026-11-01", today, today);
+eq([dr.done, dr.eligible, dr.skipped], [3, 6, 1], "3 done of 6 eligible closed days (skip excluded, unfinished today excluded)");
+ix2 = L.index([...Object.values(ix2), { habit_id: "c2", local_date: today, value: 1 }]);
+dr = L.dailyRate(crea2, r2, ix2, "2026-11-01", today, today);
+eq([dr.done, dr.eligible], [4, 7], "completed today joins the numerator and denominator");
+eq(L.dailyRate(weekdaysOnly, revs, L.index([]), "2026-12-05", "2026-12-06", today).eligible, 0, "weekend off-days don't count");
+
+console.log("Weekly goals");
+const pauses = [{ habit_id: "t", week_start: "2026-11-16" }];
+const tEntries = L.index([
+  { habit_id: "t", local_date: "2026-11-04", value: 1 },                                    // practice week
+  { habit_id: "t", local_date: "2026-11-09", value: 1 }, { habit_id: "t", local_date: "2026-11-11", value: 1 }, { habit_id: "t", local_date: "2026-11-13", value: 1 },
+  { habit_id: "t", local_date: "2026-11-24", value: 1 },                                    // 1 of 2: not met
+  { habit_id: "t", local_date: "2026-12-01", value: 1 }, { habit_id: "t", local_date: "2026-12-06", value: 1 },
+  { habit_id: "t", local_date: "2026-12-07", value: 1 }]);
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-02", today).state, "practice", "created on Wednesday: first week is practice");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-09", today).state, "met", "3 of 3: met");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-16", today).state, "paused", "paused week");
+const w23 = L.weekStatus(train, revs, tEntries, pauses, "2026-11-23", today);
+eq([w23.state, w23.sessions, w23.target], ["not_met", 1, 2], "edited target (2) applies from its Monday; 1 of 2 not met");
+eq(L.weekStatus(train, revs, tEntries, pauses, "2026-11-30", today).state, "met", "2 of 2 met");
+const cur = L.weekStatus(train, revs, tEntries, pauses, "2026-12-07", today);
+eq([cur.state, cur.sessions, cur.target, cur.loggedToday], ["in_progress", 1, 2, true], "current week in progress, 1 of 2, logged today");
+const wr = L.weeklyRate(train, revs, tEntries, pauses, "2026-11-01", today, today);
+eq([wr.met, wr.eligible, wr.paused, wr.practice], [2, 3, 1, 1], "weekly rate: 2 of 3 closed weeks (paused + practice excluded, current week open)");
+const wrRange = L.weeklyRate(train, revs, tEntries, pauses, "2026-11-15", "2026-11-29", today);
+eq([wrRange.met, wrRange.eligible, wrRange.paused], [1, 2, 1], "date range Nov 15-29 counts the weeks ending Sun 15, 22 (paused) and 29");
+ok(L.dayStatus(train, revs, tEntries, "2026-11-25", today).status === "none", "weekly goal: a day without a session is not a failure");
+
+console.log("Grid");
+const g = L.grid(walk, revs, ix, today, 28);
+eq([g.length, g[0].date, g[27].date, g[27].status], [28, "2026-11-10", today, "pending"], "28-day grid ends today");
+
+console.log("Creating habits");
+let v = L.validateHabit({ name: " Go for a walk ", kind: "amount", unit: "min", target: "20", quick_add: "5", cadence: "daily", days: 127, reminder_enabled: true, reminder_time: "18:00" });
+ok(v.ok && v.value.name === "Go for a walk" && v.value.target === 20, "valid amount habit");
+v = L.validateHabit({ name: "Walk", kind: "amount", unit: "min", target: "2.5", quick_add: "5", cadence: "daily", days: 127 });
+ok(!v.ok && v.errors.target, "amounts are whole numbers");
+v = L.validateHabit({ name: "Train", kind: "binary", cadence: "weekly", target: "8" });
+ok(!v.ok && v.errors.target, "weekly target 1-7");
+v = L.validateHabit({ name: "Train", kind: "amount", cadence: "weekly", target: "3", reminder_enabled: true, reminder_time: "17:30", reminder_days: 0 });
+ok(!v.ok && v.value.kind === "binary" && v.errors.reminder_days, "weekly goals are sessions (binary); need a reminder day");
+v = L.validateHabit({ name: "", kind: "binary", cadence: "daily", days: 0, reminder_enabled: true, reminder_time: "" });
+ok(!v.ok && v.errors.name && v.errors.days && v.errors.reminder_time, "missing name, days and time");
+ok(L.TEMPLATES.length === 19 && L.TEMPLATES.every((t) => L.validateHabit(Object.assign({}, t, { name: t.name || "Custom", target: t.target || 150 })).ok), "all 19 built-in habits are valid starting points");
+ok(L.TEMPLATES.every((t) => !t.options || t.options.every((o) => L.validateHabit(Object.assign({}, t, { name: o.name, template: o.template })).ok && /^[a-z][a-z0-9_]{0,23}$/.test(o.template))), "mobility focus options are valid and fit the template column");
+ok(L.TEMPLATES.every((t) => !t.template || /^[a-z][a-z0-9_]{0,23}$/.test(t.template)), "template keys fit the database check");
+ok(L.templateOf("mobility_ankles").template === "mobility" && L.templateOf("steps").name === "Steps" && L.templateOf("nope") === null, "templateOf finds the built-in habit (a focus belongs to Mobility)");
+ok(L.TEMPLATES.find((t) => t.template === "meal_prep").days === 64, "meal prep: Sundays only");
+ok(L.TEMPLATES.find((t) => t.template === "protein_goal").target == null && L.TEMPLATES.find((t) => t.template === "calorie_target").kind === "binary", "calorie and protein habits carry no number of ours: it comes from the profile");
+ok(!L.TEMPLATES.some((t) => /\bmg\b|gram|kcal/i.test(JSON.stringify(t))), "templates don't prescribe doses");
+eq(L.editEffective(walk, today), "2026-12-08", "daily edits from tomorrow");
+eq(L.editEffective(train, "2026-12-09"), "2026-12-14", "weekly edits from next Monday");
+
+console.log("Next reminder");
+const rem = [Object.assign({}, walk, { reminder_enabled: true, reminder_time: "18:00:00" }), Object.assign({}, crea, { reminder_enabled: true, reminder_time: "09:00:00" })];
+eq(L.nextReminder(rem, revs, ix, [], today, "08:00").habit.id, "w", "creatine done: next is the walk at 18:00");
+eq(L.nextReminder(rem, revs, ix, [], today, "18:30"), null, "nothing later today");
+
+console.log("XP and levels");
+{
+  // the amounts match the database's policy row (005_xp.sql is the authority for real accounts)
+  const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/005_xp.sql"), "utf8");
+  const m = sql.match(/values \(1, (\d+), (\d+), (\d+)\);/);
+  ok(m && +m[1] === L.XP.habit && +m[2] === L.XP.daily && +m[3] === L.XP.weekly, "XP amounts match the database policy (35 / 3 a day / 45 a week)");
+  eq(L.LEVELS.map((x) => x[0]), [0, 300, 1200, 2700, 3700, 4800, 6000, 7250, 8600, 10000], "level thresholds");
+  eq(L.LEVELS.map((x) => x[1]).join(","), "Day One,Regular,Locked In,Gym Rat,Sleeper Build,Built Different,Absolute Unit,Final Form,Final Boss,Legend", "level titles");
+  const li = (x) => { const r = L.levelInfo(x); return [r.lvl, r.into, r.span, r.left]; };
+  eq(li(0), [1, 0, 300, 300], "0 XP: level 1, 0 / 300");
+  eq(li(299), [1, 299, 300, 1], "299 XP: still level 1");
+  eq(li(300), [2, 0, 900, 900], "300 XP exactly: level 2");
+  eq(li(290 + 35), [2, 25, 900, 875], "290 + 35 = 325: level 2, 25 / 900, overflow kept");
+  eq(li(1200), [3, 0, 1500, 1500], "1,200: level 3");
+  eq(li(2699 + 1100), [5, 99, 1100, 1001], "one gain across two thresholds (2,699 -> 3,799): level 5");
+  eq(li(9999), [9, 1399, 1400, 1], "9,999: level 9, 1 to go");
+  const top = L.levelInfo(10000), over = L.levelInfo(25000);
+  ok(top.lvl === 10 && top.title === "Legend" && top.max && top.fill === 1 && top.left === 0, "10,000: Legend, full bar");
+  ok(over.lvl === 10 && over.xp === 25000 && over.fill === 1 && isFinite(over.fill), "25,000: still Legend, total kept, no division by zero");
+  ok(L.levelInfo(-5).lvl === 1 && L.levelInfo(null).xp === 0, "bad totals read as 0");
+
+  // the ledger rules (the same cases as the database tests)
+  const T = "2026-12-11";                                       // a Friday
+  const mk = () => {
+    const hs = ["a", "b", "c", "d", "e"].map((id, i) => ({ id, cadence: "daily", kind: "binary", start_date: "2026-11-01", sort_order: i }));
+    hs.push({ id: "s", cadence: "daily", kind: "amount", start_date: "2026-11-01", sort_order: 6 });
+    hs.push({ id: "g", cadence: "weekly", kind: "binary", start_date: "2026-11-01", sort_order: 7 }, { id: "g2", cadence: "weekly", kind: "binary", start_date: "2026-11-01", sort_order: 8 });
+    const revs = hs.map((h) => ({ habit_id: h.id, effective_from: "2026-11-01", target: h.id === "s" ? 8000 : h.id === "g" ? 3 : h.id === "g2" ? 2 : 1, days: 127 }));
+    return { habits: hs, revs, entries: [], pauses: [], xp: { from: "1900-01-01", goal: null, awards: {}, weeks: {} }, n: 0 };
+  };
+  const set = (st, id, d, v) => {
+    let e = st.entries.find((x) => x.habit_id === id && x.local_date === d);
+    if (!e) st.entries.push(e = { habit_id: id, local_date: d, value: 0 });
+    e.value = v; e.at = ++st.n; L.xpSync(st, d, T, st.n);
+  };
+  const total = (st) => L.xpState(st, T).total;
+  const day = (st, d) => Object.keys(st.xp.awards).filter((k) => k.endsWith("|" + d)).length * 35;
+  let st = mk();
+  set(st, "a", T, 1); eq(total(st), 35, "cap: 1 habit = 35");
+  set(st, "b", T, 1); eq(total(st), 70, "cap: 2 habits = 70");
+  ["c", "d", "e"].forEach((id) => set(st, id, T, 1)); eq(total(st), 105, "cap: 5 habits = 105");
+  eq(L.xpState(st, T).today.credited, ["a", "b", "c"], "cap: the first 3 completed earn");
+  set(st, "a", T, 0); eq(total(st), 105, "undo: 5 -> 4 done stays 105");
+  set(st, "b", T, 0); set(st, "c", T, 0); eq(total(st), 70, "undo: 3 -> 2 done is 70");
+  set(st, "d", T, 0); eq(total(st), 35, "undo: 2 -> 1 done is 35");
+  set(st, "d", T, 1); set(st, "d", T, 1); eq(total(st), 70, "recheck, and a repeat: 70");
+  const Y = "2026-12-10";
+  set(st, "s", Y, 5000); eq(day(st, Y), 0, "partial: 5,000 of 8,000 earns nothing");
+  set(st, "s", Y, 8000); eq(day(st, Y), 35, "numeric: at the target earns 35");
+  set(st, "s", Y, 12000); eq(day(st, Y), 35, "numeric: over the target earns nothing extra");
+  ok(!(() => { try { set(st, "a", "2026-12-12", 1); return day(st, "2026-12-12"); } catch (e) { return 1; } })(), "future: tomorrow earns nothing");
+
+  // a perfect week (Mon 2026-11-23 .. Sun 11-29): 3 habits × 7 days + the weekly goal 3× = 780
+  st = mk();
+  const W = "2026-11-23";
+  for (let i = 0; i < 7; i++) ["a", "b", "c"].forEach((id) => set(st, id, L.addDays(W, i), 1));
+  eq(total(st), 735, "week: 3 habits × 7 days = 735");
+  set(st, "g", W, 1); ok(st.xp.weeks[W] && st.xp.weeks[W].target === 3 && !st.xp.weeks[W].earned, "week: first session snapshots the goal and target");
+  set(st, "g", L.addDays(W, 2), 1); set(st, "g", L.addDays(W, 6), 1);
+  eq(total(st), 780, "week: a perfect week is 780 (Sunday counts for its week)");
+  set(st, "g", L.addDays(W, 4), 1); eq(total(st), 780, "week: a 4th session doesn't pay again");
+  st.xp.goal = "g2"; set(st, "g2", L.addDays(W, 1), 1); set(st, "g2", L.addDays(W, 3), 1);
+  eq(total(st), 780, "week: switching goals mid-week doesn't pay a second bonus");
+  set(st, "g", L.addDays(W, 4), 0); set(st, "g", L.addDays(W, 6), 0); eq(total(st), 735, "week undo: below target takes the 45 back");
+  const first = st.xp.weeks[W].first;
+  set(st, "g", L.addDays(W, 6), 1); ok(total(st) === 780 && st.xp.weeks[W].first === first, "week recheck: the same 45 comes back");
+  set(st, "g2", L.addDays(W, 7), 1); set(st, "g2", L.addDays(W, 8), 1);
+  ok(st.xp.weeks[L.addDays(W, 7)].goal === "g2" && st.xp.weeks[L.addDays(W, 7)].earned, "week: the new choice applies from the next Monday");
+  // the other rewards (policy 2): amounts match 006, limits, outside the cap, linked habits
+  const sql2 = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/006_xp_rewards.sql"), "utf8");
+  const m2 = sql2.match(/values \(2, (\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\);/);
+  ok(m2 && [L.XP.habit, L.XP.daily, L.XP.weekly, L.XP.weight, L.XP.measure, L.XP.profile, L.XP.result].join() === m2.slice(1).join(), "reward amounts match the database policy 2 (10 / 20 / 20 / 20)");
+  st = mk();
+  const grant = (kind, d) => { if (kind === "weight" || kind === "measure") { if (!L.xpRecent(st, d, T)) return; L.xpGrant(st, kind, kind === "measure" ? d.slice(0, 7) : d, d); } else L.xpGrant(st, kind, "once", null); };
+  grant("weight", T); grant("weight", T); eq(total(st), 10, "weight: 10 once per date");
+  grant("weight", Y); grant("weight", L.addDays(T, -7)); grant("weight", L.addDays(T, 1)); eq(total(st), 20, "weight: yesterday earns; 7 days ago and tomorrow don't");
+  grant("measure", T); grant("measure", L.addDays(T, -2)); eq(total(st), 40, "measurement: 20 once per calendar month");
+  grant("profile"); grant("profile"); grant("first_result"); grant("first_result"); eq(total(st), 80, "profile and first result: 20 once each");
+  ["a", "b", "c"].forEach((id) => set(st, id, T, 1)); eq(total(st), 185, "outside the cap: 105 from habits on top");
+  st = mk(); st.habits.push({ id: "w", template: "weigh_in", cadence: "daily", kind: "binary", start_date: "2026-11-01", sort_order: 9 });
+  st.revs.push({ habit_id: "w", effective_from: "2026-11-01", target: 1, days: 127 });
+  grant("weight", T); eq(total(st), 10, "linked, smaller first: weight 10");
+  set(st, "w", T, 1); eq(total(st), 35, "linked: checking off Log my weight adds only the difference (35, not 45)");
+  set(st, "w", T, 0); eq(total(st), 10, "linked: undo leaves the 10");
+  ["a", "b", "c"].forEach((id) => set(st, id, T, 1)); set(st, "w", T, 1); eq(total(st), 115, "linked past the cap: the habit can't earn, the 10 stays");
+  const rs = L.xpState(st, T).rewards;
+  ok(rs.weight.earned && rs.weight.xp === 10 && !rs.measure.earned && rs.xp === 10, "state: which rewards are earned");
+
+  // history before the account's first XP date
+  st = mk(); st.xp.from = T;
+  set(st, "a", Y, 1); eq(total(st), 0, "history: a day before XP started earns nothing");
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

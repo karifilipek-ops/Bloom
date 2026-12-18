@@ -1,0 +1,81 @@
+// Guards what the members branch took from main when the two were merged, so a later merge or edit can't quietly lose
+// it: the Option A trip (incl. the Supplement Research Index way back), the Tiny V4 calculators block (byte for byte,
+// as main has it) and the 1RM sprite, the home page's stylesheets and "choose a tool" heading, the pinned Playwright,
+// the vercel.json routes (the old-alias redirect first, the widened live-host rules, the /habits redirects), and the
+// weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js. Run: node tests/merge-guard.test.js
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
+const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fail++; console.log("  FAIL " + m); } };
+
+// The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
+const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
+// md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
+const TINY_V4_MD5 = "8eee9a939740385a91fb521b4103c31e";
+// git blob id of assets/icons/weight.png (decision D5: keep this one).
+const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
+const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
+
+console.log("- handoff.js (Option A)");
+const handoff = read("assets/js/handoff.js").toString();
+ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
+ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
+ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
+["/", "/supplement-research-index/"].concat(["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
+  "muscle-gain-potential-calculator", "creatine-calculator", "how-long-should-i-diet-calculator"].map((s) => "/" + s + "/")).forEach((p) => {
+  const html = read(p.replace(/^\//, "") + "index.html").toString();
+  ok(/<script[^>]+src="\/assets\/js\/handoff\.js[^"]*"/.test(html), `${p} loads handoff.js`);
+});
+
+console.log("- layout.js (Tiny)");
+const layout = read("assets/js/layout.js").toString().split("\n");
+const b = layout.findIndex((l) => l.includes("// BEGIN Bodymath Tiny V4 calculators")), e = layout.findIndex((l) => l.includes("// END Bodymath Tiny V4 calculators"));
+ok(b >= 0 && e > b, "the Tiny V4 calculators block is marked");
+const block = layout.slice(b, e + 1).join("\n") + "\n";
+ok(crypto.createHash("md5").update(block).digest("hex") === TINY_V4_MD5, "the Tiny V4 block is byte for byte main's");
+ok(layout.some((l) => l.includes("if (!s[0].animate || growing) return;")), "the home wordmark rise keeps its 'growing' guard");
+ok(layout.some((l) => /class="dl"/.test(l)) && /deadlift-me\.png/.test(read("assets/css/site.css").toString()), "1RM keeps its own deadlift sprite");
+
+console.log("- index.html");
+const index = read("index.html").toString();
+ok(/<link rel="stylesheet" href="\/supplement-research-index\/tile\.css">/.test(index), "home links the index tile stylesheet");
+ok(/<link rel="stylesheet" href="\/assets\/css\/members\.css[^"]*">/.test(index), "home links the members stylesheet");
+ok(index.indexOf("/supplement-research-index/tile.css") < index.indexOf("/assets/css/members.css"), "tile.css comes before members.css");
+ok(/<h2 id="pick">choose a tool<\/h2>/.test(index), 'home heading reads "choose a tool"');
+
+console.log("- package.json and the lock");
+const pkg = JSON.parse(read("package.json")), lock = JSON.parse(read("package-lock.json"));
+ok((pkg.devDependencies || {}).playwright === "1.63.0", "playwright pinned to 1.63.0 in package.json");
+ok(((lock.packages || {})["node_modules/playwright"] || {}).version === "1.63.0", "the lock resolves playwright 1.63.0");
+ok(((lock.packages || {})[""] || {}).devDependencies && lock.packages[""].devDependencies.playwright === "1.63.0", "the lock's root entry agrees");
+Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["node_modules/" + d], `the lock has the dependency ${d}`));
+
+console.log("- vercel.json");
+const v = JSON.parse(read("vercel.json"));
+const r0 = (v.redirects || [])[0] || {};
+ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+  JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: "trainbloom-calculators.vercel.app" }]), "the first redirect sends the old alias to www.bodymath.io");
+const memberRules = [].concat(v.redirects || [], v.rewrites || [], v.headers || []).filter((x) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(x.source) && (x.has || []).some((h) => h.type === "host"));
+ok(memberRules.length === 8, `the 8 profile and tracker host rules are there (${memberRules.length})`);
+ok(memberRules.every((x) => x.has.every((h) => h.type !== "host" || h.value === LIVE_HOSTS)), "each covers bodymath.io, www and the old alias");
+const habits = (v.redirects || []).filter((x) => /^\/habits/.test(x.source));
+["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"].forEach((h) =>
+  ok(habits.filter((x) => (x.has || []).some((y) => y.type === "host" && y.value === h)).length === 2, `/habits and /habits/* redirect on ${h}`));
+const entries = ["headers", "rewrites", "redirects"].reduce((n, k) => n + (v[k] || []).length, 0);
+ok(entries >= 38, `vercel.json keeps at least the ${38} entries it had after the merge (${entries})`);
+
+console.log("- assets");
+const png = read("assets/icons/weight.png");
+const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + png.length + "\0"), png])).digest("hex");
+ok(blob === WEIGHT_PNG_BLOB, "assets/icons/weight.png is the chosen icon");
+
+console.log("- history");
+let full = false;
+try { full = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT }).toString().trim() === "false"; } catch (err) {}
+if (full) {
+  let anc = false; try { execFileSync("git", ["merge-base", "--is-ancestor", MERGE_SHA, "HEAD"], { cwd: ROOT }); anc = true; } catch (err) {}
+  ok(anc, `the X2 merge commit ${MERGE_SHA.slice(0, 7)} is in this branch's history`);
+} else console.log("  (shallow checkout: the merge commit check runs where the history is complete)");
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

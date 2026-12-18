@@ -1,0 +1,621 @@
+// Members area (private beta): the shell shared by Profile, Weight and (allowlisted Habits testers only) Habits.
+//   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
+//   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
+//   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
+//   BMMembers.habitsAllowed(A)         true only for an existing allowlisted Habits tester on the test database
+// Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
+(function () {
+  // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
+  // are looked up when used, not now
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // pixel icons (8x8 art, drawn with crisp edges)
+  function px(d, size) { return '<svg viewBox="0 0 8 8" width="' + (size || 24) + '" height="' + (size || 24) + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
+  var ICON = {
+    profile: px("M3 0h2v1h1v2h-1v1h-2v-1h-1v-2h1zM3 1v2h2v-2zM1 5h6v1h1v2h-8v-2h1zM2 6v1h4v-1z"),
+    weight: px("M0 0h8v8h-8zM1 1v6h6v-6zM2 2h4v2h-4zM3 3h2v-1h-2z"),
+    habits: px("M0 1h6v1h-5v5h5v-3h1v4h-7zM7 0h1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h1v1h1v-1h1v-1h1v-1h1z"),
+    calc: px("M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"),
+    // a 12-pixel gear (clear teeth, open centre), drawn at 24px: 2 screen pixels per art pixel, so every tooth is even
+    gear: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM4 1h4v1h-4zM1 2h2v1h-2zM4 2h4v1h-4zM9 2h2v1h-2zM1 3h10v1h-10zM2 4h3v1h-3zM7 4h3v1h-3zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM2 7h3v1h-3zM7 7h3v1h-3zM1 8h10v1h-10zM1 9h2v1h-2zM4 9h4v1h-4zM9 9h2v1h-2zM4 10h4v1h-4zM4 11h4v1h-4z"/></svg>',
+    lock: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM3 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM9 4h1v1h-1zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h4v1h-4zM7 7h4v1h-4zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h5v1h-5zM7 9h4v1h-4zM1 10h10v1h-10zM1 11h10v1h-10z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+    chev: '<svg class="mb-chev" viewBox="0 0 12 18" aria-hidden="true"><path d="M3 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+    tick: '<svg class="mb-tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6e5eae"/><path d="M7.5 13.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
+    cal: px("M1 1h6v6h-6zM2 3v3h4v-3zM2 0h1v1h-1zM5 0h1v1h-1z", 24),
+    pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
+  };
+
+  // ---------- who may see Habits: an existing allowlisted tester, on the test database only ----------
+  var habitsAsk = null;
+  function habitsAllowed(A) {
+    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
+    var key = "bm.habitsOk." + A.user().id;
+    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
+    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.tester === true);
+      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+      return ok;
+    }, function () { return false; });
+    return habitsAsk;
+  }
+
+  // ---------- header + tab bar ----------
+  // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
+  // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
+  // tab bar and, on Habits, the same header as the other tabs. shell() confirms it once sign-in is known; unshell()
+  // takes it all back (signed out, another person, accounts off).
+  var SHELL = "bm.mbShell";
+  function tabFor(p) {
+    p = p || location.pathname;
+    return /^\/profile\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
+  }
+  var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
+    '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+  function header() {
+    var head = document.querySelector(".site-header");
+    if (!head && document.querySelector(".hb-top")) {     // Habits draws its own app header: members get the shared one
+      head = document.createElement("header"); head.className = "site-header mb-header";
+      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip">Test</span>';
+      document.body.insertBefore(head, document.body.firstChild);
+    }
+    if (head && !head.querySelector(".mb-gear")) {
+      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); g.innerHTML = ICON.gear;
+      head.appendChild(g);
+    }
+    return head;
+  }
+  // whose sign-in this browser holds right now, read straight from the sign-in library's storage (before it loads)
+  function sessionUid() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-[a-z0-9-]+-auth-token$/.test(k)) { var v = JSON.parse(localStorage.getItem(k) || "null"); var u = v && (v.user || (v.currentSession && v.currentSession.user)); if (u && u.id) return u.id; }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function early() {
+    var de = document.documentElement, s = null;
+    try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (!s || !s.uid) return;
+    // signed out, or someone else signed in (another tab, an expired session): nothing of the last person shows
+    if (sessionUid() !== s.uid) { forget(); de.classList.remove("mb-on", "mb-pre"); return; }
+    if (!de.classList.contains("mb-pre") && !de.classList.contains("mb-on")) {
+      // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
+      var on = window.BM_ACCOUNTS_ON, p = location.pathname;
+      if (on === undefined) on = !/^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
+      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
+      de.classList.add("mb-on", "mb-pre");
+    }
+    if (!de.classList.contains("mb-pre")) return;
+    // the page doesn't hide itself for the public fade-in: the member chrome and last view are already there
+    if (de.classList.contains("loading") && window.bloomShow) window.bloomShow();
+    header();
+    // the screen's content is its own layer in the page transition from the first frame (otherwise it sits under the
+    // sky's layer until the transition is over); the same name the site's other scripts give it
+    var mm = document.querySelector("main") || rootEl();
+    if (mm && !mm.style.viewTransitionName) { mm.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); mm.style.viewTransitionClass = "content"; }
+    var tab = tabFor();
+    if (tab && !bar) drawTabs(tab, s.n === 4);
+    if (growPending()) growStart();
+    if (!early.done) { early.done = 1; restore(s.uid); }
+  }
+  var habitsAsk = null;
+  function habitsAllowed(A) {
+    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
+    var key = "bm.habitsOk." + A.user().id;
+    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
+    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.tester === true);
+      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+      return ok;
+    }, function () { return false; });
+    return habitsAsk;
+  }
+  // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
+  // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
+  // once; this only picks the screen). Before the test database has the invite rule (migration 008), the answer is
+  // "member" so the preview keeps working; result.rule says which.
+  var memberAsk = {};
+  function memberAllowed(A, again) {
+    if (!A || !A.user || !A.user()) return Promise.resolve({ member: false, rule: true });
+    var uid = A.user().id;
+    if (again) delete memberAsk[uid];
+    if (!A.staging) return Promise.resolve({ member: true, rule: false });
+    memberAsk[uid] = memberAsk[uid] || A.client().then(function (c) { return c.rpc("member_me"); }).then(function (r) {
+      if (r && r.error) {
+        var missing = r.error.code === "PGRST202" || /could not find the function|does not exist/i.test(r.error.message || "") || r.status === 404;
+        var required = !!(window.BM_HABITS_ENV && window.BM_HABITS_ENV.membersRule);
+        return missing && !required ? { member: true, rule: false } : { member: false, rule: true, error: true };   // after 008: fail closed
+      }
+      return { member: !!(r && r.data && r.data.member), tester: !!(r && r.data && r.data.tester), rule: true };
+    }, function () { return { member: false, rule: true, error: true }; });
+    memberAsk[uid].then(function (m) { if (m.error) delete memberAsk[uid]; });
+    return memberAsk[uid];
+  }
+  // the screen an account that isn't (or is no longer) in the beta sees: the calculators stay free
+  function inviteOnly(root, error) {
+    unshell();
+    root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
+      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
+      (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
+      '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a><p class="mb-foot">The calculators are free for everyone.</p></section></div>';
+  }
+
+  var bar = null;
+  function remember(uid, n) { try { sessionStorage.setItem(SHELL, JSON.stringify({ uid: uid, n: n })); } catch (e) {} }
+  function shell(A, o) {
+    o = o || {};
+    var de = document.documentElement, uid = A && A.user && A.user() ? A.user().id : null;
+    var was = null; try { was = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (was && was.uid !== uid) { forget(); was = null; }  // someone else signed in on this tab: nothing of theirs stays
+    de.classList.add("mb-on"); de.classList.remove("mb-pre");
+    var head = header();
+    var back = head && head.querySelector(".mb-back");
+    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
+    if (back) {
+      if (o.back) { back.href = o.back; back.hidden = false; } else back.hidden = true;
+    }
+    var known = (bar && bar.dataset.n) ? +bar.dataset.n : was && was.n ? was.n : 3;
+    drawTabs(o.tab, known === 4);
+    if (uid) remember(uid, known);
+    habitsAllowed(A).then(function (ok) { drawTabs(o.tab, ok); if (uid) remember(uid, ok ? 4 : 3); });
+  }
+  function forget() {
+    try {
+      sessionStorage.removeItem(SHELL); sessionStorage.removeItem("bm.grow");
+      for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf(SNAP) === 0) sessionStorage.removeItem(k); }
+    } catch (e) {}
+  }
+  function unshell() {
+    var de = document.documentElement;
+    de.classList.remove("mb-on", "mb-pre");
+    if (bar) { bar.remove(); bar = null; }
+    document.querySelectorAll(".mb-hbtn, .mb-header").forEach(function (b) { b.remove(); });
+    release(true);
+    forget();
+  }
+  function drawTabs(tab, habits) {
+    var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
+    if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
+    tabs.push(["calc", "/", "Calculators", ICON.calc]);
+    if (!bar) { bar = document.createElement("nav"); bar.className = "mb-tabs ph-no-capture"; bar.setAttribute("aria-label", "Members"); document.body.appendChild(bar); }
+    if (bar.dataset.n === String(tabs.length) && bar.dataset.tab === String(tab)) return;
+    bar.dataset.n = tabs.length; bar.dataset.tab = tab;
+    // the page keeps the bar's real height (home indicator included) clear at the bottom, so the last row is reachable
+    var setH = function () { if (bar) document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); };
+    bar.innerHTML = tabs.map(function (t) {
+      var on = t[0] === tab;
+      return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
+    }).join("");
+    setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
+    // a tap registers once: the second tap on the way out does nothing
+    bar.onclick = function (e) {
+      var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
+      if (a.getAttribute("aria-current") === "page" && !location.search) { e.preventDefault(); return; }
+      if (bar.dataset.going) { e.preventDefault(); return; }
+      bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
+    };
+  }
+  window.addEventListener("pageshow", function (e) {
+    if (bar) delete bar.dataset.going;
+    // back/forward from the browser's page cache: if the account changed since, this page is someone else's; reload it
+    if (e.persisted && document.documentElement.classList.contains("mb-on")) {
+      var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (x) {}
+      if (!s || sessionUid() !== s.uid) { document.documentElement.style.visibility = "hidden"; location.reload(); }
+    }
+  });
+
+  // ---------- the screen stays until the next one is ready ----------
+  // Leaving a member screen keeps a copy of what it showed (this tab only, this person only). Coming back, that copy is
+  // shown at once while the real data loads, then replaced. A tap on one of its buttons in that moment is kept and
+  // made once on the real screen; links work as links. Signing out (or another person) clears every copy.
+  var SNAP = "bm.mbSnap:", ROOTS = "#profile, #tracker, #habits", held = null;
+  function rootEl() { return document.querySelector(ROOTS); }
+  function snapKey() { return SNAP + location.pathname + location.search; }
+  function capture() {
+    var r = rootEl(), de = document.documentElement;
+    if (!r || held || !de.classList.contains("mb-on") || !r.querySelector(".mb-page, .hb-main, .hb-wrap, main")) return;
+    var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
+    if (!s) return;
+    var copy = r.cloneNode(true);
+    // canvases (the room, characters) travel as pictures
+    var live = r.querySelectorAll("canvas"), dead = copy.querySelectorAll("canvas");
+    for (var i = 0; i < live.length && i < dead.length; i++) {
+      try {
+        var bx = live[i].getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
+        var small = document.createElement("canvas"); small.width = Math.max(1, Math.round(bx.width * k)); small.height = Math.max(1, Math.round(bx.height * k));
+        var cx = small.getContext("2d"); cx.imageSmoothingEnabled = false; cx.drawImage(live[i], 0, 0, small.width, small.height);
+        var img = document.createElement("img"); img.src = small.toDataURL(); img.alt = "";
+        img.className = live[i].className; img.setAttribute("style", (live[i].getAttribute("style") || "") + ";width:" + live[i].getBoundingClientRect().width + "px;height:" + live[i].getBoundingClientRect().height + "px");
+        dead[i].parentNode.replaceChild(img, dead[i]);
+      } catch (e) {}
+    }
+    copy.querySelectorAll("dialog, .mb-grow, .bm-toast").forEach(function (x) { x.remove(); });
+    var html = copy.innerHTML;
+    try { if (html.length < 900000) sessionStorage.setItem(snapKey(), JSON.stringify({ uid: s.uid, t: Date.now(), html: html })); else sessionStorage.removeItem(snapKey()); } catch (e) { try { sessionStorage.removeItem(snapKey()); } catch (x) {} }
+  }
+  window.addEventListener("pageswap", capture);
+  window.addEventListener("pagehide", capture);
+  function restore(uid) {
+    var r = rootEl(), snap = null; if (!r) return;
+    try { snap = JSON.parse(sessionStorage.getItem(snapKey()) || "null"); } catch (e) {}
+    if (!snap || snap.uid !== uid || Date.now() - snap.t > 30 * 60 * 1000) return;
+    r.innerHTML = snap.html; r.setAttribute("aria-busy", "true"); r.classList.add("mb-held");
+    held = { root: r, tap: null, uid: uid };
+    // one tap on a button while it's a copy: kept, then made on the real screen
+    held.onTap = function (e) {
+      var b = e.target.closest && e.target.closest("button, [role=button], input, select, textarea");
+      if (!b || !r.contains(b)) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!held.tap) held.tap = tapKey(b);
+    };
+    r.addEventListener("click", held.onTap, true);
+    held.mo = new MutationObserver(function () { release(false); });
+    held.mo.observe(r, { childList: true });
+    // the copy's card starts the grow on the next frame (starting it before the page's first frame stopped the
+    // browser's page transition); until then the card waits unseen under the leaving page
+    var card = r.querySelector("#mb-wcard, #mb-wchart");
+    if (card && run && !run.done) growIn(card.id === "mb-wchart" ? "weight" : "profile", card);
+  }
+  function tapKey(b) {
+    var k = { tag: b.tagName, attrs: {} };
+    ["data-act", "data-date", "data-mode", "data-range", "data-demo", "data-id", "data-h", "name", "value"].forEach(function (a) { if (b.hasAttribute(a)) k.attrs[a] = b.getAttribute(a); });
+    k.text = (b.textContent || "").trim().slice(0, 40);
+    return k;
+  }
+  function release(drop) {
+    if (!held) return;
+    var h = held; held = null;
+    h.mo.disconnect(); h.root.removeEventListener("click", h.onTap, true);
+    h.root.removeAttribute("aria-busy"); h.root.classList.remove("mb-held");
+    if (drop || !h.tap) return;
+    setTimeout(function () {
+      var A = window.BMAuth;
+      if (!A || !A.user || !A.user() || A.user().id !== h.uid) return;   // never replay a tap for another account                              // after the page's own handlers have drawn the real screen
+      var sel = h.tap.tag.toLowerCase() + Object.keys(h.tap.attrs).map(function (a) { return "[" + a + '="' + String(h.tap.attrs[a]).replace(/"/g, '\\"') + '"]'; }).join("");
+      var hit = Array.prototype.filter.call(h.root.querySelectorAll(sel), function (x) { return (x.textContent || "").trim().slice(0, 40) === h.tap.text; })[0] || h.root.querySelector(sel);
+      if (hit && !hit.disabled) hit.click();
+    }, 0);
+  }
+  // pages ask before drawing a "loading" placeholder: while the copy is up, it stays
+  function holding(r) { return !!held && (!r || held.root === r); }
+
+  // a save that already shows on screen (checkmark, value, Edit) is said once to screen readers, with no toast on top
+  var live = null;
+  function announce(msg) {
+    if (!live) { live = document.createElement("p"); live.className = "sr-only"; live.setAttribute("role", "status"); document.body.appendChild(live); }
+    live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 60);
+  }
+
+  // ---------- bottom sheet ----------
+  function sheet(html, o) {
+    o = o || {};
+    var d = document.createElement("dialog");
+    d.className = "mb-sheet ph-no-capture" + (o.cls ? " " + o.cls : "");
+    d.setAttribute("aria-labelledby", "mb-sh-" + (++sheetN));
+    d.innerHTML = '<div class="mb-grab" aria-hidden="true"></div><div class="mb-sheethead"><h2 id="mb-sh-' + sheetN + '">' + esc(o.title || "") + '</h2>' +
+      '<button type="button" class="mb-x" data-mb="close" aria-label="Close">' + ICON.close + "</button></div>" + html;
+    document.body.appendChild(d);
+    var opener = document.activeElement, closing = false;
+    function close(val) {
+      if (closing) return; closing = true;
+      d.classList.remove("mb-in"); d.classList.add("mb-out");
+      setTimeout(function () { d.close(); d.remove(); if (opener && opener.focus && document.contains(opener)) opener.focus(); if (o.onClose) o.onClose(val); }, reduced ? 0 : 600);
+    }
+    d.addEventListener("click", function (e) {
+      if (e.target === d) return close();                // tap outside the panel
+      var b = e.target.closest && e.target.closest("[data-mb='close']"); if (b) close();
+    });
+    d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+    d.showModal(); d.classList.add("mb-in");
+    return { el: d, close: close };
+  }
+  var sheetN = 0;
+
+  // ---------- the weigh-in sheet ----------
+  // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
+  function logWeight(o) {
+    var openedBy = o.A && o.A.user && o.A.user() ? o.A.user().id : null;   // the account this sheet belongs to
+    var P = window.BMProfile, S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
+    var last = S.entries.length ? S.entries[S.entries.length - 1] : null;
+    var start = existing ? existing.weight : last ? (last.unit === unit ? last.weight : P.toUnit(last.weight, last.unit, unit)) : "";
+    var mode = existing ? "edit" : o.mode || "log";
+    var title = mode === "edit" ? "Edit weigh-in" : mode === "first" ? "Your first weigh-in" : "Log weight";
+    function dayWords(iso) {
+      var d = new Date(iso + "T12:00:00"), t = P.todayISO(), lab = P.day(d);
+      return iso === t ? "Today, " + lab : lab;
+    }
+    var html = '<form class="mb-logform" novalidate>' +
+      '<label class="mb-daterow">' + ICON.cal + '<span>Date</span><span class="mb-dv"><span class="mb-dtext">' + esc(dayWords(date)) + "</span>" + ICON.chev + "</span>" +
+      '<input type="date" name="date" value="' + esc(date) + '" max="' + esc(P.todayISO()) + '" aria-label="Date"></label>' +
+      '<div class="mb-wl"><span id="mb-wlab">Weight</span><div class="mb-seg" role="group" aria-label="Units">' +
+      '<button type="button" data-u="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-u="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
+      '<div class="mb-step"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><label><input name="w" type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-labelledby="mb-wlab" value="' +
+      (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '" placeholder="0.0"><span class="mb-u">' + unit + '</span></label><button type="button" data-step="1" aria-label="Increase">+</button></div>' +
+      '<div class="mb-nl"><label for="mb-note">Note</label><small>Optional</small></div>' +
+      '<input id="mb-note" class="mb-note-in" name="note" maxlength="280" autocomplete="off" placeholder="Add a note…" value="' + esc(existing ? existing.note || "" : "") + '">' +
+      '<p class="mb-err" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
+      (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(P.day(new Date(date + "T12:00:00"))) + ".</p>" : "") +
+      '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(P.day(new Date(date + "T12:00:00"))) + " weigh-in" : "Save weigh-in") + "</button>" +
+      (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del">Delete entry</button></p>' :
+        '<p class="mb-foot mb-keep">Adds this entry to ' + (o.name ? esc(o.name) + "&rsquo;s" : "your") + " logbook</p>") + "</form>";
+    var sh = sheet(html, { title: title, cls: "mb-logsheet" }), d = sh.el, f = d.querySelector("form"), busy = false;
+    var w = f.querySelector('input[name="w"]');
+    if (!reduced) setTimeout(function () { w.focus({ preventScroll: true }); }, 380);
+    function setUnit(u) {
+      if (u === unit) return;
+      var v = parseFloat(w.value); if (v > 0) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
+      unit = u; f.querySelector(".mb-u").textContent = u;
+      f.querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.u === u ? "true" : "false"); });
+    }
+    function refreshForDate(iso) {
+      date = iso; f.querySelector(".mb-dtext").textContent = dayWords(iso);
+      var e = S.find(iso);
+      var btn = f.querySelector('button[type="submit"]');
+      if (e) { w.value = (+e.weight).toFixed(1); setUnit(e.unit); f.note.value = e.note || ""; btn.textContent = "Update " + P.day(new Date(iso + "T12:00:00")) + " weigh-in"; }
+      else btn.textContent = "Save weigh-in";
+    }
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b) return;
+      if (b.dataset.u) setUnit(b.dataset.u);
+      if (b.dataset.step) {
+        var v = parseFloat(w.value); if (!(v > 0)) v = last ? +last.weight : unit === "kg" ? 80 : 180;
+        w.value = Math.max(1, Math.round((v + 0.1 * +b.dataset.step) * 10) / 10).toFixed(1);
+      }
+      if (b.dataset.act === "del") {
+        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + P.day(new Date(date + "T12:00:00")); return; }
+        b.disabled = true;
+        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
+        S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
+          function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+      }
+    });
+    f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;                                  // one write per tap
+      var v = parseFloat(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
+      if (!(v > 0 && v < 1500)) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
+      if (date > P.todayISO()) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
+      if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. This weigh-in wasn’t saved; reload the page."; return; }
+      busy = true; btn.disabled = true; err.hidden = true;
+      var prev = S.find(date);
+      var entry = { date: date, weight: Math.round(v * 10) / 10, unit: unit, note: f.note.value.trim(), tags: prev ? prev.tags : [] };
+      S.upsert(entry).then(function (saved) {
+        sh.close();
+        if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
+      }, function () {
+        busy = false; btn.disabled = false;
+        err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
+        btn.textContent = "Try again";
+        var keep = f.querySelector(".mb-keep"); if (keep) keep.textContent = "Your entry is still here while this form is open.";
+      });
+    });
+    return sh;
+  }
+
+  // ---------- the small chart grows into Weight, and back (mockup 49, fixes page 2) ----------
+  // One card frame (one background, border and shadow) moves from the card being left to the card arriving, on one
+  // 860 ms clock with 6t^5-15t^4+10t^3. The 30-day trend is the same line on both screens: each day's point moves in
+  // screen pixels from where it was to where it lands, with its soft fill down to the plot's floor, a stroke of fixed
+  // width and a round end dot, at full strength the whole way. Only the details fade: the leaving card's over
+  // 0-400 ms, the arriving card's over 450-950 ms (3t^2-2t^3). At the end the frame and line sit exactly on the real
+  // card, which takes over in the same frame. When the two lines don't cover the same days (another range on Weight,
+  // missing days), nothing pretends to match: the frame moves and the details cross-fade.
+  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950, END = 1700;
+  function boxOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
+  function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function lerp(a, b, e) { return a + (b - a) * e; }
+  function rgb(c) { var m = String(c).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function mix(a, b, e) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(lerp(a[i], b[i], e)); }).join(",") + ")"; }
+  // the trend line of a card, in screen pixels: points by date, the fill's floor, stroke, end dot and colours
+  function lineOf(card) {
+    var path = card.querySelector("path[data-pts]"); if (!path || !path.getScreenCTM) return null;
+    var M = path.getScreenCTM(); if (!M) return null;
+    var raw; try { raw = JSON.parse(path.getAttribute("data-pts")); } catch (e) { return null; }
+    var P = function (x, y) { return [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f]; };
+    var pts = raw.map(function (q) { var p = P(q[1], q[2]); return [q[0], p[0], p[1]]; });
+    var base = P(0, +path.getAttribute("data-base"))[1];
+    var cs = getComputedStyle(path), fill = card.querySelector(".mb-spark .f, .wc-under"), dot = card.querySelector(".mb-sparkdot, .wc-end");
+    var sw = parseFloat(cs.strokeWidth) || 3; if (cs.vectorEffect !== "non-scaling-stroke") sw *= Math.abs(M.d) || 1;
+    var dr = 4; if (dot) { var b = dot.getBoundingClientRect(); dr = Math.max(2, Math.min(b.width, b.height) / 2); }
+    var dc = dot ? (dot instanceof SVGElement ? getComputedStyle(dot).fill : getComputedStyle(dot).backgroundColor) : cs.stroke;
+    return { pts: pts, base: base, sw: sw, dr: dr, line: rgb(cs.stroke), fill: rgb(fill ? getComputedStyle(fill).fill : "rgb(236,233,251)"), dot: rgb(dc) };
+  }
+  // a smooth curve through [x, y] points (the same monotone cubic both charts draw, so the ends match exactly)
+  function curve(p) {
+    var n = p.length, f = function (v) { return v.toFixed(2); };
+    if (n < 3) return p.map(function (q, i) { return (i ? "L" : "M") + f(q[0]) + " " + f(q[1]); }).join("");
+    var dx = [], m = [], t = [], i;
+    for (i = 0; i < n - 1; i++) { dx.push(p[i + 1][0] - p[i][0]); m.push((p[i + 1][1] - p[i][1]) / (dx[i] || 1)); }
+    t.push(m[0]);
+    for (i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    t.push(m[n - 2]);
+    var d = "M" + f(p[0][0]) + " " + f(p[0][1]);
+    for (i = 0; i < n - 1; i++) { var h = dx[i] / 3; d += "C" + f(p[i][0] + h) + " " + f(p[i][1] + t[i] * h) + " " + f(p[i + 1][0] - h) + " " + f(p[i + 1][1] - t[i + 1] * h) + " " + f(p[i + 1][0]) + " " + f(p[i + 1][1]); }
+    return d;
+  }
+  // the same days on both lines, in order, or null
+  function matched(a, b) {
+    if (!a || !b || a.pts.length !== b.pts.length || a.pts.length < 2) return null;
+    for (var i = 0; i < a.pts.length; i++) if (a.pts[i][0] !== b.pts[i][0]) return null;
+    return true;
+  }
+  var marked = null, run = null;                          // the card on this page now; the motion in progress
+  function snapshotOf(card) {                             // the card's markup without its own trend (the shared line)
+    var c = card.cloneNode(true); c.removeAttribute("id");
+    c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
+    return c.outerHTML.slice(0, 80000);
+  }
+  function growMark(kind, card, plot) {
+    if (!card) return;
+    var first = !marked; marked = { kind: kind, card: card };
+    if (!first) return;
+    function save() {
+      var m = marked; if (!m || !m.card.isConnected) return;
+      var g;
+      if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
+      else {
+        var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;  // scrolled away: no grow
+        g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), html: snapshotOf(m.card) };
+      }
+      try { sessionStorage.setItem(GROW, JSON.stringify(g)); } catch (e) {}
+    }
+    window.addEventListener("pageswap", save);
+    window.addEventListener("pagehide", save);            // browsers without page-swap events
+  }
+  function hideLine(el) { el.querySelectorAll(".mb-spark .l, .mb-spark .f, .mb-sparkdot, .wc-trend2, .wc-under, .wc-end").forEach(function (x) { x.style.visibility = "hidden"; }); }
+  // The layer has to exist before the page's first frame to be its own layer in the page transition, so it's made as
+  // soon as a grow is on its way (early()), and filled when the card is there.
+  function growLayer() {
+    var l = document.querySelector(".mb-growlayer");
+    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
+    return l;
+  }
+  function growPending() {
+    var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); } catch (e) {}
+    return !!(g && g.uid && g.uid === sessionUid() && Date.now() - g.t < 4000 && !reduced && g.kind !== tabFor());   // the same person's card only
+  }
+  // The frame starts where the leaving card was, from the arriving page's first frame (growStart, called by early()),
+  // and waits there with the leaving card's details until this page's card exists; then the one clock starts.
+  function growStart() {
+    if (run || !growPending()) return null;
+    var g = null; try { g = JSON.parse(sessionStorage.getItem(GROW) || "null"); sessionStorage.removeItem(GROW); } catch (e) {}
+    var kind = tabFor(); if (!g || !g.card || !(g.card.w > 0) || kind !== "weight" && kind !== "profile" || /[?&]view=/.test(location.search)) return null;
+    var from = g.card, NS = "http://www.w3.org/2000/svg";
+    var ov = document.createElement("div"); ov.className = "mb-grow"; ov.setAttribute("aria-hidden", "true");
+    var under = document.createElementNS(NS, "svg"); under.setAttribute("class", "mb-grow-under");
+    var area = document.createElementNS(NS, "path"); under.appendChild(area);
+    var old = document.createElement("div"); old.className = "mb-grow-old wt-member"; old.innerHTML = g.html || "";
+    var oc = old.firstElementChild; if (oc) { oc.style.margin = "0"; oc.style.width = from.w + "px"; }
+    // arriving at Weight: its own "logged today" row is above the card, so the leaving card's copy of it isn't shown
+    if (kind === "weight") old.querySelectorAll(".mb-logged").forEach(function (x) { x.style.visibility = "hidden"; });
+    var nu = document.createElement("div"); nu.className = "mb-grow-new wt-member";
+    ov.appendChild(under); ov.appendChild(old); ov.appendChild(nu);
+    var top = document.createElementNS(NS, "svg"); top.setAttribute("class", "mb-grow-line"); top.setAttribute("aria-hidden", "true");
+    var ln = document.createElementNS(NS, "path"), dt = document.createElementNS(NS, "circle"); top.appendChild(ln); top.appendChild(dt);
+    var layer = growLayer(); layer.appendChild(ov); layer.appendChild(top);
+    document.documentElement.classList.add("mb-gin");    // the arriving screen's details wait (they reveal on the clock)
+    run = { kind: kind, waiting: true, t: Date.now(), layer: layer, from: from, to: from, src: g.line, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false, reveal: [] };
+    if (g.line) { run.match = true; run.dst = g.line; }   // until the target is known, the line sits where it was
+    frame(0);
+    run.match = false;
+    setTimeout(function () { if (run && run.waiting) finish(); }, 3500);   // the screen never came: no frame left behind
+    window.addEventListener("pagehide", function () { if (run && !run.done) finish(); }, { once: true });
+    return run;
+  }
+  function growIn(kind, card) {
+    if (!card) return;
+    if (!run || run.done) { if (!growPending()) return; growStart(); }
+    if (!run || run.kind !== kind) return;
+    adopt(card);
+    if (run.waiting) {
+      run.waiting = false;
+      // the one clock: an animation on the frame (so slowed-down replays and the page's timeline apply to all of it)
+      run.clock = run.ov.animate([{ opacity: 1 }, { opacity: 1 }], { duration: END, fill: "forwards" });
+      var tick = function () {
+        if (!run || run.done) return;
+        var ms = +run.clock.currentTime || 0; frame(ms);
+        if (ms >= END || run.clock.playState === "finished" || (ms >= IN_B && run.reveal.every(function (x) { return x.at != null && ms - x.at >= 500; }))) finish(); else requestAnimationFrame(tick);
+      };
+      frame(0); requestAnimationFrame(tick);
+    }
+  }
+  function adopt(card) {                                  // take over this card as the target (first time, or the real one)
+    if (!run) return;
+    if (run.card && run.card !== card) run.card.style.opacity = "";
+    run.card = card; run.to = boxOf(card); run.dst = lineOf(card);
+    run.match = !!(run.src && run.dst && matched(run.src, run.dst));
+    if (!run.match && run.src) run.src = run.src;        // kept: a quiet cross-fade uses the details only
+    card.style.opacity = "0";                             // still takes taps; shown again in the frame the overlay goes
+    var c = card.cloneNode(true); c.removeAttribute("id"); c.style.opacity = ""; c.style.margin = "0"; c.style.width = run.to.w + "px";
+    c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
+    if (run.match) hideLine(c);
+    run.nu.innerHTML = ""; run.nu.appendChild(c);
+    if (run.match) hideLine(run.old);
+    run.top.style.display = run.match ? "" : "none"; run.area.parentNode.style.display = run.match ? "" : "none";
+    // the rest of the arriving screen: each piece fades in over 500 ms from 450 ms, but only once the moving card
+    // has cleared it (the room and the name wait for the card to pass)
+    var page = card.closest(".mb-page"), was = run.reveal; run.reveal = [];
+    if (page) Array.prototype.forEach.call(page.children, function (el, i) {
+      if (el === card || el.contains(card)) return;
+      var r = el.getBoundingClientRect();
+      run.reveal.push({ el: el, box: { x: r.left, y: r.top, w: r.width, h: r.height }, at: was[i] ? was[i].at : null });
+    });
+  }
+  function frame(ms) {
+    var r = run, e = ease5(ms / D), a = r.from, b = r.to || r.from;
+    var box = { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), w: lerp(a.w, b.w, e), h: lerp(a.h, b.h, e) };
+    var st = r.ov.style;
+    st.transform = "translate(" + box.x.toFixed(2) + "px," + box.y.toFixed(2) + "px)"; st.width = box.w.toFixed(2) + "px"; st.height = box.h.toFixed(2) + "px";
+    r.old.style.opacity = String(1 - ease3(ms / FADE_OUT));
+    r.nu.style.opacity = String(ease3((ms - IN_A) / (IN_B - IN_A)));
+    r.nu.style.transform = "translate(" + (b.x - box.x).toFixed(2) + "px," + (b.y - box.y).toFixed(2) + "px)";
+    var cur = { box: box, line: null };
+    if (r.match) {
+      var S = r.src, T = r.dst, pts = S.pts.map(function (p, i) { return [p[0], lerp(p[1], T.pts[i][1], e), lerp(p[2], T.pts[i][2], e)]; });
+      var xy = pts.map(function (p) { return [p[1], p[2]]; }), base = lerp(S.base, T.base, e), d = curve(xy);
+      var first = xy[0], last = xy[xy.length - 1], sw = lerp(S.sw, T.sw, e), dr = lerp(S.dr, T.dr, e);
+      r.area.setAttribute("d", d + "L" + last[0].toFixed(2) + " " + base.toFixed(2) + "L" + first[0].toFixed(2) + " " + base.toFixed(2) + "Z");
+      r.area.setAttribute("fill", mix(S.fill, T.fill, e));
+      r.area.setAttribute("transform", "translate(" + (-box.x - 1).toFixed(2) + " " + (-box.y - 1).toFixed(2) + ")");   // inside the 1 px border
+      r.ln.setAttribute("d", d); r.ln.setAttribute("stroke", mix(S.line, T.line, e)); r.ln.setAttribute("stroke-width", sw.toFixed(2));
+      r.dt.setAttribute("cx", last[0].toFixed(2)); r.dt.setAttribute("cy", last[1].toFixed(2)); r.dt.setAttribute("r", dr.toFixed(2)); r.dt.setAttribute("fill", mix(S.dot, T.dot, e));
+      cur.line = { pts: pts, base: base, sw: sw, dr: dr, line: S.line.map(function (v, i) { return lerp(v, T.line[i], e); }), fill: S.fill.map(function (v, i) { return lerp(v, T.fill[i], e); }), dot: S.dot.map(function (v, i) { return lerp(v, T.dot[i], e); }) };
+    }
+    r.cur = cur;
+    (r.reveal || []).forEach(function (x) {
+      if (x.at == null && ms >= IN_A) {
+        var o = box.x < x.box.x + x.box.w && x.box.x < box.x + box.w && box.y < x.box.y + x.box.h && x.box.y < box.y + box.h + 6;
+        if (!o) x.at = ms;
+      }
+      x.el.style.opacity = x.at == null ? "0" : String(ease3((ms - x.at) / 500));
+    });
+    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
+  }
+  function finish() {
+    var r = run; if (!r || r.done) return;
+    r.done = true;
+    if (r.card) r.card.style.opacity = "";                // same frame: the real card where the overlay was
+    (r.reveal || []).forEach(function (x) { x.el.style.opacity = ""; });
+    document.documentElement.classList.remove("mb-gin");
+    r.layer.innerHTML = "";
+    run = null;
+  }
+
+  // ---------- the calculator directory (home page, mockup 9): the eight tools stay together; members get My tools ----------
+  function homeTools(A) {
+    var tiles = document.querySelector("main.home .tiles");
+    if (!tiles) return;
+    var box = document.querySelector(".mb-mytools");
+    if (!A || !A.enabled) { if (box) box.remove(); unshell(); return; }
+    if (A.known && !A.known()) return;                    // sign-in not known yet: keep what's on screen
+    if (!A.user || !A.user()) { if (box) box.remove(); unshell(); return; }
+    memberAllowed(A).then(function (m) { if (!m.member) { if (box) box.remove(); box = null; unshell(); return; } homeMember(A); });
+  }
+  function homeMember(A) {
+    var tiles = document.querySelector("main.home .tiles"), box = document.querySelector(".mb-mytools");
+    shell(A, { tab: "calc" });
+    function draw(habits) {
+      if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
+      box.innerHTML = '<div class="mb-kline"><h2 class="mb-k">My tools</h2><span class="mb-small">Free with an account</span></div><div class="mb-mtgrid">' +
+        '<a class="mb-mt" href="/trending-weight-tracker/">' + ICON.weight.replace('width="24" height="24"', 'width="16" height="16"') + "<span>Weight</span>" + ICON.chev + "</a>" +
+        (habits ? '<a class="mb-mt" href="/habits/">' + ICON.habits.replace('width="24" height="24"', 'width="16" height="16"') + "<span>Habits</span>" + ICON.chev + "</a>" : "") + "</div>";
+    }
+    draw(false);
+    habitsAllowed(A).then(function (ok) { if (ok) draw(true); });
+  }
+  if (document.querySelector("main.home .tiles")) {
+    var onA = function () { homeTools(window.BMAuth); };
+    if (window.BMAuth) onA(); else document.addEventListener("bm:auth-ready", onA, { once: true });
+    document.addEventListener("bm:auth-change", onA);
+  }
+
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  early();
+})();
