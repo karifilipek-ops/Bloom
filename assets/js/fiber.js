@@ -186,9 +186,6 @@
     range.textContent = g(p.low) + "\u2013";
     range.appendChild(document.createElement("wbr"));
     range.appendChild(document.createTextNode(g(p.high)));
-    $("r-cal").textContent = B.fmt(kcal);
-    $("r-cal-k").textContent = est ? "Est. current calorie intake" : "Calories used";
-    $("r-cal-s").textContent = est ? "If you think you\u2019re eating more or less than this, adjust the number above" : "Your average day";
 
     // Optimal range graphic: the range fills the middle 60% of the track, so both ends and a marker sitting
     // exactly on either end stay clear of the panel's edges. The marker sits at (target - low) / (high - low).
@@ -213,11 +210,11 @@
     if (p.aboveEvidence) high.textContent = "Your target is above 40\u00a0g a day. There\u2019s less research on intakes this high, so treat it as a planning number, not a proven best amount.";
     var basis = $("r-basis");
     if (est) {                                             // the equation's name never splits at its dash
-      basis.textContent = "Based on an estimated maintenance of " + B.fmt(kcal) + "\u00a0calories a day (";
+      basis.textContent = "Based on an estimated current intake of " + B.fmt(kcal) + "\u00a0calories a day (";
       var name = document.createElement("span");
       name.className = "fb-nw"; name.textContent = "Mifflin\u2013St\u00a0Jeor";
       basis.appendChild(name);
-      basis.appendChild(document.createTextNode(", " + ACT_NAME[est] + "). If you\u2019re cutting or bulking, enter the calories you actually eat instead."));
+      basis.appendChild(document.createTextNode(", " + ACT_NAME[est] + "). If you think you\u2019re eating more or less than this, switch to Enter calories and put in your own number."));
     } else basis.textContent = "Based on " + cal(kcal) + " a day.";
     B.show(results);
   }
