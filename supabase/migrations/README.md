@@ -18,6 +18,7 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261204000000 | 20261204000000_weight_tracker.sql | existing | Weight log notes, tags and edit time; the tracker's goal settings on profiles |
 | 20261219000000 | 20261219000000_weight_log_guards.sql | W9 | weight_log_date_guard: refuses weigh-ins dated after tomorrow (UTC), 23514 with hint logged_on_future; the only weight_log date trigger |
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
+| 20261220000100 | 20261220000100_ops.sql | X4 | ops schema (client errors, heartbeats, refused calls, alerts), ops.ops_check/ops.ops_retention, and the four service-role entry points public.ops_report/ops_heartbeat/ops_unauth_hit/ops_health |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
