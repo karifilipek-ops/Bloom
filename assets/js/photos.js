@@ -364,6 +364,7 @@
         });
       });
     }).catch(function (e) {
+      window.BMReport && window.BMReport("photo_upload", { stage: "upload", status: e && e.status, code: e && e.code });
       if (made.length && cRef) bucket(cRef).remove(made).catch(function () {});        // nothing half-saved
       throw e;
     });
@@ -405,7 +406,7 @@
       S.photos = S.photos.filter(function (p) { return ids.indexOf(p.id) < 0; });
       if (last) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
       closeSheet(true); render(); A.toast("Deleted.");
-    }).catch(function () { d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
+    }).catch(function (e) { window.BMReport && window.BMReport("photo_delete", { stage: "delete", status: e && e.status }); d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
   }
 
   // ---------- adjust (position by dragging the photo, size and rotation sliders) ----------
