@@ -156,14 +156,32 @@ const DIGEST = runBlock("Write the digest");
     ok(!g.calls.some((c) => /issue (comment|create|close)/.test(c)), "all checks passing with no open issue: nothing posted");
 
     console.log("- digest");
+    // staging.json is a REAL /api/health detail (tests/ops/fixtures/ops-health.json, written and shape-checked by
+    // tests/ops/api.test.mjs against public.ops_health()), with one '@' string added to prove it is dropped.
+    const FIX = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "ops-health.json"), "utf8"));
+    const live = JSON.parse(JSON.stringify(FIX));
+    live.top_errors = [...live.top_errors, { count: 1, kind: "error", message: "mail me@x.com", path: "/" }];
+    live.habits = { ...(live.habits || {}), mode: "testers", push_enabled: true };
     fs.writeFileSync(path.join(tmp, "production.json"), '{"_note":"no health secret set"}');
-    fs.writeFileSync(path.join(tmp, "staging.json"), JSON.stringify({ ok: true, environment: "staging", reasons: [], client_errors_1h: 3, alerts: [{ key: "backlog" }],
-      top_errors: [{ count: 4, kind: "error", message: "x is not defined", path: "/habits/" }, { count: 1, kind: "error", message: "mail me@x.com", path: "/" }],
-      habits: { mode: "testers", push_enabled: true } }));
+    fs.writeFileSync(path.join(tmp, "staging.json"), JSON.stringify(live));
     const d = await bash(DIGEST, { GITHUB_STEP_SUMMARY: path.join(tmp, "summary"), RUN_URL: "https://run/2", PRODUCTION_LIVE: "" });
     const md = fs.existsSync(path.join(tmp, "digest.md")) ? fs.readFileSync(path.join(tmp, "digest.md"), "utf8") : "";
-    ok(d.status === 0 && /### staging/.test(md) && /client_errors_1h: 3/.test(md), "the digest renders the staging health numbers");
-    ok(/x is not defined/.test(md) && /open alerts: backlog/.test(md) && /Habits: mode testers/.test(md), "top errors, open alerts and the Habits section appear");
+    ok(d.status === 0 && /### staging/.test(md) && md.includes(`client_errors_1h: ${FIX.client_errors_1h}`), "the digest renders the staging health numbers");
+    // Every field the digest reads must be one the real response has (no drift between the digest and ops_health()).
+    const known = JSON.parse((DIGEST.match(/const KNOWN = (\[[^\]]*\])/) || [, "[]"])[1].replace(/\s+/g, " "));
+    const skip = JSON.parse("[" + ((DIGEST.match(/const SKIP = new Set\(\[([^\]]*)\]\)/) || [, ""])[1]) + "]");
+    const reads = [...new Set([...DIGEST.matchAll(/\bd\.([a-z_]+)/g)].map((m) => m[1]))].filter((k) => k !== "_note");
+    const missing = [...known, ...skip, ...reads].filter((k) => !(k in FIX));
+    ok(known.length > 5 && reads.length > 3 && missing.length === 0, "every field the digest reads is in the real ops_health() response" + (missing.length ? " (missing: " + missing.join(", ") + ")" : ""));
+    const unread = Object.keys(FIX).filter((k) => !known.includes(k) && !skip.includes(k));
+    const lost = unread.filter((k) => (FIX[k] !== null && typeof FIX[k] === "object") || !md.includes(`- ${k}: `));
+    ok(lost.length === 0, "every key of the real response is listed, deliberately skipped, or printed as a plain number" + (lost.length ? " (lost: " + lost.join(", ") + ")" : ""));
+    ok(FIX.top_errors.length && md.includes(FIX.top_errors[0].message) && md.includes(`| ${FIX.top_errors[0].count} | ${FIX.top_errors[0].kind} |`), "top errors appear (count, kind, message, path)");
+    ok(FIX.open_alerts.length && md.includes("open alerts: " + FIX.open_alerts.map((a) => a.key).join(", ")), "open alerts come from open_alerts");
+    const cspKey = Object.keys(FIX.csp_by_directive)[0];
+    ok(cspKey && md.includes(`${cspKey} ${FIX.csp_by_directive[cspKey]}`), "CSP reports by directive and origin appear");
+    ok(md.includes(`storage_pct: ${FIX.storage_pct}`), "storage % appears");
+    ok(/Habits: .*mode testers/.test(md), "the Habits section appears");
     ok(!md.includes("@"), "no string containing '@' reaches the digest");
     ok(/pre-launch: expected/.test(md), "production without a secret before launch is noted, not treated as an error");
   } catch (e) {
