@@ -744,7 +744,9 @@
     h += '<table class="wt-table"><tbody>' + list.slice(0, 8).map(function (e) {
       return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + "</td></tr>";
     }).join("") + (list.length > 8 ? '<tr><td colspan="3">… +' + (list.length - 8) + "</td></tr>" : "") + "</tbody></table>";
-    if (imp.skipped) h += '<p class="pf-note">' + esc(C.importSkipped(imp.skipped)) + "</p>";
+    // lines that couldn't be read, plus weights outside the one weight rule for the chosen unit (importEntries drops them)
+    var skip = imp.skipped + imp.rows.filter(function (p) { return !V.validWeight(p.w, imp.unit); }).length;
+    if (skip) h += '<p class="pf-note">' + esc(C.importSkipped(skip)) + "</p>";
     return h + '<div class="pf-btns"><button type="button" class="pf-mini pf-primary" data-act="import">' + esc(C.importSave(list.length)) + '</button><button type="button" class="pf-mini" data-act="import-cancel">' + esc(C.cancel) + "</button></div></div>";
   }
 

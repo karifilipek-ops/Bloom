@@ -492,6 +492,19 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  {
+    // CSV import: a weight outside the one weight rule (lb 44-1,499.9) is counted as skipped, never dropped silently
+    const m = await member(b, { seed: "established" }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await p.fill("#wt-paste", [day(40) + ", 180", day(41) + ", 2000", day(42) + ", 30", "not a weigh-in"].join("\n"));
+    await p.click("[data-act=parse]"); await sleep(500);
+    const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+    ok(/3 lines couldn.t be read and will be skipped/.test(pv) && /Import 1 weigh-in(?!s)/.test(pv),
+      "CSV import: 2,000 lb and 30 lb are counted with the unreadable line (3 skipped, 1 to import): " + (pv.match(/\d+ lines? couldn.t[^.]*|Import \d+ weigh-ins?/g) || []).join(" | "));
+    ok(!m.errors.length, "CSV import: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
 
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
