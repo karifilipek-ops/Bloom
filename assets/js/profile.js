@@ -510,7 +510,7 @@
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="#download" data-act="export" role="button">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</a></div>" +
+      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button></div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
@@ -553,7 +553,9 @@
         saved_results: every("saved_results", ["id"]),
         weight_log: every("weight_log", ["logged_on"]),
         health_consents: maybe(one("health_consents")),
-        photo_consents: maybe(one("photo_consents"))
+        photo_consents: maybe(one("photo_consents")),
+        // XP for weigh-ins, measurements and the profile is earned by every account, Habits or not
+        habit_xp_rewards: maybe(every("habit_xp_rewards", ["kind", "period"]))
       };
       if (A.photos) {
         jobs.body_measurements = every("body_measurements", ["measured_on", "id"]);
@@ -561,10 +563,14 @@
         jobs.progress_photos = every("progress_photos", ["id"]);
       }
       if (h) {
+        jobs.habit_settings = maybe(one("habit_settings").then(function (x) { return x[0] || null; }));
         jobs.habits = every("habits", ["id"]);
+        jobs.habit_revisions = every("habit_revisions", ["habit_id", "effective_from"]);
         jobs.habit_entries = every("habit_entries", ["habit_id", "local_date"]);
+        jobs.habit_week_pauses = every("habit_week_pauses", ["habit_id", "week_start"]);
         jobs.habit_xp_accounts = maybe(one("habit_xp_accounts"));
         jobs.habit_xp_awards = maybe(every("habit_xp_awards", ["habit_id", "local_date"]));
+        jobs.habit_xp_weeks = maybe(every("habit_xp_weeks", ["week_start"]));
       }
       var names = Object.keys(jobs);
       return Promise.all(names.map(function (k) { return jobs[k]; })).then(function (vals) {
