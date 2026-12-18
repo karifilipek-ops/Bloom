@@ -118,6 +118,9 @@
   if (window.BM_ACCOUNTS_ON) CALCULATORS.push(["/trending-weight-tracker/", "Trending Weight Tracker"]);   // launches with accounts
   // Anything marked data-accounts (e.g. the tracker's home page tile) appears only while accounts are on.
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-accounts]"), function (el) { el.hidden = false; });
+  // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
+  // so a tester sees one entry per tool. The home filter and handoff.js apply the same two rules.
+  if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
 
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";

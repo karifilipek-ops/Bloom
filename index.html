@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/assets/css/day.css">
   <link rel="stylesheet" href="/supplement-research-index/tile.css">
   <link rel="stylesheet" href="/assets/css/members.css">
+  <link rel="stylesheet" href="/coming-soon/tiles.css">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
   [{"@context": "https://schema.org", "@type": "WebSite", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "description": "Free, science-based fitness calculators: calories (TDEE), protein, creatine, 1-rep max, strength standards, VO2 max, muscle gain potential and diet length.", "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"], "@context": "https://schema.org"}]
@@ -69,6 +70,17 @@
         <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
         <a class="tile" data-c="nutrition" data-accounts hidden href="/trending-weight-tracker/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/weight.png" alt="">Trending Weight<br>Tracker</a>
+        <!-- Coming soon teasers (/coming-soon/). data-guests: hidden for testers who have the real tool (accounts on). -->
+        <a class="tile bt-tile" data-preview-tile="trending-weight-tracker" data-c="nutrition" data-guests href="/coming-soon/trending-weight-tracker/" aria-label="TRENDING WEIGHT TRACKER, coming soon">
+          <span class="bt-tag">Coming soon</span>
+          <span class="ic bt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="#151515" d="M4 1h12v1h2v2h1v12h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2z" /><path fill="white" d="M6 3h8v1h2v1h1v3h-2v1h-2v1H7V9H5V8H3V5h1V4h2z" /><path fill="#151515" d="M9 7h2V6h1V5h2v2h-1v1h-1v2H9zM5 5h2v1H5zM9 4h1v1H9z" /></svg></span>
+          <span class="bt-name">TRENDING<br>WEIGHT TRACKER</span>
+        </a>
+        <a class="tile bt-tile" data-preview-tile="habit-tracker" data-c="training" href="/coming-soon/habit-tracker/" aria-label="Habit Tracker, coming soon">
+          <span class="bt-tag">Coming soon</span>
+          <span class="ic bt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="#151515" d="M5 1h2v2h6V1h2v2h3v2h1v13h-1v1H2v-1H1V5h1V3h3z" /><path fill="white" d="M3 8h14v9H3zM5 4h2v2H5zM13 4h2v2h-2z" /><path fill="#151515" d="M5 11h2v1h1v1h1v-1h1v-1h1v-1h1V9h3v2h-1v1h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H6v-1H5z" /></svg></span>
+          <span class="bt-name">Habit Tracker</span>
+        </a>
         <a class="tile sri-tile" data-c="nutrition" href="/supplement-research-index/" aria-label="Supplement Research Index, coming soon">
           <span class="sri-tag">Coming soon</span>
           <span class="ic sri-icon" aria-hidden="true"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#151515" d="M3 1h14v3H3zM4 5h12v1h2v12h-2v1H4v-1H2V6h2z"/><path fill="white" d="M9 7h2v2h2v2h2v2h-2v2h-2v2H9v-2H7v-2H5v-2h2V9h2z"/><path fill="#151515" d="M9 10h2v4H9zM8 11h4v2H8z"/></svg></span>
@@ -89,7 +101,7 @@
       t.addEventListener("click", function () {
         var f = t.getAttribute("data-f");
         tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
-        tiles.forEach(function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || (f !== "all" && el.getAttribute("data-c") !== f); });
+        tiles.forEach(function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || (el.hasAttribute("data-guests") && !!window.BM_ACCOUNTS_ON) || (f !== "all" && el.getAttribute("data-c") !== f); });
       });
     });
     // the tile you tap lights up in the purple the TDEE tile starts in, as the page heads to that calculator
@@ -550,5 +562,6 @@
   })();
   </script>
   <script src="/supplement-research-index/trip.js"></script>
+  <script src="/coming-soon/teaser-trip.js"></script>
 </body>
 </html>
