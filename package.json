@@ -7,5 +7,8 @@
   },
   "scripts": {
     "test": "node tests/trend.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

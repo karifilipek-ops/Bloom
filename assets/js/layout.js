@@ -1,19 +1,16 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
   // ===================== LAUNCH SWITCH (accounts, profile and the Trending Weight Tracker) =====================
-  // false: all of it only shows on Vercel preview links, and on the live site for a browser that has opened any page
-  //        with ?accounts=1 (?accounts=0 undoes it).
-  // true:  it shows for everyone on the live site.
+  // false: accounts, profile and the Trending Weight Tracker are off everywhere except local development (localhost).
+  //        No URL override. Member features are tested on the members branch staging host.
+  // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
   // ==============================================================================================================
+  // The public hosts: the live site and the production deployment's own alias.
+  window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
   window.BM_ACCOUNTS_ON = (function () {
-    var liveHost = /^(www\.)?bodymath\.io$/.test(location.hostname), flag = new URLSearchParams(location.search).get("accounts"), sticky = false;
-    try {
-      if (flag === "1") localStorage.setItem("bm.accounts", "1");   // sticky, so it survives page changes and the trip to Google
-      if (flag === "0") localStorage.removeItem("bm.accounts");
-      sticky = localStorage.getItem("bm.accounts") === "1";
-    } catch (e) {}
-    return ACCOUNTS_LIVE || !liveHost || sticky;
+    try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
+    return ACCOUNTS_LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   })();
 
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before

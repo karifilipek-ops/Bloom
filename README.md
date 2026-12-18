@@ -35,6 +35,10 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
+
+Browser tests use the pinned playwright devDependency: npm ci, then node tests/<suite>.browser.js.
+
 ## Deploy
 
 Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, The live domain is www.bodymath.io (bodymath.io redirects to it).
