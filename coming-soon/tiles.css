@@ -34,7 +34,7 @@ html body main.home .tiles .bt-tile.hot .bt-tag{color:#382865}
    Every grid row is the same height (1fr), so the divider can't be a row of its own: the Coming soon tiles start a
    new row and slide down by --soon-gap, and the first one (always in the left column) draws the line across the
    grid (100cqw: .tiles is the size container), centred in the space above it. */
-html body main.home .tiles{--soon-gap:18px}
+html body main.home .tiles{--soon-gap:34px}
 html body main.home .tiles:has(> [data-soon]:not([hidden])){padding-bottom:calc(4px + var(--soon-gap))}
 html body main.home .tiles > a.tile[data-soon]{translate:0 var(--soon-gap)}
 html body main.home .tiles > a.tile[data-soon]:nth-child(1 of [data-soon]:not([hidden])){grid-column-start:1}
