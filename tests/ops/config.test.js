@@ -50,6 +50,18 @@ catch (e) { hits = e.status === 1 ? "" : "git grep failed: " + (e.stderr || e.me
 ok(hits.trim() === "", "git grep HABITS_HEALTH_SECRET -- api assets is empty" + (hits.trim() ? ": " + hits.trim().split("\n").slice(0, 3).join(" | ") : ""));
 ok(/OPS_HEALTH_SECRET/.test(read("api/health.mjs")), "api/health.mjs is protected by OPS_HEALTH_SECRET");
 
+// ===== docs/ops.md covers every alert key and health reason the code can emit =====
+console.log("docs/ops.md alert keys and reasons");
+{
+  const mig = read("supabase/migrations/20261220000100_ops.sql"), hl = read("api/health.mjs"), doc = read("docs/ops.md");
+  const fromSql = [...mig.matchAll(/\|\|\s*'([a-z_]+)'::text/g)].map((m) => m[1]);
+  const fromJs = [...hl.matchAll(/reasons\.push\("([a-z_]+)"\)/g), ...hl.matchAll(/reasons:\s*\[\s*"([a-z_]+)"\s*\]/g)].map((m) => m[1]);
+  const keys = [...new Set([...fromSql, ...fromJs])].sort();
+  ok(fromSql.length >= 6 && fromJs.length >= 3, "found the alert keys and reasons in the ops migration and api/health.mjs (" + keys.join(", ") + ")");
+  for (const k of keys) ok(doc.includes("`" + k + "`"), "docs/ops.md documents `" + k + "`");
+  ok(!/client_errors_spike/.test(doc), "docs/ops.md does not use the old name client_errors_spike");
+}
+
 // ===== ops-watch.yml =====
 console.log("ops-watch.yml");
 const WATCH = ".github/workflows/ops-watch.yml";

@@ -41,14 +41,14 @@ An open alert makes `/api/health` answer `ok: false`, so ops-watch opens an inci
 | `dispatch_stale` | The `dispatch` heartbeat is more than 5 minutes old **while a `habits-dispatch` cron job is active**. It is skipped where there is no such job: production on Track A. | Reminders aren't being sent. The scheduler isn't calling `/api/habits/dispatch`, or every call fails before the heartbeat. | 1) `select jobname, active from cron.job;` 2) `select status_code, created from net._http_response order by created desc limit 10;` (401: the `habits_dispatch_secret` Vault secret and `HABITS_DISPATCH_SECRET` differ; 404 or 0: the `habits_dispatch_url` Vault secret is wrong; 401 from Vercel: the bypass secret). 3) `select * from ops.heartbeats;` 4) If it can't be fixed quickly, stop reminders (section 5). |
 | `backlog` | More than 50 dispatch rows are pending and over 10 minutes overdue. | The sender can't keep up, or claims are failing. | Check the dispatch heartbeat `detail` (counts and reason) and the Vercel function logs for `/api/habits/dispatch`. If sends are failing, see `failed_sends`. |
 | `failed_sends` | More than 20 failed sends in the last hour. | The push service is rejecting sends: expired subscriptions, wrong VAPID keys, or a push service outage. | Look at the heartbeat `detail` and the Vercel logs. If the VAPID keys changed, devices must re-subscribe. If the cause is unclear, stop reminders (section 5). |
-| `client_errors_spike` | Client errors in the last hour are more than 10 times the 7-day hourly median. | Something in the site is breaking for visitors, often right after a deploy. | Read `ops.client_errors` (section 7) and note the `release` of the new fingerprints. If they started with the latest deploy, use Vercel Instant Rollback (section 5), then fix forward. |
+| `error_spike` | Client errors in the last hour are more than 10 times the 7-day hourly median. | Something in the site is breaking for visitors, often right after a deploy. | Read `ops.client_errors` (section 7) and note the `release` of the new fingerprints. If they started with the latest deploy, use Vercel Instant Rollback (section 5), then fix forward. |
 
 ## 5. First steps that apply to many alerts
 
 - **Roll back the site (Vercel Instant Rollback).** Vercel > the project > Deployments > the previous Production deployment that was healthy > the three-dot menu > **Instant Rollback**. It takes effect within a minute and needs no build. Accounts go back to the earlier state with it. Afterwards, fix forward on a branch. Database migrations stay: they only add things, and we never drop tables that hold user data.
 - **Stop Habits reminders.** In the SQL editor of the affected project, run `select cron.unschedule('habits-dispatch');`. Then, in Vercel > Settings > Environment Variables, remove `HABITS_DISPATCH_ENABLED` (Production, or Preview for staging) and redeploy, because env changes apply only to new deployments. The variable is named `HABITS_DISPATCH_ENABLED`; there is no `DISPATCH_ENABLED`. To restart reminders, run `supabase/ops/scheduler_enable.sql` (staging always; production only with D10 = B) and set the variable back to `1`.
 - **Stop the ops jobs** (only if they misbehave themselves): `supabase/ops/ops_cron_disable.sql`. See section 8.
-- **Triggers for a rollback** (from the runbook): sign-in fails for more than 5 minutes, client errors pass 10 times the 7-day hourly baseline (`client_errors_spike`), or a data-isolation bug is suspected.
+- **Triggers for a rollback** (from the runbook): sign-in fails for more than 5 minutes, client errors pass 10 times the 7-day hourly baseline (`error_spike`), or a data-isolation bug is suspected.
 
 ## 6. Health reasons and ops-watch checks
 
@@ -60,6 +60,8 @@ An open alert makes `/api/health` answer `ok: false`, so ops-watch opens an inci
 |---|---|---|
 | `environment_unmarked` | `bm_private.environment` has no row, so the database doesn't say whether it is production or staging. | Production: run the Phase 3 marker step from the runbook. Staging: run the S9a marker SQL. Never mark a database you aren't sure about. |
 | `config` | The function's project settings are missing or inconsistent: the project URL doesn't parse (`projectRef` is null), or two env names for the same value differ (for example `SUPABASE_URL` and `HABITS_SUPABASE_URL`). | Check the Vercel env vars for that environment against the C13 list in the runbook, then redeploy. |
+| `database` | `/api/health` could not read `public.ops_health()`: the database call failed (project down, wrong secret key, or the ops migration is missing). | Open the Supabase dashboard for that project and check its status. Then check `SUPABASE_SECRET_KEY` in Vercel for that environment, and that `select public.ops_health();` runs in the SQL editor. |
+| `habits_status_failed` | `public.habit_ops_status()` exists but raised an error, so the Habits section of the detail is `{"error": true}`. | Run `select public.habit_ops_status();` in the SQL editor and read the error. Usually a Habits migration was applied only in part: re-run the missing one. |
 | `simulated` | The call used `?simulate=fail`. Nothing is wrong: this tests the alert path. | None. Run ops-watch again with `simulate = false`. |
 | an alert key | An open `ops.alerts` row (section 4). | See section 4. |
 | `backlog` (Habits) | H11's Habits status: too many overdue pending reminders while push is on. | As for the `backlog` alert. |
@@ -159,7 +161,7 @@ There is no mute switch: a real failure keeps its issue open until it recovers. 
 - **Mute one issue's emails:** on the issue, click Unsubscribe. New incidents still email.
 - **Pause the whole watch** (for example, during planned maintenance): Actions > ops-watch > the three-dot menu > **Disable workflow**. Enable it again afterwards. While it is disabled, nothing is watched.
 - **Pause only the database checks:** `select cron.alter_job(jobid, active := false) from cron.job where jobname = 'ops-check';` (use `active := true` to resume). Retention and Habits cleanup keep running. An alert that is already open stays open until `ops-check` runs again.
-- **A known noisy client error** (for example, a browser extension's error): its fingerprint only affects `client_errors_spike` through the hourly count. Fix the cause or filter it in `monitor.js` in a normal PR. Don't delete rows to hide a spike: the evidence is what the rollback rule relies on.
+- **A known noisy client error** (for example, a browser extension's error): its fingerprint only affects `error_spike` through the hourly count. Fix the cause or filter it in `monitor.js` in a normal PR. Don't delete rows to hide a spike: the evidence is what the rollback rule relies on.
 
 ## 11. CSP promotion query (14 days, X5 / L17)
 
