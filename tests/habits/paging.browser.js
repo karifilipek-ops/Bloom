@@ -135,7 +135,7 @@ function standIn(db, today) {
     const t = p.slice("/rest/v1/".length);
     const out = PG.handle({ method: m, url: u, headers: req.headers, body: req.body }, db[t] || [], { table: t, maxRows: MAX_ROWS, visible: (row) => !row.user_id || row.user_id === UID });
     if (m !== "GET" && m !== "HEAD") db[t] = out.rows;
-    log.push({ m, table: t, rows: Array.isArray(out.json) ? out.json.length : null });
+    log.push({ m, table: t, rows: Array.isArray(out.json) ? out.json.length : null, select: u.searchParams.get("select") });
     return { status: out.status, headers: Object.assign({ "access-control-allow-origin": "*", "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
   } };
 }
@@ -176,6 +176,11 @@ function standIn(db, today) {
   ok(reads.length >= 1, "habit_entries read from " + SB + " (" + reads.length + " request" + (reads.length === 1 ? "" : "s") + ", " + served + " rows served in all)");
   const loaded = await p.evaluate(() => (window.__habits.state().entries || []).length);
   eq("habit_entries the page holds", db.habit_entries.length, loaded);
+  // explicit column lists for the tables that grow with every day (H3): only what the page uses, about half the bytes
+  const cols = (t) => [...new Set(sb.log.filter((x) => x.m === "GET" && x.table === t).map((x) => x.select))].join(" | ");
+  eq("habit_entries columns requested", "habit_id,local_date,value,skipped,version", cols("habit_entries"));
+  eq("habit_revisions columns requested", "habit_id,effective_from,target,days", cols("habit_revisions"));
+  eq("habit_week_pauses columns requested", "habit_id,week_start", cols("habit_week_pauses"));
 
   console.log("2. Today");
   if (ready) {

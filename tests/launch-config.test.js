@@ -112,9 +112,12 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
   ok(/root\.BMFetchAll\(function \(\) \{ var b = cl\.from\(table\)\.select\(/.test(d), "assets/js/habits/data.js: selectAll is a thin wrapper over BMFetchAll");
   ok(!/from\("habit(s|_revisions|_entries|_week_pauses)"\)/.test(d), "assets/js/habits/data.js: no habits table is read outside selectAll");
   ok(/maxPages:\s*HISTORY_MAX_PAGES/.test(d) && /HISTORY_MAX_PAGES = 50\b/.test(d), "assets/js/habits/data.js: Habits pages at most 50 times");
-  const sel = (t) => new RegExp('selectAll\\("' + t + '", \\[([^\\]]*)\\]').exec(d);
+  const sel = (t) => new RegExp('selectAll\\("' + t + '", "[^"]*", \\[([^\\]]*)\\]').exec(d);
+  const cols = (t) => (new RegExp('selectAll\\("' + t + '", "([^"]*)"').exec(d) || [])[1];
   ok((sel("habits") || [])[1] === '"id"' && (sel("habit_revisions") || [])[1] === '"habit_id", "effective_from"' && (sel("habit_entries") || [])[1] === '"habit_id", "local_date"' && (sel("habit_week_pauses") || [])[1] === '"habit_id", "week_start"',
     "assets/js/habits/data.js: each table pages on its primary key");
+  ok(cols("habit_entries") === "habit_id, local_date, value, skipped, version" && cols("habit_revisions") === "habit_id, effective_from, target, days" && cols("habit_week_pauses") === "habit_id, week_start",
+    "assets/js/habits/data.js: the tables that grow every day are read with explicit columns (" + ["habit_entries", "habit_revisions", "habit_week_pauses"].map(cols).join(" / ") + ")");
 }
 {
   const p = read("assets/js/profile.js");

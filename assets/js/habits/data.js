@@ -24,12 +24,12 @@
   var HISTORY_TOO_LARGE = "Couldn\u2019t load all of your history. Try again.";
   var HISTORY_MAX_PAGES = 50;
   // Every row of a table, page by page (Supabase answers at most 1,000 rows per request), through the shared pager
-  // (assets/js/fetch-all.js, loaded before this file). keys: the table's primary key; filter: extra conditions (the
-  // history window). Rows come back in key order; display order is applied by the caller.
-  function selectAll(table, keys, filter) {
+  // (assets/js/fetch-all.js, loaded before this file). cols: the columns the page uses; keys: the table's primary key;
+  // filter: extra conditions (the history window). Rows come back in key order; display order is applied by the caller.
+  function selectAll(table, cols, keys, filter) {
     if (typeof root.BMFetchAll !== "function") return Promise.reject(new Error("fetch-all.js not loaded"));
     return c().then(function (cl) {
-      return root.BMFetchAll(function () { var b = cl.from(table).select("*"); return filter ? filter(b) : b; }, keys, { maxPages: HISTORY_MAX_PAGES });
+      return root.BMFetchAll(function () { var b = cl.from(table).select(cols); return filter ? filter(b) : b; }, keys, { maxPages: HISTORY_MAX_PAGES });
     }).catch(function (err) {
       if (err && (err.code === "too_many_pages" || err.code === "bad_cursor" || err.code === "missing_key")) { var e = new Error(HISTORY_TOO_LARGE); e.code = "history_too_large"; throw e; }
       if (err && !(err instanceof Error)) { var x = new Error(err.message || "Couldn't load"); x.code = err.code; x.status = err.status; x.offline = isOffline(err); throw x; }
@@ -74,10 +74,10 @@
     // everything the page draws, for a window of days
     load: function (since) {
       return Promise.all([
-        selectAll("habits", ["id"]),
-        selectAll("habit_revisions", ["habit_id", "effective_from"]),
-        selectAll("habit_entries", ["habit_id", "local_date"], function (b) { return b.gte("local_date", since); }),
-        selectAll("habit_week_pauses", ["habit_id", "week_start"])
+        selectAll("habits", "*", ["id"]),
+        selectAll("habit_revisions", "habit_id, effective_from, target, days", ["habit_id", "effective_from"]),
+        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], function (b) { return b.gte("local_date", since); }),
+        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"])
       ]).then(function (r) { return { habits: r[0].sort(bySortOrder), revisions: r[1], entries: r[2], pauses: r[3] }; });
     },
     // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
