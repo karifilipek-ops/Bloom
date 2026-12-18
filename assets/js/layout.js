@@ -73,6 +73,14 @@
     document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
     document.documentElement.classList.remove("mb-on", "mb-pre");
   }, { once: true });
+  // Legal constants (window.BMLegal: policy version, ages, legal page links) for the sign-in and consent sheets.
+  // Pages that already include assets/js/legal.js keep theirs; otherwise it is loaded once, before auth.js.
+  if (!window.BMLegal && !document.querySelector('script[src="/assets/js/legal.js"]')) {
+    var lg = document.createElement("script");
+    lg.src = "/assets/js/legal.js";
+    lg.async = false;
+    document.head.appendChild(lg);
+  }
   function loadAuth() {
     var au = document.createElement("script");
     au.src = "/assets/js/auth.js";
@@ -1310,6 +1318,7 @@
     })();
   }
   // END Bodymath Tiny V4 calculators
+
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.
