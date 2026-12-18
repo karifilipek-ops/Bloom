@@ -1,5 +1,5 @@
 // Progress photos (/progress-photos/). TEST SITE ONLY: needs the staging database's progress_photo_sessions,
-// progress_photos and the private "progress-photos" Storage bucket (007_photos_measurements.sql).
+// progress_photos and the private "progress-photos" Storage bucket (supabase/migrations/20261220000400_progress_photos_measurements.sql).
 //   - one dated session holds optional Front / Side / Back photos; nothing else is required to save photos
 //   - a large portrait viewer, an angle selector, the date with the trend weight from the existing weight tracker
 //     (or that day's scale weight) and any measurements from that exact date, and a timeline of saved sessions

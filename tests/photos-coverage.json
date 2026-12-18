@@ -5,6 +5,488 @@
     "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed."
   ],
   "fixes": {
+    "F1.8": [
+      {
+        "suite": "habits-db",
+        "name": "photos: the migration is in supabase/migrations and in --list; staging 007 is out of --list and deleted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: production and staging have the same photo schema apart from the staging gate's members-only rules and Habits' measurement XP trigger"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: the existing staging project upgraded from its 993ecb1 build, 007 included, ends with exactly the photo schema of a fresh staging build: columns, constraints, indexes, triggers, policies, bucket and limits"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: the migration's one-time cleanup removes dates with no photo older than an hour, and keeps newer ones and dates with photos"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: owner: adds a session and a front photo"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: owner: adds a session and a front photo"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: owner: adds a session and a front photo"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: other account: sees none of the rows"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: other account: sees none of the rows"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: other account: sees none of the rows"
+      }
+    ],
+    "F1.9": [
+      {
+        "suite": "habits-db",
+        "name": "photos: the migration applies with no bm_private schema"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: with the consent helper installed, the migration's last block attaches the consent trigger to body_measurements, progress_photo_sessions and progress_photos"
+      }
+    ],
+    "F1.11": [
+      {
+        "suite": "habits-db",
+        "name": "photos: the migration is in supabase/migrations and in --list; staging 007 is out of --list and deleted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "setup-all.sql: one file sets up a fresh test project, and runs again safely"
+      },
+      {
+        "suite": "habits-db",
+        "name": "setup-all.sql: the progress-photos bucket ends private, 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      }
+    ],
+    "F5.1": [
+      {
+        "suite": "habits-db",
+        "name": "production: limits: one row, 1,100 dates, 10,000 files, 5 GB"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: limits: one row, 1,100 dates, 10,000 files, 5 GB"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: limits: one row, 1,100 dates, 10,000 files, 5 GB"
+      }
+    ],
+    "F5.2": [
+      {
+        "suite": "habits-db",
+        "name": "production: limits: one row, 1,100 dates, 10,000 files, 5 GB"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: signed-in users can neither read nor change photo_limits"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: signed-in users can't call photo_limit"
+      }
+    ],
+    "F5.3": [
+      {
+        "suite": "habits-db",
+        "name": "production: limits: the 1st date, inserted by the signed-in client, is accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: the 4th date is refused with photo_session_limit (not permission denied)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: save_progress_photo's first date is accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: save_progress_photo's (limit+1)th date is refused with photo_session_limit"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: at the date limit, a new angle on an existing date is accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: at the date limit, replacing a photo on an existing date is accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: another account still adds its first date while the others are at the limit"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: future: a session dated the day after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: future: a session dated tomorrow (UTC) is accepted (time zones ahead of UTC)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: future: moving a session to the day after tomorrow is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: default limits: the 1,101st date is refused with photo_session_limit"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: limits: the 4th date is refused with photo_session_limit (not permission denied)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: limits: the 4th date is refused with photo_session_limit (not permission denied)"
+      }
+    ],
+    "F5.4": [
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: a date after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: a date after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: measurement: a date after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: moving a reading to the future is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: tomorrow (UTC) is accepted"
+      }
+    ],
+    "F5.5": [
+      {
+        "suite": "habits-db",
+        "name": "production: limits: files up to the file limit are accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: one more file than the limit is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: another bucket is unaffected"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: once the bytes reach the limit, the next file is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: default limits: the 9,900th file (about 4.3 GB in all) is still within the file and byte limits"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: limits: one more file than the limit is refused"
+      }
+    ],
+    "F5.6": [
+      {
+        "suite": "habits-db",
+        "name": "production: storage: 4 MB at most, JPEG and PNG only"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: storage: 4 MB at most, JPEG and PNG only"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: storage: 4 MB at most, JPEG and PNG only"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: usage: photo_usage() returns the caller's own dates, files and bytes, and the limits"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: a file over 4 MB is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: a file that isn't JPEG or PNG is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: a 4 MB PNG is accepted"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: default limits: photo_usage counts 1,100 dates, 9,900 files and 4,290,000,000 bytes"
+      }
+    ],
+    "F5.7": [
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: progress_photo_sessions_guard, photo_limit, photo_storage_ok, photo_usage and photo_orphans are security definer with an empty search_path"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: anon can execute none of the nine new functions"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: PUBLIC holds no EXECUTE on any of them"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: signed-in users execute only save, delete, usage, storage check and withdraw (not photo_limit, photo_orphans or the guards)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: photo_usage is denied"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: photo_storage_ok is denied"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: signed-in users can't call photo_limit"
+      }
+    ],
+    "F7.1": [
+      {
+        "suite": "habits-db",
+        "name": "production: save: one call creates the date and the photo, and returns them with no old paths"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: save: one call creates the date and the photo, and returns them with no old paths"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: save: one call creates the date and the photo, and returns them with no old paths"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: an invalid angle is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: the refused call left no date behind (one transaction)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: account B can't write into A's folder"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: account B's photo went to B's own date, not A's"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: future: save_progress_photo refuses a future date"
+      }
+    ],
+    "F7.2": [
+      {
+        "suite": "habits-db",
+        "name": "production: save: the same date and angle again without p_replace is refused with photo_exists"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: save: the same date and angle again without p_replace is refused with photo_exists"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: save: the same date and angle again without p_replace is refused with photo_exists"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: after photo_exists the first photo is unchanged and no extra date exists"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: with p_replace true it replaces the photo and returns the old paths (mask included)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: p_replace false with the existing photo's path in p_prior_paths (its own earlier attempt) replaces it"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: save: p_prior_paths that don't name the existing photo don't replace it (photo_exists)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos race, two connections: the second save of the same date and angle waits for the first, then ends with photo_exists; one photo, the first one's"
+      }
+    ],
+    "F7.4": [
+      {
+        "suite": "habits-db",
+        "name": "production: delete: one angle returns its two paths and keeps the date"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: delete: a whole date returns every path of its photos (masks included) and removes the date"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: delete: deleting the last angle removes the date too"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: delete: account B deleting A's date removes nothing"
+      }
+    ],
+    "F7.5": [
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: anon can execute none of the nine new functions"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: PUBLIC holds no EXECUTE on any of them"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: save_progress_photo is denied"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: delete_progress_photos is denied"
+      }
+    ],
+    "F8.11": [
+      {
+        "suite": "habits-db",
+        "name": "production: orphans: the files of an account that no longer exists, and unreferenced files older than 24 h; not referenced files, files younger than 24 h or other buckets"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: orphans: the files of an account that no longer exists, and unreferenced files older than 24 h; not referenced files, files younger than 24 h or other buckets"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: orphans: the files of an account that no longer exists, and unreferenced files older than 24 h; not referenced files, files younger than 24 h or other buckets"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: orphans: p_limit caps the batch"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: orphans: signed-in users are denied"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: photo_orphans is denied"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: catalog: the service role executes photo_orphans"
+      }
+    ],
+    "F9.2": [
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: the left and right arm of one day are both kept"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: the left and right arm of one day are both kept"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: measurement: the left and right arm of one day are both kept"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: the same side twice on one day is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: a kind without a side twice on one day is refused (nulls not distinct)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: one unique key, (user_id, kind, side, measured_on) nulls not distinct"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: measurement: one unique key, (user_id, kind, side, measured_on) nulls not distinct"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: keeps the side and the method"
+      }
+    ],
+    "F10.2": [
+      {
+        "suite": "habits-db",
+        "name": "production: consent: the owner records and updates one row"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: consent: the owner records and updates one row"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: consent: the owner records and updates one row"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: consent: another account can't read it"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: consent: another account can't write one for it"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: consent: another account can't change or delete it"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: signed out: no access to consent rows"
+      },
+      {
+        "suite": "members-db",
+        "name": "photo_consents carries the restrictive members-only rule"
+      },
+      {
+        "suite": "members-db",
+        "name": "uninvited: cannot record photo consent"
+      },
+      {
+        "suite": "members-db",
+        "name": "undo (the gate's _down file): every policy exactly as before the gate, list, functions and trigger gone, is_member_id back to production"
+      }
+    ],
     "F12.2": [
       {
         "suite": "fake-supabase",
