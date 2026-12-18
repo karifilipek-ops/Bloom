@@ -665,6 +665,45 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!m.errors.length, "local forms: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  {
+    // f) the sheet's date bound: a day before 2000-01-01 (the database's own floor) is said on the page and never sent
+    const m = await member(b, { seed: "notToday" }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p);
+    await p.fill("dialog.mb-sheet[open] input[name=date]", "1999-12-31"); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6");
+    await submitLog(p); await sleep(900);
+    const msg = await sheetErr(p);
+    ok(msg === VALIDATION && !posts(m).length && !rowsFor(m.db, "1999-12-31").length, "sheet, 1999-12-31: '" + msg + "' and no POST (" + posts(m).length + ")");
+    await p.fill("dialog.mb-sheet[open] input[name=date]", today()); await submitLog(p); await sleep(1200);
+    ok(posts(m).length === 1 && rowsFor(m.db, today()).length === 1, "sheet, the same weigh-in dated today: saved");
+    ok(!m.errors.length, "sheet date bound: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // g) the goal form, signed in: only the database's number checks get the range words; another refusal gets the
+    //    weight validation words, and a lost connection keeps 'try again' (never range words for a non-number failure)
+    const rows = []; for (let k = 29; k >= 10; k--) rows.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: 180, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const goalErr = async (body, label) => {
+      if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+      m.setFail({ "profiles:POST": { count: 1, status: body.status, body: body.json } });
+      await p.fill("#wt-hi", "186"); await p.click(".wt-goal button[type=submit]"); await sleep(1000);
+      return (await p.textContent(".wt-goal .pf-err", { timeout: 3000 }).catch(() => "")).trim();
+    };
+    const C = await p.evaluate(() => ({ range: window.BM_WEIGHT_COPY.rangeBad, val: window.BM_WEIGHT_COPY.errValidation, failed: window.BM_WEIGHT_COPY.saveFailed }));
+    let t = await goalErr({ status: 400, json: { code: "23514", message: "new row for relation \"profiles\" violates check constraint", details: null, hint: null } });
+    ok(t === C.range, "goal form, a check constraint (23514): the range words ('" + t + "')");
+    t = await goalErr({ status: 400, json: { code: "PGRST204", message: "Could not find the 'goal_range_low' column of 'profiles' in the schema cache", details: null, hint: null } });
+    ok(t === C.val && !/between|lower than/.test(t), "goal form, another 4xx (PGRST204): the weight validation words, not range words ('" + t + "')");
+    t = await goalErr({ status: 503, json: { message: "down" } });
+    ok(t === C.failed, "goal form, 503: '" + t + "'");
+    ok(+m.db.profiles[0].goal_range_high === 185, "goal form: nothing was saved by the refused writes");
+    ok(!m.errors.length, "goal form errors: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
 
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

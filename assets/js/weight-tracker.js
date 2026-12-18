@@ -635,9 +635,12 @@
     }
     bad(null, "");
     S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
-      .catch(function (err) {                              // the database's own number checks: say what to fix, not "try again"
-        var k = M && M.errKind ? M.errKind(err) : "network";
-        setErr(form, k === "validation" ? (mode === "maintain" ? C.rangeBad : C.weightRange(unit)) : C.saveFailed);
+      .catch(function (err) {
+        // the database's own number checks (a check constraint, a malformed or out-of-range number): say which number
+        // to fix; any other refusal or a lost connection: the weigh-in words (BMMembers.errText, C27)
+        var k = M && M.errKind ? M.errKind(err) : "network", code = err && err.code;
+        if (k === "validation" && (code === "23514" || code === "22P02" || code === "22003")) return setErr(form, mode === "maintain" ? C.rangeBad : C.weightRange(unit));
+        setErr(form, failText(err, C.saveFailed));
       });
   }
   function clearGoal() {
