@@ -57,7 +57,7 @@ body.fiber .fb-gauge .z-target { flex: 60 1 0; }
    Very large calorie entries (up to 99,999) give long ranges: the unit drops under the number rather than
    pushing the page sideways on a 320px phone. */
 html body.clean.fiber .results .stats.fb-range { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
-html body.clean.fiber .results .stats.fb-range .stat { min-width: 0; padding: 16px 18px; }
+html body.clean.fiber .results .stats.fb-range .stat { min-width: 0; padding: 16px 18px; text-align: center; }
 html body.clean.fiber .results .stats.fb-range .v { font-size: 36px; white-space: normal; margin: 4px 0 2px; }   /* only breaks: before the unit, after the dash */
 
 /* the fixed adults-only line under the results: the site's .note look, kept out of the results count-up

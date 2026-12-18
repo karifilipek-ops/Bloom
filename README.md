@@ -95,8 +95,7 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   page's meta descriptions and the expected first/last foods in `tests/fiber.test.js`, then run `npm test`.
 - **Tiny's Trail (activity picker).** Ported from Tony's approved handoff (`component/tiny-trail.mjs` and
   `.css`, Fiber Calculator v2) as a classic script, with the pixel art, scene, timing and easing unchanged. Every
-  site-specific change is marked `Bodymath:` in the file: nothing is picked to start (so Calculate still asks for
-  activity), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it
+  site-specific change is marked `Bodymath:` in the file: it starts on Light (position 1), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it
   and maps positions 0-3 to `sedentary`, `light`, `moderate`, `very`; the multipliers stay in `fiber-math.js`.
   To tune motion, change the numbers in `travel()` (trip lengths), `step()` (74 ms stride) or `ease()`; to tune
   the look, edit `tiny-trail.css`. To revert, remove the two `tiny-trail` includes from

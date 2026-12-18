@@ -45,11 +45,11 @@
 
   // ---- activity: Tiny's Trail (tiny-trail.js) ----
   // Four levels in order; the trail only reports a position (0-3), and the multiplier still comes from
-  // BloomFiber.ACTIVITY. Nothing is picked to start, as before: Calculate asks for it until a level is chosen.
-  var LEVELS = ["sedentary", "light", "moderate", "very"], act = "";
+  // BloomFiber.ACTIVITY. Tiny starts on Light, so a level is always chosen.
+  var LEVELS = ["sedentary", "light", "moderate", "very"], act = "light";
   var activity = { get: function () { return act; } };
   if (window.BloomTinyTrail) window.BloomTinyTrail.mount($("activity-trail"), {
-    index: null, labelId: "act-l", groupId: "activity",
+    index: 1, labelId: "act-l", groupId: "activity",
     onChange: function (i) { act = LEVELS[i]; stale(); }
   });
 
