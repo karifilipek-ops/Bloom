@@ -6,7 +6,7 @@
 //
 // Before running, it checks that every tests/**/*.browser.js file and tests/habits/browser.test.js is in exactly one
 // shard, and that every registered file exists (a suite on the expected-fail list may not exist yet). Any problem
-// exits 1 and names the file. If node_modules/playwright or node_modules/axe-core is missing it runs
+// exits 1 and names the file. If node_modules/playwright, axe-core or posthog-js is missing it runs
 // `npm ci --no-audit --no-fund` first; it never installs browsers.
 //
 // Each suite's output is streamed and written to test-output/<suite>.log. A suite counts as failed when it exits
@@ -25,7 +25,7 @@ const SHARDS = {
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js"],
-  launch: [],
+  launch: ["tests/analytics-scope.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
@@ -76,8 +76,8 @@ if (problems.length) {
 }
 
 // --- bootstrap the pinned test dependencies (never browsers) ---
-if (!fs.existsSync(path.join(ROOT, "node_modules/playwright")) || !fs.existsSync(path.join(ROOT, "node_modules/axe-core"))) {
-  console.log("node_modules/playwright or node_modules/axe-core is missing: npm ci --no-audit --no-fund");
+if (["playwright", "axe-core", "posthog-js"].some((d) => !fs.existsSync(path.join(ROOT, "node_modules", d)))) {
+  console.log("node_modules/playwright, axe-core or posthog-js is missing: npm ci --no-audit --no-fund");
   const r = spawnSync("npm", ["ci", "--no-audit", "--no-fund"], { cwd: ROOT, stdio: "inherit" });
   if (r.status !== 0) { console.log("FAIL: npm ci failed"); process.exit(1); }
 }

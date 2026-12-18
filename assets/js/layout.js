@@ -87,15 +87,33 @@
     env.onload = env.onerror = loadAuth;
     document.head.appendChild(env);
   }
-  // Analytics on every page (see assets/js/analytics.js), except the private Habits test: nothing from those
-  // pages (page views, clicks, habit names) goes to analytics.
+  // Analytics (see assets/js/analytics.js). Never on the member health pages (Profile, Progress photos, Body
+  // measurements, Habits): nothing from them (page views, clicks, names) goes to analytics. The Trending Weight
+  // Tracker counts only its signed-out landing: a browser holding a session, or one coming back from Google, is
+  // skipped before anything loads; otherwise it waits until sign-in is known. Global Privacy Control turns it off.
   var HABITS_PAGE = /^\/habits\//.test(location.pathname);
-  if (!HABITS_PAGE) {
+  var NO_ANALYTICS = /^\/(profile|progress-photos|body-measurements|habits)(\/|$)/.test(location.pathname);
+  var SIGNED_OUT_ONLY = /^\/trending-weight-tracker(\/|$)/.test(location.pathname);
+  // Analytics is cookieless and stores nothing: remove the visitor id earlier versions kept (PostHog's ph_* keys).
+  try { [localStorage, sessionStorage].forEach(function (st) { Object.keys(st).forEach(function (k) { if (/^(ph_|__ph_)/.test(k)) st.removeItem(k); }); }); } catch (e) {}
+  function loadAnalytics() {
     var an = document.createElement("script");
     an.src = "/assets/js/analytics.js";
     an.async = true;
     document.head.appendChild(an);
   }
+  function sessionHint() {
+    try {
+      if (sessionStorage.getItem("bm.mbShell") || sessionStorage.getItem("bm.oauth")) return true;
+      for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token(-code-verifier)?$/.test(localStorage.key(i))) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (NO_ANALYTICS || navigator.globalPrivacyControl === true) { /* none */ }
+  else if (!SIGNED_OUT_ONLY) loadAnalytics();
+  else if (!sessionHint()) document.addEventListener("bm:auth-ready", function () {
+    if (!(window.BMAuth && window.BMAuth.user && window.BMAuth.user()) && !sessionHint()) loadAnalytics();
+  }, { once: true });
   // FAQ structured data on pages with an FAQ section (see assets/js/seo-faq.js).
   if (document.querySelector("section.faq > details")) {
     var faq = document.createElement("script");
