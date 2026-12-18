@@ -40,7 +40,71 @@
     } }
   };
 
-  var DIRS = { "1": D1, "2": D2 };
+  // ---------- 3: body glance ----------
+  // A two-column card in the Current goals language, between Your stats and Current goals: each side shows where it
+  // stands (the last photo date, the latest waist) and opens it. It reads two small queries of its own after the
+  // profile is drawn; until they answer the columns hold their size, and a failed read falls back to plain labels.
+  var KIND = { waist: "Waist", hips: "Hips", chest: "Chest", arm: "Upper arm", thigh: "Thigh" };
+  var glance = { uid: null, state: "idle", photos: null, ms: null };     // state: idle | loading | ready | error
+  function dayOf(iso) { var P = window.BMProfile; return P.day(new Date(iso + "T12:00:00")); }
+  function fmt(v) { var n = +v; return window.BMProfile.fmtNum(n, Math.abs(n * 10 - Math.round(n * 10)) > 1e-9 ? 2 : Math.abs(n - Math.round(n)) > 1e-9 ? 1 : 0); }   // 34.75 stays 34.75 (quarter inches)
+  function cols() {
+    var g = glance, ph = g.photos, ms = g.ms, ready = g.state === "ready", err = g.state === "error";
+    var p = { key: "Photos", label: "Progress photos" }, m = { key: "Measurements", label: "Measurements" };
+    if (ready && ph && ph.last) { p.value = esc(dayOf(ph.last)); p.unit = ph.count === 1 ? "1 photo date" : fmt(ph.count) + " photo dates"; p.say = "last photos " + dayOf(ph.last) + ", " + p.unit; }
+    else if (ready) { p.add = true; p.unit = "Add your first"; p.say = "none yet, add your first"; }
+    else { p.value = "&nbsp;"; p.unit = err ? "Open" : "&nbsp;"; }
+    if (ready && ms && ms.kind) { m.key = KIND[ms.kind] || "Measurements"; m.value = esc(fmt(ms.value)); m.unit = esc(ms.unit + (ms.side ? ", " + ms.side : "") + " · " + dayOf(ms.measured_on)); m.say = m.key + " " + fmt(ms.value) + " " + ms.unit + ", " + dayOf(ms.measured_on); }
+    else if (ready) { m.add = true; m.unit = "Log your first"; m.say = "none yet, log your first"; }
+    else { m.value = "&nbsp;"; m.unit = err ? "Open" : "&nbsp;"; }
+    function col(c, open) {
+      var aria = ' aria-label="' + esc(c.label + (c.say ? ": " + c.say : "")) + '"';
+      return open.replace("%A", aria) + glyph(c === p ? CAMERA : TAPE) + '<span class="pf-gk">' + esc(c.key) + "</span>" +
+        (c.add ? '<span class="pf-gv pf-plus" aria-hidden="true">+</span>' : '<span class="pf-gv">' + c.value + "</span>") + '<span class="pf-gu">' + c.unit + "</span>";
+    }
+    return col(p, '<a class="pf-gcol' + (p.add ? " pf-gset" : "") + '" href="/progress-photos/"%A>') + "</a>" +
+      col(m, '<button type="button" class="pf-gcol' + (m.add ? " pf-gset" : "") + '" data-act="measure"%A>') + "</button>";
+  }
+  function esc(s) { return window.BMProfile.esc(String(s)); }
+  function fetchGlance(A) {
+    var uid = A.user() && A.user().id; if (!uid) return Promise.resolve();
+    glance = { uid: uid, state: "loading", photos: null, ms: null };
+    return A.client().then(function (c) {
+      return Promise.all([
+        c.from("progress_photo_sessions").select("taken_on", { count: "exact" }).order("taken_on", { ascending: false }).limit(1),
+        c.from("body_measurements").select("kind, value, unit, side, measured_on").eq("kind", "waist").order("measured_on", { ascending: false }).limit(1),
+        c.from("body_measurements").select("kind, value, unit, side, measured_on").order("measured_on", { ascending: false }).limit(1)
+      ]);
+    }).then(function (r) {
+      if (r[0].error || r[1].error || r[2].error) throw r[0].error || r[1].error || r[2].error;
+      if (!A.user() || A.user().id !== uid) return;                       // answered after a sign-out or switch
+      glance.photos = { count: r[0].count != null ? r[0].count : (r[0].data || []).length, last: r[0].data && r[0].data[0] ? r[0].data[0].taken_on : null };
+      glance.ms = (r[1].data && r[1].data[0]) || (r[2].data && r[2].data[0]) || null;
+      glance.state = "ready";
+    }).catch(function () { if (glance.uid === uid) glance.state = "error"; });
+  }
+  function paint(root) {
+    var g = root.querySelector(".a9a-3 .pf-goalrow"); if (!g) return;
+    g.innerHTML = cols(); g.setAttribute("aria-busy", glance.state === "loading" ? "true" : "false");
+  }
+  var D3 = {
+    at: { stats: function () {
+      return '<section class="a9a-3" data-a9a="3" aria-labelledby="a9a-h"><div class="mb-sechead"><h2 class="mb-sec" id="a9a-h">Your body</h2></div>' +
+        '<div class="mb-list pf-goalrow" aria-busy="' + (glance.state === "loading") + '">' + cols() + "</div></section>";
+    } },
+    mounted: function (root, ctx) {
+      var A = ctx.A, uid = A.user() && A.user().id;
+      if (glance.uid !== uid || glance.state === "idle") fetchGlance(A).then(function () { paint(root); });
+      if (!D3.listening) {                                // a measurement saved in the sheet: read again when it closes
+        D3.listening = true;
+        document.addEventListener("close", function (e) {
+          if (e.target && e.target.classList && e.target.classList.contains("ms-sheet")) fetchGlance(A).then(function () { paint(root); });
+        }, true);
+      }
+    }
+  };
+
+  var DIRS = { "1": D1, "2": D2, "3": D3 };
   var D = DIRS[DIR] || D1;
 
   window.BMBodyEntry = {
