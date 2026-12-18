@@ -1426,7 +1426,9 @@
       render();
     }, function (e) { S.test = { state: "error", code: e.code, msg: errText(e) }; if (e.code === "not_connected") checkDevice(); render(); });
   }
-  function signOut() { P.detach(true).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
+  // On the site, BMAuth.signOut runs window.BMHabitsBeforeSignOut (the device detach below) first, then clears this
+  // browser; the demo page has no site account, so it detaches here
+  function signOut() { (window.BM_HABITS_DEMO ? P.detach(true) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
   window.BMHabitsBeforeSignOut = function () { return P.detach(true); };
 
   // ---------- loading ----------

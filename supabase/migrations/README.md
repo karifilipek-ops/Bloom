@@ -20,9 +20,10 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000100 | 20261220000100_ops.sql | X4 | ops schema (client errors, heartbeats, refused calls, alerts), ops.ops_check/ops.ops_retention, and the four service-role entry points public.ops_report/ops_heartbeat/ops_unauth_hit/ops_health |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
+| 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
 20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
 20261220000400 (progress photos and measurements), 20261220000500 to 20261220000900 (Habits: access, habits, XP,
-XP rewards, ops) and 20261220001000 (delete_my_account v3). A file not in the manifest takes the next free version
+XP rewards, ops). A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.
