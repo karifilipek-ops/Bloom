@@ -15,6 +15,10 @@ html body main.home .tiles .sri-tile .sri-name{
  display:block;line-height:1;letter-spacing:.026em;font-size:22px;
 }
 html body main.home .tiles .sri-tile.hot .sri-tag{color:#382865}
+/* When it would sit alone in the last row (an odd place among the Coming soon tiles showing), it spans the full row
+   and its name fits on one line. With a filter that pairs it with another tile, it stays a normal half-width tile. */
+html body main.home .tiles a.tile.sri-tile:nth-child(odd of [data-soon]:not([hidden])){grid-column:1 / -1}
+html body main.home .tiles a.tile.sri-tile:nth-child(odd of [data-soon]:not([hidden])) .sri-name br{display:none}
 @container(max-width:346px){
  html body main.home .tiles a.tile.sri-tile{padding-inline:9px}
  html body main.home .tiles .sri-tile .sri-tag{left:9px}
