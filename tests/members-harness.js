@@ -37,6 +37,9 @@ const SEEDS = {
 // failNext (alias fail): { "table:METHOD": n | { count, status, body } | { skip, fail } }, delay (alias slow): ms
 // before each table write or read, maxRows (rows per read, default 1000 like Supabase), constraints (per-table
 // row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits.
+// Habits check-ins answer like the habits migration (versions, conflicts, receipts, date checks). Controls returned:
+// setRpcFail(fn, n, status), setLatency(fn, ms | { before, after } | args => either), setNow(ms) / now() for the stand-in's clock (habit_me
+// today, the date checks and the XP "today"); member() adds clock(ms) and advance(ms), which move page.clock with it.
 function standIn(o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
   const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
@@ -49,6 +52,78 @@ function standIn(o = {}) {
   const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];
   // unique keys of the real tables that the pages upsert into
   const UNIQUE = { weight_log: ["user_id", "logged_on"], profiles: ["user_id"], saved_results: ["user_id", "client_id"] };
+  // the harness clock: real time unless setNow(ms) pinned it; from then on it runs on from that moment, like page.clock
+  let nowAt = null, nowSetReal = 0;
+  const now = () => (nowAt === null ? Date.now() : nowAt + (Date.now() - nowSetReal));
+  const setNow = (ms) => { nowAt = ms; nowSetReal = Date.now(); };
+  // per-RPC failure plan ({ fn: { n, status } }: the next n calls answer status with a raw server message) and
+  // per-RPC latency (ms, or a function of the call's arguments): the call is applied at once, its answer comes back late
+  const rpcFail = {}, latency = {};
+  // Check-ins, modelled on the habits migration (habit_set_done, habit_add_amount, habit_set_amount, habit_set_skip):
+  // the same versions, conflicts, no-op answers, request-id receipts, date checks and error messages.
+  const raise = (sqlstate, message) => { const e = new Error(message); e.sqlstate = sqlstate; throw e; };
+  const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const entryOf = (id, d) => db.habit_entries.find((x) => x.habit_id === id && x.local_date === d);
+  const entryJson = (id, d) => { const e = entryOf(id, d); return e ? { habit_id: e.habit_id, local_date: e.local_date, value: e.value, skipped: !!e.skipped, version: e.version } : { habit_id: id, local_date: d, value: 0, skipped: false, version: 0 }; };
+  const owned = (who, id) => { const h = (db.habits || []).find((x) => x.id === id && x.user_id === who); if (!h) raise("P0002", "habit not found"); return h; };
+  const revAt = (id, d) => (db.habit_revisions || []).filter((r) => r.habit_id === id && r.effective_from <= d).sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1))[0] || { target: 1 };
+  const checkDate = (h, d, today) => {
+    if (!d || d > today) raise("22023", "future dates can't be logged yet");
+    if (d < h.start_date) raise("22023", "before this habit started");
+    if (h.archived_on && d >= h.archived_on) raise("22023", "habit is archived");
+    if (d < addDays(today, -400)) raise("22023", "too far back");
+  };
+  const insert = (h, who, d, value, skipped) => { db.habit_entries.push({ habit_id: h.id, user_id: who, local_date: d, value, skipped, version: 1, updated_at: new Date(now()).toISOString() }); };
+  const bump = (e) => { e.version++; e.updated_at = new Date(now()).toISOString(); };
+  const receipts = {};
+  const CHECKINS = {
+    habit_set_done(a, who, today) {
+      const h = owned(who, a.p_habit);
+      if (h.kind !== "binary") raise("22023", "use amounts for this habit");
+      checkDate(h, a.p_date, today);
+      const want = a.p_done ? 1 : 0, e = entryOf(h.id, a.p_date);
+      if (e) {
+        if (e.value === want) return Object.assign(entryJson(h.id, a.p_date), { changed: false });
+        if (a.p_expected_version != null && e.version !== a.p_expected_version) return Object.assign(entryJson(h.id, a.p_date), { conflict: true });
+        e.value = want; if (a.p_done) e.skipped = false; bump(e);
+      } else if (a.p_done) insert(h, who, a.p_date, 1, false);
+      return Object.assign(entryJson(h.id, a.p_date), { changed: true });
+    },
+    habit_add_amount(a, who, today) {
+      if (!a.p_request) raise("22023", "request id required");
+      const h = owned(who, a.p_habit), prior = receipts[who + "|" + a.p_request];
+      if (prior) return Object.assign({}, prior, { replayed: true });
+      if (h.kind !== "amount") raise("22023", "not an amount habit");
+      if (!a.p_delta || Math.abs(a.p_delta) > 100000) raise("22023", "invalid amount");
+      checkDate(h, a.p_date, today);
+      const e = entryOf(h.id, a.p_date);
+      if (e) { e.value = Math.min(1000000, Math.max(0, e.value + a.p_delta)); bump(e); } else insert(h, who, a.p_date, Math.max(0, a.p_delta), false);
+      return (receipts[who + "|" + a.p_request] = entryJson(h.id, a.p_date));
+    },
+    habit_set_amount(a, who, today) {
+      const h = owned(who, a.p_habit);
+      if (h.kind !== "amount") raise("22023", "not an amount habit");
+      if (a.p_value == null || a.p_value < 0 || a.p_value > 1000000) raise("22023", "invalid amount");
+      checkDate(h, a.p_date, today);
+      const e = entryOf(h.id, a.p_date);
+      if (e) {
+        if (e.value === a.p_value) return Object.assign(entryJson(h.id, a.p_date), { changed: false });
+        if (a.p_expected_version != null && e.version !== a.p_expected_version) return Object.assign(entryJson(h.id, a.p_date), { conflict: true });
+        e.value = a.p_value; bump(e);
+      } else insert(h, who, a.p_date, a.p_value, false);
+      return Object.assign(entryJson(h.id, a.p_date), { changed: true });
+    },
+    habit_set_skip(a, who, today) {
+      const h = owned(who, a.p_habit);
+      if (h.cadence !== "daily") raise("22023", "weekly goals use Pause this week");
+      checkDate(h, a.p_date, today);
+      const e = entryOf(h.id, a.p_date), skip = !!a.p_skip;
+      if (skip && e && e.value >= revAt(h.id, a.p_date).target) raise("22023", "already complete; undo it first");
+      if (!e) insert(h, who, a.p_date, 0, skip);
+      else if (!!e.skipped !== skip) { e.skipped = skip; bump(e); }
+      return entryJson(h.id, a.p_date);
+    },
+  };
   const caller = (h) => { const tok = String(h["authorization"] || "").replace(/^Bearer /, "").split("."); try { return JSON.parse(Buffer.from(tok[1], "base64url").toString()).sub || null; } catch (e) { return null; } };
   // req: { method, url, headers, body (string or null) } -> what route.fulfill takes
   async function handle(req) {
@@ -62,8 +137,11 @@ function standIn(o = {}) {
     if (u.pathname === "/rest/v1/rpc/member_me" && memberDown) return json(503, { message: "upstream unavailable" });
     if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: !!o.tester && who === uid });
     if (u.pathname.startsWith("/auth/v1/")) return json(200, {});
-    const tzToday = (() => { const d = new Date(); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); })();
+    // the account's time zone is UTC; "today" follows the harness clock (setNow / advance), like the page's clock
+    const tzToday = (() => { const d = new Date(now()); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); })();
     const me = { signed_in: true, tester: !!o.tester, settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today: tzToday };
+    const fn = u.pathname.startsWith("/rest/v1/rpc/") ? u.pathname.slice(13) : null;
+    if (fn) { const rf = rpcFail[fn]; if (rf && rf.n > 0) { rf.n--; return json(rf.status, { message: "upstream down" }); } }
     if (u.pathname === "/rest/v1/rpc/habit_me") return o.noHabits ? json(404, { message: "Could not find the function public.habit_me" }) : json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_save_settings") return json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_device_status") return json(200, { state: "none" });
@@ -75,12 +153,18 @@ function standIn(o = {}) {
       return { total: 1390 + 35 * n, today: { date: tzToday, xp: 35 * n, rewards: n, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45 } };
     };
     if (u.pathname === "/rest/v1/rpc/habit_xp_state") return json(200, xpState());
-    if (u.pathname === "/rest/v1/rpc/habit_set_done" || u.pathname === "/rest/v1/rpc/habit_add_amount") {
+    if (CHECKINS[fn]) {
+      // latency: a number is the answer's trip back (the write is applied at once); { before, after } also delays the
+      // request on its way in (the write is applied late)
+      const lv = typeof latency[fn] === "function" ? latency[fn](JSON.parse(text || "{}")) : latency[fn] || 0;
+      const lag = typeof lv === "number" ? { before: 0, after: lv } : { before: lv.before || 0, after: lv.after || 0 };
       if (slow) await new Promise((res) => setTimeout(res, slow));
-      const a = JSON.parse(text || "{}"); let e = db.habit_entries.find((x) => x.habit_id === a.p_habit && x.local_date === a.p_date);
-      if (!e) { e = { habit_id: a.p_habit, user_id: uid, local_date: a.p_date, value: 0, skipped: false, version: 0 }; db.habit_entries.push(e); }
-      e.value = u.pathname.endsWith("set_done") ? (a.p_done ? 1 : 0) : e.value + (a.p_delta || 0); e.version++;
-      return json(200, Object.assign({}, e, { xp: xpState() }));
+      if (lag.before) await new Promise((res) => setTimeout(res, lag.before));
+      let out;
+      try { out = json(200, Object.assign(CHECKINS[fn](JSON.parse(text || "{}"), who, tzToday), { xp: xpState() })); }
+      catch (e) { if (!e.sqlstate) throw e; out = json(400, { code: e.sqlstate, message: e.message, details: null, hint: null }); }
+      if (lag.after) await new Promise((res) => setTimeout(res, lag.after));
+      return out;
     }
     if (u.pathname.startsWith("/rest/v1/rpc/")) return json(200, null);
     const t = u.pathname.replace("/rest/v1/", "");
@@ -113,12 +197,15 @@ function standIn(o = {}) {
   return { uid, db, log, session, sessions, members, handle,
     get current() { return current; }, setCurrent: (id) => { current = id; },
     setFail: (f) => { fail = f; }, setSlow: (ms) => { slow = ms; },
+    now, setNow, advanceNow: (ms) => setNow(now() + ms),
+    setRpcFail: (fname, n, status) => { rpcFail[fname] = { n: n == null ? 1 : n, status: status || 503 }; },
+    setLatency: (fname, ms) => { latency[fname] = ms; },
     setMemberDown: (on) => { memberDown = on; }, setMember: (id, on) => { if (on) members.add(id); else members.delete(id); }, invite: (id) => members.add(id) };
 }
 async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
   const ctx = await browser.newContext(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: o.reduced ? "reduce" : "no-preference" });
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" });
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
@@ -137,7 +224,11 @@ async function member(browser, o = {}) {
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(sessions[id])]);
   };
   const signOut = async () => { await page.evaluate((k) => localStorage.removeItem(k), KEY); };
+  // one clock for the page and the stand-in: clock(ms) pins both (call it before page.goto), advance(ms) moves both on
+  const clock = async (ms) => { sb.setNow(ms); await page.clock.install({ time: ms }); };
+  const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
   return { ctx, page, db, log, errors, BASE, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
+    setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }
 module.exports = { member, standIn, sessionFor, SEEDS, R, day, weights, BASE };
