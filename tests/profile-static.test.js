@@ -37,5 +37,11 @@ const wt = read("assets/js/weight-tracker.js");
 ok(!/var IN_APP|IN_APP =/.test(wt) && /window\.BMAuth && window\.BMAuth\.inApp/.test(wt), "weight-tracker.js reads BMAuth.inApp when drawing, never at load");
 ok(/esc\(L\.MIN_AGE\)/.test(auth) && !/you&rsquo;re \d+ or older/.test(auth), "the legal line's age comes from BMLegal.MIN_AGE, never a literal in auth.js");
 
+console.log("P1: code-only email templates (runbook S4)");
+for (const t of ["confirm-signup.html", "magic-link.html"]) {
+  const f = "supabase/production/email-templates/" + t, src = fs.existsSync(path.join(ROOT, f)) ? read(f) : "";
+  ok(/\{\{ \.Token \}\}/.test(src) && !/ConfirmationURL|\bhref=|RedirectTo|TokenHash/.test(src), f + " sends {{ .Token }} only, with no link");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
