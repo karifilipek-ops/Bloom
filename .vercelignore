@@ -17,3 +17,5 @@ tests/
 # (already covered by supabase/ and tests/ above; kept so the beta's own exclusions stay explicit)
 supabase/staging/
 tests/habits/
+# Internal docs (inventory, legal sign-off, ops, runbook): not part of the site
+docs/
