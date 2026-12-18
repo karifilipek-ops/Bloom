@@ -213,12 +213,11 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.midnight-ink}"
     rounded: "{rounded.section}"
-  nav-toggle:
+  back-to-tools:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.midnight-ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.field}"
-    padding: "7px 14px 6px"
+    rounded: "{rounded.control}"
+    padding: "11px 23px 10px"
   home-tile:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.midnight-ink}"
@@ -445,7 +444,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
 
 ### Navigation
-- **Header:** [Default] the wordmark, centred, linking home, with a small "calculators" tab (white, tab lip, caps) that opens an Island menu.
+- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 12px radius, 4px lip, a pixel grid icon in violet, VT323 sentence case, 49px tall). It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
 - **Home grid:** [Calculator] the home page has no header bar, because the tile grid is the navigation. Future app-like areas may need persistent navigation (see Layout).
 
 ### Signature components
@@ -518,7 +517,6 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
    - slider track: 1.17:1
 5. **Tap targets under the house 48px standard** (all meet WCAG's 24px minimum except where noted):
    - home tabs: 33px
-   - calculators tab: 35px
    - Save: 37px
    - sign-in tab: 23px tall
    - @trainbloom link: 22px

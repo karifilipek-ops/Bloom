@@ -78,11 +78,13 @@
       '<path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
       '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/>' +
       '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+    // Daylight pages: a "Back to all tools" button (the Supplement Research Index's) in place of the old menu.
+    // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
+    var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
     header.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
-        '<nav class="nav" aria-label="Calculators">' +
-        '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">calculators</button>' +
-        '<ul class="nav-menu" id="nav-menu">' + items + "</ul></nav>"
+        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
       : '<div class="bar">' +
         '<nav class="nav" aria-label="Calculators">' +
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
@@ -92,6 +94,7 @@
 
     var nav = header.querySelector(".nav");
     var toggle = header.querySelector(".nav-toggle");
+    if (toggle) {   // the old menu (pages without the sky)
     var setOpen = function (open) {
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -111,6 +114,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { setOpen(false); toggle.focus(); }
     });
+    }
   }
 
   // BEGIN Bodymath Tiny V4 calculators
