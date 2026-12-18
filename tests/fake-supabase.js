@@ -48,7 +48,8 @@ async function handle(db, uid, req) {
   if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
   if (p.startsWith("/auth/v1/logout")) return { status: 204, body: "" };
   if (p === "/rest/v1/rpc/habit_xp_state") return json(200, { total: db.xp });
-  if (p === "/rest/v1/rpc/member_me") return json(200, { member: true, tester: true });   // an invited account (invite-only members beta)
+  // an invited account (invite-only members beta), unless db.member is false (not invited, or revoked)
+  if (p === "/rest/v1/rpc/member_me") return json(200, db.member === false ? { member: false, tester: false } : { member: true, tester: true });
   // delete_my_account v3, in small: refused while the account's photo files remain (55000), else every row and the user
   if (p === "/rest/v1/rpc/delete_my_account") {
     if (Object.keys(db.files).some((k) => k.startsWith(uid + "/"))) return json(400, { code: "55000", message: "photos remain", details: null, hint: null });

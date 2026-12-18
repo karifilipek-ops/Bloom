@@ -436,6 +436,30 @@ async function layout(p, scope) {
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
+  console.log("8b. Not in the beta (never invited, or revoked): the invite card deletes the account, its photo files and every row");
+  for (const where of ["/profile/", "/trending-weight-tracker/"]) {
+    const db = seed(PHOTOS); db.member = false;
+    const { ctx, p, errors } = await open(b, { db, path: where, wait: 2600 });
+    const n0 = Object.keys(db.files).filter((k) => k.startsWith(UID + "/")).length, rows0 = Object.values(db.tables).reduce((a, t) => a + t.length, 0);
+    const btn = p.locator(".mb-invite [data-act=acct-delete]"); const box = await btn.boundingBox().catch(() => null);
+    ok((await btn.count()) === 1 && box && box.height >= 48, where + ": the invite card has 'Delete my account and data', " + (box ? Math.round(box.height) : 0) + "px tall");
+    await btn.click(); await p.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(500);
+    const warn = await text(p, "dialog.mb-sheet[open] .pf-zap .mb-body");
+    const want = await p.evaluate(() => window.BMMembers.deleteWarning(window.BMAuth).then((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); }));
+    ok(warn === want && /progress photos/.test(warn), where + ": the sheet is deleteWarning(A), without the download link: " + warn);
+    await p.fill("dialog.mb-sheet[open] #pf-confirm", "DELETE"); const mark = db.log.length;
+    await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await p.waitForURL(BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+    const after = db.log.slice(mark).filter((l) => /storage\/v1|rpc\/delete_my_account|admin\/users/.test(l)).map((l) => l.split("?")[0].replace(UID, "<uid>"));
+    ok(n0 > 0 && rows0 > 0 && !Object.keys(db.files).some((k) => k.startsWith(UID + "/")) && Object.values(db.tables).every((t) => !t.length) && db.deleted === true,
+      where + ": the photo files (" + n0 + "), every row (" + rows0 + ") and the account are gone");
+    ok(db.apiLog.length === 1 && db.apiLog[0].path === "/api/account/delete" && db.apiLog[0].status === 200 && after[0] === "POST /storage/v1/object/list/progress-photos" && after.slice(-2).join(" | ") === "POST /rest/v1/rpc/delete_my_account | DELETE /auth/v1/admin/users/<uid>",
+      where + ": one POST /api/account/delete: files first, then delete_my_account, then the sign-in (" + after.join(" | ") + ")");
+    ok(new URL(p.url()).pathname === "/" && /Your account and all your data were deleted\./.test(await text(p, ".bm-toast")) && await p.evaluate(() => !Object.keys(localStorage).some((k) => /^sb-.*-auth-token/.test(k))),
+      where + ": signed out, on / with 'Your account and all your data were deleted.'");
+    ok(!errors.length, where + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close();
+  }
+
   console.log("9. Over 1,000 rows: Supabase answers at most max-rows rows per request (BMFetchAll pages through)");
   {
     // 1,200 daily weigh-ins ending today, trending down; 1,100 measurements (5 kinds a day); a photo session today
