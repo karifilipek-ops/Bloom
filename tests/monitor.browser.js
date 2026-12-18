@@ -132,6 +132,19 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     await s.ctx.close();
   }
 
+  console.log("4b. A page whose first path segment has capitals or odd characters: area is lower-case and sanitised");
+  {
+    const s = await plainCtx(b);
+    await s.ctx.route((u) => u.pathname === "/Profile_X.y/", (route) => route.fulfill({ status: 200, contentType: "text/html",
+      body: '<!doctype html><html><head>' + TAG + '<script>throw new Error("area check");</script></head><body></body></html>' }));
+    await s.page.goto(BASE + "/Profile_X.y/?a=1"); await sleep(1200);
+    leaks.push(...s.got);
+    const r = (s.got[0] || {}).body || {};
+    console.log("    beacon:", JSON.stringify(r));
+    ok(s.got.length === 1 && r.area === "profile_x_y" && r.path === "/Profile_X.y/", "area 'profile_x_y' from /Profile_X.y/ (" + r.area + ")");
+    await s.ctx.close();
+  }
+
   console.log("5. analytics.js registers no error or unhandledrejection listener (calculator page, real PostHog library)");
   {
     let DIST = null; try { DIST = path.dirname(require.resolve("posthog-js/dist/array.js")); } catch (e) {}

@@ -69,4 +69,9 @@ export function cleanPath(p) {
   if (typeof p !== "string" || !p.startsWith("/") || p.startsWith("//")) return null;
   return scrub(p.split(/[?#]/)[0], 200);
 }
-export const areaOf = (path) => (path && /^\/([a-z0-9-]{1,40})\//.exec(path + (path.endsWith("/") ? "" : "/")) || [])[1] || "home";
+// The area is always worked out here from the cleaned path, never taken from the browser: the first path segment,
+// lower-cased, with anything but a-z, 0-9, '-' and '_' replaced by '_', at most 40 characters; "home" for '/'.
+export const areaOf = (path) => {
+  const seg = typeof path === "string" ? path.split("/").filter(Boolean)[0] : "";
+  return seg ? seg.toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 40) : "home";
+};

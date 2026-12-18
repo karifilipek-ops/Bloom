@@ -21,7 +21,8 @@
 //              of another site ("https://cdn.jsdelivr.net"); never a query or hash. null for kind "report".
 //   line       integer or null
 //   path       string: location.pathname only (no query, no hash)
-//   area       string: the first path segment ("profile", "habits", "trending-weight-tracker"), "home" for /
+//   area       string: the first path segment, lower-cased, other characters than a-z 0-9 - _ as "_", at most 40
+//              ("profile", "habits", "trending-weight-tracker"), "home" for /. The server ignores it and recomputes it.
 //   signed_in  boolean: a Supabase session key (localStorage sb-<ref>-auth-token) exists on this device. Never the
 //              account id or email.
 //   detail     object, kind "report" only and only when given: { stage?: string <= 40, status?: integer,
@@ -65,7 +66,8 @@
     } catch (e) {}
     return false;
   }
-  function area() { var seg = location.pathname.split("/").filter(Boolean)[0]; return seg ? scrub(seg, 60) : "home"; }
+  // the first path segment, lower-cased, anything but a-z 0-9 - _ as "_", at most 40 (the server works it out again)
+  function area() { var seg = location.pathname.split("/").filter(Boolean)[0]; return seg ? seg.toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 40) : "home"; }
   function int(n) { n = Number(n); return isFinite(n) && n >= 0 ? Math.floor(n) : null; }
 
   function send(r) {

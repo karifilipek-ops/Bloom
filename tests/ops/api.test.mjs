@@ -105,12 +105,23 @@ try {
     "text/plain from a HABITS_ALLOWED_HOSTS origin is accepted; emails and long digit runs scrubbed; another site's source kept as its origin only");
   const before = rows();
   for (const bad of [{ ...valid, kind: "evil" }, { ...valid, user_id: "11111111-1111-1111-1111-111111111111" }, { ...valid, detail: { stage: { nested: 1 } } },
-    { ...valid, detail: { email: "me@x.com" } }, { ...valid, line: "12" }, { ...valid, signed_in: "yes" }, { ...valid, area: "Bad Area" }, ["not", "an", "object"]]) {
+    { ...valid, detail: { email: "me@x.com" } }, { ...valid, line: "12" }, { ...valid, signed_in: "yes" }, ["not", "an", "object"]]) {
     r = await keep(await report.POST(beacon(bad)));
     if (r.status !== 204) ok(false, "invalid report answered " + r.status);
   }
   r = await keep(await report.POST(beacon(null, { raw: "{not json" })));
   ok(r.status === 204 && rows() === before, "invalid fields (unknown kind, extra field such as a user id, nested or unknown detail, wrong types) and bad JSON: ignored with 204, nothing stored");
+  // The area comes from the cleaned path, never from the browser: an odd or forged client area never drops a report.
+  sql("delete from ops.client_errors;");
+  for (const area of ["Bad Area", "habits", 42, null]) {
+    r = await report.POST(beacon({ ...valid, message: "area check " + String(area), path: "/Profile_X/?q=1", area }));
+    if (r.status !== 204) ok(false, "area check answered " + r.status);
+  }
+  ok(sql("select string_agg(distinct area || '|' || path, ',') || '#' || count(*) from ops.client_errors where message like 'area check %'") === "profile_x|/Profile_X/#4",
+    "a beacon from /Profile_X/ is stored with area 'profile_x' whatever area the browser sent ('Bad Area', 'habits', a number, null): 4 rows");
+  r = await report.POST(beacon({ ...valid, message: "home check", path: "/", area: "profile" }));
+  ok(sql("select area from ops.client_errors where message = 'home check'") === "home", "a beacon from / is stored with area 'home' (client said 'profile')");
+  sql("delete from ops.client_errors where message like 'area check %' or message in ('home check') or message like 'Failed %' or message like 'GET %';");
   r = await report.GET(new Request("https://www.bodymath.io/api/monitor/report"));
   ok(r.status === 405, "GET: 405");
   sql("revoke execute on function public.ops_report(text, text, text, integer, text, text, text, text, text, jsonb) from service_role");

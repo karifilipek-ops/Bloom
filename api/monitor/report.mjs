@@ -1,6 +1,6 @@
 // POST /api/monitor/report: the browser error beacon (assets/js/monitor.js and window.BMReport).
 // Body (at most 4 KB, application/json or text/plain from sendBeacon fallbacks):
-//   {kind, message, source, line, path, area, signed_in, detail?}
+//   {kind, message, source, line, path, area, signed_in, detail?}   (area is ignored: recomputed from path)
 //   kind: error | rejection | csp-dom | report;  detail: a small object of scalars (stage, status, code).
 // The server adds release (VERCEL_GIT_COMMIT_SHA, 7 characters), env (VERCEL_ENV) and the browser family, scrubs
 // again, and stores it through public.ops_report with the server-only secret key (projectConfig()).
@@ -48,14 +48,15 @@ export function validReport(b) {
   if (b.source !== undefined && b.source !== null && (typeof b.source !== "string" || b.source.length > 2000)) return null;
   if (b.line !== undefined && b.line !== null && !(Number.isInteger(b.line) && b.line >= 0 && b.line < 1e7)) return null;
   if (b.path !== undefined && b.path !== null && (typeof b.path !== "string" || b.path.length > 2000)) return null;
-  if (b.area !== undefined && b.area !== null && (typeof b.area !== "string" || !/^[a-z0-9-]{0,40}$/.test(b.area))) return null;
+  // b.area is accepted in any shape and ignored: the area comes from the cleaned path (areaOf), so a report is never
+  // lost over it and a page can't file its errors under another area.
   if (b.signed_in !== undefined && typeof b.signed_in !== "boolean") return null;
   const detail = cleanDetail(b.detail);
   if (detail === undefined) return null;
   const path = cleanPath(b.path) || null;
   return {
     kind: b.kind, message: scrub(b.message, 200), source: cleanSource(b.source), line: Number.isInteger(b.line) ? b.line : null,
-    path, area: b.area || areaOf(path), detail: { ...(detail || {}), signed_in: b.signed_in === true }
+    path, area: areaOf(path), detail: { ...(detail || {}), signed_in: b.signed_in === true }
   };
 }
 
