@@ -15,7 +15,7 @@
 // - Never send calculator inputs or results (weight, body fat, ...) as event properties.
 // - Nobody is identified: no account id, email or name is ever sent.
 // - Trending Weight Tracker: if someone signs in on it after analytics loaded, nothing more is sent from that page.
-// - Clicks inside the calculator form, the results and the account menu aren't autocaptured (ph-no-capture),
+// - Clicks inside the calculator form, the results and the account menu aren't autocaptured (ph-no-capture).
 //   Session replay is off (and unavailable in cookieless mode); its masking of inputs and those areas stays set.
 //   outbound_click        a click on a link that leaves the site (Instagram, TikTok, email, ...)
 //   bodyfat_guide_opened  they opened the "not sure? use the body fat guide" pictures

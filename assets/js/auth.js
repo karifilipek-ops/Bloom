@@ -10,7 +10,7 @@
 //   Google One Tap is extra, only on bodymath.io / www.bodymath.io, and only after someone taps Save.
 // - In-app browsers (Instagram, TikTok, Facebook) block Google sign-in, so there we hide it and ask people to
 //   open the page in Safari or Chrome instead.
-// - Analytics only ever gets the Supabase user id (see analytics.js), never email, name, inputs or results.
+// - Analytics never gets an account id, email, name, inputs or results (see analytics.js: cookieless, no identify).
 //
 // The Supabase library (assets/js/vendor/) is only downloaded when it's needed: someone is signed in, is
 // coming back from Google, or taps Save / sign in. Everyone else never loads it.
