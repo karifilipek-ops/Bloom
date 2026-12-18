@@ -13,7 +13,12 @@
   // ---------- state ----------
   var S = { userId: null, email: "", settings: null, today: null, tz: null, habits: [], revs: [], entries: [], pauses: [], ix: {},
     loaded: false, busy: {}, errors: {}, device: { state: "unknown", elsewhere: 0 }, test: null, form: null, formErrors: {}, edit: null,
-    progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" }, xp: null };
+    progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" }, xp: null,
+    q: {}, known: {}, mut: {}, xpSeq: 0, xpApplied: 0, xpStale: false };
+  // copy shown by the check-off queue and the midnight rollover
+  var COPY_NOT_SAVED = "Not saved. Check your connection.";
+  var COPY_NEW_DAY = "It\u2019s a new day. Here\u2019s today\u2019s list.";
+  var COPY_CONFLICT = "Changed on another device. Showing the latest.";
 
   // ---------- helpers ----------
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -62,6 +67,7 @@
   function errText(e) {
     if (!e) return "Something went wrong.";
     if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
+    if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
     var m = String(e.message || "");
     if (/not an approved tester/.test(m)) return "This account doesn't have access.";
     if (/future/.test(m)) return "You can check this off on the day.";
@@ -243,7 +249,7 @@
     if (s.status === "skipped") meta = "Skipped" + (date === S.today ? " today" : "") + " · not counted";
     if (s.status === "missed") meta = "Not done · " + meta;
     if (s.status === "partial") meta = "Partly done · " + meta;
-    var html = '<li class="hb-row ' + cls + '" data-row="' + k + '">' + hIcon(h) +
+    var html = '<li class="hb-row ' + cls + '" data-row="' + k + '"' + (S.busy[k] ? ' aria-busy="true"' : "") + ">" + hIcon(h) +
       '<div class="hb-title"><button type="button" class="hb-name" data-act="open" data-h="' + h.id + '" data-d="' + date + '">' + esc(h.name) + '</button><span class="hb-meta">' + esc(meta) + "</span></div>" +
       (s.status === "skipped" ? "<span></span>" : rowControls(h, s, date));
     if (h.kind === "amount" && s.status !== "skipped") {
@@ -253,7 +259,9 @@
     var acts = [];
     if (!future) {
       if (h.kind === "binary" && s.status === "done") acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
-      if (h.kind === "amount" && s.status !== "skipped") acts.push('<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '">Edit amount</button>');
+      if (h.kind === "amount" && s.status !== "skipped") acts.push(S.q[k] && S.q[k].inflight
+        ? '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '" aria-disabled="true">Saving&hellip;</button>'
+        : '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '">Edit amount</button>');
       if (S.rowSkip && h.cadence === "daily" && (s.status === "pending" || s.status === "missed" || s.status === "partial")) acts.push('<button type="button" class="hb-link" data-act="skip" data-h="' + h.id + '" data-d="' + date + '">Skip ' + (date === S.today ? "today" : "this day") + "</button>");
       if (s.status === "skipped") acts.push('<button type="button" class="hb-link" data-act="unskip" data-h="' + h.id + '" data-d="' + date + '">Unskip</button>');
     }
@@ -761,11 +769,18 @@
       '<p class="hb-small" style="margin:10px 0 0">Weight and measurements count for entries dated in the last 7 days. If the entry also checks off a linked habit (Log my weight, Take body measurements), only the larger reward counts.' +
       (demo ? " Demo: Try it acts as if you saved one on that page." : "") + "</p></section>";
   }
-  var xpAsk = 0;
+  // XP answers can come back in any order (one write per habit, each on its own request). Every request that returns
+  // XP takes a number when it is sent; only an answer newer than the one on screen is shown, so the figure never goes
+  // back to an older state. An older answer is dropped, and once every write has settled the XP is read again.
+  function applyXp(x, seq, res, quiet) {
+    if (!x) return;
+    if (seq > S.xpApplied) { S.xpApplied = seq; if (quiet) S.xp = x; else setXp(x, res); } else S.xpStale = true;
+  }
+  function xpCatchUp() { if (S.xpStale && !Object.keys(S.q).length) { S.xpStale = false; refreshXp(); } }
   function refreshXp() {
     if (!D.xp) return;
-    var n = ++xpAsk;
-    D.xp().then(function (x) { if (n === xpAsk && x) { setXp(x); render(); } }, function () {});
+    var seq = ++S.xpSeq;
+    D.xp().then(function (x) { if (x) { applyXp(x, seq); render(); } }, function () {});
   }
   function groupOf(h) { var t = L.templateOf(h.template); return t && t.group ? t.group : "Other"; }
   function player() {
@@ -1102,47 +1117,179 @@
   function mutate(k, fn, after) {
     S.busy[k] = true; delete S.errors[k]; render();
     var run = function () {
+      var seq = ++S.xpSeq;
+      S.mut[k] = (S.mut[k] || 0) + 1;
       return fn().then(function (res) {
         delete S.busy[k];
         if (res && res.habit_id) {
-          if (res.conflict) toast("Changed on another device. Showing the latest.");
+          if (res.conflict) toast(COPY_CONFLICT);
           if (res.value > 0 && !res.skipped) S.cheerUntil = Date.now() + 2200;   // the character cheers
           putEntry(res);
         }
         if (after) after(res);
-        if (res && res.xp) setXp(res.xp, res); else refreshXp();
+        if (res && res.xp) applyXp(res.xp, seq, res); else refreshXp();
+        mutDone(k, res);
         render();
       }, function (e) {
         delete S.busy[k];
         S.errors[k] = { msg: errText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
+        mutDone(k, null);
         render();
       });
     };
     S.errors[k] = null; run();
   }
+  // ---------- check-offs: one write queue per habit and day ----------
+  // Every tap is recorded as an intent (done or not, or an amount to add) and shown at once (members layout). Only one
+  // write per habit and day is on its way at a time; the next one is sent with the version the last answer returned,
+  // so a quick Undo, a double tap or keyboard repeats end on the last intent instead of a false conflict.
+  // S.q[k] = { inflight, sending (the op on its way), want (done intent not sent yet), addPend (amount not sent yet),
+  //            inflightDelta, setTo (exact amount not sent yet), confirmed (the server's last answer) }
+  function entryCopy(e) { return e ? { habit_id: e.habit_id, local_date: e.local_date, value: e.value, skipped: !!e.skipped, version: e.version || 0 } : null; }
+  function qFor(h, date) {
+    var k = h.id + "|" + date;
+    if (!S.q[k]) { var e = L.entryOf(S.ix, h.id, date); S.q[k] = { k: k, h: h, d: date, inflight: false, sending: null, want: null, addPend: 0, inflightDelta: 0, setTo: null, confirmed: e ? entryCopy({ habit_id: h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version }) : null }; }
+    return S.q[k];
+  }
+  function pendingQ(Q) { return Q.inflight || Q.want !== null || Q.addPend > 0 || Q.setTo !== null; }
+  // what the row shows while writes are on their way: the latest intent on top of the server's last answer
+  function shownQ(Q) {
+    var c = Q.confirmed || { value: 0, skipped: false, version: 0 }, v, sk = c.skipped, s = Q.sending;
+    var done = Q.want !== null ? Q.want : s && s.fn === "done" ? s.want : null;
+    if (done !== null) { v = done ? 1 : 0; if (done) sk = false; }
+    else {
+      v = Q.setTo !== null ? Q.setTo : s && s.fn === "amount" ? s.value : c.value + Q.inflightDelta;
+      v = Math.min(1000000, Math.max(0, v + Q.addPend));
+    }
+    return { habit_id: Q.h.id, local_date: Q.d, value: v, skipped: sk, version: c.version };
+  }
+  function showQ(Q) { if (S.member) putEntry(shownQ(Q)); }      // the classic layout shows only what the server confirmed
+  function dropEntry(id, date) { S.entries = S.entries.filter(function (x) { return !(x.habit_id === id && x.local_date === date); }); reindex(); }
+  // a check-off tapped while another write for the same habit and day (a skip) is on its way waits for its answer,
+  // then goes with that answer's version
+  function mutDone(k, res) {
+    if (S.mut[k] > 1) { S.mut[k]--; return; }
+    delete S.mut[k];
+    var Q = S.q[k]; if (!Q) return;
+    if (res && res.habit_id) Q.confirmed = entryCopy(res);
+    showQ(Q); pump(Q);
+  }
+  function pump(Q) {
+    if (Q.inflight || S.mut[Q.k]) return;
+    if (Q.want !== null) { var want = Q.want; Q.want = null; return send(Q, { fn: "done", want: want }); }
+    if (Q.setTo !== null) { var to = Q.setTo; Q.setTo = null; return send(Q, { fn: "amount", value: to }); }
+    if (Q.addPend > 0) { var dl = Q.addPend; Q.addPend = 0; return send(Q, { fn: "add", delta: dl, req: uuid() }); }
+    settleQ(Q);
+  }
+  function send(Q, op) {
+    var c = Q.confirmed, ver = c ? c.version : 0, seq = ++S.xpSeq, h = Q.h, d = Q.d, p;
+    Q.inflight = true; Q.sending = op; if (op.fn === "add") Q.inflightDelta = op.delta;
+    S.busy[Q.k] = true; delete S.errors[Q.k];
+    if (op.fn === "done") p = D.setDone(h.id, d, op.want, ver);
+    else if (op.fn === "add") p = D.addAmount(h.id, d, op.delta, op.req);     // a retry resends the same request id
+    else p = D.setAmount(h.id, d, op.value, ver);
+    p.then(function (res) { answered(Q, op, res, seq); }, function (e) { failedQ(Q, op, e); });
+  }
+  function answered(Q, op, res, seq) {
+    Q.inflight = false; Q.sending = null; Q.inflightDelta = 0;
+    if (res && res.habit_id) { Q.confirmed = entryCopy(res); S.known[Q.k] = Q.confirmed; }
+    var newer = Q.want !== null || Q.addPend > 0 || Q.setTo !== null;   // a tap made while this write was on its way
+    if (Q.want !== null && res && res.habit_id && Q.want === (res.value > 0)) Q.want = null;   // already what was asked
+    var more = pendingQ(Q);
+    if (res && res.xp) applyXp(res.xp, seq, res, more);              // (no XP notice for a state already replaced)
+    if (more) { showQ(Q); pump(Q); render(); return; }               // a newer intent: send it with this answer's version
+    if (res && res.conflict && !newer) toast(COPY_CONFLICT);         // a real second writer, and nothing newer here
+    if (res && res.habit_id && res.value > 0 && !res.skipped && res.changed !== false) S.cheerUntil = Date.now() + 2200;   // the character cheers
+    settleQ(Q);
+  }
+  function settleQ(Q) {
+    if (S.q[Q.k] === Q) delete S.q[Q.k];
+    delete S.busy[Q.k];
+    if (Q.confirmed) putEntry(Q.confirmed);
+    xpCatchUp();
+    render();
+  }
+  function failedQ(Q, op, e) {
+    // back to what the server last confirmed; whatever was still waiting is dropped, and Retry repeats the last intent
+    var last = op.fn === "done" && Q.want !== null ? { fn: "done", want: Q.want } : op.fn === "add" ? op : op.fn === "amount" && Q.setTo !== null ? { fn: "amount", value: Q.setTo } : op;
+    Q.inflight = false; Q.sending = null; Q.want = null; Q.addPend = 0; Q.inflightDelta = 0; Q.setTo = null;
+    if (S.q[Q.k] === Q) delete S.q[Q.k];
+    delete S.busy[Q.k];
+    if (Q.confirmed) putEntry(Q.confirmed); else dropEntry(Q.h.id, Q.d);
+    if (S.undo && S.undo.h === Q.h.id && S.undo.d === Q.d) { S.undo = null; clearTimeout(S.undoT); var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }
+    var h = Q.h, d = Q.d;
+    S.errors[Q.k] = { msg: errText(e), retry: function () { retryQ(h, d, last); } };
+    xpCatchUp();
+    render();
+  }
+  function retryQ(h, d, op) {
+    delete S.errors[h.id + "|" + d];
+    if (op.fn === "done") return setDone(h, d, op.want);
+    var Q = qFor(h, d);
+    if (op.fn === "amount") { Q.setTo = op.value; Q.addPend = 0; }
+    else if (Q.inflight) Q.addPend += op.delta;
+    else { send(Q, op); showQ(Q); render(); return; }               // the same delta and request id: counted once
+    showQ(Q); pump(Q); render();
+  }
   function setDone(h, date, on) {
-    var e = L.entryOf(S.ix, h.id, date), k = h.id + "|" + date;
+    var k = h.id + "|" + date;
     if (S.member) {                                      // members: the tick shows at once; a failed save puts it back
       var row0 = root.querySelector('[data-row="' + k + '"]');
       if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top, t0: performance.now() };
       if (on) { S.undo = { h: h.id, d: date, until: Date.now() + 5000 }; clearTimeout(S.undoT); S.undoT = setTimeout(function () { S.undo = null; var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }, 5000); }
       else { S.undo = null; var tn = document.querySelector(".hb-toast"); if (tn) tn.hidden = true; }   // the reward goes with it
-      var before = e ? { habit_id: e.habit_id || h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version } : null;
-      putEntry({ habit_id: h.id, local_date: date, value: on ? 1 : 0, skipped: false, version: e ? e.version : 0 });
-      mutate(k, function () {
-        return D.setDone(h.id, date, on, e ? e.version : 0).catch(function (err) {
-          if (before) putEntry(before); else { S.entries = S.entries.filter(function (x) { return !(x.habit_id === h.id && x.local_date === date); }); reindex(); }
-          throw err;
-        });
-      });
-      return;
     }
-    mutate(k, function () { return D.setDone(h.id, date, on, e ? e.version : 0); });
+    var Q = qFor(h, date);
+    delete S.errors[k];
+    Q.want = on; showQ(Q);
+    pump(Q); render();
   }
   function addAmount(h, date) {
-    var req = uuid();                                    // the same id on Retry, so a retried add counts once
-    mutate(h.id + "|" + date, function () { return D.addAmount(h.id, date, h.quick_add, req); });
+    var Q = qFor(h, date);
+    delete S.errors[Q.k];
+    Q.addPend += h.quick_add; showQ(Q);
+    pump(Q); render();
   }
+  function setAmount(h, date, v) {
+    var Q = qFor(h, date);
+    delete S.errors[Q.k];
+    Q.setTo = v; Q.addPend = 0; showQ(Q);
+    pump(Q); render();
+  }
+  // a reload of everything (visibility, online, midnight, after archive) must not undo what is still on its way:
+  // rows with a write in flight keep their intent unless the server already has a newer write from elsewhere, and
+  // no row goes back to a version older than an answer this page has already had
+  function mergeLocal() {
+    var at = {};
+    S.entries.forEach(function (x, i) { at[x.habit_id + "|" + x.local_date] = i; });
+    var put1 = function (k, e) { if (at[k] != null) S.entries[at[k]] = e; else { at[k] = S.entries.length; S.entries.push(e); } };
+    Object.keys(S.known).forEach(function (k) {
+      var kn = S.known[k], sr = at[k] != null ? S.entries[at[k]] : null;
+      if (!habitById(kn.habit_id)) { delete S.known[k]; return; }
+      if (!sr || (sr.version || 0) < kn.version) put1(k, entryCopy(kn));
+    });
+    Object.keys(S.q).forEach(function (k) {
+      var Q = S.q[k]; if (!pendingQ(Q)) return;
+      var sr = at[k] != null ? S.entries[at[k]] : null, base = Q.confirmed ? Q.confirmed.version : 0;
+      if (sr && (sr.version || 0) > base + (Q.inflight ? 1 : 0)) return;     // newer from elsewhere: its answer will settle it
+      if (S.member) put1(k, shownQ(Q));
+    });
+  }
+  // ---------- a page left open past midnight ----------
+  // Today moves on by itself (every 30 s while the page is visible, when it becomes visible, and before any check-off),
+  // and a tap on the old day's row in that moment is not logged to the old date.
+  function rollover() {
+    if (!S.loaded || !S.tz) return false;
+    var t = L.todayIn(S.tz);
+    if (!S.today || t <= S.today) return false;           // only ever forward
+    var wasToday = !q().date;
+    S.today = t; S.undo = null; S.flip = null;
+    render();
+    refresh().then(function () { refreshXp(); render(); if (wasToday) toast(COPY_NEW_DAY); }, function () { render(); });
+    return true;
+  }
+  var rollT = 0;
+  function rollTimer() { clearInterval(rollT); rollT = 0; if (document.visibilityState === "visible") rollT = setInterval(rollover, 30000); }
 
   root.addEventListener("click", function (ev) {
     var a = ev.target.closest("[data-nav]");
@@ -1152,6 +1299,10 @@
     }
     var b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
     var act = b.dataset.act, h = b.dataset.h ? habitById(b.dataset.h) : null, d = b.dataset.d;
+    if (act === "done" || act === "undo" || act === "add" || act === "session" || act === "skip" || act === "unskip") {
+      var was = S.today;                                 // past midnight: the day moves on first, and a tap on the old
+      if (rollover() && d === was && !q().date) return;  // day's row (still on screen) is not logged to that date
+    }
     if (b.dataset.seg) { onSeg(b.dataset.seg, b.dataset.v); return; }
     if (b.dataset.tpl != null) { var keepId = S.form && S.form.request_id; S.form = draftFrom(L.TEMPLATES[+b.dataset.tpl]); if (keepId) S.form.request_id = keepId; if (S.member) { S.form.picked = true; S.renaming = false; } S.formErrors = {}; saveDraft(); render(); window.scrollTo(0, 0); return; }
     if (b.dataset.act === "repick") { S.form.picked = false; saveDraft(); render(); window.scrollTo(0, 0); return; }
@@ -1175,7 +1326,7 @@
       case "done": if (h) setDone(h, d, b.getAttribute("aria-pressed") !== "true"); return;
       case "undo": if (h) setDone(h, d, false); return;
       case "add": if (h) addAmount(h, d); return;
-      case "editamt": S.editAmt = h.id + "|" + d; render(); var inp = root.querySelector(".hb-amtedit input"); if (inp) { inp.focus(); inp.select(); } return;
+      case "editamt": if (b.getAttribute("aria-disabled") === "true") return; S.editAmt = h.id + "|" + d; render(); var inp = root.querySelector(".hb-amtedit input"); if (inp) { inp.focus(); inp.select(); } return;
       case "editamt-cancel": S.editAmt = null; render(); return;
       case "demoreward": if (D.demoReward) { var rk = b.dataset.k; mutate("rw|" + rk, function () { return D.demoReward(rk); }); } return;
       case "xpgoal": if (h && D.setXpGoal) {
@@ -1225,9 +1376,10 @@
     if (kind === "amount") {
       var h = habitById(f.dataset.h), d = f.dataset.d, v = f.querySelector("input").value.trim();
       if (!/^\d+$/.test(v) || +v > 1000000) { toast("Use a whole number."); return; }
-      var e = L.entryOf(S.ix, h.id, d);
+      var was = S.today;                                 // past midnight: an edit of the old day's row is not saved to it
+      if (rollover() && d === was && !q().date) { S.editAmt = null; return; }
       S.editAmt = null;
-      mutate(h.id + "|" + d, function () { return D.setAmount(h.id, d, +v, e ? e.version : 0); });
+      setAmount(h, d, +v);                               // sent with the version of the last answer, after any add on its way
     }
     if (kind === "otp-email") {
       var em = f.querySelector("input").value.trim(); S.otp = { step: "email", email: em };
@@ -1284,10 +1436,12 @@
   function refresh() {
     var goals = D.goals ? D.goals().catch(function () { return null; }) : Promise.resolve(null);
     var chr = D.character ? D.character().catch(function () { return null; }) : Promise.resolve(null);
-    var xp = D.xp ? D.xp().catch(function () { return null; }) : Promise.resolve(null);
+    var xp = D.xp ? D.xp().catch(function () { return null; }) : Promise.resolve(null), xs = ++S.xpSeq;
     return Promise.all([D.load(L.addDays(S.today, -3660)), goals, chr, xp]).then(function (res) {   // all-time history (stats and badges)
-      var d = res[0]; S.character = res[2] || null; if (res[3]) S.xp = res[3];
-      S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {}; reindex(); S.loaded = true;
+      var d = res[0]; S.character = res[2] || null;
+      if (res[3]) { if (xs > S.xpApplied) { S.xpApplied = xs; S.xp = res[3]; } else S.xpStale = true; }
+      S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {};
+      mergeLocal(); reindex(); S.loaded = true;
       return syncGoals();
     });
   }
@@ -1338,11 +1492,10 @@
   window.addEventListener("offline", onlineBar);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-act=retry-online]")) { if (navigator.onLine) { onlineBar(); boot(); } } });
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible" && S.loaded) {
-      var t = S.tz ? L.todayIn(S.tz) : S.today;
-      refresh().then(function () { if (t !== S.today) S.today = t; render(); checkDevice(); });
-    }
+    rollTimer();
+    if (document.visibilityState === "visible" && S.loaded) { if (rollover()) checkDevice(); else refresh().then(function () { render(); checkDevice(); }); }
   });
+  rollTimer();
   // the account system (auth.js) tells us when sign-in state is known or changes
   var authUser = undefined;
   function onAuth() {

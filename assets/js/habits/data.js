@@ -13,7 +13,7 @@
   var A = function () { return root.BMAuth; };
   function c() { return A().client(); }
   function unwrap(r) {
-    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.offline = isOffline(r.error); throw e; }
+    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status; e.offline = isOffline(r.error); throw e; }
     return r.data;
   }
   function isOffline(err) { return !navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err))); }

@@ -96,6 +96,27 @@ begin
   perform t_err(format('select habit_set_done(%L, %L, true)', id, t - 1), 'binary: date before the habit started refused', 'before');
 end $$;
 
+-- binary: a check and a quick Undo, in the order the page sends them. The page waits for the first answer and sends the
+-- Undo with the version that answer returned, so the Undo lands (no conflict). Sending both with the version the page
+-- had before the check (what the page did before its write queue) is refused as a conflict and leaves the habit done.
+do $$ declare id uuid := (select id from habits where name = 'Fruit'); t date := (habit_me()->>'today')::date; r jsonb; v int;
+begin
+  r := habit_set_done(id, t, true, 0);
+  r := habit_set_done(id, t, false, (r->>'version')::int);
+  perform t_ok((r->>'value')::int = 0 and coalesce(r->>'conflict', 'false') = 'false' and r->>'changed' = 'true', 'binary: check, then Undo with the version the check returned: value 0, no conflict');
+  r := habit_set_done(id, t, true, (r->>'version')::int);
+  r := habit_set_done(id, t, false, (r->>'version')::int);
+  r := habit_set_done(id, t, true, (r->>'version')::int);
+  perform t_ok((r->>'value')::int = 1 and coalesce(r->>'conflict', 'false') = 'false', 'binary: done, Undo, done in sequence ends done, no conflict');
+  r := habit_set_done(id, t, false, (r->>'version')::int);
+  v := (r->>'version')::int;
+  r := habit_set_done(id, t, true, v);
+  r := habit_set_done(id, t, false, v);
+  perform t_ok((r->>'conflict') = 'true' and (r->>'value')::int = 1, 'binary: an Undo sent with the version from before its check is a conflict (why the page queues writes)');
+  r := habit_set_done(id, t, false, (r->>'version')::int);
+  perform t_ok((r->>'value')::int = 0, 'binary: Fruit back to not done');
+end $$;
+
 -- amounts: idempotent quick add, explicit edit, above-target kept
 do $$ declare id uuid := (select id from ids where k = 'walk'); t date := (habit_me()->>'today')::date; r jsonb;
 begin
