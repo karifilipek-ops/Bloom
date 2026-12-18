@@ -5,11 +5,13 @@
 // confirmation itself stays on the calculator.
 // Inner screens (?view=): goals, results (the full history), settings, privacy. Character editing: /profile/character/.
 // Data: saved_results, profiles, and weigh-ins through BMWeightStore (the same store as the Weight tab).
-// Behind the accounts switch (auth.js). Measurements, photos, reminders and Apple Health stay out of this beta.
+// Behind the accounts switch (auth.js). Progress photos and measurements are reached from the A9a entry (body-entry.js); reminders and Apple Health stay out of this beta.
 (function () {
   var root = document.getElementById("profile");
   if (!root) return;
   var P = window.BMProfile, M = window.BMMembers, S = window.BMWeightStore, esc = P.esc, A = null, I = M.ICON;
+  var BE = window.BMBodyEntry || { on: function () { return false; }, at: function () { return ""; }, mounted: function () {}, settingsRows: function () { return ""; } };   // A9a: photos and measurements entry (body-entry.js)
+  function bodyAt(where) { return BE.at(where, { A: A }); }
   var VIEW = new URLSearchParams(location.search).get("view") || "";
 
   // ---------- what each saved calculator result shows ----------
@@ -217,6 +219,7 @@
     draw(homeView(), mountRoom, "pf-page");
     var wc = root.querySelector("#mb-wcard");
     if (wc) { M.growMark("profile", wc, wc.querySelector(".mb-spark")); M.growIn("profile", wc, wc.querySelector(".mb-spark")); }
+    BE.mounted(root, { A: A });
     showHighlight();
   }
   function draw(html, after, cls) {
@@ -232,6 +235,7 @@
     var h = '<section class="mb-hero" id="mb-hero"><div class="mb-roomslot"></div>' +
       '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
     h += weightCard();
+    h += bodyAt("weight");
 
     // your stats: the same five rows from the first visit; a value opens its history, a + opens its calculator
     h += '<div class="mb-sechead"><h2 class="mb-sec">Your stats</h2>' + (data.rows.length ? '<a class="pf-headlink" href="/profile/?view=results"><span data-hl="results">History &rsaquo;</span></a>' : "") + "</div>";
@@ -245,6 +249,7 @@
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
+    h += bodyAt("stats");
 
     // current goals: weight, calories and protein, one column each; each opens its own editor
     var cols = goalCols(d);
@@ -254,6 +259,7 @@
         (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
               : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
     }).join("") + "</div>";
+    h += bodyAt("goals");
     return h;
   }
   // The weight panel: the trend once the tracker has one (until then the latest weigh-in), and the day's action under it.
@@ -493,6 +499,7 @@
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      BE.settingsRows({ A: A }) +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
@@ -513,12 +520,12 @@
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
-  // ---------- measurements (test site, kept out of the beta's screens): only the old /body-measurements/ link opens them ----------
+  // ---------- measurements: opened from the A9a entry (body-entry.js) and the old /body-measurements/ link ----------
   var measureLoad = null;
-  function openMeasure() {
-    if (!A.staging) return;
+  function openMeasure(view) {
+    if (!BE.on(A)) return;
     measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
-    measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
+    measureLoad.then(function () { window.BMMeasurePanel.open(A, view ? { view: view } : undefined); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
 
   // ---------- delete account (unchanged behaviour: type DELETE, then everything is removed) ----------
@@ -586,6 +593,7 @@
     }
     if (act === "out") { t.disabled = true; A.signOut().then(function () { A.toast("Signed out."); location.href = "/"; }); }
     if (act === "delete") openDelete();
+    if (act === "measure") openMeasure(t.dataset.view);
   });
   function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
     var seen = prof.seen_stats || [];
@@ -603,7 +611,7 @@
         if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) hl = { key: HL_FOR[js.calculator] || "results", at: js.view ? null : Date.now(), reveal: !!js.view };
       } catch (e) {}
       render();
-      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
+      if (q.get("open") === "measurements" && BE.on(A)) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();

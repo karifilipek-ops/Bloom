@@ -598,3 +598,8 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
 .mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
 .mb-setav canvas { display: block; }
+
+/* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; ?a9a=1|2|3 while Tony picks) ---------- */
+/* A9a-1: "Your body" list, the same rows as Your stats, at the end of the profile */
+.a9a-1 .mb-list { margin: 0; }
+.a9a-1 .mb-row { font-size: 20px; }
