@@ -437,6 +437,10 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     for (const k of ["7D", "30D", "90D", "1Y"]) { await p.locator(".wt-ranges button", { hasText: k }).click(); await sleep(400); }
     ok(!m.errors.length && await p.locator("#wt-chart svg").count() === 1, "every range (7D, 30D, 90D, 1Y) draws with no page errors " + m.errors.join("; "));
     await p.locator(".wt-ranges button", { hasText: "30D" }).click(); await sleep(300);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const wk = await p.textContent(".wt-three div:nth-child(1) dd", { timeout: 3000 }).catch(() => ""), gtx = await p.textContent(".wt-goal", { timeout: 3000 }).catch(() => "");
+    ok(wk === "—" && !/You.ve reached your target/.test(gtx), `goal card: '1 week ago' is '—' when stale, not a modelled number (${wk})`);
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     const big = (await p.textContent("#mb-wcard .mb-big")).replace(/\s+/g, ""), pace = (await p.textContent("#mb-wcard .mb-pace")).trim();
     ok(Math.abs(parseFloat(big) - shown) < 0.05 && pace === "—" && !/0\.0/.test(pace), `Profile: the same trend (${big}) and pace '—' (${pace}), not 0.0`);
