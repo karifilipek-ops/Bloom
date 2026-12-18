@@ -409,6 +409,18 @@
       {
         "suite": "habits-db",
         "name": "production: catalog: the service role executes photo_orphans"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
       }
     ],
     "F9.2": [
@@ -443,6 +455,26 @@
       {
         "suite": "habits-db",
         "name": "production: measurement: keeps the side and the method"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: on a server older than PostgreSQL 15 the migration stops with 'Needs PostgreSQL 15+' and creates nothing"
+      },
+      {
+        "suite": "habits-db",
+        "name": "client upserts: found in assets/js, the measurements sheet's among them"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: client upserts: every onConflict target in assets/js is a unique key of its table"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: client upserts: every onConflict target in assets/js is a unique key of its table"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
       }
     ],
     "F10.2": [
@@ -485,6 +517,18 @@
       {
         "suite": "members-db",
         "name": "undo (the gate's _down file): every policy exactly as before the gate, list, functions and trigger gone, is_member_id back to production"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: consent: another account can't record one for an account that has none"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: consent: another account can't record one for an account that has none"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: consent: another account can't record one for an account that has none"
       }
     ],
     "F12.2": [

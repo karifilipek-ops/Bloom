@@ -244,13 +244,16 @@ select t_ok((select count(*) from pg_constraint where conrelid = 'public.body_me
 -- =============================================================================================================
 delete from photo_consents where user_id in ('a1000000-0000-0000-0000-000000000001', 'b2000000-0000-0000-0000-000000000002');
 set role authenticated;
+-- before A has a row, so only the owner rule (not the one-row-per-account key) can stop it
+select as_user('b2000000-0000-0000-0000-000000000002');
+select t_err($q$ insert into photo_consents (user_id, version) values ('a1000000-0000-0000-0000-000000000001', 'x') $q$, 'consent: another account can''t record one for an account that has none', 'row-level security');
 select as_user('a1000000-0000-0000-0000-000000000001');
 insert into photo_consents (user_id, version) values ('a1000000-0000-0000-0000-000000000001', 'v1');
 insert into photo_consents (user_id, version) values ('a1000000-0000-0000-0000-000000000001', 'v2') on conflict (user_id) do update set version = excluded.version, consented_at = now();
 select t_ok((select count(*) = 1 and min(version) = 'v2' from photo_consents), 'consent: the owner records and updates one row');
 select as_user('b2000000-0000-0000-0000-000000000002');
 select t_ok((select count(*) from photo_consents) = 0, 'consent: another account can''t read it');
-select t_err($q$ insert into photo_consents (user_id, version) values ('a1000000-0000-0000-0000-000000000001', 'x') $q$, 'consent: another account can''t write one for it', 'row-level security|duplicate');
+select t_err($q$ insert into photo_consents (user_id, version) values ('a1000000-0000-0000-0000-000000000001', 'x') $q$, 'consent: another account can''t write one for it', 'row-level security');
 update photo_consents set version = 'hacked';
 delete from photo_consents;
 reset role;

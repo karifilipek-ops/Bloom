@@ -5,7 +5,7 @@
 //   node tests/habits/db.test.js         (needs psql and a local server; set PGDATABASE_ADMIN to override)
 // Skips (exit 0 with a notice) when no local Postgres is available, unless CI, REQUIRE_PG or REQUIRE_DB is set: then a
 // missing Postgres fails with "FAIL: Postgres required".
-const { execFileSync } = require("child_process");
+const { execFileSync, spawnSync } = require("child_process");
 const path = require("path");
 const shapes = require("../lib/schema-shapes.js");
 const { root, read } = shapes;
@@ -135,6 +135,35 @@ try {
       from pg_policies where tablename in ('body_measurements', 'progress_photo_sessions', 'progress_photos', 'photo_consents', 'photo_limits') or (schemaname = 'storage' and policyname like 'progress-photos:%')
     union all select 'bucket ' || id || ' ' || public || ' ' || file_size_limit || ' ' || allowed_mime_types::text from storage.buckets where id = 'progress-photos'
     union all select 'limits ' || sessions || ' ' || files || ' ' || bytes from public.photo_limits) s`;
+  // every client upsert in assets/js (the vendored library aside): its table and onConflict columns. PostgREST sends
+  // them as ON CONFLICT (<columns>), which Postgres refuses (42P10) unless they are exactly a unique key of the table.
+  const UPSERTS = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== "vendor") walk(p); continue; }
+      if (!/\.js$/.test(e.name)) continue;
+      for (const m of fs.readFileSync(p, "utf8").matchAll(/\.from\(\s*["']([a-z_]+)["']\s*\)\s*\.upsert\([^;]*?onConflict:\s*["']([a-z_, ]+)["']/g)) UPSERTS.push({ file: path.relative(root, p), table: m[1], cols: m[2] });
+    }
+  })(path.join(root, "assets/js"));
+  out += (UPSERTS.length >= 5 && UPSERTS.some((u) => u.table === "body_measurements") ? "t" : "f") + "|client upserts: found in assets/js, the measurements sheet's among them (" + UPSERTS.length + ")\n";
+  const CONFLICT_SQL = `create function pg_temp.t_conflict(t text, cols text) returns text language plpgsql as $$
+    begin
+      if to_regclass('public.' || quote_ident(t)) is null then return 'absent'; end if;
+      execute format('explain insert into public.%I select * from public.%I limit 0 on conflict (%s) do nothing', t, t, cols);
+      return 'ok';
+    exception when others then return sqlstate || ' ' || sqlerrm;
+    end $$;
+    select string_agg(x, E'\\n') from (` + UPSERTS.map((u) => `select '${u.file} ${u.table} (${u.cols}): ' || pg_temp.t_conflict('${u.table}', '${u.cols}') x`).join(" union all ") + `) s;`;
+  // the sweep's query, as the planner runs it inside photo_orphans (auto_explain prints nested plans to the client)
+  const PLAN_SQL = `load 'auto_explain'; set auto_explain.log_min_duration = 0; set auto_explain.log_nested_statements = on;
+    set auto_explain.log_level = notice; set client_min_messages = notice; set role service_role; select count(*) from public.photo_orphans(1000);`;
+  const psqlAll = (db, sql) => {
+    const args = ["psql", "-q", "-X", "-tA", "-v", "ON_ERROR_STOP=1", db];
+    const r = process.getuid && process.getuid() === 0 ? spawnSync("su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")], { input: sql, encoding: "utf8" })
+      : spawnSync(args[0], args.slice(1), { input: sql, encoding: "utf8" });
+    return { code: r.status, out: (r.stdout || "") + (r.stderr || "") };
+  };
   const sig = {};
   for (const [name, db, build] of PHOTO_DBS) {
     asPg(["createdb", db]);
@@ -143,7 +172,18 @@ try {
       sig[name] = asPg(["psql", "-tAX", db, "-c", SIGNATURE]).trim();
       const bucket = asPg(["psql", "-tAX", db, "-c", "select file_size_limit || ' ' || allowed_mime_types::text from storage.buckets where id = 'progress-photos'"]).trim();
       out += (bucket === "4194304 {image/jpeg,image/png}" ? "t" : "f") + "|" + name + ": the progress-photos bucket is 4 MB, JPEG and PNG (" + bucket + ")\n";
+      // production may not have a staging-only table yet ('absent'); every target that exists must be a unique key
+      const conflicts = asPg(["psql", "-q", "-X", "-tA", "-v", "ON_ERROR_STOP=1", db], CONFLICT_SQL).trim().split("\n");
+      const bad = conflicts.filter((l) => !/: ok$/.test(l) && !(name === "production" && /: absent$/.test(l)));
+      out += (conflicts.length === UPSERTS.length && !bad.length && conflicts.some((l) => /^\S+ body_measurements .*: ok$/.test(l)) ? "t" : "f")
+        + "|" + name + ": client upserts: every onConflict target in assets/js is a unique key of its table" + (bad.length ? " [" + bad.join("; ") + "]" : "") + "\n";
       out += tag(name, asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], PH_TEST));
+      // with the test's files and photo rows in place: the sweep's query joins the tables once (no per-file subquery)
+      const plan = psqlAll(db, PLAN_SQL);
+      const nested = plan.out.split(/NOTICE:\s+duration:/).filter((p) => /storage\.objects/.test(p));
+      out += (plan.code === 0 && nested.length === 1 && !/SubPlan/.test(nested[0]) ? "t" : "f")
+        + "|" + name + ": photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
+        + (plan.code === 0 && nested.length === 1 && !/SubPlan/.test(nested[0]) ? "" : " [" + plan.out.replace(/\s+/g, " ").slice(0, 600) + "]") + "\n";
     } finally { asPg(["dropdb", db]); }
   }
   out += (sig.staging && sig.staging === sig["upgraded staging"] ? "t" : "f") + "|photos: the existing staging project upgraded from its 993ecb1 build, 007 included, ends with exactly the photo schema of a fresh staging build: columns, constraints, indexes, triggers, policies, bucket and limits"
@@ -153,6 +193,19 @@ try {
   const prodSig = (sig.production || "").split("\n").filter((l) => !stagingOnly(l)).join("\n"), stagingSig = (sig.staging || "").split("\n").filter((l) => !stagingOnly(l)).join("\n");
   out += (prodSig && prodSig === stagingSig ? "t" : "f") + "|photos: production and staging have the same photo schema apart from the staging gate's members-only rules and Habits' measurement XP trigger"
     + (prodSig === stagingSig ? "" : " " + JSON.stringify(diffLines(prodSig, stagingSig))) + "\n";
+  // the migration refuses a server older than PostgreSQL 15 (unique nulls not distinct), before it changes anything:
+  // current_setting('server_version_num') is made to answer 140000 for that one run
+  const VDB = DB + "_phv";
+  asPg(["createdb", VDB]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", VDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => f !== PHOTO_MIGRATION)));
+    const err = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", VDB], `create schema t_old;
+      create function t_old.current_setting(text) returns text language sql as $$ select case when $1 = 'server_version_num' then '140000' else pg_catalog.current_setting($1) end $$;
+      set search_path = t_old, pg_catalog, public;\n` + PH));
+    const left = asPg(["psql", "-tAX", VDB, "-c", "select (to_regclass('public.progress_photos') is null and to_regclass('public.photo_limits') is null and to_regclass('public.photo_consents') is null)::text"]).trim();
+    out += (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "t" : "f") + "|photos: on a server older than PostgreSQL 15 the migration stops with 'Needs PostgreSQL 15+' and creates nothing"
+      + (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "" : " [" + err.split("\n")[0] + ", nothing created: " + left + "]") + "\n";
+  } finally { asPg(["dropdb", VDB]); }
   // the migration with no bm_private schema at all (the consent attach block is skipped), then with a consent helper
   // present (it is called, and its trigger lands on the three photo and measurement tables)
   const NDB = DB + "_phn";

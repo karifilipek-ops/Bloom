@@ -1703,6 +1703,10 @@ grant execute on function public.withdraw_photo_consent() to authenticated;
 -- ============================================================================================================
 -- Files in progress-photos that should not be there: every file in a folder whose account no longer exists, and
 -- files that no photo row names (path, thumbnail or mask) once they are more than 24 hours old.
+-- Written as two joins (accounts, and every file name the photo rows hold) so the sweep reads each table once,
+-- however many files and photos there are, instead of searching an account's photos once per file.
+-- A row's paths always sit in its own account's folder (progress_photos_paths_own), so a name held by any row is held
+-- by its owner's row.
 create or replace function public.photo_orphans(p_limit int default 1000)
 returns table (name text)
 language plpgsql
@@ -1714,16 +1718,16 @@ begin
   return query
   select o.name
     from storage.objects o
-    cross join lateral (
-      select case when split_part(o.name, '/', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
-                  then split_part(o.name, '/', 1)::uuid end as owner) f
+    left join auth.users a
+      on a.id = case when split_part(o.name, '/', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+                     then split_part(o.name, '/', 1)::uuid end
+    left join (select distinct x.n
+                 from public.progress_photos p
+                 cross join lateral unnest(array[p.path, p.thumb_path, p.mask_path]) as x(n)
+                where x.n is not null) r
+      on r.n = o.name
    where o.bucket_id = 'progress-photos'
-     and (
-       not exists (select 1 from auth.users a where a.id = f.owner)
-       or (o.created_at < now() - interval '24 hours'
-           and not exists (
-             select 1 from public.progress_photos p
-              where p.user_id = f.owner and (p.path = o.name or p.thumb_path = o.name or p.mask_path = o.name))))
+     and (a.id is null or (r.n is null and o.created_at < now() - interval '24 hours'))
    order by o.name
    limit greatest(1, least(coalesce(p_limit, 1000), 1000));
 end;
