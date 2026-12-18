@@ -1,21 +1,18 @@
-// API tests for /api/habits/* against a REAL local Postgres (Supabase stand-ins + the staging migration).
+// API tests for /api/habits/* against a REAL local Postgres, built as the staging shape (tests/lib/schema-shapes.js:
+// Supabase stand-ins, tests/lib/mark-staging.sql, then the files from `node tools/build-staging-setup.mjs --list`).
 // Supabase's REST/Auth calls are routed to that database (as service_role / a verified test user), and the
 // push service is faked after real Web Push encryption, so nothing leaves this machine.
 //   node tests/habits/api.test.mjs   (skips without local Postgres; with CI, REQUIRE_PG or REQUIRE_DB set it fails instead)
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+import { createRequire } from "node:module";
 import webpush from "web-push";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DB = "bm_habits_api_" + process.pid;
 const isRoot = process.getuid && process.getuid() === 0;
 const pg = (args, input) => isRoot
   ? execFileSync("su", ["postgres", "-c", args.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(" ")], { input, encoding: "utf8" })
   : execFileSync(args[0], args.slice(1), { input, encoding: "utf8" });
 try { pg(["psql", "-tAc", "select 1"]); } catch { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres"); process.exit(0); }
-const read = (p) => readFileSync(path.join(root, p), "utf8");
 const sql = (q) => pg(["psql", "-qtAX", "-v", "ON_ERROR_STOP=1", DB], q).trim();
 
 let pass = 0, fail = 0;
@@ -23,7 +20,7 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 
 pg(["createdb", DB]);
 try {
-  pg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", DB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql"));
+  pg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", DB], "set client_min_messages = warning;\n" + createRequire(import.meta.url)("../lib/schema-shapes.js").staging());
   sql(`insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'tester@example.test', now()), ('22222222-2222-2222-2222-222222222222', 'ordinary@example.test', now());
        select habit_enroll_tester('tester@example.test');
        insert into habit_settings (user_id, time_zone) values ('11111111-1111-1111-1111-111111111111', 'UTC');`);

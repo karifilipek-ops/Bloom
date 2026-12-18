@@ -1,4 +1,5 @@
--- Invite-only members beta (supabase/staging/members/008_member_invites.sql), on a throwaway LOCAL Postgres database.
+-- Invite-only members beta (the staging gate, supabase/staging/overlay/010_staging_gate.sql), on a throwaway LOCAL
+-- Postgres database built as the staging shape (supabase-stub.sql, tests/lib/mark-staging.sql, then the --list files).
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 create table t_results (n serial, ok boolean, msg text);
@@ -138,3 +139,31 @@ select t_err($q$ select member_access_status('tester@example.test') $q$, 'signed
 set role authenticated; select as_user('cccccccc-0000-0000-0000-000000000003');
 select t_err($q$ select member_access_status('tester@example.test') $q$, 'signed in: cannot ask anyone''s access status', 'permission denied');
 reset role;
+
+-- ===== is_member_id: server-side only; on staging it is the invite allowlist =====
+set role authenticated; select as_user('aaaaaaaa-0000-0000-0000-000000000001');
+select t_err($q$ select is_member_id('aaaaaaaa-0000-0000-0000-000000000001') $q$, 'signed in: cannot call is_member_id (server-side only)', 'permission denied');
+set role anon; select as_user(null);
+select t_err($q$ select is_member_id('aaaaaaaa-0000-0000-0000-000000000001') $q$, 'signed out: cannot call is_member_id', 'permission denied');
+reset role;
+select t_ok(is_member_id('bbbbbbbb-0000-0000-0000-000000000002') and not is_member_id('cccccccc-0000-0000-0000-000000000003') and not is_member_id(null),
+  'staging is_member_id follows the invitations (invited: yes; uninvited and null: no)');
+
+-- ===== deleting an account by any route removes its invitation (trigger member_invites_on_user_delete) =====
+insert into auth.users (id, email, email_confirmed_at) values
+  ('f0000000-0000-0000-0000-000000000006', 'leaver-app@example.test', now()),
+  ('f0000000-0000-0000-0000-000000000007', 'leaver-dashboard@example.test', now()),
+  ('f0000000-0000-0000-0000-000000000008', 'stayer@example.test', now());
+select member_invite('Leaver-App@example.test'); select member_invite('leaver-dashboard@example.test'); select member_invite('stayer@example.test');
+set role authenticated; select as_user('f0000000-0000-0000-0000-000000000006');
+select delete_my_account();
+reset role; select as_user(null);
+select t_ok(not exists (select 1 from member_invites where email = 'leaver-app@example.test') and not exists (select 1 from auth.users where id = 'f0000000-0000-0000-0000-000000000006'),
+  'delete_my_account: the account and its invitation are gone');
+delete from auth.users where id = 'f0000000-0000-0000-0000-000000000007';     -- the dashboard route (Authentication > Users > Delete user)
+select t_ok(not exists (select 1 from member_invites where email = 'leaver-dashboard@example.test') and not exists (select 1 from auth.users where id = 'f0000000-0000-0000-0000-000000000007'),
+  'deleting the user directly: the account and its invitation are gone');
+select t_ok(exists (select 1 from member_invites where email = 'stayer@example.test' and revoked_at is null) and (select count(*) from member_invites) = 5,
+  'every other invitation is kept');
+select t_ok((select count(*) from pg_proc where proname = 'delete_my_account') = 1 and (select count(*) from pg_trigger where tgrelid = 'auth.users'::regclass and tgname = 'member_invites_on_user_delete') = 1,
+  'one delete_my_account (the staging gate does not re-create it) and one invite-cleanup trigger');

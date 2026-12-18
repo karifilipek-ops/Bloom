@@ -1,11 +1,14 @@
-// Runs the Habits database tests on a throwaway LOCAL Postgres database (never a Supabase project):
-// Supabase stand-ins + the staging migration (twice, to prove it can be re-run) + tests/habits/db.test.sql.
+// Runs the Habits database tests on throwaway LOCAL Postgres databases (never a Supabase project), built only as the
+// two shapes in tests/lib/schema-shapes.js: production (stub + supabase/migrations) and staging (stub +
+// tests/lib/mark-staging.sql + the files from `node tools/build-staging-setup.mjs --list`). Upgrade-path cases (XP,
+// XP rewards) cut the --list at the part they test, load their "before" data, then run that part twice.
 //   node tests/habits/db.test.js         (needs psql and a local server; set PGDATABASE_ADMIN to override)
 // Skips (exit 0 with a notice) when no local Postgres is available, unless CI, REQUIRE_PG or REQUIRE_DB is set: then a
 // missing Postgres fails with "FAIL: Postgres required".
 const { execFileSync } = require("child_process");
 const path = require("path");
-const root = path.join(__dirname, "..", "..");
+const shapes = require("../lib/schema-shapes.js");
+const { root, read } = shapes;
 const DB = "bm_habits_test_" + process.pid;
 const asPg = (args, input) => {
   const cmd = process.getuid && process.getuid() === 0 ? ["su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]] : [args[0], args.slice(1)];
@@ -13,54 +16,99 @@ const asPg = (args, input) => {
 };
 try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres (" + e.message.split("\n")[0] + ")"); process.exit(0); }
 const fs = require("fs");
-const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+const FILES = shapes.stagingFiles();
+const STAGING = shapes.staging();
+// the staging shape up to (not including) the first --list part matching re, and that part
+const before = (re) => shapes.stub() + shapes.markStaging() + shapes.join(FILES.slice(0, shapes.partIndex(re)));
+const part = (re) => read(FILES[shapes.partIndex(re)]);
+const XP = /_xp\.sql$/, XP_REWARDS = /_xp_rewards\.sql$/, PHOTOS = /photos_measurements\.sql$/;
+// schema-only dump, for "nothing changed" (pg_dump 16.10+ adds a random \restrict key per run)
+const dump = (db) => asPg(["pg_dump", "--schema-only", "--no-owner", db]).split("\n").filter((l) => !/^\\(un)?restrict /.test(l)).join("\n");
+const errOf = (fn) => { try { fn(); return ""; } catch (e) { return String(e.stderr || e.message); } };
 let out = "";
 try {
   asPg(["createdb", DB]);
-  const sql = read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/001_habits.sql") +
-    read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("tests/habits/db.test.sql");
+  // the staging shape, twice (every part must run again safely), then the Habits checks
+  const sql = STAGING + shapes.join(FILES) + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
-  // XP: an account with history before XP existed (xp.pre.sql), then 005 twice (it must run safely again), then xp.test.sql
+  // XP: an account with history before XP existed (xp.pre.sql), then the XP part twice (it must run safely again), then xp.test.sql
   const XDB = DB + "_xp";
   asPg(["createdb", XDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
-      read("tests/habits/xp.pre.sql") + read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
-  // the one-file setup (supabase/staging/setup-all.sql): up to date, runs twice on a fresh project, refuses production
+  // the one-file setup (supabase/staging/setup-all.sql): up to date, marks and sets up a brand-new project, runs twice
   execFileSync(process.execPath, [path.join(root, "tools/build-staging-setup.mjs"), "--check"], { stdio: "pipe" });
+  const SETUP = read("supabase/staging/setup-all.sql");
   const SDB = DB + "_all";
   asPg(["createdb", SDB]);
   try {
-    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/setup-all.sql") + read("supabase/staging/setup-all.sql"));
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB], shapes.stub() + SETUP + SETUP);
     const got = asPg(["psql", "-tAX", SDB, "-c", "select count(*) from habit_xp_policy where version = 2 and to_regclass('public.body_measurements') is not null and to_regclass('public.weight_log') is not null"]).trim();
     out += (got === "1" ? "t" : "f") + "|setup-all.sql: one file sets up a fresh test project, and runs again safely\n";
+    const mark = asPg(["psql", "-tAX", SDB, "-c", "select (select count(*) from bm_private.environment) || ':' || (select name from bm_private.environment)"]).trim();
+    out += (mark === "1:staging" ? "t" : "f") + "|setup-all.sql on a brand-new project: marks it, one row, 'staging' (" + mark + ")\n";
+    const other = asPg(["psql", "-tAX", SDB, "-c", "select count(*) from pg_class where relname = 'bm_' || 'environment'"]).trim();
+    let tracked = "";
+    try { tracked = execFileSync("git", ["grep", "-n", "bm_" + "environment"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { if (e.status !== 1) tracked = "git grep failed: " + e.message; }
+    out += (other === "0" && tracked === "" ? "t" : "f") + "|the only marker is bm_private.environment: no public.bm_" + "environment in the database or in any tracked file" + (tracked ? " " + tracked.split("\n")[0] : "") + "\n";
   } finally { asPg(["dropdb", SDB]); }
-  const GDB = DB + "_guard";
-  asPg(["createdb", GDB]);
+  // the guard. (1) an unmarked database that has profiles (today's production, from before the marker migration)
+  const STAGED = [...(function walk(d) { return fs.readdirSync(path.join(root, d)).flatMap((f) => fs.statSync(path.join(root, d, f)).isDirectory() ? walk(d + "/" + f) : [d + "/" + f]); })("supabase/staging")]
+    .filter((p) => p.endsWith(".sql") && p !== "supabase/staging/setup-all.sql").sort();
+  const G1 = DB + "_g1";
+  asPg(["createdb", G1]);
   try {
-    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", GDB], read("tests/habits/supabase-stub.sql") + fs.readdirSync(path.join(root, "supabase/migrations")).sort().map((f) => read("supabase/migrations/" + f)).join("\n"));
-    let refused = false;
-    try { asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", GDB], read("supabase/staging/setup-all.sql")); } catch (e) { refused = /PRODUCTION/.test(String(e.stderr || e.message)); }
-    const untouched = asPg(["psql", "-tAX", GDB, "-c", "select to_regclass('public.habits') is null"]).trim() === "t";
-    out += (refused && untouched ? "t" : "f") + "|setup-all.sql: refuses a production-like database and changes nothing\n";
-  } finally { asPg(["dropdb", GDB]); }
-  // progress photos and measurement details (007), with a stand-in for Supabase Storage
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G1], shapes.production() + "\ndrop schema bm_private cascade;");
+    const d0 = dump(G1);
+    const e = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G1], SETUP));
+    out += (/UNMARKED/.test(e) && dump(G1) === d0 ? "t" : "f") + "|guard (1): setup-all.sql refuses an unmarked database that has profiles (UNMARKED), schema dump identical\n";
+    const bad = STAGED.filter((p) => !/UNMARKED/.test(errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G1], read(p)))));
+    out += (!bad.length && dump(G1) === d0 ? "t" : "f") + "|guard (1): every staging-only file (" + STAGED.length + ") refuses it too (UNMARKED), schema dump identical" + (bad.length ? " " + bad.join(", ") : "") + "\n";
+  } finally { asPg(["dropdb", G1]); }
+  // (2) a database marked 'production': setup-all.sql and every overlay file (and every other staging-only file) refuse
+  const G2 = DB + "_g2";
+  asPg(["createdb", G2]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], shapes.production() + "\ninsert into bm_private.environment values (true, 'production');");
+    const d0 = dump(G2);
+    const e = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
+    out += (/STAGING ONLY/.test(e) && dump(G2) === d0 ? "t" : "f") + "|guard (2): setup-all.sql refuses a database marked production (STAGING ONLY), schema dump identical\n";
+    for (const p of STAGED) {
+      const e2 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], read(p)));
+      out += (/STAGING ONLY/.test(e2) && dump(G2) === d0 ? "t" : "f") + "|guard (2): " + p.replace("supabase/staging/", "") + " refuses a database marked production (STAGING ONLY), schema dump identical\n";
+    }
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], "delete from bm_private.environment;");
+    const d1 = dump(G2);
+    const e3 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
+    out += (/STAGING ONLY/.test(e3) && dump(G2) === d1 ? "t" : "f") + "|guard: setup-all.sql refuses a marker table with no row (migrations ran, marker step forgotten), nothing changed\n";
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], "insert into bm_private.environment values (true, 'staging');");
+    const d2 = dump(G2);
+    const e4 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
+    out += (/PRODUCTION/.test(e4) && dump(G2) === d2 ? "t" : "f") + "|guard, second check: setup-all.sql still refuses profiles without Habits tables, even when marked staging\n";
+  } finally { asPg(["dropdb", G2]); }
+  // (3) a brand-new database: setup-all.sql marks it 'staging' and applies, twice
+  const G3 = DB + "_g3";
+  asPg(["createdb", G3]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G3], shapes.stub() + SETUP);
+    const once = asPg(["psql", "-tAX", G3, "-c", "select name from bm_private.environment"]).trim();
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G3], SETUP);
+    const twice = asPg(["psql", "-tAX", G3, "-c", "select string_agg(name, ',') || '|' || (to_regclass('public.habits') is not null and to_regclass('public.member_invites') is not null) from bm_private.environment"]).trim();
+    out += (once === "staging" && twice === "staging|true" ? "t" : "f") + "|guard (3): setup-all.sql marks a brand-new database 'staging' and applies, twice (" + once + ", " + twice + ")\n";
+  } finally { asPg(["dropdb", G3]); }
+  // progress photos and measurement details, with a stand-in for Supabase Storage: the --list up to the photos part,
+  // then that part twice (the members-only gate after it is tested in tests/members/db.test.js)
   const PDB = DB + "_ph";
   asPg(["createdb", PDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", PDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") +
-      fs.readdirSync(path.join(root, "supabase/migrations")).sort().map((f) => read("supabase/migrations/" + f)).join("\n") +
-      read("supabase/staging/habits/005_xp.sql") + read("supabase/staging/habits/006_xp_rewards.sql") +
-      read("supabase/staging/habits/007_photos_measurements.sql") + read("supabase/staging/habits/007_photos_measurements.sql") + read("tests/habits/photos.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", PDB], before(PHOTOS) + part(PHOTOS) + part(PHOTOS) + read("tests/habits/photos.test.sql"));
   } finally { asPg(["dropdb", PDB]); }
-  // XP rewards (006): the main site's account tables in the same project, accounts from before 006, then 006 twice
+  // XP rewards: the main site's account tables in the same project, accounts from before the rewards part, then it twice
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
-  const MAIN = fs.readdirSync(path.join(root, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort().map((f) => read("supabase/migrations/" + f)).join("\n");
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + MAIN +
-      read("supabase/staging/habits/005_xp.sql") + read("tests/habits/xp2.pre.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("supabase/staging/habits/006_xp_rewards.sql") + read("tests/habits/xp2.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
@@ -74,7 +122,7 @@ let pass = 0, fail = 0;
 (function concurrent() {
   const db2 = DB + "_c";
   asPg(["createdb", db2]);
-  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db2], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + `
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db2], STAGING + `
     insert into auth.users values ('11111111-1111-1111-1111-111111111111', 't@example.test', now());
     select habit_enroll_tester('t@example.test');
     insert into habit_settings (user_id, time_zone) values ('11111111-1111-1111-1111-111111111111', 'UTC');
@@ -101,7 +149,7 @@ let pass = 0, fail = 0;
   asPg(["createdb", db3]);
   const U = "11111111-1111-1111-1111-111111111111";
   const hid = (k) => `e000000${k}-0000-0000-0000-000000000000`;
-  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db3], read("tests/habits/supabase-stub.sql") + read("supabase/staging/habits/001_habits.sql") + read("supabase/staging/habits/005_xp.sql") + `
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db3], STAGING + `
     insert into auth.users values ('${U}', 't@example.test', now());
     select habit_enroll_tester('t@example.test');
     insert into habit_settings (user_id, time_zone) values ('${U}', 'UTC');
