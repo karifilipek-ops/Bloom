@@ -167,6 +167,7 @@
   // are read one quoted pair at a time rather than up to the first ">".
   function healthScanner() {
     var KEY = 'type="HKQuantityTypeIdentifierBodyMass"', AT = /\s+([\w:]+)="([^"]*)"/y;
+    var CARRY_MAX = 65536;                               // a real record is a few hundred characters
     var carry = "", days = {}, units = { lb: 0, kg: 0 }, skipped = 0;
     function take(at) {
       var u = (at.unit || "").toLowerCase(), v = parseFloat(at.value), dm = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(at.startDate || "");
@@ -185,7 +186,13 @@
         if (st < 0) { i += KEY.length; continue; }
         var p = st + 7, at = {}, m;
         for (;;) { AT.lastIndex = p; m = AT.exec(text); if (!m) break; at[m[1]] = m[2]; p = AT.lastIndex; }
-        if (!/^\s*\/?>/.test(text.substr(p, 4))) { if (!final) return text.slice(st); break; }
+        if (!/^\s*\/?>/.test(text.substr(p, 4))) {
+          // cut off by the end of the slice: finish it with the next one. A record that still doesn't close with plenty
+          // of text after it (an unquoted attribute, say) is unreadable: count it and read on, so one bad record never
+          // hides the rest of the file or makes the carried text grow without end
+          if (!final && text.length - st < CARRY_MAX) return text.slice(st);
+          skipped++; i = Math.max(p, i + KEY.length); keep = Math.max(keep, i); continue;
+        }
         take(at);
         i = p; keep = Math.max(keep, p);
       }

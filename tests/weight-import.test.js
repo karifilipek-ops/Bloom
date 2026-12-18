@@ -95,6 +95,15 @@ for (const size of [xml.length, 4096, 97, 13]) {
      e.list[0].weight === 182.4 && e.list[1].weight === 181.6 && e.list[2].weight === 181.4 && e.list[3].weight === 180.9 && e.badDate === 1 && e.skipped === 2,
     "slices of " + size + " chars: 4 days (the morning 182.4 on Mar 1, 82.3 kg as 181.4 lb); the 1999 record and the 5 lb record skipped (" + dates(e) + ", skipped " + e.skipped + ")");
 }
+// one unreadable record (an unquoted attribute) is counted, and every record after it is still read, in any slice size
+const recX = (d, v) => '<Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" unit="lb" startDate="' + d + ' 07:10:00 -0800" value="' + v + '"/>\n';
+const badXml = "<HealthData>\n" + '<Record type="HKQuantityTypeIdentifierBodyMass" sourceName=Scale unit="lb" startDate="2026-03-01 07:10:00 -0800" value="180"/>\n' +
+  recX("2026-03-02", 181) + "<x/>\n".repeat(30000) + recX("2026-03-03", 182) + recX("2026-03-04", 183) + "</HealthData>\n";
+for (const size of [badXml.length, 4 * 1024, 97]) {
+  const s = I.healthScanner(); for (let i = 0; i < badXml.length; i += size) s.push(badXml.slice(i, i + size));
+  const h = s.end(), e = I.importEntries(h, TODAY);
+  ok(dates(e) === "2026-03-02,2026-03-03,2026-03-04" && e.skipped === 1, "slices of " + size + " chars: an unreadable record is counted and the 3 records after it are read (" + dates(e) + ", skipped " + e.skipped + ")");
+}
 const kgXml = '<Record type="HKQuantityTypeIdentifierBodyMass" device="<<HKDevice>, name:x>" unit="kg" startDate="2026-03-01 07:00:00 +0100" value="82.3"/>' +
   '<Record type="HKQuantityTypeIdentifierBodyMass" unit="kg" startDate="2026-03-02 07:00:00 +0100" value="82.1"/>';
 const hs = I.healthScanner(); hs.push(kgXml.slice(0, 50)); const hk2 = hs.end(kgXml.slice(50));
