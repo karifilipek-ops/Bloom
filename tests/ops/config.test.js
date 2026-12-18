@@ -29,6 +29,12 @@ for (const f of ["api/account/delete.mjs", "api/photos/wipe.mjs", "api/photos/sw
   if (exists(f) || fns[f]) ok(limit(f) === 15, f + " maxDuration 15 (" + limit(f) + ")");
 }
 for (const f of Object.keys(fns)) ok(exists(f), "listed function exists: " + f);
+// The whole C14 set, for the files that exist: nothing missing, nothing different.
+const C14 = { "api/habits/dispatch.mjs": 30, "api/health.mjs": 10, "api/monitor/report.mjs": 10, "api/monitor/csp.mjs": 10,
+  "api/account/delete.mjs": 15, "api/photos/wipe.mjs": 15, "api/photos/sweep.mjs": 15 };
+const want = Object.entries(C14).filter(([f]) => exists(f)).map(([f, s]) => f + "=" + s).sort().join(", ");
+const have = Object.entries(fns).map(([f, v]) => f + "=" + v.maxDuration).sort().join(", ");
+ok(want === have, "the functions block is exactly the C14 set for the files that exist (" + have + ")");
 const KNOWN = new Set(["api/habits/dispatch.mjs", "api/health.mjs", "api/monitor/report.mjs", "api/monitor/csp.mjs", "api/account/delete.mjs", "api/photos/wipe.mjs", "api/photos/sweep.mjs"]);
 const extra = Object.keys(fns).filter((f) => !KNOWN.has(f));
 ok(extra.length === 0, "no function limit outside the agreed list" + (extra.length ? ": " + extra.join(", ") : ""));

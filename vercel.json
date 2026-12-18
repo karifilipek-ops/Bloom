@@ -384,6 +384,8 @@
     "api/habits/dispatch.mjs": { "maxDuration": 30 },
     "api/health.mjs": { "maxDuration": 10 },
     "api/monitor/report.mjs": { "maxDuration": 10 },
-    "api/monitor/csp.mjs": { "maxDuration": 10 }
+    "api/monitor/csp.mjs": { "maxDuration": 10 },
+    "api/account/delete.mjs": { "maxDuration": 15 },
+    "api/photos/wipe.mjs": { "maxDuration": 15 }
   }
 }
