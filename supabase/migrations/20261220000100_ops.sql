@@ -21,7 +21,7 @@
 -- Optional sources (the Habits outbox public.habit_dispatch, pg_net's net._http_response, pg_cron's cron.job,
 -- storage.objects sizes, auth.users sign-up times) are read only when they exist, through EXECUTE in plpgsql, so this
 -- file applies on a database without pg_cron, pg_net or the Habits tables, and reports null for what is missing.
--- No cron.schedule here. Safe to run more than once; one transaction (the Supabase CLI wraps each file in one).
+-- Schedules nothing (jobs are added only by supabase/ops/ops_cron_enable.sql). Safe to run more than once; one transaction (the Supabase CLI wraps each file in one).
 
 create schema if not exists ops;
 revoke all on schema ops from public, anon, authenticated;
