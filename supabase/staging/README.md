@@ -8,14 +8,18 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 `node tools/build-staging-setup.mjs --list` prints its parts) and holds, in order:
 
 1. the guard (below);
-2. `habits/001_habits.sql`;
-3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`);
-4. `habits/005_xp.sql`, `habits/006_xp_rewards.sql`, `habits/007_photos_measurements.sql`;
+2. `habits/interim_body_measurements.sql` (the body_measurements table, until the production measurements migration
+   arrives; the build leaves it out by itself once that migration exists);
+3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`),
+   Habits included (`20261220000500` to `20261220000900`);
+4. `habits/007_photos_measurements.sql`;
 5. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
-   `overlay/README.md`).
+   `overlay/README.md`; it also sets the staging Habits mode, 'testers' with reminders on).
 
 The staging files in step 2 and 4 leave the list as their production migrations arrive; in the end staging is the
-production migrations plus the overlay.
+production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
+are run by hand and are never part of `setup-all.sql`. The reminder scheduler moved to `supabase/ops/`
+(`scheduler_enable.sql`, `scheduler_disable.sql`).
 
 ## Which project is which: the environment marker
 Every project has a one-row table `bm_private.environment` that says `production` or `staging`. The production
@@ -24,7 +28,8 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
 - `setup-all.sql` runs only on a project marked `staging`, or on a **brand-new, empty** project, which it marks
   `staging` itself. It refuses an existing project that isn't marked ("UNMARKED existing database"), a project marked
   `production` or with an empty marker table ("STAGING ONLY"), and, as a second check, any project with the member
-  tables but no Habits tables ("This looks like the PRODUCTION database").
+  tables but without the staging-only `member_invites` table ("This looks like the PRODUCTION database"; production
+  has the Habits tables too now, so they no longer tell the two apart).
 - Every other file in this folder (habits/, overlay/) runs only on a project already marked `staging`.
 - A refusal changes nothing in the SQL Editor (it stops at the first error). From the command line, always run these
   files with `psql -v ON_ERROR_STOP=1`: without it psql carries on after the refusal and runs the rest of the file.

@@ -59,14 +59,14 @@ begin
     ['public', 'body_measurements', 'Users can delete their own measurements', 'kept'],
     ['public', 'body_measurements', 'Users can read their own measurements', 'kept'],
     ['public', 'body_measurements', 'members only', 'kept'],
-    ['public', 'habit_entries', 'habit_entries: own, testers', 'kept'],
-    ['public', 'habit_revisions', 'habit_revisions: own, testers', 'kept'],
-    ['public', 'habit_settings', 'habit_settings: own, testers', 'kept'],
-    ['public', 'habit_week_pauses', 'habit_week_pauses: own, testers', 'kept'],
-    ['public', 'habit_xp_awards', 'habit_xp_awards: own, testers', 'kept'],
-    ['public', 'habit_xp_rewards', 'habit_xp_rewards: own', 'kept'],
-    ['public', 'habit_xp_weeks', 'habit_xp_weeks: own, testers', 'kept'],
-    ['public', 'habits', 'habits: own, testers', 'kept'],
+    ['public', 'habit_entries', 'habit_entries: own, testers', 'drop'],
+    ['public', 'habit_revisions', 'habit_revisions: own, testers', 'drop'],
+    ['public', 'habit_settings', 'habit_settings: own, testers', 'drop'],
+    ['public', 'habit_week_pauses', 'habit_week_pauses: own, testers', 'drop'],
+    ['public', 'habit_xp_awards', 'habit_xp_awards: own, testers', 'drop'],
+    ['public', 'habit_xp_rewards', 'habit_xp_rewards: own', 'drop'],
+    ['public', 'habit_xp_weeks', 'habit_xp_weeks: own, testers', 'drop'],
+    ['public', 'habits', 'habits: own, testers', 'drop'],
     ['public', 'profiles', 'Users can create their own profile', 'kept'],
     ['public', 'profiles', 'Users can delete their own profile', 'kept'],
     ['public', 'profiles', 'Users can read their own profile', 'kept'],
@@ -213,11 +213,16 @@ begin
   end if;
 end $$;
 
--- staging Habits configuration: testers only, reminders on (kept if it is already set, so it can be changed by hand)
+-- staging Habits configuration: testers only, reminders on, notifications titled 'Bodymath Test'. The Habits access
+-- migration creates the row with mode 'off' and updated_at null; this sets the staging values only while the row is
+-- untouched (updated_at null), so a change made by hand (the kill switch, or another mode) is kept when this file
+-- runs again.
 do $$
 begin
   if to_regclass('public.habit_config') is not null then
-    execute $q$insert into public.habit_config (mode, push_enabled) values ('testers', true) on conflict do nothing$q$;
+    execute $q$insert into public.habit_config (id, mode, push_enabled, push_title) values (true, 'testers', true, 'Bodymath Test')
+               on conflict (id) do update set mode = 'testers', push_enabled = true, push_title = 'Bodymath Test'
+               where public.habit_config.updated_at is null$q$;
   end if;
 end $$;
 

@@ -69,7 +69,7 @@
     if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
     if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
     var m = String(e.message || "");
-    if (/not an approved tester/.test(m)) return "This account doesn't have access.";
+    if (/not an approved tester|habits unavailable/.test(m)) return "This account doesn't have access.";
     if (/future/.test(m)) return "You can check this off on the day.";
     if (/changed elsewhere/.test(m)) return "This habit changed on another device. Reload to see it.";
     if (/already complete/.test(m)) return "It's already done. Undo it first.";

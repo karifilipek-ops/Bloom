@@ -1,7 +1,11 @@
--- Bodymath Habits: more ways to earn XP (policy version 2). STAGING / TEST ONLY (see README). Never run on production.
--- Run after 001_habits.sql, 005_xp.sql and the main site's account tables (supabase/migrations/*.sql: profiles,
--- weight_log, saved_results) in the SAME project. Safe to run more than once: the one-time grants for existing
--- accounts happen only the first time (when policy 2 is first installed).
+-- bodymath.io Habits, file 4 of 5: more ways to earn XP (policy version 2). Runs after 20261220000700_habits_xp.sql
+-- and the main site's account tables (profiles, weight_log, saved_results; body_measurements when its migration is
+-- installed). Safe to run more than once: the one-time grants for existing accounts happen only the first time
+-- (when policy 2 is first installed).
+--
+-- Nothing is stored for an account Habits isn't open to (habit_access_ok_id, 20261220000500_habits_access.sql):
+-- every trigger on the account tables returns at once for such an account, and the one-time grants at install
+-- cover only accounts Habits is open to at that moment (on production, where the mode starts 'off': nobody).
 --
 -- New rewards, all OUTSIDE the daily habit cap (habits stay 35 each, 3 a day = 105; weekly goal 45):
 --   * Log your weight             +10 once per local date (the entry's date), whatever the weight did
@@ -22,50 +26,11 @@
 --     exists. Weight and measurement history is not paid out.
 --   * The time zone is the one saved for Habits; accounts without one use UTC.
 
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
-
 -- ---------- the amounts (a new policy row; grants keep the policy they were given under) ----------
 alter table public.habit_xp_policy add column if not exists weight_xp int check (weight_xp > 0);
 alter table public.habit_xp_policy add column if not exists measure_xp int check (measure_xp > 0);
 alter table public.habit_xp_policy add column if not exists profile_xp int check (profile_xp > 0);
 alter table public.habit_xp_policy add column if not exists result_xp int check (result_xp > 0);
-
--- ---------- body measurements: one dated value per type per day (the site has no page for these yet) ----------
-create table if not exists public.body_measurements (
-  id          uuid primary key default gen_random_uuid(),
-  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  kind        text not null check (kind in ('waist', 'hips', 'chest', 'neck', 'arm', 'forearm', 'thigh', 'calf', 'shoulders')),
-  measured_on date not null check (measured_on >= date '2000-01-01'),
-  value       numeric(5, 1) not null check (value > 0 and value < 500),
-  unit        text not null check (unit in ('in', 'cm')),
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now(),
-  constraint body_measurements_one_per_day unique (user_id, kind, measured_on)
-);
-alter table public.body_measurements enable row level security;
-drop policy if exists "Users can read their own measurements" on public.body_measurements;
-create policy "Users can read their own measurements" on public.body_measurements for select to authenticated using ((select auth.uid()) = user_id);
-drop policy if exists "Users can add their own measurements" on public.body_measurements;
-create policy "Users can add their own measurements" on public.body_measurements for insert to authenticated with check ((select auth.uid()) = user_id);
-drop policy if exists "Users can change their own measurements" on public.body_measurements;
-create policy "Users can change their own measurements" on public.body_measurements for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
-drop policy if exists "Users can delete their own measurements" on public.body_measurements;
-create policy "Users can delete their own measurements" on public.body_measurements for delete to authenticated using ((select auth.uid()) = user_id);
-revoke all on table public.body_measurements from anon, authenticated;
-grant select, insert, update, delete on table public.body_measurements to authenticated;
-grant select, insert, update, delete on table public.body_measurements to service_role;
 
 -- ---------- the reward ledger ----------
 create table if not exists public.habit_xp_rewards (
@@ -82,8 +47,10 @@ create table if not exists public.habit_xp_rewards (
 );
 create index if not exists habit_xp_rewards_date_idx on public.habit_xp_rewards (user_id, local_date);
 alter table public.habit_xp_rewards enable row level security;
-drop policy if exists "habit_xp_rewards: own" on public.habit_xp_rewards;
-create policy "habit_xp_rewards: own" on public.habit_xp_rewards for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "habit_xp_rewards: own" on public.habit_xp_rewards;                      -- the staging build's old name
+drop policy if exists "habit_xp_rewards: own, with access" on public.habit_xp_rewards;
+create policy "habit_xp_rewards: own, with access" on public.habit_xp_rewards for select to authenticated
+  using (user_id = (select auth.uid()) and (select public.habit_access_ok()));
 revoke all on public.habit_xp_rewards from anon, authenticated;
 grant select on public.habit_xp_rewards to authenticated;
 
@@ -168,6 +135,7 @@ end $$;
 create or replace function public.habit_xp_on_weight() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   if new.weight is null or new.weight <= 0 or not public.habit_xp_recent(new.user_id, new.logged_on) then return null; end if;
   perform public.habit_xp_grant(new.user_id, 'weight', new.logged_on::text, new.logged_on, new.id);
@@ -178,6 +146,7 @@ end $$;
 create or replace function public.habit_xp_on_measure() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   if new.value is null or new.value <= 0 or not public.habit_xp_recent(new.user_id, new.measured_on) then return null; end if;
   perform public.habit_xp_grant(new.user_id, 'measure', to_char(new.measured_on, 'YYYY-MM'), new.measured_on, new.id);
@@ -188,6 +157,7 @@ end $$;
 create or replace function public.habit_xp_on_profile() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   perform public.habit_xp_grant(new.user_id, 'profile', 'once', null, null);
   return null;
@@ -196,6 +166,7 @@ end $$;
 create or replace function public.habit_xp_on_result() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   perform public.habit_xp_grant(new.user_id, 'first_result', 'once', null, new.id);
   return null;
@@ -213,12 +184,14 @@ drop trigger if exists habit_xp_awards_link on public.habit_xp_awards;
 create trigger habit_xp_awards_link after insert or delete on public.habit_xp_awards
   for each row execute function public.habit_xp_on_award();
 
-drop trigger if exists body_measurements_xp on public.body_measurements;
-create trigger body_measurements_xp after insert on public.body_measurements
-  for each row execute function public.habit_xp_on_measure();
-
+-- body_measurements comes from the progress photos and measurements migration: attached when it is installed
+-- (this file runs after it on production; a staging build that creates it later attaches the trigger itself)
 do $$
 begin
+  if to_regclass('public.body_measurements') is not null then
+    execute 'drop trigger if exists body_measurements_xp on public.body_measurements';
+    execute 'create trigger body_measurements_xp after insert on public.body_measurements for each row execute function public.habit_xp_on_measure()';
+  end if;
   if to_regclass('public.weight_log') is not null then
     execute 'drop trigger if exists weight_log_xp on public.weight_log';
     execute 'create trigger weight_log_xp after insert or update of weight, logged_on, unit on public.weight_log for each row execute function public.habit_xp_on_weight()';
@@ -233,7 +206,7 @@ begin
   else raise warning 'saved_results not found: run the main site migrations on this project, then this file again'; end if;
 end $$;
 
--- ---------- XP state: now with the other rewards (replaces 005's version) ----------
+-- ---------- XP state: now with the other rewards (replaces 20261220000700_habits_xp.sql's version) ----------
 create or replace function public.habit_xp_state_for(p_user uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare
@@ -280,8 +253,8 @@ revoke all on function public.habit_xp_today(uuid), public.habit_xp_from(uuid), 
   public.habit_xp_on_award(), public.habit_xp_state_for(uuid) from public, anon, authenticated;
 
 -- =============================================================================================================
--- Install policy 2, once: same habit amounts, plus the new rewards. Existing accounts get the one-time rewards for a
--- profile / saved result they already have; no weight or measurement history is paid out (accounts that existed
+-- Install policy 2, once: same habit amounts, plus the new rewards. Existing accounts Habits is open to get the one-time
+-- rewards for a profile / saved result they already have; no weight or measurement history is paid out (accounts that existed
 -- start earning those from today).
 -- =============================================================================================================
 do $$
@@ -291,15 +264,15 @@ begin
   insert into public.habit_xp_policy (version, habit_xp, daily_rewards, weekly_xp, weight_xp, measure_xp, profile_xp, result_xp)
   values (2, 35, 3, 45, 10, 20, 20, 20);
   insert into public.habit_xp_accounts (user_id, xp_from)
-  select u.id, public.habit_xp_today(u.id) from auth.users u
+  select u.id, public.habit_xp_today(u.id) from auth.users u where public.habit_access_ok_id(u.id)
   on conflict (user_id) do nothing;
   if to_regclass('public.profiles') is not null then
-    for r in execute 'select user_id from public.profiles' loop
+    for r in execute 'select user_id from public.profiles where public.habit_access_ok_id(user_id)' loop
       perform public.habit_xp_grant(r.user_id, 'profile', 'once', null, null);
     end loop;
   end if;
   if to_regclass('public.saved_results') is not null then
-    for r in execute 'select distinct on (user_id) user_id, id from public.saved_results order by user_id, saved_at, id' loop
+    for r in execute 'select distinct on (user_id) user_id, id from public.saved_results where public.habit_access_ok_id(user_id) order by user_id, saved_at, id' loop
       perform public.habit_xp_grant(r.user_id, 'first_result', 'once', null, r.id);
     end loop;
   end if;

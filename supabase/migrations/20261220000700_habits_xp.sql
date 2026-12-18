@@ -1,4 +1,4 @@
--- Bodymath Habits: XP and levels, policy version 1. STAGING ONLY (see README). Run after 001_habits.sql.
+-- bodymath.io Habits, file 3 of 5: XP and levels, policy version 1. Runs after 20261220000600_habits.sql.
 -- Safe to run more than once: tables and functions are created or replaced, and the one-time cutover for
 -- existing accounts runs only the first time (when policy version 1 is first installed).
 --
@@ -20,19 +20,6 @@
 --
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
 -- total this database returns.
-
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
 
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
@@ -86,12 +73,15 @@ alter table public.habit_xp_policy enable row level security;
 alter table public.habit_xp_accounts enable row level security;
 alter table public.habit_xp_awards enable row level security;
 alter table public.habit_xp_weeks enable row level security;
-drop policy if exists "habit_xp_awards: own, testers" on public.habit_xp_awards;
-create policy "habit_xp_awards: own, testers" on public.habit_xp_awards for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_xp_weeks: own, testers" on public.habit_xp_weeks;
-create policy "habit_xp_weeks: own, testers" on public.habit_xp_weeks for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
+do $$
+declare t text;
+begin
+  foreach t in array array['habit_xp_awards', 'habit_xp_weeks'] loop
+    execute format('drop policy if exists "%1$s: own, testers" on public.%1$I', t);       -- the staging build's old name
+    execute format('drop policy if exists "%1$s: own, with access" on public.%1$I', t);
+    execute format('create policy "%1$s: own, with access" on public.%1$I for select to authenticated using (user_id = (select auth.uid()) and (select public.habit_access_ok()))', t);
+  end loop;
+end $$;
 revoke all on public.habit_xp_policy, public.habit_xp_accounts, public.habit_xp_awards, public.habit_xp_weeks from anon, authenticated;
 grant select on public.habit_xp_awards, public.habit_xp_weeks to authenticated;
 
@@ -106,7 +96,7 @@ language sql security definer set search_path = public as $$
   select pg_advisory_xact_lock(hashtextextended('habit_xp:' || p_user::text, 0))
 $$;
 
--- (replaces 001's version: same behavior, plus the account's XP lock first)
+-- (replaces 20261220000600_habits.sql's version: same behavior, plus the account's XP lock first)
 create or replace function public.habit_owned(p_user uuid, p_habit uuid) returns public.habits
 language plpgsql security definer set search_path = public as $$
 declare h public.habits;
@@ -291,12 +281,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- =============================================================================================================
--- Client functions (signed-in approved testers only)
+-- Client functions (signed-in accounts Habits is open to)
 -- =============================================================================================================
 
 create or replace function public.habit_xp_state() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester();
+declare u uuid := public.habit_require_user();
 begin
   return public.habit_xp_state_for(u);
 end $$;
@@ -305,7 +295,7 @@ end $$;
 -- was already snapshotted keeps it).
 create or replace function public.habit_set_xp_goal(p_habit uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester(); h public.habits := public.habit_owned(u, p_habit);
+declare u uuid := public.habit_require_user(); h public.habits := public.habit_owned(u, p_habit);
 begin
   if h.cadence <> 'weekly' then raise exception 'only a weekly goal can earn the weekly bonus' using errcode = '22023'; end if;
   if h.archived_at is not null then raise exception 'habit is archived' using errcode = '22023'; end if;

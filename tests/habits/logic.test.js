@@ -129,8 +129,8 @@ eq(L.nextReminder(rem, revs, ix, [], today, "18:30"), null, "nothing later today
 
 console.log("XP and levels");
 {
-  // the amounts match the database's policy row (005_xp.sql is the authority for real accounts)
-  const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/005_xp.sql"), "utf8");
+  // the amounts match the database's policy row (20261220000700_habits_xp.sql is the authority for real accounts)
+  const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000700_habits_xp.sql"), "utf8");
   const m = sql.match(/values \(1, (\d+), (\d+), (\d+)\);/);
   ok(m && +m[1] === L.XP.habit && +m[2] === L.XP.daily && +m[3] === L.XP.weekly, "XP amounts match the database policy (35 / 3 a day / 45 a week)");
   eq(L.LEVELS.map((x) => x[0]), [0, 300, 1200, 2700, 3700, 4800, 6000, 7250, 8600, 10000], "level thresholds");
@@ -196,7 +196,7 @@ console.log("XP and levels");
   set(st, "g2", L.addDays(W, 7), 1); set(st, "g2", L.addDays(W, 8), 1);
   ok(st.xp.weeks[L.addDays(W, 7)].goal === "g2" && st.xp.weeks[L.addDays(W, 7)].earned, "week: the new choice applies from the next Monday");
   // the other rewards (policy 2): amounts match 006, limits, outside the cap, linked habits
-  const sql2 = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/staging/habits/006_xp_rewards.sql"), "utf8");
+  const sql2 = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000800_habits_xp_rewards.sql"), "utf8");
   const m2 = sql2.match(/values \(2, (\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\);/);
   ok(m2 && [L.XP.habit, L.XP.daily, L.XP.weekly, L.XP.weight, L.XP.measure, L.XP.profile, L.XP.result].join() === m2.slice(1).join(), "reward amounts match the database policy 2 (10 / 20 / 20 / 20)");
   st = mk();

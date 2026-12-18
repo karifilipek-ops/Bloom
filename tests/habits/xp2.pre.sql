@@ -1,6 +1,9 @@
--- XP rewards tests, part 1: accounts that exist BEFORE 006_xp_rewards.sql (run after 001, the main site tables and 005).
+-- XP rewards tests, part 1: accounts that exist BEFORE the XP rewards file (20261220000800_habits_xp_rewards.sql)
+-- (run after the files before it in the staging build).
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
+-- Habits open to everyone, so every account here may earn (mode 'off' and 'testers' are tested in tests/habits/access.test.sql)
+update habit_config set mode = 'everyone';
 create function t_today() returns date language sql stable as $$ select (now() at time zone 'UTC')::date $$;
 insert into auth.users (id, email, email_confirmed_at) values
   ('aaaa0000-0000-0000-0000-000000000001', 'old@example.test', now()),      -- profile, 2 saved results, weight history

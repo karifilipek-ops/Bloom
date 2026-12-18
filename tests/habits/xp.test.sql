@@ -1,4 +1,4 @@
--- XP tests, part 2 (after xp.pre.sql, then 005_xp.sql twice). Each check records a row in t_results.
+-- XP tests, part 2 (after xp.pre.sql, then 20261220000700_habits_xp.sql twice). Each check records a row in t_results.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 create table t_results (n serial, ok boolean, msg text);
@@ -48,7 +48,7 @@ reset role;
 insert into auth.users (id, email, email_confirmed_at) values ('66666666-6666-6666-6666-666666666666', 'notester@example.test', now());
 set role authenticated;
 select as_user('66666666-6666-6666-6666-666666666666');
-select t_err($q$ select habit_xp_state() $q$, 'not on the allowlist: no XP state', 'not an approved tester');
+select t_err($q$ select habit_xp_state() $q$, 'not on the allowlist: no XP state', 'habits unavailable');
 reset role;
 
 -- ================= 4. undo after the cap (legacy account, today) =================

@@ -87,7 +87,7 @@ try {
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], "insert into bm_private.environment values (true, 'staging');");
     const d2 = dump(G2);
     const e4 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
-    out += (/PRODUCTION/.test(e4) && dump(G2) === d2 ? "t" : "f") + "|guard, second check: setup-all.sql still refuses profiles without Habits tables, even when marked staging\n";
+    out += (/PRODUCTION/.test(e4) && dump(G2) === d2 ? "t" : "f") + "|guard, second check: setup-all.sql still refuses profiles without the staging member_invites table, even when marked staging\n";
   } finally { asPg(["dropdb", G2]); }
   // (3) a brand-new database: setup-all.sql marks it 'staging' and applies, twice
   const G3 = DB + "_g3";
