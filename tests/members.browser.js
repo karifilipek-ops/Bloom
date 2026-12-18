@@ -8,7 +8,7 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = () => day(0);
 
-async function openLog(p) { await p.locator("[data-act=log-demo-broken]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
+async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
 
