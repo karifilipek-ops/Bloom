@@ -568,6 +568,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
       const sent = m.api.log.slice(before);
       ok(new URL(p.url()).pathname === "/" && sent.length === 1 && sent[0].path === "/api/account/delete" && sent[0].status === 200 && /^Bearer ey/.test(sent[0].auth || ""), "trying again: one POST /api/account/delete with the session's token, 200, then the home page");
+      ok(!m.log.some((x) => /\/storage\/v1\//.test(x.path)), "Photos off on the server (PHOTOS_LIVE unset): the deletion never touched Storage");
       ok(m.sb.deleted.has(m.sb.uid) && !["profiles", "weight_log", "saved_results", "habits", "habit_entries"].some((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "the account and every row of it are gone");
       ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")), "the home page says 'Your account and all your data were deleted.'");
       const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage), q: localStorage.getItem("bm.saveQueue") }));
