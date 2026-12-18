@@ -1,7 +1,9 @@
-// Analytics (PostHog). Loaded on every page by layout.js.
+// Analytics (PostHog). Loaded by layout.js, which decides where: never on the member health pages, only for
+// signed-out visitors on the Trending Weight Tracker, and not at all with Global Privacy Control on.
 //
 // - Requests go through this site's own /ingest path (see vercel.json), so ad blockers don't hide visitors.
-// - No cookies: PostHog keeps its anonymous visitor id in the browser's local storage instead.
+// - Cookieless: PostHog's cookieless mode "always". Nothing is stored in the browser (no cookies, no local or session
+//   storage); PostHog counts visitors with a daily hash on its side. No identify(), no session recordings.
 // - Your own visits: open any page with ?notrack=1 once and this browser stops being counted (?track=1 undoes it).
 //
 // Custom events (on top of PostHog's automatic page views and clicks):
@@ -11,9 +13,10 @@
 //
 // Privacy rules (don't break these):
 // - Never send calculator inputs or results (weight, body fat, ...) as event properties.
-// - Signed-in people are identified by their Supabase user id only. Never email or name.
+// - Nobody is identified: no account id, email or name is ever sent.
+// - Trending Weight Tracker: if someone signs in on it after analytics loaded, nothing more is sent from that page.
 // - Clicks inside the calculator form, the results and the account menu aren't autocaptured (ph-no-capture),
-//   and session replay, if it's switched on in PostHog, masks every input and the text in those areas.
+//   Session replay is off (and unavailable in cookieless mode); its masking of inputs and those areas stays set.
 //   outbound_click        a click on a link that leaves the site (Instagram, TikTok, email, ...)
 //   bodyfat_guide_opened  they opened the "not sure? use the body fat guide" pictures
 (function () {
@@ -24,6 +27,7 @@
   if (/^\/(lab|tools)\//.test(path)) return;
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
   if (local && !window.__BM_ANALYTICS_TEST) return;
+  if (navigator.globalPrivacyControl === true) return;
 
   // Opt this browser out / back in.
   var params = new URLSearchParams(location.search);
@@ -51,23 +55,40 @@
   // Events sent before the library has loaded wait here.
   var queue = [], ready = false;
   function track(name, props, opts) {
+    if (stopped) return;
     if (ready) window.posthog.capture(name, props, opts);
     else queue.push([name, props, opts]);
   }
+
+  // ---- Signed-in members on the Trending Weight Tracker: nothing is sent ----
+  // layout.js loads this file there only for signed-out visitors. Signing in on the page stops everything at once:
+  // this listener is on window in the capture phase, so it runs before any page code draws the member view.
+  var SIGNED_OUT_ONLY = page === "/trending-weight-tracker/";
+  var stopped = false;
+  function stop() {
+    if (!SIGNED_OUT_ONLY || stopped) return;
+    stopped = true;
+    queue.length = 0;
+    if (ready && window.posthog.stopSessionRecording) window.posthog.stopSessionRecording();
+  }
+  if (window.BMAuth && window.BMAuth.user && window.BMAuth.user()) stop();
+  window.addEventListener("bm:signed-in", stop, true);
 
   var s = document.createElement("script");
   s.async = true;
   s.src = "/ingest/static/array.js";
   s.onload = function () {
-    if (!window.posthog || !window.posthog.init) return;
+    if (stopped || !window.posthog || !window.posthog.init) return;
     window.posthog.init(KEY, {
       api_host: "/ingest",
       ui_host: "https://us.posthog.com",
-      persistence: "localStorage",          // no cookies
-      person_profiles: "identified_only",   // anonymous visitors don't create person records (cheaper); sign-ups will
+      cookieless_mode: "always",            // no cookies, no local or session storage, no identify
+      person_profiles: "identified_only",   // no person records: nobody is identified
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
+      disable_session_recording: true,      // not available in cookieless mode; off here too
+      before_send: function (event) { return stopped ? null : event; },
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: "#form, #results, .results, .bm-save, .bm-acct, .bm-toast, #profile, #tracker, .pf-sheet"
@@ -76,19 +97,10 @@
     });
     window.posthog.register({ site_section: section, calculator: calculator });
     ready = true;
-    var u = window.BMAuth && window.BMAuth.user();
-    if (u) identify(u.id);
     queue.splice(0).forEach(function (q) { window.posthog.capture(q[0], q[1], q[2]); });
   };
   document.head.appendChild(s);
 
-  // ---- Signed-in people: Supabase user id only ----
-  function identify(id) {
-    if (!ready || !id || window.posthog.get_distinct_id() === id) return;
-    window.posthog.identify(id);                  // no properties: no email, no name
-  }
-  document.addEventListener("bm:signed-in", function (e) { identify(e.detail && e.detail.id); });
-  document.addEventListener("bm:signed-out", function () { if (ready) window.posthog.reset(); });
   document.addEventListener("bm:save-clicked", function (e) {
     track("result_save_clicked", { calculator: calculator, signed_in: !!(e.detail && e.detail.signed_in) });
   });
