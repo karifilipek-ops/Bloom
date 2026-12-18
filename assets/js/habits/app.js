@@ -701,7 +701,7 @@
 
   // ---------- progress ----------
   // ---------- progress: a character stat screen ----------
-  // XP is decided by the database (005_xp.sql), never here: 35 per completed habit, up to 3 different habits a day,
+  // XP is decided by the database (20261220000700_habits_xp.sql), never here: 35 per completed habit, up to 3 different habits a day,
   // and 45 once a week for the weekly goal. The page shows the total it's given (S.xp) as a level (L.levelInfo, the
   // one level table). Stats are the last 28 days of each category of built-in habits (Move, Fuel, Focus; habits
   // you make yourself are "Own"); check-ins, perfect days and badges are counted from history.

@@ -49,7 +49,7 @@
   }
   function ensure() {
     if (!db) db = conf.seed && user ? seed() : { settings: null, habits: [], revs: [], entries: [], pauses: [], receipts: {}, devices: {}, tests: 0 };
-    if (!db.xp) {                                  // the XP ledger (like 005_xp.sql): built once from the demo's history
+    if (!db.xp) {                                  // the XP ledger (like 20261220000700_habits_xp.sql): built once from the demo's history
       db.xp = { from: "1900-01-01", goal: null, awards: {}, weeks: {} }; db.seq = db.seq || 0;
       var t = db.settings ? today() : logic().todayIn(conf.tz), seen = {};
       db.entries.map(function (e) { return e.local_date; }).sort().forEach(function (d) { if (!seen[d] && d <= t) { seen[d] = 1; logic().xpSync(xs(), d, t, 0); } });
@@ -161,7 +161,7 @@
       sync(w);
       return ok({ habit_id: id, week_start: w, paused: paused });
     },
-    // Demo only: what saving on the other pages does (like the 006_xp_rewards.sql triggers): log a weight, record a
+    // Demo only: what saving on the other pages does (like the 20261220000800_habits_xp_rewards.sql triggers): log a weight, record a
     // measurement, create a profile, save a first calculator result. The real page never has these.
     demoReward: function (kind) {
       if (!tester()) return no("not an approved tester");

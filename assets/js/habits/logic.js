@@ -261,11 +261,11 @@
   }
 
   // ---------- XP and levels (policy 1) ----------
-  // The database (supabase/staging/habits/005_xp.sql) decides real XP; these are the same numbers, for the demo and
+  // The database (supabase/migrations/20261220000700_habits_xp.sql) decides real XP; these are the same numbers, for the demo and
   // for showing levels. A test checks they match the database's policy row.
   //   +35 per completed habit, at most 3 different habits a local date (105); +45 once a week (Monday–Sunday) for
   //   meeting the chosen weekly goal, outside the daily cap. A perfect week is 7 × 105 + 45 = 780.
-  //   Outside the cap (policy 2, 006_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
+  //   Outside the cap (policy 2, 20261220000800_habits_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
   //   measurement (once per calendar month), +20 for creating a profile and +20 for the first saved calculator
   //   result (once each).
   var XP = { version: 2, habit: 35, daily: 3, weekly: 45, weight: 10, measure: 20, profile: 20, result: 20 };
@@ -331,7 +331,7 @@
     if (ok && !w.first) w.first = at;
     w.earned = ok;
   }
-  // Other rewards (like 006_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
+  // Other rewards (like 20261220000800_habits_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
   function xpLinkSync(st, date) {
     var x = st.xp; if (!x.rewards) return;
     Object.keys(x.rewards).forEach(function (k) {
