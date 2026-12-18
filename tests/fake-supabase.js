@@ -8,14 +8,20 @@
 //                       object without created_at is 30 days old, an uploaded one is stamped now)
 //   maxRows             rows per read (default 1000, like Supabase's db-max-rows)
 //   constraints         per-table row rules (see tests/lib/postgrest-fake.js)
-//   member: false       not in the members beta: rpc/member_me says so, members-only tables read [] and refuse
-//                       writes with 403 42501, Storage lists [] and refuses upload, sign and delete with 403, and the
-//                       photo rpcs answer 403 42501. delete_my_account still works (SECURITY DEFINER). db.member can
-//                       be flipped between requests. tester: false makes member_me report tester false.
+//   member: false       not in the members beta, as the staging gate's restrictive "members only" policies (for all,
+//                       using and with check is_member()) answer: rpc/member_me says so; members-only tables read []
+//                       and refuse inserts and upserts with 403 42501, while an update or delete matches no rows and
+//                       answers like one that matched none (no error); Storage lists [], refuses uploads with 403,
+//                       signs nothing (Object not found) and deletes nothing ([], the files stay). save_progress_photo
+//                       (an insert) answers 403 42501; delete_progress_photos and withdraw_photo_consent (SECURITY
+//                       INVOKER deletes) find no rows and answer []; photo_usage and delete_my_account (SECURITY
+//                       DEFINER) still answer. db.member can be flipped between requests. tester: false makes
+//                       member_me report tester false.
 //   consent: false      the health-consent gate (C9): inserts into body_measurements, weight_log, saved_results,
-//                       habits, progress_photo_sessions and progress_photos, and save_progress_photo, answer 400
-//                       P0001 consent_required while the account has no health_consents row (photo writes also need
-//                       a photo_consents row). Default: consent given, nothing is checked.
+//                       habits, progress_photo_sessions and progress_photos, save_progress_photo, and a profiles
+//                       insert or update that sets weight_goal, goal_range_low or goal_range_high, answer 400 P0001
+//                       consent_required while the account has no health_consents row (photo writes also need a
+//                       photo_consents row). Default: consent given, nothing is checked.
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -57,6 +63,8 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
+// profiles is gated only when a write sets a weight-goal column (C9)
+const GOAL_COLUMNS = ["weight_goal", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
 const BUCKET = "progress-photos";
 let seq = 0;
@@ -138,6 +146,7 @@ function consentRefusal(db, uid, photos) {
   if (has(db, "health_consents", uid) && (!photos || has(db, "photo_consents", uid))) return null;
   return pgErr(400, "P0001", "consent_required", "consent_required");
 }
+const setsGoal = (row) => !!row && GOAL_COLUMNS.some((c) => row[c] != null);
 // every file path a photo row names
 const pathsOf = (ph) => [ph.path, ph.thumb_path, ph.mask_path].filter(Boolean);
 function dropSessions(db, uid, ids) {
@@ -216,10 +225,11 @@ async function answer(db, uid, req) {
   if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
   if (p.startsWith("/auth/v1/logout")) return { status: 204, body: "" };
   const key = routeOf(m, p);
-  const failed = (key.startsWith("storage") && takeFail(db, "storage")) || takeFail(db, key);
-  if (failed && !key.startsWith("/api/")) return json(failed.status, failed.body, failed.headers);   // the endpoints check the token first
+  // the site's endpoints take their planned failure after the method and token checks (see route)
+  const failed = key.startsWith("/api/") ? null : (key.startsWith("storage") && takeFail(db, "storage")) || takeFail(db, key);
+  if (failed) return json(failed.status, failed.body, failed.headers);
   const delay = takeDelay(db, key);
-  const run = () => route(db, uid, { url, m, p, key, headers, raw, failed });
+  const run = () => route(db, uid, { url, m, p, key, headers, raw });
   if (!delay) return run();
   if (delay.mode === "store-then-respond" || delay.mode === "commit-then-respond") { const out = await run(); await sleep(delay.ms); return out; }
   await sleep(delay.ms);
@@ -234,15 +244,16 @@ async function route(db, uid, r) {
     if (m !== "POST") return json(405, { error: "method_not_allowed" });
     const sub = bearerSub(headers);
     if (!sub) return json(401, { error: "unauthorized" });
-    if (key === "/api/photos/wipe") return r.failed ? json(r.failed.status, r.failed.body) : json(200, { removed: wipeFiles(db, sub) });
-    if (r.failed) {
-      const body = Object.assign({}, r.failed.body);
+    const failed = takeFail(db, key);
+    if (key === "/api/photos/wipe") return failed ? json(failed.status, failed.body) : json(200, { removed: wipeFiles(db, sub) });
+    if (failed) {
+      const body = Object.assign({}, failed.body);
       if (body.removed === undefined) {
         body.removed = 0;
         if (body.error === "delete_failed" || body.error === "auth_delete_failed") body.removed = wipeFiles(db, sub);
         if (body.error === "auth_delete_failed") clearRows(db, sub);
       }
-      return json(r.failed.status, body);
+      return json(failed.status, body);
     }
     const removed = wipeFiles(db, sub);
     clearRows(db, sub);
@@ -254,16 +265,20 @@ async function route(db, uid, r) {
   if (key === "rpc/member_me") return json(200, { member: db.member !== false, tester: db.tester !== false });   // invite-only members beta
   if (key === "rpc/delete_my_account") { clearRows(db, uid); return json(200, null); }
   if (key.startsWith("rpc/") && RPC[key.slice(4)]) {
-    if (denied) return pgErr(403, "42501", "permission denied: members only");
+    const fn = key.slice(4);
+    if (denied && fn === "save_progress_photo") return rls("progress_photo_sessions");
+    if (denied && (fn === "delete_progress_photos" || fn === "withdraw_photo_consent")) return json(200, []);
     let args = {}; try { args = JSON.parse(text() || "{}") || {}; } catch (e) { return pgErr(400, "PGRST102", "Empty or invalid json"); }
-    return RPC[key.slice(4)](db, uid, args);
+    return RPC[fn](db, uid, args);
   }
   // ---------- Storage ----------
   const S = "/storage/v1/object";
   if (p.startsWith(S)) {
-    if (denied && key !== "storage-download") return key === "storage-list" ? json(200, []) : storageDenied();
+    // members mode: the members-only storage policy hides every object (list [], sign "not found", delete removes
+    // nothing) and refuses uploads; a link signed earlier still downloads (it carries its own token)
+    if (denied && key === "storage-upload") return storageDenied();
     const signed = (x) => "/object/sign/" + BUCKET + "/" + x + "?token=" + (++db.signSeq);
-    const readable = (x) => !!db.files[x] && x.startsWith(uid + "/");
+    const readable = (x) => !denied && !!db.files[x] && x.startsWith(uid + "/");
     if (m === "POST" && p === S + "/sign/" + BUCKET) {
       const body = JSON.parse(text() || "{}");
       return json(200, (body.paths || []).map((x) => readable(x) ? { path: x, signedURL: signed(x), error: null } : { path: x, signedURL: null, error: "Object not found" }));
@@ -276,10 +291,10 @@ async function route(db, uid, r) {
       const x = p.slice((S + "/sign/" + BUCKET + "/").length), f = db.files[x];
       return f ? { status: 200, contentType: f.type, body: f.body } : json(404, { message: "Object not found" });
     }
-    if (m === "POST" && p.startsWith(S + "/list/" + BUCKET)) return json(200, list(db, uid, JSON.parse(text() || "{}")));
+    if (m === "POST" && p.startsWith(S + "/list/" + BUCKET)) return json(200, denied ? [] : list(db, uid, JSON.parse(text() || "{}")));
     if (m === "DELETE" && p === S + "/" + BUCKET) {
       const body = JSON.parse(text() || "{}"), now = new Date().toISOString();
-      const gone = (body.prefixes || []).filter((k) => k.startsWith(uid + "/") && db.files[k]);
+      const gone = (body.prefixes || []).filter((k) => readable(k));
       gone.forEach((k) => delete db.files[k]);
       return json(200, gone.map((k) => ({ name: k, bucket_id: BUCKET, updated_at: now })));
     }
@@ -298,10 +313,9 @@ async function route(db, uid, r) {
   // ---------- REST tables: rows, filters, order, paging and upserts come from the shared PostgREST fake ----------
   const t = key;
   if (!db.tables[t]) return { status: 404, body: "" };
-  if (denied && MEMBERS_ONLY.includes(t)) {
-    if (m === "GET" || m === "HEAD") return json(200, [], { "content-range": "*/*", "access-control-expose-headers": "Content-Range" });
-    return rls(t);
-  }
+  // members mode: reads, updates and deletes see no rows (the restrictive policy's USING), inserts fail its WITH CHECK
+  const hidden = denied && MEMBERS_ONLY.includes(t);
+  if (hidden && m === "POST") return rls(t);
   let body = raw;
   if (m === "POST") {
     // the policies, in small: a row is written for the signed-in account (user_id defaults to it), never for another
@@ -312,15 +326,20 @@ async function route(db, uid, r) {
       if (CONSENTED.includes(t) && !(t === "saved_results" && rows.every((x) => x && x.client_id != null && db.tables[t].some((s) => s.user_id === uid && s.client_id === x.client_id)))) {
         const refused = consentRefusal(db, uid, PHOTO_TABLES.includes(t)); if (refused) return refused;
       }
+      if (t === "profiles" && rows.some(setsGoal)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
       body = JSON.stringify(rows.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
       // a body that named columns must name user_id too, now that every row has it
       if (url.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(url.searchParams.get("columns"))) url.searchParams.set("columns", url.searchParams.get("columns") + ',"user_id"');
     }
   }
+  if (m === "PATCH" && t === "profiles") {
+    let patch; try { patch = JSON.parse(text() || "null"); } catch (e) { patch = null; }
+    if (patch && setsGoal(patch)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
+  }
   const now = () => new Date().toISOString();
   const out = PG.handle({ method: m, url, headers, body }, db.tables[t], {
     table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,
-    visible: (row, method) => method === "GET" || method === "HEAD" || row.user_id === uid,
+    visible: (row) => !hidden && row.user_id === uid,   // own rows only, for reads too (RLS)
     insertDefaults: () => ({ id: "r" + (++seq) + "-" + t, created_at: now(), updated_at: now() }),
     updateDefaults: () => ({ updated_at: now() }),
   });

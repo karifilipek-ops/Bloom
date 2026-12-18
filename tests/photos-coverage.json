@@ -57,6 +57,10 @@
       {
         "suite": "fake-supabase",
         "name": "sortBy created_at desc puts the newest first"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a read returns only the caller's own rows, even when it filters on another account (RLS)"
       }
     ],
     "F12.3": [
@@ -96,6 +100,14 @@
       },
       {
         "suite": "fake-supabase",
+        "name": "members mode: an upsert onto an existing row is 403 42501 too (the insert's WITH CHECK) and changes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: an update or delete matches no rows and answers without an error (like real RLS), changing nothing"
+      },
+      {
+        "suite": "fake-supabase",
         "name": "members mode: Storage list returns []"
       },
       {
@@ -104,15 +116,23 @@
       },
       {
         "suite": "fake-supabase",
-        "name": "members mode: batch and single signing are 403"
+        "name": "members mode: signing finds no object (batch: signedURL null; single: 400 Object not found)"
       },
       {
         "suite": "fake-supabase",
-        "name": "members mode: Storage delete is 403 and the file stays"
+        "name": "members mode: Storage delete removes nothing and answers [] (the file stays)"
       },
       {
         "suite": "fake-supabase",
-        "name": "members mode: the photo rpcs answer 403 42501"
+        "name": "members mode: save_progress_photo (an insert) answers 403 42501 and saves nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: delete_progress_photos and withdraw_photo_consent (SECURITY INVOKER) find no rows, answer [] and delete nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: photo_usage (SECURITY DEFINER, own uid) still answers"
       },
       {
         "suite": "fake-supabase",
@@ -139,6 +159,10 @@
       {
         "suite": "fake-supabase",
         "name": "by default consent is given and nothing is checked"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "consent:false: a profiles update or upsert that sets a weight-goal column is refused (C9)"
       }
     ],
     "F12.6": [
@@ -239,6 +263,10 @@
       {
         "suite": "fake-supabase",
         "name": "failNext auth_delete_failed: files and rows are gone, the sign-in isn't"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)"
       }
     ],
     "F12.11": [

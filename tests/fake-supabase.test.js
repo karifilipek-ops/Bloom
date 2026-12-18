@@ -73,6 +73,11 @@ async function measurements() {
   ok(db.tables.body_measurements.filter((x) => x.kind === "waist").length === 1 && db.tables.body_measurements.find((x) => x.kind === "waist").value === 31, "a null side is one value (nulls not distinct): the second waist reading of the day updates the first");
   r = await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "waist", side: null, measured_on: day(0), value: 32, unit: "in", method: "navel" }] });
   ok(r.status === 409 && r.json.code === "23505", "a plain insert of a second null-side waist reading that day is 409 23505");
+
+  db = F.makeDb({ tables: { weight_log: [{ id: "w1", user_id: U, logged_on: day(-1), weight: 180 }, { id: "w2", user_id: B, logged_on: day(-1), weight: 170 }] } });
+  r = await req(db, "GET", "/rest/v1/weight_log?select=id");
+  const theirs = await req(db, "GET", "/rest/v1/weight_log?select=id&user_id=eq." + B);
+  ok(r.json.map((x) => x.id).join() === "w1" && theirs.json.length === 0, "a read returns only the caller's own rows, even when it filters on another account (RLS)");
 }
 
 async function consents() {
@@ -96,9 +101,17 @@ async function consents() {
   ok(r.status === 400 && r.json.message === "consent_required", "consent:false: a weigh-in insert without health consent is refused");
   r = await req(db, "GET", "/rest/v1/weight_log?select=*");
   ok(r.status === 200, "consent:false: reads are not gated");
+  r = await req(db, "POST", "/rest/v1/profiles", { body: { display_name: "Tony", character: { id: "kiki" } } });
+  ok(r.status === 201, "consent:false: a profiles insert with only a name and character passes");
+  r = await req(db, "PATCH", "/rest/v1/profiles?user_id=eq." + U, { body: { weight_goal: 170 } });
+  const r4 = await req(db, "POST", "/rest/v1/profiles?on_conflict=user_id", { headers: { prefer: "resolution=merge-duplicates" }, body: { goal_range_low: 165, goal_range_high: 175 } });
+  ok(r.status === 400 && r.json.message === "consent_required" && r4.status === 400 && r4.json.hint === "consent_required" && db.tables.profiles[0].weight_goal == null && db.tables.profiles[0].goal_range_low == null,
+    "consent:false: a profiles update or upsert that sets a weight-goal column is refused (C9)");
   db.tables.health_consents.push({ user_id: U, version: "v1" });
   r = await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "waist", side: null, measured_on: day(0), value: 30, unit: "in" }] });
   ok(r.status === 201, "with a health_consents row the measurement insert goes through");
+  r = await req(db, "PATCH", "/rest/v1/profiles?user_id=eq." + U, { body: { weight_goal: 170 } });
+  ok(r.status === 204 && db.tables.profiles[0].weight_goal === 170, "with a health_consents row the weight goal saves");
   r = await save(db, day(0), "front");
   ok(r.status === 400 && r.json.message === "consent_required", "a photo still needs the photo_consents row too");
   r = await req(db, "POST", "/rest/v1/progress_photo_sessions", { body: [{ taken_on: day(0) }] });
@@ -141,22 +154,29 @@ async function members() {
   ok(r.status === 200 && Array.isArray(r.json) && r.json.length === 0, "members mode: a members-only table reads []");
   r = await req(db, "POST", "/rest/v1/weight_log", { body: [{ logged_on: day(0), weight: 181, unit: "lb" }] });
   ok(r.status === 403 && r.json.code === "42501" && db.tables.weight_log.length === 1, "members mode: a write is 403 42501 and nothing is written");
-  r = await req(db, "PATCH", "/rest/v1/progress_photos?id=eq.p1", { body: { adjust: { x: 1 } } });
-  ok(r.status === 403 && r.json.code === "42501", "members mode: a photo row update is 403 42501");
+  r = await req(db, "POST", "/rest/v1/weight_log?on_conflict=user_id,logged_on", { headers: { prefer: "resolution=merge-duplicates" }, body: [{ logged_on: day(-1), weight: 181, unit: "lb" }] });
+  ok(r.status === 403 && r.json.code === "42501" && db.tables.weight_log[0].weight === 180, "members mode: an upsert onto an existing row is 403 42501 too (the insert's WITH CHECK) and changes nothing");
+  // the gate is a restrictive policy FOR ALL: its USING hides the rows from update and delete, which then match none
+  r = await req(db, "PATCH", "/rest/v1/progress_photos?id=eq.p1", { headers: { prefer: "return=representation" }, body: { adjust: { x: 1 } } });
+  const del = await req(db, "DELETE", "/rest/v1/weight_log?id=eq.w1");
+  ok(r.status === 200 && Array.isArray(r.json) && r.json.length === 0 && del.status === 204 && db.tables.progress_photos[0].adjust === undefined && db.tables.weight_log.length === 1,
+    "members mode: an update or delete matches no rows and answers without an error (like real RLS), changing nothing");
   r = await req(db, "POST", "/storage/v1/object/list/progress-photos", { body: { prefix: U, limit: 100, offset: 0 } });
   ok(r.status === 200 && r.json.length === 0, "members mode: Storage list returns []");
   r = await upload(db, U + "/new.jpg");
   ok(r.status === 403 && !db.files[U + "/new.jpg"], "members mode: Storage upload is 403");
   r = await req(db, "POST", "/storage/v1/object/sign/progress-photos", { body: { paths: [U + "/s1_front.jpg"], expiresIn: 600 } });
   const r2 = await req(db, "POST", "/storage/v1/object/sign/progress-photos/" + U + "/s1_front.jpg", { body: { expiresIn: 600 } });
-  ok(r.status === 403 && r2.status === 403, "members mode: batch and single signing are 403");
+  ok(r.status === 200 && r.json[0].signedURL === null && r.json[0].error && r2.status === 400 && /not found/i.test(r2.json.message), "members mode: signing finds no object (batch: signedURL null; single: 400 Object not found)");
   r = await req(db, "DELETE", "/storage/v1/object/progress-photos", { body: { prefixes: [U + "/s1_front.jpg"] } });
-  ok(r.status === 403 && db.files[U + "/s1_front.jpg"], "members mode: Storage delete is 403 and the file stays");
-  const codes = [];
-  for (const [fn, args] of [["save_progress_photo", { p_taken_on: day(0), p_angle: "front", p_path: U + "/a.jpg", p_thumb_path: U + "/a_t.jpg" }], ["delete_progress_photos", { p_session: "s1" }], ["photo_usage", {}], ["withdraw_photo_consent", {}]]) {
-    r = await rpc(db, fn, args); codes.push(r.status + ":" + (r.json && r.json.code));
-  }
-  ok(codes.every((c) => c === "403:42501") && db.tables.progress_photos.length === 1, "members mode: the photo rpcs answer 403 42501 (" + codes.join(", ") + ")");
+  ok(r.status === 200 && Array.isArray(r.json) && r.json.length === 0 && db.files[U + "/s1_front.jpg"], "members mode: Storage delete removes nothing and answers [] (the file stays)");
+  r = await rpc(db, "save_progress_photo", { p_taken_on: day(0), p_angle: "front", p_path: U + "/a.jpg", p_thumb_path: U + "/a_t.jpg" });
+  ok(r.status === 403 && r.json.code === "42501" && db.tables.progress_photo_sessions.length === 1, "members mode: save_progress_photo (an insert) answers 403 42501 and saves nothing");
+  const dp = await rpc(db, "delete_progress_photos", { p_session: "s1" }), wd = await rpc(db, "withdraw_photo_consent");
+  ok(dp.status === 200 && dp.json.length === 0 && wd.status === 200 && wd.json.length === 0 && db.tables.progress_photos.length === 1 && db.tables.progress_photo_sessions.length === 1,
+    "members mode: delete_progress_photos and withdraw_photo_consent (SECURITY INVOKER) find no rows, answer [] and delete nothing");
+  r = await rpc(db, "photo_usage");
+  ok(r.status === 200 && r.json.files === 2 && r.json.sessions === 1, "members mode: photo_usage (SECURITY DEFINER, own uid) still answers");
   r = await rpc(db, "delete_my_account");
   ok(r.status === 200 && db.tables.weight_log.length === 0 && db.tables.progress_photos.length === 0, "members mode: delete_my_account still works (SECURITY DEFINER) and clears the account's rows");
 }
@@ -343,7 +363,9 @@ async function endpoints() {
   r = await req(db, "POST", "/api/photos/wipe", { site: true, body: { uid: B } });
   ok(r.status === 200 && r.json.removed === 5 && Object.keys(db.files).join() === B + "/q.jpg", "/api/photos/wipe removes only the token's account's files (not the uid in the body) and answers {removed}");
   db = F.makeDb({ files: seedFiles(), failNext: { "/api/photos/wipe": 1 } });
+  const anon = await req(db, "POST", "/api/photos/wipe", { site: true, noAuth: true });
   r = await req(db, "POST", "/api/photos/wipe", { site: true });
+  ok(anon.status === 401 && r.status === 502, "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)");
   ok(r.status === 502 && r.json.error === "wipe_failed" && Object.keys(db.files).length === 6, "failNext on /api/photos/wipe answers 502 wipe_failed and removes nothing");
 
   db = F.makeDb({ files: seedFiles(), tables: seedTables() });
