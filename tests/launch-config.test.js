@@ -1,0 +1,129 @@
+// Static script-wiring checks (no browser, no network): the shared pager assets/js/fetch-all.js (window.BMFetchAll)
+// is loaded by a plain, synchronous <script> before every script that uses it, there is one pager and no second
+// implementation, and the member tables are never read with one capped query.
+// Run: node tests/launch-config.test.js
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+const ROOT = path.join(__dirname, "..");
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+
+// the repo's files as git sees them (tracked and new, not ignored ones like node_modules); falls back to a walk outside a git checkout
+function files(re) {
+  let list;
+  try { list = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean); }
+  catch (e) {
+    list = [];
+    const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach((x) => {
+      if (x.name === "node_modules" || x.name.startsWith(".")) return;
+      const p = d ? d + "/" + x.name : x.name;
+      if (x.isDirectory()) walk(p); else list.push(p);
+    });
+    walk("");
+  }
+  return list.filter((f) => re.test(f) && fs.existsSync(path.join(ROOT, f)));
+}
+// the <script> tags of a page, in document order: { src, attrs, index }
+function scripts(html) {
+  const out = [];
+  const re = /<script\b([^>]*)>/gi; let m;
+  while ((m = re.exec(html))) {
+    const attrs = m[1], src = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(attrs);
+    out.push({ src: src ? src[1].replace(/[?#].*$/, "") : null, attrs, index: m.index });
+  }
+  return out;
+}
+
+const PAGER = "/assets/js/fetch-all.js";
+// the scripts that call BMFetchAll, and which pages are exempt (Habits' demo page swaps in an in-memory backend
+// before data.js, so data.js never pages there)
+const USERS = ["/assets/js/weight-store.js", "/assets/js/body-data.js", "/assets/js/photos.js", "/assets/js/habits/data.js"];
+const DEMO_BACKEND = "/assets/js/habits/demo-backend.js";
+
+console.log("1. Every page that loads a user of the pager loads fetch-all.js first, synchronously");
+const pages = files(/\.html$/);
+let users = 0;
+pages.forEach((f) => {
+  const list = scripts(read(f));
+  const pager = list.findIndex((s) => s.src === PAGER);
+  list.forEach((s, i) => {
+    if (!USERS.includes(s.src)) return;
+    if (s.src === "/assets/js/habits/data.js" && list.slice(0, i).some((x) => x.src === DEMO_BACKEND)) return;
+    users++;
+    ok(pager >= 0 && pager < i, f + ": " + PAGER + " is loaded before " + s.src);
+  });
+  if (pager >= 0) ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[pager].attrs), f + ": fetch-all.js is a plain synchronous script (no async, defer or module)");
+});
+ok(users >= 4, "found " + users + " page(s) loading weight-store.js, body-data.js, photos.js or habits/data.js (tracker, profile, progress photos, Habits)");
+["trending-weight-tracker/index.html", "profile/index.html", "progress-photos/index.html", "habits/index.html"].forEach((f) => {
+  ok(scripts(read(f)).some((s) => s.src === PAGER), f + " loads fetch-all.js");
+});
+
+console.log("2. Scripts loaded on demand: the page that loads the loader has fetch-all.js statically");
+const js = files(/^assets\/js\/.*\.js$/).filter((f) => !/\/vendor\//.test(f));
+js.forEach((f) => {
+  const src = read(f);
+  USERS.forEach((u) => {
+    if (!new RegExp("loadScript\\(\\s*[\"']" + u.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "[\"']").test(src)) return;
+    // every page that loads this file must load fetch-all.js before it
+    const loader = "/" + f;
+    const hosts = pages.filter((p) => scripts(read(p)).some((s) => s.src === loader));
+    ok(hosts.length > 0, f + " loads " + u + " on demand and is used by " + hosts.join(", "));
+    hosts.forEach((p) => {
+      const list = scripts(read(p)), at = list.findIndex((s) => s.src === loader), pager = list.findIndex((s) => s.src === PAGER);
+      ok(pager >= 0 && pager < at, p + ": fetch-all.js is loaded statically before " + loader + " (which loads " + u + " later)");
+    });
+  });
+});
+
+console.log("3. One pager");
+const defs = js.filter((f) => /\bfunction\s+BMFetchAll\b|\bBMFetchAll\s*=\s*function|\bP\.fetchAll\s*=|\bfetchAll\s*:/.test(read(f)));
+ok(defs.length === 1 && defs[0] === "assets/js/fetch-all.js", "BMFetchAll is defined only in assets/js/fetch-all.js (found: " + (defs.join(", ") || "none") + ")");
+const pfetch = js.filter((f) => /P\.fetchAll/.test(read(f)));
+ok(pfetch.length === 0, "no P.fetchAll anywhere in assets/js" + (pfetch.length ? " (found in " + pfetch.join(", ") + ")" : ""));
+const range = js.filter((f) => f !== "assets/js/fetch-all.js" && /\.range\(\s*from\b|from\s*\+=\s*1000/.test(read(f)));
+ok(range.length === 0, "no offset paging loop next to it" + (range.length ? " (found in " + range.join(", ") + ")" : ""));
+
+console.log("4. Member tables are never read with one capped query");
+const five = js.filter((f) => /limit\(\s*5000\s*\)/.test(read(f)));
+ok(five.length === 0, "no .limit(5000) in assets/js" + (five.length ? " (found in " + five.join(", ") + ")" : ""));
+const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "progress_photos"];
+["assets/js/weight-store.js", "assets/js/body-data.js", "assets/js/photos.js", "assets/js/measure-panel.js", "assets/js/profile.js"].forEach((f) => {
+  const lines = read(f).split("\n");
+  lines.forEach((line, n) => {
+    TABLES.forEach((t) => {
+      const re = new RegExp("from\\(\"" + t + "\"\\)\\.select\\(", "g"); let m;
+      while ((m = re.exec(line))) {
+        const rest = line.slice(m.index);
+        const viaPager = /^from\("[a-z_]+"\)\.select\("[^"]*"\); \}, \[/.test(rest.replace(/^from\("[a-z_]+"\)\.select\([A-Z_]+\)/, 'from("x").select("")')) &&
+          /(BMFetchAll|fetchAll\(\)|\ball)\(function \(\) \{ return c\.$/.test(line.slice(0, m.index));
+        const oneRow = /^from\("[a-z_]+"\)\.select\([^;]*\.eq\("(id|taken_on|logged_on)"/.test(rest) || /\.maybeSingle\(\)|\.single\(\)|\.limit\(1\)/.test(rest);
+        ok(viaPager || oneRow, f + ":" + (n + 1) + ": " + t + " is read " + (viaPager ? "through BMFetchAll" : oneRow ? "one row at a time" : "with ONE capped query: " + rest.trim().slice(0, 100)));
+      }
+    });
+  });
+});
+{
+  const d = read("assets/js/habits/data.js");
+  ok(/root\.BMFetchAll\(function \(\) \{ var b = cl\.from\(table\)\.select\(/.test(d), "assets/js/habits/data.js: selectAll is a thin wrapper over BMFetchAll");
+  ok(!/from\("habit(s|_revisions|_entries|_week_pauses)"\)/.test(d), "assets/js/habits/data.js: no habits table is read outside selectAll");
+  ok(/maxPages:\s*HISTORY_MAX_PAGES/.test(d) && /HISTORY_MAX_PAGES = 50\b/.test(d), "assets/js/habits/data.js: Habits pages at most 50 times");
+  const sel = (t) => new RegExp('selectAll\\("' + t + '", "[^"]*", \\[([^\\]]*)\\]').exec(d);
+  const cols = (t) => (new RegExp('selectAll\\("' + t + '", "([^"]*)"').exec(d) || [])[1];
+  ok((sel("habits") || [])[1] === '"id"' && (sel("habit_revisions") || [])[1] === '"habit_id", "effective_from"' && (sel("habit_entries") || [])[1] === '"habit_id", "local_date"' && (sel("habit_week_pauses") || [])[1] === '"habit_id", "week_start"',
+    "assets/js/habits/data.js: each table pages on its primary key");
+  ok(cols("habit_entries") === "habit_id, local_date, value, skipped, version" && cols("habit_revisions") === "habit_id, effective_from, target, days" && cols("habit_week_pauses") === "habit_id, week_start",
+    "assets/js/habits/data.js: the tables that grow every day are read with explicit columns (" + ["habit_entries", "habit_revisions", "habit_week_pauses"].map(cols).join(" / ") + ")");
+}
+{
+  const p = read("assets/js/profile.js");
+  ok(/from\("saved_results"\)\.select\("id, calculator, inputs, results, calculated_at"\)\.order\("calculated_at", \{ ascending: false \}\)\.range\(0, SAVED_CAP - 1\)/.test(p) && /SAVED_CAP = 1000\b/.test(p),
+    "assets/js/profile.js: saved results (capped at 1,000 by the database) are read with .range(0, 999)");
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

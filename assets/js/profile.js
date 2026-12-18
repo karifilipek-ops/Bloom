@@ -172,6 +172,8 @@
   // ---------- state ----------
   // hl: the tile a calculator save (or a weigh-in) just changed, highlighted briefly in place: { key, at }
   var data = { rows: [] }, prof = null, state = "loading", hl = null;
+  // saved_results holds at most 1,000 rows per account (the database's cap), read in one request
+  var SAVED_CAP = 1000, SAVED_CAP_NOTE = "Showing your latest 1,000 saved results.";
   function load() {
     var uid = A.user() && A.user().id;
     // members beta: invite-only (the database refuses anyone else's reads and writes; this picks the screen)
@@ -180,7 +182,8 @@
       return A.client();
     }).then(function (c) {
       return Promise.all([
-        c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).limit(1000),
+        // one page: the database keeps at most SAVED_CAP saved results per account, so this is all of them
+        c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).range(0, SAVED_CAP - 1),
         P.loadProfile(A), S.open(A)
       ]);
     }).then(function (res) {
@@ -442,6 +445,8 @@
     var vs = views().filter(function (v) { return filter === "all" || CALC[v.key].group === filter; }), h = '<h1 class="mb-title">Saved results</h1>';
     h += '<div class="mb-seg" role="group" aria-label="Show">' + [["all", "All"], ["nutrition", "Nutrition"], ["training", "Training"]].map(function (f) {
       return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
+    // only while the list is at the cap (after a delete, what is left is everything there is)
+    if (data.rows.length >= SAVED_CAP) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
     var month = null, open = false;
     vs.forEach(function (v) {
       var m = v.date.toLocaleDateString("en-US", { month: "long", year: v.date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
