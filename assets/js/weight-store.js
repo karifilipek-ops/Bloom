@@ -73,7 +73,7 @@
     for (var i = 0; i < rows.length; i += 500) parts.push(rows.slice(i, i + 500));
     return S.A.client().then(function (c) {
       return parts.reduce(function (p, part) {
-        return p.then(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
+        return p.then(function () { return (S.A.consentRetry || function (f) { return f(); })(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); }); })
           .then(function (r) { if (r.error) throw r.error; out = out.concat((r.data || []).map(fromRow)); });
       }, Promise.resolve());
     }).then(function () { if (S.A.xpCheck) S.A.xpCheck("Weight logged"); return merge(out); });   // test site: XP message
