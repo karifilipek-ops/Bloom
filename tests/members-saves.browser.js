@@ -88,5 +88,22 @@ async function run(name, url, setup, read, calc, unit) {
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));
     await b.close();
   }
+  // Inside Instagram's browser (no Google): Save, sign in with a 6-digit email code, and the same tab shows it saved.
+  // (Pending X6: once the health consent sheet exists, a new account answers it here before the upload.)
+  {
+    const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0.0 (iPhone14,2; iOS 17_5; en_US)";
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", ua: IG }); const p = m.page;
+    await p.route("https://bmreview.supabase.co/auth/v1/verify**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(m.session) }));
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500); await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); await sleep(1300);
+    await p.click(".bm-save [data-act=save]"); await sleep(1000);
+    ok(!(await p.$("dialog.mb-sheet[open] .bm-google")) && !!(await p.$("dialog.mb-sheet[open] input[type=email]")), "in-app: the sheet offers the email code, not Google");
+    await p.fill("dialog.mb-sheet[open] input[type=email]", "reel.viewer@example.com"); await p.click('dialog.mb-sheet[open] [data-si="send"]');
+    await p.waitForSelector("dialog.mb-sheet[open] input[autocomplete=one-time-code]");
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456"); await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    await p.waitForFunction(() => /Protein goal saved/.test(document.querySelector(".bm-save").innerText), null, { timeout: 10000 }).catch(() => {});
+    ok(/Protein goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "protein").length === 1, "in-app: after the code, 'Protein goal saved' in the same tab and one saved record (" + (await p.textContent(".bm-save")).trim() + ")");
+    ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();
