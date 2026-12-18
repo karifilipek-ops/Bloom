@@ -85,10 +85,10 @@ select vault.create_secret('<HABITS_DISPATCH_SECRET>', 'habits_dispatch_secret')
 select vault.create_secret('<Vercel Protection Bypass for Automation secret, or empty>', 'habits_vercel_bypass');
 ```
    The bypass secret is in Vercel → Settings → Deployment Protection → Protection Bypass for Automation. It lets this one scheduler through; protection stays on for everyone else.
-2. Run `002_scheduler_enable.sql`.
+2. Make sure pg_cron and pg_net are on (Database → Extensions), then run `supabase/ops/ops_cron_enable.sql` (ops-check, ops-retention and habits-cleanup) and `supabase/ops/scheduler_enable.sql` (habits-dispatch only).
 3. Vercel: set `HABITS_DISPATCH_ENABLED` = `1` (Preview, this branch) and redeploy.
 4. Make a habit with a reminder 3–4 minutes ahead and wait with the phone locked.
-5. Check with `004_check.sql`. Turn it off any time with `003_scheduler_disable.sql`.
+5. Check with `004_check.sql`. Turn reminders off any time with `supabase/ops/scheduler_disable.sql` (habits-cleanup and the ops jobs keep running).
 
 Usage: one call a minute is about 43,000 a month on each side (Supabase Cron + pg_net, Vercel functions).
 Check this against both projects' usage pages. Free Supabase projects pause after a period of inactivity, and
@@ -196,7 +196,7 @@ node tests/habits/browser.test.js
 
 ## Files
 
-- `supabase/staging/habits/*.sql`: schema, policies and functions; scheduler on/off; checks (staging only)
+- `supabase/staging/habits/*.sql`: schema, policies and functions; checks (staging only). The scheduler on/off scripts are `supabase/ops/scheduler_enable.sql` / `scheduler_disable.sql`
 - `api/habits/{env,device,test,dispatch}.mjs`, `api/_lib/habits.mjs`: server
 - `habits/index.html`, `habits/sw.js`, `habits/manifest.webmanifest`, `habits/icon-*.png`: the page and app identity
 - `assets/js/habits/{logic,data,push,app}.js`, `assets/css/habits.css`: the app
