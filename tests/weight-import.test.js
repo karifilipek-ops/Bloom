@@ -45,6 +45,10 @@ ok(dates(r) === "2000-01-01,2024-02-29," + TODAY && r.badDate === 3 && r.skipped
 r = run("12/31,180\nMarch 4,181\n4 Mar,182\n2026-03-04,183");
 ok(dates(r) === "2026-03-04" && r.skipped === 3, "'12/31', 'March 4' and '4 Mar' (no year) are excluded and counted, never read as 2001 (" + dates(r) + ", skipped " + r.skipped + ")");
 ok(!I.hasYear("12/31") && !I.hasYear("March 4") && I.hasYear("March 4, 2026") && I.hasYear("4 Mar 1999") && !I.hasYear("31/12/26"), "hasYear needs a 4-digit 19xx or 20xx year");
+r = run("2026,180\nMarch 2026,181\n2026-03,182\n2026/3,183\nFeb 30 2026,184\n\"Feb 29, 2026\",185\n2026-03-09,186");
+ok(dates(r) === "2026-03-09" && r.skipped === 6, "no day or no such day: '2026', 'March 2026', '2026-03', '2026/3' (Date.parse would invent the 1st, or in UTC-minus zones the day before) and 'Feb 30 2026', 'Feb 29, 2026' (rolled on into March) are excluded and counted (" + dates(r) + ", skipped " + r.skipped + ")");
+r = run('Sat Mar 04 2026,180\n4 March 2026,181\n"Mar 5, 2026 7:00 PM",182\n"Tuesday, March 10, 2026",183\n2026 Mar 11,184\n"December 8, 2026 at 7:10 AM",185');
+ok(dates(r) === "2026-03-04,2026-03-05,2026-03-10,2026-03-11,2026-12-08" && r.list[0].weight === 181 && r.skipped === 0, "month-name dates with a year and a day still read, in local time ('Sat Mar 04 2026', '4 March 2026', a time, a weekday, 'at 7:10 AM') (" + dates(r) + ")");
 r = run("2026-03-04T23:30:00Z,180\n2026/03/05,181\n2026.03.06,182");
 ok(dates(r) === "2026-03-04,2026-03-05,2026-03-06", "ISO dates with a time, slashes or dots");
 
@@ -77,6 +81,8 @@ ok(hk.days["2026-12-08"].w === 182.4 && hk.skipped === 0, "URL-encoded lines; ea
 let rows = I.hkRows("1999-12-31|180|lb;2026-02-29|180|lb;" + TOMORROW + "|180|lb;2026-12-01|5|lb;12/31|180|lb;Dec 2, 2026|180.4|lb;2026-12-03|350|lb;garbage", TODAY);
 ok(rows.list.map((e) => e.date).join(",") === "2026-12-02,2026-12-03" && rows.skipped === 6,
   "hkRows: only 2026-12-02 and 2026-12-03 pass; 1999, 2026-02-29, tomorrow, 5 lb, a year-less date and a garbage line are counted (" + JSON.stringify(rows) + ")");
+rows = I.hkRows("2026|180|lb;March 2026|180|lb;Feb 30, 2026 at 7:10 AM|180|lb;Dec 3, 2026 at 7:10 AM|180|lb", TODAY);
+ok(rows.list.map((e) => e.date).join(",") === "2026-12-03" && rows.skipped === 3, "hkRows: a line with no day or no such day is counted, never saved as another day (" + JSON.stringify(rows) + ")");
 rows = I.hkRows("2026-12-17|350|lb", TODAY);
 ok(rows.list.length === 1 && rows.list[0].weight === 350 && rows.list[0].unit === "lb", "a valid single line passes the rules (the page still asks before saving it)");
 

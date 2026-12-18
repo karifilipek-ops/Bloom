@@ -26,12 +26,21 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function acceptDate(iso, todayIso) { return V.validDate(todayIso) && V.okDate(iso, todayIso); }
   function hasYear(raw) { return /(^|[^\d])(19|20)\d{2}([^\d]|$)/.test(String(raw || "")); }
-  // a date with no time zone, read by Date.parse in local time, as YYYY-MM-DD and HH:MM; null when there's no year
+  // a date written with a month name ("Mar 4, 2026", "4 March 2026 at 7:10 AM"), read by Date.parse in local time, as
+  // YYYY-MM-DD and HH:MM. null unless the text itself names the year, the month and the day Date.parse settled on:
+  // "12/31", "March 4", "4 Mar" (no year: V8 reads them as 2001), "2026", "March 2026", "2026-03" (no day: V8 invents
+  // the 1st, or in UTC the day before) and "Feb 30, 2026" (V8 rolls it on to Mar 2) are never imported as some other day.
+  var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  var MONTH_RE = /(?:^|[^a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?=$|[^a-z])/i;
   function looseDate(raw) {
-    if (!hasYear(raw)) return null;                      // "12/31", "March 4", "4 Mar": V8 would read them as 2001
-    var t = Date.parse(String(raw).replace(/\s+at\s+/i, " "));
+    raw = String(raw == null ? "" : raw);
+    var mm = MONTH_RE.exec(raw);
+    if (!hasYear(raw) || !mm) return null;
+    var t = Date.parse(raw.replace(/\s+at\s+/i, " "));
     if (!isFinite(t)) return null;
-    var d = new Date(t);
+    var d = new Date(t), nums = raw.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, " ").match(/\d+/g) || [];   // times aside
+    if (MONTHS.indexOf(mm[1].toLowerCase()) !== d.getMonth() || nums.indexOf(String(d.getFullYear())) < 0 ||
+        !nums.some(function (n) { return n.length <= 2 && +n === d.getDate(); })) return null;
     return { y: d.getFullYear(), a: d.getMonth() + 1, b: d.getDate(), iso: true, tm: pad(d.getHours()) + ":" + pad(d.getMinutes()) };
   }
   // a weight cell: "182.4", "80,5", "182.4 lb" -> number; NaN for a negative or anything without one number
