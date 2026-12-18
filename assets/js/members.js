@@ -103,18 +103,6 @@
     if (growPending()) growStart();
     if (!early.done) { early.done = 1; restore(s.uid); }
   }
-  var habitsAsk = null;
-  function habitsAllowed(A) {
-    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
-    var key = "bm.habitsOk." + A.user().id;
-    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
-    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
-      var ok = !!(r && !r.error && r.data && r.data.tester === true);
-      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
-      return ok;
-    }, function () { return false; });
-    return habitsAsk;
-  }
   // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
   // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
   // once; this only picks the screen). Before the test database has the invite rule (the staging gate), the answer is
@@ -143,12 +131,21 @@
     unshell();
     root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
       '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
-      (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
+      (error ? '<button type="button" class="mb-btn" data-act="reload">Try again</button>' : "") +
       '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
       (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="acct-delete" style="min-height:48px">' + INVITE_DELETE + "</button></p>") +
       '<p class="mb-foot">The calculators are free for everyone.</p></section></div>';
     var del = root.querySelector('[data-act="acct-delete"]');
     if (del) del.addEventListener("click", function () { openDelete(A || window.BMAuth); });
+    // one listener per root, on the way down, so the page's own "reload" handler on the same root doesn't also run
+    if (!root.__mbInvite) {
+      root.__mbInvite = 1;
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest('.mb-invite [data-act="reload"]');
+        if (!b || !root.contains(b)) return;
+        e.stopPropagation(); location.reload();
+      }, true);
+    }
   }
 
   var bar = null;

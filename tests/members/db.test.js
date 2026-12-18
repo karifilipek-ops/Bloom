@@ -17,6 +17,15 @@ const DB = "bm_members_" + process.pid;
 const psql = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
 const q1 = (db, sql) => asPg(["psql", "-tAX", db, "-c", sql]).trim();
 const policies = (db) => asPg(["psql", "-tAX", db, "-c", "select tablename || ':' || policyname || ':' || permissive || ':' || coalesce(qual, '') || ':' || coalesce(with_check, '') from pg_policies order by 1"]).trim();
+// everything the gate creates or touches that isn't a policy: functions (with bodies) in public and bm_private, triggers
+// on auth.users, the invitation list and the accounts
+const objects = (db) => asPg(["psql", "-tAX", db, "-c", "select 'fn:' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || '):' || md5(p.prosrc) || ':' || p.prosecdef || ':' || coalesce(array_to_string(p.proconfig, ','), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'bm_private') union all select 'trg:' || tgname || ':' || tgfoid::regproc::text from pg_trigger where tgrelid = 'auth.users'::regclass and not tgisinternal union all select 'inv:' || email || ':' || coalesce(revoked_at::text, '') from public.member_invites union all select 'user:' || id from auth.users order by 1"]).trim();
+const firstDiff = (a, b) => { const x = a.split("\n"), y = b.split("\n"); for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return (x[i] || "(none)") + " -> " + (y[i] || "(none)"); return ""; };
+// H10's guarded delete_my_account (P7/X5b's v3); until that migration lands, only the single definition is checked
+const GUARDED_DMA_VERSION = "20261220001000";
+const MIGRATIONS = require("path").join(shapes.root, "supabase/migrations");
+const GUARDED_DMA_MIGRATION = () => require("fs").readdirSync(MIGRATIONS).find((f) => f.startsWith(GUARDED_DMA_VERSION + "_") && /\.sql$/.test(f)) || null;
+const migrationsDefining = (fn) => require("fs").readdirSync(MIGRATIONS).filter((f) => /\.sql$/.test(f) && new RegExp("create\\s+(or\\s+replace\\s+)?function\\s+public\\." + fn + "\\s*\\(", "i").test(read("supabase/migrations/" + f)));
 const PROD_BODY = "select (prosrc !~ 'member_invites') and prosrc ~ 'auth.users' from pg_proc where oid = to_regprocedure('public.is_member_id(uuid)')";
 try {
   asPg(["createdb", DB]);
@@ -29,9 +38,19 @@ try {
   const out = psql(DB, read("tests/members/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
   out.trim().split("\n").filter((l) => l.startsWith("R|")).forEach((l) => report(l.slice(2, 3) === "t", l.slice(4)));
   psql(DB, "drop table t_results cascade; drop function t_ok(boolean, text); drop function t_err(text, text, text); drop function t_count(text); drop function as_user(uuid);");
-  const withGate = policies(DB);
+  const withGate = policies(DB), objWithGate = objects(DB);
   psql(DB, UP);
   report(policies(DB) === withGate, "applying the gate once more changes no policy");
+  const objAgain = objects(DB);
+  report(objAgain === objWithGate, "applying the gate once more changes no function, trigger, invitation or account" + (objAgain === objWithGate ? "" : " [" + firstDiff(objWithGate, objAgain) + "]"));
+  // delete_my_account has one definition, from supabase/migrations: the gate (run last in setup-all) never re-creates it
+  const dma = q1(DB, "select count(*) || '|' || coalesce(max(prosrc), '') from pg_proc where proname = 'delete_my_account'"), dmaN = +dma.split("|")[0];
+  const fromMigrations = migrationsDefining("delete_my_account");
+  if (GUARDED_DMA_MIGRATION()) {
+    report(dmaN === 1 && /photos remain/.test(dma), "exactly one delete_my_account after the gate, and it is the guarded one ('photos remain') from " + GUARDED_DMA_MIGRATION());
+  } else {
+    report(dmaN === 1 && fromMigrations.length >= 1, "exactly one delete_my_account after the gate (" + dmaN + "), defined only in supabase/migrations (" + fromMigrations.join(", ") + "); the 'photos remain' body check waits for migration " + GUARDED_DMA_VERSION);
+  }
   psql(DB, DOWN);
   report(policies(DB) === before && q1(DB, "select to_regclass('public.member_invites') is null and to_regprocedure('public.member_me()') is null and not exists (select 1 from pg_trigger where tgname = 'member_invites_on_user_delete')") === "t" && q1(DB, PROD_BODY) === "t",
     "undo (the gate's _down file): every policy exactly as before the gate, list, functions and trigger gone, is_member_id back to production");
