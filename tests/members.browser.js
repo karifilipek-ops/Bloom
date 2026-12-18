@@ -421,6 +421,99 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.ctx.close();
   }
 
+  console.log("10. Stale data: weigh-ins stopped 60 days ago (the trend holds, no pace, no predictions)");
+  {
+    const T = require("../assets/js/trend.js"), LBK = T.KG_PER_LB;
+    // 30 weigh-ins at -2.1 lb/week, the last one 60 days ago; a lose goal of 198 lb (start 216)
+    const rows = []; for (let i = 0; i < 30; i++) rows.push({ id: "s" + i, user_id: "U", logged_on: day(89 - i), weight: +(210 - 2.1 * i / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const want = T.compute(rows.map((r) => ({ date: r.logged_on, kg: r.weight * LBK })), { today: day(59) }).trend / LBK;
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]], saved_results: [], weight_log: rows.map((r) => Object.assign({}, r)) });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const st = await p.$$eval(".mb-wtcard .wt-st b", (e) => e.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+    const shown = parseFloat(st[0] || "");
+    ok(Math.abs(shown - want) < 0.3 && shown >= 200, `Weight: the trend holds at the last real estimate (${shown} lb, last real ${want.toFixed(2)})`);
+    const body = await p.textContent("#tracker");
+    ok(/60 days ago/.test(body), "Weight: the latest weigh-in shows its age (60 days ago)");
+    ok(!/Goal reached/.test(body) && !/You.ve reached your target/.test(body), "Weight: no false 'Goal reached'");
+    ok(st[2] === "—" && /Log a weigh-in to update your pace\./.test(body), `Weight: the pace cell shows '—' and 'Log a weigh-in to update your pace.' (${st[2]})`);
+    ok(/Predictions pick up again after your next weigh-in\./.test(body) && !(await p.locator("#wt-proj, .wt-predlist").count()), "Weight: no prediction dates, the predictStale note instead");
+    await p.click("[data-act=help]"); await sleep(700);
+    const help = await p.textContent("dialog.mb-sheet[open]");
+    ok(!/no change/.test(help) && /Your last weigh-in was 60 days ago\./.test(help), "help sheet: real days only, and 'Your last weigh-in was 60 days ago.'");
+    await p.click("dialog.mb-sheet[open] [data-mb=close]"); await sleep(500);
+    for (const k of ["7D", "30D", "90D", "1Y"]) { await p.locator(".wt-ranges button", { hasText: k }).click(); await sleep(400); }
+    ok(!m.errors.length && await p.locator("#wt-chart svg").count() === 1, "every range (7D, 30D, 90D, 1Y) draws with no page errors " + m.errors.join("; "));
+    await p.locator(".wt-ranges button", { hasText: "30D" }).click(); await sleep(300);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const wk = await p.textContent(".wt-three div:nth-child(1) dd", { timeout: 3000 }).catch(() => ""), gtx = await p.textContent(".wt-goal", { timeout: 3000 }).catch(() => "");
+    ok(wk === "—" && !/You.ve reached your target/.test(gtx), `goal card: '1 week ago' is '—' when stale, not a modelled number (${wk})`);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const big = (await p.textContent("#mb-wcard .mb-big")).replace(/\s+/g, ""), pace = (await p.textContent("#mb-wcard .mb-pace")).trim();
+    ok(Math.abs(parseFloat(big) - shown) < 0.05 && pace === "—" && !/0\.0/.test(pace), `Profile: the same trend (${big}) and pace '—' (${pace}), not 0.0`);
+    ok(/Last weigh-in 60 days ago/.test(await p.textContent("#mb-wcard")), "Profile: 'Last weigh-in 60 days ago'");
+    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    let gone = false; for (let i = 0; i < 20 && !gone; i++) { await sleep(100); gone = i > 2 && !(await p.locator(".mb-grow").count()); }
+    await sleep(400);
+    ok(gone && !m.errors.length, "Profile → Weight with motion on: no page errors, the growing card is gone within 2 s " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // maintain: 20 days inside the range, the last weigh-in 10 days ago -> 20 days, not 30
+    const rows = []; for (let k = 29; k >= 10; k--) rows.push({ id: "m" + k, user_id: "U", logged_on: day(k), weight: 180, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const g = await p.textContent(".wt-goal");
+    ok(/inside your range for 20 days/.test(g), "maintain: counts the 20 real days, not the 10 days since the last weigh-in (" + (g.match(/for \d+ days/) || [""])[0] + ")");
+    // a range high of 1600 lb: an inline message on that field, nothing sent to the database
+    await p.click("[data-act=goal-edit]"); await sleep(400);
+    const before = m.log.length;
+    await p.fill("#wt-hi", "1600"); await p.click(".wt-goal button[type=submit]"); await sleep(800);
+    const err = await p.textContent(".wt-goal .pf-err", { timeout: 3000 }).catch(() => ""), inv = await p.getAttribute("#wt-hi", "aria-invalid", { timeout: 3000 }).catch(() => null);
+    ok(/between 44 and 1,499 lb/.test(err) && inv === "true" && await p.isVisible(".wt-goal .pf-err").catch(() => false), `goal form, range high 1600: '${err}' on the field (aria-invalid ${inv})`);
+    ok(!m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET"), "goal form, range high 1600: no profiles write");
+    if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+    await p.fill("#wt-hi", "1499.96"); await p.click(".wt-goal button[type=submit]"); await sleep(800);
+    ok(!m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET"), "goal form, 1499.96 (rounds to 1500.0): still nothing sent");
+    if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+    await p.fill("#wt-hi", "186"); await p.click(".wt-goal button[type=submit]"); await sleep(1000);
+    ok(m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET") && +m.db.profiles[0].goal_range_high === 186, "goal form, 186: saved");
+    ok(!m.errors.length, "maintain: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // the trend 0.04 lb above the next milestone: 'Almost there', never '0.0 lb to go'
+    const rows = []; for (let k = 19; k >= 0; k--) rows.push({ id: "a" + k, user_id: "U", logged_on: day(k), weight: 200, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "lose", weight_goal: 190, goal_start: 209.96, milestone_step: 5 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const body = await p.textContent("#tracker");
+    const tg = await p.textContent(".mb-togo", { timeout: 3000 }).catch(() => "");
+    ok(/Almost there/.test(tg) && !/0\.0\s*(lb|kg)\s*to go/.test(body), "Weight: 'Almost there', not '0.0 lb to go' (" + tg + ")");
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const togo = await p.textContent(".wt-three div:nth-child(3) dd", { timeout: 3000 }).catch(() => "");
+    ok(togo === "Almost there", "goal card: the to-go figure says 'Almost there' (" + togo + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // CSV import: a weight outside the one weight rule (lb 44-1,499.9) is counted as skipped, never dropped silently
+    const m = await member(b, { seed: "established" }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await p.fill("#wt-paste", [day(40) + ", 180", day(41) + ", 2000", day(42) + ", 30", "not a weigh-in"].join("\n"));
+    await p.click("[data-act=parse]"); await sleep(500);
+    const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+    ok(/3 lines couldn.t be read and will be skipped/.test(pv) && /Import 1 weigh-in(?!s)/.test(pv),
+      "CSV import: 2,000 lb and 30 lb are counted with the unreadable line (3 skipped, 1 to import): " + (pv.match(/\d+ lines? couldn.t[^.]*|Import \d+ weigh-ins?/g) || []).join(" | "));
+    ok(!m.errors.length, "CSV import: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

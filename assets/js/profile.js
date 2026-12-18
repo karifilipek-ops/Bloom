@@ -140,13 +140,17 @@
 
   // ---------- weight ----------
   function weightUnit() { var l = S.entries[S.entries.length - 1]; return (l && l.unit) || prof.preferred_unit || prof.weight_goal_unit || "lb"; }
+  // Shown once the latest weigh-in is more than 14 days old (BMTrend STALE_DAYS): the trend holds, the pace hides (D30, A8).
+  var LAST_WEIGHIN_AGO = function (n) { return "Last weigh-in " + n + " days ago"; };
   function trendNow() {
     if (!window.BMTrend || S.entries.length < 3) return null;
     var LB = BMTrend.KG_PER_LB, u = weightUnit();
     var r = BMTrend.compute(S.entries.map(function (e) { return { date: e.date, kg: e.unit === "kg" ? +e.weight : e.weight * LB }; }), { today: P.todayISO() });
     var conv = function (kg) { return u === "kg" ? kg : kg / LB; };
-    var last = r.days.slice(-30);
-    return { value: conv(r.trend), unit: u, perWeek: r.rateReady ? conv(r.weeklyRate) : null, series: last.map(function (d) { return conv(d.filtered); }), dates: last.map(function (d) { return d.date; }) };
+    // the last 30 real days, so this sparkline and the Weight chart end on the same date (the grow animation matches them)
+    var last = r.days.filter(function (d) { return !d.held; }).slice(-30);
+    return { value: conv(r.trend), unit: u, perWeek: r.weeklyRate != null ? conv(r.weeklyRate) : null, stale: r.stale, daysSince: r.daysSince,
+      series: last.map(function (d) { return conv(d.filtered); }), dates: last.map(function (d) { return d.date; }) };
   }
   function spark(vals, dates) {                           // the 30-day trend as a soft area and a line, a dot on today
     if (!vals || vals.length < 2) return "";
@@ -260,9 +264,10 @@
     var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
     var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
-      var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
+      var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>" +
+        (tr.stale ? '<p class="mb-note pf-wnote">' + esc(LAST_WEIGHIN_AGO(tr.daysSince)) + "</p>" : "");
     } else if (n) {
       var l = S.entries[n - 1];
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
@@ -417,7 +422,7 @@
         var gap = P.toUnit(+wg, wu, tr.unit) - tr.value, pw = tr.perWeek, toward = pw != null && Math.abs(pw) >= 0.05 && (gap < 0) === (pw < 0);
         h += '<p class="mb-note">' + one(Math.abs(gap)) + " " + tr.unit + " from your current trend weight.</p>" +
           '<div class="mb-kline" style="border-top:1px solid var(--mb-edge);margin-top:14px;padding-top:12px"><span class="mb-note" style="margin:0;color:var(--mb-ink)">Current pace</span><span class="mb-note" style="margin:0;color:var(--mb-ink)">' +
-          (pw == null ? "Not yet" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week") + "</span></div>";
+          (tr.stale ? "—" : pw == null ? "Not yet" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week") + "</span></div>";
         if (toward) {
           var weeks = Math.abs(gap / pw), when = new Date(Date.now() + weeks * 7 * 864e5);
           var part = when.getDate() <= 10 ? "Early" : when.getDate() <= 20 ? "Mid" : "Late";
