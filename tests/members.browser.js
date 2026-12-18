@@ -173,10 +173,18 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const m = await member(b, { seed: "notToday" }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "203.7"); await p.fill("#mb-note", "secret-note-xyz"); await submitLog(p); await sleep(1200);
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2000);
+    // D21-A: no analytics at all on the signed-in tracker or the profile (tests/analytics-scope.browser.js has the rest)
+    for (const path of ["/trending-weight-tracker/", "/profile/"]) {
+      await p.goto(m.BASE + path); await sleep(2000);
+      ok(await p.evaluate(() => typeof window.posthog === "undefined" && typeof window.__ph === "undefined"), "signed in " + path + ": analytics never loads");
+    }
+    // a calculator page, signed in: analytics loads, anonymous, and carries none of their data
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(2000);
+    await p.fill("#weight", "180"); await p.click("#form button[type=submit]"); await sleep(1200);
     const ph = JSON.stringify(await p.evaluate(() => window.__ph || []));
-    ok(ph.length > 20, "analytics did load and record events (" + JSON.parse(ph).length + " calls)");
+    ok(ph.length > 20, "calculator: analytics did load and record events (" + JSON.parse(ph).length + " calls)");
     ok(!/203\.7|secret-note-xyz|Alex|member@example\.com/.test(ph), "analytics calls carry no weight, note, name or email");
+    ok(!JSON.parse(ph).some((c) => c[0] === "identify"), "nobody is identified (no identify call)");
     await m.ctx.close();
   }
 

@@ -4,7 +4,7 @@
 //  - no workflow other than ci.yml and members-nightly.yml runs npm test, a tests/ci script or a `node tests/...`
 //    command, except ops-watch.yml running exactly `node tests/live-smoke.browser.js`;
 //  - tests/package.json, tests/package-lock.json and scripts/run-browser-tests.sh do not exist;
-//  - package.json devDependencies pin playwright, axe-core and path-to-regexp to exact versions;
+//  - package.json devDependencies pin playwright, axe-core, path-to-regexp and posthog-js to exact versions;
 //  - every line under tests/ that reads the REQUIRE_DB variable also accepts REQUIRE_PG.
 // Run: node tests/ci/one-ci.test.js
 "use strict";
@@ -35,7 +35,7 @@ wfFiles.filter((f) => f !== "ci.yml" && f !== "members-nightly.yml").forEach((f)
 console.log("- one place for test dependencies");
 ["tests/package.json", "tests/package-lock.json", "scripts/run-browser-tests.sh"].forEach((f) => ok(!exists(f), `${f} does not exist`));
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-["playwright", "axe-core", "path-to-regexp"].forEach((d) => {
+["playwright", "axe-core", "path-to-regexp", "posthog-js"].forEach((d) => {
   const v = (pkg.devDependencies || {})[d];
   ok(typeof v === "string" && /^\d+\.\d+\.\d+$/.test(v), `package.json devDependencies pins ${d} to an exact version (${v})`);
 });
