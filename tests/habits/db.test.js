@@ -82,6 +82,8 @@ try {
     const d1 = dump(G2);
     const e3 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
     out += (/STAGING ONLY/.test(e3) && dump(G2) === d1 ? "t" : "f") + "|guard: setup-all.sql refuses a marker table with no row (migrations ran, marker step forgotten), nothing changed\n";
+    const badEmpty = STAGED.filter((p) => !/STAGING ONLY/.test(errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], read(p)))));
+    out += (!badEmpty.length && dump(G2) === d1 ? "t" : "f") + "|guard: every staging-only file (" + STAGED.length + ") refuses a marker table with no row too (STAGING ONLY), nothing changed" + (badEmpty.length ? " " + badEmpty.join(", ") : "") + "\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], "insert into bm_private.environment values (true, 'staging');");
     const d2 = dump(G2);
     const e4 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", G2], SETUP));
