@@ -1,6 +1,6 @@
 // POST /api/habits/dispatch: the scheduled sender. Supabase Cron calls it once a minute with
 // "Authorization: Bearer <HABITS_DISPATCH_SECRET>" (and Vercel's automation-bypass header when the staging
-// deployment is protected). It claims due reminders in bounded batches (the database re-checks the allowlist,
+// deployment is protected). It claims due reminders in bounded batches (the database re-checks access,
 // the habit, the schedule and today's progress right before handing each one over), sends them, and records
 // what the push service said. Off unless HABITS_DISPATCH_ENABLED=1.
 import { cfg, hostAllowed, missing, json, rpc, sendPush, secretMatches, deps } from "../_lib/habits.mjs";
