@@ -94,6 +94,11 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   "Per serving" ranks by `fiber_g`, "Per 100 cal" by `fiber_g_per_100_cal`, most first, with ties in file order;
   bars are each value over the largest. If you add or remove foods, update the "40" in the panel title, the
   page's meta descriptions and the expected first/last foods in `tests/fiber.test.js`, then run `npm test`.
+- **Food list motion ("01 Glide", Bodymath-Glide v1.0).** Switching Per serving / Per 100 cal slides the selected
+  fill (a knob behind the two buttons), glides rows under 205 px to their new rank, cross-fades longer jumps, tweens
+  the bars and settles the values, all on `cubic-bezier(.22,.72,.2,1)` with the Web Animations API. It lives in
+  `glide()` in `fiber-foods.js` plus the "01 Glide" block in `fiber-foods.css`; settled states are pixel-identical to
+  the static list. Reduced motion or no Web Animations support: the list just re-sorts. To revert, revert its commit.
 - **Tiny's Trail (activity picker).** Ported from Tony's approved handoff (`component/tiny-trail.mjs` and
   `.css`, Fiber Calculator v2) as a classic script, with the pixel art, scene, timing and easing unchanged. Every
   site-specific change is marked `Bodymath:` in the file: it starts on Light (position 1), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it

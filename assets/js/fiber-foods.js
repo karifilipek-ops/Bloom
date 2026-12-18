@@ -3,6 +3,8 @@
 // food, serving_size, calories, fiber_g, fiber_g_per_100_cal. Values are shown as written, never recalculated.
 // "Per serving" (the default) ranks by fiber_g, "Per 100 cal" by fiber_g_per_100_cal, most first; equal values
 // keep the CSV order. Bars are value / the largest value. Tapping a row shows its serving details.
+// Switching metric plays the approved "01 Glide" motion (Bodymath-Glide v1.0): the selected background slides,
+// rows glide to their new rank, bars tween to their new length and values settle. See glide() below.
 // The pure helpers (CSV parsing, ranking, serving text) are exported for tests/fiber.test.js. The list never
 // touches the calculator form, stores nothing and makes no other network call.
 (function (root, factory) {
@@ -86,6 +88,7 @@
         var id = "fbl-info-" + i;
         var row = el("button", "fbl-row");
         row.type = "button";
+        row.setAttribute("data-food", f.order);   // stable id (CSV row) for the glide
         row.setAttribute("aria-expanded", "false");
         row.setAttribute("aria-controls", id);
 
@@ -128,15 +131,99 @@
       row.setAttribute("aria-expanded", String(open));
     });
 
+    // ---- 01 Glide: motion only. The sort, scroll and final layout are exactly the static ones above. ----
+    // The selected background is one sliding "knob" behind the two buttons (same size and place as the old fill).
+    var sw = box.querySelector(".fbl-switch"), knob = el("span", "fbl-knob");
+    knob.setAttribute("aria-hidden", "true");
+    sw.insertBefore(knob, sw.firstChild);
+    sw.classList.add("fbl-has-knob");
+    var EASE = "cubic-bezier(.22,.72,.2,1)", active = [];
+
+    function stopGlide() {                                   // cancel only this list's own animations
+      active.splice(0).forEach(function (a) { a.cancel(); });
+      Array.prototype.forEach.call(list.querySelectorAll(".fbl-ghost"), function (g) { g.remove(); });
+      list.classList.remove("fbl-gliding");
+    }
+    function play(node, frames, duration, delay, fill) {
+      var a = node.animate(frames, { duration: duration, delay: delay || 0, easing: EASE, fill: fill || "backwards" });
+      active.push(a);
+      a.finished.then(done(a), done(a));
+      return a;
+    }
+    function done(a) {
+      return function () {
+        var i = active.indexOf(a);
+        if (i > -1) active.splice(i, 1);
+        if (!active.length) list.classList.remove("fbl-gliding");
+      };
+    }
+    window.addEventListener("pagehide", stopGlide);
+
+    function glide(before) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !Element.prototype.animate) return;
+      var left = metric === "cal";
+      play(knob, [{ transform: left ? "translateX(100%)" : "translateX(0)" }, { transform: left ? "translateX(0)" : "translateX(100%)" }], 260);
+
+      // one batch of layout reads, then only writes
+      var lt = list.getBoundingClientRect().top, hb = sw.parentNode.getBoundingClientRect().bottom, vh = window.innerHeight;
+      var rows = Array.prototype.slice.call(list.querySelectorAll(".fbl-row"));
+      var now = rows.map(function (r) { return r.getBoundingClientRect().top - lt; });
+      var seen = function (y) { return y + lt <= vh + 120 && y + lt >= hb - 160; };
+      list.classList.add("fbl-gliding");
+      rows.forEach(function (row, i) {
+        var was = before[row.getAttribute("data-food")];
+        if (!was) return;
+        var y = now[i], dy = was.y - y;
+        if (!seen(y) && !seen(was.y)) return;                 // offscreen before and after: no work
+        var bar = row.querySelector(".fbl-bar"), val = row.querySelector(".fbl-val"), w = bar.style.getPropertyValue("--w");
+        if (Math.abs(dy) < 205) {
+          if (dy) {
+            play(row, [{ zIndex: 2 }, { zIndex: 2 }], 550);
+            play(row, [{ background: "#1d1e36" }, { background: "#363554", offset: .32 }, { background: "#1d1e36" }], 550);
+          }
+          play(row, [{ transform: "translate(0," + dy + "px)" }, { transform: "none" }], 550);
+          play(bar, [{ width: was.w }, { width: w }], 520);
+          play(val, [{ opacity: .12, transform: "translate(0,6px)" }, { opacity: 1, transform: "none" }], 300, 45);
+        } else {
+          var sign = dy > 0 ? 1 : -1;
+          if (seen(y)) {                                        // the new row fades in only where it can be seen
+            play(row, [{ opacity: 0, transform: "translate(0," + sign * 65 + "px)" }, { opacity: 1, transform: "none" }], 410, 140);
+            play(bar, [{ width: was.w }, { width: w }], 400, 135);
+          }
+          if (!seen(was.y)) return;                             // and the old one fades out only if it was on screen
+          var g = was.el;                                       // the old row, detached by render(): an inert copy
+          g.className = "fbl-row fbl-ghost";
+          g.setAttribute("aria-hidden", "true");
+          g.removeAttribute("aria-controls");
+          g.removeAttribute("aria-expanded");
+          g.removeAttribute("data-food");
+          g.inert = true;
+          g.tabIndex = -1;
+          g.style.top = was.y + "px";
+          list.appendChild(g);
+          var out = play(g, [{ opacity: 1 }, { opacity: 0, transform: "translate(0," + (-sign * 42) + "px)" }], 180, 0, "both");
+          out.finished.then(function () { g.remove(); }, function () { g.remove(); });
+        }
+      });
+    }
+
     buttons.forEach(function (b) {
       b.addEventListener("click", function () {
         var m = b.getAttribute("data-metric");
         if (m === metric) return;
+        stopGlide();
+        var before = {}, lt = list.getBoundingClientRect().top; // where each food was (in the list), before the re-sort
+        Array.prototype.forEach.call(list.querySelectorAll(".fbl-row"), function (r) {
+          before[r.getAttribute("data-food")] = { el: r, y: r.getBoundingClientRect().top - lt, w: r.querySelector(".fbl-bar").style.getPropertyValue("--w") };
+        });
         metric = m;
         render();
+        sw.classList.toggle("fbl-left", metric === "cal");
         // If the list was scrolled past its top, bring the top (and the switch) back into view.
         var top = panel.getBoundingClientRect().top + window.pageYOffset;
         if (window.pageYOffset > top) window.scrollTo(0, top);
+        glide(before);
       });
     });
 

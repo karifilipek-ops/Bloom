@@ -54,6 +54,20 @@ html body.clean.fiber main .fb-foods .fbl-details {
 }
 html body.clean.fiber main .fb-foods .fbl-details[hidden] { display: none; }
 
+/* 01 Glide (motion only; assets/js/fiber-foods.js). The selected fill is a knob behind the buttons, drawn exactly
+   where the button fill was, so it can slide; the rest only applies while rows are moving. */
+html body.clean.fiber main .fb-foods .fbl-switch { position: relative; isolation: isolate; }
+html body.clean.fiber main .fb-foods .fbl-has-knob button { position: relative; z-index: 1; }
+html body.clean.fiber main .fb-foods .fbl-has-knob button[aria-pressed="true"] { background: transparent; }
+html body.clean.fiber main .fb-foods .fbl-knob {
+  position: absolute; left: 3px; top: 3px; bottom: 3px; width: calc(50% - 3px); border-radius: 7px; background: #c5b9ff;
+  transform: translateX(100%); pointer-events: none;
+}
+html body.clean.fiber main .fb-foods .fbl-left .fbl-knob { transform: none; }
+html body.clean.fiber main .fb-foods .fbl-gliding { position: relative; isolation: isolate; overflow: clip; }
+html body.clean.fiber main .fb-foods .fbl-gliding .fbl-row { position: relative; background: #1d1e36; }
+html body.clean.fiber main .fb-foods .fbl-list .fbl-row.fbl-ghost { position: absolute; left: 0; pointer-events: none; }
+
 /* the load-failure line sits on the page background */
 html body.clean.fiber main .fb-foods .fb-fail { color: var(--ink-soft); }
 
