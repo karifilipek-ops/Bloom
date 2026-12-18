@@ -30,7 +30,17 @@
     } }
   };
 
-  var DIRS = { "1": D1 };
+  // ---------- 2: check-in keys under the weight card ----------
+  // Photos and measurements sit beside the day's weigh-in as two pressable keys: the profile's daily check-in, in one place.
+  var D2 = {
+    at: { weight: function () {
+      return '<div class="a9a-2" data-a9a="2" role="group" aria-label="Your body">' +
+        '<a class="mb-btn mb-ghost" href="/progress-photos/">' + glyph(CAMERA) + "<span>Photos</span></a>" +
+        '<button type="button" class="mb-btn mb-ghost" data-act="measure">' + glyph(TAPE) + "<span>Measure</span></button></div>";
+    } }
+  };
+
+  var DIRS = { "1": D1, "2": D2 };
   var D = DIRS[DIR] || D1;
 
   window.BMBodyEntry = {
