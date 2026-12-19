@@ -1,6 +1,7 @@
 // Bodymath Habits: what an error says to the person. errText(e, ctx) turns a Supabase / PostgREST / Auth error (or a
 // network failure) into a short sentence. It never shows the raw server or auth text. Rules, in order (most specific
-// first): auth error codes, auth messages, being offline, health consent, the database's messages, then HTTP status /
+// first): auth error codes, auth messages, being offline, health consent (both from window.BMErrors.kind when the
+// shared classifier is loaded, with a local fallback), the database's messages, a lost session, then HTTP status /
 // network trouble, then a generic line.
 // ctx (optional): {tzKeep: "<the account's time zone>"} on the paths that change the time zone and keep the old zone
 // when the change is refused (the Progress picker and the time zone card). Without it the first-run copy is used.
@@ -23,6 +24,7 @@
     cooldown: "You can change your time zone again in a few hours.",
     tzFirstRun: "That time zone isn’t supported. We’ll use UTC; you can change it in Progress.",
     future: "You can check this off on the day.",
+    futureWeek: "You can pause this week once it starts.",
     tooFar: "You can edit up to 400 days back.",
     beforeStart: "This habit hadn’t started yet on that day.",
     archived: "This habit is archived.",
@@ -30,7 +32,11 @@
     undoToday: "You can only undo an archive on the same day. Start it again instead.",
     weekly: "Pick 1 to 7 days a week.",
     changed: "This habit changed on another device. Reload to see it.",
-    complete: "It's already done. Undo it first.",
+    complete: "It’s already done. Undo it first.",
+    amount: "That amount doesn’t look right. Check it and try again.",
+    pushOff: "Reminders aren’t available right now.",
+    deviceGone: "This device isn’t set up for reminders. Turn reminders on again.",
+    signIn: "You’re signed out. Sign in again to keep going.",
     connection: "Couldn’t save. Check your connection and try again.",
     generic: "Something went wrong. Try again."
   };
@@ -50,12 +56,13 @@
   var MESSAGES = [
     [/too many habits in total/, COPY.total],
     [/too many habits/, COPY.active],
-    [/too many requests/, COPY.fast],
+    [/too many requests|too many test notifications/, COPY.fast],
     [/habits unavailable|not an approved tester/, COPY.access],
     [/date not open yet/, COPY.notOpen],
     [/time zone changed recently/, COPY.cooldown],
     [/invalid time zone/, function (ctx) { return ctx && ctx.tzKeep ? tzKept(ctx) : COPY.tzFirstRun; }],
-    [/future/, COPY.future],
+    [/future dates/, COPY.future],
+    [/future weeks/, COPY.futureWeek],
     [/too far back/, COPY.tooFar],
     [/before this habit started/, COPY.beforeStart],
     [/habit is archived/, COPY.archived],
@@ -63,7 +70,11 @@
     [/can only undo today/, COPY.undoToday],
     [/weekly target must be 1-7/, COPY.weekly],
     [/changed elsewhere/, COPY.changed],
-    [/already complete/, COPY.complete]
+    [/already complete/, COPY.complete],
+    [/invalid amount/, COPY.amount],
+    [/push disabled/, COPY.pushOff],
+    [/this device is not connected/, COPY.deviceGone],
+    [/not signed in/, COPY.signIn]
   ];
   var AUTH_CODES = {
     over_email_send_rate_limit: COPY.codes, over_request_rate_limit: COPY.codes,
@@ -95,6 +106,10 @@
     for (var i = 0; i < MESSAGES.length; i++) {
       if (MESSAGES[i][0].test(m)) return typeof MESSAGES[i][1] === "function" ? MESSAGES[i][1](ctx) : MESSAGES[i][1];
     }
+    // signed out or the session expired: the shared classifier's 'auth' (after the messages above, because some of them,
+    // such as 'habits unavailable', also carry 42501), or without it a 401 / PostgREST's JWT codes
+    var status = typeof e === "object" && typeof e.status === "number" ? e.status : null;
+    if (kind === "auth" || status === 401 || /^PGRST30[0-3]$/.test(code) || /jwt expired/i.test(m)) return COPY.signIn;
     if (isNetwork(e, m)) return COPY.connection;
     return COPY.generic;
   }

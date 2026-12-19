@@ -52,7 +52,15 @@ is({ message: "habit not found", code: "P0002" }, null, "That habit is gone. It 
 is({ message: "can only undo today", code: "22023" }, null, "You can only undo an archive on the same day. Start it again instead.", "can only undo today");
 is({ message: "weekly target must be 1-7", code: "22023" }, null, "Pick 1 to 7 days a week.", "weekly target must be 1-7");
 is({ message: "habit changed elsewhere; reload", code: "40001" }, null, "This habit changed on another device. Reload to see it.", "changed elsewhere");
-is({ message: "already complete; undo it first", code: "22023" }, null, "It's already done. Undo it first.", "already complete");
+is({ message: "already complete; undo it first", code: "22023" }, null, "It’s already done. Undo it first.", "already complete (curly apostrophe)");
+is({ message: "future weeks can't be paused yet", code: "22023" }, null, "You can pause this week once it starts.", "future week -> the pause copy, not the check-off copy");
+ok(errText({ message: "future weeks can't be paused yet" }) !== errText({ message: "future dates can't be logged yet" }), "a future week and a future date read differently");
+is({ message: "too many test notifications; wait a few minutes", code: "54000" }, null, "You’re going a bit fast. Try again in a minute.", "too many test notifications -> the going-fast copy");
+is({ message: "invalid amount", code: "22023" }, null, "That amount doesn’t look right. Check it and try again.", "invalid amount");
+is({ message: "push disabled", code: "42501" }, null, "Reminders aren’t available right now.", "push disabled");
+is({ message: "this device is not connected", code: "P0002" }, null, "This device isn’t set up for reminders. Turn reminders on again.", "this device is not connected");
+const SIGNIN = "You’re signed out. Sign in again to keep going.";
+is({ message: "not signed in", code: "28000" }, null, SIGNIN, "not signed in -> the sign-in-again copy");
 
 console.log("Status, network and everything else");
 const CONN = "Couldn’t save. Check your connection and try again.";
@@ -61,10 +69,31 @@ is({ status: 500, message: "internal error" }, null, CONN, "500 -> the connectio
 is({ status: 0, message: "" }, null, CONN, "status 0 -> the connection copy");
 is(new TypeError("Failed to fetch"), null, CONN, "a fetch TypeError (online) -> the connection copy");
 is({ message: "new row for relation \"habits\" violates check constraint \"habits_name_check\"", code: "23514" }, null, "Something went wrong. Try again.", "a raw constraint message is never shown");
-is({ message: "PGRST301 JWT expired", code: "PGRST301" }, null, "Something went wrong. Try again.", "a PostgREST code is never shown");
+is({ message: "PGRST301 JWT expired", code: "PGRST301" }, null, SIGNIN, "an expired session (PGRST301) -> the sign-in-again copy, never the code");
+is({ status: 401, message: "Unauthorized" }, null, SIGNIN, "a 401 without the shared classifier -> the sign-in-again copy");
 is({ message: "short" }, null, "Something went wrong. Try again.", "an unknown short message is never shown");
 is(null, null, "Something went wrong. Try again.", "no error object");
 is("weird string", null, "Something went wrong. Try again.", "a bare string");
+
+console.log("Curly apostrophes");
+const { COPY } = require("../../assets/js/habits/errors.js");
+ok(Object.keys(COPY).every((k) => !/'/.test(COPY[k])), "no copy line uses a straight apostrophe: " + Object.keys(COPY).filter((k) => /'/.test(COPY[k])).join(", "));
+
+console.log("The shared classifier (window.BMErrors), when the page has it");
+ok(typeof globalThis.BMErrors === "undefined", "without BMErrors the table above worked on its own");
+const calls = [];
+globalThis.BMErrors = { kind(e) { calls.push(e); return e && e.__kind || "network"; } };
+is({ message: "x", __kind: "offline" }, null, "You’re offline. Not saved yet.", "BMErrors.kind 'offline' -> the offline copy (navigator online, no offline flag)");
+is({ message: "something else", __kind: "consent" }, null, "Habits needs your OK to store health info. Your habit wasn’t saved.", "BMErrors.kind 'consent' -> the consent copy even without the hint text");
+is({ message: "JWT has expired", status: 403, __kind: "auth" }, null, SIGNIN, "BMErrors.kind 'auth' -> the sign-in-again copy");
+is({ message: "habits unavailable", code: "42501", __kind: "auth" }, null, "Habits isn’t available on this account.", "BMErrors.kind 'auth' on 'habits unavailable' (42501) keeps the access copy");
+is({ message: "push disabled", code: "42501", __kind: "auth" }, null, "Reminders aren’t available right now.", "BMErrors.kind 'auth' on 'push disabled' keeps its own copy");
+is({ message: "too far back", __kind: "validation" }, null, "You can edit up to 400 days back.", "a 'validation' kind still uses the Habits copy table");
+ok(calls.length === 6, `BMErrors.kind was called for each error (${calls.length})`);
+globalThis.BMErrors = { kind() { throw new Error("boom"); } };
+is({ message: "too far back" }, null, "You can edit up to 400 days back.", "a throwing BMErrors.kind falls back to the local rules");
+delete globalThis.BMErrors;
+is({ message: "x", __kind: "offline" }, null, "Something went wrong. Try again.", "after BMErrors is gone its kind is no longer used");
 
 const RAW = /error|exception|upstream|violates|PGRST|42501|22023|P0001|consent_required|security purposes/i;
 ok(outputs.length > 40 && outputs.every((o) => typeof o === "string" && o.length && !RAW.test(o)), `no output (${outputs.length}) carries raw server or auth text`);
