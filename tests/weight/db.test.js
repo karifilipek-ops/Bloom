@@ -52,6 +52,8 @@ for (const [name, build, DB] of SHAPES) {
   const S = "bm_weight_seed_" + process.pid, P = "bm_weight_seedprod_" + process.pid;
   try {
     asPg(["createdb", S]); psql(S, shapes.staging());
+    // Habits open here (staging's test accounts can use it), so the seed's weigh-ins earn XP and the Undo check below has XP to remove
+    psql(S, "update public.habit_config set mode = 'everyone'");
     psql(S, "insert into auth.users (id, email, email_confirmed_at) values ('cccccccc-0000-0000-0000-00000000000c', 'seed@example.test', now()), ('dddddddd-0000-0000-0000-00000000000d', 'other@example.test', now()); insert into public.weight_log (user_id, logged_on, weight, unit) values ('dddddddd-0000-0000-0000-00000000000d', date '2026-01-01', 150, 'lb');");
     report(/No account with the email/.test(errOf(() => psql(S, SEED))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses until the EMAIL line names an account, nothing changed");
     report(/already has its own weigh-ins/.test(errOf(() => psql(S, named("other@example.test")))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses an account that has its own weigh-ins");
