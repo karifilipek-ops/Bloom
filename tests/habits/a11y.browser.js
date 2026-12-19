@@ -220,8 +220,8 @@ async function axe(p) {
 
 // every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
 // header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
-// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least 48 x 48 (inline text links
-// on INLINE_OK: 48 tall)
+// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least
+// 48 x 48 (inline text links on INLINE_OK: 48 tall)
 async function targets(p) {
   return p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
