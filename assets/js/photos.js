@@ -1,4 +1,5 @@
-// Progress photos (/progress-photos/). TEST SITE ONLY: needs the staging database's progress_photo_sessions,
+// Progress photos (/progress-photos/). On where BMAuth.photos is (the test site, or the live site once layout.js's
+// PHOTOS_LIVE switch is on); members only (BMMembers.memberAllowed). Needs progress_photo_sessions,
 // progress_photos and the private "progress-photos" Storage bucket (supabase/migrations/20261220000400_progress_photos_measurements.sql).
 //   - one dated session holds optional Front / Side / Back photos; nothing else is required to save photos
 //   - a large portrait viewer, an angle selector, the date with the trend weight from the existing weight tracker
@@ -663,6 +664,34 @@
     if (window.BMCamera && window.BMCamera.close) window.BMCamera.close(true);
     S.state = "invite"; render();
   }
+  // Revoked mid-session (F1): a refusal (401, 403, 42501, row-level security) on load, date, adjust or delete, or an
+  // update that matched no rows (how the members-only policy answers an update), asks member_me again. No longer a
+  // member: the invite screen, and the promise resolves true. Still a member (or no answer): false.
+  function isRefusal(e) {
+    var E = window.BMErrors, k = E && e ? E.kind(e) : "network";
+    return !!e && (e.noRows || k === "auth" || /row-level security/i.test(String(e.message || "")));
+  }
+  function refused(e) {
+    if (!isRefusal(e) || !A || !A.user()) return Promise.resolve(false);
+    return within(timeoutMs(), function () { return window.BMMembers ? window.BMMembers.memberAllowed(A, true) : { member: true }; }).then(function (m) {
+      if (m && !m.error && !m.member) { showInvite(); return true; }
+      return false;
+    }, function () { return false; });
+  }
+  // the copy for a failed date change, adjustment or delete: null once the invite screen took over. A refusal from a
+  // member goes through the storage-limit branch (photo_usage), never the connection copy.
+  function sheetError(e, fallback, what) {
+    return refused(e).then(function (gone) {
+      if (gone) return null;
+      var E = window.BMErrors, k = E && e ? E.kind(e) : "network";
+      if (!e || e.noRows || !(k === "auth" || /row-level security/i.test(String(e.message || "")))) return fallback;
+      return within(timeoutMs(), function (sig) { return client().then(function (c) { return c.rpc("photo_usage").abortSignal(sig); }); }).then(function (r) { if (r && !r.error && r.data) S.usage = r.data; }, noop).then(function () {
+        var m = userMessage(e, { member: true, storage: what !== "delete", usage: S.usage });
+        return typeof m === "string" ? m : fallback;
+      });
+    });
+  }
+  function noRows() { var e = new Error("no rows"); e.noRows = true; return e; }
 
   // read the date the photo was taken from its EXIF data (JPEG); null when there's none.
   // at: the instant, as UTC. With OffsetTimeOriginal (0x9011) it's exact; without one the time is the device's own
@@ -930,8 +959,12 @@
     d.busy = true; renderSheet();
     client().then(function (c) { return c.from("progress_photo_sessions").update({ taken_on: nd }).eq("id", sess.id).select("id, taken_on"); }).then(function (r) {
       if (r.error) throw failed(r);
+      if (Array.isArray(r.data) && !r.data.length) throw noRows();
       sess.taken_on = nd; sortSessions(); closeSheet(true); render(); A.toast("Date changed.");
-    }).catch(function (e) { d.busy = false; d.err = e && e.hint === "photo_future_date" ? COPY.futureDate : "Couldn’t change the date. Try again."; renderSheet(); });
+    }).catch(function (e) {
+      if (e && e.hint === "photo_future_date") { d.busy = false; d.err = COPY.futureDate; return renderSheet(); }
+      return sheetError(e, "Couldn’t change the date. Try again.", "date").then(function (msg) { if (msg == null) return; d.busy = false; d.err = msg; renderSheet(); });
+    });
   }
   // through delete_progress_photos: it returns every file path of the rows it deleted, and exactly those are removed
   // (even when this page's copy of the rows was out of date)
@@ -948,7 +981,10 @@
       reindex();
       if (whole || !photosOf(sess.id).length) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
       closeSheet(true); render(); A.toast("Deleted.");
-    }).catch(function (e) { window.BMReport && window.BMReport("photo_delete", { stage: "delete", status: e && e.status, code: e && e.code }); d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
+    }).catch(function (e) {
+      window.BMReport && window.BMReport("photo_delete", { stage: "delete", status: e && e.status, code: e && e.code });
+      return sheetError(e, "Couldn’t delete just now. Nothing was removed. Try again.", "delete").then(function (msg) { if (msg == null) return; d.busy = false; d.err = msg; renderSheet(); });
+    });
   }
 
   // ---------- adjust (position by dragging the photo, size and rotation sliders) ----------
@@ -973,10 +1009,13 @@
     var a = S.adjust, val = { x: +a.x.toFixed(4), y: +a.y.toFixed(4), s: +a.s.toFixed(3), r: +a.r.toFixed(1) };
     S.sd.busy = true; renderSheet();
     client().then(function (c) { return c.from("progress_photos").update({ adjust: val }).eq("id", a.id).select("id, adjust"); }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw failed(r);
+      if (Array.isArray(r.data) && !r.data.length) throw noRows();
       S.photos.forEach(function (p) { if (p.id === a.id) p.adjust = val; });
       closeSheet(true); render(); A.toast("Saved. Your original photo is unchanged.");
-    }).catch(function () { S.sd.busy = false; S.sd.err = "Couldn’t save. Try again."; renderSheet(); });
+    }).catch(function (e) {
+      return sheetError(e, "Couldn’t save. Try again.", "adjust").then(function (msg) { if (msg == null) return; S.sd.busy = false; S.sd.err = msg; renderSheet(); });
+    });
   }
 
 
@@ -1381,10 +1420,11 @@
   // camera, or nowhere yet): BMProfile.keepFocus (C25)
   function render() { P.keepFocus(root, draw); }
   function draw() {
-    if (!A || !A.enabled || !A.staging) { root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p><p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
+    if (!A || !A.enabled || !A.photos) { if (A && window.BMMembers) window.BMMembers.unshell(); root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p><p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to see your progress photos");
-    if (S.state === "invite" && window.BMMembers) return window.BMMembers.inviteOnly(root);   // no longer in the members beta
+    if (S.state === "invite" && window.BMMembers) return window.BMMembers.inviteOnly(root, false, A);       // not (or no longer) in the members beta
+    if (S.state === "inviteerr" && window.BMMembers) return window.BMMembers.inviteOnly(root, true, A);     // couldn't check: its 'Try again' (data-act=mb-reload) reloads
     if (S.state === "loading") return P.loading(root, "Loading your photos");
     if (S.state === "error") { root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your photos.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>'; return; }
     root.innerHTML = !S.sessions.length ? viewEmpty() : S.mode === "compare" ? viewCompare() : viewViewer();
@@ -1395,7 +1435,10 @@
     if (S.adjust) applyAdjust();
   }
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('[data-act="reload"]'); if (b) { S.state = "loading"; render(); load().then(render, fail); } });
-  function fail() { S.state = "error"; render(); }
+  // a refused load (401, 403, 42501, row-level security) asks again whether the account is still a member
+  function fail(e) {
+    return refused(e).then(function (gone) { if (!gone) { S.state = "error"; render(); } });
+  }
   // /progress-photos/#pp-zip (the Settings link to 'Download all photos'): once the page is drawn, go to the button
   function toZip() {
     var b = location.hash === "#pp-zip" && document.getElementById("pp-zip");
@@ -1404,14 +1447,26 @@
 
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== S.lastUser) { urls = {}; signing = {}; S.state = "loading"; render(); load().then(function () { render(); toZip(); }, fail); }
+    if (uid && uid !== S.lastUser) {
+      urls = {}; signing = {}; S.state = "loading"; render();
+      // members beta: only an invited account reads anything (off the test site memberAllowed answers member at once)
+      var who = uid, m = window.BMMembers ? window.BMMembers.memberAllowed(A) : Promise.resolve({ member: true });
+      m.then(function (r) {
+        if (!A.user() || A.user().id !== who) return;    // another account signed in meanwhile
+        if (r.error) { S.state = "inviteerr"; return render(); }
+        if (!r.member) { S.state = "invite"; return render(); }
+        if (window.BMMembers) window.BMMembers.shell(A, { tab: "profile", back: "/profile/" });
+        load().then(function () { render(); toZip(); }, fail);
+      });
+    }
     if (!uid) { urls = {}; signing = {}; S.sessions = []; S.photos = []; reindex(); S.state = "loading"; }            // account-scoped data never outlives the account
     S.lastUser = uid;
+    if (!uid && A.known() && window.BMMembers) window.BMMembers.unshell();          // signed out: no member chrome
     if (!uid || S.state !== "loading") render();
   }
   P.whenAuth(function (auth) {
     A = auth; render();
-    if (A && A.enabled && A.staging) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
+    if (A && A.enabled && A.photos) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
   });
   window.BMPhotos.state = function () { return S; };       // for tests
 })();

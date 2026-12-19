@@ -168,6 +168,24 @@ const WATCH = () => {
     await verify("invite error and Retry", p, st);
     await ctx.close(); }
 
+  { // F1: the membership check can't answer on arrival: the invite error variant, and its 'Try again' (data-act=mb-reload,
+    // a delegated listener, no inline handler) reloads the page; an uninvited account's invite card on arrival
+    const db = H.seed({ sessions: [[H.D30, "s1"]], photos: [["s1", "front", "exif.jpg"]] });
+    db.failNext["rpc/member_me"] = 1;
+    const { ctx, p, st } = await openPage({ db });
+    ok(await until(async () => !!(await p.$('#photos .mb-invite [data-act="mb-reload"]'))), "invite error on arrival: the 'couldn't check' card with Try again (data-act=mb-reload)");
+    const nav = p.waitForNavigation({ timeout: 6000 }).then(() => true, () => false);
+    await p.click('#photos [data-act="mb-reload"]');
+    ok(await nav, "invite error on arrival: Try again reloads the page");
+    ok(await until(async () => p.evaluate(() => { const im = document.querySelector("#photos .pp-img[src]"); return !!(im && im.complete && im.naturalWidth > 0); })), "invite error on arrival: after the reload the photos show");
+    await verify("invite error on arrival and its Try again", p, st);
+    await ctx.close(); }
+  { const db = H.seed({ sessions: [[H.D30, "s1"]], photos: [["s1", "front", "exif.jpg"]], dbOpts: { member: false } });
+    const { ctx, p, st } = await openPage({ db });
+    ok(await until(async () => !!(await p.$("#photos .mb-invite"))), "uninvited on arrival: the invite card shows");
+    await verify("uninvited on arrival", p, st);
+    await ctx.close(); }
+
   { // the page couldn't load its photos: 'Try again' loads them
     const db = H.seed({ sessions: [[H.D30, "s1"]], photos: [["s1", "front", "exif.jpg"]] });
     db.failNext.progress_photos = 1;

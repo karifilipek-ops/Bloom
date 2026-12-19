@@ -6,6 +6,199 @@
     "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet."
   ],
   "fixes": {
+    "F1.1": [
+      {
+        "suite": "launch-switch",
+        "name": "window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE (photos need accounts too)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "auth.js computes one photos value from BM_PHOTOS_LIVE"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "BMAuth.features does not exist (C30)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "no URL parameter or storage key turns photos on"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, default flags: 'Progress photos aren't available yet'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, default flags: no request to *.supabase.co"
+      },
+      {
+        "suite": "photos-access",
+        "name": "trainbloom-calculators.vercel.app, default flags: 'Progress photos aren't available yet'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "trainbloom-calculators.vercel.app, default flags: no request to *.supabase.co"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, default flags: a URL parameter or localStorage key doesn't turn photos on"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, only PHOTOS_LIVE true: still not available, no Supabase request"
+      },
+      {
+        "suite": "photos-access",
+        "name": "trainbloom-calculators.vercel.app, only PHOTOS_LIVE true: still not available, no Supabase request"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, ACCOUNTS_LIVE and PHOTOS_LIVE true: the photos load from the production project"
+      },
+      {
+        "suite": "photos-access",
+        "name": "trainbloom-calculators.vercel.app, ACCOUNTS_LIVE and PHOTOS_LIVE true: the photos load from the production project"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: window.BMAuth.photos === true and BMAuth.features doesn't exist"
+      }
+    ],
+    "F1.2": [
+      {
+        "suite": "photos-access",
+        "name": "uninvited: the styled 'Members beta' card shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: no 'Add photos' control"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: no Storage request"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: the photo tables are never read"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member_me 503: the 'couldn't check' invite variant shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member_me 503: 'Try again' has data-act=mb-reload and no onclick attribute"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member_me 503: 'Try again' reloads the page"
+      },
+      {
+        "suite": "photos-access",
+        "name": "load error: Try again doesn't navigate (2 s)"
+      },
+      {
+        "suite": "photos-access",
+        "name": "after the invite error: the page's Try again still doesn't navigate (2 s)"
+      },
+      {
+        "suite": "members-access",
+        "name": "check down: 'Try again' has data-act=mb-reload and no onclick attribute"
+      },
+      {
+        "suite": "members-access",
+        "name": "check down: 'Try again' reloads the page"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error on arrival and its Try again: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "uninvited on arrival: 0 CSP violations"
+      }
+    ],
+    "F1.3": [
+      {
+        "suite": "photos-access",
+        "name": "member: the tab bar shows with Profile selected"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member: a back link to /profile/"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member: no public footer or Calculators menu"
+      },
+      {
+        "suite": "photos-access",
+        "name": "profile > progress photos: the public Calculators menu and footer never show"
+      }
+    ],
+    "F1.4": [
+      {
+        "suite": "photos-access",
+        "name": "revoked (delete refused 403): the invite screen shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (delete refused 403): never 'Check your connection'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (date change matched no rows): the invite screen shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (adjust matched no rows): the invite screen shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (load refused 403): the invite screen shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (load refused 403): never 'Check your connection'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "still a member (delete refused 403): the account copy, after asking member_me and photo_usage"
+      },
+      {
+        "suite": "photos-access",
+        "name": "still a member (delete refused 403): no invite screen, never 'Check your connection'"
+      }
+    ],
+    "F1.5": [
+      {
+        "suite": "members-access",
+        "name": "/profile/: the invite copy names the profile, weight tracker, measurements and progress photos"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: the card says progress photos are invite-only"
+      }
+    ],
+    "F1.6": "DEFERRED: A9a (entry rows pending Tony's approval)",
+    "F1.7": [
+      {
+        "suite": "photos-access",
+        "name": "test site: /profile/?open=measurements opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "Habits: the measurement reward's 'Log one' links to /profile/?open=measurements"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, ACCOUNTS_LIVE only: /profile/?open=measurements toasts 'Measurements aren't available yet.'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, ACCOUNTS_LIVE only: no measurements sheet, and the parameter is taken off the address"
+      }
+    ],
     "F1.8": [
       {
         "suite": "habits-db",
@@ -82,6 +275,54 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      }
+    ],
+    "F1.13": [
+      {
+        "suite": "launch-switch",
+        "name": "PHOTOS_LIVE false (accounts false): www.bodymath.io/progress-photos redirects to / (temporary)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "PHOTOS_LIVE false (accounts false): bodymath.io/progress-photos/ redirects to / (temporary)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "PHOTOS_LIVE false (accounts false): trainbloom-calculators.vercel.app/progress-photos/x redirects to / (temporary)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "PHOTOS_LIVE false (accounts false): trainbloom-calculators.vercel.app/body-measurements redirects to / (temporary)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "PHOTOS_LIVE false (accounts false): www.bodymath.io/body-measurements/x redirects to / (temporary)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "the photo redirects use the one host value (C15)"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "every has entry in redirects has a type"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "flipping PHOTOS_LIVE in memory makes the current redirects inconsistent (the check bites)"
+      }
+    ],
+    "F1.14": [
+      {
+        "suite": "photos-access",
+        "name": "Instagram, signed out: 'Open this page in Safari or Chrome'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "Instagram, signed out: a Copy link button"
+      },
+      {
+        "suite": "photos-access",
+        "name": "Instagram, signed out: no Google button"
       }
     ],
     "F2.1": [

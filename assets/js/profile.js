@@ -515,10 +515,10 @@
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
-  // ---------- measurements (test site, kept out of the beta's screens): only the old /body-measurements/ link opens them ----------
+  // ---------- measurements (on where A.photos is; kept out of the beta's screens): only the old /body-measurements/ link opens them ----------
   var measureLoad = null;
   function openMeasure() {
-    if (!A.staging) return;
+    if (!A.photos) return;
     measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
     measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
@@ -639,7 +639,10 @@
         if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) hl = { key: HL_FOR[js.calculator] || "results", at: js.view ? null : Date.now(), reveal: !!js.view };
       } catch (e) {}
       render();
-      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
+      if (q.get("open") === "measurements") {            // the old /body-measurements/ link (and Habits' 'Log one'): never a silent dead end
+        history.replaceState(history.state, "", location.pathname);
+        if (A.photos) openMeasure(); else A.toast("Measurements aren't available yet.");
+      }
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();
