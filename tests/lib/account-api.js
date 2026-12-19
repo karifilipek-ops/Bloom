@@ -17,7 +17,7 @@ const load = async () => mods || (mods = {
 let chain = Promise.resolve();   // one call at a time: the modules read process.env and share one fetch stand-in
 async function run(o, which, req) {
   const m = await load();
-  const keep = {}; const names = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "PHOTOS_LIVE", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY"];
+  const keep = {}; const names = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "SUPABASE_JWT_SECRET", "PHOTOS_LIVE", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY"];
   names.forEach((k) => { keep[k] = process.env[k]; delete process.env[k]; });
   Object.assign(process.env, o.env || {});
   const fetch0 = m.lib.deps.fetch, log0 = console.log;

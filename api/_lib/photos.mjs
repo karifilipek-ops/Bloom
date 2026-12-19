@@ -89,6 +89,16 @@ export async function deleteAuthUser(c, uid) {
   return { ok: r.ok || r.status === 404, status: r.status };
 }
 
+// Supabase Auth's admin lookup: { found: true } (200), { found: false } (404: no such account), else { error: status }.
+export async function lookupAuthUser(c, uid) {
+  let r;
+  try { r = await deps.fetch(c.url + "/auth/v1/admin/users/" + encodeURIComponent(uid), { method: "GET", headers: service(c) }); }
+  catch { return { error: 0 }; }
+  await r.text().catch(() => "");
+  if (r.status === 404) return { found: false };
+  return r.ok ? { found: true } : { error: r.status };
+}
+
 // one line per outcome: counts and codes only
 export function logOutcome(what, o) {
   try { console.log(JSON.stringify(Object.assign({ event: what }, o))); } catch { /* logging never breaks a request */ }

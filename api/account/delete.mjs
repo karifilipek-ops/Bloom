@@ -9,15 +9,50 @@
 //   5. 200 { deleted: true, removed }.
 // Every answer carries removed (files removed so far), so the page can say exactly what happened. Retrying is safe:
 // an empty folder makes step 2 a no-op. Logs carry counts and codes only.
-import { cfg, configProblem, json, verifiedUser, bearer, photosLive, wipeUser, deleteAccountRow, deleteAuthUser, logOutcome } from "../_lib/photos.mjs";
+//
+// Asking again after the account is gone (the page's first try timed out after the work was done): Supabase Auth now
+// refuses the token, so the token is checked here instead (api/_lib/jwt.mjs: signature, exp, aud, iss), and only when
+// it is genuine AND Auth's admin lookup says that account no longer exists is the answer 200
+// { deleted: true, removed: 0, already: true }. Anything else stays 401. Two calls for one account at once on this
+// instance run one after the other: the second answers already:true once the first has deleted the account.
+import { cfg, configProblem, json, verifiedUser, bearer, photosLive, wipeUser, deleteAccountRow, deleteAuthUser, lookupAuthUser, logOutcome } from "../_lib/photos.mjs";
+import { verifyAccessToken } from "../_lib/jwt.mjs";
+
+const running = new Map();                              // account id -> Promise<status> of a deletion in progress here
+const unauthorized = () => json(401, { error: "unauthorized" });
+function already(why) {
+  logOutcome("account_delete", { outcome: "already", removed: 0, via: why });
+  return json(200, { deleted: true, removed: 0, already: true });
+}
 
 export async function POST(request) {
   const c = cfg();
   const bad = configProblem(c);
   if (bad) { logOutcome("account_delete", { outcome: "not_configured" }); return bad; }
-  const user = await verifiedUser(request, c);
   const token = bearer(request);
-  if (!user || !token) return json(401, { error: "unauthorized" });
+  if (!token) return unauthorized();
+  const user = await verifiedUser(request, c);
+  if (!user) return gone(c, token);
+  // another deletion of this account in progress here: wait for it (no await between this check and running.set)
+  while (running.has(user.id)) { if ((await running.get(user.id)) === 200) return already("overlap"); }
+  const job = run(c, user, token);
+  const status = job.then((r) => r.status, () => 500);
+  running.set(user.id, status);
+  try { return await job; } finally { if (running.get(user.id) === status) running.delete(user.id); }
+}
+
+// Auth refused the token: is it a genuine token for an account that no longer exists?
+async function gone(c, token) {
+  const v = await verifyAccessToken(c, token);
+  if (!v) return unauthorized();
+  while (running.has(v.sub)) { if ((await running.get(v.sub)) === 200) return already("overlap"); }
+  const l = await lookupAuthUser(c, v.sub);
+  if (l.found === false) return already("lookup");
+  logOutcome("account_delete", { outcome: "unauthorized", lookup: l.found ? 200 : l.error });
+  return unauthorized();
+}
+
+async function run(c, user, token) {
   let removed = 0;
   const live = photosLive();
   const wipe = async () => {
