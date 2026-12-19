@@ -86,6 +86,12 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 
 /* A3b: invisible 48x48 hit areas on the sign-in tab (DESIGN.md gap 5) and Google's button. Nothing looks different. */
 .bm-acct-btn, .bm-google { position: relative; }
-.bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
-/* the account button sits 8px from the screen edge when signed in (26px wide): grow its area leftwards only, never past the edge */
-.bm-acct-btn::before { left: auto; right: 0; transform: translateY(-50%); }
+/* the area is centred on the padding box and 2px wider and taller than it, so it covers the 1px border too: no strip
+   beside the button where a tap lands on nothing */
+.bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(calc(100% + 2px), 48px); height: max(calc(100% + 2px), 48px); transform: translate(-50%, -50%); }
+/* the account button sits 8px from the screen edge when signed in (26px wide): grow its area leftwards only, from the
+   button's outer (border) edge, never past the screen's edge */
+.bm-acct-btn::before { left: auto; right: -1px; transform: translateY(-50%); }
+/* phones: the button is 4px from the top of the page, too close to centre the area on it; the area starts at the page's
+   top edge (the button's border box sits 4px down) and grows downwards only, so none of it is off-screen */
+@media (max-width: 480px) { .bm-acct-btn::before { top: -5px; transform: none; } }

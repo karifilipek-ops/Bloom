@@ -646,6 +646,9 @@ html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after
   content: ""; position: absolute;
   top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
 }
+/* the Weight tab's "Logged … Edit" line sits just under the title's '?' button: Edit's area grows 2px less upwards and
+   2px more downwards (still 48 tall, centred on nothing visible), so it never reaches into the '?' button's */
+.wt-member .mb-loggedtop button::after { top: min(0px, calc(50% - 22px)); bottom: min(0px, calc(50% - 26px)); }
 /* segment buttons sit side by side: taller only, never into the next one */
 #profile .mb-seg button::after, dialog.mb-sheet .mb-seg button::after { content: ""; position: absolute; left: 0; right: 0; top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); }
 /* the name under the room: the room ends 2px above it, so its hit area grows down into the gap before the weight card */

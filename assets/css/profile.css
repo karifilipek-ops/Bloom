@@ -199,6 +199,9 @@ html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is
   content: ""; position: absolute;
   top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
 }
+/* .pf-mini has a 1px border: its area starts at the border's outer edge, so a tap on the border above or below the
+   area's ends still lands on the button */
+.pf-mini::after { top: min(-1px, calc(50% - 24px)); bottom: min(-1px, calc(50% - 24px)); left: min(-1px, calc(50% - 24px)); right: min(-1px, calc(50% - 24px)); }
 /* A3c: the colour and clothing chips and the name field are at least 48px tall (were 42 and 46) */
 .pf-chip { min-height: 48px; box-sizing: border-box; }
 html body .pf-text { min-height: 48px; box-sizing: border-box; }
