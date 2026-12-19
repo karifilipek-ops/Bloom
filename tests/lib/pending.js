@@ -11,26 +11,6 @@
 // One selector per entry, so one control fixed is enough to make its entry stale.
 "use strict";
 const PENDING_HIT = [
-  // A3b (3c3547d): the member header, the name under the room, card links, segment buttons, links, the history sheet
-  { id: "A3b brand", batch: "A3b", sel: "html.mb-on .site-header .brand-mark" },
-  { id: "A3b header buttons", batch: "A3b", sel: ".mb-hbtn" },
-  { id: "A3b name", batch: "A3b", sel: ".mb-name" },
-  { id: "A3b card line links", batch: "A3b", sel: ".mb-kline a" },
-  { id: "A3b logged-today Edit", batch: "A3b", sel: ".mb-logged button" },
-  { id: "A3b head links", batch: "A3b", sel: ".pf-headlink" },
-  { id: "A3b profile segments", batch: "A3b", sel: "#profile .mb-seg button" },
-  { id: "A3b sheet segments", batch: "A3b", sel: "dialog.mb-sheet .mb-seg button" },
-  { id: "A3b profile links", batch: "A3b", sel: "#profile .mb-link" },
-  { id: "A3b sheet links", batch: "A3b", sel: "dialog.mb-sheet .mb-link" },
-  { id: "A3b footer links", batch: "A3b", sel: "#profile .mb-foot a" },
-  { id: "A3b sheet close", batch: "A3b", sel: ".mb-x" },
-  { id: "A3b history close", batch: "A3b", sel: ".pf-x" },
-  { id: "A3b history delete", batch: "A3b", sel: ".pf-del" },
-  { id: "A3b history Delete/Cancel", batch: "A3b", sel: ".pf-mini" },
-  { id: "A3b weigh-in field", batch: "A3b", sel: "dialog.mb-sheet .mb-step input" },
-  // A3b (d724b24, 7537bf5): the sign-in tab and Google's button
-  { id: "A3b account button", batch: "A3b", sel: ".bm-acct-btn" },
-  { id: "A3b Google button", batch: "A3b", sel: ".bm-google" },
   // A3c (95d7e7b): the character editor's colour and clothing chips and the name field
   { id: "A3c chips", batch: "A3c", sel: ".pf-chip" },
   { id: "A3c name field", batch: "A3c", sel: ".pf-text" },
