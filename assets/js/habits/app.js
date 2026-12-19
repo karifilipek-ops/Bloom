@@ -1754,8 +1754,8 @@
   }
   // On the site, BMAuth.signOut runs window.BMHabitsBeforeSignOut (the device detach below) first, then clears this
   // browser; the demo page has no site account, so it detaches here
-  function signOut() { clearDrafts(); (window.BM_HABITS_DEMO ? P.detach(pushOn()) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
-  window.BMHabitsBeforeSignOut = function () { clearDrafts(); return P.detach(pushOn()); };
+  function signOut() { clearDrafts(); (window.BM_HABITS_DEMO ? P.detach(pushOn(), pushOn()) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
+  window.BMHabitsBeforeSignOut = function () { clearDrafts(); return P.detach(pushOn(), pushOn()); };
 
   // ---------- loading ----------
   function applyMe(me) {
@@ -1842,7 +1842,7 @@
       S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname) && !window.__BM_HABITS_CLASSIC);   // (the flag: tests of the classic layout only)
       if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
       applyMe(me);
-      return P.claimOwner(u.id).then(function (switched) {
+      return P.claimOwner(u.id, pushOn()).then(function (switched) {
         // drafts always go; the message is about reminders, so only while push is on
         if (switched) { clearDrafts(); if (pushOn()) toast("This device was disconnected from the previous account."); }
         if (!me.settings) return firstSettings().then(function (m2) { applyMe(m2); });
@@ -1886,7 +1886,7 @@
     var u = D.auth.enabled() ? D.auth.user() : null, id = u ? u.id : null;
     if (!D.auth.known() && !id) return;
     if (id === authUser && S.loaded) return;
-    if (authUser && !id) { clearDrafts(); P.detach(false); }   // signed out elsewhere: drop drafts and this browser's subscription
+    if (authUser && !id) { clearDrafts(); P.detach(false, pushOn()); }   // signed out elsewhere: drop drafts and this browser's subscription
     authUser = id; S.loaded = false; boot();
   }
   document.addEventListener("bm:auth-ready", onAuth);

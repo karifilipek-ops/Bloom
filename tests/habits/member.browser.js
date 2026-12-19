@@ -747,6 +747,13 @@ const PM_SPY = () => {
       ok(subs.subs === 0 && subs.n === 1 && subs.scopes[0] === "/habits/" && subs.scripts[0] === "/habits/sw.js" && pmCalls.length === 0,
         width + ": only the offline shell's service worker, no push subscription, and the page never called pushManager " + JSON.stringify(Object.assign(subs, { pm: pmCalls })));
       ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
+      // signing out (Habits' own before-sign-out step, then the site's) reads nothing from pushManager either
+      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      await p.evaluate(() => navigator.serviceWorker.ready);
+      const out = await p.evaluate(() => { window.__pm.length = 0; window.__same = 1; return window.BMAuth.signOut().then((r) => new Promise((res) => setTimeout(() => res(r), 800))); });
+      const pmOut = await p.evaluate(() => window.__same === 1 ? window.__pm.slice() : ["(the page was replaced)"]);
+      ok(out && out.ok === true && pmOut.length === 0 && !m.log.some((x) => /habit_device_forget/.test(x.path)),
+        width + ": sign-out with push off makes no pushManager call and tells the server nothing about a device " + JSON.stringify({ out, pm: pmOut }));
       noErrors(m, "push off at " + width);
       await m.ctx.close();
     }

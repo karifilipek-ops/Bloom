@@ -125,17 +125,19 @@
   function sendTest() { return D().sendTest(installation()); }
 
   // Sign-out or a different account on this browser: detach this installation from the previous account.
-  // With a session: tell the server. Always: drop the browser's subscription, so the old endpoint stops working.
-  function detach(withServer) {
+  // With a session: tell the server. While push is on (push true): drop the browser's subscription, so the old
+  // endpoint stops working. With push off there is no subscription to drop, and pushManager is never read.
+  function detach(withServer, push) {
     var p = withServer ? D().deviceForget(installation()).catch(function () {}) : Promise.resolve();
-    // only a service worker that is already there: detaching never installs one (push may be off on this site)
-    return p.then(existingSub).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
+    // only a service worker that is already there: detaching never installs one
+    return p.then(function () { return push ? existingSub() : null; }).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
       .then(function () { try { localStorage.removeItem(OWNER); } catch (e) {} });
   }
-  // Called once the signed-in user is known. Returns true if a previous account's connection was removed.
-  function claimOwner(userId) {
+  // Called once the signed-in user is known (push: whether push is on). Returns true if a previous account's
+  // connection was removed.
+  function claimOwner(userId, push) {
     var prev = get(OWNER);
-    if (prev && prev !== userId) return detach(false).then(function () { set(OWNER, userId); return true; });
+    if (prev && prev !== userId) return detach(false, push).then(function () { set(OWNER, userId); return true; });
     set(OWNER, userId); return Promise.resolve(false);
   }
 
