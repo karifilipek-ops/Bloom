@@ -21,7 +21,8 @@
 //   ALL DENIED                                   exit 0
 //   LEAK <first attempt> ...                     exit 1
 //   unknown function <name>: the probe is out of date    exit 2 (PostgREST 404 PGRST202; never a pass)
-// Setup problems (missing env, a rejected token, B without habits) print 'probe not run: ...' and exit 2.
+// Setup problems (missing env, a rejected token, B without habits, A without Habits access) print 'probe not run: ...'
+// and exit 2.
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
@@ -47,6 +48,8 @@ export const RPC_SIGNATURES = Object.freeze({
   habit_log_max_for: ["p_user"],
   habit_ops_status: [],
   habit_xp_sync: ["p_user", "p_date"],
+  // the setup check that Habits is open to A (otherwise every A call stops at the access gate and proves nothing)
+  habit_access_ok: [],
   // the one function a signed-out visitor may call
   habit_status: []
 });
@@ -176,6 +179,12 @@ export async function runProbe({ env = process.env, fetch: fetchImpl = globalThi
     const ah = await call("A", "GET", `/rest/v1/habits?select=id&user_id=eq.${ids.A}&limit=1`);
     tokenCheck("A", ah);
     if (ah.status !== 200) throw new SetupError(`TOKEN_A could not read its own habits (${describe(ah)}); is A enrolled in Habits?`);
+    // Row-level security answers 200 [] for an account Habits isn't open to, and such an account's calls stop at the
+    // access gate before any ownership check; so A must really have Habits, or 'ALL DENIED' would prove nothing.
+    const acc = await call("A", "POST", "/rest/v1/rpc/habit_access_ok", {});
+    tokenCheck("A", acc);
+    if (acc.status === 404 && acc.code === "PGRST202") throw new OutOfDate("unknown function habit_access_ok: the probe is out of date");
+    if (acc.status !== 200 || acc.json !== true) throw new SetupError("A has no Habits access");
     print(`setup: B has ${habitIds.length} habit(s) and ${eb.json.length} recent check-in(s); probing as A and with no token`);
 
     // B's own devices: no client access, so even B is denied.

@@ -45,6 +45,7 @@ function supabase(override = () => null) {
     const r = u.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/);
     if (r && method === "POST") {
       if (r[1] === "habit_status" && as === "anon") return { status: 200, json: { mode: "testers" } };
+      if (r[1] === "habit_access_ok" && (as === "A" || as === "B")) return { status: 200, json: true };
       if (r[1] === "habit_save_settings" && as !== "anon") return { status: 200, json: { time_zone: "UTC" } };   // would "succeed"
       if (as === "anon" || INTERNAL_RPCS.includes(r[1])) return denied;
       return { status: 500, json: { code: "P0002", message: "habit not found" } };
@@ -140,6 +141,16 @@ console.log("probe behaviour");
 {
   const r = await run((q) => q.as === "B" && q.path === "/rest/v1/habits" ? { status: 200, json: [] } : null);
   ok(r.code === 2 && /B has no habits/.test(last(r)) && !r.out.includes("ALL DENIED"), "B without habits: exit 2 (nothing to probe), never 'ALL DENIED'");
+}
+{
+  const r = await run((q) => q.as === "A" && q.path === "/rest/v1/rpc/habit_access_ok" ? { status: 200, json: false } : null);
+  ok(r.code === 2 && last(r) === "probe not run: A has no Habits access" && !r.out.includes("ALL DENIED"),
+    `A without Habits access (habit_access_ok false): 'probe not run: A has no Habits access', exit 2 (got exit ${r.code}, '${last(r)}')`);
+  ok(!r.log.some((q) => q.as === "A" && q.path.endsWith("/habit_set_done")), "nothing is probed when A has no Habits access");
+  const r2 = await run((q) => q.as === "A" && q.path === "/rest/v1/rpc/habit_access_ok" ? { status: 403, json: { code: "42501" } } : null);
+  ok(r2.code === 2 && last(r2) === "probe not run: A has no Habits access", "habit_access_ok refused for A: exit 2, never 'ALL DENIED'");
+  const r3 = await run();
+  ok(r3.log.some((q) => q.as === "A" && q.method === "POST" && q.path === "/rest/v1/rpc/habit_access_ok"), "setup asks habit_access_ok as A");
 }
 {
   const r = await run(null, { ...ENV, TOKEN_B: "" });
