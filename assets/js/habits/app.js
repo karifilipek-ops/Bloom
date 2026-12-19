@@ -7,7 +7,8 @@
   var root = document.getElementById("habits");
   if (!root || !L || !D || !P) return;
   var ENV = window.BM_HABITS_ENV || null;
-  var DRAFT = "bm.habits.draft";
+  // the new-habit draft, per account: "bm.habits.draft.<user id>" = {at, form}; older than 7 days is dropped
+  var DRAFT = "bm.habits.draft", DRAFT_DAYS = 7;
   var BASE = window.BM_HABITS_DEMO ? "/habits/demo/" : "/habits/";   // the demo page keeps its links inside itself
 
   // ---------- state ----------
@@ -66,25 +67,22 @@
     render(true);
   }
   var toastEl = null, toastT = 0;
-  function toast(msg, retry) {
+  // toast(msg, action, label): an optional button (default "Retry") that runs action
+  function toast(msg, retry, label) {
     if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "hb-toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
-    toastEl.innerHTML = "<span>" + esc(msg) + "</span>" + (retry ? '<button type="button">Retry</button>' : "");
+    toastEl.innerHTML = "<span>" + esc(msg) + "</span>" + (retry ? '<button type="button">' + esc(label || "Retry") + "</button>" : "");
     toastEl.hidden = false;
     if (retry) toastEl.querySelector("button").onclick = function () { toastEl.hidden = true; retry(); };
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, retry ? 9000 : 3800);
   }
-  function errText(e) {
-    if (!e) return "Something went wrong.";
-    if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
-    if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
-    var m = String(e.message || "");
-    if (/not an approved|habits unavailable/.test(m)) return "This account doesn't have access.";
-    if (/future/.test(m)) return "You can check this off on the day.";
-    if (/changed elsewhere/.test(m)) return "This habit changed on another device. Reload to see it.";
-    if (/already complete/.test(m)) return "It's already done. Undo it first.";
-    if (/too many habits/.test(m)) return "That's the limit of 30 habits for now.";
-    return m.length < 90 && !/^\w+ error/.test(m) ? m : "Couldn't save. Try again.";
+  // What an error says to the person: assets/js/habits/errors.js (loaded before this file) never shows raw server or
+  // auth text. ctx {tzKeep} on the paths that change the time zone and keep the old one when the change is refused.
+  function errText(e, ctx) {
+    var f = window.__habits && window.__habits.errText;
+    return typeof f === "function" ? f(e, ctx) : "Something went wrong. Try again.";
   }
+  // a check-off that didn't reach the server keeps the check-off queue's own line
+  function rowErrText(e) { var t = errText(e); return t === errText({ status: 503 }) ? COPY_NOT_SAVED : t; }
 
   // ---------- icons (line icons in the reference style) ----------
   var I = {
@@ -527,8 +525,21 @@
       quick_add: t.quick_add || 5, cadence: t.cadence || "daily", days: t.days || 127, sched: t.cadence === "weekly" ? "weekly" : (t.days && t.days !== 127 ? "days" : "every"),
       reminder_enabled: true, reminder_time: t.reminder_time || "18:00", reminder_days: t.reminder_days || 31, request_id: uuid() };
   }
-  function loadDraft() { try { var d = JSON.parse(get(DRAFT) || "null"); return d && typeof d === "object" ? d : null; } catch (e) { return null; } }
-  function saveDraft() { if (S.form && !S.edit) put(DRAFT, JSON.stringify(S.form)); }
+  function draftKey() { return S.userId ? DRAFT + "." + S.userId : null; }
+  function loadDraft() {
+    var k = draftKey(); if (!k) return null;
+    try {
+      var d = JSON.parse(get(k) || "null");
+      if (!d || typeof d !== "object" || !d.form || typeof d.form !== "object" || !(Date.now() - (+d.at || 0) < DRAFT_DAYS * 864e5)) { del(k); return null; }
+      return d.form;
+    } catch (e) { del(k); return null; }
+  }
+  function saveDraft() { var k = draftKey(); if (k && S.form && !S.edit) put(k, JSON.stringify({ at: Date.now(), form: S.form })); }
+  function dropDraft() { var k = draftKey(); if (k) del(k); }
+  // every account's draft on this browser (sign-out, a different account, this device detached)
+  function clearDrafts() {
+    try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf(DRAFT) === 0) localStorage.removeItem(k); } } catch (e) {}
+  }
   function seg(name, opts, value, disabled) {
     return '<div class="hb-seg" role="group" aria-label="' + esc(name) + '">' + opts.map(function (o) {
       return '<button type="button" data-seg="' + esc(name) + '" data-v="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (disabled ? " disabled" : "") + ">" + o[1] + "</button>";
@@ -698,12 +709,15 @@
       if (hh.cadence === "daily" && payload.days !== S.edit.orig.days) up.days = payload.days;
       p = D.update(S.edit.id, up, S.edit.version).then(function () { return { id: S.edit.id }; });
     } else {
-      p = D.create(Object.assign({}, payload, { request_id: f.request_id || uuid(), reminder_time: payload.reminder_enabled ? payload.reminder_time : null }));
+      var cp = Object.assign({}, payload, { request_id: f.request_id || uuid(), reminder_time: payload.reminder_enabled ? payload.reminder_time : null });
+      if (!push) { delete cp.reminder_enabled; delete cp.reminder_time; delete cp.reminder_days; }
+      f.request_id = cp.request_id;
+      p = createWithConsent(cp);
     }
     p.then(function (res) {
       S.saving = false;
-      var needSetup = payload.reminder_enabled && S.device.state !== "connected";
-      if (!editing) del(DRAFT);
+      var needSetup = push && payload.reminder_enabled && S.device.state !== "connected";
+      if (!editing) dropDraft();
       S.form = null; S.edit = null;
       return refresh().then(function () {
         toast(editing ? "Saved." : "Habit created.");
@@ -713,6 +727,57 @@
     }, function (e) {
       S.saving = false; S.formErr = errText(e) + (e.offline ? " Your changes are still here." : ""); render();
     });
+  }
+  // Health-data consent (X6): creating a habit is a health write. When the database answers consent_required, the
+  // shared health sheet (BMAuth.healthConsent, when the page has it) asks once; on "I agree" the SAME habit_create call
+  // (same payload and request id) is sent once more, with no second tap. "Not now" (or no sheet on this page) writes
+  // nothing and the form keeps everything; the caller shows the consent line.
+  function isConsent(e) {
+    var k = null; try { k = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(e) : null; } catch (x) {}
+    return k === "consent" || /consent_required/.test(String(e && (e.message || "")) + " " + String(e && e.hint || ""));
+  }
+  function createWithConsent(payload) {
+    return D.create(payload).catch(function (e) {
+      if (!isConsent(e)) throw e;
+      var A = window.BMAuth;
+      if (!A || typeof A.healthConsent !== "function") throw e;
+      return Promise.resolve(A.healthConsent()).then(function (agreed) { if (!agreed) throw e; return D.create(payload); });
+    });
+  }
+
+  // ---------- delete, undo an archive, start again ----------
+  // Delete: the habit and all of its history, and the XP it earned (habit_delete re-syncs XP). Undo archive: only while
+  // archived_on is still tomorrow (the same day). Start again: an older archive comes back as a new habit from today,
+  // with the archived habit's settings (reminder off); the archived one stays as history.
+  function deleteHabit(h) {
+    if (S.deleting) return; S.deleting = true; render();
+    D.remove(h.id).then(function () {
+      S.deleting = false; S.delAsk = false; S.form = null; S.edit = null; S.formErr = "";
+      return refresh().then(function () { refreshXp(); toast("Deleted."); go({}, true); });
+    }, function (e) { S.deleting = false; S.formErr = errText(e); toast(errText(e)); render(); });
+  }
+  function canUndoArchive(h) { return !!(h && h.archived_at && h.archived_on === L.addDays(S.today, 1)); }
+  function unarchiveHabit(h) {
+    D.unarchive(h.id).then(function (res) {
+      if (res && res.xp) S.xp = res.xp;
+      return refresh().then(function () { refreshXp(); toast("Archive undone."); go({ view: "habit", habit: h.id }, true); });
+    }, function (e) { toast(errText(e)); render(); });
+  }
+  function restartPayload(h) {
+    var r = L.revisionAt(S.revs, h.id, L.addDays(h.archived_on || S.today, -1)) || revNow(h);
+    var p = { name: h.name, template: h.template || null, icon: h.icon, color: h.color, kind: h.kind, cadence: h.cadence, target: r.target, days: h.cadence === "weekly" ? 127 : r.days, request_id: uuid() };
+    if (h.kind === "amount") { p.unit = h.unit; p.quick_add = h.quick_add; }
+    if (pushOn()) p.reminder_enabled = false;
+    return p;
+  }
+  function restartHabit(h) {
+    if (S.restarting) return; S.restarting = true; S.formErr = ""; render();
+    var p = S.restartP && S.restartP.from === h.id ? S.restartP.p : restartPayload(h);
+    S.restartP = { from: h.id, p: p };                   // a retry after "Not now" resends the same request
+    createWithConsent(p).then(function (res) {
+      S.restarting = false; S.restartP = null;
+      return refresh().then(function () { refreshXp(); toast("Started again."); go(res && res.id ? { view: "habit", habit: res.id } : {}, true); });
+    }, function (e) { S.restarting = false; S.formErr = errText(e); render(); });
   }
 
   // ---------- progress ----------
@@ -1151,7 +1216,7 @@
         render();
       }, function (e) {
         delete S.busy[k];
-        S.errors[k] = { msg: errText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
+        S.errors[k] = { msg: rowErrText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
         mutDone(k, null);
         render();
       });
@@ -1237,7 +1302,7 @@
     if (Q.confirmed) putEntry(Q.confirmed); else dropEntry(Q.h.id, Q.d);
     if (S.undo && S.undo.h === Q.h.id && S.undo.d === Q.d) { S.undo = null; clearTimeout(S.undoT); var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }
     var h = Q.h, d = Q.d;
-    S.errors[Q.k] = { msg: errText(e), retry: function () { retryQ(h, d, last); } };
+    S.errors[Q.k] = { msg: rowErrText(e), retry: function () { retryQ(h, d, last); } };
     xpCatchUp();
     render();
   }
@@ -1363,6 +1428,17 @@
       case "step": S.form.target = Math.max(1, Math.min(7, (+S.form.target || 1) + +b.dataset.by)); saveDraft(); render(); return;
       case "archive": S.archiveAsk = true; render(); return;
       case "archive-no": S.archiveAsk = false; render(); return;
+      case "delete": S.delAsk = true; S.archiveAsk = false; render(); return;
+      case "delete-no": S.delAsk = false; render(); return;
+      case "delete-yes": { var dh = habitById(b.dataset.h || (S.edit && S.edit.id)); if (dh) deleteHabit(dh); } return;
+      case "unarchive": { var uh2 = habitById(b.dataset.h); if (uh2) unarchiveHabit(uh2); } return;
+      case "restart": { var rh = habitById(b.dataset.h); if (rh) restartHabit(rh); } return;
+      case "tz-change": S.tzEdit = true; render(); var ts = document.getElementById("hb-tz"); if (ts) ts.focus(); return;
+      case "tz-cancel": S.tzEdit = false; render(); return;
+      case "tz-save": { var sel = document.getElementById("hb-tz"), nz = sel && sel.value; if (!nz || nz === S.tz) { S.tzEdit = false; render(); return; }
+        saveSettings({ tz: nz }).then(function (saved) { if (saved) S.tzEdit = false; render(); }); } return;
+      case "tz-switch": { var dz = b.dataset.tz; if (dz) saveSettings({ tz: dz }); } return;
+      case "tz-keep": { var kz = b.dataset.tz; if (kz && S.userId) put("bm.habits.tzask." + S.userId, kz); render(); } return;
       case "archive-yes": D.archive(S.edit.id).then(function () { S.form = null; S.edit = null; return refresh(); }).then(function () { toast("Archived. Its history is kept."); go({ view: "progress" }); }, function (e) { S.formErr = errText(e); render(); }); return;
       case "pause-all": saveSettings({ paused: !(S.settings && S.settings.reminders_paused) }); return;
       case "names": saveSettings({ names: !(S.settings && S.settings.show_names) }); return;
@@ -1421,10 +1497,20 @@
     }
     saveDraft(); render();
   }
+  // A saved change can move "today" (a new time zone): the loaded days, the XP figures and the screen follow at once.
+  // A refused time zone change keeps the old zone and says so (errText ctx {tzKeep}). Resolves true when saved.
   function saveSettings(o) {
-    var s = S.settings || {};
+    var s = S.settings || {}, keep = S.tz;
     var tz = o.tz || S.tz, names = o.names != null ? o.names : !!s.show_names, paused = o.paused != null ? o.paused : !!s.reminders_paused;
-    D.saveSettings(tz, names, paused).then(function (me) { applyMe(me); render(); toast("Saved."); }, function (e) { toast(errText(e), function () { saveSettings(o); }); });
+    return D.saveSettings(tz, names, paused).then(function (me) {
+      applyMe(me);
+      return refresh().then(function () { refreshXp(); render(); toast("Saved."); return true; }, function () { render(); toast("Saved."); return true; });
+    }, function (e) {
+      var msg = errText(e, o.tz ? { tzKeep: keep } : null), m = String(e && e.message || "");
+      if (/invalid time zone|time zone changed recently/.test(m)) toast(msg); else toast(msg, function () { saveSettings(o); });
+      render();
+      return false;
+    });
   }
 
   // ---------- device ----------
@@ -1449,8 +1535,8 @@
   }
   // On the site, BMAuth.signOut runs window.BMHabitsBeforeSignOut (the device detach below) first, then clears this
   // browser; the demo page has no site account, so it detaches here
-  function signOut() { (window.BM_HABITS_DEMO ? P.detach(true) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
-  window.BMHabitsBeforeSignOut = function () { return P.detach(true); };
+  function signOut() { clearDrafts(); (window.BM_HABITS_DEMO ? P.detach(pushOn()) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
+  window.BMHabitsBeforeSignOut = function () { clearDrafts(); return P.detach(pushOn()); };
 
   // ---------- loading ----------
   function applyMe(me) {
@@ -1484,6 +1570,15 @@
       if (r && r.target !== want) jobs.push(D.update(h.id, { target: want }, h.version).catch(function () {}));
     });
     return jobs.length ? Promise.all(jobs).then(refresh) : null;
+  }
+  // First run: the device's time zone when the database accepts it (an offset like "+00:00" isn't a zone), else UTC,
+  // with one more try on UTC if the server still says 'invalid time zone'. The member can change it in Progress.
+  function firstSettings() {
+    var tz = L.deviceTz(); if (!L.validTz(tz)) tz = "UTC";
+    return D.saveSettings(tz, false, false).catch(function (e) {
+      if (tz !== "UTC" && /invalid time zone/.test(String(e && e.message || ""))) return D.saveSettings("UTC", false, false);
+      throw e;
+    });
   }
   var booting = false;
   function boot() {
@@ -1520,10 +1615,10 @@
       // members layout: anyone the mode lets in sees Habits as the fourth tab (the shared tab bar replaces this page's own)
       S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname) && !window.__BM_HABITS_CLASSIC);   // (the flag: tests of the classic layout only)
       if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
+      applyMe(me);
       return P.claimOwner(u.id).then(function (switched) {
-        if (switched) toast("This device was disconnected from the previous account.");
-        if (!me.settings) return D.saveSettings(L.deviceTz(), false, false).then(function (m2) { applyMe(m2); });
-        applyMe(me);
+        if (switched) { clearDrafts(); toast("This device was disconnected from the previous account."); }
+        if (!me.settings) return firstSettings().then(function (m2) { applyMe(m2); });
       }).then(refresh).then(function () {
         booting = false;
         if (!D.auth.user() || D.auth.user().id !== u.id) return;   // answered after a sign-out or switch: dropped
@@ -1552,7 +1647,7 @@
     var u = D.auth.enabled() ? D.auth.user() : null, id = u ? u.id : null;
     if (!D.auth.known() && !id) return;
     if (id === authUser && S.loaded) return;
-    if (authUser && !id) P.detach(false);              // signed out elsewhere: drop this browser's subscription
+    if (authUser && !id) { clearDrafts(); P.detach(false); }   // signed out elsewhere: drop drafts and this browser's subscription
     authUser = id; S.loaded = false; boot();
   }
   document.addEventListener("bm:auth-ready", onAuth);
@@ -1561,5 +1656,5 @@
   if (window.BMAuth) onAuth();
   // if the account system never loads (blocked script), say so rather than spin forever
   setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
-  window.__habits = { state: function () { return S; }, render: render };   // tests only
+  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render });   // tests only (errors.js adds errText)
 })();

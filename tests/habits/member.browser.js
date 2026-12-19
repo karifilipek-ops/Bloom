@@ -4,6 +4,8 @@
 //   python3 -m http.server 8765   (in the repo), then   BASE=http://localhost:8765 node tests/habits/member.browser.js
 // Prints "N passed, M failed"; exits 1 when anything failed.
 //
+// H1 setting up and editing (error copy, first-run time zone, consent retry, per-account drafts), H4 (time zone
+// ceiling, rewards, XP copy, level-up once) and H5 Track A (no reminder UI, route or service worker while push is off).
 // H2 Ticking off and Undo: the write queue (check, Undo and keyboard repeats end on the last intent), real conflicts
 // only, rapid quick adds, refresh during a write, XP order across habits, failed saves, midnight, the Undo bar.
 const { chromium } = require("playwright");
@@ -521,6 +523,109 @@ function contrast(fg, bg) {
     m = await live({ mode: "everyone", env: null });
     ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
       "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
+    await m.ctx.close();
+  }
+
+  console.log("10. Setting up and editing habits (H1): errors, first run, consent, drafts");
+  {
+    // the test hooks don't overwrite each other: errors.js's errText and app.js's state and render
+    const m = await open(b, { sample: false }); const p = m.page;
+    const hooks = await p.evaluate(() => ({ e: typeof (window.__habits || {}).errText, s: typeof (window.__habits || {}).state, r: typeof (window.__habits || {}).render }));
+    ok(hooks.e === "function" && hooks.s === "function" && hooks.r === "function", "window.__habits.errText, .state and .render are all functions " + JSON.stringify(hooks));
+    // a save the server refuses with the time zone ceiling: its own copy, never the raw message
+    m.setRpcFail("habit_set_done", 1, 400, { code: "22023", message: "time zone changed recently: date not open yet", details: null, hint: null });
+    await tap(p, row(p, "Read").locator(".hb-check"));
+    await settle(m, 600);
+    const err = (await row(p, "Read").locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(/^You changed time zone recently\. You can check this day off in a few hours\./.test(err) && !/date not open yet/.test(await p.textContent("body")), "habit_set_done 'time zone changed recently: date not open yet': '" + err + "'");
+    await m.ctx.close();
+  }
+  {
+    // first run on a device whose time zone is an offset ('+00:00', which the database refuses): Today, on UTC
+    const offset = () => { const R = Intl.DateTimeFormat.prototype.resolvedOptions, dflt = R.call(new Intl.DateTimeFormat()).timeZone;
+      Intl.DateTimeFormat.prototype.resolvedOptions = function () { const o = R.call(this); if (o.timeZone === dflt) o.timeZone = "+00:00"; return o; }; };
+    const m = await member(b, { tester: true, reduced: true, noSettings: true, seed: seedFor(utcDay(Date.now())) });
+    await m.page.addInitScript(offset);
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone);
+    ok(await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone) === "+00:00", "(the device reports '+00:00')");
+    ok(!!(await m.page.$(".mb-hbday")) && JSON.stringify(sent) === '["UTC"]' && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")), "first run with '+00:00': Today, habit_save_settings sent 'UTC' once " + JSON.stringify(sent));
+    noErrors(m, "first run, offset zone");
+    await m.ctx.close();
+  }
+  {
+    // the database refuses the device's zone anyway: one more try on UTC, then Today
+    const m = await member(b, { tester: true, reduced: true, noSettings: true, timezoneId: "Europe/Berlin", seed: seedFor(utcDay(Date.now())) });
+    m.setRpcFail("habit_save_settings", 1, 400, { code: "22023", message: "invalid time zone", details: null, hint: null });
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone), dev = await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+    ok(!!(await m.page.$(".mb-hbday")) && sent.length === 2 && sent[1] === "UTC" && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")),
+      "first run, 'invalid time zone' for the device's zone (" + dev + "): retried once on UTC and Today shows " + JSON.stringify(sent));
+    await m.ctx.close();
+  }
+  {
+    // the sign-in gate: Supabase's OTP throttle (code and message) reads 'Too many codes requested…', never the raw text
+    const m = await member(b, { tester: true, reduced: true, mode: "everyone", signedIn: false, seed: seedFor(utcDay(Date.now())),
+      otpError: { code: "over_email_send_rate_limit", message: "For security purposes, you can only request this after 37 seconds.", status: 429 } });
+    const p = m.page;
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector("#hb-otp-email", { timeout: 15000 }); await sleep(400);
+    await p.fill("#hb-otp-email", "member@example.com"); await p.click("[data-form=otp-email] button[type=submit]"); await sleep(1200);
+    const t = await p.textContent("#habits");
+    ok(/Too many codes requested\. Wait a minute and try again\./.test(t) && !/security purposes|37 seconds/.test(t), "OTP throttle on the sign-in gate: the wait-a-minute copy, no raw text");
+    await m.ctx.close();
+  }
+  {
+    // health consent (X6) on create: consent_required keeps the form and says why; no sheet on this page -> nothing written
+    const m = await open(b, { sample: false, consent: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1200);
+    const t = await p.textContent("#habits");
+    ok(/Habits needs your OK to store health info\. Your habit wasn.t saved\./.test(t) && !/consent_required/.test(t), "consent_required: the consent line, never the code");
+    ok(!m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length && /Take creatine daily/.test(await p.textContent(".mb-hbform")), "nothing written and the form still has the name");
+    await m.ctx.close();
+  }
+  {
+    // with the shared health sheet (BMAuth.healthConsent): 'Not now' writes nothing; 'I agree' stores consent and sends
+    // the SAME habit_create once more (same request id), with no second tap
+    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) {
+      v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; if (window.__answer !== true) return Promise.resolve(false);
+        return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } } }); };
+    const m = await open(b, { sample: false, consent: false, init: sheet }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1200);
+    ok(await p.evaluate(() => window.__asked) === 1 && !m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length &&
+      /Habits needs your OK/.test(await p.textContent("#habits")) && /Take creatine daily/.test(await p.textContent(".mb-hbform")), "'Not now': the sheet asked once, nothing written, the form is kept, the consent line shows");
+    await p.evaluate(() => { window.__answer = true; });
+    await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector(".hb-row:has-text('Take creatine daily')", { timeout: 8000 }).catch(() => {}); await sleep(400);
+    const cr = calls(m, "habit_create");
+    ok(m.db.health_consents.length === 1 && m.db.habits.filter((h) => h.name === "Take creatine daily").length === 1 && await row(p, "Take creatine daily").count() === 1,
+      "'I agree': one health_consents row, the habit created once and on Today");
+    ok(cr.length === 3 && cr[1].p.request_id === cr[2].p.request_id && JSON.stringify(cr[1]) === JSON.stringify(cr[2]), "the retry is the same habit_create call (same payload and request id), sent once (" + cr.length + " calls)");
+    noErrors(m, "consent retry");
+    await m.ctx.close();
+  }
+  {
+    // drafts belong to one account: a name typed as one account never shows for the next on this device
+    const B = "bbbbbbbb-2222-3333-4444-555555555555";
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "My private habit"); await sleep(300);
+    ok(await p.evaluate(() => Object.keys(localStorage).some((k) => /^bm\.habits\.draft\./.test(k) && /My private habit/.test(localStorage.getItem(k)))), "the draft is kept per account (bm.habits.draft.<id>)");
+    await m.signInAs(B, "b@example.com"); m.addTester(B);
+    await p.goto(m.BASE + "/habits/?view=new"); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(500);
+    const html = await p.evaluate(() => document.getElementById("habits").innerHTML + [...document.querySelectorAll("input")].map((i) => i.value).join("|"));
+    ok(!/My private habit/.test(html), "signed in as another account on the same device: New habit doesn't show the first account's draft");
+    // a draft older than 7 days is dropped
+    await p.evaluate((id) => localStorage.setItem("bm.habits.draft." + id, JSON.stringify({ at: Date.now() - 8 * 864e5, form: { name: "Old draft", picked: true, kind: "binary", sched: "every", days: 127, target: 1, icon: "check" } })), B);
+    await p.reload(); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(500);
+    ok(!/Old draft/.test(await p.evaluate(() => document.getElementById("habits").innerHTML + [...document.querySelectorAll("input")].map((i) => i.value).join("|"))) &&
+      !(await p.evaluate((id) => localStorage.getItem("bm.habits.draft." + id), B)), "a draft older than 7 days is dropped");
     await m.ctx.close();
   }
 

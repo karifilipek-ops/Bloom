@@ -13,7 +13,7 @@
   var A = function () { return root.BMAuth; };
   function c() { return A().client(); }
   function unwrap(r) {
-    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status; e.offline = isOffline(r.error); throw e; }
+    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status || r.error.status; e.offline = isOffline(r.error); throw e; }
     return r.data;
   }
   function isOffline(err) { return !navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err))); }
@@ -109,6 +109,9 @@
     create: function (p) { return rpc("habit_create", { p: p }); },
     update: function (id, p, version) { return rpc("habit_update", { p_habit: id, p: p, p_expected_version: version }); },
     archive: function (id) { return rpc("habit_archive", { p_habit: id }); },
+    // same-day undo of an archive (archived_on is still tomorrow), and deleting a habit with all of its history
+    unarchive: function (id) { return rpc("habit_unarchive", { p_habit: id }); },
+    remove: function (id) { return rpc("habit_delete", { p_habit: id }); },
     setDone: function (id, date, done, version) { return rpc("habit_set_done", { p_habit: id, p_date: date, p_done: done, p_expected_version: version }); },
     addAmount: function (id, date, delta, requestId) { return rpc("habit_add_amount", { p_habit: id, p_date: date, p_delta: delta, p_request: requestId }); },
     setAmount: function (id, date, value, version) { return rpc("habit_set_amount", { p_habit: id, p_date: date, p_value: value, p_expected_version: version }); },
