@@ -178,12 +178,25 @@
   function unshell() {
     var de = document.documentElement;
     de.classList.remove("mb-on", "mb-pre");
+    habitsTeaser(false);
     if (bar) { bar.remove(); bar = null; }
     document.querySelectorAll(".mb-hbtn, .mb-header").forEach(function (b) { b.remove(); });
     release(true);
     forget();
   }
+  // The Habit Tracker teaser on home is for visitors who don't have Habits: whoever gets the Habits tab doesn't see it.
+  // While they have it, it's marked data-guests, so the home filter, handoff.js and layout.js keep it hidden (accounts
+  // are on for them); unmarked, it follows the home filter again.
+  function habitsTeaser(has) {
+    var t = document.querySelector('main.home .tile[data-preview-tile="habit-tracker"]');
+    if (!t || t.hasAttribute("data-guests") === !!has) return;
+    if (has) { t.setAttribute("data-guests", ""); t.hidden = true; return; }
+    t.removeAttribute("data-guests");
+    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
+    t.hidden = f !== "all" && t.getAttribute("data-c") !== f;
+  }
   function drawTabs(tab, habits) {
+    habitsTeaser(habits);
     var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
     if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
     tabs.push(["calc", "/", "Calculators", ICON.calc]);

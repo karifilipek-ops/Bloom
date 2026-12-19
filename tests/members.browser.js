@@ -11,6 +11,7 @@ const today = () => day(0);
 async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
+const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
 
 (async () => {
   const b = await chromium.launch();
@@ -28,6 +29,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!(await p.locator(".bm-save").count()) && !(await p.locator(".mb-tabs").count()), "live host: calculators free, no Save control or member tabs");
     await p.goto("https://www.bodymath.io/"); await sleep(1500);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "live host: home unchanged (no My tools, no tabs)");
+    ok(await p.locator(HABIT_TEASER).isVisible(), "live host: home shows the Habit Tracker teaser (nobody has Habits here)");
     ok(!errs.length, "live host: no page errors " + errs.join("; "));
     await ctx.close();
   }
@@ -40,6 +42,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!(await m.page.locator("a[href='/habits/']").count()), "beta: no link to Habits anywhere on the profile");
     await m.page.goto(m.BASE + "/"); await sleep(1800);
     ok(await m.page.locator(".mb-mytools").count() === 1 && !(await m.page.locator(".mb-mytools a[href='/habits/']").count()), "beta: directory shows My tools (Weight), no Habits");
+    ok(!(await m.page.locator("nav.mb-tabs a[href='/habits/']").count()) && await m.page.locator(HABIT_TEASER).isVisible(), "beta: no Habits tab, so home still shows the Habit Tracker teaser");
     ok(!m.errors.length, "beta: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
@@ -59,6 +62,29 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.page.click(".mb-tab:has-text('Habits')"); await sleep(2600);
     const hday = await m.page.getAttribute(".mb-hbday", "aria-label").catch(() => "");
     ok(/1 of 2 done/.test(hday || ""), "allowlisted: Habits shows today's real count (" + hday + ")");
+    // home: whoever has the Habits tab doesn't get the Habit Tracker's Coming soon teaser. Back from a member screen this
+    // tab knows the four tabs, so the first frame already has the tab and not the teaser.
+    await m.page.addInitScript((sel) => requestAnimationFrame(() => { const t = document.querySelector(sel);
+      window.__ffHabits = { tab: !!document.querySelector("nav.mb-tabs a[href='/habits/']"), teaser: !!t && !t.hidden && t.getBoundingClientRect().height > 0 }; }), HABIT_TEASER);
+    await m.page.click(".mb-tab:has-text('Calculators')"); await m.page.waitForURL(m.BASE + "/"); await sleep(2200);
+    const ffh = await m.page.evaluate(() => window.__ffHabits);
+    ok(ffh && ffh.tab && !ffh.teaser, "allowlisted, home: the first frame has the Habits tab and no Habit Tracker teaser (" + JSON.stringify(ffh) + ")");
+    const teaser = m.page.locator(HABIT_TEASER);
+    ok(await m.page.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && await m.page.locator(".mb-mytools a[href='/habits/']").count() === 1 && !(await teaser.isVisible()),
+      "allowlisted, home: Habits in the tab bar and My tools, no Habit Tracker teaser");
+    await m.page.click('.tabs .tab[data-f="training"]'); await sleep(300);
+    const inTraining = await teaser.isVisible();
+    await m.page.click('.tabs .tab[data-f="all"]'); await sleep(300);
+    ok(!inTraining && !(await teaser.isVisible()) && await m.page.locator("main.home .sri-tile").isVisible(), "allowlisted, home: the teaser stays hidden under the Training and All filters (the Supplement Research Index teaser still shows)");
+    // a fresh tab (no member shell): the teaser goes once sign-in says Habits, as the Habits tab arrives
+    const fresh = await m.ctx.newPage();
+    await fresh.goto(m.BASE + "/"); await sleep(2600);
+    ok(await fresh.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && !(await fresh.locator(HABIT_TEASER).isVisible()), "allowlisted, home in a new tab: the Habits tab, then no Habit Tracker teaser");
+    await fresh.close();
+    // signing out on home takes the member chrome away and gives the teaser back
+    await m.page.evaluate(() => window.BMAuth.signOut()); await sleep(1500);
+    ok(!(await m.page.locator("nav.mb-tabs").count()) && await m.page.locator(HABIT_TEASER).isVisible(), "allowlisted, home, signed out: no tab bar, and the Habit Tracker teaser is back");
+    ok(!m.errors.length, "allowlisted: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
 
