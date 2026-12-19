@@ -13,7 +13,6 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, SEEDS } = require("../members-harness");
-const { hitbox } = require("../lib/hitbox");
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -29,32 +28,8 @@ const WIDTHS = [360, 390, 1280];
 // Findings that need a visual change (side branch, screenshots first). check: "axe:<rule id>" or "target48".
 // selector: the elements it covers (CSS, matched with Element.matches). fixedOn: the side branch that fixes it.
 const KNOWN_GAPS = [
-  // colour (A3d: an existing DESIGN.md ink token with at least 4.5:1 on the real background)
-  { check: "axe:color-contrast", selector: ".hb-qsub", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
-  { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
-  // sizes (A3c: 48 px targets)
-  { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbgo", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbpen", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-pcpick", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-seg button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-card h3 > button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-switch", fixedOn: "pending-A3c" },
-  // the page header
-  { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
   // (the shared members header's brand, Back and Settings, and the site's account button, reach 48 x 48 through
-  // A3b's invisible hit areas in members.css and auth.css on this branch: no longer gaps)
+  // A3b's invisible hit areas in members.css and auth.css: no longer gaps)
 ];
 
 // Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.
@@ -74,7 +49,8 @@ function seedFor(today) {
     s.habits = [H("h1", "Take creatine", "creatine", "jar", "binary", null, null, 1), H("h2", "Read", "read", "book", "binary", null, null, 2),
       H("h3", "Steps", "steps", "steps", "amount", "steps", 1000, 3), H("h4", "Journal", "journal", "pen", "binary", null, null, 4),
       H("h5", "Gym", "gym", "dumbbell", "binary", null, null, 5, { cadence: "weekly" }),
-      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) })];
+      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) }),
+      H("h7", "Floss", "check", "check", "binary", null, null, 7, { archived_at: today + "T09:00:00Z", archived_on: L.addDays(today, 1) })];   // archived today (A10: Undo archive)
     s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : h.cadence === "weekly" ? 3 : 1, days: 127 }));
     const E = (h, d, v) => ({ user_id: "U", habit_id: h, local_date: L.addDays(today, -d), value: v, skipped: false, version: 1 });
     s.habit_entries = [E("h3", 0, 6000), E("h1", 1, 1), E("h1", 2, 1), E("h2", 1, 1), E("h3", 1, 8000), E("h5", 8, 1), E("h5", 9, 1), E("h6", 5, 1), E("h6", 6, 1)];
@@ -165,8 +141,9 @@ async function axe(p) {
     const hide = await p.addStyleTag({ content: "[data-a11y-cc], [data-a11y-cc] * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }" });
     const shots = new Map();
     for (const f of todo) {
-      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer): scrolled to
-      // the middle of the screen first when they aren't; a box still covered there is left out
+      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer), at the middle
+      // and 1 px inside each corner, so a box cut by the tab bar's edge doesn't measure the tab bar as its background:
+      // scrolled to the middle of the screen first when they aren't; a box still covered there is left out
       const boxes = async () => p.evaluate((i) => {
         const el = document.querySelector('[data-a11y-cc="' + i + '"]'), out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let hidden = false;
@@ -175,8 +152,10 @@ async function axe(p) {
           const rg = document.createRange(); rg.selectNodeContents(t);
           for (const b of rg.getClientRects()) {
             if (!(b.width > 0 && b.height > 0)) continue;
-            const top = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
-            if (top && (top === el || el.contains(top))) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
+            const on = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+            const shown = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && on((b.left + b.right) / 2, (b.top + b.bottom) / 2) &&
+              on(b.left + 1, b.top + 1) && on(b.right - 1, b.top + 1) && on(b.left + 1, b.bottom - 1) && on(b.right - 1, b.bottom - 1);
+            if (shown) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
           }
         }
         return { out, hidden, sy: scrollY, vw: innerWidth };
@@ -215,32 +194,49 @@ async function axe(p) {
   return out;
 }
 
-// every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
-// header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
-// button; the skip link is measured while it has focus, as that is when it shows): its hit box must be at least
-// 48 x 48 (inline text links on INLINE_OK: 48 tall). The hit box is tests/lib/hitbox.js's (CONTRACTS C22): the
-// element's box united with its ::before and ::after, so an invisible hit-area extension counts as the browser lays
-// it out. Controls whose own box is already big enough are not measured again.
+// every visible interactive element in #habits, the tab bar, the Undo bar, a visible toast and the page header (the
+// shared members header with its brand, Back and Settings, or Habits' own header with its brand and links, and the
+// site's account button; the skip link is measured while it has focus, as that is when it shows): its box must be at
+// least 48 x 48 (inline text links on INLINE_OK: 48 tall)
 async function targets(p) {
-  const out = await p.evaluate(({ gaps, inline }) => {
+  return p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
-    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .site-header, .hb-top, .bm-acct")];
+    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .hb-toast:not([hidden]), .site-header, .hb-top, .bm-acct")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
     const measure = (el) => {
-      let box = el.getBoundingClientRect(), cs = getComputedStyle(el), at = el;
+      let box = el.getBoundingClientRect(), cs = getComputedStyle(el);
       if (cs.visibility === "hidden" || !el.getClientRects().length) return;
       // a visually hidden native input is tapped through its label
-      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); at = lb; }
+      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) return;
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing), counted
+      // only once a tap 2 px inside each corner of that larger box is seen to land on the element (or inside it)
+      let wide = box;
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pe);
+        if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
+        const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
+        const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
+        if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
+        const L0 = Math.min(wide.left, l), T0 = Math.min(wide.top, t), R0 = Math.max(wide.right, l + pw), B0 = Math.max(wide.bottom, t + ph);
+        wide = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
+      if (wide !== box) {
+        const sx = scrollX, sy = scrollY, r0 = el.getBoundingClientRect();
+        el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+        const r1 = el.getBoundingClientRect(), dx = r1.left - r0.left, dy = r1.top - r0.top, I = 2;
+        const hit = (x, y) => { const e = document.elementFromPoint(x + dx, y + dy); return !!(e && (e === el || el.contains(e))); };
+        const lands = hit(wide.left + I, wide.top + I) && hit(wide.right - I, wide.top + I) && hit(wide.left + I, wide.bottom - I) && hit(wide.right - I, wide.bottom - I);
+        scrollTo({ left: sx, top: sy, behavior: "instant" });
+        if (lands) box = wide;
+      }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
       if (!small) return;
-      // measured again below through hitbox.js; a hidden input is measured through its label
-      at.dataset.a11yHit = String(out.length);
-      out.push({ check: "target48", target: desc(el), size: w + "x" + h, inline: isInline, focus: el.matches(".hb-skip"), gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
+      out.push({ check: "target48", target: desc(el), size: w + "x" + h, gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
     };
     for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
       if (seen.has(el) || el.matches(".hb-skip")) continue; seen.add(el);
@@ -254,18 +250,6 @@ async function targets(p) {
     }
     return out;
   }, { gaps: KNOWN_GAPS, inline: INLINE_OK });
-  const kept = [];
-  for (let i = 0; i < out.length; i++) {
-    const f = out[i], sel = '[data-a11y-hit="' + i + '"]';
-    // the skip link has a box only while it has focus
-    const prev = f.focus ? await p.evaluateHandle((s) => { const a = document.activeElement; document.querySelector(s).focus({ preventScroll: true }); return a; }, sel) : null;
-    const hb = await hitbox(p, sel);
-    if (prev) await p.evaluate(([s, a]) => { if (a && a.focus && a !== document.body) a.focus({ preventScroll: true }); else document.querySelector(s).blur(); }, [sel, prev]);
-    const w = Math.round(hb.w * 10) / 10, h = Math.round(hb.h * 10) / 10;
-    if (f.inline ? h < 48 : (h < 48 || w < 48)) kept.push({ check: f.check, target: f.target, size: f.size + (w + "x" + h !== f.size ? " (hit box " + w + "x" + h + ")" : ""), gaps: f.gaps });
-  }
-  await p.evaluate(() => document.querySelectorAll("[data-a11y-hit]").forEach((e) => { delete e.dataset.a11yHit; }));
-  return kept;
 }
 
 const observed = new Set();   // known gaps seen failing somewhere ("check|selector")
@@ -296,6 +280,15 @@ const VIEWS = [
   ["Archived habit detail", { qs: "?view=habit&habit=h6", wait: ".hb-habitpanel" }],
   ["Today with an error row", {}, async (p, m) => { m.setRpcFail("habit_set_done", 1, 503); await tap(p, row(p, "Journal").locator(".hb-check")); await p.waitForSelector(".hb-err", { timeout: 5000 }); await sleep(300); }],
   ["Sign-in gate", { signedIn: false, mode: "everyone", wait: "#hb-otp-email" }],
+  // the A10 controls: Delete, Undo archive / Start again, the time zone row and card, Export
+  ["Edit: Delete habit asks first", { qs: "?view=edit&habit=h2", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived habit detail: Start again and Delete", { qs: "?view=habit&habit=h6", wait: "[data-act=restart]" }],
+  ["Archived habit detail: Delete asks first", { qs: "?view=habit&habit=h6", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived today: Undo archive", { qs: "?view=habit&habit=h7", wait: "[data-act=unarchive]" }],
+  ["Progress: time zone row and Export", { qs: "?view=progress", wait: ".hb-tzrow" }, async (p) => { if (!(await p.locator("[data-act=export]").count())) throw new Error("no Export button"); }],
+  ["Progress: choosing a time zone", { qs: "?view=progress", wait: "[data-act=tz-change]" }, async (p) => { await p.click("[data-act=tz-change]"); await p.waitForSelector("#hb-tz", { timeout: 5000 }); await sleep(200); }],
+  ["Archive, then the toast's Undo", { qs: "?view=edit&habit=h2", wait: "[data-act=archive]" }, async (p) => { await p.click("[data-act=archive]"); await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-toast:not([hidden]) button", { timeout: 5000 }); await sleep(200); }],
+  ["Today: the time zone card", { timezoneId: "America/Los_Angeles", wait: ".hb-tzcard" }],
 ];
 
 (async () => {
@@ -315,6 +308,36 @@ const VIEWS = [
     await m.ctx.close();
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  {
+    // the 48 px scan's own check: an element's ::before hit area counts only where a tap really reaches the element.
+    // Two 20 x 20 buttons with the same 48 x 48 ::before: on a positioned button it surrounds the button (counted); on
+    // a button that isn't positioned it is placed against the wrapper instead, away from the button (not counted).
+    const m = await open(b, { width: 390 }); const p = m.page;
+    await p.evaluate(() => {
+      const css = document.createElement("style");
+      css.textContent = ".a11y-fx{position:relative;padding:80px;background:#fff}.a11y-fx button{display:block;width:20px;height:20px;margin:0 0 80px;padding:0;border:0}" +
+        ".a11y-fx button::before{content:'';position:absolute;left:-14px;top:-14px;width:48px;height:48px}#a11y-fx-rel{position:relative}";
+      const w = document.createElement("div"); w.className = "a11y-fx";
+      w.innerHTML = '<button type="button" id="a11y-fx-rel" aria-label="positioned"></button><button type="button" id="a11y-fx-static" aria-label="not positioned"></button>';
+      document.head.appendChild(css); document.getElementById("habits").prepend(w);
+    });
+    const fx = (await targets(p)).filter((f) => /a11y-fx/.test(f.target));
+    ok(fx.length === 1 && /#a11y-fx-static/.test(fx[0].target) && fx[0].size === "20x20",
+      "48 px scan self-check: a positioned element's ::before hit area counts, a pseudo that isn't around the element does not " + JSON.stringify(fx));
+    await m.ctx.close();
+  }
+
+  {
+    // the reminder switch's 48 px hit area: a tap 1 px outside what is drawn still reaches it
+    const m = await open(b, { width: 390, pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }); const p = m.page;
+    await p.evaluate(() => document.querySelector(".hb-switch").scrollIntoView({ block: "center" }));
+    const r = await p.evaluate(() => { const el = document.querySelector(".hb-switch"), b = el.getBoundingClientRect(), cy = b.top + b.height / 2, cx = b.left + b.width / 2;
+      const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+      return { size: b.width + "x" + b.height, above: hit(cx, b.top - 1), below: hit(cx, b.bottom + 1), left: hit(b.left - 1, cy), right: hit(b.right + 1, cy) }; });
+    ok(r.size === "68x44" && r.above && r.below && r.left && r.right, "the reminder switch looks 68x44 and a tap just outside it still lands on it " + JSON.stringify(r));
+    await m.ctx.close();
+  }
 
   {
     // the contrast check's own check: text axe can't decide and the screen can't show (covered by an opaque box) is
@@ -341,6 +364,24 @@ const VIEWS = [
     });
     ok(d.shown === "Wed, Sep 30" || d.shown === "Wednesday, September 30", "the date line shows a form of the date: " + JSON.stringify(d.shown));
     ok(d.h <= d.lh * 1.5 && d.rects.every((n) => n === 1), "the date line is one line at 360 (height " + d.h + ", line-height " + d.lh + ", " + JSON.stringify(d.rects) + " line boxes)");
+    await m.ctx.close();
+  }
+
+  console.log("2b. The template picker breaks lines only between words (H1)");
+  for (const width of [360, 375, 390]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => [...document.querySelectorAll(".mb-tpl")].map((tile) => {
+      const s = tile.querySelector("span:last-child"), broken = [], tb = tile.getBoundingClientRect();
+      const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const re = /\S+/g; let mm; while ((mm = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, mm.index); rg.setEnd(n, mm.index + mm[0].length);
+        const rs = [...rg.getClientRects()]; if (new Set(rs.map((x) => Math.round(x.top))).size > 1) broken.push(mm[0]);
+        if (rs.some((x) => x.right > tb.right - 1 || x.left < tb.left)) broken.push(mm[0] + " (outside its tile)");
+      } }
+      return { t: s.textContent, broken };
+    }));
+    const bad = r.filter((x) => x.broken.length);
+    ok(r.length >= 10 && !bad.length, width + ": every template name breaks only between words and stays inside its tile (" + r.length + " tiles)" + (bad.length ? " -> " + JSON.stringify(bad) : ""));
     await m.ctx.close();
   }
 
