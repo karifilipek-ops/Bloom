@@ -38,7 +38,7 @@ L5 comes before L6). Phase 0 must be ticked before Phase 3. Phases 3 to 9 run in
 4. **[S15]** Owner: Tony, session records. Region and Postgres version of each project, backup retention, and whether a GitHub integration is connected (Project Settings > Integrations). Pass: each value is in the Facts table below and in `docs/data-inventory.md`, and the CI `db` matrix includes production's Postgres major version.
 5. **[S12]** Owner: Tony. Max rows on both projects (Project Settings > Data API > Max rows). Pass: both read 1000, recorded in the Facts table.
 6. **[L7.1]** Owner: Tony. Backup tool prerequisite, checked now so Phase 3 does not stall: **either** Docker Desktop is running (the Supabase CLI runs pg_dump in a container) **or** a local `pg_dump` of the same major version as production is installed. `[terminal]` Pass: `docker info` prints a "Server:" section and `supabase --version` prints a version, **or** `pg_dump --version` prints the same major version as production (Facts table). Without a terminal: Phase 3 step 3 uses the Pro plan's daily backup instead.
-7. **[D15]** Owner: Tony. Custom sign-in domain (such as auth.bodymath.io), default "yes if the add-on cost is acceptable". Pass: the decision is recorded in the Decisions table; if yes, it is set up in Phase 4 step 8.
+7. **[D15]** Owner: Tony. Custom sign-in domain (such as auth.bodymath.io). Decided 2026-12-19: not at launch. Pass: the decision is recorded in the Decisions table; if yes, it is set up in Phase 4 step 8.
 
 ## Phase 2: Rehearsal on a throwaway project
 
@@ -295,13 +295,13 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 |---|---|---|
 | D4 | A: Deployment Protection off until launch | no bypass secret; curl checks on preview and staging hosts need no token |
 | D6 | A: GitHub Actions bypass actor for Supplement Check | kept in the Phase 7 ruleset switch |
-| D8 | A: open sign-up | "Sign-up policy (P2)"; Phase 8 checks `disable_signup` false |
+| D8 | A: open sign-up, no invite gate on production (decided 2026-12-19) | "Sign-up policy (P2)"; Phase 8 checks `disable_signup` false |
 | D10 | A: Track A, push built but off | no push variables, no habits-dispatch on production |
 | D11 | A: no Apple sign-in at launch | Phase 4 step 9 |
 | D12 | A: 1,000 emails per hour, 60 s per-address wait | Phase 4 step 3 |
-| D13 | A: CAPTCHA off | Phase 4 step 4 |
-| D14 | A: `max-age=63072000` without includeSubDomains or preload unless Tony confirms every subdomain serves HTTPS | Phase 7 step 5 |
-| D15 | A: custom Auth domain if the cost is acceptable (Tony's call) | Phase 1 step 7, Phase 4 step 8 |
+| D13 | A: rate limits first, CAPTCHA off (decided 2026-12-19) | Phase 4 step 4 |
+| D14 | A: `max-age=63072000` without includeSubDomains or preload (decided 2026-12-19; revisit only if every subdomain serves HTTPS) | Phase 7 step 5 |
+| D15 | No custom Auth domain at launch (decided 2026-12-19); Phase 4 step 8 records "not used" | Phase 1 step 7, Phase 4 step 8 |
 | D27 | A: emailed-deletion process | "Deletion requests by email (P7, D27-A)" |
 | D47 | A: enforced CSP on /progress-photos/ from launch | "CSP promotion" |
 
