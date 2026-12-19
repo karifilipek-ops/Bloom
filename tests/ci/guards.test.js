@@ -5,6 +5,9 @@
 //    shard that ci.yml's matrix runs); another script, a comment or an echo does not count.
 //  - tests/ci/one-ci.test.js: only a pull_request run into main reports 'main-checks'; ci.yml runs on the 'labeled'
 //    pull_request type; every test:db harness keeps its Postgres-required guard; no browser suite hard-codes a port.
+//  - tests/ci/node-check.sh: every first-party script is checked, wherever it lives.
+//  - tests/ci/secrets.sh: private keys and VAPID keys are caught under tests/ too; only allow-listed fixtures pass.
+//  - tests/ci/workflow-permissions.sh: write-all, a missing top-level permissions block and unlisted write scopes fail.
 // Run: node tests/ci/guards.test.js
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), { spawnSync } = require("child_process");
@@ -138,6 +141,74 @@ check("a hard-coded port in a module the suites load (members-harness.js) fails"
 check("a suite that starts its own static server fails",
   () => repoCopy(["tests/staging-site.browser.js", (t) => t + '\nrequire("child_process").spawn("python3", ["-m", "http.server", "8799"]);\n']), oneCi,
   (r) => red(r, "FAIL tests/staging-site.browser.js hard-codes no port and starts no server"));
+
+// --- small git repos for the scripts that read git ls-files / git grep ---
+function gitRepo(files) {
+  const dir = path.join(TMP, "git-" + ++seq);
+  fs.mkdirSync(dir);
+  for (const s of ["node-check.sh", "secrets.sh", "workflow-permissions.sh"]) write(dir, "tests/ci/" + s, fs.readFileSync(path.join(ROOT, "tests/ci", s), "utf8"));
+  for (const [f, text] of Object.entries(files)) write(dir, f, text);
+  for (const args of [["init", "-q"], ["add", "-A"]]) { const r = run(dir, "git", args); if (r.code !== 0) throw new Error("git " + args.join(" ") + ": " + r.out); }
+  return dir;
+}
+const sh = (script) => (dir) => run(dir, "bash", ["tests/ci/" + script]);
+
+console.log("- node-check.sh: every first-party script, wherever it lives");
+const SCRIPTS = ["assets/js/app.js", "api/x.mjs", "habits/sw.js", "workout-tracker/sw.js", "assets/js/sc/app.mjs", "coming-soon/teaser-trip.js",
+  "supplement-research-index/sri-sky.js", "supplement-research-index/trip.js", "a-new-tool/widget.cjs"];
+const scriptsWith = (bad) => Object.fromEntries(SCRIPTS.map((f) => [f, bad.includes(f) ? "function broken( {\n" : f.endsWith(".mjs") ? "export const x = 1;\n" : "var x = 1;\n"]));
+check(`every first-party script parses: green (${SCRIPTS.length} files)`, () => gitRepo(scriptsWith([])), sh("node-check.sh"),
+  (r) => r.code === 0 && r.out.includes(`node --check: ${SCRIPTS.length} files, 0 failed`));
+const outside = SCRIPTS.filter((f) => !/^(assets\/js\/[^/]+\.js|api\/)/.test(f));
+check("a syntax error in a script outside assets/js and api/ fails, naming it (" + outside.join(", ") + ")",
+  () => gitRepo(scriptsWith(outside)), sh("node-check.sh"),
+  (r) => red(r, ...outside.map((f) => `FAIL: ${f} does not parse`)));
+
+console.log("- secrets.sh: keys are caught under tests/ too; only allow-listed fixtures pass");
+const PEM = (kind) => ["-----BEGIN", kind, "PRIVATE", "KEY-----"].filter(Boolean).join(" ");   // never written out whole in this file
+const VAPID_ENV = ["VAPID", "PRIVATE", "KEY"].join("_"), KEY43 = "Bx9" + "q".repeat(40);
+const clean = { "api/a.mjs": "export const k = process.env.SUPABASE_SECRET_KEY;\n", "tests/a.test.js": 'const k = "sb_secret_test_fake";\n' };
+check("a clean repo is green", () => gitRepo(clean), sh("secrets.sh"), (r) => r.code === 0 && r.out.includes("no secrets"));
+for (const [what, f, text] of [
+  ["an RSA private key in a test file", "tests/a.test.js", `const k = "${PEM("RSA")}\\nMIIB...";\n`],
+  ["a PKCS#8 private key (no key type in its header) in a test file", "tests/lib/keys.js", `module.exports = "${PEM("")}";\n`],
+  ["an OpenSSH private key in a test fixture", "tests/fixtures/id_ed25519", `${PEM("OPENSSH")}\nb3BlbnNzaA==\n`],
+  ["a VAPID private key in a test's env object", "tests/a.test.js", `const env = { HABITS_${VAPID_ENV}: "${KEY43}" };\n`],
+  ["a VAPID private key in .env style under tests/", "tests/fixtures/push.env", `${VAPID_ENV}=${KEY43}\n`],
+  ["a VAPID private key outside tests/", "api/push.mjs", `const env = { "HABITS_${VAPID_ENV}": "${KEY43}" };\n`],
+  ["a Supabase secret key outside tests/", "api/b.mjs", `const k = "${["sb", "secret", "x".repeat(24)].join("_")}";\n`],
+  ["an sb_secret_ literal under tests/ that is not sb_secret_test_", "tests/b.test.js", `const k = "${["sb", "secret", "live1"].join("_")}";\n`],
+]) check(what + " fails", () => gitRepo({ ...clean, [f]: text }), sh("secrets.sh"), (r) => r.code === 1 && r.out.includes(f + ":"));
+const FAKE = { "tests/fixtures/fake-key.pem": `${PEM("RSA")}\nZmFrZQ==\n` };
+check("a fake key in a fixture listed in tests/ci/secret-allow.txt is green",
+  () => gitRepo({ ...clean, ...FAKE, "tests/ci/secret-allow.txt": "tests/fixtures/fake-key.pem  # a made-up key for the parser test\n" }), sh("secrets.sh"),
+  (r) => r.code === 0 && r.out.includes("allow-listed fake fixtures: 1"));
+check("the same fixture without an allow-list entry fails", () => gitRepo({ ...clean, ...FAKE }), sh("secrets.sh"),
+  (r) => r.code === 1 && r.out.includes("tests/fixtures/fake-key.pem:"));
+for (const [what, entry, files, msg] of [
+  ["an allow-list entry outside tests/fixtures/", "tests/a.test.js", { "tests/a.test.js": `const k = "${PEM("RSA")}";\n` }, "is not an exact file path under tests/fixtures/"],
+  ["a glob in the allow-list", "tests/fixtures/*.pem", FAKE, "is not an exact file path under tests/fixtures/"],
+  ["an allow-list entry whose file holds no key", "tests/fixtures/plain.txt", { ...FAKE, "tests/fixtures/plain.txt": "nothing here\n" }, "holds no private key any more"],
+  ["an allow-list entry for a file that is not tracked", "tests/fixtures/missing.pem", {}, "is not a tracked file"],
+]) check(what + " fails", () => gitRepo({ ...clean, ...files, "tests/ci/secret-allow.txt": entry + "\n" }), sh("secrets.sh"), (r) => r.code === 1 && r.out.includes(msg));
+
+console.log("- workflow-permissions.sh: a top-level block, no write-all, write scopes only where listed");
+const wf = (perm, job = "") => `name: x\non: push\n${perm}jobs:\n  a:\n${job}    runs-on: ubuntu-24.04\n    steps:\n      - run: true\n`;
+const GOOD = {
+  ".github/workflows/ci.yml": wf("permissions:\n  contents: read\n"),
+  ".github/workflows/ops-watch.yml": wf("permissions:\n  contents: read\n  issues: write\n"),
+  ".github/workflows/supplement-check.yml": wf("permissions:\n  contents: write\n"),
+  ".github/workflows/members-nightly.yml": wf("permissions:\n  contents: read\n", "    permissions:\n      issues: write\n"),
+};
+check("the allowed permissions are green", () => gitRepo(GOOD), sh("workflow-permissions.sh"), (r) => r.code === 0 && r.out.includes("workflow permissions ok (4 files)"));
+for (const [what, file, text, msg] of [
+  ["permissions: write-all at the top", "ci.yml", wf("permissions: write-all\n"), "asks for write-all"],
+  ["permissions: write-all in a job", "ci.yml", wf("permissions:\n  contents: read\n", "    permissions: write-all\n"), "asks for write-all"],
+  ["a workflow with no top-level permissions block", "ci.yml", wf("", "    permissions:\n      contents: read\n"), "has no top-level permissions block"],
+  ["contents: write outside Supplement Check", "ops-watch.yml", wf("permissions:\n  contents: write\n  issues: write\n"), "asks for contents: write"],
+  ["issues: write in ci.yml", "ci.yml", wf("permissions:\n  contents: read\n  issues: write\n"), "asks for issues: write"],
+  ["pull-requests: write in a flow mapping", "ops-watch.yml", wf("permissions: { contents: read, pull-requests: write }\n"), "asks for pull-requests: write"],
+]) check(what + " fails", () => gitRepo({ ...GOOD, [".github/workflows/" + file]: text }), sh("workflow-permissions.sh"), (r) => r.code === 1 && r.out.includes(`.github/workflows/${file} ${msg}`));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

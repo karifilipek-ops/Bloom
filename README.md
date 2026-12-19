@@ -57,6 +57,8 @@ CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when
 
 Every test file must be run by CI, or static-unit fails naming it (`tests/ci/list-tests.js`). A `tests/**/*.test.js`, `*.test.mjs` or `*.browser.js` file counts as run only when a CI command starts it with `node`: the `test` script (static-unit), the `test:db` script (db), `tests/ci/static.sh` or `tests/ci/db.sh` themselves, or a shard in `tests/run-browser.js` that ci.yml's browser matrix runs. Other scripts (`test:habits`, `test:photos`, `test:live`) and comments don't count, so add a new test file to `test`, `test:db` or one shard in the same change. The one exception is `tests/live-smoke.browser.js`, which checks the live site: `.github/workflows/ops-watch.yml` runs it, and the guard checks that it does. `node tests/ci/guards.test.js` (also in static-unit) proves each CI guard goes red when the thing it guards is broken.
 
+static-unit also runs `node --check` on every tracked `.js`, `.mjs` and `.cjs` file outside `vendor/` folders (`tests/ci/node-check.sh`), scans every tracked file outside `vendor/` folders, `tests/` included, for private keys and VAPID private keys (`tests/ci/secrets.sh`: a deliberate fake key may only live in a `tests/fixtures/` file listed in `tests/ci/secret-allow.txt`), and fails a workflow that has no top-level `permissions` block, asks for `write-all` or asks for a write scope it is not allowed (`tests/ci/workflow-permissions.sh`).
+
 ## Deploy
 
 Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, The live domain is www.bodymath.io (bodymath.io redirects to it).
