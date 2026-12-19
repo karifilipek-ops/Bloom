@@ -715,7 +715,8 @@
     unitSaving = true; prof.preferred_unit = u; unitButtons(u, true);
     S.saveSettings({ preferred_unit: u }).then(function () {
       unitSaving = false; unitButtons(u, false); A.toast("Weights will show in " + u + ".");
-    }, function () {
+    }, function (e) {
+      if (window.BMReport) { try { window.BMReport("units_save", { status: (e && +e.status) || 0 }); } catch (x) {} }
       unitSaving = false; prof.preferred_unit = was;
       if (S.settings) S.settings.preferred_unit = was;
       unitButtons(shown, false); A.toast("Couldn't change units. Check your connection and try again.");

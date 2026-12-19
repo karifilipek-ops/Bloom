@@ -10,6 +10,8 @@
 //     the email or anything typed
 //   - a required loader with its own onerror reports itself: the Supabase SDK failing to load (auth.js) sends exactly
 //     one 'auth_library' report; the optional /api/habits/env failing to load (layout.js) sends nothing
+//   - P11, the profile area: an OTP 500, a failed export, a deletion failure, a failed units save and a sign-out that
+//     can't remove the session each send exactly one report with their stage; a thrown error on Settings keeps no query
 // /api/monitor/report is answered locally (204) and recorded; the stand-in database is tests/members-harness.js.
 // No network. Needs the site served on BASE (default http://localhost:8765). Run: node tests/monitor.browser.js
 "use strict";
@@ -284,6 +286,101 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     ok(phHits >= 1, "the calculator page asked for /ingest/static/array.js and the request was aborted (" + phHits + ")");
     ok(q.got.length === 0, "a blocked PostHog library sent no beacon (" + q.got.map((g) => g.body.kind + ":" + g.body.message).join(", ") + ")");
     await q.ctx.close();
+  }
+
+  // P11 (profile area): each profile failure point sends exactly one report through BMReport, with the area, step or
+  // stage and HTTP status only: never the email, the account id or anything typed (section 9 checks all of these too).
+  console.log("10. Profile area reports (P11): sign-in, export, deletion, units, sign-out, a thrown error on Settings");
+  {
+    const SB = "https://bmreview.supabase.co";
+    const reportsOf = (got, name) => got.filter((g) => g.body.kind === "report" && g.body.message === name);
+    const show = (got) => got.map((g) => JSON.stringify(g.body)).join(" ");
+    // a) the email code: the sign-in service answers 500 after 'me@x.com' is typed
+    {
+      const m = await member(b, { signedIn: false, seed: "empty", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await p.route(SB + "/auth/v1/otp**", (r) => r.fulfill({ status: 500, contentType: "application/json", body: '{"code":500,"msg":"upstream down"}' }));
+      await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-signin .bm-signin", { timeout: 15000 }); await sleep(400);
+      await p.click('.pf-signin [data-si="open"]'); await p.fill(".pf-signin input[type=email]", "me@x.com");
+      await p.click('.pf-signin [data-si="send"]'); await sleep(2500);
+      leaks.push(...got);
+      const r = reportsOf(got, "signin");
+      console.log("    beacons:", show(got));
+      ok(r.length === 1 && r[0].body.area === "profile" && r[0].body.detail && r[0].body.detail.status === 500 && r[0].body.detail.stage === "otp_send" && !got.some((g) => /me@x\.com|me%40x/.test(g.raw)),
+        "an OTP 500 after typing 'me@x.com': exactly one 'signin' report (area profile, stage otp_send, status 500), no email in any beacon");
+      await m.ctx.close();
+    }
+    // b) Download my data: a read fails
+    {
+      const m = await member(b, { seed: "established", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await p.goto(BASE + "/profile/?view=privacy"); await sleep(2400);
+      m.setFail({ "weight_log:GET": { fail: 1, status: 500 } });
+      await p.click("[data-act=export]"); await sleep(1800);
+      leaks.push(...got);
+      const r = reportsOf(got, "export");
+      console.log("    beacons:", show(got));
+      ok(r.length === 1 && r[0].body.path === "/profile/" && r[0].body.detail && Object.keys(r[0].body.detail).join() === "status", "a failed export: exactly one 'export' report from /profile/, with the status only (" + JSON.stringify(r.map((x) => x.body.detail)) + ")");
+      await m.ctx.close();
+    }
+    // c) account deletion: a definite refusal (one try); a server stage failing twice (the automatic second try).
+    //    The monitor sends each report name once per page, so the retry has its own name and the stage still arrives.
+    for (const [plan, want, what] of [
+      [[{ status: 401, body: { error: "unauthorized" } }], '["account_delete:unauthorized:401"]', "a refused deletion"],
+      [[{ status: 502, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } }], '["account_delete_retry:retry:502","account_delete:delete_failed:502"]', "delete_failed on both tries"]]) {
+      const m = await member(b, { seed: "established", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await p.goto(BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.click("[data-act=delete]"); await p.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }); await sleep(400);
+      await p.fill("dialog.mb-sheet[open] #pf-confirm", "DELETE");
+      m.api.plan.push(...plan);
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(3500);
+      leaks.push(...got);
+      const r = got.filter((g) => g.body.kind === "report" && /^account_delete/.test(g.body.message)).map((g) => g.body.message + ":" + g.body.detail.stage + ":" + g.body.detail.status);
+      console.log("    beacons:", show(got));
+      ok(JSON.stringify(r) === want && reportsOf(got, "account_delete").length === 1, what + ": exactly one 'account_delete' report, with its stage (" + r.join(", ") + ")");
+      await m.ctx.close();
+    }
+    // d) the units switch: the save fails
+    {
+      const m = await member(b, { seed: "established", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await p.goto(BASE + "/profile/?view=settings"); await sleep(2400);
+      m.setFail({ "profiles:POST": { fail: 1, status: 500 }, "profiles:PATCH": { fail: 1, status: 500 } });
+      await p.click("[data-unit=kg]"); await sleep(1800);
+      leaks.push(...got);
+      const r = reportsOf(got, "units_save");
+      console.log("    beacons:", show(got));
+      ok(r.length === 1 && r[0].body.path === "/profile/" && r[0].body.detail && JSON.stringify(Object.keys(r[0].body.detail)) === '["status"]' && r[0].body.detail.status === 500, "a failed units save: exactly one 'units_save' report with its status (" + JSON.stringify(r.map((x) => x.body.detail)) + ")");
+      await m.ctx.close();
+    }
+    // e) sign-out: the session can't be removed from this browser (the honest 'Couldn't sign out')
+    {
+      const m = await member(b, { seed: "established", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await p.goto(BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.evaluate(() => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function (x) { if (/^sb-.*-auth-token$/.test(x)) return; return rm.call(this, x); }; });
+      await p.click(".mb-btn[data-act=out]"); await sleep(1800);
+      leaks.push(...got);
+      const r = reportsOf(got, "signout");
+      console.log("    beacons:", show(got));
+      ok(r.length === 1 && r[0].body.detail && r[0].body.detail.stage === "failed", "a sign-out that leaves the session here: exactly one 'signout' report, stage failed (" + JSON.stringify(r.map((x) => x.body.detail)) + ")");
+      await m.ctx.close();
+    }
+    // f) a thrown error on /profile/?view=settings&x=secret: the path without the query, nothing of the query or account
+    {
+      const m = await member(b, { seed: "established", reduced: true, dpr: 1 }); const p = m.page;
+      const got = await beacons(m.ctx);
+      await inject(m.ctx, "/profile/", '<script>throw new Error("settings page failure");</script>');
+      await p.goto(BASE + "/profile/?view=settings&x=secret"); await sleep(2800);
+      leaks.push(...got);
+      const e = got.filter((g) => g.body.kind === "error" && g.body.message === "Error: settings page failure");
+      console.log("    beacons:", show(got));
+      ok(e.length === 1 && e[0].body.path === "/profile/" && !got.some((g) => /x=secret|secret|view=settings|member@example\.com|\d{7,}/.test(g.raw)),
+        "a thrown error on /profile/?view=settings&x=secret: exactly one beacon, path '/profile/', no query, no email, no long digit run");
+      ok(await p.evaluate(() => typeof window.posthog === "undefined"), "/profile/ has no analytics (D21-A) and the monitor still reports");
+      await m.ctx.close();
+    }
   }
 
   console.log("9. No beacon carries the account id, the email or anything typed");

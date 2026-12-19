@@ -602,9 +602,9 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account" && m.api.log.length - sent0 === 2 && !m.api.plan.length, what + ": '" + r.text + "', the button is back (" + (m.api.log.length - sent0) + " requests)");
       }
       const rep = await reports(p);
-      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:0", "account_delete:network:0",
-        "account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:502", "account_delete:auth_delete_failed:502"]),
-        "every failure, the first try's included, calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete_retry:retry:502", "account_delete:wipe_failed:502", "account_delete_retry:retry:502", "account_delete:delete_failed:502", "account_delete_retry:retry:0", "account_delete:network:0",
+        "account_delete_retry:retry:502", "account_delete:wipe_failed:502", "account_delete_retry:retry:502", "account_delete:delete_failed:502", "account_delete_retry:retry:502", "account_delete:auth_delete_failed:502"]),
+        "every failure calls BMReport('account_delete', {stage, status}), each automatic retry BMReport('account_delete_retry') " + JSON.stringify(rep.map((x) => x[1])));
       ok(rep.every((x) => JSON.stringify(Object.keys(x[1]).sort()) === '["stage","status"]' && typeof x[1].stage === "string" && typeof x[1].status === "number") && !JSON.stringify(rep).includes(m.sb.uid) && !/@|Bearer|ey[A-Za-z0-9_-]{10}/.test(JSON.stringify(rep)),
         "the reports carry the stage and status only: no account id, email or token");
       ok(m.db.weight_log.length > 0 && !m.sb.deleted.has(m.sb.uid) && (await tokenKeys(p)).length === 1, "after the failures nothing local or remote was cleared (still signed in, rows still there)");
@@ -677,7 +677,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
       ok(new URL(p.url()).pathname === "/" && m.api.log.length - sent0 === 2 && m.api.log[sent0].status === 504 && m.api.log[sent0 + 1].status === 200, "504 HTML, then {deleted:true}: two requests, then the home page (" + m.api.log.slice(sent0).map((x) => x.status).join(",") + ")");
       ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast, and signed out");
-      ok(JSON.stringify(seen) === '[["account_delete",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
+      ok(JSON.stringify(seen) === '[["account_delete_retry",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
       await m.ctx.close();
     }
     {

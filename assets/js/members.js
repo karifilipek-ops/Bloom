@@ -741,7 +741,8 @@
         if (!again(first)) { if (!first) throw new Error("offline"); return first; }
         if (first) deleteState.removed += Math.max(0, +first.body.removed || 0);   // files the first try removed still count
         if (first && first.body.error === "auth_delete_failed") deleteState.signInLeft = true;
-        if (window.BMReport) { try { window.BMReport("account_delete", { stage: "retry", status: first ? first.status : 0 }); } catch (e) {} }
+        // its own report name: the monitor sends each name once per page, so the failure that may follow still gets through
+        if (window.BMReport) { try { window.BMReport("account_delete_retry", { stage: "retry", status: first ? first.status : 0 }); } catch (e) {} }
         return new Promise(function (r) { setTimeout(r, DELETE_RETRY_MS); }).then(function () { return send(tok); });
       });
     }).then(function (res) {

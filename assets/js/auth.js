@@ -828,7 +828,8 @@
   var SEND_WAIT = 60000;                                  // Supabase's per-address wait between two codes
   var em = { step: 1, email: "", draft: "", code: "", open: IN_APP, busy: false, error: "", cool: {}, announce: "" };
   var mounts = [], siSeq = 0, siTick = 0;
-  function report(d) { try { if (window.BMReport) window.BMReport("signin", d); } catch (e) {} }   // never the email or the code
+  // never the email or the code; the monitor keeps only stage, status and code, so the step also goes as the stage
+  function report(d) { try { if (window.BMReport) window.BMReport("signin", Object.assign({ stage: d.step }, d)); } catch (e) {} }
   // The legal line's age and links come only from assets/js/legal.js (loaded here when the page doesn't have it).
   function legalReady() {
     if (window.BMLegal || document.querySelector('script[data-bm-legal]')) return;
@@ -1323,10 +1324,12 @@
       return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
         .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
         .then(function (err) {
-          if (err && window.BMReport) { try { window.BMReport("signout", { step: "fallback", status: err.status || 0 }); } catch (e) {} }
           // the session first: only once it is gone from this browser is anything else of the account cleared
           del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
-          if (get(TOKEN_KEY)) return { ok: false };      // the session is still in this browser: still signed in, and said so; nothing cleared
+          var stuck = !!get(TOKEN_KEY);
+          // one report: 'failed' when the session is still here, 'fallback' when the server call failed but it is gone
+          if ((err || stuck) && window.BMReport) { try { window.BMReport("signout", { stage: stuck ? "failed" : "fallback", status: (err && err.status) || 0 }); } catch (e) {} }
+          if (stuck) return { ok: false };                // the session is still in this browser: still signed in, and said so; nothing cleared
           leaveWeight();
           clearUserLocal(uid);
           clearHabitsLocal();
