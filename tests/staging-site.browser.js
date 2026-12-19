@@ -77,7 +77,9 @@ async function setup(b, o = {}) {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith("/api/habits/env")) return route.fallback();
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
-    route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) });
+    // a request still in flight when its test closes the context is dropped quietly; any other error still fails the run
+    try { await route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) }); }
+    catch (e) { if (!/has been closed|Target closed/i.test(String(e && e.message))) throw e; }
   });
   await ctx.addInitScript(({ s, signed, stale }) => {
     window.__BM_ANALYTICS_TEST = true;
