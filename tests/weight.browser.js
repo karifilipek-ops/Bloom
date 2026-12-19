@@ -590,7 +590,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
     ok(!(await p.locator("[data-act=try-local]").count()) && !/Or try it on this device first/.test(await p.textContent("body")), "PENDING A7-b3: the landing has no 'Or try it on this device first' ([data-act=try-local]) (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
     const note = (await p.textContent(".wt-ctanote").catch(() => "")).trim();
-    ok(note === "Free account required · Sign in with Google", "PENDING A7-b3: the CTA note is the earlier one, not 'Free · Sign in to keep it on every device' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) ('" + note + "')");
+    ok(note === "Free · Sign in to keep it on every device", "the CTA note names no sign-in method (P1: Google and an email code are both offered) ('" + note + "')");
     await m.ctx.close();
   });
   await step(async () => {
