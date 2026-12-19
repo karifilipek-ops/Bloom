@@ -191,6 +191,11 @@ html body .mb-step input:focus { box-shadow: none; border: 0; }
 .mb-step input::-webkit-outer-spin-button, .mb-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .mb-step input:focus { outline: none; }
 .mb-step:focus-within { border-color: var(--mb-good); box-shadow: 0 0 0 3px #e6e3fa; }
+/* W11 (A3a): the two focus rings the members-wide :focus-visible rule can't give. The weigh-in number has no outline of its
+   own (its box lights up), so the box gets the Midnight Ink ring while the number is focused; a date input's own fields
+   take the focus, where Chromium stops matching :focus-visible on the input, so it gets the ring on :focus-within */
+html.mb-on .mb-step:has(input:focus),
+html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outline: 3px solid var(--mb-ink); outline-offset: 2px; }
 .mb-step .mb-u { font-size: 20px; color: var(--mb-muted); }
 .mb-nl { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-nl small { font-size: 18px; color: var(--mb-muted); letter-spacing: .04em; }
