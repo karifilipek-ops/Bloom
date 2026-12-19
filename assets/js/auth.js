@@ -889,11 +889,11 @@
   }
   function emailCode(email) {
     return client().then(function (c) { return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }); })
-      .then(function (r) { if (r && r.error) throw r.error; return r && r.data; });
+      .then(function (r) { if (r && r.error) throw sbErr({ error: r.error, status: r.error.status }); return r && r.data; });   // auth errors carry their own status
   }
   function verifyCode(email, code) {
     return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "email" }); })
-      .then(function (r) { if (r && r.error) throw r.error; return r && r.data; });
+      .then(function (r) { if (r && r.error) throw sbErr({ error: r.error, status: r.error.status }); return r && r.data; });   // auth errors carry their own status
   }
   // OTP errors -> copy. Supabase answers disabled sign-ups with 422 signup_disabled / otp_disabled or the message
   // "Signups not allowed for otp". Failures that aren't the person's (429, 5xx, network, the library not loading) are reported.
