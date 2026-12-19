@@ -1978,6 +1978,30 @@
       {
         "suite": "photos-viewer",
         "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: every action in the viewer, its menu sheets and Compare leaves focus on its control or the defined fallback, never BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Save date closes the sheet with focus on the photo's menu button, and a status says 'Date changed.'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Delete closes the sheet with focus on the photo's menu button, and a status says 'Deleted.'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Save date and Delete never drop focus to BODY"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a control that comes back disabled hands focus to the fallback (a heading made focusable with tabindex=-1), never BODY"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus safety: three renders of the page behind and a timeline scroll leave focus on the shutter inside .cam"
       }
     ],
     "F6.2": [
@@ -2010,6 +2034,22 @@
       {
         "suite": "photos-viewer",
         "name": "live: scrubbing announces the date once it settles (debounced)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: no live region on the photos page (viewer, compare, menu, upload question) holds a control or more than 160 characters"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: the angle and compare announcements are short (under 60 characters)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera live: the discard question is announced from its message alone (role=alert on the <p>, not the box with Keep and Discard)"
       }
     ],
     "F6.4": [

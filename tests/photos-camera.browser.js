@@ -89,10 +89,29 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
       await p.keyboard.press("Escape"); await sleep(200);
       ok(await p.isVisible(".cam-msg") && /Discard 1 photo/.test(await H.text(p, ".cam-msg")), "camera keys: with focus on the page, Escape still reaches the camera (it asks before discarding the photo)");
       ok(await inCam(p) && await focusName(p) === "keep", "camera keys: the discard question takes focus (Keep)");
+      const al = await p.evaluate(() => { const q = document.querySelector(".cam-msg"), r = q && q.querySelector("[role=alert]"); return { box: q ? q.getAttribute("role") : "none", tag: r ? r.tagName : "", text: r ? r.textContent : "" }; });
+      ok(al.box === null && al.tag === "P" && /^Discard 1 photo/.test(al.text), "camera live: the discard question is announced from its message alone (role=alert on the <p>, not the box with Keep and Discard) " + JSON.stringify(al));
       await p.keyboard.press("Enter"); await sleep(150);
       ok(!(await p.$(".cam-msg")) && await inCam(p), "camera keys: Keep closes the question and focus stays in the camera");
     }
     ok(!errors.length, "camera focus (timer " + timer + "): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close();
+  }
+
+  { // F6 focus safety: renders of the page behind the open camera (an auth change, the timeline signing thumbnails as
+    // they scroll into view) never pull focus out of the camera
+    const { ctx, p, errors } = await H.open(b, Object.assign({}, PHOTOS, { sessions: [[H.D60, "s0"], [H.D30, "s1"]], photos: [["s0", "front", "fig0.jpg"], ["s1", "front", "exif.jpg"]] }));
+    await p.focus('[data-act="add"]'); await p.keyboard.press("Enter"); await sleep(200);
+    await p.click('.pp-sheet [data-act="camera"]'); await sleep(2500);
+    const before = await focusName(p);
+    let renders = 0;
+    await p.evaluate(() => { const r = document.getElementById("photos"); new MutationObserver(() => { window.__renders = (window.__renders || 0) + 1; }).observe(r, { childList: true }); });
+    for (let i = 0; i < 3; i++) { await p.evaluate(() => document.dispatchEvent(new Event("bm:auth-change"))); await sleep(250); }
+    await p.$eval(".pp-thumbs", (l) => { l.scrollLeft = l.scrollWidth; }); await sleep(300);
+    await p.$eval(".pp-thumbs", (l) => { l.scrollLeft = 0; }); await sleep(300);
+    renders = await p.evaluate(() => window.__renders || 0);
+    ok(before === "shutter" && renders >= 3 && await inCam(p) && await focusName(p) === "shutter", "camera focus safety: three renders of the page behind and a timeline scroll leave focus on the shutter inside .cam (" + before + " -> " + await focusName(p) + ", " + renders + " renders)");
+    ok(!errors.length, "camera focus safety: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close();
   }
 

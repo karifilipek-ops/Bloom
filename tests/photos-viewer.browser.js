@@ -15,6 +15,11 @@ async function tabTo(p, test, max = 40, shift = false) {
   for (let i = 0; i < max; i++) { await p.keyboard.press(shift ? "Shift+Tab" : "Tab"); if (await p.evaluate(test)) return true; }
   return false;
 }
+// every live region on the page (aria-live, role status, alert or log) that is more than a short message: one holding a
+// control, or over 160 characters. Concise announcements only (F6).
+const liveTooBig = (p) => p.evaluate(() => [...document.querySelectorAll("[aria-live], [role=status], [role=alert], [role=log]")].filter((e) =>
+  e.querySelector("button, a[href], input, select, textarea, [tabindex], [role=button], [role=slider]") || (e.textContent || "").trim().length > 160)
+  .map((e) => (e.id ? "#" + e.id : e.tagName.toLowerCase() + "." + String(e.className || "").split(" ")[0]) + " " + (e.getAttribute("role") || "aria-live=" + e.getAttribute("aria-live"))));
 const token = (src) => { const m = /[?&]token=(\d+)/.exec(src || ""); return m ? +m[1] : 0; };
 // every link the page asks for: its lifetime (expiresIn, seconds) from each sign request's body, batch or single
 const signTTLs = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\//.test(r.url())) { try { out.push(JSON.parse(r.postData() || "{}").expiresIn); } catch (e) { out.push(null); } } }); return out; };
@@ -63,6 +68,90 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     const pressed = await p.$$eval('.pp-th[aria-pressed="true"]', (l) => l.map((x) => x.dataset.id));
     ok(pressed.length === 1 && pressed[0] === "s1", "scrubber: exactly one thumbnail is pressed, the scrubbed date's");
     ok(!errors.length, "viewer: no page errors " + JSON.stringify(errors));
+    await ctx.close();
+  }
+
+  // ---------- every action in the viewer, its menu and Compare: focus on the control or the fallback, never BODY ----------
+  {
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    const lost = [];
+    // press key on sel, then check where focus is: want(a) for the expected place; BODY is always a failure
+    const step = async (name, sel, key, want) => {
+      await p.focus(sel); await p.keyboard.press(key || "Enter"); await sleep(350);
+      const a = await active(p);
+      if (a.tag === "BODY" || !want(a)) lost.push(name + " -> " + a.tag + " " + (a.act || "") + " " + (a.v || "") + " " + a.text.slice(0, 24));
+      return a;
+    };
+    await step("thumbnail Enter", '.pp-th[data-id="s1"]', "Enter", (a) => a.act === "pick" && a.pressed === "true");
+    await step("thumbnail Space", '.pp-th[data-id="s2"]', "Space", (a) => a.act === "pick" && a.pressed === "true");
+    await step("angle Side", '[data-act="angle"][data-v="side"]', "Enter", (a) => a.act === "angle" && a.v === "side");
+    await step("menu opens", ".pp-more", "Enter", (a) => a.inDialog);
+    await p.keyboard.press("Escape"); await sleep(300);
+    let a = await active(p); if (a.act !== "menu") lost.push("menu Escape -> " + a.tag + " " + (a.act || ""));
+    for (const [m, title] of [["m-date", "Edit date"], ["m-del-photo", "Delete this photo?"], ["m-del-session", "Delete these photos?"]]) {
+      await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+      await step("menu > " + m, '[data-act="' + m + '"]', "Enter", (x) => x.inDialog && x.tag === "H2" && x.text === title);
+      await p.keyboard.press("Escape"); await sleep(300);
+      a = await active(p); if (a.act !== "menu") lost.push(m + " Escape -> " + a.tag + " " + (a.act || ""));
+    }
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Replace", '[data-act="m-replace"]', "Enter", (x) => x.inDialog && x.tag === "BUTTON");
+    await p.keyboard.press("Escape"); await sleep(300);
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Adjust", '[data-act="m-adjust"]', "Enter", (x) => x.inDialog);
+    await step("Adjust > Save", '[data-act="adj-save"]', "Enter", (x) => x.act === "menu");
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Adjust", '[data-act="m-adjust"]', "Enter", (x) => x.inDialog);
+    await step("Adjust > Close", '.pp-sheet [data-act="sclose"]', "Enter", (x) => x.act === "menu");
+    await step("Compare", '[data-act="compare"]', "Enter", (x) => x.tag === "H1" && x.text === "Compare");
+    await step("compare angle", '[data-act="cangle"][data-v="front"]', "Enter", (x) => x.act === "cangle" && x.v === "front" && x.pressed === "true");
+    await step("compare slot", '[data-act="cslot"][data-v="a"]', "Enter", (x) => x.act === "cslot" && x.v === "a" && x.pressed === "true");
+    await step("compare pick", '.pp-th[data-id="s2"]', "Enter", (x) => x.act === "cpick" && x.pressed === "true");
+    await step("compare pick (swap)", '.pp-th[data-id="s3"]', "Enter", (x) => x.act === "cpick" && x.pressed === "true");
+    await step("divider", ".pp-div", "ArrowLeft", (x) => x.label && /^Divider between /.test(x.label));
+    await step("divider End", ".pp-div", "End", (x) => x.label && /^Divider between /.test(x.label));
+    await step("compare scrubber", "[data-scrub]", "ArrowLeft", (x) => x.scrub);
+    await step("Back", '[data-act="view"]', "Enter", (x) => x.act === "compare");
+    ok(!lost.length, "keyboard walk: every action in the viewer, its menu sheets and Compare leaves focus on its control or the defined fallback, never BODY " + JSON.stringify(lost));
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Edit date", '[data-act="m-date"]', "Enter", (x) => x.tag === "H2");
+    await p.fill('input[name="pp-date"]', H.iso(5)); await p.dispatchEvent('input[name="pp-date"]', "change");
+    a = await step("Save date", '[data-act="date-save"]', "Enter", (x) => x.act === "menu");
+    const toast1 = await p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.getAttribute("role") + " " + t.textContent; });
+    ok(a.act === "menu" && toast1 === "status Date changed.", "keyboard walk: Save date closes the sheet with focus on the photo's menu button, and a status says 'Date changed.' [" + toast1 + "]");
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Delete photo", '[data-act="m-del-photo"]', "Enter", (x) => x.tag === "H2");
+    a = await step("Delete", '[data-act="del-yes"]', "Enter", (x) => x.act === "menu");
+    const toast2 = await p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.getAttribute("role") + " " + t.textContent; });
+    ok(a.act === "menu" && toast2 === "status Deleted.", "keyboard walk: Delete closes the sheet with focus on the photo's menu button, and a status says 'Deleted.' [" + toast2 + "]");
+    ok(!lost.length, "keyboard walk: Save date and Delete never drop focus to BODY " + JSON.stringify(lost));
+    ok(!errors.length, "keyboard walk: no page errors " + JSON.stringify(errors));
+    await ctx.close();
+  }
+
+  // ---------- live regions hold short messages only ----------
+  {
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    const big = [];
+    const check = async (where) => { (await liveTooBig(p)).forEach((x) => big.push(where + ": " + x)); };
+    const lens = [];
+    await check("viewer");
+    await p.click('[data-act="angle"][data-v="side"]'); lens.push((await live(p)).length);
+    await p.click('[data-act="compare"]'); lens.push((await live(p)).length); await check("compare");
+    await p.click('[data-act="view"]'); await sleep(200);
+    await p.click(".pp-more"); await sleep(250); await check("menu sheet");
+    await p.keyboard.press("Escape"); await sleep(250);
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="upload"]'); await sleep(250);
+    await p.setInputFiles("input[data-files]", [H.FIX + "/fig0.jpg"]);
+    await p.waitForFunction(() => document.querySelector(".pp-ui") && !document.querySelector(".pp-ui.reading"), null, { timeout: 8000 }).catch(() => {});
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(250);
+    const asked = await p.$(".pp-sheet .ms-ask");
+    await check("upload sheet, asking before closing");
+    const alertP = await p.evaluate(() => { const e = document.querySelector(".pp-sheet .ms-ask [role=alert]"); return e ? e.tagName + " " + e.textContent : ""; });
+    ok(!!asked && alertP === "P Close without saving these photos?", "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons) [" + alertP + "]");
+    ok(!big.length, "live: no live region on the photos page (viewer, compare, menu, upload question) holds a control or more than 160 characters " + JSON.stringify(big));
+    ok(lens.length === 2 && lens.every((n) => n > 0 && n <= 60), "live: the angle and compare announcements are short (under 60 characters) " + JSON.stringify(lens));
+    ok(!errors.length, "live: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
 

@@ -33,6 +33,10 @@ const t = H.counter(), ok = t.ok;
     box.tabIndex = -1; box.focus(); P.keepFocus(box, () => draw('<p data-focus-fallback tabindex="-1">x</p>'));
     out.containerStays = document.activeElement === box;
     out.ret = P.keepFocus(box, () => 42) === 42;
+    // the same control comes back disabled (a Save button while it saves): it can't hold focus, so the fallback gets it
+    draw(); box.querySelector('[data-v="side"]').focus();
+    P.keepFocus(box, () => { draw('<h2 data-focus-fallback>Sheet</h2>'); box.querySelector('[data-v="side"]').disabled = true; });
+    out.disabled = document.activeElement.tagName === "H2" && document.activeElement.getAttribute("tabindex") === "-1";
     // a form control with only a name (no data-act, no id) is found again by its name; a radio or checkbox by its
     // name and value
     const form = (chk) => { box.innerHTML = '<h1>Form</h1><input type="date" name="when"><input type="radio" name="side" value="left"' + (chk === "left" ? " checked" : "") + '><input type="radio" name="side" value="right"' + (chk === "right" ? " checked" : "") + ">"; };
@@ -50,6 +54,7 @@ const t = H.counter(), ok = t.ok;
   ok(r.h1, "keepFocus: with no fallback, focus goes to the view's h1 (made focusable with tabindex=-1)");
   ok(r.outsideStays, "keepFocus: focus outside the container (a dialog, the camera) is left where it is");
   ok(r.bodyStays, "keepFocus: nothing focused (first load) stays that way: focus is never pulled onto the page");
+  ok(r.disabled, "keepFocus: a control that comes back disabled hands focus to the fallback (a heading made focusable with tabindex=-1), never BODY");
   ok(r.containerStays && r.ret, "keepFocus: focus on the container itself is left alone, and fn's result is returned");
   ok(r.byName, "keepFocus: a form control with only a name gets focus back by its name");
   ok(r.byNameValue, "keepFocus: a radio with only a name gets focus back by its name and value (the same radio, not the first)");
