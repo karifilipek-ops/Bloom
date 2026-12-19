@@ -4,7 +4,9 @@
 // Covers: menu contents, Escape and focus, 48px hit boxes and overlaps (tests/lib/hitbox.js), the legal line's links,
 // the in-app UA matrix on every surface, a late auth.js, the in-app save round trip (and closing the sheet right after
 // verifying, or at step 2), a cold client, window blur / hidden tab, OTP and OAuth error copy with the 60 s wait,
-// field attributes and boundaries, analytics privacy, failure reports (BMReport, no email or code) and scoped axe.
+// field attributes and boundaries, analytics privacy, failure reports (BMReport, no email or code) and scoped axe;
+// step 2 on every surface (boundaries over page field rules, 48px boxes), step 2 begun in the menu then the save
+// sheet, the tracker's sign-in entry points, and stale or orphaned OAuth returns.
 // Pending X6: the health-consent step of the round trip (no consent sheet exists yet); the no-consent path runs now.
 "use strict";
 const { chromium } = require("playwright");
@@ -383,14 +385,36 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   }
 
   // ---------- 9. analytics never sees the email or the code ----------
+  // The stub analytics never autocaptures, so this records clicks the way posthog-js autocapture does: a click whose
+  // target sits inside a .ph-no-capture ancestor is dropped; any other click records the target's text and the own
+  // text of each ancestor. Tapping Send code, the 'sent to' line, the code field and Verify must record neither value.
   console.log("Analytics privacy");
   {
     const m = await visit(b, { ua: UA.chrome }); const p = m.page;
-    await settle(p, BASE + CALC); await sleep(1500); await openMenu(p);
+    await p.addInitScript(() => {
+      window.__auto = [];
+      const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ");
+      document.addEventListener("click", (ev) => {
+        const t = ev.target; if (!(t instanceof Element) || t.closest(".ph-no-capture")) return;
+        const chain = []; for (let e = t.parentElement; e && e !== document.body; e = e.parentElement) chain.push(own(e));
+        window.__auto.push({ text: t.textContent, chain: chain.join(" | ") });
+      }, true);
+    });
+    await settle(p, BASE + CALC); await sleep(1500);
+    await p.click("main h1");
+    const before = await p.evaluate(() => window.__auto.length);
+    ok(before > 0, "the autocapture recorder records an ordinary click on the page (" + before + ")");
+    await openMenu(p);
     await p.click('.bm-acct-menu [data-si="open"]');
     await sendCode(p, ".bm-acct-menu", "private.person@example.com");
+    await p.click(".bm-acct-menu .bm-si-sent b").catch(() => {});
+    await p.click(".bm-acct-menu input[autocomplete=one-time-code]");
     await p.fill(".bm-acct-menu input[autocomplete=one-time-code]", "987654");
+    m.verifyReply = [err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" })];
+    await p.click('.bm-acct-menu [data-si="verify"]');
     await sleep(800);
+    const auto = await p.evaluate(() => JSON.stringify(window.__auto));
+    ok(!/private\.person|987654/.test(auto), "autocapture-style clicks on Send code, the 'sent to' line, the code field and Verify record neither the email nor the code (" + auto.length + " bytes)");
     const ph = await p.evaluate(() => JSON.stringify(window.__ph || []));
     ok(!/private\.person|987654/.test(ph), "no analytics call carries the email or the code (" + ph.length + " bytes captured)");
     ok(await p.evaluate(() => [...document.querySelectorAll(".bm-signin")].every((x) => x.classList.contains("ph-no-capture")) && document.querySelector(".bm-acct").classList.contains("ph-no-capture")), "every sign-in root has the ph-no-capture class");
