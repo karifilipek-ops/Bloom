@@ -28,7 +28,9 @@
     tooMany: function (n) { return "You picked " + n + " photos. Only the first 3 were added: one front, one side and one back per date."; },
     pickNote: "JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.",
     checking: "Checking whether it saved…",
-    stop: "Stop uploading? The photo being saved now will be cancelled."
+    stop: "Stop uploading? The photo being saved now will be cancelled.",
+    zipDone: function (n) { return n === 1 ? "Your zip with 1 photo is ready." : "Your zip with " + n + " photos is ready."; },
+    zipFail: "Couldn’t prepare your photos. Check your connection and try again."
   };
   function shortDay(iso) {
     var p = String(iso || "").split("-");
@@ -119,27 +121,54 @@
 
   // ---------- files to remove, kept until Storage confirms (the F8 retry queue) ----------
   // The page removes only (a) the paths save_progress_photo returned as replaced ('old'), the paths
-  // delete_progress_photos returned, and (b) its own planned paths of an attempt whose save call was never sent.
-  // When Storage can't remove them now, they wait in localStorage and go on the next load.
+  // delete_progress_photos returned, and (b) its own planned paths of an attempt whose save call was never sent, or a
+  // mask whose row update failed. A remove is tried up to 3 times (again after 1 s, then 3 s), in the background: the
+  // page never waits for it. What Storage still hasn't confirmed waits in localStorage and goes on the next load, with
+  // the same retries. Paths still being retried when the page is closed are queued then. The server sweep catches the rest.
+  var RETRY_WAITS = [1000, 3000], retrying = [];
   function pendingKey(uid) { return "bm.photos.pendingRemove." + uid; }
   function pending(uid) { try { var l = JSON.parse(localStorage.getItem(pendingKey(uid)) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
   function setPending(uid, list) {
     try { if (list.length) localStorage.setItem(pendingKey(uid), JSON.stringify(list)); else localStorage.removeItem(pendingKey(uid)); } catch (e) {}
   }
+  function addPending(uid, paths) { var l = pending(uid); setPending(uid, l.concat(paths.filter(function (p, i) { return l.indexOf(p) < 0 && paths.indexOf(p) === i; }))); }
+  // one remove call, tried up to 3 times; resolves true once Storage answered without an error (a path it
+  // didn't list was already gone, or isn't this account's to remove), false after the last failure
+  function removeWithRetry(c, paths) {
+    function attemptRemove(i) {
+      return bucket(c).remove(paths).then(function (r) { if (r && r.error) throw r.error; return true; }).catch(function () {
+        if (i >= RETRY_WAITS.length) return false;
+        return sleep(RETRY_WAITS[i]).then(function () { return attemptRemove(i + 1); });
+      });
+    }
+    return attemptRemove(0);
+  }
   function removeFiles(c, uid, paths) {
-    paths = (paths || []).filter(function (p) { return typeof p === "string" && p.indexOf(uid + "/") === 0; });
+    paths = (paths || []).filter(function (p, i, all) { return typeof p === "string" && p.indexOf(uid + "/") === 0 && all.indexOf(p) === i; });
     if (!paths.length) return Promise.resolve();
-    var later = function () { setPending(uid, pending(uid).concat(paths.filter(function (p) { return pending(uid).indexOf(p) < 0; }))); };
-    return bucket(c).remove(paths).then(function (r) { if (r && r.error) later(); }, later);
+    var job = { uid: uid, paths: paths };
+    retrying.push(job);
+    return removeWithRetry(c, paths).then(function (gone) {
+      retrying = retrying.filter(function (j) { return j !== job; });
+      if (!gone) addPending(uid, paths);
+    });
   }
+  // the queue from earlier visits, in batches of 100; a batch leaves the queue only once Storage confirmed it, and
+  // paths queued meanwhile (by this page or another tab) stay for the next load
   function flushRemoves(c, uid) {
-    var list = pending(uid);
-    if (!list.length) return Promise.resolve();
-    return bucket(c).remove(list).then(function (r) {
-      if (r && r.error) return;
-      setPending(uid, pending(uid).filter(function (p) { return list.indexOf(p) < 0; }));
-    }, noop);
+    var list = pending(uid), batches = [];
+    for (var i = 0; i < list.length; i += 100) batches.push(list.slice(i, i + 100));
+    return batches.reduce(function (pr, b) {
+      return pr.then(function () {
+        return removeWithRetry(c, b).then(function (gone) {
+          if (gone) setPending(uid, pending(uid).filter(function (p) { return b.indexOf(p) < 0; }));
+        });
+      });
+    }, Promise.resolve());
   }
+  window.addEventListener("pagehide", function () {
+    retrying.forEach(function (j) { addPending(j.uid, j.paths); });
+  });
 
   // ---------- loading ----------
   function load() {
@@ -274,7 +303,11 @@
       '<button type="button" class="btn pf-log" data-act="add">Add photos</button></section>' + note();
   }
   function head() { return '<header class="pp-head"><p class="ms-eyebrow">Your body</p><h1 class="pp-h1">Progress photos</h1></header>'; }
-  function note() { return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>'; }
+  function note() {
+    return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+      '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
+      '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "");
+  }
 
   function viewViewer() {
     var sess = sessionById(S.sel), p = sess && photo(sess.id, S.angle);
@@ -750,6 +783,63 @@
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000); closeSheet(true);
     }).catch(function () { S.sd.err = "Couldn’t download it. Try again."; renderSheet(); });
   }
+  // 'Download all photos' (F8, D26): every full photo (never the thumbnails or outline masks), oldest date first, in
+  // one zip (assets/js/zip-store.js: stored, not compressed, as JPEGs already are). Files are fetched one at a time
+  // through fresh signed links, 100 paths per signing call; each one goes into a Blob as soon as it's added, so the
+  // photos aren't held twice in memory. Progress is in a role=status line; a failure says so and the button works again.
+  var ZIP = { busy: false, msg: "", err: "" };
+  function zipLine(msg, err) {
+    ZIP.msg = msg; ZIP.err = err || "";
+    var box = root.querySelector(".pp-zipbox"); if (!box) return;
+    box.querySelector(".pp-zipst").textContent = msg;
+    var e = box.querySelector(".pf-err");
+    if (ZIP.err && !e) { e = document.createElement("p"); e.className = "pf-err"; e.setAttribute("role", "alert"); box.appendChild(e); }
+    if (e) { if (ZIP.err) e.textContent = ZIP.err; else e.remove(); }
+    var b = box.querySelector("[data-act=zip]"); if (ZIP.busy) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+  }
+  function exportAll() {
+    if (ZIP.busy) return;
+    var items = [];
+    S.sessions.forEach(function (sess) {
+      ANGLES.forEach(function (a) { var p = photo(sess.id, a[0]); if (p && p.path) items.push({ path: p.path, name: "progress-" + sess.taken_on + "-" + a[0] + ".jpg", day: sess.taken_on }); });
+    });
+    if (!items.length) return;
+    if (!window.BMZip || typeof Blob !== "function") { zipLine("", COPY.zipFail); return; }
+    ZIP.busy = true; zipLine("Preparing 1 of " + items.length + "\u2026");
+    var parts = [], z = window.BMZip.writer(function (u8) { parts.push(new Blob([u8])); });
+    var links = {};
+    function sign(from) {
+      var batch = items.slice(from, from + 100).map(function (it) { return it.path; });
+      return client().then(function (c) { return bucket(c).createSignedUrls(batch, 600); }).then(function (r) {
+        if (r.error) throw r.error;
+        (r.data || []).forEach(function (x) { if (x.signedUrl) links[x.path] = x.signedUrl; });
+      });
+    }
+    function one(i) {
+      if (i >= items.length) return Promise.resolve();
+      var it = items[i];
+      zipLine("Preparing " + (i + 1) + " of " + items.length + "\u2026");
+      return (i % 100 === 0 ? sign(i) : Promise.resolve()).then(function () {
+        if (!links[it.path]) throw new Error("no link");
+        return fetch(links[it.path]);
+      }).then(function (r) { if (!r.ok) throw new Error("fetch " + r.status); return r.arrayBuffer(); }).then(function (buf) {
+        var d = it.day.split("-");
+        z.add(it.name, new Uint8Array(buf), new Date(+d[0], +d[1] - 1, +d[2], 12, 0, 0));
+        links[it.path] = null;
+        return one(i + 1);
+      });
+    }
+    one(0).then(function () {
+      z.finish();
+      var blob = new Blob(parts, { type: "application/zip" }), u = URL.createObjectURL(blob), a = document.createElement("a");
+      parts = [];
+      a.href = u; a.download = "bodymath-progress-photos-" + today() + ".zip"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      ZIP.busy = false; zipLine(COPY.zipDone(items.length));
+    }).catch(function () {
+      parts = []; ZIP.busy = false; zipLine("", COPY.zipFail);
+    });
+  }
   function saveDate() {
     var d = S.sd, sess = sessionById(S.sel), nd = d.date || sess.taken_on;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nd) || nd > today() || nd < "2000-01-01") { d.err = "Pick a date up to today."; renderSheet(); return; }
@@ -821,7 +911,12 @@
           return client().then(function (c) {
             return bucket(c).upload(path, blob, { contentType: "image/png", upsert: false }).then(function (u) {
               if (u.error) throw u.error;
-              return c.from("progress_photos").update({ mask_path: path }).eq("id", p.id).then(function (r) { if (r.error) throw r.error; p.mask_path = path; });
+              // the database refused the row update: nothing names the mask just uploaded, so it's removed (with the
+              // retries). Without a clear answer the update may have committed; an unnamed mask then goes with the reconcile.
+              return c.from("progress_photos").update({ mask_path: path }).eq("id", p.id).then(function (r) {
+                if (r.error) { var e = failed(r); if (rolledBack(e)) removeFiles(c, A.user().id, [path]); throw e; }
+                p.mask_path = path;
+              });
             });
           });
         },
@@ -901,6 +996,7 @@
       case "adj-save": saveAdjust(); return;
       case "adj-reset": S.adjust.x = S.adjust.y = S.adjust.r = 0; S.adjust.s = 1; applyAdjust(); renderSheet(); return;
       case "m-download": download(); return;
+      case "zip": exportAll(); return;
       case "m-replace": closeSheet(true); openSheet("add-replace"); replaceChoice(); return;
       case "m-del-photo": openSheet("delete", { what: "photo" }); return;
       case "m-del-session": openSheet("delete", { what: "session" }); return;
@@ -974,10 +1070,15 @@
   }
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('[data-act="reload"]'); if (b) { S.state = "loading"; render(); load().then(render, fail); } });
   function fail() { S.state = "error"; render(); }
+  // /progress-photos/#pp-zip (the Settings link to 'Download all photos'): once the page is drawn, go to the button
+  function toZip() {
+    var b = location.hash === "#pp-zip" && document.getElementById("pp-zip");
+    if (b) { b.scrollIntoView({ block: "center" }); b.focus({ preventScroll: true }); }
+  }
 
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== S.lastUser) { urls = {}; S.state = "loading"; render(); load().then(render, fail); }
+    if (uid && uid !== S.lastUser) { urls = {}; S.state = "loading"; render(); load().then(function () { render(); toZip(); }, fail); }
     if (!uid) { urls = {}; S.sessions = []; S.photos = []; S.state = "loading"; }            // account-scoped data never outlives the account
     S.lastUser = uid;
     if (!uid || S.state !== "loading") render();
