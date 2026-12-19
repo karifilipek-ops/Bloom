@@ -1191,6 +1191,8 @@
     mountSignIn: mountSignIn,                            // the only sign-in UI (menu, save sheet, profile panels, weight)
     emailCode: emailCode,                                // a 6-digit code by email (never a link)
     verifyCode: verifyCode,
+    supabaseUrl: SUPABASE_URL,                           // the project this page talks to (photos upload to Storage with fetch)
+    publishableKey: SUPABASE_KEY,                        // public by design, like the constant above
     signIn: googleSignIn,
     copyLink: copyLink,
     toast: toast,

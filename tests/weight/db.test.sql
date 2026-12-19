@@ -29,7 +29,7 @@ begin
     execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
   end if;
   if to_regclass('public.photo_consents') is not null then
-    execute 'insert into public.photo_consents (user_id) values ($1) on conflict do nothing' using u;
+    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;   -- version is required (the client writes BMLegal.POLICY_VERSION)
   end if;
 end $$;
 
