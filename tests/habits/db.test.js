@@ -176,6 +176,14 @@ function habitsAccessCases() {
     clientKeys = [...CLIENT_FUNCTIONS].sort().join(",");
   o += (callKeys === clientKeys ? "t" : "f") + "|coverage: the mode matrix has a call for every client function, each raising habits unavailable outside the mode unless it only answers about access" + (callKeys === clientKeys ? "" : " (" + callKeys + " vs " + clientKeys + ")") + "\n";
   o += (fromBlock === CLIENT_FUNCTIONS.map((f) => f.replace(/\s+/g, "")).sort().join(",") ? "t" : "f") + "|grants: the closing grants block's client list equals the test's expected list\n";
+  // every Habits file after 20261220000900 ends with a word-for-word copy of its closing grants block
+  {
+    const closing = (f) => { const s = read(f), i = s.indexOf("-- Closing grants"); return i < 0 ? null : s.slice(s.lastIndexOf("\n-- ====", i)).trimEnd(); };
+    const want = closing("supabase/migrations/20261220000900_habits_ops.sql");
+    const later = shapes.migrationFiles().filter((f) => /_habits(_[a-z_]+)?\.sql$/.test(f) && f > "supabase/migrations/20261220000900_habits_ops.sql");
+    const bad = later.filter((f) => closing(f) !== want || !read(f).trimEnd().endsWith(want));
+    o += (want && later.length >= 1 && !bad.length ? "t" : "f") + "|grants: every later Habits file (" + later.map((f) => f.replace(/^.*\//, "")).join(", ") + ") ends with the closing grants block of 20261220000900" + (bad.length ? " (differs: " + bad.join(", ") + ")" : "") + "\n";
+  }
   // (1) twice on a fresh unmarked stub, on one marked production and on one marked staging: the second run changes nothing
   const twice = [
     ["unmarked", shapes.production(), MIG],
