@@ -4,7 +4,9 @@
 //   z.add("progress-2026-12-01-front.jpg", bytes, date);   // bytes: Uint8Array; date: a Date (local time), optional
 //   var chunks = z.finish();                 // Uint8Arrays in order (empty when a sink was given): new Blob(chunks)
 // Names are UTF-8 (flag bit 11). Dates are DOS local date and time (2-second steps, years 1980 to 2107).
-// No zip64: up to 65,535 entries and 4 GB in total, far above the photo limits.
+// No zip64: up to 65,535 entries and 4 GB in total. That covers the 10,000-file limit, but not the full 5 GB storage
+// limit (C36): an account holding more than about 4 GB of full photos gets the export's error line, not a zip.
+// In practice a phone runs out of memory for one Blob well before that.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.BMZip = factory();

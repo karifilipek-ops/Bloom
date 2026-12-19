@@ -284,6 +284,21 @@ console.log("7. photos/sweep: the daily clean-up (CRON_SECRET bearer, 8-second b
       ok(p.files.size === 2000, "the rest waits for the next run (2000 files left)");
     } finally { lib.deps.now = now0; }
   }
+  // a call that hangs is cut off before the function's 15 s limit, so the run always answers
+  {
+    setEnv(LIVE); const L = (sweep && sweep.limits) || {}; const f0 = lib.deps.fetch, hard0 = L.hard; L.hard = 300;
+    const keep = setTimeout(() => {}, 5000);   // without a limit the call would hang forever: keep the test process alive meanwhile
+    let aborted = false;
+    lib.deps.fetch = async (url, o = {}) => {
+      if (String(url).includes("/rpc/photo_orphans")) return new Response(JSON.stringify([{ name: A + "/x.jpg" }]), { status: 200, headers: { "content-type": "application/json" } });
+      return new Promise((res, rej) => { if (o.signal) o.signal.addEventListener("abort", () => { aborted = true; rej(o.signal.reason || new Error("aborted")); }); });
+    };
+    try {
+      const t0 = Date.now(); const r = await quiet(() => cron({ secret: CRON })); const ms = Date.now() - t0;
+      ok(r.status === 200 && r.body && r.body.done === false && r.body.removed === 0 && aborted && ms < 3000,
+        "a Storage DELETE that hangs is cut off at the hard limit: 200 {done:false} instead of running past maxDuration (" + JSON.stringify(r.body) + ", " + ms + " ms)");
+    } finally { lib.deps.fetch = f0; L.hard = hard0; clearTimeout(keep); }
+  }
   // failures
   {
     setEnv(LIVE); const p = project({ files: ghostFiles(3), orphans: ghostFiles(3), plan: { orphans: [{ status: 500, body: { message: "db down" } }] } });

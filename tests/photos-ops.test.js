@@ -17,6 +17,7 @@ try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { if (process.env.CI || pr
 
 let pass = 0, fail = 0; const report = (ok, m) => { if (ok) pass++; else fail++; console.log((ok ? "  ok   " : "  FAIL ") + m); };
 const psql = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
+const psqlNoStop = (db, sql) => asPg(["psql", "-q", "-X", "-tA", db], sql);   // psql's default: carries on after an error
 const q1 = (db, sql) => asPg(["psql", "-tAX", db, "-c", sql]).trim();
 const errOf = (fn) => { try { fn(); return ""; } catch (e) { return String(e.stderr || e.message); } };
 const ENABLE = read("supabase/ops/photos_sweep_enable.sql"), DISABLE = read("supabase/ops/photos_sweep_disable.sql");
@@ -67,6 +68,11 @@ try {
     const e1 = errOf(() => psql(db, ENABLE)), e2 = errOf(() => psql(db, DISABLE));
     report(want.test(e1) && q1(db, JOBS) === "0" && q1(db, "select count(*) from net.calls") === "0", "enable refuses " + label + "; no job is scheduled");
     report(want.test(e2), "disable refuses " + label + " too");
+  }
+  {
+    const db = fresh("prodnostop", MARKER("production") + "\n" + SECRETS(BYPASS));
+    try { psqlNoStop(db, ENABLE); } catch (e) {}
+    report(q1(db, JOBS) === "0" && q1(db, "select count(*) from net.calls") === "0", "run WITHOUT ON_ERROR_STOP on a 'production'-marked database, enable still schedules nothing");
   }
   {
     const db = fresh("prodjob", MARKER("production") + "\n" + SECRETS(BYPASS) + "\nselect cron.schedule('photos-sweep', '0 0 * * *', 'select 1');");

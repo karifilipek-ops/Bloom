@@ -78,20 +78,34 @@ async function check(b, n, label) {
     console.log("2. 37 dates x 3 angles: 111 photos, signed in batches of at most 100");
     await check(b, 37, "111 photos");
 
-    console.log("3. A failed fetch: an error line, the button works again, and the next try downloads");
+    console.log("3. A photo that fails twice (the first try and its retry): an error line, the button works again, and the next try downloads");
     {
       const db = seeded(2);
       const { ctx, p, errors } = await H.open(b, { db, path: "/progress-photos/", wait: 2600 });
-      db.failNext["storage-download"] = { skip: 2, fail: 1 };
+      db.failNext["storage-download"] = { skip: 2, fail: 2 };
       let downloads = 0; p.on("download", () => downloads++);
       await p.click(".pp-foot [data-act=zip]"); await sleep(2500);
       const errText = await text(p, ".pp-zipbox .pf-err");
-      ok(errText === "Couldn’t prepare your photos. Check your connection and try again." && downloads === 0, "the third photo's fetch fails: '" + errText + "', no download");
+      ok(errText === "Couldn’t prepare your photos. Check your connection and try again." && downloads === 0, "the third photo's fetch fails, and fails again on a fresh link: '" + errText + "', no download");
       ok((await p.getAttribute(".pp-zipbox .pf-err", "role")) === "alert" && (await p.getAttribute(".pp-foot [data-act=zip]", "aria-disabled")) === null, "the error line is role=alert and the button is usable again");
       const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.click(".pp-foot [data-act=zip]")]);
       const entries = readZip(fs.readFileSync(await dl.path()));
       ok(entries.length === 6 && (await p.locator(".pp-zipbox .pf-err").count()) === 0, "trying again downloads all 6 and the error line goes");
       ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
+
+    console.log("3b. A photo that fails once is fetched again on a fresh link: the export still completes");
+    {
+      const db = seeded(2);
+      const { ctx, p, errors } = await H.open(b, { db, path: "/progress-photos/", wait: 2600 });
+      db.failNext["storage-download"] = { skip: 2, fail: 1 };
+      const signs0 = db.log.filter((l) => /^POST .*\/object\/sign\//.test(l)).length;
+      const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.click(".pp-foot [data-act=zip]")]);
+      const entries = readZip(fs.readFileSync(await dl.path()));
+      const signs = db.log.filter((l) => /^POST .*\/object\/sign\//.test(l)).length - signs0;
+      ok(entries.length === 6 && (await p.locator(".pp-zipbox .pf-err").count()) === 0 && signs >= 2, "one failed download is retried on a freshly signed link: all 6 photos in the zip, no error (" + entries.length + " entries, " + signs + " signing calls)");
+      ok(!errors.length, "3b: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close();
     }
 

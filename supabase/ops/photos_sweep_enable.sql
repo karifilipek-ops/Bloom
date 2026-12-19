@@ -19,9 +19,11 @@
 -- "Authorization: Bearer <CRON_SECRET>" (and the bypass header). Safe to run again: the job is replaced, never doubled.
 -- Undo: supabase/ops/photos_sweep_disable.sql.
 
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
+-- Everything below is ONE statement, so a refusal (wrong project, missing Vault secrets) changes nothing even when
+-- the script is run without ON_ERROR_STOP: no extension is created and no job is scheduled.
+do $enable$
 begin
+  -- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md).
   if to_regclass('bm_private.environment') is null then
     if to_regclass('public.profiles') is not null then
       raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
@@ -30,17 +32,12 @@ begin
   elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
     raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
   end if;
-end $x5a$;
 
--- pg_cron and pg_net (Supabase: Database -> Extensions); created here when missing
-do $ext$
-begin
+  -- pg_cron and pg_net (Supabase: Database -> Extensions); created here when missing
   if to_regnamespace('cron') is null then create extension pg_cron; end if;
   if to_regnamespace('net') is null then create extension pg_net; end if;
-end $ext$;
 
-do $need$
-begin
+  -- the three Vault secrets
   if to_regclass('vault.decrypted_secrets') is null then
     raise exception 'Vault is not available on this project. Nothing changed.';
   end if;
@@ -54,11 +51,9 @@ begin
   if not exists (select 1 from vault.decrypted_secrets where name = 'photos_sweep_cron_secret' and length(decrypted_secret) >= 16) then
     raise exception 'photos_sweep_cron_secret must be the CRON_SECRET value from Vercel (Preview). Nothing changed.';
   end if;
-end $need$;
 
-select cron.unschedule(jobid) from cron.job where jobname = 'photos-sweep';
-
-select cron.schedule('photos-sweep', '17 4 * * *', $job$
+  perform cron.unschedule(jobid) from cron.job where jobname = 'photos-sweep';
+  perform cron.schedule('photos-sweep', '17 4 * * *', $job$
   select net.http_post(
     url := rtrim((select decrypted_secret from vault.decrypted_secrets where name = 'photos_sweep_url'), '/') || '/api/photos/sweep',
     headers := jsonb_strip_nulls(jsonb_build_object(
@@ -68,5 +63,6 @@ select cron.schedule('photos-sweep', '17 4 * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 20000)
 $job$);
+end $enable$;
 
 select jobname, schedule, active from cron.job where jobname = 'photos-sweep';

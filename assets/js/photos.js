@@ -815,14 +815,32 @@
         (r.data || []).forEach(function (x) { if (x.signedUrl) links[x.path] = x.signedUrl; });
       });
     }
+    var signedAt = {};
+    function sign2(from) { return sign(from).then(function () { var t = Date.now(); items.slice(from, from + 100).forEach(function (x) { signedAt[x.path] = t; }); }); }
+    // one full photo: its link is signed again when it's missing or more than 8 minutes old (links last 10), and a
+    // failed or stalled download (60 s) is tried once more on a fresh link before the export gives up
+    function getFile(i, again) {
+      var it = items[i];
+      var stale = !links[it.path] || !(Date.now() - (signedAt[it.path] || 0) < 480000);
+      return (stale ? sign2(i) : Promise.resolve()).then(function () {
+        if (!links[it.path]) throw new Error("no link");
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : 0;
+        return fetch(links[it.path], ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+          if (!r.ok) throw new Error("fetch " + r.status);
+          return r.arrayBuffer();
+        }).then(function (b) { clearTimeout(timer); return b; }, function (e) { clearTimeout(timer); throw e; });
+      }).catch(function (e) {
+        if (again) throw e;
+        links[it.path] = null;
+        return getFile(i, true);
+      });
+    }
     function one(i) {
       if (i >= items.length) return Promise.resolve();
       var it = items[i];
       zipLine("Preparing " + (i + 1) + " of " + items.length + "\u2026");
-      return (i % 100 === 0 ? sign(i) : Promise.resolve()).then(function () {
-        if (!links[it.path]) throw new Error("no link");
-        return fetch(links[it.path]);
-      }).then(function (r) { if (!r.ok) throw new Error("fetch " + r.status); return r.arrayBuffer(); }).then(function (buf) {
+      return (i % 100 === 0 ? sign2(i) : Promise.resolve()).then(function () { return getFile(i, false); }).then(function (buf) {
         var d = it.day.split("-");
         z.add(it.name, new Uint8Array(buf), new Date(+d[0], +d[1] - 1, +d[2], 12, 0, 0));
         links[it.path] = null;
