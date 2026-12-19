@@ -675,6 +675,9 @@ function contrast(fg, bg) {
         ok(!/remind/i.test(txt) && !(await p.locator(".hb-switch[role=switch], .hb-remind, .hb-preview").count()), width + ": no reminder text or control on " + name + (/remind/i.test(txt) ? " (found: " + txt.match(/.{0,40}remind.{0,40}/i)[0] + ")" : ""));
       }
       ok(/Skipping a day doesn.t count against you\. It isn.t a completion\./.test(await p.textContent("#habits")), width + ": the pending-day line says skipping doesn't count, nothing about reminders");
+      await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(300);
+      const ask = await p.textContent("#habits");
+      ok(/Archive .Read.\?/.test(ask) && !/remind/i.test(ask), width + ": the archive confirm says nothing about reminders");
       const subs = await p.evaluate(async () => { const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription())); return { n: regs.length, subs: s.filter(Boolean).length }; });
       ok(subs.subs === 0 && subs.n === 0, width + ": no service worker registered for push and no push subscription " + JSON.stringify(subs));
       ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");

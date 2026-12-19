@@ -631,7 +631,7 @@
     if (S.formErr) main += '<p class="hb-fielderr" role="alert">' + esc(S.formErr) + "</p>";
     main += '<div class="hb-formfoot"><button type="submit" class="hb-btn wide' + (S.saving ? " hb-busy" : "") + '">' + esc(primary) + " " + icon(editing ? "check" : "plus", 20) + "</button></div>";
     if (editing) main += S.archiveAsk
-      ? '<div class="hb-card"><p style="margin:0 0 12px">Archive &ldquo;' + esc(h.name) + "&rdquo;? It stops from tomorrow and its reminders stop now. Its history stays.</p><button type=\"button\" class=\"hb-btn2 danger\" data-act=\"archive-yes\">Archive</button> <button type=\"button\" class=\"hb-link\" data-act=\"archive-no\">Cancel</button></div>"
+      ? '<div class="hb-card"><p style="margin:0 0 12px">Archive &ldquo;' + esc(h.name) + "&rdquo;? It stops from tomorrow" + (pushOn() ? " and its reminders stop now" : "") + ". Its history stays.</p><button type=\"button\" class=\"hb-btn2 danger\" data-act=\"archive-yes\">Archive</button> <button type=\"button\" class=\"hb-link\" data-act=\"archive-no\">Cancel</button></div>"
       : '<button type="button" class="hb-btn2 danger" data-act="archive">Archive habit</button>';
     main += "</form>";
     shell(editing ? "edit" : "new", main, null);
