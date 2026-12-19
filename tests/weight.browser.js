@@ -1209,6 +1209,24 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("23. The footer's @trainbloom handle (A4): Midnight Ink, underlined on hover, and axe finds no contrast issue in it");
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    for (const path of ["/trending-weight-tracker/", "/", "/protein-calculator-1/"]) {
+      await p.goto(m.BASE + path); await sleep(1800);
+      const h = await p.$eval(".site-footer .by-ig", (e) => { const c = getComputedStyle(e); return { colour: c.color, deco: c.textDecorationLine }; }).catch(() => null);
+      ok(h && h.colour === "rgb(29, 27, 46)" && h.deco === "none", path + ": the handle is Midnight Ink, not underlined at rest (" + JSON.stringify(h) + ")");
+      await p.hover(".site-footer .by-ig"); await sleep(100);
+      const hv = await p.$eval(".site-footer .by-ig", (e) => getComputedStyle(e).textDecorationLine).catch(() => null);
+      ok(hv === "underline", path + ": hovering the handle underlines it (" + hv + ")");
+      if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: require("fs").readFileSync(require.resolve("axe-core/axe.min.js"), "utf8") });
+      const v = await p.evaluate(() => window.axe.run(document.querySelector(".site-footer .by-ig"), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => ({ v: r.violations.length, pass: r.passes.reduce((n, x) => n + x.nodes.length, 0) })));
+      ok(v.v === 0 && v.pass > 0, path + ": axe color-contrast passes on the handle (" + JSON.stringify(v) + ")");
+    }
+    ok(!m.errors.length, "handle: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
