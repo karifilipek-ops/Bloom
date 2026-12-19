@@ -98,6 +98,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-seg { display: flex; gap: 4px; padding: 4px; background: #dfe1f3; border-radius: 12px; }
 .mb-seg button { flex: 1; min-height: 44px; border: 0; background: none; border-radius: 9px; font-family: var(--vt-native); font-size: 20px; letter-spacing: .05em; color: var(--mb-muted); cursor: pointer; }
 .mb-seg button[aria-pressed="true"] { background: #fff; color: var(--mb-ink); box-shadow: 0 2px 0 #c9cbe6; }
+.mb-seg button[aria-disabled="true"] { cursor: progress; }   /* saving: the switch waits for the answer */
 .mb-seg.mb-small button { min-height: 40px; font-size: 18px; padding: 0 12px; }
 /* 48px tap areas with the same look: an invisible box around the small lb/kg switch (lb reaches left, kg right, so they
    never overlap) and around 'Delete account' / 'Delete this result' */
