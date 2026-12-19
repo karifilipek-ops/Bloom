@@ -4,8 +4,9 @@ const { randomUUID } = require("crypto"), HL = require("../assets/js/habits/logi
 const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview.supabase.co", STAGING_KEY = "sb-bmreview-auth-token";
 // the policy version every consent write stores (assets/js/legal.js is its one source)
 const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
-// health tables (the consent trigger's list); profiles count only when a weight-goal column is set
-const HEALTH = ["saved_results", "weight_log", "body_measurements", "progress_photo_sessions", "progress_photos", "habits"], GOAL_COLS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
+// health tables the harness serves (the consent trigger's list, less the photo tables: those live on
+// tests/fake-supabase.js, F12); profiles count only when a weight-goal column is set
+const HEALTH = ["saved_results", "weight_log", "body_measurements", "habits"], GOAL_COLS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
 // The consent trigger's rule, in small (supabase/migrations/20261220000200_consent.sql): does writing these rows need
 // consent? Health tables: every insert and every edit (PATCH), except an insert into saved_results of a client_id
 // this account already has (an idempotent retry). profiles: only a weight-goal column set to a new non-null value

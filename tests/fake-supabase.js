@@ -27,11 +27,10 @@
 //                       photo_consents row). Inserts and edits (PATCH) both count, as the trigger's BEFORE INSERT OR
 //                       UPDATE; a profiles write passes when its goal values are unchanged or cleared, and a saved
 //                       result already stored (same client_id) passes. Default: consent given, nothing is checked,
-//                       the signed-in account gets a health_consents row at the current policy version
-//                       (POLICY_VERSION, assets/js/legal.js) on its first table request (once: a withdrawal stays),
-//                       and a read of photo_consents for an account without a row answers one current row
-//                       ({ user_id, version: POLICY_VERSION }, not stored in db.tables), so the photos page's consent
-//                       check (F10) sees consent given too.
+//                       and a read of health_consents or photo_consents for an account without a row answers one
+//                       current row ({ user_id, version: POLICY_VERSION from assets/js/legal.js }, not stored in
+//                       db.tables), so BMAuth's health check and the photos page's consent check (F10) see consent
+//                       given too, until the page writes that table (then it answers as stored: a withdrawal stays).
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -88,9 +87,8 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
-// the consent records (C9, C29): photo_consents reads one current row by default (see consent above); health_consents
-// gets a stored row instead (seeded on the first request, so a withdrawal stays withdrawn)
-const CONSENT_TABLES = ["photo_consents"];
+// the consent records (C9, C29): each reads one current row by default (see consent above)
+const CONSENT_TABLES = ["health_consents", "photo_consents"];
 // profiles is gated only when a write sets a weight-goal column to a new non-null value (C9; the trigger's goal_cols)
 const GOAL_COLUMNS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
@@ -135,7 +133,7 @@ function makeDb(seed = {}) {
     files, xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), delay: Object.assign({}, seed.delay || {}), log: [], unanswered: [],
     maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null, uploads: [],
     member: seed.member, tester: seed.tester, consent: seed.consent === false ? false : true, photosLive: seed.photosLive,
-    usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set() };
+    usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set(), consentTouched: new Set() };
   db.idle = async () => { while (db.pending.size) await Promise.allSettled([...db.pending]); };
   return db;
 }
@@ -389,10 +387,6 @@ async function route(db, uid, r) {
   // members mode: reads, updates and deletes see no rows (the restrictive policy's USING), inserts fail its WITH CHECK
   const hidden = denied && MEMBERS_ONLY.includes(t);
   if (hidden && m === "POST") return rls(t);
-  if (db.consent !== false && !db.consentSeeded) {       // consent given by default (once: a withdrawal stays withdrawn)
-    db.consentSeeded = true;
-    if (!db.tables.health_consents.some((x) => x.user_id === uid)) db.tables.health_consents.push({ id: "hc-" + uid, user_id: uid, version: POLICY_VERSION, consented_at: new Date().toISOString() });
-  }
   let body = raw;
   // the consent trigger, in small (consent: false): a write that needsConsent() answers 400 P0001 consent_required
   // while the account has no health_consents row (photo rows: also no photo_consents row); null: it may go ahead
@@ -413,8 +407,11 @@ async function route(db, uid, r) {
     }
   }
   const now = () => new Date().toISOString();
-  // consent given (the default): an account without a consent row reads one current row, never stored
-  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid);
+  // consent given (the default): an account without a consent row reads one current row, never stored, until the
+  // page writes that table itself (a record or a withdrawal: from then on the table answers as stored, so a withdrawal
+  // stays withdrawn)
+  if (m !== "GET" && m !== "HEAD" && CONSENT_TABLES.includes(t)) db.consentTouched.add(t + ":" + uid);
+  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid) && !db.consentTouched.has(t + ":" + uid);
   const rowsIn = given ? db.tables[t].concat([{ user_id: uid, version: POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" }]) : db.tables[t];
   const out = PG.handle({ method: m, url, headers, body }, rowsIn, {
     table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,
