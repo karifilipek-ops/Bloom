@@ -1,0 +1,62 @@
+// The Habits rollout is written down in an order that can be run (H7): the 'Habits rollout' section of
+// docs/launch-runbook.md (the one runbook; docs/habits-launch.md never exists).
+//   node tests/habits/launch-doc.test.js
+"use strict";
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, "..", "..");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+
+const file = path.join(ROOT, "docs/launch-runbook.md");
+const doc = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+ok(!!doc, "docs/launch-runbook.md exists");
+ok(!fs.existsSync(path.join(ROOT, "docs/habits-launch.md")), "there is no docs/habits-launch.md (the runbook is the only one)");
+ok(/^\/?docs\/?$/m.test(fs.readFileSync(path.join(ROOT, ".vercelignore"), "utf8")), "docs/ is kept out of deploys (.vercelignore)");
+
+const start = doc.search(/^## Habits rollout\s*$/m);
+ok(start >= 0, "the runbook has a '## Habits rollout' section");
+const rest = start >= 0 ? doc.slice(start + 1) : "";
+const end = rest.search(/^## /m);
+const sec = start >= 0 ? doc.slice(start, end >= 0 ? start + 1 + end : undefined) : "";
+
+// the numbered steps, in order: "N. **Title.** ..." up to the next step or sub-heading
+const steps = [];
+sec.replace(/^(\d+)\. ([\s\S]*?)(?=^\d+\. |^### |(?![\s\S]))/gm, (all, n, body) => { steps.push({ n: +n, body }); return all; });
+ok(steps.length >= 8 && steps.every((s, i) => s.n === i + 1), "numbered steps 1.." + steps.length + " with no gaps");
+const at = (re) => steps.findIndex((s) => re.test(s.body));
+const order = [
+  ["the staging marker and setup-all", /setup-all\.sql/],
+  ["enable pg_cron on production", /pg_cron/],
+  ["the production migrations", /supabase db push/],
+  ["the production environment (HABITS_MODE=live)", /HABITS_MODE=live/],
+  ["the launch deploy", /launch deploy/i],
+  ["/api/health", /\/api\/health/],
+  ["mode='testers'", /mode='testers'/],
+  ["privacy sign-off", /sign-off/i],
+  ["mode='everyone'", /mode='everyone'/],
+];
+const idx = order.map(([name, re]) => [name, at(re)]);
+ok(idx.every(([, i]) => i >= 0), "every stage is a step: " + idx.map(([n, i]) => n + "=" + (i + 1)).join(", "));
+ok(idx.every(([, i], k) => k === 0 || i >= idx[k - 1][1]), "the stages come in the rollout order");
+const mig = at(/supabase db push/);
+ok(mig >= 0 && /supabase db push[\s\S]*insert into bm_private\.environment values \(true,'production'\)/.test(steps[mig].body), "the production marker is inserted right after the migrations (same step, after db push)");
+ok(steps.slice(0, mig).every((s) => !/values \(true,'production'\)/.test(s.body)), "no production marker before the migrations");
+const launch = at(/launch deploy/i), testers = at(/mode='testers'/), everyone = at(/mode='everyone'/);
+ok(launch >= 0 && testers > launch, "the launch deploy comes before mode='testers'");
+ok(launch >= 0 && /mode still `off`|mode is still 'off'|still `off`/.test(steps[launch].body), "the launch deploy ships while the database mode is still off");
+for (const [name, i] of [["launch deploy", launch], ["testers", testers]]) {
+  const b = i >= 0 ? steps[i].body : "";
+  ok(/signed out/i.test(b) && /signed in/i.test(b), "the " + name + " checks name both signed-out and signed-in checks");
+}
+ok(launch >= 0 && /Habits isn.t available right now\./.test(steps[launch].body) && /\/habits\/demo\/ redirects to \/habits\//.test(steps[launch].body), "launch-deploy pass: 'Habits isn’t available right now.' and the demo redirect");
+ok(testers >= 0 && /Habits is open to a small group of testers right now\./.test(steps[testers].body) && /Habits isn.t on for this account yet/.test(steps[testers].body), "testers pass: the signed-out and non-tester copy");
+ok(everyone === steps.length - 1 && /no deploy/i.test(steps[everyone].body), "mode='everyone' is the last step and says no deploy");
+
+console.log("names");
+ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/health and OPS_HEALTH_SECRET");
+ok(!/HABITS_HEALTH_SECRET|bm_environment|\/api\/habits\/health/.test(sec), "never HABITS_HEALTH_SECRET, bm_environment or /api/habits/health");
+ok(/SUPABASE_URL/.test(sec) && /SUPABASE_SECRET_KEY/.test(sec), "the production credentials use the shared SUPABASE_* names");
+ok(/### Kill switch/.test(sec) && /update habit_config set mode='off'/.test(sec) && /5 minutes/.test(sec) && /new tab/.test(sec), "the kill switch: mode='off', the 5-minute bound, a new tab");
+
+console.log("\n" + pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);
