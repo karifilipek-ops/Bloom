@@ -636,6 +636,8 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
     // "Seed · Mine" (the seed's name prefix) and "Seed · Walk" (exactly one of the five seeded names, binary and daily)
     const MINE = "5eed0000-0000-0000-0000-0000000000a2", HWALK = "5eed0000-0000-0000-0000-0000000000a3";
     const PLACE = "5eed0000-0000-0000-0000-000000000003", DUP1 = "5eed0000-0000-0000-0000-000000000004", DUP2 = "5eed0000-0000-0000-0000-000000000005";
+    // LOW-1: an account with no time zone yet (no habit_settings row), one with 26 active habits and one with 96 in all
+    const NOTZ = "5eed0000-0000-0000-0000-000000000006", FULLA = "5eed0000-0000-0000-0000-000000000007", FULLT = "5eed0000-0000-0000-0000-000000000008";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], STAGING + `
 insert into auth.users (id, email, email_confirmed_at) values ('${ME}', 'Seed.Me@example.test', now()), ('${OTHER}', 'seed.other@example.test', now());
 insert into habit_settings (user_id, time_zone) values ('${ME}', 'Europe/Prague'), ('${OTHER}', 'America/New_York');
@@ -643,6 +645,12 @@ insert into habit_settings (user_id, time_zone) values ('${ME}', 'Europe/Prague'
 -- zone, so only the email lookup can stop the seed)
 insert into auth.users (id, email, email_confirmed_at) values ('${PLACE}', 'You@Example.com', now()), ('${DUP1}', 'dup@example.test', now()), ('${DUP2}', 'DUP@example.test', now());
 insert into habit_settings (user_id, time_zone) values ('${PLACE}', 'Europe/Prague'), ('${DUP1}', 'Europe/Prague'), ('${DUP2}', 'Europe/Prague');
+insert into auth.users (id, email, email_confirmed_at) values ('${NOTZ}', 'no.tz@example.test', now()), ('${FULLA}', 'full.active@example.test', now()), ('${FULLT}', 'full.total@example.test', now());
+insert into habit_settings (user_id, time_zone) values ('${FULLA}', 'Europe/Prague'), ('${FULLT}', 'Europe/Prague');
+insert into habits (user_id, name, kind, cadence, start_date) select '${FULLA}', 'Active ' || g, 'binary', 'daily', current_date - 10 from generate_series(1, 26) g;
+insert into habits (user_id, name, kind, cadence, start_date) select '${FULLT}', 'Active ' || g, 'binary', 'daily', current_date - 10 from generate_series(1, 20) g;
+insert into habits (user_id, name, kind, cadence, start_date, archived_at, archived_on)
+  select '${FULLT}', 'Archived ' || g, 'binary', 'daily', current_date - 10, now(), current_date - 1 from generate_series(1, 76) g;
 insert into habits (id, user_id, name, kind, cadence, start_date) values
   ('${OWN}', '${ME}', 'Stretch', 'binary', 'daily', habit_today_for('${ME}') - 10),
   ('${THEIRS}', '${OTHER}', 'Seed · not mine', 'binary', 'daily', habit_today_for('${OTHER}') - 10);
@@ -690,6 +698,16 @@ commit;`);
       const several = run(withEmail(p, "Dup@Example.test"));
       out += (/More than one account has the email "Dup@Example\.test"/.test(several) && one(SDB2, ALL) === all0 ? "t" : "f") +
         `|${f} with an email two accounts share (ignoring case) refuses (More than one account); nothing changed\n`;
+    }
+    // LOW-1: the seed's other refusals: no time zone yet, and no room under the limits (30 active, 100 in all)
+    {
+      const run = (email) => errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/seed_1500.sql", email)));
+      const notz = run("no.tz@example.test");
+      out += (/No time zone for this account yet/.test(notz) && one(SDB2, ALL) === all0 ? "t" : "f") + "|seed_1500 for an account with no time zone yet (no habit_settings row) refuses; nothing changed\n";
+      const active = run("full.active@example.test");
+      out += (/Not enough room for 5 more habits/.test(active) && one(SDB2, ALL) === all0 ? "t" : "f") + "|seed_1500 for an account with 26 active habits (5 more would pass 30) refuses; nothing changed\n";
+      const total = run("full.total@example.test");
+      out += (/Not enough room for 5 more habits/.test(total) && one(SDB2, ALL) === all0 ? "t" : "f") + "|seed_1500 for an account with 96 habits in all (20 active; 5 more would pass 100) refuses; nothing changed\n";
     }
     out += (/select id into strict u from auth\.users/.test(read("supabase/staging/habits/seed_1500.sql")) && /select id into strict u from auth\.users/.test(read("supabase/staging/habits/cleanup_1500.sql")) ? "t" : "f") +
       "|seed_1500 and cleanup_1500 look the account up with select … into strict\n";
