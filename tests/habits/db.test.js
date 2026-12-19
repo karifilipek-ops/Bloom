@@ -217,12 +217,12 @@ try {
     out += (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "t" : "f") + "|photos: on a server older than PostgreSQL 15 the migration stops with 'Needs PostgreSQL 15+' and creates nothing"
       + (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "" : " [" + err.split("\n")[0] + ", nothing created: " + left + "]") + "\n";
   } finally { asPg(["dropdb", VDB]); }
-  // the migration with no bm_private schema at all (the consent attach block is skipped), then with a consent helper
+  // the migration with no bm_private schema at all and no consent migration (the consent attach block is skipped), then with a consent helper
   // present (it is called, and its trigger lands on the three photo and measurement tables)
   const NDB = DB + "_phn";
   asPg(["createdb", NDB]);
   try {
-    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_members\.sql$/.test(f))));
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_consent\.sql$|_members\.sql$/.test(f))));
     const none = asPg(["psql", "-tAX", NDB, "-c", "select to_regnamespace('bm_private') is null and to_regclass('public.progress_photos') is not null and to_regclass('public.photo_consents') is not null"]).trim();
     out += (none === "t" ? "t" : "f") + "|photos: the migration applies with no bm_private schema (the guarded consent attach is skipped)\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], `create schema bm_private;
@@ -327,7 +327,7 @@ let pass = 0, fail = 0;
   const db4 = DB + "_prace";
   const U = "a1000000-0000-0000-0000-000000000001";
   asPg(["createdb", db4]);
-  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db4], shapes.production() + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now());`);
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db4], shapes.production() + CONSENT + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now()); select t_consent('${U}');`);
   const { spawn } = require("child_process");
   const run = (sql) => new Promise((res) => {
     const root0 = process.getuid && process.getuid() === 0;
