@@ -15,6 +15,9 @@
   var M = window.BMMembers, VIEW = new URLSearchParams(location.search).get("view") || "";
   var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false,
              impReadId: 0, reading: false, busy: null, impStop: false };
+  // "Or try it on this device first" was tapped (signed out, nothing saved yet): the log card instead of the landing,
+  // for the rest of this tab's visit
+  ui.local = false; try { ui.local = sessionStorage.getItem("bm.wtLocal") === "1"; } catch (e) {}
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
   var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
@@ -75,7 +78,7 @@
     }
     shownDay = today();                                  // the day this screen was drawn for (midnight rollover)
     ui.warned = null;                                    // a redraw drops the plausibility prompt (the next Save asks again)
-    LAND = S.mode === "local" && !S.entries.length;
+    LAND = S.mode === "local" && !S.entries.length && !ui.local;
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
     root.classList.toggle("wt-landing-m", LAND && !!M);
@@ -183,9 +186,17 @@
   }
 
   function whereNote() {
-    if (IN_APP) return '<div class="wt-where wt-inapp"><p>' + esc(C.inApp(APP)) + '</p><button type="button" class="pf-mini" data-act="copy">' + esc(C.copyLink) + "</button></div>";
-    if (S.mode === "local") return '<div class="wt-where"><p>' + esc(C.savedLocalSignIn) + ' <button type="button" class="pf-link" data-act="signin">' + esc(C.signInToKeep) + "</button></p></div>";
+    // inside an app's browser the warning comes first, then (saving on this device) what can happen to the data
+    if (IN_APP) return '<div class="wt-where wt-inapp"><p>' + esc(C.inApp(APP)) + '</p><button type="button" class="pf-mini" data-act="copy">' + esc(C.copyLink) + "</button></div>" +
+      (S.mode === "local" && !LAND ? storageNote() : "");
+    if (S.mode === "local") return storageNote();
     return "";
+  }
+
+  // saved on this device: browsers can clear it; sign in or export a CSV (both inline in the sentence)
+  function storageNote() {
+    return '<div class="wt-where wt-storage"><p>' + esc(C.storageRisk) + ' <button type="button" class="pf-link" data-act="signin">' + esc(C.storageRiskSignIn) + "</button>" +
+      esc(C.storageRiskOr) + '<button type="button" class="pf-link" data-act="export">' + esc(C.storageRiskExport) + "</button>" + esc(C.storageRiskEnd) + "</p></div>";
   }
 
   // a. demo (no data yet)
@@ -233,11 +244,11 @@
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
-      var how = "Sign in with Google";
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
       return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (IN_APP ? whereNote() : "") + card +
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
-        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">Free account required · ' + how + "</p></div>" +
+        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + esc(C.landCtaNoteFree) + "</p>" +
+        '<button type="button" class="mb-link mb-link--btn" data-act="try-local">' + esc(C.tryLocal) + "</button></div>" +
         '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
         C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>";
     }
@@ -806,6 +817,13 @@
       if (A.bindSignIn) A.bindSignIn(sh.el);
       return;
     }
+    if (act === "try-local") {                            // browser-only: straight to the open log card, nothing asked
+      ui.local = true; ui.logOpen = true; try { sessionStorage.setItem("bm.wtLocal", "1"); } catch (er) {}
+      render();
+      if (IN_APP) { window.scrollTo(0, 0); var wn = root.querySelector(".wt-inapp [data-act=copy]"); if (wn) wn.focus(); }   // the app-browser warning first
+      else { var tw = root.querySelector("#wt-weight"); if (tw) tw.focus(); }
+      return;
+    }
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
     if (act === "help") { helpSheet(); return; }
     if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
@@ -1001,11 +1019,9 @@
   });
   window.addEventListener("pageshow", onReturn);
   window.addEventListener("focus", onReturn);
-  // another tab of this browser saved weigh-ins (signed out): read them again and redraw softly
-  window.addEventListener("storage", function (e) {
-    if (!loaded || !A || S.mode !== "local" || (e.key !== "bm.weighins" && e.key !== "bm.weightSettings" && e.key !== null)) return;
-    S.open(A).then(function () { softWaiting = true; softRender(); });
-  });
+  // another tab of this browser saved weigh-ins (signed out): the store has read them again (its storage listener);
+  // redraw softly, so what is typed here stays
+  S.onChange = function () { if (!loaded || !A || S.mode !== "local") return; softWaiting = true; softRender(); };
   function onAuth() {
     if (!A.known()) return;
     var u = A.user(), uid = u ? u.id : null;

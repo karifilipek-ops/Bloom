@@ -593,6 +593,74 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("13. Without an account (W6): try it on this device, two tabs, the storage warning");
+  const RISK = "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit). Sign in to keep it, or export a CSV.";
+  const weightLogHits = (m) => m.log.filter((x) => /weight_log/.test(x.path || "")).length;
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    const note = (await p.textContent(".wt-ctanote").catch(() => "")).trim();
+    ok(note === "Free · Sign in to keep it on every device", "landing: the CTA note is 'Free · Sign in to keep it on every device' ('" + note + "')");
+    ok(!/account required/i.test(note) && !/google/i.test(note), "landing: the CTA note says neither 'account required' nor 'Google'");
+    const tl = p.locator(".wt-ctabox [data-act=try-local]");
+    ok(await tl.count() === 1 && (await tl.textContent()).trim() === "Or try it on this device first" && await tl.getAttribute("type") === "button",
+      "landing: 'Or try it on this device first' is a button under the CTA");
+    await tl.click(); await sleep(500);
+    ok(!(await p.locator(".wt-ctabox, .wt-example").count()) && await p.locator("#wt-weight").count() === 1, "one tap: the open log card, no landing");
+    ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-weight", "the weight field has focus");
+    await p.reload(); await sleep(2400);
+    ok(await p.locator("#wt-weight").count() === 1 && !(await p.locator(".wt-ctabox").count()), "reload before saving: still the log card (kept for this tab)");
+    await p.fill("#wt-weight", "200"); await p.click("form[data-form=log] button[type=submit]"); await sleep(700);
+    const l = await stored(p);
+    ok(l.length === 1 && l[0].weight === 200 && l[0].date === day(0), "save 200: localStorage bm.weighins has 1 entry (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
+    await p.reload(); await sleep(2400);
+    ok(await p.locator(".wt-trend").count() === 1 && await p.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "reload: local mode shows the trend card and the entry");
+    const risk = (await p.textContent(".wt-storage p").catch(() => "")).replace(/\s+/g, " ").trim();
+    ok(risk === RISK, "the storage warning, word for word ('" + risk + "')");
+    ok(!(await p.getByText("Saved on this device only.", { exact: true }).count()), "the old one-line 'Saved on this device only.' is gone");
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }), p.click(".wt-storage [data-act=export]")]);
+    const csv = require("fs").readFileSync(await dl.path(), "utf8");
+    ok(/\.csv$/.test(dl.suggestedFilename()) && csv.split("\n")[1].startsWith(day(0) + ",200,lb"), "its 'export a CSV' link downloads the weigh-in (" + dl.suggestedFilename() + ": " + JSON.stringify(csv.split("\n")[1]) + ")");
+    ok(await p.locator(".wt-storage [data-act=signin]").count() === 1, "and 'Sign in to keep it' is a button in the same sentence");
+    ok(weightLogHits(m) === 0, "no request reached weight_log (" + weightLogHits(m) + ")");
+    ok(!m.errors.length, "try it on this device: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // two tabs of one browser, both trying it on this device: B opens first, A saves day(1), then B saves day(0)
+    const m = await member(b, { signedIn: false, reduced: true }); const pB = m.page, errs = [];
+    await pB.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await pB.click("[data-act=try-local]"); await sleep(400);
+    const pA = await m.ctx.newPage(); pA.on("pageerror", (e) => errs.push(e.message));
+    await pA.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await pA.click("[data-act=try-local]"); await sleep(400);
+    await pB.fill("#wt-weight", "199.4"); await pB.fill("#wt-notetext", "typed in B"); await pB.click("#wt-notetext");
+    await pA.fill("#wt-date", day(1)); await pA.fill("#wt-weight", "201.2"); await pA.click("form[data-form=log] button[type=submit]"); await sleep(900);
+    const bNow = await pB.evaluate(() => ({ w: document.querySelector("#wt-weight").value, n: document.querySelector("#wt-notetext").value, f: document.activeElement && document.activeElement.id }));
+    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1, "tab B shows tab A's weigh-in after the storage event");
+    ok(bNow.w === "199.4" && bNow.n === "typed in B" && bNow.f === "wt-notetext", "tab B's typed weight and note survive the redraw, focus stays (" + JSON.stringify(bNow) + ")");
+    await pB.click("form[data-form=log] button[type=submit]"); await sleep(900);
+    const l = await stored(pB), dates = l.map((e) => e.date).sort();
+    ok(dates.length === 2 && dates[0] === day(1) && dates[1] === day(0), "localStorage has both weigh-ins (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
+    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1 && await pB.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "tab B shows both");
+    await sleep(500);
+    ok(await pA.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "and tab A shows tab B's weigh-in too");
+    ok(weightLogHits(m) === 0, "two tabs: no request reached weight_log");
+    ok(!m.errors.length && !errs.length, "two tabs: no page errors " + m.errors.concat(errs).join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // inside an app's browser: the app warning comes first, then the storage warning
+    const m = await member(b, { signedIn: false, reduced: true, ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0" }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await p.click("[data-act=try-local]"); await sleep(400);
+    const order = await p.evaluate(() => [...document.querySelectorAll(".wt-inapp, .wt-storage, .wt-log")].map((e) => e.classList.contains("wt-inapp") ? "inapp" : e.classList.contains("wt-storage") ? "storage" : "log"));
+    ok(order.join(",") === "inapp,storage,log", "in Instagram's browser: the app warning, then the storage warning, then the log card (" + order + ")");
+    ok(await p.evaluate(() => document.activeElement && document.activeElement.dataset.act) === "copy", "focus is on the warning's Copy link, not the weight field");
+    ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

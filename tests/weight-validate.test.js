@@ -145,5 +145,50 @@ console.log("W3. The charts' summaries (plan wording) and no dead prediction tab
   ok(!/wt-predtabs/.test(css) && !/wt-predtabs|dataset\.pred\b/.test(read("js/weight-tracker.js")), "no .wt-predtabs rule in assets/css and no data-pred handler in weight-tracker.js");
 }
 
-console.log(`\n${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+console.log("W6. Without an account: the copy (plan wording), local saves that keep another tab's, one storage listener");
+{
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", "assets", f), "utf8");
+  const win = {}; new Function("window", read("js/weight-copy.js"))(win);
+  const C = win.BM_WEIGHT_COPY;
+  ok(C.landCtaNoteFree === "Free · Sign in to keep it on every device" && !/account required|google/i.test(C.landCtaNoteFree), "the CTA note: 'Free · Sign in to keep it on every device' (no 'account required', no sign-in method)");
+  ok(C.tryLocal === "Or try it on this device first", "the try-it link: 'Or try it on this device first'");
+  ok(C.storageRisk + " " + C.storageRiskSignIn + C.storageRiskOr + C.storageRiskExport + C.storageRiskEnd ===
+    "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit). Sign in to keep it, or export a CSV.", "the storage warning's parts read as the plan's sentence");
+  const wt = read("js/weight-tracker.js"), ws = read("js/weight-store.js");
+  ok(!/Free account required|Sign in with Google/.test(wt), "weight-tracker.js no longer says 'Free account required' or 'Sign in with Google'");
+  const listeners = (src) => (src.match(/addEventListener\(\s*["']storage["']/g) || []).length;
+  ok(listeners(ws) === 1 && listeners(wt) === 0 && /S\.onChange\s*=/.test(wt), "one storage listener, in weight-store.js; weight-tracker.js sets S.onChange (" + listeners(ws) + " + " + listeners(wt) + ")");
+
+  // weight-store.js in a stub window: another tab writes to localStorage without this tab hearing about it yet
+  const vm = require("vm");
+  const mem = {}, heard = [];
+  const localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  const w = { addEventListener: (t, fn) => heard.push([t, fn]) };
+  vm.runInContext(read("js/weight-store.js"), vm.createContext({ window: w, localStorage, Promise, Date, Math, JSON, String, Array, Object }));
+  const S = w.BMWeightStore, e = (d, wt) => ({ date: d, weight: wt, unit: "lb", note: "", tags: [], edited: "2026-01-01T00:00:00Z" });
+  const dates = () => JSON.parse(mem["bm.weighins"] || "[]").map((x) => x.date).join(",");
+  mem["bm.weighins"] = JSON.stringify([e("2026-03-01", 200)]);
+  (async () => {
+    await S.open(null);
+    mem["bm.weighins"] = JSON.stringify([e("2026-03-01", 200), e("2026-03-02", 199)]);       // the other tab's save
+    await S.upsert(e("2026-03-03", 198));
+    ok(dates() === "2026-03-01,2026-03-02,2026-03-03" && S.entries.map((x) => x.date).join(",") === dates(), "upsert re-reads storage first: the other tab's weigh-in stays (" + dates() + ")");
+    mem["bm.weighins"] = JSON.stringify(JSON.parse(mem["bm.weighins"]).concat([e("2026-03-04", 197)]));
+    await S.remove("2026-03-01");
+    ok(dates() === "2026-03-02,2026-03-03,2026-03-04" && S.entries.length === 3, "remove re-reads storage first: the other tab's later weigh-in stays (" + dates() + ")");
+    const st = heard.filter((h) => h[0] === "storage");
+    let calls = 0; S.onChange = () => { calls++; };
+    mem["bm.weighins"] = JSON.stringify([e("2026-03-05", 196)]); mem["bm.weightSettings"] = JSON.stringify({ goal_mode: "lose" });
+    st[0][1]({ key: "unrelated" });
+    ok(st.length === 1 && calls === 0 && S.entries.length === 3, "the storage listener ignores other keys");
+    st[0][1]({ key: "bm.weighins" });
+    ok(calls === 1 && S.entries.length === 1 && S.entries[0].date === "2026-03-05" && S.settings.goal_mode === "lose", "bm.weighins changed in another tab: entries and settings read again, S.onChange called once");
+    st[0][1]({ key: "bm.weightSettings" }); st[0][1]({ key: null });
+    ok(calls === 3, "bm.weightSettings and a cleared storage (key null) also call S.onChange");
+    S.mode = "account"; st[0][1]({ key: "bm.weighins" });
+    ok(calls === 3, "signed in: another tab's local save is ignored");
+    console.log(`\n${pass} passed, ${fail} failed`);
+    process.exit(fail ? 1 : 0);
+  })().catch((er) => { console.error(er); process.exit(1); });
+}
+

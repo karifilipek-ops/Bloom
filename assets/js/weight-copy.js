@@ -52,8 +52,6 @@ window.BM_WEIGHT_COPY = {
   demoCaption: "The dots jump around. The trend line shows what’s really happening.",
 
   // where it's saved
-  savedLocalSignIn: "Saved on this device only.",
-  signInToKeep: "Sign in to keep it.",
   savedLocalOnly: "Saved on this device only.",
   inApp: function (app) { return "You’re in " + app + "’s browser. Weigh-ins saved here stay in " + app + " and won’t carry over. Open this page in Safari or Chrome instead."; },
   copyLink: "Copy link",
@@ -299,6 +297,20 @@ window.BM_WEIGHT_COPY = {
   seeAllWeighins: "See all weigh-ins",
   // NEW: waits for Tony's OK (W3)
   exampleSummary: function (s) { return "Example chart, not your data. " + s; },
+
+  // signed out: the landing's note under "Start tracking free", the way to try it without an account, and (saved on
+  // this device) what browsers can do to the data. The four storageRisk parts read as one sentence:
+  // storageRisk + " " + storageRiskSignIn + storageRiskOr + storageRiskExport + storageRiskEnd (the two links inline).
+  // W6 (plan wording, A8)
+  landCtaNoteFree: "Free · Sign in to keep it on every device",
+  // W6 (plan wording, A8)
+  tryLocal: "Or try it on this device first",
+  // W6 (plan wording, A8)
+  storageRisk: "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit).",
+  storageRiskSignIn: "Sign in to keep it",
+  storageRiskOr: ", or ",
+  storageRiskExport: "export a CSV",
+  storageRiskEnd: ".",
 
   // export
   exportCsv: "Export CSV",
