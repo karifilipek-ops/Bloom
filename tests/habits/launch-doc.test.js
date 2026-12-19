@@ -125,5 +125,31 @@ console.log("README");
   ok(!/Habits[^.\n]*\b(is|are) (now )?(launched|live for everyone)/i.test(caps + intro), "neither calls Habits launched");
 }
 
+{
+  // MED-2 (H5/H7): README's account of the API on the public hosts matches api/_lib/habits.mjs and api/habits/*.mjs:
+  // HABITS_MODE=off is 404 everywhere; unset means staging, where env answers 200 {enabled:false, reason:"host"} on a
+  // public host and device, test and dispatch answer 404; only live serves bodymath.io and www.bodymath.io
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const h = readme.search(/^## Habits\s*$/m), intro = (h >= 0 ? readme.slice(h).split(/^### /m)[0] : "").replace(/\s+/g, " ");
+  const lib = fs.readFileSync(path.join(ROOT, "api/_lib/habits.mjs"), "utf8"), api = (f) => fs.readFileSync(path.join(ROOT, "api/habits", f), "utf8");
+  const env = api("env.mjs");
+  const code = {
+    "unset HABITS_MODE means staging": /if \(!m\) return "staging";/.test(lib),
+    "staging never answers on a public host": /c\.mode === "staging"\) return !PRODUCTION_HOSTS\.has\(host\)/.test(lib) && /"bodymath\.io", "www\.bodymath\.io"/.test(lib),
+    "live answers only on bodymath.io and www.bodymath.io": /c\.mode === "live"\) return LIVE_HOSTS\.has\(host\)/.test(lib) && /h === "bodymath\.io" \|\| h === "www\.bodymath\.io"/.test(lib),
+    "env: off is 404": /if \(c\.mode === "off"\) return json\(404/.test(env),
+    "env: another host is 200 {enabled:false, reason:\"host\"}": /if \(!hostAllowed\(request, c\)\) return script\(\{ enabled: false, reason: "host" \}\)/.test(env) && /status: 200/.test(env),
+  };
+  for (const f of ["device.mjs", "test.mjs", "dispatch.mjs"]) code[f + ": another host is 404"] = /if \(!hostAllowed\(request, c\)\) return json\(404/.test(api(f));
+  const bad = Object.entries(code).filter(([, v]) => !v).map(([k]) => k);
+  ok(!bad.length, "the code still behaves as README says (" + (bad.length ? "changed: " + bad.join("; ") : Object.keys(code).join("; ")) + ")");
+  ok(/with `HABITS_MODE=off` every `\/api\/habits\/\*` request answers 404/.test(intro)
+    && /with it unset \(which means `staging`\), `\/api\/habits\/env` answers 200 with `\{enabled: false, reason: "host"\}`/.test(intro)
+    && /`\/api\/habits\/device`, `\/api\/habits\/test` and `\/api\/habits\/dispatch` answer 404/.test(intro)
+    && /only `HABITS_MODE=live` serves Habits there \(on bodymath\.io and www\.bodymath\.io\)/.test(intro)
+    && !/answers 404 unless `HABITS_MODE=live`/.test(intro),
+    "README's Habits section says what the API answers on the public hosts for HABITS_MODE off, unset (staging) and live");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
