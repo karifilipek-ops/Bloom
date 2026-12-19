@@ -10,6 +10,7 @@
   background: var(--lav-soft); border: 2px dashed var(--accent-lip); border-radius: 12px; padding: 8px 12px; }
 .wt-where p { margin: 0; font-family: var(--vt); font-size: 19px; color: var(--ink-soft); }
 .wt-where .pf-link { font-size: 19px; padding: 0; }
+.tracker .pf-mini { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }   /* W11 (A3c): 48px targets */
 
 /* quick log */
 .wt-log-top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
@@ -33,7 +34,7 @@
 .wt-log .pf-log { margin-top: 4px; }
 
 /* past weigh-ins + import */
-.wt-past summary { cursor: pointer; list-style: none; }
+.wt-past summary { cursor: pointer; list-style: none; min-height: 48px; }
 .wt-past summary::-webkit-details-marker { display: none; }
 .wt-past summary h2::after { content: " ▸"; }
 .wt-past[open] summary h2::after { content: " ▾"; }
@@ -188,7 +189,7 @@
 .wt-logbook .wt-table th:nth-child(4) { width: 22%; }
 .wt-logbook .wt-table td { text-align: center; vertical-align: middle; padding: 6px 3px; }
 .wt-logbook .wt-num { font-family: var(--pixel); font-size: 19px; }
-.wt-daybtn { display: flex; flex-direction: column; align-items: flex-start; background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--text); min-height: 44px; justify-content: center; }
+.wt-daybtn { display: flex; flex-direction: column; align-items: flex-start; background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--text); min-height: 48px; min-width: 48px; justify-content: center; }
 .wt-daybtn b { font-family: var(--pixel); font-weight: 400; font-size: 19px; line-height: 1; }
 .wt-daybtn small { font-family: var(--vt); font-size: 15px; color: var(--ink-soft); }
 .wt-row.open td { background: var(--lav-soft); }
@@ -251,7 +252,7 @@
 .wt-l-fill { display: inline-block; width: 20px; height: 14px; border-radius: 4px; background: var(--wt-purple-fill); opacity: .65; }
 /* range buttons (outlined, the chosen one filled) */
 .wt-trend .wt-ranges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, #e1e4f3); background: none; }
-.wt-trend .wt-ranges button { font-family: var(--vt); font-size: 20px; letter-spacing: 0; line-height: 1; padding: 9px 0 8px; min-height: 40px; cursor: pointer;
+.wt-trend .wt-ranges button { font-family: var(--vt); font-size: 20px; letter-spacing: 0; line-height: 1; padding: 9px 0 8px; min-height: 48px; min-width: 48px; cursor: pointer;
   color: var(--text); background: var(--paper, #fff); border: 1.5px solid #6c7090; border-radius: 10px; box-shadow: none; }   /* W11 (A3d): a Haze edge, >= 3:1 on the card */
 .wt-trend .wt-ranges button[aria-pressed="true"] { background: #bcb2f6; border-color: #1d1b2e; color: #1d1b2e; }   /* the Ink edge carries the selected state at >= 3:1 (Lavender on white is 1.94:1) */
 
@@ -264,7 +265,7 @@
 .wt-logbook .wt-row td:last-child { border-radius: 0 10px 10px 0; }
 .wt-logbook .wt-row.latest td, .wt-row.open td { background: var(--wt-lav-row); }
 .wt-logbook .wt-trendcell { color: #4d5170; }
-.wt-logbook .wt-daybtn { flex-direction: row; align-items: center; gap: 6px; font-family: var(--vt); font-size: 20px; padding: 0; min-height: 44px; }
+.wt-logbook .wt-daybtn { flex-direction: row; align-items: center; gap: 6px; font-family: var(--vt); font-size: 20px; padding: 0; min-height: 48px; min-width: 48px; }
 .wt-hasnote { font-size: 15px; color: var(--muted); }
 .wt-logbook .wt-month { font-family: var(--vt); font-size: 26px; border-bottom: 0; margin: 14px 0 4px; padding: 0; }
 .wt-logbook .wt-month:first-of-type { margin-top: 0; }
@@ -302,7 +303,7 @@
 .wt-log-top { position: relative; }
 .wt-logclose { margin-left: auto; align-self: flex-start; font-size: 19px; }
 .wt-log .wt-past { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #e1e4f3); }
-.wt-log .wt-past summary { font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: flex; align-items: center; }
+.wt-log .wt-past summary { font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; min-height: 48px; display: flex; align-items: center; }
 .wt-log .wt-past summary::after { content: " ▸"; margin-left: 6px; text-decoration: none; }
 .wt-log .wt-past[open] summary::after { content: " ▾"; }
 .wt-predtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--wt-lav-row, #ece6fa); border-radius: 12px; margin-bottom: 8px; }
@@ -314,7 +315,7 @@
 .wt-wlabel { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .wt-wlabel label { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
 .wt-unitseg { display: inline-flex; gap: 0; border: 1.5px solid #6c7090; border-radius: 8px; overflow: hidden; }
-.wt-unitseg button { font-family: var(--vt); font-size: 18px; line-height: 1; padding: 5px 12px 4px; min-height: 32px; cursor: pointer; color: var(--ink-soft); background: var(--paper, #fff); border: 0; }
+.wt-unitseg button { font-family: var(--vt); font-size: 18px; line-height: 1; padding: 5px 12px 4px; min-height: 48px; min-width: 48px; cursor: pointer; color: var(--ink-soft); background: var(--paper, #fff); border: 0; }
 .wt-unitseg button[aria-pressed="true"] { background: #bcb2f6; color: #1d1b2e; box-shadow: inset 0 0 0 1.5px #1d1b2e; }   /* Ink edge: the selected unit at >= 3:1 */
 /* v5: room above the milestone line for taller characters; projection chart */
 .wt-track { height: 96px; margin-top: 26px; }
@@ -427,5 +428,5 @@ html body .wt-head h1 { font-family: var(--f-type); font-size: var(--t-title); l
 html body .wt-intro, html body .wt-hero .wt-intro { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); }
 html body .wt-trend .wt-ranges button, html body .wt-ranges button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
 html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
-html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 32px; }
+html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 48px; min-width: 48px; }
 html body .tracker input[type="number"], html body .tracker input.bm-num { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
