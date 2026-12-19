@@ -122,7 +122,36 @@ console.log("README");
   const h = readme.search(/^## Habits\s*$/m), intro = h >= 0 ? readme.slice(h).split(/^### /m)[0] : "";
   ok(/Bodymath Habits/.test(intro) && /habit_config\.mode/.test(intro) && /Habit names and check-ins never go to analytics/.test(intro) && /Habits rollout/.test(intro),
     "README's Habits section: Bodymath Habits, gated by habit_config.mode, the rollout section, and no analytics for habit names and check-ins");
-  ok(!/Habits[^.\n]*\b(is|are) (now )?(launched|live for everyone)/i.test(caps + intro), "neither calls Habits launched");
+  const LAUNCHED = /\bHabits\b[^.\n]*\b(launched|is live|are live|now live)\b/i;
+  const hs = h >= 0 ? readme.slice(h + 1) : "", he = hs.search(/^## /m), section = h >= 0 ? readme.slice(h, he >= 0 ? h + 1 + he : undefined) : "";
+  const said = LAUNCHED.exec(product + "\n" + section);
+  ok(!said, "neither PRODUCT.md nor README's Habits section calls Habits launched, live or now live" + (said ? " (says: " + said[0] + ")" : ""));
+  // the pattern itself catches the ways of saying it (so a quiet regex can't pass by matching nothing)
+  ok(["Habits launched in December.", "Bodymath Habits is live.", "Habits are live for members.", "Habits, now live for everyone"].every((t) => LAUNCHED.test(t))
+    && !["Habits rollout: the launch deploy ships with mode still off.", "only `HABITS_MODE=live` serves Habits there"].some((t) => LAUNCHED.test(t)),
+    "the not-launched pattern catches 'launched', 'is live', 'are live' and 'now live' after Habits, and not the launch deploy or HABITS_MODE=live");
+}
+
+{
+  // LOW-3: what the docs say Habits is today, read from the code itself
+  const access = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261220000500_habits_access.sql"), "utf8");
+  ok(/^\s*mode\s+text not null default 'off'/m.test(access) && /insert into public\.habit_config \(id\) values \(true\) on conflict \(id\) do nothing;/.test(access),
+    "habit_config.mode defaults to 'off' in 20261220000500_habits_access.sql, and the row is inserted with that default");
+  const layout = fs.readFileSync(path.join(ROOT, "assets/js/layout.js"), "utf8");
+  const na = /var NO_ANALYTICS = \/(.+?)\/\.test\(location\.pathname\);/.exec(layout);
+  const naRe = na ? new RegExp(na[1].replace(/\\\//g, "/")) : null;
+  ok(!!naRe && ["/habits", "/habits/", "/habits/progress/"].every((p) => naRe.test(p)) && /if \(NO_ANALYTICS\b/.test(layout),
+    "layout.js's NO_ANALYTICS covers /habits/ and turns analytics off there");
+  const lib = fs.readFileSync(path.join(ROOT, "api/_lib/habits.mjs"), "utf8");
+  ok(/pushEnabled: e\.HABITS_PUSH_ENABLED === "1"/.test(lib), "api/_lib/habits.mjs turns push on only when HABITS_PUSH_ENABLED === \"1\"");
+  // every header block under /habits gets noindex: from its own headers or from a /habits block that also matches it
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  const toRe = (src) => new RegExp("^" + src.replace(/[.+?^${}|[\]\\]/g, "\\$&").replace(/\\\(\.\*\)/g, "(.*)").replace(/\(\\\.\*\)/g, "(.*)") + "$");
+  const blocks = (vercel.headers || []).filter((b) => /^\/habits(\/|$)/.test(b.source));
+  const noindex = (b) => (b.headers || []).some((x) => /^x-robots-tag$/i.test(x.key) && /\bnoindex\b/.test(x.value));
+  const bare = blocks.filter((b) => !blocks.some((o) => noindex(o) && toRe(o.source).test(b.source)));
+  ok(blocks.length >= 2 && blocks.some((b) => b.source === "/habits" && noindex(b)) && blocks.some((b) => b.source === "/habits/(.*)" && noindex(b)) && !bare.length,
+    "every /habits header block in vercel.json is noindex (" + blocks.map((b) => b.source).join(", ") + (bare.length ? "; without: " + bare.map((b) => b.source).join(", ") : "") + ")");
 }
 
 {
