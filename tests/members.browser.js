@@ -784,7 +784,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
         const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : [];
         const missing = want.filter((k) => !(Array.isArray(file[k]) ? file[k].length : file[k]));
-        ok(!!dl && !missing.length && (tester || !Object.keys(file).some((k) => /^habit/.test(k) && (Array.isArray(file[k]) ? file[k].length : file[k]))), (tester ? "Habits tester" : "no Habits") + ": the file has " + (want.join(", ") || "no Habits or XP rows") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
+        ok(!!dl && !missing.length && (tester || (!("habits" in file) && !Object.keys(file).some((k) => /^habit/.test(k) && (Array.isArray(file[k]) ? file[k].length : file[k])))), (tester ? "Habits tester" : "no Habits") + ": the file has " + (want.join(", ") || "no 'habits' key and no Habits or XP rows") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
         if (tester) ok(file.habit_settings && file.habit_settings.time_zone === "Europe/London" && file.habit_xp_rewards[0].kind === "weight", "the Habits settings row and the weigh-in XP are the account's own");
         await m.ctx.close();
       }
