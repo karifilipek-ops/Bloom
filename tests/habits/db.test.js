@@ -231,7 +231,7 @@ try {
           execute format('drop trigger if exists bm_10_health_consent on public.%I', t);
           execute format('create trigger bm_10_health_consent before insert on public.%I for each row execute function bm_private.t_consent_stub()', t);
         end loop; end $$;` + PH);
-    const got = asPg(["psql", "-tAX", NDB, "-c", "select string_agg(tgrelid::regclass::text, ',' order by tgrelid::regclass::text) from pg_trigger where tgname = 'bm_10_health_consent'"]).trim();
+    const got = asPg(["psql", "-tAX", NDB, "-c", "select string_agg(tgrelid::regclass::text, ',' order by tgrelid::regclass::text collate \"C\") from pg_trigger where tgname = 'bm_10_health_consent'"]).trim();
     out += (got === "body_measurements,progress_photo_sessions,progress_photos" ? "t" : "f") + "|photos: with the consent helper installed, the migration's last block attaches the consent trigger to body_measurements, progress_photo_sessions and progress_photos (" + got + ")\n";
   } finally { asPg(["dropdb", NDB]); }
   // the one-time cleanup: a date with no photo older than an hour goes; a newer one and a date with a photo stay
