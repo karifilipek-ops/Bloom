@@ -61,6 +61,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-btn.mb-ghost { background: var(--mb-card); border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }
 .mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
+.mb-sheet .mb-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding-top: 0; padding-bottom: 0; }   /* 48px tap targets in sheets, same look */
 .mb-link--btn, .tracker .pf-link.mb-link--btn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; }   /* a standalone text button: a 48px target */
 .mb-center { text-align: center; }
 
@@ -101,6 +102,12 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-seg button[aria-pressed="true"] { background: #fff; color: var(--mb-ink); box-shadow: 0 2px 0 #c9cbe6; }
 .mb-seg button[aria-disabled="true"] { cursor: progress; }   /* saving: the switch waits for the answer */
 .mb-seg.mb-small button { min-height: 40px; font-size: 18px; padding: 0 12px; }
+/* 48px tap areas with the same look: an invisible box around the small lb/kg switch (lb reaches left, kg right, so they
+   never overlap) and around 'Delete account' / 'Delete this result' */
+.mb-seg.mb-small button, .mb-link.mb-danger { position: relative; }
+.mb-seg.mb-small button::before, .mb-link.mb-danger::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
+.mb-seg.mb-small button:first-child::before { left: auto; right: 0; transform: translateY(-50%); }
+.mb-seg.mb-small button:last-child::before { left: 0; transform: translateY(-50%); }
 
 /* ---------- Profile: the room and name, then the original Current goals and Your stats boxes ---------- */
 .mb-hero { position: relative; text-align: center; margin: 0 0 12px; }
@@ -173,6 +180,7 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
 .mb-sheethead h2 { font-family: var(--vt-native); font-size: 28px; text-shadow: none; letter-spacing: .01em; margin: 0; font-weight: 400; }
 .mb-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--mb-soft); color: var(--mb-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
 .mb-x svg { width: 20px; height: 20px; }
+.mb-x { position: relative; } .mb-x::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; }   /* a 48px hit area, same look */
 .mb-sheet p.mb-body { font-family: var(--vt-native); font-size: 21px; line-height: 1.45; letter-spacing: .02em; margin: 18px 0 0; }
 
 /* the weigh-in form */
@@ -615,6 +623,28 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible {
   outline: 3px solid var(--mb-ink); outline-offset: 2px;
 }
+
+/* ---------- 48px hit areas on member screens (A3b; DESIGN.md gap 5) ----------
+   Invisible: a transparent ::after, centred on the control and at least 48 x 48, so the tappable area grows and nothing
+   on screen moves or changes. Measured by tests/lib/hitbox.js (the element united with its ::before and ::after).
+   (.mb-hbtn is already absolutely positioned, so its ::after needs no position here. Sheets holding the sign-in
+   component keep their own link spacing: its legal links have their own 48px boxes.) */
+html.mb-on .site-header .brand-mark, .mb-name, .pf-headlink, .mb-logged button, .mb-x,
+#profile .mb-seg button, dialog.mb-sheet .mb-seg button, #profile .mb-link, dialog.mb-sheet:not(:has(.bm-signin)) .mb-link, #profile .mb-foot a { position: relative; }
+html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after, .mb-logged button::after, .mb-x::after,
+#profile .mb-link::after, dialog.mb-sheet:not(:has(.bm-signin)) .mb-link::after, #profile .mb-foot a::after {
+  content: ""; position: absolute;
+  top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
+}
+/* segment buttons sit side by side: taller only, never into the next one */
+#profile .mb-seg button::after, dialog.mb-sheet .mb-seg button::after { content: ""; position: absolute; left: 0; right: 0; top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); }
+/* the name under the room: the room ends 2px above it, so its hit area grows down into the gap before the weight card */
+.mb-name::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; bottom: -12px; }
+/* "30 days" / "Logbook" / "Edit" on a card's first line: the trend link starts 6px below, so it grows upward */
+.mb-kline a { position: relative; }
+.mb-kline a::after { content: ""; position: absolute; top: -24px; bottom: -6px; left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px)); }
+/* the weigh-in number field: borderless inside its box, so a 48px-tall field looks the same */
+html body dialog.mb-sheet .mb-step input { min-height: 48px; }
 /* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; Tony picked direction 2) ---------- */
 /* check-in keys, two pressable keys right under the weight card */
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }

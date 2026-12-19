@@ -13,6 +13,7 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, SEEDS } = require("../members-harness");
+const { hitbox } = require("../lib/hitbox");
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -52,13 +53,8 @@ const KNOWN_GAPS = [
   { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
-  // the members layout's shared header (members.js and members.css draw it on every members page, not only Habits):
-  // for that header's owner to size, not a Habits change
-  { check: "target48", selector: ".mb-header .brand-mark", fixedOn: "the shared members header (members.js / members.css)" },
-  { check: "target48", selector: ".mb-header .mb-gear", fixedOn: "the shared members header (members.js / members.css)" },
-  { check: "target48", selector: ".mb-header .mb-back", fixedOn: "the shared members header (members.js / members.css)" },
-  // the site's account button (auth.js draws it on every page with accounts; the Habits sign-in gate shows it)
-  { check: "target48", selector: ".bm-acct-btn", fixedOn: "the shared account button (auth.js / its stylesheet)" },
+  // (the shared members header's brand, Back and Settings, and the site's account button, reach 48 x 48 through
+  // A3b's invisible hit areas in members.css and auth.css on this branch: no longer gaps)
 ];
 
 // Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.
@@ -221,26 +217,30 @@ async function axe(p) {
 
 // every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
 // header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
-// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least
-// 48 x 48 (inline text links on INLINE_OK: 48 tall)
+// button; the skip link is measured while it has focus, as that is when it shows): its hit box must be at least
+// 48 x 48 (inline text links on INLINE_OK: 48 tall). The hit box is tests/lib/hitbox.js's (CONTRACTS C22): the
+// element's box united with its ::before and ::after, so an invisible hit-area extension counts as the browser lays
+// it out. Controls whose own box is already big enough are not measured again.
 async function targets(p) {
-  return p.evaluate(({ gaps, inline }) => {
+  const out = await p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
     const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .site-header, .hb-top, .bm-acct")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
     const measure = (el) => {
-      let box = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      let box = el.getBoundingClientRect(), cs = getComputedStyle(el), at = el;
       if (cs.visibility === "hidden" || !el.getClientRects().length) return;
       // a visually hidden native input is tapped through its label
-      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
+      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); at = lb; }
       if (box.width === 0 && box.height === 0) return;
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
       if (!small) return;
-      out.push({ check: "target48", target: desc(el), size: w + "x" + h, gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
+      // measured again below through hitbox.js; a hidden input is measured through its label
+      at.dataset.a11yHit = String(out.length);
+      out.push({ check: "target48", target: desc(el), size: w + "x" + h, inline: isInline, focus: el.matches(".hb-skip"), gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
     };
     for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
       if (seen.has(el) || el.matches(".hb-skip")) continue; seen.add(el);
@@ -254,6 +254,18 @@ async function targets(p) {
     }
     return out;
   }, { gaps: KNOWN_GAPS, inline: INLINE_OK });
+  const kept = [];
+  for (let i = 0; i < out.length; i++) {
+    const f = out[i], sel = '[data-a11y-hit="' + i + '"]';
+    // the skip link has a box only while it has focus
+    const prev = f.focus ? await p.evaluateHandle((s) => { const a = document.activeElement; document.querySelector(s).focus({ preventScroll: true }); return a; }, sel) : null;
+    const hb = await hitbox(p, sel);
+    if (prev) await p.evaluate(([s, a]) => { if (a && a.focus && a !== document.body) a.focus({ preventScroll: true }); else document.querySelector(s).blur(); }, [sel, prev]);
+    const w = Math.round(hb.w * 10) / 10, h = Math.round(hb.h * 10) / 10;
+    if (f.inline ? h < 48 : (h < 48 || w < 48)) kept.push({ check: f.check, target: f.target, size: f.size + (w + "x" + h !== f.size ? " (hit box " + w + "x" + h + ")" : ""), gaps: f.gaps });
+  }
+  await p.evaluate(() => document.querySelectorAll("[data-a11y-hit]").forEach((e) => { delete e.dataset.a11yHit; }));
+  return kept;
 }
 
 const observed = new Set();   // known gaps seen failing somewhere ("check|selector")

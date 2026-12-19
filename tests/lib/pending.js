@@ -15,26 +15,6 @@
 //   "a11y-members" (tests/a11y-members.browser.js), "members" (members.browser.js), "signin" (signin.browser.js).
 "use strict";
 const PENDING_HIT = [
-  // A3b (3c3547d): the member header, the name under the room, card links, segment buttons, links, the history sheet
-  { id: "A3b brand", batch: "A3b", sel: "html.mb-on .site-header .brand-mark", owner: ["a11y-members", "members"] },
-  { id: "A3b header buttons", batch: "A3b", sel: ".mb-hbtn", owner: ["a11y-members", "members"] },
-  { id: "A3b name", batch: "A3b", sel: ".mb-name", owner: ["a11y-members"] },
-  { id: "A3b card line links", batch: "A3b", sel: ".mb-kline a", owner: ["a11y-members"] },
-  { id: "A3b logged-today Edit", batch: "A3b", sel: ".mb-logged button", owner: ["a11y-members"] },
-  { id: "A3b head links", batch: "A3b", sel: ".pf-headlink", owner: ["a11y-members"] },
-  { id: "A3b profile segments", batch: "A3b", sel: "#profile .mb-seg button", owner: ["a11y-members"] },
-  { id: "A3b sheet segments", batch: "A3b", sel: "dialog.mb-sheet .mb-seg button", owner: ["a11y-members"] },
-  { id: "A3b profile links", batch: "A3b", sel: "#profile .mb-link", owner: ["a11y-members"] },
-  { id: "A3b sheet links", batch: "A3b", sel: "dialog.mb-sheet .mb-link", owner: ["a11y-members"] },
-  { id: "A3b footer links", batch: "A3b", sel: "#profile .mb-foot a", owner: ["a11y-members"] },
-  { id: "A3b sheet close", batch: "A3b", sel: ".mb-x", owner: ["a11y-members"] },
-  { id: "A3b history close", batch: "A3b", sel: ".pf-x", owner: ["a11y-members"] },
-  { id: "A3b history delete", batch: "A3b", sel: ".pf-del", owner: ["a11y-members"] },
-  { id: "A3b history Delete/Cancel", batch: "A3b", sel: ".pf-mini", owner: ["a11y-members"] },
-  { id: "A3b weigh-in field", batch: "A3b", sel: "dialog.mb-sheet .mb-step input", owner: ["a11y-members"] },
-  // A3b (d724b24, 7537bf5): the sign-in tab and Google's button
-  { id: "A3b account button", batch: "A3b", sel: ".bm-acct-btn", owner: ["signin"] },
-  { id: "A3b Google button", batch: "A3b", sel: ".bm-google", owner: ["a11y-members", "signin"] },
   // A3c (95d7e7b): the character editor's colour and clothing chips and the name field
   { id: "A3c chips", batch: "A3c", sel: ".pf-chip", owner: ["members"] },
   { id: "A3c name field", batch: "A3c", sel: ".pf-text", owner: ["members"] },
