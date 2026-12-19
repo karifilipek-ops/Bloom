@@ -2136,6 +2136,276 @@
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
       }
+    ],
+    "F4.3": [
+      {
+        "suite": "photos-headers",
+        "name": "one header spec owns /progress-photos: one rule for /progress-photos and one for /progress-photos/(.*) (or one pattern for both), with no has/missing conditions"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the /progress-photos and /progress-photos/(.*) rules send exactly the same headers"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules come after every site-wide '/(.*)' rule, so their values win"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules never set Content-Security-Policy-Report-Only (the site-wide report-only policy stays as it is)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: /progress-photos/ still resolves to Referrer-Policy same-origin, one Permissions-Policy and one enforced CSP"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      }
+    ],
+    "F4.4": [
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: an injected inline script is blocked and the watcher records the violation"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: through report-uri, the browser POSTs the violation report to /api/monitor/csp and serve-vercel logs it"
+      }
+    ],
+    "F4.8": [
+      {
+        "suite": "photos-csp",
+        "name": "viewer: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: every request went to the page origin or the fake project"
+      }
     ]
   }
 }

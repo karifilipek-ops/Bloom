@@ -47,7 +47,8 @@ function seed(o = {}) {
 
 // A signed-in page. o.desktop: 1280x900 (else iPhone 13); o.viewport overrides; o.path (default /profile/);
 // o.wait ms after load (default 2200); o.init: an init script; o.ctxOpts: extra context options; o.before(ctx, db): an
-// async hook run before the page opens (routes, ctx.clock.install).
+// async hook run before the page opens (routes, ctx.clock.install); o.base: another site origin (default BASE), such as
+// tests/serve-vercel.js's VERCEL_BASE.
 async function open(b, o = {}) {
   const db = o.db || seed(o);
   const view = o.viewport ? { viewport: o.viewport, deviceScaleFactor: 1, isMobile: false, hasTouch: false } : o.desktop ? { viewport: { width: 1280, height: 900 } } : devices["iPhone 13"];
@@ -63,7 +64,7 @@ async function open(b, o = {}) {
   }, [F.session(UID, "t@example.com"), !!o.signedOut]);
   const p = await ctx.newPage(); const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto(BASE + (o.path || "/profile/")); await sleep(o.wait == null ? 2200 : o.wait);
+  await p.goto((o.base || BASE) + (o.path || "/profile/")); await sleep(o.wait == null ? 2200 : o.wait);
   return { ctx, p, db, errors };
 }
 const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
