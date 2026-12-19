@@ -3,8 +3,9 @@
 // Supabase is a local fake (tests/fake-supabase.js); the camera is Chromium's fake camera. The silhouette uses the
 // real MediaPipe library and model, which the page loads from this site (assets/vendor/mediapipe, F4), and a real
 // photo of a person: tests/fixtures/photos/person.jpg once that licence-cleared fixture is committed (F12), until then
-// MediaPipe's own sample image, downloaded once into tests/.cache (the silhouette checks are skipped with a notice if
-// neither is there).
+// MediaPipe's own sample image, downloaded once into tests/.cache. A run that downloads it fails the network check
+// (the download leaves the machine); with neither photo the silhouette checks are skipped with a notice, or fail
+// when CI is set.
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const F = require("./fake-supabase.js");
@@ -24,14 +25,22 @@ const D30 = clear(30), D60 = clear(60);
 
 // ---------- a real person photo (MediaPipe itself is served by the site, assets/vendor/mediapipe) ----------
 // The committed fixture wins once it exists (F12); until then the sample photo is fetched once into tests/.cache.
+const SAMPLE = "https://storage.googleapis.com/mediapipe-assets/pose.jpg";
 function personPhoto() {
   const fixture = path.join(FIX, "person.jpg"), cached = path.join(CACHE, "person.jpg");
   if (fs.existsSync(fixture)) return fixture;
   try {
     fs.mkdirSync(CACHE, { recursive: true });
-    if (!fs.existsSync(cached)) execSync(`curl -sf -o "${cached}" https://storage.googleapis.com/mediapipe-assets/pose.jpg`);
+    // the download is a request off this machine: the network check records it and fails (F12-A4 removes it)
+    if (!fs.existsSync(cached)) { NN.note("curl " + SAMPLE); execSync(`curl -sf -o "${cached}" ${SAMPLE}`); }
     return cached;
-  } catch (e) { console.log("NOTE: no person photo (tests/fixtures/photos/person.jpg isn't committed yet and the sample couldn't be downloaded); silhouette checks are skipped"); return null; }
+  } catch (e) {
+    const why = "no person photo (tests/fixtures/photos/person.jpg isn't committed yet and the sample couldn't be downloaded)";
+    // in CI the silhouette checks must run: a missing photo is a failure there, a notice elsewhere
+    if (process.env.CI) ok(false, "the person photo for the silhouette checks is available: " + why);
+    else console.log("NOTE: " + why + "; silhouette checks are skipped");
+    return null;
+  }
 }
 const PERSON = personPhoto(), HAVE_PERSON = !!PERSON;
 const img = (n) => fs.readFileSync(path.join(FIX, n));
