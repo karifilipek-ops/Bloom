@@ -24,9 +24,9 @@ const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SHARDS = {
-  // members.browser.js alone takes 12 to 14 minutes, so its shard keeps only short suites beside it (the longest CI job
-  // sets the run's wall time): weight.browser.js runs in flows and a11y-members.browser.js in habits.
-  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/weight-perf.browser.js"],
+  // members.browser.js alone takes 12 to 14 minutes, so its shard keeps only shorter suites beside it (the longest CI
+  // job sets the run's wall time); weight.browser.js (about 8 minutes) runs in flows.
+  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
     "tests/signin.browser.js", "tests/weight.browser.js"],
@@ -44,8 +44,7 @@ const SHARDS = {
     "tests/photos-sync.browser.js",
     "tests/photos-usage.browser.js",
     "tests/photos-reports.browser.js"],
-  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js",
-    "tests/a11y-members.browser.js"],
+  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
   launch: ["tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
@@ -72,12 +71,12 @@ const SERIAL = new Set([
 // Seconds each suite took in CI (run 50541394420), only to start the longest first when BROWSER_JOBS is above 1.
 // A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
 const SECS = {
-  members: 833, "members-access": 143, "weight-perf": 18,
+  members: 833, "a11y-members": 236, "members-access": 143, "weight-perf": 18,
   weight: 503, signin: 305, "members-saves": 293, "weight-prefill": 99, "save-consistency": 90, "room-first-visit": 42, "members-replace": 10, "members-start": 10,
   body: 347, "site-trips": 266, "photos-delete": 74, "staging-site": 73, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
   "photos-scale": 39, "photos-viewer": 39, "photos-sync": 37, "photos-measure": 34, "photos-export": 31, "accounts-switch": 28, "photos-loaders": 19,
   "photos-usage": 18, "photos-reports": 17, "photos-focus": 6,
-  "habits-member": 388, "a11y-members": 236, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4,
+  "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4,
   "photos-a11y": 348, "legal-links": 178, "production-mode": 150, consent: 129, "page-weight": 118, "analytics-scope": 100, "photos-consent": 89,
   "photos-access": 83, monitor: 81, "photos-csp": 52, "no-network": 2, privacy: 1,
 };
