@@ -316,6 +316,42 @@ function opsCronCases() {
   return o;
 }
 
+// ================= upgrade path: the existing staging project (frozen fixture, tests/fixtures/staging-993ecb1.sql) =================
+// stub + the fixture + a tester with habits rows + the staging marker, then today's setup-all.sql (C3 case 7)
+function upgradeCase() {
+  let o = "";
+  const lst = FILES.filter((f) => /supabase\/staging\/habits\/(001_habits|005_xp|006_xp_rewards)\.sql$/.test(f));
+  o += (!lst.length ? "t" : "f") + "|upgrade: `node tools/build-staging-setup.mjs --list` has no staging 001_habits.sql, 005_xp.sql or 006_xp_rewards.sql" + (lst.length ? " (" + lst.join(", ") + ")" : "") + "\n";
+  const T = "a7111111-1111-1111-1111-111111111111", H = "a7222222-2222-2222-2222-222222222222";
+  const U = DB + "_up";
+  asPg(["createdb", U]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], shapes.stub() + read("tests/fixtures/staging-993ecb1.sql") + `
+insert into auth.users (id, email, email_confirmed_at) values ('${T}', 'tester@upgrade.test', now());
+select habit_enroll_tester('tester@upgrade.test');
+insert into habit_settings (user_id, time_zone) values ('${T}', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date) values ('${H}', '${T}', 'Walk', 'binary', 'daily', current_date - 3);
+insert into habit_revisions values ('${H}', '${T}', current_date - 3, 1, 127);
+insert into habit_entries (habit_id, user_id, local_date, value) values ('${H}', '${T}', current_date - 1, 1), ('${H}', '${T}', current_date, 1);
+` + shapes.markStaging());
+    const before = one(U, "select (select count(*) from habits) || ':' || (select count(*) from habit_entries) || ':' || (select count(*) from habit_settings)");
+    const e = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], read("supabase/staging/setup-all.sql")));
+    o += (!e ? "t" : "f") + "|upgrade: today's setup-all.sql applies cleanly on the existing staging project (frozen 993ecb1 fixture, marked staging)" + (e ? " " + e.split("\n").find((l) => /ERROR/.test(l)) : "") + "\n";
+    if (!e) {
+      const kept = one(U, `select (select string_agg(user_id::text, ',') from habit_testers) || '|' || (select count(*) from habits where id = '${H}') || ':' || (select count(*) from habit_entries where habit_id = '${H}') || ':' || (select count(*) from habit_settings where user_id = '${T}') || '|' || habit_access_ok_id('${T}')`);
+      o += (kept === `${T}|1:2:1|true` && before === "1:2:1" ? "t" : "f") + `|upgrade: the tester stays on the testers list and keeps access, and the existing habits rows stay (${kept})\n`;
+      const mode = one(U, "select count(*) || ':' || min(mode) from habit_config");
+      o += (mode === "1:testers" ? "t" : "f") + `|upgrade: habit_config ends with one row, mode 'testers' (${mode})\n`;
+      const pol = one(U, `select count(*) || '#' || count(*) filter (where coalesce(qual, '') || coalesce(with_check, '') like '%habit_access_ok()%' and coalesce(qual, '') || coalesce(with_check, '') not like '%habit_testers%')
+        || '#' || coalesce(string_agg(tablename || '.' || policyname, ', ') filter (where not (coalesce(qual, '') || coalesce(with_check, '') like '%habit_access_ok()%') or coalesce(qual, '') || coalesce(with_check, '') like '%habit_testers%'), '')
+        from pg_policies where schemaname = 'public' and (tablename like 'habit\\_%' or tablename = 'habits')`);
+      const [n, good, bad] = pol.split("#");
+      o += (+n > 0 && n === good ? "t" : "f") + `|upgrade: every habits policy (${n}) uses habit_access_ok() and none names habit_testers${bad ? " (not: " + bad + ")" : ""}\n`;
+    }
+  } finally { asPg(["dropdb", U]); }
+  return o;
+}
+
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
@@ -414,6 +450,7 @@ try {
   out += habitsAccessCases();
   out += opsCases();
   out += opsCronCases();
+  out += upgradeCase();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}
