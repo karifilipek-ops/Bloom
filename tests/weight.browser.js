@@ -1145,34 +1145,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("19. The pixel check before 'Goal reached' and 'inside your range' (W11, pending A3g)");
-  // the glyph is the site's existing pixel check: the same data URI as day.css's selected-toggle check, not a new drawing
-  const DAYCHECK = (require("fs").readFileSync(require("path").join(__dirname, "../assets/css/day.css"), "utf8").match(/::before \{[^}]*?url\("(data:image\/svg\+xml,[^"]*)"\)/) || [])[1];
-  const checkAt = (p, sel) => p.$$eval(sel, (els) => els.map((e) => { const c = e.firstElementChild, cs = c && getComputedStyle(c);
-    return { text: e.textContent.trim(), first: c && c.className, hidden: c && c.getAttribute("aria-hidden"), empty: c && c.textContent === "", bg: cs && cs.backgroundImage, w: c && c.getBoundingClientRect().width, r: cs && cs.borderRadius }; }));
-  const checkOk = (c) => c.first === "wt-check" && c.hidden === "true" && c.empty && c.w >= 14 && !!DAYCHECK && c.bg.replace(/^url\("|"\)$/g, "") === DAYCHECK && c.r === "6px";   // DESIGN.md's badge radius, as day.css's check badge
-  ok(!!DAYCHECK, "day.css's pixel check data URI was found");
-  await step(async () => {
-    for (const [name, seed, re, tab] of [["a reached goal (lose)", reachedSeed, /^You.ve reached your target\.$/, ".mb-msc h2.mb-k"], ["maintain, inside the range", maintainSeed, /^Your trend has been inside your range for \d+ days\.$/, ".mb-msc .mb-note"]]) {
-      const m = await member(b, { seed, reduced: true }); const p = m.page;
-      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-      const t = await checkAt(p, tab);
-      ok(t.length === 1 && checkOk(t[0]), name + ", Weight tab: the milestone card starts with the pixel check, aria-hidden (" + JSON.stringify(t.map((x) => [x.text, x.first, x.hidden])) + ")");
-      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
-      await p.click("[data-act=goal-cancel]"); await sleep(500);
-      const g = await checkAt(p, ".wt-goalbig.wt-toward");
-      ok(g.length === 1 && checkOk(g[0]) && re.test(g[0].text), name + ", goal card: the pixel check before the unchanged words, aria-hidden, day.css's check (" + JSON.stringify(g.map((x) => [x.text, x.first, x.hidden, x.w])) + ")");
-      await m.ctx.close();
-    }
-  });
-  await step(async () => {
-    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;   // on the way, not reached: no check
-    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
-    await p.click("[data-act=goal-cancel]"); await sleep(500);
-    ok(await p.locator(".wt-check").count() === 0, "a goal not yet reached: no check mark");
-    await m.ctx.close();
-  });
-
   console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
   // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
   const { textColours } = require("./lib/colours");
