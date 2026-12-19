@@ -19,6 +19,14 @@ const lateTonight = () => { const d = new Date(); d.setHours(23, 58, 0, 0); retu
 const YESTERDAY = day(0), TOMORROW = day(-1);
 // a weigh-in kept on this device (signed out)
 const lw = (k, w) => ({ date: day(k), weight: w, unit: "lb", note: "", tags: [], edited: new Date().toISOString() });
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+// W11 states: predictions with dates, a reached goal (lose), maintain inside the range, 20 weigh-ins on this device
+const predSeed = () => { const s = SEEDS.empty(); for (let k = 40; k >= 5; k--) s.weight_log.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: +(200 + 2 * (k - 5) / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+  Object.assign(s.profiles[0], { goal_mode: "lose", weight_goal: 192, goal_start: 206, milestone_step: null }); return s; };
+const reachedSeed = () => { const s = SEEDS.established(); s.saved_results = []; Object.assign(s.profiles[0], { goal_mode: "lose", weight_goal: 210, goal_start: 216 }); return s; };
+const maintainSeed = () => { const rows = []; for (let k = 29; k >= 0; k--) rows.push({ id: "m" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 3) * 0.4, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+  return { profiles: [Object.assign(SEEDS.established().profiles[0], { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })], saved_results: [], weight_log: rows }; };
+const local20 = () => { const l = []; for (let k = 22; k >= 1; k--) { if (k % 7 === 3) continue; l.push(Object.assign(lw(k, +(186 - (22 - k) * 0.15 + Math.sin(k) * 0.5).toFixed(1)), { note: k === 4 ? "After a long run" : "" })); } return l.slice(-20); };
 // the page goes to the background and comes back: document.visibilityState is the browser's, so it is stood in for
 async function hide(p) {
   await p.evaluate(() => {
