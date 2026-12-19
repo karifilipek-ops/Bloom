@@ -53,7 +53,7 @@ async function noNavigation(p, ms, fn) {
     ok(!!btn && btn.act === "mb-reload" && !btn.onclick && btn.text === "Try again", "member_me 503: 'Try again' has data-act=mb-reload and no onclick attribute [" + JSON.stringify(btn) + "]");
     ok(!(await p.$('#photos [data-act="add"]')), "member_me 503: no upload control");
     const nav = p.waitForNavigation({ timeout: 6000 }).then(() => true, () => false);
-    await p.click('#photos [data-act="mb-reload"]');
+    await p.click('#photos [data-act="mb-reload"]', { timeout: 3000 }).catch(() => {});
     ok(await nav, "member_me 503: 'Try again' reloads the page");
     ok(await until(() => photosShown(p)), "member_me 503: after the reload (check answers) the photos show");
     await ctx.close(); }
