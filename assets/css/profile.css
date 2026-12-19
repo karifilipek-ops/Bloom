@@ -192,3 +192,6 @@ html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is
 /* Edit profile: "Unsaved changes" next to Save (space kept, so Save never jumps), and the restored-draft note */
 .pf-dirty { font-family: var(--vt); font-size: 19px; line-height: 1.2; letter-spacing: .03em; color: var(--ink-soft, #4d5170); text-align: center; margin: 0; min-height: 1.2em; }
 .pf-restore { margin: 0 0 4px; }
+/* A3c: the colour and clothing chips and the name field are at least 48px tall (were 42 and 46) */
+.pf-chip { min-height: 48px; box-sizing: border-box; }
+html body .pf-text { min-height: 48px; box-sizing: border-box; }
