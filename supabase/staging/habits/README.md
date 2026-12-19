@@ -201,6 +201,7 @@ node tests/habits/browser.test.js
 ## Files
 
 - `supabase/migrations/20261220000500_habits_access.sql` to `20261220000900_habits_ops.sql`: schema, policies and functions (production and staging)
+- `supabase/migrations/20261220001100_habits_me_has_data.sql`: habit_me() tells an account Habits isn't open to whether its Habits data is still stored (has_data)
 - `supabase/staging/habits/*.sql`: the interim measurements table, photos (007), checks and the admin commands (staging only); `supabase/ops/scheduler_*.sql`: reminders on/off; `supabase/ops/ops_cron_enable.sql` / `ops_cron_disable.sql`: the daily habits-cleanup job (and the ops jobs) on/off
 - `api/habits/{env,device,test,dispatch}.mjs`, `api/_lib/habits.mjs`: server
 - `habits/index.html`, `habits/sw.js`, `habits/manifest.webmanifest`, `habits/icon-*.png`: the page and app identity
