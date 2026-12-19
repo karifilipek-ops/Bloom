@@ -1,12 +1,13 @@
 // The home <-> tool trips (Option A, assets/js/handoff.js) and the pieces of main that the members branch must keep:
 // every calculator tile (all 9, Fiber included), the Supplement Research Index and the two Coming soon teasers start a
-// trip in, with bm-a-in on <html> within 300 ms of the page's start (handoff.js decides in the <head>, before the first
-// frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a* class left on
-// <html>; reduced motion turns the trip off; Tiny V4 draws on the 8 calculators that have it (Fiber with the protein
-// scene) and 1RM keeps its deadlift sprite; and the home page keeps its "choose a tool" heading and its stylesheets.
+// trip in, with bm-a-in on <html> within 300 ms of the arriving page's start (handoff.js decides in the <head>, before
+// the first frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a*
+// class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 8 calculators that have it (Fiber with
+// the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its "choose a tool" heading and its
+// stylesheets.
 // At phone and desktop widths: signed out at the live site's address (https://www.bodymath.io, answered from BASE: the
 // public host, where accounts are off from the first frame and guests see the weight teaser), and, with the member
-// harness (when this tree has it), signed in on the test database, where home must really be signed in (html.mb-on,
+// harness (when this tree has it), signed in on its stand-in database, where home must really be signed in (html.mb-on,
 // My tools) with the member tab bar on arrival and on every return.
 // Run against a local server: BASE=http://localhost:8765 node tests/site-trips.browser.js
 const { chromium } = require("playwright");
@@ -29,7 +30,11 @@ const SOON = [
   { p: "/coming-soon/habit-tracker/", name: "the Habit Tracker teaser" },
   { p: "/coming-soon/trending-weight-tracker/", name: "the Trending Weight Tracker teaser", guests: true },
 ];
-const IN_MS = 300;   // bm-a-in must be on <html> this soon (ms since the arriving page started loading)
+// bm-a-in must be on <html> this soon after the arriving page's document begins (before any of its own scripts run).
+// The time between the click or tap and that moment belongs to the page being left (its snapshot for the page
+// transition) and the request, not to the arriving page; it is printed but not counted, because on a busy machine it
+// alone can pass 300 ms while the arriving page sets the class 40 ms in.
+const IN_MS = 300;
 // The member harness signs in a member without Habits: the tab bar reads Profile, Weight, Calculators.
 const TABS = [["Profile", "/profile/", null], ["Weight", "/trending-weight-tracker/", null], ["Calculators", "/", "page"]];
 const POSTHOG = "window.posthog={init(){},register(){},capture(){},identify(){},reset(){}};";
@@ -38,11 +43,12 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fai
 
 // Every class the <html> element carries from its first script on, and when each first came (performance.now(): ms
 // since this page started loading), so a trip class that is gone a second later still counts, and so does its timing.
+// __t0 is when this document itself began: the watcher is the first script to run in it.
 // Init scripts run before <html> exists, so the observer watches the document itself (the <html> element arriving
 // and every class change on it) rather than an element that is not there yet.
 const WATCH = () => {
   if (window !== window.top) return;   // only the page itself, not frames
-  window.__cls = []; window.__at = [];
+  window.__cls = []; window.__at = []; window.__t0 = performance.now();
   const rec = () => {
     const el = document.documentElement, c = el && el.className;
     if (c && window.__cls[window.__cls.length - 1] !== c) { window.__cls.push(c); window.__at.push(performance.now()); }
@@ -53,13 +59,15 @@ const WATCH = () => {
 // A self-check that the watcher really runs (it once silently did not): the home page's first class is recorded.
 const watching = (page) => page.evaluate(() => Array.isArray(window.__cls) && window.__cls.length > 0);
 const seen = (page, cls) => page.evaluate((c) => (window.__cls || []).concat(document.documentElement.className).some((s) => s.split(/\s+/).includes(c)), cls);
-// When a class first appeared on <html> (ms since the page started loading), or null if it never did.
-const firstAt = (page, cls) => page.evaluate((c) => { const i = (window.__cls || []).findIndex((s) => s.split(/\s+/).includes(c)); return i < 0 ? null : Math.round(window.__at[i]); }, cls);
+// When a class first appeared on <html>: ms since the page started loading (at), and since its document began (doc);
+// null if it never did.
+const firstAt = (page, cls) => page.evaluate((c) => { const i = (window.__cls || []).findIndex((s) => s.split(/\s+/).includes(c));
+  return i < 0 ? null : { at: Math.round(window.__at[i]), doc: Math.round(window.__at[i] - window.__t0) }; }, cls);
 
 // Arriving at the far end of a trip: the trip class, set in time.
 async function tripIn(page, label, what) {
-  const t = await firstAt(page, "bm-a-in");
-  ok(t !== null && t <= IN_MS, `${label}: ${what} arrives with the trip in (bm-a-in ${t === null ? "never set" : "at " + t + " ms"}, within ${IN_MS} ms)`);
+  const r = await firstAt(page, "bm-a-in");
+  ok(r !== null && r.doc <= IN_MS, `${label}: ${what} arrives with the trip in (bm-a-in ${r === null ? "never set" : `${r.doc} ms after the page began, ${r.at} ms after the navigation did`}; within ${IN_MS} ms)`);
 }
 // The trip is over when handoff.js takes bm-a off <html> (endTrip, as the page transition finishes, or at once when the
 // trip can't run). It must end, and take every trip class with it.
