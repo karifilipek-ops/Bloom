@@ -1322,10 +1322,12 @@
         .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
         .then(function (err) {
           if (err && window.BMReport) { try { window.BMReport("signout", { step: "fallback", status: err.status || 0 }); } catch (e) {} }
+          // the session first: only once it is gone from this browser is anything else of the account cleared
+          del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
+          if (get(TOKEN_KEY)) return { ok: false };      // the session is still in this browser: still signed in, and said so; nothing cleared
           leaveWeight();
           clearUserLocal(uid);
           clearHabitsLocal();
-          if (get(TOKEN_KEY)) return { ok: false };      // the session is still in this browser: still signed in, and said so
           var was = user; user = null;
           if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
           return { ok: true };

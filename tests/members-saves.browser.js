@@ -332,6 +332,26 @@ async function p5() {
     ok(r.length === 1 && r[0][1].status === 500 && r[0][1].stage === "upload" && rows.length === 1 && !rows[0].blocked, "a 500: exactly one BMReport('saved_results_upload') with status 500, the row kept to retry (" + JSON.stringify(r) + ")");
     await b.close();
   }
+  // 7b. The session can't be removed from this browser: the sign-out says so ({ok:false}) and nothing of the account
+  // is cleared (its pending saves, resume note and Habits keys stay with the session)
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500);
+    await p.evaluate(([k, rows]) => { localStorage.setItem(k, JSON.stringify(rows)); localStorage.setItem("bm.resume", JSON.stringify({ page: "/x/", t: Date.now() })); localStorage.setItem("bm.habits.draft", "{}"); },
+      [QK, [blockedRow("c-keep-1", "limit"), blockedRow("c-keep-2", null)]]);
+    const r = await p.evaluate(() => {
+      const rm = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (k) { if (/-auth-token$/.test(String(k))) return; return rm.call(this, k); };   // the session can't be removed
+      return window.BMAuth.signOut({ skipHooks: true }).then((x) => { Storage.prototype.removeItem = rm; return x; });
+    });
+    const ls = await p.evaluate(() => Object.assign({}, localStorage)), rows = JSON.parse(ls[QK] || "[]");
+    ok(r && r.ok === false && !r.cancelled && !!ls[TOKEN], "token can't be removed: signOut resolves {ok:false} and the session is still there (" + JSON.stringify(r) + ")");
+    ok(rows.filter((x) => x.owner === UID).map((x) => x.client_id).join() === "c-keep-1,c-keep-2" && !!ls["bm.resume"] && !!ls["bm.habits.draft"], "  nothing local was cleared: the account's 2 pending saves, the resume note and Habits keys stay (" + Object.keys(ls).join(", ") + ")");
+    await p.reload(); await sleep(2500);
+    ok(await p.evaluate(() => !!(window.BMAuth.user && window.BMAuth.user())) && ["c-keep-1", "c-keep-2"].every((c) => m.db.saved_results.some((r) => r.client_id === c)), "  after a reload the session is back and the 2 kept saves reach the account");
+    ok(!m.errors.length, "token can't be removed: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
   // 7c. 'Maybe later' and X ignore a tap in the first moments after the sheet opens (a fast second tap of Save can land
   // on them), like the backdrop; after that they close it as usual
   // (reduced motion: the sheet is in place at once, so a real tap lands on the control; with motion it is still sliding
