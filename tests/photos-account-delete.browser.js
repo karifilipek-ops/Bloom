@@ -87,14 +87,16 @@ async function afterTry(p) {
     }
 
     console.log("2. Settings: every outcome of the real endpoint gets its own true message, and trying again finishes");
+    // P7: a 5xx gets one automatic second try (members.js deleteAccount), so each failure is set up for both requests of
+    // the tap, and the message describes the two together (files removed by both tries are added up)
     const CASES = [
-      { what: "wipe_failed, nothing removed", fail: (db) => { db.failNext["storage-list"] = 1; }, error: "wipe_failed", removed: 0, copy: COPY.nothing,
+      { what: "wipe_failed, nothing removed", fail: (db) => { db.failNext["storage-list"] = 2; }, error: "wipe_failed", removed: 0, again: 0, copy: COPY.nothing,
         after: (db) => filesOf(db).length === 3 && rowCount(db) > 0 && !db.deleted, state: "all 3 files and every row are still there" },
-      { what: "wipe_failed after removing 3 files", fail: (db) => { db.failNext["storage-list"] = { skip: 1, fail: 1 }; }, error: "wipe_failed", removed: 3, copy: COPY.somePhotos,
+      { what: "wipe_failed after removing 3 files", fail: (db) => { db.failNext["storage-list"] = { skip: 1, fail: 2 }; }, error: "wipe_failed", removed: 3, again: 0, copy: COPY.somePhotos,
         after: (db) => filesOf(db).length === 0 && rowCount(db) > 0 && !db.deleted, state: "the 3 files are gone, every row is still there" },
-      { what: "delete_failed after removing 3 files", fail: (db) => { db.failNext["rpc/delete_my_account"] = 1; }, error: "delete_failed", removed: 3, copy: COPY.photosOnly,
+      { what: "delete_failed after removing 3 files", fail: (db) => { db.failNext["rpc/delete_my_account"] = 2; }, error: "delete_failed", removed: 3, again: 0, copy: COPY.photosOnly,
         after: (db) => filesOf(db).length === 0 && rowCount(db) > 0 && !db.deleted, state: "no file is left, every row is still there" },
-      { what: "auth_delete_failed", fail: (db) => { db.failNext.auth = 1; }, error: "auth_delete_failed", removed: 3, copy: COPY.signIn,
+      { what: "auth_delete_failed", fail: (db) => { db.failNext.auth = 2; }, error: "auth_delete_failed", removed: 3, again: 0, copy: COPY.signIn,
         after: (db) => filesOf(db).length === 0 && rowCount(db) === 0, state: "no file and no row is left" },
     ];
     for (const c of CASES) {
@@ -105,15 +107,17 @@ async function afterTry(p) {
       c.fail(db);
       await confirmAndDelete(p);
       const r = await afterTry(p);
-      const got = db.apiLog[0] ? JSON.parse(db.apiLog[0].body || "{}") : {};
-      ok(db.apiLog.length === 1 && db.apiLog[0].status === 502 && got.error === c.error && got.removed === c.removed,
+      const got = db.apiLog[0] ? JSON.parse(db.apiLog[0].body || "{}") : {}, got2 = db.apiLog[1] ? JSON.parse(db.apiLog[1].body || "{}") : {};
+      ok(db.apiLog.length === 2 && db.apiLog[0].status === 502 && got.error === c.error && got.removed === c.removed,
         c.what + ": the endpoint answers 502 {error:'" + c.error + "', removed:" + c.removed + "} (" + (db.apiLog[0] ? db.apiLog[0].status + " " + db.apiLog[0].body : "no call") + ")");
+      ok(db.apiLog.length === 2 && db.apiLog[1].status === 502 && got2.error === c.error && got2.removed === c.again,
+        c.what + ": the automatic second try answers 502 {error:'" + c.error + "', removed:" + c.again + "} too (" + (db.apiLog[1] ? db.apiLog[1].status + " " + db.apiLog[1].body : "no second call") + ")");
       ok(r.shown && r.text === c.copy && r.enabled && new URL(p.url()).pathname === "/profile/" && (await signedIn(p)),
         c.what + ": '" + r.text + "', the button is back, still signed in on /profile/");
       ok(c.after(db), c.what + ": and that is true: " + c.state + " (" + filesOf(db).length + " files, " + rowCount(db) + " rows, deleted " + !!db.deleted + ")");
       await p.click(SHEET + " [data-act=acct-yes]");
       await p.waitForURL(BASE + "/", { timeout: 9000 }).catch(() => {}); await sleep(900);
-      ok(db.apiLog.length === 2 && db.apiLog[1].status === 200 && filesOf(db).length === 0 && rowCount(db) === 0 && db.deleted === true
+      ok(db.apiLog.length === 3 && db.apiLog[2].status === 200 && filesOf(db).length === 0 && rowCount(db) === 0 && db.deleted === true
         && new URL(p.url()).pathname === "/" && (await text(p, ".bm-toast")) === COPY.done && !(await signedIn(p)),
         c.what + ": trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast");
       ok(!errors.length, c.what + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
