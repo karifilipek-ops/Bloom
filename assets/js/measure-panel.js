@@ -179,13 +179,15 @@
         (S.helpOpen[k] ? '<p class="ms-help">' + esc(f.help) + (f.sided ? " Always the same side: " + S.pref.side + "." : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
     h += "</form>";
-    h += '<p class="ms-foot"><button type="button" class="ms-link" data-act="history">History</button><button type="button" class="ms-link" data-act="choose">Choose measurements</button>' +
+    var foot = '<p class="ms-foot"><button type="button" class="ms-link" data-act="history">History</button><button type="button" class="ms-link" data-act="choose">Choose measurements</button>' +
       (S.pref.intro && !S.tipsOpen ? '<button type="button" class="ms-link" data-act="tips">How to measure</button>' : "") + "</p>" +
-      '<p class="pf-note ms-private">Private to your account. Never used for analytics or ads.</p>';   // F10
+      '<p class="pf-note ms-private">Private to your account. Never used for analytics or ads.</p>';   // F10, under the links
     // A19: Save (with its error or status line) sits in a bar under the scrolling area, so no row ever scrolls under it;
-    // it submits the form through form="ms-logform" (Enter in a field still saves)
+    // it submits the form through form="ms-logform" (Enter in a field still saves). The secondary links come after Save,
+    // in the bar with the privacy note under them, so the keyboard order is as before: the last field, its help, Save,
+    // then History.
     return '<div class="ms-scroll">' + h + '</div><div class="ms-bar">' + (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
-      '<button type="submit" form="ms-logform" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></div>";
+      '<button type="submit" form="ms-logform" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button>" + foot + "</div>";
   }
 
   function viewChoose() {

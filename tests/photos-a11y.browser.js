@@ -260,6 +260,23 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       }
       ok(!hidden.length && seen.size >= 6, "A19 measurements log" + at + ": no row control is under Save at any scroll position (" + seen.size + " controls checked" + list(hidden) + ")");
       ok(!axeHits.length, "A19 measurements log" + at + ": axe target-size finds nothing at any scroll position" + list(axeHits));
+      // keyboard order as before the bar: from the last field, Tab reaches its help and then Save, before History
+      await p.focus(".ms-row:last-child input"); const order = [];
+      for (let i = 0; i < 6; i++) { await p.keyboard.press("Tab"); order.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("ms-save") ? "Save" : (e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 22); })); }
+      const iSave = order.indexOf("Save"), iHist = order.indexOf("History");
+      ok(iSave >= 0 && (iHist < 0 || iSave < iHist), "A19 measurements log" + at + ": Tab from the last field reaches Save before History (" + order.join(" > ") + ")");
+      // a re-render (opening a field's help) keeps the scrolling area where it was
+      const kept = await p.evaluate(async () => {
+        const rows = document.querySelector("dialog[open] .ms-rows"); let sc = rows.parentElement;
+        while (sc && sc.scrollHeight <= sc.clientHeight + 1) sc = sc.parentElement;
+        sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) / 2); const before = sc.scrollTop;
+        const cr = sc.getBoundingClientRect();
+        const q = [...rows.querySelectorAll('[data-act="help"]')].find((b) => { const r = b.getBoundingClientRect(); return r.top > cr.top && r.bottom < cr.bottom && b.getAttribute("aria-expanded") === "false"; });
+        q.click(); await new Promise((r) => setTimeout(r, 150));
+        const sc2 = document.querySelector("dialog[open] .ms-rows").parentElement.closest(".ms-scroll") || document.querySelector("dialog[open]");
+        return { before, after: sc2.scrollTop, opened: !!document.querySelector("dialog[open] .ms-help") };
+      });
+      ok(kept.opened && Math.abs(kept.after - kept.before) <= 1, "A19 measurements log" + at + ": opening a field's help re-renders the sheet and keeps the scroll position (" + kept.before + " -> " + kept.after + ")");
       await ctx.close(); }
   }
 

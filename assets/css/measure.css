@@ -106,6 +106,8 @@
 .ms-bar { flex: none; padding: 12px 18px 0; border-top: 1px solid var(--line, #e1e4f3); }
 .ms-bar .pf-err, .ms-bar .ms-status { margin: 0 0 8px; }
 .ms-bar .ms-save { margin-top: 0; }
+.ms-bar .ms-foot { margin: 6px 0 0; }
+.ms-bar .ms-private { margin: 2px 0 0; }
 .ms-sheet { padding-bottom: 0; }
 .ms-sheet > :last-child { margin-bottom: 18px; }
 @media (max-width: 599px) { .ms-sheet > :last-child { margin-bottom: calc(18px + env(safe-area-inset-bottom)); } }
