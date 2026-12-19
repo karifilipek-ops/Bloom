@@ -389,6 +389,75 @@ function opsCronCases() {
   return o;
 }
 
+// ================= supabase/ops/scheduler_enable.sql and scheduler_disable.sql (the habits-dispatch job) =================
+// With tests/lib/cron-stub.sql for pg_cron and two minimal stand-ins: schema vault with vault.decrypted_secrets, and
+// net.http_post. A local Postgres has no pg_cron or pg_net extension to install, so the scripts' two
+// "create extension if not exists" lines (each checked to be there exactly once) are left out when they run here.
+function schedulerCases() {
+  let o = "";
+  const CRON = read("tests/lib/cron-stub.sql");
+  const EXT = ["create extension if not exists pg_cron;", "create extension if not exists pg_net;"];
+  const rawEnable = read("supabase/ops/scheduler_enable.sql"), DISABLE = read("supabase/ops/scheduler_disable.sql");
+  const extCount = EXT.map((l) => rawEnable.split(l).length - 1);
+  o += (extCount.every((n) => n === 1) ? "t" : "f") + `|scheduler_enable.sql creates pg_cron and pg_net (one line each: ${extCount.join(", ")})\n`;
+  const ENABLE = EXT.reduce((t, l) => t.replace(l, "-- (test: " + l.replace("create extension if not exists ", "").replace(";", "") + " stand-in already loaded)"), rawEnable);
+  const STANDINS = `create schema if not exists vault;
+create table vault.decrypted_secrets (name text primary key, decrypted_secret text);
+create schema if not exists net;
+create or replace function net.http_post(url text, headers jsonb, body jsonb, timeout_milliseconds integer) returns bigint language sql as $$ select 1::bigint $$;
+`;
+  const SECRETS = "insert into vault.decrypted_secrets values ('habits_dispatch_url', 'https://staging.example.test/api/habits/dispatch'), ('habits_dispatch_secret', 'x'), ('habits_vercel_bypass', '');";
+  const U = "c5555555-5555-5555-5555-555555555555";
+  const ROWS = `delete from public.habit_dispatch;
+insert into public.habit_dispatch (kind, user_id, due_at, expires_at, status) values
+  ('test', '${U}', now(), now() + interval '1 hour', 'pending'), ('test', '${U}', now(), now() + interval '1 hour', 'pending'),
+  ('test', '${U}', now(), now() + interval '1 hour', 'claimed'), ('test', '${U}', now() - interval '1 hour', now(), 'sent');`;
+  const STATUS = "select string_agg(status || ':' || coalesce(reason, '-'), ',' order by id) from public.habit_dispatch";
+  const UNTOUCHED = "pending:-,pending:-,claimed:-,sent:-";
+  const S = DB + "_sched";
+  asPg(["createdb", S]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", S], shapes.production() + CRON + STANDINS + SECRETS +
+      `\ninsert into auth.users (id, email, email_confirmed_at) values ('${U}', 'sched@example.test', now());\n` +
+      // a marker table that also accepts an unknown name, for the 'unknown marker' case
+      "alter table bm_private.environment drop constraint if exists environment_name_check;\n");
+    const jobs = () => one(S, "select count(*) from cron.job where jobname = 'habits-dispatch'");
+    const err1 = (r) => (r.err.split("\n").find((l) => /ERROR/.test(l)) || "").trim();
+    const marks = [
+      ["unmarked (no marker table)", "alter table if exists bm_private.environment_hidden rename to environment; alter table bm_private.environment rename to environment_hidden;", /UNMARKED database/],
+      ["an empty marker table", "alter table if exists bm_private.environment_hidden rename to environment; delete from bm_private.environment;", /UNMARKED database/],
+      ["an unknown marker ('qa')", "delete from bm_private.environment; insert into bm_private.environment values (true, 'qa');", /Unknown environment marker/],
+      ["staging", "delete from bm_private.environment; insert into bm_private.environment values (true, 'staging');", null],
+      ["production", "delete from bm_private.environment; insert into bm_private.environment values (true, 'production');", null]];
+    for (const [label, setup, refusal] of marks) {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", S], "delete from cron.job;\n" + ROWS + "\n" + setup);
+      if (refusal) {
+        const e = pgRun(S, ENABLE);
+        o += (e.status !== 0 && refusal.test(e.err) && jobs() === "0" ? "t" : "f") + `|scheduler_enable.sql on ${label}: refuses (${err1(e)}), no habits-dispatch job\n`;
+        asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", S], "select cron.schedule('habits-dispatch', '* * * * *', 'select 1');");
+        const d = pgRun(S, DISABLE);
+        o += (d.status !== 0 && refusal.test(d.err) && jobs() === "1" && one(S, STATUS) === UNTOUCHED ? "t" : "f") +
+          `|scheduler_disable.sql on ${label}: refuses (${err1(d)}); the job and the queued rows stay (${one(S, STATUS)})\n`;
+        continue;
+      }
+      const e1 = pgRun(S, ENABLE), e2 = pgRun(S, ENABLE);
+      const job = one(S, "select schedule || '|' || active::text || '|' || (command like '%net.http_post(%')::text || '|' || (command like '%habits_dispatch_url%' and command like '%habits_dispatch_secret%' and command like '%habits_vercel_bypass%')::text from cron.job where jobname = 'habits-dispatch'");
+      o += (e1.status === 0 && e2.status === 0 && jobs() === "1" && job === "* * * * *|true|true|true" ? "t" : "f") +
+        `|scheduler_enable.sql on ${label}, run twice: exactly one habits-dispatch job, every minute, posting to the Vault URL with the Vault secrets (${job})${e1.status || e2.status ? " " + err1(e1.status ? e1 : e2) : ""}\n`;
+      const d1 = pgRun(S, DISABLE);
+      o += (d1.status === 0 && jobs() === "0" && one(S, STATUS) === "cancelled:scheduler_off,cancelled:scheduler_off,cancelled:scheduler_off,sent:-" ? "t" : "f") +
+        `|scheduler_disable.sql on ${label}: unschedules habits-dispatch and cancels the pending and claimed rows (reason scheduler_off), sent rows stay (${one(S, STATUS)})${d1.status ? " " + err1(d1) : ""}\n`;
+      const d2 = pgRun(S, DISABLE);
+      o += (d2.status === 0 && jobs() === "0" ? "t" : "f") + `|scheduler_disable.sql on ${label}: safe to run again\n`;
+    }
+    // marked, but the Vault secrets are missing: refuses, nothing scheduled
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", S], "delete from cron.job; delete from vault.decrypted_secrets where name = 'habits_vercel_bypass';");
+    const v = pgRun(S, ENABLE);
+    o += (v.status !== 0 && /Create the three Vault secrets first/.test(v.err) && jobs() === "0" ? "t" : "f") + `|scheduler_enable.sql with a Vault secret missing: refuses (${err1(v)}), no job\n`;
+  } finally { asPg(["dropdb", S]); }
+  return o;
+}
+
 // ================= upgrade path: the existing staging project (frozen fixture, tests/fixtures/staging-993ecb1.sql) =================
 // stub + the fixture + a tester with habits rows + the staging marker, then today's setup-all.sql (C3 case 7)
 function upgradeCase() {
@@ -669,6 +738,7 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
   out += lifetimeCases();
   out += opsCases();
   out += opsCronCases();
+  out += schedulerCases();
   out += upgradeCase();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
