@@ -512,7 +512,7 @@
     var sh = M.sheet(body, { title: w[1], onClose: function () {
       if (si) { si.destroy(); si = null; }
       if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
-      if (signed === "email" && em.step === 2 && !user) {  // a code is on its way: keep it, and say how to finish
+      if (em.step === 2 && !user) {                        // a code is on its way (from here or the menu): keep it, say how to finish
         card._finish = true; card.dataset.state = "local"; drawCard(card); return;
       }
       var left = queue().filter(function (x) { return x.client_id !== row.client_id; });   // cancelled: nothing pending, back to the result

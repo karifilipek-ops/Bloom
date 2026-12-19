@@ -426,6 +426,22 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await m.ctx.close();
   }
 
+  // ---------- 12. a code sent from the menu, then Save: closing the sheet at step 2 keeps the row ----------
+  console.log("Step 2 from the menu, then the save sheet");
+  {
+    const m = await visit(b, { ua: UA.instagram }); const p = m.page;
+    await settle(p, BASE + CALC); await openMenu(p);
+    ok(await sendCode(p, ".bm-acct-menu", "menu-first@example.com"), "a code sent from the account menu (step 2)");
+    await p.keyboard.press("Escape"); await sleep(300);
+    await calcAndSave(p);
+    ok(!!(await p.$("dialog.mb-sheet[open] input[autocomplete=one-time-code]")), "the save sheet opens at step 2");
+    await p.keyboard.press("Escape");
+    await p.waitForFunction(() => !document.querySelector("dialog.mb-sheet[open]"), null, { timeout: 5000 }).catch(() => {}); await sleep(300);
+    ok((await queueLen(p)) === 1 && /Finish signing in to save this result\./.test(await cardText(p)), "Escape keeps the row in bm.saveQueue and the card reads 'Finish signing in to save this result.' (" + (await queueLen(p)) + ", " + (await cardText(p)) + ")");
+    ok(m.db.saved_results.length === 0, "nothing was uploaded without a verified code");
+    await m.ctx.close();
+  }
+
   // ---------- 10. axe on the save sheet at step 2 ----------
   console.log("axe");
   for (const width of [390, 1280]) {
