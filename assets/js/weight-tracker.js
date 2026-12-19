@@ -156,6 +156,8 @@
     });
     return h + "</tbody></table>" + (S.entries.length > ui.logLimit ? '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
   }
+  // the 'toward' cue without colour: the site's pixel check (W11, A3g), hidden from assistive tech (the words say it)
+  var CHECK = '<span class="wt-check" aria-hidden="true"></span>';
   function milestoneCard() {
     var g = goalNumbers(), trend = fromKg(res.trend);
     var hasGoal = g.mode === "maintain" ? g.lo != null && g.hi != null : g.mode && g.target != null;
@@ -164,11 +166,11 @@
     if (g.mode === "maintain") {
       var inside = trend >= g.lo && trend <= g.hi;
       return h + '<h2 class="mb-k">Your range</h2><div class="mb-big" style="margin-top:10px;font-size:34px">' + esc(fmt(g.lo) + "–" + fmt(g.hi)) + "<small>" + esc(C.units[unit]) + "</small></div>" +
-        '<p class="mb-note">' + esc(inside ? "Your trend is inside your range." : trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p></section>";
+        '<p class="mb-note">' + (inside ? CHECK : "") + esc(inside ? "Your trend is inside your range." : trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p></section>";
     }
     var p = progress(g, trend);
     if (p.wrongSide) return h + '<h2 class="mb-k">Next milestone</h2><p class="mb-note">' + esc(C.targetWrongSide(g.mode)) + ' <a class="mb-link" href="/trending-weight-tracker/?view=goal">Edit goal</a></p></section>';
-    if (p.reached >= p.stones.length) return h + '<h2 class="mb-k">Goal reached</h2><p class="mb-note">' + esc(C.goalReached) + "</p></section>";
+    if (p.reached >= p.stones.length) return h + '<h2 class="mb-k">' + CHECK + 'Goal reached</h2><p class="mb-note">' + esc(C.goalReached) + "</p></section>";
     return h + '<h2 class="mb-k">Next milestone</h2><div class="mb-kline" style="align-items:center;margin-top:8px"><div class="mb-msv">' + esc(fmtW(p.next)) + '</div><div class="mb-togo">' + esc(toGoTxt(trend - p.next)) + "</div></div>" +
       '<div class="wt-track mb-track" role="img" aria-label="' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length) + ", " + p.pct + "% " + C.complete) + '">' +
       '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div><span class="wt-node on" style="left:0"></span>' +
@@ -444,7 +446,7 @@
         var days = 0;
         var real = realDays();                            // real days only: not the days after the last weigh-in
         for (var i = real.length - 1; i >= 0; i--) { var v = fromKg(real[i].smoothed); if (v >= g.lo && v <= g.hi) days++; else break; }
-        h += '<p class="wt-goalbig wt-toward">' + esc(C.inRange(days)) + "</p>";
+        h += '<p class="wt-goalbig wt-toward">' + CHECK + esc(C.inRange(days)) + "</p>";
       } else h += '<p class="wt-goalbig">' + esc(trend > g.hi ? C.outRangeAbove(fmtW(trend - g.hi)) : C.outRangeBelow(fmtW(g.lo - trend))) + "</p>";
       h += '<p class="pf-note">' + esc(C.rangeLine(fmtW(g.lo), fmtW(g.hi))) + "</p>";
     } else {
@@ -454,7 +456,7 @@
       } else {
         // a week before the last weigh-in, on a real day; none once the data is stale
         var wa = res.stale ? null : dayOf(T.dateStr(T.dayNum(res.lastDate) - 7)), weekAgo = wa && !wa.held ? fromKg(wa.filtered) : null;
-        if (p.reached >= p.stones.length) h += '<p class="wt-goalbig wt-toward">' + esc(C.goalReached) + "</p>";
+        if (p.reached >= p.stones.length) h += '<p class="wt-goalbig wt-toward">' + CHECK + esc(C.goalReached) + "</p>";
         else h += '<p class="wt-ms">' + esc(C.milestoneN(p.reached + 1, p.stones.length)) + '</p><p class="wt-msbig">' + esc(fmtW(p.next)) + "</p>";
         h += '<dl class="wt-three"><div><dd>' + (weekAgo != null ? esc(fmt(weekAgo)) : "—") + "</dd><dt>" + esc(C.weekAgo) + "</dt></div>" +
           "<div><dd>" + p.pct + "%</dd><dt>" + esc(C.complete) + "</dt></div>" +
