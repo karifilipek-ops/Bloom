@@ -168,7 +168,7 @@
         '<button type="button" class="ms-link" data-act="tips" aria-expanded="' + S.tipsOpen + '">' + (S.tipsOpen ? "Hide tips" : "Show tips") + "</button>" +
         (S.tipsOpen ? tipsHTML() : "") + '<button type="button" class="ms-link ms-ok" data-act="intro-ok">Got it</button></section>';
     } else if (S.tipsOpen) h += '<section class="ms-intro">' + tipsHTML() + '<button type="button" class="ms-link" data-act="tips" aria-expanded="true">Hide tips</button></section>';
-    h += '<form class="ms-log" novalidate><div class="ms-top"><label class="ms-f"><span>Date</span><input type="date" id="ms-date" name="ms-date" value="' + esc(S.date) + '" max="' + today() + '" min="2000-01-01"></label>' +
+    h += '<form class="ms-log" id="ms-logform" novalidate><div class="ms-top"><label class="ms-f"><span>Date</span><input type="date" id="ms-date" name="ms-date" value="' + esc(S.date) + '" max="' + today() + '" min="2000-01-01"></label>' +
       '<div class="ms-f"><span id="ms-unit-l">Unit</span>' + unitSeg() + "</div></div>";
     h += '<ul class="ms-rows">' + S.pref.fields.map(function (k) {
       var f = field(k), id = "ms-in-" + k;
@@ -178,12 +178,14 @@
         '<span class="ms-u" aria-hidden="true">' + S.pref.unit + '</span><button type="button" class="ms-q" data-act="help" data-k="' + k + '" data-v="' + k + '" aria-expanded="' + !!S.helpOpen[k] + '" aria-label="How to measure ' + esc(f.label) + '">?</button></div>' +
         (S.helpOpen[k] ? '<p class="ms-help">' + esc(f.help) + (f.sided ? " Always the same side: " + S.pref.side + "." : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
-    h += (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
-      '<button type="submit" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></form>";
+    h += "</form>";
     h += '<p class="ms-foot"><button type="button" class="ms-link" data-act="history">History</button><button type="button" class="ms-link" data-act="choose">Choose measurements</button>' +
       (S.pref.intro && !S.tipsOpen ? '<button type="button" class="ms-link" data-act="tips">How to measure</button>' : "") + "</p>" +
       '<p class="pf-note ms-private">Private to your account. Never used for analytics or ads.</p>';   // F10
-    return h;
+    // A19: Save (with its error or status line) sits in a bar under the scrolling area, so no row ever scrolls under it;
+    // it submits the form through form="ms-logform" (Enter in a field still saves)
+    return '<div class="ms-scroll">' + h + '</div><div class="ms-bar">' + (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
+      '<button type="submit" form="ms-logform" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></div>";
   }
 
   function viewChoose() {
@@ -281,7 +283,11 @@
   function render() {
     if (!dlg) return;
     var html = S.view === "choose" ? viewChoose() : S.view === "history" ? askBar() + viewHistory() : S.view === "detail" ? askBar() + viewDetail() : viewLog();
-    P.keepFocus(dlg, function () { var y = dlg.scrollTop; dlg.innerHTML = html; dlg.scrollTop = y; });
+    P.keepFocus(dlg, function () {
+      var y = dlg.scrollTop, sc = dlg.querySelector(".ms-scroll"), y2 = sc ? sc.scrollTop : 0;
+      dlg.innerHTML = html; dlg.scrollTop = y;
+      var sc2 = sc && dlg.querySelector(".ms-scroll"); if (sc2) sc2.scrollTop = y2;   // the log's scrolling area keeps its place
+    });
   }
 
   // ---------- saving ----------

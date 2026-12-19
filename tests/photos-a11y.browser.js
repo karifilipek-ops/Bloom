@@ -26,10 +26,6 @@ const states = (p) => p.$$eval(".pp-ui", (x) => x.map((e) => e.className.replace
 // DESIGN.md's [Legacy] Comet Violet: the site footer's @trainbloom handle measures 3.79:1 (a listed accessibility gap in
 // the shared footer, fixed only with Tony's approval, not on the photo pages). Every other node is checked.
 const KNOWN_GAPS = [".site-footer .by-ig"];
-// The measurements form's sticky Save button: rows scroll underneath it, so wherever the sheet is scrolled a row can
-// peek out above it by a few pixels, which axe's target-size rule counts as a target obscured by Save. A layout
-// change (Save outside the scrolling area) needs Tony's approval; until then these nodes are printed as NOTE lines.
-const KNOWN_AXE = [{ rule: "target-size", related: ".ms-log .ms-save" }];
 const list = (a) => (a.length ? " (" + a.join("; ") + ")" : "");
 
 // the two checks every state gets
@@ -53,8 +49,7 @@ async function check(p, label, o = {}) {
     if (r.pending.length) console.log("NOTE " + label + ": waiting on A3c/A11c (old size): " + r.pending.join("; "));
     for (const x of r.seen) { const c = pendingSeen.get(x.sel) || { under: 0, total: 0 }; c.total++; if (x.under) c.under++; pendingSeen.set(x.sel, c); }
   }
-  const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) }, { known: KNOWN_AXE }); ok(!v.length, label + ": axe-core finds 0 WCAG 2.2 AA violations" + list(v));
-  if (v.known.length) console.log("NOTE " + label + ": known gap (a row under the sticky Save): " + v.known.join("; "));
+  const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) }); ok(!v.length, label + ": axe-core finds 0 WCAG 2.2 AA violations" + list(v));
 }
 const noSideScroll = async (p, label) => { const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 320, label + ": no horizontal scroll at 320px (scrollWidth " + w + ")"); };
 
@@ -212,6 +207,53 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await p.click('[data-act="history"]'); await sleep(300); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(300);
     await noSideScroll(p, "measurements sheet, detail");
     await ctx.close(); }
+
+  // A19: Save sits outside the scrolling area. In the measurements log no row control is ever under Save
+  // (elementFromPoint at each visible row control's centre is that control) wherever the rows are scrolled, and axe's
+  // target-size rule finds nothing at any of those places.
+  console.log("A19: Save outside the scrolling area");
+  const saveInView = (s) => { const e = document.querySelector(s), d = e && e.closest("dialog[open]"); if (!d) return { ok: false, why: "no Save in an open sheet" };
+    const r = e.getBoundingClientRect(), dr = d.getBoundingClientRect(), cs = getComputedStyle(d);
+    const vis = { t: dr.top + parseFloat(cs.borderTopWidth), b: dr.bottom - parseFloat(cs.borderBottomWidth) };
+    let clip = null; for (let a = e.parentElement; a && a !== d; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if (o === "auto" || o === "scroll" || o === "hidden") clip = a; }
+    const cr = clip && clip.getBoundingClientRect();
+    const inVp = r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, inDlg = r.top >= vis.t && r.bottom <= vis.b && d.scrollTop === 0;
+    const inClip = !cr || (r.top >= cr.top && r.bottom <= cr.bottom);
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { ok: inVp && inDlg && inClip && (top === e || e.contains(top)), why: "Save " + r.top.toFixed(0) + "-" + r.bottom.toFixed(0) + ", sheet " + vis.t.toFixed(0) + "-" + vis.b.toFixed(0) + ", viewport 0-" + innerHeight + (inClip ? "" : ", clipped by a scrolling area") }; };
+  for (const vw of [390, 360]) {
+    const V = { viewport: VIEWS[vw] }, at = " @" + vw + "x" + VIEWS[vw].height;
+    { const { ctx, p } = await H.open(b, Object.assign({ ms: MS }, V));
+      await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
+      await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
+      const r0 = await p.evaluate(saveInView, ".ms-save");
+      ok(r0.ok, "A19 measurements log" + at + ": Save is fully in view inside the sheet (" + r0.why + ")");
+      const hidden = [], axeHits = [], seen = new Set();
+      for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1, 0.5, 0.1]) {
+        const r = await p.evaluate((f) => {
+          const rows = document.querySelector("dialog[open] .ms-rows"); let sc = rows.parentElement;
+          while (sc && sc.scrollHeight <= sc.clientHeight + 1) sc = sc.parentElement;
+          if (!sc) return { pos: "nothing scrolls", hid: [], ids: [] };
+          sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) * f);
+          const cr = sc.getBoundingClientRect(), hid = [], ids = [];
+          for (const c of rows.querySelectorAll("input, button")) {
+            const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+            if (y < Math.max(cr.top, 0) || y > Math.min(cr.bottom, innerHeight)) continue;          // scrolled out of view
+            ids.push(c.id || c.dataset.k);
+            const e = document.elementFromPoint(x, y);
+            if (!(e === c || c.contains(e))) hid.push((c.id || c.getAttribute("aria-label")) + " under " + (e ? (e.className || e.tagName) : "nothing"));
+          }
+          return { pos: sc.className + " " + sc.scrollTop, hid, ids };
+        }, f);
+        await sleep(50);
+        r.ids.forEach((x) => seen.add(x)); hidden.push(...r.hid.map((x) => x + " at " + r.pos));
+        const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) });
+        axeHits.push(...v.filter((x) => /^target-size/.test(x)).map((x) => x + " at " + r.pos));
+      }
+      ok(!hidden.length && seen.size >= 6, "A19 measurements log" + at + ": no row control is under Save at any scroll position (" + seen.size + " controls checked" + list(hidden) + ")");
+      ok(!axeHits.length, "A19 measurements log" + at + ": axe target-size finds nothing at any scroll position" + list(axeHits));
+      await ctx.close(); }
+  }
 
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
