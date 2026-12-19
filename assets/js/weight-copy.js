@@ -98,7 +98,7 @@ window.BM_WEIGHT_COPY = {
   tryAgain: "Try again",   // W2 (plan wording, A8)
   // a weigh-in far from the trend, or a likely lb/kg mix-up: asked once, a second tap saves (amounts arrive formatted
   // with their unit, e.g. "20.0 lb"; up: above the trend, else below)
-  plausJump: function (amt, ref, up) { return "That’s " + amt + (up ? " above" : " below") + " your trend (" + ref + "). Save anyway?"; },   // W2 (plan wording, A8); "below" is the same sentence the other way
+  plausJump: function (amt, ref, up) { return "That’s " + amt + (up ? " above" : " below") + " your trend (" + ref + "). Save anyway?"; },   // W2 (plan wording, A8); the "below" mirror: approved by the lead for Tony 2026-12-19 (A7 batch 3)
   plausUnit: function (w) { return "Did you mean " + w + "?"; },   // W2 (plan wording, A8)
   useUnit: function (u) { return "Use " + u; },   // W2 (plan wording, A8)
   saveAnyway: "Save anyway",   // W2 (plan wording, A8)
@@ -294,7 +294,7 @@ window.BM_WEIGHT_COPY = {
   predictSummary: function (rate, in7, in30) { return "At " + rate + " a week: " + in7 + " in 7 days, " + in30 + " in 30 days."; },
   // W3 (plan wording, A8)
   seeAllWeighins: "See all weigh-ins",
-  // NEW: waits for Tony's OK (W3)
+  // W3: approved by the lead for Tony 2026-12-19 (A7 batch 3)
   exampleSummary: function (s) { return "Example chart, not your data. " + s; },
 
   // signed out: the landing's note under "Start tracking free", the way to try it without an account, and (saved on
@@ -318,7 +318,7 @@ window.BM_WEIGHT_COPY = {
   exportInApp: "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.",   // W4 (plan wording, A8)
   copyAsText: "Copy as text",   // W4 (plan wording, A8)
   copiedN: function (n) { return n === 1 ? "Copied 1 weigh-in." : "Copied " + n + " weigh-ins."; },   // W4 (plan wording, A8); "1 weigh-in" is the same sentence for one
-  copyFailed: "Couldn’t copy. Open this page in Safari or Chrome to download a file.",   // NEW: waits for Tony's OK (W4)
+  copyFailed: "Couldn’t copy. Open this page in Safari or Chrome to download a file.",   // W4: approved by the lead for Tony 2026-12-19 (A7 batch 3)
 
   // units
   units: { lb: "lb", kg: "kg" }
