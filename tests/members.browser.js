@@ -1197,6 +1197,7 @@ const dbRules = { weight_log: (row, op) => {
       signIn: "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + MAIL + ".",
       offline: "You're offline. Check your connection and try again.",
       unsure: "We couldn't confirm what was removed. Your account wasn't deleted. Try again, or email " + MAIL + ".",
+      unknown: "We couldn't confirm what was removed. Try again, or email " + MAIL + ".",
     };
     ok(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(MAIL || ""), "the deletion copy has a contact address");
     const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
@@ -1436,17 +1437,18 @@ const dbRules = { weight_log: (row, op) => {
       u = await unknownThenFail(false);
       ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
         "Photos off, 504 HTML then {error:'delete_failed', removed:0}: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
-      // the second try says nothing usable about what it removed either (a second gateway page, or a 500 with no body):
-      // with Photos on that is still 'couldn't confirm', never 'Nothing was removed'; with Photos off nothing could go
+      // the second try says nothing usable either (a second gateway page, or a 500 with no body): whether the account
+      // itself went is unknown, with Photos on or off, so (P7, the lead's copy) the line claims nothing: never 'Nothing was
+      // removed' and never "Your account wasn't deleted"
       u = await unknownThenFail(true, Object.assign({}, GATEWAY));
-      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unknown && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
         "Photos on, 504 HTML twice: '" + u.r.text + "' (" + u.n + " requests, button back)");
       u = await unknownThenFail(true, { status: 500, body: {} });
-      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unknown && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
         "Photos on, 504 HTML then 500 {}: '" + u.r.text + "' (" + u.n + " requests, button back)");
       u = await unknownThenFail(false, Object.assign({}, GATEWAY));
-      ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
-        "Photos off, 504 HTML twice: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
+      ok(u.photos === false && u.r.shown && u.r.text === COPY.unknown && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos off, 504 HTML twice: '" + u.r.text + "', not 'Nothing was removed' (" + u.n + " requests)");
     }
     {
       // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the

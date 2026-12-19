@@ -812,9 +812,13 @@
     somePhotos: function (m) { return "Some of your photos were removed, but your account wasn't deleted. Try again, or email " + m + "."; },
     photosOnly: function (m) { return "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + m + "."; },
     signIn: function (m) { return "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + m + "."; },
-    // the first answer was lost (no answer, or not JSON) and the automatic second try removed nothing: with Photos on the
-    // first try may have removed some, so nobody can say "nothing was removed" (copy approved by Tony, 2026-12-19)
+    // the first answer was lost (no answer, or not JSON) and the automatic second try answered definitely (the account
+    // is still there) but removed nothing: with Photos on the first try may have removed some, so nobody can say
+    // "nothing was removed" (copy approved by Tony, 2026-12-19)
     unsure: function (m) { return "We couldn't confirm what was removed. Your account wasn't deleted. Try again, or email " + m + "."; },
+    // no answer could be trusted (the first answer lost, and the second one too): whether the account itself was
+    // deleted is unknown, so nothing is claimed either way (P7, copy approved by the lead)
+    unknown: function (m) { return "We couldn't confirm what was removed. Try again, or email " + m + "."; },
     offline: function () { return "You're offline. Check your connection and try again."; },
     done: "Your account and all your data were deleted."
   };
@@ -841,13 +845,15 @@
       return "<b>This permanently deletes your account and everything in it:</b> " + esc(listWords(items)) + ". It can&rsquo;t be undone.";
     });
   }
-  var deleteState = { uid: null, removed: 0, signInLeft: false };
+  // unknown: an answer was lost (no answer although online, or a 5xx or non-JSON reply without an error), so the
+  // account may already be deleted; it stays set until a definite answer comes, across taps
+  var deleteState = { uid: null, removed: 0, signInLeft: false, unknown: false };
   var DELETE_RETRY_MS = 1200;                             // the pause before the one automatic second try
   function deleteAccount(A, o) {
     o = o || {};
     var btn = o.btn, box = o.sheet, msg = box && box.querySelector(".mb-err"), label = btn ? btn.textContent : "";
     var uid = A && A.user && A.user() ? A.user().id : null;
-    if (deleteState.uid !== uid) deleteState = { uid: uid, removed: 0, signInLeft: false };
+    if (deleteState.uid !== uid) deleteState = { uid: uid, removed: 0, signInLeft: false, unknown: false };
     if (btn) { btn.disabled = true; btn.textContent = "Deleting\u2026"; }
     if (msg) msg.hidden = true;
     function failed(stage, status, text) {
@@ -872,12 +878,14 @@
         .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b && typeof b === "object" ? b : {}, json: !!b && typeof b === "object" }; }, function () { return { status: r.status, body: {}, json: false }; }); });
     }
     function again(res) { return !res ? navigator.onLine !== false : res.status >= 500 || (!res.json && res.status < 400); }
+    function lost(res) { return !res || ((res.status >= 500 || !res.json) && !res.body.error); }   // says nothing about the account
     var unknownFirst = false;                             // the first answer said nothing we can trust about what it removed
     return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
       if (!tok) return { status: 401, body: {} };
       return send(tok).then(null, function () { return null; }).then(function (first) {
         if (!again(first)) { if (!first) throw new Error("offline"); return first; }
         unknownFirst = !first || !first.json;
+        if (lost(first)) deleteState.unknown = true;
         if (first) deleteState.removed += Math.max(0, +first.body.removed || 0);   // files the first try removed still count
         if (first && first.body.error === "auth_delete_failed") deleteState.signInLeft = true;
         // its own report name: the monitor sends each name once per page, so the failure that may follow still gets through
@@ -887,16 +895,21 @@
     }).then(function (res) {
       var b = res.body, m = contact();
       if (res.status === 200 && b.deleted === true) return done();
-      // a try after "couldn't finish closing your sign-in": the account is already gone, so its token is refused
-      if (res.status === 401 && deleteState.signInLeft) return done();
+      // a try after "couldn't finish closing your sign-in", or after an answer that was lost: the account is already
+      // gone, so its token is refused
+      if (res.status === 401 && (deleteState.signInLeft || deleteState.unknown)) return done();
+      deleteState.unknown = lost(res);                    // a definite answer settles it; another lost one keeps it unknown
       deleteState.removed += Math.max(0, +b.removed || 0);
       if (b.error === "auth_delete_failed") { deleteState.signInLeft = true; return failed(b.error, res.status, DELETE_COPY.signIn(m)); }
       var stage = b.error || "http";
+      if (deleteState.unknown) return failed(stage, res.status, DELETE_COPY.unknown(m));   // never "wasn't deleted" or "nothing was removed"
       if (deleteState.removed > 0) return failed(stage, res.status, b.error === "wipe_failed" ? DELETE_COPY.somePhotos(m) : DELETE_COPY.photosOnly(m));
       // removed unknown (a second gateway page, a 500 with no body) or 0: after an unknown first try, photos may be gone
       if (unknownFirst && A.photos && !(+b.removed > 0)) return failed(stage, res.status, DELETE_COPY.unsure(m));
       return failed(stage, res.status, DELETE_COPY.nothing(m));
-    }, function () {
+    }, function (e) {
+      // the second try got no answer after a lost first one: the account may be gone (offline: say so instead)
+      if (deleteState.unknown && !(e && e.message === "offline")) return failed("network", 0, DELETE_COPY.unknown(contact()));
       return failed("network", 0, DELETE_COPY.offline());   // no answer: we can't say what happened, only how to go on
     });
   }
