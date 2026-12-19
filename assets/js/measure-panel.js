@@ -137,7 +137,7 @@
   function lastText(f) {
     var same = onDate(f.kind, S.date, f.sided ? S.pref.side : null);
     if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + "\u00a0" + S.pref.unit + ". Saving replaces it.";
-    if (same) return "This date already has a " + f.label.toLowerCase() + " reading taken " + (B.wayLabel(same) || "another way") + ". Saving replaces it.";
+    if (same) { var lb = f.label.toLowerCase(); return "This date already has " + (/^[aeiou]/.test(lb) ? "an " : "a ") + lb + " reading " + (same.method ? "taken a different way" : "with no method recorded") + ". Saving replaces it."; }
     var l = last(f.kind);
     return l ? "Last: " + B.fmt(shown(l)) + "\u00a0" + S.pref.unit + " · " + day(l.measured_on) : "No reading yet";
   }
