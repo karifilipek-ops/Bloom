@@ -490,7 +490,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, n + " saved results: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
-    // exactly 1,000 (the cap): the note shows; after deleting one, 999 are all there is, so the note goes
+    // exactly 1,000 (the cap): the note shows; after deleting one, the refill returns 999 (all there is), so the note goes
     {
       const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1000); return s; }, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
@@ -500,6 +500,43 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const left = await p.locator(".mb-row[data-res]").count(), note = await p.locator(".pf-capnote").count();
       ok(left === 999 && note === 0, "after deleting one of 1,000 saved results: 999 listed and no 'Showing your latest 1,000' note (" + left + " listed, " + note + " note)");
       ok(!m.errors.length, "delete at the cap: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // 1,200 on the server (more than one read returns): deleting keeps the note and refills the window to the newest 1,000
+    {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1200); return s; }, maxRows: 1000, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
+      const list = () => p.locator(".mb-row[data-res]").evaluateAll((els) => els.map((e) => e.getAttribute("data-res")));
+      const gone = [];
+      for (let k = 0; k < 2; k++) {
+        const id = (await list())[0]; gone.push(id);
+        await p.click('.mb-row[data-res="' + id + '"]'); await sleep(400);
+        await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1300);
+      }
+      // one more from a stat's history sheet on the home view (the same refill)
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      for (const h of await p.locator("[data-hist]").evaluateAll((els) => els.map((e) => e.getAttribute("data-hist")))) {
+        await p.click(`[data-hist="${h}"]`); await sleep(500);
+        const rid = await p.getAttribute('#pf-sheet li[data-id^="r:"] [data-act=del]', "data-id").catch(() => null);
+        if (!rid) { await p.keyboard.press("Escape"); await sleep(300); continue; }
+        await p.click('#pf-sheet [data-act=del][data-id="' + rid + '"]'); await sleep(200);
+        await p.click('#pf-sheet [data-act=del-yes][data-id="' + rid + '"]'); await sleep(1300);
+        gone.push(rid.slice(2)); break;
+      }
+      ok(gone.length === 3, "1,200 saved results: deleted two in History and one in a history sheet (" + gone.join(", ") + ")");
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+      const after = await list(), want = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(m.db.saved_results.length === 1197 && gone.every((id) => !m.db.saved_results.some((r) => r.id === id)), "1,200 saved results: the three are deleted on the server (" + m.db.saved_results.length + " left)");
+      ok(await p.locator(".pf-capnote").count() === 1, "1,200 saved results, after deleting three and reloading: the note shows");
+      ok(JSON.stringify(after) === JSON.stringify(want), "after reloading: the newest 1,000 of what is left, newest first (" + after.length + " listed)");
+      // and without a reload: the window refills in place after each delete
+      await p.click(".mb-row[data-res]"); await sleep(400);
+      await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1500);
+      const live = await list(), want2 = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(await p.locator(".pf-capnote").count() === 1, "after a fourth delete in History (1,196 on the server): the note stays");
+      ok(live.length === 1000 && new Set(live).size === 1000 && JSON.stringify(live) === JSON.stringify(want2) && !live.includes(after[0]),
+        "after the fourth delete: the list refills to 1,000 in place, no duplicate, newest first, the deleted one gone (" + live.length + " listed, " + new Set(live).size + " distinct)");
+      ok(!m.errors.length, "delete beyond the cap: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
   }
