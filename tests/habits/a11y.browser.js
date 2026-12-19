@@ -142,7 +142,7 @@ function contrast(fg, bg) {
 // background under the text's own line boxes; the text colour (its alpha and every ancestor's opacity applied) is
 // laid over each background pixel, and the contrast that at least 90% of those pixels reach must be AA (4.5:1; 3:1 for
 // large text, and for a lone symbol hidden from screen readers, a graphic under 1.4.11). Below that it is a finding,
-// matched against KNOWN_GAPS like any axe violation.
+// matched against KNOWN_GAPS like any axe violation. A node that can't be measured at all is a finding too (unmeasured).
 async function axe(p) {
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
   const raw = await p.evaluate(async ({ tags, gaps }) => {
@@ -210,8 +210,15 @@ async function axe(p) {
   const out = [];
   for (const f of raw) {
     if (f.incomplete === undefined) { out.push(f); continue; }
+    // a node axe left undecided that couldn't be measured either (its text covered everywhere, or no text on screen) is a
+    // finding of its own, never on KNOWN_GAPS: the run fails and names it
+    if (f.cr === undefined) {
+      out.push({ check: "axe:color-contrast-unmeasured", target: f.target, html: f.html, gaps: [],
+        summary: "axe incomplete (" + (f.why || "undecided") + "), and no uncovered text of it on screen to measure" });
+      continue;
+    }
     const need = f.large || f.glyph ? 3 : 4.5;
-    if (f.cr === undefined || f.cr >= need) continue;
+    if (f.cr >= need) continue;
     out.push({ check: f.check, target: f.target, html: f.html, gaps: f.gaps,
       summary: "axe incomplete (" + (f.why || "undecided") + "), measured on screen: " + f.cr.toFixed(2) + ":1 for 90% of the text's area, needs " + need + ":1" });
   }
@@ -302,6 +309,21 @@ const VIEWS = [
     await m.ctx.close();
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  {
+    // the contrast check's own check: text axe can't decide and the screen can't show (covered by an opaque box) is
+    // reported as unmeasured, not passed over
+    const m = await open(b, { width: 390 }); const p = m.page;
+    await p.evaluate(() => {
+      const w = document.createElement("div"); w.style.cssText = "position:relative;margin:24px 0";
+      w.innerHTML = '<p id="a11y-cc-fx" style="margin:0;color:#777">Words under a box</p><div style="position:absolute;inset:-4px;background:#1d1b2e"></div>';
+      document.getElementById("habits").prepend(w);
+    });
+    const un = (await axe(p)).filter((f) => f.check === "axe:color-contrast-unmeasured");
+    ok(un.length >= 1 && un.some((f) => /a11y-cc-fx/.test(f.target)) && un.every((f) => !f.gaps.length),
+      "contrast self-check: covered text axe leaves undecided is reported as unmeasured (" + un.length + ": " + un.map((f) => f.target).join(", ") + ")");
+    await m.ctx.close();
+  }
 
   console.log("2. The date line at 360 on Wednesday, September 30");
   {
