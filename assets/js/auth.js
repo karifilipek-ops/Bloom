@@ -912,8 +912,8 @@
   }
   function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
   var BW_MAX_AGE_DAYS = 30;   // D34 default
-  function bwDays(iso) { var a = String(iso).split("-"), b = localToday().split("-"); return (Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 864e5; }
-  function bwHint(el, iso) {   // W8 (plan wording, A8); within 30 days the month and day are enough
+  function bwDays(iso) { return (Date.parse(localToday()) - Date.parse(iso)) / 864e5; }   // both UTC midnight
+  function bwHint(el, iso) {   // W8 (A8)
     bwUnhint();
     var a = iso.split("-"), p = document.createElement("p"), d = el.getAttribute("aria-describedby");
     p.className = "hint bm-bwfrom"; p.id = el.id + "-bwfrom";
