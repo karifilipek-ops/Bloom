@@ -282,8 +282,7 @@
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
     } }).catch(function (e) {
       if (uid && (isConsentError(e) || (e && e.consentDeclined))) {
-        if (M) { M.block(ids, "consent", uid, extra); setTimeout(refreshCards, 0); }   // held back now, so the card says so as it redraws
-        else member().then(function (m) { m.block(ids, "consent", uid, extra); refreshCards(); }, function () {});
+        block(ids, "consent", uid, extra); setTimeout(refreshCards, 0);   // held back now, so the card says so as it redraws
       }
       throw e;
     });
@@ -349,7 +348,7 @@
         setTimeout(refreshCards, 0);
         // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
         if (extra && rest.indexOf(extra.client_id) >= 0 && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
-        if (why === "limit") M.block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
+        if (why === "limit") block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
         throw err;
       });
     }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
@@ -426,11 +425,35 @@
       (url ? ' <a class="mb-link" href="' + esc(url) + '" target="_blank" rel="noopener">Health data policy</a>' : "") + "</p>";
   }
 
-  // ---------- the signed-in code: assets/js/auth-member.js (refused saves) ----------
-  // Fetched once a session exists, or first by whatever needs it (unblockQueue, a refused save); signed-out visitors
-  // never download it. Signing out never waits for it. If it can't load (an error, no answer within MEMBER_WAIT, or its
-  // factory throws) nothing is lost: the queue stays (a refused save is kept and retried like any failed one). One
-  // report per page; a later call tries again. window.BM_MEMBER_WAIT (ms) shortens the wait for tests.
+  // ---------- saves the database refused: the saved-results cap, or no OK to store health info yet ----------
+  // Here, not in auth-member.js, so a refused save is held back (and its card says so) the moment it is refused.
+  function refusal(err) {                              // "limit" | "consent" | null (any other error: retried as before)
+    var kind = null;
+    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(err) : null; } catch (e) {}
+    var text = String((err && err.message) || "") + " " + String((err && err.hint) || "");
+    if (kind === "consent" || (!kind && /consent_required/.test(text))) return "consent";
+    if (/saved_results_limit/.test(text)) return "limit";
+    return null;
+  }
+  var limitSaid = false;
+  function block(ids, why, uid, extra) {
+    var q = queue(), n = 0;
+    q.forEach(function (x) { if (ids.indexOf(x.client_id) >= 0) { x.blocked = why; if (!x.owner) x.owner = uid; n++; } });
+    if (n) set(QUEUE_KEY, JSON.stringify(q));
+    set(UNBLOCK_KEY + uid, String(Date.now()));        // the 24-hour retry counts from this try
+    emit("bm:queue-change", {});
+    if (why === "consent") return;                     // upload() has asked already (consentRetry); the card says it
+    var onCard = extra && cards.some(function (c) { return c.isConnected && c.dataset.cid === extra.client_id; });
+    if (!limitSaid && !onCard) toast(SAVE_COPY.limit); // once per page; a card says it in place
+    limitSaid = true;
+  }
+  function blockedOf(cid) { var r = queue().filter(function (x) { return x.client_id === cid; })[0]; return r && r.blocked || null; }
+
+  // ---------- the signed-in code: assets/js/auth-member.js (retrying held-back saves, X6's consent sheet) ----------
+  // Fetched once a session exists, or first by whatever needs it (unblockQueue, a save held back for consent);
+  // signed-out visitors never download it. Signing out never waits for it. If it can't load (an error, no answer
+  // within MEMBER_WAIT, or its factory throws) nothing is lost: held-back saves stay held back. One report per page; a
+  // later call tries again. window.BM_MEMBER_WAIT (ms) shortens the wait for tests.
   var MEMBER_JS = "/assets/js/auth-member.js", MEMBER_WAIT = 10000, M = null, memberP = null, memberReported = false, memberTries = 0;
   function member() {
     if (memberP) return memberP;
@@ -447,14 +470,11 @@
       setTimeout(function () { rej(new Error("auth-member")); }, wait);   // a request that never answers counts as failed
       document.head.appendChild(s);
     }).then(function () {
-      var m = window.BMAuthMember({ get: get, set: set, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
-        cards: function () { return cards; }, user: function () { return user; }, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY,
-        UNBLOCK_EVERY: UNBLOCK_EVERY, SAVE_COPY: SAVE_COPY });
+      var m = window.BMAuthMember({ get: get, set: set, queue: queue, emit: emit, refreshCards: refreshCards, upload: upload,
+        user: function () { return user; }, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY, UNBLOCK_EVERY: UNBLOCK_EVERY });
       if (!m) throw new Error("auth-member");
       M = m;
-      // saves held back before it arrived: the cards and History say so now
-      if (cards.some(function (c) { return c.isConnected && M.blockedOf(c.dataset.cid); })) refreshCards();
-      var b = M.blockedCounts(); if (b.limit || b.consent) emit("bm:queue-change", {});
+      var b = M.blockedCounts(); if (b.limit || b.consent) emit("bm:queue-change", {});   // History's counts, now known
       return M;
     }).catch(function (e) {                              // a failed load, or a factory that throws
       memberP = null;
@@ -463,8 +483,7 @@
     });
     return memberP;
   }
-  function refusalOf(err) { return member().then(function (m) { return m.refusal(err); }, function () { return null; }); }
-  function blockedOf(cid) { return M ? M.blockedOf(cid) : null; }
+  function refusalOf(err) { return Promise.resolve(refusal(err)); }
   function unblockQueue(reason) {                      // see auth-member.js
     if (!user || HABITS) return Promise.resolve({ saved: 0 });
     return member().then(function (m) { return m.unblockQueue(reason); }, function () { return { saved: 0 }; });

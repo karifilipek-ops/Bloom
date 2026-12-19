@@ -1,38 +1,16 @@
-// The signed-in half of assets/js/auth.js: saves the database refused (the saved-results cap, or no OK to store health
-// info yet). auth.js loads this file once a session exists (a sign-in, or a stored one on page load), and before
-// anything that needs it (unblockQueue, a refused save), so signed-out visitors never pay for it. Signing out lives in
-// auth.js and never waits for this file. It defines one factory and keeps only its own per-page notes (limitSaid,
-// consentAsked): the queue and the user stay in auth.js. If it can't load, nothing is lost: the queue stays on this
-// device.
+// The signed-in half of assets/js/auth.js: retrying saves the database held back (the saved-results cap, or no OK to
+// store health info yet) and X6's consent sheet for them. auth.js loads this file once a session exists (a sign-in, or
+// a stored one on page load), and before anything that needs it (unblockQueue, a save held back for consent), so
+// signed-out visitors never pay for it. Refusals, held-back saves and signing out stay in auth.js, so none of them
+// waits for this file. It defines one factory and keeps only its own per-page note (consentAsked): the queue and the
+// user stay in auth.js. If it can't load, nothing is lost: held-back saves stay on this device.
 (function () {
   "use strict";
   window.BMAuthMember = function (k) {
-    // k: { get, set, queue, emit, toast, refreshCards, upload, cards(), user(), HABITS, QUEUE_KEY, UNBLOCK_KEY, UNBLOCK_EVERY, SAVE_COPY }
+    // k: { get, set, queue, emit, refreshCards, upload, user(), HABITS, QUEUE_KEY, UNBLOCK_KEY, UNBLOCK_EVERY }
     var get = k.get, set = k.set, queue = k.queue, emit = k.emit;
-    var QUEUE_KEY = k.QUEUE_KEY, UNBLOCK_KEY = k.UNBLOCK_KEY, UNBLOCK_EVERY = k.UNBLOCK_EVERY, SAVE_COPY = k.SAVE_COPY;
-
-    // ---------- saves the database refused: the saved-results cap, or no OK to store health info yet ----------
-    function refusal(err) {                              // "limit" | "consent" | null (any other error: retried as before)
-      var kind = null;
-      try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(err) : null; } catch (e) {}
-      var text = String((err && err.message) || "") + " " + String((err && err.hint) || "");
-      if (kind === "consent" || (!kind && /consent_required/.test(text))) return "consent";
-      if (/saved_results_limit/.test(text)) return "limit";
-      return null;
-    }
-    var limitSaid = false, consentAsked = false;
-    function block(ids, why, uid, extra) {
-      var q = queue(), n = 0;
-      q.forEach(function (x) { if (ids.indexOf(x.client_id) >= 0) { x.blocked = why; if (!x.owner) x.owner = uid; n++; } });
-      if (n) set(QUEUE_KEY, JSON.stringify(q));
-      set(UNBLOCK_KEY + uid, String(Date.now()));        // the 24-hour retry counts from this try
-      emit("bm:queue-change", {});
-      if (why === "consent") return;                     // upload() has asked already (consentRetry); the card says it
-      var onCard = extra && k.cards().some(function (c) { return c.isConnected && c.dataset.cid === extra.client_id; });
-      if (!limitSaid && !onCard) k.toast(SAVE_COPY.limit); // once per page; a card says it in place
-      limitSaid = true;
-    }
-    function blockedOf(cid) { var r = queue().filter(function (x) { return x.client_id === cid; })[0]; return r && r.blocked || null; }
+    var QUEUE_KEY = k.QUEUE_KEY, UNBLOCK_KEY = k.UNBLOCK_KEY, UNBLOCK_EVERY = k.UNBLOCK_EVERY;
+    var consentAsked = false;
     // X6's health consent sheet (BMAuth.healthConsent), at most once per page unless asked again from a button.
     function askConsent(again) {
       var A = window.BMAuth;
@@ -74,7 +52,7 @@
       return out;
     }
 
-    return { refusal: refusal, block: block, blockedOf: blockedOf, askConsent: askConsent, clearBlocked: clearBlocked,
-      unblockQueue: unblockQueue, unblockDue: unblockDue, blockedCounts: blockedCounts };
+    return { askConsent: askConsent, clearBlocked: clearBlocked, unblockQueue: unblockQueue, unblockDue: unblockDue,
+      blockedCounts: blockedCounts };
   };
 })();

@@ -419,7 +419,8 @@ async function p5() {
   // 9. The signed-in code (assets/js/auth-member.js, loaded by auth.js): a signed-out visitor never asks for it; once a
   // session exists it is fetched once; signing out never waits for it (before it arrives, when it can't load, or when
   // its request never answers): the hooks run, the session goes and everything of this account is cleared. A load
-  // that never answers or whose factory throws counts as failed (one report) and a later call tries again.
+  // that never answers or whose factory throws counts as failed (one report) and a later call tries again. A save
+  // refused for consent is held back at once, without waiting for it.
   const MEMBER_JS = /\/assets\/js\/auth-member\.js/;
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
@@ -524,6 +525,18 @@ async function p5() {
     if (r1.calls < 2) { await p.evaluate(() => BMAuth.unblockQueue("all")); await sleep(300); }   // the page's own sign-in steps may have asked again already
     const r2 = await p.evaluate(() => ({ calls: window.__calls, reps: window.__reports.filter((x) => x[0] === "auth_member").length, blocked: BMAuth.blocked() }));
     ok(r2.calls === 2 && r2.reps === 1 && r2.blocked.limit === 7, "auth-member.js's factory throws: a later call tries again and works, no second report (" + JSON.stringify(r2) + ")");
+    await b.close();
+  }
+  {   // a save refused for consent while auth-member.js is still on its way: held back at once, never 'Couldn't save'
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page;
+    await p.route("**/assets/js/auth-member.js*", () => {});   // never answered (so the page's load event never comes)
+    await p.goto(m.BASE + "/protein-calculator-1/", { waitUntil: "domcontentloaded" }); await sleep(1500); await p.fill("#weight", "187"); await p.click("#form button[type=submit]");
+    await p.waitForSelector(".bm-save [data-act=save]", { timeout: 10000 }).catch(() => {}); await sleep(300); await p.click(".bm-save [data-act=save]");
+    await p.waitForSelector(SHEET, { timeout: 5000 }).catch(() => {}); await p.click(SHEET + ' [data-hc="later"]').catch(() => {});
+    const seen = []; const t0 = Date.now();
+    while (Date.now() - t0 < 2000) { const t = await cardText(p).catch(() => ""); if (seen[seen.length - 1] !== t) seen.push(t); await sleep(50); }
+    const loaded = await p.evaluate(() => typeof window.BMAuthMember === "function");
+    ok(!loaded && seen.every((t) => !/Couldn.t save/.test(t)) && seen[seen.length - 1].includes(CONSENT_COPY), "consent refusal before auth-member.js arrives: held back at once (" + seen.join(" > ") + ", loaded: " + loaded + ")");
     await b.close();
   }
 }
