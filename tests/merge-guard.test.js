@@ -1,9 +1,11 @@
 // Guards what the members branch took from main when the two were merged, so a later merge or edit can't quietly lose
-// it: the Option A trip (incl. the Supplement Research Index way back), the Tiny V4 calculators block (byte for byte,
-// as main has it) and the 1RM sprite, the home page's stylesheets and "choose a tool" heading, the pinned Playwright
-// (and the other exact test pins: axe-core, path-to-regexp),
-// the vercel.json routes (the old-alias redirect first, the widened live-host rules, the /habits redirects), and the
-// weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js. Run: node tests/merge-guard.test.js
+// it: the Option A trip (incl. the way back from the Supplement Research Index and the Coming soon teasers) on home, the
+// 9 calculators, the index and both teasers, with handoff.js a plain script in each page's <head>, and the teasers' own
+// trip script; the Tiny V4 calculators block (byte for byte, as main has it) and the 1RM sprite; the home page's
+// stylesheets and "choose a tool" heading; the pinned Playwright (and the other exact test pins: axe-core,
+// path-to-regexp); the vercel.json routes (the old-alias redirect first, the widened live-host rules, the /habits
+// redirects); and the weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js.
+// Run: node tests/merge-guard.test.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f));
 let pass = 0, fail = 0;
@@ -24,11 +26,20 @@ const handoff = read("assets/js/handoff.js").toString();
 ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
 ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
 ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
-["/", "/supplement-research-index/"].concat(["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
-  "muscle-gain-potential-calculator", "creatine-calculator", "how-long-should-i-diet-calculator"].map((s) => "/" + s + "/")).forEach((p) => {
-  const html = read(p.replace(/^\//, "") + "index.html").toString();
-  ok(/<script[^>]+src="\/assets\/js\/handoff\.js[^"]*"/.test(html), `${p} loads handoff.js`);
+// The pages the trip runs between: home, the 9 calculators (Fiber included), the index and the two Coming soon teasers.
+// handoff.js decides the trip before a page's first frame, so it must be a plain script in each page's <head>
+// (site-trips times it too: bm-a-in within 300 ms).
+const CALCS = ["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
+  "muscle-gain-potential-calculator", "creatine-calculator", "how-long-should-i-diet-calculator", "fiber-calculator"];
+const page = (p) => read(p.replace(/^\//, "") + "index.html").toString();
+["/", "/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"].concat(CALCS.map((s) => "/" + s + "/")).forEach((p) => {
+  const html = page(p), tag = (html.match(/<script\b[^>]*\bsrc="\/assets\/js\/handoff\.js[^"]*"[^>]*>/) || [])[0];
+  ok(!!tag, `${p} loads handoff.js`);
+  ok(!!tag && html.indexOf(tag) < html.indexOf("</head>") && !/\s(async|defer)\b|\stype="module"/.test(tag), `${p} loads it in its <head> as a plain script (not async, deferred or a module)`);
 });
+// The teasers' own trip script: the filter, scroll and icon for browsers without page transitions.
+["/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"].forEach((p) =>
+  ok(/<script\b[^>]*\bsrc="\/coming-soon\/teaser-trip\.js(?:\?[^"]*)?"/.test(page(p)), `${p} loads coming-soon/teaser-trip.js`));
 
 console.log("- layout.js (Tiny)");
 const layout = read("assets/js/layout.js").toString().split("\n");
