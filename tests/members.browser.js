@@ -799,7 +799,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
   for (const habitsUser of [true, false]) {
     // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
     // whose habit_xp_state answers 'habits unavailable'
-    const m = await member(b, { live: true, xpOn: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
+    const m = await member(b, { live: true, xpOn: true, weightXp: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     const sw = await p.evaluate(() => window.BM_XP_ON);
     const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
@@ -812,7 +812,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
   }
   {
     // the switch off (the default): the live site never asks for XP
-    const m = await member(b, { live: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
+    const m = await member(b, { live: true, weightXp: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
     ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");

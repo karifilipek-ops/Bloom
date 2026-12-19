@@ -60,7 +60,8 @@ const SEEDS = {
 // wouldn't take ('invalid time zone') or a change inside tzLockedUntil ('time zone changed recently').
 // setRpcFail(fn, n, status, body) answers with that body instead of { message: "upstream down" }. otpError: the body
 // (with .status) /auth/v1/otp answers with, like Supabase's throttle. member(): timezoneId sets the browser's time zone,
-// pushReady the env's pushReady, xpOn the live site's XP switch (layout.js XP_LIVE).
+// pushReady the env's pushReady, xpOn the live site's XP switch (layout.js XP_LIVE). weightXp: a weigh-in dated today
+// earns the +10 weight reward in the XP stand-in.
 function standIn(o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
   const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [], habit_week_pauses: [], health_consents: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
@@ -195,8 +196,8 @@ function standIn(o = {}) {
   const xpState = (today, who) => {
     const doneToday = new Set(db.habit_entries.filter((e) => e.local_date === today && !e.skipped && e.value >= (((db.habit_revisions || []).find((r) => r.habit_id === e.habit_id) || {}).target || 1)).map((e) => e.habit_id));
     const n = Math.min(doneToday.size, 3);
-    // the weight reward (006): +10 once a day for a weigh-in dated today
-    const w = !!who && (db.weight_log || []).some((r) => r.user_id === who && r.logged_on === today);
+    // the weight reward (006), with weightXp: +10 once a day for a weigh-in dated today
+    const w = !!o.weightXp && !!who && (db.weight_log || []).some((r) => r.user_id === who && r.logged_on === today);
     return { total: 1390 + 35 * n + (w ? 10 : 0), today: { date: today, xp: 35 * n, rewards: n, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45, weight_xp: 10, measure_xp: 20, profile_xp: 20, result_xp: 20 },
       rewards: { weight: { earned: w, xp: w ? 10 : 0, date: today }, measure: { earned: false, xp: 0 }, profile: { earned: false, xp: 0 }, first_result: { earned: false, xp: 0 } } };
   };
