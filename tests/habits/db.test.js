@@ -999,7 +999,7 @@ let pass = 0, fail = 0;
   const db5 = DB + "_plimit";
   const U = "a1000000-0000-0000-0000-000000000001";
   asPg(["createdb", db5]);
-  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db5], shapes.production() + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now());
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db5], shapes.production() + CONSENT + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now()); select t_consent('${U}');
     update public.photo_limits set sessions = 2;
     insert into public.progress_photo_sessions (user_id, taken_on) values ('${U}', '2026-11-01');`);
   const { spawn } = require("child_process");
