@@ -54,6 +54,20 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       await check(p, "empty" + at);
       await ctx.close(); }
 
+    { // the 'Before your first photo' consent sheet (with the health paragraph), and the withdraw confirm (F10)
+      const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, V, { dbOpts: { consent: false } }));
+      await p.click('[data-act="add"]'); await sleep(300); await p.click('.pp-sheet [data-act="upload"]'); await sleep(600);
+      ok(await p.isVisible("dialog.pp-consent .pp-chealth"), "consent sheet" + at + ": 'Before your first photo' is open with the health paragraph");
+      await check(p, "consent sheet" + at);
+      await p.click('dialog.pp-consent [data-act="c-no"]'); await sleep(300);
+      for (let i = 0; i < 3 && (await p.$("dialog[open]")); i++) { await p.keyboard.press("Escape"); await sleep(250); }
+      if (await p.$('[data-act="withdraw"]')) {
+        await p.click('[data-act="withdraw"]'); await sleep(400);
+        ok(await p.isVisible('[data-act="w-yes"]'), "withdraw confirm" + at + ": the withdraw sheet is open");
+        await check(p, "withdraw confirm" + at);
+      } else ok(false, "withdraw confirm" + at + ": the page has its 'Withdraw photo consent' button");
+      await ctx.close(); }
+
     { // viewer, compare, menu, edit date, delete confirm, adjust, the add sheet
       const { ctx, p, errors } = await H.open(b, Object.assign({}, PHOTOS, V));
       await until(() => p.evaluate(() => { const i = document.querySelector("#photos .pp-img[src]"); return !!(i && i.complete); }), 4000);
