@@ -318,7 +318,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/demo/:path*",
+      "source": "/habits/demo/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -340,7 +340,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -362,7 +362,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -384,7 +384,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
