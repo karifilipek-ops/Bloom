@@ -1014,6 +1014,122 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("15. New controls (H1, A10): delete, undo archive, start again, the time zone row and card");
+  {
+    // Edit -> Delete habit -> confirm: gone from Today and Progress, 'Deleted.', and no rows left for it
+    const m = await open(b, { sample: false, entries: [{ habit_id: "h2", local_date: utcDay(Date.now()), value: 1, version: 1 }] }); const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
+    const del = await p.locator("[data-act=delete]").boundingBox();
+    await p.click("[data-act=delete]"); await sleep(300);
+    const ask = (await p.textContent(".hb-delask")).replace(/\s+/g, " ").trim();
+    ok(ask.startsWith("Delete “Read” and all of its history? Its check-ins and the XP they earned are removed. This can’t be undone.") && /Delete for good/.test(ask) && /Cancel/.test(ask) && del.height >= 48, "Edit: 'Delete habit' (" + Math.round(del.height) + " px) opens the confirm with the exact copy");
+    await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(600);
+    const toast = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    ok(/Deleted\./.test(toast) && !(await row(p, "Read").count()) && calls(m, "habit_delete").length === 1, "deleted: 'Deleted.' and the habit is gone from Today (" + JSON.stringify(toast) + ")");
+    ok(!m.db.habits.some((h) => h.id === "h2") && !m.db.habit_entries.some((e) => e.habit_id === "h2") && !m.db.habit_revisions.some((r) => r.habit_id === "h2"), "the stand-in has no habit, check-in or schedule rows for it");
+    await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts"); await sleep(300);
+    ok(!/\bRead\b/.test(await p.textContent(".hb-quests")), "and it is gone from Progress");
+    noErrors(m, "delete from Edit");
+    await m.ctx.close();
+  }
+  {
+    // Archive (confirm copy) -> 'Archived. Undo' -> Undo: back on Today; the archived page offers Undo archive today
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 });
+    await p.click("[data-act=archive]"); await sleep(300);
+    ok(/Archive “Journal”\? It stops from tomorrow\. You can undo this today\. After that, you can start it again as a new habit\./.test(await p.textContent("#habits")), "the archive confirm says exactly what can be undone and when");
+    await p.click("[data-act=archive-yes]"); await p.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(400);
+    const t = (await p.locator(".hb-toast").innerText({ timeout: 1000 }).catch(() => "")).replace(/\s+/g, " ").trim();
+    const ub = await p.locator(".hb-toast button").boundingBox();
+    ok(t === "Archived. Undo" && ub && ub.height >= 48 && m.db.habits.find((h) => h.id === "h4").archived_on === L.addDays(m.today, 1), "toast 'Archived. Undo' (button " + (ub && Math.round(ub.height)) + " px)");
+    await p.click(".hb-toast button"); await sleep(1200);
+    const back = m.db.habits.find((h) => h.id === "h4");
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(back.archived_at === null && calls(m, "habit_unarchive").length === 1 && await row(p, "Journal").count() === 1, "Undo: habit_unarchive, and Journal is back on Today");
+    // archive again and open its page: Undo archive (no Start again) while archived_on is tomorrow
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]"); await p.click("[data-act=archive]"); await sleep(200); await p.click("[data-act=archive-yes]"); await sleep(1200);
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h4"); await p.waitForSelector(".hb-archcard", { timeout: 15000 }); await sleep(300);
+    ok(await p.locator("[data-act=unarchive]").count() === 1 && !(await p.locator("[data-act=restart]").count()) && await p.locator("[data-act=delete]").count() === 1, "the archived page on the same day: Undo archive and Delete habit, no Start again");
+    await p.click("[data-act=unarchive]"); await sleep(1200);
+    ok(m.db.habits.find((h) => h.id === "h4").archived_at === null, "Undo archive from the habit's page restores it");
+    noErrors(m, "archive and undo");
+    await m.ctx.close();
+  }
+  {
+    // an older archive (archived_on yesterday): Start again (no Undo) makes a new active habit with the same settings;
+    // the archived one stays as history; Delete works from the archived page too
+    const today = utcDay(Date.now());
+    const extra = (s) => { const st = L.addDays(today, -40); s.habits.push({ id: "h9", user_id: "U", name: "Stretch", template: "stretch", icon: "stretch", color: "lavender", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", start_date: st,
+      archived_at: "2026-11-01T10:00:00Z", archived_on: L.addDays(today, -1), reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: 9, version: 2 });
+      s.habit_revisions.push({ habit_id: "h9", user_id: "U", effective_from: st, target: 15, days: 31 }); return s; };
+    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } }); };
+    const m = await member(b, { tester: true, reduced: true, consent: false, seed: () => extra(seedFor(today)()) });
+    await m.page.addInitScript(sheet);
+    const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector(".hb-archcard", { timeout: 15000 }); await sleep(300);
+    ok(await p.locator("[data-act=restart]").count() === 1 && !(await p.locator("[data-act=unarchive]").count()), "archived yesterday: Start again, no Undo archive");
+    await p.click("[data-act=restart]"); await p.waitForSelector(".hb-habitpanel", { timeout: 15000 }); await sleep(1500);
+    const made = m.db.habits.filter((h) => h.name === "Stretch" && !h.archived_at), cr = calls(m, "habit_create");
+    ok(made.length === 1 && made[0].start_date === today && made[0].kind === "amount" && made[0].unit === "min" && made[0].quick_add === 5 && m.db.habit_revisions.some((r) => r.habit_id === made[0].id && r.target === 15 && r.days === 31),
+      "Start again: a new active 'Stretch' from today with the same kind, unit, quick add, target and days");
+    ok(cr.length === 2 && JSON.stringify(cr[0]) === JSON.stringify(cr[1]) && await p.evaluate(() => window.__asked) === 1 && m.db.health_consents.length === 1 && !Object.keys(cr[1].p).some((k) => /^reminder/.test(k)),
+      "without consent: the health sheet asked once and the same habit_create was sent again after 'I agree' (no reminder fields)");
+    ok(!!m.db.habits.find((h) => h.id === "h9" && h.archived_at), "the archived habit stays as history");
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
+    await p.click("[data-act=delete]"); await sleep(200); await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    ok(!m.db.habits.some((h) => h.id === "h9") && /Deleted\./.test(await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "")), "Delete from the archived habit's page");
+    noErrors(m, "start again and delete archived");
+    await m.ctx.close();
+  }
+  {
+    // the time zone card: account New York, phone Los Angeles. Switch saves Los Angeles; Keep hides it for good
+    const mk = (o) => open(b, Object.assign({ sample: false, tz: "America/New_York", timezoneId: "America/Los_Angeles" }, o));
+    let m = await mk(); let p = m.page;
+    const card = (await p.textContent(".hb-tzcard").catch(() => "")).replace(/\s+/g, " ");
+    ok(/Your phone is on Los Angeles time\. Your habits use New York time\./.test(card) && /Switch to Los Angeles/.test(card) && /Keep New York/.test(card), "the card: " + card.trim());
+    await p.click("[data-act=tz-switch]"); await sleep(1200);
+    ok(JSON.stringify(calls(m, "habit_save_settings").map((c) => c.p_time_zone)) === '["America/Los_Angeles"]' && !(await p.locator(".hb-tzcard").count()), "Switch saves America/Los_Angeles and the card goes");
+    await m.ctx.close();
+    m = await mk(); p = m.page;
+    await p.click("[data-act=tz-keep]"); await sleep(300);
+    const gone1 = !(await p.locator(".hb-tzcard").count());
+    await p.reload(); await p.waitForSelector(".mb-hbday"); await sleep(500);
+    ok(gone1 && !(await p.locator(".hb-tzcard").count()) && !calls(m, "habit_save_settings").length, "Keep hides it, saves nothing, and it stays hidden after a reload");
+    await m.ctx.close();
+    m = await mk({ tzLockedUntil: new Date(Date.now() + 3 * 3600e3).toISOString() }); p = m.page;
+    ok(await p.locator(".hb-tzcard").count() === 1 && !(await p.locator("[data-act=tz-switch]").count()) && /You can change your time zone again in a few hours\./.test(await p.textContent(".hb-tzcard")), "while tz_locked_until is ahead, Switch is hidden");
+    await m.ctx.close();
+  }
+  {
+    // Progress -> Time zone -> Change -> Los Angeles at an instant where New York and Los Angeles are on different dates:
+    // after Save the Today date and the Daily XP date are Los Angeles's, with no reload
+    const day0 = new Date(); day0.setUTCHours(5, 30, 0, 0);
+    const T = day0.getTime(), dIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(T));
+    const ny = dIn("America/New_York"), la = dIn("America/Los_Angeles");
+    ok(ny !== la, "(fixture: at " + new Date(T).toISOString() + " New York is " + ny + " and Los Angeles " + la + ")");
+    let m = await open(b, { sample: false, tz: "America/New_York", timezoneId: "America/New_York", clockAt: T, today: ny }); let p = m.page;
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-tzrow", { timeout: 15000 }); await sleep(300);
+    ok(/New York/.test(await p.textContent(".hb-tzrow")), "Progress has a Time zone row: " + (await p.textContent(".hb-tzrow")).replace(/\s+/g, " ").trim().slice(0, 60));
+    const ch = await p.locator("[data-act=tz-change]").boundingBox();
+    await p.click("[data-act=tz-change]"); await sleep(200);
+    await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1500);
+    const st = await p.evaluate(() => { const S = window.__habits.state(); return { today: S.today, xp: S.xp && S.xp.today && S.xp.today.date, tz: S.tz }; });
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(ch.height >= 48 && st.tz === "America/Los_Angeles" && st.today === la && st.xp === la && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(la),
+      "after Save, without a reload: Today is " + st.today + ", the Daily XP date " + st.xp + ", the heading " + await p.textContent(".mb-hbdate .mb-dlong") + " (Change " + Math.round(ch.height) + " px)");
+    noErrors(m, "time zone change");
+    await m.ctx.close();
+    // refused: the copy says the habits stay on New York, and the heading still uses New York
+    m = await open(b, { sample: false, tz: "America/New_York", timezoneId: "America/New_York", clockAt: T, today: ny }); p = m.page;
+    m.setRpcFail("habit_save_settings", 1, 400, { code: "22023", message: "invalid time zone", details: null, hint: null });
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-tzrow", { timeout: 15000 }); await sleep(300);
+    await p.click("[data-act=tz-change]"); await sleep(200); await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1200);
+    const t = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(/That time zone isn.t supported\. Your habits stay on New York time\./.test(t) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(ny), "a refused change: '" + t.trim() + "' and the heading still shows " + L.longDate(ny));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
