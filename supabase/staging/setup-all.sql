@@ -1228,7 +1228,12 @@ declare
 begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'binary' then raise exception 'use amounts for this habit' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
+  -- Unchecking only lowers an entry, so it isn't held to the upper date bound: after a move to a zone further west, a
+  -- check-in dated the old zone's today is "tomorrow" here and must still be undoable (and its XP taken back). The
+  -- lower bounds (start, archive, 400 days) still apply; checking off is held to log_max as before.
+  perform public.habit_check_log_date(h, p_date,
+    case when not p_done then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if found then
     if e.value = want then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
@@ -1257,7 +1262,11 @@ begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_delta is null or p_delta = 0 or abs(p_delta) > 100000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
+  -- a negative amount on an existing entry only lowers it: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when p_delta < 0 and exists (select 1 from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
   insert into public.habit_entries as e (habit_id, user_id, local_date, value)
   values (h.id, u, p_date, greatest(0, p_delta))
   on conflict (habit_id, local_date) do update
@@ -1285,7 +1294,11 @@ begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_value is null or p_value < 0 or p_value > 1000000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
+  -- a smaller value only lowers an entry: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when p_value < coalesce((select x.value from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date), 0)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if found then
     if e.value = p_value then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
@@ -1309,7 +1322,11 @@ declare
 begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.cadence <> 'daily' then raise exception 'weekly goals use Pause this week' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
+  -- un-skipping an existing entry only lowers it: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when not p_skip and exists (select 1 from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
   r := public.habit_revision_at(h.id, p_date);
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if p_skip and found and e.value >= r.target then raise exception 'already complete; undo it first' using errcode = '22023'; end if;

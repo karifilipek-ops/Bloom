@@ -348,4 +348,66 @@ select t_ok((select value from habit_entries where habit_id = 'f8000001-0000-000
 select t_ok(t_total('88888888-8888-8888-8888-888888888888') = (select t from t_lost_total), 'lost bonus: the XP total is unchanged by the late re-check');
 select t_clock_reset();
 
+-- ================= 8. undo after a move west (Kiritimati -> Honolulu): lowering isn't held to the upper date bound =================
+-- Kiritimati (UTC+14) is always one calendar day ahead of Honolulu (UTC-10). After the move, Kiritimati's today is
+-- Honolulu's tomorrow: raising or creating an entry there is refused, but unchecking / lowering it works and takes
+-- the XP back. The lower bounds still apply.
+reset role;
+insert into auth.users (id, email, email_confirmed_at) values ('99999999-9999-9999-9999-999999999999', 'zone-west@example.test', now());
+select habit_enroll_tester('zone-west@example.test');
+insert into habits (id, user_id, name, kind, unit, quick_add, cadence, start_date, sort_order) values
+  ('f9000001-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'E1', 'binary', null, null, 'daily', t_today() - 10, 1),
+  ('f9000002-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'E2', 'binary', null, null, 'daily', t_today() - 10, 2),
+  ('f9000003-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'A1', 'amount', 'glasses', 1, 'daily', t_today() - 10, 3),
+  ('f9000004-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'A2', 'amount', 'glasses', 1, 'daily', t_today() - 10, 4),
+  ('f9000005-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'S1', 'binary', null, null, 'daily', t_today() - 10, 5);
+insert into habit_revisions select id, user_id, start_date, case when kind = 'amount' then 8 else 1 end, 127 from habits where user_id = '99999999-9999-9999-9999-999999999999';
+create temp table t_west as select (now() at time zone 'Pacific/Kiritimati')::date k, (now() at time zone 'Pacific/Honolulu')::date h;
+grant select on t_west to authenticated;
+set role authenticated;
+select as_user('99999999-9999-9999-9999-999999999999');
+select habit_save_settings('Pacific/Kiritimati');                  -- the first save
+select habit_set_done('f9000001-0000-0000-0000-000000000000', (select k from t_west), true);
+select habit_set_amount('f9000003-0000-0000-0000-000000000000', (select k from t_west), 15);
+select habit_set_skip('f9000005-0000-0000-0000-000000000000', (select k from t_west), true);
+reset role;
+select t_ok((select k from t_west) = (select h from t_west) + 1 and exists (select 1 from habit_xp_awards where habit_id = 'f9000001-0000-0000-0000-000000000000' and local_date = (select k from t_west))
+  and exists (select 1 from habit_xp_awards where habit_id = 'f9000003-0000-0000-0000-000000000000' and local_date = (select k from t_west)),
+  'west: on Kiritimati, checking off its today and reaching an amount target earn XP');
+set role authenticated;
+select as_user('99999999-9999-9999-9999-999999999999');
+select habit_save_settings('Pacific/Honolulu');
+select t_ok((habit_me()->>'log_max')::date = (select h from t_west), 'west: after the move, log_max is Honolulu''s today');
+-- raising or creating on Kiritimati's today (now tomorrow) is still refused
+select t_err(format('select habit_set_done(%L, %L, true)', 'f9000002-0000-0000-0000-000000000000', (select k from t_west)), 'west: checking off a new habit on the old today is refused', 'future|not open');
+select t_err(format('select habit_set_done(%L, %L, true)', 'f9000001-0000-0000-0000-000000000000', (select k from t_west)), 'west: re-checking a done habit on the old today is refused too (checking off is never exempt)', 'future|not open');
+select t_err(format('select habit_set_amount(%L, %L, 20)', 'f9000003-0000-0000-0000-000000000000', (select k from t_west)), 'west: raising an amount on the old today is refused', 'future|not open');
+select t_err(format('select habit_add_amount(%L, %L, 1, %L)', 'f9000003-0000-0000-0000-000000000000', (select k from t_west), gen_random_uuid()), 'west: adding to an amount on the old today is refused', 'future|not open');
+select t_err(format('select habit_set_amount(%L, %L, 3)', 'f9000004-0000-0000-0000-000000000000', (select k from t_west)), 'west: creating an amount entry on the old today is refused', 'future|not open');
+select t_err(format('select habit_add_amount(%L, %L, -1, %L)', 'f9000004-0000-0000-0000-000000000000', (select k from t_west), gen_random_uuid()), 'west: a negative amount with no entry to lower is refused', 'future|not open');
+select t_err(format('select habit_set_skip(%L, %L, true)', 'f9000002-0000-0000-0000-000000000000', (select k from t_west)), 'west: skipping on the old today is refused', 'future|not open');
+select t_err(format('select habit_set_done(%L, %L, true)', 'f9000002-0000-0000-0000-000000000000', (select k from t_west) + 1), 'west: two days ahead is refused', 'future');
+-- lowering is allowed, and the XP goes
+select habit_set_done('f9000001-0000-0000-0000-000000000000', (select k from t_west), false);
+reset role;
+select t_ok((select value from habit_entries where habit_id = 'f9000001-0000-0000-0000-000000000000' and local_date = (select k from t_west)) = 0
+  and not exists (select 1 from habit_xp_awards where habit_id = 'f9000001-0000-0000-0000-000000000000'), 'west: unchecking the old today''s check-in works and removes its XP');
+set role authenticated;
+select as_user('99999999-9999-9999-9999-999999999999');
+select habit_set_amount('f9000003-0000-0000-0000-000000000000', (select k from t_west), 12);
+select habit_add_amount('f9000003-0000-0000-0000-000000000000', (select k from t_west), -5, gen_random_uuid());
+select habit_set_skip('f9000005-0000-0000-0000-000000000000', (select k from t_west), false);
+reset role;
+select t_ok((select value from habit_entries where habit_id = 'f9000003-0000-0000-0000-000000000000' and local_date = (select k from t_west)) = 7
+  and not exists (select 1 from habit_xp_awards where habit_id = 'f9000003-0000-0000-0000-000000000000'), 'west: a smaller amount and a negative add lower the old today''s entry (15 -> 12 -> 7, below the target: its XP goes)');
+select t_ok((select not skipped from habit_entries where habit_id = 'f9000005-0000-0000-0000-000000000000' and local_date = (select k from t_west)), 'west: un-skipping the old today works');
+select t_ok(not exists (select 1 from habit_entries where habit_id in ('f9000002-0000-0000-0000-000000000000', 'f9000004-0000-0000-0000-000000000000') and local_date >= (select k from t_west)),
+  'west: nothing was created on the old today');
+-- the lower bounds still apply to lowering
+set role authenticated;
+select as_user('99999999-9999-9999-9999-999999999999');
+select t_err(format('select habit_set_done(%L, %L, false)', 'f9000001-0000-0000-0000-000000000000', t_today() - 11), 'west: unchecking before the habit started is still refused', 'before this habit started');
+select t_err(format('select habit_set_amount(%L, %L, 0)', 'f9000003-0000-0000-0000-000000000000', t_today() - 11), 'west: lowering before the habit started is still refused', 'before this habit started');
+reset role;
+
 select (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;
