@@ -52,11 +52,11 @@
   window.addEventListener("popstate", takeHealth);
   window.addEventListener("hashchange", takeHealth);
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
-  // anything (analytics included) can read it. auth.js picks it up from sessionStorage.
+  // anything (analytics included) can read it. auth.js picks it up from sessionStorage, if it's fresh (t).
   var qp = new URLSearchParams(location.search);
   // An error return can carry only ?error= or ?error_code= (disabled sign-ups: error=access_denied&error_code=signup_disabled).
   if (qp.has("code") || qp.has("error") || qp.has("error_code") || qp.has("error_description")) {
-    try { sessionStorage.setItem("bm.oauth", JSON.stringify({ code: qp.get("code"), error: qp.get("error"), error_code: qp.get("error_code"), error_description: qp.get("error_description") })); } catch (e) {}
+    try { sessionStorage.setItem("bm.oauth", JSON.stringify({ code: qp.get("code"), error: qp.get("error"), error_code: qp.get("error_code"), error_description: qp.get("error_description"), t: Date.now() })); } catch (e) {}
     ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { qp.delete(k); });
     var rest = qp.toString();
     history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);

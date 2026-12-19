@@ -39,8 +39,13 @@
     : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? "Facebook" : /Snapchat/i.test(UA) ? "Snapchat" : /LinkedInApp/i.test(UA) ? "LinkedIn"
     : /Pinterest/i.test(UA) ? "Pinterest" : /Barcelona/i.test(UA) ? "Threads" : /\bLine\//.test(UA) ? "LINE" : "this app";
   function stub() { return { enabled: false, user: function () { return null; }, inApp: IN_APP, appName: APP_NAME }; }
+  // A Google return that layout.js moved into sessionStorage is read below. Every early return here drops it, and
+  // one older than this is ignored, so a page that never runs sign-in can't leave a toast for a later page.
+  var OAUTH_FRESH = 10 * 60 * 1000;
+  function dropOauth() { try { sessionStorage.removeItem("bm.oauth"); } catch (e) {} }
   var STAGING = !LIVE_HOST && !!(HENV && HENV.enabled && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") && HENV.supabaseUrl !== SUPABASE_URL);
   if (HABITS && !STAGING) {
+    dropOauth();
     window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;
@@ -57,6 +62,7 @@
   // without a staging database has accounts off, and never contacts either project.
   if (!LIVE_HOST && !STAGING) {
     window.BM_ACCOUNTS_ON = false;
+    dropOauth();
     window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     console.info("Bodymath: accounts are off on this host (no staging database configured).");
@@ -82,7 +88,7 @@
 
   var page = location.pathname.replace(/index\.html$/, "");
   if (page.slice(-1) !== "/") page += "/";
-  if (/^\/(lab|tools)\//.test(page)) return;
+  if (/^\/(lab|tools)\//.test(page)) { dropOauth(); return; }
   var calculator = CALCULATORS[page] || null;
   if (calculator && !NAME_OK.test(calculator)) calculator = null;
 
@@ -91,6 +97,7 @@
   if (accountsOn === undefined) accountsOn = !LIVE_HOST;   // a page without layout.js (the same rule as layout.js)
   if (HABITS) accountsOn = true;                       // already checked above: staging settings are present
   if (!accountsOn) {
+    dropOauth();
     window.BMAuth = stub();
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;                                            // nothing else from this file runs: no UI, no Supabase, no Google
@@ -121,6 +128,8 @@
   var params = new URLSearchParams(location.search);
   var oauth = null;
   try { oauth = JSON.parse(sessionStorage.getItem("bm.oauth") || "null"); sessionStorage.removeItem("bm.oauth"); } catch (e) {}
+  // layout.js stamps it (t); one older than OAUTH_FRESH, or unstamped, was left by a page that never ran sign-in
+  if (oauth && !(typeof oauth.t === "number" && Date.now() - oauth.t >= 0 && Date.now() - oauth.t < OAUTH_FRESH)) oauth = null;
   if (!oauth && (params.has("code") || params.has("error") || params.has("error_code") || params.has("error_description"))) {
     oauth = { code: params.get("code"), error: params.get("error"), error_code: params.get("error_code"), error_description: params.get("error_description") };
     ["code", "error", "error_code", "error_description", "state"].forEach(function (k) { params.delete(k); });

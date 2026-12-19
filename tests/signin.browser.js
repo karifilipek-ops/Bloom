@@ -87,6 +87,7 @@ const fieldEdge = (p, sel) => p.evaluate((s) => {
   const a = lum(rgb(cs.borderTopColor)), bb = lum(bg);
   return { ratio: (Math.max(a, bb) + 0.05) / (Math.min(a, bb) + 0.05), w: parseFloat(cs.borderTopWidth), bw: r.width, bh: r.height, color: cs.borderTopColor };
 }, sel);
+const toastAfter = async (p, ms) => { await sleep(ms); return p.evaluate(() => { const t = document.querySelector(".bm-toast.on"); return t ? t.textContent : ""; }); };
 const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm-save"); return c ? c.innerText.replace(/\s+/g, " ").trim() : ""; });
 
 (async () => {
@@ -478,6 +479,28 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await settle(p, BASE + "/trending-weight-tracker/", ".wt-inapp .bm-signin"); await sleep(500);
     const txt = await p.evaluate(() => document.body.innerText);
     ok(!/Sign in with Google/i.test(txt), `Instagram on the tracker (${local ? "local weigh-ins" : "landing"}): no 'Sign in with Google' text anywhere`);
+    await m.ctx.close();
+  }
+
+  // ---------- 14. an OAuth error left by a page that never ran sign-in is not shown later ----------
+  console.log("Stale OAuth returns");
+  {
+    const m = await visit(b, { ua: UA.chrome }); const p = m.page;
+    await p.goto(BASE + "/lab/daylight/?error=server_error"); await sleep(1500);
+    await settle(p, BASE + CALC);
+    const t = await toastAfter(p, 2500);
+    ok(!t, "an error return on a page without sign-in (/lab/) shows no toast on the next calculator (" + t + ")");
+    ok((await p.evaluate(() => sessionStorage.getItem("bm.oauth"))) === null, "and sessionStorage bm.oauth is gone");
+    await m.ctx.close();
+  }
+  {
+    const m = await visit(b, { ua: UA.chrome }); const p = m.page;
+    await settle(p, BASE + CALC);
+    await p.evaluate(() => sessionStorage.setItem("bm.oauth", JSON.stringify({ code: null, error: "server_error", error_code: null, error_description: null, t: Date.now() - 11 * 60 * 1000 })));
+    await p.reload(); await sleep(400);
+    const t = await toastAfter(p, 2500);
+    ok(!t, "a bm.oauth error older than 10 minutes is dropped, not shown (" + t + ")");
+    ok((await p.evaluate(() => sessionStorage.getItem("bm.oauth"))) === null, "and removed from sessionStorage");
     await m.ctx.close();
   }
 
