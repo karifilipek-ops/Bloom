@@ -352,6 +352,17 @@ select t_ok((select count(*) from information_schema.columns c join information_
   and (select count(*) from information_schema.columns c join information_schema.tables tb using (table_schema, table_name)
    where c.table_schema = 'public' and c.column_name = 'user_id' and tb.table_type = 'BASE TABLE' and (c.table_name = 'habits' or c.table_name like 'habit\_%')) = 14,
   'has_data looks at all 13 Habits tables with a user_id (14 with habit_testers, which it leaves out)');
+-- the XP tables this file doesn't otherwise fill get one row each, another account's (a Monday week, policy in use), so
+-- every one of the 13 tables is checked below
+insert into habit_xp_awards (user_id, habit_id, local_date, xp, policy)
+  select h.user_id, h.id, date '2000-01-03', 10, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
+insert into habit_xp_rewards (user_id, kind, period, base, xp, policy)
+  select h.user_id, 'first_result', 'once', 10, 10, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
+insert into habit_xp_weeks (user_id, week_start, target, bonus, policy)
+  select h.user_id, date '2000-01-03', 3, 45, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
 -- for each of them that holds another account's row here: the never-tester sees has_data false, then true once that one
 -- row is its own (moved in a rolled-back step, triggers and foreign-key checks off)
 create table t_hd (tbl text, other_rows boolean, before_move boolean, after_move boolean);
@@ -381,7 +392,7 @@ begin
   end loop;
 end $$;
 select t_ok(not exists (select 1 from t_hd where other_rows and (before_move is distinct from false or after_move is distinct from true))
-  and (select count(*) from t_hd where other_rows) >= 8,
+  and (select count(*) from t_hd where other_rows) = 13,
   'never a tester: another account''s row in a Habits table never counts, its own one row does, table by table ('
   || (select string_agg(tbl || case when not other_rows then ' (no rows here)' when before_move = false and after_move then '' else ' FAIL ' || coalesce(before_move::text, '?') || '/' || coalesce(after_move::text, '?') end, ', ' order by tbl) from t_hd) || ')');
 set role authenticated;

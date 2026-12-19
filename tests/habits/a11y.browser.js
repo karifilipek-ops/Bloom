@@ -76,12 +76,6 @@ async function open(b, o = {}) {
 const row = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 async function tap(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
 
-// the WCAG contrast ratio of two opaque colours given as rgb()/rgba() strings (the same helper as member.browser.js)
-function contrast(fg, bg) {
-  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
-
 // a PNG screenshot (8-bit RGB or RGBA, not interlaced, as Playwright writes them) as { w, h, px: RGBA bytes }
 function decodePng(buf) {
   const zlib = require("zlib");
@@ -118,7 +112,7 @@ function contrast(fg, bg) {
 // background under the text's own line boxes; the text colour (its alpha and every ancestor's opacity applied) is
 // laid over each background pixel, and the contrast that at least 90% of those pixels reach must be AA (4.5:1; 3:1 for
 // large text, and for a lone symbol hidden from screen readers, a graphic under 1.4.11). Below that it is a finding,
-// matched against KNOWN_GAPS like any axe violation.
+// matched against KNOWN_GAPS like any axe violation. A node that can't be measured at all is a finding too (unmeasured).
 async function axe(p) {
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
   const raw = await p.evaluate(async ({ tags, gaps }) => {
@@ -186,8 +180,15 @@ async function axe(p) {
   const out = [];
   for (const f of raw) {
     if (f.incomplete === undefined) { out.push(f); continue; }
+    // a node axe left undecided that couldn't be measured either (its text covered everywhere, or no text on screen) is a
+    // finding of its own, never on KNOWN_GAPS: the run fails and names it
+    if (f.cr === undefined) {
+      out.push({ check: "axe:color-contrast-unmeasured", target: f.target, html: f.html, gaps: [],
+        summary: "axe incomplete (" + (f.why || "undecided") + "), and no uncovered text of it on screen to measure" });
+      continue;
+    }
     const need = f.large || f.glyph ? 3 : 4.5;
-    if (f.cr === undefined || f.cr >= need) continue;
+    if (f.cr >= need) continue;
     out.push({ check: f.check, target: f.target, html: f.html, gaps: f.gaps,
       summary: "axe incomplete (" + (f.why || "undecided") + "), measured on screen: " + f.cr.toFixed(2) + ":1 for 90% of the text's area, needs " + need + ":1" });
   }
@@ -327,6 +328,21 @@ const VIEWS = [
       const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
       return { size: b.width + "x" + b.height, above: hit(cx, b.top - 1), below: hit(cx, b.bottom + 1), left: hit(b.left - 1, cy), right: hit(b.right + 1, cy) }; });
     ok(r.size === "68x44" && r.above && r.below && r.left && r.right, "the reminder switch looks 68x44 and a tap just outside it still lands on it " + JSON.stringify(r));
+    await m.ctx.close();
+  }
+
+  {
+    // the contrast check's own check: text axe can't decide and the screen can't show (covered by an opaque box) is
+    // reported as unmeasured, not passed over
+    const m = await open(b, { width: 390 }); const p = m.page;
+    await p.evaluate(() => {
+      const w = document.createElement("div"); w.style.cssText = "position:relative;margin:24px 0";
+      w.innerHTML = '<p id="a11y-cc-fx" style="margin:0;color:#777">Words under a box</p><div style="position:absolute;inset:-4px;background:#1d1b2e"></div>';
+      document.getElementById("habits").prepend(w);
+    });
+    const un = (await axe(p)).filter((f) => f.check === "axe:color-contrast-unmeasured");
+    ok(un.length >= 1 && un.some((f) => /a11y-cc-fx/.test(f.target)) && un.every((f) => !f.gaps.length),
+      "contrast self-check: covered text axe leaves undecided is reported as unmeasured (" + un.length + ": " + un.map((f) => f.target).join(", ") + ")");
     await m.ctx.close();
   }
 
