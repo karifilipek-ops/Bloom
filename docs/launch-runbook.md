@@ -426,8 +426,8 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
 4. **Production marker, migrations, ops jobs (L7), in Phase 3's order.** Follow Phase 3 of this runbook: the
    marker bootstrap FIRST (Phase 3 step 5, **[L7.6]**: it creates `bm_private.environment` and marks it
    `production` before any migration), then `supabase db push` (Phase 3 step 8, **[L7.5]**; the Habits files are
-   20261220000500_habits_access.sql through 20261220000900_habits_ops.sql and start Habits with the database mode
-   `off`), then `supabase/ops/ops_cron_enable.sql` (Phase 3 step 9, **[L7.6b]**). Do not insert the marker again
+   20261220000500_habits_access.sql through 20261220000900_habits_ops.sql, then 20261220001100_habits_me_has_data.sql,
+   and start Habits with the database mode `off`), then `supabase/ops/ops_cron_enable.sql` (Phase 3 step 9, **[L7.6b]**). Do not insert the marker again
    after the migrations.
    Pass: `select count(*) from pg_tables where tablename like 'habit%'` is at least 12; `select mode from habit_config`
    returns `off`; `select name from bm_private.environment` returns `production`;

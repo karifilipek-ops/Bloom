@@ -2,6 +2,7 @@
 //   node tests/run-browser.js <shard>     one of the shards below
 //   node tests/run-browser.js all         every shard, in order
 //   node tests/run-browser.js --list      prints the shard table as JSON (tests/ci/list-tests.js reads it)
+//   node tests/run-browser.js --files a,b only these registered suites, in shard order (package.json "test:photos")
 // Env: PORT (default 8765) is where the repo is served; each suite gets BASE=http://localhost:$PORT.
 //
 // Before running, it checks that every tests/**/*.browser.js file and tests/habits/browser.test.js is in exactly one
@@ -19,7 +20,7 @@ const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SHARDS = {
-  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js"],
+  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight.browser.js", "tests/weight-perf.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
     "tests/signin.browser.js"],
@@ -27,15 +28,23 @@ const SHARDS = {
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
     "tests/photos-focus.browser.js",
     "tests/photos-delete.browser.js",
+    "tests/photos-account-delete.browser.js",
     "tests/photos-export.browser.js",
     "tests/photos-viewer.browser.js",
     "tests/photos-scale.browser.js",
     "tests/photos-camera.browser.js",
     "tests/photos-measure.browser.js",
     "tests/photos-loaders.browser.js",
-    "tests/photos-csp.browser.js"],
-  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
-  launch: ["tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js"],
+    "tests/photos-sync.browser.js",
+    "tests/photos-usage.browser.js",
+    "tests/photos-reports.browser.js"],
+  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
+  launch: ["tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js",
+    "tests/photos-csp.browser.js",
+    "tests/photos-access.browser.js",
+    "tests/photos-consent.browser.js",
+    "tests/photos-a11y.browser.js",
+    "tests/privacy.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
@@ -77,8 +86,14 @@ if (arg === "--list") {
   if (problems.length) { problems.forEach((p) => console.error("FAIL " + p)); process.exit(1); }
   process.exit(0);
 }
-if (!arg || (arg !== "all" && !SHARDS[arg])) {
-  console.error(`usage: node tests/run-browser.js <${Object.keys(SHARDS).join("|")}|all|--list>`);
+let only = null;
+if (arg === "--files") {
+  only = String(process.argv[3] || "").split(",").map((f) => f.trim()).filter(Boolean);
+  const registered = Object.values(SHARDS).flat(), bad = only.filter((f) => !registered.includes(f));
+  if (!only.length || bad.length) { console.error("usage: node tests/run-browser.js --files <registered suite>[,...]" + (bad.length ? " (not in any shard: " + bad.join(", ") + ")" : "")); process.exit(2); }
+}
+if (!arg || (arg !== "all" && !only && !SHARDS[arg])) {
+  console.error(`usage: node tests/run-browser.js <${Object.keys(SHARDS).join("|")}|all|--list|--files a,b>`);
   process.exit(2);
 }
 if (problems.length) {
@@ -160,7 +175,7 @@ function runSuite(file) {
 }
 
 (async () => {
-  const shards = arg === "all" ? Object.keys(SHARDS) : [arg];
+  const shards = arg === "all" ? Object.keys(SHARDS) : only ? Object.keys(SHARDS).filter((sh) => SHARDS[sh].some((f) => only.includes(f))) : [arg];
   const results = [];
   try {
     await startServer();
@@ -168,6 +183,7 @@ function runSuite(file) {
     for (const shard of shards) {
       if (!SHARDS[shard].length) { console.log(`\nshard '${shard}' has no suites yet`); continue; }
       for (const file of SHARDS[shard]) {
+        if (only && !only.includes(file)) continue;
         const xf = EXPECTED_FAIL[file];
         if (!fs.existsSync(path.join(ROOT, file))) {
           results.push({ shard, file, name: suiteName(file), status: "XFAIL", passed: "-", failed: "-", exit: "-", secs: "0.0", note: `not written yet (expected-fail until ${xf})` });

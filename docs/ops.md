@@ -140,7 +140,8 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
 | `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
 | `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
-| `/api/habits/env` | `layout.js:84` | yes (`env.onerror = loadAuth`) | optional (no staging database on this host) | none |
+| `/api/habits/env` | `layout.js:143` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
+| `members.js` (with `members.css`) on home and the calculators | `layout.js:109-137`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |
 | `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
 | Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
@@ -314,7 +315,9 @@ Habits is a static page plus Supabase. Costs grow with active members, not page 
   check-ins, plus a few small requests.
   - Budget: at most **260 KB** of uncompressed JSON on a cold open for 5 habits x 400 days, and a second open within
     60 seconds adds no `habit_entries` request.
-  - Measured: **pending H3 client work** (record the number here once the member browser test measures it).
+  - Measured: **166 KB** (169,517 bytes, of which habit_entries 166,004) on a cold open with 5 habits x 400 days in
+    the member browser test (tests/habits/member.browser.js, section 13g), with no `habit_entries` request on a
+    second open within 60 seconds.
 - **Vercel invocations:** with push off (Track A) Habits calls only `GET /api/habits/env` once per page load plus the
   health checks. With push on (Track B) add one `POST /api/habits/dispatch` per scheduler run (every minute while
   enabled) and one call per device registration or test.

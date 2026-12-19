@@ -1,0 +1,824 @@
+// Weight tracker (W2): logging and editing weigh-ins on a page left open. Midnight rollover, typed values that
+// survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the local form's unit
+// toggle and the past-rows form; the sheet across midnight, decimal commas, the per-unit range words and Delete bound to
+// the entry. PENDING A7-b3 (stale-entry checks): no first-load failure card, plausibility prompt, edit-date hint,
+// try-it link, storage warning or 'Example' label prefix on this branch. The CSV export's cells and its in-app
+// Copy as text (W4); no weight, note or name outside a ph-no-capture region during the grow or in a sheet (W10).
+// Synthetic data on the in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
+// Needs the site served on BASE (default http://localhost:8765). Run: node tests/weight.browser.js
+const { chromium } = require("playwright");
+const { member, day, SEEDS, BASE } = require("./members-harness");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+// a block that throws (a timeout, a missing element) counts as one failure and the run goes on
+const step = async (fn) => { try { await fn(); } catch (e) { ok(false, "threw: " + String(e && e.message || e).split("\n")[0]); } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
+const TTL = 72 * 3600;                                     // the page clock runs up to a day ahead of the token's real clock
+// 23:58 tonight (local time), so five minutes later it is tomorrow; YESTERDAY/TODAY name the days after midnight
+const lateTonight = () => { const d = new Date(); d.setHours(23, 58, 0, 0); return d.getTime(); };
+const YESTERDAY = day(0), TOMORROW = day(-1);
+// a weigh-in kept on this device (signed out)
+const lw = (k, w) => ({ date: day(k), weight: w, unit: "lb", note: "", tags: [], edited: new Date().toISOString() });
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+// W11 states: predictions with dates, a reached goal (lose), maintain inside the range, 20 weigh-ins on this device
+const predSeed = () => { const s = SEEDS.empty(); for (let k = 40; k >= 5; k--) s.weight_log.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: +(200 + 2 * (k - 5) / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+  Object.assign(s.profiles[0], { goal_mode: "lose", weight_goal: 192, goal_start: 206, milestone_step: null }); return s; };
+const reachedSeed = () => { const s = SEEDS.established(); s.saved_results = []; Object.assign(s.profiles[0], { goal_mode: "lose", weight_goal: 210, goal_start: 216 }); return s; };
+const maintainSeed = () => { const rows = []; for (let k = 29; k >= 0; k--) rows.push({ id: "m" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 3) * 0.4, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+  return { profiles: [Object.assign(SEEDS.established().profiles[0], { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })], saved_results: [], weight_log: rows }; };
+const local20 = () => { const l = []; for (let k = 22; k >= 1; k--) { if (k % 7 === 3) continue; l.push(Object.assign(lw(k, +(186 - (22 - k) * 0.15 + Math.sin(k) * 0.5).toFixed(1)), { note: k === 4 ? "After a long run" : "" })); } return l.slice(-20); };
+// the page goes to the background and comes back: document.visibilityState is the browser's, so it is stood in for
+async function hide(p) {
+  await p.evaluate(() => {
+    window.__vis = "hidden";
+    if (!window.__visPatched) {
+      window.__visPatched = true;
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => window.__vis });
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => window.__vis === "hidden" });
+    }
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+}
+async function show(p) { await p.evaluate(() => { window.__vis = "visible"; document.dispatchEvent(new Event("visibilitychange")); }); }
+async function crossMidnight(m) { m.sb.advanceNow(5 * 60 * 1000); await m.page.clock.fastForward("05:00"); }
+async function openLocalLog(p) { if (!(await p.locator("#wt-weight").count())) { await p.click("[data-act=log-open]"); await sleep(400); } }
+// a server error the client library doesn't retry by itself (supabase-js retries a GET answered 503 or 520)
+const DOWN = () => ({ count: 1, status: 500, body: { message: "down" } });
+const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest/v1/weight_log").length;
+
+(async () => {
+  const b = await chromium.launch();
+
+  console.log("1. Midnight: the screen moves to the new day");
+  await step(async () => {
+    const m = await member(b, { seed: "notToday", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(400);
+    await p.fill("dialog.mb-sheet[open] input[name=w]", "205.0"); await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1400);
+    ok(/logged today/.test(await p.textContent(".mb-loggedtop")), "before midnight: 205.0 lb logged today");
+    await crossMidnight(m);
+    await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(500);
+    ok(await p.locator(".mb-logfirst[data-act=sheet]").count() === 1 && !(await p.locator(".mb-loggedtop").count()), "after midnight and a return to the page: '+ Log today's weight', no 'logged today'");
+    await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(400);
+    await p.fill("dialog.mb-sheet[open] input[name=w]", "204.6"); await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1400);
+    const y = rowsFor(m.db, YESTERDAY), t = rowsFor(m.db, TOMORROW);
+    ok(t.length === 1 && +t[0].weight === 204.6, "a weigh-in after midnight is saved under the new day (" + JSON.stringify(t.map((r) => [r.logged_on, r.weight])) + ")");
+    ok(y.length === 1 && +y[0].weight === 205, "yesterday's row is unchanged (" + JSON.stringify(y.map((r) => r.weight)) + ")");
+    ok(!m.errors.length, "midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the sheet opened in edit mode on tonight's entry before midnight, saved after: the edit stays on its own day
+    const m = await member(b, { seed: "established", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(400);
+    await crossMidnight(m);
+    await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(400);
+    ok(await p.locator("dialog.mb-sheet[open]").count() === 1, "edit sheet open across midnight: the sheet stays (no redraw under it)");
+    await p.fill("dialog.mb-sheet[open] input[name=w]", "203.3"); await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1400);
+    const y = rowsFor(m.db, YESTERDAY);
+    ok(y.length === 1 && +y[0].weight === 203.3 && !rowsFor(m.db, TOMORROW).length, "the edit keeps yesterday's date (" + JSON.stringify(y.map((r) => [r.logged_on, r.weight])) + ")");
+    ok(await p.locator(".mb-logfirst[data-act=sheet]").count() === 1, "after the edit: the header offers today's weigh-in");
+    ok(!m.errors.length, "edit across midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  await step(async () => {
+    // the profile's weight card follows the date too: tonight's "logged today" becomes "+ Log today's weight"
+    const m = await member(b, { seed: "established", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/profile/"); await sleep(2600);
+    ok(/logged today/.test(await p.textContent("#mb-wcard")), "profile before midnight: logged today");
+    await crossMidnight(m);
+    await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false }))); await sleep(500);
+    ok(!/logged today/.test(await p.textContent("#mb-wcard")) && /Log today.s weight/.test(await p.textContent("#mb-wcard [data-act=log]")), "profile after midnight: '+ Log today's weight'");
+    ok(!m.errors.length, "profile midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("2. No wipe on resume (signed out, saved on this device)");
+  const noWipe = async (name, prep, check, o) => {
+    const m = await member(b, Object.assign({ signedIn: false, local: [lw(3, 184.2), lw(2, 183.6)], tokenTtl: TTL, reduced: true }, o || {})); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await step(async () => {
+      await openLocalLog(p);
+      await prep(p, m);
+      await check(p, m);
+      ok(!m.errors.length, name + ": no page errors " + m.errors.join("; "));
+    });
+    await m.ctx.close();
+  };
+  const state = (p) => p.evaluate(() => ({ w: document.querySelector("#wt-weight").value, d: document.querySelector("#wt-date").value, max: document.querySelector("#wt-date").max,
+    note: document.querySelector("#wt-notetext").value, focus: document.activeElement && document.activeElement.id }));
+  await noWipe("midnight, focus in the empty note", async (p, m) => {
+    await p.fill("#wt-weight", "182.4"); await p.click("#wt-notetext");
+    await crossMidnight(m); await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(400);
+  }, async (p) => {
+    const s = await state(p);
+    ok(s.w === "182.4" && s.d === TOMORROW && s.max === TOMORROW && s.focus === "wt-notetext", "182.4 typed, note focused, midnight: weight kept, date moves to the new today, focus back in the note (" + JSON.stringify(s) + ")");
+  });
+  await noWipe("(a) midnight, nothing focused", async (p, m) => {
+    await p.fill("#wt-weight", "182.4"); await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    await crossMidnight(m); await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(400);
+  }, async (p) => {
+    const s = await state(p);
+    ok(s.w === "182.4" && s.d === TOMORROW, "(a) blurred to the page: weight kept, date is the new today (" + JSON.stringify(s) + ")");
+  });
+  await noWipe("(b) midnight, weight and note", async (p, m) => {
+    await p.fill("#wt-weight", "182.4"); await p.fill("#wt-notetext", "felt good");
+    await crossMidnight(m); await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await sleep(400);
+  }, async (p) => {
+    const s = await state(p);
+    ok(s.w === "182.4" && s.note === "felt good" && s.d === TOMORROW && s.focus === "wt-notetext", "(b) weight and note both survive a window focus after midnight (" + JSON.stringify(s) + ")");
+  });
+  await noWipe("(c) another tab saves", async (p, m) => {
+    await p.fill("#wt-weight", "182.4"); await p.click("#wt-notetext");
+    // a second tab of this browser saves a weigh-in for yesterday's date (the storage event reaches this page)
+    const p2 = await m.ctx.newPage(); await p2.goto(m.BASE + "/robots.txt"); await sleep(300);
+    await p2.evaluate((e) => { const l = JSON.parse(localStorage.getItem("bm.weighins") || "[]"); l.push(e); localStorage.setItem("bm.weighins", JSON.stringify(l)); }, lw(1, 181.8));
+    await sleep(700); await p2.close();
+  }, async (p) => {
+    const s = await state(p), other = await p.locator(`.wt-daybtn[data-date="${day(1)}"]`).count();
+    ok(s.w === "182.4" && s.focus === "wt-notetext", "(c) the other tab's save redraws the page and 182.4 survives with focus (" + JSON.stringify(s) + ")");
+    ok(other === 1, "(c) the other tab's weigh-in appears in the logbook");
+  });
+  await noWipe("(e) editing an existing day", async (p, m) => {
+    await p.fill("#wt-weight", "182.4");
+    await crossMidnight(m); await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(400);
+  }, async (p) => {
+    const s = await state(p);
+    ok(s.w === "182.4" && s.d === YESTERDAY && s.max === TOMORROW, "(e) editing tonight's entry across midnight: redrawn (max is the new today), the edit keeps its day " + YESTERDAY + " (" + JSON.stringify(s) + ")");
+    await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+    const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+    ok(l.filter((e) => e.date === YESTERDAY).length === 1 && l.find((e) => e.date === YESTERDAY).weight === 182.4 && !l.some((e) => e.date === TOMORROW), "(e) saving replaces that day's entry, nothing lands on the new day");
+  }, { local: [lw(3, 184.2), lw(0, 183)] });
+
+  console.log("3. The quiet background refresh (signed in)");
+  await step(async () => {
+    // (d) the goal form open with a typed target: back after 6 minutes away, the weigh-ins are fetched again and the form stays
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await m.clock(Date.now());
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    await p.fill("#wt-target", ""); await p.locator("#wt-target").pressSequentially("75,5");
+    const typed = await p.inputValue("#wt-target"), g0 = weightGets(m);
+    await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
+    ok(weightGets(m) > g0, "(d) back after 6 minutes: the weigh-ins were fetched again (" + g0 + " -> " + weightGets(m) + " reads)");
+    ok(await p.locator("form[data-form=goal]").count() === 1 && typed === "75,5" && (await p.inputValue("#wt-target")) === "75,5", "(d) the goal form stays open with '75,5' as typed ('" + typed + "' -> '" + (await p.inputValue("#wt-target")) + "')");
+    ok(!m.errors.length, "(d) no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a weigh-in logged on another device shows after a return from more than 5 minutes away; a short absence fetches nothing
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await m.clock(Date.now());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    m.db.weight_log.push({ id: "w-other", user_id: m.sb.uid, logged_on: day(0), weight: 204.4, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const g0 = weightGets(m);
+    await hide(p); await p.clock.fastForward("02:00"); await show(p); await sleep(600);
+    ok(weightGets(m) === g0 && !(await p.locator(".mb-loggedtop").count()), "back after 2 minutes: no refetch");
+    await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
+    ok(/204\.4 lb logged today/.test(await p.textContent("body")), "back after more than 5 minutes: the other device's weigh-in shows (204.4 lb logged today)");
+    ok(!m.errors.length, "refresh: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // only the latest absence counts: a 2-minute hide, 10 minutes back on the page, then a 10-second hide fetches
+    // nothing, and neither does a plain window focus with no hide at all (each checked on its own)
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await m.clock(Date.now());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const g0 = weightGets(m);
+    await hide(p); await p.clock.fastForward("02:00"); await show(p); await sleep(600);
+    await p.clock.fastForward("10:00"); await sleep(300);
+    await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await sleep(900);
+    ok(weightGets(m) === g0, "2-minute hide, 10 minutes on the page, then a window focus: no refetch (" + g0 + " -> " + weightGets(m) + " reads)");
+    await hide(p); await p.clock.fastForward("00:10"); await show(p); await sleep(900);
+    ok(weightGets(m) === g0, "then a 10-second hide: no refetch (" + g0 + " -> " + weightGets(m) + " reads)");
+    await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
+    ok(weightGets(m) > g0, "a later absence of more than 5 minutes still refetches (" + g0 + " -> " + weightGets(m) + " reads)");
+    ok(!m.errors.length, "short hides: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a quiet refresh that fails keeps the screen (never the load-failure card), and the next return tries again
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await m.clock(Date.now());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    m.db.weight_log.push({ id: "w-other", user_id: m.sb.uid, logged_on: day(0), weight: 204.4, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    m.setFail({ "weight_log:GET": DOWN() });
+    const g0 = weightGets(m);
+    await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
+    ok(weightGets(m) > g0 && !/204\.4 lb logged today/.test(await p.textContent("body")), "quiet refresh tried (a read was sent) and failed");
+    ok(await p.locator("#mb-wchart").count() === 1 && !/Couldn.t load your weigh-ins/.test(await p.textContent("body")), "quiet refresh failed: the trend card stays, no load-failure card");
+    await hide(p); await show(p); await sleep(900);
+    ok(/204\.4 lb logged today/.test(await p.textContent("body")), "the next return tries again and the new weigh-in shows");
+    ok(!m.errors.length, "failed refresh: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("4. The first load fails");
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true, failNext: { "weight_log:GET": DOWN() } }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const txt = await p.textContent("#tracker");
+    ok(!(await p.locator("#tracker .mb-btn[data-act=reload], #tracker [data-act=reload]").count()) && !/Couldn.t load your weigh-ins/.test(txt),
+      "PENDING A7-b3: a first-load GET failure shows no load-failure card and no Try again (.mb-btn[data-act=reload]) (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    ok(/Couldn.t save just now/.test(txt) && await p.locator("#mb-wchart").count() === 0, "load failure: the earlier words, no trend card ('" + txt.trim() + "')");
+    ok(!m.errors.length, "load failure: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("5. The local log form and past rows");
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: [lw(3, 184.2)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(p);
+    await p.fill("#wt-weight", "182.4"); await p.fill("#wt-notetext", "after run"); await p.fill("#wt-date", day(1));
+    await p.click("[data-unit=kg]"); await sleep(300);
+    const s = await state(p);
+    ok(s.w === "182.4" && s.note === "after run" && s.d === day(1) && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true", "182.4 typed, tap kg: the unit changes, the number, note and date stay (" + JSON.stringify(s) + ")");
+    await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+    // 182.4 kg against a 184.2 lb weigh-in reads like a unit mix-up; the prompt is pending, so the first tap saves it as typed
+    const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+    ok(l.some((e) => e.date === day(1) && e.weight === 182.4 && e.unit === "kg"), "saved as typed on the first tap: 182.4 kg on " + day(1));
+    ok(!/Did you mean|Save anyway/.test(await p.textContent("#tracker")), "PENDING A7-b3: no 'Did you mean 182.4 lb?' or 'Save anyway' first (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    // past rows: a partly filled row is named, every value stays; fixed, the toast counts what was saved
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.click("[data-unit=lb]"); await sleep(300);
+    const rows = p.locator("form[data-form=past] .wt-pastrow");
+    await rows.nth(0).locator("input[type=date]").fill(day(5)); await rows.nth(0).locator("input").nth(1).fill("185.1");
+    await rows.nth(1).locator("input").nth(1).fill("185.6");                                 // a weight with no date
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(400);
+    const pe = (await p.textContent("form[data-form=past] .pf-err")).trim();
+    ok(pe === "Row 2: pick a date on or before today and a weight between 44 and 1,499 lb.", "past rows, row 2 without a date: '" + pe + "'");
+    ok((await rows.nth(0).locator("input").nth(1).inputValue()) === "185.1" && (await rows.nth(1).locator("input").nth(1).inputValue()) === "185.6", "past rows: every typed value stays");
+    await p.click("[data-act=addrow]"); await sleep(300);
+    ok((await rows.nth(0).locator("input[type=date]").inputValue()) === day(5) && (await rows.nth(1).locator("input").nth(1).inputValue()) === "185.6" && await rows.count() === 4, "Add another row keeps the typed rows");
+    await rows.nth(1).locator("input[type=date]").fill(day(6)); await p.click("form[data-form=past] button[type=submit]"); await sleep(600);
+    const toast = (await p.textContent(".bm-toast")).trim();
+    ok(toast === "2 weigh-ins saved.", "past rows fixed: the toast gives the number saved ('" + toast + "')");
+    ok(!m.errors.length, "local forms: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  // ---------- builder B: the sheet across midnight, plausibility, decimal commas, ranges, the edit-date hint ----------
+  const SH = "dialog.mb-sheet[open]";
+  const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+  const postBody = (m, i) => { const x = posts(m)[i == null ? posts(m).length - 1 : i]; try { const d = JSON.parse(x.body); return Array.isArray(d) ? d[0] : d; } catch (e) { return null; } };
+  const sheetErr = async (p) => ((await p.locator(SH + " .mb-err:not([hidden])").count()) ? (await p.textContent(SH + " .mb-err")).trim() : "");
+  const typeW = async (p, sel, s) => { await p.fill(sel, ""); await p.locator(sel).pressSequentially(s); };
+  const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+  const flat = (lb) => () => { const w = []; for (let k = 20; k >= 1; k--) w.push({ id: "f" + k, user_id: "U", logged_on: day(k), weight: lb, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const s = SEEDS.empty(); s.weight_log = w; return s; };
+  const openFirst = async (p) => { await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector(SH + " form"); await sleep(450); };
+
+  console.log("6. The weigh-in sheet across midnight");
+  await step(async () => {
+    // a new weigh-in: the sheet opened at 23:58, saved after midnight with the date untouched -> the new day
+    const m = await member(b, { seed: "notToday", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const before = JSON.stringify(rowsFor(m.db, day(1)));
+    await openFirst(p);
+    ok((await p.inputValue(SH + " input[name=date]")) === YESTERDAY, "sheet opened at 23:58 on " + YESTERDAY);
+    await crossMidnight(m);
+    await p.locator(SH + " input[name=date]").focus();
+    ok((await p.getAttribute(SH + " input[name=date]", "max")) === TOMORROW, "after midnight, focusing the date resets its latest day to the new today (" + TOMORROW + ")");
+    await typeW(p, SH + " input[name=w]", "204.6"); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    const t = rowsFor(m.db, TOMORROW), y = rowsFor(m.db, YESTERDAY);
+    ok(t.length === 1 && +t[0].weight === 204.6 && !y.length, "submitted after midnight: saved under the new day " + TOMORROW + " (" + JSON.stringify(posts(m).map((x) => JSON.parse(x.body)).flat().map((r) => r.logged_on)) + ")");
+    ok(JSON.stringify(rowsFor(m.db, day(1))) === before, "the day before is unchanged");
+    ok(!m.errors.length, "sheet across midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a date picked on purpose keeps its day, and an edit-mode sheet keeps its day (yesterday's row is replaced, not moved)
+    const m = await member(b, { seed: "notToday", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await p.click(".mb-btn[data-act=sheet]"); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", YESTERDAY);        // picked (the same day, but on purpose)
+    await crossMidnight(m);
+    await typeW(p, SH + " input[name=w]", "204.2"); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    ok(rowsFor(m.db, YESTERDAY).length === 1 && +rowsFor(m.db, YESTERDAY)[0].weight === 204.2 && !rowsFor(m.db, TOMORROW).length, "a date picked before midnight keeps its day after it");
+    const d1 = day(1), want = +(+rowsFor(m.db, d1)[0].weight + 0.4).toFixed(1);
+    await p.locator(`.mb-pen[data-date="${d1}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await crossMidnight(m);
+    await typeW(p, SH + " input[name=w]", want.toFixed(1)); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    ok(rowsFor(m.db, d1).length === 1 && +rowsFor(m.db, d1)[0].weight === want && !rowsFor(m.db, TOMORROW).filter((r) => +r.weight === want).length, "an edit-mode sheet keeps its date across midnight (" + d1 + ")");
+    ok(!m.errors.length, "picked date and edit across midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("7. PENDING A7-b3: no plausibility prompt on this branch; a weight far from the trend saves on the first tap");
+  await step(async () => {
+    const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    ok(!(await p.locator(SH + " .mb-useu, " + SH + " [data-act=use-unit]").count()), "PENDING A7-b3: the sheet has no 'Use kg' row (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 220 && postBody(m).unit === "lb" && !(await p.locator(SH).count()) && !/Save anyway|your trend \(/.test(await p.textContent("body")),
+      "PENDING A7-b3: 220 lb on a flat 200 lb trend saves on the first tap, no 'Save anyway' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "first-tap save (sheet, jump): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a likely unit mix-up: 90.7 typed in lb against a 200 lb (90.7 kg) trend
+    const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    await typeW(p, SH + " input[name=w]", "90.7"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 90.7 && postBody(m).unit === "lb" && !/Did you mean|Use kg/.test(await p.textContent("body")),
+      "PENDING A7-b3: 90.7 lb against a 200 lb trend saves on the first tap, no 'Did you mean 90.7 kg?' / 'Use kg' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "first-tap save (sheet, unit): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the same in the local log form (signed out): localStorage instead of a POST; and the import preview
+    const local = []; for (let k = 15; k >= 1; k--) local.push(lw(k, 200));
+    const m = await member(b, { signedIn: false, local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(p);
+    ok(!(await p.locator(".wt-useu, [data-act=use-unit]").count()), "PENDING A7-b3: the local form has no 'Use kg' row (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    await typeW(p, "#wt-weight", "220"); await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+    ok((await stored(p)).some((e) => e.date === day(0) && e.weight === 220 && e.unit === "lb") && !/Save anyway|your trend \(/.test(await p.textContent("#tracker")),
+      "PENDING A7-b3: local form, 220 lb on a flat 200 lb trend is stored on the first tap, no 'Save anyway' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.fill("#wt-paste", day(30) + ", 300\n" + day(31) + ", 200.4"); await p.click("[data-act=parse]"); await sleep(400);
+    const cells = await p.$$eval(".wt-preview .wt-table tr", (rs) => rs.map((r) => r.textContent));
+    ok(cells.length === 2 && !cells.some((c) => /check/.test(c)), "PENDING A7-b3: the import preview marks no row 'check' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(cells) + ")");
+    ok(!m.errors.length, "first-tap save (local): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  for (const locale of [null, "de-DE"]) {
+    const tag = locale ? " (locale de-DE)" : " (default locale)";
+    console.log("8. Decimal comma" + tag);
+    await step(async () => {
+      const m = await member(b, Object.assign({ seed: "empty", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p);
+      await p.locator(SH + " input[name=w]").fill(""); await p.locator(SH + " input[name=w]").pressSequentially("80,5");
+      ok((await p.inputValue(SH + " input[name=w]")) === "80,5", "sheet: '80,5' stays as typed" + tag);
+      await p.click(SH + " button[type=submit]"); await sleep(1300);
+      ok(posts(m).length === 1 && postBody(m).weight === 80.5, "sheet, first weigh-in '80,5': POST weight 80.5" + tag + " (" + JSON.stringify(postBody(m)) + ")");
+      await m.ctx.close();
+    });
+    await step(async () => {
+      // '805' on an empty log is a valid first weigh-in and is sent as is: a dropped comma would be saved, so commas must parse
+      const m = await member(b, Object.assign({ seed: "empty", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p);
+      await typeW(p, SH + " input[name=w]", "805"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+      ok(posts(m).length === 1 && postBody(m).weight === 805 && postBody(m).unit === "lb", "empty log, '805' lb: POST 805 with no prompt" + tag);
+      await m.ctx.close();
+    });
+    await step(async () => {
+      // the local log form and past rows (one kg weigh-in on this device, so 80,5 kg is near it and no prompt applies)
+      const m = await member(b, Object.assign({ signedIn: false, local: [{ date: day(3), weight: 80.2, unit: "kg", note: "", tags: [], edited: new Date().toISOString() }], reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+      await openLocalLog(p);
+      await typeW(p, "#wt-weight", "80,5"); await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+      const t = (await stored(p)).find((e) => e.date === day(0));
+      ok(t && t.weight === 80.5 && t.unit === "kg", "local form '80,5': stored 80.5" + tag + " (" + JSON.stringify(t) + ")");
+      await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+      const row = p.locator("form[data-form=past] .wt-pastrow").first();
+      await row.locator("input[type=date]").fill(day(5)); await row.locator("input").nth(1).pressSequentially("80,5");
+      await p.click("form[data-form=past] button[type=submit]"); await sleep(500);
+      const r = (await stored(p)).find((e) => e.date === day(5));
+      ok(r && r.weight === 80.5, "past rows '80,5': stored 80.5" + tag + " (" + JSON.stringify(r) + ")");
+      await m.ctx.close();
+    });
+    await step(async () => {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+      await typeW(p, "#wt-target", "75,5"); await typeW(p, "#wt-step", "2,5"); await p.click("form[data-form=goal] button[type=submit]"); await sleep(1200);
+      const pr = m.db.profiles[0];
+      ok(pr.weight_goal === 75.5 && pr.milestone_step === 2.5, "goal target '75,5' and step '2,5': weight_goal 75.5, milestone_step 2.5" + tag + " (" + pr.weight_goal + ", " + pr.milestone_step + ")");
+      ok(!m.errors.length, "decimal comma: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    });
+  }
+
+  console.log("9. The one weight rule in the sheet, and the database's refusals in words");
+  await step(async () => {
+    const m = await member(b, { seed: "empty", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    await typeW(p, SH + " input[name=w]", "1499.96"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    ok((await sheetErr(p)) === "Enter a weight between 44 and 1,499 lb." && (await p.getAttribute(SH + " input[name=w]", "aria-invalid")) === "true" && (await p.getAttribute(SH + " input[name=w]", "aria-describedby")) === "mb-logerr" && !posts(m).length, "1499.96 lb: the lb range words, aria-invalid, described by the message, no POST");
+    await p.click(SH + " [data-u=kg]"); await typeW(p, SH + " input[name=w]", "19,9"); await p.click(SH + " button[type=submit]"); await sleep(400);
+    ok((await sheetErr(p)) === "Enter a weight between 20 and 700 kg." && !posts(m).length, "19,9 kg: the kg range words, no POST");
+    await p.click(SH + " [data-u=lb]"); await typeW(p, SH + " input[name=w]", "44.0"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && postBody(m).weight === 44 && postBody(m).unit === "lb", "44.0 lb on an empty log: POST 44");
+    await m.ctx.close();
+  });
+  for (const [body, want, label] of [
+    [{ code: "23514", message: "violates check constraint", details: null, hint: null }, "That weight or date can’t be saved. Check it and try again.", "400 23514"],
+    [{ code: "23514", message: "future", details: null, hint: "logged_on_future" }, "That date is in the future. Pick today or earlier.", "400 hint logged_on_future"]]) {
+    await step(async () => {
+      const m = await member(b, { seed: "empty", reduced: true, failNext: { "weight_log:POST": { count: 1, status: 400, body } } }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p); await typeW(p, SH + " input[name=w]", "180"); await p.click(SH + " button[type=submit]"); await sleep(1200);
+      ok((await sheetErr(p)) === want, "forced " + label + ": '" + (await sheetErr(p)) + "'");
+      await m.ctx.close();
+    });
+  }
+
+  console.log("10. Edit mode, another date: Delete bound to the entry (the hint is PENDING A7-b3)");
+  await step(async () => {
+    // established: day(4) has no weigh-in (the seed skips it); day(3) and day(5) have one
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    const d3 = day(3), d4 = day(4), d5 = day(5), lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    ok(!rowsFor(m.db, d4).length && rowsFor(m.db, d3).length === 1 && rowsFor(m.db, d5).length === 1, "seed: " + d4 + " empty, " + d3 + " and " + d5 + " logged");
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(200);
+    const foot = (await p.textContent(SH + " .mb-upd")).trim();
+    ok(!/adds a new entry|entry stays/.test(await p.textContent(SH)) && foot === "This updates your existing entry for " + lab(d3) + ".",
+      "PENDING A7-b3: edit " + d3 + ", pick empty " + d4 + ": no 'This adds a new entry for …' hint ('" + foot + "') (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    ok(await p.locator(SH + " [data-act=del]").isVisible(), "PENDING A7-b3: Delete entry is not hidden for a date with no entry (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    await p.fill(SH + " input[name=date]", d5); await sleep(200);
+    ok(await p.locator(SH + " [data-act=del]").isVisible(), "pick " + d5 + " (logged): Delete is shown");
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!rowsFor(m.db, d5).length && rowsFor(m.db, d3).length === 1, "Delete removes " + d5 + "'s entry (the picked date's own), " + d3 + " stays");
+    ok(/Entry deleted/.test(await p.textContent("body")), "and says 'Entry deleted.'");
+    // back on d3: pick an empty date, then the opened date again: Delete deletes the opened entry
+    await sleep(3500);
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(150); await p.fill(SH + " input[name=date]", d3); await sleep(150);
+    ok(await p.locator(SH + " [data-act=del]").isVisible(), "back on the opened date: Delete is shown");
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!rowsFor(m.db, d3).length && !rowsFor(m.db, d4).length, "Delete removes the opened entry " + d3);
+    // edit, pick an empty date and save: a new entry, the opened one stays
+    const d2 = day(2), w2 = rowsFor(m.db, d2)[0].weight;
+    await p.locator(`.mb-pen[data-date="${d2}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(150);
+    ok(/Save weigh-in/.test(await p.textContent(SH + " button[type=submit]")), "the button says Save weigh-in for the new date");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(rowsFor(m.db, d4).length === 1 && rowsFor(m.db, d2).length === 1 && rowsFor(m.db, d2)[0].weight === w2, "saved a new entry for " + d4 + "; " + d2 + " unchanged");
+    ok(!m.errors.length, "edit, another date: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // no 'Entry deleted.' for an entry that isn't there (it went away in another tab after the sheet opened)
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    const d3 = day(3);
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.evaluate((d) => { const S = window.BMWeightStore; S.entries = S.entries.filter((e) => e.date !== d); }, d3);
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!/Entry deleted/.test(await p.textContent("body")) && !m.log.some((x) => x.m === "DELETE"), "a Delete with no entry behind it: no 'Entry deleted.' and no DELETE sent");
+    await m.ctx.close();
+  });
+
+  console.log("11. Predictions from the last weigh-in (W3): a 5-day gap, values and dates against the model; chart summaries");
+  // a steady -2 lb/week series, one weigh-in a day, the last one 5 days ago (rate ready, not stale)
+  const TR = require("../assets/js/trend.js"), LBK = TR.KG_PER_LB, GAP = 5;
+  const gapRows = () => { const r = []; for (let k = 40; k >= GAP; k--) r.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: +(200 + 2 * (k - GAP) / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() }); return r; };
+  const model = TR.compute(gapRows().map((r) => ({ date: r.logged_on, kg: r.weight * LBK })), { today: day(0) });
+  const trendLb = model.trend / LBK, perDayLb = model.weeklyRate / 7 / LBK;
+  const gapSeed = (goal) => () => { const s = SEEDS.empty(); s.weight_log = gapRows(); if (goal) Object.assign(s.profiles[0], goal); return s; };
+  const num = (t) => parseFloat(String(t).replace(/[^0-9.\-]/g, ""));
+  const lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const pageLab = (p, iso) => p.evaluate((d) => window.BMProfile.day(new Date(d + "T12:00:00"), false), iso);   // the page's dayLabel
+  const isoPlus = (iso, k) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const predRows = (p) => p.$$eval(".wt-predlist li", (li) => li.map((x) => ({ name: (x.querySelector("span") || x).firstChild.textContent.trim(), v: (x.querySelector("span b") || {}).textContent || "",
+    when: x.querySelector(".wt-predwhen") ? x.querySelector(".wt-predwhen").firstChild.textContent.trim() : null, date: x.querySelector(".wt-predwhen small") ? x.querySelector(".wt-predwhen small").textContent.trim() : null })));
+  ok(model.daysSince === GAP && !model.stale && model.weeklyRate != null && Math.abs(model.weeklyRate / LBK + 2) < 0.3, "the 5-day-gap seed: daysSince 5, not stale, about -2 lb/week (" + (model.weeklyRate / LBK).toFixed(2) + ")");
+  await step(async () => {
+    const m = await member(b, { seed: gapSeed(null), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), r7 = rows.find((r) => r.name === "In 7 days"), r30 = rows.find((r) => r.name === "In 30 days");
+    const w7 = trendLb + perDayLb * (GAP + 7), w30 = trendLb + perDayLb * (GAP + 30);
+    ok(r7 && Math.abs(num(r7.v) - w7) < 0.051, "no goal: 'In 7 days' = trend + perDay × (5 + 7) = " + w7.toFixed(2) + " (shown " + (r7 && r7.v) + ")");
+    ok(r30 && Math.abs(num(r30.v) - w30) < 0.051, "no goal: 'In 30 days' = trend + perDay × (5 + 30) = " + w30.toFixed(2) + " (shown " + (r30 && r30.v) + ")");
+    const chips = await p.$$eval("#wt-proj .wc-chipw", (e) => e.map((x) => x.textContent.trim()));
+    ok(r7 && chips[0] === r7.v.trim() && r30 && chips[1] === r30.v.trim(), "the chart's 7d and 30d chips say the list's values (" + JSON.stringify(chips) + ")");
+    // the drawn projection runs through the 7d and 30d marks (it starts at the model's value today)
+    const onLine = await p.evaluate(() => {
+      const l = document.querySelector("#wt-proj .wc-proj"), ms = [...document.querySelectorAll("#wt-proj circle.wc-mark")];
+      if (!l || ms.length < 2) return null;
+      const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map((a) => +l.getAttribute(a));
+      return ms.slice(0, 2).map((c) => { const cx = +c.getAttribute("cx"), cy = +c.getAttribute("cy"); return Math.abs(y1 + (y2 - y1) * (cx - x1) / (x2 - x1) - cy); });
+    });
+    ok(onLine && onLine.every((d) => d < 0.5), "the 7d and 30d marks sit on the drawn projection (off by " + JSON.stringify(onLine && onLine.map((d) => +d.toFixed(2))) + " px)");
+    // the summaries: unit, first and last trend values, direction, latest weigh-in
+    const tl = await p.getAttribute("#wt-chart svg", "aria-label"), real = model.days.filter((d) => !d.held).slice(-30);
+    const f = (real[0].filtered / LBK).toFixed(1), t = (model.trend / LBK).toFixed(1), dn = (Math.round(+t * 10) - Math.round(+f * 10)) / 10;
+    ok(dn < 0 && tl === "Weight trend, last 30 days: " + f + " to " + t + " lb, down " + Math.abs(dn).toFixed(1) + " lb. Latest weigh-in " + (model.latest.kg / LBK).toFixed(1) + " lb on " + lab(model.lastDate) + ".", "member Weight tab: the trend chart's label ('" + tl + "')");
+    const pl = await p.getAttribute("#wt-proj svg", "aria-label");
+    ok(r7 && r30 && pl === "At −" + Math.abs(model.weeklyRate / LBK).toFixed(1) + " lb a week: " + r7.v.trim() + " in 7 days, " + r30.v.trim() + " in 30 days.", "member Weight tab: the predictions chart's label ('" + pl + "')");
+    ok(!m.errors.length, "5-day gap, no goal: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a lose goal 6 lb below the trend, started 6 lb above it: milestones every 2.5 lb, the goal row shown
+    const target = Math.round((trendLb - 6) * 10) / 10, start = Math.round((trendLb + 6) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: start, milestone_step: null }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), goal = rows.find((r) => r.name === "Your goal"), mdays = Math.round((target - trendLb) / perDayLb), gl = await pageLab(p, isoPlus(model.lastDate, mdays));
+    ok(goal && goal.date === gl, "lose goal: the goal's date = last weigh-in + round((target − trend) / perDay) = " + gl + " (shown " + (goal && goal.date) + "; rows " + JSON.stringify(rows) + ")");
+    ok(goal && goal.when === (mdays - GAP) + " days", "lose goal: its 'N days' = that minus 5 = " + (mdays - GAP) + " (shown " + (goal && goal.when) + ")");
+    // the next milestone (trend − 1, crossed by the model before today) has no row: never 0 or negative days
+    ok(!rows.some((r) => r.name === "Next milestone"), "lose goal: the milestone the model passed before today has no row (" + JSON.stringify(rows) + ")");
+    const head = await p.textContent(".wt-predhead").catch(() => "");
+    const wantHead = await p.evaluate(([v, d]) => { const C = window.BM_WEIGHT_COPY; return C.predictHead(v, C.howLong(d)); }, [goal ? goal.v.trim() : "", mdays - GAP]);
+    ok(head === wantHead, "lose goal: the headline counts the same days ('" + head + "', want '" + wantHead + "')");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // milestones every 4 lb from 0.5 lb above the trend: the next one (3.5 lb below the trend) is ahead of today
+    const target = Math.round((trendLb - 12) * 10) / 10, start = Math.round((trendLb + 0.5) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: start, milestone_step: 4 }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), next = rows.find((r) => r.name === "Next milestone"), nd = Math.round((start - 4 - trendLb) / perDayLb);
+    const nl = await pageLab(p, isoPlus(model.lastDate, nd));
+    ok(next && Math.abs(num(next.v) - (start - 4)) < 0.01 && next.when === (nd - GAP) + " days" && next.date === nl, "next milestone " + (start - 4).toFixed(1) + ": " + (nd - GAP) + " days, " + nl + " (shown " + JSON.stringify(next) + ")");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the model crossed the target before today (0.5 lb below the trend, about 2 days after the last weigh-in)
+    const target = Math.round((trendLb - 0.5) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: Math.round((trendLb + 6) * 10) / 10, milestone_step: null }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), bad = rows.filter((r) => r.when != null && !(parseInt(r.when, 10) >= 1));
+    const head = await p.locator(".wt-predhead").count() ? await p.textContent(".wt-predhead") : "";
+    ok(!bad.length && !/\bin (0|-\d+|−\d+) days?\b/.test(head), "target 0.5 lb below the trend: no row (or headline) with 0 or negative days (" + JSON.stringify(rows) + ", '" + head + "')");
+    ok(!m.errors.length, "crossing before today: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the landing: the example's label is the plain chart summary, with the unit, both ends and the direction
+    // (the 'Example chart, not your data.' prefix is PENDING A7-b3)
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const l = await p.getAttribute("#wt-chart svg", "aria-label"), now = num(await p.textContent(".wt-statrow .wt-st b"));
+    ok(!/^Example/.test(l || "") && /^Weight trend,/.test(l || ""), "PENDING A7-b3: the landing chart's label doesn't start with 'Example' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) ('" + l + "')");
+    const g = /^Weight trend, last (\d+) days: ([\d.,]+) to ([\d.,]+) lb, (down|up) ([\d.]+) lb\. Latest weigh-in [\d.,]+ lb on \w{3} \d{1,2}\.$/.exec(l || "");
+    ok(g && Math.abs(num(g[3]) - now) < 0.051 && Math.abs(Math.abs(num(g[3]) - num(g[2])) - num(g[5])) < 0.051 && (g[4] === "down") === (num(g[3]) < num(g[2])), "landing: the example chart's label ('" + l + "')");
+    ok(!(await p.locator("#tracker a[href='#wt-logbook']").count()), "landing: no logbook to link to");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // signed out with weigh-ins on this device: the label, and 'See all weigh-ins' jumps to the logbook
+    const loc = []; for (let k = 20; k >= 1; k--) loc.push(lw(k, +(190 - k * 0.2).toFixed(1)));
+    const m = await member(b, { signedIn: false, local: loc, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const mm = TR.compute(loc.map((e) => ({ date: e.date, kg: e.weight * LBK })), { today: day(0) }), real = mm.days.filter((d) => !d.held);
+    const f = (real[0].filtered / LBK).toFixed(1), t = (mm.trend / LBK).toFixed(1), dv = (Math.round(+t * 10) - Math.round(+f * 10)) / 10;
+    const want = "Weight trend, last " + real.length + " days: " + f + " to " + t + " lb, " + (dv > 0 ? "up " : "down ") + Math.abs(dv).toFixed(1) + " lb. Latest weigh-in " + (mm.latest.kg / LBK).toFixed(1) + " lb on " + lab(mm.lastDate) + ".";
+    const l = await p.getAttribute("#wt-chart svg", "aria-label");
+    ok(l === want, "local view: the trend chart's label ('" + l + "', want '" + want + "')");
+    const a = p.locator(".wt-trend a[href='#wt-logbook']");
+    ok(await a.count() === 1 && (await a.textContent()).trim() === "See all weigh-ins" && await p.locator("#wt-logbook.wt-logbook").count() === 1, "local view: 'See all weigh-ins' next to the chart, pointing at the logbook");
+    await a.click(); await sleep(600);
+    const top = await p.evaluate(() => document.querySelector("#wt-logbook").getBoundingClientRect().top);
+    ok(Math.abs(top) < 60 && /#wt-logbook$/.test(p.url()), "local view: the link jumps to the logbook (top " + Math.round(top) + " px)");
+    ok(!m.errors.length, "local view: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("13. Without an account (W6): two tabs keep each other's saves (the try-it link and the storage warning are PENDING A7-b3)");
+  const weightLogHits = (m) => m.log.filter((x) => /weight_log/.test(x.path || "")).length;
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    ok(!(await p.locator("[data-act=try-local]").count()) && !/Or try it on this device first/.test(await p.textContent("body")), "PENDING A7-b3: the landing has no 'Or try it on this device first' ([data-act=try-local]) (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    const note = (await p.textContent(".wt-ctanote").catch(() => "")).trim();
+    ok(note === "Free account required · Sign in with Google", "PENDING A7-b3: the CTA note is the earlier one, not 'Free · Sign in to keep it on every device' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) ('" + note + "')");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // saved on this device (one weigh-in): the earlier one-line note, no storage-risk sentence
+    const m = await member(b, { signedIn: false, local: [lw(2, 200)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    ok(!(await p.locator(".wt-storage").count()) && !/Browsers can clear it/.test(await p.textContent("body")), "PENDING A7-b3: no storage-risk sentence ('Browsers can clear it …') (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    const where = (await p.textContent(".wt-where p").catch(() => "")).replace(/\s+/g, " ").trim();
+    ok(where === "Saved on this device only. Sign in to keep it." && await p.locator(".wt-where [data-act=signin]").count() === 1, "the earlier note: 'Saved on this device only.' with a 'Sign in to keep it.' button ('" + where + "')");
+    ok(weightLogHits(m) === 0, "no request reached weight_log (" + weightLogHits(m) + ")");
+    ok(!m.errors.length, "saved on this device: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // two tabs of one browser, saving on this device: B opens first, A saves day(1), then B saves day(0)
+    const m = await member(b, { signedIn: false, local: [lw(3, 200)], reduced: true }); const pB = m.page, errs = [];
+    await pB.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(pB);
+    const pA = await m.ctx.newPage(); pA.on("pageerror", (e) => errs.push(e.message));
+    await pA.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(pA);
+    await pB.fill("#wt-weight", "199.4"); await pB.fill("#wt-notetext", "typed in B"); await pB.click("#wt-notetext");
+    await pA.fill("#wt-date", day(1)); await pA.fill("#wt-weight", "201.2"); await pA.click("form[data-form=log] button[type=submit]"); await sleep(900);
+    const bNow = await pB.evaluate(() => ({ w: document.querySelector("#wt-weight").value, n: document.querySelector("#wt-notetext").value, f: document.activeElement && document.activeElement.id }));
+    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1, "tab B shows tab A's weigh-in after the storage event");
+    ok(bNow.w === "199.4" && bNow.n === "typed in B" && bNow.f === "wt-notetext", "tab B's typed weight and note survive the redraw, focus stays (" + JSON.stringify(bNow) + ")");
+    await pB.click("form[data-form=log] button[type=submit]"); await sleep(900);
+    const l = await stored(pB), dates = l.map((e) => e.date).sort();
+    ok(dates.length === 3 && dates[0] === day(3) && dates[1] === day(1) && dates[2] === day(0), "localStorage has all three weigh-ins (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
+    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1 && await pB.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "tab B shows both new ones");
+    await sleep(500);
+    ok(await pA.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "and tab A shows tab B's weigh-in too");
+    ok(weightLogHits(m) === 0, "two tabs: no request reached weight_log");
+    ok(!m.errors.length && !errs.length, "two tabs: no page errors " + m.errors.concat(errs).join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // inside an app's browser, saving on this device: the app warning, and no storage-risk sentence after it
+    const m = await member(b, { signedIn: false, local: [lw(2, 200)], reduced: true, ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0" }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    ok(await p.locator(".wt-inapp").count() >= 1 && !(await p.locator(".wt-storage").count()), "PENDING A7-b3: in Instagram's browser, the app warning and no storage-risk sentence (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("14. The CSV export (W4): formula-like notes and tags are written as text");
+  const WI = require("../assets/js/weight-import.js");
+  const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0";
+  const COPY_INAPP = "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.";
+  const HEAD = (u) => "date,weight,unit,trend_" + (u || "lb") + ",note,tags";
+  const readDl = async (dl) => dl ? Buffer.concat(await (await dl.createReadStream()).toArray()).toString("utf8") : "";
+  const clip = (p) => p.evaluate(() => navigator.clipboard.readText()).catch((e) => "readText failed: " + e.message);
+  const toastText = (p) => p.evaluate(() => { const t = document.querySelector(".bm-toast.on"); return t ? t.textContent : ""; });
+  // clicks `sel`, and says whether a download began within 3 s
+  async function noDownload(p, sel) {
+    let got = false; const on = () => { got = true; }; p.on("download", on);
+    await p.click(sel); await sleep(3000); p.off("download", on);
+    return !got;
+  }
+  await step(async () => {
+    const m = await member(b, { reduced: true, seed: () => {
+      const s = SEEDS.established(), w = s.weight_log;
+      w[w.length - 2].note = "=1+1"; w[w.length - 3].note = "+SUM(A1)"; w[w.length - 4].note = "@x"; w[w.length - 5].tags = ["-y"];
+      w[w.length - 6].note = 'say "hi", =not a formula'; return s;
+    } }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }).catch(() => null), p.click("[data-act=export]")]);
+    const csv = await readDl(dl), rows = WI.splitRecords(csv, ",").filter((r) => r.some((c) => c !== ""));
+    ok(rows.length === m.db.weight_log.length + 1 && rows[0].join(",") === HEAD(), "the logbook's export: the same header and one row per weigh-in (" + (rows.length - 1) + " of " + m.db.weight_log.length + ")");
+    const data = rows.slice(1), cell = (re) => data.map((r) => r[4]).concat(data.map((r) => r[5])).find((c) => re.test(c)) || "";
+    ok(cell(/=1\+1/) === "'=1+1" && cell(/SUM/) === "'+SUM(A1)" && cell(/@x/) === "'@x" && cell(/-y/) === "'-y",
+      "the notes =1+1, +SUM(A1), @x and the tag -y are written with a leading apostrophe (" + JSON.stringify([cell(/=1\+1/), cell(/SUM/), cell(/@x/), cell(/-y/)]) + ")");
+    ok(cell(/say/) === 'say "hi", =not a formula' && csv.includes('"say ""hi"", =not a formula"'), "a note with a quote and a comma is quoted, and reads back unchanged");
+    const bad = data.reduce((a, r) => a.concat(r.filter((c) => /^[=+\-@]/.test(c))), []);
+    ok(!bad.length, "no data cell starts with = + - or @" + (bad.length ? " (" + JSON.stringify(bad) + ")" : ""));
+    ok(!m.errors.length, "CSV cells: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  console.log("15. Nothing personal outside a ph-no-capture region (W10): the Profile → Weight grow, the help and log sheets");
+  // every text node outside #tracker that shows a weight (182.4 lb, 80 kg) or the display name, and every filled
+  // field there, that has no ph-no-capture ancestor
+  const exposed = (p) => p.evaluate(() => {
+    const out = [], seen = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const el = n.parentElement, t = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (!el || !t || el.closest("script, style, template, noscript, #tracker")) continue;
+      if (!/\d+(\.\d)? ?(lb|kg)/.test(t) && !/Alex/.test(t)) continue;
+      seen.push(t);
+      if (!el.closest(".ph-no-capture")) out.push(t.slice(0, 40) + " <" + el.tagName.toLowerCase() + "." + [...el.classList].join(".") + ">");
+    }
+    // typed values too (the sheet's weight and note): any filled field outside #tracker
+    document.querySelectorAll("input, textarea").forEach((f) => {
+      if (f.closest("#tracker") || /^(hidden|button|submit|radio|checkbox|date)$/.test(f.type) || !f.value) return;
+      seen.push(f.value);
+      if (!f.closest(".ph-no-capture")) out.push("field " + (f.name || f.id) + "=" + f.value.slice(0, 20));
+    });
+    return { out, seen: seen.length, inGrow: !!document.querySelector(".mb-growlayer .mb-grow") };
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established" }); const p = m.page;            // motion on
+    await p.goto(m.BASE + "/profile/"); await sleep(2600);
+    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    await p.waitForSelector(".mb-growlayer .mb-grow", { state: "attached", timeout: 4000 }).catch(() => {});
+    await sleep(300);
+    const g = await exposed(p);
+    ok(g.inGrow && g.seen > 0, "the snapshot is taken during the grow, with weights on screen (" + g.seen + " weight or name texts)");
+    ok(!g.out.length, "Profile → Weight grow, ~300 ms in: every weight and name outside #tracker has a ph-no-capture ancestor" + (g.out.length ? " (" + g.out.slice(0, 4).join(" | ") + ")" : ""));
+    ok(await p.evaluate(() => { const l = document.querySelector(".mb-growlayer"); return !!l && l.classList.contains("ph-no-capture"); }), "the grow layer has class ph-no-capture");
+    await sleep(2500);
+    await p.click("[data-act=help]"); await sleep(900);
+    const h = await exposed(p);
+    ok(await p.locator("dialog.mb-sheet[open]").count() === 1 && h.seen > 0 && !h.out.length, "the help sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + h.seen + " checked" + (h.out.length ? "; " + h.out.slice(0, 4).join(" | ") : "") + ")");
+    await p.keyboard.press("Escape"); await sleep(900);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(900);
+    const s = await exposed(p);
+    ok(s.seen > 0 && !s.out.length, "the log sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + s.seen + " checked" + (s.out.length ? "; " + s.out.slice(0, 4).join(" | ") : "") + ")");
+    ok(!m.errors.length, "grow and sheets: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // where analytics loads (a calculator): the recorded init config masks the grow layer and the sheets too
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(2500);
+    const init = await p.evaluate(() => (window.__ph || []).find((c) => c[0] === "init") || null);
+    const mask = init && init[2] && init[2].session_recording ? init[2].session_recording.maskTextSelector || "" : "";
+    const parts = mask.split(",").map((x) => x.trim());
+    ok(parts.includes(".mb-growlayer") && parts.includes(".mb-sheet") && parts.includes("#tracker"), "PostHog init: session_recording.maskTextSelector includes .mb-growlayer and .mb-sheet ('" + mask + "')");
+    await m.ctx.close();
+  });
+
+  console.log("16. Names and error links (W11): the goal-mode, import-unit and date-order groups; aria-invalid and aria-describedby set on an error, cleared on input");
+  // the field's error state: aria-invalid, and aria-describedby naming an element on the page that holds the message
+  const errLink = (p, sel) => p.$eval(sel, (el) => { const id = el.getAttribute("aria-describedby"), t = id && document.getElementById(id);
+    return { inv: el.getAttribute("aria-invalid"), id, text: t ? t.textContent.trim() : null }; });
+  const groupName = (p, sel) => p.$eval(sel, (g) => g.getAttribute("aria-label") || (g.getAttribute("aria-labelledby") || "").split(/\s+/).map((i) => (document.getElementById(i) || {}).textContent || "").join(" ").trim());
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    ok(await groupName(p, "form[data-form=goal] .seg[role=group]") === "I want to", "goal form: the mode group is named 'I want to'");
+    await p.fill("#wt-target", "5"); await p.click("form[data-form=goal] button[type=submit]"); await sleep(400);
+    let e = await errLink(p, "#wt-target");
+    ok(e.inv === "true" && e.text && /between/.test(e.text), "goal form, 5 lb: #wt-target aria-invalid, described by the message (" + JSON.stringify(e) + ")");
+    await p.locator("#wt-target").pressSequentially("1"); await sleep(100);
+    e = await errLink(p, "#wt-target");
+    ok(e.inv === null && e.id === null, "goal form: typing in the field clears aria-invalid and aria-describedby (" + JSON.stringify(e) + ")");
+    // import: the unit group and, for dates that read both ways, the date-order group
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await p.fill("#wt-paste", "01/02/2026,180.2\n03/04/2026,181.0\n05/06/2026,179.8"); await p.click("[data-act=parse]"); await sleep(500);
+    ok(await groupName(p, ".wt-preview .seg[role=group]:has([data-impunit])") === "These weights are in", "import preview: the unit group is named 'These weights are in'");
+    ok(await groupName(p, ".wt-preview .seg[role=group]:has([data-order])") === "Date order", "import preview, ambiguous dates: the date-order group is named 'Date order'");
+    ok(!m.errors.length, "goal and import names: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(400);
+    const W = "dialog.mb-sheet[open] input[name=w]";
+    await p.fill(W, "5"); await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(300);
+    let e = await errLink(p, W);
+    ok(e.inv === "true" && e.id === "mb-logerr" && /between/.test(e.text || ""), "sheet, 5 lb: the weight field is aria-invalid and described by the message (" + JSON.stringify(e) + ")");
+    await p.locator(W).pressSequentially("0"); await sleep(100);
+    e = await errLink(p, W);
+    ok(e.inv === null && e.id === null, "sheet: typing clears aria-invalid and aria-describedby (" + JSON.stringify(e) + ")");
+    ok(!m.errors.length, "sheet error link: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: [lw(3, 184.2)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(p);
+    await p.fill("#wt-weight", "5"); await p.click("form[data-form=log] button[type=submit]"); await sleep(300);
+    let e = await errLink(p, "#wt-weight");
+    ok(e.inv === "true" && /between/.test(e.text || ""), "local log form, 5 lb: #wt-weight aria-invalid, described by the message (" + JSON.stringify(e) + ")");
+    await p.locator("#wt-weight").pressSequentially("0"); await sleep(100);
+    e = await errLink(p, "#wt-weight");
+    ok(e.inv === null && e.id === null, "local log form: typing clears both (" + JSON.stringify(e) + ")");
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    const rows = p.locator("form[data-form=past] .wt-pastrow"), D1 = "form[data-form=past] .wt-pastrow:nth-child(1) input[type=date]";
+    await rows.nth(0).locator("input").nth(1).fill("185.1");                                 // a weight with no date
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(300);
+    e = await errLink(p, D1);
+    ok(e.inv === "true" && /Row 1/.test(e.text || ""), "past rows, row 1 without a date: its date field is aria-invalid, described by 'Row 1: ...' (" + JSON.stringify(e) + ")");
+    await p.fill(D1, day(5)); await sleep(100);
+    e = await errLink(p, D1);
+    ok(e.inv === null && e.id === null, "past rows: filling the date clears both (" + JSON.stringify(e) + ")");
+    ok(!m.errors.length, "local error links: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
+  // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
+  const { textColours } = require("./lib/colours");
+  await step(async () => {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+    await p.setContent(`<!doctype html><body style="margin:0;background:#e7ebf8"><main style="background:#fff">
+      <p style="color:#1d1b2e">ink</p><p style="color:#4d5170">dusk</p><p style="color:#6c7090">haze on white</p>
+      <div style="background:#1d1b2e"><p style="color:#fff">white on ink</p></div><p class="mb-err" style="color:#c42b3c">an error</p>
+      <p style="color:#8467d4" class="bad-purple">purple</p><div style="background:#ece6fa"><p style="color:#6c7090" class="bad-haze">haze on lavender</p></div>
+      <p style="color:#c42b3c" class="bad-red">red, not an error</p><p style="color:#fff" class="bad-white">white on white</p>
+      <p style="color:#1d1b2e;opacity:.5" class="bad-faded">faded ink</p><p style="color:#5d5a78" class="ok-recorded">recorded exception</p>
+      <button disabled style="color:#a0a0b0">Gain</button><p hidden style="color:#f00">hidden</p><p style="color:#f00;display:none">gone</p>
+      <svg width="200" height="40"><text x="0" y="20" style="fill:#4d5170">7D</text><text x="60" y="20" class="bad-svg" style="fill:#6d6787">30D</text></svg>
+    </main><p style="color:#f00">outside the roots</p></body>`);
+    const r = await textColours(p, { exceptions: [{ sel: ".ok-recorded", colours: ["#5d5a78"], why: "self-test" }] });
+    const kinds = ["bad-purple", "bad-haze", "bad-red", "bad-white", "bad-faded", "bad-svg"];
+    ok(r.checked === 13, "self-test: 13 visible text nodes checked inside main (hidden, display:none, disabled and outside-the-roots text left out) (" + r.checked + ")");
+    ok(r.bad.length === kinds.length && kinds.every((k) => r.bad.some((x) => x.includes("." + k))), "self-test: exactly the six off-system texts fail: purple, Haze on lavender, red outside an error, white on white, faded ink, an off-system SVG fill (" + r.bad.join(" | ") + ")");
+    ok(!r.bad.some((x) => /ok-recorded/.test(x)), "self-test: a recorded exception passes");
+    ok(r.skipped.length === 1 && /button/.test(r.skipped[0]) && /Gain/.test(r.skipped[0]), "self-test: the disabled button is skipped and listed (" + JSON.stringify(r.skipped) + ")");
+    await ctx.close();
+  });
+
+  console.log("22. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
+  await step(async () => {
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { seed: "empty", local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
+    const st = await p.$eval(".mb-import [data-act=local-remove]", (e) => { const c = getComputedStyle(e); return { inline: e.getAttribute("style"), cls: e.className, bg: c.backgroundColor, sh: c.boxShadow }; }).catch(() => null);
+    ok(st && st.inline === null && /\bwt-btn-danger\b/.test(st.cls), "the remove button has no inline style and the class wt-btn-danger (" + JSON.stringify(st) + ")");
+    ok(st && st.bg === "rgb(253, 236, 238)" && /rgb\(239, 179, 187\) 0px 4px 0px/.test(st.sh), "it keeps the soft error fill #fdecee and its #efb3bb lip (" + (st && st.bg) + ", " + (st && st.sh) + ")");
+    if (process.env.SHOT_DIR) await p.locator(".mb-import").screenshot({ path: require("path").join(process.env.SHOT_DIR, "w7-skip-confirm-390.png") });
+    ok(!m.errors.length, "Skip confirmation: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  await b.close();
+  console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

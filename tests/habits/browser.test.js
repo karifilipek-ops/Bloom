@@ -12,10 +12,15 @@ const ENV_ON = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"test","sup
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// a Wednesday, midday in Los Angeles; HABITS_TEST_NOW (ISO time) runs the suite on another day
+const NOW = new Date(process.env.HABITS_TEST_NOW || "2026-12-16T20:00:00Z");
+if (isNaN(NOW)) throw new Error("HABITS_TEST_NOW is not a date");
 const PHONE = devices["iPhone 13"], DESK = { viewport: { width: 1280, height: 900 } };
 
 async function open(b, o = {}) {
   const ctx = await b.newContext({ ...(o.device || PHONE), timezoneId: o.tz || "America/Los_Angeles", ...(o.ctx || {}) });
+  // the page's clock starts at a fixed moment (then runs on), so the checks never depend on the real day of the week
+  await ctx.clock.install({ time: NOW });
   if (o.fake !== false) await ctx.addInitScript(([conf, src]) => { window.__HABITS_FAKE_CONF__ = conf; (0, eval)(src); }, [Object.assign({ user: "tester", tz: o.tz || "America/Los_Angeles", seed: true, push: "connected" }, o.conf || {}), FAKE]);
   // this file covers the Habits app itself in its classic layout; the members-beta layout for testers (mockups 30-39)
   // is covered in tests/members.browser.js
@@ -170,7 +175,14 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     await p.fill("#hb-target", "20"); await p.click("[data-seg=Schedule][data-v=days]");
     ok(await p.$$eval(".hb-days button[aria-pressed=true]", (x) => x.length) === 5, "Choose days starts with weekdays");
     await p.click(".hb-remind .hb-switch"); await p.click(".hb-formfoot button"); await sleep(900);
-    ok(await p.isVisible(".hb-row:has-text('Read')") || /not scheduled/.test(await text(p, "#habits")), "custom amount habit created");
+    {
+      // weekdays only: on Today on a weekday, not on Today on a Saturday or Sunday (the day is the page's, in Los Angeles)
+      const c = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits.find((x) => x.name === "Read"), r = h && L.revisionAt(S.revs, h.id, S.today);
+        return h && r && { kind: h.kind, unit: h.unit, target: r.target, days: r.days, today: S.today, scheduled: (r.days & L.dayBit(S.today)) !== 0 }; });
+      const shown = await p.isVisible(".hb-row:has-text('Read')");
+      ok(c && c.kind === "amount" && c.unit === "pages" && c.target === 20 && c.days === 31 && shown === c.scheduled,
+        "custom amount habit created (20 pages, Monday to Friday), " + (c && c.scheduled ? "on Today" : "not on Today") + " on " + (c && c.today) + " " + JSON.stringify(c));
+    }
     // edit: target from tomorrow
     const id = await p.evaluate(() => window.__habits.state().habits.find((h) => h.name === "Steps").id);
     await p.goto(BASE + "/habits/?view=edit&habit=" + id); await sleep(600);
@@ -293,7 +305,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await p.evaluate(() => window.__habits.state().device.state) === "unsupported" && /iOS 16.4/.test(await text(p, ".hb-device")), "real push.js, iOS 15: unsupported, says iOS 16.4+ is needed");
     await ctx.close(); }
   { const r = await fetch(BASE + "/habits/manifest.webmanifest"); const m = await r.json();
-    ok(m.name === "Bodymath Habits" && m.short_name === "Habits" && m.scope === "/habits/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Habits / Habits, its own scope and id");
+    ok(m.name === "Bodymath Habits" && m.short_name === "Habits" && m.scope === "/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Habits / Habits, scope '/' (D45-A) and its own id");
     const root = fs.readdirSync(path.join(__dirname, "..", "..")).filter((f) => /^(sw\.js|manifest\.(json|webmanifest))$/.test(f));
     ok(!root.length, "no root service worker or manifest added"); }
 
@@ -357,7 +369,12 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
       for (let d = ws; d < S.today && need > 1; d = L.addDays(d, 1)) { const e = L.entryOf(S.ix, h.id, d); if (!(e && e.value)) { await B.setDone(h.id, d, true, null); need--; } }
       return { need, id: h.id, tag: !!document.querySelector(".hb-xptag") };
     });
-    ok(wk.tag && /Weekly XP goal · \+45 XP/.test(await text(p, ".hb-weekly-main")), "the weekly goal is marked as this week's XP goal (+45)");
+    {
+      // before the week's target: 'Weekly XP goal · +45 XP'; once the seed's sessions already meet it (later in the week): 'Weekly bonus earned · +45 XP'
+      const w0 = (await st()).week, main = await text(p, ".hb-weekly-main");
+      ok(wk.tag && w0.goal === wk.id && (w0.earned ? /Weekly bonus earned · \+45 XP/ : /Weekly XP goal · \+45 XP/).test(main),
+        "the weekly goal is marked as this week's XP goal (+45, " + (w0.earned ? "already earned" : "not yet earned") + ", " + w0.sessions + " of " + w0.target + ")");
+    }
     if (wk.need === 1) {
       await p.reload(); await p.waitForFunction(() => window.__habits && window.__habits.state().xp); await sleep(400);
       await p.evaluate(() => new MutationObserver(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden) window.__toast(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }));

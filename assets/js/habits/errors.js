@@ -37,6 +37,7 @@
     pushOff: "Reminders aren’t available right now.",
     deviceGone: "This device isn’t set up for reminders. Turn reminders on again.",
     signIn: "You’re signed out. Sign in again to keep going.",
+    history: "Couldn’t load all of your history. Try again.",
     connection: "Couldn’t save. Check your connection and try again.",
     generic: "Something went wrong. Try again."
   };
@@ -97,6 +98,7 @@
     var m = typeof e === "string" ? e : String(e.message || e.error_description || e.msg || "");
     var code = typeof e === "object" && e.code != null ? String(e.code) : "";
     if (AUTH_CODES[code]) return AUTH_CODES[code];
+    if (code === "history_too_large") return COPY.history;   // data.js: the history needs more requests than it may make
     for (var a = 0; a < AUTH_MESSAGES.length; a++) if (AUTH_MESSAGES[a][0].test(m)) return AUTH_MESSAGES[a][1];
     // the shared classifier (assets/js/sb-errors.js), when the page has it: offline and consent read the same everywhere
     var kind = null;
