@@ -1319,20 +1319,20 @@
   }
   // END Bodymath Tiny V4 calculators
 
-  // Legal links in the footer (X6): Privacy, Health data and Terms on every page with the shared footer.
+  // Legal links in the footer (X6, A11a): Privacy, Health data and Terms, appended inside the shared footer.
   // FOOTER_LEGAL picks the placement, and switching is this one line:
-  //   "A": pixel links right under the "Built by Tony / @trainbloom" credit
-  //   "B": a quiet legal strip at the very bottom of the footer
+  //   "A": pixel links right under the "Built by Tony / @trainbloom" credit (site.css .bm-legal)
+  //   "B": a quiet strip with a hairline at the bottom of the footer (site.css .bm-legal-b)
   // The hrefs are the same literals as BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (tests/legal-links.browser.js).
   // Added after the Tiny V4 block (kept byte for byte), so his scenes and the pop-up are untouched.
   var FOOTER_LEGAL = "A";
   var siteFooter = document.querySelector("body > footer.site-footer");
-  if (siteFooter && !siteFooter.querySelector(".legal-links")) {
+  if (siteFooter && !siteFooter.querySelector(".bm-legal")) {
     var legal = document.createElement("nav");
-    legal.className = "legal-links legal-" + (FOOTER_LEGAL === "B" ? "b" : "a");
+    legal.className = FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal";
     legal.setAttribute("aria-label", "Legal");
-    legal.innerHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span>' +
-      '<a href="/consumer-health-data/">Health data</a><span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';
+    legal.innerHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
+      '<span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';
     siteFooter.appendChild(legal);
   }
 

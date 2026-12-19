@@ -1,5 +1,6 @@
 // Legal links (X6; the one legal-links suite, C23). Signed out, at 390 and 1280, on home, the 8 calculators, the
-// Supplement Research Index and the three legal pages: the footer shows Privacy, Health data and Terms, linking to
+// Supplement Research Index and the three legal pages (the Index has no shared footer, so it carries its own
+// nav.bm-legal): the page shows Privacy, Health data and Terms, linking to
 // BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (read from assets/js/legal.js). Each link resolves 200, is at
 // least 48px tall, is visible after the entrance animations settle (not covered, not transparent) and is reached
 // with Tab. Both footer placements are checked: the one layout.js ships (its FOOTER_LEGAL constant) and the other one,
@@ -28,6 +29,8 @@ const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at
 
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
   "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
+// pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
+const OWN_NAV = ["/supplement-research-index/"];
 const PAGES = ["/"].concat(CALCS, ["/supplement-research-index/", "/privacy/", "/terms/", "/consumer-health-data/"]);
 const V4 = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/strength-standards-calculator/",
   "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
@@ -55,9 +58,9 @@ async function settle(page) {
   }
   await sleep(300);
 }
-// The footer legal links: [{text, href, h, visible, ...}] plus where the nav sits.
+// The visible legal nav's links: [{text, href, h, visible, ...}] plus where the nav sits.
 const footerLinks = (page) => page.evaluate(() => {
-  const nav = document.querySelector("footer.site-footer nav.legal-links, footer.sri-legal nav");
+  const nav = [...document.querySelectorAll("nav.bm-legal")].find((n) => n.getClientRects().length && getComputedStyle(n).visibility !== "hidden");
   if (!nav) return null;
   nav.scrollIntoView({ block: "center" });
   const links = [...nav.querySelectorAll("a")].map((a) => {
@@ -67,10 +70,11 @@ const footerLinks = (page) => page.evaluate(() => {
     const hit = document.elementFromPoint(cx, cy);
     return { text: a.textContent.trim(), href: a.getAttribute("href"), h: r.height, w: r.width, op, shown, onTop: !!hit && (hit === a || a.contains(hit)) };
   });
-  const f = nav.closest("footer"), wrap = f.querySelector(".by-wrap");
+  const f = nav.closest("footer.site-footer"), wrap = f && f.querySelector(".by-wrap");
   const wb = wrap ? wrap.getBoundingClientRect().bottom : null, nr = nav.getBoundingClientRect();
-  return { cls: nav.className, last: f.lastElementChild === nav, afterWrap: !!wrap && nav.previousElementSibling === wrap, gap: wb === null ? null : nr.top - wb, links,
-    tiny: !!f.querySelector("canvas[data-tiny]"), peek: !!f.querySelector(".peek"), deadlift: !!f.querySelector(".dl") };
+  return { cls: nav.className, inFooter: !!f, last: !!f && f.lastElementChild === nav, afterWrap: !!wrap && nav.previousElementSibling === wrap, gap: wb === null ? null : nr.top - wb,
+    hairline: parseFloat(getComputedStyle(nav).borderTopWidth) > 0, links,
+    tiny: !!f && !!f.querySelector("canvas[data-tiny]"), peek: !!f && !!f.querySelector(".peek"), deadlift: !!f && !!f.querySelector(".dl") };
 });
 // Tab from the top of the page until each legal link has had focus (at most 400 presses).
 async function tabReaches(page) {
@@ -78,7 +82,7 @@ async function tabReaches(page) {
   await page.keyboard.press("Tab");   // the first press may only move focus into the page
   const seen = new Set();
   for (let i = 0; i < 400 && seen.size < 3; i++) {
-    const h = await page.evaluate(() => { const a = document.activeElement; return a && a.closest && a.closest("nav.legal-links, footer.sri-legal nav") ? a.getAttribute("href") : null; });
+    const h = await page.evaluate(() => { const a = document.activeElement; return a && a.closest && a.closest("nav.bm-legal") ? a.getAttribute("href") : null; });
     if (h) seen.add(h);
     await page.keyboard.press("Tab");
   }
@@ -123,9 +127,11 @@ async function tabReaches(page) {
         ok(!small.length, tag + ": every link is at least 48px tall" + (small.length ? ": " + small.join(", ") : ""));
         const hidden = f.links.filter((l) => !l.shown || l.op < 0.99 || !l.onTop || l.w < 20).map((l) => l.text + JSON.stringify({ op: l.op, onTop: l.onTop, shown: l.shown }));
         ok(!hidden.length, tag + ": every link is visible after the entrance settles (opaque, on top)" + (hidden.length ? ": " + hidden.join(", ") : ""));
-        if (p !== "/supplement-research-index/") {
-          if (variant === "A") ok(/\blegal-a\b/.test(f.cls) && f.afterWrap && f.gap >= 0 && f.gap < 32, tag + ": placement A sits right under the credit (gap " + (f.gap === null ? "-" : f.gap.toFixed(1)) + "px)");
-          else ok(/\blegal-b\b/.test(f.cls) && f.last && f.gap >= 32, tag + ": placement B is the strip at the bottom of the footer (gap " + (f.gap === null ? "-" : f.gap.toFixed(1)) + "px)");
+        if (OWN_NAV.includes(p)) ok(!f.inFooter, tag + ": the page's own legal nav is shown (its shared footer is hidden or absent)");
+        else {
+          ok(f.inFooter && f.last, tag + ": the legal nav is appended inside the shared footer");
+          if (variant === "A") ok(!/\bbm-legal-b\b/.test(f.cls) && f.afterWrap && f.gap >= 0 && f.gap < 16 && !f.hairline, tag + ": placement A sits right under the credit (gap " + (f.gap === null ? "-" : f.gap.toFixed(1)) + "px)");
+          else ok(/\bbm-legal-b\b/.test(f.cls) && f.gap >= 16 && f.hairline, tag + ": placement B is the strip with a hairline at the bottom of the footer (gap " + (f.gap === null ? "-" : f.gap.toFixed(1)) + "px)");
           const scene = V4.includes(p) ? f.tiny : p === "/1-rep-max-calculator/" ? f.deadlift : f.peek;
           ok(scene, tag + ": the footer scene is still there (" + (V4.includes(p) ? "Tiny V4 canvas" : p === "/1-rep-max-calculator/" ? "deadlift" : "pop-up") + ")");
         }
@@ -167,10 +173,14 @@ async function tabReaches(page) {
     ok(links.includes(L.PRIVACY_URL), "Settings > Privacy & support links the privacy policy (" + L.PRIVACY_URL + ")");
     ok(!mm.errors.length, "no page errors on the member screen" + (mm.errors.length ? ": " + mm.errors.join("; ") : ""));
     await mm.ctx.close();
-    // Pending for other tracks (C23 merges them here when they land):
-    //   P6: Settings > Privacy & support (/profile/?view=privacy) shows all three links, each >= 48px.
-    //   P1/X6: the save sheet (auth.js saveSheet, .bm-sheetfoot), the account menu, /profile/'s sign-in panel and the
-    //   Habits sign-in screen contain Terms and Privacy links (today they carry Privacy only, or none).
+    // Pending for other tracks (C23 merges them here when they land); printed, not counted:
+    const PENDING = [
+      "P6: Settings > Privacy & support (/profile/?view=privacy) shows Privacy, Health data and Terms, each >= 48px",
+      "P6: signed-in member pages (html.mb-on hides the footer: /profile/, /profile/character/, /trending-weight-tracker/, /progress-photos/, /body-measurements/) reach the three links through Settings > Privacy & support",
+      "H (Habits session): /habits/ and /habits/demo/ (habits.css hides the footer) show the three links, and the Habits sign-in screen carries Terms and Privacy",
+      "P1/X6: the save sheet (auth.js .bm-sheetfoot), the account menu and /profile/'s sign-in panel contain Terms and Privacy links",
+    ];
+    PENDING.forEach((x) => console.log("  pending", x));
   }
 
   await b.close();
