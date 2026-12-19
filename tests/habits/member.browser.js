@@ -608,8 +608,11 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
   {
-    // health consent (X6) on create: consent_required keeps the form and says why; no sheet on this page -> nothing written
-    const m = await open(b, { sample: false, consent: false }); const p = m.page;
+    // health consent (X6) on create: consent_required keeps the form and says why; no sheet on this page -> nothing written.
+    // Since X6 merged, auth.js has the shared sheet (BMAuth.healthConsent) on every page, so the page without one is
+    // made here by taking it off BMAuth (the sheet itself: the next block)
+    const noSheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v) delete v.healthConsent; } }); };
+    const m = await open(b, { sample: false, consent: false, init: noSheet }); const p = m.page;
     await p.click(".mb-addbtn"); await sleep(500);
     await p.click(".mb-hbown"); await sleep(400);
     await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
