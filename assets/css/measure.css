@@ -5,6 +5,9 @@
   .ms-sheet { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 18px 18px 0 0; border-bottom: 0; box-shadow: 0 -2px 0 var(--accent, #bcb2f6);
     max-height: 92vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
   .ms-sheet[open] { animation: ms-up .22s ease-out; }
+  /* --ms-kb: how much of the screen's bottom an on-screen keyboard covers without resizing the page (iOS); set by
+     measure-panel.js from window.visualViewport, unset otherwise. The sheet sits on the keyboard, so Save stays in view. */
+  .ms-sheet { margin-bottom: var(--ms-kb, 0px); max-height: calc(92vh - var(--ms-kb, 0px)); }
 }
 @keyframes ms-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ms-sheet[open] { animation: none; } }
