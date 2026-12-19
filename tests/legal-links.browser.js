@@ -1,6 +1,6 @@
 // Legal links (X6; the one legal-links suite, C23). Signed out, at 390 and 1280, on home, the 8 calculators, the
-// Supplement Research Index and the three legal pages (the Index has no shared footer, so it carries its own
-// nav.bm-legal): the page shows Privacy, Health data and Terms, linking to
+// Supplement Research Index, the three legal pages, the Workout tracker and the coming-soon pages (whose shared footer
+// is hidden or absent, so they carry their own nav.bm-legal): the page shows Privacy, Health data and Terms, linking to
 // BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (read from assets/js/legal.js). Each link resolves 200, is at
 // least 48px tall, is visible after the entrance animations settle (not covered, not transparent) and is reached
 // with Tab. Both footer placements are checked: the one layout.js ships (its FOOTER_LEGAL constant) and the other one,
@@ -30,8 +30,9 @@ const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
   "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
 // pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
-const OWN_NAV = ["/supplement-research-index/"];
-const PAGES = ["/"].concat(CALCS, ["/supplement-research-index/", "/privacy/", "/terms/", "/consumer-health-data/"]);
+const OWN_NAV = ["/supplement-research-index/", "/workout-tracker/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
+const PAGES = ["/"].concat(CALCS, ["/supplement-research-index/", "/privacy/", "/terms/", "/consumer-health-data/", "/workout-tracker/",
+  "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"]);
 const V4 = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/strength-standards-calculator/",
   "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
 
