@@ -341,21 +341,36 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await ctx.close();
   }
 
-  // A19: Save sits outside the scrolling area. In the upload sheet (3 photos) it is fully in view without scrolling; in
-  // the measurements log no row control is ever under Save (elementFromPoint at each visible row control's centre is
-  // that control) wherever the rows are scrolled, and axe's target-size rule finds nothing at any of those places.
-  console.log("A19: Save outside the scrolling area");
+  // A19, the Save-only bar (Tony's choice). Both sheets have the same bar: a hairline over the sheet's width, 12px, Save
+  // (with its error or status line when there is one), then the sheet's bottom edge. Upload sheet (3 photos): Save is
+  // fully in view without scrolling. Measurements log: (1) the bar holds only Save; (2) History, Choose measurements,
+  // How to measure and the privacy note are in the scrolling area, not in the bar; (3) Tab from the last field reaches
+  // its help, then Save, then History; (4) the bar is at least 48px tall and Save a 48x48 target, and the bar sits where
+  // the upload sheet's does; (5) at every scroll position each row control whose centre is above the bar takes taps
+  // (the bar is the bottom of the visible area) and axe's target-size rule finds nothing; (6) at the end of the scroll
+  // nothing in the sheet is under the bar; (7) with the keyboard open (390x500) Save stays in view and takes taps
+  // wherever the sheet is scrolled, and no control reached with Tab is left under the bar (WCAG 2.4.11).
+  console.log("A19: the Save-only bar");
   const saveInView = (s) => { const e = document.querySelector(s), d = e && e.closest("dialog[open]"); if (!d) return { ok: false, why: "no Save in an open sheet" };
     const r = e.getBoundingClientRect(), dr = d.getBoundingClientRect(), cs = getComputedStyle(d);
     const vis = { t: dr.top + parseFloat(cs.borderTopWidth), b: dr.bottom - parseFloat(cs.borderBottomWidth) };
     let clip = null; for (let a = e.parentElement; a && a !== d; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if (o === "auto" || o === "scroll" || o === "hidden") clip = a; }
     const cr = clip && clip.getBoundingClientRect();
-    const inVp = r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, inDlg = r.top >= vis.t && r.bottom <= vis.b && d.scrollTop === 0;
+    const inVp = r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, inDlg = r.top >= vis.t && r.bottom <= vis.b;
     const inClip = !cr || (r.top >= cr.top && r.bottom <= cr.bottom);
     const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     return { ok: inVp && inDlg && inClip && (top === e || e.contains(top)), why: "Save " + r.top.toFixed(0) + "-" + r.bottom.toFixed(0) + ", sheet " + vis.t.toFixed(0) + "-" + vis.b.toFixed(0) + ", viewport 0-" + innerHeight + (inClip ? "" : ", clipped by a scrolling area") }; };
+  // the bar of the open sheet: where it sits (from the sheet's inner bottom edge), its height, and Save's box
+  const barGeom = () => { const d = document.querySelector("dialog[open]"), bar = d && d.querySelector(".ms-bar"); if (!bar) return null;
+    const s = bar.querySelector("button"), br = bar.getBoundingClientRect(), sr = s.getBoundingClientRect(), dr = d.getBoundingClientRect(), bw = parseFloat(getComputedStyle(d).borderBottomWidth);
+    return { lineUp: Math.round(dr.bottom - bw - br.top), saveUp: Math.round(dr.bottom - bw - sr.bottom), h: Math.round(br.height), sw: Math.round(sr.width), sh: Math.round(sr.height), left: Math.round(br.left - dr.left), right: Math.round(dr.right - br.right) }; };
+  const scroller = (el) => { for (let a = el.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if ((o === "auto" || o === "scroll") && a.scrollHeight > a.clientHeight + 1) return a; } return null; };
+  const openLog = async (V) => { const o = await H.open(b, Object.assign({ ms: MS }, V));
+    await o.p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
+    await o.p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600); return o; };
   for (const vw of [390, 360]) {
     const V = { viewport: VIEWS[vw] }, at = " @" + vw + "x" + VIEWS[vw].height;
+    let upBar = null;
     { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, V));
       await p.click('[data-act="add"]'); await sleep(200); await p.click('[data-act="upload"]'); await sleep(200);
       await p.setInputFiles("input[data-files]", [file("fig0.jpg"), file("fig1.jpg"), file("fig2.jpg")]);
@@ -363,55 +378,107 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       await sleep(300);
       const r = await p.evaluate(saveInView, '[data-act="up-save"]');
       ok(r.ok, "A19 upload sheet, 3 photos" + at + ": Save is fully in view inside the sheet without scrolling (" + r.why + ")");
+      upBar = await p.evaluate(barGeom);
       await ctx.close(); }
-    { const { ctx, p } = await H.open(b, Object.assign({ ms: MS }, V));
-      await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
-      await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
+    { const { ctx, p } = await openLog(V);
       const r0 = await p.evaluate(saveInView, ".ms-save");
       ok(r0.ok, "A19 measurements log" + at + ": Save is fully in view inside the sheet (" + r0.why + ")");
+      // (1) and (2)
+      const parts = await p.evaluate((scrollerSrc) => {
+        const scroller = eval(scrollerSrc), d = document.querySelector("dialog[open]"), bar = d.querySelector(".ms-bar");
+        const inBar = [...bar.querySelectorAll("*")].filter((e) => e.matches("button, a[href], input, select, textarea, [tabindex], p, ul, div")).map((e) => e.tagName + "." + e.className);
+        const rowsSc = scroller(d.querySelector(".ms-rows"));
+        const moved = [['[data-act="history"]', "History"], ['[data-act="choose"]', "Choose measurements"], ['.ms-foot [data-act="tips"]', "How to measure"], [".ms-private", "privacy note"]].map(([sel, name]) => {
+          const e = d.querySelector(sel); if (!e) return name + " missing";
+          if (bar.contains(e)) return name + " is in the bar";
+          if (!rowsSc || scroller(e) !== rowsSc) return name + " is not in the rows' scrolling area";
+          return "";
+        });
+        return { inBar, text: bar.textContent.trim(), moved, rowsSc: rowsSc ? rowsSc.tagName + "." + rowsSc.className : "none" };
+      }, scroller.toString());
+      ok(parts.inBar.length === 1 && /ms-save/.test(parts.inBar[0]) && parts.text === "Save measurements", "A19 measurements log" + at + ": the bar holds only Save (" + (parts.inBar.join(", ") || "nothing") + "; text " + JSON.stringify(parts.text) + ")");
+      ok(parts.moved.every((x) => !x), "A19 measurements log" + at + ": History, Choose measurements, How to measure and the privacy note are in the scrolling area (" + parts.rowsSc + "), not the bar" + list(parts.moved.filter(Boolean)));
+      // (4)
+      const g = await p.evaluate(barGeom);
+      ok(g && g.h >= 48 && g.sw >= 48 && g.sh >= 48, "A19 measurements log" + at + ": the bar is at least 48px tall and Save is a 48x48 target (bar " + (g && g.h) + "px, Save " + (g && g.sw + "x" + g.sh) + ")");
+      ok(g && upBar && g.lineUp === upBar.lineUp && g.saveUp === upBar.saveUp && g.sw === upBar.sw && g.sh === upBar.sh && g.left === upBar.left && g.right === upBar.right,
+        "A19 measurements log" + at + ": the bar matches the upload sheet's (log " + JSON.stringify(g) + ", upload " + JSON.stringify(upBar) + ")");
+      // (5)
       const hidden = [], axeHits = [], seen = new Set();
       for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1, 0.5, 0.1]) {
-        const r = await p.evaluate((f) => {
-          const rows = document.querySelector("dialog[open] .ms-rows"); let sc = rows.parentElement;
-          while (sc && sc.scrollHeight <= sc.clientHeight + 1) sc = sc.parentElement;
+        const r = await p.evaluate(([f, scrollerSrc]) => {
+          const scroller = eval(scrollerSrc), rows = document.querySelector("dialog[open] .ms-rows"), sc = scroller(rows);
           if (!sc) return { pos: "nothing scrolls", hid: [], ids: [] };
           sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) * f);
-          const cr = sc.getBoundingClientRect(), hid = [], ids = [];
+          const cr = sc.getBoundingClientRect(), barTop = document.querySelector("dialog[open] .ms-bar").getBoundingClientRect().top, hid = [], ids = [];
           for (const c of rows.querySelectorAll("input, button")) {
-            const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-            if (y < Math.max(cr.top, 0) || y > Math.min(cr.bottom, innerHeight)) continue;          // scrolled out of view
+            const q = c.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
+            if (y < Math.max(cr.top, 0) || y >= Math.min(barTop, innerHeight)) continue;          // scrolled out of view (the bar is the bottom of it)
             ids.push(c.id || c.dataset.k);
             const e = document.elementFromPoint(x, y);
             if (!(e === c || c.contains(e))) hid.push((c.id || c.getAttribute("aria-label")) + " under " + (e ? (e.className || e.tagName) : "nothing"));
           }
           return { pos: sc.className + " " + sc.scrollTop, hid, ids };
-        }, f);
+        }, [f, scroller.toString()]);
         await sleep(50);
         r.ids.forEach((x) => seen.add(x)); hidden.push(...r.hid.map((x) => x + " at " + r.pos));
         const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) });
         axeHits.push(...v.filter((x) => /^target-size/.test(x)).map((x) => x + " at " + r.pos));
       }
-      ok(!hidden.length && seen.size >= 6, "A19 measurements log" + at + ": no row control is under Save at any scroll position (" + seen.size + " controls checked" + list(hidden) + ")");
+      ok(!hidden.length && seen.size >= 6, "A19 measurements log" + at + ": every row control above the bar takes taps at every scroll position (" + seen.size + " controls checked" + list(hidden) + ")");
       ok(!axeHits.length, "A19 measurements log" + at + ": axe target-size finds nothing at any scroll position" + list(axeHits));
-      // keyboard order as before the bar: from the last field, Tab reaches its help and then Save, before History
-      await p.focus(".ms-row:last-child input"); const order = [];
-      for (let i = 0; i < 6; i++) { await p.keyboard.press("Tab"); order.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("ms-save") ? "Save" : (e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 22); })); }
-      const iSave = order.indexOf("Save"), iHist = order.indexOf("History");
-      ok(iSave >= 0 && (iHist < 0 || iSave < iHist), "A19 measurements log" + at + ": Tab from the last field reaches Save before History (" + order.join(" > ") + ")");
-      // a re-render (opening a field's help) keeps the scrolling area where it was
-      const kept = await p.evaluate(async () => {
-        const rows = document.querySelector("dialog[open] .ms-rows"); let sc = rows.parentElement;
-        while (sc && sc.scrollHeight <= sc.clientHeight + 1) sc = sc.parentElement;
-        sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) / 2); const before = sc.scrollTop;
-        const cr = sc.getBoundingClientRect();
-        const q = [...rows.querySelectorAll('[data-act="help"]')].find((b) => { const r = b.getBoundingClientRect(); return r.top > cr.top && r.bottom < cr.bottom && b.getAttribute("aria-expanded") === "false"; });
-        q.click(); await new Promise((r) => setTimeout(r, 150));
-        const sc2 = document.querySelector("dialog[open] .ms-rows").parentElement.closest(".ms-scroll") || document.querySelector("dialog[open]");
-        return { before, after: sc2.scrollTop, opened: !!document.querySelector("dialog[open] .ms-help") };
+      // (6)
+      const end = await p.evaluate(() => {
+        const d = document.querySelector("dialog[open]"), bar = d.querySelector(".ms-bar"); d.scrollTop = d.scrollHeight;
+        const br = bar.getBoundingClientRect(), out = [];
+        for (const e of d.querySelectorAll("button, input, a[href], select, .ms-foot, .ms-private, .ms-row")) {
+          if (bar.contains(e)) continue;
+          const q = e.getBoundingClientRect(); if (!q.height) continue;
+          if (q.bottom > br.top + 0.5 && q.top < br.bottom - 0.5) out.push((e.getAttribute("aria-label") || e.textContent || e.className).trim().slice(0, 24));
+          else if (q.top >= br.bottom) { const h = document.elementFromPoint(q.left + q.width / 2, q.top + Math.min(q.height, 20) / 2); if (!(h === e || e.contains(h))) out.push((e.textContent || e.className).trim().slice(0, 24) + " covered"); }
+        }
+        return { out, at: d.scrollTop, under: [...d.querySelectorAll(".ms-foot, .ms-private")].every((e) => e.getBoundingClientRect().top >= br.bottom) };
       });
+      ok(!end.out.length && end.under, "A19 measurements log" + at + ": at the end of the scroll (" + end.at + ") nothing is under the bar, and the links and note sit below it" + list(end.out));
+      // (3)
+      await p.evaluate(() => { document.querySelector("dialog[open]").scrollTop = 0; });
+      await p.focus(".ms-row:last-child input"); const order = [];
+      for (let i = 0; i < 3; i++) { await p.keyboard.press("Tab"); order.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("ms-save") ? "Save" : (e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 30); })); }
+      ok(/^How to measure /.test(order[0]) && order[1] === "Save" && order[2] === "History", "A19 measurements log" + at + ": Tab from the last field goes to its help, then Save, then History (" + order.join(" > ") + ")");
+      // a re-render (opening a field's help) keeps the scrolling area where it was
+      const kept = await p.evaluate(async (scrollerSrc) => {
+        const scroller = eval(scrollerSrc), rows = document.querySelector("dialog[open] .ms-rows"), sc = scroller(rows);
+        sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) / 2); const before = sc.scrollTop;
+        const cr = sc.getBoundingClientRect(), barTop = document.querySelector("dialog[open] .ms-bar").getBoundingClientRect().top;
+        const q = [...rows.querySelectorAll('[data-act="help"]')].find((b) => { const r = b.getBoundingClientRect(); return r.top > cr.top && r.bottom < barTop && b.getAttribute("aria-expanded") === "false"; });
+        q.click(); await new Promise((r) => setTimeout(r, 150));
+        return { before, after: scroller(document.querySelector("dialog[open] .ms-rows")).scrollTop, opened: !!document.querySelector("dialog[open] .ms-help") };
+      }, scroller.toString());
       ok(kept.opened && Math.abs(kept.after - kept.before) <= 1, "A19 measurements log" + at + ": opening a field's help re-renders the sheet and keeps the scroll position (" + kept.before + " -> " + kept.after + ")");
       await ctx.close(); }
   }
+  // (7) the keyboard open: a 390x500 viewport (what is left above an on-screen keyboard)
+  { const at = " @390x500 (keyboard open)", { ctx, p } = await openLog({ viewport: { width: 390, height: 500 } });
+    const bad = [];
+    for (const f of [0, 0.5, 1]) {
+      await p.evaluate((f) => { const d = document.querySelector("dialog[open]"); d.scrollTop = Math.round((d.scrollHeight - d.clientHeight) * f); }, f);
+      const r = await p.evaluate(saveInView, ".ms-save"); if (!r.ok) bad.push("scrolled " + f + ": " + r.why);
+    }
+    ok(!bad.length, "A19 measurements log" + at + ": Save is in view and takes taps wherever the sheet is scrolled" + list(bad));
+    await p.evaluate(() => { document.querySelector("dialog[open]").scrollTop = 0; });
+    await p.focus("#ms-date"); const under = [], visited = [];
+    for (let i = 0; i < 40; i++) {
+      await p.keyboard.press("Tab"); await sleep(30);
+      const r = await p.evaluate(() => { const e = document.activeElement, d = document.querySelector("dialog[open]"), bar = d.querySelector(".ms-bar");
+        const name = e.classList.contains("ms-save") ? "Save" : (e.id || e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 24);
+        if (bar.contains(e)) return { name, ok: true };
+        const q = e.getBoundingClientRect(), br = bar.getBoundingClientRect(), h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+        return { name, ok: (q.bottom <= br.top + 0.5 || q.top >= br.bottom - 0.5) && q.top >= 0 && q.bottom <= innerHeight && (h === e || e.contains(h)) }; });
+      visited.push(r.name); if (!r.ok) under.push(r.name);
+      if (r.name === "History") break;
+    }
+    ok(visited.includes("Save") && visited.includes("History") && !under.length, "A19 measurements log" + at + ": Tab reaches every field, Save and History, and none is left under the bar or off screen (" + visited.length + " stops" + list(under) + ")");
+    await ctx.close(); }
 
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
