@@ -1049,7 +1049,7 @@
         '<p class="hb-help" style="margin-top:14px">Weekly success counts full Monday–Sunday weeks that have ended, by the week&rsquo;s Sunday. Paused weeks and the practice week are left out. This is separate from daily completion rates.</p>';
     }
     main += "</section>";
-    main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked" + (pl.updating ? " · Updating\u2026" : "") + "</span></div>" + bd.html + "</section>" +
+    main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked" + (pl.updating ? " · Updating\u2026" : "") + "</span></div>" + bd.html + "</section>" + exportBlock() +
       '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. ' +
       (S.rewardsOn ? "Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. " : "") +
       "A missed day never costs XP. Check-ins count for XP on the day or up to 6 days later. Undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>";
@@ -1066,6 +1066,15 @@
   function exportFiles(x) {
     var c = L.habitCsv(x.data, { today: S.today, awards: x.awards, weeks: x.weeks, rewards: x.rewards, xpTotal: S.xp ? S.xp.total : null });
     return [{ name: "habit-data-" + S.today + ".csv", text: c.entries }, { name: "habits-" + S.today + ".csv", text: c.habits }];
+  }
+  // members layout, below Badges: the button, and what happened (the in-app browser line with Copy link, or an error)
+  function exportBlock() {
+    if (!S.member || !D.exportData) return "";
+    var m = S.exportMsg, h = '<button type="button" class="mb-btn mb-ghost' + (S.exporting ? " hb-busy" : "") + '" data-act="export"' + (S.exporting ? ' aria-busy="true"' : "") + ">" +
+      (S.exporting ? "Preparing\u2026" : "Download my habit data (CSV)") + "</button>";
+    if (m && m.inApp) h += '<p class="hb-small" role="status" style="margin:14px 0 0">' + esc(COPY_INAPP_DOWNLOAD) + '</p><button type="button" class="mb-btn mb-ghost" data-act="export-copy">Copy link</button>';
+    if (m && m.err) h += '<p class="hb-fielderr" role="alert">' + esc(m.err) + "</p>";
+    return h;
   }
   function downloadFile(f) {
     var blob = new Blob([f.text], { type: "text/csv" }), a = document.createElement("a");
