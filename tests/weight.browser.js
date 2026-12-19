@@ -817,7 +817,25 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
     await tabWalk(p, "browser-only tracker, log form open", 45);
     const ring = await p.evaluate(() => { const l = document.querySelector("label.wt-file"); document.querySelector("#wt-file").focus(); const cs = getComputedStyle(l); return [cs.outlineStyle, cs.outlineWidth, cs.outlineColor]; });
-    ok(ring[0] === "solid" && parseFloat(ring[1]) >= 3 && toHex(ring[2]) === MIDNIGHT, "the sr-only file input focused: its 'Choose a file' label shows the Midnight Ink ring (" + ring.join(" ") + ")");
+    ok(ring[0] === "solid" && parseFloat(ring[1]) >= 3 && toHex(ring[2]) === MIDNIGHT, "the sr-only file input focused: its 'Choose a file' label shows the Midnight Ink ring (" + ring.join(" ") + ")")
+    // the lb/kg segment clips what is outside it (overflow hidden): each button's whole ring must stay inside every
+    // ancestor that clips, so the ring reads as a ring, not a dark bar between lb and kg
+    for (const u of ["lb", "kg"]) {
+      await p.keyboard.press("Tab"); await p.focus(`.wt-unitseg button[data-unit="${u}"]`); await sleep(50);
+      const r = await p.evaluate((u) => {
+        const e = document.querySelector(`.wt-unitseg button[data-unit="${u}"]`), cs = getComputedStyle(e), b = e.getBoundingClientRect();
+        const w = parseFloat(cs.outlineWidth) || 0, o = parseFloat(cs.outlineOffset) || 0, out = w + o;
+        const ring = { l: b.left - out, t: b.top - out, r: b.right + out, b: b.bottom + out }, clipped = [];
+        for (let a = e.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+          const ac = getComputedStyle(a); if (ac.overflowX === "visible" && ac.overflowY === "visible") continue;
+          const ab = a.getBoundingClientRect(), bl = parseFloat(ac.borderLeftWidth), bt = parseFloat(ac.borderTopWidth), br = parseFloat(ac.borderRightWidth), bb = parseFloat(ac.borderBottomWidth);
+          if (ring.l < ab.left + bl - 0.5 || ring.t < ab.top + bt - 0.5 || ring.r > ab.right - br + 0.5 || ring.b > ab.bottom - bb + 0.5) clipped.push(a.className || a.tagName);
+        }
+        return { focused: document.activeElement === e && e.matches(":focus-visible"), style: cs.outlineStyle, w, colour: cs.outlineColor, clipped };
+      }, u);
+      ok(r.focused && r.style === "solid" && r.w >= 3 && toHex(r.colour) === MIDNIGHT && !r.clipped.length, "browser-only log form: the " + u + " button's Midnight Ink ring is whole, clipped by no ancestor (" + JSON.stringify(r) + ")");
+    }
+
     await m.ctx.close();
   });
 

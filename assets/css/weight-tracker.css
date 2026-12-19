@@ -438,3 +438,7 @@ html body .tracker input[type="number"], html body .tracker input.bm-num { font-
 
 /* the Skip confirmation's "remove them" button (W7): the soft error fill day.css uses for warnings, not the action blue */
 .mb-btn.wt-btn-danger { background: #fdecee; box-shadow: 0 4px 0 #efb3bb; }
+
+/* W11 (A3a): the lb/kg segment clips what is outside it (overflow hidden, for its rounded corners), so its buttons take the
+   same Midnight Ink ring inset (offset -3px): the whole ring stays visible on both buttons */
+html:not(.mb-on) .tracker .wt-unitseg button:focus-visible, html.mb-on .tracker .wt-unitseg button:focus-visible { outline: 3px solid #1d1b2e; outline-offset: -3px; }
