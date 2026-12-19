@@ -33,6 +33,8 @@ async function tdeeResult(p, m) {
       link: (d.querySelector("a.mb-link") || {}).textContent, modal: d.matches(":modal") }; }, SHEET);
     ok(sh.h === "Your health info" && sh.body === TEXT, "the sheet has the health text (" + sh.h + ")");
     ok(sh.buttons.join("|") === "I agree|Not now" && sh.link === "Health data policy" && sh.href === "/consumer-health-data/" && sh.modal, "buttons I agree and Not now, link Health data policy to /consumer-health-data/, modal");
+    const tall = await p.evaluate((sel) => [...document.querySelectorAll(sel + " button, " + sel + " a[href]")].filter((e) => !e.closest(".mb-sheethead")).map((e) => Math.round(e.getBoundingClientRect().height)), SHEET);
+    ok(tall.length === 3 && tall.every((h) => h >= 48), "I agree, Not now and the policy link are at least 48px tall (" + tall.join(", ") + ")");
     const q0 = await queued(p);
     ok(q0.length === 1 && q0[0].calculator === "tdee", "while the sheet is open, the result is queued on this device");
     // focus stays inside the sheet, both ways
