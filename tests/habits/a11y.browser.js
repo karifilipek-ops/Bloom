@@ -236,15 +236,26 @@ async function targets(p) {
       // a visually hidden native input is tapped through its label
       if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) return;
-      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing)
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing), counted
+      // only once a tap 2 px inside each corner of that larger box is seen to land on the element (or inside it)
+      let wide = box;
       for (const pe of ["::before", "::after"]) {
         const ps = getComputedStyle(el, pe);
         if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
         const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
         const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
         if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
-        const L0 = Math.min(box.left, l), T0 = Math.min(box.top, t), R0 = Math.max(box.right, l + pw), B0 = Math.max(box.bottom, t + ph);
-        box = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+        const L0 = Math.min(wide.left, l), T0 = Math.min(wide.top, t), R0 = Math.max(wide.right, l + pw), B0 = Math.max(wide.bottom, t + ph);
+        wide = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
+      if (wide !== box) {
+        const sx = scrollX, sy = scrollY, r0 = el.getBoundingClientRect();
+        el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+        const r1 = el.getBoundingClientRect(), dx = r1.left - r0.left, dy = r1.top - r0.top, I = 2;
+        const hit = (x, y) => { const e = document.elementFromPoint(x + dx, y + dy); return !!(e && (e === el || el.contains(e))); };
+        const lands = hit(wide.left + I, wide.top + I) && hit(wide.right - I, wide.top + I) && hit(wide.left + I, wide.bottom - I) && hit(wide.right - I, wide.bottom - I);
+        scrollTo({ left: sx, top: sy, behavior: "instant" });
+        if (lands) box = wide;
       }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
@@ -322,6 +333,25 @@ const VIEWS = [
     await m.ctx.close();
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  {
+    // the 48 px scan's own check: an element's ::before hit area counts only where a tap really reaches the element.
+    // Two 20 x 20 buttons with the same 48 x 48 ::before: on a positioned button it surrounds the button (counted); on
+    // a button that isn't positioned it is placed against the wrapper instead, away from the button (not counted).
+    const m = await open(b, { width: 390 }); const p = m.page;
+    await p.evaluate(() => {
+      const css = document.createElement("style");
+      css.textContent = ".a11y-fx{position:relative;padding:80px;background:#fff}.a11y-fx button{display:block;width:20px;height:20px;margin:0 0 80px;padding:0;border:0}" +
+        ".a11y-fx button::before{content:'';position:absolute;left:-14px;top:-14px;width:48px;height:48px}#a11y-fx-rel{position:relative}";
+      const w = document.createElement("div"); w.className = "a11y-fx";
+      w.innerHTML = '<button type="button" id="a11y-fx-rel" aria-label="positioned"></button><button type="button" id="a11y-fx-static" aria-label="not positioned"></button>';
+      document.head.appendChild(css); document.getElementById("habits").prepend(w);
+    });
+    const fx = (await targets(p)).filter((f) => /a11y-fx/.test(f.target));
+    ok(fx.length === 1 && /#a11y-fx-static/.test(fx[0].target) && fx[0].size === "20x20",
+      "48 px scan self-check: a positioned element's ::before hit area counts, a pseudo that isn't around the element does not " + JSON.stringify(fx));
+    await m.ctx.close();
+  }
 
   console.log("2. The date line at 360 on Wednesday, September 30");
   {
