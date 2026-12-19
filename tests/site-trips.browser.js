@@ -193,7 +193,7 @@ async function round(browser, o) {
     const group = there ? await tile.getAttribute("data-c") : null;
     if (o.filter && group) { await page.click(`.tabs .tab[data-f="${group}"]`); await page.waitForTimeout(100); }
     const shown = there && await tile.isVisible();
-    ok(shown, `${label}: home shows the ${t.name} tile${o.filter ? ` under "${group}"` : ""}`);
+    ok(shown, `${label}: home shows the tile for ${t.name}${o.filter ? ` under "${group}"` : ""}`);
     if (!shown) continue;
     await tile.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
     await Promise.all([page.waitForURL(origin + t.p), tile.click()]);
