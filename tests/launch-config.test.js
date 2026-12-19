@@ -164,7 +164,7 @@ console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMEr
     ok(/document\.write\([^;]*M_ERR[^;]*M_JS/.test(lay), "layout.js writes sb-errors.js into the page before members.js");
     ok(/mJs\.async = false/.test(lay) && /mErr\.async = false/.test(lay) && /\[mCss, mErr, mJs\]/.test(lay), "layout.js adds sb-errors.js before members.js with async off, so they run in that order");
     const lazy = files(/\.html$/).filter((f) => scripts(read(f)).some((s) => s.src === "/assets/js/layout.js" && /data-members/.test(s.attrs)));
-    ok(lazy.length >= 10, "home and the calculators load members.js through layout.js (" + lazy.length + " pages)");
+    ok(lazy.includes("index.html") && lazy.filter((f) => /calculator/.test(f)).length >= 8, "home and the calculators load members.js through layout.js (" + lazy.join(", ") + ")");
   }
   // one classifier
   const kinds =js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
