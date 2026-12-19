@@ -53,7 +53,9 @@ npm ci
 - The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
 - Logs go to `test-output/` (git-ignored), one file per suite.
 
-CI (`.github/workflows/ci.yml`) is the gate: it runs static-unit, db on Postgres 15 and 17, the five browser shards and behind-main, and the `main-checks` job fails if any of them failed. A new test file must be added to `npm test`, `test:db` or one browser shard in the same change, or static-unit fails naming it.
+CI (`.github/workflows/ci.yml`) is the gate: it runs static-unit, db on Postgres 15 and 17, the five browser shards and behind-main, and the `main-checks` job fails if any of them failed.
+
+Every test file must be run by CI, or static-unit fails naming it (`tests/ci/list-tests.js`). A `tests/**/*.test.js`, `*.test.mjs` or `*.browser.js` file counts as run only when a CI command starts it with `node`: the `test` script (static-unit), the `test:db` script (db), `tests/ci/static.sh` or `tests/ci/db.sh` themselves, or a shard in `tests/run-browser.js` that ci.yml's browser matrix runs. Other scripts (`test:habits`, `test:photos`, `test:live`) and comments don't count, so add a new test file to `test`, `test:db` or one shard in the same change. The one exception is `tests/live-smoke.browser.js`, which checks the live site: `.github/workflows/ops-watch.yml` runs it, and the guard checks that it does. `node tests/ci/guards.test.js` (also in static-unit) proves each CI guard goes red when the thing it guards is broken.
 
 ## Deploy
 

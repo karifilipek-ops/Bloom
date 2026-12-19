@@ -39,9 +39,11 @@ bad=$(git grep -noE "sb_secret_[A-Za-z0-9_-]+" -- "tests/**" | grep -vE ":sb_sec
 if [ -n "$bad" ]; then echo "$bad"; echo "FAIL: an sb_secret_ literal under tests/ does not start with sb_secret_test_"; exit 1; fi
 echo "no secrets"'
 
-# Every test file is run by some CI job; ci.yml is the only test workflow.
+# Every test file is run by some CI job; ci.yml is the only test workflow; the CI guards themselves go red when the
+# thing they guard is broken.
 step list-tests 'node tests/ci/list-tests.js'
 step one-ci 'node tests/ci/one-ci.test.js'
+step ci-guards 'node tests/ci/guards.test.js'
 
 # docs/ (when it exists) is kept out of deploys.
 step vercelignore-docs 'if [ -d docs ] && ! grep -qxE "/?docs/?" .vercelignore; then echo "FAIL: docs/ exists but is not listed in .vercelignore"; exit 1; fi; echo "ok"'
