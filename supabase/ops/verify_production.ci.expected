@@ -34,6 +34,6 @@ staging-only: member_invites table absent|f|t
 staging-only: functions referencing member_invites absent|f|t
 staging-only: helpers member_me, member_access_status, member_invite, member_revoke absent|f|t
 staging-only: restrictive "members only" policies absent|f|t
-habits: every Habits policy calls habit_access_ok()|f|t
+habits: every Habits policy is user_id = (select auth.uid()) and (select habit_access_ok())|f|t
 policies: none names habit_testers, member_invites or a tester helper|f|t
 grants: ops and bm_private closed to anon and authenticated|f|t

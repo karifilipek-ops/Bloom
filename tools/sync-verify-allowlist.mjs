@@ -12,6 +12,10 @@
 //   -- BEGIN client_functions / -- END client_functions     client + other (what role authenticated may call)
 //   -- BEGIN anon_functions / -- END anon_functions         anon
 //   -- BEGIN staging_functions / -- END staging_functions   staging
+// and the body public.is_member_id() must have on each target, copied verbatim (prosrc is compared with whitespace
+// normalised), between "-- BEGIN is_member_id_bodies" and "-- END is_member_id_bodies":
+//   production  the last definition in supabase/migrations (20261220000300_members.sql)
+//   staging     the last definition in supabase/staging/overlay (010_staging_gate.sql)
 //   node tools/sync-verify-allowlist.mjs           rewrites those blocks
 //   node tools/sync-verify-allowlist.mjs --check   exit 1 if a block is out of date (run by tests/ci/static.sh)
 //   node tools/sync-verify-allowlist.mjs --json    prints the lists, and the blocks as written, as JSON (tests use it)
@@ -66,6 +70,16 @@ const lists = {
   staging: grantsIn(sqlIn("supabase/staging/overlay").filter((p) => !/_down\.sql$|preflight\.sql$/.test(p))),
 };
 if (!lists.client.length || !lists.anon.length) fail("empty client or anon list");
+// the body of the last "create or replace function public.is_member_id(p_user uuid) ... as $$<body>$$" in the files
+const BODY_TAG = "$is_member_id_body$";
+const bodyIn = (files) => {
+  let body = null;
+  for (const p of files) for (const m of read(p).matchAll(/create\s+or\s+replace\s+function\s+public\.is_member_id\s*\(\s*p_user\s+uuid\s*\)[\s\S]*?\bas\s+\$\$([\s\S]*?)\$\$/gi)) body = m[1];
+  if (body == null) fail("no public.is_member_id(p_user uuid) definition in " + files[0].replace(/\/[^/]*$/, ""));
+  if (body.includes(BODY_TAG)) fail("is_member_id's body contains " + BODY_TAG);
+  return body;
+};
+const bodies = { production: bodyIn(sqlIn("supabase/migrations")), staging: bodyIn(sqlIn("supabase/staging/overlay").filter((p) => !/_down\.sql$|preflight\.sql$/.test(p))) };
 const sorted = (a) => [...new Set(a)].sort();
 const blocks = {
   client_functions: sorted(lists.client.concat(lists.other)),
@@ -73,6 +87,7 @@ const blocks = {
   staging_functions: sorted(lists.staging),
 };
 
+const bodyLines = [`  ('production', ${BODY_TAG}${bodies.production}${BODY_TAG}),`, `  ('staging', ${BODY_TAG}${bodies.staging}${BODY_TAG})`];
 const cur = read(TARGET);
 // the text between the "-- BEGIN <name>" line and the "-- END <name>" line (both kept)
 const re = (name) => new RegExp("(^-- BEGIN " + name + "\\n)([\\s\\S]*?)(^-- END " + name + "$)", "m");
@@ -84,12 +99,19 @@ for (const [name, lines] of Object.entries(blocks)) {
   parsed[name] = m[2].split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("--"));
   next = next.replace(re(name), (_, a, __, c) => a + lines.map((l) => l + "\n").join("") + c);
 }
-if (process.argv.includes("--json")) { console.log(JSON.stringify({ ...lists, blocks, inFile: parsed }, null, 2)); process.exit(0); }
+{
+  const m = re("is_member_id_bodies").exec(cur);
+  if (!m) fail(TARGET + " has no '-- BEGIN is_member_id_bodies' / '-- END is_member_id_bodies' lines");
+  parsed.is_member_id_bodies = m[2];
+  next = next.replace(re("is_member_id_bodies"), (_, a, __, c) => a + bodyLines.join("\n") + "\n" + c);
+}
+if (process.argv.includes("--json")) { console.log(JSON.stringify({ ...lists, blocks, bodies, inFile: parsed }, null, 2)); process.exit(0); }
 const counts = Object.entries(blocks).map(([k, v]) => k + " " + v.length).join(", ");
 if (process.argv.includes("--check")) {
   if (next !== cur) {
     const stale = Object.keys(blocks).filter((k) => JSON.stringify(parsed[k]) !== JSON.stringify(blocks[k]));
-    for (const k of stale) {
+    if (parsed.is_member_id_bodies !== bodyLines.join("\n") + "\n") { stale.push("is_member_id_bodies"); console.log("  is_member_id_bodies: differ from the bodies in supabase/migrations and supabase/staging/overlay"); }
+    for (const k of stale.filter((x) => blocks[x])) {
       const extra = parsed[k].filter((f) => !blocks[k].includes(f)), missing = blocks[k].filter((f) => !parsed[k].includes(f));
       console.log(`  ${k}: in the file but not in the source: ${extra.join(", ") || "none"}; in the source but not in the file: ${missing.join(", ") || "none"}`);
     }

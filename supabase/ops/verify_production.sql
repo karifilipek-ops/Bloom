@@ -103,6 +103,27 @@ public.member_me()
 $staging_functions$, E'\n') as line
   where btrim(line) <> '' and btrim(line) !~ '^--'
 ),
+-- the body is_member_id() must have on each target (generated, see the header: verbatim from the production migration
+-- and from the staging overlay; compared with whitespace normalised)
+member_bodies(target, body) as (values
+-- BEGIN is_member_id_bodies
+  ('production', $is_member_id_body$
+  select p_user is not null and exists (select 1 from auth.users where id = p_user)
+$is_member_id_body$),
+  ('staging', $is_member_id_body$
+declare ok boolean := false;
+begin
+  if p_user is null then return false; end if;
+  select exists (
+    select 1 from auth.users a join public.member_invites i on i.email = lower(a.email)
+     where a.id = p_user and a.email_confirmed_at is not null and i.revoked_at is null) into ok;
+  if not ok and to_regclass('public.habit_testers') is not null then
+    execute 'select exists (select 1 from public.habit_testers t where t.user_id = $1)' into ok using p_user;
+  end if;
+  return coalesce(ok, false);
+end $is_member_id_body$)
+-- END is_member_id_bodies
+),
 -- the functions authenticated may call on this target: client_functions, plus staging_functions on staging
 client_allowed as (
   select fn, sig from client_functions
@@ -368,10 +389,14 @@ rows("check", platform, ok, detail, n) as (
     820 + row_number() over (order by name collate "C")
   from fn where name in ('ops_report', 'ops_heartbeat', 'ops_unauth_hit', 'ops_health', 'habit_ops_status', 'photo_orphans')
   union all
+  -- prosrc equals the generated body for this target (20261220000300_members.sql, or the staging overlay), whitespace
+  -- normalised: any other body (an added OR, a different allowlist) fails
   select 'members: is_member_id() has the ' || (select target from params) || ' body', false,
-    coalesce(secdef and path_empty and not anon_x and not auth_x and case when (select target from params) = 'staging'
-      then src ~ 'member_invites' else src !~ 'member_invites' and src ~ 'exists \(select 1 from auth\.users where id = p_user\)' end, false),
-    case when oid is null then 'missing' when src ~ 'member_invites' then 'invite allowlist body (staging)' else 'every account is a member (production)' end
+    coalesce(secdef and path_empty and not anon_x and not auth_x
+      and regexp_replace(btrim(src, E' \t\r\n'), '\s+', ' ', 'g') = (select regexp_replace(btrim(b.body, E' \t\r\n'), '\s+', ' ', 'g') from member_bodies b, params where b.target = params.target), false),
+    case when oid is null then 'missing'
+      else coalesce('the ' || (select b.target from member_bodies b where regexp_replace(btrim(src, E' \t\r\n'), '\s+', ' ', 'g') = regexp_replace(btrim(b.body, E' \t\r\n'), '\s+', ' ', 'g')) || ' body',
+                    'a body that is neither the production nor the staging body: ' || left(regexp_replace(btrim(src), '\s+', ' ', 'g'), 120)) end
       || case when oid is not null and not (secdef and path_empty and not anon_x and not auth_x) then '; NOT security definer + search_path '''' + service_role only' else '' end,
     830
   from fn where name = 'is_member_id'
@@ -411,11 +436,19 @@ rows("check", platform, ok, detail, n) as (
            where (select target from params) = 'staging' and not exists (select 1 from pol where s = 'public' and pol.t = m.t and pol.p = 'members only' and permissive = 'RESTRICTIVE')), ''),
     853
   union all
-  select 'habits: every Habits policy calls habit_access_ok()', false,
-    count(*) > 0 and count(*) filter (where expr !~ 'habit_access_ok\(\)') = 0,
-    count(*) || ' policies' || coalesce('; without habit_access_ok(): ' || string_agg(t || ' "' || p || '"', ', ' order by t collate "C", p collate "C") filter (where expr !~ 'habit_access_ok\(\)'), ''),
+  -- every policy on a Habits table is exactly "user_id = (select auth.uid()) and (select habit_access_ok())", permissive,
+  -- for authenticated only: compared after dropping column aliases, "public.", spaces, brackets and case, so a policy
+  -- with a top-level OR, or without the own-rows test, fails even though it names habit_access_ok()
+  select 'habits: every Habits policy is user_id = (select auth.uid()) and (select habit_access_ok())', false,
+    count(*) > 0 and count(*) filter (where not hp.exact) = 0,
+    count(*) || ' policies' || coalesce('; not exactly the Habits form: ' || string_agg(hp.t || ' "' || hp.p || '"', ', ' order by hp.t collate "C", hp.p collate "C") filter (where not hp.exact), ''),
     860
-  from pol where s = 'public' and t ~ '^habit'
+  from (
+    select t, p, roles = array['authenticated']::name[] and permissive = 'PERMISSIVE'
+             and coalesce(lower(regexp_replace(regexp_replace(regexp_replace(qual, '\s+AS\s+\w+', '', 'gi'), '\mpublic\.', '', 'gi'), '[\s()]', '', 'g')), '') = 'user_id=selectauth.uidandselecthabit_access_ok'
+             and (with_check is null or lower(regexp_replace(regexp_replace(regexp_replace(with_check, '\s+AS\s+\w+', '', 'gi'), '\mpublic\.', '', 'gi'), '[\s()]', '', 'g')) = 'user_id=selectauth.uidandselecthabit_access_ok') as exact
+    from pol where s = 'public' and t ~ '^habit'
+  ) hp
   union all
   select 'policies: none names habit_testers, member_invites or a tester helper', false, count(*) = 0,
     coalesce(string_agg(s || '.' || t || ' "' || p || '"', ', ' order by s collate "C", t collate "C", p collate "C"), 'none'), 861

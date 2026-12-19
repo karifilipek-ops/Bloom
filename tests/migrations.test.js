@@ -237,11 +237,25 @@ section("(4) verify_production.sql on the production-only build", () => {
     ["create function public.member_me() returns int language sql as 'select 1'", /^staging-only: helpers/],
     ["create policy \"members only\" on public.profiles as restrictive for all to authenticated using (true)", /^staging-only: restrictive/],
     ["create policy t_hab on public.habits for select to authenticated using (user_id = auth.uid())", /^habits: every Habits policy/],
+    // the exact form only: a top-level OR, or a policy without the own-rows test, still names habit_access_ok()
+    ["create policy t_or on public.habits for select to authenticated using (user_id = (select auth.uid()) and (select public.habit_access_ok()) or true)", /^habits: every Habits policy/],
+    ["create policy t_noown on public.habit_entries for select to authenticated using ((select public.habit_access_ok()))", /^habits: every Habits policy/],
+    ["create policy t_anyrole on public.habits for select using (user_id = (select auth.uid()) and (select public.habit_access_ok()))", /^habits: every Habits policy/],
+    ["create or replace function public.is_member_id(p_user uuid) returns boolean language sql stable security definer set search_path = '' as $f$ select p_user is not null and exists (select 1 from auth.users where id = p_user) or p_user is null $f$", /^members: is_member_id/],
     ["create policy t_test on public.weight_log for select to authenticated using (exists (select 1 from public.habit_testers))", /^policies: none names/],
     ["grant usage on schema ops to authenticated", /^grants: ops and bm_private/],
     ["alter function public.delete_my_account() security invoker", /^delete_my_account is security definer/],
     ["insert into habit_config (id, mode) values (false, 'off') on conflict do nothing", /^habits: habit_config has one row/],
   ];
+  // is_member_id() with the migration's body in other whitespace keeps its row ok (the comparison normalises whitespace)
+  {
+    const DBW = fresh("body_ws");
+    const body = (read("supabase/migrations/20261220000300_members.sql").match(/function public\.is_member_id\(p_user uuid\)[\s\S]*?as \$\$([\s\S]*?)\$\$;/) || [, ""])[1];
+    let r;
+    const e = errOf(() => { psql(DBW, "set client_min_messages = error;\n" + shapes.production() + "\ncreate or replace function public.is_member_id(p_user uuid) returns boolean language sql stable security definer set search_path = '' as $f$\n\n   " + body.trim().replace(/ /g, "\n\t ") + "\n$f$;"); r = rowOf(verify(DBW), /^members: is_member_id/); });
+    report(!!body.trim() && !e && r.ok === true, "(4) is_member_id() re-created with the migration's body in other whitespace keeps its row ok" + (e ? ": " + firstErr(e) : " (" + r.detail + ")"));
+    drop(DBW);
+  }
   // a security_invoker view readable by authenticated is allowed (it runs with the caller's RLS)
   {
     const DBV = fresh("view_ok");
