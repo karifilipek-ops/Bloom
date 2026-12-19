@@ -223,40 +223,41 @@ async function p5() {
     ok(!m.errors.length, "sign-in retry: no page errors " + m.errors.join("; "));
     await b.close();
   }
-  // 6. Consent (stand-in at consent: false). X6's health sheet is not on the branch yet: BMAuth.healthConsent is
-  // played here by a stand-in that answers as the test says (pending X6: the real sheet's 'I agree' / 'Not now').
-  const consentStub = (ctx) => ctx.addInitScript(() => {
-    window.__asks = 0; window.__answer = "no";
-    document.addEventListener("bm:auth-ready", () => { if (!window.BMAuth || !window.BMAuth.enabled) return; window.BMAuth.healthConsent = () => { window.__asks++;
-      if (window.__answer !== "yes") return Promise.resolve(false);
-      return window.BMAuth.client().then((c) => c.from("health_consents").insert({ version: "test" })).then((r) => { if (r.error) return false; document.dispatchEvent(new CustomEvent("bm:consent-given")); return true; }); }; });
+  // 6. Consent (consent: false: no health_consents row): X6's health sheet asks before the first write. 'Not now' holds
+  // the save back (blocked: 'consent'); its card's button asks again, and 'I agree' uploads it with no reload.
+  const SHEET = "dialog[data-health-sheet][open]";
+  // counts every health sheet that opens on the page (window.__asks), and answers it: "later" or "agree"
+  const countAsks = (ctx) => ctx.addInitScript(() => {
+    window.__asks = 0; const seen = new WeakSet();
+    new MutationObserver(() => { const d = document.querySelector("dialog[data-health-sheet]"); if (d && !seen.has(d)) { seen.add(d); window.__asks++; } })
+      .observe(document, { subtree: true, childList: true, attributes: true });
   });
+  const answer = async (p, how) => { await p.waitForSelector(SHEET, { timeout: 5000 }); await p.click(SHEET + ' [data-hc="' + how + '"]'); await sleep(1500); };
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page;
-    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(800);   // without X6: the no-consent path, no sheet to ask
-    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(800);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await answer(p, "later");
     let rows = await q(p);
-    ok(rows && rows.length === 1 && rows[0].blocked === "consent", "consent (no X6): the save is kept, blocked: 'consent'");
-    ok((await cardText(p)).includes(CONSENT_COPY), "consent (no X6): the card says '" + CONSENT_COPY + "'");
+    ok(rows && rows.length === 1 && rows[0].blocked === "consent", "consent, 'Not now': the save is kept, blocked: 'consent'");
+    ok((await cardText(p)).includes(CONSENT_COPY), "consent, 'Not now': the card says '" + CONSENT_COPY + "'");
     await p.goto(m.BASE + "/profile/?view=results"); await sleep(2500);
     const note = await p.$eval('[data-blocked="consent"]', (e) => ({ t: e.textContent, role: e.getAttribute("role") })).catch(() => null);
     ok(note && note.role === "status" && note.t.startsWith("1 result on this device is waiting for your OK to store health info."), "consent: History's note, role=status (" + JSON.stringify(note) + ")");
     await b.close();
   }
   {
-    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page; await consentStub(m.ctx);
-    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page; await countAsks(m.ctx);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await answer(p, "later");
     ok((await p.evaluate(() => window.__asks)) === 1 && ((await q(p)) || [{}])[0].blocked === "consent" && (await cardText(p)).includes(CONSENT_COPY), "consent: the health sheet is asked once; 'Not now' keeps the row and the card copy");
-    await p.evaluate(() => { window.__answer = "yes"; }); await p.click(".bm-save [data-act=consent]", { timeout: 3000 }).catch(() => {}); await sleep(2000);
-    ok(m.db.health_consents.length === 1 && m.db.saved_results.length === 4 && (await q(p)) === null && /Protein goal saved/.test(await cardText(p)), "consent: 'I agree' writes one consent and the save uploads with no reload (" + m.db.health_consents.length + ", " + m.db.saved_results.length + ")");
+    await p.click(".bm-save [data-act=save]", { timeout: 3000 }).catch(() => {}); await answer(p, "agree").catch(() => {}); await sleep(500);
+    ok(m.db.health_consents.length === 1 && m.db.saved_results.length === 4 && (await q(p)) === null && /Protein goal saved/.test(await cardText(p)), "consent: the card's button asks again; 'I agree' writes one consent and the save uploads with no reload (" + m.db.health_consents.length + ", " + m.db.saved_results.length + ")");
     await b.close();
   }
   {
-    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(1000), consent: false }); const p = m.page; await consentStub(m.ctx);
-    await p.addInitScript(() => { window.__answer = "yes"; });
-    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(2500);
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(1000), consent: false }); const p = m.page; await countAsks(m.ctx);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await answer(p, "agree"); await sleep(1000);
     const rows = await q(p);
-    ok((await p.evaluate(() => window.__asks)) === 1 && m.db.health_consents.length === 1, "both refusals: the consent sheet comes first");
+    ok((await p.evaluate(() => window.__asks)) === 1 && m.db.health_consents.length === 1, "both refusals: the consent sheet comes first, once");
     ok(rows && rows.length === 1 && rows[0].blocked === "limit" && (await cardText(p)).includes(LIMIT_COPY), "both refusals: after 'I agree' the retry gets the limit state (" + JSON.stringify(rows) + ")");
     await b.close();
   }
@@ -320,6 +321,7 @@ async function p5() {
     ]) {
       const b = await chromium.launch(); const m = await member(b, Object.assign({ width: 390, height: 844 }, opts)); const p = m.page; await spy(m.ctx);
       await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+      if (opts.consent === false) await answer(p, "later");   // the health sheet asks first: 'Not now'
       const rows = (await q(p)) || [], r = await ups(p);
       ok(r.length === 0 && check(rows), "refused for " + what + ": no BMReport('saved_results_upload'), the row is kept (" + JSON.stringify(r) + ", " + JSON.stringify(rows.map((x) => x.blocked)) + ")");
       await b.close();
@@ -388,14 +390,18 @@ async function p5() {
     ok(!m.errors.length, "in-sheet sign-in focus: no page errors " + m.errors.join("; "));
     await b.close();
   }
-  // 8. Queue overflow: only the latest 50, and it says so
+  // 8. A full queue (50): every queued save is kept, in order, and the new one isn't queued; its card says so (C27)
   {
+    const FULL = "You have 50 results waiting to save. Sign in or try again later to save them before adding more.";
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1000);
     await p.evaluate(([k, rows]) => localStorage.setItem(k, JSON.stringify(rows)), [QK, Array.from({ length: 50 }, (_, i) => blockedRow("c-q" + i, null, null))]);
     await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(800);
-    const rows = await q(p), toastTxt = await p.$eval(".bm-toast.on", (e) => e.textContent).catch(() => "");
-    ok(rows && rows.length === 50 && rows[0].client_id === "c-q1" && toastTxt === "Only your latest 50 unsaved results are kept on this device.", "queue overflow: 50 kept, the oldest dropped, and the toast says so (" + (rows && rows.length) + ", '" + toastTxt + "')");
+    const rows = await q(p), cid = await p.evaluate(() => document.querySelector(".bm-save").dataset.cid);
+    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.close(); }); await sleep(300);
+    const card = await cardText(p);
+    ok(rows && rows.length === 50 && rows.every((r, i) => r.client_id === "c-q" + i) && !rows.some((r) => r.client_id === cid) && card.includes(FULL),
+      "queue full: all 50 kept in order, the new one not queued, and the card says so (" + (rows && rows.length) + ", '" + card + "')");
     await b.close();
   }
 }
