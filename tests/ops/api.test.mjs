@@ -233,7 +233,7 @@ try {
     const live = (await H("", HEALTH)).body;
     health.deps.loadHabitsHealth = realLoad;
     const raw = await (await call("ops_health")).json();
-    sql("delete from storage.objects where bucket_id = 'ops-fixture'; delete from storage.buckets where id = 'ops-fixture'; alter table storage.objects drop column metadata; delete from ops.alerts; delete from ops.client_errors; delete from ops.error_counts;");
+    sql("delete from storage.objects where bucket_id = 'ops-fixture'; delete from storage.buckets where id = 'ops-fixture'; delete from ops.alerts; delete from ops.client_errors; delete from ops.error_counts;");
     const shape = (o) => JSON.stringify(Object.keys(o).sort());
     if (process.env.UPDATE_FIXTURES === "1") (await import("node:fs")).writeFileSync(FIXTURE, JSON.stringify(live, null, 2) + "\n");
     const fixture = JSON.parse(readFileSync(FIXTURE, "utf8"));
@@ -245,7 +245,12 @@ try {
     ok(live.storage_pct === 5 && typeof fixture.storage_pct === "number", "storage_pct: storage bytes as a percent of the plan quota (" + live.storage_pct + ")");
     ok(live.open_alerts.length === 1 && live.open_alerts[0].key === "backlog" && shape(fixture.open_alerts[0] || {}) === shape(live.open_alerts[0]), "open_alerts: [{key, opened_at}]");
     const after = await (await call("ops_health")).json();
-    ok(after.storage_pct === null && Array.isArray(after.top_errors) && !after.top_errors.length && JSON.stringify(after.csp_by_directive) === "{}", "with nothing stored: storage_pct null (no sizes readable), empty top_errors and csp_by_directive");
+    ok(after.storage_pct === 0 && Array.isArray(after.top_errors) && !after.top_errors.length && JSON.stringify(after.csp_by_directive) === "{}", "with nothing stored: storage_pct 0, empty top_errors and csp_by_directive");
+    // storage sizes unreadable (no storage.objects table): storage_pct is null, not 0. The table is renamed, not dropped,
+    // because the photo migration's storage policies depend on it.
+    sql("alter table storage.objects rename to objects_ops_test;");
+    let gone; try { gone = await (await call("ops_health")).json(); } finally { sql("alter table storage.objects_ops_test rename to objects;"); }
+    ok(gone && gone.storage_pct === null, "storage.objects not readable: storage_pct null");
   }
   sql("select cron.schedule('habits-dispatch', '* * * * *', 'select 1'); update ops.heartbeats set last_ok_at = now() - interval '6 minutes' where name = 'dispatch';");
   h = await H("");
