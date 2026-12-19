@@ -188,6 +188,10 @@ async function checks(name) {
   ok(r.status === 409 && r.json.code === "23505" && t.rows().length === n0 + 1, name + ": a plain insert on a taken date is 409 23505");
   r = await t.req("POST", "?on_conflict=user_id,logged_on", { Prefer: "resolution=merge-duplicates" }, [{ user_id: U, logged_on: date(13), weight: 180, unit: "lb" }, { user_id: U, logged_on: date(13), weight: 181, unit: "lb" }]);
   ok(r.status === 400 && r.json.code === "21000" && t.rows().find((x) => x.user_id === U && x.logged_on === date(13)).weight !== 181, name + ": the same date twice in one merge is 400 21000 and writes nothing");
+  r = await t.req("POST", "?on_conflict=user_id,logged_on", { Prefer: "resolution=merge-duplicates" }, [{ user_id: U, logged_on: "2032-01-01", weight: 180, unit: "lb" }, { user_id: U, logged_on: "2032-01-01", weight: 181, unit: "lb" }]);
+  ok(r.status === 400 && r.json.code === "21000" && !t.rows().some((x) => x.logged_on === "2032-01-01"), name + ": a new date twice in one merge is 400 21000 and writes nothing");
+  r = await t.req("POST", "", {}, [{ user_id: U, logged_on: "2032-01-02", weight: 180, unit: "lb" }, { user_id: U, logged_on: "2032-01-02", weight: 181, unit: "lb" }]);
+  ok(r.status === 409 && r.json.code === "23505" && !t.rows().some((x) => x.logged_on === "2032-01-02"), name + ": a new date twice in one plain insert is 409 23505 and writes nothing");
   r = await t.req("POST", "?on_conflict=user_id,logged_on", { Prefer: "resolution=merge-duplicates" }, { user_id: U, logged_on: date(14), weight: 177 });
   ok(r.status === 201 && r.json === undefined, name + ": without return=representation a write answers 201 with no body");
 
@@ -277,12 +281,30 @@ async function standInRules() {
   ok(r.status === 201 && r.json[0].user_id === U, "fake-supabase: an insert that names its columns still gets the caller's user_id");
 }
 
+// a 500-row merge into 3,000 stored rows (half the dates taken, half new) gives PostgREST's answer, and quickly:
+// the key lookups are indexed like a unique index, so a ten-year import is not slowed by the stand-in itself
+function upsertAtSize() {
+  console.log("upsert at size");
+  let rows = []; for (let i = 0; i < 3000; i++) rows.push({ id: "s" + i, user_id: U, logged_on: date(i), weight: 150, unit: "lb" });
+  const part = []; for (let i = 2750; i < 3250; i++) part.push({ user_id: U, logged_on: date(i), weight: 160, unit: "lb" });
+  const t = process.hrtime.bigint();
+  const out = PG.handle({ method: "POST", url: "/rest/v1/weight_log?on_conflict=user_id,logged_on&select=id,logged_on,weight", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify(part) },
+    rows, { table: "weight_log", unique: [["user_id", "logged_on"]], insertDefaults: () => ({ id: "n" + Math.random().toString(36).slice(2, 10) }) });
+  const took = Number(process.hrtime.bigint() - t) / 1e6;
+  rows = out.rows;
+  const kept = rows.filter((r) => r.id.startsWith("s")), dates = new Set(rows.map((r) => r.logged_on));
+  ok(out.status === 201 && out.json.length === 500 && rows.length === 3250 && dates.size === 3250, "500-row merge into 3,000 rows: 250 updated in place, 250 added, no date twice (" + rows.length + ")");
+  ok(kept.length === 3000 && kept.filter((r) => r.weight === 160).length === 250 && out.json.filter((r) => r.id.startsWith("s")).length === 250, "the 250 taken dates keep their ids and take the new weight");
+  ok(took < 250, "the 500-row merge took " + Math.round(took) + " ms (under 250)");
+}
+
 (async () => {
   try {
     assert.strictEqual(seedRows().length, N);
     for (const name of Object.keys(TARGETS)) await checks(name);
     await failureChecks();
     await standInRules();
+    upsertAtSize();
   } catch (e) { fail++; console.log("  FAIL crashed:", e && e.stack || e); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
