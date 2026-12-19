@@ -604,3 +604,9 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
 .mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
 .mb-setav canvas { display: block; }
+
+/* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; Tony picked direction 2) ---------- */
+/* check-in keys, two pressable keys right under the weight card */
+.a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.a9a-2 .mb-btn { margin: 0; min-height: 52px; }
+.a9a-2 .mb-btn:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 3px; }
