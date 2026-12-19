@@ -275,7 +275,7 @@
         (on ? icon("check", 24) : "") + "</button></div>";
     }
     return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-plus" data-act="add" data-h="' + h.id + '" data-d="' + date + '"' + shut +
-      (future ? " disabled" : "") + ' aria-label="Add ' + h.quick_add + " " + esc(h.unit) + " to " + esc(h.name) + (future ? " (can&rsquo;t log early)" : "") + '">+' + fmtN(h.quick_add) + "</button></div>";
+      (future ? " disabled" : "") + ' aria-label="+' + fmtN(h.quick_add) + " " + esc(h.unit) + (future ? ", can&rsquo;t log early" : ", add to " + esc(h.name)) + '">+' + fmtN(h.quick_add) + "</button></div>";   // the name starts with what it shows (WCAG 2.5.3)
   }
   function row(h, s, date) {
     var k = h.id + "|" + date, err = S.errors[k], future = date > S.today, r = revNow(h, date), e = L.entryOf(S.ix, h.id, date);
@@ -290,7 +290,7 @@
       (s.status === "skipped" ? "<span></span>" : rowControls(h, s, date));
     if (h.kind === "amount" && s.status !== "skipped") {
       var v = s.value || 0, pct = Math.min(100, Math.round(v / r.target * 100));
-      html += '<div class="hb-amt"><span><b>' + fmtN(v) + "</b> / " + fmtN(r.target) + " " + esc(h.unit) + '</span><span class="hb-bar" role="progressbar" aria-label="' + esc(h.name) + ' progress" aria-valuemin="0" aria-valuemax="' + r.target + '" aria-valuenow="' + Math.min(v, r.target) + '"><i style="width:' + pct + '%"></i></span></div>';
+      html += '<div class="hb-amt"><span><b>' + fmtN(v) + "</b> / " + fmtN(r.target) + " " + esc(h.unit) + '</span><span class="hb-bar" role="progressbar" aria-label="' + esc(h.name) + ' progress" aria-valuemin="0" aria-valuemax="' + r.target + '" aria-valuenow="' + Math.min(v, r.target) + '" aria-valuetext="' + fmtN(v) + " of " + fmtN(r.target) + " " + esc(h.unit) + '"><i style="width:' + pct + '%"></i></span></div>';
     }
     var acts = [];
     if (!future) {
@@ -437,8 +437,9 @@
     // push reminders stay out of the members beta (the classic test layout keeps them)
     if (S.undo && S.undo.until > Date.now()) {          // a quick Undo right above the tabs, without scrolling
       var uh = habitById(S.undo.h);
-      if (uh) main += '<div class="mb-hbundo" role="status"><span class="mb-hbundo-n">' + esc(uh.name) + '</span><span class="mb-hbundo-d">done</span>' +
-        (S.undo.xp ? '<span class="mb-hbundo-x">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button></div>';
+      // a screen reader hears it short: "Take creatine done. Undo." (the visible pieces are hidden from it)
+      if (uh) main += '<div class="mb-hbundo" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
+        (S.undo.xp ? '<span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
     }
     shell("today", main, null); mountChar(true); levelFx(pl);
     flipRow();
