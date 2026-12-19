@@ -34,6 +34,8 @@
   var DOW = ["M", "T", "W", "T", "F", "S", "S"], DOW_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function longDate(s) { var p = s.split("-"); return DOW_LONG[isoDow(s) - 1] + ", " + MONTHS[+p[1] - 1] + " " + (+p[2]); }
+  // "Sat, Dec 19": the day line on small phones (D46), where the long form would wrap
+  function dayDate(s) { var p = s.split("-"); return DOW_LONG[isoDow(s) - 1].slice(0, 3) + ", " + MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
   function shortDate(s) { var p = s.split("-"); return MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
   // "Today", "Yesterday", "Tomorrow", else the weekday and date
   function relDay(s, today) {
@@ -368,7 +370,7 @@
   }
 
   var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
-    todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
+    todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, dayDate: dayDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
     daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };

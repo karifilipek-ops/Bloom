@@ -262,10 +262,10 @@ function contrast(fg, bg) {
     // (a) left alone: the 30 s check moves Today on, with no visibility change
     {
       const m = await open(b, { clockAt: T, sample: false }); const p = m.page;
-      ok(await p.textContent(".mb-hbdate") === L.longDate(oldDay), "before midnight: " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(oldDay), "before midnight: " + await p.textContent(".mb-hbdate .mb-dlong"));
       await m.advance(40000);
       await sleep(1500);
-      ok(await p.textContent(".mb-hbdate") === L.longDate(newDay), "40 s later, no reload or visibility change: the heading shows " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "40 s later, no reload or visibility change: the heading shows " + await p.textContent(".mb-hbdate .mb-dlong"));
       ok(/new day/i.test(await p.locator(".hb-toast").textContent().catch(() => "")), "and says it's a new day");
       ok(await p.locator(`.hb-check[data-d="${newDay}"]`).count() > 0 && !(await p.locator(`.hb-check[data-d="${oldDay}"]`).count()), "the rows are the new day's");
       noErrors(m, "midnight timer");
@@ -282,7 +282,7 @@ function contrast(fg, bg) {
       await tap(p, old);
       await sleep(1200);
       ok(!calls(m, "habit_set_done").some((c) => c.p_date === oldDay), "the tap sent nothing for " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_done")) + ")");
-      ok(await p.textContent(".mb-hbdate") === L.longDate(newDay), "and Today moved on to " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "and Today moved on to " + await p.textContent(".mb-hbdate .mb-dlong"));
       noErrors(m, "tap after midnight");
       await m.ctx.close();
     }
@@ -294,7 +294,7 @@ function contrast(fg, bg) {
       await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
       await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
       await p.click(".hb-amtedit button[type=submit]"); await sleep(1200);
-      ok(!calls(m, "habit_set_amount").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Edit amount saved at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_amount")) + "), Today moved on");
+      ok(!calls(m, "habit_set_amount").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "Edit amount saved at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_amount")) + "), Today moved on");
       await m.ctx.close();
     }
     {
@@ -304,7 +304,7 @@ function contrast(fg, bg) {
       const un = p.locator("[data-act=unskip]").first();
       ok(await un.getAttribute("data-d") === oldDay, "00:00:02, the old day's Unskip still on screen");
       await tapIn(p, un); await sleep(1200);
-      ok(!calls(m, "habit_set_skip").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Unskip at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_skip")) + "), Today moved on");
+      ok(!calls(m, "habit_set_skip").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "Unskip at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_skip")) + "), Today moved on");
       noErrors(m, "old-day writes after midnight");
       await m.ctx.close();
     }
@@ -318,7 +318,7 @@ function contrast(fg, bg) {
       await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
       await sleep(1000);
       const n1 = await p.evaluate(() => window.__pushChecks || 0);
-      ok(n0 > 0 && n1 > n0 && await p.textContent(".mb-hbdate") === L.longDate(newDay), "visible again after midnight: Today moves on and the device check runs again (" + n0 + " -> " + n1 + ")");
+      ok(n0 > 0 && n1 > n0 && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "visible again after midnight: Today moves on and the device check runs again (" + n0 + " -> " + n1 + ")");
       noErrors(m, "visible on a new day");
       await m.ctx.close();
     }
