@@ -929,7 +929,10 @@ const dbRules = { weight_log: (row, op) => {
       // on an empty page, so the check is that Enter reaches the focused, enabled native file input and nothing on the
       // page cancels its default action (the browser's own behaviour then opens the chooser). Space is checked end to end.
       await p.evaluate(() => { window.__enter = null; window.addEventListener("keydown", (e) => { if (e.key === "Enter") window.__enter = { target: e.target.id, type: e.target.type, disabled: !!e.target.disabled, prevented: e.defaultPrevented }; }); });
-      await p.keyboard.press("Enter"); await sleep(300);
+      // a chooser Enter did open is answered with no files (a change with nothing chosen, which the page ignores), so it is
+      // closed before Space is pressed
+      const enterChooser = p.waitForEvent("filechooser", { timeout: 300 }).then((fc) => fc.setFiles([]).then(() => true), () => false);
+      await p.keyboard.press("Enter"); await enterChooser;
       const en = await p.evaluate(() => window.__enter);
       ok(!!en && en.target === "wt-file" && en.type === "file" && !en.disabled && !en.prevented, "Enter on the focused file input reaches it and nothing on the page cancels it (" + JSON.stringify(en) + ")");
       await p.evaluate(() => { const f = document.getElementById("wt-file"); if (f && document.activeElement !== f) f.focus(); });
