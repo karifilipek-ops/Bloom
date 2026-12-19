@@ -1323,19 +1323,32 @@
 
   // Legal links in the footer (X6, A11a): Privacy, Health data and Terms, appended inside the shared footer.
   // FOOTER_LEGAL picks the placement, and switching is this one line:
+  //   "":  off (shipped until Tony approves the footer restyle): no legal links are added and the footer is untouched
   //   "A": pixel links right under the "Built by Tony / @trainbloom" credit (site.css .bm-legal)
   //   "B": a quiet strip with a hairline at the bottom of the footer (site.css .bm-legal-b)
+  // When it is on, the three links replace the single footer Privacy link (p.by-legal, A11b) so the footer never
+  // shows Privacy twice; when it is off, that single link stays as it is. Keep this block after any code that adds it.
+  // The workout tracker hides the shared footer, so it gets the same links above its tab bar (lift.css .lift-legal).
   // The hrefs are the same literals as BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (tests/legal-links.browser.js).
   // Added after the Tiny V4 block (kept byte for byte), so his scenes and the pop-up are untouched.
-  var FOOTER_LEGAL = "A";
-  var siteFooter = document.querySelector("body > footer.site-footer");
-  if (siteFooter && !siteFooter.querySelector(".bm-legal")) {
-    var legal = document.createElement("nav");
-    legal.className = FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal";
-    legal.setAttribute("aria-label", "Legal");
-    legal.innerHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
+  var FOOTER_LEGAL = "";
+  if (FOOTER_LEGAL) {
+    var legalHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
       '<span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';
-    siteFooter.appendChild(legal);
+    var legalNav = function (cls) {
+      var n = document.createElement("nav");
+      n.className = cls;
+      n.setAttribute("aria-label", "Legal");
+      n.innerHTML = legalHTML;
+      return n;
+    };
+    var legalFooter = document.querySelector("body > footer.site-footer");
+    if (legalFooter && !legalFooter.querySelector(".bm-legal")) {
+      Array.prototype.forEach.call(legalFooter.querySelectorAll(".by-legal"), function (el) { el.parentNode.removeChild(el); });
+      legalFooter.appendChild(legalNav(FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal"));
+    }
+    var liftTabs = document.querySelector("body.lift-page > nav.tabbar");
+    if (liftTabs && !document.querySelector(".lift-legal")) liftTabs.parentNode.insertBefore(legalNav("bm-legal lift-legal"), liftTabs);
   }
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own

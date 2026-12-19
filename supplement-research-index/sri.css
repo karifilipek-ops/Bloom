@@ -98,12 +98,6 @@ figcaption span{padding-inline:3px;color:#8779bc}
  .title{font-size:2.9rem}
  .all{margin-top:15px}
 }
-/* Legal links under the page (the shared footer's links; this page has no shared footer). Ink-only, 48px targets. */
-.sri-legal{position:relative;z-index:1;padding:0 16px max(24px,env(safe-area-inset-bottom))}
-.sri-legal nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:2px;font-size:1.19rem;letter-spacing:.02em;color:var(--faded)}
-.sri-legal a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;border-radius:4px}
-.sri-legal a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.sri-legal a:focus-visible{outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Match Bodymath's cross-document opt-in. */
 @view-transition{navigation:auto}
