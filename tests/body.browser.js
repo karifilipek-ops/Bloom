@@ -98,6 +98,9 @@ async function layout(p, scope) {
     });
     ok(keys && keys.n === 1 && keys.after && keys.labels === "Photos,Measure" && keys.h.every((x) => x >= 48) && !keys.others,
       "A9a: the Photos and Measure keys sit under the weight card, 48px or taller, and no other direction shows" + (keys ? " (" + JSON.stringify(keys) + ")" : ""));
+    await p.click('#profile .a9a-2 [data-act="measure"]'); await sleep(600);
+    ok(await p.isVisible("dialog.ms-sheet[open]"), "A9a: one tap on the profile's Measure key opens the measurements sheet");
+    await p.keyboard.press("Escape"); await sleep(300);
     await p.goto(BASE + "/profile/?a9a=1"); await sleep(2500);
     ok(!!(await p.$("#profile .a9a-2")) && !(await p.$("#profile .a9a-1")), "A9a: ?a9a=1 no longer switches direction");
     await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);

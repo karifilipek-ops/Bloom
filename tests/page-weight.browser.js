@@ -151,7 +151,12 @@ async function frameAndSheet(page) {
       await sleep(1500);
       await m.page.goto(BASE + "/calorie-calculator-tdee/", { waitUntil: "load" });
       s = await frameAndSheet(m.page);
-      ok(s.ff.css && s.ff.t >= s.cssEnd, `member, TDEE: the first frame has members.css (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms)`);
+      const why = s.ff.css && s.ff.t >= s.cssEnd ? "" : "; " + JSON.stringify(await m.page.evaluate(() => {   // on a failure: which loader path the page took
+        const l = document.querySelector('link[href="/assets/css/members.css"]');
+        return { shell: !!sessionStorage.getItem("bm.mbShell"), token: Object.keys(localStorage).some((k) => /^sb-.+-auth-token/.test(k)),
+          linkIn: l ? l.parentElement.tagName : null, html: document.documentElement.className };
+      }));
+      ok(s.ff.css && s.ff.t >= s.cssEnd, `member, TDEE: the first frame has members.css (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms${why})`);
       await sleep(1500);
       await m.page.fill("#weight", "193"); await m.page.click("#form button[type=submit]"); await sleep(1500);
       ok(await m.page.isVisible(".bm-save.bm-beta"), "member, TDEE: the members beta Save card after Calculate");
