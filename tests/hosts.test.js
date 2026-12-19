@@ -78,14 +78,19 @@ const authRules = all.filter((r) => r.file === "assets/js/auth.js");
 ok(authRules.length === (hasOneTap ? 2 : 1), `auth.js has exactly ${hasOneTap ? "LIVE_HOST and ONE_TAP_HOST" : "one host rule, LIVE_HOST"} (found ${authRules.length})`);
 
 console.log("no URL override is left");
-const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n")
-  .filter((f) => f && !f.startsWith("tests/") && /\.(js|mjs|html|json)$/.test(f) && !f.startsWith("supplement-check/data/"));
-const withOverride = tracked.filter((f) => read(f).includes("accounts=1"));
-ok(withOverride.length === 0, "no shipped file mentions accounts=1" + (withOverride.length ? " (" + withOverride.join(", ") + ")" : ""));
-const keyUses = [];
-for (const f of tracked) read(f).split("\n").forEach((l, i) => { if (l.includes("bm.accounts")) keyUses.push(f + ":" + (i + 1) + " " + l.trim()); });
-ok(keyUses.length === 1 && /layout\.js/.test(keyUses[0]) && /removeItem\("bm\.accounts"\)/.test(keyUses[0]),
-  "the only bm.accounts use outside tests is layout.js removing it" + (keyUses.length !== 1 ? " (" + keyUses.join(" | ") + ")" : ""));
+// Every tracked file outside tests/, whatever its type (code, docs, workflows, data): the same files as
+// git grep -n "accounts=1\|bm\.accounts" -- ':!tests/**'
+const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0")
+  .filter((f) => f && !f.startsWith("tests/"));
+ok(tracked.some((f) => f.endsWith(".md")) && tracked.some((f) => f.endsWith(".js")), `reads every tracked file outside tests/, docs included (${tracked.length} files)`);
+const withOverride = [], keyUses = [];
+for (const f of tracked) read(f).split("\n").forEach((l, i) => {
+  if (l.includes("accounts=1")) withOverride.push(f + ":" + (i + 1));
+  if (l.includes("bm.accounts")) keyUses.push(f + ":" + (i + 1) + " " + l.trim());
+});
+ok(withOverride.length === 0, "no tracked file outside tests/ mentions accounts=1" + (withOverride.length ? " (" + withOverride.join(", ") + ")" : ""));
+ok(keyUses.length === 1 && /^assets\/js\/layout\.js:/.test(keyUses[0]) && /removeItem\("bm\.accounts"\)/.test(keyUses[0]),
+  "the only bm.accounts line outside tests/ is layout.js removing it" + (keyUses.length !== 1 ? " (" + keyUses.join(" | ") + ")" : ""));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
