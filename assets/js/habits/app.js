@@ -376,7 +376,7 @@
     var dx = dailyXpNums();
     var main = '<section class="hb-game mb-hbday" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' +
       '<div class="hb-stage hb-ministage mb-hbstage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span></div>' +
-      '<div class="mb-hbdaytxt"><p class="mb-hbdate">' + esc(L.longDate(date)) + '</p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
+      '<div class="mb-hbdaytxt"><p class="mb-hbdate"><span class="mb-dlong">' + esc(L.longDate(date)) + '</span><span class="mb-dshort">' + esc(L.dayDate(date)) + '</span></p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
       '<p class="mb-hblvl">Level ' + pl.lvl + "</p>" +
       '<span class="mb-hbsegs" aria-hidden="true">' + segs + "</span></section>" +
       '<nav class="mb-hbnav" aria-label="Choose a day"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, -1) + '">' + icon("back", 16) + " " + esc(L.relDay(L.addDays(date, -1), S.today) === "Yesterday" ? "Yesterday" : "Earlier") + "</button>" +

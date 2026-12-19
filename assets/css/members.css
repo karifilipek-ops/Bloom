@@ -401,6 +401,9 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-hbday .mb-hbstage { grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; }
 .mb-hbdaytxt p { margin: 0; }
 .mb-hbdate { font-family: var(--vt-native, VT323), monospace; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: #c9c3ef; }
+.mb-hbdate .mb-dshort { display: none; }
+/* D46: at 390 px and narrower the day line uses the short form ("Sat, Dec 19") so it never wraps */
+@media (max-width: 390px) { .mb-hbdate .mb-dlong { display: none; } .mb-hbdate .mb-dshort { display: inline; } }
 .mb-hbcount { font-family: var(--vt-native, VT323), monospace; font-size: 30px; line-height: 1.05; color: #fff; letter-spacing: .03em; }
 .mb-hblvl { margin: 0; align-self: start; font-family: var(--vt-native, VT323), monospace; font-size: 19px; color: #e6e3fa; letter-spacing: .05em; }
 .mb-hbsegs { grid-column: 2 / span 2; display: flex; gap: 5px; }
