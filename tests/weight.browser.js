@@ -863,7 +863,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // (WCAG 2.5.8 inline exception) and the import's sr-only file input, whose label (.wt-file) is the target and is
   // measured on its own. Controls waiting on the Profile area's A3b/A3c CSS (tests/lib/pending.js) are listed, not failed.
   const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT, pendingTracker } = require("./lib/pending");
-  const INLINE = [".wt-storage p .pf-link", "#wt-file"];
+  const INLINE = [".wt-where p .pf-link", "#wt-file"];   // "Saved on this device only. Sign in to keep it." (the storage warning waits on A7-b3)
   // Two of Profile's entries are left out of the Weight sweeps, because what they match on the Weight screens is this
   // branch's own (A3c) and already 48px: the tracker's .pf-mini buttons (.tracker .pf-mini; the entry is for the history
   // sheet's Delete/Cancel) and the weigh-in sheet's only .mb-link, Delete entry (.mb-link--btn; the entry is for
@@ -929,12 +929,12 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { signedIn: false, local: local20(), ua: IPHONE, reduced: true }); const p = m.page;
     await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    const STORAGE = ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"];
+    const STORAGE = ["button.pf-link 'SIGN IN TO KEEP IT.'"];
     ok(await p.locator(".wt-hkcard").count() === 1, "local mode on an iPhone with Apple Health on: the hk card is shown");
     await sweep(p, "local mode, 20 weigh-ins", STORAGE);
     // a <button> computes display inline-block whatever the CSS says, so the inline exception is keyed on the selector:
     // both storage links sit in the sentence's line box (one text line tall, text on both sides)
-    ok(await p.$$eval(".wt-storage p .pf-link", (l) => l.length === 2 && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.nextSibling && e.nextSibling.nodeType === 3)), "'Sign in to keep it' and 'export a CSV' sit inside the warning's sentence (one line tall, text around them)");
+    ok(await p.$$eval(".wt-where p .pf-link", (l) => l.length === 1 && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.previousSibling.textContent.trim())), "'Sign in to keep it.' sits inside the 'Saved on this device only.' sentence (one line tall, text before it)");
     for (const [sel, what] of [[".wt-export [data-act=export]", "Export CSV"], [".wt-logbook [data-act=more]", "Show more"], ["[data-act=hk-sync]", "hk 'Already added the shortcut?'"], ["[data-act=hk-hide]", "hk 'Not now'"], [".wt-trend a.pf-link", "See all weigh-ins"]]) await box(p, sel, what + " (was 25 tall)", { h: 1 });
     await box(p, ".wt-logbook .wt-daybtn", "a logbook day button (was 44 tall)");
     await box(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "a range button (was 40 tall)");
@@ -1071,7 +1071,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const AXE_EXCLUDE = [".by-ig-text"];
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
-  const STORAGE23 = ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"];
+  const STORAGE23 = ["button.pf-link 'SIGN IN TO KEEP IT.'"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
   const STATES = [
     ["member Weight tab", { seed: "established" }, "/", null, []],
