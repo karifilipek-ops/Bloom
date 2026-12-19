@@ -41,14 +41,21 @@ An open alert makes `/api/health` answer `ok: false`, so ops-watch opens an inci
 | `dispatch_stale` | The `dispatch` heartbeat is more than 5 minutes old **while a `habits-dispatch` cron job is active**. It is skipped where there is no such job: production on Track A. | Reminders aren't being sent. The scheduler isn't calling `/api/habits/dispatch`, or every call fails before the heartbeat. | 1) `select jobname, active from cron.job;` 2) `select status_code, created from net._http_response order by created desc limit 10;` (401: the `habits_dispatch_secret` Vault secret and `HABITS_DISPATCH_SECRET` differ; 404 or 0: the `habits_dispatch_url` Vault secret is wrong; 401 from Vercel: the bypass secret). 3) `select * from ops.heartbeats;` 4) If it can't be fixed quickly, stop reminders (section 5). |
 | `backlog` | More than 50 dispatch rows are pending and over 10 minutes overdue. | The sender can't keep up, or claims are failing. | Check the dispatch heartbeat `detail` (counts and reason) and the Vercel function logs for `/api/habits/dispatch`. If sends are failing, see `failed_sends`. |
 | `failed_sends` | More than 20 failed sends in the last hour. | The push service is rejecting sends: expired subscriptions, wrong VAPID keys, or a push service outage. | Look at the heartbeat `detail` and the Vercel logs. If the VAPID keys changed, devices must re-subscribe. If the cause is unclear, stop reminders (section 5). |
-| `error_spike` | At least 50 client errors in the last hour **and** more than 10 times the 7-day hourly median. | Something in the site is breaking for visitors, often right after a deploy. It can also be caused by forged reports: `/api/monitor/report` is public, so anyone can send fake ones (the floor of 50 and the rate limits make that harder, not impossible). | **Look at the fingerprints before rolling back.** Read `ops.client_errors` (section 7): real breakage shows a few messages from real pages, spread over browsers, with the `release` of the latest deploy. Many distinct or nonsense messages, one browser family, or paths that don't exist point to forged reports: don't roll back for those. If the new fingerprints are real and started with the latest deploy, use Vercel Instant Rollback (section 5), then fix forward. |
+| `error_spike` | At least `c_spike_floor` (20) client errors in the last hour **and** more than 10 times the 7-day hourly median. | Something in the site is breaking for visitors, often right after a deploy. It can also be caused by forged reports: `/api/monitor/report` is public, so anyone can send fake ones. Neither the floor nor the rate limits stop that (see the floor below). | **Look at the fingerprints before rolling back.** Read `ops.client_errors` (section 7): real breakage shows a few messages from real pages, spread over browsers, with the `release` of the latest deploy. Many distinct or nonsense messages, one browser family, or paths that don't exist point to forged reports: don't roll back for those. If the new fingerprints are real and started with the latest deploy, use Vercel Instant Rollback (section 5), then fix forward. |
+
+### The `error_spike` floor (`c_spike_floor`)
+
+- **What it is:** `c_spike_floor constant integer := 20;`, declared at the top of `ops.ops_signals()` in `supabase/migrations/20261220000100_ops.sql` (`ops.ops_check()` reads its signals from that function). `error_spike` needs at least `c_spike_floor` (20) errors in the last hour **and** more than 10 times the 7-day hourly median, so with a busier baseline the 10x rule is what decides (a median of 20 needs 201).
+- **Why 20:** it is noise control for when the 7-day median is 0, as it usually is on a small site. `monitor.js` sends at most 5 reports per page load, so 20 in an hour means at least four separate broken page loads. That is a real break, even at night.
+- **It is not a defence against forged reports.** Anyone can post to `/api/monitor/report`, and forged reports can pass any floor. Check the fingerprints before acting (the `error_spike` row above).
+- **How to change it:** before launch (the migration is not applied anywhere yet), edit the constant in the migration, then run `node tools/build-staging-setup.mjs` and `node tools/build-staging-setup.mjs --check`, and update the `(d)` cases in `tests/ops/db.test.sql` and this section (`tests/ops/config.test.js` checks that this page names the migration's value). After launch, never edit an applied migration: add a follow-up migration that runs `create or replace function ops.ops_signals()` with the whole function copied from the latest version and the new value, and update this section in the same PR.
 
 ## 5. First steps that apply to many alerts
 
 - **Roll back the site (Vercel Instant Rollback).** Vercel > the project > Deployments > the previous Production deployment that was healthy > the three-dot menu > **Instant Rollback**. It takes effect within a minute and needs no build. Accounts go back to the earlier state with it. Afterwards, fix forward on a branch. Database migrations stay: they only add things, and we never drop tables that hold user data.
 - **Stop Habits reminders.** In the SQL editor of the affected project, run `select cron.unschedule('habits-dispatch');`. Then, in Vercel > Settings > Environment Variables, remove `HABITS_DISPATCH_ENABLED` (Production, or Preview for staging) and redeploy, because env changes apply only to new deployments. The variable is named `HABITS_DISPATCH_ENABLED`; there is no `DISPATCH_ENABLED`. To restart reminders, run `supabase/ops/scheduler_enable.sql` (staging always; production only with D10 = B) and set the variable back to `1`.
 - **Stop the ops jobs** (only if they misbehave themselves): `supabase/ops/ops_cron_disable.sql`. See section 8.
-- **Triggers for a rollback** (from the runbook): sign-in fails for more than 5 minutes, client errors pass 10 times the 7-day hourly baseline (`error_spike`, at least 50 in an hour, after checking the fingerprints are real), or a data-isolation bug is suspected.
+- **Triggers for a rollback** (from the runbook): sign-in fails for more than 5 minutes, client errors pass 10 times the 7-day hourly baseline (`error_spike`, at least `c_spike_floor` = 20 in an hour, after checking the fingerprints are real), or a data-isolation bug is suspected.
 
 ## 6. Health reasons and ops-watch checks
 
@@ -118,6 +125,23 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 ```
 
 `count` adds up repeats of one fingerprint (kind + message + source + line). `area` is the first path segment, and `signed_in` is only ever a yes/no. Rows never hold a user id, an email address or anything a visitor typed.
+
+### Script loads and how their failures are reported
+
+`monitor.js` reports a same-site `<script>` that fails to load only when nothing handles the failure. A script element with its own `onerror` is ignored, so every **required** load with its own handler must call `window.BMReport && window.BMReport('<name>', { stage: 'load' })` in it. `tests/monitor.browser.js` (8b) checks `auth_library` and the silent optional `/api/habits/env`.
+
+| Script | Loaded by | Own `onerror` | Required? | How a failure is reported |
+|---|---|---|---|---|
+| Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
+| `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
+| `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
+| Google One Tap (`accounts.google.com/gsi/client`) | `auth.js:679` `oneTap()` | yes | optional (the normal Google button still works) | none |
+| `/api/habits/env` | `layout.js:84` | yes (`env.onerror = loadAuth`) | optional (no staging database on this host) | none |
+| `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
+| PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
+| Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
+
+The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is not reported.
 
 ## 8. The ops cron jobs (`supabase/ops/`)
 

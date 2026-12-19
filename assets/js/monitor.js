@@ -5,7 +5,8 @@
 // What it catches:
 //   - window 'error' (capture phase): uncaught exceptions; and a <script> that failed to load, only when that script
 //     is on this site and nothing handles its failure (other resources, other sites' scripts and a script with its own
-//     onerror handler, such as layout.js's optional /api/habits/env, are ignored; a loader that cares calls BMReport)
+//     onerror handler, such as layout.js's optional /api/habits/env, are ignored; a required loader calls BMReport:
+//     docs/ops.md, "Script loads and how their failures are reported", lists them)
 //   - window 'unhandledrejection'
 //   - document 'securitypolicyviolation' (kind "csp-dom")
 //   - window.BMReport(name, detail): a known failure point (a save that failed, a sign-in that didn't finish)

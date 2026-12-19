@@ -8,6 +8,8 @@
 //   - analytics.js registers no error or unhandledrejection listener (errors go only through monitor.js)
 //   - BMReport fires from a failed saved-results upload and a failed weigh-in save; no beacon carries the account id,
 //     the email or anything typed
+//   - a required loader with its own onerror reports itself: the Supabase SDK failing to load (auth.js) sends exactly
+//     one 'auth_library' report; the optional /api/habits/env failing to load (layout.js) sends nothing
 // /api/monitor/report is answered locally (204) and recorded; the stand-in database is tests/members-harness.js.
 // No network. Needs the site served on BASE (default http://localhost:8765). Run: node tests/monitor.browser.js
 "use strict";
@@ -243,6 +245,35 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     ok(await p.locator("dialog.mb-sheet[open] .mb-err:not([hidden])").count() === 1, "the sheet shows the failure");
     ok(r.length === 1 && r[0].body.detail && r[0].body.detail.stage === "save" && [undefined, 503].includes(r[0].body.detail.status) && r[0].body.path === "/profile/", "one weight_save report (stage save) from /profile/");
     await m.ctx.close();
+  }
+
+  console.log("8b. A required script load with its own onerror reports itself; an optional one does not");
+  {
+    // auth.js loads the vendored Supabase SDK on demand with its own onerror, which monitor.js deliberately ignores,
+    // so the handler must call BMReport("auth_library"). A signed-in member on /profile/ asks for it straight away.
+    const m = await member(b, { seed: "established", reduced: true, dpr: 1 });
+    const got = await beacons(m.ctx);
+    let blocked = 0;
+    await m.ctx.route("**/assets/js/vendor/supabase-js-*.js", (r) => { blocked++; return r.abort(); });
+    await m.page.goto(BASE + "/profile/"); await sleep(3000);
+    leaks.push(...got);
+    const r = got.filter((g) => g.body.kind === "report" && g.body.message === "auth_library");
+    console.log("    beacons:", got.map((g) => JSON.stringify(g.body)).join(" "));
+    ok(blocked >= 1, "the page asked for the Supabase SDK and the request was aborted (" + blocked + ")");
+    ok(r.length === 1 && r[0].body.detail && r[0].body.detail.stage === "load" && r[0].body.path === "/profile/", "exactly one 'auth_library' report (stage load) from /profile/ (" + r.length + ")");
+    ok(!got.some((g) => g.body.kind === "error" && /supabase-js/.test(g.body.source || "")), "no generic 'script failed to load' beacon for the SDK (its loader handles the failure)");
+    await m.ctx.close();
+
+    // layout.js asks for /api/habits/env with env.onload = env.onerror = loadAuth: a failure just means no staging
+    // database here, so nothing is reported.
+    const s = await plainCtx(b);
+    let envHits = 0;
+    await s.ctx.route("**/api/habits/env", (route) => { envHits++; return route.abort(); });
+    await s.page.goto(BASE + "/calorie-calculator-tdee/"); await sleep(2500);
+    leaks.push(...s.got);
+    ok(envHits >= 1, "the calculator page asked for /api/habits/env and the request was aborted (" + envHits + ")");
+    ok(s.got.length === 0, "the optional /api/habits/env failure sent no beacon (" + s.got.map((g) => g.body.kind + ":" + g.body.message).join(", ") + ")");
+    await s.ctx.close();
   }
 
   console.log("9. No beacon carries the account id, the email or anything typed");
