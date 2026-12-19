@@ -12,6 +12,10 @@
 --   * Undo is a correction: a day's rewards are recalculated from what is completed (four done and one undone still
 --     leaves three: 105), and a week that drops below its target loses its 45 until it qualifies again.
 --   * Nothing for time passing, logging in, or missing a day. No XP for future dates (they can't be logged).
+--   * Back-dating earns for 7 days: a check-in earns XP on its date or up to 6 days later (dates from log_max - 6 to
+--     log_max, habit_log_max_for), and a weekly bonus is created or earned only for a week ending in that window.
+--     Undoing is never limited: unchecking a check-in of any age takes its XP back, and a week that drops below its
+--     target loses its bonus.
 --
 -- How: every change to habit_entries (and week pauses) recalculates that date and that week, in the same
 -- transaction, under a per-account advisory lock, so retries and simultaneous requests can't pay twice or get past
@@ -19,7 +23,8 @@
 -- to is stored, so a time-zone change never moves or repeats one. The client never sends an XP amount.
 --
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
--- total this database returns.
+-- total this database returns. Thresholds (level 1-10): 0, 300, 1,200, 2,100, 3,000, 3,900, 4,800, 5,800, 6,900, 8,100 XP;
+-- the steps between levels never shrink (300, then 900 five times, then 1,000, 1,100, 1,200).
 
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
@@ -143,6 +148,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Recalculate one date's habit rewards and that week's bonus. Idempotent: the same data gives the same rewards.
+-- 'today' here is the latest date that may be logged (habit_log_max_for). Rewards no longer earned are removed for any
+-- date; free slots are filled only for dates from today - 6 to today; a week's bonus row is created, or earned, only
+-- for a week ending on or after today - 6 (losing it is always allowed).
 create or replace function public.habit_xp_sync(p_user uuid, p_date date) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -161,13 +169,14 @@ begin
     insert into public.habit_xp_accounts (user_id, xp_from) values (p_user, date '1900-01-01') on conflict do nothing;
     select a.xp_from into from_d from public.habit_xp_accounts a where a.user_id = p_user;
   end if;
-  begin today := public.habit_today_for(p_user); exception when others then return; end;
+  begin today := public.habit_log_max_for(p_user); exception when others then return; end;
 
-  -- 1. the day: keep rewards still earned, drop ones undone, then fill free slots in completion order
-  if p_date >= from_d and p_date <= today then
-    delete from public.habit_xp_awards a
-     where a.user_id = p_user and a.local_date = p_date
-       and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  -- 1. the day: drop rewards no longer earned (any date: an undo always takes its XP back), then fill free slots in
+  --    completion order (only within the 7-day window)
+  delete from public.habit_xp_awards a
+   where a.user_id = p_user and a.local_date = p_date
+     and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  if p_date >= from_d and p_date <= today and p_date >= today - 6 then
     select count(*) into n from public.habit_xp_awards a where a.user_id = p_user and a.local_date = p_date;
     if n < pol.daily_rewards then
       insert into public.habit_xp_awards (user_id, habit_id, local_date, xp, policy)
@@ -185,6 +194,7 @@ begin
   if ws + 6 >= from_d and ws <= today then
     select * into w from public.habit_xp_weeks where user_id = p_user and week_start = ws for update;
     if not found then
+      if ws + 6 < today - 6 then return; end if;     -- outside the window: no new bonus row
       goal := public.habit_xp_pick_goal(p_user, ws);
       if goal is null or public.habit_xp_sessions(goal, greatest(ws, from_d), least(ws + 6, today)) = 0 then return; end if;
       tgt := coalesce((public.habit_revision_at(goal, ws)).target,
@@ -197,6 +207,7 @@ begin
     if w.goal_habit is null then return; end if;
     ok := public.habit_xp_sessions(w.goal_habit, greatest(ws, from_d), least(ws + 6, today)) >= w.target
           and not exists (select 1 from public.habit_week_pauses p where p.habit_id = w.goal_habit and p.week_start = ws);
+    if ok and not w.earned and ws + 6 < today - 6 then ok := false; end if;   -- earned again only inside the window
     if ok is distinct from w.earned then
       update public.habit_xp_weeks set earned = ok, first_earned_at = case when ok then coalesce(first_earned_at, now()) else first_earned_at end
        where user_id = p_user and week_start = ws;

@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import webpush from "web-push";
+import { pgrstRpc } from "../lib/pgrst-rpc.mjs";
 
 const DB = "bm_habits_api_" + process.pid;
 const isRoot = process.getuid && process.getuid() === 0;
@@ -43,26 +44,16 @@ try {
   const dispatch = await import("../../api/habits/dispatch.mjs");
 
   // ---------- fake Supabase (backed by the real database) ----------
+  // RPCs go through tests/lib/pgrst-rpc.mjs (C8): only schema public, as service_role, PostgREST-shaped answers.
   const TOKENS = { "tok-tester-aaaaaaaaaaaaaaaaaaaaaaaaaa": "11111111-1111-1111-1111-111111111111", "tok-ordinary-aaaaaaaaaaaaaaaaaaaaaaaa": "22222222-2222-2222-2222-222222222222" };
-  const SETOF = new Set(["habit_dispatch_claim", "habit_test_claim"]);
-  const lit = (v) => v === null || v === undefined ? "NULL" : typeof v === "boolean" || typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
-  const calls = [];
+  const rpc = pgrstRpc({ psql: (text) => pg(["psql", "-qtAX", "-v", "ON_ERROR_STOP=1", DB], text), secret: lib.cfg().secret });
   lib.deps.fetch = async (url, init = {}) => {
     const u = new URL(url), h = init.headers || {};
     if (u.pathname === "/auth/v1/user") {
       const t = (h.authorization || "").replace("Bearer ", "");
       return TOKENS[t] ? new Response(JSON.stringify({ id: TOKENS[t], email: "x" })) : new Response("{}", { status: 401 });
     }
-    const m = /^\/rest\/v1\/rpc\/(\w+)$/.exec(u.pathname);
-    if (m) {
-      if (h.apikey !== lib.cfg().secret) return new Response('{"message":"bad key"}', { status: 401 });
-      calls.push(m[1]);
-      const args = JSON.parse(init.body || "{}"), list = Object.entries(args).map(([k, v]) => `${k} => ${lit(v)}`).join(", ");
-      const q = SETOF.has(m[1]) ? `select coalesce(jsonb_agg(t), '[]'::jsonb) from ${m[1]}(${list}) t` : `select to_jsonb(${m[1]}(${list}))`;
-      try { return new Response(sql("set role service_role; " + q).split("\n").pop()); }
-      catch (e) { const msg = /ERROR:\s+(.*)/.exec(String(e.stderr || e.message)); return new Response(JSON.stringify({ message: msg ? msg[1] : "error" }), { status: 400 }); }
-    }
-    return new Response("not found", { status: 404 });
+    return (await rpc(url, init)) || new Response("not found", { status: 404 });
   };
   // fake push service: real encryption, chosen status
   let pushStatus = 201; const pushed = [];

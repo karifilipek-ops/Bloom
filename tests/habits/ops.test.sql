@@ -185,7 +185,8 @@ update habit_rate_hits set at = at - interval '61 seconds' where user_id = 'e555
 set role authenticated;
 select t_ok(habit_set_done('e6000000-0000-0000-0000-000000000001', (now() at time zone 'UTC')::date, true) ? 'value', 'limits: a minute later, check-in writes work again');
 reset role;
--- devices (the service registers them for the account)
+-- devices (the service registers them for the account, while push is on: production starts with it off)
+update habit_config set push_enabled = true;
 set role service_role;
 select habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-' || g, 'p', 'a') from generate_series(1, 10) g;
 select t_errcode($q$ select habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-11', 'p', 'a') $q$, '54000', '^too many requests$',
@@ -196,6 +197,7 @@ set role service_role;
 select t_ok(habit_device_register('e5555555-5555-5555-5555-555555555555', gen_random_uuid(), 'https://web.push.apple.com/rate-12', 'p', 'a') ? 'device_id',
   'limits: an hour later, device registration works again');
 reset role;
+update habit_config set push_enabled = false;
 -- no client can fill a bucket (its own or anyone else's)
 set role authenticated;
 select as_user('e5555555-5555-5555-5555-555555555555');
