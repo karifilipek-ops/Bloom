@@ -213,6 +213,43 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await noSideScroll(p, "measurements sheet, detail");
     await ctx.close(); }
 
+  // A11c: the consent sheet's links get 48px hit areas without changing their lines. Each note with a link is as tall,
+  // with the same line height, as with plain inline links (measured at runtime with the link rule overridden); points
+  // 1px inside each edge of a 48x48 box (at least the link's width) centred on each link hit that link.
+  console.log("A11c: consent sheet links");
+  for (const vw of [360, 390, 1280]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[vw] }, { dbOpts: { consent: false } }));
+    await p.click('[data-act="add"]'); await sleep(300); await p.click('.pp-sheet [data-act="upload"]'); await sleep(600);
+    const r = await p.evaluate(() => {
+      const notes = [...document.querySelectorAll("dialog.pp-consent .ms-note")].filter((n) => n.querySelector("a"));
+      const size = () => notes.map((n) => ({ h: n.getBoundingClientRect().height, lh: getComputedStyle(n).lineHeight }));
+      const now = size(), s = document.createElement("style");
+      s.textContent = ".pp-consent .ms-note a { display: inline !important; position: static !important; min-height: 0 !important; white-space: normal !important; } .pp-consent .ms-note a::before { content: none !important; }";
+      document.head.appendChild(s); const plain = size(); s.remove();
+      const hits = notes.map((n) => n.querySelector("a")).map((a) => {
+        a.scrollIntoView({ block: "center" });
+        const rc = a.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2, w = Math.max(48, rc.width);
+        const box = { l: cx - w / 2, r: cx + w / 2, t: cy - 24, b: cy + 24 };
+        const miss = [["left", box.l + 1, cy], ["right", box.r - 1, cy], ["top", cx, box.t + 1], ["bottom", cx, box.b - 1]].filter(([, x, y]) => { const e = document.elementFromPoint(x, y); return !(e && (e === a || a.contains(e))); }).map((x) => x[0]);
+        return a.textContent + (miss.length ? " misses " + miss.join("/") : "");
+      });
+      // and no link's box covers another control: points 1px inside its corners and its centre hit that control
+      const links = notes.map((n) => n.querySelector("a")), covered = [];
+      for (const c of document.querySelectorAll("dialog.pp-consent button, dialog.pp-consent label")) {
+        c.scrollIntoView({ block: "center" }); const q = c.getBoundingClientRect();
+        for (const [x, y] of [[q.left + 1, q.top + 1], [q.right - 1, q.top + 1], [q.left + 1, q.bottom - 1], [q.right - 1, q.bottom - 1], [q.left + q.width / 2, q.top + q.height / 2]]) {
+          const e = document.elementFromPoint(x, y); if (links.some((a) => e === a || a.contains(e))) { covered.push((c.textContent || "").trim().slice(0, 20)); break; }
+        }
+      }
+      return { now, plain, hits, covered };
+    });
+    const f = (a) => a.map((x) => x.h.toFixed(1) + "px/" + x.lh).join(", ");
+    ok(r.now.length === 2 && r.now.every((x, i) => Math.abs(x.h - r.plain[i].h) < 0.5 && x.lh === r.plain[i].lh), "A11c consent sheet @" + vw + ": each note with a link keeps its height and line height with 48px link targets (" + f(r.now) + "; plain links " + f(r.plain) + ")");
+    ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A11c consent sheet @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
+    ok(!r.covered.length, "A11c consent sheet @" + vw + ": no link's 48px box covers the checkbox or a button" + list(r.covered));
+    await ctx.close();
+  }
+
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
   const stale = PENDING_48.filter((x) => !(pendingSeen.get(x.sel) || {}).under).map((x) => x.tag + " " + x.sel + (pendingSeen.has(x.sel) ? " (all " + pendingSeen.get(x.sel).total + " at 48px or more)" : " (never seen)"));

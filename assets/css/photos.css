@@ -173,5 +173,11 @@ html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); 
 .pp-noprev { display: block; width: 84px; height: 112px; border-radius: 8px; background: #d9dbee; }
 .pp-rm { min-height: 48px; justify-self: start; }
 
-/* the 'Before your first photo' sheet's links are 48px targets (F11) */
-.pp-consent .ms-note a { display: inline-flex; align-items: center; min-height: 48px; }
+/* the 'Before your first photo' sheet's links are 48px targets (F11): the hit area grows, the line doesn't. A
+   transparent 48px-tall box centred on each link (at least 48px wide) takes the taps, so the notes keep their line
+   height and the sheet its spacing; a link never wraps, so its box is one piece. */
+.pp-consent .ms-note a { position: relative; white-space: nowrap; }
+.pp-consent .ms-note a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; min-width: 48px; height: 48px; margin-top: -24px; }
+/* 'How photos are stored' sits between the age checkbox and Continue: 14px above and below its line leave room for
+   its 48px box without covering either of them (it had 6px above and 12px below) */
+.pp-consent .pp-cage + .ms-note { margin: 14px 0; }
