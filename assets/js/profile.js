@@ -190,6 +190,7 @@
       if (res[0].error) throw res[0].error;
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
       data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
+      if (data.rows.length < SAVED_CAP && A.unblockQueue) A.unblockQueue("limit");   // there is room: saves held back for space go now
     });
   }
 
@@ -396,6 +397,7 @@
       (id.slice(0, 1) === "w" ? S.remove(rid) : A.client().then(function (c) { return c.from("saved_results").delete().eq("id", rid); }).then(function (r) {
         if (r.error) throw r.error;
         data.rows = data.rows.filter(function (x) { return x.id !== rid; });
+        if (A.unblockQueue) A.unblockQueue("limit");      // space was made: a save held back for it goes now
       })).then(function () { confirmId = null; render(); drawHistory(); A.toast("Deleted."); })
         .catch(function () { b.disabled = false; A.toast("Couldn't delete that. Try again."); });
     }
@@ -447,6 +449,7 @@
       return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
     // only while the list is at the cap (after a delete, what is left is everything there is)
     if (data.rows.length >= SAVED_CAP) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
+    h += blockedNotes();
     var month = null, open = false;
     vs.forEach(function (v) {
       var m = v.date.toLocaleDateString("en-US", { month: "long", year: v.date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
@@ -457,6 +460,15 @@
     if (!vs.length) h += '<p class="mb-note" style="margin-top:18px">' + (filter === "all" ? "Nothing saved yet." : "No " + filter + " results saved yet.") + "</p>";
     h += '<section class="mb-card" style="margin-top:22px"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;display:flex;gap:10px;align-items:center">' + SAVE_IC + 'Keep a result</h2>' +
       '<p class="mb-note">Use Save in any calculator to find that result here later.</p><p style="margin:12px 0 0"><a class="mb-link" href="/" style="text-decoration:none">Browse calculators &rsaquo;</a></p></section>';
+    return h;
+  }
+  // saves this device holds back (the account is at the cap, or no OK to store health info yet): never lost silently
+  function blockedNotes() {
+    var b = A.blocked ? A.blocked() : { limit: 0, consent: 0 }, h = "";
+    var n = function (k) { return k === 1 ? "1 result on this device is" : k + " results on this device are"; };
+    if (b.limit) h += '<p class="mb-note pf-blocked" role="status" data-blocked="limit" style="margin-top:14px">' + n(b.limit) + " waiting for space. Delete a saved result to make room.</p>";
+    if (b.consent) h += '<div class="pf-blocked" role="status" data-blocked="consent"><p class="mb-note" style="margin-top:14px">' + n(b.consent) + " waiting for your OK to store health info.</p>" +
+      (typeof A.healthConsent === "function" ? '<button type="button" class="mb-btn mb-ghost" data-act="consent">Give your OK</button>' : "") + "</div>";
     return h;
   }
   function openResult(id) {
@@ -477,6 +489,7 @@
       A.client().then(function (c) { return c.from("saved_results").delete().eq("id", id); }).then(function (res) {
         if (res.error) throw res.error;
         data.rows = data.rows.filter(function (x) { return x.id !== id; }); sh.close(); render(); A.toast("Deleted.");
+        if (A.unblockQueue) A.unblockQueue("limit");
       }).catch(function () { b.disabled = false; b.textContent = "Couldn't delete it. Try again."; });
     });
   }
@@ -620,7 +633,8 @@
         onDeleted: function () { render(); } });
     }
     if (act === "out") { t.disabled = true; A.signOut().then(function (r) { if (r && r.cancelled) { t.disabled = false; return; } A.toast("Signed out."); location.href = "/"; }); }
-    if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
+    if (act === "delete") M.openDelete(A, { settings: true });
+    if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });   // members.js: one deletion flow for every entry
     if (act === "export") { e.preventDefault(); exportData(t); }
   });
   function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
@@ -659,5 +673,8 @@
     A = auth;
     render();
     if (A && A.enabled) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
+    // held-back saves changed (History's note), or pending saves reached the account (read them in)
+    document.addEventListener("bm:queue-change", function () { if (state === "ready" && VIEW === "results") render(); });
+    document.addEventListener("bm:results-uploaded", function () { if (state === "ready") load().then(render, function () {}); });
   });
 })();
