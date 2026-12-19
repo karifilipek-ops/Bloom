@@ -36,6 +36,10 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
 The existing staging project was set up before the marker existed, so the new `setup-all.sql` refuses it until it is
 marked. Do this once.
 
+Until this is done (S9a), staging `GET /api/health` answers **503**: `public.habit_ops_status()` comes with the Habits
+migrations in the new `setup-all.sql`, so the Habits part of the health check can't read it yet (reason
+`unreachable` in the bearer detail). That 503 is expected and is not a failure; it clears once step 4 has run.
+
 1. supabase.com, pick **bodymath-test**. Check the top bar says **bodymath-test** and the address contains
    `ybhxqpeylfomfprdbkud`. If it says **bodymath** or the address has `ibuoklisbfeomrtjedui`, that's production: stop.
 2. **SQL Editor** (the `>_` icon), new query. Run `supabase/staging/habits/004_check.sql` only AFTER step 3 (it now

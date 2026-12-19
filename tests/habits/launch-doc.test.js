@@ -60,6 +60,18 @@ ok(launch >= 0 && /Habits isn.t available right now\./.test(steps[launch].body) 
 ok(testers >= 0 && /Habits is open to a small group of testers right now\./.test(steps[testers].body) && /Habits isn.t on for this account yet/.test(steps[testers].body), "testers pass: the signed-out and non-tester copy");
 ok(everyone === steps.length - 1 && /no deploy/i.test(steps[everyone].body), "mode='everyone' is the last step and says no deploy");
 
+{
+  // staging answers 503 on /api/health until setup-all.sql is re-run (S9a): written down so it isn't read as a failure
+  const stg = steps.findIndex((x) => /setup-all\.sql/.test(x.body));
+  ok(stg >= 0 && /staging health check \(`GET` on staging's `api\/health`\) answers 503/.test(steps[stg].body) && /habit_ops_status\(\)/.test(steps[stg].body) && /not a failure/.test(steps[stg].body),
+    "the staging setup step says staging /api/health answers 503 (habit_ops_status missing) until setup-all.sql runs, and that it isn't a failure");
+  const readme = fs.readFileSync(path.join(ROOT, "supabase/staging/README.md"), "utf8");
+  ok(/S9a/.test(readme) && /`GET \/api\/health` answers \*\*503\*\*/.test(readme) && /habit_ops_status\(\)/.test(readme) && /not a failure/.test(readme),
+    "supabase/staging/README.md says the same (503 until Tony re-runs setup-all.sql, S9a)");
+  const ops = fs.readFileSync(path.join(ROOT, "docs/ops.md"), "utf8");
+  ok(/S9a\), staging `GET \/api\/health` answers 503/.test(ops) && /not a failure/.test(ops), "docs/ops.md's staging line says the same");
+}
+
 console.log("names");
 ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/health and OPS_HEALTH_SECRET");
 ok(!new RegExp("HABITS_HEALTH_SECRET|bm_" + "environment|/api/habits/health").test(sec), "never HABITS_HEALTH_SECRET, the old public marker table or /api/habits/health");

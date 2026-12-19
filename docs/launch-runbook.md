@@ -416,7 +416,9 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
 2. **Staging marker and setup (S9).** In the staging SQL editor, run the S9 marker SQL, then the regenerated
    `supabase/staging/setup-all.sql`.
    Pass: `select name from bm_private.environment` returns `staging` and `select mode from habit_config` returns
-   `testers`.
+   `testers`. Until this step has run, the staging health check (`GET` on staging's `api/health`) answers 503
+   (`habit_ops_status()` is missing, so the Habits part reports `unreachable`); that is expected, not a failure, and
+   clears after `setup-all.sql`.
 
 3. **Enable pg_cron on production.** Supabase dashboard, production project, Database, Extensions: turn on `pg_cron`.
    Pass: `select extname from pg_extension where extname = 'pg_cron'` returns one row.
