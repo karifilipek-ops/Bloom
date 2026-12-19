@@ -117,7 +117,8 @@ try {
   ok(gate.length > 20 && iCheckout > 0 && iDownload > iCheckout && iRun > iDownload && /pattern: test-output-\*/.test(gate),
     "ci.yml's main-checks checks out the repo and runs node tests/photos-coverage.check.mjs --logs test-output-all after downloading every job's test-output");
   const runStep = gate.slice(gate.lastIndexOf("\n      - ", iRun), iRun);
-  ok(/if: \$\{\{ !contains\(needs\.\*\.result, 'failure'\) && !contains\(needs\.\*\.result, 'cancelled'\) \}\}/.test(runStep) && /needs: \[[^\]]*static-unit[^\]]*db[^\]]*browser/.test(gate),
+  const iGate = gate.indexOf("!contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')");
+  ok(iGate > 0 && iGate < iRun && !/\bif:/.test(runStep) && !/always\(\)/.test(gate.slice(iGate, iRun)) && /needs: \[[^\]]*static-unit[^\]]*db[^\]]*browser/.test(gate),
     "the coverage step runs only when no needed job failed or was cancelled (a red suite is reported once, by its own job and the gate)");
 } catch (e) { fail++; console.log("  FAIL crashed:", e && e.stack || e); }
 rmSync(tmp, { recursive: true, force: true });
