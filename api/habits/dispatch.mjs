@@ -41,7 +41,9 @@ export async function POST(request) {
     });
     if (rows.length < BATCH) break;
   }
-  await beat(c, true, counts);
+  // Reminders were claimed, every attempt failed and none went out: record the run as failed so the heartbeat shows it.
+  const allFailed = counts.claimed > 0 && counts.sent === 0 && counts.fail > 0;
+  await beat(c, !allFailed, allFailed ? { reason: "send_failures", ...counts } : counts);
   return json(200, { ok: true, counts });
 }
 

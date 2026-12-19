@@ -183,6 +183,17 @@ try {
   r = await dispatch.POST(dreq(DISPATCH)); b = await r.json();
   ok(r.status === 200 && b.counts && b.counts.claimed === 0, "success (nothing due): 200 with counts");
   ok(sql("select (last_ok_at > now() - interval '1 minute')::text || '|' || (detail->>'claimed') from ops.heartbeats where name = 'dispatch'") === "true|0", "success: heartbeat ok with the counts");
+  // Every claimed reminder failed and none was sent: the run counts as a failure (reason send_failures).
+  sql(`create or replace function public.habit_dispatch_claim(p_limit integer, p_lease_seconds integer) returns setof jsonb language sql as
+       $$ select jsonb_build_object('dispatch_id', 1, 'endpoint', 'not a push endpoint', 'p256dh', 'x', 'auth_secret', 'y') $$;
+       update ops.heartbeats set last_ok_at = now() - interval '1 hour', last_fail_at = null where name = 'dispatch';`);
+  let rf = await dispatch.POST(dreq(DISPATCH)), bf = await rf.json();
+  ok(rf.status === 200 && bf.counts && bf.counts.claimed === 1 && bf.counts.fail === 1 && bf.counts.sent === 0, "all sends failed: dispatch still answers 200 with the counts (" + JSON.stringify(bf.counts) + ")");
+  ok(sql("select (last_ok_at < now() - interval '50 minutes')::text || '|' || (last_fail_at > now() - interval '1 minute')::text || '|' || (detail->>'reason') || '|' || (detail->>'fail') from ops.heartbeats where name = 'dispatch'") === "true|true|send_failures|1",
+    "claimed > 0, fail > 0 and nothing sent: heartbeat recorded as a failure with reason send_failures, last_ok_at unchanged");
+  sql(`create or replace function public.habit_dispatch_claim(p_limit integer, p_lease_seconds integer) returns setof jsonb language sql as $$ select null::jsonb where false $$;`);
+  rf = await dispatch.POST(dreq(DISPATCH));
+  ok(rf.status === 200 && sql("select (last_ok_at > now() - interval '1 minute')::text from ops.heartbeats where name = 'dispatch'") === "true", "a run with nothing claimed is ok again");
   sql("revoke execute on function public.ops_heartbeat(text, boolean, jsonb) from service_role; revoke execute on function public.ops_unauth_hit() from service_role;");
   const r1 = await dispatch.POST(dreq(DISPATCH)), r2 = await dispatch.POST(dreq(null));
   ok(r1.status === 200 && JSON.stringify(await r1.json()) === JSON.stringify(b) && r2.status === 401, "when the heartbeat calls fail, dispatch answers exactly as before");
