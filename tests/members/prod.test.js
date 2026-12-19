@@ -65,7 +65,7 @@ async function main() {
   const DB = fresh("main");
   try {
     psql(DB, PRODUCTION());
-    const out = psql(DB, read("tests/members/prod-security.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
+    const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/members/prod-security.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", l.slice(4)));
     report(rows.length >= 50, "prod.test.sql ran to the end (" + rows.length + " checks)");
@@ -136,6 +136,7 @@ async function main() {
     report(names === "<null>,<null>,evil,Zoë 💪,<null>", "upgrade: the migration applies over existing bad names; all-forbidden and spaces-only names become NULL, '\\u202Eevil\\u0007' becomes 'evil', clean names untouched (" + names + ")");
     report(q1(OLD, "select convalidated from pg_constraint where conname = 'profiles_display_name_chars'") === "t", "upgrade: the constraint ends up validated");
     report(q1(OLD, "select count(*) from public.saved_results") === "1003", "upgrade: existing saved results are kept, even above the cap or dated ahead (the cap applies to new saves)");
+    psql(OLD, read("tests/lib/consent-helper.sql") + "\nselect t_consent('d0000000-0000-0000-0000-000000000001');");   // past the consent trigger, so the cap answers
     const err = errOf(() => psql(OLD, `set role authenticated; select set_config('request.jwt.claim.sub', 'd0000000-0000-0000-0000-000000000001', false); insert into public.saved_results (calculator, client_id) values ('tdee', gen_random_uuid());`));
     report(/saved_results_limit/.test(err), "upgrade: an account already above 1,000 can't add more");
     psql(OLD, read(LIMITS));

@@ -22,17 +22,8 @@ create function t_count(q text) returns bigint language plpgsql as $$ declare n 
 grant execute on function t_ok(boolean, text), t_err(text, text, text, text), t_rows(text), t_no_err(text, text), t_count(text) to authenticated, anon, service_role;
 create function as_user(u uuid) returns void language plpgsql as $$ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
--- health consent (CONTRACTS C9): once the consent migration is in the build, every account that writes health rows
--- gets a consent record first. Until then this does nothing.
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-  if to_regclass('public.photo_consents') is not null then
-    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;
-  end if;
-end $$;
+-- health consent (CONTRACTS C9): every account that writes health rows gets a consent record first, through
+-- t_consent(uid) from tests/lib/consent-helper.sql (prod.test.js loads it in front of this file)
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'a@example.test', now()),
