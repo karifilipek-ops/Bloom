@@ -5,8 +5,6 @@
 name: Members nightly
 
 on:
-  # TEMPORARY: one proof run on real runners from PR #5; removed in the next commit
-  pull_request:
   schedule:
     - cron: "23 7 * * *"
   workflow_dispatch:
