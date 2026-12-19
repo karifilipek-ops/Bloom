@@ -1,5 +1,5 @@
 // The Trending Weight Tracker page (/trending-weight-tracker/). Behind the same launch switch as accounts.
-// Data: BMWeightStore (browser or account). Math: BMTrend (recomputed from the weigh-ins every time, never stored).
+// Data: BMWeightStore (browser or account). Math: BMTrend (recomputed whenever the weigh-ins or the day change, never stored).
 // Charts: BMWeightChart. Words: BM_WEIGHT_COPY (weight-copy.js).
 // Rules: colour only ever follows the trend's direction against the goal (mint toward it, coral away; in gain mode up
 // is the good direction; no goal = neutral). Single weigh-ins are never judged. No streaks, no BMI. The character
@@ -62,8 +62,15 @@
   function rateTxt(kgPerWeek) { return arrow(kgPerWeek) + fmt(Math.abs(fromKg(kgPerWeek) - fromKg(0))); }
 
   // ---------- compute ----------
+  // The trend is worked out again only when the weigh-ins or the day change. Every store write puts a new array in
+  // S.entries, so the same array on the same day means the same answer: a range tap or a unit switch redraws without
+  // recomputing ten years of days. The landing's example (res = demoDays()) clears the key.
+  var resKey = null;
   function recompute() {
-    res = S.entries.length ? T.compute(S.entries.map(function (e) { return { date: e.date, kg: toKg(e.weight, e.unit) }; }), { today: today() }) : null;
+    var t = today();
+    if (resKey && resKey.entries === S.entries && resKey.today === t) return;
+    res = S.entries.length ? T.compute(S.entries.map(function (e) { return { date: e.date, kg: toKg(e.weight, e.unit) }; }), { today: t }) : null;
+    resKey = { entries: S.entries, today: t };
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
@@ -82,7 +89,7 @@
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
     root.classList.toggle("wt-landing-m", LAND && !!M);
-    if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
+    if (LAND) { res = demoDays(); resKey = null; root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
     h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
