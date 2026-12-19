@@ -54,7 +54,7 @@ ok(everyone === steps.length - 1 && /no deploy/i.test(steps[everyone].body), "mo
 
 console.log("names");
 ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/health and OPS_HEALTH_SECRET");
-ok(!/HABITS_HEALTH_SECRET|bm_environment|\/api\/habits\/health/.test(sec), "never HABITS_HEALTH_SECRET, bm_environment or /api/habits/health");
+ok(!new RegExp("HABITS_HEALTH_SECRET|bm_" + "environment|/api/habits/health").test(sec), "never HABITS_HEALTH_SECRET, the old public marker table or /api/habits/health");
 ok(/SUPABASE_URL/.test(sec) && /SUPABASE_SECRET_KEY/.test(sec), "the production credentials use the shared SUPABASE_* names");
 ok(/### Kill switch/.test(sec) && /update habit_config set mode='off'/.test(sec) && /5 minutes/.test(sec) && /new tab/.test(sec), "the kill switch: mode='off', the 5-minute bound, a new tab");
 
