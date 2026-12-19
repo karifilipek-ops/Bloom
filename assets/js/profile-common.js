@@ -71,7 +71,8 @@
     if (f && f.tagName === "H1" && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
     return f;
   }
-  function usable(t) { return !!t && !t.disabled && !t.hidden && !t.closest("[hidden]"); }
+  // usable: enabled and rendered (the hidden attribute, or display:none on it or an ancestor, leaves no box to focus)
+  function usable(t) { return !!t && !t.disabled && !t.hidden && !t.closest("[hidden]") && t.getClientRects().length > 0; }
   function keepFocus(container, fn) {
     var a = document.activeElement, inside = !!(container && a && a !== container && container.contains(a));
     var keys = inside ? focusKeys(a) : [], out = fn();

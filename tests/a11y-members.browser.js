@@ -256,6 +256,55 @@ async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h
     await s.ctx.close();
   }
 
+  console.log("8. keepFocus fallback when the same-key control comes back disabled or hidden (C25)");
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
+    await p.goto(BASE + "/404.html");
+    await p.setContent('<main><div id="box"></div><button id="outside">outside</button></main>');
+    await p.addScriptTag({ url: BASE + "/assets/js/profile-common.js" });
+    const r = await p.evaluate(() => {
+      const P = window.BMProfile, box = document.getElementById("box"), out = {};
+      // the redraw: the same data-act/data-v button comes back with `attr` (disabled, hidden, ...), plus `extra`
+      const draw = (attr, extra) => {
+        box.innerHTML = "<h1>View</h1>" + (extra || "") + '<button data-act="pick" data-v="a"' + (attr ? " " + attr : "") + ">A</button><button data-act=\"other\">B</button>";
+      };
+      const run = (attr, extra) => {
+        draw(); box.querySelector('[data-act="pick"]').focus();
+        P.keepFocus(box, () => draw(attr, extra));
+        const a = document.activeElement;
+        return a.hasAttribute("data-focus-fallback") ? "fallback" : a.tagName === "H1" ? "h1" : a.getAttribute("data-act") === "pick" ? "same" : (a.id || a.tagName);
+      };
+      const FB = '<p data-focus-fallback tabindex="-1">fallback</p>';
+      out.control = run("", FB);
+      out.disabledFb = run("disabled", FB);
+      out.disabledH1 = run("disabled");
+      out.h1Tab = box.querySelector("h1").getAttribute("tabindex");
+      out.hiddenAttrFb = run("hidden", FB);
+      out.hiddenAttrH1 = run("hidden");
+      out.displayNoneFb = run('style="display:none"', FB);
+      out.displayNoneH1 = run('style="display:none"');
+      // a hidden wrapper (display:none on an ancestor) counts as hidden too
+      draw(); box.querySelector('[data-act="pick"]').focus();
+      P.keepFocus(box, () => { box.innerHTML = '<h1>View</h1>' + FB + '<div style="display:none"><button data-act="pick" data-v="a">A</button></div>'; });
+      out.hiddenParentFb = document.activeElement.hasAttribute("data-focus-fallback") ? "fallback" : document.activeElement.tagName;
+      // focus outside the container: nothing changes, even when the redraw disables the control
+      draw(); document.getElementById("outside").focus();
+      P.keepFocus(box, () => draw("disabled", FB));
+      out.outside = document.activeElement.id;
+      return out;
+    });
+    ok(r.control === "same", "keepFocus control case: an enabled, visible same-key control gets focus back (" + r.control + ")");
+    ok(r.disabledFb === "fallback", "keepFocus: the same-key control comes back disabled -> [data-focus-fallback] gets focus (" + r.disabledFb + ")");
+    ok(r.disabledH1 === "h1" && r.h1Tab === "-1", "keepFocus: disabled and no fallback -> the view's h1, made focusable with tabindex=-1 (" + r.disabledH1 + ", tabindex " + r.h1Tab + ")");
+    ok(r.hiddenAttrFb === "fallback", "keepFocus: the same-key control comes back with the hidden attribute -> [data-focus-fallback] (" + r.hiddenAttrFb + ")");
+    ok(r.hiddenAttrH1 === "h1", "keepFocus: hidden attribute and no fallback -> the view's h1 (" + r.hiddenAttrH1 + ")");
+    ok(r.displayNoneFb === "fallback", "keepFocus: the same-key control comes back display:none -> [data-focus-fallback] (" + r.displayNoneFb + ")");
+    ok(r.displayNoneH1 === "h1", "keepFocus: display:none and no fallback -> the view's h1 (" + r.displayNoneH1 + ")");
+    ok(r.hiddenParentFb === "fallback", "keepFocus: the same-key control inside a display:none wrapper -> [data-focus-fallback] (" + r.hiddenParentFb + ")");
+    ok(r.outside === "outside", "keepFocus: focus outside the container stays where it is when the redraw disables the control (" + r.outside + ")");
+    await ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
