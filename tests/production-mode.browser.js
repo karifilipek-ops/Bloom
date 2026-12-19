@@ -199,7 +199,7 @@ function sourceCopy() {
 const PREFLIP_COPY = [
   ["assets/js/auth.js", "Saving is part of the members beta, which is invite-only for now."],
   ["assets/js/members.js", "Members beta"],
-  ["assets/js/members.js", "Profiles and the weight tracker are invite-only while we test them."],
+  ["assets/js/members.js", "Your profile, weight tracker, measurements and progress photos are invite-only while we test them."],
 ];
 
 
