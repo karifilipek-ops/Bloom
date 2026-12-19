@@ -519,6 +519,86 @@
         "name": "retry: when the new link fails too, the thumbnail falls back to the empty placeholder (no src)"
       }
     ],
+    "F4.2": [
+      {
+        "suite": "vendor-hashes",
+        "name": "LICENSE matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/vision_bundle.mjs matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/wasm/vision_wasm_internal.wasm matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/wasm/vision_wasm_nosimd_internal.wasm matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/deeplab_v3.tflite matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "no file in 0.10.21/ that SHA256SUMS doesn't list"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "LICENSE is the Apache License 2.0 text"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "README names Apache-2.0 for the library, from the package.json license field (the tarball ships no LICENSE file)"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "README has a separate model-licence line for deeplab_v3.tflite"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "photo-silhouette.js has no cdn.jsdelivr.net or storage.googleapis.com"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": ".vercelignore doesn't exclude assets/vendor (or its file types)"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: the library, its wasm and the model load from /assets/vendor/mediapipe/0.10.21/"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: no request to jsDelivr or Google storage"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "camera script aborted: exactly one BMReport call, kind photos_library, src /assets/js/photo-camera.js"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "library aborted: exactly one BMReport call (kind photos_library, what segmenter) after 4 tries"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: zero BMReport calls"
+      }
+    ],
+    "F4.10": [
+      {
+        "suite": "vendor-hashes",
+        "name": "tests/body.browser.js has no 'npm pack' or 'tasks-vision' download"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "tests/body.browser.js doesn't download or route the model"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: the silhouette runs the vendored MediaPipe to a result"
+      }
+    ],
     "F5.1": [
       {
         "suite": "habits-db",
