@@ -221,7 +221,9 @@
     // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
     var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
       '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
-    header.innerHTML = document.getElementById("sky")
+    // Parsed in a <template>, not header.innerHTML: in Chrome 153 that innerHTML ended the #sky-ready hold (the first frame came before members.css)
+    var hTpl = document.createElement("template");
+    hTpl.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
         '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
       : '<div class="bar">' +
@@ -229,6 +231,7 @@
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
         '<ul class="nav-menu" id="nav-menu">' + items + "</ul>" +
         "</nav></div>";
+    header.appendChild(hTpl.content);
     document.body.insertBefore(header, document.body.firstChild);
     if (window.BMMembers && window.BMMembers.early) window.BMMembers.early();   // members beta: settings button from the first frame
 
