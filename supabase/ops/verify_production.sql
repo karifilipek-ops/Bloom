@@ -327,6 +327,20 @@ rows("check", platform, ok, detail, n) as (
      where n.nspname = 'public' and case when c.relkind = 'S' then has_sequence_privilege('anon', c.oid, 'usage,select,update') else false end
   ) g
   union all
+  -- a view runs with its owner's rights (past RLS) unless security_invoker is on; a materialized view has no RLS at all
+  select 'views: no public view or materialized view readable by anon or authenticated unless security_invoker', false, count(*) = 0,
+    coalesce('readable past RLS: ' || string_agg(v.what, ', ' order by v.what collate "C"), 'none'), 815
+  from (
+    select case c.relkind when 'm' then 'materialized view ' else 'view ' end || c.relname
+           || ' (' || concat_ws(', ', case when has_table_privilege('anon', c.oid, 'select') then 'anon' end,
+                                     case when has_table_privilege('authenticated', c.oid, 'select') then 'authenticated' end) || ')' as what
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind in ('v', 'm')
+      and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'select'))
+      and not (c.relkind = 'v' and exists (select 1 from pg_options_to_table(c.reloptions) o
+                                           where lower(o.option_name) = 'security_invoker' and lower(o.option_value) in ('true', 'on', 'yes', '1')))
+  ) v
+  union all
   -- decision: anon may call exactly habit_status() (the anon_functions list); any other anon EXECUTE is a failure
   select 'grants: anon EXECUTE set equals the anon_functions list', false,
     not exists (select 1 from fns where anon_x and oid not in (select fn from anon_functions where fn is not null))

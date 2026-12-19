@@ -223,6 +223,10 @@ section("(4) verify_production.sql on the production-only build", () => {
     ["grant select (calculator) on public.saved_results to anon", /^grants: anon has no table/],
     ["grant update (display_name) on public.profiles to anon", /^grants: anon has no table/],
     ["create sequence public.t_fault_seq; grant usage on sequence public.t_fault_seq to anon", /^grants: anon has no table/],
+    // a view runs as its owner unless security_invoker is set, so it would read past RLS (default privileges grant it)
+    ["create view public.t_view as select user_id, weight from public.weight_log", /^views: /],
+    ["create view public.t_view2 with (security_invoker = false) as select user_id from public.saved_results; revoke all on public.t_view2 from anon", /^views: /],
+    ["create materialized view public.t_mview as select count(*) as n from public.saved_results", /^views: /],
     ["grant execute on function public.habit_today_for(uuid) to anon", /^grants: anon EXECUTE/],
     ["grant execute on function public.habit_cleanup() to authenticated", /^authenticated can call only the client_functions list$/],
     ["revoke execute on function public.habit_create(jsonb) from authenticated", /^grants: every client_functions entry exists/],
@@ -238,6 +242,14 @@ section("(4) verify_production.sql on the production-only build", () => {
     ["alter function public.delete_my_account() security invoker", /^delete_my_account is security definer/],
     ["insert into habit_config (id, mode) values (false, 'off') on conflict do nothing", /^habits: habit_config has one row/],
   ];
+  // a security_invoker view readable by authenticated is allowed (it runs with the caller's RLS)
+  {
+    const DBV = fresh("view_ok");
+    let r;
+    const e = errOf(() => { psql(DBV, "set client_min_messages = error;\n" + shapes.production() + "\ncreate view public.t_inv with (security_invoker = true) as select user_id, weight from public.weight_log;"); r = rowOf(verify(DBV), /^views: /); });
+    report(!e && r.ok === true, "(4) a security_invoker view readable by authenticated keeps the views row ok" + (e ? ": " + firstErr(e) : " (" + r.check + ": " + r.detail + ")"));
+    drop(DBV);
+  }
   for (const [sql, re] of faults) {
     const DBF = fresh("f" + faults.findIndex((f) => f[0] === sql));
     let r;
