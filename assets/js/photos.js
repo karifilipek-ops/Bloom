@@ -507,7 +507,7 @@
       return '<li class="pp-ui ' + it.state + '">' + pic + '<div class="pp-uif">' + fields +
         (conflict ? '<label class="pp-rep"><input type="checkbox" data-act="up-rep" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
         '<p class="pp-ust" role="status">' + esc(status) + "</p>" +
-        (it.state === "failed" ? '<button type="button" class="ms-link" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") +
+        (it.state === "failed" ? '<button type="button" class="ms-link pp-retry" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") +
         (open && !d.running ? '<button type="button" class="ms-link pp-rm" data-act="up-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">Remove</button>' : "") + "</div></li>";
     }).join("") + "</ul>";
     var run = uploadBusy(d), left = items.filter(function (x) { return x.state !== "saved" && x.state !== "unsupported"; }).length;
