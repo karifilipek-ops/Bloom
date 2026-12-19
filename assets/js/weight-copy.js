@@ -179,7 +179,7 @@ window.BM_WEIGHT_COPY = {
   lastWeighinAgo: function (n) { return "Your last weigh-in was " + n + " days ago."; },
   rateStale: "Log a weigh-in to update your pace.",
   predictStale: "Predictions pick up again after your next weigh-in.",
-  almost: "Almost there",
+  almost: "Almost there",   // approved by Tony 2026-12-19 (A7 batch 1)
   gapAbove: function (gap) { return gap + " above your trend."; },
   gapBelow: function (gap) { return gap + " below your trend."; },
   gapOn: "Right on your trend.",
@@ -213,7 +213,7 @@ window.BM_WEIGHT_COPY = {
   targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
   rangeBad: "The first number should be lower than the second.",
   weightRange: function (u) { return u === "kg" ? "Enter a weight between 20 and 700 kg." : "Enter a weight between 44 and 1,499 lb."; },   // = BMWeightValidate.BOUNDS
-  stepBad: "Enter a milestone step between 0.5 and 100.",    // NEW, not in the plans: waiting for Tony's OK (W1 goal form)
+  stepBad: "Enter a milestone step between 0.5 and 100.",    // approved by Tony 2026-12-19 (A7 batch 1)
 
   // progress card
   progressTitle: { lose: "Weight loss progress", gain: "Weight gain progress", maintain: "Staying in range" },
