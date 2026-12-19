@@ -270,11 +270,13 @@
   //   result (once each).
   var XP = { version: 2, habit: 35, daily: 3, weekly: 45, weight: 10, measure: 20, profile: 20, result: 20 };
   var REWARD_LINK = { weight: "weigh_in", measure: "measure" };     // the habit a reward's entry checks off
-  // [cumulative XP the level starts at, title]
-  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2700, "Gym Rat"], [3700, "Sleeper Build"],
-    [4800, "Built Different"], [6000, "Absolute Unit"], [7250, "Final Form"], [8600, "Final Boss"], [10000, "Legend"]];
+  // [cumulative XP the level starts at, title]. The steps between levels never shrink: 300, then 900 five times, then
+  // 1,000, 1,100 and 1,200 (the table before 2026-12 was 0, 300, 1,200, 2,700, 3,700, 4,800, 6,000, 7,250, 8,600,
+  // 10,000; every threshold here is at or below the old one, so no total maps to a lower level than before).
+  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2100, "Gym Rat"], [3000, "Sleeper Build"],
+    [3900, "Built Different"], [4800, "Absolute Unit"], [5800, "Final Form"], [6900, "Final Boss"], [8100, "Legend"]];
   // Level from total XP: the highest threshold reached. Progress is within the level, overflow kept
-  // (290 + 35 = 325 -> level 2, 25 / 900). At 10,000+ the bar is full and the total keeps counting.
+  // (290 + 35 = 325 -> level 2, 25 / 900). At 8,100+ the bar is full and the total keeps counting.
   function levelInfo(total) {
     var xp = Math.max(0, Math.floor(+total || 0)), n = 1;
     while (n < LEVELS.length && LEVELS[n][0] <= xp) n++;

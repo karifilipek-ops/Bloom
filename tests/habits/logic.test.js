@@ -133,18 +133,31 @@ console.log("XP and levels");
   const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000700_habits_xp.sql"), "utf8");
   const m = sql.match(/values \(1, (\d+), (\d+), (\d+)\);/);
   ok(m && +m[1] === L.XP.habit && +m[2] === L.XP.daily && +m[3] === L.XP.weekly, "XP amounts match the database policy (35 / 3 a day / 45 a week)");
-  eq(L.LEVELS.map((x) => x[0]), [0, 300, 1200, 2700, 3700, 4800, 6000, 7250, 8600, 10000], "level thresholds");
+  // the level table before 2026-12 (kept here so no total can map to a lower level than it used to)
+  const OLD_LEVELS = [0, 300, 1200, 2700, 3700, 4800, 6000, 7250, 8600, 10000];
+  const oldLevel = (x) => { let n = 1; while (n < OLD_LEVELS.length && OLD_LEVELS[n] <= x) n++; return n; };
+  eq(L.LEVELS.map((x) => x[0]), [0, 300, 1200, 2100, 3000, 3900, 4800, 5800, 6900, 8100], "level thresholds (Option A)");
+  const spans = L.LEVELS.slice(1).map((x, i) => x[0] - L.LEVELS[i][0]);
+  ok(spans.every((sp, i) => i === 0 || sp >= spans[i - 1]), "the steps between levels never shrink (" + spans.join(", ") + ")");
+  ok(L.LEVELS.every((x, i) => x[0] <= OLD_LEVELS[i]), "every threshold is at or below the old one");
+  const lower = []; for (let x = 0; x <= 12000; x += 50) if (L.levelInfo(x).lvl < oldLevel(x)) lower.push(x);
+  ok(!lower.length, "for every total from 0 to 12,000 (steps of 50) the level is at least the old table's" + (lower.length ? " (lower at " + lower.slice(0, 5).join(", ") + ")" : ""));
+  {
+    const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000700_habits_xp.sql"), "utf8");
+    ok(/0, 300, 1,200, 2,100, 3,000, 3,900, 4,800, 5,800, 6,900, 8,100 XP/.test(sql), "the XP migration's header names the same thresholds");
+  }
   eq(L.LEVELS.map((x) => x[1]).join(","), "Day One,Regular,Locked In,Gym Rat,Sleeper Build,Built Different,Absolute Unit,Final Form,Final Boss,Legend", "level titles");
   const li = (x) => { const r = L.levelInfo(x); return [r.lvl, r.into, r.span, r.left]; };
   eq(li(0), [1, 0, 300, 300], "0 XP: level 1, 0 / 300");
   eq(li(299), [1, 299, 300, 1], "299 XP: still level 1");
   eq(li(300), [2, 0, 900, 900], "300 XP exactly: level 2");
   eq(li(290 + 35), [2, 25, 900, 875], "290 + 35 = 325: level 2, 25 / 900, overflow kept");
-  eq(li(1200), [3, 0, 1500, 1500], "1,200: level 3");
-  eq(li(2699 + 1100), [5, 99, 1100, 1001], "one gain across two thresholds (2,699 -> 3,799): level 5");
-  eq(li(9999), [9, 1399, 1400, 1], "9,999: level 9, 1 to go");
-  const top = L.levelInfo(10000), over = L.levelInfo(25000);
-  ok(top.lvl === 10 && top.title === "Legend" && top.max && top.fill === 1 && top.left === 0, "10,000: Legend, full bar");
+  eq(li(1200), [3, 0, 900, 900], "1,200: level 3");
+  eq(li(2999 + 901), [6, 0, 900, 900], "one gain across two thresholds (2,999 -> 3,900): level 6");
+  eq(li(8099), [9, 1199, 1200, 1], "8,099: level 9, 1 to go");
+  const top = L.levelInfo(8100), over = L.levelInfo(25000);
+  ok(top.lvl === 10 && top.title === "Legend" && top.max && top.fill === 1 && top.left === 0, "8,100: Legend, full bar");
+  ok(L.levelInfo(10000).lvl === 10, "10,000 (the old top): still Legend");
   ok(over.lvl === 10 && over.xp === 25000 && over.fill === 1 && isFinite(over.fill), "25,000: still Legend, total kept, no division by zero");
   ok(L.levelInfo(-5).lvl === 1 && L.levelInfo(null).xp === 0, "bad totals read as 0");
 

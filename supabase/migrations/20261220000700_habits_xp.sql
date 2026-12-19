@@ -19,7 +19,8 @@
 -- to is stored, so a time-zone change never moves or repeats one. The client never sends an XP amount.
 --
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
--- total this database returns.
+-- total this database returns. Thresholds (level 1-10): 0, 300, 1,200, 2,100, 3,000, 3,900, 4,800, 5,800, 6,900, 8,100 XP;
+-- the steps between levels never shrink (300, then 900 five times, then 1,000, 1,100, 1,200).
 
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
