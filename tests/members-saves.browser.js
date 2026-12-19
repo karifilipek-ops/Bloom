@@ -105,5 +105,200 @@ async function run(name, url, setup, read, calc, unit) {
     ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
     await b.close();
   }
+  await p5();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();
+
+// ---------- P5: the save sheet's guard and focus, held-back saves (the cap, consent), sign-out with pending saves ----------
+const { targets48 } = require("./lib/hitbox"); const { axe } = require("./lib/axe"); const { R } = require("./members-harness");
+const QK = "bm.saveQueue", UID = "11111111-2222-3333-4444-555555555555", TOKEN = "sb-bmreview-auth-token";
+const LIMIT_COPY = "You\u2019ve saved 1,000 results. Delete a few in your profile\u2019s History to save more.";
+const CONSENT_COPY = "Kept on this device. Saving to your profile needs your OK to store health info.";
+// n saved results for the stand-in account (R.protein shapes, distinct ids and client ids)
+const many = (n) => Array.from({ length: n }, (_, i) => Object.assign(R.protein(1 + (i % 300)), { id: "r-many-" + i, client_id: "c-many-" + i }));
+const seedRows = (n, extra) => () => Object.assign({ profiles: [require("./members-harness").SEEDS.empty().profiles[0]], saved_results: many(n), weight_log: [] }, extra || {});
+const q = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || "null"), QK);
+const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/saved_results").length;
+const blockedRow = (cid, why, owner) => ({ client_id: cid, calculator: "protein", inputs: { units: "imperial", weight: 187 }, results: { r_opt: "150" }, calculated_at: new Date().toISOString(), owner: owner === undefined ? UID : owner, blocked: why });
+async function protein(p, m) {   // a protein result on screen, card ready
+  await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500); await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); await sleep(1300);
+  await p.evaluate(() => { const c = document.querySelector(".bm-save"); scrollTo({ top: scrollY + c.getBoundingClientRect().top - 120, behavior: "instant" }); }); await sleep(300);
+}
+const cardText = (p) => p.evaluate(() => document.querySelector(".bm-save").innerText.replace(/\s+/g, " ").trim());
+async function p5() {
+  // 1. Double tap and fast taps never cancel the save; a real tap outside still closes it
+  for (const reduced of [false, true]) {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", reduced }); const p = m.page;
+    await protein(p, m);
+    await p.dblclick(".bm-save [data-act=save]"); await sleep(1000);
+    const open1 = !!(await p.$("dialog.mb-sheet[open]")), rows = await q(p);
+    ok(open1 && rows && rows.length === 1, (reduced ? "reduced motion: " : "") + "double tap on Save: the sheet is still open after 1s and 1 pending save (" + open1 + ", " + (rows && rows.length) + ")");
+    await p.keyboard.press("Escape"); await sleep(900);
+    await p.click(".bm-save [data-act=save]"); await sleep(reduced ? 120 : 400); await p.mouse.click(195, 40); await sleep(300);
+    ok(!!(await p.$("dialog.mb-sheet[open]")), (reduced ? "reduced motion: " : "") + "a tap outside right after opening (" + (reduced ? 120 : 400) + " ms) does not close it");
+    await sleep(reduced ? 400 : 700); await p.mouse.click(195, 40); await sleep(reduced ? 200 : 900);
+    ok(!(await p.$("dialog.mb-sheet[open]")) && (await q(p)) === null, (reduced ? "reduced motion: " : "") + "a tap outside once it settled closes it and drops the pending save");
+    ok(!m.errors.length, "double tap: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 2. Escape, 'Maybe later' and X give focus back to Save and clear the pending row; 48px targets; axe
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
+    await protein(p, m);
+    for (const how of ["Escape", "Maybe later", "X"]) {
+      await p.focus(".bm-save [data-act=save]"); await p.keyboard.press("Enter"); await sleep(900);
+      if (how === "Escape") await p.keyboard.press("Escape");
+      else if (how === "Maybe later") await p.click("dialog.mb-sheet[open] [data-act=later]");
+      else await p.click("dialog.mb-sheet[open] [data-mb=close]");
+      await sleep(900);
+      const f = await p.evaluate(() => { const a = document.activeElement; return a && a.matches(".bm-save .bm-savebtn") ? "save" : a ? a.tagName + "." + a.className : "none"; });
+      ok(f === "save" && (await q(p)) === null, how + ": focus is back on Save (" + f + ") and nothing is pending");
+    }
+    await p.click(".bm-save [data-act=save]"); await sleep(1000);
+    const t = await targets48(p, "dialog.mb-sheet[open]");
+    ok(!t.small.length, "save sheet: every link and button is at least 48x48 (" + (t.small.join("; ") || t.boxes.length + " checked") + ")");
+    ok(!t.overlaps.length, "save sheet: no two targets overlap (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")");
+    const v = await axe(p, ["dialog.mb-sheet[open]"]);
+    ok(!v.length, "save sheet: axe, 0 violations (" + v.map((x) => x.id + " " + x.targets.join(",")).join("; ") + ")");
+    await b.close();
+  }
+  // 3. At the cap: the limit copy, kept and marked, History's note, no retry on reload, sent after a delete in History
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(1000) }); const p = m.page;
+    await protein(p, m);
+    await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    const rows = await q(p), txt = await cardText(p);
+    ok(txt.includes(LIMIT_COPY), "cap: the card shows the limit copy (" + txt + ")");
+    ok(rows && rows.length === 1 && rows[0].blocked === "limit" && rows[0].owner === UID, "cap: the save stays on this device, blocked: 'limit' (" + JSON.stringify(rows && rows.map((r) => r.blocked)) + ")");
+    ok(m.db.saved_results.length === 1000, "cap: the account still has 1,000");
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2500);
+    const note = await p.$eval('[data-blocked="limit"]', (e) => ({ t: e.textContent, role: e.getAttribute("role") })).catch(() => null);
+    ok(note && note.role === "status" && note.t === "1 result on this device is waiting for space. Delete a saved result to make room.", "cap: History shows the 'waiting for space' note, role=status (" + JSON.stringify(note) + ")");
+    const before = posts(m);
+    await p.reload(); await sleep(2500); await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(2000);
+    ok(posts(m) === before, "cap: reloads within 24 hours send no insert (" + (posts(m) - before) + ")");
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2500);
+    await p.click("#profile [data-res]"); await sleep(900);
+    await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(200); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(2500);
+    const left = await q(p), mine = m.db.saved_results.filter((r) => r.client_id === rows[0].client_id).length;
+    ok(posts(m) > before && mine === 1 && m.db.saved_results.length === 1000 && left === null, "cap: after deleting one in History it uploads (" + mine + ", " + m.db.saved_results.length + ", queue " + JSON.stringify(left) + ")");
+    ok(!(await p.$('[data-blocked="limit"]')), "cap: History's note is gone");
+    ok(!m.errors.length, "cap: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 4. The 24-hour retry, without a delete on this device (space freed elsewhere), in three time zones
+  for (const tz of ["UTC", "Pacific/Kiritimati", "America/Los_Angeles"]) {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(1000), timezoneId: tz }); const p = m.page;
+    const T0 = Date.parse("2026-12-18T23:30:00Z"); await m.clock(T0);
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500);
+    await p.evaluate(([k, row, uid]) => { localStorage.setItem(k, JSON.stringify([row])); localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); }, [QK, blockedRow("c-held-1", "limit"), UID]);
+    const p0 = posts(m);
+    await p.reload(); await sleep(2000);
+    ok(posts(m) === p0, tz + ": a reload within 24 hours sends no insert");
+    m.db.saved_results.pop();                                    // space freed on another device: 999
+    m.sb.advanceNow(24 * 3600e3 + 60e3); await p.clock.fastForward(24 * 3600e3 + 60e3);
+    await p.reload(); await sleep(2500);
+    ok(posts(m) === p0 + 1 && m.db.saved_results.length === 1000 && m.db.saved_results.some((r) => r.client_id === "c-held-1") && (await q(p)) === null, tz + ": 24 h + 1 min later the reload uploads it (" + m.db.saved_results.length + ", queue " + JSON.stringify(await q(p)) + ")");
+    await p.evaluate(([k, row]) => localStorage.setItem(k, JSON.stringify([row])), [QK, blockedRow("c-held-2", "limit")]);
+    const p1 = posts(m);
+    await p.reload(); await sleep(2000);
+    ok(posts(m) === p1 && ((await q(p)) || []).length === 1, tz + ": a second reload in the same 24 hours, back at the cap, sends no insert");
+    ok(!m.errors.length, tz + ": no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 5. Retry when History loads with room, and on a new sign-in
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(999) }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1200);
+    await p.evaluate(([k, row, uid]) => { localStorage.setItem(k, JSON.stringify([row])); localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); }, [QK, blockedRow("c-held-3", "limit"), UID]);
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(3000);
+    ok(m.db.saved_results.some((r) => r.client_id === "c-held-3") && (await q(p)) === null, "History load with room: the held-back save uploads, no delete or clock change");
+    await b.close();
+  }
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: seedRows(999) }); const p = m.page;
+    await m.ctx.route("**/auth/v1/authorize**", (r) => { const u = new URL(r.request().url()); r.fulfill({ status: 302, headers: { location: u.searchParams.get("redirect_to") + "?code=simulated" } }); });
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500);
+    await p.evaluate(([k, row, uid]) => { localStorage.setItem(k, JSON.stringify([row])); localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); }, [QK, blockedRow("c-held-4", "limit"), UID]);
+    await p.reload(); await sleep(1500);
+    await p.click(".bm-acct-btn"); await sleep(500); await p.click(".bm-acct-menu .bm-google"); await sleep(3500);
+    ok(m.db.saved_results.some((r) => r.client_id === "c-held-4") && (await q(p)) === null, "new sign-in: the held-back save uploads on SIGNED_IN (" + JSON.stringify(await q(p)) + ")");
+    ok(!m.errors.length, "sign-in retry: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 6. Consent (stand-in at consent: false). X6's health sheet is not on the branch yet: BMAuth.healthConsent is
+  // played here by a stand-in that answers as the test says (pending X6: the real sheet's 'I agree' / 'Not now').
+  const consentStub = (ctx) => ctx.addInitScript(() => {
+    window.__asks = 0; window.__answer = "no";
+    document.addEventListener("bm:auth-ready", () => { if (!window.BMAuth || !window.BMAuth.enabled) return; window.BMAuth.healthConsent = () => { window.__asks++;
+      if (window.__answer !== "yes") return Promise.resolve(false);
+      return window.BMAuth.client().then((c) => c.from("health_consents").insert({ version: "test" })).then((r) => { if (r.error) return false; document.dispatchEvent(new CustomEvent("bm:consent-given")); return true; }); }; });
+  });
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(800);   // without X6: the no-consent path, no sheet to ask
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    let rows = await q(p);
+    ok(rows && rows.length === 1 && rows[0].blocked === "consent", "consent (no X6): the save is kept, blocked: 'consent'");
+    ok((await cardText(p)).includes(CONSENT_COPY), "consent (no X6): the card says '" + CONSENT_COPY + "'");
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2500);
+    const note = await p.$eval('[data-blocked="consent"]', (e) => ({ t: e.textContent, role: e.getAttribute("role") })).catch(() => null);
+    ok(note && note.role === "status" && note.t.startsWith("1 result on this device is waiting for your OK to store health info."), "consent: History's note, role=status (" + JSON.stringify(note) + ")");
+    await b.close();
+  }
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(3), consent: false }); const p = m.page; await consentStub(m.ctx);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    ok((await p.evaluate(() => window.__asks)) === 1 && ((await q(p)) || [{}])[0].blocked === "consent" && (await cardText(p)).includes(CONSENT_COPY), "consent: the health sheet is asked once; 'Not now' keeps the row and the card copy");
+    await p.evaluate(() => { window.__answer = "yes"; }); await p.click(".bm-save [data-act=consent]", { timeout: 3000 }).catch(() => {}); await sleep(2000);
+    ok(m.db.health_consents.length === 1 && m.db.saved_results.length === 4 && (await q(p)) === null && /Protein goal saved/.test(await cardText(p)), "consent: 'I agree' writes one consent and the save uploads with no reload (" + m.db.health_consents.length + ", " + m.db.saved_results.length + ")");
+    await b.close();
+  }
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(1000), consent: false }); const p = m.page; await consentStub(m.ctx);
+    await p.addInitScript(() => { window.__answer = "yes"; });
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(2500);
+    const rows = await q(p);
+    ok((await p.evaluate(() => window.__asks)) === 1 && m.db.health_consents.length === 1, "both refusals: the consent sheet comes first");
+    ok(rows && rows.length === 1 && rows[0].blocked === "limit" && (await cardText(p)).includes(LIMIT_COPY), "both refusals: after 'I agree' the retry gets the limit state (" + JSON.stringify(rows) + ")");
+    await b.close();
+  }
+  // 7. Sign-out with a save that didn't reach the account: the confirm sheet, then the exact local clean-up
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty", fail: { "saved_results:POST": 10 } }); const p = m.page;
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    const keep = { "bm.weighins": JSON.stringify([{ date: "2026-12-01", weight: 180, unit: "lb" }]), "bm.weightSettings": JSON.stringify({ preferred_unit: "lb" }), "bm.notrack": "1" };
+    await p.evaluate(([k, keep, rows, uid]) => {
+      const qq = JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(qq.concat(rows)));
+      Object.keys(keep).forEach((x) => localStorage.setItem(x, keep[x]));
+      localStorage.setItem("bm.resume", JSON.stringify({ page: "/x/", t: Date.now() })); localStorage.setItem("bm.pendingDelete", JSON.stringify(["c-old"]));
+      localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); localStorage.setItem("sb-bmreview-auth-token-code-verifier", "v");
+    }, [QK, keep, [blockedRow("c-unowned", null, null), blockedRow("c-other", null, "99999999-0000-0000-0000-000000000000")], UID]);
+    const outSheet = async () => { await p.click(".bm-acct-btn"); await sleep(400); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1500); return p.$eval("dialog.mb-sheet[open]", (d) => d.innerText.replace(/\s+/g, " ")).catch(() => null); };
+    const s1 = await outSheet().catch(() => null);
+    ok(s1 && s1.includes("1 result hasn\u2019t reached your profile yet. Signing out removes it from this device."), "sign-out: the confirm sheet names the pending save (" + s1 + ")");
+    const t48 = await targets48(p, "dialog.mb-sheet[open]");
+    ok(!t48.small.length && !t48.overlaps.length, "sign-out sheet: 48px targets, no overlaps (" + t48.small.join("; ") + ")");
+    const before = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
+    await p.click("dialog.mb-sheet[open] [data-act=stay]", { timeout: 3000 }).catch(() => {}); await sleep(1200);
+    const after = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
+    ok(after === before && (await p.evaluate(() => !!(window.BMAuth.user()))), "sign-out: 'Stay signed in' keeps everything and the session");
+    await outSheet().catch(() => null); await p.click("dialog.mb-sheet[open] [data-act=out-anyway]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+    const ls = await p.evaluate(() => Object.assign({}, localStorage));
+    const qq = JSON.parse(ls[QK] || "[]");
+    ok(!qq.some((r) => r.owner === UID) && !ls["bm.resume"] && !ls["bm.pendingDelete"] && !ls["bm.unblockAt." + UID] && !ls[TOKEN] && !ls[TOKEN + "-code-verifier"], "sign-out anyway: none of this account's keys are left (" + Object.keys(ls).join(", ") + ")");
+    ok(Object.keys(keep).every((k) => ls[k] === keep[k]) && qq.map((r) => r.client_id).sort().join() === "c-other,c-unowned", "sign-out anyway: local weigh-ins, settings, notrack, the unowned and other-account saves are unchanged (" + qq.map((r) => r.client_id) + ")");
+    ok(!m.errors.length, "sign-out: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 8. Queue overflow: only the latest 50, and it says so
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1000);
+    await p.evaluate(([k, rows]) => localStorage.setItem(k, JSON.stringify(rows)), [QK, Array.from({ length: 50 }, (_, i) => blockedRow("c-q" + i, null, null))]);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(800);
+    const rows = await q(p), toastTxt = await p.$eval(".bm-toast.on", (e) => e.textContent).catch(() => "");
+    ok(rows && rows.length === 50 && rows[0].client_id === "c-q1" && toastTxt === "Only your latest 50 unsaved results are kept on this device.", "queue overflow: 50 kept, the oldest dropped, and the toast says so (" + (rows && rows.length) + ", '" + toastTxt + "')");
+    await b.close();
+  }
+}

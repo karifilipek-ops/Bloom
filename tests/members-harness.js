@@ -33,23 +33,39 @@ const SEEDS = {
   oneWeight: () => ({ profiles: [profile({ weight_goal: null, goal_mode: null, goal_start: null })], saved_results: [], weight_log: weights(0, 207.8, 207.8, true) }),
 };
 // The stand-in staging project, without a browser: its tables, accounts and request handler.
-// Options (shared names with tests/fake-supabase.js): seed, ua (member() only: the browser's user agent), uid, email, provider, member (false: not invited),
+// Options (shared names with tests/fake-supabase.js): seed, ua and timezoneId (member() only: the browser's user agent and time zone), uid, email, provider, member (false: not invited),
 // failNext (alias fail): { "table:METHOD": n | { count, status, body } | { skip, fail } }, delay (alias slow): ms
 // before each table write or read, maxRows (rows per read, default 1000 like Supabase), constraints (per-table
-// row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits.
+// row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits,
+// consent (false: saved_results inserts need a health_consents row for the caller, else P0001 consent_required, like
+// X6's bm_10_health_consent), savedCap (default 1000: like bm_20_saved_results_cap, a new saved result past it is
+// P0001 saved_results_limit, the whole request refused; an existing (user_id, client_id) passes both checks).
 // Habits check-ins answer like the habits migration (versions, conflicts, receipts, date checks). Controls returned:
 // setRpcFail(fn, n, status), setLatency(fn, ms | { before, after } | args => either), setNow(ms) / now() for the stand-in's clock (habit_me
 // today, the date checks and the XP "today"); member() adds clock(ms) and advance(ms), which move page.clock with it.
 function standIn(o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
   const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
+  if (o.consent === false && !db.health_consents) db.health_consents = [];
   Object.keys(db).forEach((t) => db[t].forEach((r) => { if (r.user_id === "U" || (r.user_id == null && ["profiles", "weight_log", "saved_results", "body_measurements"].includes(t))) r.user_id = uid; }));
   const log = []; let fail = o.failNext || o.fail || {}; let slow = (typeof o.delay === "number" ? o.delay : o.slow) || 0, current = uid, memberDown = !!o.memberDown;
   const failed = failurePlan(() => fail, { status: 503, body: { message: "down" } });
   const session = sessionFor(uid, o.email || "member@example.com", o.provider);
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
   const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]), deleted = new Set();
-  const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];
+  const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements", "health_consents"];
+  // the saved_results triggers, in their firing order (consent, then the cap), then any rules the test passed
+  const savedCap = o.savedCap === undefined ? 1000 : o.savedCap;
+  const constraints = (row, op, ctx) => {
+    if (ctx.table === "saved_results" && op === "insert") {
+      const has = (x) => ctx.rows.some((r) => r.user_id === x.user_id && r.client_id === x.client_id);
+      if (o.consent === false && !(db.health_consents || []).some((c) => c.user_id === row.user_id)) return { status: 400, code: "P0001", message: "consent_required" };
+      const earlier = ctx.batch.slice(0, ctx.index).filter((x) => x.user_id === row.user_id && !has(x)).length;
+      if (ctx.rows.filter((r) => r.user_id === row.user_id).length + earlier >= savedCap) return { status: 400, code: "P0001", message: "saved_results_limit" };
+    }
+    const c = o.constraints, f = typeof c === "function" ? c : c && c[ctx.table];
+    return f ? f(row, op, ctx) : null;
+  };
   // unique keys of the real tables that the pages upsert into
   const UNIQUE = { weight_log: ["user_id", "logged_on"], profiles: ["user_id"], saved_results: ["user_id", "client_id"] };
   // the harness clock: real time unless setNow(ms) pinned it; from then on it runs on from that moment, like page.clock
@@ -194,7 +210,7 @@ function standIn(o = {}) {
     }
     // filters, order, paging and upserts: the shared PostgREST fake
     const out = PG.handle({ method: m, url: u, headers: h, body }, db[t] || [], {
-      table: t, maxRows: o.maxRows === undefined ? 1000 : o.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: o.constraints,
+      table: t, maxRows: o.maxRows === undefined ? 1000 : o.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints,
       visible: (row) => !own || row.user_id === who,
       insertDefaults: () => ({ id: t[0] + Math.random().toString(36).slice(2, 8), updated_at: new Date().toISOString(), calculated_at: new Date().toISOString() }),
     });
@@ -212,7 +228,7 @@ function standIn(o = {}) {
 async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
   const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, (o.userAgent || o.ua) ? { userAgent: o.userAgent || o.ua } : {}));
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, (o.userAgent || o.ua) ? { userAgent: o.userAgent || o.ua } : {}, o.timezoneId ? { timezoneId: o.timezoneId } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));

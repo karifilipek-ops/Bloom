@@ -304,13 +304,23 @@
       '<button type="button" class="mb-x" data-mb="close" aria-label="Close">' + ICON.close + "</button></div>" + html;
     document.body.appendChild(d);
     var opener = document.activeElement, closing = false;
+    // o.returnFocus(): runs after onClose and decides where focus goes (the opener may have been redrawn by onClose)
     function close(val) {
       if (closing) return; closing = true;
       d.classList.remove("mb-in"); d.classList.add("mb-out");
-      setTimeout(function () { d.close(); d.remove(); if (opener && opener.focus && document.contains(opener)) opener.focus(); if (o.onClose) o.onClose(val); }, reduced ? 0 : 600);
+      setTimeout(function () {
+        d.close(); d.remove();
+        if (!o.returnFocus && opener && opener.focus && document.contains(opener)) opener.focus();
+        if (o.onClose) o.onClose(val);
+        if (o.returnFocus) o.returnFocus();
+      }, reduced ? 0 : 600);
     }
+    // A tap outside the panel closes it only when the press also started outside, and not in the first moments after
+    // opening: the second tap of a double tap on the button that opened it lands on the backdrop and must not close it.
+    var openedAt = performance.now(), downOut = false;
+    d.addEventListener("pointerdown", function (e) { downOut = e.target === d; });
     d.addEventListener("click", function (e) {
-      if (e.target === d) return close();                // tap outside the panel
+      if (e.target === d) { var was = downOut; downOut = false; if (was && performance.now() - openedAt > SHEET_GUARD_MS()) close(); return; }
       var b = e.target.closest && e.target.closest("[data-mb='close']"); if (b) close();
     });
     d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
@@ -318,6 +328,7 @@
     return { el: d, close: close };
   }
   var sheetN = 0;
+  function SHEET_GUARD_MS() { return reduced ? 300 : 650; }   // backdrop taps are ignored this long after a sheet opens
 
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }

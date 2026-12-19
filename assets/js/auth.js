@@ -69,7 +69,17 @@
     return;
   }
   var QUEUE_KEY = "bm.saveQueue";
-  var MAX_QUEUE = 20;
+  var MAX_QUEUE = 50;                                   // pending saves kept on this device (blocked ones count too)
+  // Saves the database refused for a reason that a retry alone won't fix are kept, marked blocked: "limit" (the
+  // account is at the saved-results cap) or "consent" (no OK to store health info yet), and retried only on the
+  // triggers in unblockQueue's comment. UNBLOCK_KEY + uid: when this device last tried them (Date.now()).
+  var UNBLOCK_KEY = "bm.unblockAt.", UNBLOCK_EVERY = 24 * 60 * 60 * 1000;
+  var SAVE_COPY = {
+    limit: "You\u2019ve saved 1,000 results. Delete a few in your profile\u2019s History to save more.",
+    consent: "Kept on this device. Saving to your profile needs your OK to store health info.",
+    overflow: "Only your latest 50 unsaved results are kept on this device."
+  };
+  var tokenAtLoad = !!(function () { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } })();   // a sign-in after this is a new one
   var MAX_JSON = 8192;                                   // the database refuses inputs/results bigger than 8 KB
 
   // Calculator names saved in the database. The database accepts any lowercase name (so new tools need no
@@ -171,13 +181,15 @@
         dropOthers(user.id);                             // a pending save from another account never goes into this one
         claimQueue(user.id);                             // one saved while signed out is this account's from now on
         memberState = null;
-        var signedAs = user.id;
+        var signedAs = user.id, fresh = !tokenAtLoad || !!was;   // signed in on this page (or switched): try blocked saves again
+        tokenAtLoad = false;
         // members beta: only an invited account saves (the database enforces it too); otherwise nothing is sent
         (BETA && window.BMMembers && window.BMAuth ? window.BMMembers.memberAllowed(window.BMAuth) : Promise.resolve({ member: true })).then(function (m) {
           if (!user || user.id !== signedAs) return;
           memberState = m.member ? "member" : m.error ? "unknown" : "not";
           if (!m.member) { refreshCards(); return; }
           fillWeight(signedAs);
+          if (fresh || unblockDue(signedAs)) { set(UNBLOCK_KEY + signedAs, String(Date.now())); clearBlocked(signedAs, "all"); }
           upload().catch(function () {});                // kept on this device; the card says so
           pendingDeletes().forEach(removeSaved);
         });
@@ -263,7 +275,7 @@
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
     if (uploading) return uploading.then(function () { return upload(extra); });
-    var q = queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); });
+    var q = queue().filter(function (r) { return !r.blocked && (!r.owner || (user && r.owner === user.id)); });
     var seen = {}, rows = (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });   // one row per save
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
     var sent = rows.map(function (r) { return r.client_id; });
@@ -271,6 +283,7 @@
       return { user_id: user.id, calculator: r.calculator, inputs: r.inputs || {}, results: r.results || {},
                client_id: r.client_id, calculated_at: r.calculated_at || new Date().toISOString() };
     });
+    var uid = user.id;
     uploading = client().then(function (c) {
       return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true });
     }).then(function (r) {
@@ -284,14 +297,19 @@
       if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
       sent.forEach(function (id) { done[id] = true; });
       refreshCards();
+      emit("bm:results-uploaded", { count: rows.length });
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
-      window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
-      sent.forEach(function (id) { failed[id] = true; });
+      var why = refusal(err);                            // a refusal the queue holds back (limit, consent) is not an error
+      if (!why) {
+        window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
+        sent.forEach(function (id) { failed[id] = true; });
+      }
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
+      if (why) block(sent, why, uid, extra);
       throw err;
     }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
     return uploading;
@@ -313,8 +331,71 @@
     if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
     var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
     q.push(row);
-    if (q.length > MAX_QUEUE) q = q.slice(q.length - MAX_QUEUE);   // keep the newest
+    if (q.length > MAX_QUEUE) { q = q.slice(q.length - MAX_QUEUE); toast(SAVE_COPY.overflow); }   // keep the newest, and say so
     return set(QUEUE_KEY, JSON.stringify(q));
+  }
+
+  // ---------- saves the database refused: the saved-results cap, or no OK to store health info yet ----------
+  function refusal(err) {                              // "limit" | "consent" | null (any other error: retried as before)
+    var kind = null;
+    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(err) : null; } catch (e) {}
+    var text = String((err && err.message) || "") + " " + String((err && err.hint) || "");
+    if (kind === "consent" || (!kind && /consent_required/.test(text))) return "consent";
+    if (/saved_results_limit/.test(text)) return "limit";
+    return null;
+  }
+  var limitSaid = false, consentAsked = false;
+  function block(ids, why, uid, extra) {
+    var q = queue(), n = 0;
+    q.forEach(function (x) { if (ids.indexOf(x.client_id) >= 0) { x.blocked = why; if (!x.owner) x.owner = uid; n++; } });
+    if (n) set(QUEUE_KEY, JSON.stringify(q));
+    set(UNBLOCK_KEY + uid, String(Date.now()));        // the 24-hour retry counts from this try
+    emit("bm:queue-change", {});
+    if (why === "consent") { askConsent(); return; }
+    var onCard = extra && cards.some(function (c) { return c.isConnected && c.dataset.cid === extra.client_id; });
+    if (!limitSaid && !onCard) toast(SAVE_COPY.limit); // once per page; a card says it in place
+    limitSaid = true;
+  }
+  function blockedOf(cid) { var r = queue().filter(function (x) { return x.client_id === cid; })[0]; return r && r.blocked || null; }
+  // X6's health consent sheet (BMAuth.healthConsent), at most once per page unless asked again from a button.
+  function askConsent(again) {
+    var A = window.BMAuth;
+    refreshCards();
+    if (!A || typeof A.healthConsent !== "function" || (consentAsked && !again)) return Promise.resolve(false);
+    consentAsked = true;
+    return Promise.resolve().then(function () { return A.healthConsent(); }).then(function (ok) {
+      if (ok) return unblockQueue("consent").then(function () { return true; });
+      refreshCards(); return false;
+    }, function () { return false; });
+  }
+  document.addEventListener("bm:consent-given", function () { unblockQueue("consent"); });
+  // unblockQueue(reason): clears blocked: reason ("limit", "consent", or "all") on this account's pending saves and
+  // uploads once; a repeated refusal marks them again (no loop). Called when: a saved result is deleted in History
+  // (limit); Profile reads fewer than 1,000 saved results (limit); bm:consent-given (consent); every new sign-in
+  // (all); and on page load at most once every 24 hours, by UNBLOCK_KEY + uid (all).
+  function clearBlocked(uid, reason) {
+    var q = queue(), n = 0;
+    q.forEach(function (x) { if (x.blocked && x.owner === uid && (reason === "all" || x.blocked === reason)) { delete x.blocked; n++; } });
+    if (n) { set(QUEUE_KEY, JSON.stringify(q)); emit("bm:queue-change", {}); }
+    return n;
+  }
+  function unblockQueue(reason) {
+    if (!user || HABITS) return Promise.resolve({ saved: 0 });
+    if (!clearBlocked(user.id, reason || "all")) return Promise.resolve({ saved: 0 });
+    refreshCards();
+    return upload().catch(function () { return { saved: 0 }; });
+  }
+  function unblockDue(uid) {                           // the once-a-day retry (space freed or consent given elsewhere)
+    if (!queue().some(function (x) { return x.blocked && x.owner === uid; })) return false;
+    var at = +get(UNBLOCK_KEY + uid) || 0, now = Date.now();
+    if (now - at < UNBLOCK_EVERY && at < now + UNBLOCK_EVERY) return false;
+    set(UNBLOCK_KEY + uid, String(now));
+    return true;
+  }
+  function blockedCounts() {                           // for History: this account's blocked saves on this device
+    var out = { limit: 0, consent: 0 };
+    if (user) queue().forEach(function (x) { if (x.blocked && x.owner === user.id && out[x.blocked] != null) out[x.blocked]++; });
+    return out;
   }
 
   // ---------- reading a calculation off the page ----------
@@ -388,6 +469,7 @@
         if (!b) return;
         e.preventDefault();                               // the card sits inside the calculator <form>
         if (b.dataset.act === "save") save(card);
+        if (b.dataset.act === "consent") askConsent(true);
         if (b.dataset.act === "recheck" && user && window.BMMembers && window.BMAuth) {   // ask again, then upload if it says member
           b.disabled = true;
           window.BMMembers.memberAllowed(window.BMAuth, true).then(function (m) {
@@ -519,7 +601,9 @@
       '<div class="bm-si-host"></div>' +
       '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
     var signed = null, verified = false, si = null;
-    var sh = M.sheet(body, { title: w[1], onClose: function () {
+    var sh = M.sheet(body, { title: w[1], returnFocus: function () {   // the card was redrawn: back to its Save button
+      var b = card.isConnected && card.querySelector(".bm-savebtn:not([disabled])"); if (b) b.focus({ preventScroll: true });
+    }, onClose: function () {
       if (si) { si.destroy(); si = null; }
       if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
       if (em.step === 2 && !user) {                        // a code is on its way (from here or the menu): keep it, say how to finish
@@ -571,7 +655,9 @@
     }
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
-    var html;
+    var html, bq = done[cid] ? null : blockedOf(cid);
+    if (bq) { card.dataset.state = bq; card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + esc(SAVE_COPY[bq]) + "</p>"; return; }
+    if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : "saving";
     if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
         '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
@@ -598,6 +684,9 @@
     var st = card.dataset.state, cid = card.dataset.cid, w = words();
     card.classList.add("bm-beta");
     if (done[cid] && st !== "changed" && st !== "stale") st = card.dataset.state = "saved";
+    var bq = done[cid] ? null : blockedOf(cid);
+    if (bq && st !== "stale") st = card.dataset.state = bq;
+    else if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : failed[cid] ? "error" : "saving";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
@@ -616,6 +705,8 @@
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
+    else if (st === "limit") html = '<p class="bm-save-free">' + esc(SAVE_COPY.limit) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/?view=results">Open History</a>';
+    else if (st === "consent") html = '<p class="bm-save-free">' + esc(SAVE_COPY.consent) + "</p>" + (window.BMAuth && typeof window.BMAuth.healthConsent === "function" ? btn("Give your OK", "consent").replace(BOOKMARK, "") : "");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
     else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">' + (card._finish ? "Finish signing in to save this result." : "Sign in to finish saving. It&rsquo;s free.") + "</p>";
     else html = btn(w[0], "save") + (user ? "" : '<p class="bm-save-free">Free with a Bodymath account</p>');
@@ -640,7 +731,7 @@
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
-        function () { card.dataset.state = "error"; drawCard(card); });
+        function () { card.dataset.state = blockedOf(row.client_id) || "error"; drawCard(card); });
       return;
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
@@ -1123,6 +1214,32 @@
   // Resolves {ok} (true once no session is left in this browser) or {ok: false, cancelled: true}.
   var signOutHooks = [];
   function beforeSignOut(fn) { if (typeof fn === "function") signOutHooks.push(fn); }
+  // Saves of this account still on this device (blocked ones too): try to upload them, then ask before signing out,
+  // since signing out removes them. 'Stay signed in' (or closing the sheet) cancels the sign-out.
+  beforeSignOut(function pendingSaves() {
+    if (!user || HABITS) return null;
+    var uid = user.id, mine = function () { return queue().filter(function (x) { return x.owner === uid; }).length; };
+    if (!mine()) return null;
+    return Promise.race([upload().catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
+      var n = mine();
+      return n ? confirmSignOut(n) : null;
+    });
+  });
+  function confirmSignOut(n) {
+    var msg = (n === 1 ? "1 result hasn\u2019t" : n + " results haven\u2019t") + " reached your profile yet. Signing out removes " + (n === 1 ? "it" : "them") + " from this device.";
+    var M = window.BMMembers;
+    if (!M || !M.sheet) return window.confirm(msg) ? null : { cancel: true };
+    return new Promise(function (res) {
+      var out = false;
+      var sh = M.sheet('<p class="mb-body">' + esc(msg) + '</p><button type="button" class="mb-btn" data-act="stay">Stay signed in</button>' +
+        '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="out-anyway">Sign out anyway</button></p>',
+        { title: "Sign out?", cls: "bm-outsheet", onClose: function () { res(out ? null : { cancel: true }); } });
+      sh.el.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("button[data-act]"); if (!b) return;
+        out = b.dataset.act === "out-anyway"; sh.close();
+      });
+    });
+  }
   function clearUserLocal(uid) {
     if (uid) {
       var q = queue(), keep = q.filter(function (x) { return x.owner !== uid; });
@@ -1202,6 +1319,8 @@
     beforeSignOut: beforeSignOut,
     clearUserLocal: clearUserLocal,
     clearHabitsLocal: clearHabitsLocal,
+    unblockQueue: unblockQueue,                          // retry saves held back by the cap or for consent (see its comment)
+    blocked: blockedCounts,                              // { limit, consent }: this account's held-back saves on this device
     habits: HABITS,
     staging: STAGING,                                    // the test site, on the staging database
     photos: PHOTOS,                                      // progress photos and measurements are on for this site
