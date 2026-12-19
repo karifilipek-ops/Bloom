@@ -1186,7 +1186,19 @@
       },
       {
         "suite": "fake-supabase",
-        "name": "members mode: delete_my_account still works (SECURITY DEFINER) and clears the account's rows"
+        "name": "members mode: delete_my_account still answers (SECURITY DEFINER), and while the account's photo files remain it refuses with 'photos remain' (55000, v3) and deletes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: the service role (the secret key) still lists the account's files"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: the service role removes them (it bypasses the members-only rules, like the real secret key)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "members mode: with the files gone, delete_my_account clears the account's rows (204) and the account is gone"
       }
     ],
     "F12.5": [
