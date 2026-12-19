@@ -12,6 +12,12 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const iso = (off) => { const d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+// Seeded photo dates sit about 30 and 60 days back (D30, D60). They must never land on the fixtures' own dates (the
+// photo's EXIF day 2026-11-20, the edit-date target 2026-11-19, and the days beside them), or a test meets a date that
+// already has photos; on the days they would, the seeded date moves a few days further back.
+const FIXED_DAYS = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21"];
+const clear = (off) => { while (FIXED_DAYS.includes(iso(off))) off++; return off; };
+const D30 = clear(30), D60 = clear(60);
 
 // ---------- MediaPipe + a real person photo, cached ----------
 function cache() {
@@ -194,8 +200,8 @@ async function layout(p, scope) {
     await ctx.close(); }
 
   console.log("4. Progress photos: viewer and timeline");
-  const PHOTOS = { sessions: [[60, "s1"], [30, "s2"], [2, "s3"]], photos: [["s1", "front", "fig0.jpg"], ["s1", "side", "fig1.jpg"], ["s2", "front", "fig1.jpg"], ["s3", "front", HAVE_MP ? "person" : "fig2.jpg"], ["s3", "back", "fig2.jpg"]],
-    ms: [{ kind: "waist", measured_on: iso(30), value: 34.5, unit: "in", method: "navel" }, { kind: "waist", measured_on: iso(29), value: 34.4, unit: "in", method: "navel" }] };
+  const PHOTOS = { sessions: [[D60, "s1"], [D30, "s2"], [2, "s3"]], photos: [["s1", "front", "fig0.jpg"], ["s1", "side", "fig1.jpg"], ["s2", "front", "fig1.jpg"], ["s3", "front", HAVE_MP ? "person" : "fig2.jpg"], ["s3", "back", "fig2.jpg"]],
+    ms: [{ kind: "waist", measured_on: iso(D30), value: 34.5, unit: "in", method: "navel" }, { kind: "waist", measured_on: iso(D30 - 1), value: 34.4, unit: "in", method: "navel" }] };
   { const { ctx, p, db, errors } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
     ok((await p.$eval(".pp-th[aria-pressed=true] small", (e) => e.textContent)) === (await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(2))), "opens on the latest session");
     await sleep(600);
@@ -291,7 +297,7 @@ async function layout(p, scope) {
   { const { ctx, p, errors } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
     await p.click('[data-act="compare"]'); await sleep(600);
     const labels = await text(p, ".pp-clabels");
-    const d1 = await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(60)), d3 = await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(2));
+    const d1 = await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(D60)), d3 = await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(2));
     ok(labels.startsWith(d1) && labels.includes(d3) && /Trend \d/.test(labels), "defaults to the earliest and latest front photos, dates and weights outside the image");
     ok((await p.getAttribute(".pp-div", "aria-valuenow")) === "50", "the divider starts halfway");
     await p.focus(".pp-div"); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft");
@@ -307,7 +313,7 @@ async function layout(p, scope) {
     await p.click('[data-act="cangle"][data-v="side"]'); await sleep(300);
     ok((await text(p, ".pp-clabels")).startsWith(d1) && /No side photo on/.test(await text(p, ".pp-wipe")), "switching angle keeps the dates; a missing angle shows that state");
     await p.click('[data-act="cslot"][data-v="a"]'); await sleep(150); await p.click('[data-act="cpick"][data-id="s3"]'); await sleep(300);
-    ok((await text(p, ".pp-clabels")).startsWith(await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(30))), "pick which side the timeline changes");
+    ok((await text(p, ".pp-clabels")).startsWith(await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(D30))), "pick which side the timeline changes");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
@@ -893,7 +899,7 @@ async function layout(p, scope) {
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { // cancelling an upload never aborts the page's other requests
-    const db = seed({ sessions: [[30, "s1"]], photos: [["s1", "front", "fig0.jpg"]] }); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
+    const db = seed({ sessions: [[D30, "s1"]], photos: [["s1", "front", "fig0.jpg"]] }); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
     const { ctx, p } = await open(b, Object.assign({ db }, E));
     const failedReq = [], signs = [];
     p.on("requestfailed", (r) => failedReq.push(r.method() + " " + new URL(r.url()).pathname));
@@ -1015,13 +1021,13 @@ async function layout(p, scope) {
     // add a missing angle
     await p.click('[data-act="pick"][data-id="s2"]'); await sleep(300); await p.click('[data-act="angle"][data-v="side"]'); await sleep(200);
     await p.click('[data-act="add-angle"]'); await sleep(200);
-    const want = "For " + (await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(30))) + ".";
+    const want = "For " + (await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(D30))) + ".";
     ok((await text(p, "#pp-sheet-t")) === "Add side photo" && (await text(p, ".pp-sheet > .ms-note, .pp-sheet .ms-note")).startsWith(want), "'Add side photo' opens a sheet titled 'Add side photo' with the date it adds to (" + want + ")");
     const bodies = rpcBodies(p, "save_progress_photo");
     await pick(p, [file("s.jpg", "image/jpeg", img("fig1.jpg"))]);
     ok((await text(p, '[data-act="up-save"]')) === "Save photo", "its button says 'Save photo'");
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
-    ok(bodies.length === 1 && bodies[0].p_replace === false && bodies[0].p_angle === "side" && bodies[0].p_taken_on === iso(30), "it saves with p_replace false (adding never replaces)");
+    ok(bodies.length === 1 && bodies[0].p_replace === false && bodies[0].p_angle === "side" && bodies[0].p_taken_on === iso(D30), "it saves with p_replace false (adding never replaces)");
     await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
     // the menu's Replace
     await p.click('[data-act="pick"][data-id="s3"]'); await sleep(300); await p.click('[data-act="angle"][data-v="front"]'); await sleep(200);
