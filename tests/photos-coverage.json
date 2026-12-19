@@ -2685,6 +2685,90 @@
         "suite": "photos-csp",
         "name": "load error and Try again: every request went to the page origin or the fake project"
       }
+    ],
+    "F4.9": [
+      {
+        "suite": "rls-probe",
+        "name": "refuses the production ref (https://ibuoklisbfeo...): exit 2, says production, no request made"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses the production ref even when it is passed to --allow-host"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "the Email provider being off FAILs clearly before any account is created"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a denying project: every check PASSes, exit 0, last line 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "prints PASS for every check in the plan: B's file and row attempts, no-token RPCs, and revoked B's own rows and files"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "calls admin create twice, member_invite twice, the checks, member_revoke, then file removal and admin delete for both accounts, in that order"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "throwaway accounts: probe-a-/probe-b-<random>@example.invalid, email_confirm true, distinct random 32-character passwords"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "each account writes its own health and photo consent with BMLegal.POLICY_VERSION"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project yields FAIL lines and exit code 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "when a check throws midway, cleanup still runs, exit 1, and the last line is 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a failed account delete prints 'CLEANUP FAILED: <user id>' and exits 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "no printed line holds the secret key, a token or a password (denying project)"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "no printed line holds the secret key, a token or a password (leaky project)"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "an error message carrying the secret key or a token is printed with them hidden"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "every RPC the probe calls exists with exactly the argument names it sends"
+      }
+    ],
+    "F8.4": [
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check against a stub preview: PASS 'removed 4 files', 'no rows for C', 'auth user gone', then 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: one invited account C, 4 uploads and 2 saves, then POST /api/account/delete with C's token and the bypass header"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check prints no key, token, password or bypass secret"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: a preview that deletes nothing gets FAIL lines, and C is still cleaned up"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up"
+      }
     ]
   }
 }

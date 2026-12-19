@@ -53,3 +53,45 @@ habit id called with B's habit, and the internal functions (every server-side fu
 receipts, rate counters, config, the tester list, the XP policy and accounts, and the launch-stats view) must refuse
 the request outright; 0 rows is not enough there. B's own `habit_devices` select must be refused too. `tests/habits/rls-probe.test.mjs` checks the probe against a
 fake, and checks every function name and argument it uses against `supabase/migrations/`.
+
+## Progress photos probe (`photos/rls-probe.mjs`)
+
+Checks, against the **staging** Supabase project, that each account reaches only its own progress photos (rows and
+files), that a signed-out visitor can't call the photo functions, and that a revoked account loses access to its own
+photos. It creates its own throwaway accounts (`probe-a-<random>@example.invalid`, `probe-b-...`, random passwords
+held in memory only) and always deletes them and their files at the end, even when a check fails or the run stops.
+
+It refuses the production project, and any URL that isn't `https://<ref>.supabase.co` (pass `--allow-host <host>`
+only for a local Supabase stack). It needs the Email provider on in staging (Authentication > Sign In / Providers >
+Email), because it signs its accounts in with a password; with it off it prints a FAIL before creating anything.
+
+### Run it
+
+Keys go in environment variables only; paste the secret at a prompt so it stays out of your shell history:
+
+```bash
+read -rs SUPABASE_SECRET_KEY; export SUPABASE_SECRET_KEY
+SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
+  node tools/photos/rls-probe.mjs; echo "exit $?"
+```
+
+Pass: every check line starts with `PASS`, the last line is `cleaned up`, and the exit code is 0. A `FAIL` line (exit 1)
+means stop and report the full output. `CLEANUP FAILED: <user ids>` means delete those users (and their folders in
+Storage > progress-photos) by hand in the staging dashboard. `probe not run: ...` (exit 2) is a setup problem.
+
+### Account deletion check (`--delete-check`)
+
+Checks a preview deployment's `POST /api/account/delete` end to end: it creates one invited account C with 2 photos
+(4 files), calls the endpoint with C's token, then checks with the service role that the files, every photo,
+measurement and consent row, and the Auth user are gone.
+
+```bash
+read -rs SUPABASE_SECRET_KEY; read -rs VERCEL_BYPASS; export SUPABASE_SECRET_KEY VERCEL_BYPASS
+SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
+  PREVIEW_URL=https://<preview>.vercel.app node tools/photos/rls-probe.mjs --delete-check; echo "exit $?"
+```
+
+`VERCEL_BYPASS` is the project's Protection Bypass for Automation secret (leave it empty when Deployment Protection
+is off). Pass: `PASS removed 4 files`, `PASS no rows for C`, `PASS auth user gone`, and the last line `cleaned up`. If
+the preview answers with an HTML page, the probe FAILs naming Vercel Deployment Protection. `tests/rls-probe.test.mjs`
+checks the probe against an in-memory Supabase.
