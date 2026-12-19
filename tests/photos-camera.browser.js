@@ -54,6 +54,65 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
     ok(!(await p.isVisible("dialog.pp-sheet[open]")), "camera > Upload photos: the upload sheet's first button can be activated (Enter closes the sheet)");
     await ctx.close(); }
 
+  // focus is never dropped to the page while the camera is open: the shutter, the countdown, review and 'Use photo'
+  const focusName = (p) => p.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute("data-a") || a.tagName) : "none"; });
+  for (const timer of [0, 3, 10]) {
+    const setTimer = "localStorage.setItem('bm.photo.timer', '" + timer + "')";
+    const { ctx, p, errors } = await H.open(b, Object.assign({ init: setTimer }, PHOTOS));
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2000);
+    await p.focus(".cam-shutter"); await p.keyboard.press("Enter"); await sleep(300);
+    if (timer) {
+      ok(await inCam(p) && await focusName(p) === "cancel", "camera focus (timer " + timer + "): during the countdown, focus is on Cancel inside the camera (" + await focusName(p) + ")");
+      if (timer === 10) {
+        await p.keyboard.press("Escape"); await sleep(200);
+        ok(await p.isVisible(".cam") && !(await p.$(".cam-count")) && await p.evaluate(() => window.BMCamera._state().count === 0), "camera focus (timer 10): Escape during the countdown cancels it");
+        ok(await inCam(p) && await focusName(p) === "shutter", "camera focus (timer 10): after the countdown is cancelled, focus is back on the shutter (" + await focusName(p) + ")");
+        await p.keyboard.press("Escape"); await sleep(300);
+        ok(!(await p.$(".cam")) && await noInert(p), "camera focus (timer 10): a second Escape closes the camera");
+        ok(!errors.length, "camera focus (timer 10): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+        await ctx.close(); continue;
+      }
+      await sleep(timer * 1000 + 600);
+    } else await sleep(600);
+    ok(await p.isVisible(".cam-shot") && await inCam(p) && await focusName(p) === "use", "camera focus (timer " + timer + "): in review, focus is on 'Use photo' inside the camera (" + await focusName(p) + ")");
+    await p.keyboard.press("Enter"); await sleep(150);
+    ok(await inCam(p) && await focusName(p) !== "BODY", "camera focus (timer " + timer + "): after 'Use photo', focus stays inside the camera, never on the page (" + await focusName(p) + ")");
+    await sleep(1500);
+    ok(await focusName(p) === "shutter", "camera focus (timer " + timer + "): once the camera runs again, focus is on the shutter for the next angle (" + await focusName(p) + ")");
+    if (timer === 0) {
+      // focus pushed to the page from script: Tab comes back into the camera, and Escape still closes it
+      await p.evaluate(() => document.activeElement.blur());
+      ok(await focusName(p) === "BODY", "camera keys: (setup) focus is on the page");
+      await p.keyboard.press("Tab"); await sleep(50);
+      ok(await inCam(p), "camera keys: with focus on the page, Tab moves it into the camera");
+      await p.evaluate(() => document.activeElement.blur());
+      await p.keyboard.press("Escape"); await sleep(200);
+      ok(await p.isVisible(".cam-msg") && /Discard 1 photo/.test(await H.text(p, ".cam-msg")), "camera keys: with focus on the page, Escape still reaches the camera (it asks before discarding the photo)");
+      ok(await inCam(p) && await focusName(p) === "keep", "camera keys: the discard question takes focus (Keep)");
+      await p.keyboard.press("Enter"); await sleep(150);
+      ok(!(await p.$(".cam-msg")) && await inCam(p), "camera keys: Keep closes the question and focus stays in the camera");
+    }
+    ok(!errors.length, "camera focus (timer " + timer + "): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close();
+  }
+
+  { // a dialog that already exists (closed) when the camera opens is not made inert, so it works if opened over the camera
+    const { ctx, p, errors } = await H.open(b, PHOTOS);
+    await p.evaluate(() => {
+      const d = document.createElement("dialog"); d.id = "later"; d.innerHTML = '<p>Later</p><button type="button" id="later-b">OK</button>';
+      document.body.appendChild(d); window.__laterClicks = 0;
+      d.querySelector("button").addEventListener("click", () => { window.__laterClicks++; });
+    });
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2000);
+    ok(await p.evaluate(() => !document.getElementById("later").hasAttribute("inert") && document.querySelector("main").hasAttribute("inert")), "camera modal: a closed <dialog> is not made inert (the page behind still is)");
+    await p.evaluate(() => document.getElementById("later").showModal()); await sleep(100);
+    const focused = await p.evaluate(() => { const bt = document.getElementById("later-b"); bt.focus(); return document.activeElement === bt; });
+    ok(focused, "camera modal: a dialog opened over the camera from page script: its button can be focused");
+    let clicked = true; try { await p.click("#later-b", { timeout: 2000 }); } catch (e) { clicked = false; }
+    ok(clicked && await p.evaluate(() => window.__laterClicks === 1), "camera modal: a dialog opened over the camera from page script: its button can be clicked");
+    ok(!errors.length, "camera modal (dialog over it): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
   { // the lines move without dragging
     const { ctx, p } = await H.open(b, PHOTOS);
     await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2000);
