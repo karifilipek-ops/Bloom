@@ -36,6 +36,41 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save, as on the live site. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
+
+Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
+
+## Running the tests
+
+Test dependencies are pinned in the root `package.json` (exact versions, `package-lock.json` committed). Install them once:
+
+```bash
+npm ci
+```
+
+- `npm test`: the Node unit tests (no database, no browser). CI runs them in three time zones (UTC, America/Los_Angeles, Pacific/Auckland).
+- `npm run test:db`: the suites that need a real local Postgres (`psql` and `createdb` on the PATH, or the local `postgres` user when run as root; the usual `PGHOST`, `PGUSER`, `PGPASSWORD` apply). Each suite creates and drops its own throwaway database. Without Postgres they skip, unless `CI`, `REQUIRE_PG` or `REQUIRE_DB` is set: then they fail with "FAIL: Postgres required". static-unit checks that every suite `test:db` runs keeps that guard, and that every SKIP exit under `tests/` comes right after it.
+- `node tests/run-browser.js <shard>`: the Playwright suites of one shard (`members`, `flows`, `tools`, `habits`, `launch`), or `all`. It serves the repo with `python3 -m http.server` on `PORT` (default 8765) and passes `BASE=http://localhost:$PORT` to each suite. `node tests/run-browser.js --list` prints the shards. A single suite can also be run by hand against a server you started: `npm run serve`, then `BASE=http://localhost:8765 node tests/<suite>.browser.js`. No suite hard-codes a port or starts its own server (static-unit checks this), so parallel runs on different ports don't collide.
+- Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
+- The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
+- Logs go to `test-output/` (git-ignored), one file per suite.
+
+### Habits suites
+
+| Where it runs | Suites (under `tests/habits/`) |
+|---|---|
+| `habits` shard (`node tests/run-browser.js habits`) | `browser.test.js` (classic/demo layout), `paging.browser.js` (the real data layer against the 1,000-row cap), `member.browser.js` (the members layout real users see, on the `tests/members-harness.js` stand-in; starts with the stand-in's self-checks), `a11y.browser.js` (axe-core, with the contrast axe leaves undecided measured on screen, and 48 px targets on every Habits view and the page header at 360, 390 and 1280; keyboard focus, reduced motion, screen-reader names; visual fixes waiting for approval are listed in its KNOWN_GAPS). |
+| `npm test` (no database) | `logic.test.js`, `errors.test.js`, `branding.test.js`, `vercel-config.test.js`, `launch-doc.test.js`, `rls-probe.test.mjs`, `health.test.mjs` |
+| `npm run test:db` (Postgres) | `db.test.js` (runs `db.test.sql`, `access.test.sql`, `ops.test.sql`, `delete.test.sql`, `rules.test.sql`, `photos.test.sql`, `xp.test.sql` and `xp2.test.sql` on throwaway databases), `api.test.mjs` (`/api/habits/*` against Postgres, with Web Push faked) |
+
+One suite on its own: `node tests/habits/logic.test.js` (any Node suite), `node tests/habits/db.test.js` (needs Postgres, or it skips), or `npm run serve` and then `BASE=http://localhost:8765 node tests/habits/member.browser.js`. `npm run test:habits` runs logic, db and api together.
+
+CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when a label is added, so labelling a pull request `launch` starts a run) and on pushes to `main` and `claude/**`: static-unit, db on Postgres 15 and 17, the five browser shards and, on pull requests into `main` or labelled `launch`, behind-main. Its last job fails if any of them failed or was cancelled. Only a pull request run into `main` reports that job as `main-checks`, the check the `main` ruleset requires; other runs report it as `main-checks (push)`, `main-checks (workflow_dispatch)` or `main-checks (into <branch>)`, so a green push run can never stand in for a red pull request run on the same commit.
+
+Every test file must be run by CI, or static-unit fails naming it (`tests/ci/list-tests.js`). A `tests/**/*.test.js`, `*.test.mjs` or `*.browser.js` file counts as run only when a CI command starts it with `node`: the `test` script (static-unit), the `test:db` script (db), `tests/ci/static.sh` or `tests/ci/db.sh` themselves, or a shard in `tests/run-browser.js` that ci.yml's browser matrix runs. Other scripts (`test:habits`, `test:photos`, `test:live`) and comments don't count, so add a new test file to `test`, `test:db` or one shard in the same change. The one exception is `tests/live-smoke.browser.js`, which checks the live site: `.github/workflows/ops-watch.yml` runs it, and the guard checks that it does. `node tests/ci/guards.test.js` (also in static-unit) proves each CI guard goes red when the thing it guards is broken.
+
+static-unit also runs `node --check` on every tracked `.js`, `.mjs` and `.cjs` file outside `vendor/` folders (`tests/ci/node-check.sh`), scans every tracked file outside `vendor/` folders, `tests/` included, for private keys and VAPID private keys (`tests/ci/secrets.sh`: a deliberate fake key may only live in a `tests/fixtures/` file listed in `tests/ci/secret-allow.txt`), and fails a workflow that has no top-level `permissions` block, asks for `write-all` or asks for a write scope it is not allowed (`tests/ci/workflow-permissions.sh`).
+
 ## Deploy
 
 Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point it at the repo root with no build command, The live domain is www.bodymath.io (bodymath.io redirects to it).
@@ -134,7 +169,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 
 ## SEO
 
-- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The `trainbloom-calculators.vercel.app` address is marked noindex (vercel.json) so it never competes with the real domain.
+- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The old `trainbloom-calculators.vercel.app` address permanently redirects (308) to the same page on `https://www.bodymath.io` (the first entry in vercel.json's `redirects`), so it never competes with the real domain.
 - Each calculator has its own title, description, share image (`assets/img/og/<page>.png`, 1200x630) and WebApplication + breadcrumb structured data in `<head>`.
 - Pages with an FAQ section (`section.faq`) get FAQPage structured data built from the visible questions by `assets/js/seo-faq.js`, so it always matches the page.
 - Every calculator's results end with a "Next up" card linking to a related calculator.

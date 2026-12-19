@@ -30,7 +30,10 @@ check("the three Coming soon tiles (and only they) are marked data-soon, last in
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];
 const habitTile = home.match(/<a [^>]*data-preview-tile="habit-tracker"[^>]*>/)[0];
 check("weight teaser: nutrition filter, guests only (testers keep the real tool)", /data-c="nutrition"/.test(weightTile) && /data-guests/.test(weightTile));
-check("habit teaser: training filter, shown to everyone (no real Habits entry on this branch)", /data-c="training"/.test(habitTile) && !/data-guests/.test(habitTile));
+check("habit teaser: training filter, not marked data-guests in the page (members.js marks it for whoever gets the Habits tab)", /data-c="training"/.test(habitTile) && !/data-guests/.test(habitTile));
+const membersJs = read("assets/js/members.js");
+check("members.js hides the habit teaser by the Habits tab's rule (drawTabs) and gives it back when the member chrome goes (unshell)",
+  /function drawTabs\(tab, habits\) \{\n\s*habitsTeaser\(habits\);/.test(membersJs) && /function unshell\(\) \{[^}]*habitsTeaser\(false\);/.test(membersJs));
 
 // The same two visibility rules everywhere tiles are shown or hidden.
 const rule = /data-accounts"\) && !window\.BM_ACCOUNTS_ON\) \|\| \(el\.hasAttribute\("data-guests"\) && !!window\.BM_ACCOUNTS_ON\)/;
@@ -43,7 +46,7 @@ for (const t of ["trending-weight-tracker", "habit-tracker"]) {
   const page = read("coming-soon/" + t + "/index.html");
   check(t + ": takes the shared home trip (data-sri-page, .sri-surface, handoff.js) and one sky", /data-sri-page/.test(page) && /class="sri-surface"/.test(page) && /\/assets\/js\/handoff\.js/.test(page) && (page.match(/sri-sky\.js/g) || []).length === 1);
   const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).sort().join(" ");
-  check(t + ": only the trip, fallback and sky scripts (no account, calculator or data logic)", scripts === "/assets/js/handoff.js /coming-soon/teaser-trip.js /supplement-research-index/sri-sky.js");
+  check(t + ": only the trip, fallback, sky and error-monitor scripts (no account, calculator or data logic)", scripts === "/assets/js/handoff.js /assets/js/monitor.js /coming-soon/teaser-trip.js /supplement-research-index/sri-sky.js");
 }
 const weight = read("coming-soon/trending-weight-tracker/index.html");
 check("weight teaser keeps all six WHAT IT DOES rows", (weight.match(/<li>/g) || []).length === 6);

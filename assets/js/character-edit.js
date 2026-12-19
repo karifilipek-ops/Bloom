@@ -10,16 +10,16 @@
     if (!A || !A.enabled) return P.notAvailable(root);
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to customize your character");
+    if (window.BMMembers) window.BMMembers.shell(A, { tab: "profile", back: "/profile/" });
     if (state === "loading") return P.loading(root);
     if (state === "error") {
       root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your character.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
       return;
     }
     var def = C.defs[spec.id];
-    var html = '<p class="pf-back"><a href="/profile/">&#9666; Back to profile</a></p>' +
-      '<h1 class="pf-title">Your character</h1>' +
+    var html = '<h1 class="pf-title mb-title">Edit profile</h1>' +
       '<div class="pf-stage" id="pf-avatar"></div>' +
-      '<label class="pf-label" for="pf-name">Name</label>' +
+      '<label class="pf-label" for="pf-name">Display name</label>' +
       '<input class="pf-text" id="pf-name" maxlength="40" autocomplete="nickname" placeholder="' + esc(A.firstName() || "Your name") + '">' +
       '<div class="pf-label">Character</div><div class="pf-picks" role="radiogroup" aria-label="Character">';
     C.list.forEach(function (id) {
@@ -50,12 +50,12 @@
       }
     });
     html += "</div>" +
-      '<button type="button" class="btn pf-log" data-act="save"' + (saving ? " disabled" : "") + ">" + (saving ? "Saving&hellip;" : "Save character") + "</button>" +
+      '<button type="button" class="btn pf-log" data-act="save"' + (saving ? " disabled" : "") + ">" + (saving ? "Saving&hellip;" : "Save profile") + "</button>" +
       '<p class="pf-err" role="alert" hidden></p>';
     root.innerHTML = html;
     root.querySelector("#pf-name").value = prof.display_name || "";
     if (av) av.stop();
-    av = P.avatar(root.querySelector("#pf-avatar"), spec, 220);
+    av = P.avatar(root.querySelector("#pf-avatar"), spec, window.BMMembers ? 140 : 220);
     var ks = C.fitScales(C.list, 80, 200);               // all three about the same height, still pixel-crisp
     root.querySelectorAll("[data-art]").forEach(function (el) { C.mount(el, { id: el.dataset.art, options: (remembered[el.dataset.art] || {}).options }, { k: ks[el.dataset.art] }); });
     // antenna tips: show the tip itself on its chip
@@ -91,12 +91,12 @@
     var patch = { character: { id: spec.id, options: spec.options, items: spec.items }, display_name: name || null };
     P.saveProfile(A, patch).then(function () {
       saving = false; prof.display_name = patch.display_name; prof.character = patch.character;
-      btn.disabled = false; btn.textContent = "Save character";
+      btn.disabled = false; btn.textContent = "Save profile";
       av.effort(false); av.happy();                       // every save, changed or not
       try { sessionStorage.setItem("bm.characterSaved", "1"); } catch (e) {}   // and again on the profile
       A.toast("Character saved.");
     }).catch(function () {
-      saving = false; btn.disabled = false; btn.textContent = "Save character"; av.effort(false);
+      saving = false; btn.disabled = false; btn.textContent = "Save profile"; av.effort(false);
       var m = root.querySelector(".pf-err"); m.hidden = false; m.textContent = "Couldn't save just now. Try again.";
     });
   }

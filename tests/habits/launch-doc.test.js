@@ -1,0 +1,100 @@
+// The Habits rollout is written down in an order that can be run (H7): the 'Habits rollout' section of
+// docs/launch-runbook.md (the one runbook; docs/habits-launch.md never exists). Also README's Habits suites table (H12).
+//   node tests/habits/launch-doc.test.js
+"use strict";
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, "..", "..");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+
+const file = path.join(ROOT, "docs/launch-runbook.md");
+const doc = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+ok(!!doc, "docs/launch-runbook.md exists");
+ok(!fs.existsSync(path.join(ROOT, "docs/habits-launch.md")), "there is no docs/habits-launch.md (the runbook is the only one)");
+ok(/^\/?docs\/?$/m.test(fs.readFileSync(path.join(ROOT, ".vercelignore"), "utf8")), "docs/ is kept out of deploys (.vercelignore)");
+
+const start = doc.search(/^## Habits rollout\s*$/m);
+ok(start >= 0, "the runbook has a '## Habits rollout' section");
+const rest = start >= 0 ? doc.slice(start + 1) : "";
+const end = rest.search(/^## /m);
+const sec = start >= 0 ? doc.slice(start, end >= 0 ? start + 1 + end : undefined) : "";
+
+// the numbered steps, in order: "N. **Title.** ..." up to the next step or sub-heading
+const steps = [];
+sec.replace(/^(\d+)\. ([\s\S]*?)(?=^\d+\. |^### |(?![\s\S]))/gm, (all, n, body) => { steps.push({ n: +n, body }); return all; });
+ok(steps.length >= 8 && steps.every((s, i) => s.n === i + 1), "numbered steps 1.." + steps.length + " with no gaps");
+const at = (re) => steps.findIndex((s) => re.test(s.body));
+const order = [
+  ["the staging marker and setup-all", /setup-all\.sql/],
+  ["enable pg_cron on production", /pg_cron/],
+  ["the production migrations", /supabase db push/],
+  ["the production environment (HABITS_MODE=live)", /HABITS_MODE=live/],
+  ["the launch deploy", /launch deploy/i],
+  ["/api/health", /\/api\/health/],
+  ["mode='testers'", /mode='testers'/],
+  ["privacy sign-off", /sign-off/i],
+  ["mode='everyone'", /mode='everyone'/],
+];
+const idx = order.map(([name, re]) => [name, at(re)]);
+ok(idx.every(([, i]) => i >= 0), "every stage is a step: " + idx.map(([n, i]) => n + "=" + (i + 1)).join(", "));
+ok(idx.every(([, i], k) => k === 0 || i >= idx[k - 1][1]), "the stages come in the rollout order");
+const mig = at(/supabase db push/);
+{
+  // the marker order is Phase 3's: L7.6 marker bootstrap first, L7.5 db push, then L7.6b ops_cron_enable.sql
+  const b = mig >= 0 ? steps[mig].body : "";
+  const i6 = b.indexOf("[L7.6]"), i5 = b.indexOf("[L7.5]"), i6b = b.indexOf("[L7.6b]"), push = b.indexOf("supabase db push");
+  ok(/Phase 3/.test(b) && i6 >= 0 && i5 > i6 && push > i6 && i6b > i5 && /ops_cron_enable\.sql/.test(b.slice(i5)) && /marker bootstrap FIRST/.test(b),
+    "the migrations step follows Phase 3's order: the marker bootstrap first (L7.6), then supabase db push (L7.5), then ops_cron_enable.sql (L7.6b)");
+}
+ok(steps.slice(0, mig).every((s) => !/values \(true,'production'\)/.test(s.body)), "no production marker before the migrations");
+{
+  // the migrations step names every Habits file in supabase/migrations (the production list)
+  const files = fs.readdirSync(path.join(ROOT, "supabase/migrations")).filter((f) => /_habits(_[a-z_]+)?\.sql$/.test(f)).sort();
+  const b = mig >= 0 ? steps[mig].body.replace(/\s+/g, " ") : "", missing = files.filter((f) => !b.includes(f) &&
+    !(f > files[0] && f <= "20261220000900_habits_ops.sql" && b.includes(files[0] + " through 20261220000900_habits_ops.sql")));
+  ok(files.length >= 6 && !missing.length, "the migrations step names every Habits migration (" + files.length + " files" + (missing.length ? "; missing " + missing.join(", ") : "") + ")");
+}
+const launch = at(/launch deploy/i), testers = at(/mode='testers'/), everyone = at(/mode='everyone'/);
+ok(launch >= 0 && testers > launch, "the launch deploy comes before mode='testers'");
+ok(launch >= 0 && /mode still `off`|mode is still 'off'|still `off`/.test(steps[launch].body), "the launch deploy ships while the database mode is still off");
+for (const [name, i] of [["launch deploy", launch], ["testers", testers]]) {
+  const b = i >= 0 ? steps[i].body : "";
+  ok(/signed out/i.test(b) && /signed in/i.test(b), "the " + name + " checks name both signed-out and signed-in checks");
+}
+ok(launch >= 0 && /tests\/merge-guard\.test\.js/.test(steps[launch].body) && /LAUNCHED/.test(steps[launch].body) && /tests\/habits\/vercel-config\.test\.js/.test(steps[launch].body) && /same deploy PR/.test(steps[launch].body),
+  "the launch deploy changes tests/merge-guard.test.js's expected /habits rules and flips LAUNCHED in tests/habits/vercel-config.test.js in the same deploy PR");
+ok(launch >= 0 && /Habits isn.t available right now\./.test(steps[launch].body) && /\/habits\/demo\/ redirects to \/habits\//.test(steps[launch].body), "launch-deploy pass: 'Habits isn’t available right now.' and the demo redirect");
+ok(testers >= 0 && /Habits is open to a small group of testers right now\./.test(steps[testers].body) && /Habits isn.t on for this account yet/.test(steps[testers].body), "testers pass: the signed-out and non-tester copy");
+ok(everyone === steps.length - 1 && /no deploy/i.test(steps[everyone].body), "mode='everyone' is the last step and says no deploy");
+
+{
+  // staging answers 503 on /api/health until setup-all.sql is re-run (S9a): written down so it isn't read as a failure
+  const stg = steps.findIndex((x) => /setup-all\.sql/.test(x.body));
+  ok(stg >= 0 && /staging health check \(`GET` on staging's `api\/health`\) answers 503/.test(steps[stg].body) && /habit_ops_status\(\)/.test(steps[stg].body) && /not a failure/.test(steps[stg].body),
+    "the staging setup step says staging /api/health answers 503 (habit_ops_status missing) until setup-all.sql runs, and that it isn't a failure");
+  const readme = fs.readFileSync(path.join(ROOT, "supabase/staging/README.md"), "utf8");
+  ok(/S9a/.test(readme) && /`GET \/api\/health` answers \*\*503\*\*/.test(readme) && /habit_ops_status\(\)/.test(readme) && /not a failure/.test(readme),
+    "supabase/staging/README.md says the same (503 until Tony re-runs setup-all.sql, S9a)");
+  const ops = fs.readFileSync(path.join(ROOT, "docs/ops.md"), "utf8");
+  ok(/S9a\), staging `GET \/api\/health` answers 503/.test(ops) && /not a failure/.test(ops), "docs/ops.md's staging line says the same");
+}
+
+console.log("names");
+ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/health and OPS_HEALTH_SECRET");
+ok(!new RegExp("HABITS_HEALTH_SECRET|bm_" + "environment|/api/habits/health").test(sec), "never HABITS_HEALTH_SECRET, the old public marker table or /api/habits/health");
+ok(/SUPABASE_URL/.test(sec) && /SUPABASE_SECRET_KEY/.test(sec), "the production credentials use the shared SUPABASE_* names");
+ok(/### Kill switch/.test(sec) && /update habit_config set mode='off'/.test(sec) && /5 minutes/.test(sec) && /new tab/.test(sec), "the kill switch: mode='off', the 5-minute bound, a new tab");
+
+console.log("README");
+{
+  // README's 'Habits suites' table: the habits shard row names exactly the suites tests/run-browser.js runs in that shard
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const rowLine = (readme.match(/^\| `habits` shard[^\n]*$/m) || [""])[0];
+  const shard = JSON.parse(require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tests/run-browser.js"), "--list"], { encoding: "utf8" })).habits || [];
+  const named = [...rowLine.matchAll(/`([\w.-]+\.(?:browser|test)\.js)`/g)].map((m) => "tests/habits/" + m[1]).sort();
+  ok(shard.length >= 4 && JSON.stringify(named) === JSON.stringify([...shard].sort()) && !/joins this shard/.test(rowLine),
+    "README's habits shard row names exactly the shard's suites: " + named.map((f) => f.replace(/^.*\//, "")).join(", ") + (JSON.stringify(named) === JSON.stringify([...shard].sort()) ? "" : " (the shard: " + shard.join(", ") + ")"));
+}
+
+console.log("\n" + pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);
