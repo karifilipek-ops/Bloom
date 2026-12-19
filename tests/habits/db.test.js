@@ -546,7 +546,7 @@ try {
   const NDB = DB + "_phn";
   asPg(["createdb", NDB]);
   try {
-    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_members\.sql$/.test(f))));
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_members\.sql$/.test(f) && f <= PHOTO_MIGRATION)));
     const none = asPg(["psql", "-tAX", NDB, "-c", "select to_regnamespace('bm_private') is null and to_regclass('public.progress_photos') is not null and to_regclass('public.photo_consents') is not null"]).trim();
     out += (none === "t" ? "t" : "f") + "|photos: the migration applies with no bm_private schema (the guarded consent attach is skipped)\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], `create schema bm_private;

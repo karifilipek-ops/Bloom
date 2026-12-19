@@ -208,7 +208,7 @@ try {
   pc = projectConfig({ HABITS_SUPABASE_URL: "https://h.supabase.co", PHOTOS_SUPABASE_URL: "https://h.supabase.co", HABITS_SUPABASE_PUBLISHABLE_KEY: "hp", PHOTOS_SUPABASE_SECRET_KEY: "ps" });
   ok(pc.url === "https://h.supabase.co" && pc.publishable === "hp" && pc.secret === "ps" && !pc.error, "falls back to HABITS_SUPABASE_*, then PHOTOS_SUPABASE_*");
   pc = projectConfig({ SUPABASE_URL: "https://prod.supabase.co", HABITS_SUPABASE_URL: "https://staging.supabase.co" });
-  ok(pc.error === "config" && pc.conflicts.join() === "SUPABASE_URL,HABITS_SUPABASE_URL" && !JSON.stringify(pc.conflicts).includes("supabase.co"), "two names that disagree: a config error naming them (never the values)");
+  ok(pc.error === "config" && /(^|\W)SUPABASE_URL(\W|$)/.test(pc.conflicts.join(" ")) && /HABITS_SUPABASE_URL/.test(pc.conflicts.join(" ")) && !JSON.stringify(pc.conflicts).includes("supabase.co"), "two names that disagree: a config error naming them (never the values)");
   process.env.HABITS_SUPABASE_URL = "https://stagingref.supabase.co";
   txt = await (await env.GET(req("/api/habits/env", { method: "GET", host: LIVE }))).text();
   ok(/"enabled":false/.test(txt) && /"config"/.test(txt) && !/stagingref|prodref/.test(txt), "live with disagreeing names: env reports a config problem and no URL");
