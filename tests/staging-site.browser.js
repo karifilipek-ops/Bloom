@@ -88,8 +88,8 @@ async function setup(b, o = {}) {
     }
     // o.shell: this tab was just on a member screen (members.js's bm.mbShell, for the signed-in account), on every page
     if (shell) sessionStorage.setItem("bm.mbShell", JSON.stringify({ uid, n: 3 }));
-    // <html>'s classes in the page's first frame
-    requestAnimationFrame(() => { window.__firstClasses = document.documentElement.className; });
+    // <html>'s classes and the members tab bar in the page's first frame
+    requestAnimationFrame(() => { window.__firstClasses = document.documentElement.className; window.__firstTabs = !!document.querySelector("nav.mb-tabs"); });
   }, { s: session, signed: o.signedIn !== false, stale: !!o.stale, shell: !!o.shell, uid: UID });
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, reqs, errors, stgDb, prodDb, envAsked };
@@ -128,6 +128,7 @@ const watchToasts = (p) => p.evaluate(() => {
     const tile = page.locator('a.tile[href="/trending-weight-tracker/"]');
     const hiddenNow = (await tile.count()) === 0 || ((await tile.evaluate((e) => e.hidden)) && !(await tile.isVisible()));
     ok(hiddenNow, label + ": the Trending Weight tile is hidden after bm:auth-ready");
+    ok(await page.isVisible('a.tile[data-preview-tile="trending-weight-tracker"]'), label + ": its Coming soon teaser shows from the start, as on the live site");
     let stays = true;
     for (const f of ["nutrition", "training", "all"]) {
       await page.click(`.tab[data-f="${f}"]`, { force: true }).catch(() => {}); await sleep(250);
@@ -150,9 +151,11 @@ const watchToasts = (p) => p.evaluate(() => {
       await page.goto(BASE + p); await sleep(600);
       await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
       await sleep(500);
-      const st = await page.evaluate(() => ({ first: window.__firstClasses || "", now: document.documentElement.className }));
-      ok(/\bmb-pre\b/.test(st.first), `${label} ${p}: the member shell put mb-pre on the first frame (${st.first || "none"})`);
+      const st = await page.evaluate(() => ({ first: window.__firstClasses || "", now: document.documentElement.className, firstTabs: window.__firstTabs,
+        tabs: !!document.querySelector("nav.mb-tabs"), gear: !!document.querySelector(".mb-gear, .mb-hbtn") }));
+      ok(/\bmb-pre\b/.test(st.first) && st.firstTabs, `${label} ${p}: the member shell put mb-pre and the tab bar on the first frame (${st.first || "none"})`);
       ok(!/\bmb-(on|pre)\b/.test(st.now), `${label} ${p}: after bm:auth-ready <html> has neither mb-on nor mb-pre (${st.now || "none"})`);
+      ok(!st.tabs && !st.gear, `${label} ${p}: the members tab bar and the settings button are gone too` + (st.tabs || st.gear ? " (tabs " + st.tabs + ", settings " + st.gear + ")" : ""));
     }
   }
   { const { ctx, page, reqs, errors } = await setup(b, { env: false, shell: true });
@@ -174,6 +177,17 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(!reqs.length, "…zero Supabase requests at all");
     await shellTakenBack(page, "…a tab with a member shell,");
     await homeHidesTracker(page, "…home");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // the same with members.js not loading: layout.js alone takes the member classes back
+    const { ctx, page, errors } = await setup(b, { env: 404, shell: true });
+    await ctx.route("**/assets/js/members.js", (r) => r.abort());
+    await page.goto(BASE + "/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    const st = await page.evaluate(() => ({ first: window.__firstClasses || "", now: document.documentElement.className, members: !!window.BMMembers }));
+    ok(!st.members && /\bmb-pre\b/.test(st.first), "…members.js blocked, home: the member shell still put mb-pre on the first frame (" + (st.first || "none") + ")");
+    ok(!/\bmb-(on|pre)\b/.test(st.now), "…members.js blocked, home: after bm:auth-ready <html> has neither mb-on nor mb-pre (" + (st.now || "none") + ")");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, errors } = await setup(b, { shell: true });   // the staging database: the member shell stays

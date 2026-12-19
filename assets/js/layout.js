@@ -70,8 +70,13 @@
     if (window.BMAuth && window.BMAuth.enabled) return;
     window.BM_ACCOUNTS_ON = false;
     document.querySelectorAll("[data-accounts]").forEach(function (el) { el.hidden = true; });
+    // the Coming soon teasers hidden for testers (data-guests) are back at once, as on the live site (home's filter)
+    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
+    document.querySelectorAll("[data-guests]").forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
     document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
     document.documentElement.classList.remove("mb-on", "mb-pre");
+    // and what members.js drew from the first frame (the tab bar, the settings button), with this tab's member shell
+    if (window.BMMembers && window.BMMembers.unshell) window.BMMembers.unshell();
   }, { once: true });
   function loadAuth() {
     var au = document.createElement("script");
