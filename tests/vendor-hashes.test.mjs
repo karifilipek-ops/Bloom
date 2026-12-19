@@ -37,8 +37,9 @@ for (const f of ["LICENSE", ...vendored]) {
   ok(sums.has(f) && existsSync(p) && sha(p) === sums.get(f), f + " matches SHA256SUMS");
 }
 for (const f of sums.keys()) ok(existsSync(path.join(DIR, f)), "listed file is present: " + f);
-const extra = vendored.filter((f) => !sums.has(f));
-ok(extra.length === 0, "no file in " + VER + "/ that SHA256SUMS doesn't list (" + extra.join(", ") + ")");
+const everything = existsSync(DIR) ? walk(DIR).filter((f) => f !== "SHA256SUMS" && f !== "README.md") : [];
+const extra = everything.filter((f) => !sums.has(f));
+ok(extra.length === 0, "no file anywhere under assets/vendor/mediapipe that SHA256SUMS doesn't list (README.md and SHA256SUMS aside) (" + extra.join(", ") + ")");
 ok(vendored.every((f) => statSync(path.join(DIR, f)).size > 0), "no vendored file is empty");
 
 console.log("2. Licences");

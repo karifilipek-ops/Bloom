@@ -76,7 +76,12 @@ const withGlobal = Object.assign({}, config, { headers: [{ source: "/(.*)", head
   const hs = resolved("/progress-photos/", withGlobal);
   ok(one(hs, "Referrer-Policy") === "same-origin" && one(hs, "Permissions-Policy") === PP && all(hs, "Content-Security-Policy").length === 1 && /frame-ancestors 'none'/.test(one(hs, "Content-Security-Policy")),
     "with a site-wide '/(.*)' block first: /progress-photos/ still resolves to Referrer-Policy same-origin, one Permissions-Policy and one enforced CSP");
-  ok(one(hs, "Content-Security-Policy-Report-Only") === "frame-ancestors 'none'; report-uri /api/monitor/csp; report-to csp", "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden");
+  // the site-wide report-only policy (X5's global rule, once it is in vercel.json) reaches /progress-photos/ unchanged:
+  // the photo rules never set or override that key
+  const real = (config.headers || []).find((r) => r.source === "/(.*)" && !r.has && (r.headers || []).some((h) => h.key === "Content-Security-Policy-Report-Only"));
+  const want = real ? real.headers.find((h) => h.key === "Content-Security-Policy-Report-Only").value : "frame-ancestors 'none'; report-uri /api/monitor/csp; report-to csp";
+  const got = real ? one(resolved("/progress-photos/"), "Content-Security-Policy-Report-Only") : one(hs, "Content-Security-Policy-Report-Only");
+  ok(got === want, "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden" + (real ? " (the real global rule)" : ""));
 }
 
 // the resolver itself (tests/serve-vercel.js): later same-key values win, keys case-insensitive, has: host honoured

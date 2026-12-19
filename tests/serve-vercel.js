@@ -32,7 +32,7 @@ const TYPES = {
 // a source pattern -> { re, keys }, compiled once
 const cache = new Map();
 function compile(source) {
-  if (!cache.has(source)) { const keys = []; cache.set(source, { re: pathToRegexp(source, keys), keys }); }
+  if (!cache.has(source)) { const keys = []; cache.set(source, { re: pathToRegexp(source, keys, { strict: true, sensitive: true }), keys }); /* as Vercel compiles sources: '/a' doesn't match '/a/', and case counts */ }
   return cache.get(source);
 }
 function matchSource(source, pathname) {

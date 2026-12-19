@@ -40,7 +40,11 @@ async function pick(p, files) {
 const WATCH = () => {
   window.__cspv = [];
   window.addEventListener("securitypolicyviolation", (e) => {
-    window.__cspv.push({ directive: e.effectiveDirective || e.violatedDirective, blocked: e.blockedURI, source: (e.sourceFile || "") + ":" + e.lineNumber, sample: e.sample || "" });
+    // the site-wide report-only policy (Cross's) names the real Supabase projects, not this test's stand-in host, so
+    // its reports about the stand-in are an artefact of the test; every enforced violation, and every other
+    // report-only one, counts
+    if (e.disposition === "report" && /^https:\/\/stagingtestref\.supabase\.co\//.test(e.blockedURI || "")) return;
+    window.__cspv.push({ directive: e.effectiveDirective || e.violatedDirective, blocked: e.blockedURI, source: (e.sourceFile || "") + ":" + e.lineNumber, sample: e.sample || "", disposition: e.disposition });
   }, true);
 };
 

@@ -213,7 +213,7 @@
   // = + - or @ gets a leading apostrophe so a spreadsheet never runs it as a formula.
   function csvCell(v) {
     var s = v == null ? "" : String(v);
-    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;          // a spreadsheet would read these as a formula
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function csvText(rows) {

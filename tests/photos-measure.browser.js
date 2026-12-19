@@ -175,7 +175,8 @@ async function healthSheet(p) {
   { const ms = [{ kind: "waist", method: "+SUM(1,1)", measured_on: iso(6), value: 34, unit: "in" },
       { kind: "hips", method: "-1+2", measured_on: iso(5), value: 40, unit: "in" },
       { kind: "chest", method: "@cmd", measured_on: iso(4), value: 41, unit: "in" },
-      { kind: "thigh", method: "mid_relaxed", side: "right", measured_on: iso(3), value: "-15", unit: "in" }];
+      { kind: "thigh", method: "mid_relaxed", side: "right", measured_on: iso(3), value: "-15", unit: "in" },
+      { kind: "arm", side: "left", method: "\t=HYPERLINK(1)", measured_on: iso(2), value: 15, unit: "in" }];
     const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN));
     await p.click('[data-act="history"]'); await sleep(200);
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click(".ms-csv")]);
@@ -184,6 +185,7 @@ async function healthSheet(p) {
     ok(lines[2] === iso(5) + ",hips,,'-1+2,40,in", "CSV: a method cell starting with '-' gets a leading apostrophe (" + lines[2] + ")");
     ok(lines[3] === iso(4) + ",chest,,'@cmd,41,in", "CSV: a method cell starting with '@' gets a leading apostrophe (" + lines[3] + ")");
     ok(lines[4] === iso(3) + ",thigh,right,mid_relaxed,'-15,in", "CSV: a value cell starting with '-' gets a leading apostrophe (" + lines[4] + ")");
+    ok(lines[5] === iso(2) + ",arm,left,'\t=HYPERLINK(1),15,in", "CSV: a cell starting with a tab gets a leading apostrophe (" + JSON.stringify(lines[5]) + ")");
     ok(!errors.length, "CSV (formula prefixes): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
