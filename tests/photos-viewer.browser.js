@@ -66,6 +66,78 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     await ctx.close();
   }
 
+  // ---------- every action in the viewer, its menu and Compare: focus on the control or the fallback, never BODY ----------
+  {
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    const lost = [];
+    // press key on sel, then check where focus is: want(a) for the expected place; BODY is always a failure
+    const step = async (name, sel, key, want) => {
+      await p.focus(sel); await p.keyboard.press(key || "Enter"); await sleep(350);
+      const a = await active(p);
+      if (a.tag === "BODY" || !want(a)) lost.push(name + " -> " + a.tag + " " + (a.act || "") + " " + (a.v || "") + " " + a.text.slice(0, 24));
+      return a;
+    };
+    await step("thumbnail Enter", '.pp-th[data-id="s1"]', "Enter", (a) => a.act === "pick" && a.pressed === "true");
+    await step("thumbnail Space", '.pp-th[data-id="s2"]', "Space", (a) => a.act === "pick" && a.pressed === "true");
+    await step("angle Side", '[data-act="angle"][data-v="side"]', "Enter", (a) => a.act === "angle" && a.v === "side");
+    await step("menu opens", ".pp-more", "Enter", (a) => a.inDialog);
+    await p.keyboard.press("Escape"); await sleep(300);
+    let a = await active(p); if (a.act !== "menu") lost.push("menu Escape -> " + a.tag + " " + (a.act || ""));
+    for (const [m, title] of [["m-date", "Edit date"], ["m-del-photo", "Delete this photo?"], ["m-del-session", "Delete these photos?"]]) {
+      await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+      await step("menu > " + m, '[data-act="' + m + '"]', "Enter", (x) => x.inDialog && x.tag === "H2" && x.text === title);
+      await p.keyboard.press("Escape"); await sleep(300);
+      a = await active(p); if (a.act !== "menu") lost.push(m + " Escape -> " + a.tag + " " + (a.act || ""));
+    }
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Replace", '[data-act="m-replace"]', "Enter", (x) => x.inDialog && x.tag === "BUTTON");
+    await p.keyboard.press("Escape"); await sleep(300);
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Adjust", '[data-act="m-adjust"]', "Enter", (x) => x.inDialog);
+    await step("Adjust > Save", '[data-act="adj-save"]', "Enter", (x) => x.act === "menu");
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Adjust", '[data-act="m-adjust"]', "Enter", (x) => x.inDialog);
+    await step("Adjust > Close", '.pp-sheet [data-act="sclose"]', "Enter", (x) => x.act === "menu");
+    await step("Compare", '[data-act="compare"]', "Enter", (x) => x.tag === "H1" && x.text === "Compare");
+    await step("compare angle", '[data-act="cangle"][data-v="front"]', "Enter", (x) => x.act === "cangle" && x.v === "front" && x.pressed === "true");
+    await step("compare slot", '[data-act="cslot"][data-v="a"]', "Enter", (x) => x.act === "cslot" && x.v === "a" && x.pressed === "true");
+    await step("compare pick", '.pp-th[data-id="s2"]', "Enter", (x) => x.act === "cpick" && x.pressed === "true");
+    await step("compare pick (swap)", '.pp-th[data-id="s3"]', "Enter", (x) => x.act === "cpick" && x.pressed === "true");
+    await step("divider", ".pp-div", "ArrowLeft", (x) => x.label && /^Divider between /.test(x.label));
+    await step("divider End", ".pp-div", "End", (x) => x.label && /^Divider between /.test(x.label));
+    await step("compare scrubber", "[data-scrub]", "ArrowLeft", (x) => x.scrub);
+    await step("Back", '[data-act="view"]', "Enter", (x) => x.act === "compare");
+    ok(!lost.length, "keyboard walk: every action in the viewer, its menu sheets and Compare leaves focus on its control or the defined fallback, never BODY " + JSON.stringify(lost));
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Edit date", '[data-act="m-date"]', "Enter", (x) => x.tag === "H2");
+    await p.fill('input[name="pp-date"]', H.iso(5)); await p.dispatchEvent('input[name="pp-date"]', "change");
+    a = await step("Save date", '[data-act="date-save"]', "Enter", (x) => x.act === "menu");
+    const toast1 = await p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.getAttribute("role") + " " + t.textContent; });
+    ok(a.act === "menu" && toast1 === "status Date changed.", "keyboard walk: Save date closes the sheet with focus on the photo's menu button, and a status says 'Date changed.' [" + toast1 + "]");
+    await step("menu", ".pp-more", "Enter", (x) => x.inDialog);
+    await step("menu > Delete photo", '[data-act="m-del-photo"]', "Enter", (x) => x.tag === "H2");
+    a = await step("Delete", '[data-act="del-yes"]', "Enter", (x) => x.act === "menu");
+    const toast2 = await p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.getAttribute("role") + " " + t.textContent; });
+    ok(a.act === "menu" && toast2 === "status Deleted.", "keyboard walk: Delete closes the sheet with focus on the photo's menu button, and a status says 'Deleted.' [" + toast2 + "]");
+    ok(!lost.length, "keyboard walk: Save date and Delete never drop focus to BODY " + JSON.stringify(lost));
+    ok(!errors.length, "keyboard walk: no page errors " + JSON.stringify(errors));
+    await ctx.close();
+  }
+
+  // ---------- the upload sheet's question: announced from its message, not the box with its buttons ----------
+  {
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="upload"]'); await sleep(250);
+    await p.setInputFiles("input[data-files]", [H.FIX + "/fig0.jpg"]);
+    await p.waitForFunction(() => document.querySelector(".pp-ui") && !document.querySelector(".pp-ui.reading"), null, { timeout: 8000 }).catch(() => {});
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(250);
+    const asked = await p.$(".pp-sheet .ms-ask");
+    const alertP = await p.evaluate(() => { const e = document.querySelector(".pp-sheet .ms-ask [role=alert]"); return e ? e.tagName + " " + e.textContent : ""; });
+    ok(!!asked && alertP === "P Close without saving these photos?", "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons) [" + alertP + "]");
+    ok(!errors.length, "live: no page errors " + JSON.stringify(errors));
+    await ctx.close();
+  }
+
   // ---------- focus safety and the 8-minute link refresh (page clock) ----------
   {
     let bodies = null, ttls = null;
@@ -206,6 +278,47 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     const toSave = await tabTo(p, () => document.activeElement.dataset.act === "adj-save", 12);
     await p.keyboard.press("Enter"); await sleep(500);
     ok(toAdj && toRight && toSave && stay.label === "Move photo right" && Math.abs(row().adjust.x - 0.1) < 1e-9, "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button [" + JSON.stringify(row().adjust) + "]");
+    // Escape closes Adjust (a non-modal dialog, so the browser sends it no 'cancel'): the unsaved steps are dropped and
+    // focus goes to the photo's menu button, never BODY; also with focus on the page behind it
+    const tr = () => p.$eval(".pp-viewer .pp-frame .pp-img", (i) => i.style.transform);
+    const saved = await tr();
+    await p.focus(".pp-more"); await p.keyboard.press("Enter"); await sleep(250);
+    await tabTo(p, () => document.activeElement.dataset.act === "m-adjust", 12); await p.keyboard.press("Enter"); await sleep(300);
+    await tabTo(p, () => document.activeElement.getAttribute("aria-label") === "Move photo right", 12);
+    await p.keyboard.press("Enter"); await p.keyboard.press("Enter"); await sleep(50);
+    const moved = await tr();
+    await p.keyboard.press("Escape"); await sleep(300);
+    const e1 = { open: await p.evaluate(() => !!document.querySelector("dialog.pp-sheet[open]")), a: await active(p), tr: await tr() };
+    ok(moved !== saved && !e1.open && e1.tr === saved && Math.abs(row().adjust.x - 0.1) < 1e-9, "adjust: Escape in the sheet closes it and drops the unsaved steps [" + JSON.stringify({ moved, saved, after: e1.tr }) + "]");
+    ok(e1.a.act === "menu" && e1.a.tag !== "BODY", "adjust: after Escape focus is on the photo's menu button, never BODY [" + e1.a.tag + " " + e1.a.act + "]");
+    await p.keyboard.press("Enter"); await sleep(250);
+    await tabTo(p, () => document.activeElement.dataset.act === "m-adjust", 12); await p.keyboard.press("Enter"); await sleep(300);
+    await p.focus('[data-act="angle"][data-v="front"]'); await p.keyboard.press("Escape"); await sleep(300);
+    const e2 = { open: await p.evaluate(() => !!document.querySelector("dialog.pp-sheet[open]")), a: await active(p) };
+    ok(!e2.open && e2.a.act === "angle" && e2.a.v === "front", "adjust: Escape with focus on the page behind it closes it too, and focus stays where it was [" + e2.a.tag + " " + e2.a.act + "]");
+    await ctx.close();
+  }
+
+  // ---------- every drag has a single-pointer alternative (WCAG 2.5.7) ----------
+  // Adjust's Position buttons and the camera's line buttons are tested above and in photos-camera; here, the two
+  // remaining drags: one tap on the comparison sets the divider there, and one tap on the scrubber picks that date.
+  {
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    const before = await p.$eval("[data-scrub]", (r) => r.value);
+    await p.$eval("[data-scrub]", (r) => r.scrollIntoView({ block: "center" }));
+    const sb = await (await p.$("[data-scrub]")).boundingBox();
+    await p.mouse.click(sb.x + 4, sb.y + sb.height / 2); await sleep(400);
+    const scr = await p.evaluate(() => ({ v: document.querySelector("[data-scrub]").value, pressed: [...document.querySelectorAll('.pp-th[aria-pressed="true"]')].map((x) => x.dataset.id) }));
+    ok(before === "2" && scr.v === "0" && scr.pressed.join() === "s1", "drag alternative: one tap at the scrubber's start (no drag) picks the earliest date [" + before + " -> " + scr.v + ", " + scr.pressed + "]");
+    await p.click('[data-act="compare"]'); await sleep(600);
+    await p.$eval(".pp-wipe", (w) => w.scrollIntoView({ block: "center" }));
+    const fr = await (await p.$(".pp-wipe")).boundingBox();
+    await p.mouse.click(fr.x + fr.width * 0.25, fr.y + fr.height * 0.5); await sleep(200);
+    const v1 = +(await p.getAttribute(".pp-div", "aria-valuenow"));
+    await p.mouse.click(fr.x + fr.width * 0.7, fr.y + fr.height * 0.3); await sleep(200);
+    const v2 = +(await p.getAttribute(".pp-div", "aria-valuenow"));
+    ok(Math.abs(v1 - 25) <= 1 && Math.abs(v2 - 70) <= 1, "drag alternative: one tap on the comparison (no drag) moves the divider to that point [" + v1 + ", " + v2 + "]");
+    ok(!errors.length, "drag alternative: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
 

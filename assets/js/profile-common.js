@@ -113,7 +113,8 @@
   // Keeps keyboard focus across a re-render of container (CONTRACTS C25: the one shared helper; the Habits app has its
   // own). Before fn: if focus is inside container (and isn't container itself), remember the focused element's key.
   // After fn: if focus wasn't inside, do nothing (focus in a dialog, the camera or the page stays where it is).
-  // Otherwise focus the element with the same key; if it's gone, [data-focus-fallback], else the view's h1.
+  // Otherwise focus the element with the same key; if it's gone or now disabled (a Save button while it saves), the
+  // [data-focus-fallback], else the view's h1 (a fallback or h1 that isn't focusable by itself gets tabindex=-1 first).
   // Keys: data-act plus the FOCUS_KEYS present, data-opt/data-slot plus data-val, else id, else name (+ value).
   var FOCUS_KEYS = ["data-v", "data-id", "data-i", "data-scrub", "data-unit", "data-filter", "data-hist", "data-res", "data-char"];
   function attrSel(name, v) { return "[" + name + '="' + String(v).replace(/["\\]/g, "\\$&") + '"]'; }
@@ -147,9 +148,10 @@
     if (!inside) return out;
     var el = null;
     try { el = key ? container.querySelector(key) : null; } catch (e) { el = null; }
+    if (el && el.disabled) el = null;                     // a disabled control can't hold focus: it would drop to the page
     if (!el) el = container.querySelector("[data-focus-fallback]") || container.querySelector("h1");
     if (el) {
-      if (el.tagName === "H1" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      if (el.tabIndex < 0 && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
       try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
     }
     return out;
