@@ -16,6 +16,7 @@
   var B = window.BMBody, P = window.BMProfile, esc = P.esc;
   var KEY = "bm.measure.v1";
   var dlg = null, A = null, S = null;
+  var IN_APP_DL = "Open this page in Safari or Chrome to download.";   // the approved in-app download line
 
   function prefs() { try { return JSON.parse(localStorage.getItem(KEY) || "null") || {}; } catch (e) { return {}; } }
   function savePrefs() { try { localStorage.setItem(KEY, JSON.stringify(S.pref)); } catch (e) {} }
@@ -28,7 +29,7 @@
     A = auth;
     var p = prefs();
     S = { view: "log", loading: true, rows: [], weights: [], wi: null, draft: {}, date: today(), helpOpen: {}, tipsOpen: false, ask: null,
-      saving: false, err: "", status: "", detail: null, edit: null, confirmDel: null, from: null, to: null,
+      saving: false, err: "", status: "", dl: "", detail: null, edit: null, confirmDel: null, from: null, to: null,
       pref: { fields: Array.isArray(p.fields) && p.fields.length ? p.fields.filter(function (k) { return B.BY[k]; }) : B.FIELDS.map(function (f) { return f.kind; }),
               side: p.side === "left" ? "left" : "right", unit: p.unit === "cm" ? "cm" : p.unit === "in" ? "in" : null, intro: !!p.intro } };
     if (!dlg) build();
@@ -131,7 +132,7 @@
       case "tips": S.tipsOpen = !S.tipsOpen; render(); return;
       case "intro-ok": S.pref.intro = true; S.tipsOpen = false; savePrefs(); render(); return;
       case "choose": S.view = "choose"; render(); return;
-      case "history": S.view = "history"; render(); return;
+      case "history": S.view = "history"; S.dl = ""; render(); return;
       case "back": S.view = S.view === "detail" ? "history" : "log"; S.edit = null; S.confirmDel = null; render(); return;
       case "detail": S.view = "detail"; S.detail = b.dataset.k; S.from = null; S.to = null; S.edit = null; S.confirmDel = null; render(); return;
       case "edit": { var r = rowById(b.dataset.id); S.edit = { id: r.id, value: String(B.round1(shown(r))) }; S.edit.orig = S.edit.value; S.confirmDel = null; render(); var i = dlg.querySelector("input[name=ms-edit]"); if (i) i.focus(); return; }
@@ -240,7 +241,8 @@
       var l = last(f.kind), n = S.rows.filter(function (r) { return B.sameWay(r, f.kind, S.pref.side); }).length;
       return '<li><button type="button" class="ms-item" data-act="detail" data-k="' + f.kind + '" data-v="' + f.kind + '"><span><b>' + esc(fieldName(f)) + "</b><small>" +
         (l ? esc(B.fmt(shown(l)) + " " + S.pref.unit + " · " + day(l.measured_on) + " · " + n + (n === 1 ? " reading" : " readings")) : "None taken this way yet") + "</small></span><span aria-hidden=\"true\">&rsaquo;</span></button></li>";
-    }).join("") + "</ul>" + '<p class="ms-foot"><button type="button" class="ms-link ms-csv" data-act="csv">Download CSV</button></p>';
+    }).join("") + "</ul>" + '<p class="ms-foot"><button type="button" class="ms-link ms-csv" data-act="csv">Download CSV</button></p>' +
+      (A && A.inApp ? '<p class="ms-status ms-dlst" role="status">' + esc(S.dl || "") + "</p>" : "");   // in-app browsers only (downloadCsv)
   }
 
   // ---------- export ----------
@@ -255,9 +257,26 @@
     var out = [["date", "measurement", "side", "method", "value", "unit"]].concat(rows.map(function (r) { return [r.measured_on, r.kind, r.side, r.method, r.value, r.unit]; }));
     return out.map(function (line) { return line.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
+  // a file through the share sheet, as profile.js's data export does: "shared", "cancelled" (the person closed the
+  // sheet: AbortError) or "unavailable" (no file sharing here, or it failed)
+  function shareFile(blob, name, type) {
+    var file = null; try { file = new File([blob], name, { type: type }); } catch (e) {}
+    if (!file || !navigator.share || (navigator.canShare && !navigator.canShare({ files: [file] }))) return Promise.resolve("unavailable");
+    return new Promise(function (res) { res(navigator.share({ files: [file], title: name })); })
+      .then(function () { return "shared"; }, function (e) { return e && e.name === "AbortError" ? "cancelled" : "unavailable"; });
+  }
+  // the in-app download line under Download CSV, changed in place so the role=status line announces it
+  function csvLine() { var n = dlg && dlg.querySelector(".ms-dlst"); if (n) n.textContent = S.dl; }
   function downloadCsv() {
-    var blob = new Blob([csvText(S.rows)], { type: "text/csv;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
-    a.href = url; a.download = "bodymath-measurements-" + today() + ".csv"; a.hidden = true;
+    var name = "bodymath-measurements-" + today() + ".csv", blob = new Blob([csvText(S.rows)], { type: "text/csv;charset=utf-8" });
+    if (A && A.inApp) {
+      // in-app browsers (Instagram, TikTok) ignore a[download] on a blob: share the file, or say where it can be downloaded
+      S.dl = ""; csvLine();
+      shareFile(blob, name, "text/csv").then(function (r) { if (S && r === "unavailable") { S.dl = IN_APP_DL; csvLine(); } });
+      return;
+    }
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; a.hidden = true;
     dlg.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
   }

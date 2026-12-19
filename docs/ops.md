@@ -138,7 +138,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | Script | Loaded by | Own `onerror` | Required? | How a failure is reported |
 |---|---|---|---|---|
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
-| `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
+| `photo-silhouette.js`, `photo-camera.js` | `photos.js` `loadScript` (camera) | yes | required (the camera) | `photos_library` report, `{ stage: 'load', code: 'photo-silhouette' \| 'photo-camera' }` |
 | `signin.js` with `signin.css` (the sign-in component: Google and the email-code form, the save sheet, the sign-out confirm) | `auth.js` `signinMod()`, the first time a surface mounts the component (the menu, a save sheet, a sign-in panel) | yes | required (sign-in) | `signin` report, stage `load`, once per page (`tests/signin.browser.js` §15); the component's place shows the network line under 'Continue with email', and opening it again retries |
 | `auth-member.js` (the signed-in part of `auth.js`: saves the database held back for the cap or consent, signing out and what it clears) | `auth.js` `member()`, once a session exists (a sign-in, or a stored session on page load), or first by `BMAuth.signOut` / `unblockQueue` / a refused save | yes | required for those (signed-in only; signed-out visitors never load it) | `auth_member` report, stage `load`, once per page (`tests/members-saves.browser.js` §9); nothing is lost: the queue stays on the device, and sign-out still removes the session (`endSession` in `auth.js`); a later call retries |
 | `body-data.js`, `measure-panel.js` | `profile.js` `loadScript`, called from `openMeasure()` (measurements, test site) | yes | required (measurements) | `measure_library` report (`tests/monitor.browser.js` 8c) |
@@ -148,7 +148,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
 | Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
 
-The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is not reported.
+The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is reported once per page as `photos_library` with `{ stage: 'load', code: 'segmenter' }`. `tests/photos-loaders.browser.js` checks both photos reports through the real `monitor.js`.
 
 ## 8. The ops cron jobs (`supabase/ops/`)
 
