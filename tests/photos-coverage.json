@@ -2,7 +2,8 @@
   "about": [
     "Progress photos fix-to-test map, read by tests/photos-coverage.check.mjs (run it after the suites; it reads their test-output logs).",
     "Each fix of the photos plan is F<part>.<n>, numbered in the order of that part's Fixes list. Its value lists the named checks that prove it: suite is the log name (the run-suite name in package.json, or the run-browser suite name), name the check's text after 'ok'.",
-    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed."
+    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed.",
+    "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet."
   ],
   "fixes": {
     "F1.8": [
@@ -1556,35 +1557,35 @@
     "F9.4": [
       {
         "suite": "photos-measure",
-        "name": "consent: a save refused with consent_required opens the health sheet"
+        "name": "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: nothing is written and the typed value stays in the input"
+        "name": "consent, with a stand-in health sheet: nothing is written and the typed value stays in the input"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'"
+        "name": "consent, with a stand-in health sheet: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: 'Not now' writes nothing"
+        "name": "consent, with a stand-in health sheet: 'Not now' writes nothing"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: after 'I agree' the same save is retried automatically"
+        "name": "consent, with a stand-in health sheet: after 'I agree' the same save is retried automatically"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION"
+        "name": "consent, with a stand-in health sheet: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: the waist row exists with the typed value"
+        "name": "consent, with a stand-in health sheet: the waist row exists with the typed value"
       },
       {
         "suite": "photos-measure",
-        "name": "consent: no profiles row was created or changed"
+        "name": "consent, with a stand-in health sheet: no profiles row was created or changed"
       }
     ],
     "F9.5": [
@@ -1635,6 +1636,30 @@
       {
         "suite": "photos-measure",
         "name": "focus: Delete > Keep returns focus to that row's Delete button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Enter in the date field saves, and focus stays on the date field"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Choose view, ArrowUp from the 'right' side radio: focus is on the newly checked side radio"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: ArrowDown back: focus follows to the 'right' radio"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Space on a measurement checkbox toggles it and focus stays on it"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: changing From keeps focus on the From select"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: changing To keeps focus on the To select"
       }
     ],
     "F9.8": [
@@ -1657,6 +1682,22 @@
       {
         "suite": "photos-measure",
         "name": "CSV: a cell starting with '=' is written with a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '+' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '-' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '@' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
       }
     ],
     "F10.2": [
@@ -1831,6 +1872,74 @@
       {
         "suite": "photos-camera",
         "name": "camera > Upload photos: the upload sheet's first button can be activated (Enter closes the sheet)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): during the countdown, focus is on Cancel inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): during the countdown, focus is on Cancel inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): Escape during the countdown cancels it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): after the countdown is cancelled, focus is back on the shutter"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): a second Escape closes the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): in review, focus is on 'Use photo' inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): after 'Use photo', focus stays inside the camera, never on the page"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): once the camera runs again, focus is on the shutter for the next angle"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): in review, focus is on 'Use photo' inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): after 'Use photo', focus stays inside the camera, never on the page"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): once the camera runs again, focus is on the shutter for the next angle"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: with focus on the page, Escape still reaches the camera (it asks before discarding the photo)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: the discard question takes focus (Keep)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: Keep closes the question and focus stays in the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a closed <dialog> is not made inert (the page behind still is)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a dialog opened over the camera from page script: its button can be focused"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
       }
     ],
     "F12.2": [
