@@ -10,7 +10,12 @@
 .pp-empty .btn { margin-top: 6px; }
 .pp-foot { text-align: center; }
 .pp-foot a { color: var(--lav-dark); }
-.pp-foot a, .pp-foot button { display: inline-flex; align-items: center; min-height: 48px; }   /* 48px text-link targets (F11) */
+/* 48px text-link targets (F11): the hit area grows, the line doesn't. A transparent 48px-tall box centred on each
+   link (at least 48px wide) takes the taps; the paragraph keeps its line height. The links stay together on one line
+   (no other link above or below them), so no two hit areas overlap. The Download and withdraw buttons
+   in .pp-foot are 48px through .pp-zip. */
+.pp-foot a { position: relative; white-space: nowrap; }   /* with the &nbsp; around the dot, both links share one line */
+.pp-foot a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; min-width: 48px; height: 48px; margin-top: -24px; }
 .pp-zipbox { display: grid; justify-items: center; gap: 2px; }
 .pp-zip { display: inline-flex; align-items: center; min-height: 48px; }   /* 48px target (F11's .pp-foot rule) */
 .pp-zip[aria-disabled="true"] { cursor: progress; opacity: .7; }

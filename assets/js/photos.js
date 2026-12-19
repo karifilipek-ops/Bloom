@@ -419,7 +419,7 @@
     return '<p class="pf-note pp-usage">' + esc(t) + "</p>";
   }
   function note() {
-    return usageLine() + '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a> · <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+    return usageLine() + '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a>&nbsp;·&nbsp;<a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
       '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
       '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "") +
       // withdrawing photo consent (F10; Settings > Your data has the same, through BMPhotos.withdrawConsent)

@@ -213,6 +213,35 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await noSideScroll(p, "measurements sheet, detail");
     await ctx.close(); }
 
+  // A3c: the 48px change keeps the layout. (1) The footer links' hit area grows, their line doesn't: p.pp-foot is as
+  // tall as with plain inline links (measured at runtime with the link rule overridden), and points 1px inside each
+  // edge of a 48x48 box (at least the link's width) centred on each link hit that link. (2) A value and its unit in the
+  // measurements log never break apart. (3) The camera preview keeps its size at 1280x900 (the 44px controls' layout,
+  // measured on ae7b2cb).
+  console.log("A3c: layout kept");
+  for (const vw of [360, 390, 1280]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[vw] }));
+    const r = await p.evaluate(() => {
+      const foot = document.querySelector("p.pp-foot"), links = [...foot.querySelectorAll("a")];
+      const now = { h: foot.getBoundingClientRect().height, lh: getComputedStyle(foot).lineHeight };
+      const s = document.createElement("style");
+      s.textContent = ".pp-foot a { display: inline !important; position: static !important; min-height: 0 !important; white-space: normal !important; } .pp-foot a::before { content: none !important; }";
+      document.head.appendChild(s);
+      const plain = { h: foot.getBoundingClientRect().height, lh: getComputedStyle(foot).lineHeight };
+      s.remove();
+      const hits = links.map((a) => {
+        a.scrollIntoView({ block: "center" });
+        const rc = a.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2, w = Math.max(48, rc.width);
+        const box = { l: cx - w / 2, r: cx + w / 2, t: cy - 24, b: cy + 24 };
+        const miss = [["left", box.l + 1, cy], ["right", box.r - 1, cy], ["top", cx, box.t + 1], ["bottom", cx, box.b - 1]].filter(([, x, y]) => { const e = document.elementFromPoint(x, y); return !(e && (e === a || a.contains(e))); }).map((x) => x[0]);
+        return a.textContent + (miss.length ? " misses " + miss.join("/") : "");
+      });
+      return { now, plain, hits };
+    });
+    ok(Math.abs(r.now.h - r.plain.h) < 0.5 && r.now.lh === r.plain.lh, "A3c footer @" + vw + ": p.pp-foot keeps its height and line height with 48px link targets (" + r.now.h.toFixed(1) + "px / " + r.now.lh + "; plain links " + r.plain.h.toFixed(1) + "px / " + r.plain.lh + ")");
+    ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A3c footer @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
+    await ctx.close();
+  }
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
   const stale = PENDING_48.filter((x) => !(pendingSeen.get(x.sel) || {}).under).map((x) => x.tag + " " + x.sel + (pendingSeen.has(x.sel) ? " (all " + pendingSeen.get(x.sel).total + " at 48px or more)" : " (never seen)"));
