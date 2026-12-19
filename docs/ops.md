@@ -100,7 +100,7 @@ Settings it reads:
 - **Repository variable `OPS_PRODUCTION_LIVE`:** before launch, a failing production `/api/health` is shown in the run summary but is **not an incident**, because the production env doesn't exist yet. Set it to `true` (Settings > Secrets and variables > Actions > Variables) in runbook Phase 8 step 1: after the launch deployment is Ready and the live smoke test has passed in post-launch mode, never before the launch merge (the 15-minute checks would then open a false `health` incident against the pre-launch site). Any value other than `true` counts as not set.
 - **Live smoke launch mode:** the live smoke test reads pre- or post-launch mode from the live site itself: post-launch when `GET /profile/` answers 200 (the launch removes the pre-launch redirect to `/`) or a plain visit to the home page has `BM_ACCOUNTS_ON` true. So the smoke run started by the launch merge checks the launched site whether or not `OPS_PRODUCTION_LIVE` is set yet, and no ordering of the launch steps can make it open a false incident. Once `OPS_PRODUCTION_LIVE` is `true`, ops-watch passes `LIVE_LAUNCHED=1`, which forces post-launch mode (so a site that slipped back to pre-launch fails instead of passing as pre-launch). By hand: `LIVE_LAUNCHED=1` or `LIVE_LAUNCHED=0` forces a mode.
 - **Repository variable `LIVE_EXPECT_HEADERS`:** set it to `1` once the X5 security headers are live on production. The live smoke test then also asserts X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy and the CSP-Report-Only header. Before that, it checks HSTS only, which is all today's live site sends.
-- **Repository variable `LIVE_EXPECT_HOTFIX`:** set it to `1` once the X1 accounts-switch hotfix (`claude/hotfix-accounts-switch`) is deployed to production. Before launch, the live smoke test then also checks that `?accounts=1` and a stale `bm.accounts` value keep accounts off on bodymath.io and the vercel.app alias. Before that, it checks a plain visit only.
+- **Repository variable `LIVE_EXPECT_HOTFIX`:** set it to `1` once the X1 accounts-switch hotfix (`claude/hotfix-accounts-switch`) is deployed to production. Before launch, the live smoke test then also checks that the old accounts test switch (in the address, or left in the browser's storage) keeps accounts off on bodymath.io and the vercel.app alias. Before that, it checks a plain visit only.
 - **Manual inputs** (Actions > ops-watch > Run workflow): `digest` (post the digest now, even with no detail), `simulate` (production `/api/health?simulate=fail`, which always counts, even before launch), and `smoke` (run the live smoke test now, without waiting for a Vercel status).
 
 ## 7. Reading `ops.client_errors`
@@ -239,6 +239,133 @@ The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="er
 ## 15. Habits operations (H11)
 
 - Production follows Track A (D10 = A): Habits runs without push, so there is no `habits-dispatch` job, no dispatch heartbeat and no `dispatch_stale` check. `habits-cleanup` still runs daily, scheduled by `ops_cron_enable.sql`.
-- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm.
+- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm. Until Tony re-runs `supabase/staging/setup-all.sql` on staging (S9a), staging `GET /api/health` answers 503 because `public.habit_ops_status()` is missing there (Habits reason `unreachable`); that 503 is expected, not a failure, and clears once setup-all.sql has run. Preview sets `HABITS_PUSH_ENABLED=1` for that; never set it on Production while Track A holds. Without it (exactly `1`), `/api/habits/device` and `/api/habits/test` answer 404 in every `HABITS_MODE`, before reading the request or the session.
 - The `habits` section of the `/api/health` detail comes from Habits' own module, `api/_lib/habits-health.mjs` (`habitsHealth(cfg)` returns `{reasons, habits}`), which `api/health.mjs` loads when it exists; its reasons join the top-level `reasons`, and `habits.projectRef` is set by that module (the top-level `projectRef` is always computed by `api/health.mjs`). Without the module there is no `habits` key. `public.ops_health()` is ops only. Habits documents its own reasons in this section.
 - Switching on push for production later (D10 = B) is a runbook step: H5's device reset, Vault secrets, `scheduler_enable.sql`, `HABITS_DISPATCH_ENABLED=1` and `HABITS_PUSH_ENABLED=1`. After that, the dispatch heartbeat should be fresh within 2 minutes.
+
+### What is watched
+
+- **One health endpoint:** `GET /api/health` (`api/health.mjs`, sections 2 and 6). Habits has no endpoint or
+  handler of its own: there is no `/api/habits/health` and no Habits-only secret. The bearer, `?simulate=fail`, the
+  rate limit and the caching are all `api/health.mjs`'s, as section 2 describes.
+  - `api/health.mjs` calls `habitsHealth(cfg)` from `api/_lib/habits-health.mjs`. Its reasons join the top-level
+    `reasons` (so any of them makes the endpoint answer 503, `{"ok":false}` without the bearer), and its block goes
+    under `habits` in the authenticated detail (`Authorization: Bearer <OPS_HEALTH_SECRET>`):
+    `projectRef`, `environment`, `mode`, `push_enabled`, `reasons`, `accounts_with_habits`, `check_ins_24h`,
+    `table_rows`, `cleanup` and (only when push is on) `push`. Counts and times only: no emails, push endpoints,
+    habit names, keys or full URLs.
+- **Where the numbers come from:** `public.habit_ops_status()` (migration `20261220000900_habits_ops.sql`, service
+  role only), called with the service key at the configured Supabase URL.
+  - `habits.projectRef` is the first part of the configured Supabase host (`https://<ref>.supabase.co`): which
+    project this server reads. Only a real project host (20 lowercase letters or digits, then `.supabase.co`, over
+    https) gives a ref; any other URL reports `null` and reason `config`.
+  - `habits.environment` is `bm_private.environment` inside that database: which database answered.
+- **One alert path:** X4's `.github/workflows/ops-watch.yml` calls `/api/health` and opens a GitHub issue labelled
+  `incident` (GitHub emails Tony) when it fails, then closes it with "recovered" when it passes again.
+
+### What production must read
+
+With the bearer, on `https://www.bodymath.io/api/health`:
+
+| field | production value |
+|---|---|
+| `habits.projectRef` | `ibuoklisbfeomrtjedui` |
+| `habits.environment` | `production` |
+| `habits.mode` | `off` until Tony opens Habits, then the mode he chose |
+| `habits.push_enabled` | `false` (Track A: push built but off, D10) |
+
+Anything else means the server points at the wrong project or the database is not marked: stop and check the
+Vercel Production environment variables (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`) and the marker
+(`select name from bm_private.environment`).
+
+### Alert thresholds
+
+Every reason makes `/api/health` answer 503. The thresholds are in `habit_ops_status()` and
+`api/_lib/habits-health.mjs`; this table must match them.
+
+| reason | meaning | threshold |
+|---|---|---|
+| `config` | the server's Supabase settings are missing, unreadable or conflicting (two names, two values) | any |
+| `unreachable` | the status call failed: network error, timeout (5 s) or a non-2xx answer | any |
+| `environment_unmarked` | `bm_private.environment` is missing or empty | any |
+| `environment_mismatch` | the production project (`ibuoklisbfeomrtjedui`) answered with an environment other than `production` | any |
+| `cleanup_not_scheduled` | no `habits-cleanup` job in `cron.job` | any |
+| `cleanup` | no successful `habits-cleanup` run | in the last 26 hours |
+| `receipts` | `habit_receipts` has grown too large | more than 1,000,000 rows |
+| `backlog` (push on only) | reminders due more than 2 minutes ago and not sent | more than 200 |
+| `failures` (push on only) | failed sends among sent + failed in the last 24 hours | more than 5% |
+| `dispatch` (push on only) | no dispatch run | in the last 10 minutes |
+
+### Cleanup (runs with or without push)
+
+`public.habit_cleanup()` deletes dispatch rows older than 30 days, receipts older than 3 days and rate-limit hits
+older than 2 days. It is scheduled daily at 04:17 UTC as the `habits-cleanup` job by
+`supabase/ops/ops_cron_enable.sql` (no migration schedules anything). Run that file once in the production SQL
+editor after the migrations; pg_cron must be enabled first (Database -> Extensions). Check:
+`select active from cron.job where jobname = 'habits-cleanup'` returns one row with `true`.
+
+### Cost model
+
+Habits is a static page plus Supabase. Costs grow with active members, not page views.
+
+- **Supabase database size:** about 200 bytes per check-in row (`habit_entries`) before indexes. One member with
+  5 habits checked daily adds about 5 x 365 = 1,825 rows a year (well under 1 MB). Dispatch, receipts and rate-limit
+  rows are pruned daily by the cleanup.
+- **Supabase egress:** each cold open of the Habits page reads the member's habits and up to about 400 days of
+  check-ins, plus a few small requests.
+  - Budget: at most **260 KB** of uncompressed JSON on a cold open for 5 habits x 400 days, and a second open within
+    60 seconds adds no `habit_entries` request.
+  - Measured: **pending H3 client work** (record the number here once the member browser test measures it).
+- **Vercel invocations:** with push off (Track A) Habits calls only `GET /api/habits/env` once per page load plus the
+  health checks. With push on (Track B) add one `POST /api/habits/dispatch` per scheduler run (every minute while
+  enabled) and one call per device registration or test.
+
+### Plan facts (Tony fills in)
+
+| fact | value | where to check |
+|---|---|---|
+| Supabase production plan and quotas | _Tony: plan name, database size and egress quotas_ | Supabase -> Settings -> Billing |
+| Does the production project auto-pause? | _Tony: yes / no_ (recommended: Pro before launch, which does not pause) | Supabase -> Settings -> Billing |
+| Vercel plan (commercial use allowed, invocation quota) | _Tony: plan name and quota_ | Vercel -> Settings -> Billing |
+
+### Runbook
+
+All SQL below runs in the production Supabase SQL editor (Database -> SQL editor) unless it says otherwise.
+
+1. **Read the status:** `select public.habit_ops_status();` (or the bearer call to `/api/health` above). `reasons`
+   empty means healthy.
+2. **Pause push** (stops reminders at once; check-ins keep working):
+   `update public.habit_config set push_enabled = false;`
+3. **Switch Habits off** (members see Habits as unavailable; data is kept):
+   `update public.habit_config set mode = 'off';`
+4. **Cleanup missing or failing** (`cleanup_not_scheduled` or `cleanup`): make sure pg_cron is enabled, then run
+   `supabase/ops/ops_cron_enable.sql` again (safe to repeat) and check the `habits-cleanup` row as above. Look at
+   `select status, start_time from cron.job_run_details where jobid = (select jobid from cron.job where jobname = 'habits-cleanup') order by start_time desc limit 5;`
+   for the error.
+5. **Test the alert** (one test for the whole site): GitHub -> Actions -> ops-watch -> Run workflow with
+   `simulate = true`. That calls `/api/health?simulate=fail`. Pass: an `incident` issue for production opens and
+   its email arrives within 10 minutes. Then run it again with `simulate = false`. Pass: the issue closes with
+   "recovered".
+6. **Before push is ever enabled on production** (H5, one-off, Track B only): run these two statements BEFORE
+   `update public.habit_config set push_enabled = true;` (both do nothing anywhere but production):
+
+   ```sql
+   update public.habit_devices set enabled = false, disabled_reason = 'push_off'
+     where enabled and (select name from bm_private.environment) = 'production';
+   update public.habits set reminder_enabled = false
+     where reminder_enabled and (select name from bm_private.environment) = 'production';
+   ```
+
+   Pass: `select count(*) from public.habit_devices where enabled` returns 0 before the flag flips.
+
+### Monthly check
+
+On the first working day of each month:
+
+- [ ] Bearer call to `/api/health`: `ok` true, `habits.projectRef` `ibuoklisbfeomrtjedui`, `habits.environment`
+      `production`, `habits.reasons` empty.
+- [ ] `habits.cleanup.last_success` is within the last day.
+- [ ] `habits.table_rows`: `habit_receipts` and `habit_dispatch` are not growing month on month (cleanup works).
+- [ ] Supabase -> Reports: database size and egress are within the plan quotas recorded above.
+- [ ] Vercel -> Usage: function invocations are within the plan.
+- [ ] No open `incident` issue older than a day in GitHub.

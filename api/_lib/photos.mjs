@@ -93,3 +93,28 @@ export async function deleteAuthUser(c, uid) {
 export function logOutcome(what, o) {
   try { console.log(JSON.stringify(Object.assign({ event: what }, o))); } catch { /* logging never breaks a request */ }
 }
+
+// ---------- the daily sweep (api/photos/sweep.mjs) ----------
+// rpc photo_orphans with the service role: up to `limit` full names in the progress-photos bucket that belong to no
+// account or to no photo row (older than 24 h). Resolves an array of names; rejects with { stage: 'orphans', status }.
+export async function orphans(c, limit, signal) {
+  let r;
+  try {
+    r = await deps.fetch(c.url + "/rest/v1/rpc/photo_orphans", { method: "POST", headers: service(c, { "content-type": "application/json" }), body: JSON.stringify({ p_limit: limit }), signal });
+  } catch (e) { throw Object.assign(new Error("orphans failed"), { stage: "orphans", status: 0, timeout: !!(signal && signal.aborted) }); }
+  const b = await body(r);
+  if (!r.ok) throw Object.assign(new Error("orphans failed"), { stage: "orphans", status: r.status });
+  return Array.isArray(b) ? b.map((o) => (o && typeof o === "object" ? o.name : o)).filter((n) => typeof n === "string" && n) : [];
+}
+// Deletes these full names from the progress-photos bucket in one Storage call. Resolves the number removed;
+// rejects with { stage: 'delete', status }.
+export async function removePaths(c, names, signal) {
+  if (!names.length) return 0;
+  let d;
+  try {
+    d = await deps.fetch(c.url + "/storage/v1/object/" + BUCKET, { method: "DELETE", headers: service(c, { "content-type": "application/json" }), body: JSON.stringify({ prefixes: names }), signal });
+  } catch (e) { throw Object.assign(new Error("remove failed"), { stage: "delete", status: 0, timeout: !!(signal && signal.aborted) }); }
+  const gone = await body(d);
+  if (!d.ok) throw Object.assign(new Error("remove failed"), { stage: "delete", status: d.status });
+  return Array.isArray(gone) ? gone.length : names.length;
+}

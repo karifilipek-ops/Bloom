@@ -110,9 +110,54 @@
     };
   }
 
+  // Keeps keyboard focus across a re-render of container (CONTRACTS C25: the one shared helper; the Habits app has its
+  // own). Before fn: if focus is inside container (and isn't container itself), remember the focused element's key.
+  // After fn: if focus wasn't inside, do nothing (focus in a dialog, the camera or the page stays where it is).
+  // Otherwise focus the element with the same key; if it's gone, [data-focus-fallback], else the view's h1.
+  // Keys: data-act plus the FOCUS_KEYS present, data-opt/data-slot plus data-val, else id, else name (+ value).
+  var FOCUS_KEYS = ["data-v", "data-id", "data-i", "data-scrub", "data-unit", "data-filter", "data-hist", "data-res", "data-char"];
+  function attrSel(name, v) { return "[" + name + '="' + String(v).replace(/["\\]/g, "\\$&") + '"]'; }
+  function focusKey(el) {
+    if (!el || !el.getAttribute) return null;
+    var act = el.getAttribute("data-act"), k = null;
+    if (act !== null) {
+      k = attrSel("data-act", act);
+      for (var i = 0; i < FOCUS_KEYS.length; i++) { var v = el.getAttribute(FOCUS_KEYS[i]); if (v !== null) k += attrSel(FOCUS_KEYS[i], v); }
+    }
+    [["data-opt", "data-val"], ["data-slot", "data-val"]].forEach(function (pr) {
+      if (el.getAttribute(pr[0]) !== null) {
+        k = (k || "") + attrSel(pr[0], el.getAttribute(pr[0]));
+        if (el.getAttribute(pr[1]) !== null) k += attrSel(pr[1], el.getAttribute(pr[1]));
+      }
+    });
+    if (!k && el.id) k = attrSel("id", el.id);
+    // beyond C25's list: a form control with only a name is found again by its name (and, for a radio or checkbox,
+    // its value attribute), so a re-render doesn't drop focus from it
+    if (!k && el.getAttribute("name")) {
+      k = attrSel("name", el.getAttribute("name"));
+      if ((el.type === "radio" || el.type === "checkbox") && el.getAttribute("value") !== null) k += attrSel("value", el.getAttribute("value"));
+    }
+    return k;
+  }
+  function keepFocus(container, fn) {
+    var a = document.activeElement;
+    var inside = !!(container && a && a !== container && container.contains(a));
+    var key = inside ? focusKey(a) : null;
+    var out = fn();
+    if (!inside) return out;
+    var el = null;
+    try { el = key ? container.querySelector(key) : null; } catch (e) { el = null; }
+    if (!el) el = container.querySelector("[data-focus-fallback]") || container.querySelector("h1");
+    if (el) {
+      if (el.tagName === "H1" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    }
+    return out;
+  }
+
   window.BMProfile = {
     esc: esc, whenAuth: whenAuth, fmtNum: fmtNum, toUnit: toUnit, day: day, todayISO: todayISO,
     notAvailable: notAvailable, signInPanel: signInPanel, loading: loading,
-    loadProfile: loadProfile, saveProfile: saveProfile, avatar: avatar, LB_PER_KG: LB_PER_KG
+    loadProfile: loadProfile, saveProfile: saveProfile, avatar: avatar, LB_PER_KG: LB_PER_KG, keepFocus: keepFocus
   };
 })();

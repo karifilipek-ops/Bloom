@@ -1,4 +1,4 @@
--- Bodymath Habits: XP and levels, policy version 1. STAGING ONLY (see README). Run after 001_habits.sql.
+-- bodymath.io Habits, file 3 of 5: XP and levels, policy version 1. Runs after 20261220000600_habits.sql.
 -- Safe to run more than once: tables and functions are created or replaced, and the one-time cutover for
 -- existing accounts runs only the first time (when policy version 1 is first installed).
 --
@@ -12,6 +12,10 @@
 --   * Undo is a correction: a day's rewards are recalculated from what is completed (four done and one undone still
 --     leaves three: 105), and a week that drops below its target loses its 45 until it qualifies again.
 --   * Nothing for time passing, logging in, or missing a day. No XP for future dates (they can't be logged).
+--   * Back-dating earns for 7 days: a check-in earns XP on its date or up to 6 days later (dates from log_max - 6 to
+--     log_max, habit_log_max_for), and a weekly bonus is created or earned only for a week ending in that window.
+--     Undoing is never limited: unchecking a check-in of any age takes its XP back, and a week that drops below its
+--     target loses its bonus.
 --
 -- How: every change to habit_entries (and week pauses) recalculates that date and that week, in the same
 -- transaction, under a per-account advisory lock, so retries and simultaneous requests can't pay twice or get past
@@ -19,20 +23,8 @@
 -- to is stored, so a time-zone change never moves or repeats one. The client never sends an XP amount.
 --
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
--- total this database returns.
-
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
+-- total this database returns. Thresholds (level 1-10): 0, 300, 1,200, 2,100, 3,000, 3,900, 4,800, 5,800, 6,900, 8,100 XP;
+-- the steps between levels never shrink (300, then 900 five times, then 1,000, 1,100, 1,200).
 
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
@@ -86,12 +78,15 @@ alter table public.habit_xp_policy enable row level security;
 alter table public.habit_xp_accounts enable row level security;
 alter table public.habit_xp_awards enable row level security;
 alter table public.habit_xp_weeks enable row level security;
-drop policy if exists "habit_xp_awards: own, testers" on public.habit_xp_awards;
-create policy "habit_xp_awards: own, testers" on public.habit_xp_awards for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_xp_weeks: own, testers" on public.habit_xp_weeks;
-create policy "habit_xp_weeks: own, testers" on public.habit_xp_weeks for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
+do $$
+declare t text;
+begin
+  foreach t in array array['habit_xp_awards', 'habit_xp_weeks'] loop
+    execute format('drop policy if exists "%1$s: own, testers" on public.%1$I', t);       -- the staging build's old name
+    execute format('drop policy if exists "%1$s: own, with access" on public.%1$I', t);
+    execute format('create policy "%1$s: own, with access" on public.%1$I for select to authenticated using (user_id = (select auth.uid()) and (select public.habit_access_ok()))', t);
+  end loop;
+end $$;
 revoke all on public.habit_xp_policy, public.habit_xp_accounts, public.habit_xp_awards, public.habit_xp_weeks from anon, authenticated;
 grant select on public.habit_xp_awards, public.habit_xp_weeks to authenticated;
 
@@ -106,7 +101,7 @@ language sql security definer set search_path = public as $$
   select pg_advisory_xact_lock(hashtextextended('habit_xp:' || p_user::text, 0))
 $$;
 
--- (replaces 001's version: same behavior, plus the account's XP lock first)
+-- (replaces 20261220000600_habits.sql's version: same behavior, plus the account's XP lock first)
 create or replace function public.habit_owned(p_user uuid, p_habit uuid) returns public.habits
 language plpgsql security definer set search_path = public as $$
 declare h public.habits;
@@ -153,6 +148,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Recalculate one date's habit rewards and that week's bonus. Idempotent: the same data gives the same rewards.
+-- 'today' here is the latest date that may be logged (habit_log_max_for). Rewards no longer earned are removed for any
+-- date; free slots are filled only for dates from today - 6 to today; a week's bonus row is created, or earned, only
+-- for a week ending on or after today - 6 (losing it is always allowed).
 create or replace function public.habit_xp_sync(p_user uuid, p_date date) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -171,13 +169,14 @@ begin
     insert into public.habit_xp_accounts (user_id, xp_from) values (p_user, date '1900-01-01') on conflict do nothing;
     select a.xp_from into from_d from public.habit_xp_accounts a where a.user_id = p_user;
   end if;
-  begin today := public.habit_today_for(p_user); exception when others then return; end;
+  begin today := public.habit_log_max_for(p_user); exception when others then return; end;
 
-  -- 1. the day: keep rewards still earned, drop ones undone, then fill free slots in completion order
-  if p_date >= from_d and p_date <= today then
-    delete from public.habit_xp_awards a
-     where a.user_id = p_user and a.local_date = p_date
-       and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  -- 1. the day: drop rewards no longer earned (any date: an undo always takes its XP back), then fill free slots in
+  --    completion order (only within the 7-day window)
+  delete from public.habit_xp_awards a
+   where a.user_id = p_user and a.local_date = p_date
+     and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  if p_date >= from_d and p_date <= today and p_date >= today - 6 then
     select count(*) into n from public.habit_xp_awards a where a.user_id = p_user and a.local_date = p_date;
     if n < pol.daily_rewards then
       insert into public.habit_xp_awards (user_id, habit_id, local_date, xp, policy)
@@ -195,6 +194,7 @@ begin
   if ws + 6 >= from_d and ws <= today then
     select * into w from public.habit_xp_weeks where user_id = p_user and week_start = ws for update;
     if not found then
+      if ws + 6 < today - 6 then return; end if;     -- outside the window: no new bonus row
       goal := public.habit_xp_pick_goal(p_user, ws);
       if goal is null or public.habit_xp_sessions(goal, greatest(ws, from_d), least(ws + 6, today)) = 0 then return; end if;
       tgt := coalesce((public.habit_revision_at(goal, ws)).target,
@@ -207,6 +207,7 @@ begin
     if w.goal_habit is null then return; end if;
     ok := public.habit_xp_sessions(w.goal_habit, greatest(ws, from_d), least(ws + 6, today)) >= w.target
           and not exists (select 1 from public.habit_week_pauses p where p.habit_id = w.goal_habit and p.week_start = ws);
+    if ok and not w.earned and ws + 6 < today - 6 then ok := false; end if;   -- earned again only inside the window
     if ok is distinct from w.earned then
       update public.habit_xp_weeks set earned = ok, first_earned_at = case when ok then coalesce(first_earned_at, now()) else first_earned_at end
        where user_id = p_user and week_start = ws;
@@ -297,12 +298,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- =============================================================================================================
--- Client functions (signed-in approved testers only)
+-- Client functions (signed-in accounts Habits is open to)
 -- =============================================================================================================
 
 create or replace function public.habit_xp_state() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester();
+declare u uuid := public.habit_require_user();
 begin
   return public.habit_xp_state_for(u);
 end $$;
@@ -311,7 +312,7 @@ end $$;
 -- was already snapshotted keeps it).
 create or replace function public.habit_set_xp_goal(p_habit uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester(); h public.habits := public.habit_owned(u, p_habit);
+declare u uuid := public.habit_require_user(); h public.habits := public.habit_owned(u, p_habit);
 begin
   if h.cadence <> 'weekly' then raise exception 'only a weekly goal can earn the weekly bonus' using errcode = '22023'; end if;
   if h.archived_at is not null then raise exception 'habit is archived' using errcode = '22023'; end if;
