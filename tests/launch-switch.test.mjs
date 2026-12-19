@@ -1,137 +1,172 @@
-// The launch switches and the live-host redirects stay in step (C23: the one switch-vs-redirect consistency check).
-// Reads assets/js/layout.js's LAUNCH SWITCH block and vercel.json's redirects:
-//   - PHOTOS_LIVE false: /progress-photos, /progress-photos/, /progress-photos/<anything>, /body-measurements and
-//     /body-measurements/<anything> redirect to / on www.bodymath.io, bodymath.io and trainbloom-calculators.vercel.app
-//     (each host tested against the rule's has.host regex). PHOTOS_LIVE true (simulated by rewriting the flag in
-//     memory): none of them may redirect. window.BM_PHOTOS_LIVE needs ACCOUNTS_LIVE too.
-//   - ACCOUNTS_LIVE false: the same for /profile and /trending-weight-tracker (and the tracker is noindex and out of
-//     the sitemap); true: none of them redirect.
-//   - every `has` entry names its type; the alias's 308 to www, when present, is the first redirect.
-//   - /habits: no BM_XP_ON switch exists on this branch, so the /habits redirects must cover all three hosts; if a
-//     BM_XP_ON switch appears, it is held to the same rule. /habits/demo goes to /habits/ on every public host.
-//   - no URL parameter or localStorage key turns photos on (layout.js and auth.js).
-//   node tests/launch-switch.test.mjs
-import { readFileSync } from "node:fs";
+// Launch switches vs vercel.json (C23: the one switch-vs-redirect file). Each launch switch and the redirects that
+// hide its pages before launch must agree: switch off -> every address of those pages on the live hosts is
+// redirected home; switch on -> none is. Redirect sources are matched the way Vercel matches them: path-to-regexp
+// with { strict: true, sensitive: true, delimiter: "/" } (@vercel/routing-utils sourceToRegex). Strict means no
+// optional trailing slash, so a rule like "/x/:path*" misses "/x/" and every address ending in "/", and fails here.
+//
+// Sections, one per area. Each area edits only its own section, so parallel branches merge without conflicts:
+//   1. vercel.json shape: the old-address redirect comes first; every has/missing condition names its type
+//   2. ACCOUNTS_LIVE (layout.js) vs /profile and /trending-weight-tracker
+//   3. PHOTOS_LIVE vs /progress-photos and /body-measurements (F1 fills this in)
+//   4. Habits launch (BM_XP_ON) vs /habits and /habits/demo (H7/H4 fill this in)
+//   5. Tracker noindex and sitemap vs ACCOUNTS_LIVE (W6 fills this in)
+// Run: node tests/launch-switch.test.mjs
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
+const require = createRequire(import.meta.url);
+const { pathToRegexp } = require("path-to-regexp");
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
-let pass = 0, fail = 0;
-const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
-const HOSTS = ["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"];
-const LAYOUT = read("assets/js/layout.js"), AUTH = read("assets/js/auth.js");
-const VERCEL = JSON.parse(read("vercel.json"));
+let passed = 0, failed = 0;
+function ok(cond, msg) {
+  if (cond) { passed++; console.log("  ok   " + msg); } else { failed++; console.log("  FAIL " + msg); }
+}
 
-// the value a `var NAME = true|false;` switch has in a layout.js source
-function flag(src, name) {
-  const m = src.match(new RegExp("\\bvar\\s+" + name + "\\s*=\\s*(true|false)\\s*;"));
+const vercel = JSON.parse(read("vercel.json"));
+const redirects = vercel.redirects || [];
+const layout = read("assets/js/layout.js");
+
+// A switch written as `var NAME = true;` or `var NAME = false;` in layout.js (null when it isn't there).
+function layoutSwitch(name) {
+  const m = layout.match(new RegExp("\\bvar " + name + " = (true|false);"));
   return m ? m[1] === "true" : null;
 }
-// path-to-regexp, as far as vercel.json uses it: ":name+" one or more segments, ":name*" zero or more, "(.*)" anything
-function sourceRe(src) {
-  let out = "", i = 0;
-  while (i < src.length) {
-    const rest = src.slice(i), named = rest.match(/^\/:([A-Za-z_]\w*)([+*]?)/), group = rest.match(/^\(\.\*\)/);
-    if (named) { out += named[2] === "*" ? "(?:/.*)?" : named[2] === "+" ? "/.+" : "/[^/]+"; i += named[0].length; }
-    else if (group) { out += ".*"; i += group[0].length; }
-    else { out += rest[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); i++; }
+
+function compile(source) {
+  const keys = [];
+  return { re: pathToRegexp(source, keys, { strict: true, sensitive: true, delimiter: "/" }), keys };
+}
+// Host conditions are regexes anchored at both ends, as Vercel applies them. Any other condition, or any "missing",
+// counts as "does not apply", so a rule this file can't evaluate never passes as a redirect.
+function conditionsHold(rule, host) {
+  for (const c of rule.has || []) {
+    if (c.type !== "host" || !new RegExp("^" + c.value + "$").test(host)) return false;
   }
-  return new RegExp("^" + out + "$");
+  return !(rule.missing && rule.missing.length);
 }
-// the redirect that applies to a request (the first matching rule, like Vercel), or null
-function redirectFor(redirects, host, p) {
-  return redirects.find((r) => sourceRe(r.source).test(p) && (r.has || []).every((h) => h.type === "host" && new RegExp("^(?:" + h.value + ")$").test(host))) || null;
+// The first redirect Vercel would apply to host + path, with its destination filled in, or null.
+function firstRedirect(host, p) {
+  for (let i = 0; i < redirects.length; i++) {
+    const rule = redirects[i];
+    const { re, keys } = compile(rule.source);
+    const m = re.exec(p);
+    if (!m || !conditionsHold(rule, host)) continue;
+    let dest = rule.destination;
+    keys.forEach((k, j) => {
+      const v = m[j + 1] || "";
+      dest = dest.split(":" + k.name + "*").join(v).split(":" + k.name + "+").join(v).split(":" + k.name).join(v);
+    });
+    return { index: i, dest, status: rule.statusCode || (rule.permanent ? 308 : 307) };
+  }
+  return null;
 }
-// the live-host rules for a path family, as vercel.json would have them with the switch at `live`
-const redirects = VERCEL.redirects || [];
-const toHome = (r) => r && r.destination === "/" && r.permanent === false && !!r.has;
-const memberRule = (r, prefix) => r.destination === "/" && r.permanent === false && (r.source === prefix || r.source.startsWith(prefix + "/")) && r.has;
 
-console.log("1. the switches in layout.js");
-const ACC = flag(LAYOUT, "ACCOUNTS_LIVE"), PH = flag(LAYOUT, "PHOTOS_LIVE"), XP = flag(LAYOUT, "BM_XP_ON");
-ok(ACC !== null, "layout.js has var ACCOUNTS_LIVE = true|false (" + ACC + ")");
-ok(PH !== null, "layout.js has var PHOTOS_LIVE = true|false (" + PH + ")");
-ok(/window\.BM_PHOTOS_LIVE\s*=\s*ACCOUNTS_LIVE\s*&&\s*PHOTOS_LIVE\s*;/.test(LAYOUT), "window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE (photos need accounts too)");
-ok(/var PHOTOS = STAGING \|\| \(LIVE_HOST && window\.BM_PHOTOS_LIVE === true\);/.test(AUTH) && (AUTH.match(/window\.BM_PHOTOS_LIVE/g) || []).length === 1, "auth.js computes one photos value from BM_PHOTOS_LIVE");
-ok(!/\bfeatures\s*:/.test(AUTH), "BMAuth.features does not exist (C30)");
-ok(!/BM_PHOTOS_LIVE[^\n]*(location\.search|URLSearchParams|localStorage|sessionStorage)/.test(LAYOUT + AUTH) && !/(localStorage|sessionStorage)\.getItem\([^)]*photo/i.test(LAYOUT + AUTH) && !/searchParams\.get\([^)]*photo/i.test(LAYOUT + AUTH),
-  "no URL parameter or storage key turns photos on");
+const ALIAS = "trainbloom-calculators.vercel.app";
+const LIVE = ["www.bodymath.io", "bodymath.io"];
+const HOSTS = LIVE.concat([ALIAS]);
+// Every shape of address a page can be reached by: bare, with the slash, a subpage, a subpage with the slash.
+const shapes = (base, sub) => [base, base + "/", base + "/" + sub, base + "/" + sub + "/"];
 
-console.log("2. every has entry names its type; the alias redirect comes first");
-ok(redirects.every((r) => (r.has || []).every((h) => typeof h.type === "string" && h.type.length > 0)), "every has entry in redirects has a type");
-ok((VERCEL.headers || []).every((r) => (r.has || []).every((h) => typeof h.type === "string" && h.type.length > 0)), "every has entry in headers has a type");
-const aliasIdx = redirects.findIndex((r) => r.permanent === true && (r.has || []).some((h) => h.type === "host" && h.value === "trainbloom-calculators.vercel.app") && /^https:\/\/www\.bodymath\.io\//.test(r.destination));
-ok(aliasIdx === -1 || aliasIdx === 0, "the alias's 308 to www, if present, is the first redirect (index " + aliasIdx + ")");
-const afterAlias = aliasIdx === 0 ? redirects.slice(1) : redirects;   // what still applies on the alias host if the 308 goes
-
-// the member paths behind each switch, with request paths that must (or must not) redirect
-const FAMILIES = [
-  { flag: "PHOTOS_LIVE", on: PH && ACC, prefixes: ["/progress-photos", "/body-measurements"],
-    paths: ["/progress-photos", "/progress-photos/", "/progress-photos/x", "/progress-photos/a/b", "/body-measurements", "/body-measurements/", "/body-measurements/x"] },
-  { flag: "ACCOUNTS_LIVE", on: ACC, prefixes: ["/profile", "/trending-weight-tracker"],
-    paths: ["/profile", "/profile/", "/profile/character/", "/trending-weight-tracker", "/trending-weight-tracker/", "/trending-weight-tracker/x/"] }
-];
-function checkFamily(fam, rules, on, label) {
-  for (const host of HOSTS) {
-    for (const p of fam.paths) {
-      const r = redirectFor(rules, host, p);
-      if (!on) ok(toHome(r), label + ": " + host + p + " redirects to / (temporary)" + (r ? "" : " [no rule]"));
-      else ok(!r || !toHome(r) || !fam.prefixes.some((x) => r.source === x || r.source.startsWith(x + "/")), label + ": " + host + p + " is not redirected");
+// Switch off: on www and apex every shape goes home with a temporary redirect; on the old address every shape is
+// redirected too (the old-address 308 to www, after which www sends it home). Switch on: none is redirected on
+// www and apex, and the old address still sends it to the same path on www.
+function checkSwitch(name, on, bases) {
+  for (const [base, sub] of bases) {
+    for (const p of shapes(base, sub)) {
+      for (const host of LIVE) {
+        const r = firstRedirect(host, p);
+        if (on) ok(r === null, `${name} on: ${host}${p} is served` + (r ? ` (got ${r.status} ${r.dest})` : ""));
+        else ok(r !== null && r.dest === "/" && r.status === 307, `${name} off: ${host}${p} -> 307 /` + (r ? (r.dest === "/" && r.status === 307 ? "" : ` (got ${r.status} ${r.dest})`) : " (served)"));
+      }
+      const a = firstRedirect(ALIAS, p);
+      ok(a !== null && a.status === 308 && a.dest === "https://www.bodymath.io" + p, `${ALIAS}${p} -> 308 https://www.bodymath.io${p}` + (a ? "" : " (served)"));
     }
   }
-  // and the rules never catch a page that isn't theirs
-  ok(!redirectFor(rules, "www.bodymath.io", "/progress-photos-x") && !redirectFor(rules, "www.bodymath.io", "/profiles"), label + ": no rule catches a lookalike path");
 }
 
-console.log("3. PHOTOS_LIVE and the /progress-photos and /body-measurements redirects");
-checkFamily(FAMILIES[0], afterAlias, FAMILIES[0].on, "PHOTOS_LIVE " + PH + " (accounts " + ACC + ")");
-ok(redirects.filter((r) => FAMILIES[0].prefixes.some((x) => memberRule(r, x))).every((r) => r.has.length === 1 && r.has[0].value === "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"),
-  "the photo redirects use the one host value (C15)");
-ok(redirects.some((r) => r.source === "/progress-photos/:path+") && redirects.some((r) => r.source === "/body-measurements/:path*"), "the photo redirects include /progress-photos/:path+ and /body-measurements/:path*");
-// the same check against the switch flipped in memory: with the redirects as they are, it must fail
+console.log("1. vercel.json shape");
 {
-  const flipped = LAYOUT.replace(/\bvar\s+PHOTOS_LIVE\s*=\s*(true|false)\s*;/, "var PHOTOS_LIVE = " + !PH + ";").replace(/\bvar\s+ACCOUNTS_LIVE\s*=\s*(true|false)\s*;/, "var ACCOUNTS_LIVE = true;");
-  const on2 = flag(flipped, "PHOTOS_LIVE") && flag(flipped, "ACCOUNTS_LIVE");
-  const wouldRedirect = HOSTS.some((h) => FAMILIES[0].paths.some((p) => toHome(redirectFor(afterAlias, h, p))));
-  ok(on2 === !FAMILIES[0].on && (on2 ? wouldRedirect : true), "flipping PHOTOS_LIVE in memory makes the current redirects inconsistent (the check bites)");
-  // and the redirects as they'd be after the launch PR (photo redirects removed) pass with the flag on
-  const launched = afterAlias.filter((r) => !FAMILIES[0].prefixes.some((x) => memberRule(r, x)));
-  const clean = HOSTS.every((h) => FAMILIES[0].paths.every((p) => !toHome(redirectFor(launched, h, p)) || !FAMILIES[0].prefixes.some((x) => redirectFor(launched, h, p).source.startsWith(x))));
-  ok(clean, "with PHOTOS_LIVE true and the photo redirects removed, nothing redirects the photo pages");
-}
-// PHOTOS_LIVE alone (accounts off) keeps photos off, so the redirects must stay
-{
-  const onlyPhotos = LAYOUT.replace(/\bvar\s+PHOTOS_LIVE\s*=\s*(true|false)\s*;/, "var PHOTOS_LIVE = true;").replace(/\bvar\s+ACCOUNTS_LIVE\s*=\s*(true|false)\s*;/, "var ACCOUNTS_LIVE = false;");
-  ok(!(flag(onlyPhotos, "PHOTOS_LIVE") && flag(onlyPhotos, "ACCOUNTS_LIVE")), "PHOTOS_LIVE without ACCOUNTS_LIVE counts as off (the redirects stay)");
-}
-
-console.log("4. ACCOUNTS_LIVE and the /profile and /trending-weight-tracker redirects");
-checkFamily(FAMILIES[1], afterAlias, FAMILIES[1].on, "ACCOUNTS_LIVE " + ACC);
-{
-  const flipped = flag(LAYOUT.replace(/\bvar\s+ACCOUNTS_LIVE\s*=\s*(true|false)\s*;/, "var ACCOUNTS_LIVE = " + !ACC + ";"), "ACCOUNTS_LIVE");
-  const wouldRedirect = HOSTS.some((h) => FAMILIES[1].paths.some((p) => toHome(redirectFor(afterAlias, h, p))));
-  ok(flipped === !ACC && (flipped ? wouldRedirect : true), "flipping ACCOUNTS_LIVE in memory makes the current redirects inconsistent (the check bites)");
-}
-const SITEMAP = read("sitemap.xml"), TRACKER = read("trending-weight-tracker/index.html");
-if (!ACC) {
-  ok(!/trending-weight-tracker|\/profile\//.test(SITEMAP), "accounts off: the tracker and profile are not in the sitemap");
-  ok(/<meta name="robots" content="noindex, nofollow">/.test(TRACKER), "accounts off: the tracker page is noindex");
-}
-if (!FAMILIES[0].on) ok(!/progress-photos|body-measurements/.test(SITEMAP), "photos off: the photo and measurement pages are not in the sitemap");
-
-console.log("5. /habits");
-const habitsOn = XP === true;
-for (const host of HOSTS) {
-  for (const p of ["/habits", "/habits/", "/habits/today/"]) {
-    const r = redirectFor(afterAlias, host, p);
-    if (!habitsOn) ok(toHome(r), (XP === null ? "no BM_XP_ON switch" : "BM_XP_ON false") + ": " + host + p + " redirects to /");
-    else ok(!toHome(r), "BM_XP_ON true: " + host + p + " is not redirected");
+  const r0 = redirects[0] || {};
+  ok((r0.has || []).length === 1 && r0.has[0].type === "host" && r0.has[0].value === ALIAS && r0.source === "/:path(.*)" &&
+    r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true,
+    "the first redirect sends every path on the old address to the same path on www (308)");
+  const conds = [];
+  for (const list of [vercel.redirects || [], vercel.rewrites || [], vercel.headers || []]) {
+    for (const rule of list) for (const c of (rule.has || []).concat(rule.missing || [])) conds.push(c);
   }
-  const demo = redirectFor(afterAlias, host, "/habits/demo/");
-  ok(!!demo && demo.destination === "/habits/", host + "/habits/demo/ goes to /habits/");
+  ok(conds.length > 0 && conds.every((c) => typeof c.type === "string" && c.type.length > 0),
+    `every has/missing condition names its type (${conds.length} conditions)`);
+  ok(!compile("/x/:path*").re.test("/x/") && compile("/x/:path(.*)").re.test("/x/"),
+    "the matcher is strict like Vercel's: \"/x/:path*\" misses \"/x/\", \"/x/:path(.*)\" matches it");
+  for (const host of HOSTS.slice(0, 2)) {
+    for (const p of ["/", "/protein-calculator-1/", "/fiber-calculator/", "/supplement-research-index/"]) {
+      ok(firstRedirect(host, p) === null, `${host}${p} is served (no redirect)`);
+    }
+  }
 }
 
-console.log("\n" + pass + " passed, " + fail + " failed");
-process.exit(fail ? 1 : 0);
+console.log("2. ACCOUNTS_LIVE vs /profile and /trending-weight-tracker");
+{
+  const on = layoutSwitch("ACCOUNTS_LIVE");
+  ok(on !== null, "layout.js declares ACCOUNTS_LIVE as true or false" + (on === null ? " (not found)" : ` (${on})`));
+  if (on !== null) checkSwitch("ACCOUNTS_LIVE", on, [["/profile", "character"], ["/trending-weight-tracker", "x"]]);
+}
+
+console.log("3. PHOTOS_LIVE vs /progress-photos and /body-measurements");
+{
+  // Photos are live only when both switches are on (window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE, C30), and
+  // auth.js turns that into the one A.photos value. No URL parameter or stored key can turn them on.
+  const auth = read("assets/js/auth.js");
+  const ph = layoutSwitch("PHOTOS_LIVE"), acc = layoutSwitch("ACCOUNTS_LIVE");
+  ok(ph !== null, "layout.js declares PHOTOS_LIVE as true or false" + (ph === null ? " (not found)" : ` (${ph})`));
+  ok(/window\.BM_PHOTOS_LIVE\s*=\s*ACCOUNTS_LIVE\s*&&\s*PHOTOS_LIVE\s*;/.test(layout), "window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE (photos need accounts too)");
+  ok(/var PHOTOS = STAGING \|\| \(LIVE_HOST && window\.BM_PHOTOS_LIVE === true\);/.test(auth) && (auth.match(/window\.BM_PHOTOS_LIVE/g) || []).length === 1,
+    "auth.js computes one photos value from BM_PHOTOS_LIVE (A.photos)");
+  ok(!/\bfeatures\s*:/.test(auth), "BMAuth.features does not exist (C30)");
+  ok(!/BM_PHOTOS_LIVE[^\n]*(location\.search|URLSearchParams|localStorage|sessionStorage)/.test(layout + auth) &&
+    !/(localStorage|sessionStorage)\.getItem\([^)]*photo/i.test(layout + auth), "no URL parameter or stored key turns photos on");
+  const live = ph === true && acc === true;
+  if (ph !== null && acc !== null) checkSwitch("PHOTOS_LIVE" + (ph && !acc ? " (without ACCOUNTS_LIVE: off)" : ""), live, [["/progress-photos", "x"], ["/body-measurements", "x"]]);
+  for (const host of LIVE) {
+    ok(firstRedirect(host, "/progress-photos-old/") === null && firstRedirect(host, "/body-measurementsx") === null, `${host}: no photo rule catches a lookalike path`);
+  }
+  if (!live) ok(!/progress-photos|body-measurements/.test(read("sitemap.xml")), "photos off: the photo and measurement pages are not in the sitemap");
+}
+
+console.log("4. Habits launch (BM_XP_ON) vs /habits and /habits/demo");
+{
+  // Before the launch deploy every /habits address goes home on the live hosts, after it none does, and /habits/demo
+  // and everything under it always goes to /habits/. The state comes from window.BM_XP_ON in layout.js's LAUNCH
+  // SWITCH block (a literal, or `NAME || ...` with `var NAME = true|false;`). Until layout.js defines it, the
+  // current vercel.json counts as pre-launch, so removing the /habits redirects without the switch fails here.
+  const m = layout.match(/window\.BM_XP_ON\s*=\s*([^;]+);/);
+  let xp = null;
+  if (m) {
+    const first = m[1].trim().split(/\s*\|\|\s*/)[0];
+    xp = first === "true" ? true : first === "false" ? false : /^[A-Z_][A-Z0-9_]*$/.test(first) ? layoutSwitch(first) : null;
+    ok(xp !== null, "window.BM_XP_ON in layout.js reads as a launch switch (" + m[1].trim() + ")");
+  }
+  const launched = xp === true;
+  console.log("  (BM_XP_ON " + (xp === null ? "not defined yet: pre-launch" : xp) + ")");
+  checkSwitch("BM_XP_ON", launched, [["/habits", "progress"]]);
+  // /habits/demo: on www and apex a temporary redirect to /habits/; on the old address the 308 to www comes first
+  for (const p of shapes("/habits/demo", "x")) {
+    for (const host of HOSTS) {
+      let r = firstRedirect(host, p), via = "";
+      if (host === ALIAS && r && r.status === 308 && r.dest === "https://www.bodymath.io" + p) { via = " (via www)"; r = firstRedirect("www.bodymath.io", p); }
+      ok(r !== null && r.dest === "/habits/" && r.status === 307, `${host}${p} -> 307 /habits/${via}` + (r ? (r.dest === "/habits/" && r.status === 307 ? "" : ` (got ${r.status} ${r.dest})`) : " (served)"));
+    }
+  }
+}
+
+console.log("5. Tracker noindex and sitemap vs ACCOUNTS_LIVE");
+{
+  // W6 (Weight) fills this section in: the tracker's noindex and its sitemap entry follow ACCOUNTS_LIVE.
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

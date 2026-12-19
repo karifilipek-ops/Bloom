@@ -35,7 +35,8 @@ try {
     HABITS_SUPABASE_SECRET_KEY: "sb_secret_test_value_never_public",
     HABITS_VAPID_PUBLIC_KEY: vapid.publicKey, HABITS_VAPID_PRIVATE_KEY: vapid.privateKey,
     HABITS_VAPID_SUBJECT: "mailto:test@example.test",
-    HABITS_DISPATCH_SECRET: "dispatch-secret-for-tests-only", HABITS_DISPATCH_ENABLED: ""
+    HABITS_DISPATCH_SECRET: "dispatch-secret-for-tests-only", HABITS_DISPATCH_ENABLED: "",
+    HABITS_PUSH_ENABLED: "1"   // Preview staging sets it for testers; the "push off" cases below unset it
   });
   const lib = await import("../../api/_lib/habits.mjs");
   const env = await import("../../api/habits/env.mjs");
@@ -84,6 +85,44 @@ try {
   txt = await (await env.GET(req("/api/habits/env", { method: "GET" }))).text();
   ok(/"enabled":true/.test(txt) && txt.includes(vapid.publicKey) && txt.includes("sb_publishable_test"), "staging host: public config");
   ok(!txt.includes(vapid.privateKey) && !txt.includes("sb_secret") && !txt.includes("dispatch-secret"), "no private key or secret in the page config");
+
+  console.log("push off (HABITS_PUSH_ENABLED unset): device and test are 404 before the body or the session is read");
+  {
+    const seen = [];
+    const inner = lib.deps.fetch;
+    lib.deps.fetch = async (url, init) => { seen.push(String(url)); return inner(url, init); };
+    const saved0 = { ...process.env };
+    try {
+      for (const [mode, host, extra] of [["staging", HOST, {}], ["live", "www.bodymath.io", { SUPABASE_URL: "https://prodref.supabase.co", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_prod", SUPABASE_SECRET_KEY: saved0.HABITS_SUPABASE_SECRET_KEY }]]) {
+        delete process.env.HABITS_PUSH_ENABLED;
+        if (mode === "live") { delete process.env.HABITS_SUPABASE_URL; delete process.env.HABITS_SUPABASE_PUBLISHABLE_KEY; delete process.env.HABITS_SUPABASE_SECRET_KEY; }
+        Object.assign(process.env, { HABITS_MODE: mode, ...extra });
+        for (const v of [undefined, "0", "true"]) {
+          if (v === undefined) delete process.env.HABITS_PUSH_ENABLED; else process.env.HABITS_PUSH_ENABLED = v;
+          seen.length = 0;
+          const rq = req("/api/habits/device", { host, origin: "https://" + host, token: TESTER, body: { action: "register", installation_id: INSTALL, subscription: sub(9) } });
+          let rr = await device.POST(rq);
+          const db = await rr.json();
+          const rq2 = req("/api/habits/test", { host, origin: "https://" + host, token: TESTER, body: { installation_id: INSTALL } });
+          const rt = await test.POST(rq2);
+          const tb = await rt.json();
+          ok(rr.status === 404 && db.error === "Not found." && rt.status === 404 && tb.error === "Not found." && !rq.bodyUsed && !rq2.bodyUsed && seen.length === 0,
+            `${mode}, HABITS_PUSH_ENABLED=${v === undefined ? "unset" : JSON.stringify(v)}: device register and test answer 404 {error:'Not found.'}, the body unread, no Supabase call (${seen.length})`);
+        }
+        ok(sql("select count(*) from habit_devices") === "0", `${mode}: no habit_devices row was created`);
+        if (mode === "live") {
+          const t = await (await env.GET(req("/api/habits/env", { method: "GET", host }))).text();
+          ok(/"pushReady":false/.test(t), "live with push off: env says pushReady false (" + t.trim().slice(0, 100) + ")");
+        }
+        for (const k of Object.keys(process.env)) if (!(k in saved0)) delete process.env[k];
+        Object.assign(process.env, saved0);
+      }
+    } finally {
+      for (const k of Object.keys(process.env)) if (!(k in saved0)) delete process.env[k];
+      Object.assign(process.env, saved0);
+      lib.deps.fetch = inner;
+    }
+  }
 
   console.log("device");
   let r = await device.POST(req("/api/habits/device", { body: { action: "register", installation_id: INSTALL, subscription: sub(1) } }));

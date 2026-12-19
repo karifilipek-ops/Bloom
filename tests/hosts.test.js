@@ -94,7 +94,7 @@ ok(keyUses.length === 1 && /^assets\/js\/layout\.js:/.test(keyUses[0]) && /remov
 
 console.log("the README describes the old alias the way vercel.json treats it");
 const r0 = (JSON.parse(read("vercel.json")).redirects || [])[0] || {};
-ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+ok(r0.source === "/:path(.*)" && r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true &&
   JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: PUBLIC[2] }]), "vercel.json's first redirect sends the alias to www.bodymath.io (permanent, 308)");
 const aliasLines = read("README.md").split("\n").map((l, i) => ({ l, n: i + 1 })).filter((x) => x.l.includes(PUBLIC[2]));
 const stale = aliasLines.filter((x) => !(/permanently redirects \(308\)/.test(x.l) && x.l.includes("https://www.bodymath.io")));

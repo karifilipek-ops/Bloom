@@ -39,7 +39,13 @@ const idx = order.map(([name, re]) => [name, at(re)]);
 ok(idx.every(([, i]) => i >= 0), "every stage is a step: " + idx.map(([n, i]) => n + "=" + (i + 1)).join(", "));
 ok(idx.every(([, i], k) => k === 0 || i >= idx[k - 1][1]), "the stages come in the rollout order");
 const mig = at(/supabase db push/);
-ok(mig >= 0 && /supabase db push[\s\S]*insert into bm_private\.environment values \(true,'production'\)/.test(steps[mig].body), "the production marker is inserted right after the migrations (same step, after db push)");
+{
+  // the marker order is Phase 3's: L7.6 marker bootstrap first, L7.5 db push, then L7.6b ops_cron_enable.sql
+  const b = mig >= 0 ? steps[mig].body : "";
+  const i6 = b.indexOf("[L7.6]"), i5 = b.indexOf("[L7.5]"), i6b = b.indexOf("[L7.6b]"), push = b.indexOf("supabase db push");
+  ok(/Phase 3/.test(b) && i6 >= 0 && i5 > i6 && push > i6 && i6b > i5 && /ops_cron_enable\.sql/.test(b.slice(i5)) && /marker bootstrap FIRST/.test(b),
+    "the migrations step follows Phase 3's order: the marker bootstrap first (L7.6), then supabase db push (L7.5), then ops_cron_enable.sql (L7.6b)");
+}
 ok(steps.slice(0, mig).every((s) => !/values \(true,'production'\)/.test(s.body)), "no production marker before the migrations");
 const launch = at(/launch deploy/i), testers = at(/mode='testers'/), everyone = at(/mode='everyone'/);
 ok(launch >= 0 && testers > launch, "the launch deploy comes before mode='testers'");
@@ -48,9 +54,23 @@ for (const [name, i] of [["launch deploy", launch], ["testers", testers]]) {
   const b = i >= 0 ? steps[i].body : "";
   ok(/signed out/i.test(b) && /signed in/i.test(b), "the " + name + " checks name both signed-out and signed-in checks");
 }
+ok(launch >= 0 && /tests\/merge-guard\.test\.js/.test(steps[launch].body) && /LAUNCHED/.test(steps[launch].body) && /tests\/habits\/vercel-config\.test\.js/.test(steps[launch].body) && /same deploy PR/.test(steps[launch].body),
+  "the launch deploy changes tests/merge-guard.test.js's expected /habits rules and flips LAUNCHED in tests/habits/vercel-config.test.js in the same deploy PR");
 ok(launch >= 0 && /Habits isn.t available right now\./.test(steps[launch].body) && /\/habits\/demo\/ redirects to \/habits\//.test(steps[launch].body), "launch-deploy pass: 'Habits isn’t available right now.' and the demo redirect");
 ok(testers >= 0 && /Habits is open to a small group of testers right now\./.test(steps[testers].body) && /Habits isn.t on for this account yet/.test(steps[testers].body), "testers pass: the signed-out and non-tester copy");
 ok(everyone === steps.length - 1 && /no deploy/i.test(steps[everyone].body), "mode='everyone' is the last step and says no deploy");
+
+{
+  // staging answers 503 on /api/health until setup-all.sql is re-run (S9a): written down so it isn't read as a failure
+  const stg = steps.findIndex((x) => /setup-all\.sql/.test(x.body));
+  ok(stg >= 0 && /staging health check \(`GET` on staging's `api\/health`\) answers 503/.test(steps[stg].body) && /habit_ops_status\(\)/.test(steps[stg].body) && /not a failure/.test(steps[stg].body),
+    "the staging setup step says staging /api/health answers 503 (habit_ops_status missing) until setup-all.sql runs, and that it isn't a failure");
+  const readme = fs.readFileSync(path.join(ROOT, "supabase/staging/README.md"), "utf8");
+  ok(/S9a/.test(readme) && /`GET \/api\/health` answers \*\*503\*\*/.test(readme) && /habit_ops_status\(\)/.test(readme) && /not a failure/.test(readme),
+    "supabase/staging/README.md says the same (503 until Tony re-runs setup-all.sql, S9a)");
+  const ops = fs.readFileSync(path.join(ROOT, "docs/ops.md"), "utf8");
+  ok(/S9a\), staging `GET \/api\/health` answers 503/.test(ops) && /not a failure/.test(ops), "docs/ops.md's staging line says the same");
+}
 
 console.log("names");
 ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/health and OPS_HEALTH_SECRET");

@@ -239,25 +239,21 @@ The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="er
 ## 15. Habits operations (H11)
 
 - Production follows Track A (D10 = A): Habits runs without push, so there is no `habits-dispatch` job, no dispatch heartbeat and no `dispatch_stale` check. `habits-cleanup` still runs daily, scheduled by `ops_cron_enable.sql`.
-- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm.
+- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm. Until Tony re-runs `supabase/staging/setup-all.sql` on staging (S9a), staging `GET /api/health` answers 503 because `public.habit_ops_status()` is missing there (Habits reason `unreachable`); that 503 is expected, not a failure, and clears once setup-all.sql has run. Preview sets `HABITS_PUSH_ENABLED=1` for that; never set it on Production while Track A holds. Without it (exactly `1`), `/api/habits/device` and `/api/habits/test` answer 404 in every `HABITS_MODE`, before reading the request or the session.
 - The `habits` section of the `/api/health` detail comes from Habits' own module, `api/_lib/habits-health.mjs` (`habitsHealth(cfg)` returns `{reasons, habits}`), which `api/health.mjs` loads when it exists; its reasons join the top-level `reasons`, and `habits.projectRef` is set by that module (the top-level `projectRef` is always computed by `api/health.mjs`). Without the module there is no `habits` key. `public.ops_health()` is ops only. Habits documents its own reasons in this section.
 - Switching on push for production later (D10 = B) is a runbook step: H5's device reset, Vault secrets, `scheduler_enable.sql`, `HABITS_DISPATCH_ENABLED=1` and `HABITS_PUSH_ENABLED=1`. After that, the dispatch heartbeat should be fresh within 2 minutes.
 
 ### What is watched
 
-- **One health endpoint:** `GET /api/health`. Habits adds a block to it (`api/_lib/habits-health.mjs`, mounted by
-  `api/health.mjs`). There is no `/api/habits/health` and no Habits-only secret.
-  - Without a bearer it returns only `{"ok":true}` (200) or `{"ok":false}` (503).
-  - With `Authorization: Bearer <OPS_HEALTH_SECRET>` it adds `reasons` and a `habits` block:
+- **One health endpoint:** `GET /api/health` (`api/health.mjs`, sections 2 and 6). Habits has no endpoint or
+  handler of its own: there is no `/api/habits/health` and no Habits-only secret. The bearer, `?simulate=fail`, the
+  rate limit and the caching are all `api/health.mjs`'s, as section 2 describes.
+  - `api/health.mjs` calls `habitsHealth(cfg)` from `api/_lib/habits-health.mjs`. Its reasons join the top-level
+    `reasons` (so any of them makes the endpoint answer 503, `{"ok":false}` without the bearer), and its block goes
+    under `habits` in the authenticated detail (`Authorization: Bearer <OPS_HEALTH_SECRET>`):
     `projectRef`, `environment`, `mode`, `push_enabled`, `reasons`, `accounts_with_habits`, `check_ins_24h`,
     `table_rows`, `cleanup` and (only when push is on) `push`. Counts and times only: no emails, push endpoints,
     habit names, keys or full URLs.
-  - `?simulate=fail` returns 503 `{"ok":false,"reasons":["simulated"]}` with or without the bearer, so a monitor that
-    sends no headers can test its alert. It never touches the database.
-  - At most 60 unauthenticated requests a minute per server instance; beyond that 429. Requests with the bearer have
-    their own limit, so unauthenticated traffic can't lock the monitor out.
-  - Without the bearer the answer comes from the last database check, at most 30 seconds old (one status call per
-    instance per 30 seconds, however many requests arrive). With the bearer it always asks the database.
 - **Where the numbers come from:** `public.habit_ops_status()` (migration `20261220000900_habits_ops.sql`, service
   role only), called with the service key at the configured Supabase URL.
   - `habits.projectRef` is the first part of the configured Supabase host (`https://<ref>.supabase.co`): which

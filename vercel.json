@@ -274,14 +274,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "trainbloom-calculators.vercel.app"
         }
       ],
-      "destination": "https://www.bodymath.io/:path*",
+      "destination": "https://www.bodymath.io/:path",
       "permanent": true
     },
     {
@@ -406,6 +406,17 @@
       "permanent": false
     },
     {
+      "source": "/progress-photos/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/body-measurements",
       "has": [
         {
@@ -417,7 +428,29 @@
       "permanent": false
     },
     {
-      "source": "/body-measurements/:path*",
+      "source": "/body-measurements/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/:path+/",
       "has": [
         {
           "type": "host",
@@ -439,7 +472,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/demo/:path*",
+      "source": "/habits/demo/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -461,7 +494,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -483,7 +516,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -505,7 +538,7 @@
       "permanent": false
     },
     {
-      "source": "/habits/:path*",
+      "source": "/habits/:path(.*)",
       "has": [
         {
           "type": "host",
@@ -557,15 +590,32 @@
     }
   ],
   "functions": {
-    "api/habits/dispatch.mjs": { "maxDuration": 30 },
-    "api/health.mjs": { "maxDuration": 10 },
-    "api/monitor/report.mjs": { "maxDuration": 10 },
-    "api/monitor/csp.mjs": { "maxDuration": 10 },
-    "api/account/delete.mjs": { "maxDuration": 15 },
-    "api/photos/wipe.mjs": { "maxDuration": 15 },
-    "api/photos/sweep.mjs": { "maxDuration": 15 }
+    "api/habits/dispatch.mjs": {
+      "maxDuration": 30
+    },
+    "api/health.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/report.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/csp.mjs": {
+      "maxDuration": 10
+    },
+    "api/account/delete.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/wipe.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/sweep.mjs": {
+      "maxDuration": 15
+    }
   },
   "crons": [
-    { "path": "/api/photos/sweep", "schedule": "17 4 * * *" }
+    {
+      "path": "/api/photos/sweep",
+      "schedule": "17 4 * * *"
+    }
   ]
 }
