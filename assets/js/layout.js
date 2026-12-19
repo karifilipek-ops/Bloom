@@ -101,7 +101,8 @@
   var ownTag = document.currentScript;
   if (window.BM_ACCOUNTS_ON && ownTag && ownTag.hasAttribute("data-members") && !window.BMMembers) {
     // the shared error classifier (sb-errors.js, C27) runs before members.js, which classifies its errors with it
-    var M_CSS = "/assets/css/members.css", M_ERR = "/assets/js/sb-errors.js", M_JS = "/assets/js/members.js";
+    var M_ERR = "/assets/js/sb-errors.js";
+    var M_CSS = "/assets/css/members.css", M_JS = "/assets/js/members.js";
     authWaits += 3;
     if (sessionHint() && document.readyState === "loading" && !ownTag.async && !ownTag.defer) {
       document.write('<link rel="stylesheet" href="' + M_CSS + '"><script src="' + M_ERR + '"></scr' + 'ipt><script src="' + M_JS + '"></scr' + 'ipt>');
