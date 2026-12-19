@@ -59,6 +59,120 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('e1000000-0000-0000-0000-000000000012', 'rules-push@example.test', now());
 select t_consent(id) from auth.users where email like 'rules-%';
 
+-- ================= delete a habit (H1) =================
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000a');
+select habit_save_settings('UTC');
+insert into ids select 'a' || n, (habit_create(format('{"name":"Daily %s","kind":"binary","cadence":"daily","days":127}', n)::jsonb)->>'id')::uuid from generate_series(1, 4) n;
+insert into ids select 'aw1', (habit_create('{"name":"Train","kind":"binary","cadence":"weekly","target":1,"reminder_days":127}')->>'id')::uuid;
+insert into ids select 'aw2', (habit_create('{"name":"Cardio","kind":"binary","cadence":"weekly","target":1,"reminder_days":127}')->>'id')::uuid;
+-- four habits done today: the first three earn (105)
+select habit_set_done((select id from ids where k = 'a' || n), t_in('UTC'), true) from generate_series(1, 4) n;
+-- both weekly goals have a session this week; the first one is the week's goal and earns the bonus
+select habit_set_done((select id from ids where k = 'aw1'), t_in('UTC'), true);
+select habit_set_done((select id from ids where k = 'aw2'), t_in('UTC'), true);
+reset role;
+-- a paused week and a reminder outbox row for the first daily habit (made directly: they cascade with the habit)
+insert into habit_week_pauses (habit_id, user_id, week_start) select id, 'e1000000-0000-0000-0000-00000000000a', habit_week_start(t_in('UTC')) - 7 from ids where k = 'aw1';
+insert into habit_devices (id, user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret)
+  values ('e1d00000-0000-0000-0000-00000000000a', 'e1000000-0000-0000-0000-00000000000a', gen_random_uuid(), 'https://push.example.test/rules-a', md5('rules-a'), 'p', 'a');
+insert into habit_dispatch (kind, user_id, habit_id, device_id, local_date, due_at, expires_at)
+  select 'reminder', 'e1000000-0000-0000-0000-00000000000a', id, 'e1d00000-0000-0000-0000-00000000000a', t_in('UTC'), now(), now() + interval '1 hour' from ids where k = 'a1';
+select t_ok((select count(*) from habit_xp_awards where user_id = 'e1000000-0000-0000-0000-00000000000a' and local_date = t_in('UTC')) = 3
+  and exists (select 1 from habit_xp_awards where habit_id = (select id from ids where k = 'a1'))
+  and not exists (select 1 from habit_xp_awards where habit_id = (select id from ids where k = 'a4'))
+  and (select goal_habit from habit_xp_weeks where user_id = 'e1000000-0000-0000-0000-00000000000a' and week_start = habit_week_start(t_in('UTC'))) = (select id from ids where k = 'aw1'),
+  'delete fixture: 4 daily habits done today (the first 3 rewarded), the first weekly goal is this week''s bonus goal');
+-- another account can't delete it
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000b');
+select habit_save_settings('UTC');
+select t_errcode(format('select habit_delete(%L)', (select id from ids where k = 'a1')), 'P0002', '^habit not found$', 'delete: another account''s habit gives habit not found');
+select as_user('e1000000-0000-0000-0000-00000000000a');
+insert into t_v select 'del', habit_delete((select id from ids where k = 'a1'));
+reset role;
+select t_ok(t_habit_rows((select id from ids where k = 'a1')) = 'habits 0, revisions 0, entries 0, pauses 0, awards 0, dispatch 0, weekly goal 0',
+  'delete: 0 rows for the habit in habits, habit_revisions, habit_entries, habit_week_pauses, habit_xp_awards, habit_dispatch and habit_xp_weeks ('
+  || t_habit_rows((select id from ids where k = 'a1')) || ')');
+select t_ok((select count(*) from habit_xp_awards where user_id = 'e1000000-0000-0000-0000-00000000000a' and local_date = t_in('UTC')) = 3
+  and exists (select 1 from habit_xp_awards where habit_id = (select id from ids where k = 'a4')),
+  'delete: the freed slot is refilled by the fourth habit done that day (still 105 XP that date)');
+select t_ok(((select v from t_v where k = 'del')->>'deleted')::boolean and ((select v from t_v where k = 'del')->'xp'->>'total')::int = t_ledger('e1000000-0000-0000-0000-00000000000a'),
+  'delete: the answer says deleted and its XP total equals the remaining awards, earned weekly bonuses and rewards');
+-- deleting the weekly XP goal: that week's bonus row goes, and the week picks the other weekly goal again
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000a');
+select habit_delete((select id from ids where k = 'aw1'));
+reset role;
+select t_ok(t_habit_rows((select id from ids where k = 'aw1')) = 'habits 0, revisions 0, entries 0, pauses 0, awards 0, dispatch 0, weekly goal 0'
+  and (select goal_habit = (select id from ids where k = 'aw2') and earned from habit_xp_weeks where user_id = 'e1000000-0000-0000-0000-00000000000a' and week_start = habit_week_start(t_in('UTC'))),
+  'delete the weekly XP goal: its bonus row (and paused week) go; the week re-picks the other weekly goal, which earns it');
+set role authenticated;
+select t_ok((habit_xp_state()->>'total')::int = t_ledger('e1000000-0000-0000-0000-00000000000a'), 'delete: habit_xp_state total equals the ledger');
+reset role;
+-- a habit with 400 days of check-ins deletes within 2 seconds
+insert into habits (id, user_id, name, kind, cadence, start_date) values ('e1a00000-0000-0000-0000-000000000400', 'e1000000-0000-0000-0000-00000000000a', 'Long', 'binary', 'daily', t_in('UTC') - 399);
+insert into habit_revisions values ('e1a00000-0000-0000-0000-000000000400', 'e1000000-0000-0000-0000-00000000000a', t_in('UTC') - 399, 1, 127);
+insert into habit_entries (habit_id, user_id, local_date, value) select 'e1a00000-0000-0000-0000-000000000400', 'e1000000-0000-0000-0000-00000000000a', t_in('UTC') - d, 1 from generate_series(0, 399) d;
+select t_ok((select count(*) from habit_entries where habit_id = 'e1a00000-0000-0000-0000-000000000400') = 400, 'delete fixture: a habit with 400 check-ins');
+set role authenticated;
+set statement_timeout = '2s';
+select t_ok(habit_delete('e1a00000-0000-0000-0000-000000000400') ? 'deleted', 'delete: a habit with 400 check-ins is deleted under statement_timeout 2s');
+reset statement_timeout;
+reset role;
+select t_ok(not exists (select 1 from habit_entries where habit_id = 'e1a00000-0000-0000-0000-000000000400'), 'delete: its 400 check-ins are gone');
+
+-- ================= undo an archive, the same day (H1) =================
+reset role;
+update habits set reminder_enabled = true, reminder_time = '08:00' where id = (select id from ids where k = 'a2');
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000a');
+select habit_archive((select id from ids where k = 'a2'));
+insert into t_v select 'v_before', to_jsonb((select version from habits where id = (select id from ids where k = 'a2')));
+insert into t_v select 'unarch', habit_unarchive((select id from ids where k = 'a2'));
+select t_ok((select archived_at is null and archived_on is null and not reminder_enabled and version = (select v from t_v where k = 'v_before')::int + 1
+              from habits where id = (select id from ids where k = 'a2')),
+  'unarchive the same day: active again, reminders stay off, version bumped once');
+select t_ok((habit_set_done((select id from ids where k = 'a2'), t_in('UTC'), false)->>'value')::int = 0
+  and (habit_set_done((select id from ids where k = 'a2'), t_in('UTC'), true)->>'value')::int = 1, 'after the undo: today can be logged');
+select t_errcode(format('select habit_set_done(%L, %L, true)', (select id from ids where k = 'a2'), t_in('UTC') + 1), '22023', 'future', 'after the undo: tomorrow is still refused');
+select t_ok((habit_unarchive((select id from ids where k = 'a2'))->>'archived_on') is null, 'unarchive again (a repeated Undo): nothing to undo, no error');
+select habit_archive((select id from ids where k = 'a3'));
+reset role;
+update habits set archived_on = t_in('UTC') where id = (select id from ids where k = 'a3');       -- archived yesterday
+set role authenticated;
+select t_errcode(format('select habit_unarchive(%L)', (select id from ids where k = 'a3')), '22023', '^can only undo today$', 'unarchive an older archive: can only undo today');
+select t_ok((select archived_on = t_in('UTC') from habits where id = (select id from ids where k = 'a3')), 'the older archive stays archived');
+reset role;
+-- 30 active habits: undoing an archive would make 31
+insert into habits (id, user_id, name, kind, cadence, start_date)
+  select ('e1b00000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'e1000000-0000-0000-0000-00000000000d', 'D' || n, 'binary', 'daily', t_in('UTC') from generate_series(1, 31) n;
+insert into habit_revisions select id, user_id, start_date, 1, 127 from habits where user_id = 'e1000000-0000-0000-0000-00000000000d';
+insert into habit_settings (user_id, time_zone) values ('e1000000-0000-0000-0000-00000000000d', 'UTC');
+update habits set archived_at = now(), archived_on = t_in('UTC') + 1 where id = 'e1b00000-0000-0000-0000-000000000031';
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000d');
+select t_errcode($q$ select habit_unarchive('e1b00000-0000-0000-0000-000000000031') $q$, '54000', '^too many habits$', 'unarchive with 30 active habits: too many habits');
+reset role;
+
+-- ================= at most 100 habits per account, archived ones included (H1) =================
+insert into habit_settings (user_id, time_zone) values ('e1000000-0000-0000-0000-00000000000c', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date, archived_at, archived_on)
+  select gen_random_uuid(), 'e1000000-0000-0000-0000-00000000000c', 'C' || n, 'binary', 'daily', t_in('UTC') - 30,
+         case when n <= 70 then now() end, case when n <= 70 then t_in('UTC') - 1 end from generate_series(1, 99) n;
+insert into habit_revisions select id, user_id, start_date, 1, 127 from habits where user_id = 'e1000000-0000-0000-0000-00000000000c';
+select t_ok((select count(*) filter (where archived_at is not null) || ':' || count(*) filter (where archived_at is null) from habits where user_id = 'e1000000-0000-0000-0000-00000000000c') = '70:29',
+  'cap fixture: 70 archived and 29 active habits');
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000c');
+insert into ids select 'c100', (habit_create('{"name":"Hundredth","kind":"binary","cadence":"daily"}')->>'id')::uuid;
+select t_ok((select count(*) from habits) = 100, 'cap: the 100th habit (counting archived ones) is created');
+select t_errcode($q$ select habit_create('{"name":"One more","kind":"binary","cadence":"daily"}') $q$, '54000', '^too many habits$', 'cap: with 30 active, the next create is refused by the active limit first');
+select habit_archive((select id from ids where k = 'c100'));
+select t_errcode($q$ select habit_create('{"name":"One more","kind":"binary","cadence":"daily"}') $q$, '54000', '^too many habits in total$', 'cap: with 29 active and 71 archived, the 101st habit is refused (too many habits in total)');
+select t_ok((select count(*) from habits) = 100, 'cap: still 100 habits');
+reset role;
+
 -- ================= habit_check_log_date: the 4-argument version (H1/H4) =================
 insert into habits (id, user_id, name, kind, cadence, start_date) values ('e1f00000-0000-0000-0000-000000000001', 'e1000000-0000-0000-0000-00000000000b', 'Log date', 'binary', 'daily', t_in('UTC') - 5);
 insert into ids values ('logdate', 'e1f00000-0000-0000-0000-000000000001');

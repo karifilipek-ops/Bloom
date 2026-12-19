@@ -14,6 +14,17 @@ eq(L.todayIn("America/Los_Angeles", new Date("2026-12-08T07:30:00Z")), "2026-12-
 eq(L.todayIn("Pacific/Auckland", new Date("2026-12-08T07:30:00Z")), "2026-12-08", "today in Auckland");
 eq(L.todayIn("America/Los_Angeles", new Date("2026-03-08T10:30:00Z")), "2026-03-08", "today on a DST change day");
 ok(L.validTz("America/Los_Angeles") && L.validTz("UTC") && !L.validTz("+05:00") && !L.validTz("Mars/Base"), "time zone validation");
+ok(!L.validTz("+00:00") && !L.validTz("") && !L.validTz("GMT+5") && !L.validTz(null) && !L.validTz(undefined), "validTz rejects '+00:00', '', 'GMT+5' and nothing");
+ok(L.validTz("UTC") && L.validTz("America/Los_Angeles") && L.validTz("Etc/GMT+5") && L.validTz("America/Argentina/Buenos_Aires"), "validTz accepts 'UTC', 'America/Los_Angeles', 'Etc/GMT+5' and a three-part zone");
+{
+  // the client and the database use the same pattern (habit_valid_tz in the production Habits migration)
+  const sql = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000600_habits.sql"), "utf8");
+  const fn = (sql.match(/function public\.habit_valid_tz[\s\S]*?end \$\$;/) || [""])[0];
+  const sqlRe = (fn.match(/tz !~ '([^']+)'/) || [])[1];
+  const jsRe = (L.validTz.toString().match(/return \/(.+?)\/\.test\(tz\)/) || [])[1];
+  // (a JavaScript literal escapes "/" as "\/"; RegExp sources compare the same way)
+  ok(!!sqlRe && !!jsRe && new RegExp(sqlRe).source === new RegExp(jsRe).source, "validTz's pattern equals habit_valid_tz's in 20261220000600_habits.sql (" + sqlRe + " | " + jsRe + ")");
+}
 eq(L.relDay("2026-12-06", "2026-12-07"), "Yesterday", "relative label: yesterday");
 eq(L.relDay("2026-12-01", "2026-12-07"), "Tuesday, December 1", "relative label: older date");
 eq(L.timeLabel("18:00:00"), "6:00 PM", "time label PM");

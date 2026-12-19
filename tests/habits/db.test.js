@@ -33,7 +33,7 @@ let out = "";
 const CLIENT_FUNCTIONS = [
   "public.habit_status()", "public.habit_am_i_tester()", "public.habit_access_ok()", "public.habit_me()",
   "public.habit_save_settings(text, boolean, boolean)", "public.habit_create(jsonb)", "public.habit_update(uuid, jsonb, integer)",
-  "public.habit_archive(uuid)",
+  "public.habit_archive(uuid)", "public.habit_delete(uuid)", "public.habit_unarchive(uuid)",
   "public.habit_set_done(uuid, date, boolean, integer)", "public.habit_add_amount(uuid, date, integer, uuid)",
   "public.habit_set_amount(uuid, date, integer, integer)", "public.habit_set_skip(uuid, date, boolean)",
   "public.habit_set_week_pause(uuid, date, boolean)", "public.habit_device_status(uuid, text)", "public.habit_valid_tz(text)",
@@ -81,6 +81,8 @@ const CLIENT_CALLS = {
   "public.habit_create(jsonb)": { call: `habit_create('{"name":"x","kind":"binary","cadence":"daily"}')` },
   "public.habit_update(uuid, jsonb, integer)": { call: `habit_update(gen_random_uuid(), '{"name":"y"}'::jsonb, null)` },
   "public.habit_archive(uuid)": { call: "habit_archive(gen_random_uuid())" },
+  "public.habit_delete(uuid)": { call: "habit_delete(gen_random_uuid())" },
+  "public.habit_unarchive(uuid)": { call: "habit_unarchive(gen_random_uuid())" },
   "public.habit_set_done(uuid, date, boolean, integer)": { call: "habit_set_done(gen_random_uuid(), current_date, true, null)" },
   "public.habit_add_amount(uuid, date, integer, uuid)": { call: "habit_add_amount(gen_random_uuid(), current_date, 1, gen_random_uuid())" },
   "public.habit_set_amount(uuid, date, integer, integer)": { call: "habit_set_amount(gen_random_uuid(), current_date, 1, null)" },

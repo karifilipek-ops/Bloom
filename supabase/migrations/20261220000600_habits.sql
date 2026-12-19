@@ -432,6 +432,10 @@ begin
   if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
     raise exception 'too many habits' using errcode = '54000';
   end if;
+  -- archived habits count too: at most 100 habits per account in all
+  if (select count(*) from public.habits where user_id = u) >= 100 then
+    raise exception 'too many habits in total' using errcode = '54000';
+  end if;
   target := coalesce((p->>'target')::int, 1);
   days := case when cadence = 'weekly' then 127 else coalesce((p->>'days')::int, 127) end;
   if cadence = 'weekly' and target not between 1 and 7 then raise exception 'weekly target must be 1-7' using errcode = '22023'; end if;
@@ -509,6 +513,47 @@ begin
   update public.habits set archived_at = coalesce(archived_at, now()), archived_on = coalesce(archived_on, today + 1),
     reminder_enabled = false, version = version + 1, updated_at = now() where id = h.id;
   return jsonb_build_object('id', h.id, 'archived_on', coalesce(h.archived_on, today + 1));
+end $$;
+
+-- Delete a habit and all of its history (revisions, check-ins, paused weeks, reminders and the XP it earned). The dates
+-- it earned XP on, and the weeks it was the weekly goal for, are read first (its awards go with it), then each is
+-- recalculated: another habit done that day can take the freed slot, and a week whose goal it was picks a goal again.
+-- (A habit's own rows removed with it recalculate nothing by themselves: see the XP triggers in 20261220000700_habits_xp.sql.)
+create or replace function public.habit_delete(p_habit uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); h public.habits; dts date[]; wks date[]; d date;
+begin
+  perform public.habit_xp_lock(u);
+  h := public.habit_owned(u, p_habit);
+  select coalesce(array_agg(distinct local_date), '{}') into dts from public.habit_xp_awards where habit_id = h.id;
+  select coalesce(array_agg(week_start), '{}') into wks from public.habit_xp_weeks where user_id = u and goal_habit = h.id;
+  delete from public.habit_xp_weeks where user_id = u and goal_habit = h.id;
+  delete from public.habits where id = h.id;
+  foreach d in array dts loop perform public.habit_xp_sync(u, d); end loop;
+  foreach d in array wks loop perform public.habit_xp_sync(u, d); end loop;
+  return jsonb_build_object('id', h.id, 'deleted', true, 'xp', public.habit_xp_state_for(u));
+end $$;
+
+-- Undo an archive, on the day it was made only (archived_on is still tomorrow, so no day was ever left untracked).
+-- Reminders stay off. An older archive can't be undone: start the habit again as a new one (habit_create).
+create or replace function public.habit_unarchive(p_habit uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); h public.habits; today date;
+begin
+  perform public.habit_xp_lock(u);
+  h := public.habit_owned(u, p_habit);
+  today := public.habit_today_for(u);
+  if h.archived_at is null and h.archived_on is null then            -- not archived (a repeated Undo): nothing to do
+    return jsonb_build_object('id', h.id, 'archived_on', null, 'version', h.version, 'xp', public.habit_xp_state_for(u));
+  end if;
+  if h.archived_on is distinct from today + 1 then raise exception 'can only undo today' using errcode = '22023'; end if;
+  if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
+    raise exception 'too many habits' using errcode = '54000';
+  end if;
+  update public.habits set archived_at = null, archived_on = null, reminder_enabled = false,
+    version = version + 1, updated_at = now() where id = h.id;
+  perform public.habit_xp_sync(u, today);
+  return jsonb_build_object('id', h.id, 'archived_on', null, 'version', h.version + 1, 'xp', public.habit_xp_state_for(u));
 end $$;
 
 -- Binary and weekly habits: set the desired state explicitly (never a blind toggle). A stale version only
@@ -878,6 +923,8 @@ grant execute on function public.habit_save_settings(text, boolean, boolean) to 
 grant execute on function public.habit_create(jsonb) to authenticated;
 grant execute on function public.habit_update(uuid, jsonb, int) to authenticated;
 grant execute on function public.habit_archive(uuid) to authenticated;
+grant execute on function public.habit_delete(uuid) to authenticated;
+grant execute on function public.habit_unarchive(uuid) to authenticated;
 grant execute on function public.habit_set_done(uuid, date, boolean, int) to authenticated;
 grant execute on function public.habit_add_amount(uuid, date, int, uuid) to authenticated;
 grant execute on function public.habit_set_amount(uuid, date, int, int) to authenticated;
