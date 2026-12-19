@@ -140,8 +140,9 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
 .hb-rowact { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
 .hb-rowact .hb-link { min-height: 44px; font-size: 19px; }
 .hb-busy { opacity: .6; pointer-events: none; }
-/* check-offs, quick adds and weekly sessions stay tappable while a save is on its way: each tap joins the write queue */
-.hb-ctrl.hb-busy, .hb-busy[data-act="session"] { pointer-events: auto; }
+/* check-offs, quick adds and weekly sessions stay tappable while a save is on its way: each tap joins the write queue,
+   so they keep full opacity (and AA contrast); the row's aria-busy and its Saving… link carry the state */
+.hb-ctrl.hb-busy, .hb-busy[data-act="session"] { pointer-events: auto; opacity: 1; cursor: progress; }
 .hb-err { grid-column: 1 / -1; margin: 6px 0 0; font-size: 18px; color: var(--hb-coral-ink); }
 .hb-empty { padding: 22px; border: 1.5px dashed var(--hb-edge); border-radius: var(--hb-r); text-align: center; color: var(--hb-soft); }
 .hb-amtedit { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }

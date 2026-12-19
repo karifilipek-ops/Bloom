@@ -340,6 +340,47 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
+  console.log("9. Saving controls that can still be tapped keep full contrast");
+  {
+    const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+    // the effective opacity of an element: its own times every ancestor's
+    const look = (loc) => loc.evaluate((e) => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; return { o, busy: !!e.closest(".hb-busy"), pe: getComputedStyle(e).pointerEvents }; });
+    const axeOn = (p, sel) => p.evaluate((s) => window.axe.run(document.querySelector(s), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ") + ": " + n.failureSummary.replace(/\s+/g, " ")))), sel);
+    for (const w of [390, 1280]) {
+      const m = await open(b, { width: w }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000); m.setLatency("habit_add_amount", 4000);
+      await tapIn(p, row(p, "Take creatine").locator(".hb-check"));
+      await tapIn(p, row(p, "Steps").locator(".hb-plus"));
+      await p.waitForSelector('[data-row^="h1|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      await p.waitForSelector('[data-row^="h3|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      for (const [name, sel] of [["Take creatine", ".hb-check"], ["Steps", ".hb-plus"]]) {
+        const st = await look(row(p, name).locator(sel));
+        ok(st.busy && st.pe !== "none" && st.o === 1, w + " px: " + name + " while saving is still tappable at full opacity (busy " + st.busy + ", pointer-events " + st.pe + ", opacity " + st.o + ")");
+      }
+      const v = await axeOn(p, '[data-row^="h3|"]'), v1 = await axeOn(p, '[data-row^="h1|"]');
+      ok(!v.length && !v1.length, w + " px: axe finds no color-contrast issue on the saving rows" + (v.length || v1.length ? " (" + v.concat(v1).join(" | ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, w + " px saving contrast");
+      await m.ctx.close();
+    }
+    {
+      // a weekly goal's Log a session button, also tappable while saving
+      const m = await open(b, { weekly: true, qs: "?view=habit&habit=h5", wait: "[data-act=session]" }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000);
+      await tapIn(p, p.locator("[data-act=session]").first());
+      await p.waitForSelector("[data-act=session].hb-busy", { timeout: 2000 });
+      const st = await look(p.locator("[data-act=session]").first());
+      ok(st.pe !== "none" && st.o === 1, "weekly Log a session while saving is tappable at full opacity (pointer-events " + st.pe + ", opacity " + st.o + ")");
+      const v = await p.evaluate(() => window.axe.run(document.querySelector("[data-act=session]"), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on the saving session button" + (v.length ? " (" + v.join(", ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, "weekly session saving contrast");
+      await m.ctx.close();
+    }
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
