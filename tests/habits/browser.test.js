@@ -293,7 +293,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await p.evaluate(() => window.__habits.state().device.state) === "unsupported" && /iOS 16.4/.test(await text(p, ".hb-device")), "real push.js, iOS 15: unsupported, says iOS 16.4+ is needed");
     await ctx.close(); }
   { const r = await fetch(BASE + "/habits/manifest.webmanifest"); const m = await r.json();
-    ok(m.name === "Bodymath Habits" && m.short_name === "Habits" && m.scope === "/habits/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Habits / Habits, its own scope and id");
+    ok(m.name === "Bodymath Habits" && m.short_name === "Habits" && m.scope === "/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Habits / Habits, scope '/' (D45-A) and its own id");
     const root = fs.readdirSync(path.join(__dirname, "..", "..")).filter((f) => /^(sw\.js|manifest\.(json|webmanifest))$/.test(f));
     ok(!root.length, "no root service worker or manifest added"); }
 
