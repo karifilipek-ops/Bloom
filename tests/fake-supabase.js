@@ -56,7 +56,8 @@
 // rows; the last angle takes its date with it), photo_usage, withdraw_photo_consent, member_me, and delete_my_account
 // v3 (C31): 42501 without a signed-in caller, 'photos remain' (55000) while the caller's files are in Storage, else
 // every row of the caller goes and the account with it (204). DELETE /auth/v1/admin/users/<uid> (the service role
-// only) removes the account and its rows, and answers 404 once the account is gone.
+// only) removes the account and its rows, and answers 404 once the account is gone; GET /auth/v1/user then answers
+// 403 user_not_found for that account's token, as Supabase Auth does.
 // The site's endpoints, two ways:
 //   install(ctx, host, db, uid)            the REAL modules from api/ (POST /api/account/delete, /api/photos/wipe) run
 //                                          against this stand-in (tests/lib/account-api.js), Photos live unless
@@ -296,7 +297,11 @@ async function answer(db, uid, req) {
   const raw = req.body == null ? null : Buffer.isBuffer(req.body) ? req.body : Buffer.from(String(req.body));
   db.log.push(m + " " + p + url.search);
   if (p.startsWith("/auth/v1/token")) return json(200, session(uid, "tester@example.com"));
-  if (p.startsWith("/auth/v1/user")) return json(200, session(uid, "tester@example.com").user);
+  if (p.startsWith("/auth/v1/user")) {                  // as Supabase Auth: a deleted account's token gets 403 user_not_found
+    const who = bearerSub(headers) || uid;
+    if ((db.gone && db.gone.has(who)) || (db.deleted && who === uid)) return json(403, { code: 403, error_code: "user_not_found", msg: "User from sub claim in JWT does not exist" });
+    return json(200, session(uid, "tester@example.com").user);
+  }
   if (p.startsWith("/auth/v1/logout")) return { status: 204, body: "" };
   const key = routeOf(m, p);
   // the site's endpoints take their planned failure after the method and token checks (see route)

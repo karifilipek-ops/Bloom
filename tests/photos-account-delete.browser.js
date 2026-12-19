@@ -8,6 +8,8 @@
 //   2. A member deleting from Settings, one case per outcome (wipe_failed with 0 and with 3 files removed,
 //      delete_failed with 3 removed, auth_delete_failed): the message is the C31 copy for that outcome and true of
 //      what the fake project holds afterwards; the button is back; trying again finishes the job and lands on /.
+//   2b. The first answer lost (P7): aborted after the server finished (the retry lands on /, also when it gets a 401),
+//      and a gateway's 504 page after 3 files went: 'We couldn't confirm what was removed', never 'Nothing was removed'.
 //   3. The sheet lists exactly the enabled categories: on the test site (Photos on) and on an emulated bodymath.io
 //      with ACCOUNTS_LIVE on and PHOTOS_LIVE off / on (auth.js's own A.photos, no stand-in object).
 //   BASE=http://localhost:8765 node tests/photos-account-delete.browser.js
@@ -24,6 +26,7 @@ const COPY = {
   somePhotos: "Some of your photos were removed, but your account wasn't deleted. Try again, or email " + MAIL + ".",
   photosOnly: "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + MAIL + ".",
   signIn: "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + MAIL + ".",
+  unknown: "We couldn't confirm what was removed. Try again, or email " + MAIL + ".",
   done: "Your account and all your data were deleted.",
 };
 const SEED = { sessions: [[D60, "s0"], [D30, "s1"]], photos: [["s0", "front", "fig0.jpg"], ["s1", "front", "exif.jpg"]],
@@ -96,7 +99,10 @@ async function afterTry(p) {
         after: (db) => filesOf(db).length === 0 && rowCount(db) > 0 && !db.deleted, state: "the 3 files are gone, every row is still there" },
       { what: "delete_failed after removing 3 files", fail: (db) => { db.failNext["rpc/delete_my_account"] = 2; }, error: "delete_failed", removed: 3, again: 0, copy: COPY.photosOnly,
         after: (db) => filesOf(db).length === 0 && rowCount(db) > 0 && !db.deleted, state: "no file is left, every row is still there" },
-      { what: "auth_delete_failed", fail: (db) => { db.failNext.auth = 2; }, error: "auth_delete_failed", removed: 3, again: 0, copy: COPY.signIn,
+      // delete_my_account takes the account with it, so (as with Supabase Auth) its token then gets 403 user_not_found
+      // and a real second try would answer already:true. The first try runs for real (failing at the admin delete) and
+      // its answer is given as it is; the second try is scripted the same way, so the page still has to show the copy.
+      { what: "auth_delete_failed", fail: (db) => { db.failNext.auth = 1; db.apiPlan.push({ path: "/api/account/delete", run: true, status: 502, body: { error: "auth_delete_failed", removed: 3 } }, { path: "/api/account/delete", status: 502, body: { error: "auth_delete_failed", removed: 0 } }); }, error: "auth_delete_failed", removed: 3, again: 0, copy: COPY.signIn,
         after: (db) => filesOf(db).length === 0 && rowCount(db) === 0, state: "no file and no row is left" },
     ];
     for (const c of CASES) {
@@ -120,6 +126,43 @@ async function afterTry(p) {
       ok(db.apiLog.length === 3 && db.apiLog[2].status === 200 && filesOf(db).length === 0 && rowCount(db) === 0 && db.deleted === true
         && new URL(p.url()).pathname === "/" && (await text(p, ".bm-toast")) === COPY.done && !(await signedIn(p)),
         c.what + ": trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast");
+      ok(!errors.length, c.what + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
+
+    console.log("2b. The first answer is lost (P7): no try claims the account wasn't deleted when nobody knows");
+    // apiPlan entries run the real endpoint first (run: true), then the page gets the planned answer instead
+    const GW = "<html><body><h1>504 Gateway Time-out</h1></body></html>";
+    const LOST = [
+      { what: "first answer aborted after server finished", plan: [{ path: "/api/account/delete", run: true, abort: true }],
+        deleted: true, landed: true, state: "the first try deleted everything; the second try's answer (already deleted) lands on /" },
+      { what: "first answer aborted after server finished, the second try refused (401)", plan: [{ path: "/api/account/delete", run: true, abort: true }, { path: "/api/account/delete", status: 401, body: { error: "unauthorized" } }],
+        deleted: true, landed: true, state: "a 401 after a lost answer means the account is gone: signed out on / with the toast" },
+      { what: "504 HTML after removing 3 files", fail: (db) => { db.failNext["rpc/delete_my_account"] = 2; },
+        plan: [{ path: "/api/account/delete", run: true, status: 504, text: GW, contentType: "text/html" }, { path: "/api/account/delete", run: true, status: 504, text: GW, contentType: "text/html" }],
+        deleted: false, copy: COPY.unknown, state: "the 3 files are gone, the account and its rows are still there" },
+    ];
+    for (const c of LOST) {
+      const db = H.seed({ sessions: [[D30, "s1"]], photos: [["s1", "front", "exif.jpg"]] }); db.files[UID + "/loose_m.png"] = { type: "image/png", body: Buffer.from([137, 80, 78, 71]) };
+      const { ctx, p, errors } = await H.open(b, { db, path: "/profile/?view=settings", wait: 2600 });
+      await p.click('[data-act="delete"]'); await p.waitForSelector(SHEET + " #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(400);
+      if (c.fail) c.fail(db);
+      db.apiPlan.push(...c.plan);
+      await confirmAndDelete(p);
+      if (c.landed) {
+        await p.waitForURL(BASE + "/", { timeout: 9000 }).catch(() => {}); await sleep(900);
+        ok(db.apiLog.length === 2 && db.apiLog[0].status === 0 && db.deleted === true && filesOf(db).length === 0 && rowCount(db) === 0
+          && new URL(p.url()).pathname === "/" && (await text(p, ".bm-toast")) === COPY.done && !(await signedIn(p)),
+          c.what + ": " + c.state + " (" + db.apiLog.map((x) => x.status).join(", ") + "; on " + new URL(p.url()).pathname + ")");
+      } else {
+        const r = await afterTry(p);
+        ok(db.apiLog.length === 2 && db.apiLog.every((x) => x.status === 504), c.what + ": both tries get the gateway's 504 page (" + db.apiLog.map((x) => x.status).join(", ") + ")");
+        ok(r.shown && r.text === c.copy && r.enabled && !/Nothing was removed|wasn.t deleted/.test(r.text), c.what + ": '" + r.text + "' (never 'Nothing was removed' or 'wasn't deleted'), the button is back");
+        ok(filesOf(db).length === 0 && rowCount(db) > 0 && !db.deleted, c.what + ": and that is true: " + c.state + " (" + filesOf(db).length + " files, " + rowCount(db) + " rows, deleted " + !!db.deleted + ")");
+        await p.click(SHEET + " [data-act=acct-yes]");
+        await p.waitForURL(BASE + "/", { timeout: 9000 }).catch(() => {}); await sleep(900);
+        ok(db.deleted === true && new URL(p.url()).pathname === "/" && (await text(p, ".bm-toast")) === COPY.done, c.what + ": trying again completes and lands on / with the toast");
+      }
       ok(!errors.length, c.what + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close();
     }
