@@ -5,8 +5,8 @@
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
-  // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
-  // are looked up when used, not now
+  // loaded early (the member pages link it before their own scripts; home and the calculators get it from layout.js,
+  // before the first frame when the browser holds a sign-in), so the profile helpers are looked up when used, not now
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
