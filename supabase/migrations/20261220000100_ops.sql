@@ -105,7 +105,8 @@ end $$;
 --                   (skipped where cron.job or that job does not exist: push Track A has no dispatch job)
 --   backlog         more than 50 reminders pending for over 10 minutes
 --   failed_sends    more than 20 failed sends in the last hour
---   error_spike     browser errors in the last hour above 10x the 7-day hourly median (at least 10)
+--   error_spike     at least 50 browser errors in the last hour AND more than 10x the 7-day hourly median (the floor
+--                   keeps a handful of forged reports from opening an incident)
 create or replace function ops.ops_signals()
 returns jsonb
 language plpgsql
@@ -166,7 +167,7 @@ begin
   end if;
   if coalesce(v_backlog, 0) > 50 then v_firing := v_firing || 'backlog'::text; end if;
   if coalesce(v_failed, 0) > 20 then v_firing := v_firing || 'failed_sends'::text; end if;
-  if v_err_1h > 10 * greatest(v_median, 1) then v_firing := v_firing || 'error_spike'::text; end if;
+  if v_err_1h >= 50 and v_err_1h > 10 * greatest(v_median, 1) then v_firing := v_firing || 'error_spike'::text; end if;
 
   return jsonb_build_object(
     'scheduler_age_s', v_age,
