@@ -31,9 +31,6 @@ const PENDING_HIT = [
   // A3b (d724b24, 7537bf5): the sign-in tab and Google's button
   { id: "A3b account button", batch: "A3b", sel: ".bm-acct-btn" },
   { id: "A3b Google button", batch: "A3b", sel: ".bm-google" },
-  // A3c (95d7e7b): the character editor's colour and clothing chips and the name field
-  { id: "A3c chips", batch: "A3c", sel: ".pf-chip" },
-  { id: "A3c name field", batch: "A3c", sel: ".pf-text" },
 ];
 
 // const t = pendingTracker(ok); const r = await targets48(p, scope, { pending: t.list }); t.note(r); ... t.stale("suite")
