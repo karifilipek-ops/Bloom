@@ -1,34 +1,53 @@
-// Bodymath Habits (PRIVATE TEST VERSION): shared server code for /api/habits/*.
+// Bodymath Habits: shared server code for /api/habits/*.
 //
-// Configuration (Vercel -> Project -> Settings -> Environment Variables, PREVIEW environment only; never Production):
-//   HABITS_ALLOWED_HOSTS              comma list of hosts allowed to serve Habits, e.g. the stable staging host.
-//                                     Empty = Habits is off everywhere. bodymath.io is always refused.
-//   HABITS_SUPABASE_URL               the STAGING Supabase project URL (https://<ref>.supabase.co)
-//   HABITS_SUPABASE_PUBLISHABLE_KEY   staging publishable (anon) key: public by design
-//   HABITS_SUPABASE_SECRET_KEY        staging secret / service_role key: server only
+// Configuration (Vercel -> Project -> Settings -> Environment Variables):
+//   HABITS_MODE                       off | staging | live. off: every /api/habits/* answer is 404.
+//                                     staging (Preview; also the value when unset): only hosts in HABITS_ALLOWED_HOSTS,
+//                                     never the public hosts. live (Production): only bodymath.io and www.bodymath.io.
+//                                     Any other value counts as off. Who may USE Habits is decided by the database
+//                                     (habit_config.mode via habit_status/habit_me), never by this switch.
+//   HABITS_ALLOWED_HOSTS              staging only: comma list of hosts allowed to serve Habits (the stable staging host).
+//   SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY / SUPABASE_SECRET_KEY
+//                                     the project's credentials, read through api/_lib/env.mjs projectConfig()
+//                                     (legacy HABITS_SUPABASE_* names are still read as a fallback). The secret
+//                                     (service_role) key is server only.
 //   HABITS_VAPID_PUBLIC_KEY           Web Push public key: public by design
 //   HABITS_VAPID_PRIVATE_KEY          Web Push private key: server only
 //   HABITS_VAPID_SUBJECT              mailto: or https: contact for push services, e.g. mailto:you@example.com
-//   HABITS_DISPATCH_SECRET            long random string; Supabase Cron sends it to /api/habits/dispatch
+//   HABITS_DISPATCH_SECRET            long random string; the scheduler sends it to /api/habits/dispatch
 //   HABITS_DISPATCH_ENABLED           "1" to let the scheduler send reminders; anything else = off
-// Nothing here is read by the browser except what /api/habits/env returns (URL, publishable key, VAPID public key).
+// Nothing here is read by the browser except what /api/habits/env returns (on staging: the project URL and
+// publishable key; on live: neither, the page uses the site's own production client; always the VAPID public key).
 import { createHash, timingSafeEqual } from "node:crypto";
 import webpushLib from "web-push";
+import { projectConfig } from "./env.mjs";
 
 // Overridable in tests.
 export const deps = { fetch: (...a) => globalThis.fetch(...a), webpush: webpushLib, now: () => Date.now() };
 
 const PRODUCTION_HOSTS = new Set(["bodymath.io", "www.bodymath.io", "trainbloom.com", "www.trainbloom.com", "trainbloom-calculators.vercel.app"]);
+// HABITS_MODE=live answers only on the live site itself (a subset of the public hosts above).
+const LIVE_HOSTS = new Set([...PRODUCTION_HOSTS].filter((h) => h === "bodymath.io" || h === "www.bodymath.io"));
+const MODES = ["off", "staging", "live"];
 const PUSH_HOSTS = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
 
+// HABITS_MODE: unset means staging (the Preview setup this code shipped with); an unknown value fails closed (off).
+export function habitsMode(e = process.env) {
+  const m = String(e.HABITS_MODE == null ? "" : e.HABITS_MODE).trim().toLowerCase();
+  if (!m) return "staging";
+  return MODES.includes(m) ? m : "off";
+}
+
 export function cfg() {
-  const e = process.env;
+  const e = process.env, p = projectConfig(e);
   const list = (s) => String(s || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   return {
+    mode: habitsMode(e),
     hosts: list(e.HABITS_ALLOWED_HOSTS),
-    url: (e.HABITS_SUPABASE_URL || "").replace(/\/+$/, ""),
-    publishable: e.HABITS_SUPABASE_PUBLISHABLE_KEY || "",
-    secret: e.HABITS_SUPABASE_SECRET_KEY || "",
+    url: p.url,
+    publishable: p.publishable,
+    secret: p.secret,
+    configError: p.error,                              // two names for one value disagree: treated as not configured
     vapidPublic: e.HABITS_VAPID_PUBLIC_KEY || "",
     vapidPrivate: e.HABITS_VAPID_PRIVATE_KEY || "",
     vapidSubject: e.HABITS_VAPID_SUBJECT || "",
@@ -38,10 +57,12 @@ export function cfg() {
 }
 // which of the settings are missing, by name (never values)
 export function missing(c, need) {
-  const names = { url: "HABITS_SUPABASE_URL", publishable: "HABITS_SUPABASE_PUBLISHABLE_KEY", secret: "HABITS_SUPABASE_SECRET_KEY",
+  const names = { url: "SUPABASE_URL", publishable: "SUPABASE_PUBLISHABLE_KEY", secret: "SUPABASE_SECRET_KEY",
     vapidPublic: "HABITS_VAPID_PUBLIC_KEY", vapidPrivate: "HABITS_VAPID_PRIVATE_KEY", vapidSubject: "HABITS_VAPID_SUBJECT",
     dispatchSecret: "HABITS_DISPATCH_SECRET", hosts: "HABITS_ALLOWED_HOSTS" };
-  return need.filter((k) => (Array.isArray(c[k]) ? !c[k].length : !c[k])).map((k) => names[k]);
+  const out = need.filter((k) => (Array.isArray(c[k]) ? !c[k].length : !c[k])).map((k) => names[k]);
+  if (c.configError && need.some((k) => k === "url" || k === "publishable" || k === "secret")) out.push("SUPABASE_* (two names disagree)");
+  return out;
 }
 
 export function json(status, obj, headers = {}) {
@@ -52,11 +73,15 @@ export function requestHost(request) {
   const h = request.headers.get("x-forwarded-host") || request.headers.get("host") || new URL(request.url).host;
   return h.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
 }
-// Habits only answers on hosts listed in HABITS_ALLOWED_HOSTS, and never on the live site.
+// Which hosts Habits answers on, by HABITS_MODE: off -> none; live -> bodymath.io and www.bodymath.io only;
+// staging -> the hosts in HABITS_ALLOWED_HOSTS, and never a public host.
+function hostOk(host, c) {
+  if (c.mode === "live") return LIVE_HOSTS.has(host);
+  if (c.mode === "staging") return !PRODUCTION_HOSTS.has(host) && c.hosts.includes(host);
+  return false;
+}
 export function hostAllowed(request, c) {
-  const host = requestHost(request);
-  if (PRODUCTION_HOSTS.has(host)) return false;
-  return c.hosts.includes(host);
+  return hostOk(requestHost(request), c);
 }
 // Browser POSTs must come from the same host (or another allowed Habits host).
 export function originAllowed(request, c) {
@@ -64,7 +89,7 @@ export function originAllowed(request, c) {
   if (!origin) return false;
   let host;
   try { host = new URL(origin).host.toLowerCase().replace(/:\d+$/, ""); } catch { return false; }
-  return !PRODUCTION_HOSTS.has(host) && (host === requestHost(request) || c.hosts.includes(host));
+  return hostOk(host, c) && (host === requestHost(request) || hostOk(requestHost(request), c));
 }
 
 export async function readJson(request, max = 4096) {
@@ -77,7 +102,7 @@ export async function readJson(request, max = 4096) {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (s) => typeof s === "string" && UUID.test(s);
 
-// The signed-in user, verified by the staging Supabase Auth server from the session's access token.
+// The signed-in user, verified by the project's Supabase Auth server from the session's access token.
 // Never trust a user id or email sent in the body.
 export async function verifiedUser(request, c) {
   const m = /^Bearer\s+([A-Za-z0-9._-]{20,4096})$/.exec(request.headers.get("authorization") || "");
@@ -89,7 +114,7 @@ export async function verifiedUser(request, c) {
 }
 
 // Service-role call to one of the database functions. The service role bypasses RLS, so every function it
-// calls re-checks the allowlist itself.
+// calls re-checks access itself.
 export async function rpc(c, fn, args) {
   const headers = { "content-type": "application/json", apikey: c.secret };
   if (!c.secret.startsWith("sb_secret_")) headers.authorization = "Bearer " + c.secret;   // legacy service_role JWT
@@ -156,7 +181,7 @@ export function limiter(max, windowMs) {
 // Map a database error to a status the page can act on (messages are written for people).
 export function dbError(e) {
   const m = String(e && e.message || "");
-  if (/not an approved tester|habits unavailable/.test(m)) return json(403, { error: "This account doesn't have access to the Habits test." });
+  if (/not an approved|habits unavailable/.test(m)) return json(403, { error: "This account doesn't have access to Habits." });
   if (/not signed in/.test(m)) return json(401, { error: "Sign in again." });
   if (/not connected/.test(m)) return json(409, { error: "This device isn't connected yet.", code: "not_connected" });
   if (/too many/.test(m)) return json(429, { error: "Too many test notifications. Wait a few minutes and try again." });

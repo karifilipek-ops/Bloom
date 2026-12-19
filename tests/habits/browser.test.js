@@ -46,7 +46,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     await ctx.close(); }
   { const { ctx, p } = await open(b, { conf: { user: null, push: "install" } });   // in Safari, not the Home Screen app
     const t = await text(p, "#habits");
-    ok(/Sign in with an approved test account/.test(t) && !(await p.$(".hb-row")) && !/Mobility: hips/.test(await p.content()), "signed out: sign-in screen, no habit data in the page");
+    ok(/Sign in to track your habits\. It\u2019s free\./.test(t) && !/approved test|Private test/i.test(t) && !(await p.$(".hb-row")) && !/Mobility: hips/.test(await p.content()), "signed out: sign-in screen, no habit data in the page");
     ok(await p.isVisible("text=Continue with Google") && await p.isVisible("#hb-otp-email"), "signed out: Google and email-code sign-in");
     await p.fill("#hb-otp-email", "tester@example.test"); await p.click("text=Email me a sign-in code"); await sleep(300);
     await p.fill("#hb-otp-code", "123456"); await p.click("button:has-text('Sign in')"); await sleep(900);
@@ -261,7 +261,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(/view=reminders/.test(p.url()) && /Connected/.test(await text(p, ".hb-device")), "Enable reminders: connected only after the server saved it");
     await ctx.close(); }
   { const { ctx, p } = await open(b, { path: "/habits/?view=reminders", conf: { push: "denied" } });
-    ok(/Notifications are off for Bodymath Test/.test(await text(p, ".hb-device")) && /Settings/.test(await text(p, ".hb-device")), "permission blocked: how to turn it on in Settings");
+    ok(/Notifications are off for Habits/.test(await text(p, ".hb-device")) && /Settings/.test(await text(p, ".hb-device")), "permission blocked: how to turn it on in Settings");
     await p.goto(BASE + "/habits/"); await sleep(600);
     ok(/Finish reminder setup/.test(await text(p, ".hb-sum")) && !/Reminders on/.test(await text(p, ".hb-sum")), "never 'Reminders on' before registration: 'Finish reminder setup'");
     await ctx.close(); }
@@ -293,7 +293,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     ok(await p.evaluate(() => window.__habits.state().device.state) === "unsupported" && /iOS 16.4/.test(await text(p, ".hb-device")), "real push.js, iOS 15: unsupported, says iOS 16.4+ is needed");
     await ctx.close(); }
   { const r = await fetch(BASE + "/habits/manifest.webmanifest"); const m = await r.json();
-    ok(m.name === "Bodymath Test" && m.scope === "/habits/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Test, its own scope and id");
+    ok(m.name === "Bodymath Habits" && m.short_name === "Habits" && m.scope === "/habits/" && m.display === "standalone" && m.id === "/habits/", "manifest: Bodymath Habits / Habits, its own scope and id");
     const root = fs.readdirSync(path.join(__dirname, "..", "..")).filter((f) => /^(sw\.js|manifest\.(json|webmanifest))$/.test(f));
     ok(!root.length, "no root service worker or manifest added"); }
 

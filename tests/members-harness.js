@@ -1,7 +1,11 @@
 // Members test harness (tests/members.browser.js): a fake member on a stand-in staging database. No network, synthetic data only.
 const PG = require("./lib/postgrest-fake"), { failurePlan } = PG;
 const { randomUUID } = require("crypto"), HL = require("../assets/js/habits/logic.js");
-const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview.supabase.co", KEY = "sb-bmreview-auth-token";
+const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview.supabase.co", STAGING_KEY = "sb-bmreview-auth-token";
+// live: true (H7) puts the page on the live site: www.bodymath.io served from BASE, /api/habits/env answering like
+// HABITS_MODE=live ({enabled, live}; env: null answers 404 like HABITS_MODE=off), the production project's URL answered
+// by the stand-in, and layout.js with ACCOUNTS_LIVE flipped on (accountsLive: false keeps it off).
+const LIVE_BASE = "https://www.bodymath.io", PROD_SB = "https://ibuoklisbfeomrtjedui.supabase.co", PROD_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 const utcDate = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -43,8 +47,8 @@ const SEEDS = {
 // Habits check-ins answer like the habits migration (versions, conflicts, receipts, date checks). Controls returned:
 // setRpcFail(fn, n, status), setLatency(fn, ms | { before, after } | args => either), setNow(ms) / now() for the stand-in's clock (habit_me
 // today, the date checks and the XP "today"); member() adds clock(ms) and advance(ms), which move page.clock with it.
-// Habits (H12): mode (off|testers|members|everyone, default everyone) and testers (account ids; default the first
-// account when tester: true) drive habit_me.access and 'habits unavailable'; habit_status() answers only {mode};
+// Habits (H12): mode (off|testers|members|everyone, default testers) and testers (account ids; default the first
+// signed-in account unless tester: false or member: false) drive habit_me.access and 'habits unavailable'; habit_status() answers only {mode};
 // consent: false makes habit_create raise consent_required until a health_consents row exists; logMax,
 // tzLockedUntil, pushEnabled, rewardsEnabled fill habit_me; rateLimits { create: [max, ms], writes: [max, ms] }
 // ('too many requests'). Modelled RPCs are listed in RPCS below; any other RPC answers 404 PGRST202 and is pushed onto
@@ -141,21 +145,21 @@ function standIn(o = {}) {
     },
   };
   // ---- Access (H7): habit_config.mode decides who may use Habits; habit_status() tells anyone only {mode} ----
-  // mode: off | testers | members | everyone (default everyone); testers: the habit_testers list (default: the first
-  // account when tester: true). A signed-in caller outside the mode gets 'habits unavailable' from every habit RPC
-  // and no habit rows, like the access-model migration.
-  let mode = o.mode || "everyone";
+  // mode: off | testers | members | everyone (default testers, the staging setting); testers: the habit_testers list
+  // (default: the signed-in account, unless tester: false). 'members' admits invited members and testers (the staging
+  // overlay's is_member_id). A signed-in caller outside the mode gets 'habits unavailable' from every habit RPC and no
+  // habit rows; habit_me is for signed-in callers only, and habit_me.tester always equals access, like the migration.
+  let mode = o.mode || "testers";
   const MODES = ["off", "testers", "members", "everyone"];
   if (!MODES.includes(mode)) throw new Error("members-harness: mode must be one of " + MODES.join("|"));
-  const testers = new Set(o.testers || (o.tester ? [uid] : []));
-  const access = (who) => !!who && (mode === "everyone" ? true : mode === "members" ? members.has(who) : mode === "testers" ? testers.has(who) : false);
+  const testers = new Set(o.testers || (o.tester === false || (o.tester === undefined && o.member === false) ? [] : [uid]));   // an uninvited account isn't a tester unless a suite says so
+  const access = (who) => !!who && (mode === "everyone" ? true : mode === "members" ? members.has(who) || testers.has(who) : mode === "testers" ? testers.has(who) : false);
   // habit_me extras: log_max (a time-zone ceiling below today, setLogMax), tz_locked_until, push_enabled, rewards_enabled
   let logMax = o.logMax || null, tzLockedUntil = o.tzLockedUntil || null;
   const meFor = (who, cx) => {
-    if (!who) return { signed_in: false, tester: false, access: false, mode };
     const acc = access(who);
     if (!acc) return { signed_in: true, tester: false, access: false, mode };
-    return { signed_in: true, tester: mode === "testers" ? true : !!o.tester, access: true, mode, push_enabled: !!o.pushEnabled, rewards_enabled: o.rewardsEnabled !== false,
+    return { signed_in: true, tester: true, access: true, mode, push_enabled: !!o.pushEnabled, rewards_enabled: o.rewardsEnabled !== false,
       settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today: cx.today, log_max: cx.logMax, tz_locked_until: tzLockedUntil };
   };
   // PostgREST's status for a raised SQLSTATE (its documented mapping)
@@ -215,7 +219,7 @@ function standIn(o = {}) {
   const ck = (f) => ({ bucket: "writes", run: (a, who, cx) => Object.assign(f(a, who, cx.today, cx.logMax), { xp: xpState(cx.today) }) });
   const RPCS = {
     habit_status: { anon: true, open: true, run: () => ({ mode }) },
-    habit_me: { anon: true, open: true, run: (a, who, cx) => meFor(who, cx) },
+    habit_me: { open: true, run: (a, who, cx) => meFor(who, cx) },          // granted to authenticated only
     habit_save_settings: { run: (a, who, cx) => meFor(who, cx) },
     habit_device_status: { run: () => ({ state: "none" }) },
     habit_xp_state: { run: (a, who, cx) => xpState(cx.today) },
@@ -325,12 +329,12 @@ function standIn(o = {}) {
     const u = new URL(req.url), m = String(req.method || "GET").toUpperCase(), json = (s, d) => ({ status: s, contentType: "application/json", body: JSON.stringify(d) });
     const h = {}; Object.keys(req.headers || {}).forEach((k) => { h[k.toLowerCase()] = req.headers[k]; });
     const text = req.body == null ? null : String(req.body);
-    log.push({ m, path: u.pathname, q: u.search, body: text });
+    log.push({ m, path: u.pathname, q: u.search, body: text, apikey: h.apikey || null, auth: h.authorization || null });
     const who = caller(h), meS = sessions[who] || session;
     if (u.pathname.startsWith("/auth/v1/user")) return deleted.has(who) ? json(403, { code: "user_not_found", message: "User from sub claim in JWT does not exist" }) : json(200, meS.user);
     if (u.pathname.startsWith("/auth/v1/token")) return json(200, sessions[current] || session);
     if (u.pathname === "/rest/v1/rpc/member_me" && memberDown) return json(503, { message: "upstream unavailable" });
-    if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: !!o.tester && who === uid });
+    if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: testers.has(who) });
     if (u.pathname.startsWith("/auth/v1/")) return json(200, {});
     // the account's time zone is UTC; "today" follows the harness clock (setNow / advance), like the page's clock
     const tzToday = utcDate(now());
@@ -377,6 +381,7 @@ function standIn(o = {}) {
     // the database's rules, in small: private tables show and take only the caller's own rows, and only for members
     const own = PRIVATE.includes(t);
     // Habits tables answer only inside the Habits mode (RLS: own rows and habit_access_ok())
+    if (/^habit/.test(t) && !who) return json(401, { code: "42501", message: "permission denied for table " + t });   // no anon grants
     if (/^habit/.test(t) && !access(who)) return m === "GET" || m === "HEAD" ? json(200, []) : json(403, { code: "42501", message: 'new row violates row-level security policy for table "' + t + '"' });
     if (own && !members.has(who)) return m === "GET" || m === "HEAD" ? json(200, []) : json(403, { code: "42501", message: 'new row violates row-level security policy "members only"' });
     let body = text;
@@ -419,7 +424,26 @@ async function member(browser, o = {}) {
   const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
     : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.userAgent ? { userAgent: o.userAgent } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
-  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
+  const live = !!o.live, KEY = live ? PROD_KEY : STAGING_KEY, base = live ? LIVE_BASE : BASE;
+  const envBody = o.env !== undefined ? o.env : live ? { enabled: true, live: true, vapidPublicKey: null, pushReady: false }
+    : { enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule };
+  await ctx.route("**/api/habits/env", (r) => envBody === null ? r.fulfill({ status: 404, contentType: "application/json", body: '{"error":"Not found."}' })
+    : r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify(envBody)};` }));
+  if (live) {
+    await ctx.route("https://accounts.google.com/**", (r) => r.abort());
+    await ctx.route(LIVE_BASE + "/**", async (route) => {
+      const u = new URL(route.request().url());
+      if (u.pathname === "/api/habits/env") return route.fallback();
+      const res = await route.fetch({ url: BASE + u.pathname + u.search });
+      let body = await res.body();
+      if (u.pathname === "/assets/js/layout.js" && o.accountsLive !== false) body = Buffer.from(body.toString("utf8").replace("var ACCOUNTS_LIVE = false;", "var ACCOUNTS_LIVE = true;"));
+      return route.fulfill({ response: res, body });
+    });
+    await ctx.route(PROD_SB + "/**", async (route) => {
+      const r = route.request();
+      return route.fulfill(await sb.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() }));
+    });
+  }
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
   await ctx.route(SB + "/**", async (route) => {
     const r = route.request();
@@ -443,7 +467,7 @@ async function member(browser, o = {}) {
   // one clock for the page and the stand-in: clock(ms) pins both (call it before page.goto), advance(ms) moves both on
   const clock = async (ms) => { sb.setNow(ms); await page.clock.install({ time: ms }); };
   const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
-  return { ctx, page, db, log, errors, BASE, api, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
+  return { ctx, page, db, log, errors, BASE: base, api, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
     setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance, sb, bytes: sb.bytes,
     setMode: sb.setMode, addTester: sb.addTester, setLogMax: sb.setLogMax, setConsent: sb.setConsent, giveConsent: sb.giveConsent,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };

@@ -1,7 +1,7 @@
 // Bodymath Habits: everything the page asks of the server, in one place.
-//   * Reads: the account's own rows (Supabase RLS also requires an approved tester).
+//   * Reads: the account's own rows (Supabase RLS also requires access under the database's Habits mode).
 //   * Writes: only the database functions (habit_create, habit_set_done, ...), which check the session user,
-//     the allowlist and ownership themselves.
+//     access and ownership themselves.
 //   * Devices / test sends: the /api/habits/* functions, with the session's access token.
 // Nothing is changed in this browser unless the server said it was saved (no offline queue): a failed save is
 // reported as not saved, with Retry.
@@ -54,7 +54,7 @@
   }
 
   root.HabitData = {
-    // ---------- auth (the site's account system, on the staging project) ----------
+    // ---------- auth (the site's account system: the staging project on the test site, production on live) ----------
     auth: {
       enabled: function () { return !!(A() && A().enabled); },
       known: function () { return A().known ? A().known() : true; },
@@ -70,6 +70,9 @@
     },
     HISTORY_TOO_LARGE: HISTORY_TOO_LARGE,
     me: function () { return rpc("habit_me"); },
+    // the Habits mode, {mode: off|testers|members|everyone}: anyone may ask (signed out it goes as anon, with the
+    // publishable key only)
+    status: function () { return rpc("habit_status"); },
     saveSettings: function (tz, showNames, paused) { return rpc("habit_save_settings", { p_time_zone: tz, p_show_names: showNames, p_reminders_paused: paused }); },
     // everything the page draws, for a window of days
     load: function (since) {

@@ -110,7 +110,7 @@ function session() {
 }
 function standIn(db, today) {
   const log = [], unknown = [];
-  const me = { signed_in: true, tester: true, settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today };
+  const me = { signed_in: true, access: true, tester: true, mode: "testers", settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today };
   const xp = { total: XP_TOTAL, today: { date: today, xp: 0, rewards: 0, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45 } };
   const json = (status, data) => ({ status, contentType: "application/json", body: JSON.stringify(data) });
   return { log, unknown, handle(req) {

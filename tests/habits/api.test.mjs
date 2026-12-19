@@ -55,7 +55,7 @@ try {
     }
     const m = /^\/rest\/v1\/rpc\/(\w+)$/.exec(u.pathname);
     if (m) {
-      if (h.apikey !== process.env.HABITS_SUPABASE_SECRET_KEY) return new Response('{"message":"bad key"}', { status: 401 });
+      if (h.apikey !== lib.cfg().secret) return new Response('{"message":"bad key"}', { status: 401 });
       calls.push(m[1]);
       const args = JSON.parse(init.body || "{}"), list = Object.entries(args).map(([k, v]) => `${k} => ${lit(v)}`).join(", ");
       const q = SETOF.has(m[1]) ? `select coalesce(jsonb_agg(t), '[]'::jsonb) from ${m[1]}(${list}) t` : `select to_jsonb(${m[1]}(${list}))`;
@@ -154,6 +154,81 @@ try {
   console.log("sign-out detaches");
   r = await device.POST(req("/api/habits/device", { token: TESTER, body: { action: "forget", installation_id: INSTALL } }));
   ok(r.status === 200 && sql("select count(*) from habit_devices") === "0", "forget: this installation detached from the account");
+
+  // ---------- HABITS_MODE (off | staging | live) and the credential names (H7) ----------
+  const saved = { ...process.env };
+  const restore = () => { for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]; Object.assign(process.env, saved); };
+  const urls = [];
+  const realFetch = lib.deps.fetch;
+  lib.deps.fetch = async (url, init) => { urls.push(new URL(url).origin); return realFetch(url, init); };
+  const LIVE = "www.bodymath.io";
+  const liveReq = (p, o = {}) => req(p, { host: LIVE, origin: "https://" + LIVE, ...o });
+
+  console.log("HABITS_MODE");
+  ok(lib.habitsMode({}) === "staging" && lib.habitsMode({ HABITS_MODE: "LIVE" }) === "live" && lib.habitsMode({ HABITS_MODE: "on" }) === "off",
+    "unset = staging (the Preview setup), case-insensitive, an unknown value fails closed (off)");
+
+  process.env.HABITS_MODE = "staging";
+  for (const h of ["bodymath.io", "www.bodymath.io", "trainbloom-calculators.vercel.app"]) {
+    ok(!lib.hostAllowed(req("/", { host: h }), lib.cfg()), "staging: refuses " + h);
+  }
+  txt = await (await env.GET(req("/api/habits/env", { method: "GET", host: LIVE }))).text();
+  ok(/"enabled":false/.test(txt), "staging + www.bodymath.io: env says off");
+  r = await device.POST(liveReq("/api/habits/device", { token: TESTER, body: { action: "forget", installation_id: INSTALL } }));
+  ok(r.status === 404, "staging + www.bodymath.io: device 404");
+
+  // live: the production credentials under the shared names (SUPABASE_*); the legacy HABITS_SUPABASE_* names unset
+  delete process.env.HABITS_ALLOWED_HOSTS; delete process.env.HABITS_SUPABASE_URL; delete process.env.HABITS_SUPABASE_PUBLISHABLE_KEY; delete process.env.HABITS_SUPABASE_SECRET_KEY;
+  Object.assign(process.env, { HABITS_MODE: "live", SUPABASE_URL: "https://prodref.supabase.co", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_prod", SUPABASE_SECRET_KEY: saved.HABITS_SUPABASE_SECRET_KEY });
+  ok(lib.hostAllowed(req("/", { host: "bodymath.io" }), lib.cfg()) && lib.hostAllowed(req("/", { host: "www.bodymath.io" }), lib.cfg()), "live: accepts bodymath.io and www.bodymath.io");
+  ok(!lib.hostAllowed(req("/", { host: HOST }), lib.cfg()) && !lib.hostAllowed(req("/", { host: "trainbloom-calculators-git-x.vercel.app" }), lib.cfg()) && !lib.hostAllowed(req("/", { host: "evilbodymath.io" }), lib.cfg()),
+    "live: refuses the staging host, previews and look-alikes");
+  let er = await env.GET(req("/api/habits/env", { method: "GET", host: LIVE }));
+  txt = await er.text();
+  const liveEnv = JSON.parse(txt.replace(/^window\.BM_HABITS_ENV = /, "").replace(/;\s*$/, ""));
+  ok(er.status === 200 && liveEnv.enabled === true && liveEnv.live === true && liveEnv.vapidPublicKey === vapid.publicKey && liveEnv.pushReady === true,
+    "live + www.bodymath.io: env {enabled, live, vapidPublicKey, pushReady} " + txt.trim().slice(0, 120));
+  ok(!/supabase\.co|sb_publishable|sb_secret|supabaseUrl|supabaseKey/.test(txt) && Object.keys(liveEnv).sort().join() === "enabled,live,pushReady,vapidPublicKey",
+    "live env never echoes the project URL or a key");
+  txt = await (await env.GET(req("/api/habits/env", { method: "GET", host: HOST }))).text();
+  ok(/"enabled":false/.test(txt), "live + another host: env says off");
+  urls.length = 0;
+  r = await device.POST(liveReq("/api/habits/device", { token: TESTER, body: { action: "register", installation_id: INSTALL, subscription: sub(3) } }));
+  ok(r.status === 200 && sql("select count(*) from habit_devices where enabled") === "1", "live + www.bodymath.io: a tester's device registers");
+  ok(urls.length > 0 && urls.every((u) => u === "https://prodref.supabase.co"), "live: server calls go to SUPABASE_URL (" + [...new Set(urls)].join(", ") + ")");
+  r = await device.POST(liveReq("/api/habits/device", { token: TESTER, origin: "https://" + HOST, body: { action: "forget", installation_id: INSTALL } }));
+  ok(r.status === 403, "live: a POST from another origin is refused");
+  r = await device.POST(liveReq("/api/habits/device", { token: TESTER, body: { action: "forget", installation_id: INSTALL } }));
+  ok(r.status === 200, "live: forget works");
+
+  console.log("credential names (api/_lib/env.mjs projectConfig)");
+  const { projectConfig } = await import("../../api/_lib/env.mjs");
+  let pc = projectConfig({ SUPABASE_URL: "https://a.supabase.co/", HABITS_SUPABASE_URL: "https://a.supabase.co", SUPABASE_PUBLISHABLE_KEY: "p", SUPABASE_SECRET_KEY: "s" });
+  ok(pc.url === "https://a.supabase.co" && pc.publishable === "p" && pc.secret === "s" && !pc.error, "shared names first; the same value under a legacy name is fine");
+  pc = projectConfig({ HABITS_SUPABASE_URL: "https://h.supabase.co", PHOTOS_SUPABASE_URL: "https://h.supabase.co", HABITS_SUPABASE_PUBLISHABLE_KEY: "hp", PHOTOS_SUPABASE_SECRET_KEY: "ps" });
+  ok(pc.url === "https://h.supabase.co" && pc.publishable === "hp" && pc.secret === "ps" && !pc.error, "falls back to HABITS_SUPABASE_*, then PHOTOS_SUPABASE_*");
+  pc = projectConfig({ SUPABASE_URL: "https://prod.supabase.co", HABITS_SUPABASE_URL: "https://staging.supabase.co" });
+  ok(pc.error === "config" && pc.conflicts.join() === "SUPABASE_URL,HABITS_SUPABASE_URL" && !JSON.stringify(pc.conflicts).includes("supabase.co"), "two names that disagree: a config error naming them (never the values)");
+  process.env.HABITS_SUPABASE_URL = "https://stagingref.supabase.co";
+  txt = await (await env.GET(req("/api/habits/env", { method: "GET", host: LIVE }))).text();
+  ok(/"enabled":false/.test(txt) && /"config"/.test(txt) && !/stagingref|prodref/.test(txt), "live with disagreeing names: env reports a config problem and no URL");
+  r = await device.POST(liveReq("/api/habits/device", { token: TESTER, body: { action: "forget", installation_id: INSTALL } }));
+  ok(r.status === 503, "live with disagreeing names: device refuses (not configured)");
+  delete process.env.HABITS_SUPABASE_URL;
+
+  console.log("HABITS_MODE=off");
+  process.env.HABITS_MODE = "off";
+  for (const h of [LIVE, HOST]) {
+    er = await env.GET(req("/api/habits/env", { method: "GET", host: h }));
+    ok(er.status === 404, "off: env 404 on " + h);
+    r = await device.POST(req("/api/habits/device", { host: h, origin: "https://" + h, token: TESTER, body: { action: "forget", installation_id: INSTALL } }));
+    ok(r.status === 404, "off: device 404 on " + h);
+    r = await test.POST(req("/api/habits/test", { host: h, origin: "https://" + h, token: TESTER, body: { installation_id: INSTALL } }));
+    ok(r.status === 404, "off: test 404 on " + h);
+    r = await dispatch.POST(req("/api/habits/dispatch", { host: h, origin: null, headers: AUTH }));
+    ok(r.status === 404, "off: dispatch 404 on " + h);
+  }
+  restore(); lib.deps.fetch = realFetch;
 } finally {
   pg(["dropdb", DB]);
 }
