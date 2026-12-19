@@ -1,13 +1,15 @@
 // Browser tests: the measurements sheet (profile) and progress photos (incl. camera, silhouette, compare).
 //   python3 -m http.server 8765 (in the repo), then node tests/body.browser.js
 // Supabase is a local fake (tests/fake-supabase.js); the camera is Chromium's fake camera. The silhouette uses the
-// real MediaPipe library and model, downloaded once into tests/.cache (skipped with a notice if that isn't possible),
-// and a real photo of a person (MediaPipe's own sample image).
+// real MediaPipe library and model, which the page loads from this site (assets/vendor/mediapipe, F4), and a real
+// photo of a person: tests/fixtures/photos/person.jpg once that licence-cleared fixture is committed (F12), until then
+// MediaPipe's own sample image, downloaded once into tests/.cache (the silhouette checks are skipped with a notice if
+// neither is there).
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const F = require("./fake-supabase.js");
 const BASE = process.env.BASE || "http://localhost:8765", STG = "https://stagingtestref.supabase.co", UID = "11111111-2222-3333-4444-555555555555";
-const FIX = path.join(__dirname, "fixtures/photos"), CACHE = path.join(__dirname, ".cache"), MPV = "0.10.21";
+const FIX = path.join(__dirname, "fixtures/photos"), CACHE = path.join(__dirname, ".cache");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -19,17 +21,18 @@ const FIXED_DAYS = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21"];
 const clear = (off) => { while (FIXED_DAYS.includes(iso(off))) off++; return off; };
 const D30 = clear(30), D60 = clear(60);
 
-// ---------- MediaPipe + a real person photo, cached ----------
-function cache() {
+// ---------- a real person photo (MediaPipe itself is served by the site, assets/vendor/mediapipe) ----------
+// The committed fixture wins once it exists (F12); until then the sample photo is fetched once into tests/.cache.
+function personPhoto() {
+  const fixture = path.join(FIX, "person.jpg"), cached = path.join(CACHE, "person.jpg");
+  if (fs.existsSync(fixture)) return fixture;
   try {
     fs.mkdirSync(CACHE, { recursive: true });
-    if (!fs.existsSync(path.join(CACHE, "package/vision_bundle.mjs"))) execSync(`cd "${CACHE}" && npm pack @mediapipe/tasks-vision@${MPV} --silent && tar xzf mediapipe-tasks-vision-${MPV}.tgz`, { stdio: "ignore" });
-    if (!fs.existsSync(path.join(CACHE, "deeplab.tflite"))) execSync(`curl -sf -o "${CACHE}/deeplab.tflite" https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite`);
-    if (!fs.existsSync(path.join(CACHE, "person.jpg"))) execSync(`curl -sf -o "${CACHE}/person.jpg" https://storage.googleapis.com/mediapipe-assets/pose.jpg`);
-    return true;
-  } catch (e) { console.log("NOTE: couldn't download MediaPipe or the sample photo; silhouette checks are skipped"); return false; }
+    if (!fs.existsSync(cached)) execSync(`curl -sf -o "${cached}" https://storage.googleapis.com/mediapipe-assets/pose.jpg`);
+    return cached;
+  } catch (e) { console.log("NOTE: no person photo (tests/fixtures/photos/person.jpg isn't committed yet and the sample couldn't be downloaded); silhouette checks are skipped"); return null; }
 }
-const HAVE_MP = cache();
+const PERSON = personPhoto(), HAVE_PERSON = !!PERSON;
 const img = (n) => fs.readFileSync(path.join(FIX, n));
 
 function seed(o = {}) {
@@ -39,7 +42,7 @@ function seed(o = {}) {
   const files = {}, photos = [], sessions = (o.sessions || []).map(([off, id]) => ({ id, user_id: UID, taken_on: iso(off) }));
   (o.photos || []).forEach(([sid, angle, file], i) => {
     const p = UID + "/" + sid + "_" + angle + ".jpg", t = UID + "/" + sid + "_" + angle + "_t.jpg";
-    const body = file === "person" ? fs.readFileSync(path.join(CACHE, "person.jpg")) : img(file);
+    const body = file === "person" ? fs.readFileSync(PERSON) : img(file);
     files[p] = { type: "image/jpeg", body }; files[t] = { type: "image/jpeg", body };
     photos.push({ id: "ph" + i, user_id: UID, session_id: sid, angle, path: p, thumb_path: t, mask_path: null, width: 450, height: 600, adjust: {}, source: "upload", captured_at: null });
   });
@@ -52,13 +55,6 @@ async function open(b, o = {}) {
   if (o.init) await ctx.addInitScript(o.init);
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.envOff ? 'window.BM_HABITS_ENV={"enabled":false};' : `window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"${STG}","supabaseKey":"k"};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
-  if (HAVE_MP) {
-    await ctx.route(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MPV}/**`, (r) => {
-      const p = new URL(r.request().url()).pathname.replace(`/npm/@mediapipe/tasks-vision@${MPV}/`, "");
-      r.fulfill({ body: fs.readFileSync(path.join(CACHE, "package", p)), contentType: /\.m?js$/.test(p) ? "text/javascript" : p.endsWith(".wasm") ? "application/wasm" : "application/octet-stream", headers: { "access-control-allow-origin": "*" } });
-    });
-    await ctx.route("https://storage.googleapis.com/mediapipe-models/**", (r) => r.fulfill({ body: fs.readFileSync(path.join(CACHE, "deeplab.tflite")), headers: { "access-control-allow-origin": "*" } }));
-  }
   await ctx.addInitScript(([s, deny]) => {
     window.__BM_ANALYTICS_TEST = true;
     if (!sessionStorage.getItem("seeded")) { localStorage.setItem("sb-stagingtestref-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); }
@@ -201,7 +197,7 @@ async function layout(p, scope) {
     await ctx.close(); }
 
   console.log("4. Progress photos: viewer and timeline");
-  const PHOTOS = { sessions: [[D60, "s1"], [D30, "s2"], [2, "s3"]], photos: [["s1", "front", "fig0.jpg"], ["s1", "side", "fig1.jpg"], ["s2", "front", "fig1.jpg"], ["s3", "front", HAVE_MP ? "person" : "fig2.jpg"], ["s3", "back", "fig2.jpg"]],
+  const PHOTOS = { sessions: [[D60, "s1"], [D30, "s2"], [2, "s3"]], photos: [["s1", "front", "fig0.jpg"], ["s1", "side", "fig1.jpg"], ["s2", "front", "fig1.jpg"], ["s3", "front", HAVE_PERSON ? "person" : "fig2.jpg"], ["s3", "back", "fig2.jpg"]],
     ms: [{ kind: "waist", measured_on: iso(D30), value: 34.5, unit: "in", method: "navel" }, { kind: "waist", measured_on: iso(D30 - 1), value: 34.4, unit: "in", method: "navel" }] };
   { const { ctx, p, db, errors } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
     ok((await p.$eval(".pp-th[aria-pressed=true] small", (e) => e.textContent)) === (await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(2))), "opens on the latest session");
@@ -346,7 +342,7 @@ async function layout(p, scope) {
     // silhouette: none yet for side today? there's a side photo from s1, so it's available; back exists too. Check "front" (the person photo)
     await p.click('[data-a="angle"]'); await p.click('[data-a="angle"]'); await sleep(100);
     ok(/Front/.test(await text(p, '[data-a="angle"]')), "the angle selector cycles");
-    if (HAVE_MP) {
+    if (HAVE_PERSON) {
       await p.click('[data-a="sil"]');
       for (let i = 0; i < 60; i++) { if ((await p.evaluate(() => window.BMCamera._state().silState)) !== "loading") break; await sleep(500); }
       const sil = await p.evaluate(() => {
@@ -363,7 +359,7 @@ async function layout(p, scope) {
       await p.click('[data-a="flip"]'); await sleep(1500);
       ok(!(await p.$eval(".cam-sil", (c) => c.classList.contains("mirror"))), "rear camera: not mirrored");
       await p.click('[data-a="flip"]'); await sleep(1200);
-    } else ok(true, "silhouette checks skipped (no MediaPipe download)");
+    } else ok(true, "silhouette checks skipped (no person photo yet: tests/fixtures/photos/person.jpg, F12)");
     // guides: move the eye line, remembered per angle
     await p.click('[data-a="guides"]'); await p.click('[data-a="g-move"]'); await sleep(100);
     await p.focus('.cam-hd[data-line="eye"]'); for (let i = 0; i < 5; i++) await p.keyboard.press("ArrowDown");

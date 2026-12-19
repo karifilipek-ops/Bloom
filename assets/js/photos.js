@@ -980,7 +980,17 @@
 
   // ---------- camera ----------
   var camLoad = null, camPrior = typeof WeakMap === "function" ? new WeakMap() : null;   // a shot -> paths of its earlier attempts
-  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  // the camera's own scripts: a failed load has its own onerror (so monitor.js leaves it alone), which reports it once
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = src; s.onload = res;
+      s.onerror = function (e) {
+        if (window.BMReport) { try { window.BMReport("photos_library", { src: src.split(/[?#]/)[0] }); } catch (x) {} }
+        rej(e);
+      };
+      document.head.appendChild(s);
+    });
+  }
   function openCamera(fixedAngle) {
     camLoad = camLoad || loadScript("/assets/js/photo-silhouette.js").then(function () { return loadScript("/assets/js/photo-camera.js"); });
     camLoad.then(function () {
