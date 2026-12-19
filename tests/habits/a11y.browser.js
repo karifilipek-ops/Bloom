@@ -66,7 +66,8 @@ function seedFor(today) {
     s.habits = [H("h1", "Take creatine", "creatine", "jar", "binary", null, null, 1), H("h2", "Read", "read", "book", "binary", null, null, 2),
       H("h3", "Steps", "steps", "steps", "amount", "steps", 1000, 3), H("h4", "Journal", "journal", "pen", "binary", null, null, 4),
       H("h5", "Gym", "gym", "dumbbell", "binary", null, null, 5, { cadence: "weekly" }),
-      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) })];
+      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) }),
+      H("h7", "Floss", "check", "check", "binary", null, null, 7, { archived_at: today + "T09:00:00Z", archived_on: L.addDays(today, 1) })];   // archived today (A10: Undo archive)
     s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : h.cadence === "weekly" ? 3 : 1, days: 127 }));
     const E = (h, d, v) => ({ user_id: "U", habit_id: h, local_date: L.addDays(today, -d), value: v, skipped: false, version: 1 });
     s.habit_entries = [E("h3", 0, 6000), E("h1", 1, 1), E("h1", 2, 1), E("h2", 1, 1), E("h3", 1, 8000), E("h5", 8, 1), E("h5", 9, 1), E("h6", 5, 1), E("h6", 6, 1)];
@@ -107,7 +108,7 @@ async function axe(p) {
 async function targets(p) {
   return p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
-    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo")];
+    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .hb-toast:not([hidden])")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
@@ -156,6 +157,15 @@ const VIEWS = [
   ["Archived habit detail", { qs: "?view=habit&habit=h6", wait: ".hb-habitpanel" }],
   ["Today with an error row", {}, async (p, m) => { m.setRpcFail("habit_set_done", 1, 503); await tap(p, row(p, "Journal").locator(".hb-check")); await p.waitForSelector(".hb-err", { timeout: 5000 }); await sleep(300); }],
   ["Sign-in gate", { signedIn: false, mode: "everyone", wait: "#hb-otp-email" }],
+  // the A10 controls: Delete, Undo archive / Start again, the time zone row and card, Export
+  ["Edit: Delete habit asks first", { qs: "?view=edit&habit=h2", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived habit detail: Start again and Delete", { qs: "?view=habit&habit=h6", wait: "[data-act=restart]" }],
+  ["Archived habit detail: Delete asks first", { qs: "?view=habit&habit=h6", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived today: Undo archive", { qs: "?view=habit&habit=h7", wait: "[data-act=unarchive]" }],
+  ["Progress: time zone row and Export", { qs: "?view=progress", wait: ".hb-tzrow" }, async (p) => { if (!(await p.locator("[data-act=export]").count())) throw new Error("no Export button"); }],
+  ["Progress: choosing a time zone", { qs: "?view=progress", wait: "[data-act=tz-change]" }, async (p) => { await p.click("[data-act=tz-change]"); await p.waitForSelector("#hb-tz", { timeout: 5000 }); await sleep(200); }],
+  ["Archive, then the toast's Undo", { qs: "?view=edit&habit=h2", wait: "[data-act=archive]" }, async (p) => { await p.click("[data-act=archive]"); await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-toast:not([hidden]) button", { timeout: 5000 }); await sleep(200); }],
+  ["Today: the time zone card", { timezoneId: "America/Los_Angeles", wait: ".hb-tzcard" }],
 ];
 
 (async () => {
