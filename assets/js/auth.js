@@ -36,6 +36,9 @@
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;
   }
+  // Progress photos and body measurements: the test site, or the live site once layout.js's PHOTOS_LIVE switch is on.
+  // One value, exposed as BMAuth.photos; account deletion wipes photo files only when it is true.
+  var PHOTOS = STAGING || (LIVE_HOST && window.BM_PHOTOS_LIVE === true);
   if (STAGING) {
     SUPABASE_URL = HENV.supabaseUrl;
     SUPABASE_KEY = HENV.supabaseKey;
@@ -132,7 +135,7 @@
     sbP = new Promise(function (res, rej) {
       if (window.supabase && window.supabase.createClient) return res();
       var s = document.createElement("script");
-      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; rej(new Error("Couldn't load sign-in")); };
+      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; window.BMReport && window.BMReport("auth_library", { stage: "load" }); rej(new Error("Couldn't load sign-in")); };
       document.head.appendChild(s);
     }).then(function () {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -324,6 +327,7 @@
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
+      window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
       sent.forEach(function (id) { failed[id] = true; });
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
@@ -776,9 +780,7 @@
         if (b.dataset.act === "copy") copyLink(b);
         if (b.dataset.act === "out") {
           acct.open(false);
-          var before = HABITS && window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : Promise.resolve();
-          Promise.resolve(before).catch(function () {}).then(function () { return client(); })
-            .then(function (c) { return c.auth.signOut(); }).then(function () { toast("Signed out."); });
+          signOutSafely().then(function (r) { if (r && r.ok) toast("Signed out."); });
         }
       });
     }
@@ -972,12 +974,13 @@
 
   // Load Supabase now only if it has something to do.
   function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
-  function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
+  function signInFailed(msg) { window.BMReport && window.BMReport("auth_oauth", { stage: "exchange" }); signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
   if (oauth && oauth.code) {
     client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
       if (r.error) signInFailed("Sign-in didn't finish." + keptNote());
     }).catch(function () { signInFailed("Sign-in didn't finish." + keptNote()); });
   } else if (oauth && oauth.error) {
+    window.BMReport && window.BMReport("auth_oauth", { stage: "provider" });
     toast("Sign-in was cancelled." + keptNote());
   }
   // The calculator page's own script runs after this file may have loaded, so wait for it before refilling the form.
@@ -985,6 +988,66 @@
   else setTimeout(resumePlace, 0);
   if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); emit("bm:auth-change", {}); });
   if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
+
+  // ---------- signing out, and what this browser keeps afterwards ----------
+  // signOutSafely(opts): Habits' own before-sign-out step (its push device), then every A.beforeSignOut(fn) hook in
+  // order (a hook resolving {cancel: true} stops here: nothing changes). Then this device's session only (scope
+  // 'local'); if Supabase can't be reached, the session is removed from this browser anyway. Then everything of this
+  // account in this browser (clearUserLocal, clearHabitsLocal). Signed-out weigh-ins kept on this device
+  // (bm.weighins, bm.weightSettings) stay. {skipHooks: true}: after deleting the account, when there is nothing to ask.
+  // Resolves {ok} (true once no session is left in this browser) or {ok: false, cancelled: true}.
+  var signOutHooks = [];
+  function beforeSignOut(fn) { if (typeof fn === "function") signOutHooks.push(fn); }
+  function clearUserLocal(uid) {
+    if (uid) {
+      var q = queue(), keep = q.filter(function (x) { return x.owner !== uid; });
+      if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
+      del("bm.unblockAt." + uid);
+    }
+    del(RESUME_KEY); del(DEL_KEY);
+    del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
+  }
+  // Habits keeps a draft, the last view, its push installation and a "may use Habits" note per account: none of it
+  // stays after sign-out or deletion, on any page, and this browser's push subscription for Habits ends.
+  function clearHabitsLocal() {
+    [localStorage, sessionStorage].forEach(function (st) {
+      try {
+        for (var i = st.length - 1; i >= 0; i--) {
+          var k = st.key(i);
+          if (k && (st === localStorage ? k.indexOf("bm.habits") === 0 : k.indexOf("bm.habitsOk.") === 0)) st.removeItem(k);
+        }
+      } catch (e) {}
+    });
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; })
+          .then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function signOutSafely(opts) {
+    opts = opts || {};
+    var uid = user ? user.id : null;
+    var steps = opts.skipHooks ? [] : [function () { return window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : null; }].concat(signOutHooks);
+    var chain = Promise.resolve(null);
+    steps.forEach(function (fn) {
+      chain = chain.then(function (r) { return r && r.cancel ? r : Promise.resolve().then(fn).then(function (x) { return x && x.cancel ? x : null; }, function () { return null; }); });
+    });
+    return chain.then(function (r) {
+      if (r && r.cancel) return { ok: false, cancelled: true };
+      return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
+        .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
+        .then(function (err) {
+          if (err && window.BMReport) { try { window.BMReport("signout", { step: "fallback", status: err.status || 0 }); } catch (e) {} }
+          leaveWeight();
+          clearUserLocal(uid);
+          clearHabitsLocal();
+          var was = user; user = null;
+          if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
+          return { ok: !get(TOKEN_KEY) };
+        });
+    });
+  }
 
   // For analytics.js and for tests.
   // A message carried over a page change (e.g. after deleting an account), shown once.
@@ -1033,13 +1096,20 @@
       return String(n).slice(0, 40);
     },
     client: client,
+    supabaseUrl: SUPABASE_URL,                           // the project this page talks to (photos upload to Storage with fetch)
+    publishableKey: SUPABASE_KEY,                        // public by design, like the constant above
     signInHTML: signInHTML,
     signIn: googleSignIn,
     copyLink: copyLink,
     toast: toast,
-    signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },
+    signOut: signOutSafely,                              // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
+    signOutSafely: signOutSafely,
+    beforeSignOut: beforeSignOut,
+    clearUserLocal: clearUserLocal,
+    clearHabitsLocal: clearHabitsLocal,
     habits: HABITS,
     staging: STAGING,                                    // the test site, on the staging database
+    photos: PHOTOS,                                      // progress photos and measurements are on for this site
     xpCheck: xpCheck,                                    // after a save: "+10 XP · Weight logged" when it earned some
     accessToken: function () {                           // Habits: the verified session token for its own API
       return client().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r && r.data && r.data.session ? r.data.session.access_token : null; });

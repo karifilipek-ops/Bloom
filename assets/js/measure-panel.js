@@ -263,7 +263,7 @@
     if (!rows.length) { if (S.status) return; S.err = "Type at least one measurement. Leave the others blank."; render(); focusFirst(); return; }   // (a second tap right after saving does nothing)
     S.saving = true; render();
     A.client().then(function (c) {
-      return c.from("body_measurements").upsert(rows, { onConflict: "user_id,kind,measured_on" }).select("id, kind, measured_on, value, unit, side, method");
+      return c.from("body_measurements").upsert(rows, { onConflict: "user_id,kind,side,measured_on" }).select("id, kind, measured_on, value, unit, side, method");
     }).then(function (r) {
       if (r.error) throw r.error;
       (r.data || rows).forEach(function (s) { S.rows = S.rows.filter(function (x) { return !(x.kind === s.kind && x.measured_on === s.measured_on); }).concat([s]); });

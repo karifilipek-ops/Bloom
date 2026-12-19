@@ -26,6 +26,11 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('33333333-3333-3333-3333-333333333333', 'unverified@example.test', null),
   ('44444444-4444-4444-4444-444444444444', 'second-tester@example.test', now());
 
+-- ============ the Supabase stand-in ============
+-- real Storage keeps each object's size and type in storage.objects.metadata (the F5 storage limit policy sums it)
+select t_ok(exists (select 1 from information_schema.columns where table_schema = 'storage' and table_name = 'objects'
+  and column_name = 'metadata' and data_type = 'jsonb'), 'the Supabase stub has storage.objects.metadata jsonb, like real Storage');
+
 -- ============ allowlist ============
 select t_ok((select count(*) from habit_testers) = 0, 'allowlist starts empty');
 select t_err($q$ select habit_enroll_tester('unverified@example.test') $q$, 'unverified email cannot be enrolled', 'verified');

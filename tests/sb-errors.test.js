@@ -1,5 +1,5 @@
 // Tests for assets/js/sb-errors.js (BMErrors: one error classifier for every member page, CONTRACTS C27) and the
-// status it attaches, plus the weigh-in wrapper on top of it (BMMembers.errKind / errText in members.js).
+// status it attaches. (The weigh-in wrapper on top of it, BMMembers.errKind / errText, is tested with W2.)
 // Run: node tests/sb-errors.test.js   (no installs, no network)
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -59,31 +59,25 @@ console.log("2. kind(): the order is consent, offline, auth, hint, limit, valida
   ok(E.HINTS.length === 8 && E.HINTS.indexOf("logged_on_future") >= 0, "the 8 known hints, logged_on_future among them");
 }
 
-console.log("3. members.js narrows it for weigh-ins (errKind) and picks the words (errText)");
+console.log("3. Storage answers, every browser's failed fetch, and the browser global");
 {
-  // run members.js's two functions in a sandbox with the real BMErrors and the real weight copy
-  const src = fs.readFileSync(path.join(__dirname, "../assets/js/members.js"), "utf8");
-  const a = src.indexOf("  function errKind(e) {"), b = src.indexOf("  // a typed weight:");
-  ok(a > 0 && b > a, "members.js defines errKind and errText");
-  const copySrc = fs.readFileSync(path.join(__dirname, "../assets/js/weight-copy.js"), "utf8");
-  const sandbox = { window: {} };
-  vm.runInNewContext(copySrc, sandbox);
-  sandbox.window.BMErrors = { kind: (e) => E.kind(e, on), withStatus: E.withStatus };
-  const fns = vm.runInNewContext("(function(){" + src.slice(a, b) + "; return { errKind: errKind, errText: errText }; })()", sandbox);
-  const C = sandbox.window.BM_WEIGHT_COPY, NET = "This weigh-in hasn’t been saved. Check your connection and try again.";
-  const k = (e) => fns.errKind(e), t = (e) => fns.errText(e, NET);
-  ok(k({ code: "23514", hint: "logged_on_future", status: 400 }) === "future" && t({ code: "23514", hint: "logged_on_future", status: 400 }) === C.errFuture, "logged_on_future -> future: '" + C.errFuture + "'");
-  ok(k({ code: "23514", status: 400 }) === "validation" && t({ code: "23514", status: 400 }) === C.errValidation, "23514 -> validation: '" + C.errValidation + "'");
-  ok(k({ code: "21000", status: 500 }) === "validation", "21000 (a date twice in one write) -> validation");
-  ok(k({ hint: "photo_exists", status: 409 }) === "validation", "another area's hint on a weigh-in -> validation");
-  ok(k({ status: 503, message: "down" }) === "network" && t({ status: 503, message: "down" }) === NET, "503 -> network: the place's own connection message");
-  ok(k({ message: "TypeError: Failed to fetch", status: 0 }) === "network", "offline -> network (the same connection message)");
-  ok(k({ code: "54000", status: 400 }) === "network", "limit -> network");
-  ok(k({ status: 401 }) === "auth" && t({ status: 401 }) === NET, "401 -> auth, with the connection message until auth has its own");
-  ok(k({ message: "consent_required", status: 400 }) === "consent" && t({ message: "consent_required" }) === NET, "consent -> consent (X6's sheet takes over), connection message meanwhile");
-  ok(![{ code: "23514", status: 400, message: "new row for relation \"weight_log\" violates check constraint" }].some((e) => /relation|constraint/.test(t(e))), "never the server's own text");
-  delete sandbox.window.BMErrors;
-  ok(k({ code: "23514", status: 400 }) === "network", "a page without sb-errors.js: network (the old message), never a throw");
+  const cases = [
+    [{ statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" }, "auth"],
+    [{ statusCode: "413", message: "The object exceeded the maximum allowed size" }, "validation"],
+    [{ statusCode: "500", message: "Internal" }, "network"],
+    [{ message: "NetworkError when attempting to fetch resource." }, "offline"],
+    [{ message: "Load failed" }, "offline"],
+    [{ name: "TypeError", message: "x", status: 500 }, "network"],
+  ];
+  cases.forEach(([e, want]) => { const got = E.kind(e, on); ok(got === want, JSON.stringify(e) + " -> " + want + (got === want ? "" : " (got " + got + ")")); });
+  ok(E.withStatus({ error: { message: "x", status: 404 }, status: 400 }).status === 404, "an error that already carries a status keeps it");
+  // a page: window.BMErrors, and navigator.onLine read from that window
+  const load = (onLine) => { const window = { navigator: { onLine } }; vm.runInContext(fs.readFileSync(path.join(__dirname, "../assets/js/sb-errors.js"), "utf8"), vm.createContext({ window })); return window; };
+  const w = load(true), off = load(false);
+  ok(w.BMErrors && typeof w.BMErrors.kind === "function" && typeof w.BMErrors.withStatus === "function", "in a page it is window.BMErrors");
+  ok(off.BMErrors.kind({ message: "x", code: "XX000", status: 500 }) === "offline" && w.BMErrors.kind({ message: "x", code: "XX000", status: 500 }) === "network", "in a page, navigator.onLine false makes every failure offline");
+  w.BMErrors.HINTS.push("x");
+  ok(w.BMErrors.HINTS.length === 9 && load(true).BMErrors.HINTS.length === 8 && E.HINTS.length === 8, "HINTS is the page's own copy");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

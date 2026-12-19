@@ -67,6 +67,7 @@
   function errText(e) {
     if (!e) return "Something went wrong.";
     if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
+    if (e.status === 0 || e.status === 408 || e.status >= 500) window.BMReport && window.BMReport("habit_save", { stage: "not_saved", status: e.status });
     if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
     var m = String(e.message || "");
     if (/not an approved tester/.test(m)) return "This account doesn't have access.";
@@ -1415,7 +1416,7 @@
       S.device = Object.assign({}, S.device, st);
       if (st.state === "connected") { toast("Reminders are on for this device."); go({ view: "reminders" }); }
       else render();
-    }, function (e) { S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
+    }, function (e) { window.BMReport && window.BMReport("push_subscribe", { stage: "enable", code: e && e.code, status: e && e.status }); S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
   }
   function sendTest() {
     S.test = { state: "sending" }; render();
@@ -1425,7 +1426,9 @@
       render();
     }, function (e) { S.test = { state: "error", code: e.code, msg: errText(e) }; if (e.code === "not_connected") checkDevice(); render(); });
   }
-  function signOut() { P.detach(true).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
+  // On the site, BMAuth.signOut runs window.BMHabitsBeforeSignOut (the device detach below) first, then clears this
+  // browser; the demo page has no site account, so it detaches here
+  function signOut() { (window.BM_HABITS_DEMO ? P.detach(true) : Promise.resolve()).then(function () { return D.auth.signOut(); }).catch(function () {}).then(function () { location.href = BASE; }); }
   window.BMHabitsBeforeSignOut = function () { return P.detach(true); };
 
   // ---------- loading ----------

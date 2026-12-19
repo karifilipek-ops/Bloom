@@ -29,7 +29,8 @@ private(tbl, required, cmds) as (values
   ('saved_results', true, array['SELECT', 'INSERT', 'DELETE']),           -- saved results are never edited, by design
   ('body_measurements', false, array['SELECT', 'INSERT', 'UPDATE', 'DELETE']),
   ('progress_photo_sessions', false, array['SELECT', 'INSERT', 'UPDATE', 'DELETE']),
-  ('progress_photos', false, array['SELECT', 'INSERT', 'UPDATE', 'DELETE'])
+  ('progress_photos', false, array['SELECT', 'INSERT', 'UPDATE', 'DELETE']),
+  ('photo_consents', false, array['SELECT', 'INSERT', 'UPDATE', 'DELETE'])
 ),
 tbls as (
   select p.tbl, p.required, p.cmds, c.oid, c.relrowsecurity as rls

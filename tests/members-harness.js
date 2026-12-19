@@ -48,7 +48,7 @@ function standIn(o = {}) {
   const failed = failurePlan(() => fail, { status: 503, body: { message: "down" } });
   const session = sessionFor(uid, o.email || "member@example.com", o.provider);
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
-  const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]);
+  const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]), deleted = new Set();
   const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];
   // unique keys of the real tables that the pages upsert into
   const UNIQUE = { weight_log: ["user_id", "logged_on"], profiles: ["user_id"], saved_results: ["user_id", "client_id"] };
@@ -132,7 +132,7 @@ function standIn(o = {}) {
     const text = req.body == null ? null : String(req.body);
     log.push({ m, path: u.pathname, q: u.search, body: text });
     const who = caller(h), meS = sessions[who] || session;
-    if (u.pathname.startsWith("/auth/v1/user")) return json(200, meS.user);
+    if (u.pathname.startsWith("/auth/v1/user")) return deleted.has(who) ? json(403, { code: "user_not_found", message: "User from sub claim in JWT does not exist" }) : json(200, meS.user);
     if (u.pathname.startsWith("/auth/v1/token")) return json(200, sessions[current] || session);
     if (u.pathname === "/rest/v1/rpc/member_me" && memberDown) return json(503, { message: "upstream unavailable" });
     if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: !!o.tester && who === uid });
@@ -142,6 +142,13 @@ function standIn(o = {}) {
     const me = { signed_in: true, tester: !!o.tester, settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today: tzToday };
     const fn = u.pathname.startsWith("/rest/v1/rpc/") ? u.pathname.slice(13) : null;
     if (fn) { const rf = rpcFail[fn]; if (rf && rf.n > 0) { rf.n--; return json(rf.status, { message: "upstream down" }); } }
+    // delete_my_account, in small: every row of the caller in every table, the invitation and the account
+    if (u.pathname === "/rest/v1/rpc/delete_my_account") {
+      if (!who || !sessions[who]) return json(401, { code: "PGRST301", message: "JWT invalid" });
+      Object.keys(db).forEach((t) => { if (Array.isArray(db[t])) db[t] = db[t].filter((r) => r.user_id !== who); });
+      members.delete(who); deleted.add(who); return { status: 204, body: "" };
+    }
+    if (u.pathname.startsWith("/auth/v1/admin/users/") && m === "DELETE") return deleted.has(decodeURIComponent(u.pathname.split("/").pop())) ? json(404, { message: "User not found" }) : json(200, {});
     if (u.pathname === "/rest/v1/rpc/habit_me") return o.noHabits ? json(404, { message: "Could not find the function public.habit_me" }) : json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_save_settings") return json(200, me);
     if (u.pathname === "/rest/v1/rpc/habit_device_status") return json(200, { state: "none" });
@@ -194,7 +201,7 @@ function standIn(o = {}) {
     if (db[t] || (m !== "GET" && m !== "HEAD")) db[t] = out.rows;
     return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
   }
-  return { uid, db, log, session, sessions, members, handle,
+  return { uid, db, log, session, sessions, members, deleted, handle,
     get current() { return current; }, setCurrent: (id) => { current = id; },
     setFail: (f) => { fail = f; }, setSlow: (ms) => { slow = ms; },
     now, setNow, advanceNow: (ms) => setNow(now() + ms),
@@ -206,7 +213,7 @@ async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
   // ua: a userAgent for the context (an iPhone, an in-app browser)
   const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.ua ? { userAgent: o.ua } : {}));
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, (o.ua || o.userAgent) ? { userAgent: o.ua || o.userAgent } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify({ enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule })};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
@@ -214,6 +221,10 @@ async function member(browser, o = {}) {
     const r = route.request();
     return route.fulfill(await sb.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() }));
   });
+  // the account endpoints: the real api/ modules against this stand-in (tests/lib/account-api.js); no Photos on the server
+  // unless o.photosLive. api.plan: scripted answers used first; api.log: what the page sent and got
+  const api = await require("./lib/account-api.js").route(ctx, { plan: [], log: [], project: sb.handle,
+    env: { SUPABASE_URL: SB, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_review", SUPABASE_SECRET_KEY: "sb_secret_test_review", PHOTOS_LIVE: o.photosLive ? "1" : "" } });
   if (o.local) await ctx.addInitScript((l) => { if (!sessionStorage.getItem("__lw")) { localStorage.setItem("bm.weighins", JSON.stringify(l)); sessionStorage.setItem("__lw", "1"); } }, o.local);
   await ctx.addInitScript(({ s, key, signedIn }) => { window.__BM_ANALYTICS_TEST = true; if (signedIn && !sessionStorage.getItem("__seeded")) { localStorage.setItem(key, JSON.stringify(s)); sessionStorage.setItem("__seeded", "1"); } }, { s: session, key: KEY, signedIn: o.signedIn !== false });
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
@@ -228,7 +239,7 @@ async function member(browser, o = {}) {
   // one clock for the page and the stand-in: clock(ms) pins both (call it before page.goto), advance(ms) moves both on
   const clock = async (ms) => { sb.setNow(ms); await page.clock.install({ time: ms }); };
   const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
-  return { ctx, page, db, log, errors, BASE, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
+  return { ctx, page, db, log, errors, BASE, api, sb, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
     setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }
