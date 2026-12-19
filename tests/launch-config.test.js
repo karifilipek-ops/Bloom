@@ -138,7 +138,7 @@ console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMEr
     ok(at >= 0 && list.filter((s) => s.src === ERR).length === 1, f + " loads " + ERR + " once");
     if (at < 0) return;
     ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[at].attrs), f + ": sb-errors.js is a plain synchronous script");
-    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR);
+    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR && s.src !== "/assets/js/monitor.js");   // monitor.js is first on every page by design (X4, C32); it uses no BMErrors
     ok(firstArea > at, f + ": sb-errors.js comes before the first area script (" + (list[firstArea] || {}).src + ")");
   });
   // wherever a script that uses BMErrors is loaded, the classifier comes first
