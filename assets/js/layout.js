@@ -79,12 +79,47 @@
     au.async = true;
     document.head.appendChild(au);
   }
-  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
+  // auth.js starts when what it reads as it starts is here: the members code (below, where it loads) and, off the
+  // public hosts, this host's staging settings
+  var authWaits = 1;
+  function authReady() { if (--authWaits === 0) loadAuth(); }
+  // The members beta code (members.css and members.js) loads only where accounts can be on (BM_ACCOUNTS_ON above),
+  // on the pages that ask for it: home and the calculators mark their layout.js tag data-members (the member pages
+  // link it themselves). With accounts off the public site never downloads it. A browser holding a sign-in (or this
+  // tab's member shell) gets it written into the page right here, so it's in before the first frame, as when the page
+  // linked it (these pages hold their first frame for #sky-ready, after this script): the member chrome from the first
+  // frame and no flash. Anyone else gets it without holding the page.
+  var ownTag = document.currentScript;
+  if (window.BM_ACCOUNTS_ON && ownTag && ownTag.hasAttribute("data-members") && !window.BMMembers) {
+    var M_CSS = "/assets/css/members.css", M_JS = "/assets/js/members.js";
+    authWaits += 2;
+    if (sessionHint() && document.readyState === "loading" && !ownTag.async && !ownTag.defer) {
+      document.write('<link rel="stylesheet" href="' + M_CSS + '"><script src="' + M_JS + '"></scr' + 'ipt>');
+      // the written tags join the page once this script has run: each counts when it has loaded (or failed)
+      var left = [M_CSS, M_JS];
+      var arrived = function (e) {
+        var t = e.target, i = t && /^(LINK|SCRIPT)$/.test(t.tagName) ? left.indexOf(t.getAttribute("href") || t.getAttribute("src")) : -1;
+        if (i < 0) return;
+        left.splice(i, 1);
+        if (!left.length) { document.removeEventListener("load", arrived, true); document.removeEventListener("error", arrived, true); }
+        authReady();
+      };
+      document.addEventListener("load", arrived, true);
+      document.addEventListener("error", arrived, true);
+    } else {
+      var mCss = document.createElement("link"), mJs = document.createElement("script");
+      mCss.rel = "stylesheet"; mCss.href = M_CSS; mJs.src = M_JS;
+      // listeners, not onerror: monitor.js still reports members.js failing to load, as when the page linked it
+      [mCss, mJs].forEach(function (el) { el.addEventListener("load", authReady); el.addEventListener("error", authReady); });
+      document.head.appendChild(mCss); document.head.appendChild(mJs);
+    }
+  }
+  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) authReady();
   else {
     var env = document.createElement("script");
     env.src = "/api/habits/env";
     env.async = true;
-    env.onload = env.onerror = loadAuth;
+    env.onload = env.onerror = authReady;
     document.head.appendChild(env);
   }
   // Analytics (see assets/js/analytics.js). Never on the member health pages (Profile, Progress photos, Body

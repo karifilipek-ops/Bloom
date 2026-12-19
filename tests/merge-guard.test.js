@@ -66,8 +66,16 @@ ok(layout.some((l) => /class="dl"/.test(l)) && /deadlift-me\.png/.test(read("ass
 console.log("- index.html");
 const index = read("index.html").toString();
 ok(/<link rel="stylesheet" href="\/supplement-research-index\/tile\.css">/.test(index), "home links the index tile stylesheet");
-ok(/<link rel="stylesheet" href="\/assets\/css\/members\.css[^"]*">/.test(index), "home links the members stylesheet");
-ok(index.indexOf("/supplement-research-index/tile.css") < index.indexOf("/assets/css/members.css"), "tile.css comes before members.css");
+// The members stylesheet and script come through layout.js (only where accounts can be on, so the public site never
+// downloads them): home asks for them with data-members on its layout.js tag. tests/page-weight.browser.js checks the
+// behaviour (none on the public hosts, in before the first frame for a member).
+const layoutSrc = layout.join("\n");
+ok(/<script src="\/assets\/js\/layout\.js" data-members><\/script>/.test(index) && !/\/assets\/(css\/members\.css|js\/members\.js)/.test(index),
+  "home gets the members stylesheet and script from layout.js (data-members), and links neither itself");
+ok(/if \(window\.BM_ACCOUNTS_ON && ownTag && ownTag\.hasAttribute\("data-members"\)/.test(layoutSrc) &&
+  /M_CSS = "\/assets\/css\/members\.css", M_JS = "\/assets\/js\/members\.js"/.test(layoutSrc), "layout.js loads the members stylesheet and script on data-members pages while accounts can be on");
+ok(index.indexOf("/supplement-research-index/tile.css") < index.indexOf('/assets/js/layout.js" data-members'),
+  "tile.css comes before members.css (added by layout.js after the head's stylesheets)");
 ok(/<h2 id="pick">choose a tool<\/h2>/.test(index), 'home heading reads "choose a tool"');
 
 console.log("- package.json and the lock");
