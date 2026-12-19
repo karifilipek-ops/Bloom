@@ -191,8 +191,9 @@ console.log("6. docs/ops.md matches the code");
   const fs = await import("node:fs");
   const root = new URL("../../", import.meta.url);
   const doc = fs.readFileSync(new URL("docs/ops.md", root), "utf8");
-  const sec = doc.split(/^## Habits$/m)[1] || "";
-  ok(sec.length > 0, "docs/ops.md has a '## Habits' section");
+  // the Habits section: '## Habits' or the numbered '## <n>. Habits operations (H11)', up to the next '## ' heading
+  const sec = ((doc.split(/^## (?:\d+\. )?Habits[^\n]*$/m)[1] || "").split(/^## /m)[0]);
+  ok(sec.length > 0, "docs/ops.md has a Habits section");
   const sql = fs.readFileSync(new URL("supabase/migrations/20261220000900_habits_ops.sql", root), "utf8");
   const mod = fs.readFileSync(new URL("api/_lib/habits-health.mjs", root), "utf8");
   const reasons = new Set([...sql.matchAll(/array_append\(reasons, '([a-z_]+)'\)/g)].map((m) => m[1]));
