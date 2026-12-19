@@ -32,9 +32,7 @@ const KNOWN_GAPS = [
   { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".mb-hbundo button", fixedOn: "pending-A3c (H2's Undo bar commit)" },
   // sizes (A3c: 48 px targets)
-  { check: "target48", selector: ".mb-hbundo button", fixedOn: "pending-A3c (H2's Undo bar commit)" },
   { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
