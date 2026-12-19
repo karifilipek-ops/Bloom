@@ -2,8 +2,8 @@
 //   python3 -m http.server 8765   (in the repo), then   BASE=http://localhost:8765 node tests/habits/a11y.browser.js
 // Prints "N passed, M failed"; exits 1 when anything failed. A11Y_REPORT=1 also prints every finding as JSON.
 //
-// For each view at 360, 390 and 1280 wide: axe-core (WCAG 2.0/2.1 A and AA, 2.2 AA) and a 48 px scan of every
-// visible interactive element in #habits, the tab bar and the Undo bar. Then the date line at 360, keyboard-only
+// For each view at 360, 390 and 1280 wide: axe-core (WCAG 2.0/2.1 A and AA, 2.2 AA) and a 48 px scan of every visible interactive element in #habits, the tab bar, the
+// Undo bar and the page header (with the skip link). Then the date line at 360, keyboard-only
 // check-off focus, reduced motion, and the names screen readers hear (+amount buttons, the Undo bar, progress bars).
 //
 // KNOWN_GAPS lists the findings whose fix is visual (colour or size) and so waits for Tony's screenshots-first approval
@@ -45,6 +45,17 @@ const KNOWN_GAPS = [
   { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-switch", fixedOn: "pending-A3c" },
+  // the page header
+  { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
+  // the members layout's shared header (members.js and members.css draw it on every members page, not only Habits):
+  // for that header's owner to size, not a Habits change
+  { check: "target48", selector: ".mb-header .brand-mark", fixedOn: "the shared members header (members.js / members.css)" },
+  { check: "target48", selector: ".mb-header .mb-gear", fixedOn: "the shared members header (members.js / members.css)" },
+  { check: "target48", selector: ".mb-header .mb-back", fixedOn: "the shared members header (members.js / members.css)" },
+  // the site's account button (auth.js draws it on every page with accounts; the Habits sign-in gate shows it)
+  { check: "target48", selector: ".bm-acct-btn", fixedOn: "the shared account button (auth.js / its stylesheet)" },
 ];
 
 // Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.
@@ -86,6 +97,12 @@ async function open(b, o = {}) {
 const row = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 async function tap(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
 
+// the WCAG contrast ratio of two opaque colours given as rgb()/rgba() strings (the same helper as member.browser.js)
+function contrast(fg, bg) {
+  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 // axe on the whole page; each violating node comes back with the CSS selectors of the known gaps it matches
 async function axe(p) {
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
@@ -100,27 +117,38 @@ async function axe(p) {
     return out;
   }, { tags: TAGS, gaps: KNOWN_GAPS });
 }
-// every visible interactive element in #habits, the tab bar and the Undo bar: its box must be at least 48 x 48
-// (inline text links on INLINE_OK: 48 tall)
+// every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
+// header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
+// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least 48 x 48 (inline text links
+// on INLINE_OK: 48 tall)
 async function targets(p) {
   return p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
-    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo")];
+    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .site-header, .hb-top, .bm-acct")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
-    for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
-      if (seen.has(el)) continue; seen.add(el);
+    const measure = (el) => {
       let box = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      if (cs.visibility === "hidden" || !el.getClientRects().length) continue;
+      if (cs.visibility === "hidden" || !el.getClientRects().length) return;
       // a visually hidden native input is tapped through its label
-      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) continue; box = lb.getBoundingClientRect(); }
-      if (box.width === 0 && box.height === 0) continue;
+      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
+      if (box.width === 0 && box.height === 0) return;
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
-      if (!small) continue;
+      if (!small) return;
       out.push({ check: "target48", target: desc(el), size: w + "x" + h, gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
+    };
+    for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
+      if (seen.has(el) || el.matches(".hb-skip")) continue; seen.add(el);
+      measure(el);
+    }
+    // the skip link shows only while it has focus: measured then
+    for (const el of document.querySelectorAll(".hb-skip")) {
+      const prev = document.activeElement;
+      el.focus({ preventScroll: true }); measure(el);
+      if (prev && prev.focus && prev !== document.body) prev.focus({ preventScroll: true }); else el.blur();
     }
     return out;
   }, { gaps: KNOWN_GAPS, inline: INLINE_OK });
