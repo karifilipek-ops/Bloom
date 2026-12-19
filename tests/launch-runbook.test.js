@@ -130,7 +130,7 @@ const gate = (vj.redirects || []).find((r) => r.source === "/profile/" && (r.has
 report(!gate || (gate.destination === "/" && gate.permanent === false), "vercel.json's /profile/ gating redirect on www is destination '/', permanent false (307), as the rollback check expects" + (gate ? "" : " (redirect already removed by the launch PR)"));
 report(!!rb && /`curl -sI https:\/\/www\.bodymath\.io\/profile\/` returns status `307` with `location: \/`/.test(rb.text), "rollback Code check: www /profile/ returns exactly 307 with location / (not just any redirect)");
 report(p(8).some((l) => /`GET https:\/\/www\.bodymath\.io\/api\/habits\/env`/.test(l)) && p(8).some((l) => /`POST https:\/\/www\.bodymath\.io\/api\/habits\/device` returns 404/.test(l)) && p(7).some((l) => /`curl -sI https:\/\/www\.bodymath\.io\/progress-photos\/`/.test(l)),
-  "Phase 7 step 3 and Phase 8 steps 4 and 7 check www.bodymath.io");
+  "Phase 7 step 4 and Phase 8 steps 4 and 7 check www.bodymath.io");
 
 // 11. Headers: live list, rehearsal target, custom Auth domain, CSP promotion.
 const live = p(7).find((l) => /Live headers/.test(l)) || "";

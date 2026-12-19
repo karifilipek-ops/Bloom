@@ -236,7 +236,7 @@ The privacy page belongs to X6 (C34). X4 supplies this sentence for X6 to place 
 
 The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="error-reports"`), awaiting Tony's sign-off, and `docs/data-inventory.md` has the matching "Error reports" row. The live `/privacy/` page does not have it yet.
 
-**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical report"` must print 1 or more.
+**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. The steps are in `docs/launch-runbook.md`: Phase 0 step 6 (G3) publishes the signed-off draft as `privacy/index.html` in the launch PR, and Phase 7 step 1 (G3) checks it on the launch PR's Preview before any L11 step and on www.bodymath.io right after the merge: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical report"` must print 1 or more, and so must the same count for `id="photos"`. In CI, `tests/launch-switch.test.mjs` (section 7) fails while `ACCOUNTS_LIVE = true` in `assets/js/layout.js` and `privacy/index.html` lacks `data-inv="error-reports"` or `id="photos"`.
 
 ## 15. Habits operations (H11)
 
