@@ -64,7 +64,7 @@ Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["n
 console.log("- vercel.json");
 const v = JSON.parse(read("vercel.json"));
 const r0 = (v.redirects || [])[0] || {};
-ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+ok(r0.source === "/:path(.*)" && r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true &&
   JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: "trainbloom-calculators.vercel.app" }]), "the first redirect sends the old alias to www.bodymath.io");
 const memberRules = [].concat(v.redirects || [], v.rewrites || [], v.headers || []).filter((x) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(x.source) && (x.has || []).some((h) => h.type === "host"));
 ok(memberRules.length === 8, `the 8 profile and tracker host rules are there (${memberRules.length})`);
