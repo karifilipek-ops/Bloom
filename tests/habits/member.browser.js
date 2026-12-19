@@ -691,6 +691,47 @@ const PM_SPY = () => {
     }
   }
 
+  {
+    // H8: a subscription this browser made is dropped when another account signs in, or the session ends outside
+    // Habits' own sign-out (as when another tab signs out), even after push has been switched off since.
+    // The push service is a stand-in (PushManager on the page): its one subscription lives in localStorage.__fsub,
+    // and every unsubscribe() is counted in localStorage.__unsubs.
+    const FAKE_PUSH = () => {
+      if (!window.PushManager) return;
+      const make = (ep) => ({ endpoint: ep, toJSON: () => ({ endpoint: ep, keys: { p256dh: "BAx", auth: "x" } }),
+        unsubscribe: () => { localStorage.removeItem("__fsub"); localStorage.setItem("__unsubs", String(+(localStorage.getItem("__unsubs") || 0) + 1)); return Promise.resolve(true); } });
+      PushManager.prototype.getSubscription = function () { const ep = localStorage.getItem("__fsub"); return Promise.resolve(ep ? make(ep) : null); };
+      PushManager.prototype.subscribe = function () { const ep = "https://push.example/" + Math.random().toString(36).slice(2); localStorage.setItem("__fsub", ep); return Promise.resolve(make(ep)); };
+      if (window.Notification) { Object.defineProperty(Notification, "permission", { get: () => "granted" }); Notification.requestPermission = () => Promise.resolve("granted"); }
+    };
+    const B = "bbbbbbbb-2222-3333-4444-555555555556";
+    for (const how of ["another account signs in", "the session ends elsewhere"]) {
+      const m = await open(b, { sample: false, init: FAKE_PUSH, pushReady: true, pushEnabled: true }); const p = m.page;
+      await m.ctx.route("**/api/habits/device", (r) => r.fulfill({ contentType: "application/json", body: "{}" }));
+      const made = await p.evaluate(() => window.HabitPush.enable(window.BM_HABITS_ENV).then(() => ({ sub: localStorage.getItem("__fsub"), inst: !!localStorage.getItem("bm.habits.installation") })));
+      ok(!!made.sub && made.inst, how + ": with push on, this browser subscribes " + JSON.stringify(made));
+      // push is switched off for the site (the env no longer has push keys)
+      await m.ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: "window.BM_HABITS_ENV=" + JSON.stringify({ enabled: true, supabaseUrl: "https://bmreview.supabase.co", supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false }) + ";" }));
+      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      ok((await p.evaluate(() => window.BM_HABITS_ENV.pushReady === false)) && (await p.evaluate(() => localStorage.getItem("__fsub"))) === made.sub,
+        how + ": push is off now and the subscription is still there before the change");
+      if (how === "another account signs in") {
+        await m.signInAs(B, "b2@example.com"); m.addTester(B);
+        await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(800);
+      } else {
+        await p.evaluate(() => window.BMAuth.client().then((c) => c.auth.signOut({ scope: "local" })));
+        await p.waitForFunction(() => !localStorage.getItem("bm.habits.owner"), null, { timeout: 8000 }).catch(() => {}); await sleep(500);
+      }
+      const st = await p.evaluate(() => navigator.serviceWorker.getRegistration("/habits/").then((r) => r.pushManager.getSubscription())
+        .then((s) => ({ sub: s ? s.endpoint : null, unsubs: +(localStorage.getItem("__unsubs") || 0), owner: localStorage.getItem("bm.habits.owner") })));
+      ok(st.sub === null && st.unsubs === 1, how + " with push off: the subscription this browser made is unsubscribed " + JSON.stringify(st));
+      if (how === "another account signs in") ok(st.owner === B, "and the next account starts with no subscription of the previous one's " + JSON.stringify({ owner: st.owner === B }));
+      noErrors(m, "push switched off, " + how);
+      await m.ctx.close();
+    }
+  }
+
   console.log("11. XP (H4): the time zone ceiling, rewards on this database, the XP copy, a level-up once");
   {
     // log_max = yesterday (just after a time zone change): ticking today says why and sends nothing

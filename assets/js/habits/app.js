@@ -1886,7 +1886,7 @@
     var u = D.auth.enabled() ? D.auth.user() : null, id = u ? u.id : null;
     if (!D.auth.known() && !id) return;
     if (id === authUser && S.loaded) return;
-    if (authUser && !id) { clearDrafts(); P.detach(false, pushOn()); }   // signed out elsewhere: drop drafts and this browser's subscription
+    if (authUser && !id) { clearDrafts(); P.detach(false, pushOn()); }   // signed out elsewhere: drop drafts and any subscription this browser made
     authUser = id; S.loaded = false; boot();
   }
   document.addEventListener("bm:auth-ready", onAuth);

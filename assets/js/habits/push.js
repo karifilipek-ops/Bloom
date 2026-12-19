@@ -125,12 +125,14 @@
   function sendTest() { return D().sendTest(installation()); }
 
   // Sign-out or a different account on this browser: detach this installation from the previous account.
-  // With a session: tell the server. While push is on (push true): drop the browser's subscription, so the old
-  // endpoint stops working. With push off there is no subscription to drop, and pushManager is never read.
+  // With a session: tell the server. Then the browser's subscription is dropped, so the old endpoint stops working,
+  // whenever push is on now (push true) or this browser has used push before (its installation id is kept), even
+  // if push has been switched off since. A browser that never used push, with push off, never reads pushManager.
   function detach(withServer, push) {
+    var used = !!(push || get(KEY));
     var p = withServer ? D().deviceForget(installation()).catch(function () {}) : Promise.resolve();
     // only a service worker that is already there: detaching never installs one
-    return p.then(function () { return push ? existingSub() : null; }).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
+    return p.then(function () { return used ? existingSub() : null; }).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
       .then(function () { try { localStorage.removeItem(OWNER); } catch (e) {} });
   }
   // Called once the signed-in user is known (push: whether push is on). Returns true if a previous account's
