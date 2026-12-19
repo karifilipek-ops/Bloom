@@ -158,8 +158,12 @@ console.log("W6. Without an account: the copy (plan wording), local saves that k
   // PENDING (A7 batch 3): the new CTA note, the try-it link and the storage warning wait for Tony
   ok(["landCtaNoteFree", "tryLocal", "storageRisk", "storageRiskSignIn", "storageRiskOr", "storageRiskExport", "storageRiskEnd"].every((k) => !(k in C)) && !/try-local|bm\.wtLocal/.test(wt),
     "PENDING A7-b3: no new CTA note, try-it link or storage warning (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (stale-entry check)");
-  ok(C.savedLocalSignIn === "Saved on this device only." && C.signInToKeep === "Sign in to keep it." && /Free account required · /.test(wt),
-    "the earlier words stay: 'Saved on this device only. Sign in to keep it.' and 'Free account required · …'");
+  ok(C.savedLocalSignIn === "Saved on this device only." && C.signInToKeep === "Sign in to keep it.",
+    "the earlier words stay: 'Saved on this device only. Sign in to keep it.'");
+  // the note under 'Start tracking free' names no sign-in method (P1: Google and an email code are both offered;
+  // tests/signin.browser.js checks it on the page), so it is no longer 'Free account required · Sign in with Google'
+  ok(/wt-ctanote">' \+ how \+/.test(wt) && /var how = "Free · Sign in to keep it on every device";/.test(wt) && !/Free account required/.test(wt),
+    "the CTA note names no sign-in method: 'Free · Sign in to keep it on every device', not 'Free account required · …'");
   const listeners = (src) => (src.match(/addEventListener\(\s*["']storage["']/g) || []).length;
   ok(listeners(ws) === 1 && listeners(wt) === 0 && /S\.onChange\s*=/.test(wt), "one storage listener, in weight-store.js; weight-tracker.js sets S.onChange (" + listeners(ws) + " + " + listeners(wt) + ")");
 
