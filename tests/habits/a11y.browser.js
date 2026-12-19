@@ -32,18 +32,6 @@ const KNOWN_GAPS = [
   { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
-  // sizes (A3c: 48 px targets)
-  { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbgo", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbpen", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-pcpick", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-seg button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-card h3 > button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
 ];
 
 // Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.
@@ -182,6 +170,24 @@ const VIEWS = [
     });
     ok(d.shown === "Wed, Sep 30" || d.shown === "Wednesday, September 30", "the date line shows a form of the date: " + JSON.stringify(d.shown));
     ok(d.h <= d.lh * 1.5 && d.rects.every((n) => n === 1), "the date line is one line at 360 (height " + d.h + ", line-height " + d.lh + ", " + JSON.stringify(d.rects) + " line boxes)");
+    await m.ctx.close();
+  }
+
+  console.log("2b. The template picker breaks lines only between words (H1)");
+  for (const width of [360, 375, 390]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => [...document.querySelectorAll(".mb-tpl")].map((tile) => {
+      const s = tile.querySelector("span:last-child"), broken = [], tb = tile.getBoundingClientRect();
+      const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const re = /\S+/g; let mm; while ((mm = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, mm.index); rg.setEnd(n, mm.index + mm[0].length);
+        const rs = [...rg.getClientRects()]; if (new Set(rs.map((x) => Math.round(x.top))).size > 1) broken.push(mm[0]);
+        if (rs.some((x) => x.right > tb.right - 1 || x.left < tb.left)) broken.push(mm[0] + " (outside its tile)");
+      } }
+      return { t: s.textContent, broken };
+    }));
+    const bad = r.filter((x) => x.broken.length);
+    ok(r.length >= 10 && !bad.length, width + ": every template name breaks only between words and stays inside its tile (" + r.length + " tiles)" + (bad.length ? " -> " + JSON.stringify(bad) : ""));
     await m.ctx.close();
   }
 

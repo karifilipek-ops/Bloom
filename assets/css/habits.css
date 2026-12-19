@@ -84,7 +84,7 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
   background: var(--hb-raised); color: var(--hb-primary); border: 1px solid var(--hb-edge); font-size: 20px; font-weight: 500; text-decoration: none; }
 .hb-btn2.wide { width: 100%; }
 .hb-btn2.danger { color: var(--hb-coral-ink); border-color: #E3B3AD; }
-.hb-link { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 4px; min-height: 44px; color: var(--hb-primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.hb-link { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 4px; min-height: 48px; color: var(--hb-primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .hb-add { width: 52px; height: 52px; flex: none; border-radius: 12px; border: 1px solid var(--hb-lav); background: #C9C2E2; color: var(--hb-text); box-shadow: 0 3px 0 var(--hb-lav); display: grid; place-items: center; }
 .hb-add:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--hb-lav); }
 .hb-icon-btn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border: 0; background: none; border-radius: 10px; color: var(--hb-soft); }
@@ -138,7 +138,7 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
 .hb-row.done .hb-amt .hb-bar { background: #C3D8C1; }
 .hb-row.done .hb-amt .hb-bar i { background: var(--hb-done-ink); }
 .hb-rowact { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
-.hb-rowact .hb-link { min-height: 44px; font-size: 19px; }
+.hb-rowact .hb-link { min-height: 48px; font-size: 19px; }
 .hb-busy { opacity: .6; pointer-events: none; }
 /* check-offs, quick adds and weekly sessions stay tappable while a save is on its way: each tap joins the write queue,
    so they keep full opacity (and AA contrast); the row's aria-busy and its Saving… link carry the state */
@@ -154,7 +154,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-card { background: var(--hb-surface); border: 1px solid var(--hb-line); border-radius: var(--hb-r); padding: 20px; box-shadow: 0 2px 0 var(--hb-lip); }
 .hb-card + .hb-card { margin-top: 16px; }
 .hb-card h3 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 28px; line-height: 1.05; overflow-wrap: anywhere; }
-.hb-card h3 button { font: inherit; background: none; border: 0; padding: 8px 0; margin: -8px 0; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: transparent; }
+.hb-card h3 button { font: inherit; background: none; border: 0; padding: 10px 0; margin: -10px 0; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: transparent; }
 .hb-card h3 button:hover { text-decoration-color: currentColor; }
 .hb-sessions { display: flex; gap: 8px; margin: 14px 0 12px; flex-wrap: wrap; }
 .hb-sessions span { flex: 1 1 40px; max-width: 92px; min-height: 52px; border-radius: 10px; display: grid; place-items: center; background: var(--hb-sel); color: var(--hb-soft); font-size: 22px; border: 1px solid var(--hb-line); }
@@ -175,7 +175,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-fielderr { color: var(--hb-coral-ink); font-size: 18px; margin: 0; }
 .hb-help { color: var(--hb-soft); font-size: 18px; margin: 0; }
 .hb-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--hb-sel); flex-wrap: wrap; }
-.hb-seg button { flex: 1 1 0; min-width: 96px; min-height: 46px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--hb-text); font-size: 19px; padding: 0 8px; }
+.hb-seg button { flex: 1 1 0; min-width: 96px; min-height: 48px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--hb-text); font-size: 19px; padding: 0 8px; }
 .hb-seg button[aria-pressed="true"] { background: var(--hb-raised); border-color: #8E88A8; box-shadow: 0 2px 0 var(--hb-lip); font-weight: 500; }
 .hb-seg button[disabled] { color: #8E8A9C; cursor: not-allowed; }
 .hb-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -192,7 +192,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-remind { background: var(--hb-sel); border-radius: var(--hb-r); padding: 16px 18px; display: grid; gap: 12px; border: 1px solid var(--hb-line); }
 .hb-switchrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
 .hb-switchrow label, .hb-switchrow .hb-label { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-.hb-switch { position: relative; width: 68px; height: 44px; flex: none; border-radius: 22px; border: 5px solid transparent; background: #B2ADC4; background-clip: padding-box; padding: 0; }
+.hb-switch { position: relative; width: 72px; height: 48px; flex: none; border-radius: 24px; border: 7px solid transparent; background: #B2ADC4; background-clip: padding-box; padding: 0; }
 .hb-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #F8F7F3; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .hb-switch[aria-checked="true"] { background: var(--hb-primary); }
 .hb-switch[aria-checked="true"]::after { transform: translateX(24px); }
@@ -204,7 +204,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-preview { border-left: 3px solid var(--hb-coral); padding: 2px 0 2px 16px; }
 .hb-preview p { margin: 0; }
 .hb-preview .hb-eyebrow { margin-bottom: 4px; }
-.hb-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.hb-details summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; }
 .hb-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .hb-swatches button { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--hb-line); display: grid; place-items: center; padding: 0; }
 .hb-swatches button[aria-pressed="true"] { border-color: var(--hb-primary); box-shadow: 0 0 0 2px var(--hb-primary); }
@@ -648,7 +648,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-rwname { min-width: 0; font-size: 20px; line-height: 1.15; color: var(--hb-ink); }
 .hb-rwname small { display: block; margin-top: 2px; font-size: 16px; color: var(--hb-muted); }
 .hb-rwok { width: 44px; height: 44px; display: grid; place-items: center; color: var(--hb-primary); }
-.hb-rw .hb-btn2 { min-height: 44px; padding: 0 14px; }
+.hb-rw .hb-btn2 { min-height: 48px; padding: 0 14px; }
 
 .hb-rw a.hb-btn2 { text-decoration: none; color: var(--hb-ink); }
 

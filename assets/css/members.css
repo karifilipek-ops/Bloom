@@ -61,6 +61,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-btn.mb-ghost { background: var(--mb-card); border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }
 .mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
+#habits .mb-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; }   /* a 48 px target in Habits (H9) */
 .mb-center { text-align: center; }
 
 /* "205.6 lb logged today · Edit" */
@@ -290,10 +291,10 @@ svg.mb-grow-line path { fill: none; stroke-linejoin: round; stroke-linecap: roun
 body.hb-member .hb-tabs, body.hb-member .hb-side { display: none !important; }
 body.hb-member .hb-head { display: none; }
 .mb-hbtop { margin-top: 6px; }
-.mb-addbtn { display: inline-flex; align-items: center; min-height: 47px; padding: 0 18px; background: #bcb2f6; border: 1px solid #1d1b2e; border-radius: 10px; box-shadow: 0 4px 0 #8f84d6;
+.mb-addbtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: #bcb2f6; border: 1px solid #1d1b2e; border-radius: 10px; box-shadow: 0 4px 0 #8f84d6;
   font-family: var(--vt-native); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: #1d1b2e; text-decoration: none; }
 .mb-hbseg { margin: 0 0 18px; }
-.mb-hbseg a { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #5d5a78; text-decoration: none; }
+.mb-hbseg a { flex: 1; min-height: 48px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #5d5a78; text-decoration: none; }
 .mb-hbseg a[aria-current="page"] { background: #fff; color: #1d1b2e; box-shadow: 0 2px 0 #c9cbe6; }
 html.mb-on main.home .tile[data-accounts] { display: none !important; }   /* Weight lives under My tools */
 html.mb-on .pf-title.mb-title { text-align: left; }
@@ -410,16 +411,16 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-hbsegs i { flex: 1; height: 8px; border-radius: 2px; background: #3d3a5c; }
 .mb-hbsegs i.on { background: #bcb2f6; }
 .mb-hbnav { display: flex; justify-content: space-between; align-items: center; margin: 6px 2px 0; }
-.mb-hbnav .hb-link { min-height: 40px; display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; }
+.mb-hbnav .hb-link { min-height: 48px; display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; }
 .mb-hbsec { margin-top: 14px !important; }
 .mb-hbsec h2 { font-family: var(--vt-native, VT323), monospace; font-weight: 400; font-size: 21px; letter-spacing: .1em; text-transform: uppercase; }
 .mb-hbsec span { font-family: var(--vt-native, VT323), monospace; font-size: 17px; letter-spacing: .04em; }
 .mb-hblist .hb-row { min-height: 62px; padding-top: 8px; padding-bottom: 8px; }
 .mb-hblist .hb-rowact { margin-top: 2px; }
-.mb-hbweek .mb-hbgo { width: 44px; height: 44px; border: 0; background: none; color: #5d5a78; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.mb-hbweek .mb-hbgo { width: 48px; height: 48px; border: 0; background: none; color: #5d5a78; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
 /* Progress: the 28-day grid first */
 .mb-pchead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
-.mb-pcpick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #1d1b2e; cursor: pointer;
+.mb-pcpick { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; border: 0; background: none; color: #1d1b2e; cursor: pointer;
   font-family: var(--vt-native, VT323), monospace; font-size: 22px; letter-spacing: .04em; }
 .mb-pcpick .hb-ic { width: 28px; height: 28px; }
 .mb-pcard { padding: 14px 16px 14px; margin: 0 0 14px; }
@@ -461,7 +462,7 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 .mb-hbnm { flex: 1; min-width: 0; font-family: var(--vt-native, VT323), monospace; }
 .mb-hbnm b { display: block; font-weight: 400; font-size: 24px; letter-spacing: .03em; }
 .mb-hbnm small { font-size: 17px; color: #5d5a78; letter-spacing: .03em; }
-.mb-hbpen { width: 44px; height: 44px; border: 0; background: none; color: #1d1b2e; display: grid; place-items: center; cursor: pointer; }
+.mb-hbpen { width: 48px; height: 48px; border: 0; background: none; color: #1d1b2e; display: grid; place-items: center; cursor: pointer; }
 .mb-hbform .hb-label, .mb-hbform .hb-field > label { font-family: var(--vt-native, VT323), monospace; font-size: 20px; letter-spacing: .03em; color: #1d1b2e; }
 .mb-hbpreview { margin: 14px 0 0; padding: 12px 14px; background: #eeedfb; border-radius: 12px; }
 .mb-hbpreview .mb-k { font-size: 17px; color: #5d5a78; }
@@ -475,7 +476,7 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
    changes the viewport (that also stopped the page transition there) */
 html.mb-on { scrollbar-gutter: stable; }
 .mb-tplgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mb-tpl span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.mb-tpl span:last-child { min-width: 0; overflow-wrap: normal; word-break: normal; hyphens: manual; }   /* whole words only (H1/H9) */
 @media (max-width: 360px) {
   .mb-tpl { font-size: 17px; gap: 8px; padding: 6px 8px; }
   .mb-tpl .hb-ic { width: 30px; height: 30px; }
