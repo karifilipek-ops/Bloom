@@ -1286,6 +1286,7 @@
       var q = queue(), keep = q.filter(function (x) { return x.owner !== uid; });
       if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
       del("bm.unblockAt." + uid);
+      try { sessionStorage.removeItem("bm.charDraft." + uid); } catch (e) {}   // the character editor's unsaved draft
     }
     del(RESUME_KEY); del(DEL_KEY);
     del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");

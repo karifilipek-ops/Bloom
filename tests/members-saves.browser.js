@@ -273,6 +273,7 @@ async function p5() {
       Object.keys(keep).forEach((x) => localStorage.setItem(x, keep[x]));
       localStorage.setItem("bm.resume", JSON.stringify({ page: "/x/", t: Date.now() })); localStorage.setItem("bm.pendingDelete", JSON.stringify(["c-old"]));
       localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); localStorage.setItem("sb-bmreview-auth-token-code-verifier", "v");
+      sessionStorage.setItem("bm.charDraft." + uid, "{}"); sessionStorage.setItem("bm.charDraft.99999999-0000-0000-0000-000000000000", "{}");
     }, [QK, keep, [blockedRow("c-unowned", null, null), blockedRow("c-other", null, "99999999-0000-0000-0000-000000000000")], UID]);
     const outSheet = async () => { await p.click(".bm-acct-btn"); await sleep(400); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1500); return p.$eval("dialog.mb-sheet[open]", (d) => d.innerText.replace(/\s+/g, " ")).catch(() => null); };
     const s1 = await outSheet().catch(() => null);
@@ -287,6 +288,8 @@ async function p5() {
     const ls = await p.evaluate(() => Object.assign({}, localStorage));
     const qq = JSON.parse(ls[QK] || "[]");
     ok(!qq.some((r) => r.owner === UID) && !ls["bm.resume"] && !ls["bm.pendingDelete"] && !ls["bm.unblockAt." + UID] && !ls[TOKEN] && !ls[TOKEN + "-code-verifier"], "sign-out anyway: none of this account's keys are left (" + Object.keys(ls).join(", ") + ")");
+    const ss = await p.evaluate(() => Object.keys(sessionStorage));
+    ok(!ss.includes("bm.charDraft." + UID) && ss.includes("bm.charDraft.99999999-0000-0000-0000-000000000000"), "sign-out anyway: this account's character draft (bm.charDraft.<uid>, this tab) is gone, another account's stays (" + ss.join(", ") + ")");
     ok(Object.keys(keep).every((k) => ls[k] === keep[k]) && qq.map((r) => r.client_id).sort().join() === "c-other,c-unowned", "sign-out anyway: local weigh-ins, settings, notrack, the unowned and other-account saves are unchanged (" + qq.map((r) => r.client_id) + ")");
     ok(!m.errors.length, "sign-out: no page errors " + m.errors.join("; "));
     await b.close();
