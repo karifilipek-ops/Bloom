@@ -42,6 +42,7 @@ async function open(b, o = {}) {
   const m = await member(b, Object.assign({ tester: true, reduced: true, seed: seedFor(today, o.entries, o.weekly) }, o));
   if (o.clockAt != null) await m.clock(o.clockAt);
   if (o.init) await m.page.addInitScript(o.init);
+  if (o.before) await o.before(m);
   await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
   await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
   await sleep(500);
@@ -72,6 +73,14 @@ function contrast(fg, bg) {
   const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+// every PushManager call the page makes, in window.__pm (H5 Track A / H8: push off means none at all)
+const PM_SPY = () => {
+  window.__pm = [];
+  if (window.PushManager) for (const k of ["subscribe", "getSubscription", "permissionState"]) {
+    const f = PushManager.prototype[k]; if (typeof f === "function") PushManager.prototype[k] = function () { window.__pm.push(k); return f.apply(this, arguments); };
+  }
+};
 
 (async () => {
   const b = await chromium.launch();
@@ -699,6 +708,47 @@ function contrast(fg, bg) {
     }
   }
 
+  {
+    // H8: a subscription this browser made is dropped when another account signs in, or the session ends outside
+    // Habits' own sign-out (as when another tab signs out), even after push has been switched off since.
+    // The push service is a stand-in (PushManager on the page): its one subscription lives in localStorage.__fsub,
+    // and every unsubscribe() is counted in localStorage.__unsubs.
+    const FAKE_PUSH = () => {
+      if (!window.PushManager) return;
+      const make = (ep) => ({ endpoint: ep, toJSON: () => ({ endpoint: ep, keys: { p256dh: "BAx", auth: "x" } }),
+        unsubscribe: () => { localStorage.removeItem("__fsub"); localStorage.setItem("__unsubs", String(+(localStorage.getItem("__unsubs") || 0) + 1)); return Promise.resolve(true); } });
+      PushManager.prototype.getSubscription = function () { const ep = localStorage.getItem("__fsub"); return Promise.resolve(ep ? make(ep) : null); };
+      PushManager.prototype.subscribe = function () { const ep = "https://push.example/" + Math.random().toString(36).slice(2); localStorage.setItem("__fsub", ep); return Promise.resolve(make(ep)); };
+      if (window.Notification) { Object.defineProperty(Notification, "permission", { get: () => "granted" }); Notification.requestPermission = () => Promise.resolve("granted"); }
+    };
+    const B = "bbbbbbbb-2222-3333-4444-555555555556";
+    for (const how of ["another account signs in", "the session ends elsewhere"]) {
+      const m = await open(b, { sample: false, init: FAKE_PUSH, pushReady: true, pushEnabled: true }); const p = m.page;
+      await m.ctx.route("**/api/habits/device", (r) => r.fulfill({ contentType: "application/json", body: "{}" }));
+      const made = await p.evaluate(() => window.HabitPush.enable(window.BM_HABITS_ENV).then(() => ({ sub: localStorage.getItem("__fsub"), inst: !!localStorage.getItem("bm.habits.installation") })));
+      ok(!!made.sub && made.inst, how + ": with push on, this browser subscribes " + JSON.stringify(made));
+      // push is switched off for the site (the env no longer has push keys)
+      await m.ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: "window.BM_HABITS_ENV=" + JSON.stringify({ enabled: true, supabaseUrl: "https://bmreview.supabase.co", supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false }) + ";" }));
+      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      ok((await p.evaluate(() => window.BM_HABITS_ENV.pushReady === false)) && (await p.evaluate(() => localStorage.getItem("__fsub"))) === made.sub,
+        how + ": push is off now and the subscription is still there before the change");
+      if (how === "another account signs in") {
+        await m.signInAs(B, "b2@example.com"); m.addTester(B);
+        await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(800);
+      } else {
+        await p.evaluate(() => window.BMAuth.client().then((c) => c.auth.signOut({ scope: "local" })));
+        await p.waitForFunction(() => !localStorage.getItem("bm.habits.owner"), null, { timeout: 8000 }).catch(() => {}); await sleep(500);
+      }
+      const st = await p.evaluate(() => navigator.serviceWorker.getRegistration("/habits/").then((r) => r.pushManager.getSubscription())
+        .then((s) => ({ sub: s ? s.endpoint : null, unsubs: +(localStorage.getItem("__unsubs") || 0), owner: localStorage.getItem("bm.habits.owner") })));
+      ok(st.sub === null && st.unsubs === 1, how + " with push off: the subscription this browser made is unsubscribed " + JSON.stringify(st));
+      if (how === "another account signs in") ok(st.owner === B, "and the next account starts with no subscription of the previous one's " + JSON.stringify({ owner: st.owner === B }));
+      noErrors(m, "push switched off, " + how);
+      await m.ctx.close();
+    }
+  }
+
   console.log("11. XP (H4): the time zone ceiling, rewards on this database, the XP copy, a level-up once");
   {
     // log_max = yesterday (just after a time zone change): ticking today says why and sends nothing
@@ -729,11 +779,11 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
-  console.log("12. Reminders off (H5 Track A): no reminder UI, route, service worker or reminder fields");
+  console.log("12. Reminders off (H5 Track A): no reminder UI, route, push subscription or reminder fields (the offline shell's service worker only)");
   {
     const today = utcDay(Date.now());
     for (const width of [390, 1280]) {
-      const m = await open(b, { sample: false, width, qs: "?view=reminders" }); const p = m.page;
+      const m = await open(b, { sample: false, width, qs: "?view=reminders", init: PM_SPY }); const p = m.page;
       ok(new URL(p.url()).search === "" && !!(await p.$(".mb-hbday")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
       await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
       ok(new URL(p.url()).search === "", width + ": ?view=setup ends on Today with the URL replaced");
@@ -748,9 +798,20 @@ function contrast(fg, bg) {
       await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(300);
       const ask = await p.textContent("#habits");
       ok(/Archive .Read.\?/.test(ask) && !/remind/i.test(ask), width + ": the archive confirm says nothing about reminders");
-      const subs = await p.evaluate(async () => { const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription())); return { n: regs.length, subs: s.filter(Boolean).length }; });
-      ok(subs.subs === 0 && subs.n === 0, width + ": no service worker registered for push and no push subscription " + JSON.stringify(subs));
+      // H8: the one registration is the offline shell's (/habits/sw.js, scope /habits/); the page never touched pushManager
+      const pmCalls = await p.evaluate(() => window.__pm.slice());
+      const subs = await p.evaluate(async () => { await navigator.serviceWorker.ready; const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription()));
+        return { n: regs.length, scopes: regs.map((r) => new URL(r.scope).pathname), scripts: regs.map((r) => new URL((r.active || r.waiting || r.installing).scriptURL).pathname), subs: s.filter(Boolean).length }; });
+      ok(subs.subs === 0 && subs.n === 1 && subs.scopes[0] === "/habits/" && subs.scripts[0] === "/habits/sw.js" && pmCalls.length === 0,
+        width + ": only the offline shell's service worker, no push subscription, and the page never called pushManager " + JSON.stringify(Object.assign(subs, { pm: pmCalls })));
       ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
+      // signing out (Habits' own before-sign-out step, then the site's) reads nothing from pushManager either
+      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      await p.evaluate(() => navigator.serviceWorker.ready);
+      const out = await p.evaluate(() => { window.__pm.length = 0; window.__same = 1; return window.BMAuth.signOut().then((r) => new Promise((res) => setTimeout(() => res(r), 800))); });
+      const pmOut = await p.evaluate(() => window.__same === 1 ? window.__pm.slice() : ["(the page was replaced)"]);
+      ok(out && out.ok === true && pmOut.length === 0 && !m.log.some((x) => /habit_device_forget/.test(x.path)),
+        width + ": sign-out with push off makes no pushManager call and tells the server nothing about a device " + JSON.stringify({ out, pm: pmOut }));
       noErrors(m, "push off at " + width);
       await m.ctx.close();
     }
@@ -1032,6 +1093,210 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("15. New controls (H1, A10): delete, undo archive, start again, the time zone row and card");
+  {
+    // Edit -> Delete habit -> confirm: gone from Today and Progress, 'Deleted.', and no rows left for it
+    const m = await open(b, { sample: false, entries: [{ habit_id: "h2", local_date: utcDay(Date.now()), value: 1, version: 1 }] }); const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
+    const del = await p.locator("[data-act=delete]").boundingBox();
+    await p.click("[data-act=delete]"); await sleep(300);
+    const ask = (await p.textContent(".hb-delask")).replace(/\s+/g, " ").trim();
+    ok(ask.startsWith("Delete “Read” and all of its history? Its check-ins and the XP they earned are removed. This can’t be undone.") && /Delete for good/.test(ask) && /Cancel/.test(ask) && del.height >= 48, "Edit: 'Delete habit' (" + Math.round(del.height) + " px) opens the confirm with the exact copy");
+    await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(600);
+    const toast = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    ok(/Deleted\./.test(toast) && !(await row(p, "Read").count()) && calls(m, "habit_delete").length === 1, "deleted: 'Deleted.' and the habit is gone from Today (" + JSON.stringify(toast) + ")");
+    ok(!m.db.habits.some((h) => h.id === "h2") && !m.db.habit_entries.some((e) => e.habit_id === "h2") && !m.db.habit_revisions.some((r) => r.habit_id === "h2"), "the stand-in has no habit, check-in or schedule rows for it");
+    await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts"); await sleep(300);
+    ok(!/\bRead\b/.test(await p.textContent(".hb-quests")), "and it is gone from Progress");
+    noErrors(m, "delete from Edit");
+    await m.ctx.close();
+  }
+  {
+    // Archive (confirm copy) -> 'Archived. Undo' -> Undo: back on Today; the archived page offers Undo archive today
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 });
+    await p.click("[data-act=archive]"); await sleep(300);
+    ok(/Archive “Journal”\? It stops from tomorrow\. You can undo this today\. After that, you can start it again as a new habit\./.test(await p.textContent("#habits")), "the archive confirm says exactly what can be undone and when");
+    await p.click("[data-act=archive-yes]"); await p.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(400);
+    const t = (await p.locator(".hb-toast").innerText({ timeout: 1000 }).catch(() => "")).replace(/\s+/g, " ").trim();
+    const ub = await p.locator(".hb-toast button").boundingBox();
+    ok(t === "Archived. Undo" && ub && ub.height >= 48 && m.db.habits.find((h) => h.id === "h4").archived_on === L.addDays(m.today, 1), "toast 'Archived. Undo' (button " + (ub && Math.round(ub.height)) + " px)");
+    await p.click(".hb-toast button"); await sleep(1200);
+    const back = m.db.habits.find((h) => h.id === "h4");
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(back.archived_at === null && calls(m, "habit_unarchive").length === 1 && await row(p, "Journal").count() === 1, "Undo: habit_unarchive, and Journal is back on Today");
+    // archive again and open its page: Undo archive (no Start again) while archived_on is tomorrow
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]"); await p.click("[data-act=archive]"); await sleep(200); await p.click("[data-act=archive-yes]"); await sleep(1200);
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h4"); await p.waitForSelector(".hb-archcard", { timeout: 15000 }); await sleep(300);
+    ok(await p.locator("[data-act=unarchive]").count() === 1 && !(await p.locator("[data-act=restart]").count()) && await p.locator("[data-act=delete]").count() === 1, "the archived page on the same day: Undo archive and Delete habit, no Start again");
+    await p.click("[data-act=unarchive]"); await sleep(1200);
+    ok(m.db.habits.find((h) => h.id === "h4").archived_at === null, "Undo archive from the habit's page restores it");
+    noErrors(m, "archive and undo");
+    await m.ctx.close();
+  }
+  {
+    // Undo archive tapped twice while the first is saving (600 ms): one habit_unarchive and one 'Archive undone.', from
+    // the archived page's button and from the toast's Undo
+    const count = () => { window.__undone = 0; new MutationObserver((rs) => rs.forEach((r) => { if (r.target.classList && r.target.classList.contains("hb-toast"))
+      r.addedNodes.forEach((n) => { if (/^Archive undone\./.test(n.textContent || "")) window.__undone++; }); })).observe(document.body, { subtree: true, childList: true }); };
+    const archive = async (m, p) => { await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(200); await p.click("[data-act=archive-yes]"); await sleep(1200); };
+    const m = await open(b, { sample: false }); const p = m.page;
+    await archive(m, p);
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h4"); await p.waitForSelector(".hb-archcard [data-act=unarchive]", { timeout: 15000 }); await sleep(300);
+    await p.evaluate(count);
+    m.setLatency("habit_unarchive", 600);
+    const bx = await p.locator("[data-act=unarchive]").boundingBox();
+    await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await sleep(60);
+    const busy = await p.locator("[data-act=unarchive]").evaluate((e) => e.classList.contains("hb-busy")).catch(() => null);
+    await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
+    await sleep(2000);
+    ok(calls(m, "habit_unarchive").length === 1 && await p.evaluate(() => window.__undone) === 1 && busy === true && m.db.habits.find((h) => h.id === "h4").archived_at === null,
+      "the archived page's Undo archive tapped twice: busy while saving, one habit_unarchive, one 'Archive undone.' (" + calls(m, "habit_unarchive").length + " calls, " + await p.evaluate(() => window.__undone) + " toasts)");
+    // the toast's Undo, tapped twice before the page redraws
+    await archive(m, p);
+    await p.evaluate(count);
+    const n0 = calls(m, "habit_unarchive").length;
+    await p.evaluate(() => { const x = document.querySelector(".hb-toast button"); x.click(); x.click(); });
+    await sleep(2000);
+    ok(calls(m, "habit_unarchive").length - n0 === 1 && await p.evaluate(() => window.__undone) === 1, "the toast's Undo tapped twice: one habit_unarchive, one 'Archive undone.' (" + (calls(m, "habit_unarchive").length - n0) + " calls, " + await p.evaluate(() => window.__undone) + " toasts)");
+    noErrors(m, "Undo archive twice");
+    await m.ctx.close();
+  }
+  {
+    // an older archive (archived_on yesterday): Start again (no Undo) makes a new active habit with the same settings;
+    // the archived one stays as history; Delete works from the archived page too
+    const today = utcDay(Date.now());
+    const extra = (s) => { const st = L.addDays(today, -40); s.habits.push({ id: "h9", user_id: "U", name: "Stretch", template: "stretch", icon: "stretch", color: "lavender", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", start_date: st,
+      archived_at: "2026-11-01T10:00:00Z", archived_on: L.addDays(today, -1), reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: 9, version: 2 });
+      s.habit_revisions.push({ habit_id: "h9", user_id: "U", effective_from: st, target: 15, days: 31 }); return s; };
+    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } }); };
+    const m = await member(b, { tester: true, reduced: true, consent: false, seed: () => extra(seedFor(today)()) });
+    await m.page.addInitScript(sheet);
+    const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector(".hb-archcard", { timeout: 15000 }); await sleep(300);
+    ok(await p.locator("[data-act=restart]").count() === 1 && !(await p.locator("[data-act=unarchive]").count()), "archived yesterday: Start again, no Undo archive");
+    await p.click("[data-act=restart]"); await p.waitForSelector(".hb-habitpanel", { timeout: 15000 }); await sleep(1500);
+    const made = m.db.habits.filter((h) => h.name === "Stretch" && !h.archived_at), cr = calls(m, "habit_create");
+    ok(made.length === 1 && made[0].start_date === today && made[0].kind === "amount" && made[0].unit === "min" && made[0].quick_add === 5 && m.db.habit_revisions.some((r) => r.habit_id === made[0].id && r.target === 15 && r.days === 31),
+      "Start again: a new active 'Stretch' from today with the same kind, unit, quick add, target and days");
+    ok(cr.length === 2 && JSON.stringify(cr[0]) === JSON.stringify(cr[1]) && await p.evaluate(() => window.__asked) === 1 && m.db.health_consents.length === 1 && !Object.keys(cr[1].p).some((k) => /^reminder/.test(k)),
+      "without consent: the health sheet asked once and the same habit_create was sent again after 'I agree' (no reminder fields)");
+    ok(!!m.db.habits.find((h) => h.id === "h9" && h.archived_at), "the archived habit stays as history");
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
+    await p.click("[data-act=delete]"); await sleep(200); await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    ok(!m.db.habits.some((h) => h.id === "h9") && /Deleted\./.test(await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "")), "Delete from the archived habit's page");
+    noErrors(m, "start again and delete archived");
+    await m.ctx.close();
+  }
+  {
+    // the time zone card: account New York, phone Los Angeles. Switch saves Los Angeles; Keep hides it for good
+    const mk = (o) => open(b, Object.assign({ sample: false, tz: "America/New_York", timezoneId: "America/Los_Angeles" }, o));
+    let m = await mk(); let p = m.page;
+    const card = (await p.textContent(".hb-tzcard").catch(() => "")).replace(/\s+/g, " ");
+    ok(/Your phone is on Los Angeles time\. Your habits use New York time\./.test(card) && /Switch to Los Angeles/.test(card) && /Keep New York/.test(card), "the card: " + card.trim());
+    await p.click("[data-act=tz-switch]"); await sleep(1200);
+    ok(JSON.stringify(calls(m, "habit_save_settings").map((c) => c.p_time_zone)) === '["America/Los_Angeles"]' && !(await p.locator(".hb-tzcard").count()), "Switch saves America/Los_Angeles and the card goes");
+    await m.ctx.close();
+    m = await mk(); p = m.page;
+    await p.click("[data-act=tz-keep]"); await sleep(300);
+    const gone1 = !(await p.locator(".hb-tzcard").count());
+    await p.reload(); await p.waitForSelector(".mb-hbday"); await sleep(500);
+    ok(gone1 && !(await p.locator(".hb-tzcard").count()) && !calls(m, "habit_save_settings").length, "Keep hides it, saves nothing, and it stays hidden after a reload");
+    await m.ctx.close();
+    m = await mk({ tzLockedUntil: new Date(Date.now() + 3 * 3600e3).toISOString() }); p = m.page;
+    ok(await p.locator(".hb-tzcard").count() === 1 && !(await p.locator("[data-act=tz-switch]").count()) && /You can change your time zone again in a few hours\./.test(await p.textContent(".hb-tzcard")), "while tz_locked_until is ahead, Switch is hidden");
+    await m.ctx.close();
+  }
+  {
+    // Progress -> Time zone -> Change -> Los Angeles at an instant where New York and Los Angeles are on different dates:
+    // after Save the Today date and the Daily XP date are Los Angeles's, with no reload
+    const day0 = new Date(); day0.setUTCHours(5, 30, 0, 0);
+    const T = day0.getTime(), dIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(T));
+    const ny = dIn("America/New_York"), la = dIn("America/Los_Angeles");
+    ok(ny !== la, "(fixture: at " + new Date(T).toISOString() + " New York is " + ny + " and Los Angeles " + la + ")");
+    let m = await open(b, { sample: false, tz: "America/New_York", timezoneId: "America/New_York", clockAt: T, today: ny }); let p = m.page;
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-tzrow", { timeout: 15000 }); await sleep(300);
+    ok(/New York/.test(await p.textContent(".hb-tzrow")), "Progress has a Time zone row: " + (await p.textContent(".hb-tzrow")).replace(/\s+/g, " ").trim().slice(0, 60));
+    const ch = await p.locator("[data-act=tz-change]").boundingBox();
+    await p.click("[data-act=tz-change]"); await sleep(200);
+    await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1500);
+    const st = await p.evaluate(() => { const S = window.__habits.state(); return { today: S.today, xp: S.xp && S.xp.today && S.xp.today.date, tz: S.tz }; });
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(ch.height >= 48 && st.tz === "America/Los_Angeles" && st.today === la && st.xp === la && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(la),
+      "after Save, without a reload: Today is " + st.today + ", the Daily XP date " + st.xp + ", the heading " + await p.textContent(".mb-hbdate .mb-dlong") + " (Change " + Math.round(ch.height) + " px)");
+    noErrors(m, "time zone change");
+    await m.ctx.close();
+    // refused: the copy says the habits stay on New York, and the heading still uses New York
+    m = await open(b, { sample: false, tz: "America/New_York", timezoneId: "America/New_York", clockAt: T, today: ny }); p = m.page;
+    m.setRpcFail("habit_save_settings", 1, 400, { code: "22023", message: "invalid time zone", details: null, hint: null });
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-tzrow", { timeout: 15000 }); await sleep(300);
+    await p.click("[data-act=tz-change]"); await sleep(200); await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1200);
+    const t = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    ok(/That time zone isn.t supported\. Your habits stay on New York time\./.test(t) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(ny), "a refused change: '" + t.trim() + "' and the heading still shows " + L.longDate(ny));
+    await m.ctx.close();
+  }
+
+  console.log("17. Download my habit data (H10, pending A10): two CSV files, complete and injection-safe, and in-app browsers");
+  {
+    const today = utcDay(Date.now());
+    const exportSeed = () => { const s = SEEDS.notToday(), st = L.addDays(today, -299);
+      const H = (id, name, tpl, so) => ({ id, user_id: "U", name, template: tpl, icon: "check", color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: "daily", start_date: st, archived_at: null, archived_on: null,
+        reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: so, version: 1 });
+      s.habits = [H("e1", "Take creatine", "creatine", 1), H("e2", "Read", "read", 2), H("e3", "Journal", "journal", 3), H("e4", "Steps", "steps", 4), H("e5", '=HYPERLINK("x")', null, 5)];
+      s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: 1, days: 127 }));
+      s.habit_entries = []; for (let k = 0; k < 300; k++) s.habits.forEach((h) => s.habit_entries.push({ habit_id: h.id, user_id: "U", local_date: L.addDays(today, -k), value: 1, skipped: false, version: 1 }));
+      s.habit_week_pauses = []; return s; };
+    const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,2; iOS 17_0; en_US)";
+    {
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed }); const p = m.page;
+      const btn = p.locator("[data-act=export]");
+      const below = await p.evaluate(() => { const bc = document.querySelector(".hb-badgecard"), x = document.querySelector("[data-act=export]"); return !!(bc && x && (bc.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+      const box = await btn.boundingBox();
+      ok(/Download my habit data \(CSV\)/i.test(await btn.textContent()) && below && box && box.height >= 48, "Progress has 'Download my habit data (CSV)' below Badges, " + (box && Math.round(box.height)) + " px tall");
+      const files = {}; p.on("download", async (d) => { files[d.suggestedFilename()] = d; });
+      await btn.scrollIntoViewIfNeeded(); await btn.click();
+      for (let i = 0; i < 50 && Object.keys(files).length < 2; i++) await sleep(200);
+      const names = Object.keys(files).sort();
+      ok(JSON.stringify(names) === JSON.stringify(["habit-data-" + today + ".csv", "habits-" + today + ".csv"]), "two downloads: " + JSON.stringify(names));
+      const read = async (n) => files[n] ? fs.readFileSync(await files[n].path(), "utf8") : "";
+      const data = await read("habit-data-" + today + ".csv"), hab = await read("habits-" + today + ".csv");
+      const lines = data.split("\r\n").filter(Boolean);
+      ok(lines[0] === '"date","habit","category","kind","value","target","unit","status","skipped"', "habit-data header: " + lines[0]);
+      ok(lines.length - 1 === 1500, "one row per check-in, all 1,500 behind the 1,000-row cap (" + (lines.length - 1) + ")");
+      ok(hab.split("\r\n")[0] === '"habit","kind","unit","cadence","schedule","start_date","archived_on"', "habits header: " + hab.split("\r\n")[0]);
+      ok(hab.includes(`"'=HYPERLINK(""x"")"`) && data.includes(`"'=HYPERLINK(""x"")"`) && !/(^|,)"=HYPERLINK/m.test(hab + data), "a habit named =HYPERLINK(\"x\") is exported as \"'=HYPERLINK(\"\"x\"\")\"");
+      ok(/"XP total","1495"/.test(hab), "the habits file ends with the account's XP total, 1,390 + 3 x 35 today (" + (hab.match(/"XP total","\d+"/) || ["none"])[0] + ")");
+      const entryReqs = m.log.filter((x) => x.path === "/rest/v1/habit_entries");
+      ok(entryReqs.some((x) => !/local_date=gte/.test(x.q)), "the export reads habit_entries with no date window");
+      noErrors(m, "export");
+      await m.ctx.close();
+    }
+    {
+      // Instagram's browser, no share sheet for files: the open-in-browser line with Copy link, and no download
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed, userAgent: IG }); const p = m.page;
+      let dl = 0; p.on("download", () => { dl++; });
+      await p.locator("[data-act=export]").scrollIntoViewIfNeeded(); await p.click("[data-act=export]"); await sleep(2500);
+      const t = await p.textContent("#habits"), cp = await p.locator("[data-act=export-copy]").boundingBox().catch(() => null);
+      ok(/Downloads don\u2019t work inside Instagram or TikTok\. Open this page in Safari or Chrome to download\./.test(t) && cp && cp.height >= 48 && dl === 0, "Instagram: the open-in-browser line, a Copy link button (" + (cp && Math.round(cp.height)) + " px) and no download (" + dl + ")");
+      const line = await p.locator("[role=status]", { hasText: "Downloads don" }).evaluate((e) => ({ inline: e.getAttribute("style"), cls: e.className, mt: getComputedStyle(e).marginTop })).catch(() => null);
+      ok(line && line.inline === null && /\bhb-exportline\b/.test(line.cls) && line.mt === "16px", "the open-in-browser line is styled by a class on the spacing scale, not inline (" + JSON.stringify(line) + ")");
+      noErrors(m, "export in Instagram");
+      await m.ctx.close();
+    }
+    {
+      // Instagram's browser with a share sheet that takes files: both files go to it
+      const init = () => { window.__shared = null; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { window.__shared = d.files.map((f) => f.name + ":" + f.type + ":" + f.size); return Promise.resolve(); }; };
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed, userAgent: IG, init }); const p = m.page;
+      await p.reload(); await p.waitForSelector(".hb-badgecard"); await sleep(500);
+      await p.locator("[data-act=export]").scrollIntoViewIfNeeded(); await p.click("[data-act=export]"); await sleep(2500);
+      const shared = await p.evaluate(() => window.__shared);
+      ok(Array.isArray(shared) && shared.length === 2 && shared[0].startsWith("habit-data-" + today + ".csv:text/csv:") && !/Downloads don/.test(await p.textContent("#habits")), "Instagram with a file share sheet: both files go to it " + JSON.stringify(shared));
+      noErrors(m, "export share sheet");
+      await m.ctx.close();
+    }
+  }
+
   console.log("18. The Undo bar: contrast and size");
   for (const w of [360, 390, 1280]) {
     const m = await open(b, { width: w }); const p = m.page;
@@ -1215,6 +1480,111 @@ function contrast(fg, bg) {
     ok(said && calls(m, "habit_archive").length === 1 && h2.archived_on === L.addDays(today, 1) && m.db.habit_entries.some((e) => e.habit_id === "h2" && e.value === 1) && new URL(p.url()).searchParams.get("view") === "progress",
       "Archive: one habit_archive, archived from tomorrow (" + h2.archived_on + "), its check-ins kept, an 'Archived.' toast and on to Progress");
     noErrors(m, "archive");
+    await m.ctx.close();
+  }
+
+  console.log("H8. The offline shell: a cold open without a connection shows the branded offline page");
+  {
+    // SHELL as sw.js declares it (tests/habits/branding.test.js checks it against fonts.css and offline.html)
+    const swSrc = fs.readFileSync(path.join(__dirname, "..", "..", "habits/sw.js"), "utf8");
+    const SHELL = (swSrc.match(/var SHELL = \[([\s\S]*?)\];/)[1].match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
+    const SHOTS = process.env.H8_SHOTS || path.join(__dirname, "..", "..", "test-output", "h8-shots");
+    fs.mkdirSync(SHOTS, { recursive: true });
+    const looks = (p, head) => p.evaluate((head) => {
+      const cs = (el) => el ? getComputedStyle(el) : null, h = document.querySelector(head), t = document.querySelector(head === "h1.hb-h1" ? ".hb-sub" : ".hb-row");
+      return { html: cs(document.documentElement).backgroundColor, body: cs(document.body).backgroundColor, head: cs(h) && cs(h).fontFamily, text: cs(t) && cs(t).fontFamily };
+    }, head);
+    const first = (ff) => String(ff || "").split(",")[0].trim().replace(/["']/g, "");
+    for (const width of [390, 1280]) {
+      const m = await open(b, { sample: false, width, dpr: 2, init: PM_SPY }); const p = m.page;
+      const sw = await p.evaluate(() => navigator.serviceWorker.ready.then((r) => new URL(r.active.scriptURL).pathname));
+      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      const ctl = await p.evaluate(() => !!navigator.serviceWorker.controller);
+      ok(sw === "/habits/sw.js" && ctl, width + ": the shell's service worker is installed and controls the page after one reload (" + sw + ", controlled " + ctl + ")");
+      const on = await looks(p, "h1.mb-title");
+      const before = await p.evaluate(() => caches.keys());
+
+      // offline: a cold navigation to the app (Progress here) answers with the offline page, styled from the cache
+      const failed = []; const onFail = (r) => failed.push(new URL(r.url()).pathname); p.on("requestfailed", onFail);
+      await m.ctx.setOffline(true);
+      await p.goto(m.BASE + "/habits/?view=progress").catch(() => {});
+      await p.waitForSelector("#hb-try-again", { timeout: 10000 }).catch(() => {});
+      await p.evaluate(() => document.fonts.ready); await sleep(300);
+      const words = await p.evaluate(() => [document.querySelector("h1") && document.querySelector("h1").textContent, document.querySelector(".hb-sub") && document.querySelector(".hb-sub").textContent].join(" "));
+      ok(words === "You\u2019re offline. Habits needs a connection to load and save. Your check-ins are safe on our servers.", width + ": offline, opening Habits shows 'You’re offline. Habits needs a connection…' (" + JSON.stringify(words) + ")");
+      const off = await looks(p, "h1.hb-h1");
+      ok(off.html === on.html && off.body === on.body && off.html !== "rgba(0, 0, 0, 0)", width + ": the offline page's background is the app's (html " + off.html + " / " + on.html + ", body " + off.body + " / " + on.body + ")");
+      ok(first(off.head) && first(off.head) === first(on.head) && first(off.text) === first(on.text), width + ": heading and body text use the app's font families (heading " + first(off.head) + " / " + first(on.head) + ", text " + first(off.text) + " / " + first(on.text) + ")");
+      // (Habits sets its text in the site's pixel faces, so those are the families checked: each is loaded, from the cache)
+      const fc = await p.evaluate((fams) => ({ checks: fams.map((f) => document.fonts.check('16px "' + f + '"')), loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")) }), [first(off.head), first(off.text)]);
+      ok(fc.checks.every(Boolean) && fc.loaded.includes(first(off.head)) && fc.loaded.includes(first(off.text)), width + ": document.fonts.check is true offline for '" + first(off.head) + "' and '" + first(off.text) + "', loaded: " + JSON.stringify(fc.loaded));
+      const cdp = await m.ctx.newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+      const doc = await cdp.send("DOM.getDocument");
+      const platform = async (sel) => { const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: doc.root.nodeId, selector: sel }); return nodeId ? (await cdp.send("CSS.getPlatformFontsForNode", { nodeId })).fonts : []; };
+      const ph = await platform("h1.hb-h1"), pt = await platform(".hb-sub"), pb = await platform("#hb-try-again");
+      const site = (fs_) => fs_.length > 0 && fs_.every((f) => f.isCustomFont && /^(VT323|Poppins)/i.test(f.familyName));
+      ok(site(ph) && site(pt) && site(pb), width + ": the platform fonts are the site's web fonts, not a system fallback (heading " + JSON.stringify(ph.map((f) => f.familyName)) + ", text " + JSON.stringify(pt.map((f) => f.familyName)) + ", button " + JSON.stringify(pb.map((f) => f.familyName)) + ")");
+      ok(failed.filter((x) => x !== "/habits/").length === 0, width + ": the offline page needed nothing outside the cache (failed: " + JSON.stringify(failed) + ")");
+      const shot = path.join(SHOTS, "offline-" + width + ".png"); await p.screenshot({ path: shot });
+      const tryBox = await p.locator("#hb-try-again").boundingBox();
+      ok(tryBox && tryBox.height >= 48 && tryBox.width >= 48, width + ": Try again is at least 48 px (" + (tryBox && Math.round(tryBox.width) + "x" + Math.round(tryBox.height)) + "), screenshot " + shot);
+      // a file outside SHELL is not served from anywhere while offline (nothing else is cached or answered)
+      ok(await p.evaluate(() => fetch("/assets/js/members.js").then(() => "served", () => "failed")) === "failed", width + ": offline, a file outside the shell is not answered from a cache");
+
+      // what is cached: the shell list exactly, nothing from the API, Supabase or auth
+      const cache = await p.evaluate(async () => { const keys = await caches.keys(); const out = {}; for (const k of keys) out[k] = (await (await caches.open(k)).keys()).map((r) => r.url); return { keys, out }; });
+      const urls = cache.out["bm-habits-shell-v1"] || [], paths = urls.map((u) => new URL(u).pathname).sort();
+      ok(JSON.stringify(cache.keys) === '["bm-habits-shell-v1"]' && JSON.stringify(before) === '["bm-habits-shell-v1"]', width + ": caches.keys() is exactly ['bm-habits-shell-v1'] (" + JSON.stringify(cache.keys) + ")");
+      ok(JSON.stringify(paths) === JSON.stringify(SHELL.slice().sort()) && urls.every((u) => u.startsWith(m.BASE + "/") && !new URL(u).search), width + ": its requests are exactly the SHELL list (" + paths.length + " of " + SHELL.length + ")");
+      ok(!urls.some((u) => /\/rest\/v1|\/auth\/v1|\/api\//.test(u)), width + ": no cached request is from /rest/v1, /auth/v1 or /api/");
+      ok((await p.evaluate(() => window.__pm ? window.__pm.length : 0)) === 0, width + ": the offline page and the app never called pushManager");
+
+      // back online: Try again loads Today
+      p.off("requestfailed", onFail);
+      await m.ctx.setOffline(false);
+      await p.click("#hb-try-again");
+      const back = await p.waitForSelector(".mb-pcounts, .mb-hbday", { timeout: 15000 }).then(() => true, () => false);
+      ok(back && !(await p.$("#hb-try-again")), width + ": back online, Try again loads the app again (" + new URL(p.url()).pathname + new URL(p.url()).search + ")");
+
+      // online, a shell file is fetched from the network first and the cached copy refreshed (never stale CSS)
+      const fresh = await p.evaluate(async () => {
+        const c = await caches.open("bm-habits-shell-v1");
+        await c.put("/assets/css/site.css", new Response("/*stale*/", { headers: { "content-type": "text/css" } }));
+        const served = await (await fetch("/assets/css/site.css")).text();
+        await new Promise((r) => setTimeout(r, 300));
+        const kept = await (await c.match("/assets/css/site.css")).text();
+        await fetch("/assets/css/site.css?v=2"); await fetch("/assets/js/members.js");
+        const n = (await c.keys()).length;
+        return { stale: served === "/*stale*/", len: served.length, refreshed: kept === served, n };
+      });
+      ok(!fresh.stale && fresh.len > 1000 && fresh.refreshed, width + ": online, /assets/css/site.css comes from the network and refreshes the cached copy " + JSON.stringify(fresh));
+      ok(fresh.n === SHELL.length, width + ": a request with a query, or for a file outside the shell, is never cached (" + fresh.n + " entries)");
+      noErrors(m, "offline shell at " + width);
+      await m.ctx.close();
+    }
+  }
+
+  console.log("H8. One shell file missing (404): the service worker still installs, activates and controls the page");
+  {
+    const swSrc = fs.readFileSync(path.join(__dirname, "..", "..", "habits/sw.js"), "utf8");
+    const SHELL = (swSrc.match(/var SHELL = \[([\s\S]*?)\];/)[1].match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
+    const MISSING = "/assets/fonts/vt323-400.woff2", hits = [];
+    const m = await open(b, { sample: false, before: (m) => m.ctx.route("**" + MISSING, (r) => { hits.push(r.request().serviceWorker() ? "worker" : "page"); return r.fulfill({ status: 404, contentType: "text/plain", body: "not found" }); }) });
+    const p = m.page;
+    const st = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then((r) => ({ state: r.active && r.active.state, script: new URL(r.active.scriptURL).pathname })),
+      new Promise((res) => setTimeout(() => res(null), 8000))]));
+    await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    const ctl = await p.evaluate(() => navigator.serviceWorker.controller ? new URL(navigator.serviceWorker.controller.scriptURL).pathname : null);
+    ok(SHELL.includes(MISSING) && hits.includes("worker") && st && st.state === "activated" && st.script === "/habits/sw.js" && ctl === "/habits/sw.js",
+      "with " + MISSING + " answering 404 to the worker, it still activates and controls the page after a reload (" + JSON.stringify({ st, ctl, hits: [...new Set(hits)] }) + ")");
+    const cached = await p.evaluate(async () => (await caches.has("bm-habits-shell-v1")) ? (await (await caches.open("bm-habits-shell-v1")).keys()).map((r) => new URL(r.url).pathname) : null);
+    ok(cached && !cached.includes(MISSING) && cached.length === SHELL.length - 1 && SHELL.filter((u) => u !== MISSING).every((u) => cached.includes(u)),
+      "every other shell file is cached, the missing one is not (" + (cached ? cached.length : "no cache") + " of " + SHELL.length + ")");
+    await m.ctx.setOffline(true);
+    await p.goto(m.BASE + "/habits/").catch(() => {});
+    ok(await p.waitForSelector("#hb-try-again", { timeout: 10000 }).then(() => true, () => false), "offline, the installed worker still answers with the offline page");
+    await m.ctx.setOffline(false);
+    noErrors(m, "a shell file missing");
     await m.ctx.close();
   }
 

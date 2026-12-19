@@ -78,7 +78,8 @@ function seedFor(today) {
     s.habits = [H("h1", "Take creatine", "creatine", "jar", "binary", null, null, 1), H("h2", "Read", "read", "book", "binary", null, null, 2),
       H("h3", "Steps", "steps", "steps", "amount", "steps", 1000, 3), H("h4", "Journal", "journal", "pen", "binary", null, null, 4),
       H("h5", "Gym", "gym", "dumbbell", "binary", null, null, 5, { cadence: "weekly" }),
-      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) })];
+      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) }),
+      H("h7", "Floss", "check", "check", "binary", null, null, 7, { archived_at: today + "T09:00:00Z", archived_on: L.addDays(today, 1) })];   // archived today (A10: Undo archive)
     s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : h.cadence === "weekly" ? 3 : 1, days: 127 }));
     const E = (h, d, v) => ({ user_id: "U", habit_id: h, local_date: L.addDays(today, -d), value: v, skipped: false, version: 1 });
     s.habit_entries = [E("h3", 0, 6000), E("h1", 1, 1), E("h1", 2, 1), E("h2", 1, 1), E("h3", 1, 8000), E("h5", 8, 1), E("h5", 9, 1), E("h6", 5, 1), E("h6", 6, 1)];
@@ -219,14 +220,14 @@ async function axe(p) {
   return out;
 }
 
-// every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
-// header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
-// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least
-// 48 x 48 (inline text links on INLINE_OK: 48 tall)
+// every visible interactive element in #habits, the tab bar, the Undo bar, a visible toast and the page header (the
+// shared members header with its brand, Back and Settings, or Habits' own header with its brand and links, and the
+// site's account button; the skip link is measured while it has focus, as that is when it shows): its box must be at
+// least 48 x 48 (inline text links on INLINE_OK: 48 tall)
 async function targets(p) {
   return p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
-    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .site-header, .hb-top, .bm-acct")];
+    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .hb-toast:not([hidden]), .site-header, .hb-top, .bm-acct")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
@@ -236,6 +237,27 @@ async function targets(p) {
       // a visually hidden native input is tapped through its label
       if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) return;
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing), counted
+      // only once a tap 2 px inside each corner of that larger box is seen to land on the element (or inside it)
+      let wide = box;
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pe);
+        if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
+        const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
+        const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
+        if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
+        const L0 = Math.min(wide.left, l), T0 = Math.min(wide.top, t), R0 = Math.max(wide.right, l + pw), B0 = Math.max(wide.bottom, t + ph);
+        wide = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
+      if (wide !== box) {
+        const sx = scrollX, sy = scrollY, r0 = el.getBoundingClientRect();
+        el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+        const r1 = el.getBoundingClientRect(), dx = r1.left - r0.left, dy = r1.top - r0.top, I = 2;
+        const hit = (x, y) => { const e = document.elementFromPoint(x + dx, y + dy); return !!(e && (e === el || el.contains(e))); };
+        const lands = hit(wide.left + I, wide.top + I) && hit(wide.right - I, wide.top + I) && hit(wide.left + I, wide.bottom - I) && hit(wide.right - I, wide.bottom - I);
+        scrollTo({ left: sx, top: sy, behavior: "instant" });
+        if (lands) box = wide;
+      }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
@@ -284,6 +306,15 @@ const VIEWS = [
   ["Archived habit detail", { qs: "?view=habit&habit=h6", wait: ".hb-habitpanel" }],
   ["Today with an error row", {}, async (p, m) => { m.setRpcFail("habit_set_done", 1, 503); await tap(p, row(p, "Journal").locator(".hb-check")); await p.waitForSelector(".hb-err", { timeout: 5000 }); await sleep(300); }],
   ["Sign-in gate", { signedIn: false, mode: "everyone", wait: "#hb-otp-email" }],
+  // the A10 controls: Delete, Undo archive / Start again, the time zone row and card, Export
+  ["Edit: Delete habit asks first", { qs: "?view=edit&habit=h2", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived habit detail: Start again and Delete", { qs: "?view=habit&habit=h6", wait: "[data-act=restart]" }],
+  ["Archived habit detail: Delete asks first", { qs: "?view=habit&habit=h6", wait: "[data-act=delete]" }, async (p) => { await p.click("[data-act=delete]"); await p.waitForSelector(".hb-delask", { timeout: 5000 }); await sleep(200); }],
+  ["Archived today: Undo archive", { qs: "?view=habit&habit=h7", wait: "[data-act=unarchive]" }],
+  ["Progress: time zone row and Export", { qs: "?view=progress", wait: ".hb-tzrow" }, async (p) => { if (!(await p.locator("[data-act=export]").count())) throw new Error("no Export button"); }],
+  ["Progress: choosing a time zone", { qs: "?view=progress", wait: "[data-act=tz-change]" }, async (p) => { await p.click("[data-act=tz-change]"); await p.waitForSelector("#hb-tz", { timeout: 5000 }); await sleep(200); }],
+  ["Archive, then the toast's Undo", { qs: "?view=edit&habit=h2", wait: "[data-act=archive]" }, async (p) => { await p.click("[data-act=archive]"); await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-toast:not([hidden]) button", { timeout: 5000 }); await sleep(200); }],
+  ["Today: the time zone card", { timezoneId: "America/Los_Angeles", wait: ".hb-tzcard" }],
 ];
 
 (async () => {
@@ -303,6 +334,25 @@ const VIEWS = [
     await m.ctx.close();
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  {
+    // the 48 px scan's own check: an element's ::before hit area counts only where a tap really reaches the element.
+    // Two 20 x 20 buttons with the same 48 x 48 ::before: on a positioned button it surrounds the button (counted); on
+    // a button that isn't positioned it is placed against the wrapper instead, away from the button (not counted).
+    const m = await open(b, { width: 390 }); const p = m.page;
+    await p.evaluate(() => {
+      const css = document.createElement("style");
+      css.textContent = ".a11y-fx{position:relative;padding:80px;background:#fff}.a11y-fx button{display:block;width:20px;height:20px;margin:0 0 80px;padding:0;border:0}" +
+        ".a11y-fx button::before{content:'';position:absolute;left:-14px;top:-14px;width:48px;height:48px}#a11y-fx-rel{position:relative}";
+      const w = document.createElement("div"); w.className = "a11y-fx";
+      w.innerHTML = '<button type="button" id="a11y-fx-rel" aria-label="positioned"></button><button type="button" id="a11y-fx-static" aria-label="not positioned"></button>';
+      document.head.appendChild(css); document.getElementById("habits").prepend(w);
+    });
+    const fx = (await targets(p)).filter((f) => /a11y-fx/.test(f.target));
+    ok(fx.length === 1 && /#a11y-fx-static/.test(fx[0].target) && fx[0].size === "20x20",
+      "48 px scan self-check: a positioned element's ::before hit area counts, a pseudo that isn't around the element does not " + JSON.stringify(fx));
+    await m.ctx.close();
+  }
 
   {
     // the contrast check's own check: text axe can't decide and the screen can't show (covered by an opaque box) is
