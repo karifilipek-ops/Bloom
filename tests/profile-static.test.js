@@ -124,9 +124,18 @@ ok(!/One Tap/i.test(read("docs/data-inventory.md")), "docs/data-inventory.md no 
 console.log("P1: one sign-in component, one in-app rule");
 hits = p1grep(/signInHTML/);
 ok(!hits.length, "no signInHTML string surfaces left (BMAuth.mountSignIn only)" + (hits.length ? " (" + hits.join(", ") + ")" : ""));
-hits = p1grep(/Instagram\|FBAN/);
-ok(hits.length === 1 && hits[0] === "assets/js/auth.js", "the in-app browser regex exists only in auth.js (" + hits.join(", ") + ")");
-const auth = read("assets/js/auth.js");
+hits = p1grep(/Instagram\|FBAN/).sort();
+ok(hits.length === 2 && hits[0] === "assets/js/auth-off.js" && hits[1] === "assets/js/auth.js",
+  "the in-app browser regex exists only in auth.js and its accounts-off stand-in auth-off.js (" + hits.join(", ") + ")");
+const auth = read("assets/js/auth.js"), authOff = read("assets/js/auth-off.js");
+// One rule in two files: auth-off.js (loaded by layout.js instead of auth.js while accounts are off) carries a copy of
+// auth.js's in-app lines, from "var UA =" to stub(), and the two copies must stay byte for byte the same.
+const inAppLines = (src) => { const m = src.match(/\n(  var UA = [^\n]*\n[\s\S]*?\n  function stub\(\) \{[^\n]*\n)/); return m ? m[1] : null; };
+const inAuth = inAppLines(auth), inOff = inAppLines(authOff);
+ok(!!inAuth && /var IN_APP = \/Instagram\|FBAN/.test(inAuth) && /var APP_NAME = /.test(inAuth) && inAuth.split("\n").length >= 7,
+  "auth.js's in-app lines (UA, IN_APP, APP_NAME, stub()) are found as one block");
+ok(!!inAuth && inAuth === inOff, "auth-off.js's in-app lines are byte for byte auth.js's" + (inAuth && inOff && inAuth !== inOff ? " (they differ)" : inOff ? "" : " (not found in auth-off.js)"));
+ok((authOff.match(/window\.BMAuth = /g) || []).length === 1 && /window\.BMAuth = stub\(\);/.test(authOff), "auth-off.js's one BMAuth is stub(), which carries inApp and appName");
 const firstReturn = auth.search(/\n\s+return;\s*\n/), inAppAt = auth.indexOf("var IN_APP =");
 ok(inAppAt > 0 && inAppAt < firstReturn, "auth.js decides IN_APP before its first early return");
 const stubs = (auth.match(/window\.BMAuth = stub\(\);/g) || []).length, literal = (auth.match(/window\.BMAuth = \{ enabled: false/g) || []).length;
