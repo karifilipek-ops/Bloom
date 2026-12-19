@@ -208,7 +208,7 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       await check(p, "invite screen" + at, { scope: [".mb-invite"] });
       await btn.click(); await p.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(400);
       ok(await p.isVisible("dialog.mb-sheet[open]"), "invite" + at + ": the delete confirm sheet opens");
-      await check(p, "invite delete confirm" + at, { noTargets: true });
+      await check(p, "invite delete confirm" + at);   // its Close (.mb-x, 44x44 drawn) is 48x48 through its invisible ::before and ::after
       await ctx.close(); }
   }
 
