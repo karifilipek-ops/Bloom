@@ -79,7 +79,7 @@ async function setup(b, o = {}) {
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
     // a request still in flight when its test closes the context is dropped quietly; any other error still fails the run
     try { await route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) }); }
-    catch (e) { if (!/has been closed|Target closed/i.test(String(e && e.message))) throw e; }
+    catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed/i.test(String(e && e.message))) throw e; }
   });
   await ctx.addInitScript(({ s, signed, stale }) => {
     window.__BM_ANALYTICS_TEST = true;
