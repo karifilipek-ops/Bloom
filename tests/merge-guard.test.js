@@ -62,7 +62,7 @@ Object.keys(TEST_PINS).forEach((d) => {
 // "test" keeps the members branch's own suite order; the suites the Habits merges added run after all of them.
 const LEAD_SUITES = ["trend", "sb-errors", "muscle-map", "hosts", "merge-guard", "habits-logic", "fake-supabase-max-rows", "data-inventory", "teasers", "fiber",
   "fetch-all", "launch-config", "ops-env", "ops-config", "monitor-order", "ops-watch", "photos-api", "profile-static", "headers", "launch-runbook",
-  "fake-supabase", "photos-coverage", "photos-unit", "redirects"];
+  "fake-supabase", "photos-coverage", "photos-unit", "redirects", "launch-switch"];
 const HABITS_SUITES = ["habits-branding", "habits-vercel-config", "habits-launch-doc", "habits-errors", "habits-rls-probe", "habits-health", "deploy-ignore"];
 const suites = [...String((pkg.scripts || {}).test || "").matchAll(/run-suite\.mjs (\S+)/g)].map((m) => m[1]);
 const firstHabits = suites.findIndex((x) => HABITS_SUITES.includes(x));
