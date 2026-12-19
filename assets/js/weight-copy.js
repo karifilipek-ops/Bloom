@@ -5,7 +5,6 @@ window.BM_WEIGHT_COPY = {
   title: "Trending Weight Tracker",
   intro: "Your scale bounces a few pounds a day from water, salt, carbs and digestion. Log your weigh-ins and this shows your trend weight: the best estimate of what you actually weigh under the noise.",
   notAvailable: "This tool isn’t available yet.",
-  seeCalculators: "See the calculators",
 
   // Apple Health sync (iPhone)
   hkTitle: "Apple Health",
@@ -26,6 +25,8 @@ window.BM_WEIGHT_COPY = {
   hkBad: "Couldn’t read what Apple Health sent. Try Sync again.",
   hkNoApp: "Shortcuts didn’t open? Check the Shortcuts app is on your iPhone and the shortcut is named “Bodymath Sync”.",
   hkNoLink: "The Apple Health shortcut isn’t ready yet. Check back soon.",
+  // hkAsk: approved by Tony 2026-12-19 (A7 batch 2)
+  hkAsk: function (n) { return n === 1 ? "Add 1 weigh-in from Apple Health?" : "Add " + n.toLocaleString("en-US") + " weigh-ins from Apple Health?"; },
 
   // the landing page (signed out, nothing saved yet)
   landHook: "See the progress your daily weigh-ins can hide",
@@ -57,6 +58,21 @@ window.BM_WEIGHT_COPY = {
   copyLink: "Copy link",
   linkCopied: "Link copied",
   uploaded: function (n) { return n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile."; },
+  // weigh-ins saved on this device before signing in (the Weight tab's Add / Skip prompt)
+  localRemoveQ: function (n) { return "Remove " + n + " weigh-in" + (n === 1 ? "" : "s") + " from this device? This can’t be undone."; },
+  localRemoveYes: "Remove from this device",
+  localKeep: "Keep them",
+  localExport: "Export them first",
+  localRemoved: "Skipped. They were removed from this device.",
+  localAddFailed: "Couldn’t add them just now. They’re still on this device. Try again.",
+  // after Add: rows the account can't take (an impossible date or weight, a date after today, a second entry for the
+  // same date) are left out and counted (n = 0 sentence included): approved by Tony 2026-12-19 (A7 batch 2).
+  uploadedSkipped: function (n, skipped) {
+    var head = n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile.";
+    if (!skipped) return head;
+    if (!n) return skipped + " weigh-in" + (skipped === 1 ? "" : "s") + " from this device couldn’t be added (an impossible date or weight, or a repeat of a date) and " + (skipped === 1 ? "was" : "were") + " left out.";
+    return head + " " + skipped + " couldn’t be added (an impossible date or weight, or a repeat of a date) and " + (skipped === 1 ? "was" : "were") + " left out.";
+  },
 
   // quick log
   logTitle: "Log a weigh-in",
@@ -76,6 +92,9 @@ window.BM_WEIGHT_COPY = {
   enterWeight: "Enter a weight.",
   futureDate: "That date is in the future.",
   saveFailed: "Couldn’t save just now. Try again.",
+  // the database refused the value or the date (BMMembers.errText picks these; a lost connection keeps the message above)
+  errValidation: "That weight or date can’t be saved. Check it and try again.",
+  errFuture: "That date is in the future. Pick today or earlier.",
   notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
 
   // tags (keys are stored; labels can change freely)
@@ -90,6 +109,9 @@ window.BM_WEIGHT_COPY = {
   addRow: "Add another row",
   saveRows: "Save these",
   rowsSaved: function (n) { return n === 1 ? "1 weigh-in saved." : n + " weigh-ins saved."; },
+  pastRowBad: function (row, u) {                          // the first row that can't be saved; = BMWeightValidate.okDate and BOUNDS
+    return "Row " + row + ": pick a date on or before today and a weight between " + (u === "kg" ? "20 and 700 kg." : "44 and 1,499 lb.");
+  },
   importTitle: "Import a CSV or Apple Health",
   importHealth: "From Apple Health: open the Health app, tap your picture (top right), then Export All Health Data. Save it to Files, tap the zip to unzip it, then choose export.xml here.",
   importReading: function (p) { return "Reading your Apple Health export… " + p + "%"; },
@@ -107,7 +129,13 @@ window.BM_WEIGHT_COPY = {
   monthFirst: "Month first (03/04 = Mar 4)",
   dayFirst: "Day first (03/04 = 3 Apr)",
   importSkipped: function (n) { return n === 1 ? "1 line couldn’t be read and will be skipped." : n + " lines couldn’t be read and will be skipped."; },
+  // W5: lines whose date the database would refuse (no such day, before 2000, after today): approved by Tony 2026-12-19 (A7 batch 2).
+  importBadDates: function (n) { return n === 1 ? "1 line has a date before 2000, in the future or that doesn’t exist, and will be skipped." : n.toLocaleString("en-US") + " lines have a date before 2000, in the future or that doesn’t exist, and will be skipped."; },
+  dateOrder: "Date order",   // approved by Tony 2026-12-19 (A7 batch 2)
   importSave: function (n) { return n === 1 ? "Import 1 weigh-in" : "Import " + n + " weigh-ins"; },
+  // importProgress and importPartial: approved by Tony 2026-12-19 (A7 batch 2)
+  importProgress: function (n, total) { return "Importing… " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US"); },
+  importPartial: function (n, total) { return "Saved " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + ". Try again to finish."; },
   importNothing: "No weigh-ins found. Check the file has a date and a weight on each line.",
   cancel: "Cancel",
 
@@ -136,6 +164,12 @@ window.BM_WEIGHT_COPY = {
     if (more > 0) return "Weekly rate shows after " + more + " more weigh-in" + (more === 1 ? "" : "s") + ".";
     return "Weekly rate shows after " + days + " more day" + (days === 1 ? "" : "s") + " of weigh-ins.";
   },
+  // when weigh-ins stop: the trend holds, its age shows from 2 days, pace and predictions hide after 14 (D30, A8)
+  latestAgo: function (n) { return n + " days ago"; },
+  lastWeighinAgo: function (n) { return "Your last weigh-in was " + n + " days ago."; },
+  rateStale: "Log a weigh-in to update your pace.",
+  predictStale: "Predictions pick up again after your next weigh-in.",
+  almost: "Almost there",
   gapAbove: function (gap) { return gap + " above your trend."; },
   gapBelow: function (gap) { return gap + " below your trend."; },
   gapOn: "Right on your trend.",
@@ -168,6 +202,8 @@ window.BM_WEIGHT_COPY = {
   targetWrongSide: function (mode) { return mode === "lose" ? "Your target is above your trend. Set a target below it to lose." : "Your target is below your trend. Set a target above it to gain."; },
   targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
   rangeBad: "The first number should be lower than the second.",
+  weightRange: function (u) { return u === "kg" ? "Enter a weight between 20 and 700 kg." : "Enter a weight between 44 and 1,499 lb."; },   // = BMWeightValidate.BOUNDS
+  stepBad: "Enter a milestone step between 0.5 and 100.",    // NEW, not in the plans: waiting for Tony's OK (W1 goal form)
 
   // progress card
   progressTitle: { lose: "Weight loss progress", gain: "Weight gain progress", maintain: "Staying in range" },

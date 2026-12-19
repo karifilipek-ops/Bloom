@@ -27,8 +27,11 @@
 //                       photo_consents row). Inserts and edits (PATCH) both count, as the trigger's BEFORE INSERT OR
 //                       UPDATE; a profiles write passes when its goal values are unchanged or cleared, and a saved
 //                       result already stored (same client_id) passes. Default: consent given, nothing is checked,
-//                       and the signed-in account gets a health_consents row at the current policy version
-//                       (POLICY_VERSION, assets/js/legal.js) on its first table request (once: a withdrawal stays).
+//                       the signed-in account gets a health_consents row at the current policy version
+//                       (POLICY_VERSION, assets/js/legal.js) on its first table request (once: a withdrawal stays),
+//                       and a read of photo_consents for an account without a row answers one current row
+//                       ({ user_id, version: POLICY_VERSION }, not stored in db.tables), so the photos page's consent
+//                       check (F10) sees consent given too.
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -43,6 +46,8 @@
 //   limits              { sessions, files, bytes } (default 1100, 10000, 5 GB, C36); uploads past files or bytes
 //                       are refused like the Storage limit policy, a new date past sessions like the session guard.
 //   photosLive: false   the real endpoints run as where Photos isn't live (PHOTOS_LIVE unset: no Storage calls)
+// db.uploads lists every stored Storage upload { method, path, cacheControl, upsert, contentType } (the request's own
+// cache-control, x-upsert and content-type headers, F4).
 // db.log lists every request ("METHOD /path?query"); db.unanswered lists requests the browser abandoned before the
 // answer arrived; await db.idle() waits for requests still being handled (delays). db.deleted turns true once the
 // account is deleted (delete_my_account or the admin delete); db.apiPlan and db.apiLog: see install().
@@ -83,6 +88,9 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
+// the consent records (C9, C29): photo_consents reads one current row by default (see consent above); health_consents
+// gets a stored row instead (seeded on the first request, so a withdrawal stays withdrawn)
+const CONSENT_TABLES = ["photo_consents"];
 // profiles is gated only when a write sets a weight-goal column to a new non-null value (C9; the trigger's goal_cols)
 const GOAL_COLUMNS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
@@ -125,7 +133,7 @@ function makeDb(seed = {}) {
   Object.keys(seed.files || {}).forEach((k) => { files[k] = Object.assign({ created_at: old }, seed.files[k]); });
   const db = { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [], photo_consents: [], health_consents: [] }, seed.tables || {}),
     files, xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), delay: Object.assign({}, seed.delay || {}), log: [], unanswered: [],
-    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null,
+    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null, uploads: [],
     member: seed.member, tester: seed.tester, consent: seed.consent === false ? false : true, photosLive: seed.photosLive,
     usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set() };
   db.idle = async () => { while (db.pending.size) await Promise.allSettled([...db.pending]); };
@@ -370,6 +378,7 @@ async function route(db, uid, r) {
       const ks = mine(db, uid);
       if (!db.files[x] && (ks.length >= db.limits.files || ks.reduce((n, k) => n + sizeOf(db.files[k]), 0) >= db.limits.bytes)) return storageDenied();
       db.files[x] = Object.assign(fileFrom(headers["content-type"] || "", raw || Buffer.alloc(0)), { created_at: new Date().toISOString() });
+      db.uploads.push({ method: m, path: x, cacheControl: headers["cache-control"] || null, upsert: headers["x-upsert"] || null, contentType: headers["content-type"] || null });
       return json(200, { Key: BUCKET + "/" + x, Id: "id-" + (++seq) });
     }
     return json(404, { message: "not handled " + m + " " + p });
@@ -404,13 +413,16 @@ async function route(db, uid, r) {
     }
   }
   const now = () => new Date().toISOString();
-  const out = PG.handle({ method: m, url, headers, body }, db.tables[t], {
+  // consent given (the default): an account without a consent row reads one current row, never stored
+  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid);
+  const rowsIn = given ? db.tables[t].concat([{ user_id: uid, version: POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" }]) : db.tables[t];
+  const out = PG.handle({ method: m, url, headers, body }, rowsIn, {
     table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,
     visible: (row) => !hidden && row.user_id === uid,   // own rows only, for reads too (RLS)
     insertDefaults: () => ({ id: "r" + (++seq) + "-" + t, created_at: now(), updated_at: now() }),
     updateDefaults: () => ({ updated_at: now() }),
   });
-  db.tables[t] = out.rows;
+  if (!given) db.tables[t] = out.rows;
   if (m === "DELETE" && out.status < 300 && t === "progress_photo_sessions") { const ids = new Set(db.tables[t].map((s) => s.id)); db.tables.progress_photos = db.tables.progress_photos.filter((ph) => ids.has(ph.session_id)); }
   return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
 }

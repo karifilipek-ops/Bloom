@@ -5,6 +5,12 @@
   //        No URL override. Member features are tested on the members branch staging host.
   // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
+  // ===================== LAUNCH SWITCH (progress photos and body measurements) ==================================
+  // false: photos and measurements stay on the test site only (auth.js A.photos). No URL parameter or localStorage
+  //        key turns them on. vercel.json redirects /progress-photos and /body-measurements on the public hosts
+  //        while this is false (tests/launch-switch.test.mjs keeps the two in step).
+  var PHOTOS_LIVE = false;   // needs ACCOUNTS_LIVE too; flip both only with Tony's approval
+  window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE;
   // ==============================================================================================================
   // The public hosts: the live site and the production deployment's own alias. Production Supabase is used only
   // there. Every copy of this host rule must agree, and tests/hosts.test.js checks that they do:
@@ -17,6 +23,10 @@
   // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
   // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
   window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
+  // XP toasts after a save on the weight, profile and calculator pages ("+10 XP · Weight logged"): false keeps them off
+  // on the live site; the test site always has them. Flipped to true in the Habits launch deploy. No URL override.
+  var XP_LIVE = false;
+  window.BM_XP_ON = XP_LIVE || !window.BM_PUBLIC_HOST;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
@@ -33,7 +43,7 @@
     if (!window.BM_ACCOUNTS_ON) return;
     try {
       var s = JSON.parse(sessionStorage.getItem("bm.mbShell") || "null"), p = location.pathname;
-      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
+      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|progress-photos|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
         document.documentElement.classList.add("mb-on", "mb-pre");
     } catch (e) {}
   })();
@@ -70,8 +80,13 @@
     if (window.BMAuth && window.BMAuth.enabled) return;
     window.BM_ACCOUNTS_ON = false;
     document.querySelectorAll("[data-accounts]").forEach(function (el) { el.hidden = true; });
+    // the Coming soon teasers hidden for testers (data-guests) are back at once, as on the live site (home's filter)
+    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
+    document.querySelectorAll("[data-guests]").forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
     document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
     document.documentElement.classList.remove("mb-on", "mb-pre");
+    // and what members.js drew from the first frame (the tab bar, the settings button), with this tab's member shell
+    if (window.BMMembers && window.BMMembers.unshell) window.BMMembers.unshell();
   }, { once: true });
   // Legal constants (window.BMLegal: policy version, ages, legal page links) for the sign-in and consent sheets.
   // Pages that already include assets/js/legal.js keep theirs; otherwise it is loaded once, before auth.js.
@@ -87,12 +102,52 @@
     au.async = true;
     document.head.appendChild(au);
   }
-  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) loadAuth();
+  // auth.js starts when what it reads as it starts is here: the members code (below, where it loads) and, off the
+  // public hosts, this host's staging settings
+  var authWaits = 1;
+  function authReady() { if (--authWaits === 0) loadAuth(); }
+  // The members beta code (members.css and members.js) loads only where accounts can be on (BM_ACCOUNTS_ON above),
+  // on the pages that ask for it: home and the calculators mark their layout.js tag data-members (the member pages
+  // link it themselves). With accounts off the public site never downloads it. A browser holding a sign-in (or this
+  // tab's member shell) gets it written into the page right here, so it's in before the first frame, as when the page
+  // linked it (these pages hold their first frame for #sky-ready, after this script): the member chrome from the first
+  // frame and no flash. Anyone else gets it without holding the page.
+  var ownTag = document.currentScript;
+  if (window.BM_ACCOUNTS_ON && ownTag && ownTag.hasAttribute("data-members") && !window.BMMembers) {
+    // the shared error classifier (sb-errors.js, C27) runs before members.js, which classifies its errors with it
+    var M_ERR = "/assets/js/sb-errors.js";
+    var M_CSS = "/assets/css/members.css", M_JS = "/assets/js/members.js";
+    authWaits += 3;
+    if (sessionHint() && document.readyState === "loading" && !ownTag.async && !ownTag.defer) {
+      document.write('<link rel="stylesheet" href="' + M_CSS + '"><script src="' + M_ERR + '"></scr' + 'ipt><script src="' + M_JS + '"></scr' + 'ipt>');
+      // the written tags join the page once this script has run: each counts when it has loaded (or failed)
+      var left = [M_CSS, M_ERR, M_JS];
+      var arrived = function (e) {
+        var t = e.target, i = t && /^(LINK|SCRIPT)$/.test(t.tagName) ? left.indexOf(t.getAttribute("href") || t.getAttribute("src")) : -1;
+        if (i < 0) return;
+        left.splice(i, 1);
+        if (!left.length) { document.removeEventListener("load", arrived, true); document.removeEventListener("error", arrived, true); }
+        authReady();
+      };
+      document.addEventListener("load", arrived, true);
+      document.addEventListener("error", arrived, true);
+    } else {
+      var mCss = document.createElement("link"), mJs = document.createElement("script"), mErr = document.createElement("script");
+      mCss.rel = "stylesheet"; mCss.href = M_CSS; mJs.src = M_JS;
+      mJs.async = false;                                   // inserted scripts with async off run in the order they were added
+      mErr.src = M_ERR; mErr.async = false;
+      var els = [mCss, mErr, mJs];
+      // listeners, not onerror: monitor.js still reports members.js failing to load, as when the page linked it
+      els.forEach(function (el) { el.addEventListener("load", authReady); el.addEventListener("error", authReady); });
+      els.forEach(function (el) { document.head.appendChild(el); });
+    }
+  }
+  if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) authReady();
   else {
     var env = document.createElement("script");
     env.src = "/api/habits/env";
     env.async = true;
-    env.onload = env.onerror = loadAuth;
+    env.onload = env.onerror = authReady;
     document.head.appendChild(env);
   }
   // Analytics (see assets/js/analytics.js). Never on the member health pages (Profile, Progress photos, Body
@@ -1404,6 +1459,9 @@
     var plainShow = window.bloomShow;
     window.bloomShow = function () {
       if (!document.documentElement.classList.contains("loading")) return;
+      // A member back in this tab (its member shell: html.mb-pre) sees the page at once, as members.js's early() asks:
+      // the member chrome and the last view are already there. Everyone else gets the fade-in below.
+      if (document.documentElement.classList.contains("mb-pre")) return plainShow();
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seq = [], vh = window.innerHeight;
       var add = function (el, d) { if (el && el.getBoundingClientRect().top < vh) seq.push([el, d]); };

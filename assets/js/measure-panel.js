@@ -181,7 +181,8 @@
     h += (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
       '<button type="submit" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></form>";
     h += '<p class="ms-foot"><button type="button" class="ms-link" data-act="history">History</button><button type="button" class="ms-link" data-act="choose">Choose measurements</button>' +
-      (S.pref.intro && !S.tipsOpen ? '<button type="button" class="ms-link" data-act="tips">How to measure</button>' : "") + "</p>";
+      (S.pref.intro && !S.tipsOpen ? '<button type="button" class="ms-link" data-act="tips">How to measure</button>' : "") + "</p>" +
+      '<p class="pf-note ms-private">Private to your account. Never used for analytics or ads.</p>';   // F10
     return h;
   }
 
@@ -319,7 +320,8 @@
           S.status = "Saving measurements to your account needs your OK first."; render();
         });
       }
-      S.err = "Couldn't save just now. Nothing was saved. Try again."; render();
+      // the database's future-date guard (F5: hint measure_future_date, e.g. a device clock ahead of the server)
+      S.err = e && e.hint === "measure_future_date" ? "Pick a date up to today." : "Couldn't save just now. Nothing was saved. Try again."; render();
     });
   }
   // the health-consent sheet (BMAuth.healthConsent, X6); resolves true once agreed
