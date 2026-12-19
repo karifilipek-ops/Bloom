@@ -147,6 +147,18 @@ async function tabWalk(p, label, max) {
   }
   if (want(4)) {
   console.log("4. Focus kept across redraws; named dialogs; label in name");
+  // the history sheet ignores a backdrop tap right after it opens (the second tap of a double tap), like the shared sheet
+  for (const reduced of [true, false]) {
+    const m = await member(b, { seed: "established", reduced }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await settle(p);
+    const outside = async () => { const r = await p.$eval("#pf-sheet", (d) => { const b = d.getBoundingClientRect(); return { top: b.top, bottom: b.bottom }; }); return r.top > 30 ? { x: 20, y: Math.round(r.top / 2) } : { x: 20, y: Math.round((r.bottom + 844) / 2) }; };
+    await p.click("[data-hist='s:tdee']"); await sleep(100);
+    let pt = await outside(); await p.mouse.click(pt.x, pt.y); await sleep(200);
+    ok(await p.$eval("#pf-sheet", (d) => d.open), (reduced ? "reduced motion: " : "") + "history sheet: a backdrop tap 100 ms after opening does not close it");
+    await sleep(reduced ? 400 : 800); pt = await outside(); await p.mouse.click(pt.x, pt.y); await sleep(400);
+    ok(!(await p.$eval("#pf-sheet", (d) => d.open)), (reduced ? "reduced motion: " : "") + "history sheet: a backdrop tap after that closes it");
+    await m.ctx.close();
+  }
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     const act = () => p.evaluate(() => { const e = document.activeElement; return e === document.body ? "BODY" : e.tagName + JSON.stringify(Object.assign({}, e.dataset)) + (e.id ? "#" + e.id : ""); });

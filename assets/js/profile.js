@@ -347,12 +347,17 @@
 
   // ---------- history sheet: tap a goal or a stat ----------
   var sheet = null, sheetKey = null, confirmId = null;
+  // like BMMembers.sheet: a tap outside closes it only when the press also started outside, and not in the first
+  // moments after opening (the second tap of a double tap on the row that opened it lands on the backdrop)
+  var sheetOpenedAt = 0, sheetDownOut = false;
+  function sheetGuardMs() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 650; }
   function openHistory(key) {
     sheetKey = key; confirmId = null;
     if (!sheet) {
       sheet = document.createElement("dialog"); sheet.className = "pf-sheet ph-no-capture"; sheet.id = "pf-sheet";
       sheet.setAttribute("aria-labelledby", "pf-sheet-title");     // named by its visible heading
       document.body.appendChild(sheet);
+      sheet.addEventListener("pointerdown", function (e) { sheetDownOut = e.target === sheet; });
       sheet.addEventListener("click", onSheetClick);
       sheet.addEventListener("close", function () {
         var k = sheetKey; sheetKey = null;
@@ -366,7 +371,7 @@
       });
     }
     drawHistory();
-    if (sheetKey && !sheet.open) sheet.showModal();
+    if (sheetKey && !sheet.open) { sheet.showModal(); sheetOpenedAt = performance.now(); sheetDownOut = false; }
   }
   function historyFor(key) {
     var kind = key.slice(0, 1), k = key.slice(2);
@@ -406,7 +411,11 @@
   function focusIn(sel) { var t = sheet && sheet.querySelector(sel); if (t) t.focus({ preventScroll: true }); }
   var TRASH = '<svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h-2zM1 1h6v1h-6zM2 2h4v6h-4zM3 3v4h2v-4z"/></svg>';
   function onSheetClick(e) {
-    if (e.target === sheet) { sheet.close(); return; }      // tap outside the panel
+    if (e.target === sheet) {                              // tap outside the panel
+      var was = sheetDownOut; sheetDownOut = false;
+      if (was && performance.now() - sheetOpenedAt > sheetGuardMs()) sheet.close();
+      return;
+    }
     var b = e.target.closest && e.target.closest("button"); if (!b) return;
     var li = b.closest("[data-id]"), id = li && li.dataset.id;
     if (b.dataset.act === "close") sheet.close();
