@@ -98,8 +98,8 @@
   // The dialog gives focus back to the control that opened it. Opened from a link (?open=measurements) there is none,
   // so focus would drop to the page: it goes to the page's Measurements button, else the page's heading.
   function backToPage() {
-    var a = document.activeElement;
-    if (a && a !== document.body && a.isConnected) return;
+    var a = document.activeElement;                       // (some browsers leave it on a control in the closed sheet)
+    if (a && a !== document.body && a.isConnected && !dlg.contains(a)) return;
     var el = [].filter.call(document.querySelectorAll('[data-act="measure"]'), function (x) { return x.getClientRects().length; })[0] || document.querySelector("main h1");
     if (!el) return;
     if (el.tagName === "H1" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
