@@ -12,10 +12,15 @@ const ENV_ON = 'window.BM_HABITS_ENV = {"enabled":true,"supabaseUrl":"test","sup
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// a Wednesday, midday in Los Angeles; HABITS_TEST_NOW (ISO time) runs the suite on another day
+const NOW = new Date(process.env.HABITS_TEST_NOW || "2026-12-16T20:00:00Z");
+if (isNaN(NOW)) throw new Error("HABITS_TEST_NOW is not a date");
 const PHONE = devices["iPhone 13"], DESK = { viewport: { width: 1280, height: 900 } };
 
 async function open(b, o = {}) {
   const ctx = await b.newContext({ ...(o.device || PHONE), timezoneId: o.tz || "America/Los_Angeles", ...(o.ctx || {}) });
+  // the page's clock starts at a fixed moment (then runs on), so the checks never depend on the real day of the week
+  await ctx.clock.install({ time: NOW });
   if (o.fake !== false) await ctx.addInitScript(([conf, src]) => { window.__HABITS_FAKE_CONF__ = conf; (0, eval)(src); }, [Object.assign({ user: "tester", tz: o.tz || "America/Los_Angeles", seed: true, push: "connected" }, o.conf || {}), FAKE]);
   // this file covers the Habits app itself in its classic layout; the members-beta layout for testers (mockups 30-39)
   // is covered in tests/members.browser.js
