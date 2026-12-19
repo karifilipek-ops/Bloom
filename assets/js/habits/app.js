@@ -22,6 +22,7 @@
     histFrom: null, life: null, lifeKeep: null, dataRev: 0, memo: {}, lastLoad: 0 };
   // copy shown by the check-off queue and the midnight rollover
   var COPY_NOT_SAVED = "Not saved. Check your connection.";
+  var COPY_BACK_ONLINE = "Back online. Tap Retry to save.";   // a row that failed for want of a connection, once it is back
   var COPY_NEW_DAY = "It\u2019s a new day. Here\u2019s today\u2019s list.";
   var COPY_NEW_DAY_ELSEWHERE = "It\u2019s a new day.";            // (Progress, a habit's page or another day: no list to point at)
   // a real second writer: which habit, and that the screen now shows the other device's change
@@ -1799,7 +1800,13 @@
   // Coming back to the page (focus, or back online) reloads only when the last load is more than 60 s old or the day
   // has moved on; otherwise it just redraws (H3): Progress's window part is worked out from what is already here.
   function stale() { return Date.now() - S.lastLoad > 60000; }
-  window.addEventListener("online", function () { onlineBar(); if (S.loaded) { if (stale()) refresh().then(function () { render(); checkDevice(); }); else render(); } });
+  // Back online: rows that failed for want of a connection say so and keep their Retry (writes are never resent on
+  // their own); other failures keep their own line.
+  function backOnlineRows() {
+    var net = [COPY_NOT_SAVED, errCopy({ offline: true }), errCopy({ status: 503 })];
+    Object.keys(S.errors).forEach(function (k) { var er = S.errors[k]; if (er && net.indexOf(er.msg) >= 0) er.msg = COPY_BACK_ONLINE; });
+  }
+  window.addEventListener("online", function () { onlineBar(); backOnlineRows(); if (S.loaded) { if (stale()) refresh().then(function () { render(); checkDevice(); }); else render(); } });
   window.addEventListener("offline", onlineBar);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-act=retry-online]")) { if (navigator.onLine) { onlineBar(); boot(); } } });
   document.addEventListener("visibilitychange", function () {
