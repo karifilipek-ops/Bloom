@@ -1056,6 +1056,34 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
   {
+    // Undo archive tapped twice while the first is saving (600 ms): one habit_unarchive and one 'Archive undone.', from
+    // the archived page's button and from the toast's Undo
+    const count = () => { window.__undone = 0; new MutationObserver((rs) => rs.forEach((r) => { if (r.target.classList && r.target.classList.contains("hb-toast"))
+      r.addedNodes.forEach((n) => { if (/^Archive undone\./.test(n.textContent || "")) window.__undone++; }); })).observe(document.body, { subtree: true, childList: true }); };
+    const archive = async (m, p) => { await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(200); await p.click("[data-act=archive-yes]"); await sleep(1200); };
+    const m = await open(b, { sample: false }); const p = m.page;
+    await archive(m, p);
+    await p.goto(m.BASE + "/habits/?view=habit&habit=h4"); await p.waitForSelector(".hb-archcard [data-act=unarchive]", { timeout: 15000 }); await sleep(300);
+    await p.evaluate(count);
+    m.setLatency("habit_unarchive", 600);
+    const bx = await p.locator("[data-act=unarchive]").boundingBox();
+    await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await sleep(60);
+    const busy = await p.locator("[data-act=unarchive]").evaluate((e) => e.classList.contains("hb-busy")).catch(() => null);
+    await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
+    await sleep(2000);
+    ok(calls(m, "habit_unarchive").length === 1 && await p.evaluate(() => window.__undone) === 1 && busy === true && m.db.habits.find((h) => h.id === "h4").archived_at === null,
+      "the archived page's Undo archive tapped twice: busy while saving, one habit_unarchive, one 'Archive undone.' (" + calls(m, "habit_unarchive").length + " calls, " + await p.evaluate(() => window.__undone) + " toasts)");
+    // the toast's Undo, tapped twice before the page redraws
+    await archive(m, p);
+    await p.evaluate(count);
+    const n0 = calls(m, "habit_unarchive").length;
+    await p.evaluate(() => { const x = document.querySelector(".hb-toast button"); x.click(); x.click(); });
+    await sleep(2000);
+    ok(calls(m, "habit_unarchive").length - n0 === 1 && await p.evaluate(() => window.__undone) === 1, "the toast's Undo tapped twice: one habit_unarchive, one 'Archive undone.' (" + (calls(m, "habit_unarchive").length - n0) + " calls, " + await p.evaluate(() => window.__undone) + " toasts)");
+    noErrors(m, "Undo archive twice");
+    await m.ctx.close();
+  }
+  {
     // an older archive (archived_on yesterday): Start again (no Undo) makes a new active habit with the same settings;
     // the archived one stays as history; Delete works from the archived page too
     const today = utcDay(Date.now());
