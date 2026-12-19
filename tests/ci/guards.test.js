@@ -3,6 +3,8 @@
 // the copy (the repo itself is never touched).
 //  - tests/ci/list-tests.js: a test file counts only when CI really starts it (npm test, test:db, static.sh, db.sh or a
 //    shard that ci.yml's matrix runs); another script, a comment or an echo does not count.
+//  - tests/ci/one-ci.test.js: only a pull_request run into main reports 'main-checks'; ci.yml runs on the 'labeled'
+//    pull_request type.
 // Run: node tests/ci/guards.test.js
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), { spawnSync } = require("child_process");
@@ -46,6 +48,7 @@ function repoCopy(...changes) {
   return dir;
 }
 const listTests = (dir) => run(dir, process.execPath, ["tests/ci/list-tests.js"]);
+const oneCi = (dir) => run(dir, process.execPath, ["tests/ci/one-ci.test.js"]);
 const red = (r, ...lines) => r.code === 1 && lines.every((l) => r.out.includes(l));
 const orphans = (...fs_) => (r) => r.code === 1 && r.out.includes("orphans: " + JSON.stringify(fs_.sort()));
 
@@ -82,6 +85,38 @@ check('if db.sh stops running npm run test:db, the "test:db" script runs in no C
 check("the live smoke suite counts only while ops-watch.yml starts it with node",
   () => repoCopy([".github/workflows/ops-watch.yml", sub(/run: node tests\/live-smoke\.browser\.js/, "run: echo tests/live-smoke.browser.js")]), listTests,
   orphans("tests/live-smoke.browser.js"));
+
+console.log("- one-ci.test.js: the required gate and the labeled trigger");
+const GATE_NAME = /^( +)name: \$\{\{ github\.event_name == 'pull_request' && github\.base_ref == 'main'.*$/m;
+check("the unchanged copy is green", () => repoCopy(), oneCi, (r) => r.code === 0 && / 0 failed/.test(r.out));
+check("a gate named plain 'main-checks' fails (a push run would report the required check)",
+  () => repoCopy([".github/workflows/ci.yml", sub(GATE_NAME, "$1name: main-checks")]), oneCi,
+  (r) => red(r, "FAIL a push run reports the gate under another name", "FAIL a workflow_dispatch run reports the gate under another name"));
+check("a gate that renames only push runs fails (a manual run would still report 'main-checks')",
+  () => repoCopy([".github/workflows/ci.yml", sub(GATE_NAME, "$1name: main-checks${{ github.event_name == 'push' && ' (push)' || '' }}")]), oneCi,
+  (r) => red(r, "FAIL a workflow_dispatch run reports the gate under another name") && !r.out.includes("FAIL a push run"));
+check("a gate that pull requests into other branches also report as 'main-checks' fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(GATE_NAME, "$1name: ${{ github.event_name == 'pull_request' && 'main-checks' || format('main-checks ({0})', github.event_name) }}")]), oneCi,
+  (r) => red(r, "FAIL a pull_request run into claude/members reports the gate under another name"));
+check("a gate that no longer needs behind-main fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(/needs: \[static-unit, db, browser, behind-main\]/, "needs: [static-unit, db, browser]")]), oneCi,
+  (r) => red(r, "FAIL the gate needs every other ci.yml job"));
+check("a gate that does not always run fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(/^ +if: always\(\)\n( +needs:)/m, "$1")]), oneCi, (r) => red(r, "FAIL the gate runs always"));
+check("a gate that ignores cancelled jobs fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(/ && !contains\(needs\.\*\.result, 'cancelled'\)/, "")]), oneCi, (r) => red(r, "FAIL the gate fails when a needed job failed or was cancelled"));
+check("a behind-main that skips pull requests into main fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(/github\.base_ref == 'main' \|\| contains\(github\.event\.pull_request\.labels\.\*\.name, 'launch'\)/, "contains(github.event.pull_request.labels.*.name, 'launch')")]), oneCi,
+  (r) => red(r, "FAIL behind-main runs on every pull_request into main"));
+check("another workflow job called main-checks fails",
+  () => repoCopy([".github/workflows/supplement-check.yml", (t) => t + "\n  main-checks:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n"]), oneCi,
+  (r) => red(r, "FAIL .github/workflows/supplement-check.yml: no other job is called main-checks"));
+check("pull_request types without labeled fail (adding the 'launch' label would start no run)",
+  () => repoCopy([".github/workflows/ci.yml", sub(/types: \[opened, synchronize, reopened, labeled\]/, "types: [opened, synchronize, reopened]")]), oneCi,
+  (r) => red(r, "FAIL ci.yml's pull_request trigger includes type 'labeled'"));
+check("a bare pull_request trigger (the default types) fails",
+  () => repoCopy([".github/workflows/ci.yml", sub(/^(  pull_request:)\n(?:    #.*\n)?    types: \[[^\]]*\]\n/m, "$1\n")]), oneCi,
+  (r) => red(r, "FAIL ci.yml's pull_request trigger includes type 'labeled'"));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
