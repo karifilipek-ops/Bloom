@@ -77,7 +77,8 @@
   var UNBLOCK_KEY = "bm.unblockAt.", UNBLOCK_EVERY = 24 * 60 * 60 * 1000;
   var SAVE_COPY = {
     limit: "You\u2019ve saved 1,000 results. Delete a few in your profile\u2019s History to save more.",
-    consent: "Kept on this device. Saving to your profile needs your OK to store health info."
+    consent: "Kept on this device. Saving to your profile needs your OK to store health info.",
+    overflow: "Only your latest 50 unsaved results are kept on this device."
   };
   var tokenAtLoad = !!(function () { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } })();   // a sign-in after this is a new one
   var MAX_JSON = 8192;                                   // the database refuses inputs/results bigger than 8 KB
@@ -353,19 +354,13 @@
     var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
     if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
   }
-  // At most MAX_QUEUE pending saves; when full, the new one isn't queued (returns false) and its card says so.
   function enqueue(row) {
     if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
-    var all = queue(), q = all.filter(function (x) { return x.client_id !== row.client_id; });
-    if (q.length === all.length && q.length >= MAX_QUEUE) return false;
+    var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
     q.push(row);
+    if (q.length > MAX_QUEUE) { q = q.slice(q.length - MAX_QUEUE); toast(SAVE_COPY.overflow); }   // keep the newest, and say so
     return set(QUEUE_KEY, JSON.stringify(q));
   }
-  function queueFull(cid) {
-    var q = queue();
-    return q.length >= MAX_QUEUE && q.every(function (x) { return x.client_id !== cid; });
-  }
-  var FULL_NOTE = "You have " + MAX_QUEUE + " results waiting to save. Sign in or try again later to save them before adding more.";
 
   // ---------- health-data consent (C29): assets/js/consent.js, loaded on sign-in or first use ----------
   // BMAuth's consent API hands over to it. Signed out, or if it can't load: no consent, and consentRetry runs fn.
@@ -728,11 +723,7 @@
     }
     if (bq) { card.dataset.state = bq; card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + esc(SAVE_COPY[bq]) + "</p>"; return; }
     if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : "saving";
-    if ((st === "local" || st === "nolocal" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
-    if (st === "full") {
-      html = '<div class="bm-save-k">Not saved yet</div><p>' + esc(FULL_NOTE) + '</p>' +
-        (user ? '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>' : '<div class="bm-si-host"></div>');
-    } else if (st === "saved") {
+    if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
         '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
     } else if (st === "saving") {
@@ -763,7 +754,6 @@
     else if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : failed[cid] ? "error" : "saving";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
-    if ((st === "local" || st === "nolocal" || st === "consent" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
@@ -780,7 +770,6 @@
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
-    else if (st === "full") html = '<p class="bm-save-k">Not saved yet</p><p class="bm-save-free">' + esc(FULL_NOTE) + "</p>" + btn(user ? "Try again" : w[0], "save");
     else if (st === "limit") html = '<p class="bm-save-free">' + esc(SAVE_COPY.limit) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/?view=results">Open History</a>';
     // consent: tapping it saves again, which asks again (consentRetry); I agree then uploads it
     else if (st === "consent") html = '<p class="bm-save-free">' + esc(SAVE_COPY.consent) + "</p>" + btn("Give your OK", "save").replace(BOOKMARK, "");
@@ -820,11 +809,6 @@
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
     var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
-    if (!kept && queueFull(row.client_id)) {
-      card.dataset.state = "full"; drawCard(card);
-      if (BETA) { if (!IN_APP) client().catch(function () {}); saveSheet(card, row); }
-      return;
-    }
     if (BETA) {                                            // members beta: ask to sign in (mockups 11, 17); cancel returns to the result
       if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); }
       card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);

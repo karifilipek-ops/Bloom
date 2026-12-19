@@ -390,18 +390,14 @@ async function p5() {
     ok(!m.errors.length, "in-sheet sign-in focus: no page errors " + m.errors.join("; "));
     await b.close();
   }
-  // 8. A full queue (50): every queued save is kept, in order, and the new one isn't queued; its card says so (C27)
+  // 8. Queue overflow: only the latest 50, and it says so
   {
-    const FULL = "You have 50 results waiting to save. Sign in or try again later to save them before adding more.";
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1000);
     await p.evaluate(([k, rows]) => localStorage.setItem(k, JSON.stringify(rows)), [QK, Array.from({ length: 50 }, (_, i) => blockedRow("c-q" + i, null, null))]);
     await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(800);
-    const rows = await q(p), cid = await p.evaluate(() => document.querySelector(".bm-save").dataset.cid);
-    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.close(); }); await sleep(300);
-    const card = await cardText(p);
-    ok(rows && rows.length === 50 && rows.every((r, i) => r.client_id === "c-q" + i) && !rows.some((r) => r.client_id === cid) && card.includes(FULL),
-      "queue full: all 50 kept in order, the new one not queued, and the card says so (" + (rows && rows.length) + ", '" + card + "')");
+    const rows = await q(p), toastTxt = await p.$eval(".bm-toast.on", (e) => e.textContent).catch(() => "");
+    ok(rows && rows.length === 50 && rows[0].client_id === "c-q1" && toastTxt === "Only your latest 50 unsaved results are kept on this device.", "queue overflow: 50 kept, the oldest dropped, and the toast says so (" + (rows && rows.length) + ", '" + toastTxt + "')");
     await b.close();
   }
 }
