@@ -1017,6 +1017,118 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await m.ctx.close();
     }
   }
+
+  console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
+  {
+    // two clothing items for Tiny, so the clothing slots are real radio groups
+    const items = "window.BM_CHARACTER_ITEMS=[{id:'cap-red',slot:'hat',name:'Red cap',art:{tiny:{x:6,y:0,rows:['..OOOO..'],colors:{}}}},{id:'tee-blue',slot:'top',name:'Blue tee',art:{tiny:{x:6,y:12,rows:['OOOO'],colors:{}}}}];";
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await m.ctx.route("**/assets/js/character-items.js", (r) => r.fulfill({ contentType: "application/javascript", body: items }));
+    const act = () => p.evaluate(() => { const e = document.activeElement; return e === document.body ? "BODY" : e.tagName + JSON.stringify(Object.assign({}, e.dataset)) + (e.id ? "#" + e.id : ""); });
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    ok((await p.title()) === "Edit profile | Bodymath.io", "the page title is 'Edit profile | Bodymath.io'");
+    await p.focus("#pf-name"); await p.keyboard.press("Tab");
+    let a = await act();
+    ok(/"char":"tiny"/.test(a) && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "true", "Tab into the Character group lands on the checked character (" + a + ")");
+    const stops = await p.$$eval(".pf-picks [role=radio]", (els) => els.map((e) => e.tabIndex));
+    ok(stops.filter((t) => t === 0).length === 1, "the Character group is one tab stop (" + stops.join(",") + ")");
+    const canvases = await p.$$eval("#pf-avatar canvas", (c) => c.length);
+    await p.keyboard.press("ArrowRight"); await sleep(300);
+    a = await act();
+    ok(/"char":"kiki"/.test(a) && (await p.getAttribute("[data-char=kiki]", "aria-checked")) === "true" && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "false", "ArrowRight chooses the next character; focus stays on it (" + a + ")");
+    await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); await sleep(300);
+    a = await act(); ok(/"char":"oobi"/.test(a) && (await p.getAttribute("[data-char=oobi]", "aria-checked")) === "true", "ArrowLeft wraps from the first to the last (" + a + ")");
+    await p.keyboard.press("Home"); await sleep(300);
+    a = await act(); ok(/"char":"tiny"/.test(a), "Home goes to the first character (" + a + ")");
+    // a colour chip: Enter chooses it in place; focus stays and the name field is untouched
+    await p.fill("#pf-name", "Draft name");
+    const chip = p.locator(".pf-chips[role=radiogroup]").first().locator("[role=radio][aria-checked=false]").first();
+    const val = await chip.getAttribute("data-val"), opt = await chip.getAttribute("data-opt");
+    await p.evaluate(() => { document.querySelector("#pf-name").dataset.mark = "same"; });
+    await chip.focus(); await p.keyboard.press("Enter"); await sleep(250);
+    a = await act();
+    ok(a.indexOf('"opt":"' + opt + '"') > -1 && a.indexOf('"val":"' + val + '"') > -1 && (await p.getAttribute(`[data-opt="${opt}"][data-val="${val}"]`, "aria-checked")) === "true", "Enter on a colour chip chooses it and focus stays on it (" + a + ")");
+    ok((await p.evaluate(() => document.querySelector("#pf-name").dataset.mark)) === "same" && (await p.inputValue("#pf-name")) === "Draft name", "a colour choice updates in place: the name field is the same element, its value kept");
+    ok(canvases >= 1 && (await p.$$eval("#pf-avatar canvas", (c) => c.length)) === canvases, "the character is redrawn in its own box (no full-page redraw)");
+    const groups = await p.$$eval("[role=radiogroup]", (gs) => gs.map((g) => g.getAttribute("aria-label") || (document.getElementById(g.getAttribute("aria-labelledby")) || {}).textContent || ""));
+    ok(groups.includes("Character") && groups.includes("Hat") && groups.includes("Top") && groups.every(Boolean), "every group is a named radio group (" + groups.join(", ") + ")");
+    ok(await p.getByRole("radiogroup", { name: "Hat" }).count() === 1 && await p.getByRole("radiogroup", { name: "Hat" }).getByRole("radio").count() === 2, "the Hat slot is a radio group named 'Hat' (None, Red cap)");
+    await p.focus("[data-slot=hat][data-val='']"); await p.keyboard.press("ArrowRight"); await sleep(250);
+    a = await act(); ok(/"slot":"hat","val":"cap-red"/.test(a) && (await p.getAttribute("[data-slot=hat][data-val=cap-red]", "aria-checked")) === "true", "ArrowRight in the Hat slot chooses Red cap (" + a + ")");
+    ok(!m.errors.length, "keyboard: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  for (const width of [390, 360]) {
+    const { targets48 } = require("./lib/hitbox");
+    const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    const r = await targets48(p, ":is(#profile, .site-header)");
+    ok(r.boxes.length > 5 && !r.small.length, width + " character: every control is at least 48px (" + r.boxes.length + ")" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
+    ok(!r.overlaps.length, width + " character: no two hit boxes overlap" + (r.overlaps.length ? " " + r.overlaps.map((x) => x.join(" / ")).join(" | ") : ""));
+    await m.ctx.close();
+  }
+  {
+    // the leave guard on every in-site exit, then none after Save
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Unsaved");
+    ok(/Unsaved changes/.test(await p.textContent(".pf-dirty")), "a change shows 'Unsaved changes' next to Save");
+    for (const [label, sel] of [["Back", ".site-header .mb-back"], ["Settings gear", ".site-header .mb-gear"], ["a tab", ".mb-tab:has-text('Weight')"], ["the wordmark", ".site-header .brand-mark"]]) {
+      await p.click(sel); await sleep(300);
+      const t = await p.locator("dialog.mb-sheet[open] h2").textContent().catch(() => "");
+      ok(t === "Discard your changes?" && /\/profile\/character\/$/.test(p.url()), label + ": opens 'Discard your changes?' and stays (" + t + ")");
+      await p.click("dialog.mb-sheet[open] [data-act=leave-keep]"); await sleep(300);
+      ok((await p.inputValue("#pf-name")) === "Unsaved" && !(await p.locator("dialog.mb-sheet[open]").count()), label + ": Keep editing keeps the value");
+    }
+    await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "Unsaved", "saved");
+    ok((await p.textContent(".bm-toast").catch(() => "")).trim() === "Profile saved.", "a name-only save says 'Profile saved.'");
+    ok(!(await p.textContent(".pf-dirty")).trim(), "after Save: no 'Unsaved changes'");
+    await p.click(".site-header .mb-back"); await sleep(1200);
+    ok(/\/profile\/$/.test(p.url()) && !(await p.locator("dialog.mb-sheet[open]").count()), "after Save: Back leaves without asking (" + p.url() + ")");
+    // Discard in the sheet: leaves, and the draft is gone
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Throw away");
+    await p.click(".mb-tab:has-text('Weight')"); await sleep(300);
+    await p.click("dialog.mb-sheet[open] [data-act=leave-discard]"); await sleep(1600);
+    const left = await p.evaluate(() => Object.keys(sessionStorage).filter((k) => k.indexOf("bm.charDraft.") === 0));
+    ok(/trending-weight-tracker/.test(p.url()) && !left.length && m.db.profiles[0].display_name === "Unsaved", "Discard: goes to the tab, drops the draft, saves nothing");
+    ok(!m.errors.length, "leave guard: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // the draft survives leaving the site and coming back; Discard brings back the saved name
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    p.on("dialog", (d) => d.accept().catch(() => {}));      // beforeunload (best effort) may ask; the draft is what keeps the edit
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Draft kept"); await p.click("[data-char=kiki]"); await sleep(300);
+    await p.goto(m.BASE + "/"); await sleep(1200);
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    ok((await p.inputValue("#pf-name")) === "Draft kept" && (await p.getAttribute("[data-char=kiki]", "aria-checked")) === "true", "back on the page: the name and character draft are restored");
+    ok(/Unsaved changes restored\./.test(await p.textContent(".pf-restore").catch(() => "")), "it says 'Unsaved changes restored.'");
+    await p.click(".pf-restore [data-act=discard]"); await sleep(400);
+    ok((await p.inputValue("#pf-name")) === "Alex" && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "true" && !(await p.locator(".pf-restore").count()), "Discard brings back the saved name and character");
+    ok((await p.evaluate(() => document.activeElement && document.activeElement !== document.body)), "after Discard, focus is not lost");
+    ok(!(await p.evaluate(() => Object.keys(sessionStorage).some((k) => k.indexOf("bm.charDraft.") === 0))), "Discard clears the draft");
+    ok(!m.errors.length, "draft: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // name rules on the client: NFC, no control or direction characters, nothing left means no name
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    const setName = (v) => p.evaluate((x) => { const f = document.querySelector("#pf-name"); f.value = x; f.dispatchEvent(new Event("input", { bubbles: true })); }, v);
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await setName("\u202Eevil\u0007"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "evil", "'\\u202Eevil\\u0007' saves 'evil' (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await setName("\u202E\u0007"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === null, "'\\u202E\\u0007' saves no name (null) (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await setName("Jose\u0301 \uD83D\uDCAA"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "Jos\u00e9 \uD83D\uDCAA", "accents are stored composed (NFC), emoji kept (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await p.goto(m.BASE + "/profile/?view=goals"); await sleep(2200);
+    ok(/To clear a goal, open it in Your stats and delete its saves\./.test(await p.textContent("#profile")), "Current goals says how to clear a goal");
+    ok(!m.errors.length, "name rules: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

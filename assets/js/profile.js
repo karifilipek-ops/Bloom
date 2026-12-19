@@ -11,6 +11,9 @@
   if (!root) return;
   var P = window.BMProfile, M = window.BMMembers, S = window.BMWeightStore, esc = P.esc, A = null, I = M.ICON;
   var VIEW = new URLSearchParams(location.search).get("view") || "";
+  // each inner screen has its own title (and the h1 that matches it)
+  var TITLES = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
+  if (TITLES[VIEW] !== undefined) document.title = TITLES[VIEW] + " | Bodymath.io";
 
   // ---------- what each saved calculator result shows ----------
   var CALC = {
@@ -139,7 +142,10 @@
   function valTxt(v, long) { return v.value + (v.unit ? " " + (long && v.long ? v.long : v.unit) : ""); }
 
   // ---------- weight ----------
-  function weightUnit() { var l = S.entries[S.entries.length - 1]; return (l && l.unit) || prof.preferred_unit || prof.weight_goal_unit || "lb"; }
+  // the unit chosen in Settings (or on Weight) wins; then the last weigh-in's unit; then lb. Every weight on Profile
+  // (trend, today's weigh-in, goals) is shown in it, converted where it was saved in the other unit.
+  function weightUnit() { var l = S.entries[S.entries.length - 1]; return prof.preferred_unit || (l && l.unit) || prof.weight_goal_unit || "lb"; }
+  function inUnit(v, from, to) { return Math.round(P.toUnit(+v, from || to, to) * 10) / 10; }
   function trendNow() {
     if (!window.BMTrend || S.entries.length < 3) return null;
     var LB = BMTrend.KG_PER_LB, u = weightUnit();
@@ -191,6 +197,7 @@
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
       data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
       if (data.rows.length < SAVED_CAP && A.unblockQueue) A.unblockQueue("limit");   // there is room: saves held back for space go now
+      if (!prof.preferred_unit && S.settings && S.settings.preferred_unit) prof.preferred_unit = S.settings.preferred_unit;   // read with the weight store's settings
     });
   }
 
@@ -199,7 +206,9 @@
   function name() { return prof.display_name || A.firstName() || "You"; }
 
   // ---------- render ----------
-  function render() {
+  function render() { return P.keepFocus(root, draw0); }
+  function draw0() {
+    if (!(M.holding && M.holding(root))) P.setBusy(root, false);   // loading() marks it busy again
     if (state !== "ready" || !A || !A.enabled || !A.user()) dropRoom();
     if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
@@ -208,7 +217,7 @@
     if (state === "loading") return P.loading(root, "Loading your profile");   // the tabs wait for the membership answer
     M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });
     if (state === "error") {
-      root.innerHTML = '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
+      root.innerHTML = '<div class="mb-page">' + P.srH1(TITLES[VIEW]) + '<div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
       return;
     }
     if (VIEW === "goals") return draw(goalsView());
@@ -230,8 +239,8 @@
   // One page whichever way it is reached (a calculator save, a tab, a refresh); a value just saved is ringed briefly.
   function homeView() {
     var d = D();
-    var h = '<section class="mb-hero" id="mb-hero"><div class="mb-roomslot"></div>' +
-      '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
+    var h = '<section class="mb-hero" id="mb-hero"><h1 class="sr-only" tabindex="-1">Your profile</h1><div class="mb-roomslot"></div>' +
+      '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
     h += weightCard();
 
     // your stats: the same five rows from the first visit; a value opens its history, a + opens its calculator
@@ -242,7 +251,7 @@
       var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
       var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
       h += e
-        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '" aria-label="' + esc(label + ": " + shown(e) + ". Show history") + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + "</span>" + I.chev + "</button>"
+        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
@@ -266,16 +275,17 @@
     if (tr) {
       var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" aria-label="Open your weight trend" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>";
+        // its name is its visible text (the number, unit and pace), with a few hidden words around it
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>";
     } else if (n) {
-      var l = S.entries[n - 1];
+      var l = S.entries[n - 1], lu = weightUnit();
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
-        '<div class="mb-big pf-wlast">' + one(+l.weight) + "<small>" + esc(l.unit) + "</small></div>" +
+        '<div class="mb-big pf-wlast">' + one(inUnit(l.weight, l.unit, lu)) + "<small>" + esc(lu) + "</small></div>" +
         '<p class="mb-note pf-wnote">' + (n === 2 ? "Log one more day to see your trend." : "Log a few more days to see your trend.") + "</p>";
     } else {
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="pf-wfirst">Your first weigh-in</p><p class="mb-note pf-wnote">Log a few days to see your trend.</p>';
     }
-    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(+today.weight) + " " + today.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
+    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(inUnit(today.weight, today.unit, tr.unit)) + " " + tr.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
     else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ " + (n ? "Log today&rsquo;s weight" : "Log my first weight") + "</button>";
     return h + "</section>";
   }
@@ -285,11 +295,11 @@
   }
   // Goal weight (or a maintain range) from the tracker, calories and protein from their latest saves.
   function goalCols(d) {
-    var wu = prof.weight_goal_unit || weightUnit(), wg = prof.weight_goal, w = { label: "Weight", url: "/trending-weight-tracker/?view=goal", hl: "g:weight", unit: wu };
+    var wu = weightUnit(), gu = prof.weight_goal_unit || wu, wg = prof.weight_goal, w = { label: "Weight", url: "/trending-weight-tracker/?view=goal", hl: "g:weight", unit: wu };
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
-      var lo = +prof.goal_range_low, hi = +prof.goal_range_high;
+      var lo = inUnit(prof.goal_range_low, gu, wu), hi = inUnit(prof.goal_range_high, gu, wu);
       w.on = true; w.range = true; w.value = P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi));
-    } else if (wg != null) { w.on = true; w.value = P.fmtNum(+wg, decimals(+wg)); }
+    } else if (wg != null) { var g1 = inUnit(wg, gu, wu); w.on = true; w.value = P.fmtNum(g1, decimals(g1)); }
     var out = [w];
     GOALS.forEach(function (g) {
       var e = sorted(g.entries(d))[0];
@@ -341,9 +351,19 @@
     sheetKey = key; confirmId = null;
     if (!sheet) {
       sheet = document.createElement("dialog"); sheet.className = "pf-sheet ph-no-capture"; sheet.id = "pf-sheet";
+      sheet.setAttribute("aria-labelledby", "pf-sheet-title");     // named by its visible heading
       document.body.appendChild(sheet);
       sheet.addEventListener("click", onSheetClick);
-      sheet.addEventListener("close", function () { sheetKey = null; });
+      sheet.addEventListener("close", function () {
+        var k = sheetKey; sheetKey = null;
+        // its opener was redrawn while it was open (a delete): focus the same row again, or the page's heading
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (a && a !== document.body && document.contains(a)) return;
+          var t = (k && root.querySelector('[data-hist="' + k + '"]')) || root.querySelector("h1");
+          if (t) { if (t.tagName === "H1" && !t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+        }, 0);
+      });
     }
     drawHistory();
     if (sheetKey && !sheet.open) sheet.showModal();
@@ -358,19 +378,19 @@
     var h = historyFor(sheetKey), es = h.es;
     if (!es.length) { if (sheet.open) sheet.close(); sheetKey = null; return; }
     var title = sheetKey === "s:onerm" ? statLabel(h.def, es[0]) : h.def.label;
-    var html = '<div class="pf-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
+    var html = '<div class="pf-sheet-h"><h2 id="pf-sheet-title" tabindex="-1">' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
       '<p class="pf-note">' + (h.kind === "entered" ? "Entered: numbers you typed in. The change is from the entry before." : "Estimated: calculated from what you entered, shown under each value.") + "</p><ol class=\"pf-hist\">";
     es.forEach(function (e, i) {
       var id = e.log ? "w:" + e.log.date : "r:" + e.row.id;
       if (confirmId === id) {
         html += '<li class="pf-ask" data-id="' + esc(id) + '"><p>' + esc(confirmText(e)) + '</p><div class="pf-btns">' +
-          '<button type="button" class="pf-mini pf-danger" data-act="del-yes">Delete</button><button type="button" class="pf-mini" data-act="del-no">Cancel</button></div></li>';
+          '<button type="button" class="pf-mini pf-danger" data-act="del-yes" data-id="' + esc(id) + '">Delete</button><button type="button" class="pf-mini" data-act="del-no" data-id="' + esc(id) + '">Cancel</button></div></li>';
         return;
       }
       var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
       html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
         (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
-        '<button type="button" class="pf-del" data-act="del" aria-label="Delete this entry">' + TRASH + "</button></div>" +
+        '<button type="button" class="pf-del" data-act="del" data-id="' + esc(id) + '" aria-label="' + esc("Delete " + P.day(e.date, true) + ", " + shown(e)) + '">' + TRASH + "</button></div>" +
         '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || SRC[e.row.calculator]))) + "</div></li>";
     });
     sheet.innerHTML = html + "</ol>";
@@ -382,14 +402,17 @@
     return "Delete the " + SRC[r.calculator] + " save from " + P.day(e.date, true) + "?" +
       (also.length > 1 ? " It also removes this save's " + also.join(", ") + "." : "");
   }
+  function cssq(v) { return String(v).replace(/["\\]/g, "\\$&"); }
+  function focusIn(sel) { var t = sheet && sheet.querySelector(sel); if (t) t.focus({ preventScroll: true }); }
   var TRASH = '<svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h-2zM1 1h6v1h-6zM2 2h4v6h-4zM3 3v4h2v-4z"/></svg>';
   function onSheetClick(e) {
     if (e.target === sheet) { sheet.close(); return; }      // tap outside the panel
     var b = e.target.closest && e.target.closest("button"); if (!b) return;
     var li = b.closest("[data-id]"), id = li && li.dataset.id;
     if (b.dataset.act === "close") sheet.close();
-    if (b.dataset.act === "del") { confirmId = id; drawHistory(); }
-    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); }
+    // focus stays with the entry: Delete? asks on its Cancel button, Cancel goes back to its delete button
+    if (b.dataset.act === "del") { confirmId = id; drawHistory(); focusIn('[data-act="del-no"][data-id="' + cssq(id) + '"]'); }
+    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); focusIn('[data-act="del"][data-id="' + cssq(id) + '"]'); }
     if (b.dataset.act === "del-yes") {
       b.disabled = true;
       var rid = id.slice(2);
@@ -397,8 +420,15 @@
       (id.slice(0, 1) === "w" ? S.remove(rid) : A.client().then(function (c) { return c.from("saved_results").delete().eq("id", rid); }).then(function (r) {
         if (r.error) throw r.error;
         data.rows = data.rows.filter(function (x) { return x.id !== rid; });
-        if (A.unblockQueue) A.unblockQueue("limit");      // space was made: a save held back for it goes now
-      })).then(function () { confirmId = null; render(); drawHistory(); A.toast("Deleted."); })
+      })).then(function () {
+        var ids = Array.prototype.map.call(sheet.querySelectorAll("li[data-id]"), function (x) { return x.dataset.id; }), at = ids.indexOf(id);
+        if (A.unblockQueue) A.unblockQueue("limit");        // space was made: a save held back for it goes now
+        confirmId = null; render(); drawHistory(); A.toast("Deleted.");
+        // after a delete: the next entry's delete button (the last one if it was last), or the heading
+        if (!sheet.open) return;
+        var dels = sheet.querySelectorAll(".pf-del"), t = dels[Math.min(at, dels.length - 1)] || sheet.querySelector("#pf-sheet-title");
+        if (t) t.focus({ preventScroll: true });
+      })
         .catch(function () { b.disabled = false; A.toast("Couldn't delete that. Try again."); });
     }
   }
@@ -412,10 +442,10 @@
 
   // ---------- Current goals (40) ----------
   function goalsView() {
-    var tr = trendNow(), wg = prof.weight_goal, wu = prof.weight_goal_unit || weightUnit(), h = '<h1 class="mb-title">Current goals</h1>';
+    var tr = trendNow(), wu = weightUnit(), gu = prof.weight_goal_unit || wu, wg = prof.weight_goal == null ? null : inUnit(prof.weight_goal, gu, wu), h = '<h1 class="mb-title">Current goals</h1>';
     h += '<section class="mb-card mb-main"><div class="mb-kline"><h2 class="mb-k">Weight goal</h2><a href="/trending-weight-tracker/?view=goal" style="color:var(--mb-ink);text-decoration:underline;text-underline-offset:4px">' + (wg != null || prof.goal_range_low != null ? "Edit" : "Set") + "</a></div>";
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
-      h += '<div class="mb-big" style="margin-top:14px">' + one(+prof.goal_range_low) + "&ndash;" + one(+prof.goal_range_high) + "<small>" + esc(wu) + "</small></div><p class=\"mb-note\">Keep your trend weight inside this range.</p>";
+      h += '<div class="mb-big" style="margin-top:14px">' + one(inUnit(prof.goal_range_low, gu, wu)) + "&ndash;" + one(inUnit(prof.goal_range_high, gu, wu)) + "<small>" + esc(wu) + "</small></div><p class=\"mb-note\">Keep your trend weight inside this range.</p>";
     } else if (wg != null) {
       h += '<div class="mb-big" style="margin-top:14px">' + esc(P.fmtNum(+wg, Math.abs(wg - Math.round(wg)) > 1e-9 ? 1 : 0)) + "<small>" + esc(wu) + "</small></div>";
       if (tr) {
@@ -436,9 +466,11 @@
     h += '<h2 class="mb-sec">Daily targets</h2><div class="mb-list">' +
       (cal ? targetRow(cal) : '<a class="mb-row" href="/calorie-calculator-tdee/">' + icon("tdee") + '<span class="mb-rl">Calorie goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
       (pro ? targetRow(pro) : '<a class="mb-row" href="/protein-calculator-1/">' + icon("protein") + '<span class="mb-rl">Protein goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
-      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>';
+      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>' +
+      '<p class="mb-note pf-clearnote">' + GOALS_CLEAR_NOTE + "</p>";
     return h;
   }
+  var GOALS_CLEAR_NOTE = "To clear a goal, open it in Your stats and delete its saves.";
   function targetRow(v) { return '<a class="mb-row" href="' + v.url + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + "<small>" + esc(P.day(v.date)) + '</small></span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</a>"; }
 
   // ---------- Saved results (41) ----------
@@ -496,7 +528,7 @@
 
   // ---------- Settings (43) and Privacy & support (44) ----------
   function settingsView() {
-    var how = (A.provider && A.provider() === "google" ? "Signed in with Google" : "Signed in with email") + (A.email() ? " \u00b7 " + A.email() : ""), wu = prof.preferred_unit || weightUnit();
+    var how = (A.provider && A.provider() === "google" ? "Signed in with Google" : "Signed in with email") + (A.email() ? " \u00b7 " + A.email() : ""), wu = weightUnit();
     return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
       '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" id="pf-signedin" style="margin:2px 0 0;font-size:18px;overflow-wrap:anywhere">' + esc(how) + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
@@ -632,7 +664,7 @@
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
     if (act === "log") {
-      M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: prof.preferred_unit || weightUnit(),
+      M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: weightUnit(),
         onSaved: function () {
           if (room && room.happy) room.happy();
           hl = { key: "s:weight", at: Date.now() };   // the same page, with the new weight picked out for a moment

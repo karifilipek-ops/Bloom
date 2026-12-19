@@ -8,8 +8,8 @@
 .pf-box { background: var(--paper, #fff); border: var(--pf-edge); border-radius: 16px; box-shadow: var(--pf-lip); padding: 20px 18px; }
 .pf-center { text-align: center; }
 .pf-center p, .pf-signin .bm-acct-note { font-family: var(--vt); font-size: 20px; color: var(--ink-soft); margin: 10px auto; max-width: 420px; line-height: 1.2; }
-.pf-signin h2, .pf-box h2 { font-family: var(--pixel); font-weight: 400; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--pf-ink); margin: 0; text-shadow: none; }
-.pf-signin h2 { margin-bottom: 14px; }
+.pf-signin h1, .pf-signin h2, .pf-box h2 { font-family: var(--pixel); font-weight: 400; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--pf-ink); margin: 0; text-shadow: none; }
+.pf-signin h1, .pf-signin h2 { margin-bottom: 14px; }
 .pf-signin .bm-google { margin-top: 4px; }
 .pf-box-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .pf-count { font-family: var(--vt); font-size: 18px; color: var(--muted); white-space: nowrap; }
@@ -24,7 +24,7 @@
    right under the floor. Margins in % are of the room's width, so this holds at every size. */
 .pf-room { position: relative; width: 100%; max-width: 560px; overflow: hidden; }
 .pf-room-cv { display: block; width: 100%; aspect-ratio: 1 / 1; margin: -8.61% 0 -10.21%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pf-room-cv:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; border-radius: 16px; }
+.pf-room:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; border-radius: 16px; }
 .pf-room-msg { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; font-family: var(--vt); font-size: 18px; line-height: 1.1; color: var(--pf-ink); }
 .pf-room-msg:empty { display: none; }
 .pf-room-msg:not(:empty) { background: rgba(255,255,255,.88); border-radius: 8px; padding: 6px 8px; }
@@ -80,7 +80,7 @@
 .pf-inrow input, .pf-zap input, .pf-text { flex: 1; min-width: 0; box-sizing: border-box; font-family: var(--vt); font-size: 24px; padding: 8px 12px;
   color: var(--pf-ink); background: var(--paper, #fff); border: var(--pf-edge); border-radius: 10px; }
 .pf-inrow select { font-family: var(--vt); font-size: 22px; padding: 6px 10px; border: var(--pf-edge); border-radius: 10px; background: var(--paper, #fff); color: var(--pf-ink); }
-.pf-inrow input:focus, .pf-zap input:focus, .pf-text:focus, .pf-inrow select:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.pf-inrow input:focus, .pf-zap input:focus, .pf-text:focus, .pf-inrow select:focus { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 .pf-err { font-family: var(--vt); font-size: 19px; color: var(--pf-ink); margin: 10px 0 0; }
 
 /* sheets (history, log weight, delete account) */
@@ -98,7 +98,8 @@
 .pf-c { color: var(--ink-soft); white-space: nowrap; }                    /* ▲ ▼ stay one neutral colour */
 .pf-h2 { font-family: var(--vt); font-size: 16px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 .pf-del { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 8px; }
-.pf-del:hover, .pf-del:focus-visible { color: var(--text); border-color: var(--tile-edge); background: var(--lav-soft); outline: none; }
+.pf-del:hover, .pf-del:focus-visible { color: var(--text); border-color: var(--tile-edge); background: var(--lav-soft); }
+.pf-del:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 .pf-ask { background: var(--lav-soft); }
 .pf-ask p { margin: 0; font-family: var(--vt); font-size: 19px; line-height: 1.2; }
 .pf-ask .pf-btns { margin-top: 8px; }
@@ -179,7 +180,7 @@
 
 /* ===== Type & spacing system (site.css tokens): profile, character, tracker, photos ===== */
 html body .pf-name, html body .pf-title { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
-html body .pf-signin h2, html body .pf-box h2, html body .pf-sheet h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; }
+html body .pf-signin h1, html body .pf-signin h2, html body .pf-box h2, html body .pf-sheet h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; }
 html body .pf-label { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); margin: 6px 0 -6px; }
 html body .pf-goalform label, html body .pf-zap label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); line-height: 24px; margin: 4px 0 var(--s-label); color: var(--text); }
 html body .pf-inrow input, html body .pf-zap input, html body .pf-text { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
@@ -188,3 +189,17 @@ html body a.btn.pf-btn, html body button.btn.pf-btn, html body .pf-custom { font
 html body .pf-log { box-sizing: border-box; max-width: 100%; min-width: 0; }
 @media (max-width: 340px) { html body .pf-log { letter-spacing: 0; padding-left: 12px; padding-right: 12px; } }   /* 320px screens: tighter letters so it fits its card (it ran 12px off screen) */
 html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is the screen's width at most (on 320px screens something inside held it at 316px) */
+
+/* 48px hit areas in the history sheet (A3b; DESIGN.md gap 5): a transparent ::after, nothing on screen changes */
+.pf-x, .pf-del, .pf-mini { position: relative; }
+.pf-x::after, .pf-del::after, .pf-mini::after {
+  content: ""; position: absolute;
+  top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
+}
+
+/* Edit profile: "Unsaved changes" next to Save (space kept, so Save never jumps), and the restored-draft note */
+.pf-dirty { font-family: var(--vt); font-size: 19px; line-height: 1.2; letter-spacing: .03em; color: var(--ink-soft, #4d5170); text-align: center; margin: 0; min-height: 1.2em; }
+.pf-restore { margin: 0 0 4px; }
+/* A3c: the colour and clothing chips and the name field are at least 48px tall (were 42 and 46) */
+.pf-chip { min-height: 48px; box-sizing: border-box; }
+html body .pf-text { min-height: 48px; box-sizing: border-box; }
