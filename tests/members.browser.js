@@ -740,17 +740,19 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     // e) Download my data: every row of every table, past 1,000 per table, as one JSON file
     {
       const many = () => { const s = SEEDS.established(); s.saved_results = []; for (let i = 0; i < 1500; i++) s.saved_results.push(Object.assign(R.tdee(i % 300), { id: "r-" + String(i).padStart(5, "0"), calculated_at: new Date(Date.now() - i * 3600000).toISOString() }));
-        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() }); return s; };
+        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() });
+        s.health_consents = [{ user_id: "U", version: 1, agreed_at: "2026-12-01T10:00:00.000Z" }]; return s; };
       const m = await member(b, { seed: many, tester: true, maxRows: 1000, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
-      const row = p.locator("[data-act=export]"); const box = await row.boundingBox().catch(() => null);
-      ok((await row.textContent()).trim() === "Download my data" && box && box.height >= 48, "Privacy & support: 'Download my data', " + (box ? Math.round(box.height) : 0) + "px tall");
+      const row = p.locator("[data-act=export]"); const box = await require("./lib/hitbox").hitbox(p, "[data-act=export]").catch(() => null);
+      ok((await row.textContent()).trim() === "Download my data" && box && box.h >= 48 && box.w >= 48, "Privacy & support: 'Download my data', hit box " + (box ? Math.round(box.w) + "x" + Math.round(box.h) : "none") + " (at least 48x48)");
       const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), row.click()]);
       const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
       ok(dl && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), "the file is bodymath-data-<date>.json (" + (dl && dl.suggestedFilename()) + ")");
       ok((file.saved_results || []).length === 1500 && new Set(file.saved_results.map((x) => x.id)).size === 1500, "all 1,500 saved results are in it (" + (file.saved_results || []).length + ")");
       ok((file.weight_log || []).length === 1200 && file.weight_log.some((w) => w.note === "after holiday" && w.tags[0] === "travel"), "all 1,200 weigh-ins, with notes and tags (" + (file.weight_log || []).length + ")");
       ok(file.format === "bodymath-export-1" && file.profile && file.profile.user_id === m.sb.uid && file.account && file.account.email === "member@example.com", "it has the profile and the account (email)");
+      ok(Array.isArray(file.health_consents) && file.health_consents.length === 1 && file.health_consents[0].agreed_at === "2026-12-01T10:00:00.000Z", "the seeded health consent record is in it (" + JSON.stringify(file.health_consents) + ")");
       ok(Array.isArray(file.body_measurements) && Array.isArray(file.progress_photos) && Array.isArray(file.habits) && Array.isArray(file.habit_entries), "with Photos and Habits on: measurements, photo details, habits and check-ins are in it");
       const reads = m.log.filter((x) => x.m === "GET" && (x.path === "/rest/v1/saved_results" || x.path === "/rest/v1/weight_log") && /limit=1000/.test(x.q));
       ok(reads.length >= 4, "read in pages of 1,000 (" + reads.length + " page reads)");
@@ -780,6 +782,18 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.click("[data-act=export]"); const tab = await popup; await sleep(800);
       ok((await p.textContent("#pf-export-status")).trim() === "Open this page in Safari or Chrome to download your data." && !downloaded && !!tab, "Instagram's browser: the file opens in a tab, the page says to open it in Safari or Chrome");
       ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // in-app browsers that can share files: the JSON goes to the share sheet (navigator.share({files})), no tab opens
+      const m = await member(b, { seed: "established", reduced: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0" }); const p = m.page;
+      await m.ctx.addInitScript(() => { window.__shared = []; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { window.__shared.push(d.files.map((f) => f.name + ":" + f.type + ":" + f.size)); return Promise.resolve(); }; });
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      let tabs = 0; m.ctx.on("page", () => { tabs++; }); let downloaded = false; p.on("download", () => { downloaded = true; });
+      await p.click("[data-act=export]"); await sleep(1500);
+      const shared = await p.evaluate(() => window.__shared);
+      ok(shared.length === 1 && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json:application\/json:\d+$/.test(shared[0][0]) && !tabs && !downloaded, "Instagram's browser with file sharing: the JSON goes to navigator.share, no tab, no download (" + JSON.stringify(shared) + ")");
+      ok(!m.errors.length, "in-app share export: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
     {
