@@ -761,18 +761,78 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
-  await step(async () => {
-    // without the clipboard API (or when it is refused): the hidden-textarea copy
+  // The hidden-textarea copy, under three clipboards. Headless Chromium shares one clipboard between contexts, so each
+  // check first writes a sentinel with the real writeText (kept as window.__realWrite before it is replaced) and the
+  // result must replace it. execCommand is wrapped to record where the textarea sits when it copies, and can be made
+  // to fail.
+  //   mode "refused":  writeText rejects, execCommand works
+  //   mode "missing":  no writeText at all, execCommand works (the copy runs inside the click)
+  //   mode "fails":    writeText rejects and execCommand copies nothing
+  const SENTINEL = "SENTINEL-" + Date.now();
+  async function textareaCopy(mode) {
     const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
     await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
-    await m.ctx.addInitScript(() => { try { Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: () => Promise.reject(new Error("blocked")) }); } catch (e) {} });
+    await m.ctx.addInitScript((mode) => {
+      try {
+        const real = Clipboard.prototype.writeText;
+        window.__realWrite = (t) => real.call(navigator.clipboard, t);
+        if (mode === "missing") Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: undefined });
+        else Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: () => Promise.reject(new Error("blocked")) });
+        const exec = Document.prototype.execCommand; window.__copies = [];
+        Document.prototype.execCommand = function (cmd) {
+          if (cmd !== "copy") return exec.apply(this, arguments);
+          const a = document.activeElement;
+          window.__copies.push({ tag: a && a.tagName, inDialog: !!(a && a.closest && a.closest("dialog.mb-sheet[open]")), len: a && a.value ? a.value.length : 0 });
+          return mode === "fails" ? false : exec.apply(this, arguments);
+        };
+      } catch (e) {}
+    }, mode);
     await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.evaluate((s) => window.__realWrite(s), SENTINEL);
+    const before = await clip(p);
     await p.click("[data-act=export]"); await sleep(500);
     await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
-    const n = m.db.weight_log.length, lines = (await clip(p)).replace(/\n$/, "").split("\n");
-    ok(lines[0] === HEAD() && lines.length === n + 1, "writeText refused: the textarea copy still puts the header and " + n + " rows on the clipboard (" + (lines.length - 1) + ")");
-    ok(await toastText(p) === "Copied " + n + " weigh-ins." && !(await p.locator("dialog.mb-sheet[open] textarea").count()), "the same toast, and no textarea is left behind");
-    ok(!m.errors.length, "textarea copy: no page errors " + m.errors.join("; "));
+    const r = { m, p, before, n: m.db.weight_log.length, text: await clip(p), copies: await p.evaluate(() => window.__copies) };
+    r.lines = r.text.replace(/\n$/, "").split("\n");
+    return r;
+  }
+  for (const mode of ["refused", "missing"]) {
+    await step(async () => {
+      const { m, p, before, n, text, lines, copies } = await textareaCopy(mode);
+      const what = mode === "refused" ? "writeText refused" : "no writeText";
+      ok(before === SENTINEL, what + ": the clipboard held the sentinel before the click ('" + before.slice(0, 30) + "')");
+      ok(text !== SENTINEL && lines[0] === HEAD() && lines.length === n + 1, what + ": the textarea copy replaces it with the header and " + n + " rows (" + (lines.length - 1) + ")");
+      ok(copies.length === 1 && copies[0].tag === "TEXTAREA" && copies[0].inDialog && copies[0].len === text.length,
+        what + ": execCommand('copy') ran once, from a textarea inside the open sheet, holding the whole CSV (" + JSON.stringify(copies) + ")");
+      ok(await toastText(p) === "Copied " + n + " weigh-ins." && !(await p.locator("dialog.mb-sheet[open] textarea").count()), what + ": the same toast, and no textarea is left behind");
+      if (mode === "missing") {
+        // element.click() runs the listeners before it returns, and no promise callback can run until this script ends,
+        // so a copy counted right after it was made inside the click itself (where Safari still counts the tap)
+        await sleep(700); await p.click("[data-act=export]"); await sleep(500);
+        const now = await p.evaluate(() => { const k = window.__copies.length; document.querySelector("dialog.mb-sheet[open] [data-act=copy-csv]").click(); return window.__copies.length - k; });
+        ok(now === 1, "no writeText: the textarea copy runs inside the click itself, not after a promise (" + now + " copy before the click returned)");
+      }
+      ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    });
+  }
+  await step(async () => {
+    // both ways refused: an alert under the button, focus back on it, the sheet stays open, the clipboard untouched
+    const { m, p, text, copies } = await textareaCopy("fails");
+    const st = await p.evaluate(() => {
+      const sh = document.querySelector("dialog.mb-sheet[open].wt-exportsheet"), btn = sh && sh.querySelector("[data-act=copy-csv]");
+      const er = sh && sh.querySelector(".mb-err");
+      return { open: !!sh, err: er ? er.textContent : null, role: er && er.getAttribute("role"), after: !!(btn && btn.nextElementSibling === er),
+        focus: document.activeElement && document.activeElement.dataset.act, disabled: btn ? btn.disabled : null, want: window.BM_WEIGHT_COPY.copyFailed,
+        textarea: sh ? sh.querySelectorAll("textarea").length : -1, n: sh ? sh.querySelectorAll(".mb-err").length : -1 };
+    });
+    ok(copies.length === 1, "copy fails: the textarea copy was tried (" + JSON.stringify(copies) + ")");
+    ok(st.open && st.err === st.want && st.role === "alert" && st.after, "copy fails: the sheet stays open with .mb-err[role=alert] '" + st.want + "' right after the button (" + JSON.stringify(st) + ")");
+    ok(st.focus === "copy-csv" && st.disabled === false, "copy fails: focus is back on 'Copy as text', which can be pressed again");
+    ok(text === SENTINEL && await toastText(p) === "" && st.textarea === 0, "copy fails: no toast, the clipboard is untouched, no textarea left behind");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    ok(await p.locator("dialog.mb-sheet[open] .mb-err[role=alert]").count() === 1, "a second failed try still shows one alert, not two");
+    ok(!m.errors.length, "copy fails: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
