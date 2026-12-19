@@ -67,14 +67,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "trainbloom-calculators.vercel.app"
         }
       ],
-      "destination": "https://www.bodymath.io/:path*",
+      "destination": "https://www.bodymath.io/:path",
       "permanent": true
     },
     {
