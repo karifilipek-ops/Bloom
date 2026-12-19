@@ -99,9 +99,10 @@ const SERVICE_CALLED = ["public.habit_access_ok_id(uuid)", "public.habit_device_
   "public.habit_dispatch_claim(timestamp with time zone, integer, integer)", "public.habit_test_claim(uuid, uuid)",
   "public.habit_reminder_block(uuid, date, uuid)"];
 const MATRIX_CALLED = [...Object.keys(CLIENT_CALLS), ...SERVICE_CALLED];
-// set-up for the matrix: each account's Walk habit reminds at 11:55 UTC and each account has one enabled device;
-// the scheduler runs as if it were 12:00 UTC today (t_now)
+// set-up for the matrix: push on (habit_config.push_enabled; production starts with it off), each account's Walk habit
+// reminds at 11:55 UTC and each account has one enabled device; the scheduler runs as if it were 12:00 UTC today (t_now)
 const matrixSetup = () => `reset role;
+update habit_config set push_enabled = true;
 update habits set reminder_enabled = true, reminder_time = '11:55' where name = 'Walk' and user_id in (${Object.values(UID).map((u) => `'${u}'`).join(", ")});
 insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret) values
 ${Object.keys(UID).map((k) => `  ('${UID[k]}', '${INST[k]}', 'https://web.push.apple.com/matrix-${k}', md5('matrix-${k}'), 'p', 'a')`).join(",\n")};
@@ -449,6 +450,18 @@ try {
     let tracked = "";
     try { tracked = execFileSync("git", ["grep", "-n", "bm_" + "environment"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { if (e.status !== 1) tracked = "git grep failed: " + e.message; }
     out += (other === "0" && tracked === "" ? "t" : "f") + "|the only marker is bm_private.environment: no public.bm_" + "environment in the database or in any tracked file" + (tracked ? " " + tracked.split("\n")[0] : "") + "\n";
+    // running setup-all.sql again never rewrites anyone's reminder settings or devices (no migration updates user rows)
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB], `insert into auth.users (id, email, email_confirmed_at) values ('a5111111-1111-1111-1111-111111111111', 'rerun@example.test', now());
+select habit_enroll_tester('rerun@example.test');
+insert into habit_settings (user_id, time_zone) values ('a5111111-1111-1111-1111-111111111111', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date, reminder_enabled, reminder_time) values ('a5222222-2222-2222-2222-222222222222', 'a5111111-1111-1111-1111-111111111111', 'Walk', 'binary', 'daily', current_date, true, '18:00');
+insert into habit_revisions values ('a5222222-2222-2222-2222-222222222222', 'a5111111-1111-1111-1111-111111111111', current_date, 1, 127);
+insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret) values ('a5111111-1111-1111-1111-111111111111', gen_random_uuid(), 'https://push.example.test/rerun', md5('rerun'), 'p', 'a');`);
+    const REM = "select (select reminder_enabled || ':' || reminder_time from habits where id = 'a5222222-2222-2222-2222-222222222222') || '|' || (select enabled || ':' || coalesce(disabled_reason, '-') from habit_devices where endpoint = 'https://push.example.test/rerun')";
+    const r1 = one(SDB, REM);
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB], SETUP);
+    const r2 = one(SDB, REM);
+    out += (r1 === "true:18:00:00|true:-" && r2 === r1 ? "t" : "f") + `|setup-all.sql run again on a staging project with a reminder and a device: reminder_enabled and the device's enabled flag unchanged (${r1} -> ${r2})\n`;
   } finally { asPg(["dropdb", SDB]); }
   // the guard. (1) an unmarked database that has profiles (today's production, from before the marker migration)
   const STAGED = [...(function walk(d) { return fs.readdirSync(path.join(root, d)).flatMap((f) => fs.statSync(path.join(root, d, f)).isDirectory() ? walk(d + "/" + f) : [d + "/" + f]); })("supabase/staging")]

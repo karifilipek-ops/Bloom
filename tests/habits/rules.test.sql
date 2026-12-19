@@ -274,6 +274,33 @@ select t_ok((select prev_time_zone from habit_settings where user_id = 'e1000000
   and habit_log_max_for('e1000000-0000-0000-0000-000000000011') = least(t_in('Pacific/Kiritimati'), t_in('Pacific/Tongatapu')),
   'after the ceiling expired: a change caps at the zone being left (Kiritimati)');
 
+-- ================= push switched off (habit_config.push_enabled false, as production starts) (H5 Track A) =================
+select t_ok(not (select push_enabled from habit_config), 'push starts off on the production build');
+insert into habit_settings (user_id, time_zone) values ('e1000000-0000-0000-0000-000000000012', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date, reminder_enabled, reminder_time)
+  values ('e1c00000-0000-0000-0000-000000000001', 'e1000000-0000-0000-0000-000000000012', 'Walk', 'binary', 'daily', t_in('UTC') - 1, true, '11:55');
+insert into habit_revisions values ('e1c00000-0000-0000-0000-000000000001', 'e1000000-0000-0000-0000-000000000012', t_in('UTC') - 1, 1, 127);
+insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret)
+  values ('e1000000-0000-0000-0000-000000000012', 'e1e00000-0000-0000-0000-000000000001', 'https://push.example.test/rules-push', md5('rules-push'), 'p', 'a');
+create table t_at as select (((now() at time zone 'UTC')::date + time '12:00') at time zone 'UTC') as at;
+grant select on t_at to service_role;
+set role service_role;
+select t_errcode($q$ select habit_device_register('e1000000-0000-0000-0000-000000000012', gen_random_uuid(), 'https://push.example.test/new', 'p', 'a') $q$, '42501', '^push disabled$',
+  'push off: habit_device_register raises push disabled');
+select t_errcode($q$ select * from habit_test_claim('e1000000-0000-0000-0000-000000000012', 'e1e00000-0000-0000-0000-000000000001') $q$, '42501', '^push disabled$',
+  'push off: habit_test_claim raises push disabled');
+select t_ok((select count(*) from habit_dispatch_claim((select at from t_at))) = 0 and (select count(*) from habit_dispatch) = 0,
+  'push off: habit_dispatch_claim returns no rows and queues nothing, even with an enabled device and a due reminder');
+reset role;
+update habit_config set push_enabled = true;
+set role service_role;
+select t_ok((select count(*) from habit_dispatch_claim((select at from t_at))) = 1, 'push on: the same due reminder is queued and claimed');
+select t_ok(habit_device_register('e1000000-0000-0000-0000-000000000012', gen_random_uuid(), 'https://push.example.test/new', 'p', 'a') ? 'device_id', 'push on: a device can be registered');
+reset role;
+update habit_config set push_enabled = false;
+select t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'habit\_%' and p.prosrc like '%Bodymath Test%'),
+  'no Habits function names the test title (the notification title comes from habit_config.push_title)');
+
 -- ================= lifetime stats: before a Monday (H3) =================
 set role authenticated;
 select as_user('e1000000-0000-0000-0000-00000000000a');

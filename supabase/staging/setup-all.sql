@@ -1360,14 +1360,16 @@ end $$;
 -- Server-only functions (service role: the Vercel functions, or an administrator in the SQL editor)
 -- =============================================================================================================
 
--- Save this installation's subscription for an account Habits is open to. The newest owner of an endpoint wins, so a
--- browser that switches accounts stops receiving the previous account's reminders.
+-- Save this installation's subscription for an account Habits is open to, while push is on (habit_config.push_enabled;
+-- off: 'push disabled'). The newest owner of an endpoint wins, so a browser that switches accounts stops receiving the
+-- previous account's reminders.
 create or replace function public.habit_device_register(p_user uuid, p_installation uuid, p_endpoint text,
   p_p256dh text, p_auth text, p_label text default null) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
 declare d public.habit_devices; h text := encode(digest(p_endpoint, 'sha256'), 'hex');
 begin
   if not public.habit_access_ok_id(p_user) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then raise exception 'push disabled' using errcode = '42501'; end if;
   perform public.habit_rate(p_user, 'device', 10, '1 hour');
   delete from public.habit_devices where endpoint = p_endpoint and (user_id <> p_user or installation_id <> p_installation);
   delete from public.habit_devices where installation_id = p_installation and user_id <> p_user;
@@ -1435,7 +1437,8 @@ begin
   return null;
 end $$;
 
--- The scheduler: queue reminders that are due now, expire late ones, then claim a bounded batch with a lease.
+-- The scheduler: queue reminders that are due now, expire late ones, then claim a bounded batch with a lease. While push
+-- is off (habit_config.push_enabled) it queues and claims nothing, whatever reminder settings and devices are stored.
 -- Overlapping runs are safe: the unique constraint stops double queuing and SKIP LOCKED stops double claiming.
 -- A worker that dies mid-batch leaves claimed rows whose lease runs out; they are claimed again (a send that
 -- had already gone out can then repeat once, so delivery is at-least-once within the 30-minute window).
@@ -1445,6 +1448,7 @@ language plpgsql security definer set search_path = public as $$
 #variable_conflict use_column
 declare x record; why text; h public.habits; s public.habit_settings;
 begin
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then return; end if;
   -- 1. queue what is due: one row per habit, local date and enabled device (tests excluded)
   insert into public.habit_dispatch (kind, user_id, habit_id, device_id, local_date, due_at, expires_at)
   select 'reminder', hb.user_id, hb.id, dv.id, q.d, q.due,
@@ -1532,8 +1536,8 @@ begin
   return 'ok';
 end $$;
 
--- A test notification for one installation: rate limited (5 per 10 minutes per account), queued and claimed
--- at once so it goes through the same sender and the same result handling as real reminders.
+-- A test notification for one installation, while push is on ('push disabled' otherwise): rate limited (5 per 10
+-- minutes per account), queued and claimed at once so it goes through the same sender and result handling as reminders.
 create or replace function public.habit_test_claim(p_user uuid, p_installation uuid)
 returns table (dispatch_id bigint, kind text, endpoint text, p256dh text, auth_secret text, title text, body text, url text, tag text, ttl int)
 language plpgsql security definer set search_path = public as $$
@@ -1541,6 +1545,7 @@ language plpgsql security definer set search_path = public as $$
 declare dv public.habit_devices; recent int; new_id bigint;
 begin
   if not public.habit_access_ok_id(p_user) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then raise exception 'push disabled' using errcode = '42501'; end if;
   select * into dv from public.habit_devices where user_id = p_user and installation_id = p_installation and enabled;
   if not found then raise exception 'this device is not connected' using errcode = 'P0002'; end if;
   select count(*) into recent from public.habit_dispatch t where t.user_id = p_user and t.kind = 'test' and t.created_at > now() - interval '10 minutes';
