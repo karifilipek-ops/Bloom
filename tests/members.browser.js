@@ -226,6 +226,18 @@ const dbRules = { weight_log: (row, op) => {
     ok(ph.length > 20, "calculator: analytics did load and record events (" + JSON.parse(ph).length + " calls)");
     ok(!/203\.7|secret-note-xyz|Alex|member@example\.com/.test(ph), "analytics calls carry no weight, note, name or email");
     ok(!JSON.parse(ph).some((c) => c[0] === "identify"), "nobody is identified (no identify call)");
+    const init = JSON.parse(ph).find((c) => c[0] === "init");
+    ok(!!init && init[2] && init[2].cookieless_mode === "always" && init[2].disable_session_recording === true, "the PostHog stand-in records init and its config: cookieless 'always', session recording off (" + JSON.stringify(init && init[2] && { cookieless_mode: init[2].cookieless_mode, disable_session_recording: init[2].disable_session_recording }) + ")");
+    await m.ctx.close();
+  }
+
+  {
+    // harness self-test (W13): o.tokenTtl sets how long the stored session lives, so page.clock tests late in the day keep a valid sign-in
+    const m = await member(b, { seed: "established", tokenTtl: 72 * 3600 }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(1500);
+    const s = await p.evaluate(() => { const v = localStorage.getItem("sb-bmreview-auth-token"); return v ? JSON.parse(v) : null; });
+    const left = s ? s.expires_at - Math.floor(Date.now() / 1000) : 0;
+    ok(left > 71 * 3600 && left <= 72 * 3600, "harness: tokenTtl 72 h gives a session that expires in 72 h (" + Math.round(left / 3600) + " h)");
     await m.ctx.close();
   }
 
