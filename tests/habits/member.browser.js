@@ -92,7 +92,7 @@ function contrast(fg, bg) {
     sb.setNow(Date.parse(L.addDays(today, 1) + "T00:00:05Z"));
     r = await rpc("habit_me");
     ok(r.body.today === L.addDays(today, 1), "setNow moves habit_me.today (" + r.body.today + ")");
-    ok(r.body.access === true && r.body.mode === "everyone" && r.body.log_max === r.body.today && "tz_locked_until" in r.body && r.body.push_enabled === false,
+    ok(r.body.access === true && r.body.tester === true && r.body.mode === "testers" && r.body.log_max === r.body.today && "tz_locked_until" in r.body && r.body.push_enabled === false,
       "habit_me carries access, mode, log_max, tz_locked_until and push_enabled " + JSON.stringify(r.body).slice(0, 120));
     // H12: an RPC the stand-in doesn't model is PostgREST's 404, and lands in errors (no silent 200 null)
     ok(!sb.errors.length, "no stand-in errors so far");
@@ -102,9 +102,27 @@ function contrast(fg, bg) {
     // habit_status tells anyone only the mode, signed out too
     const anon = async (fn) => { const x = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/rpc/" + fn, headers: { "content-type": "application/json" }, body: "{}" }); return { status: x.status, body: JSON.parse(x.body) }; };
     r = await anon("habit_status");
-    ok(r.status === 200 && JSON.stringify(r.body) === '{"mode":"everyone"}', "habit_status returns only {mode}: " + JSON.stringify(r.body));
+    ok(r.status === 200 && JSON.stringify(r.body) === '{"mode":"testers"}', "habit_status returns only {mode} (the default is the staging mode, testers): " + JSON.stringify(r.body));
     r = await anon("habit_xp_state");
     ok(r.status === 401 && r.body.code === "42501", "signed out, other habit RPCs are refused (" + r.status + ")");
+    r = await anon("habit_me");
+    ok(r.status === 401 && r.body.code === "42501", "signed out, habit_me is refused too: it is granted to authenticated only (" + r.status + ")");
+    const anonRows = await sb.handle({ method: "GET", url: "https://bmreview.supabase.co/rest/v1/habits?select=id", headers: {} });
+    ok(anonRows.status === 401 && JSON.parse(anonRows.body).code === "42501", "signed out, a habit table read is 401 42501, not an empty list (" + anonRows.status + ")");
+    // habit_me.tester is always the same as access (the migration's alias), whatever the mode
+    sb.setMode("everyone"); sb.removeTester(sb.uid);
+    let me0 = (await rpc("habit_me")).body;
+    ok(me0.access === true && me0.tester === true, "mode everyone, not on the testers list: access and tester both true " + JSON.stringify({ access: me0.access, tester: me0.tester }));
+    // mode members on staging admits invited members AND testers (the overlay's is_member_id)
+    sb.setMode("members"); sb.setMember(sb.uid, false);
+    me0 = (await rpc("habit_me")).body;
+    ok(me0.access === false && me0.tester === false, "mode members, neither invited nor a tester: no access");
+    sb.addTester(sb.uid);
+    me0 = (await rpc("habit_me")).body;
+    ok(me0.access === true && me0.tester === true, "mode members, a tester who isn't invited: access");
+    sb.removeTester(sb.uid); sb.setMember(sb.uid, true);
+    ok((await rpc("habit_me")).body.access === true, "mode members, an invited member: access");
+    sb.addTester(sb.uid); sb.setMode("testers");
     // the mode: outside it every habit RPC says 'habits unavailable' and the tables are empty
     sb.setMode("testers"); sb.removeTester(sb.uid);
     r = await rpc("habit_set_done", { p_habit: "h2", p_date: L.addDays(today, 1), p_done: false });
@@ -425,6 +443,81 @@ function contrast(fg, bg) {
     const c1 = await checkins();
     ok(c0 === 0 && c1 === 1, "Progress counts the check-in: " + c0 + " after Undo, " + c1 + " after ticking again");
     noErrors(m, "member smoke (and no unmodelled RPCs)");
+    await m.ctx.close();
+  }
+
+  console.log("9. Turning it on for the public (H7): the live site, by the database's Habits mode");
+  {
+    const PUB = "sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD";            // the production publishable key (auth.js)
+    const FORBIDDEN = /test site|approved test|habits test|bodymath test|\(test\)|private test/i;
+    const UNAVAILABLE = /Habits isn.t available right now\./, SIGNIN = /Sign in to track your habits\. It.s free\./;
+    const TESTERS_IN = /Habits is open to a small group of testers right now\. Sign in if you.re one of them\./;
+    const TESTERS_NO = /Habits isn.t on for this account yet\. It.s open to a small group of testers right now\./;
+    // open /habits/ on www.bodymath.io (HABITS_MODE=live) and wait for the gate or Today
+    const live = async (o) => {
+      const today = utcDay(Date.now());
+      const m = await member(b, Object.assign({ live: true, reduced: true, seed: seedFor(today) }, o));
+      await m.page.goto(m.BASE + (o.path || "/habits/"));
+      await m.page.waitForSelector(o.wait || "#habits .hb-gate, .mb-hbday", { timeout: 15000 }).catch(() => {});
+      await sleep(900);
+      m.text = (await m.page.textContent("#habits").catch(() => "")) || "";
+      m.tabs = await m.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+      return m;
+    };
+    const statusCalls = (m) => m.log.filter((x) => x.path === "/rest/v1/rpc/habit_status");
+    const hasForm = (p) => p.evaluate(() => !!document.querySelector("#habits input[type=email], #habits [data-act=google], #habits form"));
+
+    let m = await live({ mode: "everyone" });
+    const shown = await m.page.evaluate(() => ({ title: document.title, body: document.body.innerText, chip: [...document.querySelectorAll(".mb-testchip, .hb-test")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0),
+      host: location.hostname, env: window.BM_HABITS_ENV, staging: window.BMAuth && window.BMAuth.staging }));
+    ok(shown.host === "www.bodymath.io" && shown.env && shown.env.live === true && shown.staging === false && !!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs),
+      "live (env {enabled, live}), mode everyone: a member sees Today and the Habits tab (tabs " + m.tabs + ")");
+    ok(shown.title === "Habits | Bodymath.io" && !/\(test\)/i.test(shown.title), "live: the title is '" + shown.title + "'");
+    ok(!FORBIDDEN.test(shown.body) && !shown.chip, "live: no test branding on screen and no Test marker");
+    ok(m.log.some((x) => /^\/rest\/v1\/rpc\/habit_me$/.test(x.path)), "live: Habits asked the production project (habit_me)");
+    noErrors(m, "live, everyone");
+    await m.ctx.close();
+
+    m = await live({ mode: "off" });
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !/Habits/.test(m.tabs), "live, mode off, signed in: 'Habits isn’t available right now.', no Today, no Habits tab (tabs " + (m.tabs || "none") + ")");
+    noErrors(m, "live, off, signed in");
+    await m.ctx.close();
+
+    m = await live({ mode: "off", signedIn: false });
+    const sc = statusCalls(m);
+    ok(UNAVAILABLE.test(m.text) && !(await hasForm(m.page)), "live, mode off, signed out: 'Habits isn’t available right now.', no sign-in form, no email field");
+    ok(sc.length === 1 && sc[0].apikey === PUB && (sc[0].auth === null || sc[0].auth === "Bearer " + PUB),
+      "signed out: exactly one habit_status call, with the publishable key only (" + sc.length + " call(s), auth " + (sc[0] && sc[0].auth ? sc[0].auth.slice(0, 20) + "…" : sc[0] && sc[0].auth) + ")");
+    ok(!m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"), "signed out: habit_me is never asked");
+    noErrors(m, "live, off, signed out");
+    await m.ctx.close();
+
+    m = await live({ mode: "testers", signedIn: false });
+    ok(TESTERS_IN.test(m.text) && await hasForm(m.page), "live, mode testers, signed out: the sign-in gate with the testers line");
+    await m.ctx.close();
+    m = await live({ mode: "everyone", signedIn: false });
+    ok(SIGNIN.test(m.text) && !TESTERS_IN.test(m.text) && await hasForm(m.page) && !FORBIDDEN.test(m.text), "live, mode everyone, signed out: 'Sign in to track your habits. It’s free.'");
+    await m.ctx.close();
+    { // habit_status answering 500: the normal sign-in gate (no dead end)
+      const mm = await member(b, { live: true, reduced: true, mode: "off", signedIn: false, seed: seedFor(utcDay(Date.now())) });
+      mm.setRpcFail("habit_status", 5, 500);
+      await mm.page.goto(mm.BASE + "/habits/"); await mm.page.waitForSelector("#habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(900);
+      const t = await mm.page.textContent("#habits");
+      ok(SIGNIN.test(t) && await hasForm(mm.page) && statusCalls(mm).length >= 1, "habit_status 500, signed out: the normal sign-in gate");
+      await mm.ctx.close();
+    }
+
+    m = await live({ mode: "testers", tester: false });
+    ok(TESTERS_NO.test(m.text) && !/Habits/.test(m.tabs) && !(await m.page.$(".mb-hbday")), "live, mode testers, a signed-in non-tester: the testers no-access copy and no Habits tab (tabs " + (m.tabs || "none") + ")");
+    noErrors(m, "live, testers, non-tester");
+    await m.ctx.close();
+    m = await live({ mode: "testers", tester: true });
+    ok(!!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs), "live, mode testers, a tester: Today and the Habits tab");
+    await m.ctx.close();
+
+    m = await live({ mode: "everyone", env: null });
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
+      "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
     await m.ctx.close();
   }
 

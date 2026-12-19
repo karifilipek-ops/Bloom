@@ -361,10 +361,42 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const out = await member(b, { signedIn: false }); await out.page.goto(out.BASE + "/profile/"); await sleep(2200);
     ok(!(await out.page.locator(".mb-tabs").count()) && /Sign in|Continue with Google/i.test(await out.page.textContent("#profile")), "signed out: sign-in, no member tabs");
     await out.ctx.close();
-    const three = await member(b, { seed: "established" }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
+    const three = await member(b, { seed: "established", mode: "testers", tester: false }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
     const t3 = await three.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
-    ok(/No access/.test(await three.page.textContent("#habits")) && !/Habits/.test(t3), "signed in, not on the Habits list: /habits/ says No access; tabs " + (t3 || "none"));
+    ok(/No access/.test(await three.page.textContent("#habits")) && /Habits isn.t on for this account yet\. It.s open to a small group of testers right now\./.test(await three.page.textContent("#habits")) && !/Habits/.test(t3),
+      "mode testers, signed in, not on the testers list: /habits/ says No access with the testers line; tabs " + (t3 || "none"));
     await three.ctx.close();
+  }
+  {
+    // f2) the kill switch (H7): habit_config.mode flipped from everyone to off. A yes is remembered in the tab for at most
+    // 5 minutes ({ok, at}), a no never: any page load more than 5 minutes later, or in a new tab, shows no Habits tab
+    const tabsOf = async (p) => p.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+    const m = await member(b, { seed: "established", mode: "everyone" }); const p = m.page;
+    const key = "bm.habitsOk." + m.sb.uid;
+    const t0 = Date.now();
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const cached = await p.evaluate((k) => sessionStorage.getItem(k), key);
+    let c = null; try { c = JSON.parse(cached); } catch (e) {}
+    ok(/Habits/.test(await tabsOf(p)) && c && c.ok === true && Math.abs(c.at - t0) < 60000 && Object.keys(c).sort().join() === "at,ok", "mode everyone: the Habits tab, and the yes is remembered as {ok, at} " + cached);
+    m.setMode("off");
+    await m.ctx.clock.setSystemTime(t0 + 60 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode off, the same tab 60 s later: the tab may still show (the remembered yes is under 5 minutes old)");
+    await m.ctx.clock.setSystemTime(t0 + 301 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const t301 = await tabsOf(p);
+    ok(!/Habits/.test(t301) && t301.length > 0 && await p.evaluate((k) => sessionStorage.getItem(k), key) === null, "mode off, the same tab 301 s later: no Habits tab, and the no isn't remembered (tabs " + t301 + ")");
+    await p.goto(m.BASE + "/habits/"); await sleep(2400);
+    ok(/Habits isn.t available right now\./.test(await p.textContent("#habits")) && !(await p.$(".mb-hbday")), "/habits/ on its next load: 'Habits isn’t available right now.'");
+    m.setMode("everyone");
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode back to everyone: the very next page load shows the tab again (a no was never cached)");
+    await m.ctx.close();
+    const fresh = await member(b, { seed: "established", mode: "off" });
+    await fresh.page.goto(fresh.BASE + "/profile/"); await sleep(2400);
+    const tf = await tabsOf(fresh.page);
+    ok(!/Habits/.test(tf) && tf.length > 0, "mode off, a new tab: no Habits tab (tabs " + tf + ")");
+    await fresh.ctx.close();
   }
   {
     // g) Habits for an existing tester: today first, instant check-off that moves into Done once, Undo, progress grid first
