@@ -124,8 +124,28 @@ console.log("3. PHOTOS_LIVE vs /progress-photos and /body-measurements");
 
 console.log("4. Habits launch (BM_XP_ON) vs /habits and /habits/demo");
 {
-  // H7/H4 (Habits) fill this section in: before the launch deploy every /habits address goes home on the live hosts,
-  // after it none does, and /habits/demo and everything under it always goes to /habits/.
+  // Before the launch deploy every /habits address goes home on the live hosts, after it none does, and /habits/demo
+  // and everything under it always goes to /habits/. The state comes from window.BM_XP_ON in layout.js's LAUNCH
+  // SWITCH block (a literal, or `NAME || ...` with `var NAME = true|false;`). Until layout.js defines it, the
+  // current vercel.json counts as pre-launch, so removing the /habits redirects without the switch fails here.
+  const m = layout.match(/window\.BM_XP_ON\s*=\s*([^;]+);/);
+  let xp = null;
+  if (m) {
+    const first = m[1].trim().split(/\s*\|\|\s*/)[0];
+    xp = first === "true" ? true : first === "false" ? false : /^[A-Z_][A-Z0-9_]*$/.test(first) ? layoutSwitch(first) : null;
+    ok(xp !== null, "window.BM_XP_ON in layout.js reads as a launch switch (" + m[1].trim() + ")");
+  }
+  const launched = xp === true;
+  console.log("  (BM_XP_ON " + (xp === null ? "not defined yet: pre-launch" : xp) + ")");
+  checkSwitch("BM_XP_ON", launched, [["/habits", "progress"]]);
+  // /habits/demo: on www and apex a temporary redirect to /habits/; on the old address the 308 to www comes first
+  for (const p of shapes("/habits/demo", "x")) {
+    for (const host of HOSTS) {
+      let r = firstRedirect(host, p), via = "";
+      if (host === ALIAS && r && r.status === 308 && r.dest === "https://www.bodymath.io" + p) { via = " (via www)"; r = firstRedirect("www.bodymath.io", p); }
+      ok(r !== null && r.dest === "/habits/" && r.status === 307, `${host}${p} -> 307 /habits/${via}` + (r ? (r.dest === "/habits/" && r.status === 307 ? "" : ` (got ${r.status} ${r.dest})`) : " (served)"));
+    }
+  }
 }
 
 console.log("5. Tracker noindex and sitemap vs ACCOUNTS_LIVE");
