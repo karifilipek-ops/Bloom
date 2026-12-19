@@ -182,7 +182,7 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
 .mb-wl { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 10px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-wl .mb-seg { width: 142px; }
 .mb-wl .mb-seg button { min-height: 40px; font-size: 20px; }
-.mb-step { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #6c7090; border-radius: 14px; background: #f8f8fd; }
+.mb-step { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #c9cbe6; border-radius: 14px; background: #f8f8fd; }
 .mb-step button { width: 64px; height: 64px; flex: none; border: 0; border-radius: 10px; background: #e6e3fa; font-size: 34px; color: var(--mb-ink); cursor: pointer; font-family: var(--vt-native); }
 .mb-step label { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--vt-native); }
 .mb-step input { width: 100%; max-width: 150px; text-align: right; border: 0; border-radius: 0; box-shadow: none; background: none; font-family: var(--vt-native); font-size: 44px; color: var(--mb-ink); padding: 0; min-height: 0; height: auto; -moz-appearance: textfield; appearance: textfield; }
@@ -219,7 +219,7 @@ html.mb-on .wt-member .pf-box.mb-wtcard { border: 1px solid var(--mb-ink); borde
 html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges { background: #e7e8f6; border-radius: 12px; padding: 4px; gap: 4px; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges button { border: 0; background: none; box-shadow: none; min-height: 44px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-muted); border-radius: 9px; }
-html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { background: #bcb2f6; color: var(--mb-ink); box-shadow: inset 0 0 0 1.5px #1d1b2e; }   /* W11 (A3d): Starlight Lavender with an Ink edge, so the selected range reads at >= 3:1 on the track (white was 1.22:1) */
+html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { background: #fff; color: var(--mb-ink); box-shadow: 0 2px 0 #c9cbe6; }
 .mb-msc { margin-bottom: 14px; }
 .mb-msv { font-family: var(--vt-native); font-size: 30px; letter-spacing: .02em; }
 .mb-togo { font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; }
@@ -239,11 +239,11 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-book td { font-size: 21px; letter-spacing: .03em; padding: 14px 0; border-bottom: 1px solid var(--mb-edge); vertical-align: top; }
 .mb-book tr:last-child td { border-bottom: 0; }
 .mb-book td small { display: block; font-size: 18px; color: var(--mb-muted); margin-top: 6px; }
-.mb-book .mb-tr { color: #1d1b2e; }
+.mb-book .mb-tr { color: #6e5eae; }
 .mb-book td:last-child { width: 44px; text-align: right; }
 .mb-pen { width: 40px; height: 32px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
 html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
-html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #1d1b2e; }
+html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #6e5eae; }
 .wt-example .wt-th { display: none; }
 .mb-exhead { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--mb-edge); }
 .mb-small { font-family: var(--vt-native); font-size: 18px; color: var(--mb-muted); letter-spacing: .03em; }
