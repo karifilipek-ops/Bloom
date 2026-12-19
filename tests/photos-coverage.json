@@ -2,8 +2,12 @@
   "about": [
     "Progress photos fix-to-test map, read by tests/photos-coverage.check.mjs (run it after the suites; it reads their test-output logs).",
     "Each fix of the photos plan is F<part>.<n>, numbered in the order of that part's Fixes list. Its value lists the named checks that prove it: suite is the log name (the run-suite name in package.json, or the run-browser suite name), name the check's text after 'ok'.",
-    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed.",
-    "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet."
+    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Every fix id of F1 to F12 is listed (fixCounts).",
+    "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet.",
+    "fixCounts is how many fixes each part's Fixes list has; the check fails if any id in those ranges is missing from \"fixes\" (or an id falls outside them).",
+    "F5.8: the hint copy is covered; its footer usage line ('You're using 950 of 1,100 photo dates.') is not built yet, so F5.8 is only partly proven until that lands with its own check.",
+    "F10.9: the deletion copy is covered; the Terms link waits until /terms/ leaves DRAFT (G3).",
+    "F10.10 is the profile area's in-app privacy line, deferred with the privacy text (G3)."
   ],
   "fixes": {
     "F1.1": [
@@ -180,7 +184,7 @@
         "name": "uninvited: the card says progress photos are invite-only"
       }
     ],
-    "F1.6": "DEFERRED: A9a (entry rows pending Tony's approval)",
+    "F1.6": "DEFERRED: A9a (Tony picks the entry direction)",
     "F1.7": [
       {
         "suite": "photos-access",
@@ -251,6 +255,36 @@
         "name": "photos: with the consent helper installed, the migration's last block attaches the consent trigger to body_measurements, progress_photo_sessions and progress_photos"
       }
     ],
+    "F1.10": [
+      {
+        "suite": "habits-db",
+        "name": "production: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "setup-all.sql: the progress-photos bucket ends private, 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgrade: `node tools/build-staging-setup.mjs --list` has no staging 001_habits.sql, 005_xp.sql or 006_xp_rewards.sql"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos: production and staging have the same photo schema apart from the staging gate's members-only rules and Habits' measurement XP trigger"
+      },
+      {
+        "suite": "ops-preflight",
+        "name": "production: the bucket's public flag, size limit and types are shown"
+      }
+    ],
     "F1.11": [
       {
         "suite": "habits-db",
@@ -275,6 +309,28 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      }
+    ],
+    "F1.12": [
+      {
+        "suite": "photos-headers",
+        "name": "one header spec owns /progress-photos: one rule for /progress-photos and one for /progress-photos/(.*) (or one pattern for both), with no has/missing conditions"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the /progress-photos and /progress-photos/(.*) rules send exactly the same headers"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules come after every site-wide '/(.*)' rule, so their values win"
+      },
+      {
+        "suite": "headers",
+        "name": "one /progress-photos rule applies"
+      },
+      {
+        "suite": "headers",
+        "name": "no rule other than F4's /progress-photos rule sets an enforced Content-Security-Policy (site-wide enforcement is L17)"
       }
     ],
     "F1.13": [
@@ -731,6 +787,7 @@
         "name": "after the sheet closes every object URL is revoked"
       }
     ],
+    "F3.4": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
     "F4.1": [
       {
         "suite": "photos-viewer",
@@ -804,7 +861,7 @@
       },
       {
         "suite": "vendor-hashes",
-        "name": "no file in 0.10.21/ that SHA256SUMS doesn't list"
+        "name": "no file anywhere under assets/vendor/mediapipe that SHA256SUMS doesn't list (README.md and SHA256SUMS aside)"
       },
       {
         "suite": "vendor-hashes",
@@ -934,7 +991,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: 0 CSP violations"
+        "name": "camera with the silhouette: 0 CSP violations"
       },
       {
         "suite": "photos-csp",
@@ -962,7 +1019,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+        "name": "camera with the silhouette: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
       },
       {
         "suite": "photos-csp",
@@ -1008,7 +1065,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+        "name": "camera with the silhouette: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
       },
       {
         "suite": "photos-csp",
@@ -1036,7 +1093,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: no report reached /api/monitor/csp"
+        "name": "camera with the silhouette: no report reached /api/monitor/csp"
       },
       {
         "suite": "photos-csp",
@@ -1059,6 +1116,68 @@
         "name": "control: through report-uri, the browser POSTs the violation report to /api/monitor/csp and serve-vercel logs it"
       }
     ],
+    "F4.5": [
+      {
+        "suite": "headers",
+        "name": "/progress-photos/: one Permissions-Policy"
+      },
+      {
+        "suite": "headers",
+        "name": "/progress-photos/: Referrer-Policy same-origin"
+      },
+      {
+        "suite": "headers",
+        "name": "/progress-photos/: enforced Content-Security-Policy with frame-ancestors 'none'"
+      },
+      {
+        "suite": "headers",
+        "name": "/progress-photos/: X-Frame-Options DENY"
+      },
+      {
+        "suite": "headers",
+        "name": "one /progress-photos rule applies"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: exactly one Content-Security-Policy, enforced"
+      }
+    ],
+    "F4.6": [
+      {
+        "suite": "habits-db",
+        "name": "production: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: the progress-photos bucket is 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "habits-db",
+        "name": "setup-all.sql: the progress-photos bucket ends private, 4 MB, JPEG and PNG"
+      },
+      {
+        "suite": "ops-preflight",
+        "name": "production: the bucket's public flag, size limit and types are shown"
+      }
+    ],
+    "F4.7": [
+      {
+        "suite": "photos-sync",
+        "name": "every upload sends cache-control max-age=300"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "and x-upsert false, content-type image/jpeg, inside the account's folder"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "db.uploads records each stored upload's cache-control, x-upsert and content-type (a refused one is not recorded)"
+      }
+    ],
     "F4.8": [
       {
         "suite": "photos-csp",
@@ -1074,7 +1193,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: D21-A: no /ingest request and window.posthog is undefined"
+        "name": "camera with the silhouette: D21-A: no /ingest request and window.posthog is undefined"
       },
       {
         "suite": "photos-csp",
@@ -1102,7 +1221,7 @@
       },
       {
         "suite": "photos-csp",
-        "name": "camera: every request went to the page origin or the fake project"
+        "name": "camera with the silhouette: every request went to the page origin or the fake project"
       },
       {
         "suite": "photos-csp",
@@ -1435,6 +1554,86 @@
         "name": "production: limits: signed-in users can't call photo_limit"
       }
     ],
+    "F5.8": [
+      {
+        "suite": "body",
+        "name": "the date limit (photo_session_limit): 'Didn’t upload. You’ve reached the limit of 1,100 photo dates. Delete some older dates to add new ones.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "a 403 from Storage while still a member and at the file limit: 'Your photo storage is full. Delete some photos to add new ones.'"
+      },
+      {
+        "suite": "body",
+        "name": "a future date (photo_future_date): 'Didn’t upload. Pick a date up to today.', nothing left in Storage"
+      },
+      {
+        "suite": "body",
+        "name": "Edit date refused by the database's future-date guard: 'Pick a date up to today.'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photo_session_limit: the date-limit copy with 1,100"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photo_storage_limit: 'Your photo storage is full...'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photo_future_date: 'Pick a date up to today.'"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "a save refused with hint measure_future_date: 'Pick a date up to today.', and the reading stays in the field"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "any other failure keeps its own copy ('Couldn't save just now. Nothing was saved. Try again.')"
+      }
+    ],
+    "F5.9": [
+      {
+        "suite": "fetch-all",
+        "name": "2500 rows: in (measured_on, id) order"
+      },
+      {
+        "suite": "fetch-all",
+        "name": "2500 rows: 4 requests, ordered on both keys, cursor or=(measured_on.gt.D,and(measured_on.eq.D,id.gt.ID))"
+      },
+      {
+        "suite": "fetch-all",
+        "name": "a cursor value containing ',' rejects: bad_cursor fetch-all: the value of id can't be used as a cursor"
+      },
+      {
+        "suite": "fetch-all",
+        "name": "keyset cursor: page 2 continues after the 1,000th date, page 3 after the last"
+      },
+      {
+        "suite": "launch-config",
+        "name": "BMFetchAll is defined only in assets/js/fetch-all.js"
+      },
+      {
+        "suite": "launch-config",
+        "name": "no P.fetchAll anywhere in assets/js"
+      },
+      {
+        "suite": "launch-config",
+        "name": "no offset paging loop next to it"
+      },
+      {
+        "suite": "body",
+        "name": "body_measurements (1,100 rows) read in 3 pages with the two-key cursor"
+      },
+      {
+        "suite": "body",
+        "name": "measurements: 4 keyset requests (3 pages of at most 500, then the empty stop page), no offset paging"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scale: all 1,205 dates and 3,600 photos are loaded through 500-row pages"
+      }
+    ],
     "F5.10": [
       {
         "suite": "photos-scale",
@@ -1505,6 +1704,78 @@
       {
         "suite": "photos-scale",
         "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
+      }
+    ],
+    "F5.12": [
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: every unreferenced file over an hour old is removed"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: an unreferenced file from 10 minutes ago is kept (a save may still be on its way)"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: the files a photo row names (path, thumb_path and mask_path) are kept"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: the folder '<uid>' is listed 1,000 names at a time until a page comes back empty"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: removed in batches of at most 100"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: every DELETE body path starts with '<uid>/' and names an unreferenced old file (full paths built from the relative names)"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: the time it ran is stored in bm.photos.reconciled.<uid>"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: a reload within 24 h lists nothing and removes nothing"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: once the stored time is over 24 h old, the next load runs it again"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reconcile: while a photo is 'checking' it removes nothing and doesn't mark the day done"
+      },
+      {
+        "suite": "body",
+        "name": "after a reconcile (the leftovers made 2 h old) no unreferenced file remains"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "the next load removes them and clears the queue"
+      }
+    ],
+    "F5.13": [
+      {
+        "suite": "photos-api",
+        "name": "1,201 orphans: 200 {removed:1201, done:true}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the files photo rows still point to are untouched"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the DELETE bodies are exactly the full names photo_orphans returned"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: orphans: the files of an account that no longer exists, and unreferenced files older than 24 h; not referenced files, files younger than 24 h or other buckets"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable schedules exactly one 'photos-sweep' job, daily at 17 4 * * *, active"
       }
     ],
     "F6.1": [
@@ -1665,6 +1936,7 @@
         "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
+    "F6.10": "DEFERRED: not required for A, product choice (F6)",
     "F7.1": [
       {
         "suite": "habits-db",
@@ -1887,6 +2159,80 @@
         "name": "Edit date refused by the database's future-date guard: 'Pick a date up to today.'"
       }
     ],
+    "F8.1": [
+      {
+        "suite": "profile-static",
+        "name": "profile.js has no deletion of its own (no wipePhotos, deleteAccount, delete_my_account or Storage)"
+      },
+      {
+        "suite": "profile-static",
+        "name": "no page calls rpc('delete_my_account') itself: the server does (D25-A)"
+      },
+      {
+        "suite": "profile-static",
+        "name": "'Couldn't delete your account just now' is only in members.js"
+      },
+      {
+        "suite": "profile-static",
+        "name": "the 'deleted' toast is only in members.js"
+      },
+      {
+        "suite": "profile-static",
+        "name": "BMMembers.deleteAccount and BMMembers.deleteWarning exist"
+      },
+      {
+        "suite": "members",
+        "name": "the page itself never calls delete_my_account, Storage or the admin API"
+      }
+    ],
+    "F8.2": [
+      {
+        "suite": "launch-switch",
+        "name": "auth.js computes one photos value from BM_PHOTOS_LIVE"
+      },
+      {
+        "suite": "launch-switch",
+        "name": "BMAuth.features does not exist (C30)"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: window.BMAuth.photos === true and BMAuth.features doesn't exist"
+      }
+    ],
+    "F8.3": [
+      {
+        "suite": "photos-api",
+        "name": "SUPABASE_* are read (trailing slash dropped)"
+      },
+      {
+        "suite": "photos-api",
+        "name": "PHOTOS_LIVE is on only when it is exactly '1'"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no project config: 503 JSON {error:'not_configured'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "order: Storage list and delete until empty, then rpc/delete_my_account, then the admin delete"
+      },
+      {
+        "suite": "photos-api",
+        "name": "2,500 files: 3 delete rounds of at most 1,000, removed 2500"
+      },
+      {
+        "suite": "photos-api",
+        "name": "'Bucket not found' counts as 0 removed and the deletion goes on"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Storage calls use the secret key"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no token, account id, key, file name or email in any log line"
+      }
+    ],
     "F8.4": [
       {
         "suite": "rls-probe",
@@ -1907,6 +2253,37 @@
       {
         "suite": "rls-probe",
         "name": "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up"
+      }
+    ],
+    "F8.5": "DEFERRED: D25 = A (the D25-B path is not built)",
+    "F8.6": [
+      {
+        "suite": "profile-static",
+        "name": "BMMembers.deleteAccount and BMMembers.deleteWarning exist"
+      },
+      {
+        "suite": "profile-static",
+        "name": "the page deletes with one POST /api/account/delete (no other fetch in members.js)"
+      },
+      {
+        "suite": "profile-static",
+        "name": "profile.js has no deletion of its own (no wipePhotos, deleteAccount, delete_my_account or Storage)"
+      },
+      {
+        "suite": "members",
+        "name": "trying again: one POST /api/account/delete with the session's token, 200, then the home page"
+      },
+      {
+        "suite": "members",
+        "name": "the home page says 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "body",
+        "name": "/profile/: signed out, on / with 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "body",
+        "name": "the page itself sends exactly one POST /api/account/delete (D25-A) and nothing to Storage or the RPC"
       }
     ],
     "F8.7": [
@@ -1967,6 +2344,70 @@
       {
         "suite": "photos-delete",
         "name": "with Photos off the delete sheet names neither"
+      }
+    ],
+    "F8.9": [
+      {
+        "suite": "members",
+        "name": "invite card: 'Delete my account and data', 48px tall"
+      },
+      {
+        "suite": "members",
+        "name": "invite card: the same warning, without the download link"
+      },
+      {
+        "suite": "members",
+        "name": "invite card: one POST /api/account/delete removes the account and its rows"
+      },
+      {
+        "suite": "members",
+        "name": "invite card: signed out, on the home page"
+      },
+      {
+        "suite": "members",
+        "name": "the 'couldn't check your account' card has no delete button"
+      },
+      {
+        "suite": "body",
+        "name": "/profile/: the invite card has 'Delete my account and data', 48px tall"
+      },
+      {
+        "suite": "body",
+        "name": "/trending-weight-tracker/: the invite card has 'Delete my account and data', 48px tall"
+      },
+      {
+        "suite": "profile-static",
+        "name": "the invite card has 'Delete my account and data' (data-act=acct-delete)"
+      }
+    ],
+    "F8.10": [
+      {
+        "suite": "photos-api",
+        "name": "401 JSON without a token and with an invalid token"
+      },
+      {
+        "suite": "photos-api",
+        "name": "503 when the config is missing"
+      },
+      {
+        "suite": "photos-api",
+        "name": "pages through 2,500 files (3 rounds), removed 2500"
+      },
+      {
+        "suite": "photos-api",
+        "name": "every DELETE path starts with the verified id; B's 3 files remain"
+      },
+      {
+        "suite": "photos-api",
+        "name": "'Bucket not found': removed 0"
+      },
+      {
+        "suite": "photos-api",
+        "name": "a Storage 500: 502 {error:'wipe_failed', removed:0}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Photos off: {removed:0}, no Storage call"
       }
     ],
     "F8.11": [
@@ -2230,7 +2671,7 @@
       },
       {
         "suite": "photos-export",
-        "name": "the third photo's fetch fails: 'Couldn’t prepare your photos. Check your connection and try again.', no download"
+        "name": "the third photo's fetch fails, and fails again on a fresh link: 'Couldn’t prepare your photos. Check your connection and try again.', no download"
       },
       {
         "suite": "photos-export",
@@ -2263,6 +2704,47 @@
       {
         "suite": "zip-store",
         "name": "90 entries round-trip byte for byte"
+      }
+    ],
+    "F8.17": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
+    "F8.18": [
+      {
+        "suite": "body",
+        "name": "the page itself sends exactly one POST /api/account/delete (D25-A) and nothing to Storage or the RPC"
+      },
+      {
+        "suite": "body",
+        "name": "the server's order: list and remove the files until none are left, then delete_my_account, then the sign-in"
+      },
+      {
+        "suite": "members",
+        "name": "wipe_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "delete_failed, with 3 files removed by the try before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
+      }
+    ],
+    "F9.1": [
+      {
+        "suite": "photos-access",
+        "name": "test site: /profile/?open=measurements opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, ACCOUNTS_LIVE only: /profile/?open=measurements toasts 'Measurements aren't available yet.'"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, ACCOUNTS_LIVE only: no measurements sheet, and the parameter is taken off the address"
+      },
+      {
+        "suite": "photos-access",
+        "name": "Habits: the measurement reward's 'Log one' links to /profile/?open=measurements"
+      },
+      {
+        "suite": "staging-site",
+        "name": "the old measurements address opens the sheet on the profile"
       }
     ],
     "F9.2": [
@@ -2491,6 +2973,101 @@
         "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
       }
     ],
+    "F9.9": [
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: every control is at least 48x48"
+      }
+    ],
+    "F9.10": [
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: a date after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: moving a reading to the future is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: a date after tomorrow (UTC) is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: measurement: moving a reading to the future is refused"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "a save refused with hint measure_future_date: 'Pick a date up to today.', and the reading stays in the field"
+      }
+    ],
+    "F9.11": [
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with no unit chosen, a pound weight log means inches; side right shows the right arm"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with side left and unit in, only the left arm shows, labelled 'Upper arm (left)', in inches; another method is left out"
+      }
+    ],
+    "F10.1": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
     "F10.2": [
       {
         "suite": "habits-db",
@@ -2747,6 +3324,39 @@
         "name": "the measurements sheet says 'Private to your account. Never used for analytics or ads.' under its links"
       }
     ],
+    "F10.8": [
+      {
+        "suite": "vendor-hashes",
+        "name": "photo-silhouette.js has no cdn.jsdelivr.net or storage.googleapis.com"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "photo-silhouette.js points at /assets/vendor/mediapipe/0.10.21"
+      },
+      {
+        "suite": "headers",
+        "name": "no cdn.jsdelivr.net or storage.googleapis.com: the photo silhouette library, wasm and model are served from bodymath.io"
+      }
+    ],
+    "F10.9": [
+      {
+        "suite": "members",
+        "name": "Settings: the delete sheet is deleteWarning(A) + 'Download your data first.'"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "with Photos on the delete sheet lists 'body measurements' and 'progress photos' after the goals"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "with Photos off the delete sheet names neither"
+      },
+      {
+        "suite": "body",
+        "name": "with Photos on it lists body measurements and progress photos"
+      }
+    ],
+    "F10.10": "DEFERRED: G3 (privacy text with Tony/legal; the profile's 'What gets saved?' line is the profile area's page: wording sent to the lead)",
     "F11.1": [
       {
         "suite": "photos-a11y",
@@ -3153,6 +3763,24 @@
         "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
       }
     ],
+    "F11.8": [
+      {
+        "suite": "photos-sync",
+        "name": "reduced motion: keeping the selected thumbnail in view never scrolls smoothly"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reduced motion: no animation runs on the photo page after scrubbing and picking a date"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reduced motion: the add sheet opens without an animation"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "reduced motion: the measurements sheet opens without its slide-up animation"
+      }
+    ],
     "F11.9": [
       {
         "suite": "photos-a11y",
@@ -3369,6 +3997,16 @@
       {
         "suite": "photos-a11y",
         "name": "invite delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      }
+    ],
+    "F12.1": [
+      {
+        "suite": "photos-coverage",
+        "name": "members-harness.js has no Storage or photo-table routes (photo tests live on tests/fake-supabase.js)"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "every photo browser suite runs on tests/fake-supabase.js (directly or through photos-harness.js) and none on members-harness.js"
       }
     ],
     "F12.2": [
@@ -3647,10 +4285,35 @@
         "name": "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)"
       }
     ],
+    "F12.10": "DEFERRED: F12-A4 (Tony provides the licence-cleared photo)",
     "F12.11": [
       {
         "suite": "habits-db",
         "name": "the Supabase stub has storage.objects.metadata jsonb, like real Storage"
+      }
+    ],
+    "F12.12": [
+      {
+        "suite": "photos-coverage",
+        "name": "tests/photos-coverage.json has fixCounts for F1 to F12 and maps every fix id in them"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "fixCounts: a fix id inside a part's count that the map leaves out exits 1"
+      }
+    ],
+    "F12.13": [
+      {
+        "suite": "photos-coverage",
+        "name": "run-suite writes the command's output to test-output/<name>.log and passes its exit code through"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "run-suite with RUN_SUITE_TAG writes test-output/<name>-<tag>.log (static.sh's per-time-zone logs)"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "every node test in npm test, test:db and test:photos runs through tests/run-suite.mjs"
       }
     ],
     "F12.14": [
@@ -3674,6 +4337,62 @@
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
       }
+    ],
+    "F12.15": [
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/vision_bundle.mjs matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/deeplab_v3.tflite matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "photo-silhouette.js points at /assets/vendor/mediapipe/0.10.21"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: axe-core finds 0 WCAG 2.2 AA violations"
+      }
+    ],
+    "F12.16": [
+      {
+        "suite": "photos-coverage",
+        "name": "test:photos runs every suite the coverage map names, each through run-suite (browser suites through run-browser.js --files)"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "test:photos ends with node tests/photos-coverage.check.mjs"
+      }
+    ],
+    "F12.17": [
+      {
+        "suite": "photos-coverage",
+        "name": "ci.yml's main-checks checks out the repo and runs node tests/photos-coverage.check.mjs --logs test-output-all after downloading every job's test-output"
+      },
+      {
+        "suite": "photos-coverage",
+        "name": "the coverage step runs only when no needed job failed or was cancelled"
+      }
     ]
+  },
+  "fixCounts": {
+    "F1": 14,
+    "F2": 14,
+    "F3": 4,
+    "F4": 10,
+    "F5": 13,
+    "F6": 10,
+    "F7": 11,
+    "F8": 18,
+    "F9": 11,
+    "F10": 10,
+    "F11": 9,
+    "F12": 17
   }
 }

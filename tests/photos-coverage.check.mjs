@@ -35,6 +35,16 @@ for (const [id, v] of Object.entries(fixes)) {
   if (!Array.isArray(v) || !v.length) { problems.push(`${id}: needs at least one { suite, name } check, or "DEFERRED: <decision ref>"`); continue; }
   v.forEach((c, i) => { if (!c || typeof c.suite !== "string" || !/^[A-Za-z0-9._-]+$/.test(c.suite) || typeof c.name !== "string" || !c.name.trim()) problems.push(`${id}[${i}]: needs { suite, name } (suite: a log name)`); });
 }
+// "fixCounts": { "F1": 14, ... } (optional) is how many fixes each part's Fixes list has: every id F<part>.1 to
+// F<part>.<count> must be in "fixes", and no id outside those ranges may be.
+if (map.fixCounts !== undefined) {
+  const fc = map.fixCounts;
+  if (!fc || typeof fc !== "object" || Array.isArray(fc) || !Object.entries(fc).every(([p, c]) => /^F\d+$/.test(p) && Number.isInteger(c) && c > 0)) problems.push("fixCounts must map F<part> to a positive whole number");
+  else {
+    Object.entries(fc).forEach(([p, c]) => { for (let i = 1; i <= c; i++) if (!(p + "." + i in fixes)) problems.push(`${p}.${i}: missing from "fixes" (fixCounts gives ${p} ${c} fixes)`); });
+    Object.keys(fixes).forEach((id) => { const [p, i] = id.split("."); if (!(p in fc) || +i > fc[p]) problems.push(`${id}: outside fixCounts (${p} has ${fc[p] || 0} fixes)`); });
+  }
+}
 const checks = Object.entries(fixes).flatMap(([id, v]) => (Array.isArray(v) ? v.filter((c) => c && c.suite && c.name).map((c) => ({ id, suite: c.suite, name: c.name.trim() })) : []));
 
 if (args.includes("--validate")) {
