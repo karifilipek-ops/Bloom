@@ -89,9 +89,11 @@
     // and what members.js drew from the first frame (the tab bar, the settings button), with this tab's member shell
     if (window.BMMembers && window.BMMembers.unshell) window.BMMembers.unshell();
   }, { once: true });
+  // With the accounts switch off (the public hosts while ACCOUNTS_LIVE is false) the sign-in code never downloads:
+  // auth-off.js sets the same accounts-off BMAuth as auth.js would there, and fires bm:auth-ready.
   function loadAuth() {
     var au = document.createElement("script");
-    au.src = "/assets/js/auth.js";
+    au.src = window.BM_ACCOUNTS_ON ? "/assets/js/auth.js" : "/assets/js/auth-off.js";
     au.async = true;
     document.head.appendChild(au);
   }

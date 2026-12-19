@@ -2,6 +2,7 @@
 //   python3 -m http.server 8765 (in the repo), then node tests/staging-site.browser.js
 // Both Supabase projects are replaced by fakes; nothing real is contacted. /api/habits/env is answered by the test.
 const { chromium, devices } = require("playwright");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const STG = "https://stagingtestref.supabase.co";
@@ -190,6 +191,30 @@ const watchToasts = (p) => p.evaluate(() => {
     await homeHidesTracker(page, "…home");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
+  // P8: a preview host without the staging settings: every member page fails closed, with no way to sign in and not a
+  // single request to any *.supabase.co host (counted from the browser's own request log, not only the fakes).
+  for (const env of [false, 404]) {
+    const { ctx, page, reqs, errors } = await setup(b, { env });
+    const sb = []; ctx.on("request", (r) => { if (/^https:\/\/[^/]*\.supabase\.co(\/|$)/.test(r.url())) sb.push(r.url()); });
+    const label = "preview host, /api/habits/env " + (env === 404 ? "404" : "without staging") + ": ";
+    const SIGNIN = /Continue with Google|Sign in|Sign up|Send (me )?a code|Email me|Log in/i;
+    for (const [p, root, want] of [["/profile/", "#profile", /Profiles aren.t available yet/], ["/profile/character/", "#profile", /Profiles aren.t available yet/],
+      ["/progress-photos/", "#photos", /Progress photos aren.t available yet/], ["/trending-weight-tracker/", "#tracker", /isn.t available yet|Trending Weight/]]) {
+      await page.goto(PREVIEW + p);
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+      await sleep(900);
+      const st = await page.evaluate((sel) => {
+        const r = document.querySelector(sel);
+        const controls = Array.from(document.querySelectorAll("button, a, [role=button], input")).filter((e) => e.offsetParent !== null || e.getClientRects().length);
+        return { text: r ? r.innerText.replace(/\s+/g, " ").trim() : "", on: window.BMAuth && window.BMAuth.enabled,
+          email: !!document.querySelector("input[type=email], input[autocomplete=email]"), labels: controls.map((e) => (e.innerText || e.value || e.getAttribute("aria-label") || "").trim()) };
+      }, root);
+      const signin = st.email || st.labels.some((t) => SIGNIN.test(t));
+      ok(st.on === false && want.test(st.text) && !signin, label + p + " shows the not-available state, no sign-in control" + (want.test(st.text) && !signin ? "" : " (" + st.text.slice(0, 80) + "; " + st.labels.filter((t) => SIGNIN.test(t)).join(", ") + ")"));
+    }
+    ok(sb.length === 0 && !reqs.length, label + "zero requests to *.supabase.co across the four pages" + (sb.length ? " (" + sb[0] + ")" : ""));
+    ok(!errors.length, label + "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
   { // the same with members.js not loading: layout.js alone takes the member classes back
     const { ctx, page, errors } = await setup(b, { env: 404, shell: true });
     await ctx.route("**/assets/js/members.js", (r) => r.abort());
@@ -215,30 +240,6 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
     ok(!!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), "staging, signed in: the Calculators menu keeps the tracker link");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
-    await ctx.close(); }
-  // P8: a preview host without the staging settings: every member page fails closed, with no way to sign in and not a
-  // single request to any *.supabase.co host (counted from the browser's own request log, not only the fakes).
-  for (const env of [false, 404]) {
-    const { ctx, page, reqs, errors } = await setup(b, { env });
-    const sb = []; ctx.on("request", (r) => { if (/^https:\/\/[^/]*\.supabase\.co(\/|$)/.test(r.url())) sb.push(r.url()); });
-    const label = "preview host, /api/habits/env " + (env === 404 ? "404" : "without staging") + ": ";
-    const SIGNIN = /Continue with Google|Sign in|Sign up|Send (me )?a code|Email me|Log in/i;
-    for (const [p, root, want] of [["/profile/", "#profile", /Profiles aren.t available yet/], ["/profile/character/", "#profile", /Profiles aren.t available yet/],
-      ["/progress-photos/", "#photos", /Progress photos aren.t available yet/], ["/trending-weight-tracker/", "#tracker", /isn.t available yet|Trending Weight/]]) {
-      await page.goto(PREVIEW + p);
-      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
-      await sleep(900);
-      const st = await page.evaluate((sel) => {
-        const r = document.querySelector(sel);
-        const controls = Array.from(document.querySelectorAll("button, a, [role=button], input")).filter((e) => e.offsetParent !== null || e.getClientRects().length);
-        return { text: r ? r.innerText.replace(/\s+/g, " ").trim() : "", on: window.BMAuth && window.BMAuth.enabled,
-          email: !!document.querySelector("input[type=email], input[autocomplete=email]"), labels: controls.map((e) => (e.innerText || e.value || e.getAttribute("aria-label") || "").trim()) };
-      }, root);
-      const signin = st.email || st.labels.some((t) => SIGNIN.test(t));
-      ok(st.on === false && want.test(st.text) && !signin, label + p + " shows the not-available state, no sign-in control" + (want.test(st.text) && !signin ? "" : " (" + st.text.slice(0, 80) + "; " + st.labels.filter((t) => SIGNIN.test(t)).join(", ") + ")"));
-    }
-    ok(sb.length === 0 && !reqs.length, label + "zero requests to *.supabase.co across the four pages" + (sb.length ? " (" + sb[0] + ")" : ""));
-    ok(!errors.length, label + "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { signedIn: false });   // signed out: the public home grid
     await page.goto(BASE + "/"); await sleep(600);
@@ -309,6 +310,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await ctx.close(); }
 
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();

@@ -23,7 +23,7 @@
 }
 .bm-google:hover { background: #f8f8fb; }
 .bm-google:active { background: #eef0f6; }
-.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 2px solid var(--accent, #bcb2f6); outline-offset: 2px; }
+.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 
 /* Account button, top right, shown only while signed in */
 .bm-acct { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 60; }
@@ -83,3 +83,9 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 #results.bm-stale > :not(.bm-save) { opacity: .45; transition: opacity .2s; }
 /* Health-data consent sheet (auth.js): the policy link is a full 48px tap target */
 .bm-hc .bm-hc-foot .mb-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
+
+/* A3b: invisible 48x48 hit areas on the sign-in tab (DESIGN.md gap 5) and Google's button. Nothing looks different. */
+.bm-acct-btn, .bm-google { position: relative; }
+.bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
+/* the account button sits 8px from the screen edge when signed in (26px wide): grow its area leftwards only, never past the edge */
+.bm-acct-btn::before { left: auto; right: 0; transform: translateY(-50%); }

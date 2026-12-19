@@ -9,7 +9,8 @@
     "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2).",
     "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3).",
     "F8.16: 'Download all photos' is on the photos page (tested); its Settings > Privacy & support entry is a profile.js hook owned by Profile (C31), not yet built.",
-    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it."
+    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it.",
+    "F9.2: the database check that a measurement insert without a health_consents row raises consent_required (and succeeds after t_consent) waits for X6's consent migration (supabase/migrations/20261220000200_consent.sql); until it lands F9.2 counts no consent check, because the guarded-attach checks (listed under F1.9) cannot fail on missing enforcement."
   ],
   "fixes": {
     "F1.1": [
@@ -453,7 +454,7 @@
     "F1.14": [
       {
         "suite": "photos-access",
-        "name": "Instagram, signed out: 'Open this page in Safari or Chrome'"
+        "name": "Instagram, signed out: the email code form, and why Google isn't offered"
       },
       {
         "suite": "photos-access",
@@ -1519,6 +1520,22 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: limits: the 4th date is refused with photo_session_limit (not permission denied)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos limit race, two connections: a new date added while another new date is uncommitted waits for it, then is refused with photo_session_limit; the account keeps 2 dates, its limit"
       }
     ],
     "F5.4": [
@@ -1631,6 +1648,18 @@
       {
         "suite": "habits-db",
         "name": "production: limits: signed-in users can't call photo_limit"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: photos.test.sql runs to the end"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: photos.test.sql runs to the end"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: photos.test.sql runs to the end"
       }
     ],
     "F5.8": [
@@ -1680,11 +1709,43 @@
       },
       {
         "suite": "photos-usage",
-        "name": "files at 85%, dates at 50%: 'You’re using 8,500 of 10,000 photo files.'"
+        "name": "files at 85%, dates at 50%: on load, with no upload: 'You’re using 8,500 of 10,000 photo files.'"
       },
       {
         "suite": "photos-usage",
-        "name": "storage at 82%: 'You’re using 4.1 GB of 5 GB of photo storage.'"
+        "name": "storage at 82%: on load, with no upload: 'You’re using 4.1 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "body",
+        "name": "the storage limit (photo_storage_limit): 'Didn’t upload. Your photo storage is full. Delete some photos to add new ones.', nothing left in Storage"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "dates at 82% and files at 91%: the closer one: on load, with no upload: 'You’re using 9,100 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "dates at 95% and files at 85%: the closer one: on load, with no upload: 'You’re using 1,045 of 1,100 photo dates.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 92% and files at 85%: the closer one: on load, with no upload: 'You’re using 4.6 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 82%: photo_usage was asked exactly once"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 20% on load: no line"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 86% when the upload asks: 'You’re using 4.3 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "signed out: no photo_usage request and no usage line"
       }
     ],
     "F5.9": [
@@ -1765,6 +1826,14 @@
       {
         "suite": "photos-scale",
         "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: with no IntersectionObserver all 150 thumbnails are signed and shown"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: with no IntersectionObserver the 150 thumbnails go in requests of 100 paths or fewer"
       }
     ],
     "F5.11": [
@@ -1799,6 +1868,18 @@
       {
         "suite": "photos-scale",
         "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scale: a full draw at 1,205 dates reads the photo list at most 4 times over (the per-date index), not once per date"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the scrubber, the timeline and the viewer are updated in place, not drawn again"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: compare: the scrubber, the timeline and the viewer are updated in place, not drawn again"
       }
     ],
     "F5.12": [
@@ -2476,23 +2557,23 @@
     "F8.7": [
       {
         "suite": "members",
-        "name": "wipe_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+        "name": "wipe_failed twice, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
       },
       {
         "suite": "members",
-        "name": "delete_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+        "name": "delete_failed twice, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
       },
       {
         "suite": "members",
-        "name": "no answer (offline): 'You're offline. Check your connection and try again.', the button is back"
+        "name": "no answer twice (connection lost): 'You're offline. Check your connection and try again.', the button is back"
       },
       {
         "suite": "members",
-        "name": "wipe_failed after removing 3 files: 'Some of your photos were removed, but your account wasn't deleted. Try again, or email anthony@trainbloom.com.', the button is back"
+        "name": "wipe_failed after removing 1, then 2 files: 'Some of your photos were removed, but your account wasn't deleted. Try again, or email anthony@trainbloom.com.', the button is back"
       },
       {
         "suite": "members",
-        "name": "delete_failed, with 3 files removed by the try before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
+        "name": "delete_failed, with 3 files removed by the taps before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
       },
       {
         "suite": "members",
@@ -2582,7 +2663,7 @@
       },
       {
         "suite": "members",
-        "name": "Settings: test site + Habits tester: the list names photos, measurements, and habits, check-ins and XP, in order"
+        "name": "Settings: test site + Habits tester: the list names photos, measurements, habits, check-ins and XP, and the consent records (X6), in order"
       },
       {
         "suite": "body",
@@ -3090,11 +3171,11 @@
       },
       {
         "suite": "members",
-        "name": "wipe_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+        "name": "wipe_failed twice, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
       },
       {
         "suite": "members",
-        "name": "delete_failed, with 3 files removed by the try before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
+        "name": "delete_failed, with 3 files removed by the taps before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
       }
     ],
     "F9.1": [
@@ -3117,6 +3198,30 @@
       {
         "suite": "staging-site",
         "name": "the old measurements address opens the sheet on the profile"
+      },
+      {
+        "suite": "body",
+        "name": "test site: the profile shows the Progress photos and Measurements entry"
+      },
+      {
+        "suite": "body",
+        "name": "A9a: one tap on the profile's Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the profile shows the Measure key"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: one tap on the Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: a waist reading saves to the production project"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the measurements sheet asks only the production project"
       }
     ],
     "F9.2": [
@@ -3171,6 +3276,22 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: the same side twice on one day is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: a kind without a side twice on one day is refused (nulls not distinct)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: an upsert on (user_id, kind, side, measured_on) updates that side"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: and leaves the other side alone"
       }
     ],
     "F9.3": [
@@ -3197,6 +3318,18 @@
       {
         "suite": "photos-measure",
         "name": "both sides: the detail chart uses the selected side only"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: the left side shows its own last reading, not the right side's"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: saving the right arm replaces that reading (one right arm row today, mid_relaxed, 15.5)"
       }
     ],
     "F9.4": [
@@ -3241,6 +3374,22 @@
       {
         "suite": "photos-measure",
         "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert on (user_id, kind, side, measured_on) keeps the left and right readings of one day"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "the same side again updates its reading"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a null side is one value (nulls not distinct): the second waist reading of the day updates the first"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain insert of a second null-side waist reading that day is 409 23505"
       }
     ],
     "F9.6": [
@@ -3343,6 +3492,14 @@
       {
         "suite": "photos-measure",
         "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: Your data has a 'Measurements & export' row"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: 'Measurements & export' opens the measurements History, with Download CSV"
       }
     ],
     "F9.9": "DEFERRED: A3c (screenshots first; the measurement controls' 48px change is on -pending-A3c-photos, tracked by PENDING_48)",
@@ -4231,6 +4388,66 @@
       {
         "suite": "fake-supabase",
         "name": "a read returns only the caller's own rows, even when it filters on another account (RLS)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain insert of a left and a right reading of one kind and day stores both (side is part of the key)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert whose on_conflict names no unique key (user_id,kind,measured_on: side left out) answers 400 42P10 like Postgres, and writes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain second health_consents insert for the same account is 409"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a consent upsert on a column that isn't its key answers 42P10 and changes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "saved_results is unique on (user_id, client_id), like its table"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: BMFetchAll keyset pages"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: waist 'Last' is the newest reading"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue the rows hold POLICY_VERSION, one row per account"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: an upsert on (session_id, angle), its real key, updates the one photo of that date and angle"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: (user_id, session_id, angle) is not one of its keys: 42P10, nothing written"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: a second row for the same session and angle is 409 23505 whoever inserts it (the key has no user_id)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photo_sessions: (id, user_id) is a key, so an upsert on it updates the date"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photo_sessions: taken_on alone is not a key: 42P10"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "without a Prefer resolution, on_conflict naming no key is ignored (a plain insert), as in PostgREST"
       }
     ],
     "F12.3": [
@@ -4241,6 +4458,14 @@
       {
         "suite": "fake-supabase",
         "name": "batch signing gives fresh tokens too, and another account's path is not found"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: after 8 minutes every image's link was renewed in place (newer tokens)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: 11 minutes in, every img[data-path], timeline included, has a fresh token"
       }
     ],
     "F12.4": [
@@ -4319,6 +4544,18 @@
       {
         "suite": "fake-supabase",
         "name": "members mode: with the files gone, delete_my_account clears the account's rows (204) and the account is gone"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: the card says progress photos are invite-only"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member_me 503: the 'couldn't check' invite variant shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (date change matched no rows): the invite screen shows"
       }
     ],
     "F12.5": [
@@ -4345,6 +4582,14 @@
       {
         "suite": "fake-supabase",
         "name": "consent:false: a profiles update or upsert that sets a weight-goal column is refused (C9)"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the save call answers consent_required and the sheet opens"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet"
       }
     ],
     "F12.6": [
@@ -4363,6 +4608,14 @@
       {
         "suite": "fake-supabase",
         "name": "failNext on a table name answers 500 XX000"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (delete refused 403): the invite screen shows"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "a save refused with hint measure_future_date: 'Pick a date up to today.', and the reading stays in the field"
       }
     ],
     "F12.7": [
@@ -4381,6 +4634,14 @@
       {
         "suite": "fake-supabase",
         "name": "delay 'commit-then-respond': the rpc is committed before the answer"
+      },
+      {
+        "suite": "body",
+        "name": "the timed-out attempt's file, stored after the browser gave up, was removed"
+      },
+      {
+        "suite": "body",
+        "name": "the save call sent but no answer: 'Checking whether it saved…', then Retry"
       }
     ],
     "F12.8": [
@@ -4391,6 +4652,14 @@
       {
         "suite": "fake-supabase",
         "name": "without usageSeq photo_usage counts the caller's own sessions, files and bytes, with the limits"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "files at 85%, dates at 50%: on load, with no upload: 'You’re using 8,500 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 86% when the upload asks: 'You’re using 4.3 GB of 5 GB of photo storage.'"
       }
     ],
     "F12.9": [
@@ -4449,6 +4718,10 @@
       {
         "suite": "fake-supabase",
         "name": "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)"
+      },
+      {
+        "suite": "body",
+        "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
       }
     ],
     "F12.10": "DEFERRED: F12-A4 (Tony step listed by the lead: the licence-cleared person photo; until it lands body.browser.js still fetches the sample photo and prints a NOTE, not an ok, when it can't)",
@@ -4696,6 +4969,86 @@
       {
         "suite": "photos-a11y",
         "name": "measurements log @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "no-network",
+        "name": "a fetch and an image from another host are aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "...and the suite's network check fails, naming the host"
+      },
+      {
+        "suite": "no-network",
+        "name": "each photo browser suite uses the harness (and t.done) or calls NN.guard and NN.report itself"
+      },
+      {
+        "suite": "body",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-access",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.continue({ url }) pointing off this machine is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a suite route that continues an off-host request to the network is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.fetch() of an off-host URL sends nothing, is recorded and turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "context.request and playwright.request calls to another host send nothing, answer 599 and are recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a WebSocket to another host is closed without connecting and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "chromium.launchPersistentContext() gets the guard too"
+      },
+      {
+        "suite": "no-network",
+        "name": "a download the suite's Node code makes (NN.note) turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "no test:photos suite launches a browser before the guard is on"
+      },
+      {
+        "suite": "no-network",
+        "name": "every route.continue, route.fetch, APIRequestContext, launchPersistentContext and WebSocket-route use in the test:photos suites and their helpers is on the local allowlist"
+      },
+      {
+        "suite": "members",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "members-access",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "staging-site",
+        "name": "network: no request left this machine"
       }
     ],
     "F12.16": [
@@ -4716,6 +5069,54 @@
       {
         "suite": "photos-coverage",
         "name": "the coverage step runs only when no needed job failed or was cancelled"
+      },
+      {
+        "suite": "no-network",
+        "name": "a fetch and an image from another host are aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "...and the suite's network check fails, naming the host"
+      },
+      {
+        "suite": "no-network",
+        "name": "each photo browser suite uses the harness (and t.done) or calls NN.guard and NN.report itself"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.continue({ url }) pointing off this machine is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a suite route that continues an off-host request to the network is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.fetch() of an off-host URL sends nothing, is recorded and turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "context.request and playwright.request calls to another host send nothing, answer 599 and are recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a WebSocket to another host is closed without connecting and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "chromium.launchPersistentContext() gets the guard too"
+      },
+      {
+        "suite": "no-network",
+        "name": "a download the suite's Node code makes (NN.note) turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "no test:photos suite launches a browser before the guard is on"
+      },
+      {
+        "suite": "no-network",
+        "name": "every route.continue, route.fetch, APIRequestContext, launchPersistentContext and WebSocket-route use in the test:photos suites and their helpers is on the local allowlist"
       }
     ]
   },

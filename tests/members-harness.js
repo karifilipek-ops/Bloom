@@ -74,7 +74,7 @@ const SEEDS = {
 // Habits (H12): mode (off|testers|members|everyone, default testers) and testers (account ids; default the first
 // signed-in account unless tester: false or member: false) drive habit_me.access and 'habits unavailable'; habit_status() answers only {mode};
 // consent: false makes habit_create raise consent_required until a health_consents row exists; logMax,
-// tzLockedUntil, pushEnabled, rewardsEnabled fill habit_me; rateLimits { create: [max, ms], writes: [max, ms] }
+// tzLockedUntil, pushEnabled, rewardsEnabled fill habit_me; habitMeHasData adds has_data to a no-access habit_me (P7's proposed change); rateLimits { create: [max, ms], writes: [max, ms] }
 // ('too many requests'). Modelled RPCs are listed in RPCS below; any other RPC answers 404 PGRST202 and is pushed onto
 // errors (which member() shares with page errors), so a suite that asserts errors is empty catches it. bytes counts
 // response body bytes ({ total, byPath }). More controls: setMode, addTester/removeTester, setLogMax,
@@ -219,7 +219,8 @@ function standIn(o = {}) {
   };
   const meFor = (who, cx) => {
     const acc = access(who);
-    if (!acc) return { signed_in: true, tester: false, access: false, mode };
+    // habitMeHasData (P7, proposed for the Habits migrations): without access, habit_me also says whether habit rows remain
+    if (!acc) return o.habitMeHasData ? { signed_in: true, tester: false, access: false, mode, has_data: ["habits", "habit_settings", "habit_xp_accounts", "habit_xp_awards", "habit_xp_rewards", "habit_devices"].some((t) => (db[t] || []).some((r) => r.user_id === who)) } : { signed_in: true, tester: false, access: false, mode };
     const tz = tzOf[who];
     return { signed_in: true, tester: true, access: true, mode, push_enabled: !!o.pushEnabled, rewards_enabled: o.rewardsEnabled !== false,
       settings: tz ? { time_zone: tz, reminders_paused: false, show_names: false } : null, today: tz ? cx.today : null, log_max: tz ? cx.logMax : null, tz_locked_until: lockFor(who) };

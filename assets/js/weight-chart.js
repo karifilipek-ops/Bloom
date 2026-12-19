@@ -126,8 +126,10 @@
     }
     return d;
   }
-  // opts.future (optional, the predictions chart): { perDay, horizon, marks: [{v, days, goal}], away, todayLabel, endLabel }
-  // in display units; the x axis then runs past today and the trend continues as a dashed line.
+  // opts.future (optional, the predictions chart): { perDay, horizon, startOffset, marks: [{v, days, goal}], away, todayLabel, endLabel }
+  // in display units; the x axis then runs past today and the trend continues as a dashed line. The days end at the
+  // last weigh-in, startOffset days before today: the projection starts there, 'Today' sits startOffset days on, and
+  // each mark's days (and the horizon) count from today.
   function drawTrend(host, o) {
     host.innerHTML = "";
     host.classList.add("wc");
@@ -137,22 +139,23 @@
     var conv = o.conv, n = days.length, id = "wcz" + (++uid), u = o.unitLabel ? " " + o.unitLabel : "";
     var padL = u ? 60 : 42, padR = 6, padT = 14, padB = 30;
     var fu = o.future || null, F = fu ? Math.max(7, Math.round(fu.horizon || 30)) : 0, nowV = conv(days[n - 1].smoothed);
+    var so = fu ? Math.max(0, Math.round(fu.startOffset || 0)) : 0, todayI = n - 1 + so;   // the last weigh-in -> today
     if (fu) padR = 12;
     var tl = !fu && o.tail && n > 1 ? o.tail : null, TT = tl ? Math.max(1, (n - 1) * 0.18) : 0;
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
     if (tl) vals.push(nowV + tl.perDay * TT);
-    if (fu) { vals.push(nowV + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
+    if (fu) { vals.push(nowV + fu.perDay * (so + F)); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
     var pad = (hi - lo) * (fu ? 0.2 : 0.06); lo -= pad; hi += pad;          // headroom for the labels
-    var last = n - 1 + F + TT, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
+    var last = n - 1 + so + F + TT, plotW = W - padL - padR, pastW = fu ? plotW * Math.max(0.32, (n - 1) / Math.max(1, last)) : plotW;
     // With a future the past gets a fixed share of the width and the future the rest (two scales, split at Today),
     // so a far-off goal never squeezes the recent days.
     function X(i) {
       if (last === 0) return (padL + W - padR) / 2;
       if (!fu) return padL + plotW * i / last;
-      return i <= n - 1 ? padL + pastW * i / Math.max(1, n - 1) : padL + pastW + (plotW - pastW) * (i - (n - 1)) / F;
+      return i <= n - 1 ? padL + pastW * i / Math.max(1, n - 1) : padL + pastW + (plotW - pastW) * (i - (n - 1)) / (so + F);
     }
     function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
@@ -197,9 +200,9 @@
       yl.textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
       ylab.push([yl, Y(t), Math.round(t / step) % 2 !== 0]);
     }
-    var ticks = fu ? [0, n - 1, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
-    var tickLabel = function (i) { return fu && i === n - 1 ? fu.todayLabel : fu && i === last ? fu.endLabel : o.fmtDay(days[i].date); };
-    if (fu) el("rect", { x: X(n - 1), y: padT, width: X(last) - X(n - 1), height: H - padT - padB, class: "wc-future" }, pl);
+    var ticks = fu ? [0, todayI, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
+    var tickLabel = function (i) { return fu && i === todayI ? fu.todayLabel : fu && i === last ? fu.endLabel : o.fmtDay(days[i].date); };
+    if (fu) el("rect", { x: X(todayI), y: padT, width: X(last) - X(todayI), height: H - padT - padB, class: "wc-future" }, pl);
     var gx = el("g", {}, svg);
     ticks.forEach(function (i, k) {
       el("line", { x1: X(i), x2: X(i), y1: padT, y2: H - padB, class: "wc-grid wc-vgrid" }, pl);
@@ -241,10 +244,13 @@
     // matches this line point by point (members.js)
     el("path", { d: curve, class: "wc-trend2", "data-pts": JSON.stringify(days.map(function (d, i) { return [d.date, +X(i).toFixed(1), +Y(conv(d.smoothed)).toFixed(1)]; })), "data-base": H - padB }, pl);
     if (fu) {                                            // the trend carried forward at the current pace
-      el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(nowV + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, pl);
+      // data-proj: the line's two ends as [date, value] (display unit, 0.1), so the drawn values can be read back
+      var v1 = nowV + fu.perDay * (so + F), r1 = function (v) { return Math.round(v * 10) / 10; };
+      el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(v1), class: "wc-proj" + (fu.away ? " wc-away" : ""),
+        "data-proj": JSON.stringify([[days[n - 1].date, r1(nowV)], [addDays(days[n - 1].date, so + F), r1(v1)]]) }, pl);
       (fu.marks || []).forEach(function (m) {
         if (m.days > F) return;
-        var x = X(n - 1 + m.days), y = Y(m.v);
+        var x = X(todayI + m.days), y = Y(m.v);
         if (m.goal) { el("line", { x1: x, x2: x, y1: y, y2: y - 20, class: "wc-pole" }, pl); el("path", { d: "M" + x + " " + (y - 20) + "l11 4.5l-11 4.5z", class: "wc-flag" }, pl); }
         el("circle", { cx: x, cy: y, r: m.goal ? 5 : 4, class: m.goal ? "wc-goal" : "wc-mark" }, pl);
         if (m.label) {                                    // the predicted weight in a small chip on the free side of the line
@@ -385,6 +391,10 @@
     el("circle", { cx: X(0), cy: Y(now), r: 4.5, class: "wp-now" }, svg);
   }
 
+  function addDays(iso, k) {                              // "YYYY-MM-DD" + k days, on the calendar (no clocks)
+    var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   window.BMWeightChart = { draw: draw, drawTrend: drawTrend, drawProjection: drawProjection };

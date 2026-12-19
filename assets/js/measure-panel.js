@@ -133,12 +133,13 @@
     var sided = field(kind) && field(kind).sided;
     return S.rows.filter(function (r) { return r.kind === kind && r.measured_on === date && (!sided || (r.side || null) === (side || null)); })[0] || null;
   }
+  // a value and its unit never break apart (\u00a0, a no-break space)
   function lastText(f) {
     var same = onDate(f.kind, S.date, f.sided ? S.pref.side : null);
-    if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + " " + S.pref.unit + ". Saving replaces it.";
-    if (same) return "This date already has a " + f.label.toLowerCase() + " reading taken " + (B.wayLabel(same) || "another way") + ". Saving replaces it.";
+    if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + "\u00a0" + S.pref.unit + ". Saving replaces it.";
+    if (same) { var lb = f.label.toLowerCase(); return "This date already has " + (/^[aeiou]/.test(lb) ? "an " : "a ") + lb + " reading " + (same.method ? "taken a different way" : "with no method recorded") + ". Saving replaces it."; }
     var l = last(f.kind);
-    return l ? "Last: " + B.fmt(shown(l)) + " " + S.pref.unit + " · " + day(l.measured_on) : "No reading yet";
+    return l ? "Last: " + B.fmt(shown(l)) + "\u00a0" + S.pref.unit + " · " + day(l.measured_on) : "No reading yet";
   }
   function refreshLast() {
     S.pref.fields.forEach(function (k) { var el = dlg.querySelector('[data-last="' + k + '"]'); if (el) el.textContent = lastText(field(k)); });
@@ -178,8 +179,13 @@
         '<span class="ms-u" aria-hidden="true">' + S.pref.unit + '</span><button type="button" class="ms-q" data-act="help" data-k="' + k + '" data-v="' + k + '" aria-expanded="' + !!S.helpOpen[k] + '" aria-label="How to measure ' + esc(f.label) + '">?</button></div>' +
         (S.helpOpen[k] ? '<p class="ms-help">' + esc(f.help) + (f.sided ? " Always the same side: " + S.pref.side + "." : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
-    h += (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
-      '<button type="submit" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></form>";
+    // A19 (the Save-only bar): Save sits in a bar at the end of the form, kept in view at the bottom of the sheet while
+    // the rows scroll (sticky), the way the upload sheet's Save bar is. The bar holds only Save, with its error or
+    // status line above it when there is one. Being the form's last child, Save comes right after the last field (and
+    // its help) in the keyboard order and Enter in a field still saves. History, Choose measurements, How to measure and
+    // the privacy note stay in the scrolling area under the form.
+    h += '<div class="ms-bar">' + (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
+      '<button type="submit" class="btn pf-log ms-save"' + (S.saving ? " disabled" : "") + ">" + (S.saving ? "Saving&hellip;" : "Save measurements") + "</button></div></form>";
     h += '<p class="ms-foot"><button type="button" class="ms-link" data-act="history">History</button><button type="button" class="ms-link" data-act="choose">Choose measurements</button>' +
       (S.pref.intro && !S.tipsOpen ? '<button type="button" class="ms-link" data-act="tips">How to measure</button>' : "") + "</p>" +
       '<p class="pf-note ms-private">Private to your account. Never used for analytics or ads.</p>';   // F10

@@ -12,7 +12,7 @@
 const { chromium } = require("playwright");
 const { member } = require("./members-harness");
 const { hitbox, targets48 } = require("./lib/hitbox");
-const PT = require("./lib/pending").pendingTracker((c, m) => ok(c, m));   // controls waiting on approval A3b, with a stale check
+const PT = require("./lib/pending").pendingTracker((c, m) => ok(c, m), "signin");   // controls waiting on approval A3b, with a stale check
 const { axe } = require("./lib/axe");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -526,6 +526,47 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const t = await toastAfter(p, 2500);
     ok(!t, "a bm.oauth error older than 10 minutes is dropped, not shown (" + t + ")");
     ok((await p.evaluate(() => sessionStorage.getItem("bm.oauth"))) === null, "and removed from sessionStorage");
+    await m.ctx.close();
+  }
+
+  // ---------- 15. the sign-in component with its email form (assets/js/signin.js) is fetched only where a sign-in component mounts; a failed load says so ----------
+  console.log("Email form: loaded only where sign-in is drawn");
+  {
+    const m = await member(b, { width: 390, seed: "established" }); const p = m.page;
+    const got = []; p.on("request", (r) => { if (/\/assets\/js\/signin\.js/.test(r.url())) got.push(r.url()); });
+    for (const u of [CALC, "/profile/", "/trending-weight-tracker/"]) { await p.goto(BASE + u); await sleep(2500); }
+    ok(got.length === 0 && await p.evaluate(() => !!window.BMAuth.user() && !window.BMSignIn && !document.querySelector(".bm-signin")), "signed in: a calculator, /profile/ and the tracker draw no sign-in and never request signin.js (" + got.length + ")");
+    await m.ctx.close();
+  }
+  {
+    const m = await visit(b, { ua: UA.chrome }); const p = m.page;
+    const got = []; p.on("request", (r) => { if (/\/assets\/js\/signin\.js/.test(r.url())) got.push(r.url()); });
+    await settle(p, BASE + "/profile/", ".pf-signin .bm-signin"); await sleep(600);
+    ok(got.length === 1 && await p.evaluate(() => document.querySelectorAll(".bm-signin").length >= 2 && !document.querySelector(".bm-si-input")), "signed out: the menu and the /profile/ panel (form closed) fetch signin.js once between them (" + got.length + ")");
+    await p.click('.pf-signin [data-si="open"]');
+    ok(!!(await p.$(".pf-signin input[type=email]")) && await p.evaluate(() => document.activeElement && document.activeElement.matches(".pf-signin input[type=email]")) && got.length === 1, "'Continue with email' then shows the email field at once, focused, with no second request (" + got.length + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  for (const who of ["chrome", "instagram"]) {
+    const m = await visit(b, { ua: UA[who] }); const p = m.page;
+    await p.addInitScript(() => { window.__rep = []; window.BMReport = (area, d) => window.__rep.push({ area, d }); });
+    let n = 0; await p.route("**/assets/js/signin.js*", (r) => { n++; return r.abort("internetdisconnected"); });
+    await settle(p, BASE + "/profile/", ".pf-signin .bm-signin");
+    if (who === "chrome") await p.click('.pf-signin [data-si="open"]');
+    await p.waitForFunction(() => { const e = document.querySelector(".pf-signin .bm-si-err"); return e && e.textContent.trim(); }, null, { timeout: 8000 }).catch(() => {});
+    const shown = await p.evaluate(() => { const e = document.querySelector(".pf-signin .bm-si-err"); return e ? e.textContent.trim() : ""; });
+    ok(shown === "Couldn\u2019t reach Bodymath. Check your connection and try again.", `${who}: signin.js failing to load shows the network line in the form ("${shown}")`);
+    const reps = await p.evaluate(() => window.__rep.filter((r) => r.area === "signin"));
+    ok(reps.length === 1 && reps[0].d.stage === "load" && reps[0].d.status === 0 && !/@/.test(JSON.stringify(reps)), `${who}: one signin report, stage load, status 0 (` + JSON.stringify(reps) + ")");
+    ok(!m.errors.length, `${who}: no page errors ` + m.errors.join("; "));
+    if (who === "chrome") {
+      await p.unroute("**/assets/js/signin.js*");
+      await p.click('.pf-signin [data-si="open"]'); await sleep(300);   // closes the form
+      await p.click('.pf-signin [data-si="open"]');                      // opens it again: retried
+      await p.waitForSelector(".pf-signin input[type=email]", { timeout: 8000 }).catch(() => {});
+      ok(!!(await p.$(".pf-signin input[type=email]")) && n === 2, "chrome: opening the form again retries the load and the email field appears (" + n + " failed tries: on mount, on the first open)");
+    }
     await m.ctx.close();
   }
 

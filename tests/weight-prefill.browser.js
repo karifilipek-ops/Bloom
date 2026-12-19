@@ -129,5 +129,51 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok((await val(p, "weight")) === want, "still signed in, Back to the calculator: " + want);
   ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
 
+  console.log("7. the age cut-off (30 days) and the 'From your … weigh-in' line");
+  const AXE = require("fs").readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+  const label = (k) => { const d = new Date(); d.setDate(d.getDate() - k); d.setHours(12); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };   // month and day: the hint covers 30 days at most
+  const hint = (p, id) => p.evaluate((id) => { const el = document.getElementById(id), d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean), h = document.querySelector(".bm-bwfrom");
+    return { n: document.querySelectorAll(".bm-bwfrom").length, text: h ? h.textContent : null, linked: !!h && d.includes(h.id) && document.getElementById(h.id) === h, dangling: d.filter((x) => !document.getElementById(x)).length, field: !!h && !!h.closest(".field") && h.closest(".field").contains(el) }; }, id);
+  m = await member(b, { seed: seedWith([wl(31, 212.6), wl(40, 214.0)]) }); p = m.page;
+  for (const [path, id] of [["/calorie-calculator-tdee/", "weight"], ["/strength-standards-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]]) {
+    await p.goto(m.BASE + path); await sleep(1600);
+    const h = await hint(p, id);
+    ok((await val(p, id)) === "" && h.n === 0, path + ": latest weigh-in 31 days old: empty, no line (got '" + (await val(p, id)) + "', " + h.n + " lines)");
+  }
+  ok(reads(m).length > 0, "the log was read (the field is empty because of the age, not because nothing ran)");
+  ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
+  m = await member(b, { seed: seedWith([wl(29, 208.8), wl(31, 212.6)]) }); p = m.page;
+  await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1600);
+  let h = await hint(p, "weight");
+  ok((await val(p, "weight")) === "208.8", "latest weigh-in 29 days old: 208.8 (got " + (await val(p, "weight")) + ")");
+  ok(h.n === 1 && h.text === "From your " + label(29) + " weigh-in", "the line under the field: '" + h.text + "' (want 'From your " + label(29) + " weigh-in')");
+  ok(h.linked && h.dangling === 0 && h.field, "the field's aria-describedby points to the line, which sits in the field's own group");
+  await p.addScriptTag({ content: AXE });
+  const ax = await p.evaluate(async () => { if (!document.querySelector(".bm-bwfrom")) return { v: -1, pass: 0, missing: true }; const r = await window.axe.run(document.querySelector(".bm-bwfrom"), { runOnly: { type: "rule", values: ["color-contrast"] } });
+    return { v: r.violations.length, pass: r.passes.reduce((n, x) => n + x.nodes.length, 0), inc: r.incomplete.length, color: getComputedStyle(document.querySelector(".bm-bwfrom")).color }; });
+  ok(ax.v === 0 && ax.pass > 0, "axe: the line passes color-contrast (" + JSON.stringify(ax) + ")");
+  await unit(p, "metric"); await sleep(100); h = await hint(p, "weight");
+  ok((await val(p, "weight")) === r1(208.8 / LB) && h.n === 1 && h.linked, "switching to kg: the value follows and the line stays");
+  await unit(p, "imperial"); await sleep(100);
+  await p.focus("#weight"); await p.keyboard.press("Backspace"); await sleep(100); h = await hint(p, "weight");
+  ok(h.n === 0 && h.dangling === 0 && (await p.$eval("#weight", (e) => e.getAttribute("aria-describedby"))) === null, "the first edit removes the line and its aria-describedby");
+  await p.keyboard.type("5"); await sleep(100);
+  ok((await hint(p, "weight")).n === 0, "typing more: no line comes back");
+  await p.goto(m.BASE + "/muscle-gain-potential-calculator/"); await sleep(1600); h = await hint(p, "weight");
+  ok((await val(p, "weight")) === "208.8" && h.n === 1 && h.linked && h.field, "a field without a stepper (muscle gain) gets the line too");
+  await p.goto(m.BASE + "/strength-standards-calculator/"); await sleep(1600);
+  await p.click('.stepper .st-b[data-dir="1"]'); await sleep(100); h = await hint(p, "bw");
+  ok((await val(p, "bw")) === "209.8" && h.n === 0, "a stepper tap counts as an edit: 209.8, no line (got " + (await val(p, "bw")) + ", " + h.n + ")");
+  await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1600);
+  ok((await hint(p, "weight")).n === 1, "protein: the line is there before signing out");
+  await p.evaluate(() => window.BMAuth.signOut()); await sleep(800); h = await hint(p, "weight");
+  ok((await val(p, "weight")) === "" && h.n === 0 && h.dangling === 0, "signing out clears the weigh-in and its line");
+  ok(writes(m).length === 0, "nothing was written to the weight log");
+  ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
+  m = await member(b, { seed: seedWith([wl(30, 207.0)]) }); p = m.page;
+  await p.goto(m.BASE + "/creatine-calculator/"); await sleep(1600);
+  ok((await val(p, "weight")) === "207" && (await hint(p, "weight")).text === "From your " + label(30) + " weigh-in", "exactly 30 days old still fills, with its line");
+  await m.ctx.close();
+
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0; await b.close();
 })();

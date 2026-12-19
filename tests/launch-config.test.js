@@ -125,6 +125,12 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
   const p = read("assets/js/profile.js");
   ok(/from\("saved_results"\)\.select\("id, calculator, inputs, results, calculated_at"\)\.order\("calculated_at", \{ ascending: false \}\)\.range\(0, SAVED_CAP - 1\)/.test(p) && /SAVED_CAP = 1000\b/.test(p),
     "assets/js/profile.js: saved results (capped at 1,000 by the database) are read with .range(0, 999)");
+  // the 'latest 1,000' note follows whether the last read came back full, not how many rows are left after deletes,
+  // and a delete from a full window reads it again (refillSaved) with the same query
+  ok(/if \(data\.full\) h \+= '<p class="mb-note pf-capnote"/.test(p) && !/data\.rows\.length >= SAVED_CAP\) h \+=/.test(p),
+    "assets/js/profile.js: the cap note shows while the last saved-results read was full (data.full), not by the rows left after a delete");
+  ok((p.match(/if \((?:id\.slice\(0, 1\) === "r" && )?data\.full\) refillSaved\(\)/g) || []).length === 2 && /function refillSaved\(\) \{[\s\S]{0,200}A\.client\(\)\.then\(readSaved\)/.test(p),
+    "assets/js/profile.js: both saved-result deletes (Saved results and a history sheet) refill a full window with the same read");
 }
 
 console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMErrors, C27): one file, a plain synchronous script before the area scripts on every member page and before every script that uses it");

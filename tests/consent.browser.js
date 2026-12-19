@@ -363,26 +363,27 @@ async function tdeeResult(p, m) {
     await m.ctx.close();
   }
 
-  console.log("13. A full save queue keeps every queued save and says so; the new one isn't queued");
+  console.log("13. A full save queue (P5's rule): the newest 50 are kept, the oldest dropped (a consent-held one too), and it says so");
   {
     const MAXQ = +(/var MAX_QUEUE = (\d+);/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/auth.js"), "utf8")) || [])[1];
     ok(MAXQ > 0, "auth.js has a MAX_QUEUE constant (" + MAXQ + ")");
-    const FULL = "You have " + MAXQ + " results waiting to save. Sign in or try again later to save them before adding more.";
+    const OVERFLOW = "Only your latest " + MAXQ + " unsaved results are kept on this device.";
     const m = await member(b, { consent: false, seed: noProfile, signedIn: false }); const p = m.page;
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200);
+    // the oldest is held back for consent (blocked: "consent"): it counts toward the 50 like any other
     const ids = await p.evaluate((n) => {
       const rows = []; for (let i = 0; i < n; i++) rows.push({ client_id: "old-" + i, calculator: "tdee", inputs: { weight: 150 + i }, results: {}, calculated_at: new Date(Date.now() - 1e6 + i).toISOString() });
+      rows[0].blocked = "consent";
       localStorage.setItem("bm.saveQueue", JSON.stringify(rows)); return rows.map((r) => r.client_id);
     }, MAXQ);
     await tdeeResult(p, m);
-    await p.click(".bm-save [data-act=save]"); await sleep(1200);
-    const q = await queued(p);
-    ok(q.length === MAXQ && ids.every((id, i) => q[i] && q[i].client_id === id), "all " + MAXQ + " queued saves are still there, in order (" + q.length + ")");
+    await p.click(".bm-save [data-act=save]");
+    await p.waitForSelector(".bm-toast.on", { timeout: 10000 }).catch(() => {});
+    const q = await queued(p), toastTxt = await p.$eval(".bm-toast.on", (e) => e.textContent).catch(() => "");
     const cid = await p.evaluate(() => document.querySelector(".bm-save").dataset.cid);
-    ok(!!cid && !q.some((x) => x.client_id === cid), "the new save is not queued");
-    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.close(); }); await sleep(300);
-    const card = (await p.textContent(".bm-save")).replace(/\s+/g, " ");
-    ok(card.includes(FULL), "the card says: " + FULL + " (" + card.trim() + ")");
+    ok(q.length === MAXQ && ids.slice(1).every((id, i) => q[i] && q[i].client_id === id), "the newest " + MAXQ + " are kept in order; the oldest (held back for consent) is dropped (" + q.length + ", first " + (q[0] && q[0].client_id) + ")");
+    ok(!!cid && q.length && q[q.length - 1].client_id === cid, "the new save is queued, last");
+    ok(toastTxt === OVERFLOW, "the toast says: " + OVERFLOW + " ('" + toastTxt + "')");
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }

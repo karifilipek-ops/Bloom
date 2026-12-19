@@ -384,49 +384,106 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 
 ## Auth steps (P1)
 
-Reserved for P1 (sign-in): the production Auth configuration in full (providers, templates, OTP settings, the email
-provider and its DNS records), with the checklist IDs S1 to S8. Phase 4 is the tick list that points here.
+Sign-in is Google plus a 6-digit email code (`BMAuth.emailCode` in `assets/js/auth.js` asks Supabase for a code with
+`shouldCreateUser` and never sends a link). The two email templates live in `supabase/production/email-templates/`. Do
+every Supabase step on **staging first**, then production. Phase 4 is the production tick list; these are the full
+steps behind it. Nothing here is done by the session; Tony types every value and never pastes one into the chat.
+
+Order: steps 1 and 2, then 3 and 4 on staging, then 13 (T1), then 3 to 12 on production before the launch merge (L11),
+then 14 (T8) within 15 minutes of it.
+
+1. **[S1]** Owner: Tony. Choose the email provider (Postmark or Resend) on a paid plan whose daily quota is above 24 times the D12 hourly rate or the expected daily sign-ups, whichever is smaller, and accept its data processing agreement. Pass: the plan, its daily quota and its monthly cost are sent to the session for `docs/data-inventory.md`.
+2. **[S2]** Owner: Tony. Add bodymath.io and the sender `no-reply@bodymath.io` in the provider, then copy its SPF, DKIM and DMARC records into DNS. Pass: the provider shows the domain as verified, and a received code email shows `DMARC: PASS` in Gmail's "Show original".
+3. **[S3]** Owner: Tony. Supabase > Authentication > Emails > SMTP Settings, on staging AND production: custom SMTP on, sender `no-reply@bodymath.io`, sender name `Bodymath`, the provider's host, port, user and password. Pass: step 4's email test works on both projects.
+4. **[S4]** Owner: Tony. Supabase > Authentication > Emails > Templates, on staging AND production: paste `supabase/production/email-templates/confirm-signup.html` into "Confirm signup" and `supabase/production/email-templates/magic-link.html` into "Magic Link" (the subject is in each file's top comment). Both send `{{ .Token }}` only, never `{{ .ConfirmationURL }}`. Then set the email OTP expiry to 600 seconds and the OTP length 6 (6 digits). Pass: a brand-new address AND an existing address each get a 6-digit code with no link, in the inbox (not spam), within 60 seconds, at Gmail, iCloud and Outlook.
+5. **[S5, D12]** Owner: Tony. Supabase > Authentication > Rate Limits (production, the same on staging): "Rate limit for sending emails" at the D12 answer (D12-A: 1,000 per hour), keeping the 60-second wait per address; "Rate limit for token verifications" at the default or lower. Pass: the dashboard shows these values (screenshot kept with this runbook's check log).
+6. **[S6, D13]** Owner: Tony. Production Auth hardening: "Secure email change" on, JWT expiry 3600 seconds, CAPTCHA per D13 (D13-A: off). The exact rows are in "Hardening (P8)". Pass: each value matches (screenshot).
+7. **[S7]** Owner: Tony. Google Cloud Console > APIs & Services: consent screen app name **Bodymath**, the logo, authorized domain bodymath.io, privacy URL https://www.bodymath.io/privacy/ and terms URL https://www.bodymath.io/terms/; publishing status **In production**; the site's OAuth client has redirect URI `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/callback` and JavaScript origin `https://www.bodymath.io`. Submit brand verification once the early privacy page is live. Pass: after the launch, a Google account NOT on the test-user list signs in on https://www.bodymath.io and the account chooser says "Bodymath", not the supabase.co address.
+8. **[S8]** Owner: Tony. Supabase > Authentication > URL Configuration. Production: Site URL `https://www.bodymath.io`; Redirect URLs exactly `https://www.bodymath.io/**` and `https://bodymath.io/**` (remove the vercel.app alias, localhost and preview wildcards). Staging: the preview host pattern. Pass: production lists only those two redirect URLs; staging sign-in works from the preview URL; after the launch, a sign-in started on the bare bodymath.io address of a calculator ends signed in on www with the result saved.
+9. **[D11]** Owner: Tony. No Sign in with Apple at launch (D11-A). Pass: Supabase > Authentication > Sign In / Providers shows the Apple provider off.
+10. **[S7]** Owner: Tony. Google provider in Supabase (production): enabled with the OAuth client ID and secret from step 7 (typed into Supabase only). Pass: `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/settings?apikey=<the publishable key in assets/js/auth.js>` shows `"google": true` (checked again in Phase 8).
+11. **[S4]** Owner: Tony. Email provider in Supabase (production) enabled, so the code from step 4 can be sent. Pass: the same settings URL shows `"email": true`.
+12. **[S3, S4]** Owner: session, after Tony's staging pass. The Habits sign-in moves to the same email codes (`BMAuth.emailCode`) only after steps 3 and 4 pass on staging. Pass: steps 3 and 4 are ticked for staging before that change is made.
+13. **[T1]** Owner: Tony. Before the production flip, on a staging preview URL with steps 3 and 4 done on staging: iPhone Safari (Google), Instagram on iOS (email code), Android Chrome (Google), TikTok on Android (email code). Calculate, Save, sign in. Pass: Google is hidden inside Instagram and TikTok; the code arrives within 60 seconds; switching to Mail and back keeps the code screen; the saved result appears on /profile/; all four lines PASS with screenshots sent.
+14. **[T8]** Owner: Tony. Right after the flip (part of L12): repeat step 13 on https://www.bodymath.io with one in-app browser and one normal browser. Pass: the same checks as step 13 hold on production, and Supabase > Logs (Auth) shows no errors for those sign-ins.
 
 ## Sign-up policy (P2)
 
-Reserved for P2. Launch policy (D8-A): open sign-up for everyone; abuse is handled by the Auth rate limits (Phase 4
-step 3) and the kill switch, Supabase > Authentication > "Allow new users to sign up". The kill switch keeps existing
-accounts signing in; P2 adds the exact steps and the "sign-ups paused" check.
+Launch policy (D8-A): **open sign-up for everyone**. The invite gate (the staging overlay that asks `member_me`) is
+staging only: production has no invite list and the live site never calls it. Abuse is handled first by the Auth rate
+limits ("Auth steps (P1)" step 5), then by the kill switch below. The Rollback plan points here.
+
+1. **[D8]** Owner: Tony. Confirm the launch policy. Pass: the decision log in "Turning it on for the public (P10)" reads D8-A, and after the flip `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/settings?apikey=<publishable key>` shows `"disable_signup": false`.
+2. **[D8]** Owner: Tony. The kill switch, used only when sign-up abuse appears: Supabase production > Authentication > Sign In / Providers > **"Allow new users to sign up" OFF**. Existing accounts keep signing in and keep their data. A brand-new person sees "New sign-ups are paused right now. The calculators are still free, and your result is kept on this device." (the copy in `assets/js/auth.js`, for both Google and the email code). Pass: the settings URL shows `"disable_signup": true`, a new email address gets the paused copy instead of a code, and an existing account still signs in.
+3. **[D8]** Owner: Tony. Turning sign-up back on: the same toggle ON. Pass: the settings URL shows `"disable_signup": false` and a new email address receives a code.
+4. **[S11]** Owner: Tony. Practise steps 2 and 3 on staging once before the launch. Pass: with the toggle off, a brand-new Google account and a new email address both show the paused copy and an existing account still signs in; with it back on, sign-up works again. The date is recorded in the Go log.
 
 ## Deletion requests by email (P7, D27-A)
 
 For people who ask by email to have their account and data deleted (for example because they can no longer sign in).
 The in-app "Delete account" in Settings stays the first choice; this process covers everyone else. P7 may extend it.
 
-1. A request arrives at the privacy contact address shown on the privacy page. Tony logs the date received in his own
-   private tracker (never in this public repo, never with the person's email address in a commit or issue).
-2. Check it is the account holder: act only on a request sent from, or confirmed by a reply from, the email address the
-   account signs in with. If the person can still sign in, reply with the in-app route (Profile > Settings > Delete
-   account) instead.
-3. Find the account: Supabase production > Authentication > Users, search by that email address. No account: reply
-   that no account uses that address, and stop.
-4. Note its user id (the ID column), then delete it: Authentication > Users > the account > Delete user. Every row
-   that belongs to it is deleted with it (cascade). Its progress photos are removed from Storage by the daily photo
-   sweep within 24 hours.
-5. Check, in the SQL Editor (read only), with the user id in place of `<uid>`. Pass: every `rows_left` is 0.
+1. **[D27]** Owner: Tony. A request arrives at the privacy contact address shown on the privacy page. Tony logs the date received in his own private tracker (never in this public repo, never with the person's email address in a commit or issue). Pass: the received date is in the private tracker.
+2. **[D27]** Owner: Tony. Check it is the account holder: act only on a request sent from, or confirmed by a reply from, the email address the account signs in with (the email shown for it in Authentication > Users). If the person can still sign in, reply with the in-app route (Profile > Settings > Delete account) instead. Pass: the sender matches the account's email in Authentication > Users, or a reply from that address confirmed it.
+3. **[D27]** Owner: Tony. Find the account: Supabase production > Authentication > Users, search by that email address. No account: reply that no account uses that address, and stop. Pass: exactly one account is found, or the no-account reply was sent.
+4. **[D27]** Owner: Tony. Note its user id (the ID column), then delete it: Authentication > Users > the account > Delete user. Every row that belongs to it is deleted with it (cascade; on staging a trigger also removes its invitation). Its progress photos are removed from Storage by the daily photo sweep within 24 hours, or at once: Storage > progress-photos > the folder named with the user id > select all > Delete. Pass: the account is no longer listed in Authentication > Users.
+5. **[D27]** Owner: Tony. Check, in the SQL Editor (read only), with the user id in place of `<uid>`. Pass: every `rows_left` is 0.
    ```
    select c.table_name, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from public.%I where user_id = %L', c.table_name, '<uid>'), false, true, '')))[1]::text as rows_left
    from information_schema.columns c where c.table_schema = 'public' and c.column_name = 'user_id' order by 1;
    ```
    The next day: `select count(*) from storage.objects where bucket_id = 'progress-photos' and (storage.foldername(name))[1] = '<uid>';` Pass: 0.
-6. Analytics: under D23-A the pseudonymous analytics data is kept, as the privacy page says; nothing to do.
-7. Reply to the person that the account and its data are deleted, within the deadline the privacy page states, and
-   record the completion date in the private tracker.
+6. **[D27]** Owner: Tony. Analytics: under D23-A the pseudonymous analytics data is kept, as the privacy page says; nothing to do. Pass: nothing was sent to the analytics provider.
+7. **[D27]** Owner: Tony. Reply to the person that the account and its data are deleted, within the deadline the privacy page states: at most 30 days (GDPR) and 45 days (US state health-data laws), so aim for 30. Pass: the reply is sent within 30 days of the received date.
+8. **[D27]** Owner: Tony. Record the completion as one dated line with no personal data (for example "2027-01-05 emailed deletion request completed"), in the private tracker, never with the email address or user id. Pass: the line exists and holds only the date and the outcome.
 
 ## Hardening (P8)
 
-Reserved for P8: the database and Auth hardening checks (Security Advisor, the client function allowlist in
-`verify_production.sql`, Auth settings in S6) and the member-path header rules, with their pass checks.
+The database and Auth hardening checks for the profile area. Supabase Dashboard, **production** project (apply the
+same Auth values on staging). Tick each line and keep a screenshot. The member-path header rules are checked by
+`tests/headers.test.js` in CI and live by Phase 7 step 5.
+
+1. **[S4]** Owner: Tony. Authentication > Emails: email OTP expiry **600** seconds and OTP length **6**. Pass: the dashboard shows 600 and 6.
+2. **[S5, D12]** Owner: Tony. Authentication > Rate Limits: "Rate limit for sending emails" **1,000 per hour** (D12-A) with the **60-second** wait per address kept; "Rate limit for token verifications" at the default or lower. Pass: the dashboard shows 1,000 per hour and 60 seconds, and the verification limit is at or below the default.
+3. **[S6]** Owner: Tony. Authentication > Emails (or Sign In / Providers > Email): "Secure email change" **on**. Pass: the toggle is on.
+4. **[S6]** Owner: Tony. Authentication > Sessions (JWT settings): JWT expiry **3600** seconds (the default). Pass: the dashboard shows 3600.
+5. **[S6, D13]** Owner: Tony. Authentication > Attack Protection: CAPTCHA **off** (D13-A). Turn it on only if abuse appears after the rate limits; Turnstile would first need a privacy policy update. Pass: the toggle is off, or on with the privacy update recorded in the Go log.
+6. **[L7.7]** Owner: Tony, session compares. `supabase/ops/verify_production.sql` after the migrations (Phase 3 step 10). Its rows include RLS and own-rows policies on every member table, no `anon` access to them, `delete_my_account` callable by `authenticated` only, the saved-results cap trigger, pinned `search_path` on every function, and "authenticated can call only the client_functions list". Pass: every row reads ok = true, pasted into the Production check log.
+7. **[L7.7]** Owner: Tony. Database > Advisors > Security Advisor (Phase 3 step 11). Pass: no ERROR findings and no `function_search_path_mutable` for the new functions; any WARN finding is fixed or noted in the Facts table.
 
 ## Turning it on for the public (P10)
 
-Reserved for P10: the public-launch checks that belong to P10 (the live smoke cases, sitemap and noindex choices, and
-the post-flip journeys), each tagged with its checklist ID.
+The profile area's part of the public launch. The phases above are the order of work; this section adds the
+profile checks to them and does not repeat their steps. Accounts launch without Photos, measurements and Habits on
+(Habits stays `off` in the database until the "Habits rollout" section opens it).
+
+1. **[D1]** Owner: Tony. The pre-launch validation approach (D1-A): no URL override on the live site (the old accounts URL parameter does nothing there), member testing on the staging preview, and Claude's live smoke right after the flip with the rollback ready. Pass: D1 is recorded in the decision log below before the main hotfix is opened.
+2. **[L6]** Owner: session prepares, Tony confirms. Phase 0's gates, plus: the profile parts (sign-in, sign-up policy, profile page, editing, saving results, settings and sign-out, account deletion, database security, privacy and legal) are graded A on staging. Pass: the re-grade report linked in the Go log lists each of them as A, or "A pending Tony" with a step of L7 or later.
+3. **[T1]** Owner: Tony. "Auth steps (P1)" step 13 has passed on staging. Pass: all four T1 lines PASS with screenshots, recorded before Phase 3.
+4. **[L7]** Owner: Tony. Phase 3's `supabase db push` applies the profile migrations with the rest, including `supabase/migrations/20261218000000_limits.sql` (the saved-results cap and text limits), `20261219000000_weight_log_guards.sql` and `20261220001000_delete_my_account_v3.sql`. Pass: `select version from supabase_migrations.schema_migrations where version in ('20261218000000','20261219000000','20261220001000')` returns three rows, and "Hardening (P8)" steps 6 and 7 pass.
+5. **[L8.1]** Owner: Tony. Phase 4 with "Auth steps (P1)" steps 3 to 11 and "Sign-up policy (P2)" step 1 done on production. Pass: every one of those steps is ticked.
+6. **[L11]** Owner: session prepares, Tony approves. The launch PR (Phase 7 step 1) holds, for the profile area: `ACCOUNTS_LIVE = true` in `assets/js/layout.js`; the bodymath.io redirects for `/profile` and `/trending-weight-tracker` deleted from `vercel.json` (all of them, on the live hosts; the alias 308 to www stays first); PRODUCT.md and README moved from "held behind the launch switch" to live (A15, with the diff sent to Tony first). Pass: `node tests/launch-switch.test.mjs` is green on the launch PR head (it fails on a half-flipped switch), and so is the `browser (launch)` job, which runs the accounts-only production-mode case for both sign-in methods.
+7. **[L12]** Owner: session. Within 15 minutes of the merge: `node tests/live-smoke.browser.js` (Phase 8 step 1). In post-launch mode it also checks that /profile/ answers 200 with the sign-in panel, the account menu shows Google and "Continue with email", /privacy/, /consumer-health-data/ and /terms/ answer 200 and are linked from the signed-out footer on the home page and on a calculator, the console shows no errors, and the old accounts URL parameter changes nothing. Pass: it exits 0 and its first line says `post-launch mode`.
+8. **[L12]** Owner: Tony (or the session if Supabase is reachable from its environment, A14). The auth-settings check: open `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/settings?apikey=<the publishable key in assets/js/auth.js>` in a browser (Phase 8 step 3). Pass: the JSON shows `"google": true`, `"email": true` and `"disable_signup": false` (D8-A); the values are recorded in the Production check log.
+9. **[T8]** Owner: Tony. "Auth steps (P1)" step 14 and Phase 8 step 2 on real phones. Pass: every T8 line works and Supabase > Logs (Auth) shows no errors.
+10. **[L13]** Owner: Tony. Delete a throwaway production account from Settings (Phase 8 step 11). Pass: it lands on the home page with "Your account and all your data were deleted.", the account is gone from Authentication > Users, and the leftover-rows query in "Deletion requests by email (P7, D27-A)" returns 0 for every table.
+
+Rollback: the "Rollback plan" above (Instant Rollback brings back the `/profile/` 307), plus the sign-up kill switch in
+"Sign-up policy (P2)" when the problem is new accounts rather than the code.
+
+Decision log (Tony answered every one "default" on 2026-12-18):
+
+| ID | Answer used | Where it shows up |
+|---|---|---|
+| D1 | A: no accounts URL override; staging preview testing and the live smoke after the flip | step 1; `tests/production-mode.browser.js`, `tests/live-smoke.browser.js` |
+| D2 | A: trainbloom-calculators.vercel.app 308s to https://www.bodymath.io (the first redirect in vercel.json) | `tests/launch-switch.test.mjs` |
+| D8 | A: open sign-up; invite gate staging only; kill switch | "Sign-up policy (P2)" |
+| D16 | A: sign out on this device only | Settings and the account menu |
+| D25 | A: one server endpoint, `POST /api/account/delete` | step 10 |
+| D26 | JSON export ("Download my data"); the photo zip when Photos is on | Settings > Privacy & support |
+| D27 | A: emailed deletion requests handled by hand | "Deletion requests by email (P7, D27-A)" |
+| D28 | A: in-site unsaved-changes sheet and draft restore | Profile editing |
+| D29 | A: 1,000 saved results per account | `20261218000000_limits.sql` |
 
 ## Habits rollout
 

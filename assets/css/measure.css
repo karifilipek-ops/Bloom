@@ -9,11 +9,12 @@
 @keyframes ms-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ms-sheet[open] { animation: none; } }
 
-.ms-h { min-height: 44px; }
+.ms-h { min-height: 48px; }
 .ms-h h2 { flex: 1; }
-.ms-back, .ms-link { min-height: 44px; padding: 0 6px; background: none; border: 0; cursor: pointer; font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; }
+.ms-back, .ms-link { min-width: 48px; min-height: 48px; padding: 0 6px; background: none; border: 0; cursor: pointer; font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; }
 .ms-back { text-decoration: none; padding-left: 0; }
 .pf-x { min-width: 44px; min-height: 44px; }
+.ms-sheet .pf-x { min-width: 48px; min-height: 48px; }   /* the measurement and photo sheets' Close (other profile sheets keep theirs) */
 .ms-back:focus-visible, .ms-link:focus-visible, .ms-q:focus-visible, .ms-item:focus-visible, .ms-seg button:focus-visible, .pf-x:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; border-radius: 8px; }
 .ms-note { margin: 6px 0 12px; font-family: var(--vt); font-size: 18px; line-height: 1.2; color: var(--ink-soft); }
 .ms-loading { margin: 24px 0; }
@@ -28,10 +29,10 @@
 .ms-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; padding-bottom: 12px; border-bottom: 1px solid var(--line, #e1e4f3); }
 .ms-f { display: grid; gap: 4px; min-width: 0; }
 .ms-f > span { font-family: var(--pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-.ms-f input, .ms-f select { min-height: 44px; box-sizing: border-box; width: 100%; padding: 6px 10px; font-family: var(--vt); font-size: 21px; color: var(--pf-ink, #1d1b2e);
+.ms-f input, .ms-f select { min-height: 48px; box-sizing: border-box; width: 100%; padding: 6px 10px; font-family: var(--vt); font-size: 21px; color: var(--pf-ink, #1d1b2e);
   background: #fff; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; }
 .ms-seg { display: inline-grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; overflow: hidden; }
-.ms-seg button { min-width: 52px; min-height: 44px; font-family: var(--vt); font-size: 21px; color: var(--pf-ink, #1d1b2e); background: #fff; border: 0; cursor: pointer; }
+.ms-seg button { min-width: 52px; min-height: 48px; font-family: var(--vt); font-size: 21px; color: var(--pf-ink, #1d1b2e); background: #fff; border: 0; cursor: pointer; }
 .ms-seg button[aria-pressed="true"] { background: var(--pf-ink, #1d1b2e); color: #fff; }
 
 .ms-rows { list-style: none; margin: 0; padding: 0; }
@@ -41,11 +42,11 @@
 .ms-how, .ms-last { font-family: var(--vt); font-size: 16px; line-height: 1.1; color: var(--muted); }
 .ms-last { color: var(--ink-soft); }
 .ms-inwrap { display: flex; align-items: center; gap: 6px; }
-.ms-inwrap input { width: 84px; min-height: 44px; box-sizing: border-box; padding: 6px 8px; text-align: right; font-family: var(--vt); font-size: 24px; color: var(--pf-ink, #1d1b2e);
+.ms-inwrap input { width: 84px; min-height: 48px; box-sizing: border-box; padding: 6px 8px; text-align: right; font-family: var(--vt); font-size: 24px; color: var(--pf-ink, #1d1b2e);
   background: #fff; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; }
 .ms-inwrap input:focus-visible, .ms-f input:focus-visible, .ms-f select:focus-visible, .ms-ent input:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 1px; }
 .ms-u { width: 24px; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
-.ms-q { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--accent-lip, #8c80dc); background: #fff; color: var(--lav-dark); font-family: var(--pixel); font-size: 18px; cursor: pointer; }
+.ms-q { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--accent-lip, #8c80dc); background: #fff; color: var(--lav-dark); font-family: var(--pixel); font-size: 18px; cursor: pointer; }
 .ms-q[aria-expanded="true"] { background: var(--lav-soft, #eeedfc); }
 .ms-help { grid-column: 1 / -1; margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--lav-soft, #eeedfc); font-family: var(--vt); font-size: 18px; line-height: 1.2; color: var(--pf-ink, #1d1b2e); }
 .ms-save { margin-top: 16px; }
@@ -57,13 +58,13 @@
 .ms-askb { display: flex; gap: 10px; align-items: center; }
 
 .ms-pick { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ms-check { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--line, #e1e4f3); border-radius: 12px; cursor: pointer; }
+.ms-check { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--line, #e1e4f3); border-radius: 12px; cursor: pointer; }
 .ms-check input, .ms-radio input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--pf-ink, #1d1b2e); }
 .ms-check b { display: block; font-family: var(--vt); font-weight: 400; font-size: 21px; color: var(--pf-ink, #1d1b2e); }
 .ms-check small { font-family: var(--vt); font-size: 16px; color: var(--muted); }
 .ms-sides { border: 0; margin: 14px 0; padding: 0; }
 .ms-sides legend { font-family: var(--pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
-.ms-radio { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 18px; font-family: var(--vt); font-size: 21px; cursor: pointer; }
+.ms-radio { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-right: 18px; font-family: var(--vt); font-size: 21px; cursor: pointer; }
 
 .ms-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .ms-item { width: 100%; min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; text-align: left; cursor: pointer;
@@ -89,21 +90,36 @@
 .ms-acts { display: flex; }
 .ms-ent .ms-link { font-size: 18px; }
 .ms-editform { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ms-editform input { width: 84px; min-height: 44px; box-sizing: border-box; padding: 4px 8px; text-align: right; font-family: var(--vt); font-size: 22px; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; }
-.ms-sm { min-height: 44px; padding: 4px 14px; font-size: 18px; }
+.ms-editform input { width: 84px; min-height: 48px; box-sizing: border-box; padding: 4px 8px; text-align: right; font-family: var(--vt); font-size: 22px; border: 2px solid var(--pf-ink, #1d1b2e); border-radius: 10px; }
+.ms-sm { min-height: 48px; padding: 4px 14px; font-size: 18px; }
 .ms-confirm { grid-template-columns: 1fr auto auto !important; background: var(--lav-soft, #eeedfc); padding: 0 8px; }
 .ms-d { color: var(--ink-soft); }
+
+.ms-csv { min-height: 48px; }   /* Download CSV (F9) */
 
 /* profile: the two entry buttons under "Log today's weight" */
 .pf-more2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -8px; }
 .pf-more2 .btn { width: 100%; min-height: 48px; font-size: 19px; padding: 10px 8px 8px; background: var(--paper, #fff); }
 .pf-more2 .btn { color: var(--pf-ink, #1d1b2e); text-shadow: none; text-align: center; }
 .pf-more2 .btn { display: flex; align-items: center; justify-content: center; }
-/* the save button stays in reach while scrolling a long form */
-.ms-log .ms-save { position: sticky; bottom: 0; z-index: 1; }
+/* A19: the Save bar. One look for both sheets: a hairline over the sheet's full width, 12px, Save (with its error or
+   status line above it), and the sheet's 18px bottom edge under it. The photo upload sheet's bar sits under its
+   scrolling list (the sheet is a column: list, then bar). The measurements log's bar is the form's last child, sticky at
+   the bottom of the scrolling sheet, so Save follows the last field in the keyboard order and the links under the form
+   scroll with it; at the end of the scroll the bar rests above them. */
+.ms-sheet[open]:has(> .ms-bar) { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; padding-left: 0; padding-right: 0; }
+.ms-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px 4px; }
+.ms-bar { flex: none; padding: 12px 18px 0; border-top: 1px solid var(--line, #e1e4f3); }
+.ms-bar .pf-err, .ms-bar .ms-status { margin: 0 0 8px; line-height: 1.2; }   /* a two-line message keeps the bar short */
+.ms-bar .btn:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; }   /* Save's focus ring, as on the sheet's other controls */
+.ms-bar .ms-save { margin-top: 0; }
+.ms-log .ms-bar { position: sticky; bottom: 0; z-index: 1; margin: 16px -18px 0; padding-bottom: 18px; background: var(--paper, #fff); }
+.ms-log + .ms-foot { margin-top: 0; }
+/* a field or link reached with Tab scrolls clear of the bar (WCAG 2.4.11), not under it */
+.ms-sheet:has(.ms-log .ms-bar) { scroll-padding-bottom: 104px; }
 .ms-sheet { padding-bottom: 0; }
 .ms-sheet > :last-child { margin-bottom: 18px; }
-@media (max-width: 599px) { .ms-sheet > :last-child { margin-bottom: calc(18px + env(safe-area-inset-bottom)); } }
+@media (max-width: 599px) { .ms-sheet > :last-child { margin-bottom: calc(18px + env(safe-area-inset-bottom)); } .ms-log .ms-bar { padding-bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
 /* sheets live outside the page section, so they carry its colours themselves */
 .pp-sheet, .ms-sheet { --pf-ink: var(--text, #1d1b2e); --pf-edge: 2px solid var(--pf-ink); }

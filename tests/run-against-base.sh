@@ -48,13 +48,15 @@ def norm(t):
     t = re.sub(r'\s*\([^()]*\)\s*$', '', t)            # trailing (measured values)
     return re.sub(r'\s+', ' ', t).strip()
 def checks(path):
-    res = {}
+    # one entry per printed check: a name repeated in the same run (same text once the trailing values are left out)
+    # is kept as its 1st, 2nd, ... occurrence, so the count matches the suite's own "N passed"
+    res, seen = {}, {}
     try:
         for l in open(path, encoding='utf8', errors='replace'):
             m = line.match(l)
             if m:
-                k = norm(m.group(2)); r = m.group(1)
-                res[k] = 'FAIL' if res.get(k) == 'FAIL' or r == 'FAIL' else 'ok'
+                k = norm(m.group(2)); seen[k] = seen.get(k, 0) + 1
+                res[k if seen[k] == 1 else k + ' [#' + str(seen[k]) + ']'] = m.group(1)
     except FileNotFoundError: pass
     return res
 rows, flip = [], 0

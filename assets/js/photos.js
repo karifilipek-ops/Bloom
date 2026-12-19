@@ -264,6 +264,7 @@
       S.state = "ready";
       var uid = A.user() && A.user().id;
       if (uid) flushRemoves(cRef, uid).then(function () { return reconcile(cRef, uid); }).catch(noop);
+      if (uid && !S.usageAsked) loadUsage(cRef);
       // only what the first screen shows is signed now: the selected photo and the thumbnails of the dates around it
       // (10 each side); the rest are signed as the timeline scrolls them into view (see watchThumbs)
       S.center = true;
@@ -419,7 +420,7 @@
     return '<p class="pf-note pp-usage">' + esc(t) + "</p>";
   }
   function note() {
-    return usageLine() + '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a> · <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+    return usageLine() + '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <span class="pp-footlinks"><a href="/privacy/#photos">How photos are stored</a>&nbsp;· <a href="/profile/">Back to your profile</a></span></p>' + (S.photos.length ?
       '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
       '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "") +
       // withdrawing photo consent (F10; Settings > Your data has the same, through BMPhotos.withdrawConsent)
@@ -550,7 +551,9 @@
     }
     sheet.setAttribute("aria-labelledby", "pp-sheet-t");
     sheet.classList.toggle("pp-adjsheet", S.sheet === "adjust");
+    var sc = sheet.querySelector(".ms-scroll"), y = sc ? sc.scrollTop : 0;
     sheet.innerHTML = h;
+    var sc2 = sc && sheet.querySelector(".ms-scroll"); if (sc2) sc2.scrollTop = y;   // the upload list keeps its place across a re-render
   }
 
   // ---------- upload ----------
@@ -579,9 +582,9 @@
         (open && !d.running ? '<button type="button" class="ms-link pp-rm" data-act="up-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">Remove</button>' : "") + "</div></li>";
     }).join("") + "</ul>";
     var run = uploadBusy(d), left = items.filter(function (x) { return x.state !== "saved" && x.state !== "unsupported"; }).length;
-    h += (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
-      (left ? '<button type="button" class="btn pf-log" data-act="up-save"' + (run || items.some(function (x) { return x.state === "reading"; }) ? " disabled" : "") + ">" + (run ? "Saving&hellip;" : d.adding ? "Save photo" : "Save photos") + "</button>" : '<button type="button" class="btn pf-log" data-act="sclose">Done</button>');
-    return h;
+    // A19: Save (or Done) and the sheet's error sit in a bar under the scrolling list, always in view
+    return '<div class="ms-scroll">' + h + '</div><div class="ms-bar">' + (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
+      (left ? '<button type="button" class="btn pf-log" data-act="up-save"' + (run || items.some(function (x) { return x.state === "reading"; }) ? " disabled" : "") + ">" + (run ? "Saving&hellip;" : d.adding ? "Save photo" : "Save photos") + "</button>" : '<button type="button" class="btn pf-log" data-act="sclose">Done</button>') + "</div>";
   }
   function uploadBusy(d) { return !!(d && (d.running || (d.items || []).some(function (i) { return i.state === "uploading" || i.state === "checking"; }))); }
   function existingFor(date, angle) { var s = sessionByDate(date); return s ? photo(s.id, angle) : null; }
@@ -687,6 +690,17 @@
   function stopUploads() {
     var d = S.sd; d.stopped = true; d.running = false; d.queue = [];
     (d.items || []).forEach(function (it) { if (it.t) cancel(it.t, "stop"); });
+  }
+  // Storage bytes are known only to the server: ask photo_usage once per page view, after the list has loaded and
+  // without holding it up, so the usage line can name storage too. Redraw only if the line changes.
+  function loadUsage(c) {
+    S.usageAsked = true;
+    var before = usageLine();
+    within(timeoutMs(), function (sig) { return c.rpc("photo_usage").abortSignal(sig); }).then(function (r) {
+      if (!r || r.error || !r.data || !r.data.limits) return;
+      S.usage = r.data;
+      if (S.state === "ready" && usageLine() !== before) render();
+    }, noop);
   }
   // Before the first upload of a batch: would it go past a limit? (the limits themselves are enforced by the database)
   // A preflight that doesn't answer in time stops the batch with the timeout copy (Retry asks again).

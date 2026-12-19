@@ -1,4 +1,4 @@
-// Profile accessibility (P3): 48px hit boxes, tab order, headings and titles, focus kept across redraws,
+// Profile accessibility (P3): 48px hit boxes, focus rings, tab order, headings and titles, focus kept across redraws,
 // named dialogs, label-in-name, the units preference, and scoped axe on every profile view and sheet.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
 // Run: node tests/a11y-members.browser.js   (shard 'members' in tests/run-browser.js)
@@ -13,7 +13,7 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // controls whose 48px box waits on approval A3b or A3c: listed in tests/lib/pending.js, checked for staleness at the end
-const PT = pendingTracker(ok);
+const PT = pendingTracker(ok, "a11y-members");
 const VIEWS = ["", "goals", "results", "settings", "privacy"];
 const TITLE = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
 const url = (v) => "/profile/" + (v ? "?view=" + v : "");
@@ -34,6 +34,35 @@ async function axeCheck(p, label, scopes) {
   ok(!v.length, label + ": scoped axe, 0 violations" + (v.length ? " " + v.map((x) => x.id + " @ " + x.targets.slice(0, 3).join(", ")).join(" | ") : ""));
 }
 async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h1")].map((h) => h.textContent.trim())); }
+
+// WCAG contrast of the focused element's outline against the nearest opaque background behind it
+async function ringOf(p) {
+  return p.evaluate(() => {
+    const el = document.activeElement; if (!el || el === document.body) return null;
+    const cs = getComputedStyle(el);
+    const rgb = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+    const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+    let bg = null;
+    for (let n = el.parentElement; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c.a >= 0.99) { bg = c; break; } }
+    if (!bg) bg = { r: 231, g: 235, b: 248 };        // the sky behind everything (#e7ebf8)
+    const oc = rgb(cs.outlineColor), w = parseFloat(cs.outlineWidth) || 0;
+    if (!oc || cs.outlineStyle === "none") return { name: el.tagName + "." + el.className, ratio: 0, w: 0, style: cs.outlineStyle };
+    const a = lum(oc), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const lbl = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 24);
+    return { name: el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " '" + lbl + "'", ratio, w, style: cs.outlineStyle, color: cs.outlineColor };
+  });
+}
+async function tabWalk(p, label, max) {
+  await p.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); window.scrollTo(0, 0); });
+  const bad = [], seen = new Set(); let n = 0;
+  for (let i = 0; i < (max || 40); i++) {
+    await p.keyboard.press("Tab"); await sleep(40);
+    const r = await ringOf(p); if (!r) continue;
+    if (seen.has(r.name)) break; seen.add(r.name); n++;
+    if (r.ratio < 3 || r.w < 2) bad.push(r.name + " " + r.ratio.toFixed(2) + ":1 " + r.w + "px " + r.style);
+  }
+  ok(n > 0 && !bad.length, label + ": every focus ring is at least 3:1 and 2px (" + n + " stops)" + (bad.length ? " " + bad.join(" | ") : ""));
+}
 
 (async () => {
   const b = await chromium.launch();
@@ -95,10 +124,10 @@ async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h
   }
   PT.stale("hit boxes");
 
-  console.log("3. Tab order, live regions");
+  console.log("3. Focus rings, tab order, live regions");
   {
     const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
-    // (the focus ring's contrast, width and colour on every view are checked on the -pending-A3a branch, with the ring)
+    for (const v of VIEWS) { await p.goto(m.BASE + url(v)); await settle(p); await tabWalk(p, v || "home"); }
     await p.goto(m.BASE + "/profile/?view=settings"); await settle(p);
     const order = await p.evaluate(() => [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => !e.hidden && e.getBoundingClientRect().width > 0).map((e) => e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.classList.contains("brand-mark") ? "brand" : "other"));
     ok(order.join(",") === "Back,brand,Settings", "Settings: header order is Back, brand, Settings (" + order.join(", ") + ")");
@@ -106,6 +135,17 @@ async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h
     const tabbed = [];
     for (let i = 0; i < 4; i++) { await p.keyboard.press("Tab"); tabbed.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.classList.contains("brand-mark") ? "brand" : e.tagName; })); }
     ok(tabbed.indexOf("Back") > -1 && tabbed.indexOf("Back") < tabbed.indexOf("brand") && tabbed.indexOf("brand") < tabbed.indexOf("Settings"), "Settings: Tab reaches Back, then the brand, then Settings (" + tabbed.join(", ") + ")");
+    // the focus ring is the ink colour (#1d1b2e) on member controls: the header's Back and Settings, a tab, a row
+    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    const rings = {};
+    for (let i = 0; i < 40 && Object.keys(rings).length < 4; i++) {
+      await p.keyboard.press("Tab"); await sleep(30);
+      const r = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null;
+        const k = e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.closest(".mb-tabs") ? "tab" : e.closest("#profile") && (e.matches("a, button")) ? "row" : null;
+        const cs = getComputedStyle(e); return k ? { k, color: cs.outlineColor, style: cs.outlineStyle } : null; });
+      if (r && !rings[r.k]) rings[r.k] = r.style === "none" ? "none" : r.color;
+    }
+    ok(["Back", "Settings", "tab", "row"].every((k) => rings[k] === "rgb(29, 27, 46)"), "focus ring colour is rgb(29, 27, 46) (#1d1b2e) on Back, Settings, a tab and a profile row (" + JSON.stringify(rings) + ")");
     await p.goto(m.BASE + "/profile/"); await settle(p);
     ok(!(await p.getAttribute("#profile", "aria-live")) && !(await p.locator("#profile[aria-live], #profile [aria-live] [aria-live]").count()), "#profile has no aria-live (no page-wide live region)");
     ok(!(await p.getAttribute("#profile", "aria-busy")), "#profile is not marked busy once the view is ready");
@@ -115,7 +155,7 @@ async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h
     await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1500);
     const said = [...new Set(await p.evaluate(() => window.__said))];
     ok(said.length === 1 && said[0] === "Weight logged.", "logging a weight: exactly one announcement, 'Weight logged.' (" + said.join(" | ") + ")");
-    ok(!m.errors.length, "tab order: no page errors " + m.errors.join("; "));
+    ok(!m.errors.length, "focus rings: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
 
@@ -254,6 +294,55 @@ async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h
     await s.page.goto(s.BASE + "/profile/"); await settle(s.page);
     await axeCheck(s.page, width + " signed-out panel", ["#profile"]);
     await s.ctx.close();
+  }
+
+  console.log("8. keepFocus fallback when the same-key control comes back disabled or hidden (C25)");
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
+    await p.goto(BASE + "/404.html");
+    await p.setContent('<main><div id="box"></div><button id="outside">outside</button></main>');
+    await p.addScriptTag({ url: BASE + "/assets/js/profile-common.js" });
+    const r = await p.evaluate(() => {
+      const P = window.BMProfile, box = document.getElementById("box"), out = {};
+      // the redraw: the same data-act/data-v button comes back with `attr` (disabled, hidden, ...), plus `extra`
+      const draw = (attr, extra) => {
+        box.innerHTML = "<h1>View</h1>" + (extra || "") + '<button data-act="pick" data-v="a"' + (attr ? " " + attr : "") + ">A</button><button data-act=\"other\">B</button>";
+      };
+      const run = (attr, extra) => {
+        draw(); box.querySelector('[data-act="pick"]').focus();
+        P.keepFocus(box, () => draw(attr, extra));
+        const a = document.activeElement;
+        return a.hasAttribute("data-focus-fallback") ? "fallback" : a.tagName === "H1" ? "h1" : a.getAttribute("data-act") === "pick" ? "same" : (a.id || a.tagName);
+      };
+      const FB = '<p data-focus-fallback tabindex="-1">fallback</p>';
+      out.control = run("", FB);
+      out.disabledFb = run("disabled", FB);
+      out.disabledH1 = run("disabled");
+      out.h1Tab = box.querySelector("h1").getAttribute("tabindex");
+      out.hiddenAttrFb = run("hidden", FB);
+      out.hiddenAttrH1 = run("hidden");
+      out.displayNoneFb = run('style="display:none"', FB);
+      out.displayNoneH1 = run('style="display:none"');
+      // a hidden wrapper (display:none on an ancestor) counts as hidden too
+      draw(); box.querySelector('[data-act="pick"]').focus();
+      P.keepFocus(box, () => { box.innerHTML = '<h1>View</h1>' + FB + '<div style="display:none"><button data-act="pick" data-v="a">A</button></div>'; });
+      out.hiddenParentFb = document.activeElement.hasAttribute("data-focus-fallback") ? "fallback" : document.activeElement.tagName;
+      // focus outside the container: nothing changes, even when the redraw disables the control
+      draw(); document.getElementById("outside").focus();
+      P.keepFocus(box, () => draw("disabled", FB));
+      out.outside = document.activeElement.id;
+      return out;
+    });
+    ok(r.control === "same", "keepFocus control case: an enabled, visible same-key control gets focus back (" + r.control + ")");
+    ok(r.disabledFb === "fallback", "keepFocus: the same-key control comes back disabled -> [data-focus-fallback] gets focus (" + r.disabledFb + ")");
+    ok(r.disabledH1 === "h1" && r.h1Tab === "-1", "keepFocus: disabled and no fallback -> the view's h1, made focusable with tabindex=-1 (" + r.disabledH1 + ", tabindex " + r.h1Tab + ")");
+    ok(r.hiddenAttrFb === "fallback", "keepFocus: the same-key control comes back with the hidden attribute -> [data-focus-fallback] (" + r.hiddenAttrFb + ")");
+    ok(r.hiddenAttrH1 === "h1", "keepFocus: hidden attribute and no fallback -> the view's h1 (" + r.hiddenAttrH1 + ")");
+    ok(r.displayNoneFb === "fallback", "keepFocus: the same-key control comes back display:none -> [data-focus-fallback] (" + r.displayNoneFb + ")");
+    ok(r.displayNoneH1 === "h1", "keepFocus: display:none and no fallback -> the view's h1 (" + r.displayNoneH1 + ")");
+    ok(r.hiddenParentFb === "fallback", "keepFocus: the same-key control inside a display:none wrapper -> [data-focus-fallback] (" + r.hiddenParentFb + ")");
+    ok(r.outside === "outside", "keepFocus: focus outside the container stays where it is when the redraw disables the control (" + r.outside + ")");
+    await ctx.close();
   }
 
   await b.close();

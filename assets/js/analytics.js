@@ -93,7 +93,7 @@
       before_send: function (event) { return stopped ? null : event; },
       session_recording: {
         maskAllInputs: true,
-        maskTextSelector: "#form, #results, .results, .bm-save, .bm-acct, .bm-toast, #profile, #tracker, .pf-sheet"
+        maskTextSelector: "#form, #results, .results, .bm-save, .bm-acct, .bm-toast, #profile, #tracker, .pf-sheet, .mb-growlayer, .mb-sheet"
       },
       opt_out_useragent_filter: !!window.__BM_ANALYTICS_TEST   // automated tests only; real bots stay filtered
     });

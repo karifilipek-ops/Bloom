@@ -158,9 +158,12 @@ async function noNavigation(p, ms, fn) {
   { const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,5; iOS 17_0)";
     const { ctx, p } = await H.open(b, Object.assign({}, SEED, { signedOut: true, ctxOpts: { userAgent: UA }, wait: 2500 }));
     const tx = await text(p, "#photos");
+    // C28: the shared sign-in component (BMAuth.mountSignIn) renders here, with the email-code form already open
+    ok(await p.evaluate(() => typeof (window.BMAuth && window.BMAuth.mountSignIn)) === "function", "Instagram, signed out: the sign-in comes from BMAuth.mountSignIn (C28)");
+    ok(/Continue with email|We sent|Send code/i.test(tx) && await p.isVisible('#photos .pf-signin .bm-signin input[type=email]'), "Instagram, signed out: the email-code form is open in /progress-photos/'s sign-in panel");
+    ok(await p.isVisible('#photos .pf-signin [data-si="copy"]') && (await text(p, '#photos [data-si="copy"]')) === "Copy link", "Instagram, signed out: a Copy link button (secondary)");
     // P1's sign-in component: in an in-app browser it says Google sign-in doesn't work there and opens the email code form
     ok(/Google sign-in doesn.t work inside Instagram.s browser/.test(tx) && await p.isVisible("#photos .pf-signin input[type=email]"), "Instagram, signed out: the email code form, and why Google isn't offered");
-    ok(await p.isVisible('#photos .pf-signin [data-si="copy"]') && (await text(p, '#photos [data-si="copy"]')) === "Copy link", "Instagram, signed out: a Copy link button");
     ok(!(await p.$("#photos .bm-google")), "Instagram, signed out: no Google button");
     await ctx.close(); }
 
@@ -185,7 +188,7 @@ async function noNavigation(p, ms, fn) {
     await ctx.addInitScript((s) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } }, F.session(UID, "t@example.com"));
     const p = await ctx.newPage(); const errors = []; p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(origin(host) + (o.path || "/progress-photos/")); await sleep(3000);
-    return { ctx, p, reqs, errors };
+    return { ctx, p, reqs, errors, db };
   }
   const supa = (reqs) => reqs.filter((u) => /^https:\/\/[a-z0-9-]+\.supabase\.co\//.test(u));
   for (const host of LIVE) {
@@ -213,6 +216,16 @@ async function noNavigation(p, ms, fn) {
     ok(await until(async () => (await text(p, ".bm-toast")) === "Measurements aren't available yet."), "bodymath.io, ACCOUNTS_LIVE only: /profile/?open=measurements toasts 'Measurements aren't available yet.'");
     ok(!/open=/.test(p.url()) && !(await p.$("dialog.ms-sheet[open]")), "bodymath.io, ACCOUNTS_LIVE only: no measurements sheet, and the parameter is taken off the address");
     ok((await p.evaluate(() => window.BMAuth && window.BMAuth.photos)) === false, "bodymath.io, ACCOUNTS_LIVE only: BMAuth.photos is false");
+    await ctx.close(); }
+  { // both switches on (F9): measurements work on production, from the profile's Measure key, saving to the production project
+    const { ctx, p, reqs, db, errors } = await live("bodymath.io", { flags: { accounts: true, photos: true }, path: "/profile/" });
+    ok(await until(async () => !!(await p.$('#profile [data-act="measure"]'))), "bodymath.io, both switches on: the profile shows the Measure key");
+    await p.click('#profile [data-act="measure"]').catch(() => {});
+    ok(await until(async () => !!(await p.$("dialog.ms-sheet[open] #ms-in-waist"))), "bodymath.io, both switches on: one tap on the Measure key opens the measurements sheet");
+    if (await p.$("dialog.ms-sheet[open] #ms-in-waist")) { await p.fill("#ms-in-waist", "33.2"); await p.click(".ms-save"); }
+    ok(await until(() => Promise.resolve(db.tables.body_measurements.some((r) => r.kind === "waist" && +r.value === 33.2))), "bodymath.io, both switches on: a waist reading saves to the production project");
+    ok(supa(reqs).length > 0 && supa(reqs).every((u) => u.startsWith(PROD + "/")), "bodymath.io, both switches on: the measurements sheet asks only the production project");
+    ok(!errors.length, "bodymath.io, both switches on, measurements: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   await lb.close();
   t.done();

@@ -2,6 +2,7 @@
 // Synthetic data on an in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/members.browser.js
 const { chromium } = require("playwright");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const { member, SEEDS, R, day, BASE } = require("./members-harness");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -662,7 +663,7 @@ const dbRules = { weight_log: (row, op) => {
       ok(!m.errors.length, n + " saved results: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
-    // exactly 1,000 (the cap): the note shows; after deleting one, 999 are all there is, so the note goes
+    // exactly 1,000 (the cap): the note shows; after deleting one, the refill returns 999 (all there is), so the note goes
     {
       const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1000); return s; }, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
@@ -672,6 +673,43 @@ const dbRules = { weight_log: (row, op) => {
       const left = await p.locator(".mb-row[data-res]").count(), note = await p.locator(".pf-capnote").count();
       ok(left === 999 && note === 0, "after deleting one of 1,000 saved results: 999 listed and no 'Showing your latest 1,000' note (" + left + " listed, " + note + " note)");
       ok(!m.errors.length, "delete at the cap: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // 1,200 on the server (more than one read returns): deleting keeps the note and refills the window to the newest 1,000
+    {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1200); return s; }, maxRows: 1000, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
+      const list = () => p.locator(".mb-row[data-res]").evaluateAll((els) => els.map((e) => e.getAttribute("data-res")));
+      const gone = [];
+      for (let k = 0; k < 2; k++) {
+        const id = (await list())[0]; gone.push(id);
+        await p.click('.mb-row[data-res="' + id + '"]'); await sleep(400);
+        await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1300);
+      }
+      // one more from a stat's history sheet on the home view (the same refill)
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      for (const h of await p.locator("[data-hist]").evaluateAll((els) => els.map((e) => e.getAttribute("data-hist")))) {
+        await p.click(`[data-hist="${h}"]`); await sleep(500);
+        const rid = await p.getAttribute('#pf-sheet li[data-id^="r:"] [data-act=del]', "data-id").catch(() => null);
+        if (!rid) { await p.keyboard.press("Escape"); await sleep(300); continue; }
+        await p.click('#pf-sheet [data-act=del][data-id="' + rid + '"]'); await sleep(200);
+        await p.click('#pf-sheet [data-act=del-yes][data-id="' + rid + '"]'); await sleep(1300);
+        gone.push(rid.slice(2)); break;
+      }
+      ok(gone.length === 3, "1,200 saved results: deleted two in History and one in a history sheet (" + gone.join(", ") + ")");
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+      const after = await list(), want = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(m.db.saved_results.length === 1197 && gone.every((id) => !m.db.saved_results.some((r) => r.id === id)), "1,200 saved results: the three are deleted on the server (" + m.db.saved_results.length + " left)");
+      ok(await p.locator(".pf-capnote").count() === 1, "1,200 saved results, after deleting three and reloading: the note shows");
+      ok(JSON.stringify(after) === JSON.stringify(want), "after reloading: the newest 1,000 of what is left, newest first (" + after.length + " listed)");
+      // and without a reload: the window refills in place after each delete
+      await p.click(".mb-row[data-res]"); await sleep(400);
+      await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1500);
+      const live = await list(), want2 = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(await p.locator(".pf-capnote").count() === 1, "after a fourth delete in History (1,196 on the server): the note stays");
+      ok(live.length === 1000 && new Set(live).size === 1000 && JSON.stringify(live) === JSON.stringify(want2) && !live.includes(after[0]),
+        "after the fourth delete: the list refills to 1,000 in place, no duplicate, newest first, the deleted one gone (" + live.length + " listed, " + new Set(live).size + " distinct)");
+      ok(!m.errors.length, "delete beyond the cap: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
   }
@@ -692,7 +730,10 @@ const dbRules = { weight_log: (row, op) => {
     ok(!posts(m).length && /between 44 and 1,499 lb/.test(await sheetErr(p)), "sheet, 43.9 lb: range words, no POST");
     await p.click("dialog.mb-sheet[open] [data-u=kg]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "700.1"); await submitLog(p); await sleep(500);
     ok(!posts(m).length && (await sheetErr(p)) === "Enter a weight between 20 and 700 kg.", "sheet, 700.1 kg: the kg range words, no POST");
-    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(1200);
+    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(500);
+    // 44.0 lb is far below this account's trend (about 205 lb): the plausibility prompt asks once, the second tap saves
+    ok(!posts(m).length && /Save anyway/.test(await p.textContent("dialog.mb-sheet[open] button[type=submit]")), "sheet, 44.0 lb against a 205 lb trend: 'Save anyway' first, no POST yet");
+    await submitLog(p); await sleep(1200);
     const row = rowsFor(m.db, today())[0];
     ok(posts(m).length === 1 && row && +row.weight === 44 && row.unit === "lb", "sheet, 44.0 lb: saved as 44 lb (" + JSON.stringify(row && { w: row.weight, u: row.unit }) + ")");
     ok(!m.errors.length, "range checks: no page errors " + m.errors.join("; "));
@@ -923,10 +964,21 @@ const dbRules = { weight_log: (row, op) => {
       ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-file", "Tab from 'Save these' reaches the file input");
       const ring = await p.evaluate(() => { const s = getComputedStyle(document.querySelector(".wt-file")); return s.outlineStyle + " " + s.outlineWidth + " " + s.outlineColor; });
       ok(ring === "solid 3px rgb(29, 27, 46)", "the 'Choose a file' label shows a 3px Midnight Ink ring while the input has focus (" + ring + ")");
-      for (const key of ["Enter", "Space"]) {
+      // Enter: headless Chromium opens a file chooser on Enter only some of the time, even for a bare <input type=file>
+      // on an empty page, so the check is that Enter reaches the focused, enabled native file input and nothing on the
+      // page cancels its default action (the browser's own behaviour then opens the chooser). Space is checked end to end.
+      await p.evaluate(() => { window.__enter = null; window.addEventListener("keydown", (e) => { if (e.key === "Enter") window.__enter = { target: e.target.id, type: e.target.type, disabled: !!e.target.disabled, prevented: e.defaultPrevented }; }); });
+      // a chooser Enter did open is answered with no files (a change with nothing chosen, which the page ignores), so it is
+      // closed before Space is pressed
+      const enterChooser = p.waitForEvent("filechooser", { timeout: 300 }).then((fc) => fc.setFiles([]).then(() => true), () => false);
+      await p.keyboard.press("Enter"); await enterChooser;
+      const en = await p.evaluate(() => window.__enter);
+      ok(!!en && en.target === "wt-file" && en.type === "file" && !en.disabled && !en.prevented, "Enter on the focused file input reaches it and nothing on the page cancels it (" + JSON.stringify(en) + ")");
+      await p.evaluate(() => { const f = document.getElementById("wt-file"); if (f && document.activeElement !== f) f.focus(); });
+      {
         const fc = p.waitForEvent("filechooser", { timeout: 3000 }).then(() => true, () => false);
-        await p.keyboard.press(key);
-        ok(await fc, key + " on the focused file input opens the file chooser");
+        await p.keyboard.press("Space");
+        ok(await fc, "Space on the focused file input opens the file chooser");
       }
       ok(await p.getByLabel("or paste it here").count() === 1 && await p.getByLabel("or paste it here").getAttribute("id") === "wt-paste", "the paste box is labelled 'or paste it here'");
       await p.fill("#wt-paste", "03/04/2026, 180\n05/04/2026, 181"); await p.click("[data-act=parse]"); await sleep(400);
@@ -1144,6 +1196,7 @@ const dbRules = { weight_log: (row, op) => {
       photosOnly: "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + MAIL + ".",
       signIn: "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + MAIL + ".",
       offline: "You're offline. Check your connection and try again.",
+      unsure: "We couldn't confirm what was removed. Your account wasn't deleted. Try again, or email " + MAIL + ".",
     };
     ok(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(MAIL || ""), "the deletion copy has a contact address");
     const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
@@ -1193,6 +1246,25 @@ const dbRules = { weight_log: (row, op) => {
       await m.ctx.close();
     }
     {
+      // (P7) a removed Habits tester still has habit rows (habit_remove_tester deletes only the habit_testers row; RLS
+      // hides them, delete_my_account removes them): when habit_me says has_data, the list names Habits; an account that
+      // never had any doesn't; a server without has_data keeps the old answer (Habits only when allowed)
+      const warn = async (o, rows) => {
+        const m = await member(b, Object.assign({ seed: "established", tester: false, reduced: true }, o)); const p = m.page;
+        if (rows) { m.db.habits.push({ id: "hrm1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+          m.db.habit_entries.push({ habit_id: "hrm1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 }); }
+        await openSheet(p, "settings");
+        const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+        const errs = m.errors.slice(); await m.ctx.close(); return { body, errs };
+      };
+      let w = await warn({ habitMeHasData: true }, true);
+      ok(/habits, check-ins and XP/.test(w.body) && !w.errs.length, "Settings, a removed Habits tester with habit data: the list names habits, check-ins and XP (" + w.body.slice(64, 200) + ")");
+      w = await warn({ habitMeHasData: true }, false);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, an account that never had Habits: the list leaves Habits out (" + w.body.slice(64, 200) + ")");
+      w = await warn({}, true);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, removed tester, server without habit_me.has_data: Habits only when allowed, as before (" + w.body.slice(64, 200) + ")");
+    }
+    {
       // habit_me never answers: after 2 s the warning is ready anyway, and lists Habits (never leaves anything out)
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await p.route("**/rest/v1/rpc/habit_me", () => {});   // the request never gets an answer
@@ -1200,6 +1272,24 @@ const dbRules = { weight_log: (row, op) => {
       const t0 = Date.now(); const html = await p.evaluate(() => BMMembers.deleteWarning(BMAuth)); const took = Date.now() - t0;
       ok(/habits, check-ins and XP/.test(html) && took >= 1500 && took < 3500, "deleteWarning: no Habits answer within 2 s lists Habits anyway (" + took + " ms)");
       await m.ctx.close();
+    }
+    {
+      // (C31) habit_me answers with an error, or the request fails outright: the answer is unknown, so the warning lists
+      // Habits (as on a timeout) for an account that isn't a tester; a server without habit_me (404) still leaves it out
+      const failedMe = async (how) => {
+        const m = await member(b, { seed: "established", tester: false, reduced: true }); const p = m.page;
+        if (how === "error") m.setRpcFail("habit_me", 99, 503);
+        if (how === "abort") await p.route("**/rest/v1/rpc/habit_me", (r) => r.abort("connectionreset"));
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(1500);
+        const html = await p.evaluate(() => BMMembers.deleteWarning(BMAuth));
+        const errs = m.errors.slice(); await m.ctx.close(); return { html, errs };
+      };
+      let w = await failedMe("error");
+      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers 503: the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      w = await failedMe("abort");
+      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: the habit_me request fails (no answer): the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      w = await failedMe("none");
+      ok(!/habits/i.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers no access: Habits left out, as before (" + w.html.slice(64, 220) + ")");
     }
 
     // b) every failure says what is true, re-enables the button and reports the stage; trying again finishes the job
@@ -1232,9 +1322,9 @@ const dbRules = { weight_log: (row, op) => {
         ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account" && m.api.log.length - sent0 === 2 && !m.api.plan.length, what + ": '" + r.text + "', the button is back (" + (m.api.log.length - sent0) + " requests)");
       }
       const rep = await reports(p);
-      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:0", "account_delete:network:0",
-        "account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:502", "account_delete:auth_delete_failed:502"]),
-        "every failure, the first try's included, calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete_retry:retry:502", "account_delete:wipe_failed:502", "account_delete_retry:retry:502", "account_delete:delete_failed:502", "account_delete_retry:retry:0", "account_delete:network:0",
+        "account_delete_retry:retry:502", "account_delete:wipe_failed:502", "account_delete_retry:retry:502", "account_delete:delete_failed:502", "account_delete_retry:retry:502", "account_delete:auth_delete_failed:502"]),
+        "every failure calls BMReport('account_delete', {stage, status}), each automatic retry BMReport('account_delete_retry') " + JSON.stringify(rep.map((x) => x[1])));
       ok(rep.every((x) => JSON.stringify(Object.keys(x[1]).sort()) === '["stage","status"]' && typeof x[1].stage === "string" && typeof x[1].status === "number") && !JSON.stringify(rep).includes(m.sb.uid) && !/@|Bearer|ey[A-Za-z0-9_-]{10}/.test(JSON.stringify(rep)),
         "the reports carry the stage and status only: no account id, email or token");
       ok(m.db.weight_log.length > 0 && !m.sb.deleted.has(m.sb.uid) && (await tokenKeys(p)).length === 1, "after the failures nothing local or remote was cleared (still signed in, rows still there)");
@@ -1307,7 +1397,7 @@ const dbRules = { weight_log: (row, op) => {
       await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
       ok(new URL(p.url()).pathname === "/" && m.api.log.length - sent0 === 2 && m.api.log[sent0].status === 504 && m.api.log[sent0 + 1].status === 200, "504 HTML, then {deleted:true}: two requests, then the home page (" + m.api.log.slice(sent0).map((x) => x.status).join(",") + ")");
       ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast, and signed out");
-      ok(JSON.stringify(seen) === '[["account_delete",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
+      ok(JSON.stringify(seen) === '[["account_delete_retry",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
       await m.ctx.close();
     }
     {
@@ -1324,6 +1414,39 @@ const dbRules = { weight_log: (row, op) => {
       ok(m.sb.deleted.has(m.sb.uid) && sent.length === 2 && sent[0].status === 504 && sent[1].status === 200 && second.already === true, "real endpoint, first answer lost (504 HTML) after the work was done: the second try answers 200 already:true (" + sent.map((x) => x.status + " " + x.body.slice(0, 60)).join(" | ") + ")");
       ok(new URL(p.url()).pathname === "/" && /Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast on the home page, signed out (not 'Nothing was removed')");
       await m.ctx.close();
+    }
+    {
+      // (P7, copy approved by Tony 2026-12-19) the first answer is unknown (a gateway's 504 HTML page: the first try may
+      // have removed photos), the automatic second try fails with removed 0. With Photos on nobody can say nothing was
+      // removed, so the 'couldn't confirm' line shows; with Photos off nothing could have been removed: the usual line
+      const GATEWAY = { status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" };
+      const unknownThenFail = async (photos, second) => {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        if (!photos) await m.ctx.addInitScript(() => { let v; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) { if (x && typeof x === "object") x.photos = false; v = x; } }); });
+        await openSheet(p, "settings"); await confirm(p);
+        const sent0 = m.api.log.length;
+        m.api.plan.push(Object.assign({}, GATEWAY), second || { status: 502, body: { error: "delete_failed", removed: 0 } });
+        const r = await tryOnce(p);
+        const out = { r, n: m.api.log.length - sent0, photos: await p.evaluate(() => window.BMAuth.photos), left: m.api.plan.length, here: new URL(p.url()).pathname, errs: m.errors.slice() };
+        await m.ctx.close(); return out;
+      };
+      let u = await unknownThenFail(true);
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && u.here === "/profile/" && !u.errs.length,
+        "Photos on, 504 HTML then {error:'delete_failed', removed:0}: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(false);
+      ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos off, 504 HTML then {error:'delete_failed', removed:0}: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
+      // the second try says nothing usable about what it removed either (a second gateway page, or a 500 with no body):
+      // with Photos on that is still 'couldn't confirm', never 'Nothing was removed'; with Photos off nothing could go
+      u = await unknownThenFail(true, Object.assign({}, GATEWAY));
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos on, 504 HTML twice: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(true, { status: 500, body: {} });
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos on, 504 HTML then 500 {}: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(false, Object.assign({}, GATEWAY));
+      ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos off, 504 HTML twice: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
     }
     {
       // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
@@ -1525,32 +1648,8 @@ const dbRules = { weight_log: (row, op) => {
     }
   }
 
-  console.log("XP toasts on the live site (H4): layout.js's XP switch (BM_XP_ON) on, the database decides who earns");
-  for (const habitsUser of [true, false]) {
-    // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
-    // whose habit_xp_state answers 'habits unavailable'
-    const m = await member(b, { live: true, xpOn: true, weightXp: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    const sw = await p.evaluate(() => window.BM_XP_ON);
-    const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
-    await p.evaluate(() => { new MutationObserver(() => { const t = document.querySelector(".bm-toast.on"); if (t) window.__xpSeen(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); });
-    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2500);
-    const xpRpc = m.log.filter((x) => x.path === "/rest/v1/rpc/habit_xp_state").length, saved = rowsFor(m.db, today()).length;
-    if (habitsUser) ok(sw === true && saved === 1 && seen.some((t) => /\+10 XP · Weight logged/.test(t)), "live, XP switch on, a Habits user: the weigh-in shows '+10 XP · Weight logged' (" + JSON.stringify(seen) + ")");
-    else ok(sw === true && saved === 1 && xpRpc > 0 && !seen.some((t) => /XP/.test(t)), "live, XP switch on, 'habits unavailable': saved, asked, and no XP toast (" + JSON.stringify(seen) + ")");
-    await m.ctx.close();
-  }
-  {
-    // the switch off (the default): the live site never asks for XP
-    const m = await member(b, { live: true, weightXp: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
-    ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");
-    await m.ctx.close();
-  }
 
-
-  console.log("12. Stored text is shown as text, never as markup (P8)");
+  console.log("16. Stored text is shown as text, never as markup (P8)");
   {
     // the same markup in every free-text field a member can store: the name, a result value, an input and a weigh-in note
     const X = "<img src=x onerror=window.__x=1>";
@@ -1611,7 +1710,7 @@ const dbRules = { weight_log: (row, op) => {
     ok(!m.errors.length, "markup in stored fields: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
-  console.log("13. Settings and sign-out (P6): this device only, honest results, analytics reset, units, email, legal rows, sizes");
+  console.log("17. Settings and sign-out (P6): this device only, honest results, analytics reset, units, email, legal rows, sizes");
   {
     const { targets48 } = require("./lib/hitbox");
     const KEY = "sb-bmreview-auth-token";
@@ -1708,6 +1807,11 @@ const dbRules = { weight_log: (row, op) => {
     // f) 48px targets on Settings and Privacy & support; the legal rows link the agreed pages, which exist
     for (const w of [390, 1280]) {
       const m = await member(b, { seed: "established", reduced: true, width: w, dpr: 1 }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const s = await targets48(p, "#profile");
+      const named = s.boxes.filter((x) => /lb'|kg'|sign out|delete account/i.test(x.name)).length;
+      const unitOverlap = s.overlaps.filter((o) => o.some((n) => /'(lb|kg)'/.test(n)));
+      ok(!s.small.length && named >= 4 && !unitOverlap.length, w + "px Settings: every control at least 48x48 (units, Sign out, Delete account) " + s.small.join("; "));
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
       const v = await targets48(p, "#profile", { inlineExpected: [".mb-foot a"] });
       ok(!v.small.length, w + "px Privacy & support: every row at least 48x48 " + v.small.join("; "));
@@ -1740,9 +1844,113 @@ const dbRules = { weight_log: (row, op) => {
       ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // h) (P6, Photos hook) Settings > Your data: 'Withdraw photo consent' only when Photos is on; it calls
+    //    BMPhotos.withdrawConsent(A) when the photo module is on the page, else it links to /progress-photos/
+    for (const [what, opt, want, stub] of [["Photos on, no photo module", {}, true, false], ["Photos on, BMPhotos.withdrawConsent present", {}, true, true], ["live site, Photos off", { live: true }, false, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      if (stub) await p.addInitScript(() => { window.BMPhotos = Object.assign(window.BMPhotos || {}, { withdrawConsent: (a) => { (window.__wd = window.__wd || []).push(a === window.BMAuth); return Promise.resolve(true); } }); });
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const row = p.locator("#profile .mb-list .mb-row", { hasText: "Withdraw photo consent" });
+      const n = await row.count();
+      const inData = n ? await row.evaluate((e) => { const l = e.closest(".mb-list"), h = l && l.previousElementSibling; return !!h && h.textContent.trim() === "Your data"; }) : false;
+      if (!want) { ok(n === 0, "Settings, " + what + ": no 'Withdraw photo consent' row (" + n + ")"); }
+      else {
+        const href = n ? await row.getAttribute("href") : null;
+        ok(n === 1 && inData && href === "/progress-photos/", "Settings, " + what + ": a 'Withdraw photo consent' row under Your data, linking /progress-photos/ (" + n + ", " + href + ")");
+        // the photos page asks photo_usage once its list loads (F5); members-harness.js keeps no photo routes (F12), so
+        // this case answers it here: none used, with tests/fake-supabase.js's limits
+        if (!stub) await p.route("**/rest/v1/rpc/photo_usage", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sessions: 0, files: 0, bytes: 0, limits: { sessions: 1100, files: 10000, bytes: 5368709120 } }) }));
+        if (n) { await row.click(); await sleep(900); }
+        const at = new URL(p.url()).pathname, calls = await p.evaluate(() => window.__wd || null).catch(() => null);
+        if (stub) ok(at === "/profile/" && JSON.stringify(calls) === "[true]", "Settings, " + what + ": the row calls BMPhotos.withdrawConsent(BMAuth) once and stays on the page (" + at + ", " + JSON.stringify(calls) + ")");
+        else ok(at === "/progress-photos/", "Settings, " + what + ": the row opens /progress-photos/, where the button is (" + at + ")");
+      }
+      ok(!m.errors.length, "withdraw row, " + what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // i) (P6, Photos hook) What gets saved? names measurements and progress photos with their dates, only when Photos is on
+    for (const [what, opt, want] of [["Photos on", {}, true], ["live site, Photos off", { live: true }, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const copy = ((await p.textContent("#profile .mb-card").catch(() => "")) || "").replace(/\s+/g, " ");
+      const has = copy.includes("Measurements and progress photos, if you use them, with their dates.");
+      ok(want ? has && !/With progress photos on/.test(copy) : !has && !/photos|measurements/i.test(copy),
+        "What gets saved?, " + what + ": " + (want ? "says 'Measurements and progress photos, if you use them, with their dates.'" : "says nothing about photos or measurements") + " (" + copy.slice(0, 400) + ")");
+      ok(!m.errors.length, "kept-data line, " + what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // j) (P6, C34) Health data consent row in Settings > Your data: only when X6's BMAuth.hasHealthConsent and
+    //    BMAuth.withdrawHealthConsent exist. Without them nothing renders; with them and consent given, the row says
+    //    'Health data consent: On · Withdraw' (48px) and a tap calls BMAuth.withdrawHealthConsent() once
+    {
+      const hcRow = (p) => p.evaluate(() => [...document.querySelectorAll("#profile .mb-row")].filter((r) => /health data consent/i.test(r.textContent)).map((r) => ({ t: r.textContent.replace(/\s+/g, " ").trim(), h: r.getBoundingClientRect().height, act: r.getAttribute("data-act"), tag: r.tagName })));
+      // without X6's functions (taken off BMAuth as auth.js sets it): no row, and nothing about health consent anywhere on Settings
+      {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await m.ctx.addInitScript(() => { let v; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; },
+          set(x) { if (x && typeof x === "object") { delete x.hasHealthConsent; delete x.withdrawHealthConsent; } v = x; } }); });
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        const fns = await p.evaluate(() => ({ has: typeof BMAuth.hasHealthConsent, wd: typeof BMAuth.withdrawHealthConsent }));
+        const rows = await hcRow(p), txt = (await p.textContent("#profile")) || "";
+        ok(fns.wd !== "function" && !rows.length && !/health data consent/i.test(txt), "Settings without BMAuth.withdrawHealthConsent: no health data consent row (" + JSON.stringify(fns) + ", " + rows.length + " rows)");
+        ok(!m.errors.length, "health consent row absent: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      // with X6's functions stubbed in (installed on BMAuth as auth.js defines it)
+      const withStub = async (consent, onlyHas, rejects) => {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await m.ctx.addInitScript(([consent, onlyHas, rejects]) => {
+          window.__hc = { consent, withdrawn: 0 }; window.__rep = []; window.BMReport = (n, d) => window.__rep.push([n, d]); let v;
+          Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) {
+            if (x && typeof x === "object") {
+              x.hasHealthConsent = () => Promise.resolve(window.__hc.consent);
+              if (onlyHas) delete x.withdrawHealthConsent;
+              else x.withdrawHealthConsent = () => { window.__hc.withdrawn++; if (rejects) return Promise.reject(new TypeError("Failed to fetch")); window.__hc.consent = false; return Promise.resolve(true); };
+            }
+            v = x; } });
+        }, [consent, !!onlyHas, !!rejects]);
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        return m;
+      };
+      {
+        const m = await withStub(true); const p = m.page;
+        const rows = await hcRow(p);
+        ok(rows.length === 1 && rows[0].t === "Health data consent: On \u00b7 Withdraw" && rows[0].act === "hc-withdraw" && rows[0].h >= 48,
+          "consent given: Settings shows 'Health data consent: On \u00b7 Withdraw', " + (rows[0] ? Math.round(rows[0].h) : 0) + "px tall (" + JSON.stringify(rows) + ")");
+        ok(await p.evaluate(() => !!document.querySelector("#profile .mb-list [data-act=hc-withdraw]") && document.querySelector("[data-act=hc-withdraw]").closest(".mb-list").textContent.includes("Privacy & support")), "  it sits in the Your data list with the other data rows");
+        await p.click("#profile [data-act=hc-withdraw]", { timeout: 3000 }).catch(() => {}); await sleep(800);
+        const st = await p.evaluate(() => window.__hc);
+        ok(st.withdrawn === 1, "tap: BMAuth.withdrawHealthConsent() is called once (" + st.withdrawn + ")");
+        ok(!(await hcRow(p)).length && new URL(p.url()).pathname === "/profile/", "after withdrawing, the row is gone (consent is off) and Settings stays");
+        ok(!m.errors.length, "health consent row: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      {
+        // (P6) withdrawing fails (no answer): the row stays, the button works again, the network line says so, one report
+        const m = await withStub(true, false, true); const p = m.page;
+        await p.click("#profile [data-act=hc-withdraw]", { timeout: 3000 }).catch(() => {}); await sleep(800);
+        const st = await p.evaluate(() => ({ n: window.__hc.withdrawn, toast: ((document.querySelector(".bm-toast.on") || {}).textContent || "").trim(),
+          rep: window.__rep.filter((r) => r[0] === "health_consent_withdraw"), dis: (document.querySelector("#profile [data-act=hc-withdraw]") || {}).disabled }));
+        ok(st.n === 1 && st.toast === "Couldn\u2019t reach Bodymath. Check your connection and try again.", "withdraw fails: the toast is the network line (" + JSON.stringify(st.toast) + ", " + st.n + " call)");
+        ok((await hcRow(p)).length === 1 && st.dis === false, "withdraw fails: the row stays and its button works again (disabled: " + st.dis + ")");
+        ok(st.rep.length === 1 && st.rep[0][1].stage === "withdraw", "withdraw fails: one health_consent_withdraw report (" + JSON.stringify(st.rep) + ")");
+        ok(!m.errors.length, "withdraw fails: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(false); const p = m.page;
+        ok(!(await hcRow(p)).length, "consent not given: no row");
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(true, true); const p = m.page;
+        ok(!(await hcRow(p)).length, "hasHealthConsent without withdrawHealthConsent: no row");
+        await m.ctx.close();
+      }
+    }
   }
 
-  console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
+  console.log("18. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
   {
     // two clothing items for Tiny, so the clothing slots are real radio groups
     const items = "window.BM_CHARACTER_ITEMS=[{id:'cap-red',slot:'hat',name:'Red cap',art:{tiny:{x:6,y:0,rows:['..OOOO..'],colors:{}}}},{id:'tee-blue',slot:'top',name:'Blue tee',art:{tiny:{x:6,y:12,rows:['OOOO'],colors:{}}}}];";
@@ -1784,7 +1992,7 @@ const dbRules = { weight_log: (row, op) => {
   }
   for (const width of [390, 360]) {
     const { targets48 } = require("./lib/hitbox");
-    const PT = require("./lib/pending").pendingTracker(ok);   // controls waiting on approval A3b / A3c, with a stale check
+    const PT = require("./lib/pending").pendingTracker(ok, "members");   // controls waiting on approval A3b / A3c, with a stale check
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
     const r = PT.note(await targets48(p, ":is(#profile, .site-header)", { pending: PT.list }));
@@ -1855,6 +2063,72 @@ const dbRules = { weight_log: (row, op) => {
     ok(!m.errors.length, "name rules: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  console.log("19. Time zones (P11): today's weigh-in, 'logged today' and History dates in UTC, Kiritimati (UTC+14) and Los Angeles");
+  {
+    // the person's own calendar day decides 'today', so each zone's seeds are computed in that zone
+    const zoneISO = (tz, ms) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(ms);
+    const zoneDay = (tz, k) => { const [y, mo, d] = zoneISO(tz, Date.now()).split("-").map(Number); return new Date(Date.UTC(y, mo - 1, d - k)).toISOString().slice(0, 10); };
+    const zoneLabel = (tz, ms) => new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" }).format(ms);
+    const wrow = (date, w) => ({ id: "tz-" + date, user_id: "U", logged_on: date, weight: w, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const now = new Date(), U = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 3);
+    const T1 = U + 5 * 3600000, T2 = U + 11 * 3600000;   // 05:00 and 11:00 UTC, three days ago: different days in some zones
+    for (const tz of ["UTC", "Pacific/Kiritimati", "America/Los_Angeles"]) {
+      const seed = (withToday) => () => { const s = SEEDS.notToday();
+        s.weight_log = []; for (let k = withToday ? 0 : 1; k <= 10; k++) s.weight_log.push(wrow(zoneDay(tz, k), +(200 + k * 0.3).toFixed(1)));
+        s.saved_results = [Object.assign(R.tdee(3), { id: "tz-a", calculated_at: new Date(T1).toISOString() }), Object.assign(R.protein(3), { id: "tz-b", calculated_at: new Date(T2).toISOString() })];
+        return s; };
+      // a) a weigh-in dated the zone's today: 'logged today', with Edit for that date
+      {
+        const m = await member(b, { seed: seed(true), timezoneId: tz, reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/"); await sleep(2400);
+        const c = await p.evaluate(() => { const l = document.querySelector("#mb-wcard .mb-logged"); return { text: l ? l.textContent : "", date: l && l.querySelector("[data-act=log]") ? l.querySelector("[data-act=log]").dataset.date : null, today: window.BMProfile.todayISO() }; });
+        ok(/logged today/i.test(c.text) && c.date === zoneDay(tz, 0) && c.today === zoneDay(tz, 0), tz + ": a weigh-in on the zone's today (" + zoneDay(tz, 0) + ") shows 'logged today' with Edit for that date (" + JSON.stringify(c) + ")");
+        // b) History dates follow the zone
+        await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+        const got = await p.evaluate(() => ({ a: (document.querySelector('.mb-row[data-res="tz-a"] small') || {}).textContent, b: (document.querySelector('.mb-row[data-res="tz-b"] small') || {}).textContent }));
+        const want = { a: zoneLabel(tz, T1), b: zoneLabel(tz, T2) };
+        ok(got.a === want.a && got.b === want.b, tz + ": History dates are the zone's days (" + JSON.stringify(got) + ", expected " + JSON.stringify(want) + ")");
+        ok(!m.errors.length, tz + ": no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      // c) the last weigh-in was the zone's yesterday: Log today's weight saves the zone's today
+      {
+        const m = await member(b, { seed: seed(false), timezoneId: tz, reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/"); await sleep(2400);
+        ok(!(await p.locator("#mb-wcard .mb-logged").count()) && /Log today/.test(await p.textContent("#mb-wcard [data-act=log]").catch(() => "")), tz + ": with the last weigh-in on the zone's yesterday, the card offers Log today's weight");
+        await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "199.4"); await submitLog(p); await sleep(1400);
+        const row = m.db.weight_log.find((w) => +w.weight === 199.4);
+        ok(row && row.logged_on === zoneDay(tz, 0) && /logged today/i.test(await p.textContent("#mb-wcard").catch(() => "")), tz + ": today's weigh-in is dated the zone's today (" + (row && row.logged_on) + " = " + zoneDay(tz, 0) + ") and the card says logged today");
+        ok(!m.errors.length, tz + ": no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+    }
+  }
+  console.log("XP toasts on the live site (H4): layout.js's XP switch (BM_XP_ON) on, the database decides who earns");
+  for (const habitsUser of [true, false]) {
+    // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
+    // whose habit_xp_state answers 'habits unavailable'
+    const m = await member(b, { live: true, xpOn: true, weightXp: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const sw = await p.evaluate(() => window.BM_XP_ON);
+    const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
+    await p.evaluate(() => { new MutationObserver(() => { const t = document.querySelector(".bm-toast.on"); if (t) window.__xpSeen(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); });
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2500);
+    const xpRpc = m.log.filter((x) => x.path === "/rest/v1/rpc/habit_xp_state").length, saved = rowsFor(m.db, today()).length;
+    if (habitsUser) ok(sw === true && saved === 1 && seen.some((t) => /\+10 XP · Weight logged/.test(t)), "live, XP switch on, a Habits user: the weigh-in shows '+10 XP · Weight logged' (" + JSON.stringify(seen) + ")");
+    else ok(sw === true && saved === 1 && xpRpc > 0 && !seen.some((t) => /XP/.test(t)), "live, XP switch on, 'habits unavailable': saved, asked, and no XP toast (" + JSON.stringify(seen) + ")");
+    await m.ctx.close();
+  }
+  {
+    // the switch off (the default): the live site never asks for XP
+    const m = await member(b, { live: true, weightXp: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
+    ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");
+    await m.ctx.close();
+  }
+
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

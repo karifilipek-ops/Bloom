@@ -16,11 +16,13 @@ creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
 assets/js/layout.js                     Shared header nav + footer (edit the nav list here)
 assets/js/calc.js                       Helpers shared by the calculators
 assets/js/lift.js, assets/css/lift.css  Workout tracker app (data model documented at the top of lift.js)
+assets/js/habits/                       Habits app: screens (app.js), rules (logic.js), server calls (data.js)
 assets/img, assets/fonts                Images and the pixel font from the Wix site
 ```
 
@@ -54,6 +56,7 @@ npm ci
 - Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
 - The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
 - Logs go to `test-output/` (git-ignored), one file per suite.
+- `node tests/run-browser.js <shard>` runs npm ci itself when node_modules is missing; never run playwright install.
 
 ### Habits suites
 
@@ -145,6 +148,46 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
 - **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
   http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 
+## Habits
+
+`/habits/` is Bodymath Habits ("Habits" in the member tabs): a habit tracker for signed-in members. Daily habits on
+chosen weekdays (done/not done, or an amount toward a daily target), weekly goals with "Pause this week", skipped
+days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV download of the account's habit data.
+"Today" follows the account's time zone, and it can be added to the Home Screen.
+
+- **Built; who gets it is set by the database's mode.** `habit_config.mode` is `off`, `testers`, `members` or
+  `everyone`; the member tab and the directory link show only to accounts the mode lets in. Production is installed
+  with mode `off`, and until the launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json). On the public
+  hosts the API follows `HABITS_MODE` (`api/_lib/habits.mjs`): with `HABITS_MODE=off` every `/api/habits/*` request
+  answers 404; with it unset (which means `staging`), `/api/habits/env` answers 200 with
+  `{enabled: false, reason: "host"}` and `/api/habits/device`, `/api/habits/test` and `/api/habits/dispatch` answer
+  404; only `HABITS_MODE=live` serves Habits there (on bodymath.io and www.bodymath.io). The rollout, in order, is the
+  "Habits rollout" section of `docs/launch-runbook.md`; the staging (test) project's setup is
+  `supabase/staging/habits/README.md`.
+- **Home page.** Habits' member-directory card is the "My tools" card on the home page (D44). A future home-page grid
+  tile for Habits must use the shared Option A trip in `assets/js/handoff.js`, following the Supplement Research Index
+  (SRI) pattern, which needs an `/habits/` arrival design approved by Tony.
+- **Private.** Habit names and check-ins never go to analytics: `layout.js` doesn't load analytics on `/habits/` (or
+  the other member pages). The pages are noindex and `no-store`.
+
+### Push reminders: built but off
+
+Push reminders are built but off: on production nothing can register a device or send a reminder. Track A (the
+default, D10-A) launches Habits this way. Turning them on is Track B (D10-B) and needs all of these, in this order:
+
+1. The Track B steps: the one-off device reset, the Vault secrets and `supabase/ops/scheduler_enable.sql` (the
+   `habits-dispatch` job), as listed in `docs/launch-runbook.md`, Phase 8 step **[L9]**.
+2. Vercel Production: `HABITS_PUSH_ENABLED=1`, with `HABITS_VAPID_PUBLIC_KEY`, `HABITS_VAPID_PRIVATE_KEY`,
+   `HABITS_VAPID_SUBJECT`, `HABITS_DISPATCH_SECRET` and `HABITS_DISPATCH_ENABLED=1`. Unless `HABITS_PUSH_ENABLED` is
+   exactly `1`, `/api/habits/device` and `/api/habits/test` answer 404.
+3. SQL, on the production database: `update habit_config set push_enabled = true;` (`habit_config.push_enabled=true`).
+   While it is false the database refuses device registration and test sends and queues no reminder.
+
+Pass: both of these. `GET /api/habits/env` on bodymath.io returns `pushReady: true` (it reads only the Vercel
+variables), and on the production database `select habit_ops_status()->'push_enabled';` returns `true` (the database
+switch from step 3; on staging, `supabase/staging/habits/admin.sql` shows "reminders on"). Turning them off again is
+the runbook's Rollback plan (Trigger 4).
+
 ## Tiny (character artwork & animation)
 
 `tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
@@ -165,6 +208,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 - Requests go through `/ingest` on this domain (rewrites in `vercel.json`) so ad blockers don't hide visitors.
 - No cookies: the anonymous visitor id lives in local storage. See `/privacy/`.
 - `/lab/` and `/tools/` pages aren't tracked, and nothing is sent from localhost.
+- The member pages (`/profile/`, `/progress-photos/`, `/body-measurements/` and `/habits/`) load no analytics at all, so habit names and check-ins never go to analytics.
 - Exclude your own browser: open any page with `?notrack=1` once (`?track=1` undoes it).
 
 ## SEO

@@ -7,6 +7,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const HOSTS = {
   www: "https://www.bodymath.io",
+  apex: "https://bodymath.io",
   alias: "https://trainbloom-calculators.vercel.app",
   preview: "https://trainbloom-calculators-git-x-bloom-f5b2.vercel.app",
 };
@@ -43,7 +44,10 @@ async function setup(b) {
   }
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));
-  return { ctx, page, sb, errors };
+  // which sign-in script each page asked for: the full auth.js, or the accounts-off stand-in auth-off.js (layout.js)
+  const authJs = [];
+  page.on("request", (r) => { const u = new URL(r.url()); if (/^\/assets\/js\/auth(-off)?\.js$/.test(u.pathname)) authJs.push(u.host + u.pathname); });
+  return { ctx, page, sb, errors, authJs };
 }
 
 async function state(page) {
@@ -61,7 +65,7 @@ async function state(page) {
 
 async function offCase(b, label, start, second) {
   console.log(label);
-  const { ctx, page, sb, errors } = await setup(b);
+  const { ctx, page, sb, errors, authJs } = await setup(b);
   await page.goto(start, { waitUntil: "load" });
   let s = await state(page);
   ok(s.on === false, "BM_ACCOUNTS_ON is false");
@@ -75,6 +79,11 @@ async function offCase(b, label, start, second) {
   }
   ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb.slice(0, 3).join(", ") + ")" : ""));
   ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+  // The public hosts (accounts switch off) get the small auth-off.js in place of auth.js on every page; any other host
+  // gets the full auth.js, which decides there (here: no staging database, so accounts off).
+  const host = new URL(start).host, pages = second ? 2 : 1, full = authJs.filter((x) => x.endsWith("/auth.js")), off = authJs.filter((x) => x.endsWith("/auth-off.js"));
+  if (host === new URL(HOSTS.preview).host) ok(full.length === pages && !off.length, "a preview link: every page loads the full auth.js, never auth-off.js (" + authJs.join(", ") + ")");
+  else ok(!full.length && off.length === pages && off.every((x) => x.startsWith(host + "/")), host + ": no page requests /assets/js/auth.js; each loads auth-off.js instead (" + authJs.join(", ") + ")");
   await ctx.close();
 }
 
@@ -83,6 +92,7 @@ async function offCase(b, label, start, second) {
   try {
     await offCase(b, "the live site, with the old test switch in the address and an old setting left in the browser", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
     await offCase(b, "the production alias, with the old test switch in the address", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
+    await offCase(b, "the live site without www", HOSTS.apex + "/", HOSTS.apex + "/calorie-calculator-tdee/");
     await offCase(b, "a preview link", HOSTS.preview + "/?accounts=1", HOSTS.preview + "/protein-calculator-1/");
 
     // On the members branch the local copy is a test host: it uses the staging database that /api/habits/env names,
@@ -103,12 +113,13 @@ async function offCase(b, label, start, second) {
     }
     console.log("localhost with the staging settings (members branch)");
     {
-      const { ctx, page, sb, errors } = await setup(b);
+      const { ctx, page, sb, errors, authJs } = await setup(b);
       await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
         body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"https://bmstaging.supabase.co",supabaseKey:"k"};' }));
       await page.goto(BASE + "/", { waitUntil: "load" });
       const s = await state(page);
       ok(s.on === true && s.enabled === true, "accounts are on (staging database)");
+      ok(authJs.length === 1 && /\/assets\/js\/auth\.js$/.test(authJs[0]), "the full auth.js is loaded, not auth-off.js (" + authJs.join(", ") + ")");
       ok(s.key === null, "the old setting is cleared here too");
       const t = await homeTracker(page);
       ok(t.tile && t.menu, "the Trending Weight tile and its menu link are visible");

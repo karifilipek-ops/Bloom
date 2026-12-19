@@ -5,6 +5,7 @@
 //   BASE=http://localhost:8765 node tests/privacy.browser.js
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const BASE = process.env.BASE || "http://localhost:8765";
@@ -46,5 +47,6 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
       "not in the members beta: the page names the invite screen's Delete my account and data, which members.js draws");
   } catch (e) { ok(false, "suite crashed: " + ((e && e.stack) || e)); }
   await b.close();
+  NN.report(ok);
   console.log(pass + " passed, " + fail + " failed"); process.exit(fail || !pass ? 1 : 0);
 })();
