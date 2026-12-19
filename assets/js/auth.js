@@ -204,13 +204,9 @@
   }
 
   // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
-  // Sent only when the person taps Add on the Weight tab (importWeighins); nothing here runs on sign-in.
-  // Cleaned first (cleanLocal): one row per date (the latest local edit), and only rows an account would accept
-  // (localRowOk), so the "N weigh-ins" prompt counts exactly the rows that can be sent. For a date that exists in
-  // both places, the most recently edited entry wins (weight, note and tags together). The account's dates are read
-  // 200 at a time (short URLs, each answer far under the 1,000-row cap) and the rows are sent 500 at a time, one part
-  // after another; a retry sends the same rows again harmlessly. The browser copy (rows left out included) is cleared
-  // only after every part succeeded. A goal set while signed out is carried over only if the account doesn't have one.
+  // Sent only on the Weight tab's Add (importWeighins), cleaned (cleanLocal: one row per date, only rows localRowOk
+  // accepts); per date the newest edit wins. Dates are read 200 and rows sent 500 at a time; the browser copy is
+  // cleared only after every part saved. A signed-out goal is carried over only if the account has none.
   var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
   var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
   var W_READ_CHUNK = 200, W_SEND_CHUNK = 500;
@@ -913,6 +909,15 @@
   function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
   var BW_MAX_AGE_DAYS = 30;   // D34 default
   function bwDays(iso) { return (Date.parse(localToday()) - Date.parse(iso)) / 864e5; }   // both UTC midnight
+  function bwHint(el, iso) {   // W8
+    bwUnhint();
+    var p = document.createElement("p"), d = el.getAttribute("aria-describedby");
+    p.className = "hint bm-bwfrom"; p.id = el.id + "-bwfrom";
+    p.textContent = "From your " + new Date(iso + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " weigh-in";
+    (el.closest(".stepper") || el.closest(".unit-wrap") || el).after(p);
+    el.setAttribute("aria-describedby", (d ? d + " " : "") + p.id); bw.hint = [el, p, d];
+  }
+  function bwUnhint() { var h = bw.hint; bw.hint = 0; if (h) { h[1].remove(); h[2] ? h[0].setAttribute("aria-describedby", h[2]) : h[0].removeAttribute("aria-describedby"); } }
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;
@@ -926,18 +931,20 @@
       if (!(bwDays(e.logged_on) <= BW_MAX_AGE_DAYS)) return;
       var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
       bwSet(el, v);
-      bw.filled = { value: v, entry: entry, uid: uid };
+      bw.filled = { value: v, entry: entry, uid: uid, day: e.logged_on };
+      bwHint(el, e.logged_on);
     }).catch(function () {});
   }
   function leaveWeight() {
     bw.seq++;                                            // a weigh-in still on its way is dropped
     var el = bwField();
     if (el && bwHeld(el)) bwSet(el, "");
+    bwUnhint();
     bw.filled = null;
   }
   if (calculator && BODY_WEIGHT[calculator]) {
     ["input", "change"].forEach(function (t) {
-      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
+      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) { bw.touched = true; bwUnhint(); } }, true);
     });
     document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
       var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = bwField();
@@ -950,7 +957,7 @@
     // after a sign-out elsewhere). The same page back from memory gets it again only for the same account.
     addEventListener("pagehide", function () {
       var el = bwField();
-      if (el && bwHeld(el)) { el.value = ""; bw.away = true; }
+      if (el && bwHeld(el)) { el.value = ""; bw.away = true; bwUnhint(); }
     });
     addEventListener("pageshow", function (e) {
       var el = bwField(), back = bw.away;
@@ -958,7 +965,7 @@
       if (!back || !el || !bw.filled) return;
       var uid = null;
       try { uid = JSON.parse(get(TOKEN_KEY) || "null").user.id; } catch (x) {}
-      if (e.persisted && el.value === "" && uid === bw.filled.uid) el.value = bw.filled.value;
+      if (e.persisted && el.value === "" && uid === bw.filled.uid) { el.value = bw.filled.value; bwHint(el, bw.filled.day); }
       else bw.filled = null;
     });
   }
