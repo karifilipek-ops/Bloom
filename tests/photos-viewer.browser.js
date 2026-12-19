@@ -299,6 +299,27 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     await ctx.close();
   }
 
+  // ---------- Adjust: every control is inside the sheet and takes taps, at 320, 360, 390 and 1280 wide ----------
+  // (Adjust isn't modal, so the members tab bar is still on the page; nothing may cover or clip a control)
+  for (const [w, h] of [[320, 568], [360, 780], [390, 844], [1280, 900]]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PAGE, { viewport: { width: w, height: h } }));
+    await p.click(".pp-more"); await sleep(250); await p.click('[data-act="m-adjust"]'); await sleep(400);
+    const r = await p.evaluate(() => {
+      const d = document.querySelector("dialog.pp-sheet[open]"), bad = [], seen = [];
+      d.scrollLeft = 0;
+      for (const c of d.querySelectorAll("button, input")) {
+        c.scrollIntoView({ block: "nearest", inline: "nearest" });
+        const dr = d.getBoundingClientRect(), q = c.getBoundingClientRect(), e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+        const name = (c.getAttribute("aria-label") || c.textContent || "slider " + c.dataset.adj).trim().slice(0, 20); seen.push(name);
+        if (q.left < dr.left - 0.5 || q.right > dr.right + 0.5 || q.left < 0 || q.right > innerWidth) bad.push(name + " outside the sheet or screen");
+        else if (!(e === c || c.contains(e))) bad.push(name + " covered by " + (e ? e.tagName + "." + String(e.className.baseVal != null ? e.className.baseVal : e.className).split(" ")[0] : "nothing"));
+      }
+      return { bad, seen: seen.length, scrollW: d.scrollWidth - d.clientWidth };
+    });
+    ok(r.seen === 9 && !r.bad.length && r.scrollW <= 0, "adjust @" + w + ": all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways" + (r.bad.length ? " (" + r.bad.join("; ") + ")" : "") + " [" + r.seen + " controls, " + r.scrollW + "px sideways]");
+    await ctx.close();
+  }
+
   // ---------- every drag has a single-pointer alternative (WCAG 2.5.7) ----------
   // Adjust's Position buttons and the camera's line buttons are tested above and in photos-camera; here, the two
   // remaining drags: one tap on the comparison sets the divider there, and one tap on the scrubber picks that date.
