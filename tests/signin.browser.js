@@ -12,7 +12,7 @@
 const { chromium } = require("playwright");
 const { member } = require("./members-harness");
 const { hitbox, targets48 } = require("./lib/hitbox");
-const PT = require("./lib/pending").pendingTracker((c, m) => ok(c, m));   // controls waiting on approval A3b, with a stale check
+const PT = require("./lib/pending").pendingTracker((c, m) => ok(c, m), "signin");   // controls waiting on approval A3b, with a stale check
 const { axe } = require("./lib/axe");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };

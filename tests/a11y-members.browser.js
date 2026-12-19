@@ -13,7 +13,7 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // controls whose 48px box waits on approval A3b or A3c: listed in tests/lib/pending.js, checked for staleness at the end
-const PT = pendingTracker(ok);
+const PT = pendingTracker(ok, "a11y-members");
 const VIEWS = ["", "goals", "results", "settings", "privacy"];
 const TITLE = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
 const url = (v) => "/profile/" + (v ? "?view=" + v : "");

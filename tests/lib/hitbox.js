@@ -74,7 +74,7 @@ async function targets48(page, scope, o = {}) {
       const shown = r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !e.closest("[hidden]");
       const cls = typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).join(".") : "";
       const name = e.tagName.toLowerCase() + cls + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 30) + "'";
-      const pid = (pend.find((x) => e.matches(x.sel)) || {}).id || null;
+      const pid = (pend.find((x) => { try { return e.matches(x.sel); } catch (err) { return false; } }) || {}).id || null;   // a broken selector matches nothing
       return { shown, name, inline: inl.some((s) => e.matches(s)), pending: pid };
     }, [inline, pending]);
     if (!info.shown) continue;
@@ -83,7 +83,8 @@ async function targets48(page, scope, o = {}) {
   const tiny = (b) => b.box.w < 47.5 || b.box.h < 47.5, label = (b) => `${b.name} ${b.box.w.toFixed(1)}x${b.box.h.toFixed(1)}`;
   const small = boxes.filter((b) => !b.inline && !b.pending && tiny(b)).map(label);
   const pendingSmall = boxes.filter((b) => !b.inline && b.pending && tiny(b)).map((b) => `[${b.pending}] ${label(b)}`);
-  const pendingSeen = {};
+  const pendingSeen = {};                                // every entry passed in, with how many controls it matched here
+  for (const x of pending) pendingSeen[x.id] = pendingSeen[x.id] || { matched: 0, small: 0 };
   for (const b of boxes) if (b.pending && !b.inline) { const e = pendingSeen[b.pending] = pendingSeen[b.pending] || { matched: 0, small: 0 }; e.matched++; if (tiny(b)) e.small++; }
   return { boxes, small, overlaps: overlaps(boxes), pendingSmall, pendingSeen };
 }

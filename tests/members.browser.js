@@ -1966,7 +1966,7 @@ const dbRules = { weight_log: (row, op) => {
   }
   for (const width of [390, 360]) {
     const { targets48 } = require("./lib/hitbox");
-    const PT = require("./lib/pending").pendingTracker(ok);   // controls waiting on approval A3b / A3c, with a stale check
+    const PT = require("./lib/pending").pendingTracker(ok, "members");   // controls waiting on approval A3b / A3c, with a stale check
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
     const r = PT.note(await targets48(p, ":is(#profile, .site-header)", { pending: PT.list }));
