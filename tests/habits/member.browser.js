@@ -1218,6 +1218,30 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("H8. Offline and back online");
+  {
+    // a check-off tapped offline fails on its row with Retry; back online the row says so (nothing is resent by
+    // itself), and Retry saves it
+    const m = await open(b, { sample: false }); const p = m.page;
+    // (the stand-in answers routed requests even while the context is offline, so the write is cut off as offline too)
+    const cut = (r) => r.abort("internetdisconnected");
+    await m.ctx.setOffline(true); await m.ctx.route("**/rest/v1/rpc/habit_set_done", cut); await sleep(300);
+    await tap(p, row(p, "Take creatine").locator(".hb-check"));
+    await settle(m, 800);
+    const r = row(p, "Take creatine"), err1 = (await r.locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(/Not saved/.test(err1) && await r.locator(".hb-err [data-act=retry]").count() === 1, "offline: the row says it isn't saved, with Retry (" + JSON.stringify(err1) + ")");
+    const sent0 = calls(m, "habit_set_done").length;
+    await m.ctx.unroute("**/rest/v1/rpc/habit_set_done", cut); await m.ctx.setOffline(false); await sleep(1200);
+    const err2 = (await r.locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(err2 === "Back online. Tap Retry to save. Retry" && await r.locator(".hb-err[role=alert]").count() === 1, "back online: 'Back online. Tap Retry to save.' with its Retry (" + JSON.stringify(err2) + ")");
+    ok(calls(m, "habit_set_done").length === sent0 && entry(m, "h1").value === 0, "coming back online resends nothing by itself");
+    await r.locator("[data-act=retry]").click();
+    await settle(m, 600);
+    ok(entry(m, "h1").value === 1 && await row(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true" && !(await row(p, "Take creatine").locator(".hb-err").count()), "Retry saves it");
+    noErrors(m, "offline and back online");
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
