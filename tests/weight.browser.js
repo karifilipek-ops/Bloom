@@ -847,7 +847,58 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await ctx.close();
   });
 
-  console.log("22. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
+  console.log("22. Members-wide text colours (W11, pending A3f): Dusk Ink for the muted grey and the tab labels, Midnight Ink links, Flare Red Delete");
+  // computed colours of the exact members.css selectors A3f changes, on the pages that draw them. A rule whose markup
+  // the seeded pages don't draw is read from an element added for the check inside the same container.
+  const hx = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const A3F = { DUSK: "#4d5170", INK: "#1d1b2e", FLARE: "#c42b3c" };
+  const colourIs = async (p, sel, want, what, prop = "color") => {
+    const got = [...new Set(await p.$$eval(sel, (els, pr) => els.map((e) => getComputedStyle(e)[pr]), prop))].map(hx);
+    ok(got.length > 0 && got.every((c) => c === want), what + ": " + sel + " " + want + " (" + (got.join(", ") || "none on the page") + ")");
+  };
+  const probeIn = (p, where, html, sel) => p.evaluate(([w, h, s]) => { const d = document.createElement("div"); d.innerHTML = h; document.querySelector(w).appendChild(d);
+    const v = getComputedStyle(d.querySelector(s)).color; d.remove(); return v; }, [where, html, sel]).then(hx);
+  const muted = (p, sel) => p.evaluate((s) => { const d = document.createElement("div"); d.className = s; document.body.appendChild(d);
+    const v = getComputedStyle(d).getPropertyValue("--mb-muted").trim(); d.remove(); return v.toLowerCase(); }, sel);
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "tab labels (was #5b5875)");
+    await colourIs(p, ".mb-tab[aria-current='page']", A3F.INK, "the current tab stays Midnight Ink");
+    await colourIs(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", A3F.DUSK, "unselected range buttons (--mb-muted, was #5d5a78)");
+    ok(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mb-muted").trim().toLowerCase()) === A3F.DUSK, "html.mb-on --mb-muted is Dusk Ink (was #5d5a78)");
+    for (const s of ["bm-save bm-beta", "mb-mytools", "mb-invite"]) ok(await muted(p, s) === A3F.DUSK, "." + s.replace(" ", ".") + " --mb-muted is Dusk Ink (was #5d5a78)");
+    ok(await probeIn(p, "main", '<p class="mb-ok">Saved</p>', ".mb-ok") === A3F.INK, ".mb-ok text is Midnight Ink (was --mb-good #6e5eae)");
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(500);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector("dialog.mb-sheet[open]")).getPropertyValue("--mb-muted").trim().toLowerCase()) === A3F.DUSK, "dialog.mb-sheet --mb-muted is Dusk Ink (was #5d5a78)");
+    await colourIs(p, "dialog.mb-sheet[open] .mb-nl small, dialog.mb-sheet[open] p.mb-foot", A3F.DUSK, "the sheet's 'Optional' and footnote (was #5d5a78)");
+    await colourIs(p, "dialog.mb-sheet[open] .mb-link.mb-danger", A3F.FLARE, "Delete entry (was #a3324a)");
+    await p.keyboard.press("Escape"); await sleep(600);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await colourIs(p, ".mb-link:not(.mb-danger)", A3F.INK, "logbook links: Export CSV, Show more, Import (was --mb-good #6e5eae)");
+    ok((await p.$$eval(".mb-link:not(.mb-danger)", (l) => l.map((e) => getComputedStyle(e).textDecorationLine))).every((d) => /underline/.test(d)), ".mb-link keeps its underline");
+    await colourIs(p, ".mb-book th", A3F.DUSK, "logbook column heads (--mb-muted, was #5d5a78)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
+    await colourIs(p, ".pf-plus", A3F.INK, "Profile '+' (.pf-plus, was #6e5eae)");
+    await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
+    ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
+    await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");
+    await p.goto(m.BASE + "/habits/"); await sleep(2800);
+    await colourIs(p, ".mb-hbseg a:not([aria-current='page'])", A3F.DUSK, "Habits: the unselected Today / Progress segment (was #5d5a78)");
+    const HB = [['<div class="mb-hbweek"><button class="mb-hbgo">x</button></div>', ".mb-hbweek .mb-hbgo"], ['<div class="mb-pctop"><p>Dec</p></div>', ".mb-pctop p"],
+      ['<ul class="mb-pcdow"><li>M</li></ul>', ".mb-pcdow li"], ['<div class="mb-pc">3</div>', ".mb-pc"], ['<div class="mb-pclegend">Done</div>', ".mb-pclegend"],
+      ['<div class="mb-pcounts"><span>days</span></div>', ".mb-pcounts span"], ['<div class="mb-hbnm"><small>daily</small></div>', ".mb-hbnm small"], ['<div class="mb-hbpreview"><span class="mb-k">Preview</span></div>', ".mb-hbpreview .mb-k"]];
+    for (const [h, sel] of HB) ok(await probeIn(p, "main", h, sel) === A3F.DUSK, "Habits: " + sel + " is Dusk Ink (was #5d5a78)");
+    ok(!m.errors.length, "Profile and Habits: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("27. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
   await step(async () => {
     const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
     const m = await member(b, { seed: "empty", local, reduced: true }); const p = m.page;
