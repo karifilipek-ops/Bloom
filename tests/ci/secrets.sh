@@ -37,7 +37,8 @@ if [ -f "$ALLOW_FILE" ]; then
     if ! [[ "$entry" =~ ^tests/fixtures/[A-Za-z0-9._/-]+$ ]] || [[ "$entry" == *..* ]]; then
       echo "FAIL: $ALLOW_FILE: '$entry' is not an exact file path under tests/fixtures/"; bad=1; continue
     fi
-    if ! git ls-files --error-unmatch -- "$entry" >/dev/null 2>&1; then echo "FAIL: $ALLOW_FILE: $entry is not a tracked file"; bad=1; continue; fi
+    # exactly one tracked file: a folder entry (with or without the slash) would exempt every file under it, now and later
+    if [ "$(git ls-files -- ":(literal)$entry")" != "$entry" ]; then echo "FAIL: $ALLOW_FILE: $entry is not a tracked file"; bad=1; continue; fi
     if ! git grep -qE "$KEY|$VAPID" -- ":(literal)$entry"; then echo "FAIL: $ALLOW_FILE: $entry holds no private key any more; remove the entry"; bad=1; continue; fi
     allowed+=(":(exclude,literal)$entry")
   done < "$ALLOW_FILE"

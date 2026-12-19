@@ -61,6 +61,17 @@ console.log("- list-tests.js: a test file counts only when CI really starts it")
 check("the unchanged copy is green (orphans: [])", () => repoCopy(), listTests, (r) => r.code === 0 && r.out.includes("orphans: []"));
 check("a test file run only by a script that no CI job runs (test:zz) is an orphan",
   () => repoCopy(ZZ, ["package.json", scripts((s) => { s["test:zz"] = "node tests/zz.test.js"; })]), listTests, orphans("tests/zz.test.js"));
+for (const [what, tail] of [
+  ["named only in a comment at the end of the test script", " && true # node tests/zz.test.js"],
+  ["only echoed by the test script", " && echo node tests/zz.test.js"],
+  ["only echoed in quotes by the test script", ' && echo "node tests/zz.test.js"'],
+  ["only syntax-checked by the test script (node --check)", " && node --check tests/zz.test.js"],
+]) check("a test file " + what + " is an orphan",
+  () => repoCopy(ZZ, ["package.json", scripts((s) => { s.test += tail; })]), listTests, orphans("tests/zz.test.js"));
+check("a test file named only in a comment at the end of the test:db script is an orphan",
+  () => repoCopy(ZZ, ["package.json", scripts((s) => { s["test:db"] += " # node tests/zz.test.js"; })]), listTests, orphans("tests/zz.test.js"));
+check("a test file the test script really runs (node --no-warnings) is counted",
+  () => repoCopy(ZZ, ["package.json", scripts((s) => { s.test += " && node --no-warnings tests/zz.test.js"; })]), listTests, (r) => r.code === 0 && r.out.includes("orphans: []"));
 check("a test file added only to test:habits (no CI job runs it) is an orphan",
   () => repoCopy(ZZ, ["package.json", scripts((s) => { s["test:habits"] += " && node tests/zz.test.js"; })]), listTests, orphans("tests/zz.test.js"));
 check("a test file named only in a static.sh comment line is an orphan",
@@ -86,7 +97,7 @@ check('if db.sh stops running npm run test:db, the "test:db" script runs in no C
   () => repoCopy(["tests/ci/db.sh", sub(/\bnpm run test:db\b/g, "true")]), listTests,
   (r) => red(r, "tests/ci/db.sh does not run `npm run test:db`", "FAIL orphan: tests/weight/db.test.js"));
 check("the live smoke suite counts only while ops-watch.yml starts it with node",
-  () => repoCopy([".github/workflows/ops-watch.yml", sub(/run: node tests\/live-smoke\.browser\.js/, "run: echo tests/live-smoke.browser.js")]), listTests,
+  () => repoCopy([".github/workflows/ops-watch.yml", sub(/\bnode tests\/live-smoke\.browser\.js/g, "echo tests/live-smoke.browser.js")]), listTests,
   orphans("tests/live-smoke.browser.js"));
 
 console.log("- one-ci.test.js: the required gate, the labeled trigger, the Postgres guards and ports");
@@ -190,6 +201,8 @@ for (const [what, entry, files, msg] of [
   ["a glob in the allow-list", "tests/fixtures/*.pem", FAKE, "is not an exact file path under tests/fixtures/"],
   ["an allow-list entry whose file holds no key", "tests/fixtures/plain.txt", { ...FAKE, "tests/fixtures/plain.txt": "nothing here\n" }, "holds no private key any more"],
   ["an allow-list entry for a file that is not tracked", "tests/fixtures/missing.pem", {}, "is not a tracked file"],
+  ["a folder in the allow-list", "tests/fixtures/sub", { "tests/fixtures/sub/a.pem": PEM("EC") + "\n", "tests/fixtures/sub/b.js": `const k = "${PEM("RSA")}";\n` }, "is not a tracked file"],
+  ["a folder with a slash in the allow-list", "tests/fixtures/sub/", { "tests/fixtures/sub/a.pem": PEM("EC") + "\n" }, "is not a tracked file"],
 ]) check(what + " fails", () => gitRepo({ ...clean, ...files, "tests/ci/secret-allow.txt": entry + "\n" }), sh("secrets.sh"), (r) => r.code === 1 && r.out.includes(msg));
 
 console.log("- workflow-permissions.sh: a top-level block, no write-all, write scopes only where listed");

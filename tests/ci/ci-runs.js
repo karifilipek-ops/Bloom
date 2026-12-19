@@ -15,7 +15,14 @@ const stripComments = (text) => text.split("\n").filter((l) => !/^\s*#/.test(l))
 // The tests/ files that a command line starts with node: `node [--flag ...] tests/...` (also inside quotes).
 function nodeRuns(text) {
   const out = [];
-  for (const m of text.matchAll(/(?:^|[\s;&|(`'"])node(?:\s+--?[\w-]+(?:=\S+)?)*\s+(?:\.\/)?(tests\/[\w./-]+)/g)) out.push(m[1]);
+  for (const m of text.matchAll(/(?:^|[\s;&|(`'"])node((?:\s+--?[\w-]+(?:=\S+)?)*)\s+(?:\.\/)?(tests\/[\w./-]+)/g)) {
+    // `node --check` (or -c) only parses the file; it does not run it
+    if (/(^|\s)(--check|-c)(?=\s|=|$)/.test(m[1])) continue;
+    // an echoed command (echo or printf earlier in the same command, quoted or not) is text, not a run
+    const cmd = text.slice(0, m.index + 1).split(/&&|\|\||[;|\n]/).pop();
+    if (/(^|[\s(`])(echo|printf)\s/.test(cmd)) continue;
+    out.push(m[2]);
+  }
   return out;
 }
 
@@ -58,8 +65,8 @@ function ciRuns(ROOT) {
   const tests = (text) => nodeRuns(text).filter(isTestFile);
   return {
     problems, scripts, shards, ciShards,
-    test: runsNpmTest ? tests(scripts.test || "") : [],
-    testDb: runsTestDb ? tests(scripts["test:db"] || "") : [],
+    test: runsNpmTest ? tests(stripComments(scripts.test || "")) : [],
+    testDb: runsTestDb ? tests(stripComments(scripts["test:db"] || "")) : [],
     staticSh: tests(staticSh), dbSh: tests(dbSh),
   };
 }

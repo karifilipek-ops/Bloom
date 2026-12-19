@@ -228,7 +228,7 @@ ok(lines > 0, `the DB harnesses accept REQUIRE_DB as well as REQUIRE_PG (${lines
 const V = "process\\.env\\.(CI|REQUIRE_PG|REQUIRE_DB)";
 const GUARD = new RegExp(`if\\s*\\(\\s*${V}\\s*\\|\\|\\s*${V}\\s*\\|\\|\\s*${V}\\s*\\)\\s*\\{\\s*console\\.(?:log|error)\\(\\s*(["'\`])FAIL: Postgres required\\4\\s*\\)\\s*;?\\s*process\\.exit\\(\\s*1\\s*\\)\\s*;?\\s*\\}`, "g");
 const guards = (text) => [...text.matchAll(GUARD)].filter((m) => new Set([m[1], m[2], m[3]]).size === 3);
-const dbHarnesses = [...new Set([...nodeRuns(pkg.scripts["test:db"] || ""), ...(exists("tests/ci/db.sh") ? nodeRuns(stripComments(read("tests/ci/db.sh"))) : [])])]
+const dbHarnesses = [...new Set([...nodeRuns(stripComments(pkg.scripts["test:db"] || "")), ...(exists("tests/ci/db.sh") ? nodeRuns(stripComments(read("tests/ci/db.sh"))) : [])])]
   .filter((f) => /\.(test\.js|test\.mjs)$/.test(f));
 ok(dbHarnesses.length > 0, `package.json "test:db" runs the DB harnesses (${dbHarnesses.length})`);
 dbHarnesses.forEach((f) => ok(exists(f) && guards(read(f)).length > 0,
