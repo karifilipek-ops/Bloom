@@ -1226,11 +1226,16 @@ comment on table bm_private.environment is
 -- rest, which run as their owner) are checked too. Exempt only: no JWT claims at all (SQL editor, migrations,
 -- maintenance) and the service_role key.
 --
--- Health tables (one list, equal to the 'health: yes' tables in docs/data-inventory.md):
---   saved_results, weight_log, body_measurements, progress_photo_sessions, progress_photos, habits: BEFORE INSERT.
---   profiles: BEFORE INSERT OR UPDATE, refused only when a weight-goal column (weight_goal, goal_range_low,
---   goal_range_high) is set to a new non-null value. A name or character alone always passes.
--- saved_results: a retry of a row that is already stored (same user_id and client_id) passes, so uploads stay
+-- Health tables (one list, equal to the 'health: yes' tables in docs/data-inventory.md), all BEFORE INSERT OR UPDATE:
+--   saved_results, weight_log, body_measurements, progress_photo_sessions, progress_photos, habits: every new row
+--   and every edit needs consent. Withdrawing consent stops all new saves, edits of existing rows included (so
+--   archiving a habit, an UPDATE, is refused too until the person agrees again). DELETE is never checked: anyone
+--   can always remove their data.
+--   profiles: refused only when one of the weight-goal columns (goal_cols in the trigger, equal to the inventory's
+--   'Weight goal' row: weight_goal, weight_goal_unit, goal_mode, goal_start, milestone_step, goal_range_low,
+--   goal_range_high) is set to a new non-null value. A name or character alone always passes, and
+--   so does clearing the goal (setting those columns to null).
+-- saved_results: an INSERT that retries a row already stored (same user_id and client_id) passes, so uploads stay
 -- safe to retry.
 --
 -- bm_private.attach_health_consent() attaches the trigger, named bm_10_health_consent (it fires before
@@ -1301,6 +1306,10 @@ declare
   owner uuid;
   foreign_row boolean;
   has_photo boolean;
+  -- the profiles columns that hold a weight goal (the inventory's 'Weight goal' row)
+  goal_cols constant text[] := array['weight_goal', 'weight_goal_unit', 'goal_mode', 'goal_start', 'milestone_step', 'goal_range_low', 'goal_range_high'];
+  nj jsonb;
+  oj jsonb;
 begin
   -- Exempt: no JWT at all (SQL editor, migrations, maintenance), or the service_role key. Decided from the JWT
   -- claims only; current_user is never consulted (security definer functions run as their owner).
@@ -1324,19 +1333,16 @@ begin
   foreign_row := owner is null or owner::text is distinct from coalesce(j ->> 'sub', legacy_sub);
 
   if tg_table_name = 'profiles' then
-    -- only a weight goal (or goal range) being set to a new value needs consent
-    if tg_op = 'INSERT' then
-      if new.weight_goal is null and new.goal_range_low is null and new.goal_range_high is null then
-        return new;
-      end if;
-    elsif not ((new.weight_goal is not null and new.weight_goal is distinct from old.weight_goal)
-            or (new.goal_range_low is not null and new.goal_range_low is distinct from old.goal_range_low)
-            or (new.goal_range_high is not null and new.goal_range_high is distinct from old.goal_range_high)) then
+    -- only a weight-goal column being set to a new non-null value needs consent; clearing one never does
+    nj := to_jsonb(new);
+    oj := case when tg_op = 'UPDATE' then to_jsonb(old) else '{}'::jsonb end;
+    if not exists (select 1 from unnest(goal_cols) col
+                   where coalesce(nj -> col, 'null'::jsonb) <> 'null'::jsonb and (nj -> col) is distinct from (oj -> col)) then
       return new;
     end if;
   end if;
 
-  if tg_table_name = 'saved_results' then
+  if tg_table_name = 'saved_results' and tg_op = 'INSERT' then
     if exists (select 1 from public.saved_results s where s.user_id = new.user_id and s.client_id = new.client_id) then
       return new;                                  -- a retry of a result that is already saved
     end if;
@@ -1368,7 +1374,7 @@ end;
 $$;
 
 comment on function bm_private.require_health_consent() is
-  'Refuses health rows (P0001 consent_required) for a caller''s JWT without a health_consents row (photos: also photo_consents). Exempt: no JWT claims, service_role.';
+  'Refuses new or edited health rows (P0001 consent_required) for a caller''s JWT without a health_consents row (photos: also photo_consents). Deletes are never checked. Exempt: no JWT claims, service_role.';
 revoke all on function bm_private.require_health_consent() from public, anon, authenticated;
 
 -- ---------- attach it to every health table that exists ----------
@@ -1383,13 +1389,8 @@ begin
   foreach t in array bm_private.health_tables() loop
     if to_regclass('public.' || t) is not null then
       execute format('drop trigger if exists bm_10_health_consent on public.%I', t);
-      if t = 'profiles' then
-        execute 'create trigger bm_10_health_consent before insert or update on public.profiles '
-             || 'for each row execute function bm_private.require_health_consent()';
-      else
-        execute format('create trigger bm_10_health_consent before insert on public.%I '
-                    || 'for each row execute function bm_private.require_health_consent()', t);
-      end if;
+      execute format('create trigger bm_10_health_consent before insert or update on public.%I '
+                  || 'for each row execute function bm_private.require_health_consent()', t);
     end if;
   end loop;
 end;

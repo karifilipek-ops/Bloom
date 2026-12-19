@@ -67,10 +67,9 @@ select t_ok((select count(*) from t_present) >= 3, 'the build has at least saved
 select t_ok((select count(*) from t_consent_triggers) = (select count(*) from t_present)
   and not exists (select 1 from t_present p where (select count(*) from t_consent_triggers g where g.t = p.t) <> 1),
   'bm_10_health_consent is on every health table present, exactly once');
--- tgtype bits: 1 row, 2 before, 4 insert, 16 update
-select t_ok(not exists (select 1 from t_consent_triggers where tgenabled <> 'O'
-    or tgtype <> case when t = 'profiles' then 1 + 2 + 4 + 16 else 1 + 2 + 4 end),
-  'each is a BEFORE row trigger on INSERT (profiles: INSERT OR UPDATE), enabled');
+-- tgtype bits: 1 row, 2 before, 4 insert, 8 delete, 16 update
+select t_ok(not exists (select 1 from t_consent_triggers where tgenabled <> 'O' or tgtype <> 1 + 2 + 4 + 16),
+  'each is a BEFORE row trigger on INSERT OR UPDATE (never DELETE), enabled');
 select t_ok(not exists (
     select 1 from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join pg_namespace s on s.oid = c.relnamespace
     where s.nspname = 'public' and c.relname in (select t from t_present) and not tg.tgisinternal and tg.tgtype & 2 = 2 and tg.tgtype & 4 = 4
@@ -149,7 +148,20 @@ begin
   end if;
   return t_write(t, u);
 end $$;
-grant execute on function t_write(text, uuid), t_direct(text, uuid) to authenticated, anon, service_role;
+-- t_edit(table, uid): an edit of one existing row of uid's (an UPDATE). Habits on the staging shape go through the
+-- security definer RPC habit_update; habit_archive is checked on its own below. saved_results has no UPDATE grant
+-- for signed-in accounts, so it is not edited here.
+create function t_edit(t text, u uuid) returns text language plpgsql as $$
+begin
+  if t = 'habits' and to_regprocedure('public.habit_update(uuid,jsonb,integer)') is not null then
+    return format('select public.habit_update((select id from public.habits where user_id = %L and archived_at is null order by created_at limit 1), ''{"name":"Run"}''::jsonb)', u);
+  end if;
+  return format('update public.%1$I set user_id = user_id where ctid = (select ctid from public.%1$I where user_id = %2$L limit 1)', t, u);
+end $$;
+-- t_remove(table, uid): deletes one row of uid's
+create function t_remove(t text, u uuid) returns text language sql as $$
+  select format('delete from public.%1$I where ctid = (select ctid from public.%1$I where user_id = %2$L limit 1)', t, u) $$;
+grant execute on function t_write(text, uuid), t_direct(text, uuid), t_edit(text, uuid), t_remove(text, uuid) to authenticated, anon, service_role;
 create table t_writes (t text, ord int);
 insert into t_writes values ('saved_results', 1), ('weight_log', 2), ('body_measurements', 3), ('habits', 4), ('progress_photo_sessions', 5), ('progress_photos', 6);
 grant select on t_writes to authenticated, anon, service_role;
@@ -166,14 +178,25 @@ select t_pass($q$ update profiles set display_name = 'Nora', character = '{"id":
 select t_err($q$ update profiles set weight_goal = 150, weight_goal_unit = 'lb' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting profiles.weight_goal is refused', 'P0001', '^consent_required$');
 select t_err($q$ update profiles set goal_range_low = 140 where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting goal_range_low is refused', 'P0001', '^consent_required$');
 select t_err($q$ update profiles set goal_range_high = 160 where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting goal_range_high is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set goal_mode = 'lose' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting goal_mode is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set goal_start = 180, weight_goal_unit = 'lb' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting goal_start is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set milestone_step = 5, weight_goal_unit = 'lb' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting milestone_step is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set weight_goal_unit = 'kg' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: setting weight_goal_unit is refused', 'P0001', '^consent_required$');
 select as_jwt('d0000000-0000-0000-0000-00000000000d');
 select t_err($q$ insert into profiles (user_id, display_name, weight_goal, weight_goal_unit) values ('d0000000-0000-0000-0000-00000000000d', 'F', 150, 'lb') $q$, 'no consent: a new profile with a weight goal is refused', 'P0001', '^consent_required$');
 reset role; select as_nojwt();
-update profiles set weight_goal = 150, weight_goal_unit = 'lb' where user_id = 'a0000000-0000-0000-0000-00000000000a';   -- a goal from before consent existed
+update profiles set weight_goal = 150, weight_goal_unit = 'lb', goal_mode = 'lose', goal_start = 170, milestone_step = 5   -- a goal from before consent existed
+  where user_id = 'a0000000-0000-0000-0000-00000000000a';
 set role authenticated; select as_jwt('a0000000-0000-0000-0000-00000000000a');
 select t_pass($q$ update profiles set display_name = 'N' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: an existing goal does not block a name change');
+select t_pass($q$ update profiles set display_name = 'N', weight_goal = 150.0, weight_goal_unit = 'lb', goal_mode = 'lose', goal_start = 170, milestone_step = 5, goal_range_low = null
+  where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: a body that repeats the unchanged goal values passes');
 select t_err($q$ update profiles set weight_goal = 145 where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: changing an existing goal is refused', 'P0001', '^consent_required$');
-select t_pass($q$ update profiles set weight_goal = null, weight_goal_unit = null where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: clearing the goal is fine');
+select t_err($q$ update profiles set goal_mode = 'gain' where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: changing goal_mode is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set goal_start = 171 where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: changing goal_start is refused', 'P0001', '^consent_required$');
+select t_err($q$ update profiles set milestone_step = 2 where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: changing milestone_step is refused', 'P0001', '^consent_required$');
+select t_pass($q$ update profiles set goal_mode = null, weight_goal = null, goal_start = null, milestone_step = null, goal_range_low = null, goal_range_high = null, weight_goal_unit = null
+  where user_id = 'a0000000-0000-0000-0000-00000000000a' $q$, 'no consent: clearing the goal (every goal column to null) is fine');
 
 -- ===== a security definer function is checked on the caller's JWT, not on current_user =====
 reset role; select as_nojwt();
@@ -219,6 +242,8 @@ select t_pass(t_write(t, 'c0000000-0000-0000-0000-00000000000c'), 'with consent:
 select t_pass($q$ insert into profiles (user_id, display_name, weight_goal, weight_goal_unit) values ('c0000000-0000-0000-0000-00000000000c', 'C', 150, 'lb') $q$, 'with consent: a weight goal is stored');
 select t_pass($q$ update profiles set goal_range_low = 140, goal_range_high = 160 where user_id = 'c0000000-0000-0000-0000-00000000000c' $q$, 'with consent: a goal range is stored');
 select t_pass($q$ select t_definer_weigh(date '2023-01-02') $q$, 'with consent: the security definer path stores too');
+select t_pass(t_edit(t, 'c0000000-0000-0000-0000-00000000000c'), 'with consent: editing an existing ' || t || ' row works' || case when t = 'habits' then ' (habit_update)' else '' end)
+  from t_writes where t <> 'saved_results' order by ord;
 
 -- ===== another account's rows: refused like row-level security, never a consent answer =====
 select t_err($q$ insert into weight_log (user_id, logged_on, weight, unit) values ('a0000000-0000-0000-0000-00000000000a', date '2023-02-01', 150, 'lb') $q$,
@@ -250,6 +275,25 @@ select t_err($q$ insert into saved_results (user_id, calculator, client_id) valu
 select t_err($q$ insert into saved_results (user_id, calculator, client_id) values ('c0000000-0000-0000-0000-00000000000c', 'bmi', 'c1000000-0000-0000-0000-000000000002') $q$,
   'after withdrawing: a new result is refused', 'P0001', '^consent_required$');
 select t_err(t_write('weight_log', 'c0000000-0000-0000-0000-00000000000c'), 'after withdrawing: a new weigh-in is refused', 'P0001', '^consent_required$');
+-- withdrawing stops every new save, edits of existing rows included (habits: habit_update and habit_archive)
+select t_err(t_edit(t, 'c0000000-0000-0000-0000-00000000000c'), 'after withdrawing: editing an existing ' || t || ' row is refused' || case when t = 'habits' then ' (habit_update)' else '' end, 'P0001', '^consent_required$')
+  from t_writes where t <> 'saved_results' order by ord;
+do $$ begin
+  if to_regprocedure('public.habit_archive(uuid)') is not null then
+    perform t_err(format('select public.habit_archive((select id from public.habits where user_id = %L order by created_at limit 1))', 'c0000000-0000-0000-0000-00000000000c'),
+      'after withdrawing: archiving a habit (an edit) is refused until the person agrees again', 'P0001', '^consent_required$');
+  else
+    perform t_err(format('update public.habits set user_id = user_id where user_id = %L', 'c0000000-0000-0000-0000-00000000000c'),
+      'after withdrawing: archiving a habit (an edit) is refused until the person agrees again', 'P0001', '^consent_required$');
+  end if;
+end $$;
+select t_err($q$ update profiles set weight_goal = 140 where user_id = 'c0000000-0000-0000-0000-00000000000c' $q$, 'after withdrawing: changing the weight goal is refused', 'P0001', '^consent_required$');
+select t_pass($q$ update profiles set display_name = 'Cleo' where user_id = 'c0000000-0000-0000-0000-00000000000c' $q$, 'after withdrawing: a name change still works');
+-- and deleting stays allowed, so people can always remove their data (habits: no delete for signed-in accounts on
+-- the staging shape; they go with the account)
+select t_pass(t_remove(t, 'c0000000-0000-0000-0000-00000000000c'), 'after withdrawing: deleting a ' || t || ' row still works')
+  from t_writes where t <> 'habits' or not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'habits' and column_name = 'kind')
+  order by ord desc;
 
 -- ===== health_consents: own row only; anon gets nothing =====
 reset role; set role anon; select as_nojwt();

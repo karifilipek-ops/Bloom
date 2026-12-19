@@ -42,6 +42,12 @@ report(!/current_user|session_user/i.test(read(MIG).replace(/--.*$/gm, "")), "th
   report(inv.join(",") === HEALTH.slice().sort().join(",") && inMig.join(",") === inv.join(","),
     "the migration's health-table list equals the data inventory's 'health: yes' tables (" + inMig.join(", ") + ")");
 }
+{ // the profiles columns the trigger gates equal the inventory's 'Weight goal' row (its public.profiles columns)
+  const row = require("../lib/data-inventory.js").parse(require("path").join(shapes.root, "docs", "data-inventory.md")).find((r) => r.item === "Weight goal");
+  const inv = row ? row.table_or_place.replace(/^public\.profiles:\s*/, "").split(",").map((x) => x.trim()).sort() : [];
+  const cols = (((/goal_cols constant text\[\] := array\[([^\]]*)\]/.exec(read(MIG)) || [])[1]) || "").split(",").map((x) => x.trim().replace(/'/g, "")).sort();
+  report(inv.length >= 6 && cols.join(",") === inv.join(","), "the profiles columns the trigger gates equal the inventory's Weight goal row (" + cols.join(", ") + ")");
+}
 const overlay = shapes.stagingFiles().filter((f) => f.startsWith("supabase/staging/overlay/"));
 const lastOverlay = overlay.length ? read(overlay[overlay.length - 1]).replace(/\s*commit;\s*$/i, "").trim() : "";
 report(overlay.length > 0 && lastOverlay.endsWith(ATTACH_BLOCK), "the last staging overlay file ends with the guarded attach call (" + (overlay[overlay.length - 1] || "none") + ")");
@@ -62,7 +68,7 @@ for (const [name, build, DB] of SHAPES) {
     const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/consent/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", name + ": " + l.slice(4)));
-    report(rows.length === 89, name + ": every check in db.test.sql ran (" + rows.length + ")");
+    report(rows.length === (name === "staging" ? 115 : 116), name + ": every check in db.test.sql ran (" + rows.length + ")");   // production also deletes from its habits stand-in
   } catch (e) { report(false, name + ": error: " + String(e.stderr || e.message).slice(0, 800)); }
   finally { try { asPg(["dropdb", "--if-exists", DB]); } catch (e) {} }
 }
