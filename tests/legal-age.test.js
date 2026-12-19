@@ -1,6 +1,7 @@
 // One age rule and one policy version everywhere. The ages come from assets/js/legal.js (BMLegal.MIN_AGE for
 // accounts, BMLegal.PHOTOS_MIN_AGE for Progress photos); the Terms, the privacy page and every sign-in sentence
-// state exactly those numbers, and no other "<n> or older" phrase appears on the site. No file other than legal.js
+// state exactly those numbers, and no other age phrase ("<n> or older", "<n>+", "at least <n>", "over <n>",
+// "<n> years old" and the like, in pages or built in scripts) appears on the site. No file other than legal.js
 // defines a consent or policy version. Run: node tests/legal-age.test.js   (no installs needed)
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -64,37 +65,85 @@ console.log("3. Sign-in sentences read the age from BMLegal (where present)");
 }
 
 console.log("4. No other age phrase on the site");
+// Age phrasings: "<n> or older", "<n> years old / years or older / years and over / of age", "under <n>", "aged <n>",
+// "at least <n>", "over <n>" and "<n>+". Each number must be the rule for its context (photos: PHOTOS_MIN_AGE, else
+// MIN_AGE). The looser forms ("under", "aged", "at least", "over", "<n>+") count only near a word about who may use
+// the site, so the calculators' age brackets ("Under 35", "61+", "if you're 50+"), "at least 3 sets" or "x + 1" in
+// code don't.
+const ELIG = /\b(?:account|accounts|sign(?:ing)?[ -]?(?:in|up)|eligib\w*|must be|confirm|children|child|kids|younger|anyone|someone|members?|photos?|bodymath|terms|privacy)\b/i;
+const NOT_AGE = "(?!\\s*(?:%|kg|lb|g\\b|years?\\b(?!\\s+(?:old|of\\s+age))|yrs?\\b|minutes|mins?\\b|hours|days|weeks|months|MB|sets|reps|times|characters|chars|px|cm|in\\b))";
+const AGE_RX = new RegExp(
+  "\\b(\\d{1,2})\\s+or\\s+older\\b" +                                        // 1: 16 or older
+  "|\\b(\\d{1,2})\\s+years?\\s+(?:or\\s+older|old|and\\s+(?:over|older|up)|of\\s+age)\\b" + // 2: 16 years old
+  "|\\b(?:under|aged)\\s+(\\d{1,2})\\b" + NOT_AGE +                          // 3: under 16, aged 16
+  "|\\b(?:at\\s+least|over)\\s+(\\d{1,2})\\b" + NOT_AGE +                   // 4: at least 16, over 16
+  "|\\b(\\d{1,2})\\s?\\+(?![+=\\d])" + NOT_AGE,                              // 5: 16+
+  "gi");
+// A script that builds an age phrase must take the number from BMLegal: a string literal that continues one after a
+// number ("or older", " years old", "+ to sign up") or ends right before one ("at least " + n).
+const LITERAL = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
+const STARTS_AGE = /^\s*(?:or older|years? (?:old|or older|and (?:over|older|up)|of age)|\+\s*(?:only\b|to (?:sign|create|use|join)\b))/i;
+const ENDS_AGE = /\b(?:at least|aged|must be)\s*$/i;
+function ageScan(f, t, isJs) {
+  const bad = [], found = [];
+  for (const m of t.matchAll(AGE_RX)) {
+    const loose = m[3] || m[4] || m[5], n = +(m[1] || m[2] || loose);
+    const around = t.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60);
+    if (loose && !ELIG.test(around)) continue;          // "Under 35" (a bracket), "under 30 minutes", "i + 1"
+    const before = t.slice(Math.max(0, m.index - 160), m.index), sentence = before.slice(Math.max(before.lastIndexOf(". "), before.lastIndexOf("? "), before.lastIndexOf("! ")) + 1);
+    const clause = (t.slice(m.index + m[0].length).match(/^[^,.;()]*/) || [""])[0];
+    const photo = /photo/i.test(clause) || (/photo/i.test(sentence) && !/account/i.test(clause));
+    const want = photo ? PH : MIN;
+    if (n !== want) bad.push(f + ": '" + m[0].trim() + "' (expected " + want + (photo ? ", photos" : ", accounts") + ")"); else found.push(n);
+  }
+  if (isJs) for (const m of t.matchAll(LITERAL)) {
+    const body = m[0].slice(1, -1), after = t.slice(m.index + m[0].length, m.index + m[0].length + 4);
+    if (!STARTS_AGE.test(body) && !(ENDS_AGE.test(body) && /^\s*\+/.test(after))) continue;
+    const near = t.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
+    if (!/BMLegal\.(MIN_AGE|PHOTOS_MIN_AGE)/.test(near)) bad.push(f + ": an age phrase built without BMLegal: " + m[0].slice(0, 60));
+  }
+  return { bad, found };
+}
 {
   // Public pages (what .vercelignore deploys) plus the privacy draft, and every first-party script.
   const ignored = /^(tools|tests|supabase|docs|supplement-check\/docs|\.github)\//;
   const html = tracked("*.html").filter((f) => !ignored.test(f)).concat([PRIVACY_PAGE]);
   const js = tracked("assets/js").filter((f) => /\.m?js$/.test(f) && !f.startsWith("assets/js/vendor/"));
   const bad = [], seen = { [MIN]: 0, [PH]: 0 };
-  const scan = (f, t) => {
-    // "<n> or older", "under <n>", "aged <n>": each number must be the rule for its context. A phrase is about photos
-    // when "photo" appears in its own clause (up to the next , . ; or bracket) or earlier in its sentence.
-    for (const m of t.matchAll(/\b(\d{1,2})\s+or\s+older\b|\b(?:under|aged)\s+(\d{1,2})\b(?!\s*(?:%|kg|lb|g\b|years?|minutes|hours|days|weeks|months|MB))/gi)) {
-      const n = +(m[1] || m[2]);
-      if (m[2] && !/\b(?:account|anyone|someone|children|child|kids|younger)\b/i.test(t.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40))) continue;   // "under 1 year" of training, "under 30 minutes" and the like
-      const before = t.slice(Math.max(0, m.index - 160), m.index), sentence = before.slice(Math.max(before.lastIndexOf(". "), before.lastIndexOf("? "), before.lastIndexOf("! ")) + 1);
-      const clause = (t.slice(m.index + m[0].length).match(/^[^,.;()]*/) || [""])[0];
-      const photo = /photo/i.test(clause) || (/photo/i.test(sentence) && !/account/i.test(clause));
-      const want = photo ? PH : MIN;
-      if (n !== want) bad.push(f + ": '" + m[0] + "' (expected " + want + (photo ? ", photos" : ", accounts") + ")"); else seen[n]++;
-    }
-  };
-  for (const f of html) scan(f, plain(read(f)));
-  for (const f of js) {
-    const src = read(f);
-    scan(f, src);
-    // A script that builds an age phrase must take the number from BMLegal.
-    for (const m of src.matchAll(/["'`]\s*or older/g)) {
-      const before = src.slice(Math.max(0, m.index - 60), m.index);
-      if (!/BMLegal\.(MIN_AGE|PHOTOS_MIN_AGE)/.test(before)) bad.push(f + ": an age phrase built without BMLegal near '" + src.slice(Math.max(0, m.index - 30), m.index + 12).replace(/\s+/g, " ") + "'");
-    }
-  }
+  const add = (r) => { bad.push(...r.bad); r.found.forEach((n) => seen[n]++); };
+  for (const f of html) add(ageScan(f, plain(read(f)), false));
+  for (const f of js) add(ageScan(f, read(f), true));
   ok(!bad.length, "every age phrase in " + html.length + " pages and " + js.length + " scripts is " + MIN + " (accounts) or " + PH + " (photos)" + list(bad));
   ok(seen[MIN] >= 2 && seen[PH] >= 3, "the scan found the known age phrases (" + seen[MIN] + " at " + MIN + ", " + seen[PH] + " at " + PH + ")");
+}
+{
+  // The scan itself: other phrasings with the wrong age are caught; the right ages and non-age numbers are not.
+  const caught = [
+    ["page", "You must be 13+ to create an account."],
+    ["page", "You must be at least 13 to create an account."],
+    ["page", "Accounts are for people over 13."],
+    ["page", "You must be 13 years or older to sign up."],
+    ["page", "Anyone 13 years old can make an account."],
+    ["page", "Members must be 21 years and over."],
+    ["page", "Progress photos are for adults aged 16 and up."],
+    ["page", "Progress photos: 16+ only."],
+    ["page", "Not for children under 13."],
+    ["script", 'var t = "You must be " + 13 + "+ to sign up";'],
+    ["script", 'el.textContent = "You must be at least " + age + " to create an account";'],
+    ["script", 'msg = "Confirm you\'re " + n + " years old";'],
+    ["script", 'msg = `You are ${n} or older`;'.replace("${n} or older", "${n}") + ' + " or older"'],
+  ];
+  const missed = caught.filter(([k, t]) => !ageScan("sample", t, k === "script").bad.length).map(([, t]) => t);
+  ok(!missed.length, "the scan catches '<n>+', 'at least <n>', 'over <n>', '<n> years old/or older/and over', 'aged', 'under' and age phrases built in scripts (" + caught.length + " samples)" + list(missed));
+  const fine = [
+    ["page", "You must be " + MIN + " or older to create an account, and " + PH + " or older to use Progress photos."],
+    ["page", "Do at least 3 sets of 8 reps; rest over 2 minutes; under 30 minutes a day."],
+    ["page", "Train for over 10 years; 5+ days a week."],
+    ["script", 'var line = "By continuing you confirm you\'re " + BMLegal.MIN_AGE + " or older";'],
+    ["script", "for (var i = 0; i < n; i++) total = total + 1; x = 2 + y;"],
+  ];
+  const flagged = fine.filter(([k, t]) => ageScan("sample", t, k === "script").bad.length).map(([, t]) => t + " -> " + ageScan("sample", t, k === "script").bad.join(", "));
+  ok(!flagged.length, "the right ages, BMLegal-built phrases and non-age numbers pass (" + fine.length + " samples)" + list(flagged));
 }
 
 console.log("5. One consent version source");
