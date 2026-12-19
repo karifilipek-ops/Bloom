@@ -42,6 +42,7 @@ reset role;
 
 -- ================= weight: once per date, whatever happens to the entry =================
 insert into auth.users (id, email, email_confirmed_at) values ('aaaa0000-0000-0000-0000-000000000003', 'new@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 set role authenticated;
 select as_user('aaaa0000-0000-0000-0000-000000000003');
 insert into weight_log (logged_on, weight, unit) values (t_today(), 180, 'lb');
@@ -109,6 +110,7 @@ select t_ok(t_total('aaaa0000-0000-0000-0000-000000000003') = 30 + 20 * (select 
 insert into auth.users (id, email, email_confirmed_at) values
   ('aaaa0000-0000-0000-0000-00000000000d', 'd@example.test', now()), ('aaaa0000-0000-0000-0000-00000000000e', 'e@example.test', now()),
   ('aaaa0000-0000-0000-0000-00000000000f', 'f@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 select habit_enroll_tester(e) from (values ('d@example.test'), ('e@example.test'), ('f@example.test')) v(e);
 insert into habit_settings (user_id, time_zone) values ('aaaa0000-0000-0000-0000-00000000000d', 'UTC'), ('aaaa0000-0000-0000-0000-00000000000e', 'UTC'), ('aaaa0000-0000-0000-0000-00000000000f', 'UTC');
 insert into habits (id, user_id, name, template, kind, cadence, start_date, reminder_days, sort_order) values

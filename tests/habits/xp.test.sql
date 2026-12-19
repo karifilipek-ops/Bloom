@@ -46,6 +46,7 @@ select t_ok((habit_xp_state()->>'total')::int = 105, 'client: habit_xp_state tot
 select t_ok((habit_xp_state()->'today'->>'max')::int = 105 and (habit_xp_state()->'today'->>'rewards')::int = 3, 'client: today shows 3 of 3 rewards, max 105');
 reset role;
 insert into auth.users (id, email, email_confirmed_at) values ('66666666-6666-6666-6666-666666666666', 'notester@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 set role authenticated;
 select as_user('66666666-6666-6666-6666-666666666666');
 select t_err($q$ select habit_xp_state() $q$, 'not on the allowlist: no XP state', 'not an approved tester');

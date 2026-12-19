@@ -18,6 +18,7 @@ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false);
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
 insert into auth.users (id, email, email_confirmed_at) values
   ('a1000000-0000-0000-0000-000000000001', 'a@example.test', now()), ('b2000000-0000-0000-0000-000000000002', 'b@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 
 select t_ok((select not public from storage.buckets where id = 'progress-photos'), 'storage: the progress-photos bucket is private');
 select t_ok((select file_size_limit = 10485760 and allowed_mime_types @> array['image/jpeg'] from storage.buckets where id = 'progress-photos'), 'storage: images only, 10 MB at most');
