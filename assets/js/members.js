@@ -471,7 +471,7 @@
           function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; err.hidden = false; err.textContent = errText(er, "That entry wasn’t deleted. Check your connection and try again."); });
       }
     });
-    w.addEventListener("input", clearWarn);
+    w.addEventListener("input", function () { clearWarn(); w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby"); });   // changed: no longer marked invalid
     // the date picker's latest day is today, also when the sheet was opened yesterday
     function freshMax() { dIn.max = P.todayISO(); }
     dIn.addEventListener("focus", freshMax); dIn.addEventListener("pointerdown", freshMax);

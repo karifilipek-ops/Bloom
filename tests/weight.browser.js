@@ -905,6 +905,67 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("16. Names and error links (W11): the goal-mode, import-unit and date-order groups; aria-invalid and aria-describedby set on an error, cleared on input");
+  // the field's error state: aria-invalid, and aria-describedby naming an element on the page that holds the message
+  const errLink = (p, sel) => p.$eval(sel, (el) => { const id = el.getAttribute("aria-describedby"), t = id && document.getElementById(id);
+    return { inv: el.getAttribute("aria-invalid"), id, text: t ? t.textContent.trim() : null }; });
+  const groupName = (p, sel) => p.$eval(sel, (g) => g.getAttribute("aria-label") || (g.getAttribute("aria-labelledby") || "").split(/\s+/).map((i) => (document.getElementById(i) || {}).textContent || "").join(" ").trim());
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    ok(await groupName(p, "form[data-form=goal] .seg[role=group]") === "I want to", "goal form: the mode group is named 'I want to'");
+    await p.fill("#wt-target", "5"); await p.click("form[data-form=goal] button[type=submit]"); await sleep(400);
+    let e = await errLink(p, "#wt-target");
+    ok(e.inv === "true" && e.text && /between/.test(e.text), "goal form, 5 lb: #wt-target aria-invalid, described by the message (" + JSON.stringify(e) + ")");
+    await p.locator("#wt-target").pressSequentially("1"); await sleep(100);
+    e = await errLink(p, "#wt-target");
+    ok(e.inv === null && e.id === null, "goal form: typing in the field clears aria-invalid and aria-describedby (" + JSON.stringify(e) + ")");
+    // import: the unit group and, for dates that read both ways, the date-order group
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await p.fill("#wt-paste", "01/02/2026,180.2\n03/04/2026,181.0\n05/06/2026,179.8"); await p.click("[data-act=parse]"); await sleep(500);
+    ok(await groupName(p, ".wt-preview .seg[role=group]:has([data-impunit])") === "These weights are in", "import preview: the unit group is named 'These weights are in'");
+    ok(await groupName(p, ".wt-preview .seg[role=group]:has([data-order])") === "Date order", "import preview, ambiguous dates: the date-order group is named 'Date order'");
+    ok(!m.errors.length, "goal and import names: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(400);
+    const W = "dialog.mb-sheet[open] input[name=w]";
+    await p.fill(W, "5"); await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(300);
+    let e = await errLink(p, W);
+    ok(e.inv === "true" && e.id === "mb-logerr" && /between/.test(e.text || ""), "sheet, 5 lb: the weight field is aria-invalid and described by the message (" + JSON.stringify(e) + ")");
+    await p.locator(W).pressSequentially("0"); await sleep(100);
+    e = await errLink(p, W);
+    ok(e.inv === null && e.id === null, "sheet: typing clears aria-invalid and aria-describedby (" + JSON.stringify(e) + ")");
+    ok(!m.errors.length, "sheet error link: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: [lw(3, 184.2)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(p);
+    await p.fill("#wt-weight", "5"); await p.click("form[data-form=log] button[type=submit]"); await sleep(300);
+    let e = await errLink(p, "#wt-weight");
+    ok(e.inv === "true" && /between/.test(e.text || ""), "local log form, 5 lb: #wt-weight aria-invalid, described by the message (" + JSON.stringify(e) + ")");
+    await p.locator("#wt-weight").pressSequentially("0"); await sleep(100);
+    e = await errLink(p, "#wt-weight");
+    ok(e.inv === null && e.id === null, "local log form: typing clears both (" + JSON.stringify(e) + ")");
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    const rows = p.locator("form[data-form=past] .wt-pastrow"), D1 = "form[data-form=past] .wt-pastrow:nth-child(1) input[type=date]";
+    await rows.nth(0).locator("input").nth(1).fill("185.1");                                 // a weight with no date
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(300);
+    e = await errLink(p, D1);
+    ok(e.inv === "true" && /Row 1/.test(e.text || ""), "past rows, row 1 without a date: its date field is aria-invalid, described by 'Row 1: ...' (" + JSON.stringify(e) + ")");
+    await p.fill(D1, day(5)); await sleep(100);
+    e = await errLink(p, D1);
+    ok(e.inv === null && e.id === null, "past rows: filling the date clears both (" + JSON.stringify(e) + ")");
+    ok(!m.errors.length, "local error links: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

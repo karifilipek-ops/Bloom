@@ -475,7 +475,7 @@
   function goalForm(g, lock, trend) {
     var mode = ui.formMode || lock || g.mode || "lose";
     var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(C.goalTitle) + '</h2></div><form data-form="goal" novalidate>' +
-      '<div class="pf-label wt-lbl">' + esc(C.modeLabel) + '</div><div class="seg" role="group">' +
+      '<div class="pf-label wt-lbl">' + esc(C.modeLabel) + '</div><div class="seg" role="group" aria-label="' + esc(C.modeLabel) + '">' +
       ["lose", "gain", "maintain"].map(function (m) {
         return '<button type="button" data-mode="' + m + '" aria-pressed="' + (mode === m) + '"' + (lock && lock !== m ? " disabled" : "") + ">" + esc(C.modes[m]) + "</button>";
       }).join("") + "</div>" + (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "");
@@ -995,7 +995,11 @@
       rd.readAsText(file);
     }
   });
-  root.addEventListener("input", function (e) { if (e.target.id === "wt-weight") clearWarn(); });
+  root.addEventListener("input", function (e) {
+    if (e.target.id === "wt-weight") clearWarn();
+    // a field marked invalid (the log form, past rows, the goal form) is unmarked as soon as it is changed
+    if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby"); }
+  });
   var lastW = 0;
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
