@@ -91,11 +91,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: actions/cache@v4
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('package-lock.json') }}
-      - uses: actions/cache@v4
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium and its system libraries (CI runners only)
+        run: npx playwright install --with-deps chromium
+      - name: Cache the MediaPipe model used by the body suite
+        uses: actions/cache@v4
         with:
           path: tests/.cache
           key: mediapipe-0.10.21-deeplab
