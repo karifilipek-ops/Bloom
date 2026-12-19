@@ -10,11 +10,16 @@
 //    always, needs every other ci.yml job and fails on a failed or cancelled one; behind-main runs on every
 //    pull_request into main; no other job anywhere is called main-checks;
 //  - ci.yml runs on pull_request types opened, synchronize, reopened and labeled (labelling a PR 'launch' starts a run);
-//  - every line under tests/ that reads the REQUIRE_DB variable also accepts REQUIRE_PG.
+//  - every line under tests/ that reads the REQUIRE_DB variable also accepts REQUIRE_PG; every harness that the
+//    "test:db" script or tests/ci/db.sh runs has the CI / REQUIRE_PG / REQUIRE_DB guard that fails with
+//    "FAIL: Postgres required", and every SKIP exit under tests/ comes right after that guard;
+//  - no browser suite hard-codes a port (C20): in the suites and the tests/ modules they load, a localhost port appears
+//    only as the fallback of process.env.BASE or PORT, no fixed port is listened on, no static server is started, and
+//    every suite reads BASE.
 // Run: node tests/ci/one-ci.test.js
 "use strict";
 const fs = require("fs"), path = require("path");
-const { stripComments } = require("./ci-runs");
+const { stripComments, nodeRuns } = require("./ci-runs");
 
 const ROOT = path.join(__dirname, "..", "..");
 const SELF = path.relative(ROOT, __filename).split(path.sep).join("/");
@@ -217,6 +222,58 @@ testsFiles.filter((f) => f !== SELF && /\.(js|mjs|cjs|sh|sql)$/.test(f)).forEach
   });
 });
 ok(lines > 0, `the DB harnesses accept REQUIRE_DB as well as REQUIRE_PG (${lines} lines)`);
+
+// The guard: if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); }
+// (the three variables in any order).
+const V = "process\\.env\\.(CI|REQUIRE_PG|REQUIRE_DB)";
+const GUARD = new RegExp(`if\\s*\\(\\s*${V}\\s*\\|\\|\\s*${V}\\s*\\|\\|\\s*${V}\\s*\\)\\s*\\{\\s*console\\.(?:log|error)\\(\\s*(["'\`])FAIL: Postgres required\\4\\s*\\)\\s*;?\\s*process\\.exit\\(\\s*1\\s*\\)\\s*;?\\s*\\}`, "g");
+const guards = (text) => [...text.matchAll(GUARD)].filter((m) => new Set([m[1], m[2], m[3]]).size === 3);
+const dbHarnesses = [...new Set([...nodeRuns(pkg.scripts["test:db"] || ""), ...(exists("tests/ci/db.sh") ? nodeRuns(stripComments(read("tests/ci/db.sh"))) : [])])]
+  .filter((f) => /\.(test\.js|test\.mjs)$/.test(f));
+ok(dbHarnesses.length > 0, `package.json "test:db" runs the DB harnesses (${dbHarnesses.length})`);
+dbHarnesses.forEach((f) => ok(exists(f) && guards(read(f)).length > 0,
+  `${f} (run by test:db) keeps the Postgres-required guard (exit 1 when CI, REQUIRE_PG or REQUIRE_DB is set and Postgres is missing)`));
+// Every SKIP exit under tests/ comes right after the guard, so it can never pass silently in CI.
+const SKIP = /\b(?:console\.(?:log|error|warn|info)|process\.std(?:out|err)\.write)\(\s*["'`]SKIP\b/g;
+let skips = 0;
+testsFiles.filter((f) => f !== SELF && /\.(js|mjs|cjs)$/.test(f)).forEach((f) => {
+  const text = read(f);
+  for (const m of text.matchAll(SKIP)) {
+    skips++;
+    const before = text.slice(0, m.index).trimEnd();
+    const g = guards(before).pop();
+    ok(!!g && g.index + g[0].length === before.length, `${f}:${text.slice(0, m.index).split("\n").length} prints SKIP only after the Postgres-required guard`);
+  }
+});
+ok(skips > 0, `the DB harnesses' SKIP exits were found (${skips})`);
+
+console.log("- ports and BASE (C20)");
+const SUITES = testsFiles.filter((f) => /\.browser\.js$/.test(f) || f === "tests/habits/browser.test.js").sort();
+ok(SUITES.length > 0, `browser suites found (${SUITES.length})`);
+// A suite's code: the suite and every tests/ module it loads with a relative require or import.
+function closure(f, seen = new Set()) {
+  if (seen.has(f) || !exists(f)) return seen;
+  seen.add(f);
+  for (const m of read(f).matchAll(/(?:require\(\s*|import\(\s*|\bfrom\s+)(["'`])(\.{1,2}\/[^"'`]+)\1/g)) {
+    let dep = path.relative(ROOT, path.resolve(path.dirname(path.join(ROOT, f)), m[2])).split(path.sep).join("/");
+    if (!/\.(js|mjs|cjs|json)$/.test(dep)) dep = [dep + ".js", dep + "/index.js"].find(exists) || dep;
+    if (dep.startsWith("tests/") && /\.(js|mjs|cjs)$/.test(dep)) closure(dep, seen);
+  }
+  return seen;
+}
+const codeLines = (f) => read(f).split("\n").map((l, i) => ({ l, n: i + 1 })).filter(({ l }) => !/^\s*(\/\/|\/\*|\*)/.test(l));
+const HOSTPORT = /(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]):\d+/;
+const FALLBACK = /process\.env\.(?:BASE|PORT)\s*\|\|\s*(["'`])(?:https?:\/\/)?(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]):\d+[^"'`]*\1/g;
+const scanned = new Set();
+SUITES.forEach((suite) => {
+  const files = [...closure(suite)];
+  ok(files.some((f) => /process\.env\.BASE\b/.test(read(f))), `${suite} reads BASE (directly or through the module that serves it)`);
+  files.filter((f) => !scanned.has(f)).forEach((f) => {
+    scanned.add(f);
+    const bad = codeLines(f).filter(({ l }) => HOSTPORT.test(l.replace(FALLBACK, "")) || /\.listen\(\s*[1-9]/.test(l) || /\bhttp\.server\b/.test(l));
+    ok(bad.length === 0, `${f} hard-codes no port and starts no server (a localhost port only as the BASE or PORT fallback)` + bad.map(({ l, n }) => `\n         ${f}:${n}: ${l.trim().slice(0, 140)}`).join(""));
+  });
+});
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

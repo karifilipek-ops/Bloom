@@ -4,7 +4,7 @@
 //  - tests/ci/list-tests.js: a test file counts only when CI really starts it (npm test, test:db, static.sh, db.sh or a
 //    shard that ci.yml's matrix runs); another script, a comment or an echo does not count.
 //  - tests/ci/one-ci.test.js: only a pull_request run into main reports 'main-checks'; ci.yml runs on the 'labeled'
-//    pull_request type.
+//    pull_request type; every test:db harness keeps its Postgres-required guard; no browser suite hard-codes a port.
 // Run: node tests/ci/guards.test.js
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), { spawnSync } = require("child_process");
@@ -86,7 +86,7 @@ check("the live smoke suite counts only while ops-watch.yml starts it with node"
   () => repoCopy([".github/workflows/ops-watch.yml", sub(/run: node tests\/live-smoke\.browser\.js/, "run: echo tests/live-smoke.browser.js")]), listTests,
   orphans("tests/live-smoke.browser.js"));
 
-console.log("- one-ci.test.js: the required gate and the labeled trigger");
+console.log("- one-ci.test.js: the required gate, the labeled trigger, the Postgres guards and ports");
 const GATE_NAME = /^( +)name: \$\{\{ github\.event_name == 'pull_request' && github\.base_ref == 'main'.*$/m;
 check("the unchanged copy is green", () => repoCopy(), oneCi, (r) => r.code === 0 && / 0 failed/.test(r.out));
 check("a gate named plain 'main-checks' fails (a push run would report the required check)",
@@ -117,6 +117,27 @@ check("pull_request types without labeled fail (adding the 'launch' label would 
 check("a bare pull_request trigger (the default types) fails",
   () => repoCopy([".github/workflows/ci.yml", sub(/^(  pull_request:)\n(?:    #.*\n)?    types: \[[^\]]*\]\n/m, "$1\n")]), oneCi,
   (r) => red(r, "FAIL ci.yml's pull_request trigger includes type 'labeled'"));
+const V = "process\\.env\\.(?:CI|REQUIRE_PG|REQUIRE_DB)";   // the guard reads CI, REQUIRE_PG and REQUIRE_DB
+const GUARD = new RegExp(`if \\(${V} \\|\\| ${V} \\|\\| ${V}\\) \\{[^}]*\\} `);
+check("removing the Postgres-required guard from tests/weight/db.test.js fails",
+  () => repoCopy(["tests/weight/db.test.js", sub(GUARD, "")]), oneCi,
+  (r) => red(r, "FAIL tests/weight/db.test.js (run by test:db) keeps the Postgres-required guard") && /FAIL tests\/weight\/db\.test\.js:\d+ prints SKIP only after the Postgres-required guard/.test(r.out));
+const skipLine = 'try { require("node:fs"); } catch (e) { console.log("' + 'SKIP: no fs"); process.exit(0); }\n';   // split so this file prints no SKIP itself
+check("a new SKIP exit without the guard in front of it fails (even in a harness that has the guard elsewhere)",
+  () => repoCopy(["tests/habits/api.test.mjs", (t) => t + skipLine]), oneCi,
+  (r) => r.code === 1 && /FAIL tests\/habits\/api\.test\.mjs:\d+ prints SKIP only after the Postgres-required guard/.test(r.out) && !r.out.includes("FAIL tests/habits/api.test.mjs (run by test:db)"));
+check("a suite whose BASE has no fallback to process.env.BASE fails",
+  () => repoCopy(["tests/muscle-map.browser.js", sub("const BASE = process.env.BASE || 'http://localhost:8765';", "const BASE = 'http://localhost:8765';")]), oneCi,
+  (r) => red(r, "FAIL tests/muscle-map.browser.js reads BASE", "FAIL tests/muscle-map.browser.js hard-codes no port"));
+check("a suite that opens a literal localhost:8765 URL fails",
+  () => repoCopy(["tests/accounts-switch.browser.js", sub('page.goto(BASE + "/privacy/"', 'page.goto("http://localhost:8765/privacy/"')]), oneCi,
+  (r) => red(r, "FAIL tests/accounts-switch.browser.js hard-codes no port"));
+check("a hard-coded port in a module the suites load (members-harness.js) fails",
+  () => repoCopy(["tests/members-harness.js", (t) => t + '\nconst LEGACY = "http://127.0.0.1:8766/";\n']), oneCi,
+  (r) => red(r, "FAIL tests/members-harness.js hard-codes no port"));
+check("a suite that starts its own static server fails",
+  () => repoCopy(["tests/staging-site.browser.js", (t) => t + '\nrequire("child_process").spawn("python3", ["-m", "http.server", "8799"]);\n']), oneCi,
+  (r) => red(r, "FAIL tests/staging-site.browser.js hard-codes no port and starts no server"));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
