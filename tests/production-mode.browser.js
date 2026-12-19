@@ -7,9 +7,12 @@
 // Trending Weight Tracker. No membership-gate traffic (zero member_me requests: the invite gate is staging-only), no
 // Supabase host but the production project, no beta or invite copy anywhere visible, and the account's first save
 // succeeds. The health-consent 'I agree' step is added here once X6's consent sheet exists (see CONSENT below).
+//
+// P7, accounts-only case: with Photos off (A.photos false, server PHOTOS_LIVE unset) an account with a saved result and
+// a weigh-in is deleted through POST /api/account/delete with no request to /storage/v1/ or /api/photos/wipe.
 "use strict";
 const { chromium } = require("playwright");
-const { standIn, BASE } = require("./members-harness");
+const { standIn, BASE, R, day } = require("./members-harness");
 const WWW = "https://www.bodymath.io";
 const PROD_REF = "ibuoklisbfeomrtjedui", PROD = "https://" + PROD_REF + ".supabase.co", KEY = "sb-" + PROD_REF + "-auth-token";
 const PAGES = ["/", "/calorie-calculator-tdee/", "/profile/", "/trending-weight-tracker/"];
@@ -19,13 +22,13 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // a brand-new account: no profile row, nothing saved, nothing logged
-function fresh() {
-  return standIn({ uid: "9a9a9a9a-0000-4000-8000-000000000001", email: "new-person@example.com", seed: () => ({ profiles: [], saved_results: [], weight_log: [] }) });
+function fresh(seed) {
+  return standIn({ uid: "9a9a9a9a-0000-4000-8000-000000000001", email: "new-person@example.com", seed: seed || (() => ({ profiles: [], saved_results: [], weight_log: [] })) });
 }
 
-async function setup(b) {
+async function setup(b, seed) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-  const sb = fresh(), hosts = new Set(), rest = [], errors = [];
+  const sb = fresh(seed), hosts = new Set(), rest = [], errors = [];
   let switched = 0;
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, async (route) => {
     const r = route.request(), u = new URL(r.url());
@@ -94,6 +97,39 @@ const visible = (p) => p.evaluate(() => document.body ? document.body.innerText 
     ok(!m.errors.length, "no page errors" + (m.errors.length ? ": " + m.errors.join("; ").slice(0, 300) : ""));
   } catch (e) { ok(false, "error: " + (e && e.message || e)); }
   await m.ctx.close();
+
+  // P7, accounts-only case: Photos is off in production (A.photos false, server PHOTOS_LIVE unset), so deleting an
+  // account with a saved result and a weigh-in (L13's shape) goes through the one endpoint and never touches Storage
+  console.log("P7. Accounts only, live host: deleting an account never touches Storage while Photos is off");
+  const d = await setup(b, () => ({ profiles: [{ user_id: "U", display_name: "Sam", character: { id: "tiny", options: {} } }],
+    saved_results: [Object.assign(R.tdee(5), { id: "r-1", user_id: "U" })], weight_log: [{ id: "w1", user_id: "U", logged_on: day(1), weight: 180, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() }] }));
+  const dp = d.page;
+  try {
+    const server = [], pageReqs = [];
+    dp.on("request", (r) => pageReqs.push(r.method() + " " + r.url()));
+    // the real api/account/delete.mjs, answering the production project through the stand-in, Photos off on the server
+    const api = await require("./lib/account-api.js").route(d.ctx, { plan: [], log: [],
+      project: (q) => { server.push(q.method + " " + new URL(q.url).pathname); return d.sb.handle(q); },
+      env: { SUPABASE_URL: PROD, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_prod_review", SUPABASE_SECRET_KEY: "sb_secret_test_prod_review" } });
+    await dp.goto(WWW + "/profile/?view=settings"); await sleep(2600);
+    ok((await dp.evaluate(() => !!(window.BMAuth && window.BMAuth.user && window.BMAuth.user()) && window.BMAuth.photos === false)), "production: signed in, A.photos is false");
+    await dp.click("[data-act=delete]");
+    await dp.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(500);
+    const body = ((await dp.textContent("dialog.mb-sheet[open] .pf-zap .mb-body").catch(() => "")) || "").trim();
+    const built = await dp.evaluate(() => BMMembers.deleteWarning(BMAuth).then((h) => { const x = document.createElement("div"); x.innerHTML = h; return x.textContent; }));
+    ok(body === built + " Download your data first." && !/progress photos|body measurements/.test(body), "the delete sheet is deleteWarning(A), without photos or measurements (" + body.slice(0, 160) + ")");
+    await dp.fill("dialog.mb-sheet[open] #pf-confirm", "DELETE");
+    await dp.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+    await dp.waitForURL(WWW + "/", { timeout: 8000 }).catch(() => {}); await sleep(1200);
+    ok(new URL(dp.url()).pathname === "/" && api.log.length === 1 && api.log[0].path === "/api/account/delete" && api.log[0].status === 200, "one POST /api/account/delete, 200, then the home page (" + api.log.map((x) => x.path + " " + x.status).join(", ") + ")");
+    ok(d.sb.deleted.has(d.sb.uid) && !["profiles", "saved_results", "weight_log"].some((t) => (d.sb.db[t] || []).some((r) => r.user_id === d.sb.uid)), "the account, its saved result and its weigh-in are gone");
+    ok(/Your account and all your data were deleted\./.test(await dp.textContent(".bm-toast").catch(() => "")), "the home page says 'Your account and all your data were deleted.'");
+    const storage = pageReqs.concat(server).filter((x) => /\/storage\/v1\//.test(x)), wipe = pageReqs.filter((x) => /\/api\/photos\/wipe/.test(x));
+    ok(!storage.length && !wipe.length, "no request to /storage/v1/ (page or server) and none to /api/photos/wipe (" + storage.concat(wipe).join(", ") + ")");
+    ok(server.some((x) => /rpc\/delete_my_account$/.test(x)) && server.some((x) => /^DELETE \/auth\/v1\/admin\/users\//.test(x)), "the server ran delete_my_account and the admin delete (" + server.join(", ") + ")");
+    ok(!d.errors.length, "deletion: no page errors" + (d.errors.length ? ": " + d.errors.join("; ").slice(0, 300) : ""));
+  } catch (e) { ok(false, "error: " + (e && e.message || e)); }
+  await d.ctx.close();
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();
