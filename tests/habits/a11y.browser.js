@@ -128,6 +128,7 @@ const VIEWS = [
   ["New: the form", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-hbown"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
   ["New: the form from a template", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-tpl"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
   ["Edit a daily habit", { qs: "?view=edit&habit=h2", wait: "form[data-form=habit]" }],
+  ["Edit a daily habit, push on (reminder switch)", { pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }],
   ["Edit an amount habit", { qs: "?view=edit&habit=h3", wait: "form[data-form=habit]" }],
   ["Edit a weekly habit", { qs: "?view=edit&habit=h5", wait: "form[data-form=habit]" }],
   ["Daily habit detail", { qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }],
