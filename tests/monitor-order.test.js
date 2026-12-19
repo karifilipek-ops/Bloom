@@ -41,7 +41,11 @@ ok(/window\.BMReport\s*=/.test(code), "exposes window.BMReport");
 
 console.log("3. analytics.js sends no errors (errors go only through monitor.js)");
 const an = fs.readFileSync(path.join(ROOT, "assets/js/analytics.js"), "utf8");
-ok(!/addEventListener\(\s*["'](error|unhandledrejection)["']/.test(an) && !/\bonerror\b|onunhandledrejection/.test(an), "analytics.js registers no error or unhandledrejection listener");
+// The only onerror allowed is the empty one on PostHog's own script element (an optional load: blocked by content
+// blockers, so it must not reach client_errors); no window-level error or rejection handler.
+const anNoLoader = an.replace(/\bs\.onerror = function \(\) \{\};/, "");
+ok(!/addEventListener\(\s*["'](error|unhandledrejection)["']/.test(an) && !/\bonerror\b|onunhandledrejection/.test(anNoLoader), "analytics.js registers no error or unhandledrejection listener");
+ok(/\bs\.src = "\/ingest\/static\/array\.js";\s*\n\s*s\.onerror = function \(\) \{\};/.test(an), "the PostHog library load has an empty onerror of its own (quiet when blocked)");
 ok(!/\$exception|captureException|capture_exceptions/.test(an), "analytics.js sends no $exception");
 
 console.log(`\n${pass} passed, ${fail} failed`);
