@@ -258,16 +258,6 @@
     return weighinUpload;
   }
 
-  // A Supabase result's error with its HTTP status attached (BMErrors.withStatus where sb-errors.js is on the page;
-  // calculator pages don't load it, so the same rule inline), so reports and BMErrors.kind can see the status.
-  function withStatus(r) {
-    if (window.BMErrors && window.BMErrors.withStatus) return window.BMErrors.withStatus(r);
-    var e = r && r.error;
-    if (!e || typeof e !== "object" || r.status == null || e.status != null) return e;
-    try { e.status = r.status; } catch (x) { e = Object.assign({}, e, { status: r.status }); }
-    return e;
-  }
-
   // ---------- uploading saved results ----------
   var uploading = null, failed = {};
   // this account's pending saves that go up now (held-back ones wait for unblockQueue)
@@ -302,7 +292,7 @@
                  client_id: r.client_id, calculated_at: r.calculated_at || new Date().toISOString() };
       });
       return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true }).then(function (r) {
-        if (r.error) throw withStatus(r);
+        if (r.error) throw sbErr(r);
       });
     }
     // The database refuses a batch whole at the saved-results cap, so after such a refusal the rows go one at a time
@@ -529,7 +519,6 @@
 
   // ---------- the "Save this to your profile" card, under each result ----------
   var cards = [], done = {};
-  var G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
   // Where the card goes on each calculator: right after this part of the results.
   var PLACE = {
@@ -684,46 +673,17 @@
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
   var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm-bar", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", creatine: "creatine", diet_length: "diet" };
-  // The sign-in sheet after Save while signed out. The result waits in bm.saveQueue. Closing the sheet drops it only
-  // before sign-in started ('Maybe later', X or Escape at the email step); once a code was sent, closing keeps it
-  // queued and the card says how to finish; after a verified code the sheet closes itself and the upload runs.
+  // The sign-in sheet after Save while signed out (assets/js/signin.js draws it). The result waits in bm.saveQueue.
   function saveSheet(card, row) {
-    var w = words(), M = window.BMMembers;
-    var body = '<div class="bm-chip"><img src="/assets/icons/' + ICONS[calculator] + '.png" alt=""><span>' + esc(chipValue(card)) + "</span><small>" + esc(w[2]) + "</small></div>" +
-      '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (calculator === "tdee" || calculator === "protein" ? "goal" : "result") + ' on all your devices.</p>' +
-      '<div class="bm-si-host"></div>' +
-      '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
-    var signed = null, verified = false, si = null;
-    var sh = M.sheet(body, { title: w[1], returnFocus: function () {   // the card was redrawn: back to its Save button
-      if (!card.isConnected) return;
-      var b = card.querySelector(".bm-savebtn:not([disabled])");
-      if (b) { b.focus({ preventScroll: true }); return; }
-      if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");   // no Save button now (saving, signed in): the card itself
-      card.focus({ preventScroll: true });
-    }, onClose: function () {
-      if (si) { si.destroy(); si = null; }
-      if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
-      if (em.step === 2 && !user) {                        // a code is on its way (from here or the menu): keep it, say how to finish
-        card._finish = true; card.dataset.state = "local"; drawCard(card); return;
-      }
-      var left = queue().filter(function (x) { return x.client_id !== row.client_id; });   // cancelled: nothing pending, back to the result
-      if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
-      card.dataset.state = "idle"; drawCard(card);
-    } });
-    si = mountSignIn(sh.el.querySelector(".bm-si-host"), { context: "save",
-      onStart: function (how) { signed = how; },
-      onDone: function () { verified = true; card._finish = false; card.dataset.state = "saving"; drawCard(card); sh.close(); } });
-    // 'Maybe later' and X ignore taps for the same moments after opening as the backdrop (a fast second tap of the
-    // Save button can land on them and would cancel the save)
-    var openedAt = performance.now(), guardMs = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 650;
-    sh.el.addEventListener("click", function (e) {
-      var t = e.target.closest && e.target.closest("[data-act=later], [data-mb=close]");
-      if (t && performance.now() - openedAt < guardMs) { e.preventDefault(); e.stopPropagation(); }
-    }, true);
-    sh.el.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button"); if (!b) return;
-      if (b.dataset.act === "later") sh.close();
-    });
+    var w = words();
+    signinMod().then(function (s) {
+      s.saveSheet(card, row, { title: w[1], label: w[2], value: chipValue(card), icon: ICONS[calculator], goal: calculator === "tdee" || calculator === "protein",
+        signedIn: function () { return !!user; }, redraw: drawCard, mount: mountSignIn,
+        drop: function () {                                // cancelled: nothing pending, back to the result
+          var left = queue().filter(function (x) { return x.client_id !== row.client_id; });
+          if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
+        } });
+    }, function () {});
   }
   function justSaved(cid) {                              // the profile briefly highlights the saved value once, for this account
     if (!BETA || !user || noted[cid]) return; noted[cid] = true;
@@ -902,30 +862,15 @@
   // draws it into container and returns { el, destroy }. The email flow's state lives here, not in the surface, so a
   // re-render (an auth event, a page redraw, a cold Supabase client firing INITIAL_SESSION) never loses step 2.
   // Codes only: never a link (a link opens in Safari, without this tab's pending save or sign-in verifier).
+  // The component itself is assets/js/signin.js (with assets/css/signin.css), loaded the first time a surface mounts it.
+  // These stay here: the copy for a Google return (read as this file starts), the report, the legal line, and the two
+  // code calls BMAuth also hands out.
   var SI = {
-    inApp: function () { return "Google sign-in doesn\u2019t work inside " + APP_NAME + "\u2019s browser. Sign in with your email instead: we\u2019ll send you a 6-digit code."; },
-    badCode: "That code didn\u2019t work or has expired. Check it, or send a new one.",
-    tooMany: "Too many tries. Wait a minute, then send a new code.",
     paused: "New sign-ups are paused right now. The calculators are still free, and your result is kept on this device.",
-    network: "Couldn\u2019t reach Bodymath. Check your connection and try again.",
-    other: "Sign-in didn\u2019t finish. Try again.",
-    noEmail: "Enter your email address.",
-    noCode: "Enter the 6-digit code from the email.",
     cancelled: "Sign-in was cancelled.",
     oauthOther: "Sign-in didn\u2019t finish. Try again, or sign in with your email."
   };
-  var SEND_WAIT = 60000;                                  // Supabase's per-address wait between two codes
-  var em = { step: 1, email: "", draft: "", code: "", open: IN_APP, busy: false, error: "", cool: {}, announce: "" };
-  var mounts = [], siSeq = 0, siTick = 0;
   function report(d) { try { if (window.BMReport) window.BMReport("signin", d); } catch (e) {} }   // never the email or the code
-  // The legal line's age and links come only from assets/js/legal.js (loaded here when the page doesn't have it).
-  function legalReady() {
-    if (window.BMLegal || document.querySelector('script[data-bm-legal]')) return;
-    var s = document.createElement("script");
-    s.src = "/assets/js/legal.js"; s.async = true; s.setAttribute("data-bm-legal", "1");
-    s.onload = function () { mounts.forEach(siRender); };
-    document.head.appendChild(s);
-  }
   function legalHTML() {
     var L = window.BMLegal;
     if (!L) return "";
@@ -940,151 +885,26 @@
     return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "email" }); })
       .then(function (r) { if (r && r.error) throw sbErr(r); return r && r.data; });
   }
-  // OTP errors -> copy. Supabase answers disabled sign-ups with 422 signup_disabled / otp_disabled or the message
-  // "Signups not allowed for otp". Failures that aren't the person's (429, 5xx, network, the library not loading) are reported.
-  function otpError(e, step) {
-    var st = +(e && e.status) || 0, code = String(e && (e.code || e.error_code) || ""), msg = String(e && (e.message || e.msg) || "");
-    var kind = null;
-    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(e) : null; } catch (x) {}
-    if ((st === 422 && (code === "signup_disabled" || code === "otp_disabled")) || /signups? not allowed/i.test(msg)) return SI.paused;
-    var rep = function () { report({ method: "email", step: step === "verify" ? "otp_verify" : "otp_send", status: st }); };
-    if (st === 429 || /rate_limit/.test(code)) { rep(); return SI.tooMany; }
-    if (!st || (e && e.load) || kind === "offline") { rep(); return SI.network; }
-    if (st >= 500) { rep(); return SI.other; }
-    if (step === "verify") return SI.badCode;            // otp_expired, an invalid code: the person's, not reported
-    return SI.other;
-  }
-  function coolLeft(email) { var t = em.cool[String(email || "").trim().toLowerCase()]; return t ? Math.max(0, t - Date.now()) : 0; }
-  function mmss(ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-  function siHTML(m) {
-    var id = "bm-si-" + m.id, h = "", open = IN_APP || em.open || em.step === 2;
-    if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
-    else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
-    if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
-      '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
-    if (open) {
-      var err = em.error ? ' aria-invalid="true"' : "";
-      h += '<div class="bm-si-form" id="' + id + '-f" role="group" aria-label="Sign in with email">';
-      if (em.step === 1) {
-        h += '<label class="bm-si-label" for="' + id + '-e">Email</label>' +
-          '<input class="bm-si-input" id="' + id + '-e" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.draft) + '">' +
-          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
-          '<button type="button" class="bm-si-go" data-si="send"' + (em.busy ? ' aria-disabled="true"' : "") + ">Send code</button>";
-      } else {
-        h += '<p class="bm-si-sent">We sent a 6-digit code to <b>' + esc(em.email) + "</b>.</p>" +
-          '<label class="bm-si-label" for="' + id + '-c">Code</label>' +
-          '<input class="bm-si-input bm-si-code" id="' + id + '-c" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" enterkeyhint="go" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.code) + '">' +
-          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
-          '<button type="button" class="bm-si-go" data-si="verify"' + (em.busy ? ' aria-disabled="true"' : "") + ">" + (em.busy ? "Checking&hellip;" : "Verify") + "</button>" +
-          '<div class="bm-si-more"><button type="button" class="bm-si-link" data-si="change">Use a different email</button>' +
-          '<button type="button" class="bm-si-link" data-si="resend">Send a new code</button></div>';
-      }
-      h += "</div>";
-    }
-    if (IN_APP) h += '<p class="bm-si-copy"><button type="button" class="bm-si-link" data-si="copy">Copy link</button></p>';
-    return h + legalHTML();
-  }
-  // the send buttons' wait, updated in place every second (no redraw, so typing and focus are never disturbed)
-  function siTimers() {
-    mounts.forEach(function (m) {
-      var go = m.body.querySelector('[data-si="send"]'), rs = m.body.querySelector('[data-si="resend"]'), left;
-      if (go) { left = coolLeft(em.draft); go.disabled = left > 0; go.innerHTML = em.busy ? "Sending&hellip;" : left ? "Send code (" + mmss(left) + ")" : "Send code"; }
-      if (rs) { left = coolLeft(em.email); rs.disabled = left > 0 || em.busy; rs.textContent = left ? "Send a new code (" + mmss(left) + ")" : "Send a new code"; }
-    });
-    var now = Date.now(), any = mounts.length && Object.keys(em.cool).some(function (k) { return em.cool[k] > now; });
-    if (any && !siTick) siTick = setInterval(siTimers, 1000);
-    if (!any && siTick) { clearInterval(siTick); siTick = 0; }
-  }
-  function siRender(m) {
-    var a = document.activeElement, key = null, sel = null;
-    if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
-    // through a <template> (the same nodes as innerHTML): in Chrome 153, a div's innerHTML holding the Google SVG ended
-    // the page's #sky-ready first-frame hold when the menu's component was drawn before the first frame
-    var tpl = document.createElement("template"); tpl.innerHTML = siHTML(m); m.body.textContent = ""; m.body.appendChild(tpl.content);
-    siTimers();
-    var want = m.focus || key; m.focus = null;
-    if (!want) return;
-    var t = m.body.querySelector('[data-si="' + want + '"], [name="' + want + '"]');
-    if (!t || t.disabled) t = m.body.querySelector(".bm-si-input");
-    if (!t) return;
-    t.focus({ preventScroll: true });
-    if (sel && t === m.body.querySelector('[name="' + key + '"]') && sel[0] != null) try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {}
-  }
-  function siAll() {
-    mounts = mounts.filter(function (m) { return m.root.isConnected; });
-    mounts.forEach(siRender);
-    if (em.announce) { var say = em.announce; em.announce = ""; mounts.forEach(function (m) { m.status.textContent = say; }); }
-  }
-  function siSend(m, email) {
-    email = String(email || "").trim();
-    if (em.busy) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { em.error = SI.noEmail; m.focus = "email"; siAll(); return; }
-    if (coolLeft(email) > 0) return;
-    em.busy = true; em.error = ""; siAll();
-    emailCode(email).then(function () {
-      em.busy = false; em.step = 2; em.email = email; em.code = ""; em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;
-      em.announce = "Code sent. Enter the 6-digit code from the email.";
-      m.focus = "code"; siAll();
-      if (m.o.onStart) m.o.onStart("email");
-    }, function (e) {
-      em.busy = false; em.error = otpError(e, "send");
-      if (+(e && e.status) > 0) em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;   // the server saw it: its per-address wait applies
-      siAll();
-    });
-  }
-  function siVerify(m) {
-    var code = String(em.code || "").replace(/\D/g, "");
-    if (em.busy) return;
-    if (code.length < 6) { em.error = SI.noCode; m.focus = "code"; siAll(); return; }
-    em.busy = true; em.error = ""; siAll();
-    verifyCode(em.email, code).then(function () {
-      if (!user) signingIn = true;                        // the session is saved; onAuth picks it up in a moment
-      em.busy = false; em.step = 1; em.email = ""; em.code = ""; em.draft = ""; em.open = IN_APP; em.error = "";
-      em.announce = "Signed in.";
-      siAll();
-      if (m.o.onDone) m.o.onDone();
-    }, function (e) {
-      em.busy = false; em.error = otpError(e, "verify"); m.focus = "code"; siAll();
-    });
+  var siP = null;
+  function signinMod() {
+    if (!siP) siP = Promise.all([
+      new Promise(function (res) {                         // its stylesheet first, so the component never draws unstyled
+        var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/signin.css"; l.onload = l.onerror = res;
+        document.head.appendChild(l);
+      }),
+      lazy("/assets/js/signin.js", "BMSignIn", { IN_APP: IN_APP, APP_NAME: APP_NAME, SI: SI, esc: esc, el: el, report: report, legalHTML: legalHTML,
+        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink,
+        verified: function () { if (!user) signingIn = true; } })
+    ]).then(function (v) { return v[1]; }, function (e) { siP = null; throw e; });
+    return siP;
   }
   function mountSignIn(container, o) {
-    var m = { id: ++siSeq, o: o || {}, root: el("div", "bm-signin ph-no-capture"), focus: null };
-    m.root.setAttribute("data-context", m.o.context || "panel");
-    m.body = el("div", "bm-si-body"); m.status = el("p", "sr-only"); m.status.setAttribute("role", "status");
-    m.root.appendChild(m.body); m.root.appendChild(m.status);
-    container.appendChild(m.root);
-    m.root.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-si]");
-      if (!b || b.tagName !== "BUTTON" || b.disabled) return;
-      e.preventDefault();                                 // a card's component sits inside the calculator form
-      var act = b.getAttribute("data-si");
-      if (b.getAttribute("aria-disabled") === "true") return;
-      if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
-      if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; siAll(); }
-      if (act === "send") siSend(m, em.draft);
-      if (act === "verify") siVerify(m);
-      if (act === "resend") { m.focus = "code"; siSend(m, em.email); }
-      if (act === "change") { em.step = 1; em.draft = em.email; em.code = ""; em.error = ""; m.focus = "email"; siAll(); }
-      if (act === "copy") copyLink(b);
-    });
-    m.root.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t.name === "email") em.draft = t.value;
-      else if (t.name === "code") { var d = t.value.replace(/\D/g, "").slice(0, 10); if (d !== t.value) t.value = d; em.code = d; }
-      else return;
-      if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
-      siTimers();
-    });
-    m.root.addEventListener("keydown", function (e) {
-      if (e.key !== "Enter" || !e.target.name) return;
-      e.preventDefault();                                 // never submits the page's own form
-      if (e.target.name === "email") siSend(m, em.draft);
-      if (e.target.name === "code") siVerify(m);
-    });
-    mounts.push(m);
-    legalReady();
-    siRender(m);
-    return { el: m.root, destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); siTimers(); } };
+    o = o || {};
+    var root = el("div", "bm-signin ph-no-capture"), gone = false, h = null;
+    root.setAttribute("data-context", o.context || "panel");
+    container.appendChild(root);
+    signinMod().then(function (s) { if (!gone) h = s.mount(root, o); }, function () {});
+    return { el: root, destroy: function () { gone = true; if (h) h.destroy(); else if (root.parentNode) root.parentNode.removeChild(root); } };
   }
 
   // ---------- top right: "sign in" when signed out, their initial when signed in ----------
@@ -1304,20 +1124,11 @@
       return n ? confirmSignOut(n) : null;
     });
   });
-  function confirmSignOut(n) {
+  function confirmSignOut(n) {                         // 'Stay signed in' / 'Sign out anyway' (assets/js/signin.js draws it)
     var msg = (n === 1 ? "1 result hasn\u2019t" : n + " results haven\u2019t") + " reached your profile yet. Signing out removes " + (n === 1 ? "it" : "them") + " from this device.";
-    var M = window.BMMembers;
-    if (!M || !M.sheet) return window.confirm(msg) ? null : { cancel: true };
-    return new Promise(function (res) {
-      var out = false;
-      var sh = M.sheet('<p class="mb-body">' + esc(msg) + '</p><button type="button" class="mb-btn" data-act="stay">Stay signed in</button>' +
-        '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="out-anyway">Sign out anyway</button></p>',
-        { title: "Sign out?", cls: "bm-outsheet", onClose: function () { res(out ? null : { cancel: true }); } });
-      sh.el.addEventListener("click", function (e) {
-        var b = e.target.closest && e.target.closest("button[data-act]"); if (!b) return;
-        out = b.dataset.act === "out-anyway"; sh.close();
-      });
-    });
+    var ask = function () { return window.confirm(msg) ? null : { cancel: true }; };
+    if (!window.BMMembers || !window.BMMembers.sheet) return ask();
+    return signinMod().then(function (s) { return s.confirmSignOut(msg); }, ask);
   }
   function clearUserLocal(uid) {
     if (uid) {
