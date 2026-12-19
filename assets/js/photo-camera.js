@@ -263,8 +263,8 @@
         ["eye", "knee"].map(function (k) {
           return '<div class="cam-h" data-line="' + k + '" style="top:' + (g[k] * 100) + '%"><span>' + (k === "eye" ? "Eyes" : "Knees") + "</span>" +
             (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="Move the ' + (k === "eye" ? "eye" : "knee") + ' line (arrow keys)"></button>' +
-              '<span class="cam-lb"><button type="button" class="cam-b sm cam-line-b" data-a="line-up" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line up">&#9650;</button>' +
-              '<button type="button" class="cam-b sm cam-line-b" data-a="line-down" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line down">&#9660;</button></span>' : "") + "</div>";
+              '<div class="cam-lb"><button type="button" class="cam-b sm cam-line-b" data-a="line-up" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line up">&#9650;</button>' +
+              '<button type="button" class="cam-b sm cam-line-b" data-a="line-down" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line down">&#9660;</button></div>' : "") + "</div>";
         }).join("") + "</div>";
     }
     if (st.count) ov += '<div class="cam-count"><span class="cam-n" aria-live="assertive">' + st.count + '</span><button type="button" class="cam-cancel" data-a="cancel">Cancel</button></div>';
