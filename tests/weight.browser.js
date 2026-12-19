@@ -1,7 +1,8 @@
 // Weight tracker (W2): logging and editing weigh-ins on a page left open. Midnight rollover, typed values that
 // survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the first-load
 // failure card, the local form's unit toggle and the past-rows form; the sheet across midnight, the plausibility
-// prompt, decimal commas, the per-unit range words and the edit-date hint.
+// prompt, decimal commas, the per-unit range words and the edit-date hint. The CSV export's cells and its in-app
+// Copy as text (W4).
 // Synthetic data on the in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/weight.browser.js
 const { chromium } = require("playwright");
@@ -706,6 +707,89 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(order.join(",") === "inapp,storage,log", "in Instagram's browser: the app warning, then the storage warning, then the log card (" + order + ")");
     ok(await p.evaluate(() => document.activeElement && document.activeElement.dataset.act) === "copy", "focus is on the warning's Copy link, not the weight field");
     ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("14. The CSV export (W4): formula-like notes and tags are written as text; in an app's browser, Copy as text");
+  const WI = require("../assets/js/weight-import.js");
+  const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0";
+  const COPY_INAPP = "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.";
+  const HEAD = (u) => "date,weight,unit,trend_" + (u || "lb") + ",note,tags";
+  const readDl = async (dl) => dl ? Buffer.concat(await (await dl.createReadStream()).toArray()).toString("utf8") : "";
+  const clip = (p) => p.evaluate(() => navigator.clipboard.readText()).catch((e) => "readText failed: " + e.message);
+  const toastText = (p) => p.evaluate(() => { const t = document.querySelector(".bm-toast.on"); return t ? t.textContent : ""; });
+  // clicks `sel`, and says whether a download began within 3 s
+  async function noDownload(p, sel) {
+    let got = false; const on = () => { got = true; }; p.on("download", on);
+    await p.click(sel); await sleep(3000); p.off("download", on);
+    return !got;
+  }
+  await step(async () => {
+    const m = await member(b, { reduced: true, seed: () => {
+      const s = SEEDS.established(), w = s.weight_log;
+      w[w.length - 2].note = "=1+1"; w[w.length - 3].note = "+SUM(A1)"; w[w.length - 4].note = "@x"; w[w.length - 5].tags = ["-y"];
+      w[w.length - 6].note = 'say "hi", =not a formula'; return s;
+    } }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }).catch(() => null), p.click("[data-act=export]")]);
+    const csv = await readDl(dl), rows = WI.splitRecords(csv, ",").filter((r) => r.some((c) => c !== ""));
+    ok(rows.length === m.db.weight_log.length + 1 && rows[0].join(",") === HEAD(), "the logbook's export: the same header and one row per weigh-in (" + (rows.length - 1) + " of " + m.db.weight_log.length + ")");
+    const data = rows.slice(1), cell = (re) => data.map((r) => r[4]).concat(data.map((r) => r[5])).find((c) => re.test(c)) || "";
+    ok(cell(/=1\+1/) === "'=1+1" && cell(/SUM/) === "'+SUM(A1)" && cell(/@x/) === "'@x" && cell(/-y/) === "'-y",
+      "the notes =1+1, +SUM(A1), @x and the tag -y are written with a leading apostrophe (" + JSON.stringify([cell(/=1\+1/), cell(/SUM/), cell(/@x/), cell(/-y/)]) + ")");
+    ok(cell(/say/) === 'say "hi", =not a formula' && csv.includes('"say ""hi"", =not a formula"'), "a note with a quote and a comma is quoted, and reads back unchanged");
+    const bad = data.reduce((a, r) => a.concat(r.filter((c) => /^[=+\-@]/.test(c))), []);
+    ok(!bad.length, "no data cell starts with = + - or @" + (bad.length ? " (" + JSON.stringify(bad) + ")" : ""));
+    ok(!m.errors.length, "CSV cells: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // Instagram's browser, signed in: Export opens the sheet; Copy as text puts the whole CSV on the clipboard
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    ok(await noDownload(p, "[data-act=export]"), "Instagram: Export starts no download within 3 s");
+    const sh = p.locator("dialog.mb-sheet[open].wt-exportsheet");
+    ok(await sh.count() === 1 && (await sh.locator(".mb-body").textContent()).trim() === COPY_INAPP, "it opens the in-app export sheet, word for word");
+    ok(await sh.locator("[data-act=copy-csv]").textContent() === "Copy as text" && await sh.locator("[data-act=copy]").textContent() === "Copy link", "the sheet has 'Copy as text' (primary) and 'Copy link'");
+    await sh.locator("[data-act=copy-csv]").click(); await sleep(700);
+    const n = m.db.weight_log.length, text = await clip(p), lines = text.replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === n + 1 && lines.slice(1).every((l) => /^\d{4}-\d{2}-\d{2},/.test(l)), "Copy as text: the clipboard holds the header and " + n + " rows (" + (lines.length - 1) + ")");
+    ok(await toastText(p) === "Copied " + n + " weigh-ins.", "the toast says 'Copied " + n + " weigh-ins.' ('" + await toastText(p) + "')");
+    await sleep(700);
+    ok(!(await p.locator("dialog.mb-sheet[open]").count()), "and the sheet closes");
+    ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // without the clipboard API (or when it is refused): the hidden-textarea copy
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await m.ctx.addInitScript(() => { try { Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: () => Promise.reject(new Error("blocked")) }); } catch (e) {} });
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=export]"); await sleep(500);
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const n = m.db.weight_log.length, lines = (await clip(p)).replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === n + 1, "writeText refused: the textarea copy still puts the header and " + n + " rows on the clipboard (" + (lines.length - 1) + ")");
+    ok(await toastText(p) === "Copied " + n + " weigh-ins." && !(await p.locator("dialog.mb-sheet[open] textarea").count()), "the same toast, and no textarea is left behind");
+    ok(!m.errors.length, "textarea copy: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the Skip confirmation's 'Export them first' (W7), in Instagram's browser: the same sheet, this device's weigh-ins
+    const local = [lw(3, 210), Object.assign(lw(2, 209.5), { note: "=2+2" })];
+    const m = await member(b, { seed: "empty", local, reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]"); await sleep(500);
+    ok(await noDownload(p, "[data-act=local-export]"), "Instagram, Export them first: no download within 3 s");
+    ok(await p.locator("dialog.mb-sheet[open].wt-exportsheet").count() === 1, "it opens the in-app export sheet");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const lines = (await clip(p)).replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === 3 && lines[1].startsWith(day(3) + ",210,lb") && lines[2].includes(",'=2+2,"), "Copy as text: the header and this device's 2 weigh-ins, the formula-like note as text (" + JSON.stringify(lines) + ")");
+    ok(await toastText(p) === "Copied 2 weigh-ins.", "the toast says 'Copied 2 weigh-ins.'");
+    ok((await stored(p)).length === 2 && !m.db.weight_log.length, "the weigh-ins stay on this device, nothing uploaded");
+    ok(!m.errors.length, "in-app Export them first: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 

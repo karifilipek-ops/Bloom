@@ -109,5 +109,15 @@ const kgXml = '<Record type="HKQuantityTypeIdentifierBodyMass" device="<<HKDevic
 const hs = I.healthScanner(); hs.push(kgXml.slice(0, 50)); const hk2 = hs.end(kgXml.slice(50));
 ok(hk2.unit === "kg" && hk2.rows.length === 2 && hk2.rows[0].w === 82.3, "a kg export stays in kg, and end() takes the last slice");
 
+console.log("8. CSV export cells (csvCell, W4): formula-like cells are written as text");
+for (const s of ["=1+1", "+SUM(A1)", "@x", "-y", "\tz", "\rq"]) ok(I.csvCell(s).replace(/^"/, "").startsWith("'"), "csvCell(" + JSON.stringify(s) + ") starts with an apostrophe (" + JSON.stringify(I.csvCell(s)) + ")");
+ok(I.csvCell("=1+1") === "'=1+1" && I.csvCell("+SUM(A1)") === "'+SUM(A1)" && I.csvCell("@x") === "'@x" && I.csvCell("-y") === "'-y", "csvCell: '=1+1, '+SUM(A1), '@x and '-y exactly");
+ok(I.csvCell("a,b") === '"a,b"' && I.csvCell('say "hi"') === '"say ""hi"""' && I.csvCell("x\ny") === '"x\ny"', "csvCell: a comma, a quote or a line feed is quoted, quotes doubled");
+ok(I.csvCell("x\ry") === '"x\ry"', "csvCell: a bare CR is quoted (" + JSON.stringify(I.csvCell("x\ry")) + ")");
+ok(I.csvCell("=HYPERLINK(\"a\",\"b\")") === '"\'=HYPERLINK(""a"",""b"")"', "csvCell: a formula with quotes gets the apostrophe inside the quotes");
+ok(I.csvCell("late, salty dinner") === '"late, salty dinner"' && I.csvCell("ok") === "ok" && I.csvCell("") === "" && I.csvCell(null) === "" && I.csvCell(182.4) === "182.4", "csvCell: plain notes, empty and null cells and numbers are unchanged");
+const back = I.splitRecords([I.csvCell("=1+1"), I.csvCell("a,b"), I.csvCell("x\ry")].join(",") + "\n", ",");
+ok(JSON.stringify(back) === JSON.stringify([["'=1+1", "a,b", "x\ry"]]), "csvCell output reads back as the same cells (" + JSON.stringify(back) + ")");
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

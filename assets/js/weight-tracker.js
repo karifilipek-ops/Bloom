@@ -698,17 +698,54 @@
     var l = []; try { l = JSON.parse(localStorage.getItem("bm.weighins") || "[]"); } catch (e) {}
     return (Array.isArray(l) ? l : []).filter(function (e) { return e && typeof e === "object"; }).slice().sort(function (a, b2) { return String(a.date) < String(b2.date) ? -1 : String(a.date) > String(b2.date) ? 1 : 0; });
   }
+  // The CSV: one line per weigh-in. Cells go through WI.csvCell (a note or tag starting with = + - @ tab or CR is
+  // written as text, with a leading apostrophe). Inside an app's browser (no downloads there) the same text is offered
+  // in a sheet to copy instead (exportSheet).
   function exportCsv(list) {                             // list: other weigh-ins to export (this device's, no trend); default the shown ones
     var own = !list; list = list || S.entries;
     if (!list.length) return A.toast(C.exportEmpty);
-    var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var q = WI.csvCell;
     var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(list.map(function (e) {
       var d = own ? dayOf(e.date) : null;
       return [q(e.date), q(e.weight), q(e.unit), d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((Array.isArray(e.tags) ? e.tags : []).join(";"))].join(",");
     }));
+    if (IN_APP) return exportSheet(lines.join("\n") + "\n", list.length);
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "weigh-ins-" + today() + ".csv"; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // Instagram's or TikTok's browser: why there's no file, 'Copy as text' (the clipboard, or a hidden textarea and
+  // execCommand where the clipboard API is missing or refused) and Copy link to open the page in Safari or Chrome.
+  function exportSheet(text, n) {
+    var sh = M.sheet('<p class="mb-body">' + esc(C.exportInApp) + "</p>" +
+      '<button type="button" class="mb-btn" data-act="copy-csv">' + esc(C.copyAsText) + "</button>" +
+      '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="copy">' + esc(C.copyLink) + "</button></p>",
+      { title: C.exportCsv, cls: "wt-exportsheet" });
+    function fallback() {
+      var ta = document.createElement("textarea"), done = false;
+      ta.value = text; ta.setAttribute("readonly", ""); ta.setAttribute("aria-hidden", "true"); ta.tabIndex = -1;
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+      sh.el.appendChild(ta);                             // inside the open dialog: the page behind it is inert
+      ta.select(); try { ta.setSelectionRange(0, text.length); done = document.execCommand("copy"); } catch (e) { done = false; }
+      ta.remove();
+      return done;
+    }
+    sh.el.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button[data-act]"); if (!b) return;
+      if (b.dataset.act === "copy") { A.copyLink(b); return; }
+      if (b.dataset.act !== "copy-csv" || b.disabled) return;
+      b.disabled = true;
+      var old = sh.el.querySelector(".mb-err"); if (old) old.remove();
+      var p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).then(function () { return true; }, fallback) : Promise.resolve(fallback());
+      p.then(function (done) {
+        if (done) { sh.close(); A.toast(C.copiedN(n)); return; }
+        b.disabled = false; b.focus();
+        var er = document.createElement("p"); er.className = "mb-err"; er.setAttribute("role", "alert"); er.textContent = C.copyFailed;
+        b.insertAdjacentElement("afterend", er);
+      });
+    });
+    return sh;
   }
 
   // ---------- CSV and Apple Health import (parsing and the rules: weight-import.js) ----------
