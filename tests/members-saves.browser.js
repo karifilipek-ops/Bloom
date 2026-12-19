@@ -291,6 +291,85 @@ async function p5() {
     ok(!m.errors.length, "sign-out: no page errors " + m.errors.join("; "));
     await b.close();
   }
+  // 9. One slot free, three saves held back at the cap: the database refuses a batch whole at the cap, so the page
+  // sends them one at a time after a batch is refused: exactly one goes in, the other two stay held back, no loop
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: seedRows(999) }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1200);
+    await p.evaluate(([k, rows, uid]) => { localStorage.setItem(k, JSON.stringify(rows)); localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); },
+      [QK, ["c-three-1", "c-three-2", "c-three-3"].map((c) => blockedRow(c, "limit")), UID]);
+    const p0 = posts(m);
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(3500);
+    const rows = (await q(p)) || [], inDb = m.db.saved_results.filter((r) => /^c-three-/.test(r.client_id)).map((r) => r.client_id);
+    ok(inDb.length === 1 && m.db.saved_results.length === 1000, "999 saved + 3 held back, History load: exactly 1 uploads (" + inDb.join(",") + ", " + m.db.saved_results.length + " in the account)");
+    ok(rows.length === 2 && rows.every((r) => r.blocked === "limit" && r.owner === UID) && !rows.some((r) => inDb.includes(r.client_id)), "  the other 2 stay on this device, blocked: 'limit' (" + JSON.stringify(rows.map((r) => [r.client_id, r.blocked])) + ")");
+    await sleep(2500);
+    const sent = posts(m) - p0;
+    ok(sent >= 2 && sent <= 4, "  a bounded number of inserts, no loop (" + sent + ")");
+    await p.reload(); await sleep(3000);
+    ok(posts(m) - p0 === sent && ((await q(p)) || []).length === 2, "  a reload at the cap sends nothing more (" + (posts(m) - p0) + ")");
+    ok(!m.errors.length, "one slot free: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 10. What reaches error monitoring: a refusal the queue holds back (the cap, consent) is not reported; a server
+  // error is reported once, with its status
+  {
+    const spy = (ctx) => ctx.addInitScript(() => { window.__reps = []; window.BMReport = (n, d) => { window.__reps.push([n, d]); }; });
+    const ups = (p) => p.evaluate(() => (window.__reps || []).filter((x) => x[0] === "saved_results_upload"));
+    for (const [what, opts, check] of [
+      ["the cap", { seed: seedRows(1000) }, (rows) => rows.length === 1 && rows[0].blocked === "limit"],
+      ["no consent", { seed: seedRows(3), consent: false }, (rows) => rows.length === 1 && rows[0].blocked === "consent"],
+    ]) {
+      const b = await chromium.launch(); const m = await member(b, Object.assign({ width: 390, height: 844 }, opts)); const p = m.page; await spy(m.ctx);
+      await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+      const rows = (await q(p)) || [], r = await ups(p);
+      ok(r.length === 0 && check(rows), "refused for " + what + ": no BMReport('saved_results_upload'), the row is kept (" + JSON.stringify(r) + ", " + JSON.stringify(rows.map((x) => x.blocked)) + ")");
+      await b.close();
+    }
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty", fail: { "saved_results:POST": { count: 1, status: 500, body: { message: "boom" } } } }); const p = m.page; await spy(m.ctx);
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1500);
+    const r = await ups(p), rows = (await q(p)) || [];
+    ok(r.length === 1 && r[0][1].status === 500 && r[0][1].stage === "upload" && rows.length === 1 && !rows[0].blocked, "a 500: exactly one BMReport('saved_results_upload') with status 500, the row kept to retry (" + JSON.stringify(r) + ")");
+    await b.close();
+  }
+  // 7c. 'Maybe later' and X ignore a tap in the first moments after the sheet opens (a fast second tap of Save can land
+  // on them), like the backdrop; after that they close it as usual
+  // (reduced motion: the sheet is in place at once, so a real tap lands on the control; with motion it is still sliding
+  // in at 100 ms, so the click is sent to the control directly)
+  for (const [how, reduced] of [["Maybe later", true], ["X", true], ["Maybe later", false], ["X", false]]) {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", reduced }); const p = m.page;
+    await protein(p, m);
+    const sel = how === "X" ? "dialog.mb-sheet[open] [data-mb=close]" : "dialog.mb-sheet[open] [data-act=later]";
+    const tag = how + (reduced ? " (reduced motion)" : "");
+    await p.click(".bm-save [data-act=save]"); await p.waitForSelector(sel, { state: "attached" }); await sleep(100);
+    if (reduced) await p.click(sel, { timeout: 150 }).catch(() => {}); else await p.evaluate((s) => document.querySelector(s).click(), sel);
+    await sleep(900);
+    ok(!!(await p.$("dialog.mb-sheet[open]")) && ((await q(p)) || []).length === 1, tag + " tapped about 100 ms after opening: the sheet stays open and the pending save is kept");
+    await p.click(sel, { timeout: 3000 }).catch(() => {}); await sleep(1000);
+    ok(!(await p.$("dialog.mb-sheet[open]")) && (await q(p)) === null, tag + " after the guard: the sheet closes and nothing is pending");
+    ok(!m.errors.length, tag + " guard: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  // 7d. Signed in from inside the save sheet (email code): the sheet closes with the card saving, and focus goes to the
+  // card (its Save button is gone), never to the page body
+  {
+    const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0.0 (iPhone14,2; iOS 17_5; en_US)";
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", ua: IG }); const p = m.page;
+    await p.route("https://bmreview.supabase.co/auth/v1/verify**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(m.session) }));
+    await protein(p, m);
+    await p.focus(".bm-save [data-act=save]"); await p.keyboard.press("Enter"); await sleep(1000);
+    await p.fill("dialog.mb-sheet[open] input[type=email]", "reel.viewer@example.com"); await p.click('dialog.mb-sheet[open] [data-si="send"]');
+    await p.waitForSelector("dialog.mb-sheet[open] input[autocomplete=one-time-code]");
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
+    m.setSlow(2500);                                   // the upload is still on its way when the sheet closes: the card is 'saving'
+    await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    const seen = new Set(); const t0 = Date.now();
+    while (Date.now() - t0 < 5000) { seen.add(await p.evaluate(() => { const a = document.activeElement, c = document.querySelector(".bm-save"); return document.querySelector("dialog.mb-sheet[open]") ? "sheet" : !a || a === document.body ? "BODY" : c && c.contains(a) ? "card" : a.tagName; })); await sleep(50); }
+    const end = [...seen].pop(); m.setSlow(0);
+    ok(end === "card" && !seen.has("BODY"), "in-sheet sign-in: once the sheet closes, focus is inside the result card, never BODY (" + [...seen].join(" > ") + ")");
+    ok(!m.errors.length, "in-sheet sign-in focus: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
   // 8. Queue overflow: only the latest 50, and it says so
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;

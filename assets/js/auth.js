@@ -269,6 +269,16 @@
     return weighinUpload;
   }
 
+  // A Supabase result's error with its HTTP status attached (BMErrors.withStatus where sb-errors.js is on the page;
+  // calculator pages don't load it, so the same rule inline), so reports and BMErrors.kind can see the status.
+  function withStatus(r) {
+    if (window.BMErrors && window.BMErrors.withStatus) return window.BMErrors.withStatus(r);
+    var e = r && r.error;
+    if (!e || typeof e !== "object" || r.status == null || e.status != null) return e;
+    try { e.status = r.status; } catch (x) { e = Object.assign({}, e, { status: r.status }); }
+    return e;
+  }
+
   // ---------- uploading saved results ----------
   var uploading = null, failed = {};
   function upload(extra) {
@@ -278,38 +288,56 @@
     var q = queue().filter(function (r) { return !r.blocked && (!r.owner || (user && r.owner === user.id)); });
     var seen = {}, rows = (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });   // one row per save
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
-    var sent = rows.map(function (r) { return r.client_id; });
-    var body = rows.map(function (r) {
-      return { user_id: user.id, calculator: r.calculator, inputs: r.inputs || {}, results: r.results || {},
-               client_id: r.client_id, calculated_at: r.calculated_at || new Date().toISOString() };
-    });
     var uid = user.id;
+    function put(c, list) {
+      var body = list.map(function (r) {
+        return { user_id: uid, calculator: r.calculator, inputs: r.inputs || {}, results: r.results || {},
+                 client_id: r.client_id, calculated_at: r.calculated_at || new Date().toISOString() };
+      });
+      return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true }).then(function (r) {
+        if (r.error) throw withStatus(r);
+      });
+    }
+    // The database refuses a batch whole at the saved-results cap, so after such a refusal the rows go one at a time
+    // (in order) until one is refused: the ones that went in leave the queue, the rest are held back as before.
+    // Resolves { ok: rows saved, err, rest: rows not saved }.
     uploading = client().then(function (c) {
-      return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true });
-    }).then(function (r) {
-      if (r.error) throw r.error;
-      // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
-      var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
-      if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
-      rows.forEach(function (r) { savedRows[r.client_id] = r; });
-      var onPage = function (id) { return (pendingResume && pendingResume.cid === id) || resumedCid === id || cards.some(function (c) { return c.isConnected && c.dataset.cid === id; }); };
-      var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0 && !(BETA && onPage(x.client_id)); }).length;   // the card itself says it's saved
-      if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
-      sent.forEach(function (id) { done[id] = true; });
-      refreshCards();
-      emit("bm:results-uploaded", { count: rows.length });
-      xpCheck("Result saved");                           // test site: the first saved result earns XP
-      return { saved: rows.length };
-    }).catch(function (err) {
+      return put(c, rows).then(function () { return { ok: rows, err: null, rest: [] }; }, function (err) {
+        if (rows.length < 2 || refusal(err) !== "limit") return { ok: [], err: err, rest: rows };
+        var ok = [];
+        function next(i) {
+          if (i >= rows.length) return { ok: ok, err: null, rest: [] };
+          return put(c, [rows[i]]).then(function () { ok.push(rows[i]); return next(i + 1); },
+            function (e) { return { ok: ok, err: e, rest: rows.slice(i) }; });
+        }
+        return next(0);
+      });
+    }, function (err) { return { ok: [], err: err, rest: rows }; }).then(function (res) {
+      var sent = res.ok.map(function (r) { return r.client_id; });
+      if (sent.length) {
+        // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
+        var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
+        if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
+        res.ok.forEach(function (r) { savedRows[r.client_id] = r; });
+        var onPage = function (id) { return (pendingResume && pendingResume.cid === id) || resumedCid === id || cards.some(function (c) { return c.isConnected && c.dataset.cid === id; }); };
+        var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0 && !(BETA && onPage(x.client_id)); }).length;   // the card itself says it's saved
+        if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
+        sent.forEach(function (id) { done[id] = true; });
+        refreshCards();
+        emit("bm:results-uploaded", { count: sent.length });
+        xpCheck("Result saved");                         // test site: the first saved result earns XP
+      }
+      if (!res.err) return { saved: sent.length };
+      var err = res.err, rest = res.rest.map(function (r) { return r.client_id; });
       var why = refusal(err);                            // a refusal the queue holds back (limit, consent) is not an error
       if (!why) {
         window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
-        sent.forEach(function (id) { failed[id] = true; });
+        rest.forEach(function (id) { failed[id] = true; });
       }
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
-      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
-      if (why) block(sent, why, uid, extra);
+      if (extra && rest.indexOf(extra.client_id) >= 0 && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
+      if (why) block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
       throw err;
     }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
     return uploading;
@@ -602,7 +630,11 @@
       '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
     var signed = null, verified = false, si = null;
     var sh = M.sheet(body, { title: w[1], returnFocus: function () {   // the card was redrawn: back to its Save button
-      var b = card.isConnected && card.querySelector(".bm-savebtn:not([disabled])"); if (b) b.focus({ preventScroll: true });
+      if (!card.isConnected) return;
+      var b = card.querySelector(".bm-savebtn:not([disabled])");
+      if (b) { b.focus({ preventScroll: true }); return; }
+      if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");   // no Save button now (saving, signed in): the card itself
+      card.focus({ preventScroll: true });
     }, onClose: function () {
       if (si) { si.destroy(); si = null; }
       if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
@@ -616,6 +648,13 @@
     si = mountSignIn(sh.el.querySelector(".bm-si-host"), { context: "save",
       onStart: function (how) { signed = how; },
       onDone: function () { verified = true; card._finish = false; card.dataset.state = "saving"; drawCard(card); sh.close(); } });
+    // 'Maybe later' and X ignore taps for the same moments after opening as the backdrop (a fast second tap of the
+    // Save button can land on them and would cancel the save)
+    var openedAt = performance.now(), guardMs = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 650;
+    sh.el.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-act=later], [data-mb=close]");
+      if (t && performance.now() - openedAt < guardMs) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
     sh.el.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
       if (b.dataset.act === "later") sh.close();
