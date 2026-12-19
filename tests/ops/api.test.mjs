@@ -246,11 +246,15 @@ try {
     ok(live.open_alerts.length === 1 && live.open_alerts[0].key === "backlog" && shape(fixture.open_alerts[0] || {}) === shape(live.open_alerts[0]), "open_alerts: [{key, opened_at}]");
     const after = await (await call("ops_health")).json();
     ok(after.storage_pct === 0 && Array.isArray(after.top_errors) && !after.top_errors.length && JSON.stringify(after.csp_by_directive) === "{}", "with nothing stored: storage_pct 0, empty top_errors and csp_by_directive");
-    // sizes unreadable (no storage.objects.metadata, as in a bare Postgres): storage_pct is null, not 0
+    // storage sizes unreadable (no storage.objects table): storage_pct is null, not 0. The table is renamed, not dropped,
+    // because the photo migration's storage policies depend on it.
+    sql("alter table storage.objects rename to objects_ops_test;");
+    let gone; try { gone = await (await call("ops_health")).json(); } finally { sql("alter table storage.objects_ops_test rename to objects;"); }
+    ok(gone && gone.storage_pct === null, "storage.objects not readable: storage_pct null");
+    // sizes unreadable another way: the table is there but has no metadata column (as in a bare Postgres)
     sql("alter table storage.objects rename column metadata to metadata_hidden;");
-    const blind = await (await call("ops_health")).json();
-    sql("alter table storage.objects rename column metadata_hidden to metadata;");
-    ok(blind.storage_pct === null, "with no sizes readable (no storage.objects.metadata): storage_pct null");
+    let blind; try { blind = await (await call("ops_health")).json(); } finally { sql("alter table storage.objects rename column metadata_hidden to metadata;"); }
+    ok(blind && blind.storage_pct === null, "storage.objects without a metadata column: storage_pct null");
   }
   sql("select cron.schedule('habits-dispatch', '* * * * *', 'select 1'); update ops.heartbeats set last_ok_at = now() - interval '6 minutes' where name = 'dispatch';");
   h = await H("");
