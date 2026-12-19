@@ -219,9 +219,9 @@ async function axe(p) {
   return out;
 }
 
-// every visible interactive element in #habits, the tab bar, the Undo bar, a visible toast and the page header (the shared members
-// header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
-// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least 48 x 48 (inline text links
+// every visible interactive element in #habits, the tab bar, the Undo bar, a visible toast and the page header (the
+// shared members header with its brand, Back and Settings, or Habits' own header with its brand and links, and the
+// site's account button; the skip link is measured while it has focus, as that is when it shows): its box must be at least 48 x 48 (inline text links
 // on INLINE_OK: 48 tall)
 async function targets(p) {
   return p.evaluate(({ gaps, inline }) => {
@@ -236,6 +236,16 @@ async function targets(p) {
       // a visually hidden native input is tapped through its label
       if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) return;
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing)
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pe);
+        if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
+        const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
+        const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
+        if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
+        const L0 = Math.min(box.left, l), T0 = Math.min(box.top, t), R0 = Math.max(box.right, l + pw), B0 = Math.max(box.bottom, t + ph);
+        box = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
