@@ -257,6 +257,24 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     ok(vals.length > 0 && vals.every((x) => x.same), "A3c measurements log @" + vw + ": each value and its unit sit on one line (" + vals.map((x) => JSON.stringify(x.t) + (x.same ? "" : " BREAKS")).join("; ") + ")");
     await ctx.close();
   }
+  { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[1280] }));
+    const box = () => p.evaluate(() => { const r = document.querySelector(".cam-stage").getBoundingClientRect(); return { w: r.width, h: r.height }; });
+    const same = (got, w, h, label) => ok(Math.abs(got.w - w) < 0.5 && Math.abs(got.h - h) < 0.5, "A3c camera @1280: the preview keeps its size, " + label + " (" + got.w.toFixed(1) + "x" + got.h.toFixed(1) + ", on ae7b2cb " + w + "x" + h + ")");
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
+    await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
+    same(await box(), 540, 720, "running");
+    await p.click('[data-a="guides"]'); await sleep(200);
+    same(await box(), 499.5, 666, "guides menu open");
+    await p.click('[data-a="g-move"]'); await sleep(300);
+    same(await box(), 498, 664, "moving the lines");
+    await p.click('[data-a="g-done"]'); await sleep(200);
+    while (!/Timer off/.test(await H.text(p, '[data-a="timer"]'))) await p.click('[data-a="timer"]');
+    await p.click('[data-a="shutter"]'); await until(() => p.isVisible(".cam-shot"), 5000);
+    same(await box(), 574.5, 766, "review");
+    await p.click('[data-a="use"]'); await sleep(500);
+    same(await box(), 435, 580, "with a kept photo");
+    await ctx.close(); }
+
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
   const stale = PENDING_48.filter((x) => !(pendingSeen.get(x.sel) || {}).under).map((x) => x.tag + " " + x.sel + (pendingSeen.has(x.sel) ? " (all " + pendingSeen.get(x.sel).total + " at 48px or more)" : " (never seen)"));
