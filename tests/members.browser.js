@@ -574,6 +574,10 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     {
       const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = pageCalls(p);
       await report(m.ctx);
+      // a Habits tester with check-ins and XP (habit_xp_rewards included), so "every row is gone" covers those tables
+      (m.db.habit_xp_rewards = m.db.habit_xp_rewards || []).push({ user_id: m.sb.uid, kind: "weight", period: "2026-12-01", local_date: "2026-12-01", base: 10, xp: 10, policy: 1 });
+      (m.db.habit_xp_awards = m.db.habit_xp_awards || []).push({ user_id: m.sb.uid, habit_id: "h1", local_date: "2026-12-01", xp: 35, policy: 1 });
+      ok(["habits", "habit_entries", "habit_xp_rewards", "habit_xp_awards"].every((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "deletion fixture: the account has habits, check-ins and XP rows");
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
         localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
       await openSheet(p, "settings"); await confirm(p);
@@ -601,7 +605,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const sent = m.api.log.slice(before);
       ok(new URL(p.url()).pathname === "/" && sent.length === 1 && sent[0].path === "/api/account/delete" && sent[0].status === 200 && /^Bearer ey/.test(sent[0].auth || ""), "trying again: one POST /api/account/delete with the session's token, 200, then the home page");
       ok(!m.log.some((x) => /\/storage\/v1\//.test(x.path)), "Photos off on the server (PHOTOS_LIVE unset): the deletion never touched Storage");
-      ok(m.sb.deleted.has(m.sb.uid) && !["profiles", "weight_log", "saved_results", "habits", "habit_entries"].some((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "the account and every row of it are gone");
+      const leftIn = Object.keys(m.db).filter((t) => Array.isArray(m.db[t]) && m.db[t].some((r) => r.user_id === m.sb.uid));
+      ok(m.sb.deleted.has(m.sb.uid) && !leftIn.length, "the account and every row of it are gone, in every table (left: " + (leftIn.join(", ") || "none") + ")");
       ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")), "the home page says 'Your account and all your data were deleted.'");
       const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage), q: localStorage.getItem("bm.saveQueue") }));
       ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.unblockAt\.|^bm\.resume$|^bm\.pendingDelete$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "nothing of the account is left in this browser (" + left.keys.join(",") + " | " + left.ss.join(",") + ")");
