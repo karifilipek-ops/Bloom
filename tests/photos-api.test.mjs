@@ -250,11 +250,11 @@ const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", 
   ok(lk.path === "/auth/v1/admin/users/" + A && lk.apikey === SECRET, "  the lookup is for the token's verified sub, with the secret key");
 }
 {
-  // the same with a legacy HS256 token and SUPABASE_JWT_SECRET (read through projectConfig)
+  // a legacy HS256 token can't be checked locally (no shared secret is held, C13): the caller stays 401, nothing looked up
   setEnv(Object.assign({ SUPABASE_JWT_SECRET: JWT_SECRET }, LIVE)); const p = project(); p.users.delete(A);
-  ok(env.projectConfig().jwtSecret === JWT_SECRET, "projectConfig() reads SUPABASE_JWT_SECRET as jwtSecret");
+  ok(!("jwtSecret" in env.projectConfig()), "projectConfig() reads no JWT secret, even when SUPABASE_JWT_SECRET is set");
   const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
-  ok(r.status === 200 && r.body.already === true && kinds(p).join(",") === "lookup", "already deleted (valid HS256 token with SUPABASE_JWT_SECRET): 200 already:true, no JWKS fetch (" + kinds(p).join(",") + ")");
+  ok(r.status === 401 && kinds(p).filter((k) => k !== "user").length === 0, "legacy HS256 token on an already-deleted account: 401, no JWKS fetch, lookup or deletion (" + kinds(p).join(",") + ")");
 }
 {
   // a genuine token whose account still exists, but Auth refuses it (signed out elsewhere): still 401, nothing deleted
@@ -273,7 +273,7 @@ const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", 
     ["alg 'None' (case games)", tokenFor({}, { alg: "none", head: { alg: "None" } })],
     ["HS512 (not allowed)", tokenFor({}, { alg: "HS512" })],
     ["HS256 signed with the public JWKS as the secret (alg confusion)", tokenFor({}, { alg: "HS256", secret: JSON.stringify(JWKS[0]) })],
-    ["HS256 with no SUPABASE_JWT_SECRET on this deployment", tokenFor({}, { alg: "HS256" })],
+    ["HS256 (refused: only the public-key algorithms are checked)", tokenFor({}, { alg: "HS256" })],
     ["wrong audience", tokenFor({ aud: "anon" })],
     ["another project's issuer", tokenFor({ iss: "https://other.supabase.test/auth/v1" })],
     ["role anon", tokenFor({ role: "anon" })],

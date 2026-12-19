@@ -7,14 +7,13 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fail++; console.log("  FAIL " + m); } };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-ok(projectConfig({ SUPABASE_JWT_SECRET: "jwt-secret" }).jwtSecret === "jwt-secret", "SUPABASE_JWT_SECRET is read as jwtSecret (P7: local token check after a timed-out deletion)");
-ok(same(projectConfig({}), { url: "", publishable: "", secret: "", jwtSecret: "", error: null, conflicts: [] }), "nothing set: empty values, no error");
+ok(same(projectConfig({}), { url: "", publishable: "", secret: "", error: null, conflicts: [] }), "nothing set: empty values, no error");
 ok(same(projectConfig({ SUPABASE_URL: "https://a.supabase.co/", SUPABASE_PUBLISHABLE_KEY: "pk", SUPABASE_SECRET_KEY: "sk" }),
-  { url: "https://a.supabase.co", publishable: "pk", secret: "sk", jwtSecret: "", error: null, conflicts: [] }), "SUPABASE_* names are read (trailing slash trimmed)");
+  { url: "https://a.supabase.co", publishable: "pk", secret: "sk", error: null, conflicts: [] }), "SUPABASE_* names are read (trailing slash trimmed)");
 ok(same(projectConfig({ HABITS_SUPABASE_URL: "https://h.supabase.co", HABITS_SUPABASE_PUBLISHABLE_KEY: "hp", HABITS_SUPABASE_SECRET_KEY: "hs" }),
-  { url: "https://h.supabase.co", publishable: "hp", secret: "hs", jwtSecret: "", error: null, conflicts: [] }), "falls back to HABITS_SUPABASE_*");
+  { url: "https://h.supabase.co", publishable: "hp", secret: "hs", error: null, conflicts: [] }), "falls back to HABITS_SUPABASE_*");
 ok(same(projectConfig({ PHOTOS_SUPABASE_URL: "https://p.supabase.co", PHOTOS_SUPABASE_PUBLISHABLE_KEY: "pp", PHOTOS_SUPABASE_SECRET_KEY: "ps" }),
-  { url: "https://p.supabase.co", publishable: "pp", secret: "ps", jwtSecret: "", error: null, conflicts: [] }), "then to PHOTOS_SUPABASE_*");
+  { url: "https://p.supabase.co", publishable: "pp", secret: "ps", error: null, conflicts: [] }), "then to PHOTOS_SUPABASE_*");
 ok(projectConfig({ SUPABASE_SECRET_KEY: "a", HABITS_SUPABASE_SECRET_KEY: "b" }).secret === "a", "SUPABASE_* wins over HABITS_SUPABASE_*");
 ok(projectConfig({ HABITS_SUPABASE_URL: "https://h.supabase.co", PHOTOS_SUPABASE_URL: "https://p.supabase.co" }).url === "https://h.supabase.co", "HABITS_SUPABASE_* wins over PHOTOS_SUPABASE_*");
 ok(projectConfig({ SUPABASE_URL: "https://a.supabase.co", HABITS_SUPABASE_URL: "https://a.supabase.co/" }).error === null, "the same value under two names (modulo a trailing slash) is not an error");

@@ -1,15 +1,15 @@
 // Checks a Supabase access token on this server, without asking Supabase Auth. Used only where Auth can no longer
 // vouch for the token: account deletion asks it when GET /auth/v1/user refuses (the account may already be gone).
 //   verifyAccessToken(c, token) -> Promise<{ sub } | null>
-// Accepts only HS256 (the project's JWT secret, SUPABASE_JWT_SECRET through projectConfig().jwtSecret) and ES256 / RS256
-// (the project's public signing keys from <url>/auth/v1/.well-known/jwks.json, matched by kid). Any other alg, 'none'
-// included, is refused before anything else is looked at. The HS256 path never uses a public key as an HMAC secret.
+// Accepts only ES256 / RS256, checked against the project's public signing keys from <url>/auth/v1/.well-known/jwks.json
+// (matched by kid); no secret is needed or held. Any other alg ('none', HS256 and the rest) is refused before anything
+// else is looked at: a project still on the legacy shared secret simply gets no local check (the caller stays 401).
 // Then: exp in the future, nbf (if present) not ahead, aud 'authenticated', iss '<url>/auth/v1', role 'authenticated'
 // when present, sub a UUID. Returns null for anything else; the token itself is never logged.
-import { createHmac, createPublicKey, timingSafeEqual, verify as verifySig } from "node:crypto";
+import { createPublicKey, verify as verifySig } from "node:crypto";
 import { deps, isUuid } from "./habits.mjs";
 
-const ALGS = { HS256: "hmac", ES256: "ec", RS256: "rsa" };
+const ALGS = { ES256: "ec", RS256: "rsa" };
 const SKEW = 30;                                         // seconds of clock skew allowed on nbf and iat only (never on exp)
 const JWKS_TTL = 10 * 60 * 1000;
 let jwks = { url: "", at: 0, keys: [] };
@@ -35,10 +35,6 @@ async function keysFor(c, force) {
 
 function sigOk(alg, input, sig, key) {
   try {
-    if (alg === "HS256") {
-      const want = createHmac("sha256", key).update(input).digest();
-      return want.length === sig.length && timingSafeEqual(want, sig);
-    }
     const pub = createPublicKey({ key, format: "jwk" });
     if (alg === "ES256") {
       if (pub.asymmetricKeyType !== "ec" || (pub.asymmetricKeyDetails || {}).namedCurve !== "prime256v1") return false;
@@ -60,17 +56,11 @@ export async function verifyAccessToken(c, token) {
   if (head.crit !== undefined) return null;
   const input = bits[0] + "." + bits[1], sig = Buffer.from(bits[2], "base64url");
 
-  let good = false;
-  if (alg === "HS256") {
-    if (!c.jwtSecret) return null;
-    good = sigOk(alg, input, sig, c.jwtSecret);
-  } else {
-    const kty = ALGS[alg] === "ec" ? "EC" : "RSA";
-    const pick = (keys) => keys.filter((k) => k.kty === kty && (!k.alg || k.alg === alg) && (!k.use || k.use === "sig") && (head.kid === undefined || k.kid === head.kid));
-    let found = pick(await keysFor(c, false));
-    if (!found.length && head.kid !== undefined) found = pick(await keysFor(c, true));   // a key rotated in since the cache
-    good = found.some((k) => sigOk(alg, input, sig, k));
-  }
+  const kty = ALGS[alg] === "ec" ? "EC" : "RSA";
+  const pick = (keys) => keys.filter((k) => k.kty === kty && (!k.alg || k.alg === alg) && (!k.use || k.use === "sig") && (head.kid === undefined || k.kid === head.kid));
+  let found = pick(await keysFor(c, false));
+  if (!found.length && head.kid !== undefined) found = pick(await keysFor(c, true));   // a key rotated in since the cache
+  const good = found.some((k) => sigOk(alg, input, sig, k));
   if (!good) return null;
 
   const now = Math.floor(deps.now() / 1000);
