@@ -16,11 +16,13 @@ creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
 assets/js/layout.js                     Shared header nav + footer (edit the nav list here)
 assets/js/calc.js                       Helpers shared by the calculators
 assets/js/lift.js, assets/css/lift.css  Workout tracker app (data model documented at the top of lift.js)
+assets/js/habits/                       Habits app: screens (app.js), rules (logic.js), server calls (data.js)
 assets/img, assets/fonts                Images and the pixel font from the Wix site
 ```
 
@@ -147,6 +149,19 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
 
 ## Habits
 
+`/habits/` is Bodymath Habits ("Habits" in the member tabs): a habit tracker for signed-in members. Daily habits on
+chosen weekdays (done/not done, or an amount toward a daily target), weekly goals with "Pause this week", skipped
+days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV download of the account's habit data.
+"Today" follows the account's time zone, and it can be added to the Home Screen.
+
+- **Built; who gets it is set by the database's mode.** `habit_config.mode` is `off`, `testers`, `members` or
+  `everyone`; the member tab and the directory link show only to accounts the mode lets in. Production is installed
+  with mode `off`, and until the launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json) and the API
+  answers 404 unless `HABITS_MODE=live`. The rollout, in order, is the "Habits rollout" section of
+  `docs/launch-runbook.md`; the staging (test) project's setup is `supabase/staging/habits/README.md`.
+- **Private.** Habit names and check-ins never go to analytics: `layout.js` doesn't load analytics on `/habits/` (or
+  the other member pages). The pages are noindex and `no-store`.
+
 ### Push reminders: built but off
 
 Push reminders are built but off: on production nothing can register a device or send a reminder. Track A (the
@@ -183,6 +198,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 - Requests go through `/ingest` on this domain (rewrites in `vercel.json`) so ad blockers don't hide visitors.
 - No cookies: the anonymous visitor id lives in local storage. See `/privacy/`.
 - `/lab/` and `/tools/` pages aren't tracked, and nothing is sent from localhost.
+- The member pages (`/profile/`, `/progress-photos/`, `/body-measurements/` and `/habits/`) load no analytics at all, so habit names and check-ins never go to analytics.
 - Exclude your own browser: open any page with `?notrack=1` once (`?track=1` undoes it).
 
 ## SEO

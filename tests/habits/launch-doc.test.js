@@ -110,5 +110,20 @@ console.log("README");
     "README: enabling push names the Track B steps and the runbook's [L9] step (which the runbook marks Track B only)");
 }
 
+{
+  // H7 / A15: PRODUCT.md and README describe Habits as it is now (built, gated by the database's mode, push off, no
+  // analytics), and never as launched before it is
+  const product = fs.readFileSync(path.join(ROOT, "PRODUCT.md"), "utf8"), readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const caps = (product.split(/^## Capabilities and Constraints\s*$/m)[1] || "").split(/^## /m)[0];
+  const commitments = (caps.split(/^\*\*Privacy commitments\*\*.*$/m)[1] || "").split(/^\*\*/m)[0];
+  ok(/\*\*Built, rolled out by its mode: Habits\*\*/.test(caps) && /Bodymath Habits/.test(caps) && /habit_config\.mode/.test(caps) && /built but off/.test(caps),
+    "PRODUCT.md's capabilities list Habits (Bodymath Habits), rolled out by habit_config.mode, with push built but off");
+  ok(/^- Habit names and check-ins never go to analytics/m.test(commitments), "PRODUCT.md's privacy commitments: 'Habit names and check-ins never go to analytics'");
+  const h = readme.search(/^## Habits\s*$/m), intro = h >= 0 ? readme.slice(h).split(/^### /m)[0] : "";
+  ok(/Bodymath Habits/.test(intro) && /habit_config\.mode/.test(intro) && /Habit names and check-ins never go to analytics/.test(intro) && /Habits rollout/.test(intro),
+    "README's Habits section: Bodymath Habits, gated by habit_config.mode, the rollout section, and no analytics for habit names and check-ins");
+  ok(!/Habits[^.\n]*\b(is|are) (now )?(launched|live for everyone)/i.test(caps + intro), "neither calls Habits launched");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
