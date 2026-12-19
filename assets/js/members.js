@@ -860,6 +860,9 @@
       if (window.BMReport) { try { window.BMReport("account_delete", { stage: stage, status: status }); } catch (e) {} }
       if (btn) { btn.disabled = false; btn.textContent = label; }
       if (msg) { msg.hidden = false; msg.textContent = text; }
+      // disabling the button dropped keyboard focus to the page: give it back, unless the person has moved on
+      var at = document.activeElement;
+      if (btn && btn.isConnected && (!at || at === document.body || at === btn)) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
       return { ok: false, stage: stage, status: status };
     }
     function done() {
