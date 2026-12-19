@@ -18,6 +18,8 @@
 //                       DEFINER) still answer. The service role (the secret key, as the site's endpoints send it)
 //                       bypasses all of this, like the real one: it lists, signs and removes any account's files.
 //                       db.member can be flipped between requests. tester: false makes member_me report tester false.
+//                       With consent: false as well, membership answers first (403 42501, never consent_required, with
+//                       or without consent rows), as the database's consent trigger steps aside for a non-member.
 //   consent: false      the health-consent gate (C9): inserts into body_measurements, weight_log, saved_results,
 //                       habits, progress_photo_sessions and progress_photos, save_progress_photo, and a profiles
 //                       insert or update that sets weight_goal, goal_range_low or goal_range_high, answer 400 P0001
