@@ -863,7 +863,12 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // (WCAG 2.5.8 inline exception) and the import's sr-only file input, whose label (.wt-file) is the target and is
   // measured on its own. Controls waiting on the Profile area's A3b/A3c CSS (tests/lib/pending.js) are listed, not failed.
   const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT, pendingTracker } = require("./lib/pending");
-  const INLINE = [".wt-where p .pf-link", "#wt-file"];   // "Saved on this device only. Sign in to keep it." (the storage warning waits on A7-b3)
+  // the local note's inline-sentence links: "Saved on this device only. Sign in to keep it." on the main line, or, with
+  // A7 batch 3 (-pending-A7-b3), the storage warning's two links; "@storage" in an expected list stands for whichever is shown
+  const INLINE = [".wt-where p .pf-link", ".wt-storage p .pf-link", "#wt-file"];
+  const storageWant = (p) => p.evaluate(() => document.querySelector(".wt-storage")
+    ? ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"] : document.querySelector(".wt-where p .pf-link") ? ["button.pf-link 'SIGN IN TO KEEP IT.'"] : []);
+  const expandWant = async (p, want) => { const out = []; for (const w of want) { if (w === "@storage") out.push(...(await storageWant(p))); else out.push(w); } return out; };
   // Two of Profile's entries are left out of the Weight sweeps, because what they match on the Weight screens is this
   // branch's own (A3c) and already 48px: the tracker's .pf-mini buttons (.tracker .pf-mini; the entry is for the history
   // sheet's Delete/Cancel) and the weigh-in sheet's only .mb-link, Delete entry (.mb-link--btn; the entry is for
@@ -875,8 +880,9 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const scope = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : "#tracker";
     const r = pend18.note(await targets48(p, scope, { inlineExpected: INLINE, pending: WT_PENDING }));
     const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
+    const want = await expandWant(p, inlineWant);
     ok(r.boxes.length > 0 && !r.small.length, what + ": every control in " + scope + " is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; pending elsewhere: " + r.pendingSmall.length : "") + ")");
-    ok(JSON.stringify(skipped) === JSON.stringify(inlineWant.slice().sort()), what + ": the skipped list is exactly " + JSON.stringify(inlineWant) + " (" + JSON.stringify(skipped) + ")");
+    ok(JSON.stringify(skipped) === JSON.stringify(want.slice().sort()), what + ": the skipped list is exactly " + JSON.stringify(want) + " (" + JSON.stringify(skipped) + ")");
     ok(!r.overlaps.length, what + ": no two hit boxes overlap " + JSON.stringify(r.overlaps));
   };
   const box = async (p, sel, what, o = {}) => { const h = await p.$(sel); if (!h) return ok(false, what + ": " + sel + " is on the page");
@@ -929,12 +935,14 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { signedIn: false, local: local20(), ua: IPHONE, reduced: true }); const p = m.page;
     await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    const STORAGE = ["button.pf-link 'SIGN IN TO KEEP IT.'"];
+    const STORAGE = ["@storage"];
     ok(await p.locator(".wt-hkcard").count() === 1, "local mode on an iPhone with Apple Health on: the hk card is shown");
     await sweep(p, "local mode, 20 weigh-ins", STORAGE);
     // a <button> computes display inline-block whatever the CSS says, so the inline exception is keyed on the selector:
     // both storage links sit in the sentence's line box (one text line tall, text on both sides)
-    ok(await p.$$eval(".wt-where p .pf-link", (l) => l.length === 1 && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.previousSibling.textContent.trim())), "'Sign in to keep it.' sits inside the 'Saved on this device only.' sentence (one line tall, text before it)");
+    ok(await p.evaluate(() => { const two = document.querySelector(".wt-storage"), l = [...document.querySelectorAll(two ? ".wt-storage p .pf-link" : ".wt-where p .pf-link")];
+      return l.length === (two ? 2 : 1) && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.previousSibling.textContent.trim()); }),
+      "the local note's inline links sit inside its sentence (one line tall, text before each)");
     for (const [sel, what] of [[".wt-export [data-act=export]", "Export CSV"], [".wt-logbook [data-act=more]", "Show more"], ["[data-act=hk-sync]", "hk 'Already added the shortcut?'"], ["[data-act=hk-hide]", "hk 'Not now'"], [".wt-trend a.pf-link", "See all weigh-ins"]]) await box(p, sel, what + " (was 25 tall)", { h: 1 });
     await box(p, ".wt-logbook .wt-daybtn", "a logbook day button (was 44 tall)");
     await box(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "a range button (was 40 tall)");
@@ -1070,7 +1078,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
-  const STORAGE23 = ["button.pf-link 'SIGN IN TO KEEP IT.'"];
+  const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
   const STATES = [
     ["member Weight tab", { seed: "established" }, "/", null, []],
@@ -1104,8 +1112,9 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
         ok(c.checked > 5 && !c.bad.length, tag + ": every visible text is an on-system colour (" + c.checked + " checked" + (c.skipped.length ? "; disabled, skipped: " + c.skipped.join(", ") : "") + (c.bad.length ? "; off: " + c.bad.slice(0, 6).join(" | ") : "") + ")");
         const r = pend18.note(await targets48(p, dlg || "#tracker", { inlineExpected: INLINE, pending: WT_PENDING }));
         const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
+        const want = await expandWant(p, inlineWant);
         ok(r.boxes.length > 0 && !r.small.length, tag + ": every control is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; waiting on the Profile area's CSS: " + r.pendingSmall.join(" | ") : "") + ")");
-        ok(JSON.stringify(skipped) === JSON.stringify(inlineWant.slice().sort()), tag + ": the inline skipped list is exactly " + JSON.stringify(inlineWant) + " (" + JSON.stringify(skipped) + ")");
+        ok(JSON.stringify(skipped) === JSON.stringify(want.slice().sort()), tag + ": the inline skipped list is exactly " + JSON.stringify(want) + " (" + JSON.stringify(skipped) + ")");
         ok(!m.errors.length, tag + ": no page errors " + m.errors.join("; "));
         await m.ctx.close();
       });
