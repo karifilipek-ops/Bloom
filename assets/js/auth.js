@@ -998,7 +998,9 @@
   function siRender(m) {
     var a = document.activeElement, key = null, sel = null;
     if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
-    m.body.innerHTML = siHTML(m);
+    // through a <template> (the same nodes as innerHTML): in Chrome 153, a div's innerHTML holding the Google SVG ended
+    // the page's #sky-ready first-frame hold when the menu's component was drawn before the first frame
+    var tpl = document.createElement("template"); tpl.innerHTML = siHTML(m); m.body.textContent = ""; m.body.appendChild(tpl.content);
     siTimers();
     var want = m.focus || key; m.focus = null;
     if (!want) return;
