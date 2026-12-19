@@ -600,6 +600,25 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await m.ctx.close();
     }
     {
+      // (P7) a removed Habits tester still has habit rows (habit_remove_tester deletes only the habit_testers row; RLS
+      // hides them, delete_my_account removes them): when habit_me says has_data, the list names Habits; an account that
+      // never had any doesn't; a server without has_data keeps the old answer (Habits only when allowed)
+      const warn = async (o, rows) => {
+        const m = await member(b, Object.assign({ seed: "established", tester: false, reduced: true }, o)); const p = m.page;
+        if (rows) { m.db.habits.push({ id: "hrm1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+          m.db.habit_entries.push({ habit_id: "hrm1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 }); }
+        await openSheet(p, "settings");
+        const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+        const errs = m.errors.slice(); await m.ctx.close(); return { body, errs };
+      };
+      let w = await warn({ habitMeHasData: true }, true);
+      ok(/habits, check-ins and XP/.test(w.body) && !w.errs.length, "Settings, a removed Habits tester with habit data: the list names habits, check-ins and XP (" + w.body.slice(64, 200) + ")");
+      w = await warn({ habitMeHasData: true }, false);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, an account that never had Habits: the list leaves Habits out (" + w.body.slice(64, 200) + ")");
+      w = await warn({}, true);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, removed tester, server without habit_me.has_data: Habits only when allowed, as before (" + w.body.slice(64, 200) + ")");
+    }
+    {
       // habit_me never answers: after 2 s the warning is ready anyway, and lists Habits (never leaves anything out)
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await p.route("**/rest/v1/rpc/habit_me", () => {});   // the request never gets an answer
