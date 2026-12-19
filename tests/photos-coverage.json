@@ -4424,6 +4424,30 @@
       {
         "suite": "photos-consent",
         "name": "after Continue the rows hold POLICY_VERSION, one row per account"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: an upsert on (session_id, angle), its real key, updates the one photo of that date and angle"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: (user_id, session_id, angle) is not one of its keys: 42P10, nothing written"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photos: a second row for the same session and angle is 409 23505 whoever inserts it (the key has no user_id)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photo_sessions: (id, user_id) is a key, so an upsert on it updates the date"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "progress_photo_sessions: taken_on alone is not a key: 42P10"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "without a Prefer resolution, on_conflict naming no key is ignored (a plain insert), as in PostgREST"
       }
     ],
     "F12.3": [
@@ -4955,10 +4979,6 @@
         "name": "each photo browser suite uses the harness (and t.done) or calls NN.guard and NN.report itself"
       },
       {
-        "suite": "no-network",
-        "name": "no photo suite or helper passes a request on to the network with route.continue()"
-      },
-      {
         "suite": "body",
         "name": "network: no request left this machine"
       },
@@ -4976,6 +4996,54 @@
       },
       {
         "suite": "photos-consent",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.continue({ url }) pointing off this machine is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a suite route that continues an off-host request to the network is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.fetch() of an off-host URL sends nothing, is recorded and turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "context.request and playwright.request calls to another host send nothing, answer 599 and are recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a WebSocket to another host is closed without connecting and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "chromium.launchPersistentContext() gets the guard too"
+      },
+      {
+        "suite": "no-network",
+        "name": "a download the suite's Node code makes (NN.note) turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "no test:photos suite launches a browser before the guard is on"
+      },
+      {
+        "suite": "no-network",
+        "name": "every route.continue, route.fetch, APIRequestContext, launchPersistentContext and WebSocket-route use in the test:photos suites and their helpers is on the local allowlist"
+      },
+      {
+        "suite": "members",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "members-access",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "staging-site",
         "name": "network: no request left this machine"
       }
     ],
@@ -5012,7 +5080,39 @@
       },
       {
         "suite": "no-network",
-        "name": "no photo suite or helper passes a request on to the network with route.continue()"
+        "name": "route.continue({ url }) pointing off this machine is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a suite route that continues an off-host request to the network is aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "route.fetch() of an off-host URL sends nothing, is recorded and turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "context.request and playwright.request calls to another host send nothing, answer 599 and are recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "a WebSocket to another host is closed without connecting and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "chromium.launchPersistentContext() gets the guard too"
+      },
+      {
+        "suite": "no-network",
+        "name": "a download the suite's Node code makes (NN.note) turns the check red"
+      },
+      {
+        "suite": "no-network",
+        "name": "no test:photos suite launches a browser before the guard is on"
+      },
+      {
+        "suite": "no-network",
+        "name": "every route.continue, route.fetch, APIRequestContext, launchPersistentContext and WebSocket-route use in the test:photos suites and their helpers is on the local allowlist"
       }
     ]
   },
