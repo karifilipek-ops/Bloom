@@ -478,6 +478,14 @@ rows("check", platform, ok, detail, n) as (
     911
   from pol where s = 'storage' and t = 'objects' and p like 'progress-photos:%' and permissive = 'PERMISSIVE'
   union all
+  -- signed-out visitors never reach a file: no policy on storage.objects is for anon or for public (every role)
+  select 'storage: no storage.objects policy applies to anon or public', true,
+    to_regclass('storage.objects') is not null and count(*) = 0,
+    case when to_regclass('storage.objects') is null then 'no storage schema'
+      else coalesce('anon or public policies: ' || string_agg('"' || p || '" (' || array_to_string(roles, ',') || ')', ', ' order by p collate "C"), 'none') end,
+    912
+  from pol where s = 'storage' and t = 'objects' and roles && array['anon', 'public']::name[]
+  union all
   -- C7 track rule: the three ops/cleanup jobs always; habits-dispatch only on Track B (habit_config.push_enabled)
   select 'cron: ' || name || ' active', true, state = 'true',
     case state when 'true' then 'active' when 'false' then 'inactive' else state end,

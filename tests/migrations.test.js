@@ -214,6 +214,13 @@ section("(4) verify_production.sql on the production-only build", () => {
   report(rowOf(verify(P1), /^cron: habits-dispatch/).ok === false, "(4) push_enabled false with a habits-dispatch job (Track A): the row fails (the job must be absent)");
   psql(P1, "update cron.job set active = false where jobname = 'ops-check'; delete from cron.job where jobname = 'habits-dispatch';");
   report(rowOf(verify(P1), /^cron: ops-check/).ok === false, "(4) an inactive ops-check job fails its row");
+  // Storage: no policy on storage.objects may apply to anon or to public (every role)
+  report(rowOf(verify(P1), /^storage: no storage\.objects policy applies to anon or public/).ok === true, "(4) storage.objects: no anon or public policy on the production build, the row is ok");
+  psql(P1, "create policy t_anon_read on storage.objects for select to anon using (bucket_id = 'progress-photos');");
+  report(rowOf(verify(P1), /^storage: no storage\.objects policy applies to anon or public/).ok === false, "(4) a storage.objects policy for anon fails the row");
+  psql(P1, "drop policy t_anon_read on storage.objects; create policy t_public_read on storage.objects for select using (bucket_id = 'progress-photos');");
+  report(rowOf(verify(P1), /^storage: no storage\.objects policy applies to anon or public/).ok === false, "(4) a storage.objects policy with no TO clause (role public) fails the row");
+  psql(P1, "drop policy t_public_read on storage.objects;");
 
   // deliberate faults, each turning its own row red
   const faults = [

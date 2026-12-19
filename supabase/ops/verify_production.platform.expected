@@ -42,6 +42,7 @@ extension: pg_net|t|t
 extension: vault|t|t
 storage: bucket progress-photos private, 4 MB, JPEG and PNG|t|t
 storage: progress-photos policies on storage.objects for read, upload, change and delete|t|t
+storage: no storage.objects policy applies to anon or public|t|t
 cron: habits-cleanup active|t|t
 cron: ops-check active|t|t
 cron: ops-retention active|t|t
