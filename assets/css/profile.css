@@ -192,3 +192,9 @@ html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is
 /* Edit profile: "Unsaved changes" next to Save (space kept, so Save never jumps), and the restored-draft note */
 .pf-dirty { font-family: var(--vt); font-size: 19px; line-height: 1.2; letter-spacing: .03em; color: var(--ink-soft, #4d5170); text-align: center; margin: 0; min-height: 1.2em; }
 .pf-restore { margin: 0 0 4px; }
+/* 48px hit areas in the history sheet (A3b; DESIGN.md gap 5): a transparent ::after, nothing on screen changes */
+.pf-x, .pf-del, .pf-mini { position: relative; }
+.pf-x::after, .pf-del::after, .pf-mini::after {
+  content: ""; position: absolute;
+  top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
+}
