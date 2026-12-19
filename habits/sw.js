@@ -1,12 +1,69 @@
-// Bodymath Habits: service worker, scope /habits/ only. It never touches the rest of the
-// site and has no fetch handler, so nothing private is cached.
+// Bodymath Habits: service worker, scope /habits/ only.
+//
+// Offline shell (H8): a fixed list of static files (the offline page, its stylesheets and every font file fonts.css
+// names) is cached so the installed app opens to a branded "You're offline" page instead of the browser's error.
+// One fetch handler, GET and same-origin only:
+//   (a) a navigation under /habits/: network first; when the network fails, the cached offline page;
+//   (b) a request whose path is exactly one in SHELL, with no query string: network first, refreshing the cached
+//       copy on a 200, so online pages never get stale CSS; the cached copy only when the network fails;
+//   (c) everything else (the API, Supabase, any other path or query): not handled and never cached.
+// Bump SHELL_CACHE whenever SHELL changes; activate deletes the older bm-habits-shell-* caches.
 //
 // Every push that arrives is shown (Safari requires it, and the server already decided it was needed).
 // Tapping a notification only opens the habit and date; it never marks anything done.
 "use strict";
 
-self.addEventListener("install", function () { self.skipWaiting(); });
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+var SHELL_CACHE = "bm-habits-shell-v1";
+var SHELL = [
+  "/habits/offline.html",
+  "/assets/css/fonts.css",
+  "/assets/css/site.css",
+  "/assets/css/habits.css",
+  "/assets/css/members.css",
+  "/assets/fonts/poppins-300i.woff2",
+  "/assets/fonts/poppins-300.woff2",
+  "/assets/fonts/poppins-400.woff2",
+  "/assets/fonts/poppins-500.woff2",
+  "/assets/fonts/poppins-600.woff2",
+  "/assets/fonts/poppins-700.woff2",
+  "/assets/fonts/vt323-bm-400.woff2",
+  "/assets/fonts/vt323-400.woff2"
+];
+var OFFLINE = "/habits/offline.html";
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(SHELL_CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf("bm-habits-shell-") === 0 && k !== SHELL_CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var u;
+  try { u = new URL(req.url); } catch (err) { return; }
+  if (u.origin !== self.location.origin) return;
+  if (req.mode === "navigate") {
+    if (u.pathname.indexOf("/habits/") !== 0) return;
+    e.respondWith(fetch(req).catch(function () {
+      return caches.open(SHELL_CACHE).then(function (c) { return c.match(OFFLINE); }).then(function (r) { return r || Response.error(); });
+    }));
+    return;
+  }
+  if (u.search || SHELL.indexOf(u.pathname) < 0) return;
+  e.respondWith(fetch(req).then(function (res) {
+    if (res && res.status === 200) {
+      var copy = res.clone();
+      e.waitUntil(caches.open(SHELL_CACHE).then(function (c) { return c.put(u.pathname, copy); }).catch(function () {}));
+    }
+    return res;
+  }, function () {
+    return caches.open(SHELL_CACHE).then(function (c) { return c.match(u.pathname); }).then(function (r) { return r || Response.error(); });
+  }));
+});
 
 var FALLBACK = { title: "Bodymath", body: "Your habit reminder is ready.", url: "/habits/", tag: "bm-reminder" };
 

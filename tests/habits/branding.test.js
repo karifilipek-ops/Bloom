@@ -66,6 +66,27 @@ ok(/<meta name="robots" content="noindex, nofollow">/.test(read("habits/index.ht
 const sw = read("habits/sw.js");
 ok(/var FALLBACK = \{ title: "Bodymath",/.test(sw), "the service worker's fallback notification title is 'Bodymath'");
 
+console.log("the offline shell (H8): habits/sw.js caches exactly what habits/offline.html needs");
+const shellSrc = (sw.match(/var SHELL = \[([\s\S]*?)\];/) || [])[1] || "";
+const SHELL = (shellSrc.match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
+ok(SHELL.length > 0 && new Set(SHELL).size === SHELL.length && SHELL.every((u) => /^\/[^?#]*$/.test(u)), "sw.js SHELL is a list of distinct same-origin paths without queries (" + SHELL.length + ")");
+ok(/var SHELL_CACHE = "bm-habits-shell-v\d+";/.test(sw), "the shell cache is named bm-habits-shell-v<n>");
+const fontUrls = [...read("assets/css/fonts.css").matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map((x) => x[1]);
+ok(fontUrls.length >= 8 && fontUrls.every((u) => SHELL.includes(u)), "every url() in assets/css/fonts.css is in SHELL (" + [...new Set(fontUrls)].length + " files" + (fontUrls.filter((u) => !SHELL.includes(u)).length ? "; missing " + fontUrls.filter((u) => !SHELL.includes(u)).join(", ") : "") + ")");
+const off = read("habits/offline.html");
+const sheets = [...off.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map((t) => (t[0].match(/href="([^"]+)"/) || [])[1]);
+const wantSheets = ["/assets/css/fonts.css", "/assets/css/site.css", "/assets/css/habits.css", "/assets/css/members.css"];
+ok(JSON.stringify(sheets) === JSON.stringify(wantSheets) && sheets.every((u) => SHELL.includes(u)), "habits/offline.html links fonts, site, habits and members CSS, all in SHELL: " + sheets.join(", "));
+ok(SHELL.includes("/habits/offline.html") && SHELL.length === 1 + wantSheets.length + new Set(fontUrls).size, "SHELL is the offline page, its stylesheets and the font files, nothing else");
+ok(!/<script\b[^>]*\bsrc=/.test(off) && !/<img\b|url\(/.test(off), "the offline page loads no script, image or other file outside SHELL");
+ok(off.includes("<h1 class=\"hb-h1\">You&rsquo;re offline.</h1>") && off.includes("Habits needs a connection to load and save. Your check-ins are safe on our servers.") && />Try again<\/button>/.test(off),
+  "the offline page's copy: 'You’re offline. Habits needs a connection to load and save. Your check-ins are safe on our servers.' and Try again");
+ok(/<meta name="robots" content="noindex, nofollow">/.test(off) && title("habits/offline.html") === "Offline | Bodymath.io", "the offline page is noindex, titled 'Offline | Bodymath.io'");
+const swCode = stripComments(sw, "sw.js");
+ok(!/pushManager|caches\.match\(e\.request|cache\.put\(req\b/.test(swCode) && (swCode.match(/addEventListener\("fetch"/g) || []).length === 1 &&
+  /req\.method !== "GET"\) return/.test(swCode) && /u\.origin !== self\.location\.origin\) return/.test(swCode) && /u\.search \|\| SHELL\.indexOf\(u\.pathname\) < 0\) return/.test(swCode),
+  "sw.js: one fetch handler, GET and same-origin only, shell paths without a query only, and no pushManager");
+
 console.log("Test markers render only on the test site");
 const idx = read("habits/index.html");
 const chips = idx.match(/<span class="hb-test"[^>]*>[^<]*<\/span>/g) || [];
