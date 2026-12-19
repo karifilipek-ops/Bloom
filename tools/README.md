@@ -53,3 +53,56 @@ habit id called with B's habit, and the internal functions (every server-side fu
 receipts, rate counters, config, the tester list, the XP policy and accounts, and the launch-stats view) must refuse
 the request outright; 0 rows is not enough there. B's own `habit_devices` select must be refused too. `tests/habits/rls-probe.test.mjs` checks the probe against a
 fake, and checks every function name and argument it uses against `supabase/migrations/`.
+
+## Progress photos probe (`photos/rls-probe.mjs`)
+
+Checks, against the **staging** Supabase project, that each account reaches only its own progress photos (rows and
+files), that a signed-out visitor can't call the photo functions, and that a revoked account loses access to its own
+photos. It creates its own throwaway accounts (`probe-a-<random>@example.invalid`, `probe-b-...`, random passwords
+held in memory only) and always deletes them and their files at the end, even when a check fails or the run stops.
+
+It refuses the production project (checked on the parsed host, so `%`-encoded, fullwidth, uppercase and trailing-dot
+spellings are refused too, in `SUPABASE_URL` and in `--allow-host`), and any URL that isn't `https://<ref>.supabase.co`
+(pass `--allow-host <host>` only for a local Supabase stack). It needs the Email provider on in staging (Authentication > Sign In / Providers >
+Email), because it signs its accounts in with a password; with it off it prints a FAIL before creating anything.
+
+### Run it
+
+It needs both staging keys: `SUPABASE_SECRET_KEY` (to create and delete the throwaway accounts) and
+`SUPABASE_PUBLISHABLE_KEY` (to sign them in and to call as a signed-out visitor, as the site does). Without either it
+prints `probe not run` and exits 2. Keys go in environment variables only; paste the secret at a prompt so it stays out
+of your shell history:
+
+```bash
+read -rs SUPABASE_SECRET_KEY; export SUPABASE_SECRET_KEY
+SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
+  node tools/photos/rls-probe.mjs; echo "exit $?"
+```
+
+Pass: every check line starts with `PASS`, the last line is `cleaned up`, and the exit code is 0. A `FAIL` line (exit 1)
+means stop and report the full output. Only an explicit denial passes: a signed-out call must be refused with `42501`
+(a `28000 sign in first` answer means the function ran), and a 5xx, 429, HTML page or network error is
+`FAIL ... (inconclusive (<status>))`: run it again later, and report it if it repeats. Before B's attempts, A lists,
+signs and downloads its own file (`(control)` lines), and B does the same before the revoke; a failed control stops the
+run as `inconclusive`, because the denials would prove nothing. `CLEANUP FAILED: <user ids or emails>` means delete
+those users (and their folders in Storage > progress-photos) by hand in the staging dashboard; an email there is an
+account whose create answer was lost and which the probe couldn't find again. `probe not run: ...` (exit 2) is a setup
+problem.
+
+### Account deletion check (`--delete-check`)
+
+Checks a preview deployment's `POST /api/account/delete` end to end: it creates one invited account C with 2 photos
+(4 files), calls the endpoint with C's token, then checks with the service role that the files, every photo,
+measurement and consent row, and the Auth user are gone.
+
+```bash
+read -rs SUPABASE_SECRET_KEY; read -rs VERCEL_BYPASS; export SUPABASE_SECRET_KEY VERCEL_BYPASS
+SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
+  PREVIEW_URL=https://<preview>.vercel.app node tools/photos/rls-probe.mjs --delete-check; echo "exit $?"
+```
+
+`VERCEL_BYPASS` is the project's Protection Bypass for Automation secret (leave it empty when Deployment Protection
+is off). Pass: `PASS removed 4 files`, `PASS no rows for C`, `PASS auth user gone`, and the last line `cleaned up`. If
+the preview answers with an HTML page, the probe FAILs naming Vercel Deployment Protection. `PREVIEW_URL` may not be
+the production site (`bodymath.io`, `www.bodymath.io` or `trainbloom-calculators.vercel.app`, however spelled). `tests/rls-probe.test.mjs`
+checks the probe against an in-memory Supabase.

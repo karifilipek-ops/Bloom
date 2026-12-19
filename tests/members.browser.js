@@ -11,6 +11,7 @@ const today = () => day(0);
 async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
+const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
 // the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
 // a request carrying one bad row is refused whole, as on Postgres
 const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
@@ -44,6 +45,7 @@ const dbRules = { weight_log: (row, op) => {
     ok(!(await p.locator(".bm-save").count()) && !(await p.locator(".mb-tabs").count()), "live host: calculators free, no Save control or member tabs");
     await p.goto("https://www.bodymath.io/"); await sleep(1500);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "live host: home unchanged (no My tools, no tabs)");
+    ok(await p.locator(HABIT_TEASER).isVisible(), "live host: home shows the Habit Tracker teaser (nobody has Habits here)");
     ok(!errs.length, "live host: no page errors " + errs.join("; "));
     await ctx.close();
   }
@@ -56,6 +58,7 @@ const dbRules = { weight_log: (row, op) => {
     ok(!(await m.page.locator("a[href='/habits/']").count()), "beta: no link to Habits anywhere on the profile");
     await m.page.goto(m.BASE + "/"); await sleep(1800);
     ok(await m.page.locator(".mb-mytools").count() === 1 && !(await m.page.locator(".mb-mytools a[href='/habits/']").count()), "beta: directory shows My tools (Weight), no Habits");
+    ok(!(await m.page.locator("nav.mb-tabs a[href='/habits/']").count()) && await m.page.locator(HABIT_TEASER).isVisible(), "beta: no Habits tab, so home still shows the Habit Tracker teaser");
     ok(!m.errors.length, "beta: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
@@ -70,11 +73,34 @@ const dbRules = { weight_log: (row, op) => {
     const tabs = await m.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent));
     ok(tabs.join(",") === "Profile,Weight,Habits,Calculators", "allowlisted: tabs " + tabs.join(", "));
     // Profile keeps the three-tab layout (no habits row); today's real count is on the Habits tab
-    const prof4 = await m.page.evaluate(() => [...document.querySelectorAll("#profile .mb-page > *")].map((e) => e.className.split(" ")[0]).join(","));
+    const prof4 = await m.page.evaluate(() => [...document.querySelectorAll("#profile .mb-page > :not([data-a9a])")].map((e) => e.className.split(" ")[0]).join(","));
     ok(prof4 === "mb-hero,mb-card,mb-sechead,mb-list,mb-sechead,mb-list" && !(await m.page.locator(".mb-habrow").count()), "allowlisted: Profile has the same layout as with three tabs (" + prof4 + ")");
     await m.page.click(".mb-tab:has-text('Habits')"); await sleep(2600);
     const hday = await m.page.getAttribute(".mb-hbday", "aria-label").catch(() => "");
     ok(/1 of 2 done/.test(hday || ""), "allowlisted: Habits shows today's real count (" + hday + ")");
+    // home: whoever has the Habits tab doesn't get the Habit Tracker's Coming soon teaser. Back from a member screen this
+    // tab knows the four tabs, so the first frame already has the tab and not the teaser.
+    await m.page.addInitScript((sel) => requestAnimationFrame(() => { const t = document.querySelector(sel);
+      window.__ffHabits = { tab: !!document.querySelector("nav.mb-tabs a[href='/habits/']"), teaser: !!t && !t.hidden && t.getBoundingClientRect().height > 0 }; }), HABIT_TEASER);
+    await m.page.click(".mb-tab:has-text('Calculators')"); await m.page.waitForURL(m.BASE + "/"); await sleep(2200);
+    const ffh = await m.page.evaluate(() => window.__ffHabits);
+    ok(ffh && ffh.tab && !ffh.teaser, "allowlisted, home: the first frame has the Habits tab and no Habit Tracker teaser (" + JSON.stringify(ffh) + ")");
+    const teaser = m.page.locator(HABIT_TEASER);
+    ok(await m.page.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && await m.page.locator(".mb-mytools a[href='/habits/']").count() === 1 && !(await teaser.isVisible()),
+      "allowlisted, home: Habits in the tab bar and My tools, no Habit Tracker teaser");
+    await m.page.click('.tabs .tab[data-f="training"]'); await sleep(300);
+    const inTraining = await teaser.isVisible();
+    await m.page.click('.tabs .tab[data-f="all"]'); await sleep(300);
+    ok(!inTraining && !(await teaser.isVisible()) && await m.page.locator("main.home .sri-tile").isVisible(), "allowlisted, home: the teaser stays hidden under the Training and All filters (the Supplement Research Index teaser still shows)");
+    // a fresh tab (no member shell): the teaser goes once sign-in says Habits, as the Habits tab arrives
+    const fresh = await m.ctx.newPage();
+    await fresh.goto(m.BASE + "/"); await sleep(2600);
+    ok(await fresh.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && !(await fresh.locator(HABIT_TEASER).isVisible()), "allowlisted, home in a new tab: the Habits tab, then no Habit Tracker teaser");
+    await fresh.close();
+    // signing out on home takes the member chrome away and gives the teaser back
+    await m.page.evaluate(() => window.BMAuth.signOut()); await sleep(1500);
+    ok(!(await m.page.locator("nav.mb-tabs").count()) && await m.page.locator(HABIT_TEASER).isVisible(), "allowlisted, home, signed out: no tab bar, and the Habit Tracker teaser is back");
+    ok(!m.errors.length, "allowlisted: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
 
@@ -336,8 +362,8 @@ const dbRules = { weight_log: (row, op) => {
     ok(rm === 358, "Profile: the room is at its original size on a 390 px phone (" + rm + " px box)");
     await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
     ok(pf.rows === 5 && pf.wcard <= pf.tabs, "Profile: on arrival the chart and Log today's weight end above the tabs (" + Math.round(pf.wcard) + " ≤ " + Math.round(pf.tabs) + "); five stat rows");
-    const sc = await p.evaluate(() => ({ end: document.querySelector(".pf-goalrow").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }));
-    ok(sc.tabs - sc.end >= 24 && sc.tabs - sc.end <= 32, "Profile: scrolled to the end, Current goals ends " + Math.round(sc.tabs - sc.end) + " px above the tabs (24-32)");
+    const sc = await p.evaluate(() => ({ end: document.querySelector("#profile .mb-page > :last-child").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }));
+    ok(sc.tabs - sc.end >= 24 && sc.tabs - sc.end <= 32, "Profile: scrolled to the end, the last section ends " + Math.round(sc.tabs - sc.end) + " px above the tabs (24-32)");
     await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
@@ -1410,6 +1436,30 @@ const dbRules = { weight_log: (row, op) => {
       ok((await p.locator("[data-act=export]").count()) === 0, "signed out: no 'Download my data' control");
       await m.ctx.close();
     }
+  }
+
+  console.log("XP toasts on the live site (H4): layout.js's XP switch (BM_XP_ON) on, the database decides who earns");
+  for (const habitsUser of [true, false]) {
+    // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
+    // whose habit_xp_state answers 'habits unavailable'
+    const m = await member(b, { live: true, xpOn: true, weightXp: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const sw = await p.evaluate(() => window.BM_XP_ON);
+    const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
+    await p.evaluate(() => { new MutationObserver(() => { const t = document.querySelector(".bm-toast.on"); if (t) window.__xpSeen(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); });
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2500);
+    const xpRpc = m.log.filter((x) => x.path === "/rest/v1/rpc/habit_xp_state").length, saved = rowsFor(m.db, today()).length;
+    if (habitsUser) ok(sw === true && saved === 1 && seen.some((t) => /\+10 XP · Weight logged/.test(t)), "live, XP switch on, a Habits user: the weigh-in shows '+10 XP · Weight logged' (" + JSON.stringify(seen) + ")");
+    else ok(sw === true && saved === 1 && xpRpc > 0 && !seen.some((t) => /XP/.test(t)), "live, XP switch on, 'habits unavailable': saved, asked, and no XP toast (" + JSON.stringify(seen) + ")");
+    await m.ctx.close();
+  }
+  {
+    // the switch off (the default): the live site never asks for XP
+    const m = await member(b, { live: true, weightXp: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
+    ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");
+    await m.ctx.close();
   }
 
   await b.close();

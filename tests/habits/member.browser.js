@@ -4,8 +4,13 @@
 //   python3 -m http.server 8765   (in the repo), then   BASE=http://localhost:8765 node tests/habits/member.browser.js
 // Prints "N passed, M failed"; exits 1 when anything failed.
 //
+// H1 setting up and editing (error copy, first-run time zone, consent retry, per-account drafts), H4 (time zone
+// ceiling, rewards, XP copy, level-up once) and H5 Track A (no reminder UI, route or service worker while push is off).
 // H2 Ticking off and Undo: the write queue (check, Undo and keyboard repeats end on the last intent), real conflicts
 // only, rapid quick adds, refresh during a write, XP order across habits, failed saves, midnight, the Undo bar.
+// H3 History: the 400-day window with the database's counts before it, navigation, the reload throttle, memoization
+// and the cold-open egress budget (H11). H2 re-grade: focus after Undo, intents sent on leaving, a failed quick add
+// keeping its taps, conflict and XP copy, the new-day line, the server's day around midnight.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
@@ -148,6 +153,31 @@ function contrast(fg, bg) {
     ok(r.body.message === "too many requests" && r3.status === 200, "the third write in a minute: 'too many requests'; a minute later it works (" + r.body.message + ", " + r3.status + ")");
     // response bytes are counted
     ok(sb.bytes.total > 1000 && sb.bytes.byPath["/rest/v1/rpc/habit_me"] > 0, "response bytes are counted (" + sb.bytes.total + " in total)");
+    // a time zone change, like habit_save_settings / habit_log_max_for: a 12-hour lock, and for 26 hours log_max stops at
+    // today in the zone with the earliest clock among the zones involved (chain rule)
+    const dIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(sb.now()));
+    const near = (iso, ms) => iso && Math.abs(Date.parse(iso) - ms) < 60000;
+    sb.setNow(Date.parse(today + "T12:00:00Z")); sb.setRateLimit("writes", 200, 60000);
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Kiritimati" });   // UTC+14: tomorrow there
+    let meZ = (await rpc("habit_me")).body;
+    ok(r.status === 200 && near(r.body.tz_locked_until, sb.now() + 12 * 36e5) && near(meZ.tz_locked_until, sb.now() + 12 * 36e5),
+      "right after a zone change, habit_save_settings and habit_me report the 12-hour lock (" + r.body.tz_locked_until + ", " + meZ.tz_locked_until + ")");
+    ok(meZ.today === dIn("Pacific/Kiritimati") && meZ.log_max === dIn("UTC") && meZ.log_max < meZ.today, "and log_max stops at today in the zone it left (" + meZ.log_max + " < " + meZ.today + ")");
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: meZ.today, p_done: true });
+    ok(r.status === 400 && /time zone changed recently/.test(r.body.message), "the new zone's today can't be logged yet (" + r.body.message + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "America/New_York" });
+    ok(r.status === 400 && r.body.message === "time zone changed recently" && sb.tzOf[sb.uid] === "Pacific/Kiritimati", "a second change inside 12 hours is refused and keeps the zone (" + r.body.message + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Kiritimati", p_show_names: true });
+    ok(r.status === 200, "saving the same zone again is not a change, even inside the lock (" + r.status + ")");
+    sb.advanceNow(12 * 36e5 + 60000);
+    meZ = (await rpc("habit_me")).body;
+    ok(meZ.tz_locked_until === null && meZ.log_max === dIn("UTC"), "12 hours on: no lock, the ceiling still on (" + meZ.log_max + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Honolulu" });       // UTC-10: the chain keeps the earliest clock
+    ok(r.status === 200 && r.body.log_max === [dIn("Pacific/Honolulu"), dIn("UTC")].sort()[0] && near(r.body.tz_locked_until, sb.now() + 12 * 36e5),
+      "a chained change: log_max is the earliest of the zones' todays (" + r.body.log_max + ") and a new lock");
+    sb.advanceNow(26 * 36e5 + 60000);
+    meZ = (await rpc("habit_me")).body;
+    ok(meZ.tz_locked_until === null && meZ.log_max === meZ.today && meZ.today === dIn("Pacific/Honolulu"), "26 hours after the last change: log_max is today again (" + meZ.log_max + ")");
   }
   {
     // H12: consent: false -> habit_create raises consent_required until a health_consents row exists
@@ -169,8 +199,10 @@ function contrast(fg, bg) {
     ok(r.body.archived_on === L.addDays(today, 1), "habit_archive stops it from tomorrow");
     r = await rpc("habit_unarchive", { p_habit: made[0].id });
     ok(r.status === 200 && made[0].archived_on === null, "habit_unarchive on the same day restores it");
+    const v0 = made[0].version;
     r = await rpc("habit_unarchive", { p_habit: made[0].id });
-    ok(r.status === 400 && r.body.message === "can only undo today", "habit_unarchive on an active habit: 'can only undo today'");
+    ok(r.status === 200 && r.body.id === made[0].id && r.body.archived_on === null && r.body.version === v0 && made[0].version === v0 && r.body.xp && typeof r.body.xp.total === "number",
+      "habit_unarchive on an active habit (a repeated Undo): success with nothing changed, like the migration " + JSON.stringify(r.body).slice(0, 90));
     await rpc("habit_set_done", { p_habit: made[0].id, p_date: today, p_done: true });
     r = await rpc("habit_delete", { p_habit: made[0].id });
     ok(r.body.deleted === true && !sb.db.habits.some((h) => h.id === made[0].id) && !sb.db.habit_entries.some((e) => e.habit_id === made[0].id), "habit_delete removes the habit and its check-ins");
@@ -305,13 +337,16 @@ function contrast(fg, bg) {
 
   console.log("4. A background refresh during a write never flips the row back");
   {
-    const m = await open(b); const p = m.page;
+    const m = await open(b, { clockAt: Date.now() }); const p = m.page;
+    await m.advance(61000);                                       // (the page reloads on focus only after 60 s, H3)
     m.setLatency("habit_set_done", { before: 600 });              // the write lands late: a reload in between doesn't have it yet
     await tap(p, row(p, "Take creatine").locator(".hb-check"));
     await p.evaluate(() => { window.__seen.watch = "Take creatine"; window.__seen.pressed = []; });
     await sleep(100);
+    const loads = m.log.filter((x) => x.path === "/rest/v1/habit_entries").length;
     await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await settle(m, 1500);
+    ok(m.log.filter((x) => x.path === "/rest/v1/habit_entries").length > loads, "the visibility change reloaded the history while the write was on its way");
     const s = await seen(p);
     ok(s.pressed.length > 20 && !s.pressed.includes("false"), "sampled every 25 ms: the check never went back to not done (" + s.pressed.length + " samples, " + (s.pressed.filter((x) => x === "false").length) + " false)");
     ok(entry(m, "h1").value === 1, "the database ends done");
@@ -404,9 +439,10 @@ function contrast(fg, bg) {
       await m.ctx.close();
     }
     // (d) back to the page on a new day: Today moves on and this device's reminder status is checked again, as before
+    // (with push on: pushReady and habit_config.push_enabled; while push is off the device is never checked, section 12)
     {
       const spy = () => { let hp; Object.defineProperty(window, "HabitPush", { configurable: true, get() { return hp; }, set(v) { const c = v.check; v.check = function () { window.__pushChecks = (window.__pushChecks || 0) + 1; return c.apply(this, arguments); }; hp = v; } }); };
-      const m = await open(b, { clockAt: T, sample: false, init: spy }); const p = m.page;
+      const m = await open(b, { clockAt: T, sample: false, init: spy, pushReady: true, pushEnabled: true }); const p = m.page;
       await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
       await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
       const n0 = await p.evaluate(() => window.__pushChecks || 0);
@@ -521,6 +557,520 @@ function contrast(fg, bg) {
     ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
       "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
     await m.ctx.close();
+  }
+
+  console.log("10. Setting up and editing habits (H1): errors, first run, consent, drafts");
+  {
+    // the test hooks don't overwrite each other: errors.js's errText and app.js's state and render
+    const m = await open(b, { sample: false }); const p = m.page;
+    const hooks = await p.evaluate(() => ({ e: typeof (window.__habits || {}).errText, s: typeof (window.__habits || {}).state, r: typeof (window.__habits || {}).render }));
+    ok(hooks.e === "function" && hooks.s === "function" && hooks.r === "function", "window.__habits.errText, .state and .render are all functions " + JSON.stringify(hooks));
+    // a save the server refuses with the time zone ceiling: its own copy, never the raw message
+    m.setRpcFail("habit_set_done", 1, 400, { code: "22023", message: "time zone changed recently: date not open yet", details: null, hint: null });
+    await tap(p, row(p, "Read").locator(".hb-check"));
+    await settle(m, 600);
+    const err = (await row(p, "Read").locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(/^You changed time zone recently\. You can check this day off in a few hours\./.test(err) && !/date not open yet/.test(await p.textContent("body")), "habit_set_done 'time zone changed recently: date not open yet': '" + err + "'");
+    await m.ctx.close();
+  }
+  {
+    // first run on a device whose time zone is an offset ('+00:00', which the database refuses): Today, on UTC
+    const offset = () => { const R = Intl.DateTimeFormat.prototype.resolvedOptions, dflt = R.call(new Intl.DateTimeFormat()).timeZone;
+      Intl.DateTimeFormat.prototype.resolvedOptions = function () { const o = R.call(this); if (o.timeZone === dflt) o.timeZone = "+00:00"; return o; }; };
+    const m = await member(b, { tester: true, reduced: true, noSettings: true, seed: seedFor(utcDay(Date.now())) });
+    await m.page.addInitScript(offset);
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone);
+    ok(await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone) === "+00:00", "(the device reports '+00:00')");
+    ok(!!(await m.page.$(".mb-hbday")) && JSON.stringify(sent) === '["UTC"]' && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")), "first run with '+00:00': Today, habit_save_settings sent 'UTC' once " + JSON.stringify(sent));
+    noErrors(m, "first run, offset zone");
+    await m.ctx.close();
+  }
+  {
+    // the database refuses the device's zone anyway: one more try on UTC, then Today
+    const m = await member(b, { tester: true, reduced: true, noSettings: true, timezoneId: "Europe/Berlin", seed: seedFor(utcDay(Date.now())) });
+    m.setRpcFail("habit_save_settings", 1, 400, { code: "22023", message: "invalid time zone", details: null, hint: null });
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone), dev = await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+    ok(!!(await m.page.$(".mb-hbday")) && sent.length === 2 && sent[1] === "UTC" && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")),
+      "first run, 'invalid time zone' for the device's zone (" + dev + "): retried once on UTC and Today shows " + JSON.stringify(sent));
+    await m.ctx.close();
+  }
+  {
+    // the sign-in gate: Supabase's OTP throttle (code and message) reads 'Too many codes requested…', never the raw text
+    const m = await member(b, { tester: true, reduced: true, mode: "everyone", signedIn: false, seed: seedFor(utcDay(Date.now())),
+      otpError: { code: "over_email_send_rate_limit", message: "For security purposes, you can only request this after 37 seconds.", status: 429 } });
+    const p = m.page;
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector("#hb-otp-email", { timeout: 15000 }); await sleep(400);
+    await p.fill("#hb-otp-email", "member@example.com"); await p.click("[data-form=otp-email] button[type=submit]"); await sleep(1200);
+    const t = await p.textContent("#habits");
+    ok(/Too many codes requested\. Wait a minute and try again\./.test(t) && !/security purposes|37 seconds/.test(t), "OTP throttle on the sign-in gate: the wait-a-minute copy, no raw text");
+    await m.ctx.close();
+  }
+  {
+    // health consent (X6) on create: consent_required keeps the form and says why; no sheet on this page -> nothing written
+    const m = await open(b, { sample: false, consent: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1200);
+    const t = await p.textContent("#habits");
+    ok(/Habits needs your OK to store health info\. Your habit wasn.t saved\./.test(t) && !/consent_required/.test(t), "consent_required: the consent line, never the code");
+    ok(!m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length && /Take creatine daily/.test(await p.textContent(".mb-hbform")), "nothing written and the form still has the name");
+    await m.ctx.close();
+  }
+  {
+    // with the shared health sheet (BMAuth.healthConsent): 'Not now' writes nothing; 'I agree' stores consent and sends
+    // the SAME habit_create once more (same request id), with no second tap
+    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) {
+      v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; if (window.__answer !== true) return Promise.resolve(false);
+        return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } } }); };
+    const m = await open(b, { sample: false, consent: false, init: sheet }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1200);
+    ok(await p.evaluate(() => window.__asked) === 1 && !m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length &&
+      /Habits needs your OK/.test(await p.textContent("#habits")) && /Take creatine daily/.test(await p.textContent(".mb-hbform")), "'Not now': the sheet asked once, nothing written, the form is kept, the consent line shows");
+    await p.evaluate(() => { window.__answer = true; });
+    await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector(".hb-row:has-text('Take creatine daily')", { timeout: 8000 }).catch(() => {}); await sleep(400);
+    const cr = calls(m, "habit_create");
+    ok(m.db.health_consents.length === 1 && m.db.habits.filter((h) => h.name === "Take creatine daily").length === 1 && await row(p, "Take creatine daily").count() === 1,
+      "'I agree': one health_consents row, the habit created once and on Today");
+    ok(cr.length === 3 && cr[1].p.request_id === cr[2].p.request_id && JSON.stringify(cr[1]) === JSON.stringify(cr[2]), "the retry is the same habit_create call (same payload and request id), sent once (" + cr.length + " calls)");
+    noErrors(m, "consent retry");
+    await m.ctx.close();
+  }
+  {
+    // drafts belong to one account: a name typed as one account never shows for the next on this device
+    const B = "bbbbbbbb-2222-3333-4444-555555555555";
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "My private habit"); await sleep(300);
+    ok(await p.evaluate(() => Object.keys(localStorage).some((k) => /^bm\.habits\.draft\./.test(k) && /My private habit/.test(localStorage.getItem(k)))), "the draft is kept per account (bm.habits.draft.<id>)");
+    await m.signInAs(B, "b@example.com"); m.addTester(B);
+    await p.goto(m.BASE + "/habits/?view=new"); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(500);
+    const html = await p.evaluate(() => document.getElementById("habits").innerHTML + [...document.querySelectorAll("input")].map((i) => i.value).join("|"));
+    ok(!/My private habit/.test(html), "signed in as another account on the same device: New habit doesn't show the first account's draft");
+    // a draft older than 7 days is dropped
+    await p.evaluate((id) => localStorage.setItem("bm.habits.draft." + id, JSON.stringify({ at: Date.now() - 8 * 864e5, form: { name: "Old draft", picked: true, kind: "binary", sched: "every", days: 127, target: 1, icon: "check" } })), B);
+    await p.reload(); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(500);
+    ok(!/Old draft/.test(await p.evaluate(() => document.getElementById("habits").innerHTML + [...document.querySelectorAll("input")].map((i) => i.value).join("|"))) &&
+      !(await p.evaluate((id) => localStorage.getItem("bm.habits.draft." + id), B)), "a draft older than 7 days is dropped");
+    await m.ctx.close();
+  }
+
+  {
+    // another account signs in on this browser: drafts are always cleared; the "device disconnected" toast is about
+    // reminders, so it shows only while push is on
+    const B = "bbbbbbbb-2222-3333-4444-555555555555";
+    const toasts = () => { window.__ts = []; document.addEventListener("DOMContentLoaded", () => { new MutationObserver(() => { const t = document.querySelector(".hb-toast");
+      if (t && !t.hidden && window.__ts[window.__ts.length - 1] !== t.textContent) window.__ts.push(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); }); };
+    for (const push of [false, true]) {
+      const m = await open(b, { sample: false, init: toasts, pushReady: push, pushEnabled: push }); const p = m.page;
+      await p.evaluate(() => localStorage.setItem("bm.habits.draft.someone-else", JSON.stringify({ at: Date.now(), form: { name: "Their habit" } })));
+      await m.signInAs(B, "b@example.com"); m.addTester(B);
+      await p.goto(m.BASE + "/habits/?view=new"); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(800);
+      const st = await p.evaluate(() => ({ owner: localStorage.getItem("bm.habits.owner"), drafts: Object.keys(localStorage).filter((k) => /^bm\.habits\.draft\./.test(k)), ts: window.__ts }));
+      const said = st.ts.some((t) => /disconnected from the previous account/.test(t));
+      ok(st.owner === B && !st.drafts.length, "push " + (push ? "on" : "off") + ", another account signs in: drafts cleared and this browser now belongs to it " + JSON.stringify({ owner: st.owner === B, drafts: st.drafts }));
+      ok(said === push, "push " + (push ? "on: the 'device disconnected' toast shows" : "off: no 'device disconnected' toast") + " " + JSON.stringify(st.ts));
+      await m.ctx.close();
+    }
+  }
+
+  console.log("11. XP (H4): the time zone ceiling, rewards on this database, the XP copy, a level-up once");
+  {
+    // log_max = yesterday (just after a time zone change): ticking today says why and sends nothing
+    const m = await open(b, { sample: false, logMax: L.addDays(utcDay(Date.now()), -1) }); const p = m.page;
+    await tap(p, row(p, "Read").locator(".hb-check")); await sleep(800);
+    const t = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    ok(/You changed time zone recently\. You can check this day off in a few hours\./.test(t) && !calls(m, "habit_set_done").length, "log_max yesterday: ticking today shows the time zone line and sends no write (" + calls(m, "habit_set_done").length + ")");
+    await tap(p, row(p, "Steps").locator(".hb-plus")); await sleep(800);
+    ok(!calls(m, "habit_add_amount").length, "a quick add on that day sends nothing either");
+    await m.ctx.close();
+  }
+  for (const on of [false, true]) {
+    const m = await open(b, { sample: false, rewardsEnabled: on, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+    await sleep(500);
+    const t = await p.textContent("#habits"), card = await p.locator(".hb-rewards").count();
+    ok(on ? card === 1 && /Logging your weight/.test(t) : card === 0 && !/Logging your weight|More ways to earn XP|body measurement/.test(t), "rewards_enabled " + on + ": the rewards card and reward lines are " + (on ? "shown" : "absent"));
+    ok(/Check-ins count for XP on the day or up to 6 days later\. Undoing a check-in takes its XP back\./.test(t), "How XP works says the 7-day window (rewards_enabled " + on + ")");
+    await m.ctx.close();
+  }
+  {
+    // the level table moved someone up (Option A): the level-up shows once, then never again
+    const m = await member(b, { tester: true, reduced: true, seed: seedFor(utcDay(Date.now())) });
+    await m.page.addInitScript((id) => { if (!sessionStorage.getItem("__lv")) { localStorage.setItem("bm.habits.lv." + id, JSON.stringify({ lvl: 2, fill: 0.5 })); sessionStorage.setItem("__lv", "1"); } }, m.sb.uid);
+    const toasts = async () => { await m.page.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(700); return m.page.locator(".hb-toast:not([hidden])").textContent({ timeout: 1000 }).catch(() => ""); };
+    await m.page.goto(m.BASE + "/habits/?view=progress"); const t1 = await toasts();
+    await m.page.reload(); const t2 = await toasts();
+    ok(/Level up! You.re Locked In now\./.test(t1) && !/Level up/.test(t2), "a level-up from the new table shows once (" + JSON.stringify(t1) + "), not after a reload (" + JSON.stringify(t2) + ")");
+    await m.ctx.close();
+  }
+
+  console.log("12. Reminders off (H5 Track A): no reminder UI, route, service worker or reminder fields");
+  {
+    const today = utcDay(Date.now());
+    for (const width of [390, 1280]) {
+      const m = await open(b, { sample: false, width, qs: "?view=reminders" }); const p = m.page;
+      ok(new URL(p.url()).search === "" && !!(await p.$(".mb-hbday")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
+      await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      ok(new URL(p.url()).search === "", width + ": ?view=setup ends on Today with the URL replaced");
+      const views = [["Today", "/habits/", ".mb-hbday"], ["Progress", "/habits/?view=progress", ".mb-pcounts"], ["New", "/habits/?view=new", ".mb-tpl"],
+        ["Edit", "/habits/?view=edit&habit=h2", "form[data-form=habit]"], ["a pending daily habit", "/habits/?view=habit&habit=h1", "[data-act=skip]"]];
+      for (const [name, url, sel] of views) {
+        await p.goto(m.BASE + url); await p.waitForSelector(sel, { timeout: 15000 }); await sleep(300);
+        const txt = await p.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")).join(" "));
+        ok(!/remind/i.test(txt) && !(await p.locator(".hb-switch[role=switch], .hb-remind, .hb-preview").count()), width + ": no reminder text or control on " + name + (/remind/i.test(txt) ? " (found: " + txt.match(/.{0,40}remind.{0,40}/i)[0] + ")" : ""));
+      }
+      ok(/Skipping a day doesn.t count against you\. It isn.t a completion\./.test(await p.textContent("#habits")), width + ": the pending-day line says skipping doesn't count, nothing about reminders");
+      await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(300);
+      const ask = await p.textContent("#habits");
+      ok(/Archive .Read.\?/.test(ask) && !/remind/i.test(ask), width + ": the archive confirm says nothing about reminders");
+      const subs = await p.evaluate(async () => { const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription())); return { n: regs.length, subs: s.filter(Boolean).length }; });
+      ok(subs.subs === 0 && subs.n === 0, width + ": no service worker registered for push and no push subscription " + JSON.stringify(subs));
+      ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
+      noErrors(m, "push off at " + width);
+      await m.ctx.close();
+    }
+    // creating and editing a habit send no reminder fields
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+    await p.click(".mb-hbform button[type=submit]"); await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {}); await sleep(300);
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("form[data-form=habit]", { timeout: 15000 }); await sleep(300);
+    await p.fill("#hb-name", "Read more"); await p.click("form[data-form=habit] button[type=submit]"); await sleep(1200);
+    const cr = calls(m, "habit_create"), up = calls(m, "habit_update");
+    ok(cr.length === 1 && !Object.keys(cr[0].p).some((k) => /^reminder/.test(k)), "habit_create sends no reminder_* fields " + JSON.stringify(Object.keys((cr[0] || {}).p || {})));
+    ok(up.length === 1 && !Object.keys(up[0].p).some((k) => /^reminder/.test(k)) && m.db.habits.find((h) => h.id === "h2").name === "Read more", "habit_update sends no reminder_* fields " + JSON.stringify(Object.keys((up[0] || {}).p || {})));
+    noErrors(m, "push off: create and edit");
+    await m.ctx.close();
+  }
+
+  console.log("13. History (H3): the 400-day window, the database's counts before it, navigation, throttle, memoization");
+  {
+    // n daily habits (Move, Fuel, Focus, then custom ones) started `startAgo` days before today, each done on the last
+    // `days` days (today included)
+    const histSeed = (today, n, startAgo, days, more) => () => {
+      const s = SEEDS.notToday(), st = L.addDays(today, -startAgo), TPL = [["steps", "Steps", "steps"], ["creatine", "Take creatine", "jar"], ["journal", "Journal", "pen"]];
+      s.habits = Array.from({ length: n }, (_, i) => ({ id: "hh" + i, user_id: "U", name: TPL[i] ? TPL[i][1] : "Habit " + (i + 1), template: TPL[i] ? TPL[i][0] : null, icon: TPL[i] ? TPL[i][2] : "check", color: "lavender",
+        kind: "binary", unit: null, quick_add: null, cadence: "daily", start_date: st, archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: i, version: 1 }));
+      s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: 1, days: 127 }));
+      s.habit_entries = [];
+      for (let k = 0; k < days; k++) s.habits.forEach((h) => s.habit_entries.push({ habit_id: h.id, user_id: "U", local_date: L.addDays(today, -k), value: 1, skipped: false, version: 1 }));
+      (more || []).forEach((e) => s.habit_entries.push(Object.assign({ user_id: "U", skipped: false, version: 1 }, e)));
+      s.habit_week_pauses = [];
+      return s;
+    };
+    const today = utcDay(Date.now());
+    const entriesReqs = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries").length;
+    // one load of habit_entries: its first page (the pager's later pages carry a keyset cursor, or=(...))
+    const entriesLoads = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries" && !/[?&]or=/.test(x.q)).length;
+    const toProgress = async (p) => { await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts", { timeout: 10000 }); await sleep(300); };
+    const checkins = async (p) => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, "-1"])[1].replace(/,/g, "");
+    const badge = async (p, name) => p.locator(".hb-badge", { hasText: name }).evaluate((e) => e.classList.contains("on")).catch(() => null);
+
+    // (a) 5 habits x 300 days = 1,500 check-ins, behind the stand-in's 1,000-row cap
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 5, 299, 300) }); const p = m.page;
+      await toProgress(p);
+      ok(await checkins(p) === 1500 && await badge(p, "Century") === true, "1,500 check-ins behind max-rows 1,000: Progress says " + await checkins(p) + " and Century is unlocked");
+      const ws = L.addDays(L.weekStart(today), -21), want = L.diffDays(today, ws) + 1, grids = [];
+      for (let i = 0; i < 5; i++) { grids.push(await p.locator(".mb-pcgrid .mb-pc.done").count()); await p.click(".mb-pcpick"); await sleep(150); }
+      ok(grids.every((g) => g === want), "every habit's 28-day grid has a done cell for each day so far (" + want + "): " + grids.join(", "));
+      ok(m.log.filter((x) => x.path === "/rest/v1/habit_entries").length >= 2, "habit_entries came in pages (" + entriesReqs(m) + " requests)");
+      noErrors(m, "1,500 check-ins");
+      await m.ctx.close();
+    }
+    // (b) a fresh account: create a habit, tick it, open Progress with no reload and no refetch
+    {
+      const m = await open(b, { sample: false, wait: ".mb-addbtn", seed: histSeed(today, 0, 0, 0) }); const p = m.page;
+      await p.click(".mb-addbtn"); await sleep(500);
+      await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+      await p.click(".mb-hbform button[type=submit]"); await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {}); await settle(m, 400);
+      const mark = m.log.length;
+      await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+      await toProgress(p);
+      const c1 = await checkins(p), b1 = await badge(p, "First step");
+      await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+      await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+      await toProgress(p);
+      const c0 = await checkins(p), b0 = await badge(p, "First step");
+      const after = m.log.slice(mark).filter((x) => /\/rest\/v1\/(habit_entries|rpc\/habit_lifetime_stats)$/.test(x.path));
+      ok(c1 === 1 && b1 === true && c0 === 0 && b0 === false, "a fresh account's tick shows in Progress at once (Check-ins " + c1 + ", First step " + b1 + "), and its Undo (" + c0 + ", " + b0 + ")");
+      ok(!after.length, "no habit_entries or habit_lifetime_stats request after the tick (" + after.map((x) => x.path).join(", ") + ")");
+      noErrors(m, "fresh account tick");
+      await m.ctx.close();
+    }
+    // (c) one habit done every day for 501 days: the database's part before the window plus the page's part add up
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 1, 500, 501) }); const p = m.page;
+      await toProgress(p);
+      const st = await p.evaluate(() => { const S = window.__habits.state(); return { from: S.histFrom, life: S.life, oldest: S.entries.reduce((a, e) => (e.local_date < a ? e.local_date : a), "9999") }; });
+      ok(await checkins(p) === 501, "501 check-ins across the window's Monday (" + st.from + "): Progress says " + await checkins(p) + " (database " + (st.life && st.life.checks) + " + window)");
+      ok(st.from === L.weekStart(L.addDays(today, -400)) && st.oldest >= st.from && L.isoDow(st.from) === 1, "check-ins are loaded only from the Monday on or before today - 400 (" + st.from + ", oldest loaded " + st.oldest + ")");
+      noErrors(m, "501 check-ins");
+      await m.ctx.close();
+    }
+    // (d) coming back to the page reloads only after 60 s
+    {
+      const m = await open(b, { sample: false, clockAt: Date.now(), seed: histSeed(today, 3, 20, 20) }); const p = m.page;
+      const vis = () => p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      const n0 = entriesLoads(m);
+      await vis(); await sleep(800);
+      const n1 = entriesLoads(m);
+      await m.advance(61000); await vis(); await sleep(800); await m.advance(5000); await vis(); await sleep(800);
+      const n2 = entriesLoads(m);
+      await m.advance(61000); await vis(); await sleep(800);
+      const n3 = entriesLoads(m);
+      ok(n1 === n0, "back on the page within 60 s of loading: no reload (" + n0 + " -> " + n1 + " loads of habit_entries)");
+      ok(n2 === n1 + 1, "61 s later, twice within 10 s: one reload (" + n1 + " -> " + n2 + ")");
+      ok(n3 === n2 + 1, "another 61 s later: it reloads again (" + n2 + " -> " + n3 + ")");
+      noErrors(m, "visibility throttle");
+      await m.ctx.close();
+    }
+    // (e) a ?date= older than the window: the oldest day that can still be changed
+    {
+      const far = L.addDays(today, -420), edge = L.addDays(today, -400);
+      const m = await open(b, { sample: false, qs: "?date=" + far, seed: histSeed(today, 2, 450, 0, [{ habit_id: "hh0", local_date: edge, value: 1 }]) }); const p = m.page;
+      const url = new URL(p.url()), t = await p.textContent("#habits");
+      ok(url.searchParams.get("date") === edge, "?date=" + far + " is replaced with " + edge + " (" + p.url() + ")");
+      ok(!(await p.locator(".mb-hbnav [data-act=day]", { hasText: /Earlier|Yesterday/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      ok(await p.locator(`.hb-row:has-text("Steps") .hb-check[data-d="${edge}"]`).getAttribute("aria-pressed") === "true", "the check-in seeded on " + edge + " shows as done");
+      await p.goto(m.BASE + "/habits/?date=" + L.addDays(today, -399)); await p.waitForSelector(".mb-hbday"); await sleep(400);
+      ok(await p.locator(".mb-hbnav [data-act=day]").first().getAttribute("data-d") === edge, "a day later, Earlier goes to " + edge);
+      noErrors(m, "date clamp");
+      await m.ctx.close();
+    }
+    // (f) memoization: 30 habits, 600 days old, 400 days of check-ins
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 30, 599, 400) }); const p = m.page;
+      m.setLatency("habit_set_done", 400);
+      await tapIn(p, p.locator(".hb-check").first()); await settle(m, 1200);
+      const r = await p.evaluate(() => {
+        const H = window.__habits, out = {};
+        H.stats = { dayStatus: 0, revisionAt: 0 }; H.player(); out.first = H.stats.dayStatus;
+        H.stats = { dayStatus: 0, revisionAt: 0 }; H.player(); out.again = H.stats.dayStatus;
+        H.stats = { dayStatus: 0 }; H.render(); out.today = H.stats.dayStatus;
+        H.stats = null; return out;
+      });
+      ok(r.first > 0 && r.first <= 30 * 407, "after a check-off, Progress's counts walk only the window: " + r.first + " day checks (at most " + 30 * 407 + ")");
+      ok(r.again === 0, "the same counts again with no change: 0 day checks (" + r.again + ")");
+      ok(r.today <= 30 * 3, "a redraw of Today checks only today's rows (" + r.today + ")");
+      await toProgress(p);
+      const pr = await p.evaluate(() => { const H = window.__habits; H.stats = { dayStatus: 0 }; H.render(); const n = H.stats.dayStatus; H.stats = null; return n; });
+      ok(pr <= 28 * 3, "a redraw of Progress with no change re-walks nothing but the open habit's grids (" + pr + " day checks)");
+      noErrors(m, "memoization");
+      await m.ctx.close();
+    }
+    // (g) egress (H11): a cold open with 5 habits x 400 days, and a second open within 60 s
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 5, 399, 400) }); const p = m.page;
+      await sleep(800);
+      const cold = m.bytes.total, n0 = entriesReqs(m);
+      await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(800);
+      console.log("       (cold open: " + cold + " bytes of JSON, " + (cold / 1024).toFixed(1) + " KB; habit_entries " + (m.bytes.byPath["/rest/v1/habit_entries"] || 0) + " bytes)");
+      ok(cold <= 260 * 1024, "a cold open reads " + (cold / 1024).toFixed(1) + " KB of uncompressed JSON (budget 260 KB)");
+      ok(entriesReqs(m) === n0, "opening the page again within 60 s reads no habit_entries (" + n0 + " -> " + entriesReqs(m) + ")");
+      noErrors(m, "egress");
+      await m.ctx.close();
+    }
+  }
+
+  console.log("14. Ticking off, re-grade (H2): focus after Undo, leaving mid-save, a failed quick add, copy, the server's day");
+  {
+    const focused = (p) => p.evaluate(() => { const a = document.activeElement; return a ? (a.className || a.tagName) + "|" + (a.dataset.act || "") + "|" + (a.dataset.h || "") : "none"; });
+    // (1) keyboard focus after Undo: the bar's Undo, the row's Undo, and the bar timing out while focused
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      await row(p, "Take creatine").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      await p.focus(".mb-hbundo button"); await p.keyboard.press("Enter"); await settle(m, 400);
+      const f1 = await focused(p);
+      ok(entry(m, "h1").value === 0 && /hb-check\|done\|h1/.test(f1), "Undo in the bar by keyboard: focus goes to that habit's check (" + f1 + ")");
+      await row(p, "Read").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      await row(p, "Read").locator("[data-act=undo]").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      const f2 = await focused(p);
+      ok(entry(m, "h2").value === 0 && /hb-check\|done\|h2/.test(f2), "Undo in the row by keyboard: focus goes to that habit's check (" + f2 + ")");
+      await row(p, "Journal").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 300);
+      await p.focus(".mb-hbundo button"); await sleep(5600);
+      const f3 = await focused(p);
+      ok(!(await p.locator(".mb-hbundo").count()) && /hb-check\|done\|h4/.test(f3), "the bar times out while its Undo has focus: focus goes to the habit's check (" + f3 + ")");
+      noErrors(m, "focus after Undo");
+      await m.ctx.close();
+    }
+    // (2) leaving the page with an Undo queued behind a check that is still on its way
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setLatency("habit_set_done", 600);
+      await tap(p, row(p, "Take creatine").locator(".hb-check")); await sleep(120);
+      await tap(p, p.locator(".mb-hbundo button")); await sleep(30);
+      const queued = await p.evaluate(() => Object.values(window.__habits.state().q).map((x) => [x.inflight, x.want]));
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(1800);
+      const sent = calls(m, "habit_set_done").map((c) => [c.p_done, c.p_expected_version]);
+      ok(entry(m, "h1").value === 0, "check, Undo, then leave before the check's answer: the database ends on the Undo (value " + entry(m, "h1").value + ", queued " + JSON.stringify(queued) + ", sent " + JSON.stringify(sent) + ")");
+      ok(JSON.stringify(sent) === "[[true,0],[false,null]]", "the queued Undo went out on leaving, with no expected version " + JSON.stringify(sent));
+      await m.ctx.close();
+    }
+    {
+      // the same with quick adds: + three times, leave during the first save: all three counted
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setLatency("habit_add_amount", 600);
+      await p.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelector('.hb-row[data-row^="h3|"] .hb-plus').click(); });
+      await sleep(30);
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(1800);
+      ok(entry(m, "h3").value === 3000, "three quick adds, leaving during the first save: 3,000 saved (" + entry(m, "h3").value + ", deltas " + JSON.stringify(calls(m, "habit_add_amount").map((c) => c.p_delta)) + ")");
+      await m.ctx.close();
+    }
+    {
+      // a check tapped while a skip for the same habit and day is still saving waits behind it; leaving sends it too
+      const m = await open(b, { sample: false, qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }); const p = m.page;
+      m.setLatency("habit_set_skip", 800);
+      await p.click("[data-act=skip]"); await sleep(100);
+      await p.locator('.hb-check[data-h="h1"]').click({ force: true }); await sleep(50);
+      const queued = await p.evaluate(() => Object.values(window.__habits.state().q).map((x) => [x.inflight, x.want]));
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(2000);
+      const sent = calls(m, "habit_set_done").map((c) => [c.p_done, c.p_expected_version]);
+      ok(entry(m, "h1").value === 1 && !entry(m, "h1").skipped, "skip still saving, check, then leave: the database ends done (" + JSON.stringify(entry(m, "h1")) + ", queued " + JSON.stringify(queued) + ")");
+      ok(JSON.stringify(sent) === "[[true,null]]", "the check queued behind the skip went out on leaving, with no expected version " + JSON.stringify(sent));
+      await m.ctx.close();
+    }
+    // (3) a failed quick add keeps the taps queued behind it
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setRpcFail("habit_add_amount", 1, 503);
+      await p.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelector('.hb-row[data-row^="h3|"] .hb-plus').click(); });
+      await settle(m, 600);
+      const err = await row(p, "Steps").locator(".hb-err").textContent().catch(() => "");
+      await row(p, "Steps").locator("[data-act=retry]").click(); await settle(m, 800);
+      const adds = calls(m, "habit_add_amount");
+      ok(/Not saved/.test(err) && entry(m, "h3").value === 3000, "three quick adds, the first fails: Retry saves all 3,000 (" + entry(m, "h3").value + ", deltas " + JSON.stringify(adds.map((c) => c.p_delta)) + ")");
+      ok(adds.length === 3 && adds[1].p_request === adds[0].p_request && adds[1].p_delta === 1000 && adds[2].p_delta === 2000 && adds[2].p_request !== adds[0].p_request,
+        "Retry first resends the failed batch with its request id, then the two held taps as one batch");
+      ok(/3,000 \/ 8,000/.test(await row(p, "Steps").textContent()), "the row reads 3,000 / 8,000");
+      noErrors(m, "failed quick add");
+      await m.ctx.close();
+    }
+    // (5) copy: a real conflict names the habit; the XP toast splits several rewards
+    {
+      const m = await open(b, { sample: false, entries: [{ habit_id: "h2", local_date: utcDay(Date.now()), value: 0, version: 1 }] }); const p = m.page;
+      entry(m, "h2").version += 2;
+      await tap(p, row(p, "Read").locator(".hb-check")); await settle(m, 600);
+      const t = await p.locator(".hb-toast").textContent().catch(() => "");
+      ok(t.indexOf("\u201CRead\u201D was changed on another device. This shows that change.") === 0, "a real conflict says which habit and what the screen shows: " + JSON.stringify(t));
+      const x = await p.evaluate(() => {
+        const st = (total, w, weekEarned) => ({ total, week: { start: "2026-12-14", earned: !!weekEarned, bonus: 45 }, rewards: { weight: w ? { earned: true, xp: 10, date: "2026-12-19" } : { earned: false, xp: 0, date: "2026-12-19" }, measure: { earned: false, xp: 0 } } });
+        const f = window.__habits.xpGainText;
+        const linked = st(1035, true); linked.rewards.weight.xp = 0;     // the weigh-in counted through its linked habit
+        return [f(st(1000), st(1070)), f(st(1000), st(1045, true)), f(st(1000), st(1010, true)), f(st(1000), st(1080, false, true)), f(st(1000), linked)];
+      });
+      ok(JSON.stringify(x) === JSON.stringify(["+70 XP", "+35 XP, +10 XP · Weight logged", "+10 XP · Weight logged", "+35 XP, Weekly goal complete! +45 XP", "+35 XP · Weight logged"]), "XP toasts: two habits, a habit and a weigh-in, a weigh-in alone, a habit and the weekly bonus, a weigh-in through its linked habit: " + JSON.stringify(x));
+      noErrors(m, "conflict and XP copy");
+      await m.ctx.close();
+    }
+    // (5) the new-day line on Progress, and the server's day around midnight
+    {
+      const mid = new Date(); mid.setUTCHours(0, 0, 0, 0);
+      const m = await open(b, { sample: false, clockAt: mid.getTime() - 20000, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+      await p.evaluate(() => { window.__toasts = []; setInterval(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden && window.__toasts[window.__toasts.length - 1] !== t.textContent) window.__toasts.push(t.textContent); }, 25); });
+      await m.advance(40000); await sleep(1500);
+      const ts = await p.evaluate(() => window.__toasts);
+      ok(ts.includes("It\u2019s a new day.") && !ts.some((x) => /today\u2019s list/.test(x)), "on Progress at midnight: 'It’s a new day.', without pointing at a list (" + JSON.stringify(ts) + ")");
+      await m.ctx.close();
+    }
+    {
+      // this device's clock is 60 s ahead of the server's: at 00:00:10 on the device the server still says 23:59:10
+      const mid = new Date(); mid.setUTCHours(0, 0, 0, 0);
+      const oldDay = utcDay(mid.getTime() - 1000);
+      const m = await open(b, { sample: false, clockAt: mid.getTime() - 60000, today: oldDay }); const p = m.page;
+      await p.clock.runFor(70000); m.setNow(mid.getTime() - 50000); await sleep(1200);
+      const heading = await p.textContent(".mb-hbdate .mb-dlong");
+      await tapIn(p, row(p, "Take creatine").locator(".hb-check")); await settle(m, 800);
+      const e = m.db.habit_entries.find((x) => x.habit_id === "h1" && x.local_date === oldDay);
+      ok(heading === L.longDate(oldDay), "the device passed midnight before the server: Today stays on the server's day (" + heading + ")");
+      ok(e && e.value === 1 && !(await p.locator(".hb-err").count()), "and a tap saves to the server's day " + oldDay + " with no error (" + JSON.stringify(calls(m, "habit_set_done").map((c) => c.p_date)) + ")");
+      m.setNow(mid.getTime() + 5000); await m.advance(95000); await sleep(1500);   // (asked again after a minute)
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(utcDay(mid.getTime())), "once the server's day changes too, Today moves on (" + await p.textContent(".mb-hbdate .mb-dlong") + ")");
+      noErrors(m, "clock ahead of the server");
+      await m.ctx.close();
+    }
+    // (5) XP answers that arrive out of order: the newest request wins, then one catch-up read
+    {
+      const m = await open(b); const p = m.page;
+      m.setLatency("habit_set_done", (a) => (a.p_habit === "h1" ? { before: 700, after: 0 } : 100));
+      await tap(p, row(p, "Take creatine").locator(".hb-check")); await sleep(50);
+      const n0 = calls(m, "habit_xp_state").length;
+      await tap(p, row(p, "Read").locator(".hb-check"));
+      await settle(m, 1800); await sleep(500);
+      const xs = (await seen(p)).xp;
+      ok(xs[xs.length - 1] === 70 && calls(m, "habit_xp_state").length > n0, "the older check-off's answer (applied last) is dropped, then XP is read once more: ends at 70 (" + [...new Set(xs)].join(" -> ") + ")");
+      noErrors(m, "XP out of order");
+      await m.ctx.close();
+    }
+  }
+
+  console.log("18. The Undo bar: contrast and size");
+  for (const w of [360, 390, 1280]) {
+    const m = await open(b, { width: w }); const p = m.page;
+    await row(p, "Take creatine").locator(".hb-check").click();
+    await p.waitForSelector(".mb-hbundo button", { timeout: 3000 });
+    const st = await p.evaluate(() => { const u = document.querySelector(".mb-hbundo button"), cs = getComputedStyle(u); return { fg: cs.color, bg: cs.backgroundColor, h: u.getBoundingClientRect().height }; });
+    const cr = contrast(st.fg, st.bg);
+    ok(cr >= 4.5 && st.h >= 48, w + " px: Undo is " + st.fg + " on " + st.bg + " (" + cr.toFixed(2) + ":1), " + st.h + " px tall");
+    if (w === 390) {
+      await p.addScriptTag({ content: fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8") });
+      const v = await p.evaluate(() => window.axe.run(document, { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on Today with the Undo bar visible" + (v.length ? " (" + v.join(", ") + ")" : ""));
+    }
+    await m.ctx.close();
+  }
+
+  console.log("19. Saving controls that can still be tapped keep full contrast");
+  {
+    const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+    // the effective opacity of an element: its own times every ancestor's
+    const look = (loc) => loc.evaluate((e) => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; return { o, busy: !!e.closest(".hb-busy"), pe: getComputedStyle(e).pointerEvents, cur: getComputedStyle(e).cursor }; });
+    const axeOn = (p, sel) => p.evaluate((s) => window.axe.run(document.querySelector(s), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ") + ": " + n.failureSummary.replace(/\s+/g, " ")))), sel);
+    for (const w of [390, 1280]) {
+      const m = await open(b, { width: w }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000); m.setLatency("habit_add_amount", 4000);
+      await tapIn(p, row(p, "Take creatine").locator(".hb-check"));
+      await tapIn(p, row(p, "Steps").locator(".hb-plus"));
+      await p.waitForSelector('[data-row^="h1|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      await p.waitForSelector('[data-row^="h3|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      for (const [name, sel] of [["Take creatine", ".hb-check"], ["Steps", ".hb-plus"]]) {
+        const st = await look(row(p, name).locator(sel));
+        ok(st.busy && st.pe !== "none" && st.o === 1, w + " px: " + name + " while saving is still tappable at full opacity (busy " + st.busy + ", pointer-events " + st.pe + ", opacity " + st.o + ")");
+        ok(st.cur === "progress", w + " px: " + name + " while saving shows the progress cursor (cursor " + st.cur + ")");
+      }
+      const v = await axeOn(p, '[data-row^="h3|"]'), v1 = await axeOn(p, '[data-row^="h1|"]');
+      ok(!v.length && !v1.length, w + " px: axe finds no color-contrast issue on the saving rows" + (v.length || v1.length ? " (" + v.concat(v1).join(" | ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, w + " px saving contrast");
+      await m.ctx.close();
+    }
+    {
+      // a weekly goal's Log a session button, also tappable while saving
+      const m = await open(b, { weekly: true, qs: "?view=habit&habit=h5", wait: "[data-act=session]" }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000);
+      await tapIn(p, p.locator("[data-act=session]").first());
+      await p.waitForSelector("[data-act=session].hb-busy", { timeout: 2000 });
+      const st = await look(p.locator("[data-act=session]").first());
+      ok(st.pe !== "none" && st.o === 1, "weekly Log a session while saving is tappable at full opacity (pointer-events " + st.pe + ", opacity " + st.o + ")");
+      ok(st.cur === "progress", "weekly Log a session while saving shows the progress cursor (cursor " + st.cur + ")");
+      const v = await p.evaluate(() => window.axe.run(document.querySelector("[data-act=session]"), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on the saving session button" + (v.length ? " (" + v.join(", ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, "weekly session saving contrast");
+      await m.ctx.close();
+    }
   }
 
   await b.close();

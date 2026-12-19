@@ -30,7 +30,6 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
   <link rel="stylesheet" href="/supplement-research-index/tile.css">
-  <link rel="stylesheet" href="/assets/css/members.css">
   <link rel="stylesheet" href="/coming-soon/tiles.css">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
@@ -72,7 +71,8 @@
         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
         <a class="tile" data-c="nutrition" href="/fiber-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/fiber.png" alt="">Fiber<br>Calculator</a>
         <a class="tile" data-c="nutrition" data-accounts hidden href="/trending-weight-tracker/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/weight.png" alt="">Trending Weight<br>Tracker</a>
-        <!-- Coming soon teasers (/coming-soon/). data-guests: hidden for testers who have the real tool (accounts on).
+        <!-- Coming soon teasers (/coming-soon/). data-guests: hidden for testers who have the real tool (accounts on); the
+             Habit Tracker's is set by members.js for whoever gets the Habits tab (the tab's own rule).
              data-soon: drawn below a divider, apart from the live tools (styled in the coming-soon tile sheet). -->
         <a class="tile bt-tile" data-soon data-preview-tile="trending-weight-tracker" data-c="nutrition" data-guests href="/coming-soon/trending-weight-tracker/" aria-label="Trending Weight Tracker, coming soon">
           <span class="bt-tag">Coming soon</span>
@@ -116,9 +116,7 @@
   })();
 
   </script>
-  <script src="/assets/js/sb-errors.js"></script>
-  <script src="/assets/js/members.js"></script>
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script>

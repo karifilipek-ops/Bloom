@@ -155,8 +155,19 @@ console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMEr
       ok(cls >= 0 && cls < at && !/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[cls].attrs), f + ": sb-errors.js is a plain synchronous script before " + loader);
     });
   });
+  // home and the calculators no longer link members.js: layout.js loads it where accounts can be on (data-members),
+  // and it must put the classifier in first, in both of its ways of loading (written into the page, or added in order)
+  {
+    const lay = read("assets/js/layout.js");
+    const at = lay.indexOf('M_ERR = "/assets/js/sb-errors.js"'), js2 = lay.indexOf('M_JS = "/assets/js/members.js"');
+    ok(at >= 0 && js2 > at, "layout.js's members loader names sb-errors.js before members.js");
+    ok(/document\.write\([^;]*M_ERR[^;]*M_JS/.test(lay), "layout.js writes sb-errors.js into the page before members.js");
+    ok(/mJs\.async = false/.test(lay) && /mErr\.async = false/.test(lay) && /\[mCss, mErr, mJs\]/.test(lay), "layout.js adds sb-errors.js before members.js with async off, so they run in that order");
+    const lazy = files(/\.html$/).filter((f) => scripts(read(f)).some((s) => s.src === "/assets/js/layout.js" && /data-members/.test(s.attrs)));
+    ok(lazy.includes("index.html") && lazy.filter((f) => /calculator/.test(f)).length >= 8, "home and the calculators load members.js through layout.js (" + lazy.join(", ") + ")");
+  }
   // one classifier
-  const kinds = js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
+  const kinds =js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
   ok(kinds.length === 1 && kinds[0] === "assets/js/sb-errors.js", "BMErrors is defined only in assets/js/sb-errors.js (found: " + (kinds.join(", ") || "none") + ")");
   ok(files(/^assets\/js\/.*\.js$/).filter((f) => /\bkind\s*:\s*kind\b/.test(read(f)) && /\bwithStatus\b/.test(read(f))).join() === "assets/js/sb-errors.js", "one classifier: only sb-errors.js defines kind + withStatus");
 }

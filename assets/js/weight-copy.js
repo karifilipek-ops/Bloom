@@ -5,7 +5,6 @@ window.BM_WEIGHT_COPY = {
   title: "Trending Weight Tracker",
   intro: "Your scale bounces a few pounds a day from water, salt, carbs and digestion. Log your weigh-ins and this shows your trend weight: the best estimate of what you actually weigh under the noise.",
   notAvailable: "This tool isn’t available yet.",
-  seeCalculators: "See the calculators",
 
   // Apple Health sync (iPhone)
   hkTitle: "Apple Health",

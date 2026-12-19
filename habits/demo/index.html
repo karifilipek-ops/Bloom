@@ -45,7 +45,7 @@
   </div>
   <script>
     document.getElementById("hb-demo-reset").addEventListener("click", function () {
-      try { localStorage.removeItem("fake.habits.db"); localStorage.removeItem("bm.habits.draft"); } catch (e) {}
+      try { localStorage.removeItem("fake.habits.db"); for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("bm.habits.draft") === 0) localStorage.removeItem(k); } } catch (e) {}
       location.href = "/habits/demo/";
     });
   </script>
@@ -55,6 +55,7 @@
   <script src="/assets/js/habits/logic.js"></script>
   <script src="/assets/js/habits/data.js"></script>
   <script src="/assets/js/habits/push.js"></script>
+  <script src="/assets/js/habits/errors.js"></script>
   <script src="/assets/js/habits/app.js"></script>
   <script src="/assets/js/layout.js"></script>
 </body>

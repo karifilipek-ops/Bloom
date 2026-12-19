@@ -264,7 +264,7 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     ok(!got.some((g) => g.body.kind === "error" && /supabase-js/.test(g.body.source || "")), "no generic 'script failed to load' beacon for the SDK (its loader handles the failure)");
     await m.ctx.close();
 
-    // layout.js asks for /api/habits/env with env.onload = env.onerror = loadAuth: a failure just means no staging
+    // layout.js asks for /api/habits/env with env.onload = env.onerror = authReady: a failure just means no staging
     // database here, so nothing is reported.
     const s = await plainCtx(b);
     let envHits = 0;

@@ -5,8 +5,8 @@
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
-  // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
-  // are looked up when used, not now
+  // loaded early (the member pages link it before their own scripts; home and the calculators get it from layout.js,
+  // before the first frame when the browser holds a sign-in), so the profile helpers are looked up when used, not now
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -36,7 +36,7 @@
   var SHELL = "bm.mbShell";
   function tabFor(p) {
     p = p || location.pathname;
-    return /^\/profile\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
+    return /^\/(profile|progress-photos)\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
   }
   var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
     '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
@@ -73,7 +73,7 @@
       // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
       var on = window.BM_ACCOUNTS_ON, p = location.pathname;
       if (on === undefined) on = !/^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
-      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
+      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|progress-photos|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
       de.classList.add("mb-on", "mb-pre");
     }
     if (!de.classList.contains("mb-pre")) return;
@@ -139,13 +139,19 @@
   function inviteOnly(root, error, A) {
     unshell();
     root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
-      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
-      (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
+      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
+      (error ? '<button type="button" class="mb-btn" data-act="mb-reload">Try again</button>' : "") +
       '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
       (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="acct-delete" style="min-height:48px">' + INVITE_DELETE + "</button></p>") +
       '<p class="mb-foot">The calculators are free for everyone.</p></section></div>';
     var del = root.querySelector('[data-act="acct-delete"]');
     if (del) del.addEventListener("click", function () { openDelete(A || window.BMAuth); });
+    // 'Try again' reloads through one delegated listener per root (no inline handler, so it works under a strict CSP).
+    // Its own name, so a page's in-place data-act="reload" retry on the same root never reloads the page.
+    if (!root.dataset.mbReload) {
+      root.dataset.mbReload = "1";
+      root.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('[data-act="mb-reload"]')) location.reload(); });
+    }
   }
 
   var bar = null;
@@ -178,12 +184,25 @@
   function unshell() {
     var de = document.documentElement;
     de.classList.remove("mb-on", "mb-pre");
+    habitsTeaser(false);
     if (bar) { bar.remove(); bar = null; }
     document.querySelectorAll(".mb-hbtn, .mb-header").forEach(function (b) { b.remove(); });
     release(true);
     forget();
   }
+  // The Habit Tracker teaser on home is for visitors who don't have Habits: whoever gets the Habits tab doesn't see it.
+  // While they have it, it's marked data-guests, so the home filter, handoff.js and layout.js keep it hidden (accounts
+  // are on for them); unmarked, it follows the home filter again.
+  function habitsTeaser(has) {
+    var t = document.querySelector('main.home .tile[data-preview-tile="habit-tracker"]');
+    if (!t || t.hasAttribute("data-guests") === !!has) return;
+    if (has) { t.setAttribute("data-guests", ""); t.hidden = true; return; }
+    t.removeAttribute("data-guests");
+    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
+    t.hidden = f !== "all" && t.getAttribute("data-c") !== f;
+  }
   function drawTabs(tab, habits) {
+    habitsTeaser(habits);
     var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
     if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
     tabs.push(["calc", "/", "Calculators", ICON.calc]);
