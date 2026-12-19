@@ -1,15 +1,19 @@
 // Guards what the members branch took from main when the two were merged, so a later merge or edit can't quietly lose
 // it: the Option A trip (incl. the way back from the Supplement Research Index and the Coming soon teasers) on home, the
 // 9 calculators, the index and both teasers, with handoff.js a plain script in each page's <head>, and the teasers' own
-// trip script; the Tiny V4 calculators block (byte for byte, as main has it) and the 1RM sprite; the home page's
-// stylesheets and "choose a tool" heading; the pinned Playwright (and the other exact test pins: axe-core,
-// path-to-regexp); the vercel.json routes (the old-alias redirect first, the widened live-host rules, the /habits
-// redirects); and the weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js.
+// trip script; the Tiny V4 calculators block (byte for byte main's: the pinned md5, and origin/main's own block where
+// this checkout has main's history) and the 1RM sprite; the home page's stylesheets and "choose a tool" heading; the
+// pinned Playwright (and the other exact test pins: axe-core, path-to-regexp); the vercel.json routes (the old-alias
+// redirect first, the widened live-host rules, the /habits redirects, and 37 or 38 entries at the merge commit itself);
+// and the weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js.
 // Run: node tests/merge-guard.test.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f));
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fail++; console.log("  FAIL " + m); } };
+// git, quietly: its output, or null when the command fails (no git here, a missing commit or ref)
+const git = (args) => { try { return execFileSync("git", args, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString(); } catch (err) { return null; } };
+const full = (git(["rev-parse", "--is-shallow-repository"]) || "").trim() === "false";
 
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
@@ -42,11 +46,19 @@ const page = (p) => read(p.replace(/^\//, "") + "index.html").toString();
   ok(/<script\b[^>]*\bsrc="\/coming-soon\/teaser-trip\.js(?:\?[^"]*)?"/.test(page(p)), `${p} loads coming-soon/teaser-trip.js`));
 
 console.log("- layout.js (Tiny)");
-const layout = read("assets/js/layout.js").toString().split("\n");
-const b = layout.findIndex((l) => l.includes("// BEGIN Bodymath Tiny V4 calculators")), e = layout.findIndex((l) => l.includes("// END Bodymath Tiny V4 calculators"));
-ok(b >= 0 && e > b, "the Tiny V4 calculators block is marked");
-const block = layout.slice(b, e + 1).join("\n") + "\n";
-ok(crypto.createHash("md5").update(block).digest("hex") === TINY_V4_MD5, "the Tiny V4 block is byte for byte main's");
+// The Tiny V4 block of a layout.js (BEGIN to END marker lines), or null when it isn't marked.
+const tinyBlock = (text) => {
+  const l = text.split("\n"), b = l.findIndex((x) => x.includes("// BEGIN Bodymath Tiny V4 calculators")), e = l.findIndex((x) => x.includes("// END Bodymath Tiny V4 calculators"));
+  return b >= 0 && e > b ? l.slice(b, e + 1).join("\n") + "\n" : null;
+};
+const layoutText = read("assets/js/layout.js").toString(), layout = layoutText.split("\n"), block = tinyBlock(layoutText);
+ok(block !== null, "the Tiny V4 calculators block is marked");
+ok(block !== null && crypto.createHash("md5").update(block).digest("hex") === TINY_V4_MD5, "the Tiny V4 block matches the pinned md5 of main's block");
+// and main's own block, where this checkout has main's history (the pin above goes stale when main changes the block)
+const mainSha = full ? (git(["rev-parse", "--verify", "--quiet", "origin/main^{commit}"]) || "").trim() : "";
+const mainLayout = mainSha ? git(["show", mainSha + ":assets/js/layout.js"]) : null;
+if (mainLayout !== null) ok(block !== null && block === tinyBlock(mainLayout), `the Tiny V4 block is byte for byte origin/main's (${mainSha.slice(0, 7)})`);
+else console.log("  (no origin/main with full history in this checkout: the block is checked against the pinned md5 only)");
 ok(layout.some((l) => l.includes("if (!s[0].animate || growing) return;")), "the home wordmark rise keeps its 'growing' guard");
 ok(layout.some((l) => /class="dl"/.test(l)) && /deadlift-me\.png/.test(read("assets/css/site.css").toString()), "1RM keeps its own deadlift sprite");
 
@@ -103,11 +115,17 @@ const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "
 ok(blob === WEIGHT_PNG_BLOB, "assets/icons/weight.png is the chosen icon");
 
 console.log("- history");
-let full = false;
-try { full = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT }).toString().trim() === "false"; } catch (err) {}
+// The merge commit's own vercel.json: 37 entries, or 38 with the old-alias redirect as the first redirect (decision D2).
+// Skipped only when the commit isn't in this checkout (a shallow CI clone); the history check below needs it in full ones.
+if (git(["cat-file", "-e", MERGE_SHA + "^{commit}"]) !== null) {
+  let mv = null; try { mv = JSON.parse(git(["show", MERGE_SHA + ":vercel.json"])); } catch (err) {}
+  const n = mv ? ["headers", "rewrites", "redirects"].reduce((s, k) => s + (mv[k] || []).length, 0) : -1;
+  const aliasAt = mv ? (mv.redirects || []).findIndex((x) => x.source === "/:path*" && (x.has || []).some((h) => h.type === "host" && h.value === "trainbloom-calculators.vercel.app")) : -1;
+  ok(n === 37 || n === 38, `at the X2 merge commit ${MERGE_SHA.slice(0, 7)}, vercel.json has 37 entries, or 38 with the old-alias redirect (${mv ? n : "unreadable"})`);
+  ok(n === 38 ? aliasAt === 0 : n === 37 && aliasAt === -1, `at the X2 merge commit, the old-alias redirect is the first redirect with 38 entries and absent with 37 (${mv ? n : "no"} entries, the alias ${aliasAt < 0 ? "absent" : "at redirect " + aliasAt})`);
+} else console.log(`  skipped: the X2 merge commit ${MERGE_SHA.slice(0, 7)} is not in this checkout, so its vercel.json count (37 or 38) is not checked here`);
 if (full) {
-  let anc = false; try { execFileSync("git", ["merge-base", "--is-ancestor", MERGE_SHA, "HEAD"], { cwd: ROOT }); anc = true; } catch (err) {}
-  ok(anc, `the X2 merge commit ${MERGE_SHA.slice(0, 7)} is in this branch's history`);
+  ok(git(["merge-base", "--is-ancestor", MERGE_SHA, "HEAD"]) !== null, `the X2 merge commit ${MERGE_SHA.slice(0, 7)} is in this branch's history`);
 } else console.log("  (shallow checkout: the merge commit check runs where the history is complete)");
 
 console.log(`\n${pass} passed, ${fail} failed`);
