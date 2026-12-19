@@ -20,6 +20,11 @@ const dbRules = { weight_log: (row, op) => {
   if (row.logged_on < "2000-01-01") return { status: 400, code: "23514", message: 'new row for relation "weight_log" violates check constraint "weight_log_logged_on_check"' };
   if (row.logged_on > today()) return { status: 400, code: "23514", message: "logged_on_future", hint: "logged_on_future" };
   if (!(+row.weight > 0 && +row.weight < 1500)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_weight_check"' };
+  // note and tags (20261204000000_weight_tracker.sql): note at most 280 characters, at most 12 tags and 400 characters
+  // joined; text with NUL or an unpaired surrogate is refused before any check
+  const badText = (t) => typeof t !== "string" || /\u0000/.test(t) || /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(t);
+  if (row.note != null && (badText(row.note) || [...row.note].length > 280)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_note_length"' };
+  if (row.tags != null && (!Array.isArray(row.tags) || row.tags.some(badText) || row.tags.length > 12 || [...row.tags.join(",")].length > 400)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_tags_size"' };
   return null;
 } };
 
@@ -1019,6 +1024,43 @@ const dbRules = { weight_log: (row, op) => {
     ok(!statuses.some((s) => s === 400) && statuses.length > 0, "mixed data: the database's rules refused nothing (statuses " + statuses.join(",") + ")");
     ok(/6\b/.test(toast) && /3 weigh-ins/.test(toast), "mixed data: the toast says 3 were added and mentions the 6 left out ('" + toast + "')");
     ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.errors.length, "mixed data: everything removed from this device after the upload, including the rows left out; no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // c) a note or tags the account would refuse (an older or hand-edited copy): the weigh-in still goes, trimmed to fit
+    const long = "n".repeat(299) + "😀", many = Array.from({ length: 14 }, (_, i) => "tag" + i), wide = ["a".repeat(250), "b".repeat(200), "c"];
+    const local = [
+      { date: day(2), weight: 180.2, unit: "lb", note: long, tags: [] },
+      { date: day(3), weight: 180.4, unit: "lb", note: "", tags: many },
+      { date: day(4), weight: 180.6, unit: "lb", note: "ok", tags: "morning" },
+      { date: day(5), weight: 180.8, unit: "lb", note: "a\u0000b\uD800", tags: [null, 7, "gym\u0000"] },
+      { date: day(6), weight: 181.0, unit: "lb", note: 42, tags: wide },
+    ];
+    const m = await member(b, { seed: "empty", local, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(/5 weigh-ins saved on this device/.test(await p.textContent(".mb-page")), "notes and tags: the prompt says 5 weigh-ins");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1800);
+    ok(!statuses.some((s) => s === 400) && statuses.length > 0, "notes and tags: the database's rules refused nothing (statuses " + statuses.join(",") + ")");
+    const by = {}; m.db.weight_log.forEach((w) => { by[w.logged_on] = w; });
+    ok(m.db.weight_log.length === 5, "notes and tags: all 5 weigh-ins are in the account (" + m.db.weight_log.length + ")");
+    ok(by[day(2)] && [...by[day(2)].note].length === 280 && !/\uD83D$/.test(by[day(2)].note), "notes and tags: a 300-character note is kept to its first 280 characters, no half emoji");
+    ok(by[day(3)] && by[day(3)].tags.length === 12 && by[day(4)] && Array.isArray(by[day(4)].tags) && !by[day(4)].tags.length && by[day(4)].note === "ok", "notes and tags: 14 tags become the first 12; tags that aren't a list are dropped, the note stays");
+    ok(by[day(5)] && by[day(5)].note === "ab" && JSON.stringify(by[day(5)].tags) === '["gym"]' && by[day(6)] && by[day(6)].note == null && JSON.stringify(by[day(6)].tags) === JSON.stringify(wide.slice(0, 1).concat(["c"])), "notes and tags: unusable characters and non-text values are dropped, and tags stop at 400 characters joined (" + JSON.stringify(by[day(6)] && by[day(6)].tags.map((t) => t.length)) + ")");
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.errors.length, "notes and tags: nothing left on this device, no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // d) nothing new to add (the account's copy is newer) and one row left out: the toast doesn't say "0 weigh-ins … now in your profile"
+    const now = Date.now(), H = 3600e3;
+    const local = [{ date: day(2), weight: 170, unit: "lb", edited: new Date(now - 48 * H).toISOString() }, { date: "2026-02-30", weight: 170, unit: "lb" }];
+    const seed = () => ({ profiles: [SEEDS.empty().profiles[0]], saved_results: [], weight_log: [{ id: "s1", user_id: "U", logged_on: day(2), weight: 171, unit: "lb", note: null, tags: [], updated_at: new Date(now - H).toISOString() }] });
+    const m = await member(b, { seed, local, constraints: dbRules }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    const toast = ((await p.textContent(".bm-toast", { timeout: 4000 }).catch(() => "")) || "").replace(/\s+/g, " ").trim();
+    ok(toast && !/\b0 weigh-ins/.test(toast) && /\b1 weigh-in from this device couldn.t be added/.test(toast), "nothing new to add: the toast only mentions the row left out ('" + toast + "')");
+    ok(+m.db.weight_log[0].weight === 171 && m.db.weight_log.length === 1, "nothing new to add: the account's newer value stays");
     await m.ctx.close();
   }
 

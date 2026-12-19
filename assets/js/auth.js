@@ -215,6 +215,25 @@
     try { l = JSON.parse(get(W_LOCAL) || "[]"); } catch (e) {}
     return Array.isArray(l) ? l : [];
   }
+  // a note and tags the account accepts (weight_log: note at most 280 characters, at most 12 tags and 400 characters
+  // joined by commas; text without NUL or unpaired surrogates). Entries saved by this site already fit; older or
+  // hand-edited copies are trimmed to fit rather than left to make the whole upload fail.
+  function okText(s) { return String(s).replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1"); }
+  function noteFor(v) {
+    if (typeof v !== "string") return null;
+    var s = Array.from(okText(v)).slice(0, 280).join("");
+    return s ? s : null;
+  }
+  function tagsFor(v) {
+    var out = [], len = 0;
+    (Array.isArray(v) ? v : []).forEach(function (t) {
+      if (typeof t !== "string" || out.length >= 12) return;
+      t = okText(t); var add = Array.from(t).length + (out.length ? 1 : 0);
+      if (len + add > 400) return;
+      out.push(t); len += add;
+    });
+    return out;
+  }
   function editedAt(r) { var t = r && r.edited ? Date.parse(r.edited) : NaN; return isFinite(t) ? t : -Infinity; }
   function cleanLocal(list) {                           // { rows: one valid row per date, newest edit kept; skipped }
     var byDate = {}, rows = [];
@@ -247,7 +266,7 @@
         var send = clean.rows.filter(function (e) {
           return !remote[e.date] || editedAt(e) > Date.parse(remote[e.date]);
         }).map(function (e) {
-          return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: e.note || null, tags: e.tags || [] };
+          return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: noteFor(e.note), tags: tagsFor(e.tags) };
         });
         return inSeries(chunks(send, W_SEND_CHUNK), function (part) {
           return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw sbErr(u); });

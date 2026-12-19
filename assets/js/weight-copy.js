@@ -70,6 +70,7 @@ window.BM_WEIGHT_COPY = {
   uploadedSkipped: function (n, skipped) {
     var head = n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile.";
     if (!skipped) return head;
+    if (!n) return skipped + " weigh-in" + (skipped === 1 ? "" : "s") + " from this device couldn’t be added (an impossible date or weight, or a repeat of a date) and " + (skipped === 1 ? "was" : "were") + " left out.";
     return head + " " + skipped + " couldn’t be added (an impossible date or weight, or a repeat of a date) and " + (skipped === 1 ? "was" : "were") + " left out.";
   },
 
