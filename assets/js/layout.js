@@ -1368,7 +1368,7 @@
   }
   // END Bodymath Tiny V4 calculators
 
-  // Footer legal links (X6, A11a): "" off, "A" under the credit, "B" a bottom strip (tests/legal-links.browser.js)
+  // Legal links in the footer (X6, A11a): "" off, "A" under the credit, "B" a bottom strip (tests/legal-links)
   var FOOTER_LEGAL = "A";
   if (FOOTER_LEGAL) {
     var legalHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
