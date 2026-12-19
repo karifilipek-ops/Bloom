@@ -159,7 +159,7 @@
     if (was && (!user || user.id !== was.id)) leaveWeight();   // their weigh-in never stays for the next person
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
-      consent().then(function (c) { c.warm(); }, function () {});   // the consent check, its classifier and policy version
+      consent().then(function (c) { c.warm(); }, function () {});
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         dropOthers(user.id);                             // a pending save from another account never goes into this one
         claimQueue(user.id);                             // one saved while signed out is this account's from now on
@@ -204,41 +204,13 @@
     return xpChain;
   }
 
-  // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
-  // Sent only when the person taps Add on the Weight tab (importWeighins); nothing here runs on sign-in.
-  // Cleaned first (cleanLocal): one row per date (the latest local edit), and only rows an account would accept
-  // (localRowOk), so the "N weigh-ins" prompt counts exactly the rows that can be sent. For a date that exists in
-  // both places, the most recently edited entry wins (weight, note and tags together). The account's dates are read
-  // 200 at a time (short URLs, each answer far under the 1,000-row cap) and the rows are sent 500 at a time, one part
-  // after another; a retry sends the same rows again harmlessly. The browser copy (rows left out included) is cleared
-  // only after every part succeeded. A goal set while signed out is carried over only if the account doesn't have one.
+  // ---------- weigh-ins kept in this browser -> the account (W7; the rules: assets/js/auth-weight.js) ----------
   var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
-  var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
-  var W_READ_CHUNK = 200, W_SEND_CHUNK = 500;
   var weighinUpload = null;
   function readLocal() {
     var l = [];
     try { l = JSON.parse(get(W_LOCAL) || "[]"); } catch (e) {}
     return Array.isArray(l) ? l : [];
-  }
-  // a note and tags the account accepts (weight_log: note at most 280 characters, at most 12 tags and 400 characters
-  // joined by commas; text without NUL or unpaired surrogates). Entries saved by this site already fit; older or
-  // hand-edited copies are trimmed to fit rather than left to make the whole upload fail.
-  function okText(s) { return String(s).replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1"); }
-  function noteFor(v) {
-    if (typeof v !== "string") return null;
-    var s = Array.from(okText(v)).slice(0, 280).join("");
-    return s ? s : null;
-  }
-  function tagsFor(v) {
-    var out = [], len = 0;
-    (Array.isArray(v) ? v : []).forEach(function (t) {
-      if (typeof t !== "string" || out.length >= 12) return;
-      t = okText(t); var add = Array.from(t).length + (out.length ? 1 : 0);
-      if (len + add > 400) return;
-      out.push(t); len += add;
-    });
-    return out;
   }
   function editedAt(r) { var t = r && r.edited ? Date.parse(r.edited) : NaN; return isFinite(t) ? t : -Infinity; }
   function cleanLocal(list) {                           // { rows: one valid row per date, newest edit kept; skipped }
@@ -252,69 +224,30 @@
     rows = rows.map(function (d) { return byDate[d]; });
     return { rows: rows, skipped: list.length - rows.length };
   }
-  function chunks(list, n) { var out = []; for (var i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
-  function inSeries(parts, fn) {                        // one part after another; stops at the first failure
-    return parts.reduce(function (p, part) { return p.then(function () { return fn(part); }); }, Promise.resolve());
-  }
   function uploadWeighins() {
     var local = readLocal(), settings = null;
     try { settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
     if (weighinUpload) return weighinUpload;
     if (!user || (!local.length && !settings)) return null;
-    var uid = user.id, clean = cleanLocal(local), remote = {};
-    weighinUpload = consentRetry(function () { return client().then(function (c) {   // health data: asks for consent first
-      return inSeries(chunks(clean.rows.map(function (e) { return e.date; }), W_READ_CHUNK), function (dates) {
-        return c.from("weight_log").select("logged_on, updated_at").eq("user_id", uid).in("logged_on", dates).then(function (r) {
-          if (r.error) throw sbErr(r);
-          (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
-        });
-      }).then(function () {
-        var send = clean.rows.filter(function (e) {
-          return !remote[e.date] || editedAt(e) > Date.parse(remote[e.date]);
-        }).map(function (e) {
-          return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: noteFor(e.note), tags: tagsFor(e.tags) };
-        });
-        return inSeries(chunks(send, W_SEND_CHUNK), function (part) {
-          return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw sbErr(u); });
-        }).then(function () { return send.length; });
-      }).then(function (n) {
-        if (!settings) return n;
-        return c.from("profiles").select("weight_goal, goal_mode, goal_range_low").maybeSingle().then(function (p) {
-          if (p.error) throw sbErr(p);
-          var d = p.data || {};
-          if (d.weight_goal != null || d.goal_mode != null || d.goal_range_low != null) return n;
-          var row = { user_id: uid };
-          W_SETTING_KEYS.forEach(function (k) { if (settings[k] != null) row[k] = settings[k]; });
-          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw sbErr(u); return n; });
-        });
-      }).then(function (n) {
-        del(W_LOCAL); del(W_SET);
-        if (n) xpCheck("Weight logged");
-        var copy = window.BM_WEIGHT_COPY;
-        if (n || clean.skipped) toast(copy && copy.uploadedSkipped ? copy.uploadedSkipped(n, clean.skipped) : n + " weigh-ins from this device are now in your profile.");
-        emit("bm:weighins-uploaded", { count: n, skipped: clean.skipped });
-        weighinUpload = null;
-        return { sent: n, skipped: clean.skipped };
-      });
-    }); }).catch(function (e) { weighinUpload = null; throw e; });   // the browser copy stays; the Weight tab says so
+    var uid = user.id, clean = cleanLocal(local);
+    weighinUpload = consentRetry(function () { return weightMod().then(function (w) { return w.upload(uid, clean, settings); }); })
+      .then(function (r) { weighinUpload = null; return r; }, function (e) { weighinUpload = null; throw e; });   // the browser copy stays; the Weight tab says so
     return weighinUpload;
   }
 
   // ---------- uploading saved results ----------
   var uploading = null, failed = {}, blocked = {};
   function mine() { return queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); }); }
-  function toSend(extra, q) {                            // one row per save
+  function toSend(extra, q) {
     var seen = {};
     return (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });
   }
-  // Saved results are health data: the account needs a current health-data consent first (the database refuses
-  // them without one). Until the person agrees, every unsent save stays queued on this device; after "I agree" the
-  // upload runs again by itself. `extra` (a save tapped just now) asks again even after an earlier "Not now".
+  // Saved results are health data (C29): unsent saves stay queued until consent; `extra` (tapped now) asks again.
   function upload(extra) {
     var ids = user ? toSend(extra, mine()).map(function (r) { return r.client_id; }) : [];
     if (!ids.length) return uploadOnce(extra);
     return consentRetry(function () { return uploadOnce(extra); }, { auto: !extra, quiet: true, before: function () {
-      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);   // never lost while asking
+      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
     } }).catch(function (e) {
       if (isConsentError(e)) { ids.forEach(function (id) { blocked[id] = true; }); setTimeout(refreshCards, 0); }
       throw e;
@@ -348,7 +281,7 @@
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
-      if (!isConsentError(err)) {                        // consent: upload() asks, then tries again (not a failure to report)
+      if (!isConsentError(err)) {                        // consent: upload() asks again
         window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
         sent.forEach(function (id) { failed[id] = true; });
       }
@@ -372,46 +305,49 @@
     var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
     if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
   }
-  // At most MAX_QUEUE pending saves. A full queue never drops one to make room: every queued save is kept, the new
-  // one isn't queued (enqueue returns false) and its card says so (queueFull, FULL_NOTE).
+  // At most MAX_QUEUE pending saves; when full, the new one isn't queued (returns false) and its card says so.
   function enqueue(row) {
     if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
     var all = queue(), q = all.filter(function (x) { return x.client_id !== row.client_id; });
-    if (q.length === all.length && q.length >= MAX_QUEUE) return false;   // full, and this one is new
+    if (q.length === all.length && q.length >= MAX_QUEUE) return false;
     q.push(row);
     return set(QUEUE_KEY, JSON.stringify(q));
   }
-  function queueFull(cid) {                              // this save isn't queued because the queue is full
+  function queueFull(cid) {
     var q = queue();
     return q.length >= MAX_QUEUE && q.every(function (x) { return x.client_id !== cid; });
   }
   var FULL_NOTE = "You have " + MAX_QUEUE + " results waiting to save. Sign in or try again later to save them before adding more.";
 
-  // ---------- health-data consent (saved results, weigh-ins and goals, measurements, photos, habits; C29) ----------
-  // The health sheet, the consent record and consentRetry live in assets/js/consent.js (its header has the rules),
-  // loaded once on sign-in or on the first consent call while signed in, so signed-out visitors never download it.
-  // These keep BMAuth's API: each loads consent.js and hands over. Signed out: no record (false), nothing to ask,
-  // and consentRetry just runs fn. If consent.js can't load, consentRetry runs fn (the database still decides) and
-  // the sheet counts as not agreed. isConsentError and the photo sheet's health paragraph stay here, synchronous.
+  // ---------- health-data consent (C29): assets/js/consent.js, loaded on sign-in or first use ----------
+  // BMAuth's consent API hands over to it. Signed out, or if it can't load: no consent, and consentRetry runs fn.
   var HC_TITLE = "Your health info";
   var HC_TEXT = "Bodymath stores the results, weigh-ins, measurements and habits you save so these tools can work. " +
     "This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.";
-  // consent_required from the database: one classifier, BMErrors.kind (assets/js/sb-errors.js, C27)
   function isConsentError(e) { return !!(window.BMErrors && BMErrors.kind(e) === "consent"); }
   var consentP = null;
+  function lazy(src, name, host) {                       // the API window[name](host) from src
+    return new Promise(function (res, rej) {
+      var sc = document.createElement("script");
+      sc.src = src;
+      sc.onload = function () { if (window[name]) res(window[name](host)); else rej(new Error(src)); };
+      sc.onerror = function () { rej(new Error(src)); };
+      document.head.appendChild(sc);
+    });
+  }
   function consent() {
-    if (!consentP) consentP = new Promise(function (res, rej) {
-      var s = document.createElement("script");
-      s.src = "/assets/js/consent.js";
-      s.onload = function () {
-        if (!window.BMConsent) return rej(new Error("consent.js"));
-        res(window.BMConsent({ user: function () { return user; }, client: client, emit: emit, toast: toast, esc: esc, sbErr: sbErr,
-          isConsentError: isConsentError, HC_TITLE: HC_TITLE, HC_TEXT: HC_TEXT }));
-      };
-      s.onerror = function () { rej(new Error("consent.js")); };
-      document.head.appendChild(s);
-    }).catch(function (e) { consentP = null; throw e; });
+    if (!consentP) consentP = lazy("/assets/js/consent.js", "BMConsent", { user: function () { return user; }, client: client, emit: emit, toast: toast,
+      esc: esc, sbErr: sbErr, isConsentError: isConsentError, HC_TITLE: HC_TITLE, HC_TEXT: HC_TEXT })
+      .catch(function (e) { consentP = null; throw e; });
     return consentP;
+  }
+  var weightP = null;
+  function weightMod() {
+    if (!weightP) weightP = lazy("/assets/js/auth-weight.js", "BMAuthWeight", { client: client, sbErr: sbErr, del: del, get: get, xpCheck: xpCheck,
+      toast: toast, emit: emit, editedAt: editedAt, W_LOCAL: W_LOCAL, W_SET: W_SET, TOKEN_KEY: TOKEN_KEY, bw: bw, bwField: bwField,
+      user: function () { return user; }, memberState: function () { return memberState; }, resumedCid: function () { return resumedCid; } })
+      .then(function (w) { weightOn = w; return w; }, function (e) { weightP = null; throw e; });
+    return weightP;
   }
   function viaConsent(name, signedOut, failed) {
     return function () {
@@ -751,7 +687,6 @@
     card.innerHTML = html;
   }
 
-  // after "Not now" on the health sheet: the result stays queued here, and saving it to the account needs consent
   var CONSENT_NOTE = "Saving it to your account needs your OK to store health info.";
   function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
 
@@ -773,7 +708,7 @@
       },
         function (e) {
           card.dataset.state = isConsentError(e) ? "consent" : "error"; drawCard(card);
-          if (isConsentError(e)) setTimeout(function () {          // the tapped button was redrawn: focus its replacement
+          if (isConsentError(e)) setTimeout(function () {          // focus the redrawn button
             var a = document.activeElement, again = card.querySelector("[data-act=save]");
             if (again && (!a || a === document.body)) again.focus({ preventScroll: true });
           }, 0);
@@ -782,7 +717,7 @@
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
     var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
-    if (!kept && queueFull(row.client_id)) {               // full: every queued save stays, this one isn't added (FULL_NOTE)
+    if (!kept && queueFull(row.client_id)) {
       card.dataset.state = "full"; drawCard(card);
       if (BETA && !IN_APP) { client().catch(function () {}); saveSheet(card, row); }
       return;
@@ -989,74 +924,20 @@
     });
   }
 
-  // ---------- body weight from the weight tracker (members beta) ----------
-  // On a calculator that asks for the person's own body weight, a signed-in member's empty field starts at their
-  // latest logged weigh-in (by date; never the trend or the goal), in the units the calculator shows. It is only a
-  // starting value: it never replaces anything typed or restored (also while the account is still loading), it's
-  // read-only (nothing here writes to the log), and it leaves with the account: signing out or switching accounts
-  // clears it while it's still the untouched weigh-in. Weights lifted (1RM, the strength standards lifts) are never filled.
+  // ---------- body weight from the weight tracker (members beta; the rules: assets/js/auth-weight.js) ----------
   var BODY_WEIGHT = { tdee: "weight", protein: "weight", creatine: "weight", diet_length: "weight", muscle_gain: "weight",
     strength_standards: "bw", vo2_max: "weight" };
-  var LB_PER_KG = 2.2046226218;                          // as the weight tracker converts (profile-common.js)
-  var bw = { touched: false, filled: null, seq: 0, setting: false };
+  var bw = { touched: false, filled: null, seq: 0, setting: false }, weightOn = null;
   function bwField() { var id = calculator && BODY_WEIGHT[calculator]; return id ? document.getElementById(id) : null; }
-  function bwUnit() { var g = document.querySelector('.seg[data-name="units"]'); return g && g.dataset.value === "metric" ? "kg" : "lb"; }
-  function bwText(e, unit) {
-    var w = e.unit === unit ? e.weight : unit === "kg" ? e.weight / LB_PER_KG : e.weight * LB_PER_KG;
-    return String(Math.round(w * 10) / 10);
-  }
-  function bwSet(el, v) {                                // through the page's own listeners, like a restored value
-    bw.setting = true;
-    try { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-    finally { bw.setting = false; }
-  }
-  function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;
-    client().then(function (c) {
-      return c.from("weight_log").select("weight, unit, logged_on").eq("user_id", uid).order("logged_on", { ascending: false }).limit(1);
-    }).then(function (r) {
-      if (seq !== bw.seq || !user || user.id !== uid || memberState !== "member") return;   // another account by now
-      var e = r && !r.error && r.data && r.data[0], el = bwField(), results = document.getElementById("results");
-      if (!e || !(+e.weight > 0) || (e.unit !== "lb" && e.unit !== "kg") || !el) return;
-      if (bw.touched || el.value !== "" || document.activeElement === el || resumedCid || (results && !results.hidden)) return;
-      var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
-      bwSet(el, v);
-      bw.filled = { value: v, entry: entry, uid: uid };
-    }).catch(function () {});
+    weightMod().then(function (w) { w.fill(uid, seq); }, function () {});
   }
-  function leaveWeight() {
-    bw.seq++;                                            // a weigh-in still on its way is dropped
-    var el = bwField();
-    if (el && bwHeld(el)) bwSet(el, "");
-    bw.filled = null;
-  }
+  function leaveWeight() { if (weightOn) weightOn.leave(); else bw.seq++; }
   if (calculator && BODY_WEIGHT[calculator]) {
     ["input", "change"].forEach(function (t) {
       document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
-    });
-    document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
-      var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = bwField();
-      if (!b || !el || !bwHeld(el)) return;
-      var v = bwText(bw.filled.entry, bwUnit());
-      if (v !== el.value) bwSet(el, v);
-      bw.filled.value = v;
-    });
-    // Leaving the page, the browser keeps no copy of the weigh-in (Back can restore form fields, or the whole page,
-    // after a sign-out elsewhere). The same page back from memory gets it again only for the same account.
-    addEventListener("pagehide", function () {
-      var el = bwField();
-      if (el && bwHeld(el)) { el.value = ""; bw.away = true; }
-    });
-    addEventListener("pageshow", function (e) {
-      var el = bwField(), back = bw.away;
-      bw.away = false;
-      if (!back || !el || !bw.filled) return;
-      var uid = null;
-      try { uid = JSON.parse(get(TOKEN_KEY) || "null").user.id; } catch (x) {}
-      if (e.persisted && el.value === "" && uid === bw.filled.uid) el.value = bw.filled.value;
-      else bw.filled = null;
     });
   }
 
@@ -1227,7 +1108,6 @@
     inApp: IN_APP,
     queue: queue,
     calculator: calculator,
-    // health-data consent (see "health-data consent" above)
     hasHealthConsent: hasHealthConsent,
     healthConsent: healthConsent,
     recordHealthConsent: recordHealthConsent,
