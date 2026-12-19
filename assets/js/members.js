@@ -295,6 +295,32 @@
     live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 60);
   }
 
+  // ---------- leaving a screen with unsaved edits ----------
+  // setLeaveGuard(fn, { discard }): while fn() is true, Back, the tab bar, the Settings gear and the wordmark ask
+  // "Discard your changes?" before leaving. Discard runs o.discard() and goes; Keep editing stays. setLeaveGuard(null)
+  // removes it. (The page also keeps its own draft, so leaving any other way, swipe-back included, loses nothing.)
+  var LEAVE_COPY = { title: "Discard your changes?", body: "You have changes that aren&rsquo;t saved yet.", keep: "Keep editing", discard: "Discard" };
+  var leaveGuard = null;
+  function setLeaveGuard(fn, o) { leaveGuard = fn ? { fn: fn, o: o || {} } : null; }
+  document.addEventListener("click", function (e) {
+    if (!leaveGuard || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // a new tab leaves this page as it is
+    var a = e.target.closest && e.target.closest("a.mb-tab, a.mb-gear, a.mb-back, .site-header a.brand-mark");
+    if (!a || !a.href) return;
+    if (a.classList.contains("mb-tab") && a.getAttribute("aria-current") === "page" && !location.search) return;   // the tab bar ignores it anyway
+    var g = leaveGuard; if (!g.fn()) return;
+    e.preventDefault(); e.stopPropagation();
+    var href = a.href;
+    var sh = sheet('<p class="mb-body">' + LEAVE_COPY.body + '</p><button type="button" class="mb-btn" data-act="leave-keep">' + LEAVE_COPY.keep + "</button>" +
+      '<button type="button" class="mb-btn mb-ghost" data-act="leave-discard">' + LEAVE_COPY.discard + "</button>", { title: LEAVE_COPY.title, cls: "mb-leave" });
+    sh.el.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-act^='leave-']"); if (!b) return;
+      if (b.dataset.act === "leave-keep") return sh.close();
+      if (leaveGuard === g) leaveGuard = null;
+      if (g.o.discard) { try { g.o.discard(); } catch (x) {} }
+      location.href = href;
+    });
+  }, true);
+
   // ---------- bottom sheet ----------
   function sheet(html, o) {
     o = o || {};
@@ -710,6 +736,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, setLeaveGuard: setLeaveGuard };
   early();
 })();

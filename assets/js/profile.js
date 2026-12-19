@@ -464,9 +464,11 @@
     h += '<h2 class="mb-sec">Daily targets</h2><div class="mb-list">' +
       (cal ? targetRow(cal) : '<a class="mb-row" href="/calorie-calculator-tdee/">' + icon("tdee") + '<span class="mb-rl">Calorie goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
       (pro ? targetRow(pro) : '<a class="mb-row" href="/protein-calculator-1/">' + icon("protein") + '<span class="mb-rl">Protein goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
-      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>';
+      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>' +
+      '<p class="mb-note pf-clearnote">' + GOALS_CLEAR_NOTE + "</p>";
     return h;
   }
+  var GOALS_CLEAR_NOTE = "To clear a goal, open it in Your stats and delete its saves.";
   function targetRow(v) { return '<a class="mb-row" href="' + v.url + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + "<small>" + esc(P.day(v.date)) + '</small></span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</a>"; }
 
   // ---------- Saved results (41) ----------
