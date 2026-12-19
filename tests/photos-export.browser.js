@@ -104,6 +104,9 @@ async function check(b, n, label) {
       await p.click(".pp-foot [data-act=zip]"); await sleep(1500);
       ok((await text(p, ".pp-zipbox .pf-err")) === "Couldn’t prepare your photos. Check your connection and try again." && downloads === 0, "a refused signing call: the error line, no download");
       await ctx.close();
+      const z = await H.open(b, { db: seeded(1), path: "/progress-photos/#pp-zip", wait: 3000 });
+      ok(await z.p.evaluate(() => document.activeElement && document.activeElement.id === "pp-zip" && document.activeElement.textContent === "Download all photos"), "/progress-photos/#pp-zip (the Settings link) lands on the 'Download all photos' button, focused");
+      await z.ctx.close();
       const e = await H.open(b, { path: "/progress-photos/", wait: 2600 });
       ok((await e.p.locator("[data-act=zip]").count()) === 0, "no photos: no 'Download all photos' button");
       await e.ctx.close();

@@ -63,7 +63,7 @@ const wh = entries[0] && entries[0].when;
 ok(entries.every((e) => e.when.year === 2026 && e.when.month === 12 && e.when.day === 19 && e.when.hour === 14 && e.when.minute === 37 && e.when.second === 58),
   "DOS date and time fields hold the local 2026-12-19 14:37:58 (" + JSON.stringify(wh) + ")");
 ok(entries[0] && entries[0].date === (((2026 - 1980) << 9) | (12 << 5) | 19) && entries[0].time === ((14 << 11) | (37 << 5) | 29), "the raw fields: date = (year-1980)<<9 | month<<5 | day, time = h<<11 | m<<5 | s/2");
-if (UNZIP) { const u = unzipT(zip, "mixed"); ok(u.ok, "unzip -t: " + u.out); }
+if (UNZIP) { const u = unzipT(zip, "mixed"); ok(u.ok, "unzip -t finds no errors (" + u.out + ")"); }
 else console.log("  (unzip is not installed: only the in-test parser checked it)");
 
 console.log("4. Edge cases");
@@ -80,7 +80,7 @@ console.log("4. Edge cases");
   const mb = bytes(many.finish()); let me = [];
   try { me = readZip(mb); } catch (e) { me = []; }
   ok(me.length === 90 && me.every((e, i) => e.data.equals(want[i])), "90 entries round-trip byte for byte");
-  if (UNZIP) { const u = unzipT(mb, "many"); ok(u.ok, "unzip -t on 90 entries: " + u.out); }
+  if (UNZIP) { const u = unzipT(mb, "many"); ok(u.ok, "unzip -t finds no errors in 90 entries (" + u.out + ")"); }
   // a sink takes each chunk as it is made (the page turns them into Blobs one photo at a time)
   const got = []; const s = Z.writer((u) => got.push(Buffer.from(u))); s.add("a.jpg", new Uint8Array(bin), when); const rest = s.finish();
   ok(rest.length === 0 && readZip(Buffer.concat(got)).length === 1, "with a sink, finish() returns nothing and the sink's chunks are the whole zip");

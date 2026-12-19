@@ -305,7 +305,7 @@
   function head() { return '<header class="pp-head"><p class="ms-eyebrow">Your body</p><h1 class="pp-h1">Progress photos</h1></header>'; }
   function note() {
     return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
-      '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
+      '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
       '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "");
   }
 
@@ -1070,10 +1070,15 @@
   }
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('[data-act="reload"]'); if (b) { S.state = "loading"; render(); load().then(render, fail); } });
   function fail() { S.state = "error"; render(); }
+  // /progress-photos/#pp-zip (the Settings link to 'Download all photos'): once the page is drawn, go to the button
+  function toZip() {
+    var b = location.hash === "#pp-zip" && document.getElementById("pp-zip");
+    if (b) { b.scrollIntoView({ block: "center" }); b.focus({ preventScroll: true }); }
+  }
 
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== S.lastUser) { urls = {}; S.state = "loading"; render(); load().then(render, fail); }
+    if (uid && uid !== S.lastUser) { urls = {}; S.state = "loading"; render(); load().then(function () { render(); toZip(); }, fail); }
     if (!uid) { urls = {}; S.sessions = []; S.photos = []; S.state = "loading"; }            // account-scoped data never outlives the account
     S.lastUser = uid;
     if (!uid || S.state !== "loading") render();
