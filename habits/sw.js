@@ -32,8 +32,12 @@ var SHELL = [
 ];
 var OFFLINE = "/habits/offline.html";
 
+// Caching the shell is best effort: each file on its own, a failure skipped, so one missing file can never stop the
+// worker from installing (it also carries push); the next successful fetch of that file caches it (b).
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(SHELL_CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(SHELL_CACHE).then(function (c) {
+    return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+  }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

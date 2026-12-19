@@ -42,6 +42,7 @@ async function open(b, o = {}) {
   const m = await member(b, Object.assign({ tester: true, reduced: true, seed: seedFor(today, o.entries, o.weekly) }, o));
   if (o.clockAt != null) await m.clock(o.clockAt);
   if (o.init) await m.page.addInitScript(o.init);
+  if (o.before) await o.before(m);
   await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
   await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
   await sleep(500);
@@ -1492,6 +1493,30 @@ const PM_SPY = () => {
       noErrors(m, "offline shell at " + width);
       await m.ctx.close();
     }
+  }
+
+  console.log("H8. One shell file missing (404): the service worker still installs, activates and controls the page");
+  {
+    const swSrc = fs.readFileSync(path.join(__dirname, "..", "..", "habits/sw.js"), "utf8");
+    const SHELL = (swSrc.match(/var SHELL = \[([\s\S]*?)\];/)[1].match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
+    const MISSING = "/assets/fonts/vt323-400.woff2", hits = [];
+    const m = await open(b, { sample: false, before: (m) => m.ctx.route("**" + MISSING, (r) => { hits.push(r.request().serviceWorker() ? "worker" : "page"); return r.fulfill({ status: 404, contentType: "text/plain", body: "not found" }); }) });
+    const p = m.page;
+    const st = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then((r) => ({ state: r.active && r.active.state, script: new URL(r.active.scriptURL).pathname })),
+      new Promise((res) => setTimeout(() => res(null), 8000))]));
+    await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    const ctl = await p.evaluate(() => navigator.serviceWorker.controller ? new URL(navigator.serviceWorker.controller.scriptURL).pathname : null);
+    ok(SHELL.includes(MISSING) && hits.includes("worker") && st && st.state === "activated" && st.script === "/habits/sw.js" && ctl === "/habits/sw.js",
+      "with " + MISSING + " answering 404 to the worker, it still activates and controls the page after a reload (" + JSON.stringify({ st, ctl, hits: [...new Set(hits)] }) + ")");
+    const cached = await p.evaluate(async () => (await caches.has("bm-habits-shell-v1")) ? (await (await caches.open("bm-habits-shell-v1")).keys()).map((r) => new URL(r.url).pathname) : null);
+    ok(cached && !cached.includes(MISSING) && cached.length === SHELL.length - 1 && SHELL.filter((u) => u !== MISSING).every((u) => cached.includes(u)),
+      "every other shell file is cached, the missing one is not (" + (cached ? cached.length : "no cache") + " of " + SHELL.length + ")");
+    await m.ctx.setOffline(true);
+    await p.goto(m.BASE + "/habits/").catch(() => {});
+    ok(await p.waitForSelector("#hb-try-again", { timeout: 10000 }).then(() => true, () => false), "offline, the installed worker still answers with the offline page");
+    await m.ctx.setOffline(false);
+    noErrors(m, "a shell file missing");
+    await m.ctx.close();
   }
 
   await b.close();
