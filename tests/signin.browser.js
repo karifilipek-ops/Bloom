@@ -442,6 +442,42 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await m.ctx.close();
   }
 
+  // ---------- 13. the tracker: 'Sign in to keep it' opens the sign-in sheet; no Google-only wording ----------
+  console.log("Tracker sign-in entry points");
+  const ymd = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+  const seedLocal = (p) => p.addInitScript((rows) => { if (!sessionStorage.getItem("t.seeded")) { localStorage.setItem("bm.weighins", JSON.stringify(rows)); sessionStorage.setItem("t.seeded", "1"); } },
+    [3, 2, 1].map((d) => ({ date: ymd(d), weight: 180 + d / 10, unit: "lb" })));
+  {
+    const m = await visit(b, { width: 1280, height: 900, ua: UA.chrome }); const p = m.page;
+    const away = []; p.on("request", (r) => { if (/\/auth\/v1\/authorize|accounts\.google\.com/.test(r.url())) away.push(r.url()); });
+    await seedLocal(p);
+    await settle(p, BASE + "/trending-weight-tracker/", ".wt-where [data-act=signin]");
+    ok(/Sign in to keep it/.test(await p.textContent(".wt-where [data-act=signin]")), "signed out with local weigh-ins: the 'Sign in to keep it' link shows");
+    await p.click(".wt-where [data-act=signin]");
+    await p.waitForSelector("dialog.mb-sheet[open] .bm-signin", { timeout: 5000 }).catch(() => {});
+    await sleep(1200);
+    const sheet = await p.$("dialog.mb-sheet[open] .bm-signin");
+    ok(!!sheet && await googleShown(p, "dialog.mb-sheet[open]") && /Continue with email/i.test(await p.textContent("dialog.mb-sheet[open]")), "tapping it opens the sign-in sheet with Google and 'Continue with email'");
+    ok(!away.length && new URL(p.url()).pathname === "/trending-weight-tracker/", "and nothing goes to Google until the person picks it (" + away.join(", ") + ")");
+    ok(!m.errors.length, "tracker: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    const m = await visit(b, { width: 390, ua: UA.chrome }); const p = m.page;
+    await settle(p, BASE + "/trending-weight-tracker/", "[data-act=start]"); await sleep(500);
+    const note = await p.evaluate(() => (document.querySelector(".wt-ctanote") || {}).textContent || "");
+    ok(note === "Free \u00b7 Sign in to keep it on every device", "the landing's note under 'Start tracking free' names no sign-in method (" + note + ")");
+    await m.ctx.close();
+  }
+  for (const local of [false, true]) {
+    const m = await visit(b, { width: 390, ua: UA.instagram }); const p = m.page;
+    if (local) await seedLocal(p);
+    await settle(p, BASE + "/trending-weight-tracker/", ".wt-inapp .bm-signin"); await sleep(500);
+    const txt = await p.evaluate(() => document.body.innerText);
+    ok(!/Sign in with Google/i.test(txt), `Instagram on the tracker (${local ? "local weigh-ins" : "landing"}): no 'Sign in with Google' text anywhere`);
+    await m.ctx.close();
+  }
+
   // ---------- 10. axe on the save sheet at step 2 ----------
   console.log("axe");
   for (const width of [390, 1280]) {

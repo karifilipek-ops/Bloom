@@ -216,11 +216,11 @@
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
-      var how = "Sign in with Google";
+      var how = "Free · Sign in to keep it on every device";   // names no method: Google and an email code are both offered
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
       return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card +
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
-        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">Free account required · ' + how + "</p></div>" +
+        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + how + "</p></div>" +
         '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
         C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>";
     }
@@ -739,11 +739,11 @@
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { ui.imp.unit = b.dataset.impunit; render(); return; }
     if (b.dataset.order) { ui.imp.order = b.dataset.order; render(); return; }
-    if (act === "signin") A.signIn();
-    if (act === "start") {                                 // Start tracking free: sign in, then the first weigh-in (never the example data)
+    if (act === "signin" && !M) { A.signIn(); return; }
+    if (act === "start" || act === "signin") {             // Start tracking free / Sign in to keep it: the sign-in sheet (Google or an email code), then the first weigh-in
       var sh = M.sheet('<p class="mb-body">Sign in to save weigh-ins and see your trend across devices.</p><div class="mb-signin"></div>' +
-        '<p class="mb-center"><a class="mb-link" href="/privacy/">Privacy</a></p>', { title: "Start tracking free", onClose: function () { if (si) si.destroy(); } });
-      var after = function () { try { sessionStorage.setItem("bm.afterSignin", "weight-first"); } catch (er) {} };
+        '<p class="mb-center"><a class="mb-link" href="/privacy/">Privacy</a></p>', { title: act === "start" ? "Start tracking free" : "Sign in", onClose: function () { if (si) si.destroy(); } });
+      var after = function () { if (act === "start") try { sessionStorage.setItem("bm.afterSignin", "weight-first"); } catch (er) {} };   // weigh-ins on this device: the import question comes first
       var si = A.mountSignIn(sh.el.querySelector(".mb-signin"), { context: "weight", onStart: after, onDone: function () { after(); sh.close(); } });
       return;
     }
