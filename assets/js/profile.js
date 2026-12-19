@@ -608,6 +608,7 @@
       render();
     }, function () {
       hc.busy = false; btn.disabled = false;
+      if (A.toast && A.networkCopy) A.toast(A.networkCopy);   // the consent is still on: say why nothing changed (P1's network line)
       if (window.BMReport) { try { window.BMReport("health_consent_withdraw", { stage: "withdraw", status: 0 }); } catch (e) {} }
     });
   }

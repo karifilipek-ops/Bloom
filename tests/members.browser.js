@@ -1872,17 +1872,17 @@ const dbRules = { weight_log: (row, op) => {
         await m.ctx.close();
       }
       // with X6's functions stubbed in (installed on BMAuth as auth.js defines it)
-      const withStub = async (consent, onlyHas) => {
+      const withStub = async (consent, onlyHas, rejects) => {
         const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
-        await m.ctx.addInitScript(([consent, onlyHas]) => {
-          window.__hc = { consent, withdrawn: 0 }; let v;
+        await m.ctx.addInitScript(([consent, onlyHas, rejects]) => {
+          window.__hc = { consent, withdrawn: 0 }; window.__rep = []; window.BMReport = (n, d) => window.__rep.push([n, d]); let v;
           Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) {
             if (x && typeof x === "object") {
               x.hasHealthConsent = () => Promise.resolve(window.__hc.consent);
-              if (!onlyHas) x.withdrawHealthConsent = () => { window.__hc.withdrawn++; window.__hc.consent = false; return Promise.resolve(true); };
+              if (!onlyHas) x.withdrawHealthConsent = () => { window.__hc.withdrawn++; if (rejects) return Promise.reject(new TypeError("Failed to fetch")); window.__hc.consent = false; return Promise.resolve(true); };
             }
             v = x; } });
-        }, [consent, !!onlyHas]);
+        }, [consent, !!onlyHas, !!rejects]);
         await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
         return m;
       };
@@ -1897,6 +1897,18 @@ const dbRules = { weight_log: (row, op) => {
         ok(st.withdrawn === 1, "tap: BMAuth.withdrawHealthConsent() is called once (" + st.withdrawn + ")");
         ok(!(await hcRow(p)).length && new URL(p.url()).pathname === "/profile/", "after withdrawing, the row is gone (consent is off) and Settings stays");
         ok(!m.errors.length, "health consent row: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      {
+        // (P6) withdrawing fails (no answer): the row stays, the button works again, the network line says so, one report
+        const m = await withStub(true, false, true); const p = m.page;
+        await p.click("#profile [data-act=hc-withdraw]", { timeout: 3000 }).catch(() => {}); await sleep(800);
+        const st = await p.evaluate(() => ({ n: window.__hc.withdrawn, toast: ((document.querySelector(".bm-toast.on") || {}).textContent || "").trim(),
+          rep: window.__rep.filter((r) => r[0] === "health_consent_withdraw"), dis: (document.querySelector("#profile [data-act=hc-withdraw]") || {}).disabled }));
+        ok(st.n === 1 && st.toast === "Couldn\u2019t reach Bodymath. Check your connection and try again.", "withdraw fails: the toast is the network line (" + JSON.stringify(st.toast) + ", " + st.n + " call)");
+        ok((await hcRow(p)).length === 1 && st.dis === false, "withdraw fails: the row stays and its button works again (disabled: " + st.dis + ")");
+        ok(st.rep.length === 1 && st.rep[0][1].stage === "withdraw", "withdraw fails: one health_consent_withdraw report (" + JSON.stringify(st.rep) + ")");
+        ok(!m.errors.length, "withdraw fails: no page errors " + m.errors.join("; "));
         await m.ctx.close();
       }
       {

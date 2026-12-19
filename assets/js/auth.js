@@ -1374,6 +1374,7 @@
     signIn: googleSignIn,
     copyLink: copyLink,
     toast: toast,
+    networkCopy: SI.network,                             // P1's approved network line, for other screens' failures
     signOut: signOutSafely,                              // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
     signOutSafely: signOutSafely,
     beforeSignOut: beforeSignOut,
