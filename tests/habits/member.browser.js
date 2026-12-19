@@ -546,6 +546,23 @@ const PM_SPY = () => {
     m = await live({ mode: "everyone", signedIn: false });
     ok(SIGNIN.test(m.text) && !TESTERS_IN.test(m.text) && await hasForm(m.page) && !FORBIDDEN.test(m.text), "live, mode everyone, signed out: 'Sign in to track your habits. It’s free.'");
     await m.ctx.close();
+    { // H8: the installed app (display-mode standalone) has its own sign-in: the email code, with that said in its words
+      const STANDALONE = "Your Home Screen app has its own sign-in. We’ll email you a 6-digit code.";
+      const mm = await member(b, { live: true, reduced: true, mode: "everyone", signedIn: false, seed: seedFor(utcDay(Date.now())) });
+      await mm.page.addInitScript(() => {
+        const mq = window.matchMedia.bind(window);
+        window.matchMedia = (q) => /display-mode:\s*standalone/.test(q)
+          ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } }
+          : mq(q);
+      });
+      await mm.page.goto(mm.BASE + "/habits/"); await mm.page.waitForSelector("#habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(900);
+      const g = await mm.page.evaluate(() => ({ help: [...document.querySelectorAll("#habits .hb-gate .hb-help")].map((e) => e.textContent.trim()),
+        google: !!document.querySelector("#habits [data-act=google]"), email: !!document.querySelector("#hb-otp-email") }));
+      ok(g.help.includes(STANDALONE) && !g.google && g.email,
+        "installed app (display-mode standalone), signed out: '" + STANDALONE + "', the email-code form and no Google button (help: " + JSON.stringify(g.help) + ")");
+      noErrors(mm, "installed app, signed out");
+      await mm.ctx.close();
+    }
     { // habit_status answering 500: the normal sign-in gate (no dead end)
       const mm = await member(b, { live: true, reduced: true, mode: "off", signedIn: false, seed: seedFor(utcDay(Date.now())) });
       mm.setRpcFail("habit_status", 5, 500);
