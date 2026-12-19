@@ -28,26 +28,9 @@ const WIDTHS = [360, 390, 1280];
 // Findings that need a visual change (side branch, screenshots first). check: "axe:<rule id>" or "target48".
 // selector: the elements it covers (CSS, matched with Element.matches). fixedOn: the side branch that fixes it.
 const KNOWN_GAPS = [
-  // colour (A3d: an existing DESIGN.md ink token with at least 4.5:1 on the real background)
-  { check: "axe:color-contrast", selector: ".hb-qsub", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
+  // colour (A3d) and sizes (A3c) found by the wider scan and the undecided-contrast measuring (batch 5)
   { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
   { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
-  // sizes (A3c: 48 px targets)
-  { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbgo", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbpen", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-pcpick", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-seg button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-card h3 > button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-switch", fixedOn: "pending-A3c" },
   // the page header
   { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
@@ -235,6 +218,16 @@ async function targets(p) {
       // a visually hidden native input is tapped through its label
       if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) return;
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing)
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pe);
+        if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
+        const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
+        const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
+        if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
+        const L0 = Math.min(box.left, l), T0 = Math.min(box.top, t), R0 = Math.max(box.right, l + pw), B0 = Math.max(box.bottom, t + ph);
+        box = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
@@ -303,6 +296,17 @@ const VIEWS = [
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
 
+  {
+    // the reminder switch's 48 px hit area: a tap 1 px outside what is drawn still reaches it
+    const m = await open(b, { width: 390, pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }); const p = m.page;
+    await p.evaluate(() => document.querySelector(".hb-switch").scrollIntoView({ block: "center" }));
+    const r = await p.evaluate(() => { const el = document.querySelector(".hb-switch"), b = el.getBoundingClientRect(), cy = b.top + b.height / 2, cx = b.left + b.width / 2;
+      const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+      return { size: b.width + "x" + b.height, above: hit(cx, b.top - 1), below: hit(cx, b.bottom + 1), left: hit(b.left - 1, cy), right: hit(b.right + 1, cy) }; });
+    ok(r.size === "68x44" && r.above && r.below && r.left && r.right, "the reminder switch looks 68x44 and a tap just outside it still lands on it " + JSON.stringify(r));
+    await m.ctx.close();
+  }
+
   console.log("2. The date line at 360 on Wednesday, September 30");
   {
     const m = await open(b, { width: 360, clockAt: Date.parse("2026-09-30T15:00:00Z") }); const p = m.page;
@@ -313,6 +317,24 @@ const VIEWS = [
     });
     ok(d.shown === "Wed, Sep 30" || d.shown === "Wednesday, September 30", "the date line shows a form of the date: " + JSON.stringify(d.shown));
     ok(d.h <= d.lh * 1.5 && d.rects.every((n) => n === 1), "the date line is one line at 360 (height " + d.h + ", line-height " + d.lh + ", " + JSON.stringify(d.rects) + " line boxes)");
+    await m.ctx.close();
+  }
+
+  console.log("2b. The template picker breaks lines only between words (H1)");
+  for (const width of [360, 375, 390]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => [...document.querySelectorAll(".mb-tpl")].map((tile) => {
+      const s = tile.querySelector("span:last-child"), broken = [], tb = tile.getBoundingClientRect();
+      const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const re = /\S+/g; let mm; while ((mm = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, mm.index); rg.setEnd(n, mm.index + mm[0].length);
+        const rs = [...rg.getClientRects()]; if (new Set(rs.map((x) => Math.round(x.top))).size > 1) broken.push(mm[0]);
+        if (rs.some((x) => x.right > tb.right - 1 || x.left < tb.left)) broken.push(mm[0] + " (outside its tile)");
+      } }
+      return { t: s.textContent, broken };
+    }));
+    const bad = r.filter((x) => x.broken.length);
+    ok(r.length >= 10 && !bad.length, width + ": every template name breaks only between words and stays inside its tile (" + r.length + " tiles)" + (bad.length ? " -> " + JSON.stringify(bad) : ""));
     await m.ctx.close();
   }
 
