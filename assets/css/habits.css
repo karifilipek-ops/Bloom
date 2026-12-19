@@ -660,26 +660,3 @@ html body .hb-h1 { font-size: var(--t-title); letter-spacing: var(--tr-title); f
 @media (min-width: 960px) { html body .hb-h1 { font-size: calc(var(--t-title) * 1.25); } }   /* desktop keeps a larger page title, as before */
 html body .hb-habitpanel .hb-h1 { font-size: var(--t-title); }
 html body .hb-sec h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
-
-/* ===== New Habits controls (H1, approval A10): delete, undo archive / start again, time zone row and card ===== */
-.hb-endacts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 0; }
-.hb-link.hb-danger { color: var(--hb-coral-ink); min-height: 48px; }
-.hb-delask, .hb-archcard, .hb-tzrow { margin-top: 16px; }
-.hb-delask .hb-btn2, .hb-delask .hb-link { min-height: 48px; }
-.hb-archcard .hb-h2 { margin: 0; }
-.hb-tzline { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.hb-tzline p { margin: 0; font-size: 19px; }
-.hb-tzsel { width: 100%; margin: 8px 0 12px; }
-.hb-tzbtns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.hb-tzbtns .hb-link { min-height: 48px; }
-.hb-tzcard { margin: 0 0 16px; }
-.hb-tzcard p { margin: 0; font-size: 19px; }
-.hb-toast button { min-height: 48px; padding: 0 14px; }   /* the toast's Undo (and Retry): a 48 px target */
-/* the export's open-in-browser line (H10, approval A10), above Copy link: DESIGN spacing step-2 */
-.hb-exportline { margin: 16px 0 0; }
-
-/* members layout (H2): toasts sit just above the tab bar, and above the Undo bar while it is up, so neither covers
-   the other; with the bar up, a row reached by keyboard or scrolled to is kept clear of it */
-body.hb-member .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 10px); }
-body.hb-member:has(.mb-hbundo) .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 76px); }
-html:has(body.hb-member .mb-hbundo) { scroll-padding-bottom: calc(var(--mb-tabs-real, 75px) + 76px); }
