@@ -100,12 +100,6 @@ async function open(b, o = {}) {
 const row = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 async function tap(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
 
-// the WCAG contrast ratio of two opaque colours given as rgb()/rgba() strings (the same helper as member.browser.js)
-function contrast(fg, bg) {
-  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
-
 // a PNG screenshot (8-bit RGB or RGBA, not interlaced, as Playwright writes them) as { w, h, px: RGBA bytes }
 function decodePng(buf) {
   const zlib = require("zlib");
