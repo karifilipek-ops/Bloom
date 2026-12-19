@@ -28,30 +28,6 @@ const WIDTHS = [360, 390, 1280];
 // Findings that need a visual change (side branch, screenshots first). check: "axe:<rule id>" or "target48".
 // selector: the elements it covers (CSS, matched with Element.matches). fixedOn: the side branch that fixes it.
 const KNOWN_GAPS = [
-  // colour (A3d: an existing DESIGN.md ink token with at least 4.5:1 on the real background)
-  { check: "axe:color-contrast", selector: ".hb-qsub", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
-  { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
-  // sizes (A3c: 48 px targets)
-  { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbgo", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-hbpen", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-pcpick", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-seg button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".mb-link", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-card h3 > button", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-switch", fixedOn: "pending-A3c" },
-  // the page header
-  { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
   // the members layout's shared header (members.js and members.css draw it on every members page, not only Habits):
   // for that header's owner to size, not a Habits change
   { check: "target48", selector: ".mb-header .brand-mark", fixedOn: "the shared members header (members.js / members.css)" },
@@ -355,6 +331,17 @@ const VIEWS = [
   }
 
   {
+    // the reminder switch's 48 px hit area: a tap 1 px outside what is drawn still reaches it
+    const m = await open(b, { width: 390, pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }); const p = m.page;
+    await p.evaluate(() => document.querySelector(".hb-switch").scrollIntoView({ block: "center" }));
+    const r = await p.evaluate(() => { const el = document.querySelector(".hb-switch"), b = el.getBoundingClientRect(), cy = b.top + b.height / 2, cx = b.left + b.width / 2;
+      const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+      return { size: b.width + "x" + b.height, above: hit(cx, b.top - 1), below: hit(cx, b.bottom + 1), left: hit(b.left - 1, cy), right: hit(b.right + 1, cy) }; });
+    ok(r.size === "68x44" && r.above && r.below && r.left && r.right, "the reminder switch looks 68x44 and a tap just outside it still lands on it " + JSON.stringify(r));
+    await m.ctx.close();
+  }
+
+  {
     // the contrast check's own check: text axe can't decide and the screen can't show (covered by an opaque box) is
     // reported as unmeasured, not passed over
     const m = await open(b, { width: 390 }); const p = m.page;
@@ -379,6 +366,24 @@ const VIEWS = [
     });
     ok(d.shown === "Wed, Sep 30" || d.shown === "Wednesday, September 30", "the date line shows a form of the date: " + JSON.stringify(d.shown));
     ok(d.h <= d.lh * 1.5 && d.rects.every((n) => n === 1), "the date line is one line at 360 (height " + d.h + ", line-height " + d.lh + ", " + JSON.stringify(d.rects) + " line boxes)");
+    await m.ctx.close();
+  }
+
+  console.log("2b. The template picker breaks lines only between words (H1)");
+  for (const width of [360, 375, 390]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => [...document.querySelectorAll(".mb-tpl")].map((tile) => {
+      const s = tile.querySelector("span:last-child"), broken = [], tb = tile.getBoundingClientRect();
+      const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const re = /\S+/g; let mm; while ((mm = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, mm.index); rg.setEnd(n, mm.index + mm[0].length);
+        const rs = [...rg.getClientRects()]; if (new Set(rs.map((x) => Math.round(x.top))).size > 1) broken.push(mm[0]);
+        if (rs.some((x) => x.right > tb.right - 1 || x.left < tb.left)) broken.push(mm[0] + " (outside its tile)");
+      } }
+      return { t: s.textContent, broken };
+    }));
+    const bad = r.filter((x) => x.broken.length);
+    ok(r.length >= 10 && !bad.length, width + ": every template name breaks only between words and stays inside its tile (" + r.length + " tiles)" + (bad.length ? " -> " + JSON.stringify(bad) : ""));
     await m.ctx.close();
   }
 
