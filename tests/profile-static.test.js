@@ -142,5 +142,46 @@ for (const t of ["confirm-signup.html", "magic-link.html"]) {
   ok(/\{\{ \.Token \}\}/.test(src) && !/ConfirmationURL|\bhref=|RedirectTo|TokenHash/.test(src), f + " sends {{ .Token }} only, with no link");
 }
 
+console.log("P10: the profile area's runbook sections (docs/launch-runbook.md)");
+{
+  const doc = fs.existsSync(path.join(ROOT, "docs/launch-runbook.md")) ? read("docs/launch-runbook.md") : "";
+  const lines = doc.split("\n"), heads = [];
+  lines.forEach((l, i) => { if (/^## /.test(l)) heads.push({ t: l.slice(3).trim(), i }); });
+  const sec = (re) => { const k = heads.findIndex((h) => re.test(h.t)); return k < 0 ? "" : lines.slice(heads[k].i + 1, k + 1 < heads.length ? heads[k + 1].i : lines.length).join("\n"); };
+  // a step: "N. **[ID, ID]** Owner: ... Pass: ..." with checklist IDs S, L, T, D, A or G
+  const STEP = /^\d+\. \*\*\[(?:[SLTDAG]\d+(?:\.\d+[a-z]?)?)(?:, [SLTDAG]\d+(?:\.\d+[a-z]?)?)*\]\*\* Owner: [^.]+\..*\bPass: \S/;
+  const steps = (s) => s.split("\n").filter((l) => /^\d+\. /.test(l));
+  const ids = (s) => new Set([...s.matchAll(/\*\*\[([^\]]+)\]\*\*/g)].flatMap((m) => m[1].split(", ")));
+  const want = {
+    "Auth steps (P1)": [/^Auth steps \(P1\)$/, ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "T1", "T8", "D11", "D12", "D13"]],
+    "Sign-up policy (P2)": [/^Sign-up policy \(P2\)$/, ["D8", "S11"]],
+    "Deletion requests by email (P7, D27-A)": [/^Deletion requests by email/, ["D27"]],
+    "Hardening (P8)": [/^Hardening \(P8\)$/, ["S5", "S6", "L7.7"]],
+    "Turning it on for the public (P10)": [/^Turning it on for the public \(P10\)$/, ["D1", "L6", "T1", "L7", "L11", "L12", "T8", "L13"]],
+  };
+  for (const [name, [re, need]] of Object.entries(want)) {
+    const s = sec(re), st = steps(s), bad = st.filter((l) => !STEP.test(l)), have = ids(s), miss = need.filter((x) => !have.has(x));
+    ok(st.length > 0 && !bad.length, name + ": " + st.length + " numbered step(s), each tagged with a checklist ID, an owner and a Pass: check" + (bad.length ? " (bad: " + bad.map((l) => l.slice(0, 50)).join(" | ") + ")" : ""));
+    ok(!miss.length, name + ": covers " + need.join(", ") + (miss.length ? " (missing " + miss.join(", ") + ")" : ""));
+  }
+  const auth = sec(/^Auth steps \(P1\)$/);
+  ok(/BMAuth\.emailCode/.test(auth) && /supabase\/production\/email-templates\/confirm-signup\.html/.test(auth) && /magic-link\.html/.test(auth) && /600 seconds/.test(auth) && /length 6|6 digits/.test(auth),
+    "Auth steps: email codes through BMAuth.emailCode, the two templates, OTP 600 seconds and 6 digits");
+  const signup = sec(/^Sign-up policy \(P2\)$/);
+  ok(/D8-A/.test(signup) && /staging only|staging-only/.test(signup) && /Allow new users to sign up/.test(signup) && /New sign-ups are paused right now\./.test(signup),
+    "Sign-up policy: D8-A open sign-up, the invite gate is staging-only, the kill switch and its paused copy");
+  ok(/kill switch in "Sign-up policy \(P2\)"/.test(sec(/^Rollback plan$/)), "the Rollback plan links the sign-up kill switch");
+  const hard = sec(/^Hardening \(P8\)$/);
+  ok(/verify_production\.sql/.test(hard) && /Security Advisor/.test(hard) && /3600/.test(hard) && /1,000/.test(hard), "Hardening: S5/S6 values, verify_production.sql and the Security Advisor");
+  const del = sec(/^Deletion requests by email/);
+  ok(/30 days/.test(del) && /45 days/.test(del) && /Storage > progress-photos/.test(del) && /no personal data/.test(del), "Deletion by email: the 30/45-day deadlines, the at-once Storage route and a log line without personal data");
+  const pub = sec(/^Turning it on for the public \(P10\)$/);
+  ok(/20261218000000_limits\.sql/.test(pub) && /`ACCOUNTS_LIVE = true`/.test(pub) && /\/trending-weight-tracker/.test(pub) && /PRODUCT\.md/.test(pub) && /live-smoke\.browser\.js/.test(pub) && /auth\/v1\/settings/.test(pub),
+    "Turning it on: limits migration, the launch PR items, the live smoke and the auth-settings check");
+  ok(["D1", "D2", "D8", "D16", "D25", "D26", "D27", "D28", "D29"].every((d) => new RegExp("^\\| " + d + " \\|", "m").test(pub)), "Turning it on: a decision log row for D1, D2, D8, D16 and D25 to D29");
+  ok(/Rollback plan/.test(pub) && /Sign-up policy \(P2\)/.test(pub), "Turning it on: rollback is the Rollback plan plus the sign-up kill switch");
+  ok(!fs.existsSync(path.join(ROOT, "supabase/production/README.md")), "there is no supabase/production/README.md (the runbook is the only one)");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

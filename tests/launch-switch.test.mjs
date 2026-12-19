@@ -10,6 +10,7 @@
 //   3. PHOTOS_LIVE vs /progress-photos and /body-measurements (F1 fills this in)
 //   4. Habits launch (BM_XP_ON) vs /habits and /habits/demo (H7/H4 fill this in)
 //   5. Tracker noindex and sitemap vs ACCOUNTS_LIVE (W6 fills this in)
+//   6. The public launch (P10, P8): vercel.json parses; the alias 308 (D2-A) is the first rule for every path
 // Run: node tests/launch-switch.test.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -151,6 +152,22 @@ console.log("4. Habits launch (BM_XP_ON) vs /habits and /habits/demo");
 console.log("5. Tracker noindex and sitemap vs ACCOUNTS_LIVE");
 {
   // W6 (Weight) fills this section in: the tracker's noindex and its sitemap entry follow ACCOUNTS_LIVE.
+}
+
+console.log("6. The public launch (P10, P8): vercel.json parses; the alias 308 (D2-A) is the first rule for every path");
+{
+  let parsed = null;
+  try { parsed = JSON.parse(read("vercel.json")); } catch (e) { parsed = null; }
+  ok(parsed !== null && Array.isArray(parsed.redirects), "vercel.json parses and has a redirects list");
+  const r0 = redirects[0] || {};
+  ok(Array.isArray(r0.has) && r0.has.length === 1 && r0.has[0].type === "host" && r0.has[0].value === ALIAS && r0.permanent === true,
+    "redirects[0] is the alias rule: has [{type:'host', value:'" + ALIAS + "'}], permanent");
+  // Vercel matches strictly, so '/:path*' would miss '/' and every address ending in '/'; the rule must catch them all
+  for (const p of ["/", "/profile", "/profile/", "/trending-weight-tracker/", "/a/b/", "/privacy/"]) {
+    const r = firstRedirect(ALIAS, p);
+    ok(r !== null && r.index === 0 && r.status === 308 && r.dest === "https://www.bodymath.io" + p,
+      `${ALIAS}${p} -> 308 https://www.bodymath.io${p} by the first rule` + (r ? (r.index === 0 ? "" : ` (rule ${r.index})`) : " (served)"));
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

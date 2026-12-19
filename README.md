@@ -52,6 +52,7 @@ npm ci
 - Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
 - The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
 - Logs go to `test-output/` (git-ignored), one file per suite.
+- `node tests/run-browser.js <shard>` runs npm ci itself when node_modules is missing; never run playwright install.
 
 CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when a label is added, so labelling a pull request `launch` starts a run) and on pushes to `main` and `claude/**`: static-unit, db on Postgres 15 and 17, the five browser shards and, on pull requests into `main` or labelled `launch`, behind-main. Its last job fails if any of them failed or was cancelled. Only a pull request run into `main` reports that job as `main-checks`, the check the `main` ruleset requires; other runs report it as `main-checks (push)`, `main-checks (workflow_dispatch)` or `main-checks (into <branch>)`, so a green push run can never stand in for a red pull request run on the same commit.
 

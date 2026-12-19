@@ -87,7 +87,9 @@ if (problems.length) {
 }
 
 // --- bootstrap the pinned test dependencies (never browsers) ---
-if (["playwright", "axe-core", "posthog-js"].some((d) => !fs.existsSync(path.join(ROOT, "node_modules", d)))) {
+// (P11) also when axe-core or playwright doesn't resolve from the repo root, for example a half-installed node_modules
+const resolves = (d) => { try { require.resolve(d, { paths: [ROOT] }); return true; } catch (e) { return false; } };
+if (["playwright", "axe-core", "posthog-js"].some((d) => !fs.existsSync(path.join(ROOT, "node_modules", d))) || !resolves("axe-core") || !resolves("playwright")) {
   console.log("node_modules/playwright, axe-core or posthog-js is missing: npm ci --no-audit --no-fund");
   const r = spawnSync("npm", ["ci", "--no-audit", "--no-fund"], { cwd: ROOT, stdio: "inherit" });
   if (r.status !== 0) { console.log("FAIL: npm ci failed"); process.exit(1); }
