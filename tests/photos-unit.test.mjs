@@ -78,5 +78,18 @@ const src = readFileSync(path.join(ROOT, "assets/js/photos.js"), "utf8");
 ok(!/global\s*:\s*\{\s*fetch/.test(src) && !/window\.fetch\s*=/.test(src) && !/createClient\(/.test(src), "photos.js never wraps or replaces fetch, and makes no client of its own");
 ok(/\.abortSignal\(t\.ctrl\.signal\)/.test(src) && /signal:\s*t\.ctrl\.signal/.test(src), "the save call and the Storage uploads use the attempt's own AbortController");
 
+console.log("6. One version and age source (F10, C29, C33): photos.js reads window.BMLegal and defines neither");
+const legal = readFileSync(path.join(ROOT, "assets/js/legal.js"), "utf8");
+const version = /POLICY_VERSION:\s*"([^"]+)"/.exec(legal)[1], minAge = /PHOTOS_MIN_AGE:\s*(\d+)/.exec(legal)[1];
+const code = src.replace(/^\s*\/\/.*$/gm, "");
+ok(!/CONSENT_VERSION/.test(src) && !/\b(?:var|let|const)\s+\w*(?:VERSION|MIN_AGE)\b/.test(code) && !/\b(?:POLICY_VERSION|PHOTOS_MIN_AGE)\s*[:=](?!=)/.test(code),
+  "photos.js defines no CONSENT_VERSION or other version or age constant");
+ok(!code.includes(JSON.stringify(version)) && !code.includes("'" + version + "'") && !new RegExp("I['’]m " + minAge + "\\b").test(code) && !new RegExp("\\b" + minAge + " or older").test(code),
+  "photos.js never spells out the policy version (" + version + ") or the photo age (" + minAge + ")");
+ok(/BMLegal/.test(code) && /\.POLICY_VERSION\b/.test(code) && /\.PHOTOS_MIN_AGE\b/.test(code), "it reads BMLegal.POLICY_VERSION and BMLegal.PHOTOS_MIN_AGE");
+const html = readFileSync(path.join(ROOT, "progress-photos/index.html"), "utf8");
+const at = (f) => html.indexOf('<script src="/assets/js/' + f + '"');
+ok(at("legal.js") >= 0 && at("legal.js") < at("photos.js"), "progress-photos/index.html loads legal.js before photos.js");
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

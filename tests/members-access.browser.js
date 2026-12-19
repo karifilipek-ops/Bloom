@@ -44,6 +44,9 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1500);
       const onCalc = await foot();
       ok(onInvite.name && !onInvite.handle && onCalc.handle, "A6: the uninvited screen's footer keeps 'Built by Tony' without the handle; a calculator's footer still has it " + JSON.stringify({ onInvite, onCalc })); }
+    await p.goto(m.BASE + "/profile/"); await sleep(1800);
+    ok((await p.textContent(".mb-invite .mb-note")).replace(/\s+/g, " ").trim() === "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn\u2019t on the list yet.",
+      "/profile/: the invite copy names the profile, weight tracker, measurements and progress photos");
     await p.goto(m.BASE + "/"); await sleep(1800);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "home: no My tools, no tabs");
     // later invited: the save kept on this device belongs to this account only
@@ -129,10 +132,12 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     const t = await p.textContent("main");
     ok(/couldn.t check your account/i.test(t) && !/205\.\d|Alex/.test(t) && !(await p.locator(".mb-tabs").count()) && !m.log.some((x) => x.m === "GET" && /weight_log|saved_results/.test(x.path)), "check down: Profile says it couldn't check, shows no data, no tabs, reads nothing");
-    { const btn = p.locator(".mb-invite [data-act=reload]"); const inline = (await btn.count()) === 1 ? await btn.getAttribute("onclick") : "missing";
-      const loaded = p.waitForEvent("load", { timeout: 5000 }).then(() => true, () => false);
-      if (inline !== "missing") await btn.click();
-      ok(inline === null && await loaded && (await sleep(2200), /couldn.t check your account/i.test(await p.textContent("main"))), "check down: Try again (no inline handler) reloads the page" + (inline ? " [onclick: " + inline + "]" : "")); }
+    const retry = await p.$eval(".mb-invite button.mb-btn", (x) => ({ act: x.getAttribute("data-act"), onclick: x.hasAttribute("onclick"), text: x.textContent.trim() })).catch(() => null);
+    ok(!!retry && retry.act === "mb-reload" && !retry.onclick && retry.text === "Try again", "check down: 'Try again' has data-act=mb-reload and no onclick attribute [" + JSON.stringify(retry) + "]");
+    const reloaded = p.waitForNavigation({ timeout: 5000 }).then(() => true, () => false);
+    await p.click('.mb-invite [data-act="mb-reload"]');
+    ok(await reloaded, "check down: 'Try again' reloads the page"); await sleep(2000);
+    ok(/couldn.t check your account/i.test(await p.textContent("main")), "check down: after the reload the page still says it couldn't check (no inline handler needed)");
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
     ok(/couldn.t check your account/i.test(await p.textContent(".bm-save")) && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "check down: the calculator works, its save card says it couldn't check, nothing sent");
     m.setMemberDown(false);
@@ -145,6 +150,31 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     ok(/couldn.t check your account/i.test(await p.textContent("main")) && !(await p.locator("#mb-wcard").count()), "with the staging gate (HABITS_MEMBERS_RULE=required): a missing check fails closed");
     await m.ctx.close(); }
+  console.log("8. Weigh-ins saved on this device: the count only includes rows an account would take, on every page");
+  { // impossible dates, out-of-range weights, a duplicate date, a pre-2000 and a future date: one usable weigh-in
+    const local = [{ date: "2026-13-01", weight: 180, unit: "lb" }, { date: "2026-02-30", weight: 180, unit: "lb" }, { date: "2026-12-32", weight: 180, unit: "lb" },
+      { date: day(2), weight: 43.9, unit: "lb" }, { date: day(3), weight: 700.1, unit: "kg" }, { date: day(1), weight: 181, unit: "lb" },
+      { date: "1999-12-31", weight: 180, unit: "lb" }, { date: day(-2), weight: 180, unit: "lb" }, { date: day(4), weight: 180, unit: "st" }, { date: day(1), weight: 180, unit: "lb" }];
+    const m = await member(b, { signedIn: false, seed: "empty", local }); const p = m.page;
+    await p.goto(m.BASE + "/privacy/"); await sleep(1500);
+    const pr = await p.evaluate(() => ({ trend: typeof BMTrend, wv: typeof BMWeightValidate, n: BMAuth.localWeighins() }));
+    ok(pr.trend === "undefined" && pr.wv === "undefined" && pr.n === 1 && !m.errors.length, `/privacy/ (no trend.js, no weight-validate.js): localWeighins() = ${pr.n} (BMTrend ${pr.trend}, BMWeightValidate ${pr.wv}) ` + m.errors.join("; "));
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2200);
+    const tr = await p.evaluate(() => ({ trend: typeof BMTrend, wv: typeof BMWeightValidate, n: BMAuth.localWeighins() }));
+    ok(tr.trend === "object" && tr.wv === "object" && tr.n === 1 && !m.errors.length, `the tracker (both loaded) agrees: localWeighins() = ${tr.n} ` + m.errors.join("; "));
+    await m.ctx.close(); }
+  console.log("9. Signing in on a page without the Weight tab never uploads this device's weigh-ins (W7)");
+  for (const path of ["/privacy/", "/workout-tracker/"]) {
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }, { date: day(4), weight: 211, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { seed: "empty", local }); const p = m.page;
+    await p.goto(m.BASE + path); await sleep(2600);
+    const st = await p.evaluate(() => ({ members: typeof window.BMMembers, auth: !!(window.BMAuth && window.BMAuth.user()), n: JSON.parse(localStorage.getItem("bm.weighins") || "[]").length }));
+    ok(st.auth && st.members === "undefined", path + ": signed in, and the page has no Weight tab code (BMMembers " + st.members + ")");
+    ok(!m.log.some((x) => x.m === "POST" && /weight_log/.test(x.path)) && !m.db.weight_log.length, path + ": no POST to weight_log, nothing added to the account");
+    ok(st.n === 2, path + ": the weigh-ins are still on this device (" + st.n + ")");
+    ok(!m.errors.length, path + ": no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();

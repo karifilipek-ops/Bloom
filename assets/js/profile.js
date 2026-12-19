@@ -5,11 +5,13 @@
 // confirmation itself stays on the calculator.
 // Inner screens (?view=): goals, results (the full history), settings, privacy. Character editing: /profile/character/.
 // Data: saved_results, profiles, and weigh-ins through BMWeightStore (the same store as the Weight tab).
-// Behind the accounts switch (auth.js). Measurements, photos, reminders and Apple Health stay out of this beta.
+// Behind the accounts switch (auth.js). Progress photos and measurements are reached from the A9a entry (body-entry.js); reminders and Apple Health stay out of this beta.
 (function () {
   var root = document.getElementById("profile");
   if (!root) return;
   var P = window.BMProfile, M = window.BMMembers, S = window.BMWeightStore, esc = P.esc, A = null, I = M.ICON;
+  var BE = window.BMBodyEntry || { on: function () { return false; }, at: function () { return ""; }, mounted: function () {}, settingsRows: function () { return ""; } };   // A9a: photos and measurements entry (body-entry.js)
+  function bodyAt(where) { return BE.at(where, { A: A }); }
   var VIEW = new URLSearchParams(location.search).get("view") || "";
   // each inner screen has its own title (and the h1 that matches it)
   var TITLES = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
@@ -146,13 +148,17 @@
   // (trend, today's weigh-in, goals) is shown in it, converted where it was saved in the other unit.
   function weightUnit() { var l = S.entries[S.entries.length - 1]; return prof.preferred_unit || (l && l.unit) || prof.weight_goal_unit || "lb"; }
   function inUnit(v, from, to) { return Math.round(P.toUnit(+v, from || to, to) * 10) / 10; }
+  // Shown once the latest weigh-in is more than 14 days old (BMTrend STALE_DAYS): the trend holds, the pace hides (D30, A8).
+  var LAST_WEIGHIN_AGO = function (n) { return "Last weigh-in " + n + " days ago"; };
   function trendNow() {
     if (!window.BMTrend || S.entries.length < 3) return null;
     var LB = BMTrend.KG_PER_LB, u = weightUnit();
     var r = BMTrend.compute(S.entries.map(function (e) { return { date: e.date, kg: e.unit === "kg" ? +e.weight : e.weight * LB }; }), { today: P.todayISO() });
     var conv = function (kg) { return u === "kg" ? kg : kg / LB; };
-    var last = r.days.slice(-30);
-    return { value: conv(r.trend), unit: u, perWeek: r.rateReady ? conv(r.weeklyRate) : null, series: last.map(function (d) { return conv(d.filtered); }), dates: last.map(function (d) { return d.date; }) };
+    // the last 30 real days, so this sparkline and the Weight chart end on the same date (the grow animation matches them)
+    var last = r.days.filter(function (d) { return !d.held; }).slice(-30);
+    return { value: conv(r.trend), unit: u, perWeek: r.weeklyRate != null ? conv(r.weeklyRate) : null, stale: r.stale, daysSince: r.daysSince,
+      series: last.map(function (d) { return conv(d.filtered); }), dates: last.map(function (d) { return d.date; }) };
   }
   function spark(vals, dates) {                           // the 30-day trend as a soft area and a line, a dot on today
     if (!vals || vals.length < 2) return "";
@@ -229,6 +235,7 @@
     draw(homeView(), mountRoom, "pf-page");
     var wc = root.querySelector("#mb-wcard");
     if (wc) { M.growMark("profile", wc, wc.querySelector(".mb-spark")); M.growIn("profile", wc, wc.querySelector(".mb-spark")); }
+    BE.mounted(root, { A: A });
     showHighlight();
   }
   function draw(html, after, cls) {
@@ -244,6 +251,7 @@
     var h = '<section class="mb-hero" id="mb-hero"><h1 class="sr-only" tabindex="-1">Your profile</h1><div class="mb-roomslot"></div>' +
       '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
     h += weightCard();
+    h += bodyAt("weight");
 
     // your stats: the same five rows from the first visit; a value opens its history, a + opens its calculator
     h += '<div class="mb-sechead"><h2 class="mb-sec">Your stats</h2>' + (data.rows.length ? '<a class="pf-headlink" href="/profile/?view=results"><span data-hl="results">History &rsaquo;</span></a>' : "") + "</div>";
@@ -257,6 +265,7 @@
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
+    h += bodyAt("stats");
 
     // current goals: weight, calories and protein, one column each; each opens its own editor
     var cols = goalCols(d);
@@ -266,6 +275,7 @@
         (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
               : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
     }).join("") + "</div>";
+    h += bodyAt("goals");
     return h;
   }
   // The weight panel: the trend once the tracker has one (until then the latest weigh-in), and the day's action under it.
@@ -275,10 +285,11 @@
     var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
     var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
-      var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
+      var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
         // its name is its visible text (the number, unit and pace), with a few hidden words around it
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>";
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>" +
+        (tr.stale ? '<p class="mb-note pf-wnote">' + esc(LAST_WEIGHIN_AGO(tr.daysSince)) + "</p>" : "");
     } else if (n) {
       var l = S.entries[n - 1], lu = weightUnit();
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
@@ -464,7 +475,7 @@
         var gap = P.toUnit(+wg, wu, tr.unit) - tr.value, pw = tr.perWeek, toward = pw != null && Math.abs(pw) >= 0.05 && (gap < 0) === (pw < 0);
         h += '<p class="mb-note">' + one(Math.abs(gap)) + " " + tr.unit + " from your current trend weight.</p>" +
           '<div class="mb-kline" style="border-top:1px solid var(--mb-edge);margin-top:14px;padding-top:12px"><span class="mb-note" style="margin:0;color:var(--mb-ink)">Current pace</span><span class="mb-note" style="margin:0;color:var(--mb-ink)">' +
-          (pw == null ? "Not yet" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week") + "</span></div>";
+          (tr.stale ? "—" : pw == null ? "Not yet" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week") + "</span></div>";
         if (toward) {
           var weeks = Math.abs(gap / pw), when = new Date(Date.now() + weeks * 7 * 864e5);
           var part = when.getDate() <= 10 ? "Early" : when.getDate() <= 20 ? "Mid" : "Late";
@@ -562,6 +573,7 @@
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      BE.settingsRows({ A: A }) +
       // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
       (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.ICON.lock + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
@@ -599,12 +611,12 @@
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
 
-  // ---------- measurements (test site, kept out of the beta's screens): only the old /body-measurements/ link opens them ----------
+  // ---------- measurements: opened from the A9a entry (body-entry.js) and the old /body-measurements/ link ----------
   var measureLoad = null;
-  function openMeasure() {
-    if (!A.staging) return;
+  function openMeasure(view) {
+    if (!BE.on(A)) return;
     measureLoad = measureLoad || loadScript("/assets/js/body-data.js", "measure_library").then(function () { return loadScript("/assets/js/measure-panel.js", "measure_library"); });
-    measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
+    measureLoad.then(function () { window.BMMeasurePanel.open(A, view ? { view: view } : undefined); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
 
   // ---------- download my data (Privacy & support): everything in the account, as one JSON file ----------
@@ -704,6 +716,7 @@
     if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
     if (act === "photo-withdraw" && window.BMPhotos && typeof window.BMPhotos.withdrawConsent === "function") { e.preventDefault(); window.BMPhotos.withdrawConsent(A); }
+    if (act === "measure") openMeasure(t.dataset.view);
   });
   // Sign out (this device only): the message is carried to the home page; nothing changes when a step cancels it
   // (e.g. a save still on its way), and when the session couldn't be removed it says so and the button comes back.
@@ -757,7 +770,10 @@
         if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) hl = { key: HL_FOR[js.calculator] || "results", at: js.view ? null : Date.now(), reveal: !!js.view };
       } catch (e) {}
       render();
-      if (q.get("open") === "measurements" && A.staging) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
+      if (q.get("open") === "measurements") {            // the old /body-measurements/ link (and Habits' 'Log one'): never a silent dead end
+        history.replaceState(history.state, "", location.pathname);
+        if (BE.on(A)) openMeasure(); else A.toast("Measurements aren't available yet.");
+      }
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();

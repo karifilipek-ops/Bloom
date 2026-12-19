@@ -81,7 +81,7 @@ async function setup(b, o = {}) {
     try { await route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) }); }
     catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed/i.test(String(e && e.message))) throw e; }
   });
-  await ctx.addInitScript(({ s, signed, stale }) => {
+  await ctx.addInitScript(({ s, signed, stale, shell, uid }) => {
     window.__BM_ANALYTICS_TEST = true;
     if (stale && !sessionStorage.getItem("staleSeeded")) { localStorage.setItem("bm.accounts", "1"); sessionStorage.setItem("staleSeeded", "1"); }
     if (signed && !sessionStorage.getItem("seeded")) {
@@ -89,7 +89,14 @@ async function setup(b, o = {}) {
       localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s));
       sessionStorage.setItem("seeded", "1");
     }
-  }, { s: session, signed: o.signedIn !== false, stale: !!o.stale });
+    // o.shell: this tab was just on a member screen (members.js's bm.mbShell, for the signed-in account), on every page
+    if (shell) sessionStorage.setItem("bm.mbShell", JSON.stringify({ uid, n: 3 }));
+    // <html>'s classes and the members tab bar as bm:auth-ready arrives (this capture listener runs before layout.js's,
+    // so before any take-back) and in the page's first frame, which can come before or after that
+    window.__preAuth = null;
+    document.addEventListener("bm:auth-ready", () => { window.__preAuth = { cls: document.documentElement.className, tabs: !!document.querySelector("nav.mb-tabs") }; }, { capture: true, once: true });
+    requestAnimationFrame(() => { window.__first = { cls: document.documentElement.className, tabs: !!document.querySelector("nav.mb-tabs"), beforeAuth: window.__preAuth === null }; });
+  }, { s: session, signed: o.signedIn !== false, stale: !!o.stale, shell: !!o.shell, uid: UID });
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, reqs, errors, stgDb, prodDb, envAsked };
 }
@@ -109,7 +116,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.goto(BASE + "/profile/"); await sleep(2500);
     ok(envAsked.length === 1, "test site: asks /api/habits/env once");
     ok(reqs.some((r) => r.includes(STG)) && !reqs.some((r) => r.includes(PROD)), "test site with the staging database: only the staging project is contacted");
-    ok(!/Log measurements|Progress photos/.test(await text(page, "#profile")), "members beta: measurements and photos kept out of the profile (deferred)");
+    ok(/Progress photos|Photos/.test(await text(page, "#profile")), "test site: the profile shows the Progress photos and Measurements entry (A9a)");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   // A host where accounts end up off: no Supabase at all, and the early member UI is taken back after bm:auth-ready.
@@ -127,6 +134,7 @@ const watchToasts = (p) => p.evaluate(() => {
     const tile = page.locator('a.tile[href="/trending-weight-tracker/"]');
     const hiddenNow = (await tile.count()) === 0 || ((await tile.evaluate((e) => e.hidden)) && !(await tile.isVisible()));
     ok(hiddenNow, label + ": the Trending Weight tile is hidden after bm:auth-ready");
+    ok(await page.isVisible('a.tile[data-preview-tile="trending-weight-tracker"]'), label + ": its Coming soon teaser shows from the start, as on the live site");
     let stays = true;
     for (const f of ["nutrition", "training", "all"]) {
       await page.click(`.tab[data-f="${f}"]`, { force: true }).catch(() => {}); await sleep(250);
@@ -142,22 +150,42 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
     ok(!!(await page.$(".nav-menu a")) && !(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), label + ": the open Calculators menu has no tracker link");
   }
-  { const { ctx, page, reqs, errors } = await setup(b, { env: false });
+  // The same tab still holding a member shell (layout.js puts the member classes on from the first frame): once
+  // bm:auth-ready says accounts are off they are gone. The tracker is the page where only layout.js takes them back.
+  async function shellTakenBack(page, label) {
+    for (const p of ["/trending-weight-tracker/", "/"]) {
+      await page.goto(BASE + p); await sleep(600);
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+      await sleep(500);
+      const st = await page.evaluate(() => ({ pre: window.__preAuth, first: window.__first, now: document.documentElement.className,
+        tabs: !!document.querySelector("nav.mb-tabs"), gear: !!document.querySelector(".mb-gear, .mb-hbtn") }));
+      // the shell's member chrome is on until bm:auth-ready takes it back, and in the first frame when that frame comes
+      // first (a busy machine can paint first after the take-back: then nothing of it is ever drawn)
+      const pre = st.pre || { cls: "none" }, first = st.first || { cls: "none" };
+      ok(/\bmb-pre\b/.test(pre.cls) && pre.tabs && (!first.beforeAuth || (/\bmb-pre\b/.test(first.cls) && first.tabs)),
+        `${label} ${p}: the member shell put mb-pre and the tab bar on before bm:auth-ready, and in the first frame if it came first (at bm:auth-ready: ${pre.cls || "none"}; first frame: ${first.cls || "none"}${first.beforeAuth ? "" : ", after bm:auth-ready"})`);
+      ok(!/\bmb-(on|pre)\b/.test(st.now), `${label} ${p}: after bm:auth-ready <html> has neither mb-on nor mb-pre (${st.now || "none"})`);
+      ok(!st.tabs && !st.gear, `${label} ${p}: the members tab bar and the settings button are gone too` + (st.tabs || st.gear ? " (tabs " + st.tabs + ", settings " + st.gear + ")" : ""));
+    }
+  }
+  { const { ctx, page, reqs, errors } = await setup(b, { env: false, shell: true });
     await page.goto(BASE + "/profile/");
     const st = await offState(page);
     ok(st.on === false, "a preview without the staging database: accounts off");
     ok(!reqs.some((r) => r.includes(STG) || r.includes(PROD)), "…zero requests to either project" + (reqs.length ? " (" + reqs[0] + ")" : ""));
     ok(!st.google && !st.save, "…no Continue with Google button and no .bm-save card");
+    await shellTakenBack(page, "…a tab with a member shell,");
     await homeHidesTracker(page, "…home");
     ok(!reqs.length, "…still no Supabase request after the home page");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
-  { const { ctx, page, reqs, errors } = await setup(b, { env: 404 });
+  { const { ctx, page, reqs, errors } = await setup(b, { env: 404, shell: true });
     await page.goto(BASE + "/profile/");
     const st = await offState(page);
     ok(st.on === false, "localhost with /api/habits/env answering 404: accounts off");
     ok(!reqs.some((r) => r.includes(PROD)), "…zero requests to the production project");
     ok(!reqs.length, "…zero Supabase requests at all");
+    await shellTakenBack(page, "…a tab with a member shell,");
     await homeHidesTracker(page, "…home");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
@@ -184,6 +212,32 @@ const watchToasts = (p) => p.evaluate(() => {
     }
     ok(sb.length === 0 && !reqs.length, label + "zero requests to *.supabase.co across the four pages" + (sb.length ? " (" + sb[0] + ")" : ""));
     ok(!errors.length, label + "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // the same with members.js not loading: layout.js alone takes the member classes back
+    const { ctx, page, errors } = await setup(b, { env: 404, shell: true });
+    await ctx.route("**/assets/js/members.js", (r) => r.abort());
+    await page.goto(BASE + "/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    const st = await page.evaluate(() => ({ pre: window.__preAuth, first: window.__first, now: document.documentElement.className, members: !!window.BMMembers }));
+    const pre = st.pre || { cls: "none" }, first = st.first || { cls: "none" };
+    ok(!st.members && /\bmb-pre\b/.test(pre.cls) && (!first.beforeAuth || /\bmb-pre\b/.test(first.cls)),
+      "…members.js blocked, home: the member shell still put mb-pre on before bm:auth-ready, and in the first frame if it came first (at bm:auth-ready: " + (pre.cls || "none") + "; first frame: " + (first.cls || "none") + (first.beforeAuth ? "" : ", after bm:auth-ready") + ")");
+    ok(!/\bmb-(on|pre)\b/.test(st.now), "…members.js blocked, home: after bm:auth-ready <html> has neither mb-on nor mb-pre (" + (st.now || "none") + ")");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { const { ctx, page, errors } = await setup(b, { shell: true });   // the staging database: the member shell stays
+    await page.goto(BASE + "/trending-weight-tracker/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(1500);
+    const cls = await page.evaluate(() => document.documentElement.className);
+    ok(/\bmb-on\b/.test(cls) && await page.isVisible("nav.mb-tabs"), "staging, a tab with a member shell: the tracker keeps the member chrome (" + cls + ")");
+    await page.goto(BASE + "/privacy/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+    ok(!!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), "staging, signed in: the Calculators menu keeps the tracker link");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { signedIn: false });   // signed out: the public home grid
     await page.goto(BASE + "/"); await sleep(600);
@@ -212,6 +266,17 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(!(await page.$(".pf-more2")), name + ": no measurement or photo buttons on the profile");
     await page.goto(host + "/progress-photos/"); await sleep(1500);
     ok(/aren.t available yet/.test(await text(page, "#photos")) && !reqs.length, name + ": progress photos say not available, still no Supabase request");
+    // A18: one way back on the not-available pages, the header's "Back to all tools" (no second "See the calculators" link)
+    const wayBack = (root) => page.evaluate((r) => ({ links: [...document.querySelectorAll(r + " a")].map((a) => a.textContent.trim()),
+      back: [...document.querySelectorAll(".site-header a.alltools")].filter((a) => a.getAttribute("href") === "/" && a.offsetParent && /Back to all tools/.test(a.textContent)).length }), root);
+    let wb = await wayBack("#photos");
+    ok(!wb.links.length, name + ": progress photos, not available: no on-page 'See the calculators' link" + (wb.links.length ? " (" + wb.links.join(", ") + ")" : ""));
+    ok(wb.back === 1, name + ": progress photos, not available: the header's 'Back to all tools' button is there");
+    await page.goto(host + "/trending-weight-tracker/"); await sleep(1500);
+    ok(/isn.t available yet/.test(await text(page, "#tracker")) && !reqs.length, name + ": the weight tracker says not available, still no Supabase request");
+    wb = await wayBack("#tracker");
+    ok(!wb.links.length, name + ": weight tracker, not available: no on-page 'See the calculators' link" + (wb.links.length ? " (" + wb.links.join(", ") + ")" : ""));
+    ok(wb.back === 1, name + ": weight tracker, not available: the header's 'Back to all tools' button is there");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 

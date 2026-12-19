@@ -164,6 +164,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      # The repo is checked out first (checkout cleans its folder), so the downloaded logs below stay in place.
+      - uses: actions/checkout@v4
       - name: Download every job's test-output
         uses: actions/download-artifact@v4
         continue-on-error: true
@@ -178,3 +180,11 @@ jobs:
         run: |
           echo "$RESULTS"
           test "${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}" = true
+      # The photo fix-to-test map (tests/photos-coverage.json) against every job's logs. Like every step after the gate
+      # step above, it runs only when that step passed (no needed job failed or was cancelled): a red suite is already
+      # reported by its own job, and its missing or FAIL lines would only repeat here.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Photo coverage map (every fix id has a passing named check, or a recorded deferral)
+        run: node tests/photos-coverage.check.mjs --logs test-output-all

@@ -680,7 +680,10 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
       out += (bucket === "4194304 {image/jpeg,image/png}" ? "t" : "f") + "|" + name + ": the progress-photos bucket is 4 MB, JPEG and PNG (" + bucket + ")\n";
       // production may not have a staging-only table yet ('absent'); every target that exists must be a unique key
       const conflicts = asPg(["psql", "-q", "-X", "-tA", "-v", "ON_ERROR_STOP=1", db], CONFLICT_SQL).trim().split("\n");
-      const bad = conflicts.filter((l) => !/: ok$/.test(l) && !(name === "production" && /: absent$/.test(l)));
+      // health_consents arrives with the consent migration (X6, C1 #9); until that file is in supabase/migrations its
+      // table is absent on every build, and photos.js's upsert into it is the only one allowed to point at nothing
+      const consentLanded = fs.existsSync(path.join(__dirname, "../../supabase/migrations/20261220000200_consent.sql"));
+      const bad = conflicts.filter((l) => !/: ok$/.test(l) && !(name === "production" && /: absent$/.test(l)) && !(!consentLanded && / health_consents \(user_id\): absent$/.test(l)));
       out += (conflicts.length === UPSERTS.length && !bad.length && conflicts.some((l) => /^\S+ body_measurements .*: ok$/.test(l)) ? "t" : "f")
         + "|" + name + ": client upserts: every onConflict target in assets/js is a unique key of its table" + (bad.length ? " [" + bad.join("; ") + "]" : "") + "\n";
       out += tag(name, asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], PH_TEST));
