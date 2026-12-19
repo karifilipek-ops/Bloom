@@ -16,6 +16,8 @@ async function tabTo(p, test, max = 40, shift = false) {
   return false;
 }
 const token = (src) => { const m = /[?&]token=(\d+)/.exec(src || ""); return m ? +m[1] : 0; };
+// every link the page asks for: its lifetime (expiresIn, seconds) from each sign request's body, batch or single
+const signTTLs = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\//.test(r.url())) { try { out.push(JSON.parse(r.postData() || "{}").expiresIn); } catch (e) { out.push(null); } } }); return out; };
 const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\/progress-photos$/.test(r.url().split("?")[0])) { try { out.push(JSON.parse(r.postData() || "{}").paths || []); } catch (e) { out.push([]); } } }); return out; };
 
 (async () => {
@@ -66,8 +68,8 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
 
   // ---------- focus safety and the 8-minute link refresh (page clock) ----------
   {
-    let bodies = null;
-    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true, before: async (c) => { bodies = signBodies(c); await c.clock.install(); } }, PAGE));
+    let bodies = null, ttls = null;
+    const { ctx, p, errors } = await H.open(b, Object.assign({ desktop: true, before: async (c) => { bodies = signBodies(c); ttls = signTTLs(c); await c.clock.install(); } }, PAGE));
     await sleep(400);
     const first = await p.$$eval("#photos img[data-path]", (l) => l.map((i) => i.getAttribute("src")));
     const t0 = Math.max(...first.map(token));
@@ -90,6 +92,7 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     const late = await p.$$eval("#photos img[data-path]", (l) => l.map((i) => ({ src: i.getAttribute("src"), tl: !!i.closest(".pp-thumbs") })));
     ok(late.length === 4 && late.filter((x) => x.tl).length === 3 && late.every((x) => token(x.src) > t0), "refresh: 11 minutes in, every img[data-path], timeline included, has a fresh token " + JSON.stringify(late.map((x) => token(x.src))) + " > " + t0);
     ok(bodies.every((x) => x.length <= 100), "signing: no createSignedUrls request asks for more than 100 paths");
+    ok(ttls.length >= 2 && ttls.every((x) => typeof x === "number" && x > 0 && x <= 600), "signing: every sign request, the load's and the 8-minute refresh's, asks for a link that lives 600 seconds or less [" + [...new Set(ttls)].join(",") + " over " + ttls.length + "; " + bodies.length + " batches]");
     ok(!errors.length, "refresh: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
@@ -127,6 +130,24 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     ok(/s3_front\.jpg\?token=/.test(now.src || "") && now.w > 0 && (await p.$(".pp-fullerr")) === null, "full photo: Retry signs again and loads the full photo, and the message goes");
     const a = await active(p);
     ok(a.tag !== "BODY", "full photo: after Retry focus isn't lost to BODY [" + a.tag + "]");
+    await ctx.close();
+  }
+
+  // ---------- slow links: a quick second scrub step never shows a false failure ----------
+  // Each full photo fails only on its own link's result or its own load error, never because an earlier date's
+  // (slower) link came back while its own is still being signed.
+  {
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    db.delay["storage-sign"] = 400;
+    await p.focus("[data-scrub]");
+    await p.keyboard.press("ArrowLeft"); await sleep(150); await p.keyboard.press("ArrowLeft");
+    let falseFail = false;
+    for (let i = 0; i < 12; i++) { await sleep(100); falseFail = falseFail || await p.evaluate(() => !!document.querySelector(".pp-fullerr, .pp-frame img[data-failed]")); }
+    await db.idle(); await sleep(300);
+    const now = await p.$eval(".pp-viewer .pp-frame .pp-img", (i) => ({ src: i.getAttribute("src") || "", failed: i.hasAttribute("data-failed"), path: i.dataset.path }));
+    ok(!falseFail && (await p.$(".pp-fullerr")) === null && !now.failed, "slow links: two quick scrub steps with 400 ms links show no 'Couldn’t load the full photo.' and mark nothing failed");
+    ok(/\/s1_front\.jpg\?token=\d+$/.test(now.src) && now.path === H.UID + "/s1_front.jpg", "slow links: the full photo of the date scrubbed to ends up in src [" + now.src.replace(/^.*\//, "") + "]");
+    ok(!errors.length, "slow links: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
 

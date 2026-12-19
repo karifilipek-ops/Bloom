@@ -517,6 +517,26 @@
       {
         "suite": "photos-viewer",
         "name": "retry: when the new link fails too, the thumbnail falls back to the empty placeholder (no src)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "signing: every sign request, the load's and the 8-minute refresh's, asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every sign request asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: no image error event fired"
       }
     ],
     "F4.2": [
@@ -821,6 +841,14 @@
       {
         "suite": "photos-viewer",
         "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
       }
     ],
     "F5.11": [
@@ -830,7 +858,7 @@
       },
       {
         "suite": "photos-scale",
-        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
       },
       {
         "suite": "photos-scale",
@@ -839,6 +867,22 @@
       {
         "suite": "photos-scale",
         "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
     "F6.1": [
@@ -935,6 +979,14 @@
       {
         "suite": "photos-viewer",
         "name": "full photo: after Retry focus isn't lost to BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: two quick scrub steps with 400 ms links show no 'Couldn’t load the full photo.' and mark nothing failed"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: the full photo of the date scrubbed to ends up in src"
       }
     ],
     "F6.7": [
@@ -964,7 +1016,7 @@
       },
       {
         "suite": "photos-scale",
-        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
       },
       {
         "suite": "photos-scale",
@@ -973,6 +1025,22 @@
       {
         "suite": "photos-scale",
         "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
     "F7.1": [
@@ -1791,6 +1859,28 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
+      }
+    ],
+    "F11.3": [
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a form control with only a name gets focus back by its name"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a radio with only a name gets focus back by its name and value (the same radio, not the first)"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: changing a photo's date re-renders the sheet and focus stays on that date input"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: Replace ticked with Space keeps focus, also across a re-render of the sheet"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: its heading is the focus fallback (tabindex=-1, data-focus-fallback)"
       }
     ],
     "F11.4": [

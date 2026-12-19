@@ -379,11 +379,12 @@
     var list = withAngle.length >= 2 ? withAngle : S.sessions;
     S.cmp.a = list[0] ? list[0].id : null; S.cmp.b = list[list.length - 1] ? list[list.length - 1].id : null; S.cmp.x = 50; S.cmp.active = "b";
   }
+  function cmpWeight(sess) { var w = S.wi && S.wi.at(sess.taken_on); return w ? (w.kind === "trend" ? "Trend " : "Scale ") + B.fmt(w.value) + " " + w.unit : "No weight"; }
   function cmpLabel(sess, which) {
     if (!sess) return "";
-    var w = S.wi && S.wi.at(sess.taken_on);
-    return '<div class="pp-cl ' + which + '"><b>' + esc(day(sess.taken_on)) + "</b><span>" + (w ? esc((w.kind === "trend" ? "Trend " : "Scale ") + B.fmt(w.value) + " " + w.unit) : "No weight") + "</span></div>";
+    return '<div class="pp-cl ' + which + '"><b>' + esc(day(sess.taken_on)) + "</b><span>" + esc(cmpWeight(sess)) + "</span></div>";
   }
+  function cmpAlt(which, sess) { return (which === "b" ? "Later: " : "Earlier: ") + NAME[S.angle].toLowerCase() + " photo, " + fullDay(sess.taken_on); }
   function viewCompare() {
     var a = sessionById(S.cmp.a), b = sessionById(S.cmp.b);
     if (a && b && a.taken_on > b.taken_on) { var t = a; a = b; b = t; }   // earlier on the left
@@ -392,8 +393,8 @@
     h += '<section class="pp-viewer">' + angleSeg(S.angle, "cangle");
     h += '<div class="pp-clabels">' + cmpLabel(a, "l") + cmpLabel(b, "r") + "</div>";
     h += '<div class="pp-frame pp-wipe" style="--x:' + x + '%">' +
-      (pb ? '<div class="pp-layer">' + img(pb, "Later: " + NAME[S.angle].toLowerCase() + " photo, " + fullDay(b.taken_on)) + "</div>" : '<div class="pp-layer pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(b ? day(b.taken_on) : "this date") + "</p></div>") +
-      (pa ? '<div class="pp-layer pp-top">' + img(pa, "Earlier: " + NAME[S.angle].toLowerCase() + " photo, " + fullDay(a.taken_on)) + "</div>" : '<div class="pp-layer pp-top pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(a ? day(a.taken_on) : "this date") + "</p></div>") +
+      (pb ? '<div class="pp-layer">' + img(pb, cmpAlt("b", b)) + "</div>" : '<div class="pp-layer pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(b ? day(b.taken_on) : "this date") + "</p></div>") +
+      (pa ? '<div class="pp-layer pp-top">' + img(pa, cmpAlt("a", a)) + "</div>" : '<div class="pp-layer pp-top pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(a ? day(a.taken_on) : "this date") + "</p></div>") +
       '<div class="pp-div" role="slider" tabindex="0" aria-label="Divider between ' + esc(a ? day(a.taken_on) : "") + " and " + esc(b ? day(b.taken_on) : "") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(x) + '" aria-valuetext="' + Math.round(x) + '% earlier photo"><span class="pp-handle" aria-hidden="true">&lsaquo;&rsaquo;</span></div></div>';
     h += '<div class="pp-pin"><span id="pp-pin-l">Timeline changes</span><div class="pp-seg" role="group" aria-labelledby="pp-pin-l">' +
       '<button type="button" data-act="cslot" data-v="a" aria-pressed="' + (S.cmp.active === "a") + '">' + esc(a ? day(a.taken_on) : "Earlier") + "</button>" +
@@ -433,7 +434,8 @@
     if (S.sheet === "adjust") { S.adjust = null; render(); }
     S.sheet = null; sheet.close();
   }
-  function sheetHead(t) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t">' + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
+  // fb: the heading is where focus goes when the control that had it is gone after a re-render (BMProfile.keepFocus)
+  function sheetHead(t, fb) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t"' + (fb ? ' tabindex="-1" data-focus-fallback' : "") + ">" + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
 
   // focus inside the sheet stays on the same control across a re-render (BMProfile.keepFocus, C25)
   function renderSheet() { P.keepFocus(sheet, drawSheet); }
@@ -487,7 +489,7 @@
   // d.replace: a fixed angle and date (the menu's Replace sheet, or d.adding for 'Add <angle> photo' on a date without it)
   function uploadHTML() {
     var d = S.sd, items = d.items || [];
-    var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos");
+    var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos", true);
     if (d.adding) h += '<p class="ms-note">For ' + esc(day(d.replace.date)) + ".</p>";
     if (d.stop) h += '<div class="ms-ask" role="alert"><p>' + esc(COPY.stop) + '</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-stop">Stop</button><button type="button" class="ms-link" data-act="up-go">Keep uploading</button></div></div>';
     else if (d.ask) h += '<div class="ms-ask" role="alert"><p>Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
@@ -500,10 +502,10 @@
       var pic = it.preview ? '<img src="' + esc(it.preview) + '" alt="">' : '<span class="pp-noprev" aria-hidden="true"></span>';
       var fields = it.state === "unsupported" || it.state === "reading" ? "" : d.replace ? '<p class="ms-note">' + esc(NAME[d.replace.angle] + " · " + day(d.replace.date)) + "</p>" :
         '<div class="pp-seg pp-seg-s" role="group" aria-label="Angle for photo ' + (i + 1) + '">' + ANGLES.map(function (a) { return '<button type="button" data-act="up-angle" data-i="' + i + '" data-v="' + a[0] + '" aria-pressed="' + (it.angle === a[0]) + '">' + a[1] + "</button>"; }).join("") + "</div>" +
-        '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>';
+        '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-act="up-date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>';
       var status = it.state === "uploading" ? "Uploading…" : it.state === "checking" ? COPY.checking : it.state === "saved" ? "Saved" : it.state === "failed" ? "Didn’t upload. " + (it.err || "") : it.err || "";
       return '<li class="pp-ui ' + it.state + '">' + pic + '<div class="pp-uif">' + fields +
-        (conflict ? '<label class="pp-rep"><input type="checkbox" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
+        (conflict ? '<label class="pp-rep"><input type="checkbox" data-act="up-rep" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
         '<p class="pp-ust" role="status">' + esc(status) + "</p>" +
         (it.state === "failed" ? '<button type="button" class="ms-link" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") +
         (open && !d.running ? '<button type="button" class="ms-link pp-rm" data-act="up-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">Remove</button>' : "") + "</div></li>";
@@ -1157,25 +1159,35 @@
     var s = S.sessions[+t.value]; if (!s) return;
     if (t.dataset.scrub === "pick") { S.sel = s.id; t.setAttribute("aria-valuetext", day(s.taken_on)); announceSoon(selText); }
     else if (cmpPick(s.id) === "swap") announce("Swapped dates"); else announceSoon(cmpText);
-    if (!scrubRaf) scrubRaf = requestAnimationFrame(function () { scrubRaf = 0; if (S.mode === "view") paintSel(); else render(); centerThumb(); });
+    if (!scrubRaf) scrubRaf = requestAnimationFrame(function () { scrubRaf = 0; if (S.mode === "view") paintSel(); else paintCmp(); centerThumb(); });
   });
   function setText(el, t) {
     if (!el) return;
     if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) el.textContent = t;
     else if (el.firstChild.data !== t) el.firstChild.data = t;
   }
+  // a full-size photo moved to another photo in place (what img() would draw: the thumbnail until the full link is ready)
+  function setImg(im, p, label) {
+    var cur = url(p.path) ? p.path : url(p.thumb_path) ? p.thumb_path : "";
+    if (cur) { im.src = url(cur); im.dataset.cur = cur; } else { im.removeAttribute("src"); delete im.dataset.cur; }
+    im.alt = label; im.dataset.path = p.path; im.dataset.thumb = p.thumb_path;
+    delete im.dataset.failed; delete im.dataset.retried;
+    im.style.transform = adjustStyle(p).replace("transform:", "");
+  }
+  // the pressed thumbnail and the scrubber's spoken value follow the date picked
+  function pressThumb(v, sess) {
+    var was = v.querySelector('.pp-th[aria-pressed="true"]'), now = v.querySelector('.pp-th[data-id="' + sess.id + '"]');
+    if (was && was !== now) was.setAttribute("aria-pressed", "false");
+    if (now) now.setAttribute("aria-pressed", "true");
+    var r = v.querySelector("[data-scrub]"); if (r) r.setAttribute("aria-valuetext", day(sess.taken_on));
+  }
   // the viewer, moved to S.sel in place: the photo, the date and weight, the measurements and the pressed thumbnail
   function paintSel() {
     var sess = sessionById(S.sel), v = root.querySelector(".pp-viewer"), fr = v && v.querySelector(".pp-frame");
     if (!sess || !fr) return render();
     var p = photo(sess.id, S.angle), im = fr.querySelector(".pp-img");
-    if (p && im) {
-      var cur = url(p.path) ? p.path : url(p.thumb_path) ? p.thumb_path : "";
-      if (cur) { im.src = url(cur); im.dataset.cur = cur; } else { im.removeAttribute("src"); delete im.dataset.cur; }
-      im.alt = photoLabel(S.angle, sess.taken_on); im.dataset.path = p.path; im.dataset.thumb = p.thumb_path;
-      delete im.dataset.failed; delete im.dataset.retried;
-      im.style.transform = adjustStyle(p).replace("transform:", "");
-    } else fr.outerHTML = frame(sess, S.angle);
+    if (p && im) setImg(im, p, photoLabel(S.angle, sess.taken_on));
+    else fr.outerHTML = frame(sess, S.angle);
     var err = v.querySelector(".pp-fullerr"); if (err) err.remove();
     var rd = v.querySelector(".pp-read > div");
     // only text and attributes change here: adding or removing elements makes the browser recheck the styles of the
@@ -1190,9 +1202,28 @@
     }
     var ms = v.querySelector(".pp-ms"), mt = msText(sess.taken_on);
     if (ms) { setText(ms, mt || " "); if (ms.hidden !== !mt) ms.hidden = !mt; }
-    var was = v.querySelector('.pp-th[aria-pressed="true"]'), now = v.querySelector('.pp-th[data-id="' + sess.id + '"]');
-    if (was && was !== now) was.setAttribute("aria-pressed", "false");
-    if (now) now.setAttribute("aria-pressed", "true");
+    pressThumb(v, sess);
+    signShown();
+  }
+  // Compare, moved in place to the dates picked (F5's partial update, as in the viewer): the two photos, their labels,
+  // the divider's name, the slot buttons and the pressed thumbnail. Only text and attributes change; when a photo
+  // appears or goes (a date without this angle), the view is drawn again.
+  function paintCmp() {
+    var a = sessionById(S.cmp.a), b = sessionById(S.cmp.b), v = root.querySelector(".pp-viewer"), w = v && v.querySelector(".pp-wipe");
+    if (!a || !b || !w) return render();
+    var sa = a, sb = b; if (sa.taken_on > sb.taken_on) { sa = b; sb = a; }   // earlier on the left
+    var pa = photo(sa.id, S.angle), pb = photo(sb.id, S.angle);
+    var ib = w.querySelector(".pp-layer:not(.pp-top) .pp-img"), ia = w.querySelector(".pp-layer.pp-top .pp-img");
+    var cl = v.querySelector(".pp-cl.l"), cr = v.querySelector(".pp-cl.r");
+    if (!pa || !pb || !ia || !ib || !cl || !cr) return render();
+    setImg(ib, pb, cmpAlt("b", sb)); setImg(ia, pa, cmpAlt("a", sa));
+    var err = v.querySelector(".pp-fullerr"); if (err) err.remove();
+    setText(cl.querySelector("b"), day(sa.taken_on)); setText(cl.querySelector("span"), cmpWeight(sa));
+    setText(cr.querySelector("b"), day(sb.taken_on)); setText(cr.querySelector("span"), cmpWeight(sb));
+    var dv = w.querySelector(".pp-div"); if (dv) dv.setAttribute("aria-label", "Divider between " + day(sa.taken_on) + " and " + day(sb.taken_on));
+    setText(v.querySelector('[data-act="cslot"][data-v="a"]'), day(sa.taken_on));
+    setText(v.querySelector('[data-act="cslot"][data-v="b"]'), day(sb.taken_on));
+    pressThumb(v, sessionById(S.cmp.active === "a" ? S.cmp.a : S.cmp.b));
     signShown();
   }
 
@@ -1235,17 +1266,27 @@
   function fill() {
     root.querySelectorAll("img[data-path]").forEach(function (im) {
       if (im.dataset.gone) return;
+      if (io && vis && !vis.has(im) && im.closest(".pp-thumbs")) return;   // out of view: links go in as it comes into view
       var p = pathOf(im), u = url(p);
       if (!u && im.dataset.thumb && !im.getAttribute("src")) { p = im.dataset.thumb; u = url(p); }   // the thumbnail meanwhile
       if (u && im.getAttribute("src") !== u) { im.src = u; im.dataset.cur = p; }
     });
   }
   function frameImgs() { return [].slice.call(root.querySelectorAll(".pp-frame img[data-path]")); }
-  // the full-size photos on screen: signed now; one that can't be signed keeps its thumbnail and offers Retry
+  // the full-size photos on screen: signed now; one that can't be signed keeps its thumbnail and offers Retry. Each
+  // image is judged only on the result of its own link (the path it showed when asked), so an earlier date's link that
+  // comes back late never fails the photo shown now while its own link is still on its way.
   function signShown() {
-    var ims = frameImgs(); if (!ims.length) return;
-    var check = function () { frameImgs().forEach(function (im) { if (!im.dataset.failed && !url(im.dataset.path)) fullFail(im); }); };
-    signed(ims.map(pathOf)).then(function () { fill(); check(); }, check);
+    var asked = frameImgs().map(function (im) { return { im: im, p: pathOf(im) }; });
+    if (!asked.length) return;
+    var check = function () {
+      asked.forEach(function (a) {
+        var im = a.im;
+        if (!im.isConnected || im.dataset.failed || pathOf(im) !== a.p) return;   // moved on to another photo since
+        if (!url(a.p)) fullFail(im);
+      });
+    };
+    signed(asked.map(function (a) { return a.p; })).then(function () { fill(); check(); }, check);
   }
   function fullFail(im) {
     if (!im.isConnected) return;
@@ -1305,18 +1346,25 @@
         var im = en.target;
         if (!en.isIntersecting) { vis.delete(im); return; }
         vis.add(im);
-        if (!im.dataset.gone && !url(pathOf(im))) need.push(pathOf(im));
+        if (im.dataset.gone) return;
+        var p = pathOf(im), u = url(p);
+        // a link that expired while the thumbnail was out of view is taken out before the browser can use it, and
+        // signed again; a link still valid goes straight in
+        if (!u) { if (im.getAttribute("src")) { im.removeAttribute("src"); delete im.dataset.cur; } need.push(p); }
+        else if (im.getAttribute("src") !== u) { im.src = u; im.dataset.cur = p; }
       });
       if (need.length) signed(need).then(fill, noop);
     }, { root: list, rootMargin: "0px 120px" });
     ims.forEach(function (im) { io.observe(im); });
   }
-  // while the page is visible, the links of the images on screen are renewed every 8 minutes, before they expire
+  // while the page is visible, the links of the images on screen are renewed every 8 minutes, before they expire. A
+  // thumbnail out of the timeline's view isn't renewed: its link is taken out instead (it would expire before the next
+  // renewal), and it is signed again when it comes back into view
   function refreshLinks() {
     var need = [];
     root.querySelectorAll("img[data-path]").forEach(function (im) {
       if (im.dataset.gone || !im.getAttribute("src")) return;
-      if (io && im.closest(".pp-thumbs") && !vis.has(im)) return;
+      if (io && im.closest(".pp-thumbs") && !vis.has(im)) { im.removeAttribute("src"); delete im.dataset.cur; return; }
       need.push(pathOf(im)); if (im.dataset.cur) need.push(im.dataset.cur);
     });
     if (need.length) signed(need, REFRESH_MS + 60000).then(fill, noop);
