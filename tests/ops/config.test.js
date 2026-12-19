@@ -3,6 +3,7 @@
 //   - /api/health is the only health endpoint (no api/habits/health.mjs, no HABITS_HEALTH_SECRET in api/ or assets/)
 //   - .github/workflows/ops-watch.yml (the uptime and digest workflow): both schedules, the digest job's `if:`, and
 //     the Supabase health URL with ?apikey=
+//   - docs/ops.md documents every alert key, and names error_spike's floor (c_spike_floor) with the migration's value
 // Run: node tests/ops/config.test.js
 "use strict";
 const fs = require("fs");
@@ -60,6 +61,14 @@ console.log("docs/ops.md alert keys and reasons");
   ok(fromSql.length >= 5 && fromJs.length >= 4, "found the alert keys and reasons in the ops migration and api/health.mjs (" + keys.join(", ") + ")");
   for (const k of keys) ok(doc.includes("`" + k + "`"), "docs/ops.md documents `" + k + "`");
   ok(!/client_errors_spike/.test(doc), "docs/ops.md does not use the old name client_errors_spike");
+  // error_spike's floor is one named constant in the migration, and docs/ops.md names it with its current value.
+  const floors = [...mig.matchAll(/\bc_spike_floor\s+constant\s+integer\s*:=\s*(\d+)\s*;/g)].map((m) => Number(m[1]));
+  ok(floors.length === 1, "the ops migration declares c_spike_floor exactly once (" + floors.join(", ") + ")");
+  ok(/v_err_1h\s*>=\s*c_spike_floor\b/.test(mig) && !/v_err_1h\s*>=\s*\d/.test(mig), "error_spike compares against c_spike_floor, not a bare number");
+  const floor = floors[0];
+  ok(floor > 0 && doc.includes("`c_spike_floor`") && new RegExp("`c_spike_floor`[^\\n]*\\b" + floor + "\\b").test(doc),
+    "docs/ops.md names `c_spike_floor` with its current value from the migration (" + floor + ")");
+  ok(!/floor of 50|at least 50 (client )?errors|at least 50 in an hour/i.test(doc), "docs/ops.md no longer gives the old floor of 50");
 }
 
 // ===== error reports are disclosed: draft privacy page, data inventory, production gate =====

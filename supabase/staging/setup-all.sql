@@ -1320,8 +1320,12 @@ end $$;
 --                   (skipped where cron.job or that job does not exist: push Track A has no dispatch job)
 --   backlog         more than 50 reminders pending for over 10 minutes
 --   failed_sends    more than 20 failed sends in the last hour
---   error_spike     at least 50 browser errors in the last hour AND more than 10x the 7-day hourly median (the floor
---                   keeps a handful of forged reports from opening an incident)
+--   error_spike     at least c_spike_floor (20) browser errors in the last hour AND more than 10x the 7-day hourly
+--                   median. The floor is noise control for when the median is 0: monitor.js sends at most 5 reports per
+--                   page load, so 20 means at least four separate broken page loads in an hour. It is not a security
+--                   control (forged reports can pass any floor). To change it: edit c_spike_floor below before
+--                   launch; after launch, a follow-up migration with `create or replace function ops.ops_signals()`
+--                   (docs/ops.md section 4).
 create or replace function ops.ops_signals()
 returns jsonb
 language plpgsql
@@ -1330,6 +1334,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  c_spike_floor constant integer := 20;   -- error_spike's minimum hourly count (see above and docs/ops.md section 4)
   v_has_cron boolean := to_regclass('cron.job') is not null;
   v_has_dispatch boolean := to_regclass('public.habit_dispatch') is not null;
   v_has_net boolean := to_regclass('net._http_response') is not null;
@@ -1382,7 +1387,7 @@ begin
   end if;
   if coalesce(v_backlog, 0) > 50 then v_firing := v_firing || 'backlog'::text; end if;
   if coalesce(v_failed, 0) > 20 then v_firing := v_firing || 'failed_sends'::text; end if;
-  if v_err_1h >= 50 and v_err_1h > 10 * greatest(v_median, 1) then v_firing := v_firing || 'error_spike'::text; end if;
+  if v_err_1h >= c_spike_floor and v_err_1h > 10 * greatest(v_median, 1) then v_firing := v_firing || 'error_spike'::text; end if;
 
   return jsonb_build_object(
     'scheduler_age_s', v_age,

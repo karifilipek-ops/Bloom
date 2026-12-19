@@ -93,14 +93,17 @@ select t_ok(ops.ops_check() = '{"closed": [], "firing": [], "opened": []}'::json
 select t_ok((public.ops_health()->>'dispatch_backlog') is null and (public.ops_health()->>'net_http_errors_1h') is null and (public.ops_health()->>'ops_check_job') is null,
   '(d) ops_health reports null for the missing sources');
 insert into ops.error_counts (bucket, errors) values (date_trunc('minute', now()), 11);
-select t_ok(ops.ops_check()->'opened' = '[]' and t_alerts() = '', '(d) 11 errors in an hour with a quiet week: below the floor of 50, no error_spike (a few forged reports cannot open it)');
-update ops.error_counts set errors = 49 where bucket = date_trunc('minute', now());
-select t_ok(ops.ops_check()->'opened' = '[]' and t_alerts() = '', '(d) 49 errors in an hour with a quiet week: still no error_spike');
-update ops.error_counts set errors = 50 where bucket = date_trunc('minute', now());
-select t_ok(ops.ops_check()->'opened' = '["error_spike"]' and t_alerts() = 'error_spike', '(d) 50 errors in an hour with a quiet week: error_spike opens');
+select t_ok(ops.ops_check()->'opened' = '[]' and t_alerts() = '', '(d) 11 errors in an hour with a quiet week: below the floor (c_spike_floor = 20), no error_spike');
+update ops.error_counts set errors = 19 where bucket = date_trunc('minute', now());
+select t_ok(ops.ops_check()->'opened' = '[]' and t_alerts() = '', '(d) 19 errors in an hour with a quiet week: one under the floor, no error_spike');
+update ops.error_counts set errors = 20 where bucket = date_trunc('minute', now());
+select t_ok(ops.ops_check()->'opened' = '["error_spike"]' and t_alerts() = 'error_spike', '(d) 20 errors in an hour with a quiet week: at the floor, error_spike opens');
 select t_ok(ops.ops_check()->'opened' = '[]' and (select count(*) from ops.alerts) = 1, '(d) a second check does not open a duplicate');
 insert into ops.error_counts (bucket, errors) select date_trunc('hour', now()) - g * interval '1 hour', 20 from generate_series(1, 168) g;
-select t_ok(ops.ops_check()->'closed' = '["error_spike"]' and t_alerts() = '', '(d) with a 7-day hourly median of 20, 50 errors is no spike (not over 10x): the alert closes');
+update ops.error_counts set errors = 50 where bucket = date_trunc('minute', now());
+select t_ok(ops.ops_check()->'closed' = '["error_spike"]' and t_alerts() = '', '(d) with a 7-day hourly median of 20, 50 errors (over the floor) is no spike (not over 10x): the alert closes');
+update ops.error_counts set errors = 200 where bucket = date_trunc('minute', now());
+select t_ok(ops.ops_check()->'opened' = '[]' and t_alerts() = '', '(d) 200 errors against a median of 20 (exactly 10x, not over): still no error_spike');
 update ops.error_counts set errors = 201 where bucket = date_trunc('minute', now());
 select t_ok(ops.ops_check()->'opened' = '["error_spike"]', '(d) 201 errors against a median of 20 (over 10x): error_spike opens again');
 delete from ops.error_counts; select ops.ops_check();
