@@ -53,6 +53,26 @@ async function toastWithin(p, ms) {
       await ctx.close();
     }
 
+    console.log("1c. Deleting a whole date while Storage fails 3 times: every file of the date is queued, none dropped");
+    {
+      const { ctx, p, db, errors } = await H.open(b, SEED);
+      const all = db.tables.progress_photos.flatMap((x) => [x.path, x.thumb_path]);
+      await db.idle(); const mark = db.log.length;
+      db.failNext["storage-delete"] = 3;
+      await p.click('[data-act="menu"]'); await sleep(200);
+      await p.click('[data-act="m-del-session"]'); await sleep(200);
+      await p.click('[data-act="del-yes"]');
+      ok((await toastWithin(p, 1500)) >= 0, "whole date: the toast says 'Deleted.'");
+      await sleep(5200); await db.idle();
+      const q = await queue(p);
+      ok(deletes(db, mark) === 3 && Array.isArray(q) && q.length === all.length && all.every((x) => q.includes(x)) && db.tables.progress_photos.length === 0,
+        "whole date: 3 remove attempts, then all " + all.length + " paths of the date are queued (" + deletes(db, mark) + " tries, " + JSON.stringify(q) + ")");
+      await p.reload(); await sleep(2500); await db.idle();
+      ok((await queue(p)) === null && all.every((x) => !db.files[x]), "whole date: the next load removes them and clears the queue");
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
+
     console.log("1b. Leaving the page while a remove is still being retried queues its paths");
     {
       const { ctx, p, db, errors } = await H.open(b, SEED);
@@ -157,6 +177,26 @@ async function toastWithin(p, ms) {
       await db.idle();
       const row = db.tables.progress_photos.find((x) => x.angle === "front");
       ok(r2 === "saved" && row.mask_path && db.files[row.mask_path], "when the update works the mask stays and the row names it");
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
+
+    console.log("5b. A mask whose row update fails, while Storage also fails to remove it: retried, then queued");
+    {
+      const db = H.seed(SEED);
+      const { ctx, p, errors } = await H.open(b, Object.assign({ db }, SEED));
+      await ctx.route("**/assets/js/photo-camera.js", (r) => r.fulfill({ contentType: "application/javascript", body: "window.BMCamera = { open: function (o) { window.__cam = o; } };" }));
+      await ctx.route("**/assets/js/photo-silhouette.js", (r) => r.fulfill({ contentType: "application/javascript", body: "" }));
+      await p.click('[data-act="add"]'); await sleep(300); await p.click('[data-act="camera"]'); await sleep(800);
+      await db.idle(); const mark = db.log.length;
+      db.failNext.progress_photos = 1; db.failNext["storage-delete"] = 3;
+      const r = await p.evaluate(() => window.__cam.previous("front").then((prev) => window.__cam.saveMask(prev.photo, new Blob([new Uint8Array([137, 80, 78, 71])], { type: "image/png" })).then(() => "saved", () => "failed")));
+      await sleep(5200); await db.idle();
+      const masks = Object.keys(db.files).filter((k) => /_m\.png$/.test(k)), q = await queue(p);
+      ok(r === "failed" && masks.length === 1 && deletes(db, mark) === 3 && JSON.stringify(q) === JSON.stringify(masks),
+        "mask: removing the unnamed mask was tried 3 times, then its path is queued (" + deletes(db, mark) + " tries, " + JSON.stringify(q) + ")");
+      await p.reload(); await sleep(2500); await db.idle();
+      ok((await queue(p)) === null && !Object.keys(db.files).some((k) => /_m\.png$/.test(k)), "mask: the next load removes it and clears the queue");
       ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close();
     }
