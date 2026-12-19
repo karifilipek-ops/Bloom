@@ -1,8 +1,8 @@
 // Progress photos under its real response headers (F4): the page is served by tests/serve-vercel.js, which sends the
 // vercel.json headers (python's http.server sends none), so the enforced Content-Security-Policy applies. An init
 // script registers a capturing securitypolicyviolation listener before any page script runs, and every flow (the
-// viewer, compare, the upload sheet, the camera, the invite screen, the invite error and its Retry, the page's own
-// 'Try again') must end with 0 violations and no report POSTed to /api/monitor/csp. Analytics follows the recorded
+// viewer, compare, the upload sheet, the camera, the invite screen, the invite error and its Retry, the 'Before your
+// first photo' consent sheet with a consent_required retry, withdrawing photo consent, the page's own 'Try again') must end with 0 violations and no report POSTed to /api/monitor/csp. Analytics follows the recorded
 // D21 decision (tests/decisions.json): under A, no /ingest request and no window.posthog.
 // The fake Supabase project (https://stagingtestref.supabase.co) is routed by Playwright; the camera is Chromium's.
 //   BASE=http://localhost:8765 node tests/photos-csp.browser.js
@@ -166,6 +166,33 @@ const WATCH = () => {
     await p.click('[data-act="up-retry"]');
     ok(await until(async () => (await states(p))[0] === "saved", 10000), "invite error: Retry saves the photo");
     await verify("invite error and Retry", p, st);
+    await ctx.close(); }
+
+  { // the 'Before your first photo' sheet (F10): no consent rows, Upload > the sheet > tick > Continue > the picker,
+    // then a save refused with consent_required reopens it and the upload retries
+    const db = H.seed({ sessions: [[H.D60, "s0"]], photos: [["s0", "front", "fig0.jpg"]], dbOpts: { consent: false } });
+    const { ctx, p, st, errors } = await openPage({ db });
+    await openUpload(p);
+    ok(await until(async () => !!(await p.$("dialog.pp-consent[open]"))), "consent sheet: Upload with no consent rows opens 'Before your first photo'");
+    await p.check("dialog.pp-consent input[name=pp-consent-age]"); await p.click('dialog.pp-consent [data-act="c-yes"]');
+    ok(await until(async () => !(await p.$("dialog.pp-consent[open]")) && !!(await p.$("dialog.pp-sheet[open] input[data-files]"))), "consent sheet: Continue saves consent and opens the picker");
+    await pick(p, [file("fig2.jpg")]);
+    await p.fill("input[name=up-date]", H.iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+    db.tables.health_consents = [];
+    await p.click('[data-act="up-save"]');
+    ok(await until(async () => !!(await p.$("dialog.pp-consent[open] .pp-chealth"))), "consent sheet: a save refused with consent_required reopens it with the health paragraph");
+    await p.check("dialog.pp-consent input[name=pp-consent-age]"); await p.click('dialog.pp-consent [data-act="c-yes"]');
+    ok(await until(async () => (await states(p))[0] === "saved", 10000), "consent sheet: after Continue the upload retries and saves");
+    await verify("consent sheet", p, st);
+    ok(!errors.length, "consent sheet: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  { // withdrawing photo consent (F10): the confirm sheet, the rpc and the wipe, then the empty state
+    const { ctx, p, st, errors } = await openPage();
+    await p.click('[data-act="withdraw"]'); await sleep(300); await p.click('[data-act="w-yes"]');
+    ok(await until(async () => !!(await p.$(".pp-empty"))), "withdraw: confirming withdraws photo consent and shows the empty state");
+    await verify("withdraw", p, st);
+    ok(!errors.length, "withdraw: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
   { // the page couldn't load its photos: 'Try again' loads them

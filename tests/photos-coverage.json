@@ -1902,6 +1902,196 @@
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
       }
     ],
+    "F10.3": [
+      {
+        "suite": "photos-unit",
+        "name": "photos.js defines no CONSENT_VERSION or other version or age constant"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photos.js never spells out the policy version"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "it reads BMLegal.POLICY_VERSION and BMLegal.PHOTOS_MIN_AGE"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "progress-photos/index.html loads legal.js before photos.js"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the checkbox reads 'I'm <BMLegal.PHOTOS_MIN_AGE> or older, and I agree to Bodymath storing my progress photos.'"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue: one health_consents and one photo_consents row, both version BMLegal.POLICY_VERSION"
+      }
+    ],
+    "F10.4": [
+      {
+        "suite": "photos-consent",
+        "name": "'Upload photos' with no consent rows shows exactly one sheet, 'Before your first photo', and no picker yet"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the sheet starts with the health paragraph and its 'Health data policy' link"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "then the photo notice"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "it links 'How photos are stored' to /privacy/#photos"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the dialog is labelled by its title and focus moved into it"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "Continue is disabled until the box is ticked"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the health row was written before the photo row"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the profiles table is unchanged and never written"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "no XP check and no '+XP' toast"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the photo saves with no second prompt (the sheet opened once in all)"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after a reload no sheet: the picker opens straight away"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "'Not now' writes nothing"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "Escape closes it the same way, writing nothing"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the sheet shows without the health paragraph"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "Continue writes only photo_consents"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "older-version rows: the sheet shows again before the next upload, with the health paragraph"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue the rows hold POLICY_VERSION, one row per account"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue the camera opens"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "consent sheet: 0 CSP violations"
+      }
+    ],
+    "F10.5": [
+      {
+        "suite": "photos-consent",
+        "name": "the save call answers consent_required and the sheet opens"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the rows were read again: the sheet includes the health paragraph"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the attempt's uploaded files were removed (Storage holds only the photos saved before)"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the photo is still queued, not failed"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue the upload retries by itself and saves"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "one new photo row, the health row back with POLICY_VERSION, and exactly two save calls"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "consent sheet: after Continue the upload retries and saves"
+      }
+    ],
+    "F10.6": [
+      {
+        "suite": "photos-consent",
+        "name": "window.BMPhotos.withdrawConsent is the reusable function (for Settings)"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "'Withdraw photo consent' asks first: 'This deletes all your progress photos and can't be undone.'"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "0 dates, 0 photos, 0 photo consent rows and 0 files under the account"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "through rpc withdraw_photo_consent, then POST /api/photos/wipe"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the page shows the empty state"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the rows are gone and bm.photos.pendingRemove.<uid> holds every file path"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the next load removes the files and clears the queue"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the sheet says nothing was removed, and nothing was"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "withdraw: 0 CSP violations"
+      }
+    ],
+    "F10.7": [
+      {
+        "suite": "photos-consent",
+        "name": "the footer: 'Private to your account. Never used for analytics or ads. How photos are stored · Back to your profile' (no 'Only you can see these')"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "its links go to /privacy/#photos and /profile/"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "'Download all photos' is still there"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the measurements sheet says 'Private to your account. Never used for analytics or ads.' under its links"
+      }
+    ],
     "F11.3": [
       {
         "suite": "photos-focus",
