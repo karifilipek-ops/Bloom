@@ -4,9 +4,9 @@
 // trip script; the Tiny V4 calculators block (byte for byte main's: the pinned md5, and origin/main's own block where
 // this checkout has main's history) and the 1RM sprite; the home page's stylesheets and "choose a tool" heading; the
 // pinned Playwright (and the other exact test pins: axe-core, path-to-regexp); the vercel.json routes (the old-alias
-// redirect first, the widened live-host rules, the /habits redirects, and 37 or 38 entries at the merge commit itself);
-// and the weight tile icon. The page behaviour itself is checked in tests/site-trips.browser.js.
-// Run: node tests/merge-guard.test.js
+// redirect first, the widened live-host rules until the launch flip removes them, the /habits redirects or Habits'
+// launch /habits/demo ones, and 37 or 38 entries at the merge commit itself); and the weight tile icon. The page
+// behaviour itself is checked in tests/site-trips.browser.js. Run: node tests/merge-guard.test.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f));
 let pass = 0, fail = 0;
@@ -24,6 +24,7 @@ const TINY_V4_MD5 = "cb7ed71bc61516756a3abb10dcbecb0e";
 // git blob id of assets/icons/weight.png (decision D5: keep this one).
 const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
+const HOSTS = ["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"];
 
 console.log("- handoff.js (Option A)");
 const handoff = read("assets/js/handoff.js").toString();
@@ -100,14 +101,39 @@ const v = JSON.parse(read("vercel.json"));
 const r0 = (v.redirects || [])[0] || {};
 ok(r0.source === "/:path(.*)" && r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true &&
   JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: "trainbloom-calculators.vercel.app" }]), "the first redirect sends the old alias to www.bodymath.io");
+// The 8 profile and tracker host rules keep the member pages off the three public hosts (main's widened host value)
+// while accounts are off (layout.js ACCOUNTS_LIVE false): all 8 must be there. The launch flip (runbook Phase 7) turns
+// accounts on and removes them; from then on any that remain must still carry the widened value, and gone passes.
+const sw = layoutText.match(/\b(?:var|let|const)\s+ACCOUNTS_LIVE\s*=\s*(?:true|false)\s*;/g) || [];
+ok(sw.length === 1, "layout.js has one accounts launch switch (ACCOUNTS_LIVE = true or false)");
+const accountsLive = sw.length === 1 && /=\s*true/.test(sw[0]);
 const memberRules = [].concat(v.redirects || [], v.rewrites || [], v.headers || []).filter((x) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(x.source) && (x.has || []).some((h) => h.type === "host"));
-ok(memberRules.length === 8, `the 8 profile and tracker host rules are there (${memberRules.length})`);
+if (!accountsLive) ok(memberRules.length === 8, `accounts off: the 8 profile and tracker host rules are there (${memberRules.length})`);
+else console.log(`  (accounts on, after the launch flip: ${memberRules.length} of the 8 profile and tracker host rules left; gone passes)`);
 ok(memberRules.every((x) => x.has.every((h) => h.type !== "host" || h.value === LIVE_HOSTS)), "each covers bodymath.io, www and the old alias");
-const habits = (v.redirects || []).filter((x) => /^\/habits/.test(x.source));
-["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"].forEach((h) =>
-  ok(habits.filter((x) => (x.has || []).some((y) => y.type === "host" && y.value === h)).length === 2, `/habits and /habits/* redirect on ${h}`));
-const entries = ["headers", "rewrites", "redirects"].reduce((n, k) => n + (v[k] || []).length, 0);
-ok(entries >= 38, `vercel.json keeps at least the ${38} entries it had after the merge (${entries})`);
+// /habits on the three public hosts, in the strict route patterns (X1: "/habits/:path(.*)", which also covers the
+// addresses ending in /). Until Habits' launch deploy, /habits and /habits/* redirect home; that deploy (H7, BM_XP_ON)
+// removes those six (two per host), and /habits/demo and /habits/demo/* -> /habits/ stay (they are there before the
+// launch too, on one rule for all three hosts). One of the two complete sets, the same on every host. A rule's host
+// condition is matched the way Vercel applies it (an anchored regex), so the shared demo rules count on each host.
+// tests/launch-switch.test.mjs section 4 checks the same rules against BM_XP_ON, address by address.
+const hostHolds = (x, h) => (x.has || []).some((y) => y.type === "host") && (x.has || []).every((y) => y.type === "host" && new RegExp("^(?:" + y.value + ")$").test(h));
+const habitsSet = (h) => (v.redirects || []).filter((x) => /^\/habits/.test(x.source) && hostHolds(x, h))
+  .map((x) => x.source + " -> " + x.destination).sort().join(", ");
+const DEMO = ["/habits/demo -> /habits/", "/habits/demo/:path(.*) -> /habits/"];
+const BEFORE = ["/habits -> /", "/habits/:path(.*) -> /"].concat(DEMO).sort().join(", "), AFTER = DEMO.slice().sort().join(", ");
+const habitsState = [BEFORE, AFTER].find((set) => habitsSet(HOSTS[0]) === set) || [BEFORE, AFTER].find((set) => HOSTS.some((h) => habitsSet(h) === set)) || null;
+HOSTS.forEach((h) => {
+  const got = habitsSet(h), what = habitsState === BEFORE ? `/habits and /habits/* redirect home, and /habits/demo and /habits/demo/* go to /habits/, on ${h}`
+    : habitsState === AFTER ? `Habits' launch redirects (only /habits/demo and /habits/demo/* to /habits/) on ${h}`
+    : `/habits and /habits/* redirect home (with /habits/demo and /habits/demo/* to /habits/), or only Habits' launch redirects (/habits/demo and /habits/demo/* to /habits/), on ${h}`;
+  ok(habitsState !== null && got === habitsState, what + (got === habitsState ? "" : ` (found: ${got || "none"})`));
+});
+// The merge left 38 entries. Since then they only grew, except for the member rules the launch flip removes and the six
+// /habits home redirects (two per public host, all there at the merge) that Habits' launch deploy removes.
+const habitsGone = habitsState === AFTER ? 2 * HOSTS.length : 0;
+const entries = ["headers", "rewrites", "redirects"].reduce((n, k) => n + (v[k] || []).length, 0), least = 38 - (accountsLive ? 8 - Math.min(8, memberRules.length) : 0) - habitsGone;
+ok(entries >= least, `vercel.json keeps at least the ${least} entries it should have after the merge${accountsLive ? ", less the member rules the launch flip removed" : ""}${habitsGone ? ", less the " + habitsGone + " /habits home redirects Habits' launch removed" : ""} (${entries})`);
 
 console.log("- assets");
 const png = read("assets/icons/weight.png");
