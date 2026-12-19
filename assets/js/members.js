@@ -96,6 +96,7 @@
   var HABITS_OK_MS = 5 * 60 * 1000;
   var habitsAsk = {};                                    // uid -> {p, at}: the answer habitsAllowed shares in this tab
   var habitsData = {};                                   // uid -> true when habit_me (no access) says habit rows remain (has_data)
+  var habitsUnknown = {};                                // uid -> true when habit_me failed (an error or no answer): access unknown
   function habitsAllowed(A) {
     if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
     var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
@@ -109,9 +110,11 @@
     var p = A.client().then(function (cl) { return cl.rpc("habit_me"); }).then(function (r) {
       var ok = !!(r && !r.error && r.data && r.data.access === true);
       habitsData[uid] = !!(r && !r.error && r.data && r.data.has_data === true);   // only a server that sends has_data
+      // an error is not a no, except a server without habit_me (404: no Habits there)
+      habitsUnknown[uid] = !r || (!!r.error && r.status !== 404 && r.error.code !== "PGRST202");
       try { if (ok) sessionStorage.setItem(key, JSON.stringify({ ok: true, at: Date.now() })); else sessionStorage.removeItem(key); } catch (e) {}
       return ok;
-    }, function () { return false; });
+    }, function () { habitsUnknown[uid] = true; return false; });
     habitsAsk[uid] = { p: p, at: t };
     return p;
   }
@@ -736,7 +739,9 @@
   function deleteWarning(A) {
     var habits = new Promise(function (res) {
       var t = setTimeout(function () { res(true); }, 2000);
-      habitsAllowed(A).then(function (ok) { clearTimeout(t); res(!!ok || !!(A && A.user && A.user() && habitsData[A.user().id])); }, function () { clearTimeout(t); res(true); });
+      // C31: never leave anything out. Habits are listed when allowed, when rows remain (has_data), and whenever the
+      // answer is unknown: no answer in 2 s, or habit_me failed
+      habitsAllowed(A).then(function (ok) { var u = A && A.user && A.user() ? A.user().id : null; clearTimeout(t); res(!!ok || !!(u && (habitsData[u] || habitsUnknown[u]))); }, function () { clearTimeout(t); res(true); });
     });
     return habits.then(function (h) {
       var items = ["saved results", "weigh-ins with their notes and tags", "your goals"];

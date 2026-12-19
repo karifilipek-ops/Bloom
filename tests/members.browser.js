@@ -1258,6 +1258,24 @@ const dbRules = { weight_log: (row, op) => {
       ok(/habits, check-ins and XP/.test(html) && took >= 1500 && took < 3500, "deleteWarning: no Habits answer within 2 s lists Habits anyway (" + took + " ms)");
       await m.ctx.close();
     }
+    {
+      // (C31) habit_me answers with an error, or the request fails outright: the answer is unknown, so the warning lists
+      // Habits (as on a timeout) for an account that isn't a tester; a server without habit_me (404) still leaves it out
+      const failedMe = async (how) => {
+        const m = await member(b, { seed: "established", tester: false, reduced: true }); const p = m.page;
+        if (how === "error") m.setRpcFail("habit_me", 99, 503);
+        if (how === "abort") await p.route("**/rest/v1/rpc/habit_me", (r) => r.abort("connectionreset"));
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(1500);
+        const html = await p.evaluate(() => BMMembers.deleteWarning(BMAuth));
+        const errs = m.errors.slice(); await m.ctx.close(); return { html, errs };
+      };
+      let w = await failedMe("error");
+      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers 503: the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      w = await failedMe("abort");
+      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: the habit_me request fails (no answer): the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      w = await failedMe("none");
+      ok(!/habits/i.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers no access: Habits left out, as before (" + w.html.slice(64, 220) + ")");
+    }
 
     // b) every failure says what is true, re-enables the button and reports the stage; trying again finishes the job
     {
