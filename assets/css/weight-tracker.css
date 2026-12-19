@@ -67,6 +67,9 @@
 /* goal */
 .wt-goalbig { margin: 0; font-family: var(--pixel); font-size: 22px; line-height: 1.15; color: var(--text); }
 .wt-goalbig.wt-toward { color: #1d1b2e; }
+/* W11 (A3g): the site's pixel check (day.css, the selected-toggle check), before "Goal reached" and "inside your range" */
+.wt-check { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -1px; border-radius: 6px;
+  background: var(--accent, #bcb2f6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 10px no-repeat; }
 .wt-bar { height: 14px; margin-top: 10px; background: var(--tabs, #e3e6f4); border: 2px solid var(--text); border-radius: 8px; overflow: hidden; }
 .wt-bar i { display: block; height: 100%; background: var(--accent); }
 .wt-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
