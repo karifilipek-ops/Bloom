@@ -1851,6 +1851,9 @@ const dbRules = { weight_log: (row, op) => {
       else {
         const href = n ? await row.getAttribute("href") : null;
         ok(n === 1 && inData && href === "/progress-photos/", "Settings, " + what + ": a 'Withdraw photo consent' row under Your data, linking /progress-photos/ (" + n + ", " + href + ")");
+        // the photos page asks photo_usage once its list loads (F5); members-harness.js keeps no photo routes (F12), so
+        // this case answers it here: none used, with tests/fake-supabase.js's limits
+        if (!stub) await p.route("**/rest/v1/rpc/photo_usage", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sessions: 0, files: 0, bytes: 0, limits: { sessions: 1100, files: 10000, bytes: 5368709120 } }) }));
         if (n) { await row.click(); await sleep(900); }
         const at = new URL(p.url()).pathname, calls = await p.evaluate(() => window.__wd || null).catch(() => null);
         if (stub) ok(at === "/profile/" && JSON.stringify(calls) === "[true]", "Settings, " + what + ": the row calls BMPhotos.withdrawConsent(BMAuth) once and stays on the page (" + at + ", " + JSON.stringify(calls) + ")");
