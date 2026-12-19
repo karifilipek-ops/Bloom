@@ -1381,7 +1381,7 @@
   // camera, or nowhere yet): BMProfile.keepFocus (C25)
   function render() { P.keepFocus(root, draw); }
   function draw() {
-    if (!A || !A.enabled || !A.staging) { root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p><p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
+    if (!A || !A.enabled || !A.staging) { root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p></div>'; return; }   // the header's "Back to all tools" is the way back
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to see your progress photos");
     if (S.state === "invite" && window.BMMembers) return window.BMMembers.inviteOnly(root);   // no longer in the members beta

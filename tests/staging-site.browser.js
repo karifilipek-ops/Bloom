@@ -239,6 +239,17 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(!(await page.$(".pf-more2")), name + ": no measurement or photo buttons on the profile");
     await page.goto(host + "/progress-photos/"); await sleep(1500);
     ok(/aren.t available yet/.test(await text(page, "#photos")) && !reqs.length, name + ": progress photos say not available, still no Supabase request");
+    // A18: one way back on the not-available pages, the header's "Back to all tools" (no second "See the calculators" link)
+    const wayBack = (root) => page.evaluate((r) => ({ links: [...document.querySelectorAll(r + " a")].map((a) => a.textContent.trim()),
+      back: [...document.querySelectorAll(".site-header a.alltools")].filter((a) => a.getAttribute("href") === "/" && a.offsetParent && /Back to all tools/.test(a.textContent)).length }), root);
+    let wb = await wayBack("#photos");
+    ok(!wb.links.length, name + ": progress photos, not available: no on-page 'See the calculators' link" + (wb.links.length ? " (" + wb.links.join(", ") + ")" : ""));
+    ok(wb.back === 1, name + ": progress photos, not available: the header's 'Back to all tools' button is there");
+    await page.goto(host + "/trending-weight-tracker/"); await sleep(1500);
+    ok(/isn.t available yet/.test(await text(page, "#tracker")) && !reqs.length, name + ": the weight tracker says not available, still no Supabase request");
+    wb = await wayBack("#tracker");
+    ok(!wb.links.length, name + ": weight tracker, not available: no on-page 'See the calculators' link" + (wb.links.length ? " (" + wb.links.join(", ") + ")" : ""));
+    ok(wb.back === 1, name + ": weight tracker, not available: the header's 'Back to all tools' button is there");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 

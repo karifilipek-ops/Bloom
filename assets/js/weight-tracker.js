@@ -70,7 +70,7 @@
   // ---------- page ----------
   function render() {
     if (!A || !A.enabled) {
-      root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
+      root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + "</p></div>";   // the header's "Back to all tools" is the way back
       return;
     }
     LAND = S.mode === "local" && !S.entries.length;
