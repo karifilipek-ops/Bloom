@@ -13,12 +13,19 @@ const HOSTS = {
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A signed-in session for the production project, stored the way supabase-js stores it.
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+const now = Math.floor(Date.now() / 1000), UID = "11111111-2222-3333-4444-555555555555";
+const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, exp: now + 3600, iat: now, role: "authenticated", aud: "authenticated" }) + ".sig",
+  refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600,
+  user: { id: UID, aud: "authenticated", role: "authenticated", email: "member@example.com", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } };
 
 async function setup(b) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const sb = [], errors = [];
-  // a stale override left in the browser by an older version of the site
-  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bm.accounts", "1"); sessionStorage.setItem("seeded", "1"); } } catch (e) {} });
+  // Left in the browser by an older version of the site: a stale override, and a production sign-in. A page that
+  // turned accounts on would use that session and contact production, so "zero Supabase requests" can fail.
+  await ctx.addInitScript((s) => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bm.accounts", "1"); localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } } catch (e) {} }, SESSION);
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, (route) => {
     const r = route.request();
     sb.push(r.method() + " " + r.url());
