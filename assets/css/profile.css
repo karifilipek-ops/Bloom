@@ -24,7 +24,7 @@
    right under the floor. Margins in % are of the room's width, so this holds at every size. */
 .pf-room { position: relative; width: 100%; max-width: 560px; overflow: hidden; }
 .pf-room-cv { display: block; width: 100%; aspect-ratio: 1 / 1; margin: -8.61% 0 -10.21%; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pf-room:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; border-radius: 16px; }
+.pf-room:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; border-radius: 16px; }
 .pf-room-msg { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; font-family: var(--vt); font-size: 18px; line-height: 1.1; color: var(--pf-ink); }
 .pf-room-msg:empty { display: none; }
 .pf-room-msg:not(:empty) { background: rgba(255,255,255,.88); border-radius: 8px; padding: 6px 8px; }
@@ -80,7 +80,7 @@
 .pf-inrow input, .pf-zap input, .pf-text { flex: 1; min-width: 0; box-sizing: border-box; font-family: var(--vt); font-size: 24px; padding: 8px 12px;
   color: var(--pf-ink); background: var(--paper, #fff); border: var(--pf-edge); border-radius: 10px; }
 .pf-inrow select { font-family: var(--vt); font-size: 22px; padding: 6px 10px; border: var(--pf-edge); border-radius: 10px; background: var(--paper, #fff); color: var(--pf-ink); }
-.pf-inrow input:focus, .pf-zap input:focus, .pf-text:focus, .pf-inrow select:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.pf-inrow input:focus, .pf-zap input:focus, .pf-text:focus, .pf-inrow select:focus { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 .pf-err { font-family: var(--vt); font-size: 19px; color: var(--pf-ink); margin: 10px 0 0; }
 
 /* sheets (history, log weight, delete account) */
@@ -98,7 +98,8 @@
 .pf-c { color: var(--ink-soft); white-space: nowrap; }                    /* ▲ ▼ stay one neutral colour */
 .pf-h2 { font-family: var(--vt); font-size: 16px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 .pf-del { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 8px; }
-.pf-del:hover, .pf-del:focus-visible { color: var(--text); border-color: var(--tile-edge); background: var(--lav-soft); outline: none; }
+.pf-del:hover, .pf-del:focus-visible { color: var(--text); border-color: var(--tile-edge); background: var(--lav-soft); }
+.pf-del:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 .pf-ask { background: var(--lav-soft); }
 .pf-ask p { margin: 0; font-family: var(--vt); font-size: 19px; line-height: 1.2; }
 .pf-ask .pf-btns { margin-top: 8px; }

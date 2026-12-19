@@ -23,7 +23,7 @@
 }
 .bm-google:hover { background: #f8f8fb; }
 .bm-google:active { background: #eef0f6; }
-.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 2px solid var(--accent, #bcb2f6); outline-offset: 2px; }
+.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 
 /* Account button, top right, shown only while signed in */
 .bm-acct { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 60; }
