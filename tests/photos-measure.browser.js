@@ -88,7 +88,7 @@ async function healthSheet(p) {
   { const ms = [{ kind: "arm", method: "flexed", side: "right", measured_on: iso(0), value: 16, unit: "in" }, { kind: "arm", method: "mid_relaxed", side: "left", measured_on: iso(4), value: 14.1, unit: "in" }];
     const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));
     const lt = await H.text(p, '[data-last="arm"]');
-    ok(/^This date already has an? upper arm reading .*\. Saving replaces it\.$/.test(lt), "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side (" + lt + ")");
+    ok(lt === "This date already has an upper arm reading taken a different way. Saving replaces it.", "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side (" + lt + ")");
     await p.click('[data-act="choose"]'); await p.check('input[name="ms-side"][value="left"]'); await p.click('.ms-sheet button.pf-log[data-act="back"]');
     await until(async () => /^Last: /.test(await H.text(p, '[data-last="arm"]')));
     ok(await H.text(p, '[data-last="arm"]') === "Last: 14.1 in · " + await dayOf(p, iso(4)), "another method: the left side shows its own last reading, not the right side's (" + await H.text(p, '[data-last="arm"]') + ")");

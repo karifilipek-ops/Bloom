@@ -24,7 +24,7 @@ body.habits *, body.habits *::before, body.habits *::after { box-sizing: border-
 body.habits button, body.habits input, body.habits select { font: inherit; color: inherit; }
 body.habits button { cursor: pointer; }
 body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offset: 2px; border-radius: 6px; }
-.hb-skip { position: absolute; left: -999px; top: 8px; background: var(--hb-surface); padding: 10px 14px; border-radius: 8px; z-index: 99; }
+.hb-skip { position: absolute; left: -999px; top: 8px; background: var(--hb-surface); padding: 10px 14px; border-radius: 8px; z-index: 99; min-height: 48px; display: inline-flex; align-items: center; }
 .hb-skip:focus { left: 12px; }
 .hb-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -34,11 +34,11 @@ body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offse
   padding: max(10px, env(safe-area-inset-top)) 72px 10px max(16px, env(safe-area-inset-left));
   min-height: 60px; background: var(--hb-surface); border-bottom: 1px solid var(--hb-line);
 }
-.hb-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--hb-text); font-family: var(--mono); font-size: 28px; line-height: 1; min-height: 44px; }
+.hb-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--hb-text); font-family: var(--mono); font-size: 28px; line-height: 1; min-height: 48px; }
 .hb-brand .io { color: var(--hb-soft); }
 .hb-test { font-family: var(--pixel); font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-primary); background: var(--hb-sel); border: 1px solid var(--hb-edge); border-radius: 6px; padding: 1px 7px 0; }
 .hb-topnav { display: none; margin-left: auto; gap: 28px; }
-.hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 44px; display: inline-flex; align-items: center; }
+.hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
 .hb-topnav a[aria-current] { color: var(--hb-text); font-weight: 600; }
 body.habits .bm-acct { position: fixed; top: max(11px, calc(env(safe-area-inset-top) + 1px)); right: max(16px, env(safe-area-inset-right)); z-index: 45; }
 body.habits .bm-acct-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hb-edge); font-family: var(--sans); font-size: 19px; font-weight: 600; color: var(--hb-primary); background: var(--hb-sel); border-color: var(--hb-edge); box-shadow: none; }
@@ -84,7 +84,7 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
   background: var(--hb-raised); color: var(--hb-primary); border: 1px solid var(--hb-edge); font-size: 20px; font-weight: 500; text-decoration: none; }
 .hb-btn2.wide { width: 100%; }
 .hb-btn2.danger { color: var(--hb-coral-ink); border-color: #E3B3AD; }
-.hb-link { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 4px; min-height: 44px; color: var(--hb-primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.hb-link { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 4px; min-height: 48px; color: var(--hb-primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .hb-add { width: 52px; height: 52px; flex: none; border-radius: 12px; border: 1px solid var(--hb-lav); background: #C9C2E2; color: var(--hb-text); box-shadow: 0 3px 0 var(--hb-lav); display: grid; place-items: center; }
 .hb-add:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--hb-lav); }
 .hb-icon-btn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border: 0; background: none; border-radius: 10px; color: var(--hb-soft); }
@@ -138,7 +138,7 @@ body.habits .hb-main:focus, body.habits .hb-main:focus-visible { outline: none; 
 .hb-row.done .hb-amt .hb-bar { background: #C3D8C1; }
 .hb-row.done .hb-amt .hb-bar i { background: var(--hb-done-ink); }
 .hb-rowact { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
-.hb-rowact .hb-link { min-height: 44px; font-size: 19px; }
+.hb-rowact .hb-link { min-height: 48px; font-size: 19px; }
 .hb-busy { opacity: .6; pointer-events: none; }
 /* check-offs, quick adds and weekly sessions stay tappable while a save is on its way: each tap joins the write queue,
    so they keep full opacity (and AA contrast); the row's aria-busy and its Saving… link carry the state */
@@ -154,7 +154,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-card { background: var(--hb-surface); border: 1px solid var(--hb-line); border-radius: var(--hb-r); padding: 20px; box-shadow: 0 2px 0 var(--hb-lip); }
 .hb-card + .hb-card { margin-top: 16px; }
 .hb-card h3 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 28px; line-height: 1.05; overflow-wrap: anywhere; }
-.hb-card h3 button { font: inherit; background: none; border: 0; padding: 8px 0; margin: -8px 0; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: transparent; }
+.hb-card h3 button { font: inherit; background: none; border: 0; padding: 10px 0; margin: -10px 0; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: transparent; }
 .hb-card h3 button:hover { text-decoration-color: currentColor; }
 .hb-sessions { display: flex; gap: 8px; margin: 14px 0 12px; flex-wrap: wrap; }
 .hb-sessions span { flex: 1 1 40px; max-width: 92px; min-height: 52px; border-radius: 10px; display: grid; place-items: center; background: var(--hb-sel); color: var(--hb-soft); font-size: 22px; border: 1px solid var(--hb-line); }
@@ -175,7 +175,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-fielderr { color: var(--hb-coral-ink); font-size: 18px; margin: 0; }
 .hb-help { color: var(--hb-soft); font-size: 18px; margin: 0; }
 .hb-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--hb-sel); flex-wrap: wrap; }
-.hb-seg button { flex: 1 1 0; min-width: 96px; min-height: 46px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--hb-text); font-size: 19px; padding: 0 8px; }
+.hb-seg button { flex: 1 1 0; min-width: 96px; min-height: 48px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--hb-text); font-size: 19px; padding: 0 8px; }
 .hb-seg button[aria-pressed="true"] { background: var(--hb-raised); border-color: #8E88A8; box-shadow: 0 2px 0 var(--hb-lip); font-weight: 500; }
 .hb-seg button[disabled] { color: #8E8A9C; cursor: not-allowed; }
 .hb-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -193,6 +193,8 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-switchrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
 .hb-switchrow label, .hb-switchrow .hb-label { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
 .hb-switch { position: relative; width: 68px; height: 44px; flex: none; border-radius: 22px; border: 5px solid transparent; background: #B2ADC4; background-clip: padding-box; padding: 0; }
+/* a 72x48 hit area around the switch without changing how big it looks (H9) */
+.hb-switch::before { content: ""; position: absolute; top: -7px; right: -7px; bottom: -7px; left: -7px; }
 .hb-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #F8F7F3; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .hb-switch[aria-checked="true"] { background: var(--hb-primary); }
 .hb-switch[aria-checked="true"]::after { transform: translateX(24px); }
@@ -204,7 +206,7 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-preview { border-left: 3px solid var(--hb-coral); padding: 2px 0 2px 16px; }
 .hb-preview p { margin: 0; }
 .hb-preview .hb-eyebrow { margin-bottom: 4px; }
-.hb-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.hb-details summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; }
 .hb-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .hb-swatches button { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--hb-line); display: grid; place-items: center; padding: 0; }
 .hb-swatches button[aria-pressed="true"] { border-color: var(--hb-primary); box-shadow: 0 0 0 2px var(--hb-primary); }
@@ -362,7 +364,15 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-cell.missed, .hb-cell.not_met { background: var(--hb-missed); color: var(--hb-missed-ink); border: 1.5px solid var(--hb-missed-edge); }
 .hb-cell.skipped, .hb-cell.paused { background: #fff; color: var(--hb-muted); border: 1.5px dashed var(--hb-lav); }
 .hb-cell.pending, .hb-cell.in_progress { background: #fff; color: var(--hb-primary); border: 1.5px dashed var(--hb-primary); }
+/* text in a week that's under way or missed: Midnight Ink on white, Dusk Ink on the pale wash (both pass AA; the purple
+   and Haze they had didn't, H9) */
+.hb-cell.in_progress { color: var(--hb-ink); }
+.hb-cell.not_met { color: var(--hb-soft); }
 .hb-cell.off, .hb-cell.none, .hb-cell.inactive, .hb-cell.future { background: transparent; color: #9a9eba; border: 1px solid var(--hb-line); }
+/* a day off's '·' in Haze (the pale #9a9eba is 2.2:1 on the card) and a weekly goal's open session numbers in Dusk
+   Ink (Haze is 4.2:1 on their pale wash): existing ink tokens, at AA (H9) */
+.hb-cell.off { color: var(--hb-muted); }
+.hb-sessions span:not(.on) { color: var(--hb-soft); }
 
 /* forms */
 .hb-input, .hb-select, .hb-time { border: 2px solid var(--hb-ink); background: #fff; }
@@ -479,6 +489,9 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-qbar i { height: 8px; }
 .hb-quest[aria-pressed="true"] { border: 2px solid var(--hb-ink); background: var(--hb-sel); box-shadow: 0 3px 0 var(--hb-lip); }
 .hb-quest.archived { opacity: .7; }
+/* the quest line in Dusk Ink (Haze fails on the lilac of the open quest); faded archived rows keep Midnight Ink so it still passes (H9) */
+.hb-qname small { color: var(--hb-soft); }
+.hb-quest.archived .hb-qname small { color: var(--hb-ink); }
 
 /* the open quest */
 .hb-quest-open { margin-top: 22px; scroll-margin-top: 76px; }
@@ -648,7 +661,7 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-rwname { min-width: 0; font-size: 20px; line-height: 1.15; color: var(--hb-ink); }
 .hb-rwname small { display: block; margin-top: 2px; font-size: 16px; color: var(--hb-muted); }
 .hb-rwok { width: 44px; height: 44px; display: grid; place-items: center; color: var(--hb-primary); }
-.hb-rw .hb-btn2 { min-height: 44px; padding: 0 14px; }
+.hb-rw .hb-btn2 { min-height: 48px; padding: 0 14px; }
 
 .hb-rw a.hb-btn2 { text-decoration: none; color: var(--hb-ink); }
 
@@ -663,3 +676,25 @@ html body .hb-h1 { font-size: var(--t-title); letter-spacing: var(--tr-title); f
 @media (min-width: 960px) { html body .hb-h1 { font-size: calc(var(--t-title) * 1.25); } }   /* desktop keeps a larger page title, as before */
 html body .hb-habitpanel .hb-h1 { font-size: var(--t-title); }
 html body .hb-sec h2 { font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); }
+
+/* ===== New Habits controls (H1, approval A10): delete, undo archive / start again, time zone row and card ===== */
+.hb-endacts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 0; }
+.hb-link.hb-danger { color: var(--hb-coral-ink); min-height: 48px; }
+.hb-delask, .hb-archcard, .hb-tzrow { margin-top: 16px; }
+.hb-delask .hb-btn2, .hb-delask .hb-link { min-height: 48px; }
+.hb-archcard .hb-h2 { margin: 0; }
+.hb-tzline { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hb-tzline p { margin: 0; font-size: 19px; }
+.hb-tzsel { width: 100%; margin: 8px 0 12px; }
+.hb-tzbtns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hb-tzbtns .hb-link { min-height: 48px; }
+.hb-tzcard { margin: 0 0 16px; }
+.hb-tzcard p { margin: 0; font-size: 19px; }
+.hb-toast button { min-height: 48px; padding: 0 14px; }   /* the toast's Undo (and Retry): a 48 px target */
+/* the export's open-in-browser line (H10, approval A10), above Copy link: DESIGN spacing step-2 */
+.hb-exportline { margin: 16px 0 0; }
+/* members layout (H2): toasts sit just above the tab bar, and above the Undo bar while it is up, so neither covers
+   the other; with the bar up, a row reached by keyboard or scrolled to is kept clear of it */
+body.hb-member .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 10px); }
+body.hb-member:has(.mb-hbundo) .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 76px); }
+html:has(body.hb-member .mb-hbundo) { scroll-padding-bottom: calc(var(--mb-tabs-real, 75px) + 76px); }

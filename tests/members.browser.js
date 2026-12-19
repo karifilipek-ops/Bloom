@@ -2,6 +2,7 @@
 // Synthetic data on an in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/members.browser.js
 const { chromium } = require("playwright");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const { member, SEEDS, R, day, BASE } = require("./members-harness");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -1466,5 +1467,6 @@ const dbRules = { weight_log: (row, op) => {
   }
 
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

@@ -75,6 +75,39 @@ async function measurements() {
   ok(db.tables.body_measurements.filter((x) => x.kind === "waist").length === 1 && db.tables.body_measurements.find((x) => x.kind === "waist").value === 31, "a null side is one value (nulls not distinct): the second waist reading of the day updates the first");
   r = await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "waist", side: null, measured_on: day(0), value: 32, unit: "in", method: "navel" }] });
   ok(r.status === 409 && r.json.code === "23505", "a plain insert of a second null-side waist reading that day is 409 23505");
+  r = await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "arm", side: "left", measured_on: day(-1), value: 14, unit: "in" }, { kind: "arm", side: "right", measured_on: day(-1), value: 14.5, unit: "in" }] });
+  ok(r.status === 201 && db.tables.body_measurements.filter((x) => x.measured_on === day(-1)).length === 2, "a plain insert of a left and a right reading of one kind and day stores both (side is part of the key)");
+  const n0 = db.tables.body_measurements.length;
+  r = await req(db, "POST", "/rest/v1/body_measurements?on_conflict=user_id,kind,measured_on", { headers: { prefer: "resolution=merge-duplicates" }, body: [{ kind: "arm", side: "left", measured_on: day(0), value: 9, unit: "in" }] });
+  ok(r.status === 400 && r.json.code === "42P10" && db.tables.body_measurements.length === n0 && db.tables.body_measurements.find((x) => x.side === "left" && x.measured_on === day(0)).value === 14,
+    "an upsert whose on_conflict names no unique key (user_id,kind,measured_on: side left out) answers 400 42P10 like Postgres, and writes nothing");
+  r = await req(db, "POST", "/rest/v1/body_measurements?on_conflict=measured_on,side,kind,user_id", { headers: { prefer: "resolution=merge-duplicates" }, body: [{ kind: "arm", side: "left", measured_on: day(0), value: 14.2, unit: "in" }] });
+  ok(r.status === 201 && db.tables.body_measurements.find((x) => x.side === "left" && x.measured_on === day(0)).value === 14.2, "the key's columns in another order still name it");
+
+  // the photo tables' keys, as the migration declares them: progress_photos (session_id, angle); progress_photo_sessions
+  // (user_id, taken_on) and (id, user_id)
+  db = F.makeDb();
+  const merge = { prefer: "resolution=merge-duplicates" };
+  r = await req(db, "POST", "/rest/v1/progress_photos?on_conflict=session_id,angle", { headers: merge, body: [{ session_id: "s1", angle: "front", path: U + "/a.jpg" }] });
+  const r2 = await req(db, "POST", "/rest/v1/progress_photos?on_conflict=session_id,angle", { headers: merge, body: [{ session_id: "s1", angle: "front", path: U + "/b.jpg" }] });
+  ok(r.status === 201 && r2.status === 201 && db.tables.progress_photos.length === 1 && db.tables.progress_photos[0].path === U + "/b.jpg", "progress_photos: an upsert on (session_id, angle), its real key, updates the one photo of that date and angle");
+  r = await req(db, "POST", "/rest/v1/progress_photos?on_conflict=user_id,session_id,angle", { headers: merge, body: [{ session_id: "s1", angle: "front", path: U + "/c.jpg" }] });
+  ok(r.status === 400 && r.json.code === "42P10" && db.tables.progress_photos[0].path === U + "/b.jpg", "progress_photos: (user_id, session_id, angle) is not one of its keys: 42P10, nothing written");
+  r = await req(db, "POST", "/rest/v1/progress_photos", { uid: B, body: [{ user_id: B, session_id: "s1", angle: "front", path: B + "/d.jpg" }] });
+  ok(r.status === 409 && r.json.code === "23505" && db.tables.progress_photos.length === 1, "progress_photos: a second row for the same session and angle is 409 23505 whoever inserts it (the key has no user_id)");
+  db = F.makeDb({ tables: { progress_photo_sessions: [{ id: "s1", user_id: U, taken_on: day(-3) }] } });
+  r = await req(db, "POST", "/rest/v1/progress_photo_sessions?on_conflict=id,user_id", { headers: merge, body: [{ id: "s1", taken_on: day(-2) }] });
+  ok(r.status === 201 && db.tables.progress_photo_sessions.length === 1 && db.tables.progress_photo_sessions[0].taken_on === day(-2), "progress_photo_sessions: (id, user_id) is a key, so an upsert on it updates the date");
+  r = await req(db, "POST", "/rest/v1/progress_photo_sessions", { body: [{ taken_on: day(-2) }] });
+  ok(r.status === 409 && r.json.code === "23505", "progress_photo_sessions: a second date row for the same day is 409 (user_id, taken_on)");
+  r = await req(db, "POST", "/rest/v1/progress_photo_sessions?on_conflict=taken_on", { headers: merge, body: [{ taken_on: day(-1) }] });
+  ok(r.status === 400 && r.json.code === "42P10", "progress_photo_sessions: taken_on alone is not a key: 42P10");
+  // PostgREST adds ON CONFLICT only with a resolution preference; without one on_conflict is ignored
+  db = F.makeDb();
+  r = await req(db, "POST", "/rest/v1/weight_log?on_conflict=note", { headers: { prefer: "return=representation" }, body: [{ logged_on: day(0), weight: 180, unit: "lb" }] });
+  ok(r.status === 201 && db.tables.weight_log.length === 1, "without a Prefer resolution, on_conflict naming no key is ignored (a plain insert), as in PostgREST");
+  r = await req(db, "POST", "/rest/v1/weight_log?on_conflict=" + encodeURIComponent("user_id, logged_on"), { headers: merge, body: [{ logged_on: day(0), weight: 181, unit: "lb" }] });
+  ok(r.status === 201 && db.tables.weight_log.length === 1 && +db.tables.weight_log[0].weight === 181, "spaces around on_conflict names are ignored, as PostgREST strips them");
 
   db = F.makeDb({ tables: { weight_log: [{ id: "w1", user_id: U, logged_on: day(-1), weight: 180 }, { id: "w2", user_id: B, logged_on: day(-1), weight: 170 }] } });
   r = await req(db, "GET", "/rest/v1/weight_log?select=id");
@@ -93,6 +126,14 @@ async function consents() {
   ok(db.tables.health_consents.length === 1 && db.tables.health_consents[0].version === "b", "health_consents is unique on user_id too");
   r = await req(db, "POST", "/rest/v1/photo_consents", { body: { user_id: U, version: "c" } });
   ok(r.status === 409, "a plain second photo_consents insert for the same account is 409");
+  r = await req(db, "POST", "/rest/v1/health_consents", { body: { user_id: U, version: "c" } });
+  ok(r.status === 409 && db.tables.health_consents.length === 1, "a plain second health_consents insert for the same account is 409");
+  r = await req(db, "POST", "/rest/v1/photo_consents?on_conflict=version", { headers: { prefer: "resolution=merge-duplicates" }, body: { user_id: U, version: "d" } });
+  ok(r.status === 400 && r.json.code === "42P10" && db.tables.photo_consents.length === 1 && db.tables.photo_consents[0].version === "b", "a consent upsert on a column that isn't its key answers 42P10 and changes nothing");
+  db = F.makeDb({ tables: { saved_results: [{ id: "s1", user_id: U, client_id: "c1", calculator: "tdee" }] } });
+  r = await req(db, "POST", "/rest/v1/saved_results", { body: [{ client_id: "c1", calculator: "tdee" }] });
+  ok(r.status === 409 && db.tables.saved_results.length === 1, "saved_results is unique on (user_id, client_id), like its table");
+  db = F.makeDb();
 
   db = F.makeDb();
   const legalV = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/legal.js"), "utf8"))[1];

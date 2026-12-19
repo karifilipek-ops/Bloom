@@ -1022,6 +1022,7 @@
   // Habits keeps a draft, the last view, its push installation and a "may use Habits" note per account: none of it
   // stays after sign-out or deletion, on any page, and this browser's push subscription for Habits ends.
   function clearHabitsLocal() {
+    var hadPush = !!get("bm.habits.installation");   // set only once Habits push was used on this browser
     [localStorage, sessionStorage].forEach(function (st) {
       try {
         for (var i = st.length - 1; i >= 0; i--) {
@@ -1031,7 +1032,7 @@
       } catch (e) {}
     });
     try {
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      if (hadPush && navigator.serviceWorker && navigator.serviceWorker.getRegistration) {   // (no push used here: pushManager is never read)
         navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; })
           .then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {});
       }

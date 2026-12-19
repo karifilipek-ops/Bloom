@@ -101,6 +101,10 @@ jobs:
     name: browser (${{ matrix.shard }})
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      # Two suites of the shard at a time, each on its own server; the timing-sensitive ones (SERIAL in
+      # tests/run-browser.js) still run alone. Runners have 4 cores.
+      BROWSER_JOBS: 2
     strategy:
       fail-fast: false
       matrix:

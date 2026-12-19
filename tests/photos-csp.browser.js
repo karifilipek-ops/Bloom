@@ -21,7 +21,7 @@ const DECISIONS = JSON.parse(fs.readFileSync(path.join(__dirname, "decisions.jso
 const D21 = DECISIONS.D21;
 const PORT = +(process.env.PORT || (process.env.BASE ? new URL(process.env.BASE).port : 8765) || 8765);
 const VPORT = +(process.env.VERCEL_PORT || PORT + 1);
-// the silhouette runs only from same-origin MediaPipe (F4 vendoring); until then its CDN URLs are outside the CSP
+// the silhouette runs only from same-origin MediaPipe (F4 vendoring); a tree without it fails the silhouette check
 const SIL_SRC = fs.readFileSync(path.join(ROOT, "assets/js/photo-silhouette.js"), "utf8");
 const VENDORED = fs.existsSync(path.join(ROOT, "assets/vendor/mediapipe")) && !/https?:\/\//.test(SIL_SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""));
 
@@ -134,7 +134,8 @@ const WATCH = () => {
       const s = await p.evaluate(() => window.BMCamera._state().silState);
       ok(s === "on" || s === "noperson", "camera: the silhouette loads MediaPipe and the model from this site and runs (" + s + ")");
     } else {
-      console.log("NOTE: assets/vendor/mediapipe is not on this branch, so photo-silhouette.js still loads from the CDN, which this CSP blocks: the silhouette flow is covered once the vendor branch merges");
+      // MediaPipe is vendored on this branch (F4): a tree without it fails here instead of skipping the silhouette flow
+      ok(false, "camera: the silhouette loads MediaPipe and the model from this site and runs (assets/vendor/mediapipe is missing, or photo-silhouette.js names another host)");
     }
     while (!/Timer off/.test(await H.text(p, '[data-a="timer"]'))) await p.click('[data-a="timer"]');   // 10 s by default
     await p.click('[data-a="shutter"]');

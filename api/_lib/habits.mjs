@@ -169,7 +169,8 @@ export function secretMatches(given, want) {
   return timingSafeEqual(a, b);
 }
 
-// Small per-instance rate limiter (the database keeps the authoritative limit for test sends).
+// Small per-instance rate limiter. The authoritative per-account limits are in the database (habit_rate):
+// habit creates, writes and test sends.
 export function limiter(max, windowMs) {
   const hits = new Map();
   return (key) => {
