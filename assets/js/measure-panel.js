@@ -10,7 +10,8 @@
 //   - a save refused for lack of health consent keeps what's typed, asks for consent (BMAuth.healthConsent) and saves
 //     it after "I agree"
 //   - History: "Download CSV" (every reading)
-//   - focus stays on the control you used across re-renders (BMProfile.keepFocus)
+//   - focus stays on the control you used across re-renders (BMProfile.keepFocus): every control has a stable key
+//     (data-act with data-k/data-u/data-id, data-opt + data-val, or an id)
 (function () {
   var B = window.BMBody, P = window.BMProfile, esc = P.esc;
   var KEY = "bm.measure.v1";
@@ -167,7 +168,7 @@
         '<button type="button" class="ms-link" data-act="tips" aria-expanded="' + S.tipsOpen + '">' + (S.tipsOpen ? "Hide tips" : "Show tips") + "</button>" +
         (S.tipsOpen ? tipsHTML() : "") + '<button type="button" class="ms-link ms-ok" data-act="intro-ok">Got it</button></section>';
     } else if (S.tipsOpen) h += '<section class="ms-intro">' + tipsHTML() + '<button type="button" class="ms-link" data-act="tips" aria-expanded="true">Hide tips</button></section>';
-    h += '<form class="ms-log" novalidate><div class="ms-top"><label class="ms-f"><span>Date</span><input type="date" name="ms-date" value="' + esc(S.date) + '" max="' + today() + '" min="2000-01-01"></label>' +
+    h += '<form class="ms-log" novalidate><div class="ms-top"><label class="ms-f"><span>Date</span><input type="date" id="ms-date" name="ms-date" value="' + esc(S.date) + '" max="' + today() + '" min="2000-01-01"></label>' +
       '<div class="ms-f"><span id="ms-unit-l">Unit</span>' + unitSeg() + "</div></div>";
     h += '<ul class="ms-rows">' + S.pref.fields.map(function (k) {
       var f = field(k), id = "ms-in-" + k;
@@ -188,10 +189,10 @@
     var h = head("Choose measurements", "Back");
     h += '<p class="ms-note">Only the ones you pick show in the form. Each is always taken the same way.</p><fieldset class="ms-pick"><legend class="sr-only">Measurements</legend>' +
       B.FIELDS.map(function (f) {
-        return '<label class="ms-check"><input type="checkbox" name="ms-pick" value="' + f.kind + '"' + (S.pref.fields.indexOf(f.kind) >= 0 ? " checked" : "") + "><span><b>" + esc(f.label) + "</b><small>" + esc(f.how) + "</small></span></label>";
+        return '<label class="ms-check"><input type="checkbox" name="ms-pick" value="' + f.kind + '" data-opt="pick" data-val="' + f.kind + '"' + (S.pref.fields.indexOf(f.kind) >= 0 ? " checked" : "") + "><span><b>" + esc(f.label) + "</b><small>" + esc(f.how) + "</small></span></label>";
       }).join("") + "</fieldset>" + (S.pickErr ? '<p class="pf-err" role="alert">' + esc(S.pickErr) + "</p>" : "");
     h += '<fieldset class="ms-sides"><legend>Upper arm and thigh: which side</legend>' + ["left", "right"].map(function (s) {
-      return '<label class="ms-radio"><input type="radio" name="ms-side" value="' + s + '"' + (S.pref.side === s ? " checked" : "") + "> " + (s === "left" ? "Left" : "Right") + "</label>";
+      return '<label class="ms-radio"><input type="radio" name="ms-side" value="' + s + '" data-opt="side" data-val="' + s + '"' + (S.pref.side === s ? " checked" : "") + "> " + (s === "left" ? "Left" : "Right") + "</label>";
     }).join("") + '<p class="ms-note">Keep it the same every time. Readings from the other side are kept but not mixed into your charts.</p></fieldset>';
     return h + '<button type="button" class="btn pf-log" data-act="back">Done</button>';
   }
@@ -251,7 +252,7 @@
     if (ta != null && tb != null) parts.push("Trend weight " + B.signed(tb - ta, S.wi.unit));
     var opt = function (sel) { return dates.map(function (d) { return '<option value="' + d + '"' + (d === sel ? " selected" : "") + ">" + esc(day(d)) + "</option>"; }).join(""); };
     return '<div class="ms-sumbox"><p class="ms-sum">' + parts.map(esc).join(" · ") + "</p>" +
-      '<div class="ms-range"><label class="ms-f"><span>From</span><select name="ms-from">' + opt(from) + '</select></label><label class="ms-f"><span>To</span><select name="ms-to">' + opt(to) + "</select></label></div>" +
+      '<div class="ms-range"><label class="ms-f"><span>From</span><select id="ms-from" name="ms-from">' + opt(from) + '</select></label><label class="ms-f"><span>To</span><select id="ms-to" name="ms-to">' + opt(to) + "</select></label></div>" +
       '<p class="ms-note">' + esc(day(from) + " to " + day(to) + " (" + days + (days === 1 ? " day" : " days") + ")") + (ta == null || tb == null ? ". Trend weight isn’t available for both dates." : ". Trend weight from your weight tracker, on the same dates.") + "</p></div>";
   }
 
