@@ -141,6 +141,18 @@ console.log("README");
 }
 
 {
+  // H7: README says where Habits sits on the home page (the "My tools" card, D44) and how a future grid tile must work
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const h = readme.search(/^## Habits\s*$/m), intro = (h >= 0 ? readme.slice(h).split(/^### /m)[0] : "").replace(/\s+/g, " ");
+  ok(/Habits' member-directory card is the "My tools" card on the home page \(D44\)\./.test(intro)
+    && /A future home-page grid tile for Habits must use the shared Option A trip in `assets\/js\/handoff\.js`, following the Supplement Research Index \(SRI\) pattern, which needs an `\/habits\/` arrival design approved by Tony\./.test(intro),
+    "README's Habits section: the member-directory card is the home page's \"My tools\" card (D44), and a future grid tile must use handoff.js's Option A trip (the SRI pattern) with an approved /habits/ arrival design");
+  const handoff = fs.readFileSync(path.join(ROOT, "assets/js/handoff.js"), "utf8"), members = fs.readFileSync(path.join(ROOT, "assets/js/members.js"), "utf8");
+  ok(/"Option A"/.test(handoff) && /Supplement Research Index/.test(handoff) && /<h2 class="mb-k">My tools<\/h2>/.test(members),
+    "handoff.js has the Option A trip with the Supplement Research Index, and members.js draws the home page's \"My tools\" card");
+}
+
+{
   // LOW-3: what the docs say Habits is today, read from the code itself
   const access = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261220000500_habits_access.sql"), "utf8");
   ok(/^\s*mode\s+text not null default 'off'/m.test(access) && /insert into public\.habit_config \(id\) values \(true\) on conflict \(id\) do nothing;/.test(access),

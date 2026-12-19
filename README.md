@@ -163,6 +163,9 @@ days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV
   404; only `HABITS_MODE=live` serves Habits there (on bodymath.io and www.bodymath.io). The rollout, in order, is the
   "Habits rollout" section of `docs/launch-runbook.md`; the staging (test) project's setup is
   `supabase/staging/habits/README.md`.
+- **Home page.** Habits' member-directory card is the "My tools" card on the home page (D44). A future home-page grid
+  tile for Habits must use the shared Option A trip in `assets/js/handoff.js`, following the Supplement Research Index
+  (SRI) pattern, which needs an `/habits/` arrival design approved by Tony.
 - **Private.** Habit names and check-ins never go to analytics: `layout.js` doesn't load analytics on `/habits/` (or
   the other member pages). The pages are noindex and `no-store`.
 
