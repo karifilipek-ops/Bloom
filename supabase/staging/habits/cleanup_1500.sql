@@ -29,10 +29,17 @@ begin
   if coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
     raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
   end if;
-  select id into u from auth.users where lower(email) = lower(btrim(v_email));
-  if u is null then
-    raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
+  if lower(btrim(v_email)) = 'you@example.com' then
+    raise exception 'The email is still the placeholder you@example.com: change the line marked EDIT to the test account''s email. Nothing changed.';
   end if;
+  begin
+    select id into strict u from auth.users where lower(email) = lower(btrim(v_email));
+  exception
+    when no_data_found then
+      raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
+    when too_many_rows then
+      raise exception 'More than one account has the email "%" (ignoring case): clean up one account by hand instead. Nothing changed.', v_email;
+  end;
   perform public.habit_xp_lock(u);
   -- the seeded set's fingerprint (the same test as seed_1500.sql): the five exact names, binary and daily, all five
   -- created in the seed's single transaction (one created_at). Hand-made habits, even one named "Seed · Walk", stay.

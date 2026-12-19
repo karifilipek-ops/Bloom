@@ -635,9 +635,14 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
     // MED-1: two habits the account made by hand, each in its own transaction (so neither shares the seed's created_at):
     // "Seed · Mine" (the seed's name prefix) and "Seed · Walk" (exactly one of the five seeded names, binary and daily)
     const MINE = "5eed0000-0000-0000-0000-0000000000a2", HWALK = "5eed0000-0000-0000-0000-0000000000a3";
+    const PLACE = "5eed0000-0000-0000-0000-000000000003", DUP1 = "5eed0000-0000-0000-0000-000000000004", DUP2 = "5eed0000-0000-0000-0000-000000000005";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], STAGING + `
 insert into auth.users (id, email, email_confirmed_at) values ('${ME}', 'Seed.Me@example.test', now()), ('${OTHER}', 'seed.other@example.test', now());
 insert into habit_settings (user_id, time_zone) values ('${ME}', 'Europe/Prague'), ('${OTHER}', 'America/New_York');
+-- LOW-2: an account whose email is the placeholder, and two accounts whose emails differ only in case (all with a time
+-- zone, so only the email lookup can stop the seed)
+insert into auth.users (id, email, email_confirmed_at) values ('${PLACE}', 'You@Example.com', now()), ('${DUP1}', 'dup@example.test', now()), ('${DUP2}', 'DUP@example.test', now());
+insert into habit_settings (user_id, time_zone) values ('${PLACE}', 'Europe/Prague'), ('${DUP1}', 'Europe/Prague'), ('${DUP2}', 'Europe/Prague');
 insert into habits (id, user_id, name, kind, cadence, start_date) values
   ('${OWN}', '${ME}', 'Stretch', 'binary', 'daily', habit_today_for('${ME}') - 10),
   ('${THEIRS}', '${OTHER}', 'Seed · not mine', 'binary', 'daily', habit_today_for('${OTHER}') - 10);
@@ -671,8 +676,23 @@ commit;`);
     out += (one(SDB2, SNAP) === snap0 ? "t" : "f") + "|seed_1500: the account's own habits (\"Stretch\", and the hand-made \"Seed · Mine\" and \"Seed · Walk\") and another account's \"Seed · \" habit are unchanged\n";
     const again = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/seed_1500.sql", "seed.me@example.test")));
     out += (/ALREADY SEEDED/.test(again) && JSON.parse(one(SDB2, STATS)).checks === seeded.checks ? "t" : "f") + "|seed_1500 run a second time refuses (ALREADY SEEDED) and adds nothing\n";
-    const nobody = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], read("supabase/staging/habits/seed_1500.sql")));
-    out += (/No account with the email/.test(nobody) && JSON.parse(one(SDB2, STATS)).checks === seeded.checks ? "t" : "f") + "|seed_1500 with the email line left unedited refuses and adds nothing\n";
+    // LOW-2: the email lookup is strict (exactly one account) and the placeholder is refused, in both scripts
+    const ALL = "select count(*) || ':' || (select count(*) from habit_entries) from habits";
+    const all0 = one(SDB2, ALL);
+    for (const p of ["supabase/staging/habits/seed_1500.sql", "supabase/staging/habits/cleanup_1500.sql"]) {
+      const f = path.basename(p, ".sql");
+      const run = (sql) => errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], sql));
+      const placeholder = run(read(p));
+      out += (/still the placeholder you@example\.com/.test(placeholder) && one(SDB2, ALL) === all0 ? "t" : "f") +
+        `|${f} with the email line left unedited refuses (the placeholder you@example.com), even though an account 'You@Example.com' exists; nothing changed\n`;
+      const nobody = run(withEmail(p, "nobody@example.test"));
+      out += (/No account with the email "nobody@example\.test"/.test(nobody) && one(SDB2, ALL) === all0 ? "t" : "f") + `|${f} with an email no account has refuses (No account with the email); nothing changed\n`;
+      const several = run(withEmail(p, "Dup@Example.test"));
+      out += (/More than one account has the email "Dup@Example\.test"/.test(several) && one(SDB2, ALL) === all0 ? "t" : "f") +
+        `|${f} with an email two accounts share (ignoring case) refuses (More than one account); nothing changed\n`;
+    }
+    out += (/select id into strict u from auth\.users/.test(read("supabase/staging/habits/seed_1500.sql")) && /select id into strict u from auth\.users/.test(read("supabase/staging/habits/cleanup_1500.sql")) ? "t" : "f") +
+      "|seed_1500 and cleanup_1500 look the account up with select … into strict\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/cleanup_1500.sql", "seed.me@example.test"));
     const after = JSON.parse(one(SDB2, STATS));
     const left = one(SDB2, `select (select count(*) from habits where user_id = '${ME}' and name like 'Seed · %' and id not in ('${MINE}', '${HWALK}')) || ':' || (select count(*) from habit_entries e where not exists (select 1 from habits h where h.id = e.habit_id))

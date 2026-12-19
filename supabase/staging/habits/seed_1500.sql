@@ -33,10 +33,17 @@ begin
   if coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
     raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
   end if;
-  select id into u from auth.users where lower(email) = lower(btrim(v_email));
-  if u is null then
-    raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
+  if lower(btrim(v_email)) = 'you@example.com' then
+    raise exception 'The email is still the placeholder you@example.com: change the line marked EDIT to the test account''s email. Nothing changed.';
   end if;
+  begin
+    select id into strict u from auth.users where lower(email) = lower(btrim(v_email));
+  exception
+    when no_data_found then
+      raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
+    when too_many_rows then
+      raise exception 'More than one account has the email "%" (ignoring case): seed one account by hand instead. Nothing changed.', v_email;
+  end;
   -- the seeded set's fingerprint (the same test as cleanup_1500.sql): the five names, binary and daily, created together
   if exists (select 1 from public.habits
               where user_id = u and name = any (names) and kind = 'binary' and cadence = 'daily'
