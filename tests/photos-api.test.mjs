@@ -1,4 +1,4 @@
-// POST /api/account/delete (D25-A) and POST /api/photos/wipe, with a stubbed fetch standing in for Supabase Auth,
+// POST /api/account/delete (D25-A), POST /api/photos/wipe and GET/POST /api/photos/sweep, with a stubbed fetch standing in for Supabase Auth,
 // PostgREST and Storage (nothing leaves this machine), plus api/_lib/env.mjs projectConfig().
 //   node tests/photos-api.test.mjs
 const ENV0 = { ...process.env };
@@ -15,18 +15,21 @@ const lib = await import("../api/_lib/photos.mjs");
 const env = await import("../api/_lib/env.mjs");
 const del = await import("../api/account/delete.mjs");
 const wipe = await import("../api/photos/wipe.mjs");
+const sweep = await import("../api/photos/sweep.mjs").catch((e) => { console.log("  (api/photos/sweep.mjs did not load: " + e.message + ")"); return null; });
+const CRON = "cron-secret-value-never-logged-0123456789";
 
 // ---------- the stand-in project ----------
 // files: full names in the progress-photos bucket; plan: per-step answers ({ list: [...], delete: [...], rpc: [...], admin: [...] },
 // each a queue of { status, body } used before the normal answer); calls: every request, in order
 function project(o = {}) {
-  const p = { files: new Set(o.files || []), users: new Set([A, B]), plan: o.plan || {}, calls: [], bucket: o.bucket !== false };
+  const p = { files: new Set(o.files || []), users: new Set([A, B]), plan: o.plan || {}, calls: [], bucket: o.bucket !== false, orphans: new Set(o.orphans || []), onFetch: o.onFetch || null };
   const res = (status, b) => new Response(b == null ? null : typeof b === "string" ? b : JSON.stringify(b), { status, headers: { "content-type": "application/json" } });
   const next = (k) => (p.plan[k] && p.plan[k].length ? p.plan[k].shift() : null);
   lib.deps.fetch = async (url, init = {}) => {
     const u = new URL(url), m = (init.method || "GET").toUpperCase(), h = init.headers || {}, body = init.body ? JSON.parse(init.body) : null;
     const call = { m, path: u.pathname, apikey: h.apikey, auth: h.authorization || null, body };
     p.calls.push(call);
+    if (p.onFetch) p.onFetch(call);
     if (u.origin !== URL0) return res(599, { message: "wrong host" });
     if (u.pathname === "/auth/v1/user") { const t = (h.authorization || "").replace("Bearer ", ""); return TOKENS[t] && p.users.has(TOKENS[t]) ? res(200, { id: TOKENS[t], email: "x@example.test" }) : res(401, { message: "invalid JWT" }); }
     if (u.pathname === "/storage/v1/object/list/progress-photos") {
@@ -52,6 +55,13 @@ function project(o = {}) {
       if (h.apikey !== PUB || !uid) return res(401, { code: "PGRST301", message: "bad jwt" });
       if ([...p.files].some((f) => f.startsWith(uid + "/"))) return res(400, { code: "55000", message: "photos remain" });
       p.users.delete(uid); return res(204, null);
+    }
+    if (u.pathname === "/rest/v1/rpc/photo_orphans") {
+      call.kind = "orphans";
+      const n = next("orphans"); if (n) return res(n.status, n.body);
+      if (h.apikey !== SECRET) return res(401, { message: "service role only" });
+      // like the SQL: still-present orphan files, ordered by name, at most p_limit
+      return res(200, [...p.orphans].filter((f) => p.files.has(f)).sort().slice(0, body.p_limit).map((name) => ({ name })));
     }
     if (u.pathname.startsWith("/auth/v1/admin/users/") && m === "DELETE") {
       call.kind = "admin";
@@ -205,11 +215,115 @@ console.log("6. photos/wipe");
   ok(o.status === 200 && o.body.removed === 0 && !off.calls.some((c) => c.path.startsWith("/storage/")), "Photos off: {removed:0}, no Storage call");
 }
 
-console.log("7. logs: counts and codes only");
+console.log("7. photos/sweep: the daily clean-up (CRON_SECRET bearer, 8-second budget)");
+{
+  ok(!!sweep && typeof sweep.GET === "function" && typeof sweep.POST === "function", "api/photos/sweep.mjs answers GET and POST");
+  const S = sweep || { GET: async () => new Response("{}", { status: 404 }), POST: async () => new Response("{}", { status: 404 }) };
+  const cron = (o = {}) => { const r = req("/api/photos/sweep", { method: o.method || "GET", headers: o.secret === undefined ? {} : { authorization: "Bearer " + o.secret } }); return (o.method === "POST" ? S.POST(r) : S.GET(r)).then(async (x) => ({ status: x.status, body: await x.json().catch(() => null), type: x.headers.get("content-type") })); };
+  const ghost = "99999999-9999-9999-9999-999999999999";
+  const ghostFiles = (n) => Array.from({ length: n }, (_, i) => ghost + "/s" + String(i).padStart(5, "0") + "_front.jpg");
+
+  // who may call it
+  setEnv(LIVE); process.env.CRON_SECRET = CRON;
+  for (const method of ["GET", "POST"]) {
+    const p = project({ files: ghostFiles(3), orphans: ghostFiles(3) });
+    const none = await quiet(() => cron({ method }));
+    const wrong = await quiet(() => cron({ method, secret: "not-the-cron-secret-0000000000000000" }));
+    ok(none.status === 401 && none.body && none.body.error === "unauthorized" && /json/.test(none.type || ""), method + " without a bearer: 401 JSON {error:'unauthorized'}");
+    ok(wrong.status === 401 && wrong.body && wrong.body.error === "unauthorized", method + " with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}");
+    ok(!p.calls.length && p.files.size === 3, method + ": and no request was made, nothing removed");
+  }
+  {
+    delete process.env.CRON_SECRET; const p = project({ files: ghostFiles(2), orphans: ghostFiles(2) });
+    const a = await quiet(() => cron({ secret: CRON })), b = await quiet(() => cron({ method: "POST", secret: "" })), c = await quiet(() => cron({ method: "POST", secret: "undefined" }));
+    ok(a.status === 401 && b.status === 401 && c.status === 401 && a.body.error === "unauthorized" && !p.calls.length, "CRON_SECRET unset: every bearer gets 401, no request made");
+    process.env.CRON_SECRET = CRON;
+  }
+  {
+    setEnv({ PHOTOS_LIVE: "1" }); const p = project();
+    const r = await quiet(() => cron({ secret: CRON }));
+    ok(r.status === 503 && r.body && r.body.error === "not_configured" && !p.calls.length, "no project config: 503 JSON {error:'not_configured'}, no request made");
+  }
+  {
+    setEnv({ SUPABASE_URL: URL0, SUPABASE_PUBLISHABLE_KEY: PUB, SUPABASE_SECRET_KEY: SECRET }); const p = project({ files: ghostFiles(2), orphans: ghostFiles(2) });
+    const r = await quiet(() => cron({ secret: CRON }));
+    ok(r.status === 200 && r.body && r.body.removed === 0 && r.body.done === true && r.body.skipped === "photos_off" && p.calls.length === 0 && p.files.size === 2,
+      "Photos off (PHOTOS_LIVE unset): 200 {removed:0, done:true, skipped:'photos_off'} with zero fetch calls (" + JSON.stringify(r.body) + ")");
+  }
+  // two batches, then an empty one
+  {
+    setEnv(LIVE); const keep = [...filesOf(A, 4)], orph = [...ghostFiles(1200), A + "/old_unreferenced.jpg"];
+    const p = project({ files: [...keep, ...orph], orphans: orph });
+    const r = await quiet(() => cron({ secret: CRON }));
+    const rpcs = p.calls.filter((c) => c.kind === "orphans"), dels = p.calls.filter((c) => c.kind === "delete");
+    ok(r.status === 200 && r.body && r.body.done === true && r.body.removed === 1201, "1,201 orphans: 200 {removed:1201, done:true} (" + JSON.stringify(r.body) + ")");
+    ok(kinds(p).join(",") === "orphans,delete,orphans,delete,orphans", "two batches, then an empty one: orphans,delete,orphans,delete,orphans (" + kinds(p).join(",") + ")");
+    ok(rpcs.length === 3 && rpcs.every((c) => c.m === "POST" && c.path === "/rest/v1/rpc/photo_orphans" && c.body && c.body.p_limit === 1000 && c.apikey === SECRET), "each batch is POST rpc/photo_orphans {p_limit:1000} with the secret key");
+    ok(dels.length === 2 && dels.every((c) => c.apikey === SECRET && c.path === "/storage/v1/object/progress-photos") && dels[0].body.prefixes.length === 1000 && dels[1].body.prefixes.length === 201, "one Storage DELETE per batch (1000, then 201), with the secret key");
+    const sorted = [...orph].sort();
+    ok(dels.length === 2 && JSON.stringify(dels[0].body.prefixes) === JSON.stringify(sorted.slice(0, 1000)) && JSON.stringify(dels[1].body.prefixes) === JSON.stringify(sorted.slice(1000)), "the DELETE bodies are exactly the full names photo_orphans returned");
+    ok(keep.every((f) => p.files.has(f)) && p.files.size === keep.length, "the files photo rows still point to are untouched");
+  }
+  {
+    setEnv(LIVE); const p = project({ files: ghostFiles(2), orphans: ghostFiles(2) });
+    const r = await quiet(() => cron({ method: "POST", secret: CRON }));
+    ok(r.status === 200 && r.body.removed === 2 && r.body.done === true && !p.files.size, "POST (the staging scheduler) works the same: removed 2, done");
+    const again = await quiet(() => cron({ secret: CRON }));
+    ok(again.status === 200 && again.body.removed === 0 && again.body.done === true, "nothing left: 200 {removed:0, done:true}");
+  }
+  // the time budget
+  {
+    setEnv(LIVE); const now0 = lib.deps.now; let t = 1_000_000;
+    lib.deps.now = () => t;
+    const orph = ghostFiles(5000);
+    const p = project({ files: orph, orphans: orph, onFetch: (c) => { if (c.path === "/rest/v1/rpc/photo_orphans") t += 3000; } });
+    try {
+      const r = await quiet(() => cron({ secret: CRON }));
+      const n = p.calls.filter((c) => c.kind === "orphans").length;
+      ok(r.status === 200 && r.body.done === false && r.body.removed === 3000 && n === 3, "each batch takes 3 s: it stops after the 8-second budget with {done:false, removed:3000}, 3 batches (" + JSON.stringify(r.body) + ", " + n + " batches)");
+      ok(p.files.size === 2000, "the rest waits for the next run (2000 files left)");
+    } finally { lib.deps.now = now0; }
+  }
+  // failures
+  {
+    setEnv(LIVE); const p = project({ files: ghostFiles(3), orphans: ghostFiles(3), plan: { orphans: [{ status: 500, body: { message: "db down" } }] } });
+    const r = await quiet(() => cron({ secret: CRON }));
+    ok(r.status === 502 && r.body && r.body.error === "sweep_failed" && r.body.removed === 0 && !p.calls.some((c) => c.kind === "delete"), "photo_orphans fails: 502 {error:'sweep_failed', removed:0}, nothing deleted");
+  }
+  {
+    setEnv(LIVE); const orph = ghostFiles(1500);
+    const p = project({ files: orph, orphans: orph, plan: { delete: [{ status: 200, body: Array.from({ length: 1000 }, () => ({})) }, { status: 500, body: { message: "storage down" } }] } });
+    const r = await quiet(() => cron({ secret: CRON }));
+    ok(r.status === 502 && r.body.error === "sweep_failed" && r.body.removed === 1000, "Storage fails on the second batch: 502 {error:'sweep_failed', removed:1000}");
+  }
+  {
+    setEnv(LIVE); const p = project({ files: ghostFiles(2), orphans: ghostFiles(2), plan: { delete: [{ status: 200, body: [] }, { status: 200, body: [] }, { status: 200, body: [] }] } });
+    const r = await quiet(() => cron({ secret: CRON }));
+    const n = p.calls.filter((c) => c.kind === "orphans").length;
+    ok(r.status === 502 && r.body.error === "sweep_failed" && r.body.removed === 0 && n === 1, "a batch whose DELETE removes nothing: 502 after that one batch, never a loop (" + n + " batch)");
+  }
+  delete process.env.CRON_SECRET;
+}
+
+console.log("8. logs: counts and codes only");
 {
   const all = logs.join("\n");
   ok(logs.length > 10 && logs.every((l) => { try { return !!JSON.parse(l).event; } catch { return false; } }), "every log line is one JSON object with an event (" + logs.length + " lines)");
   ok(![TOK_A, TOK_B, A, B, SECRET, PUB, "_front.jpg", "x@example.test"].some((s) => all.includes(s)), "no token, account id, key, file name or email in any log line");
+  const sw = logs.filter((l) => { try { return JSON.parse(l).event === "photos_sweep"; } catch { return false; } });
+  ok(sw.length >= 6 && ![CRON, SECRET, PUB, "99999999-", "_front.jpg", "old_unreferenced", "Bearer"].some((s) => sw.join("\n").includes(s)) && sw.every((l) => Object.keys(JSON.parse(l)).every((k) => ["event", "outcome", "removed", "batches", "stage", "status"].includes(k))),
+    "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name (" + sw.length + " lines)");
+}
+
+console.log("9. vercel.json: the production schedule and the function limits");
+{
+  const { readFileSync, existsSync } = await import("node:fs");
+  const root = new URL("..", import.meta.url);
+  const v = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
+  const crons = (v.crons || []).filter((c) => c.path === "/api/photos/sweep");
+  ok(crons.length === 1 && crons[0].schedule === "17 4 * * *", "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)");
+  ok(["api/account/delete.mjs", "api/photos/wipe.mjs", "api/photos/sweep.mjs"].every((f) => v.functions && v.functions[f] && v.functions[f].maxDuration === 15 && existsSync(new URL(f, root))),
+    "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)");
 }
 
 process.env = ENV0;

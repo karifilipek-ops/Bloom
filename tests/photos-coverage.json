@@ -1358,6 +1358,114 @@
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
       }
+    ],
+    "F8.12": [
+      {
+        "suite": "photos-api",
+        "name": "api/photos/sweep.mjs answers GET and POST"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "CRON_SECRET unset: every bearer gets 401, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no project config: 503 JSON {error:'not_configured'}, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Photos off (PHOTOS_LIVE unset): 200 {removed:0, done:true, skipped:'photos_off'} with zero fetch calls"
+      },
+      {
+        "suite": "photos-api",
+        "name": "1,201 orphans: 200 {removed:1201, done:true}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "two batches, then an empty one: orphans,delete,orphans,delete,orphans"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch is POST rpc/photo_orphans {p_limit:1000} with the secret key"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the DELETE bodies are exactly the full names photo_orphans returned"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch takes 3 s: it stops after the 8-second budget with {done:false, removed:3000}, 3 batches"
+      },
+      {
+        "suite": "photos-api",
+        "name": "photo_orphans fails: 502 {error:'sweep_failed', removed:0}, nothing deleted"
+      },
+      {
+        "suite": "photos-api",
+        "name": "a batch whose DELETE removes nothing: 502 after that one batch, never a loop"
+      },
+      {
+        "suite": "photos-api",
+        "name": "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name"
+      }
+    ],
+    "F8.13": [
+      {
+        "suite": "photos-api",
+        "name": "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)"
+      },
+      {
+        "suite": "photos-api",
+        "name": "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses an existing database with no marker (public.profiles, no bm_private.environment); no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a database marked 'production'; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a marker table with no row; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable schedules exactly one 'photos-sweep' job, daily at 17 4 * * *, active"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "running the job POSTs to https://<url>/api/photos/sweep with the CRON_SECRET bearer and the bypass header"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "a second run still leaves exactly one 'photos-sweep' job (and the other job alone)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "disable removes the 'photos-sweep' job and leaves the other jobs alone"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "neither file is in build-staging-setup --list"
+      }
     ]
   }
 }
