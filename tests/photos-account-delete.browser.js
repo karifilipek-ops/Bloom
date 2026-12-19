@@ -148,7 +148,7 @@ async function afterTry(p) {
       await p.goto("http://" + HOST + "/profile/?view=settings"); await sleep(3000);
       const tag = HOST + ", ACCOUNTS_LIVE on, PHOTOS_LIVE " + (photos ? "on" : "off");
       const flag = await p.evaluate(() => ({ photos: window.BMAuth && window.BMAuth.photos, staging: window.BMAuth && window.BMAuth.staging, live: window.BM_PHOTOS_LIVE }));
-      ok(flag.photos === photos && flag.staging === false && flag.live === photos, tag + ": BMAuth.photos is " + photos + " on the production site " + JSON.stringify(flag));
+      ok(flag.photos === photos && flag.staging === false && flag.live === photos, tag + ": BMAuth.photos is " + photos + " on the production site (" + JSON.stringify(flag) + ")");
       await p.click('[data-act="delete"]').catch(() => {}); await p.waitForSelector(SHEET + " #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(400);
       const warn = await text(p, SHEET + " .pf-zap .mb-body");
       ok(/^This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals/.test(warn)
