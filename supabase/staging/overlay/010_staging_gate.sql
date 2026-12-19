@@ -49,7 +49,8 @@ end $need$;
 -- to tests/habits/supabase-stub.sql and reading pg_policies (42 rows). 'kept': the current build still creates it.
 -- 'drop': the current build no longer creates it, so it is dropped here by name and an upgraded project ends with the
 -- same policies as a fresh one. A PR that stops creating one of these policies (for example by retiring staging 001,
--- 005, 006 or 007) changes its status to 'drop' in the same PR.
+-- 005 or 006) changes its status to 'drop' in the same PR. Staging 007's policies are all still created, under the
+-- same names, by supabase/migrations/20261220000400_progress_photos_measurements.sql, so they stay 'kept'.
 do $legacy$
 declare p text[];
 begin

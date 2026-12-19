@@ -8,16 +8,12 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 `node tools/build-staging-setup.mjs --list` prints its parts) and holds, in order:
 
 1. the guard (below);
-2. `habits/interim_body_measurements.sql` (the body_measurements table, until the production measurements migration
-   arrives; the build leaves it out by itself once that migration exists);
-3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`),
-   Habits included (`20261220000500` to `20261220000900`);
-4. `habits/007_photos_measurements.sql`;
-5. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
+2. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`),
+   photos and measurements (`20261220000400`) and Habits (`20261220000500` to `20261220000900`) included;
+3. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
    `overlay/README.md`; it also sets the staging Habits mode, 'testers' with reminders on).
 
-The staging files in step 2 and 4 leave the list as their production migrations arrive; in the end staging is the
-production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
+Every staging schema file has left the list: staging is the production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
 are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
 hand too: `ops_cron_enable.sql` / `ops_cron_disable.sql` (the always-on jobs: ops-check, ops-retention and the daily
 habits-cleanup; needs pg_cron, Database -> Extensions -> pg_cron) and `scheduler_enable.sql` /

@@ -8,12 +8,9 @@
 //                                                schema from it: supabase-stub.sql, tests/lib/mark-staging.sql, then these)
 // Never run the result on the production project (ibuoklisbfeomrtjedui): its guard refuses anything not marked staging.
 //
-// Parts, in order: [guard, staging interim_body_measurements.sql (only while no *_progress_photos_measurements.sql
-// migration exists), ...supabase/migrations/*.sql sorted, staging 007,
-// ...supabase/staging/overlay/*.sql sorted (without *_down.sql and *preflight.sql)].
-// This is the interim list. A staging file leaves it, and is git rm'd, in the PR that adds its production
-// equivalent (007 and interim_body_measurements.sql with the photos and measurements migration; 001, 005 and 006
-// left with the Habits migrations 20261220000500-0900).
+// Parts, in order: [guard, ...supabase/migrations/*.sql sorted, ...supabase/staging/overlay/*.sql sorted (without
+// *_down.sql and *preflight.sql)]. This is the end state: every staging schema file has left the list (007 with
+// 20261220000400_progress_photos_measurements.sql; 001, 005 and 006 with the Habits migrations 20261220000500-0900).
 // End state: [guard, ...supabase/migrations, ...overlay].
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -24,9 +21,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const sqlIn = (dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith(".sql")).sort().map((f) => dir + "/" + f);
 const main = sqlIn("supabase/migrations");
 const overlay = sqlIn("supabase/staging/overlay").filter((p) => !/_down\.sql$|preflight\.sql$/.test(p));
-// body_measurements: created by the production measurements migration once it exists, else by the interim staging file
-const interim = main.some((p) => /_progress_photos_measurements\.sql$/.test(p)) ? [] : ["supabase/staging/habits/interim_body_measurements.sql"];
-const parts = [...interim, ...main, "supabase/staging/habits/007_photos_measurements.sql", ...overlay];
+const parts = [...main, ...overlay];
 
 if (process.argv.includes("--list")) { console.log(JSON.stringify(parts, null, 2)); process.exit(0); }
 

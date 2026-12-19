@@ -1011,6 +1011,8 @@
       return String(n).slice(0, 40);
     },
     client: client,
+    supabaseUrl: SUPABASE_URL,                           // the project this page talks to (photos upload to Storage with fetch)
+    publishableKey: SUPABASE_KEY,                        // public by design, like the constant above
     signInHTML: signInHTML,
     signIn: googleSignIn,
     copyLink: copyLink,

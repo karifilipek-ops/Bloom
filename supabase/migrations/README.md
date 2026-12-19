@@ -22,6 +22,7 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261219000000 | 20261219000000_weight_log_guards.sql | W9 | weight_log_date_guard: refuses weigh-ins dated after tomorrow (UTC), 23514 with hint logged_on_future; the only weight_log date trigger |
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
+| 20261220000400 | 20261220000400_progress_photos_measurements.sql | F1 (F4, F5, F7, F8, F9, F10) | body_measurements, progress photo dates and photos, photo_consents, the private progress-photos bucket (4 MB, JPEG/PNG) with owner-folder rules, per-account limits and future-date guards, save/delete/usage/withdraw and photo_orphans functions, guarded consent attach |
 | 20261220000500 | 20261220000500_habits_access.sql | H7 | Who may use Habits: habit_config (mode off/testers/members/everyone, starts off), habit_testers, habit_access_ok_id/habit_access_ok, habit_status |
 | 20261220000600 | 20261220000600_habits.sql | H7 (H1, H3, H4, H5) | Habits tables, own-rows-with-access policies, client and service functions, habit_require_user, the per-account limits (habit_rate, habit_rate_hits) they call, habit_cleanup |
 | 20261220000700 | 20261220000700_habits_xp.sql | H7 (H4, H10) | XP and levels (policy 1): awards, weekly bonus, the recalculation triggers |
@@ -31,5 +32,5 @@ The table lists the files in version order. It is the manifest: the sorted file 
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
 20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
-20261220000400 (progress photos and measurements). A file not in the manifest takes the next free version
+A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.

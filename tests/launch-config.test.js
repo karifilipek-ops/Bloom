@@ -102,7 +102,9 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
         const viaPager = /^from\("[a-z_]+"\)\.select\("[^"]*"\); \}, \[/.test(rest.replace(/^from\("[a-z_]+"\)\.select\([A-Z_]+\)/, 'from("x").select("")')) &&
           /(BMFetchAll|fetchAll\(\)|\ball)\(function \(\) \{ return c\.$/.test(line.slice(0, m.index));
         const oneRow = /^from\("[a-z_]+"\)\.select\([^;]*\.eq\("(id|taken_on|logged_on)"/.test(rest) || /\.maybeSingle\(\)|\.single\(\)|\.limit\(1\)/.test(rest);
-        ok(viaPager || oneRow, f + ":" + (n + 1) + ": " + t + " is read " + (viaPager ? "through BMFetchAll" : oneRow ? "one row at a time" : "with ONE capped query: " + rest.trim().slice(0, 100)));
+        // one date's photos: unique (session_id, angle) with three angles, so at most 3 rows
+        const oneDate = t === "progress_photos" && /^from\("progress_photos"\)\.select\([^;]*\.eq\("session_id"/.test(rest);
+        ok(viaPager || oneRow || oneDate, f + ":" + (n + 1) + ": " + t + " is read " + (viaPager ? "through BMFetchAll" : oneRow ? "one row at a time" : oneDate ? "one date at a time (at most 3 rows)" : "with ONE capped query: " + rest.trim().slice(0, 100)));
       }
     });
   });
@@ -123,6 +125,36 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
   const p = read("assets/js/profile.js");
   ok(/from\("saved_results"\)\.select\("id, calculator, inputs, results, calculated_at"\)\.order\("calculated_at", \{ ascending: false \}\)\.range\(0, SAVED_CAP - 1\)/.test(p) && /SAVED_CAP = 1000\b/.test(p),
     "assets/js/profile.js: saved results (capped at 1,000 by the database) are read with .range(0, 999)");
+}
+
+console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMErrors, C27): one file, a plain synchronous script before the area scripts on every member page and before every script that uses it");
+{
+  const ERR = "/assets/js/sb-errors.js";
+  const MEMBER_PAGES = ["profile/index.html", "profile/character/index.html", "trending-weight-tracker/index.html", "progress-photos/index.html", "habits/index.html", "habits/demo/index.html"];
+  // every first-party script on a member page counts as an area script here (the env script from /api is not one)
+  MEMBER_PAGES.forEach((f) => {
+    const list = scripts(read(f)).filter((s) => s.src);
+    const at = list.findIndex((s) => s.src === ERR);
+    ok(at >= 0 && list.filter((s) => s.src === ERR).length === 1, f + " loads " + ERR + " once");
+    if (at < 0) return;
+    ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[at].attrs), f + ": sb-errors.js is a plain synchronous script");
+    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR);
+    ok(firstArea > at, f + ": sb-errors.js comes before the first area script (" + (list[firstArea] || {}).src + ")");
+  });
+  // wherever a script that uses BMErrors is loaded, the classifier comes first
+  const users = js.filter((f) => f !== "assets/js/sb-errors.js" && /\bBMErrors\b/.test(read(f)));
+  ok(users.includes("assets/js/photos.js"), "assets/js/photos.js classifies errors through BMErrors");
+  users.forEach((u) => {
+    const loader = "/" + u;
+    files(/\.html$/).filter((f) => scripts(read(f)).some((s) => s.src === loader)).forEach((f) => {
+      const list = scripts(read(f)), at = list.findIndex((s) => s.src === loader), cls = list.findIndex((s) => s.src === ERR);
+      ok(cls >= 0 && cls < at && !/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[cls].attrs), f + ": sb-errors.js is a plain synchronous script before " + loader);
+    });
+  });
+  // one classifier
+  const kinds = js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
+  ok(kinds.length === 1 && kinds[0] === "assets/js/sb-errors.js", "BMErrors is defined only in assets/js/sb-errors.js (found: " + (kinds.join(", ") || "none") + ")");
+  ok(files(/^assets\/js\/.*\.js$/).filter((f) => /\bkind\s*:\s*kind\b/.test(read(f)) && /\bwithStatus\b/.test(read(f))).join() === "assets/js/sb-errors.js", "one classifier: only sb-errors.js defines kind + withStatus");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
