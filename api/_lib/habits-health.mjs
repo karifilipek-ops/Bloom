@@ -8,7 +8,7 @@
 // keys or the full URL.
 //
 // createHealthHandler({ env, fetch, checks }) returns (request) => Response with the endpoint behaviour:
-//   no bearer                                  200/503 with exactly { ok }
+//   no bearer                                  200/503 with exactly { ok } (from a result at most 30 s old)
 //   Authorization: Bearer <OPS_HEALTH_SECRET>  adds { reasons, habits } (and whatever the other checks add)
 //   ?simulate=fail                             503 { ok:false, reasons:['simulated'] }, with or without the bearer, so a
 //                                              header-less uptime monitor can test its alert
@@ -83,23 +83,42 @@ function reply(status, obj, extra = {}) {
   });
 }
 
-// Per-instance limit: at most `limit` requests per `windowMs` (a fixed window); beyond it 429 with only { ok:false }.
-export function createHealthHandler({ env = process.env, fetch = globalThis.fetch, checks = null, now = () => Date.now(), limit = 60, windowMs = 60000 } = {}) {
+// A fixed-window counter: at most `limit` hits per `windowMs`.
+function limiter(limit, windowMs, now) {
   let windowStart = 0, count = 0;
-  return async function handle(request) {
+  return () => {
     const t = now();
     if (t - windowStart >= windowMs) { windowStart = t; count = 0; }
-    if (++count > limit) return reply(429, { ok: false }, { "retry-after": String(Math.ceil(windowMs / 1000)) });
+    return ++count <= limit;
+  };
+}
+
+// Per-instance limits, checked after the bearer: unauthenticated requests share one bucket (`limit` per `windowMs`;
+// beyond it 429 with only { ok:false }), and authenticated ones have their own, so anonymous traffic can never lock
+// out the monitor. Unauthenticated requests are answered from the last result for `cacheMs` (one database call per
+// instance per `cacheMs`, however many arrive); an authenticated request always asks the database and refreshes it.
+export function createHealthHandler({ env = process.env, fetch = globalThis.fetch, checks = null, now = () => Date.now(), limit = 60, windowMs = 60000, cacheMs = 30000 } = {}) {
+  const anonAllowed = limiter(limit, windowMs, now);
+  const authedAllowed = limiter(limit, windowMs, now);
+  let cached = null, cachedAt = 0, inflight = null;
+  const evaluate = () => {
+    if (inflight) return inflight;
+    inflight = Promise.all([
+      habitsHealth({ env, fetch }),
+      checks ? Promise.resolve().then(checks).catch(() => ({ ok: false, reasons: ["ops"] })) : Promise.resolve(null),
+    ]).then((res) => { cached = res; cachedAt = now(); return res; }).finally(() => { inflight = null; });
+    return inflight;
+  };
+  return async function handle(request) {
+    const authed = bearerMatches(request.headers.get("authorization"), env.OPS_HEALTH_SECRET);
+    if (!(authed ? authedAllowed() : anonAllowed())) return reply(429, { ok: false }, { "retry-after": String(Math.ceil(windowMs / 1000)) });
 
     let simulate = false;
     try { simulate = new URL(request.url, "http://localhost").searchParams.get("simulate") === "fail"; } catch { /* ignore */ }
     if (simulate) return reply(503, { ok: false, reasons: ["simulated"] });
 
-    const authed = bearerMatches(request.headers.get("authorization"), env.OPS_HEALTH_SECRET);
-    const [h, other] = await Promise.all([
-      habitsHealth({ env, fetch }),
-      checks ? Promise.resolve().then(checks).catch(() => ({ ok: false, reasons: ["ops"] })) : Promise.resolve(null),
-    ]);
+    const fresh = cached && now() - cachedAt < cacheMs;
+    const [h, other] = !authed && fresh ? cached : await evaluate();
     const ok = h.ok && (!other || other.ok === true);
     const code = ok ? 200 : 503;
     if (!authed) return reply(code, { ok });

@@ -20,7 +20,10 @@ their own sections here when they land. The Habits section below covers what Hab
     habit names, keys or full URLs.
   - `?simulate=fail` returns 503 `{"ok":false,"reasons":["simulated"]}` with or without the bearer, so a monitor that
     sends no headers can test its alert. It never touches the database.
-  - At most 60 requests a minute per server instance; beyond that 429.
+  - At most 60 unauthenticated requests a minute per server instance; beyond that 429. Requests with the bearer have
+    their own limit, so unauthenticated traffic can't lock the monitor out.
+  - Without the bearer the answer comes from the last database check, at most 30 seconds old (one status call per
+    instance per 30 seconds, however many requests arrive). With the bearer it always asks the database.
 - **Where the numbers come from:** `public.habit_ops_status()` (migration `20261220000900_habits_ops.sql`, service
   role only), called with the service key at the configured Supabase URL.
   - `habits.projectRef` is the first part of the configured Supabase host (`https://<ref>.supabase.co`): which
