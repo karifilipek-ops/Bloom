@@ -622,3 +622,5 @@ html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after
 .mb-kline a::after { content: ""; position: absolute; top: -24px; bottom: -6px; left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px)); }
 /* the weigh-in number field: borderless inside its box, so a 48px-tall field looks the same */
 html body dialog.mb-sheet .mb-step input { min-height: 48px; }
+/* Settings: the lb / kg buttons are at least 48px wide (A3c: was 40) */
+#profile .mb-seg.mb-small button { min-width: 48px; }
