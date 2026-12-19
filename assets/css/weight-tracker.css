@@ -429,3 +429,6 @@ html body .wt-trend .wt-ranges button, html body .wt-ranges button { font-family
 html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
 html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 32px; }
 html body .tracker input[type="number"], html body .tracker input.bm-num { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
+
+/* the Skip confirmation's "remove them" button (W7): the soft error fill day.css uses for warnings, not the action blue */
+.mb-btn.wt-btn-danger { background: #fdecee; box-shadow: 0 4px 0 #efb3bb; }

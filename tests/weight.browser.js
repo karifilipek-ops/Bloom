@@ -847,6 +847,20 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await ctx.close();
   });
 
+  console.log("22. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
+  await step(async () => {
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { seed: "empty", local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
+    const st = await p.$eval(".mb-import [data-act=local-remove]", (e) => { const c = getComputedStyle(e); return { inline: e.getAttribute("style"), cls: e.className, bg: c.backgroundColor, sh: c.boxShadow }; }).catch(() => null);
+    ok(st && st.inline === null && /\bwt-btn-danger\b/.test(st.cls), "the remove button has no inline style and the class wt-btn-danger (" + JSON.stringify(st) + ")");
+    ok(st && st.bg === "rgb(253, 236, 238)" && /rgb\(239, 179, 187\) 0px 4px 0px/.test(st.sh), "it keeps the soft error fill #fdecee and its #efb3bb lip (" + (st && st.bg) + ", " + (st && st.sh) + ")");
+    if (process.env.SHOT_DIR) await p.locator(".mb-import").screenshot({ path: require("path").join(process.env.SHOT_DIR, "w7-skip-confirm-390.png") });
+    ok(!m.errors.length, "Skip confirmation: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

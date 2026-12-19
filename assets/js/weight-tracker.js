@@ -113,7 +113,7 @@
     var ask = !here ? "" : ui.localAsk === "remove"
       // Skip, second step: nothing is removed until this explicit tap; Keep them is the default focus
       ? '<section class="mb-card mb-main mb-import" aria-labelledby="mb-importq"><h2 class="mb-k" id="mb-importq" style="text-transform:none;letter-spacing:.04em">' + esc(C.localRemoveQ(here)) + "</h2>" +
-        '<button type="button" class="mb-btn" data-act="local-remove" style="background:#fdecee;box-shadow:0 4px 0 #efb3bb">' + esc(C.localRemoveYes) + "</button>" +
+        '<button type="button" class="mb-btn wt-btn-danger" data-act="local-remove">' + esc(C.localRemoveYes) + "</button>" +
         '<button type="button" class="mb-btn mb-ghost" data-act="local-keep">' + esc(C.localKeep) + "</button>" +
         '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="local-export">' + esc(C.localExport) + "</button></p></section>"
       : '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
