@@ -96,12 +96,13 @@
   // frame and no flash. Anyone else gets it without holding the page.
   var ownTag = document.currentScript;
   if (window.BM_ACCOUNTS_ON && ownTag && ownTag.hasAttribute("data-members") && !window.BMMembers) {
-    var M_CSS = "/assets/css/members.css", M_JS = "/assets/js/members.js";
-    authWaits += 2;
+    // the shared error classifier (sb-errors.js, C27) runs before members.js, which classifies its errors with it
+    var M_CSS = "/assets/css/members.css", M_ERR = "/assets/js/sb-errors.js", M_JS = "/assets/js/members.js";
+    authWaits += 3;
     if (sessionHint() && document.readyState === "loading" && !ownTag.async && !ownTag.defer) {
-      document.write('<link rel="stylesheet" href="' + M_CSS + '"><script src="' + M_JS + '"></scr' + 'ipt>');
+      document.write('<link rel="stylesheet" href="' + M_CSS + '"><script src="' + M_ERR + '"></scr' + 'ipt><script src="' + M_JS + '"></scr' + 'ipt>');
       // the written tags join the page once this script has run: each counts when it has loaded (or failed)
-      var left = [M_CSS, M_JS];
+      var left = [M_CSS, M_ERR, M_JS];
       var arrived = function (e) {
         var t = e.target, i = t && /^(LINK|SCRIPT)$/.test(t.tagName) ? left.indexOf(t.getAttribute("href") || t.getAttribute("src")) : -1;
         if (i < 0) return;
@@ -112,11 +113,14 @@
       document.addEventListener("load", arrived, true);
       document.addEventListener("error", arrived, true);
     } else {
-      var mCss = document.createElement("link"), mJs = document.createElement("script");
+      var mCss = document.createElement("link"), mJs = document.createElement("script"), mErr = document.createElement("script");
       mCss.rel = "stylesheet"; mCss.href = M_CSS; mJs.src = M_JS;
+      mJs.async = false;                                   // inserted scripts with async off run in the order they were added
+      mErr.src = M_ERR; mErr.async = false;
+      var els = [mCss, mErr, mJs];
       // listeners, not onerror: monitor.js still reports members.js failing to load, as when the page linked it
-      [mCss, mJs].forEach(function (el) { el.addEventListener("load", authReady); el.addEventListener("error", authReady); });
-      document.head.appendChild(mCss); document.head.appendChild(mJs);
+      els.forEach(function (el) { el.addEventListener("load", authReady); el.addEventListener("error", authReady); });
+      els.forEach(function (el) { document.head.appendChild(el); });
     }
   }
   if (window.BM_PUBLIC_HOST || window.BM_HABITS_ENV !== undefined || /^\/(lab|tools)\//.test(location.pathname)) authReady();

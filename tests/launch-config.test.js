@@ -155,10 +155,48 @@ console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMEr
       ok(cls >= 0 && cls < at && !/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[cls].attrs), f + ": sb-errors.js is a plain synchronous script before " + loader);
     });
   });
+  // home and the calculators no longer link members.js: layout.js loads it where accounts can be on (data-members),
+  // and it must put the classifier in first, in both of its ways of loading (written into the page, or added in order)
+  {
+    const lay = read("assets/js/layout.js");
+    const at = lay.indexOf('M_ERR = "/assets/js/sb-errors.js"'), js2 = lay.indexOf('M_JS = "/assets/js/members.js"');
+    ok(at >= 0 && js2 > at, "layout.js's members loader names sb-errors.js before members.js");
+    ok(/document\.write\([^;]*M_ERR[^;]*M_JS/.test(lay), "layout.js writes sb-errors.js into the page before members.js");
+    ok(/mJs\.async = false/.test(lay) && /mErr\.async = false/.test(lay) && /\[mCss, mErr, mJs\]/.test(lay), "layout.js adds sb-errors.js before members.js with async off, so they run in that order");
+    const lazy = files(/\.html$/).filter((f) => scripts(read(f)).some((s) => s.src === "/assets/js/layout.js" && /data-members/.test(s.attrs)));
+    ok(lazy.length >= 10, "home and the calculators load members.js through layout.js (" + lazy.length + " pages)");
+  }
   // one classifier
-  const kinds = js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
+  const kinds =js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
   ok(kinds.length === 1 && kinds[0] === "assets/js/sb-errors.js", "BMErrors is defined only in assets/js/sb-errors.js (found: " + (kinds.join(", ") || "none") + ")");
   ok(files(/^assets\/js\/.*\.js$/).filter((f) => /\bkind\s*:\s*kind\b/.test(read(f)) && /\bwithStatus\b/.test(read(f))).join() === "assets/js/sb-errors.js", "one classifier: only sb-errors.js defines kind + withStatus");
+}
+
+console.log("6. Weigh-in writes keep their HTTP status, and the weigh-in sheet has its rule and words");
+{
+  ["assets/js/weight-store.js", "assets/js/auth.js", "assets/js/profile-common.js"].forEach((f) => {
+    const src = read(f);
+    const bare = src.split("\n").map((l, i) => [i + 1, l]).filter(([, l]) => /throw\s+[\w.\[\]]+\.error\b/.test(l));
+    ok(!bare.length, f + ": every failed Supabase result is thrown with its status (sbErr / BMErrors.withStatus)" + (bare.length ? " (bare at line " + bare.map((x) => x[0]).join(", ") + ")" : ""));
+    ok(/function sbErr\(r\) \{ return window\.BMErrors \? window\.BMErrors\.withStatus\(r\) : Object\.assign\(r\.error, \{ status: r\.status \}\); \}/.test(src), f + ": sbErr hands over to BMErrors.withStatus, with the same rule inline");
+  });
+  // the pages that open BMMembers.logWeight load the weight rule and the weight words before the script that opens it
+  [["profile/index.html", "/assets/js/profile.js"], ["trending-weight-tracker/index.html", "/assets/js/weight-tracker.js"]].forEach(([f, opener]) => {
+    const list = scripts(read(f)), at = list.findIndex((s) => s.src === opener);
+    ["/assets/js/weight-validate.js", "/assets/js/weight-copy.js"].forEach((need) => {
+      const i = list.findIndex((s) => s.src === need);
+      ok(i >= 0 && i < at, f + ": " + need + " is loaded before " + opener);
+    });
+  });
+}
+
+console.log("7. The tracker loads the import rules (weight-import.js) after the weight rule and before the page script");
+{
+  const list = scripts(read("trending-weight-tracker/index.html")), at = (src) => list.findIndex((s) => s.src === src);
+  const v = at("/assets/js/weight-validate.js"), imp = at("/assets/js/weight-import.js"), page = at("/assets/js/weight-tracker.js");
+  ok(v >= 0 && imp > v && imp < page && imp >= 0 && !/\b(async|defer|type)\b/i.test(list[imp].attrs), "trending-weight-tracker: weight-validate.js < weight-import.js < weight-tracker.js, a plain synchronous script");
+  const src = read("assets/js/weight-tracker.js");
+  ok(!/function (parseCsv|hkParse)\b|Date\.parse/.test(src), "weight-tracker.js keeps no parser of its own (no parseCsv, hkParse or Date.parse): every import path goes through BMWeightImport");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

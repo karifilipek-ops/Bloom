@@ -136,6 +136,31 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     ok(/couldn.t check your account/i.test(await p.textContent("main")) && !(await p.locator("#mb-wcard").count()), "with the staging gate (HABITS_MEMBERS_RULE=required): a missing check fails closed");
     await m.ctx.close(); }
+  console.log("8. Weigh-ins saved on this device: the count only includes rows an account would take, on every page");
+  { // impossible dates, out-of-range weights, a duplicate date, a pre-2000 and a future date: one usable weigh-in
+    const local = [{ date: "2026-13-01", weight: 180, unit: "lb" }, { date: "2026-02-30", weight: 180, unit: "lb" }, { date: "2026-12-32", weight: 180, unit: "lb" },
+      { date: day(2), weight: 43.9, unit: "lb" }, { date: day(3), weight: 700.1, unit: "kg" }, { date: day(1), weight: 181, unit: "lb" },
+      { date: "1999-12-31", weight: 180, unit: "lb" }, { date: day(-2), weight: 180, unit: "lb" }, { date: day(4), weight: 180, unit: "st" }, { date: day(1), weight: 180, unit: "lb" }];
+    const m = await member(b, { signedIn: false, seed: "empty", local }); const p = m.page;
+    await p.goto(m.BASE + "/privacy/"); await sleep(1500);
+    const pr = await p.evaluate(() => ({ trend: typeof BMTrend, wv: typeof BMWeightValidate, n: BMAuth.localWeighins() }));
+    ok(pr.trend === "undefined" && pr.wv === "undefined" && pr.n === 1 && !m.errors.length, `/privacy/ (no trend.js, no weight-validate.js): localWeighins() = ${pr.n} (BMTrend ${pr.trend}, BMWeightValidate ${pr.wv}) ` + m.errors.join("; "));
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2200);
+    const tr = await p.evaluate(() => ({ trend: typeof BMTrend, wv: typeof BMWeightValidate, n: BMAuth.localWeighins() }));
+    ok(tr.trend === "object" && tr.wv === "object" && tr.n === 1 && !m.errors.length, `the tracker (both loaded) agrees: localWeighins() = ${tr.n} ` + m.errors.join("; "));
+    await m.ctx.close(); }
+  console.log("9. Signing in on a page without the Weight tab never uploads this device's weigh-ins (W7)");
+  for (const path of ["/privacy/", "/workout-tracker/"]) {
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }, { date: day(4), weight: 211, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { seed: "empty", local }); const p = m.page;
+    await p.goto(m.BASE + path); await sleep(2600);
+    const st = await p.evaluate(() => ({ members: typeof window.BMMembers, auth: !!(window.BMAuth && window.BMAuth.user()), n: JSON.parse(localStorage.getItem("bm.weighins") || "[]").length }));
+    ok(st.auth && st.members === "undefined", path + ": signed in, and the page has no Weight tab code (BMMembers " + st.members + ")");
+    ok(!m.log.some((x) => x.m === "POST" && /weight_log/.test(x.path)) && !m.db.weight_log.length, path + ": no POST to weight_log, nothing added to the account");
+    ok(st.n === 2, path + ": the weigh-ins are still on this device (" + st.n + ")");
+    ok(!m.errors.length, path + ": no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();

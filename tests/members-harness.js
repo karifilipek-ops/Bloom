@@ -9,10 +9,11 @@ const LIVE_BASE = "https://www.bodymath.io", PROD_SB = "https://ibuoklisbfeomrtj
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 const utcDate = (ms) => new Date(ms).toISOString().slice(0, 10);
-function sessionFor(uid, email, provider) {
-  const now = Math.floor(Date.now() / 1000);
-  const token = b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: uid, exp: now + 36000, iat: now, role: "authenticated", aud: "authenticated", email }) + ".sig";
-  return { access_token: token, refresh_token: "r1", token_type: "bearer", expires_in: 36000, expires_at: now + 36000,
+// ttl: seconds the token lives (default 36000, 10 h); o.tokenTtl sets it, e.g. 72 h for page.clock tests set late in the day
+function sessionFor(uid, email, provider, ttl) {
+  const now = Math.floor(Date.now() / 1000), life = ttl || 36000;
+  const token = b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: uid, exp: now + life, iat: now, role: "authenticated", aud: "authenticated", email }) + ".sig";
+  return { access_token: token, refresh_token: "r1", token_type: "bearer", expires_in: life, expires_at: now + life,
     user: { id: uid, aud: "authenticated", role: "authenticated", email, app_metadata: { provider: provider || "google" }, user_metadata: { full_name: "Alex Member", given_name: "Alex" }, created_at: "2026-09-01T00:00:00Z" } };
 }
 const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -64,7 +65,7 @@ function standIn(o = {}) {
   const errors = o.errors || [], bytes = { total: 0, byPath: {} };
   const log = []; let fail = o.failNext || o.fail || {}; let slow = (typeof o.delay === "number" ? o.delay : o.slow) || 0, current = uid, memberDown = !!o.memberDown;
   const failed = failurePlan(() => fail, { status: 503, body: { message: "down" } });
-  const session = sessionFor(uid, o.email || "member@example.com", o.provider);
+  const session = sessionFor(uid, o.email || "member@example.com", o.provider, o.tokenTtl);
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
   const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]), deleted = new Set();
   const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements", "health_consents"];
@@ -421,8 +422,9 @@ function standIn(o = {}) {
 }
 async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
+  // ua: a userAgent for the context (an iPhone, an in-app browser); locale: the context's locale (e.g. 'de-DE')
   const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.userAgent ? { userAgent: o.userAgent } : {}));
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, (o.ua || o.userAgent) ? { userAgent: o.ua || o.userAgent } : {}, o.locale ? { locale: o.locale } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   const live = !!o.live, KEY = live ? PROD_KEY : STAGING_KEY, base = live ? LIVE_BASE : BASE;
   const envBody = o.env !== undefined ? o.env : live ? { enabled: true, live: true, vapidPublicKey: null, pushReady: false }
@@ -444,7 +446,7 @@ async function member(browser, o = {}) {
       return route.fulfill(await sb.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() }));
     });
   }
-  await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(){},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
+  await ctx.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__ph=[];window.posthog={init(k,c){__ph.push(['init',k,c])},register(a){__ph.push(['register',a])},capture(n,p){__ph.push(['capture',n,p])},identify(i,p){__ph.push(['identify',i,p])},reset(){},get_distinct_id(){return 'anon'}};" }));
   await ctx.route(SB + "/**", async (route) => {
     const r = route.request();
     return route.fulfill(await sb.handle({ method: r.method(), url: r.url(), headers: r.headers(), body: r.postData() }));
@@ -459,7 +461,7 @@ async function member(browser, o = {}) {
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push("console: " + m.text()); });
   // a second account on the same device: its session replaces the first in this browser (as after a real switch)
   const signInAs = async (id, email, seedFn) => {
-    sessions[id] = sessionFor(id, email || id.slice(0, 4) + "@example.com"); sb.setCurrent(id);
+    sessions[id] = sessionFor(id, email || id.slice(0, 4) + "@example.com", null, o.tokenTtl); sb.setCurrent(id);
     if (seedFn) { const extra = seedFn(); Object.keys(extra).forEach((tb) => { db[tb] = (db[tb] || []).concat(extra[tb].map((x) => Object.assign({}, x, { user_id: x.user_id === "U" ? id : x.user_id }))); }); }
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(sessions[id])]);
   };

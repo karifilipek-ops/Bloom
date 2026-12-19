@@ -102,6 +102,9 @@
   function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function set(key, v) { try { localStorage.setItem(key, v); return true; } catch (e) { return false; } }
   function del(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  // a failed Supabase result as an error with its HTTP status attached (BMErrors.withStatus, sb-errors.js, where the
+  // page loads it; this file also runs on pages without it)
+  function sbErr(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     var b = crypto.getRandomValues(new Uint8Array(16));
@@ -170,7 +173,7 @@
           upload().catch(function () {});                // kept on this device; the card says so
           pendingDeletes().forEach(removeSaved);
         });
-        if (!window.BMMembers) uploadWeighins();         // members beta: the Weight tab asks first (add or skip)
+        // this browser's weigh-ins are never sent from here: only the Weight tab's Add (importWeighins) sends them
       }
       xpCheck();                                         // the XP total to compare later saves with
     }
@@ -200,49 +203,98 @@
   }
 
   // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
-  // For a date that exists in both places, the most recently edited entry wins (weight, note and tags together).
-  // The browser copy is cleared only after the upload succeeded. A goal set while signed out is carried over only
-  // if the account doesn't have one yet.
+  // Sent only when the person taps Add on the Weight tab (importWeighins); nothing here runs on sign-in.
+  // Cleaned first (cleanLocal): one row per date (the latest local edit), and only rows an account would accept
+  // (localRowOk), so the "N weigh-ins" prompt counts exactly the rows that can be sent. For a date that exists in
+  // both places, the most recently edited entry wins (weight, note and tags together). The account's dates are read
+  // 200 at a time (short URLs, each answer far under the 1,000-row cap) and the rows are sent 500 at a time, one part
+  // after another; a retry sends the same rows again harmlessly. The browser copy (rows left out included) is cleared
+  // only after every part succeeded. A goal set while signed out is carried over only if the account doesn't have one.
   var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
   var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
+  var W_READ_CHUNK = 200, W_SEND_CHUNK = 500;
   var weighinUpload = null;
+  function readLocal() {
+    var l = [];
+    try { l = JSON.parse(get(W_LOCAL) || "[]"); } catch (e) {}
+    return Array.isArray(l) ? l : [];
+  }
+  // a note and tags the account accepts (weight_log: note at most 280 characters, at most 12 tags and 400 characters
+  // joined by commas; text without NUL or unpaired surrogates). Entries saved by this site already fit; older or
+  // hand-edited copies are trimmed to fit rather than left to make the whole upload fail.
+  function okText(s) { return String(s).replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1"); }
+  function noteFor(v) {
+    if (typeof v !== "string") return null;
+    var s = Array.from(okText(v)).slice(0, 280).join("");
+    return s ? s : null;
+  }
+  function tagsFor(v) {
+    var out = [], len = 0;
+    (Array.isArray(v) ? v : []).forEach(function (t) {
+      if (typeof t !== "string" || out.length >= 12) return;
+      t = okText(t); var add = Array.from(t).length + (out.length ? 1 : 0);
+      if (len + add > 400) return;
+      out.push(t); len += add;
+    });
+    return out;
+  }
+  function editedAt(r) { var t = r && r.edited ? Date.parse(r.edited) : NaN; return isFinite(t) ? t : -Infinity; }
+  function cleanLocal(list) {                           // { rows: one valid row per date, newest edit kept; skipped }
+    var byDate = {}, rows = [];
+    list.forEach(function (r) {
+      if (!localRowOk(r)) return;
+      var had = byDate[r.date];
+      if (!had) { byDate[r.date] = r; rows.push(r.date); }
+      else if (editedAt(r) > editedAt(had)) byDate[r.date] = r;
+    });
+    rows = rows.map(function (d) { return byDate[d]; });
+    return { rows: rows, skipped: list.length - rows.length };
+  }
+  function chunks(list, n) { var out = []; for (var i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
+  function inSeries(parts, fn) {                        // one part after another; stops at the first failure
+    return parts.reduce(function (p, part) { return p.then(function () { return fn(part); }); }, Promise.resolve());
+  }
   function uploadWeighins() {
-    var local = [], settings = null;
-    try { local = JSON.parse(get(W_LOCAL) || "[]"); settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
-    if (!Array.isArray(local)) local = [];
-    if (!user || (!local.length && !settings) || weighinUpload) return weighinUpload;
+    var local = readLocal(), settings = null;
+    try { settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
+    if (weighinUpload) return weighinUpload;
+    if (!user || (!local.length && !settings)) return null;
+    var uid = user.id, clean = cleanLocal(local), remote = {};
     weighinUpload = client().then(function (c) {
-      var dates = local.map(function (e) { return e.date; });
-      var existing = dates.length ? c.from("weight_log").select("logged_on, updated_at").in("logged_on", dates) : Promise.resolve({ data: [] });
-      return Promise.resolve(existing).then(function (r) {
-        if (r.error) throw r.error;
-        var remote = {}; (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
-        var send = local.filter(function (e) {
-          return e && e.date && e.weight > 0 && (!remote[e.date] || (e.edited && new Date(e.edited) > new Date(remote[e.date])));
-        }).map(function (e) {
-          return { user_id: user.id, logged_on: e.date, weight: e.weight, unit: e.unit === "kg" ? "kg" : "lb", note: e.note || null, tags: e.tags || [] };
+      return inSeries(chunks(clean.rows.map(function (e) { return e.date; }), W_READ_CHUNK), function (dates) {
+        return c.from("weight_log").select("logged_on, updated_at").eq("user_id", uid).in("logged_on", dates).then(function (r) {
+          if (r.error) throw sbErr(r);
+          (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
         });
-        if (!send.length) return 0;
-        return c.from("weight_log").upsert(send, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw u.error; return send.length; });
+      }).then(function () {
+        var send = clean.rows.filter(function (e) {
+          return !remote[e.date] || editedAt(e) > Date.parse(remote[e.date]);
+        }).map(function (e) {
+          return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: noteFor(e.note), tags: tagsFor(e.tags) };
+        });
+        return inSeries(chunks(send, W_SEND_CHUNK), function (part) {
+          return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw sbErr(u); });
+        }).then(function () { return send.length; });
       }).then(function (n) {
         if (!settings) return n;
         return c.from("profiles").select("weight_goal, goal_mode, goal_range_low").maybeSingle().then(function (p) {
-          if (p.error) throw p.error;
+          if (p.error) throw sbErr(p);
           var d = p.data || {};
           if (d.weight_goal != null || d.goal_mode != null || d.goal_range_low != null) return n;
-          var row = { user_id: user.id };
+          var row = { user_id: uid };
           W_SETTING_KEYS.forEach(function (k) { if (settings[k] != null) row[k] = settings[k]; });
-          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw u.error; return n; });
+          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw sbErr(u); return n; });
         });
       }).then(function (n) {
         del(W_LOCAL); del(W_SET);
         if (n) xpCheck("Weight logged");
         var copy = window.BM_WEIGHT_COPY;
-        if (n) toast(copy ? copy.uploaded(n) : n + " weigh-ins from this device are now in your profile.");
-        emit("bm:weighins-uploaded", { count: n });
+        if (n || clean.skipped) toast(copy && copy.uploadedSkipped ? copy.uploadedSkipped(n, clean.skipped) : n + " weigh-ins from this device are now in your profile.");
+        emit("bm:weighins-uploaded", { count: n, skipped: clean.skipped });
+        weighinUpload = null;
+        return { sent: n, skipped: clean.skipped };
       });
-    }).catch(function () { /* the browser copy stays; tried again on the next sign-in */ })
-      .then(function () { weighinUpload = null; });
+    }).catch(function (e) { weighinUpload = null; throw e; });   // the browser copy stays; the Weight tab says so
     return weighinUpload;
   }
 
@@ -263,7 +315,7 @@
     uploading = client().then(function (c) {
       return c.from("saved_results").upsert(body, { onConflict: "user_id,client_id", ignoreDuplicates: true });
     }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw sbErr(r);
       // Clear only what was uploaded (something saved in another tab meanwhile stays queued).
       var left = queue().filter(function (x) { return sent.indexOf(x.client_id) < 0; });
       if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
@@ -462,7 +514,7 @@
   var DEL_KEY = "bm.pendingDelete";
   function removeSaved(cid) {
     return client().then(function (c) { return c.from("saved_results").delete().eq("client_id", cid); }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) throw sbErr(r);
       var left = pendingDeletes().filter(function (x) { return x !== cid; });
       if (left.length) set(DEL_KEY, JSON.stringify(left)); else del(DEL_KEY);
     }).catch(function () {                                  // try again on the next sign-in or page load
@@ -654,7 +706,7 @@
     rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
-    }).then(function (r) { if (r && r.error) throw r.error; }).catch(function () {
+    }).then(function (r) { if (r && r.error) throw sbErr(r); }).catch(function () {
       toast("Sign-in didn't start. Check your connection and try again.");
     });
   }
@@ -1002,6 +1054,38 @@
   // A message carried over a page change (e.g. after deleting an account), shown once.
   try { var carried = sessionStorage.getItem("bm.toast"); if (carried) { sessionStorage.removeItem("bm.toast"); setTimeout(function () { toast(carried); }, 300); } } catch (e) {}
 
+  // ---------- this browser's weigh-ins (signed out): which rows an account would accept ----------
+  // This file runs on every page, but trend.js and weight-validate.js only on some, so these use them when they're
+  // there and otherwise apply the same rules inline. None of them throws, whatever is in local storage.
+  function validDay(s) {
+    if (window.BMTrend && window.BMTrend.validDate) return window.BMTrend.validDate(s);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === "string" ? s : "");
+    if (!m) return false;
+    var y = +m[1], mo = +m[2], d = +m[3], t = new Date(Date.UTC(y, mo - 1, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
+  }
+  function okWeight(w, unit) {
+    if (window.BMWeightValidate) return window.BMWeightValidate.validWeight(w, unit);
+    if (typeof w !== "number" || !isFinite(w)) return false;
+    var r = Math.round(w * 10) / 10;
+    /* weight bounds: keep equal to weight-validate.js */
+    if (unit === "lb") return r >= 44 && r <= 1499.9;
+    if (unit === "kg") return r >= 20 && r <= 700;
+    return false;
+  }
+  function localToday() {                               // the person's own calendar day (profile-common's todayISO)
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function localRowOk(r) {
+    if (window.BMWeightValidate && window.BMWeightValidate.rowOk) return window.BMWeightValidate.rowOk(r, localToday());
+    return !!r && validDay(r.date) && r.date >= /* first date: keep equal to weight-validate.js */ "2000-01-01" && r.date <= localToday() &&
+      (r.unit === "lb" || r.unit === "kg") && typeof r.weight === "number" && isFinite(r.weight) && okWeight(r.weight, r.unit);
+  }
+  function localWeighins() {                            // the number of rows an upload would send (cleanLocal)
+    try { return cleanLocal(readLocal()).rows.length; } catch (e) { return 0; }
+  }
+
   window.BMAuth = {
     user: function () { return user ? { id: user.id } : null; },
     // For the profile page (profile.js):
@@ -1033,8 +1117,10 @@
     },
     forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
     uploadingWeighins: function () { return weighinUpload; },
-    localWeighins: function () { try { var l = JSON.parse(get(W_LOCAL) || "[]"); return Array.isArray(l) ? l.length : 0; } catch (e) { return 0; } },
-    importWeighins: function () { return uploadWeighins() || Promise.resolve(); },
+    localWeighins: localWeighins,
+    localRowOk: localRowOk,                              // the same rule for the upload's clean step (W7)
+    okWeight: okWeight,                                  // the weight rule, for pages without weight-validate.js
+    importWeighins: function () { return uploadWeighins() || Promise.resolve({ sent: 0, skipped: 0 }); },   // the only caller: the Weight tab's Add
     skipWeighins: function () { del(W_LOCAL); del(W_SET); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,

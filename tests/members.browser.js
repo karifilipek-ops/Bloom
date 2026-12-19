@@ -12,6 +12,22 @@ async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
 const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
+// the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
+// a request carrying one bad row is refused whole, as on Postgres
+const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
+const dbRules = { weight_log: (row, op) => {
+  if (op === "delete") return null;
+  if (!realDay(row.logged_on)) return { status: 400, code: "22008", message: "date/time field value out of range" };
+  if (row.logged_on < "2000-01-01") return { status: 400, code: "23514", message: 'new row for relation "weight_log" violates check constraint "weight_log_logged_on_check"' };
+  if (row.logged_on > today()) return { status: 400, code: "23514", message: "logged_on_future", hint: "logged_on_future" };
+  if (!(+row.weight > 0 && +row.weight < 1500)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_weight_check"' };
+  // note and tags (20261204000000_weight_tracker.sql): note at most 280 characters, at most 12 tags and 400 characters
+  // joined; text with NUL or an unpaired surrogate is refused before any check
+  const badText = (t) => typeof t !== "string" || /\u0000/.test(t) || /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(t);
+  if (row.note != null && (badText(row.note) || [...row.note].length > 280)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_note_length"' };
+  if (row.tags != null && (!Array.isArray(row.tags) || row.tags.some(badText) || row.tags.length > 12 || [...row.tags.join(",")].length > 400)) return { status: 400, code: "23514", message: 'violates check constraint "weight_log_tags_size"' };
+  return null;
+} };
 
 (async () => {
   const b = await chromium.launch();
@@ -163,13 +179,38 @@ const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     ok(!m.db.weight_log.length, "browser-only weigh-ins are not attached to the account on sign-in");
     ok(/1 weigh-in saved on this device/.test(await p.textContent(".mb-page")), "the Weight tab asks to add or skip them");
-    await p.click("[data-act=local-skip]"); await sleep(600);
-    ok(!m.db.weight_log.length && !(await p.evaluate(() => localStorage.getItem("bm.weighins"))), "Skip: removed from this device, nothing uploaded");
+    // Skip asks first (W7): nothing leaves this device until the second, explicit tap
+    const held = () => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]").length);
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
+    const q = ((await p.textContent(".mb-import").catch(() => "")) || "").replace(/\s+/g, " ");
+    ok(/Remove 1 weigh-in from this device\? This can.t be undone\./.test(q) && await p.locator(".mb-import [data-act=local-remove]").count() === 1 && await p.locator(".mb-import [data-act=local-keep]").count() === 1 && await p.locator(".mb-import [data-act=local-export]").count() === 1,
+      "Skip: the prompt turns into 'Remove 1 weigh-in from this device? This can’t be undone.' with Remove, Keep them and Export them first (" + q.trim().slice(0, 120) + ")");
+    ok(await held() === 1 && !m.db.weight_log.length, "Skip: after the first tap the entry is still on this device");
+    const focused = await p.evaluate(() => document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act : "");
+    ok(focused === "local-keep", "Skip: focus moves to Keep them, the safe choice (" + focused + ")");
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }).catch(() => null), p.click("[data-act=local-export]", { timeout: 3000 }).catch(() => {})]);
+    const lcsv = dl ? await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()) : "";
+    ok(/^date,weight,unit/.test(lcsv) && lcsv.includes(day(3) + ",210,lb") && lcsv.includes("from this device") && await held() === 1, "Export them first: a CSV of the entries on this device, and they stay (" + lcsv.split("\n").length + " lines)");
+    await p.click("[data-act=local-keep]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    ok(/1 weigh-in saved on this device/.test(await p.textContent(".mb-page")) && await p.locator("[data-act=local-add]").count() === 1 && await held() === 1, "Keep them: the Add or Skip prompt comes back, the entry stays");
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    await p.click("[data-act=local-remove]", { timeout: 3000 }).catch(() => {}); await sleep(600);
+    ok(!m.db.weight_log.length && !(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.log.some((x) => x.m === "POST" && /weight_log/.test(x.path)), "Remove from this device: removed, nothing uploaded, no POST");
+    ok(!(await p.locator(".mb-import").count()), "Remove from this device: the prompt is gone");
     await m.ctx.close();
     const m2 = await member(b, { seed: "empty", local }); const p2 = m2.page;
     await p2.goto(m2.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await p2.click("[data-act=local-add]"); await sleep(1800);
-    ok(m2.db.weight_log.length === 1 && m2.db.weight_log[0].logged_on === day(3), "Add to my account: uploaded once, to this account");
+    // a failed Add says so and keeps the entry; the next tap works
+    m2.setFail({ "weight_log:POST": 1 });
+    await p2.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+    const er = ((await p2.textContent(".mb-import .mb-err:not([hidden])").catch(() => "")) || "").trim();
+    ok(er === "Couldn’t add them just now. They’re still on this device. Try again.", "a failed Add shows '" + er + "'");
+    ok(!m2.db.weight_log.length && await p2.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]").length) === 1, "a failed Add keeps the entry on this device and adds no rows");
+    ok(!(await p2.locator("[data-act=local-add]").isDisabled({ timeout: 3000 }).catch(() => true)), "a failed Add: the button works again");
+    await p2.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1800);
+    ok(m2.db.weight_log.length === 1 && m2.db.weight_log[0].logged_on === day(3), "Add to my account (second try): uploaded once, to this account");
+    ok(!(await p2.evaluate(() => localStorage.getItem("bm.weighins"))) && !(await p2.locator(".mb-import").count()), "after the upload: nothing left on this device, no prompt");
+    ok(!m2.errors.length, "Add and retry: no page errors " + m2.errors.join("; "));
     await m2.ctx.close();
   }
   {
@@ -211,6 +252,18 @@ const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
     ok(ph.length > 20, "calculator: analytics did load and record events (" + JSON.parse(ph).length + " calls)");
     ok(!/203\.7|secret-note-xyz|Alex|member@example\.com/.test(ph), "analytics calls carry no weight, note, name or email");
     ok(!JSON.parse(ph).some((c) => c[0] === "identify"), "nobody is identified (no identify call)");
+    const init = JSON.parse(ph).find((c) => c[0] === "init");
+    ok(!!init && init[2] && init[2].cookieless_mode === "always" && init[2].disable_session_recording === true, "the PostHog stand-in records init and its config: cookieless 'always', session recording off (" + JSON.stringify(init && init[2] && { cookieless_mode: init[2].cookieless_mode, disable_session_recording: init[2].disable_session_recording }) + ")");
+    await m.ctx.close();
+  }
+
+  {
+    // harness self-test (W13): o.tokenTtl sets how long the stored session lives, so page.clock tests late in the day keep a valid sign-in
+    const m = await member(b, { seed: "established", tokenTtl: 72 * 3600 }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(1500);
+    const s = await p.evaluate(() => { const v = localStorage.getItem("sb-bmreview-auth-token"); return v ? JSON.parse(v) : null; });
+    const left = s ? s.expires_at - Math.floor(Date.now() / 1000) : 0;
+    ok(left > 71 * 3600 && left <= 72 * 3600, "harness: tokenTtl 72 h gives a session that expires in 72 h (" + Math.round(left / 3600) + " h)");
     await m.ctx.close();
   }
 
@@ -479,7 +532,100 @@ const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
     await m.ctx.close();
   }
 
-  console.log("10. Over 1,000 rows: Supabase answers at most 1,000 rows per request (BMFetchAll pages through)");
+  console.log("10. Stale data: weigh-ins stopped 60 days ago (the trend holds, no pace, no predictions)");
+  {
+    const T = require("../assets/js/trend.js"), LBK = T.KG_PER_LB;
+    // 30 weigh-ins at -2.1 lb/week, the last one 60 days ago; a lose goal of 198 lb (start 216)
+    const rows = []; for (let i = 0; i < 30; i++) rows.push({ id: "s" + i, user_id: "U", logged_on: day(89 - i), weight: +(210 - 2.1 * i / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const want = T.compute(rows.map((r) => ({ date: r.logged_on, kg: r.weight * LBK })), { today: day(59) }).trend / LBK;
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]], saved_results: [], weight_log: rows.map((r) => Object.assign({}, r)) });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const st = await p.$$eval(".mb-wtcard .wt-st b", (e) => e.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+    const shown = parseFloat(st[0] || "");
+    ok(Math.abs(shown - want) < 0.3 && shown >= 200, `Weight: the trend holds at the last real estimate (${shown} lb, last real ${want.toFixed(2)})`);
+    const body = await p.textContent("#tracker");
+    ok(/60 days ago/.test(body), "Weight: the latest weigh-in shows its age (60 days ago)");
+    ok(!/Goal reached/.test(body) && !/You.ve reached your target/.test(body), "Weight: no false 'Goal reached'");
+    ok(st[2] === "—" && /Log a weigh-in to update your pace\./.test(body), `Weight: the pace cell shows '—' and 'Log a weigh-in to update your pace.' (${st[2]})`);
+    ok(/Predictions pick up again after your next weigh-in\./.test(body) && !(await p.locator("#wt-proj, .wt-predlist").count()), "Weight: no prediction dates, the predictStale note instead");
+    await p.click("[data-act=help]"); await sleep(700);
+    const help = await p.textContent("dialog.mb-sheet[open]");
+    ok(!/no change/.test(help) && /Your last weigh-in was 60 days ago\./.test(help), "help sheet: real days only, and 'Your last weigh-in was 60 days ago.'");
+    await p.click("dialog.mb-sheet[open] [data-mb=close]"); await sleep(500);
+    for (const k of ["7D", "30D", "90D", "1Y"]) { await p.locator(".wt-ranges button", { hasText: k }).click(); await sleep(400); }
+    ok(!m.errors.length && await p.locator("#wt-chart svg").count() === 1, "every range (7D, 30D, 90D, 1Y) draws with no page errors " + m.errors.join("; "));
+    await p.locator(".wt-ranges button", { hasText: "30D" }).click(); await sleep(300);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const wk = await p.textContent(".wt-three div:nth-child(1) dd", { timeout: 3000 }).catch(() => ""), gtx = await p.textContent(".wt-goal", { timeout: 3000 }).catch(() => "");
+    ok(wk === "—" && !/You.ve reached your target/.test(gtx), `goal card: '1 week ago' is '—' when stale, not a modelled number (${wk})`);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const big = (await p.textContent("#mb-wcard .mb-big")).replace(/\s+/g, ""), pace = (await p.textContent("#mb-wcard .mb-pace")).trim();
+    ok(Math.abs(parseFloat(big) - shown) < 0.05 && pace === "—" && !/0\.0/.test(pace), `Profile: the same trend (${big}) and pace '—' (${pace}), not 0.0`);
+    ok(/Last weigh-in 60 days ago/.test(await p.textContent("#mb-wcard")), "Profile: 'Last weigh-in 60 days ago'");
+    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    let gone = false; for (let i = 0; i < 20 && !gone; i++) { await sleep(100); gone = i > 2 && !(await p.locator(".mb-grow").count()); }
+    await sleep(400);
+    ok(gone && !m.errors.length, "Profile → Weight with motion on: no page errors, the growing card is gone within 2 s " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // maintain: 20 days inside the range, the last weigh-in 10 days ago -> 20 days, not 30
+    const rows = []; for (let k = 29; k >= 10; k--) rows.push({ id: "m" + k, user_id: "U", logged_on: day(k), weight: 180, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const g = await p.textContent(".wt-goal");
+    ok(/inside your range for 20 days/.test(g), "maintain: counts the 20 real days, not the 10 days since the last weigh-in (" + (g.match(/for \d+ days/) || [""])[0] + ")");
+    // a range high of 1600 lb: an inline message on that field, nothing sent to the database
+    await p.click("[data-act=goal-edit]"); await sleep(400);
+    const before = m.log.length;
+    await p.fill("#wt-hi", "1600"); await p.click(".wt-goal button[type=submit]"); await sleep(800);
+    const err = await p.textContent(".wt-goal .pf-err", { timeout: 3000 }).catch(() => ""), inv = await p.getAttribute("#wt-hi", "aria-invalid", { timeout: 3000 }).catch(() => null);
+    ok(/between 44 and 1,499 lb/.test(err) && inv === "true" && await p.isVisible(".wt-goal .pf-err").catch(() => false), `goal form, range high 1600: '${err}' on the field (aria-invalid ${inv})`);
+    ok(!m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET"), "goal form, range high 1600: no profiles write");
+    if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+    await p.fill("#wt-hi", "1499.96"); await p.click(".wt-goal button[type=submit]"); await sleep(800);
+    ok(!m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET"), "goal form, 1499.96 (rounds to 1500.0): still nothing sent");
+    if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+    await p.fill("#wt-hi", "186"); await p.click(".wt-goal button[type=submit]"); await sleep(1000);
+    ok(m.log.slice(before).some((x) => /profiles/.test(x.path) && x.m !== "GET") && +m.db.profiles[0].goal_range_high === 186, "goal form, 186: saved");
+    ok(!m.errors.length, "maintain: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // the trend 0.04 lb above the next milestone: 'Almost there', never '0.0 lb to go'
+    const rows = []; for (let k = 19; k >= 0; k--) rows.push({ id: "a" + k, user_id: "U", logged_on: day(k), weight: 200, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "lose", weight_goal: 190, goal_start: 209.96, milestone_step: 5 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const body = await p.textContent("#tracker");
+    const tg = await p.textContent(".mb-togo", { timeout: 3000 }).catch(() => "");
+    ok(/Almost there/.test(tg) && !/0\.0\s*(lb|kg)\s*to go/.test(body), "Weight: 'Almost there', not '0.0 lb to go' (" + tg + ")");
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const togo = await p.textContent(".wt-three div:nth-child(3) dd", { timeout: 3000 }).catch(() => "");
+    ok(togo === "Almost there", "goal card: the to-go figure says 'Almost there' (" + togo + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // CSV import: a weight outside the one weight rule (lb 44-1,499.9) is counted as skipped, never dropped silently
+    const m = await member(b, { seed: "established" }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await p.fill("#wt-paste", [day(40) + ", 180", day(41) + ", 2000", day(42) + ", 30", "not a weigh-in"].join("\n"));
+    await p.click("[data-act=parse]"); await sleep(500);
+    const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+    ok(/3 lines couldn.t be read and will be skipped/.test(pv) && /Import 1 weigh-in(?!s)/.test(pv),
+      "CSV import: 2,000 lb and 30 lb are counted with the unreadable line (3 skipped, 1 to import): " + (pv.match(/\d+ lines? couldn.t[^.]*|Import \d+ weigh-ins?/g) || []).join(" | "));
+    ok(!m.errors.length, "CSV import: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
+  console.log("11. Over 1,000 rows: Supabase answers at most 1,000 rows per request (BMFetchAll pages through)");
   {
     const T = require("../assets/js/trend.js");
     // n daily weigh-ins ending today, trending down from 230 lb to 180 lb (the oldest 1,000 alone end months ago)
@@ -530,7 +676,465 @@ const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
     }
   }
 
-  console.log("11. Account deletion (one flow for Settings and the invite card), signing out, and Download my data");
+  console.log("12. One weight rule, one date bound, and words that match the failure (W2: weight-validate.js, sb-errors.js)");
+  const VALIDATION = "That weight or date can’t be saved. Check it and try again.", FUTURE = "That date is in the future. Pick today or earlier.";
+  const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+  const sheetErr = async (p) => ((await p.locator("dialog.mb-sheet[open] .mb-err:not([hidden])").count()) ? (await p.textContent("dialog.mb-sheet[open] .mb-err")).trim() : "");
+  {
+    // a) the sheet: a value that rounds to 1500.0 gets the range words and never leaves the page; 44.0 lb is saved
+    const m = await member(b, { seed: "notToday" }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "1499.96"); await submitLog(p); await sleep(700);
+    const msg = await sheetErr(p), inv = await p.getAttribute("dialog.mb-sheet[open] input[name=w]", "aria-invalid"), desc = await p.getAttribute("dialog.mb-sheet[open] input[name=w]", "aria-describedby");
+    ok(msg === "Enter a weight between 44 and 1,499 lb." && !posts(m).length, "sheet, 1499.96 lb: '" + msg + "' and no POST (" + posts(m).length + ")");
+    ok(inv === "true" && desc === "mb-logerr" && (await p.getAttribute("dialog.mb-sheet[open] .mb-err", "id")) === "mb-logerr", "sheet, 1499.96 lb: the field is aria-invalid and described by the message");
+    await p.fill("dialog.mb-sheet[open] input[name=w]", "43.9"); await submitLog(p); await sleep(500);
+    ok(!posts(m).length && /between 44 and 1,499 lb/.test(await sheetErr(p)), "sheet, 43.9 lb: range words, no POST");
+    await p.click("dialog.mb-sheet[open] [data-u=kg]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "700.1"); await submitLog(p); await sleep(500);
+    ok(!posts(m).length && (await sheetErr(p)) === "Enter a weight between 20 and 700 kg.", "sheet, 700.1 kg: the kg range words, no POST");
+    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(1200);
+    const row = rowsFor(m.db, today())[0];
+    ok(posts(m).length === 1 && row && +row.weight === 44 && row.unit === "lb", "sheet, 44.0 lb: saved as 44 lb (" + JSON.stringify(row && { w: row.weight, u: row.unit }) + ")");
+    ok(!m.errors.length, "range checks: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // b) the database refuses: its check (23514) and its future-date guard get their own words, not "check your connection"
+    for (const [body, want, label] of [
+      [{ code: "23514", message: "new row for relation \"weight_log\" violates check constraint \"weight_log_weight_check\"", details: null, hint: null }, VALIDATION, "a check constraint (23514)"],
+      [{ code: "23514", message: "logged_on is in the future", details: null, hint: "logged_on_future" }, FUTURE, "the future-date guard (hint logged_on_future)"],
+      [{ code: "21000", message: "ON CONFLICT DO UPDATE command cannot affect row a second time", details: null, hint: null }, VALIDATION, "a date twice in one write (21000)"]]) {
+      const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 400, body } } }); const p = m.page;
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6"); await submitLog(p); await sleep(1100);
+      const msg = await sheetErr(p);
+      ok(msg === want, "sheet, " + label + ": '" + msg + "'");
+      ok(!/connection|constraint|relation|ON CONFLICT/i.test(msg), "sheet, " + label + ": no connection words and no server text");
+      ok(!/Try again/i.test(await p.textContent("dialog.mb-sheet[open] button[type=submit]")), "sheet, " + label + ": the button doesn't offer 'Try again' for a value the database would refuse again");
+      await m.ctx.close();
+    }
+    // a lost connection still says so
+    const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 503, body: { message: "down" } } } }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6"); await submitLog(p); await sleep(1100);
+    ok(/Check your connection/.test(await sheetErr(p)), "sheet, 503: the connection words stay (" + (await sheetErr(p)) + ")");
+    await m.ctx.close();
+  }
+  {
+    // c) Delete refused by the database: its words, and the entry is still there
+    const m = await member(b, { seed: "established", fail: { "weight_log:DELETE": { count: 1, status: 400, body: { code: "22P02", message: "invalid input syntax for type date", details: null, hint: null } } } }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p); await p.click("dialog.mb-sheet[open] [data-act=del]"); await p.click("dialog.mb-sheet[open] [data-act=del]"); await sleep(1100);
+    ok((await sheetErr(p)) === VALIDATION && rowsFor(m.db, today()).length === 1, "sheet Delete refused (22P02): '" + (await sheetErr(p)) + "', entry kept");
+    await m.ctx.close();
+  }
+  {
+    // d) the tracker's own past rows, signed in (Logbook > Import previous weigh-ins): the future-date guard's words in the toast
+    const m = await member(b, { seed: "notToday", fail: { "weight_log:POST": { count: 1, status: 400, body: { code: "23514", message: "violates check constraint", hint: "logged_on_future" } } } }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    const row = p.locator("form[data-form=past] .wt-pastrow").first();
+    await row.locator("input[type=date]").fill(day(50)); await row.locator("input").nth(1).fill("209.1");
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(1100);
+    const t = (await p.textContent(".bm-toast")).trim();
+    ok(t === FUTURE && !rowsFor(m.db, day(50)).length, "tracker past rows, future-date guard: toast '" + t + "', nothing saved");
+    ok(!m.errors.length, "tracker past rows: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // e) the local log form and past rows (signed out, saved on this device): the same rule, said, and nothing dropped
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { signedIn: false, local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    if (!(await p.locator("#wt-weight").count())) { await p.click("[data-act=log-open]"); await sleep(400); }
+    const stored = () => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+    const logErr = async () => (await p.textContent("form[data-form=log] .pf-err")).trim();
+    await p.fill("#wt-weight", "1500"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
+    ok((await logErr()) === "Enter a weight between 44 and 1,499 lb." && (await p.getAttribute("#wt-weight", "aria-invalid")) === "true", "local log form, 1500 lb: range words, field marked invalid");
+    await p.fill("#wt-weight", ""); await p.click("form[data-form=log] button[type=submit]"); await sleep(300);
+    ok((await logErr()) === "Enter a weight.", "local log form, empty: 'Enter a weight.'");
+    await p.fill("#wt-weight", "182.4"); await p.fill("#wt-date", "1999-12-31"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
+    ok((await logErr()) === VALIDATION && (await stored()).length === 1, "local log form, 1999-12-31: '" + (await logErr()) + "', nothing saved");
+    // past rows: one good row and one out-of-range row -> the bad row is named, every value stays, nothing is saved
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    const rows = p.locator("form[data-form=past] .wt-pastrow");
+    await rows.nth(0).locator("input[type=date]").fill(day(5)); await rows.nth(0).locator("input").nth(1).fill("208.2");
+    await rows.nth(1).locator("input[type=date]").fill(day(6)); await rows.nth(1).locator("input").nth(1).fill("2000");
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(500);
+    const pe = (await p.textContent("form[data-form=past] .pf-err")).trim();
+    ok(pe === "Row 2: pick a date on or before today and a weight between 44 and 1,499 lb.", "past rows, row 2 at 2000 lb: '" + pe + "'");
+    ok((await rows.nth(0).locator("input").nth(1).inputValue()) === "208.2" && (await rows.nth(1).locator("input").nth(1).inputValue()) === "2000" && (await stored()).length === 1,
+      "past rows: every typed value stays and nothing is saved");
+    ok((await rows.nth(1).locator("input").nth(1).getAttribute("aria-invalid")) === "true" && !(await rows.nth(0).locator("input").nth(1).getAttribute("aria-invalid")), "past rows: only the bad field is marked invalid");
+    await rows.nth(1).locator("input").nth(1).fill("207.9"); await p.click("form[data-form=past] button[type=submit]"); await sleep(700);
+    const after = await stored();
+    ok(after.length === 3 && after.some((e) => e.date === day(6) && e.weight === 207.9), "past rows fixed: both saved (" + after.length + " on this device)");
+    // all rows empty: said, not silent
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.click("form[data-form=past] button[type=submit]"); await sleep(300);
+    ok((await p.textContent("form[data-form=past] .pf-err")).trim() === "Enter a weight.", "past rows, all empty: 'Enter a weight.' (was silent)");
+    ok(!m.errors.length, "local forms: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // f) the sheet's date bound: a day before 2000-01-01 (the database's own floor) is said on the page and never sent
+    const m = await member(b, { seed: "notToday" }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    await openLog(p);
+    await p.fill("dialog.mb-sheet[open] input[name=date]", "1999-12-31"); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.6");
+    await submitLog(p); await sleep(900);
+    const msg = await sheetErr(p);
+    ok(msg === VALIDATION && !posts(m).length && !rowsFor(m.db, "1999-12-31").length, "sheet, 1999-12-31: '" + msg + "' and no POST (" + posts(m).length + ")");
+    await p.fill("dialog.mb-sheet[open] input[name=date]", today()); await submitLog(p); await sleep(1200);
+    ok(posts(m).length === 1 && rowsFor(m.db, today()).length === 1, "sheet, the same weigh-in dated today: saved");
+    ok(!m.errors.length, "sheet date bound: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // g) the goal form, signed in: only the database's number checks get the range words; another refusal gets the
+    //    weight validation words, and a lost connection keeps 'try again' (never range words for a non-number failure)
+    const rows = []; for (let k = 29; k >= 10; k--) rows.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: 180, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]].map((x) => Object.assign(x, { goal_mode: "maintain", weight_goal: null, goal_start: null, goal_range_low: 175, goal_range_high: 185 })), saved_results: [], weight_log: rows });
+    const m = await member(b, { seed }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2400);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    const goalErr = async (body, label) => {
+      if (!(await p.locator("#wt-hi").count())) { await p.click("[data-act=goal-edit]"); await sleep(400); }
+      m.setFail({ "profiles:POST": { count: 1, status: body.status, body: body.json } });
+      await p.fill("#wt-hi", "186"); await p.click(".wt-goal button[type=submit]"); await sleep(1000);
+      return (await p.textContent(".wt-goal .pf-err", { timeout: 3000 }).catch(() => "")).trim();
+    };
+    const C = await p.evaluate(() => ({ range: window.BM_WEIGHT_COPY.rangeBad, val: window.BM_WEIGHT_COPY.errValidation, failed: window.BM_WEIGHT_COPY.saveFailed }));
+    let t = await goalErr({ status: 400, json: { code: "23514", message: "new row for relation \"profiles\" violates check constraint", details: null, hint: null } });
+    ok(t === C.range, "goal form, a check constraint (23514): the range words ('" + t + "')");
+    t = await goalErr({ status: 400, json: { code: "PGRST204", message: "Could not find the 'goal_range_low' column of 'profiles' in the schema cache", details: null, hint: null } });
+    ok(t === C.val && !/between|lower than/.test(t), "goal form, another 4xx (PGRST204): the weight validation words, not range words ('" + t + "')");
+    t = await goalErr({ status: 503, json: { message: "down" } });
+    ok(t === C.failed, "goal form, 503: '" + t + "'");
+    ok(+m.db.profiles[0].goal_range_high === 185, "goal form: nothing was saved by the refused writes");
+    ok(!m.errors.length, "goal form errors: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
+  console.log("13. Import (W5): the date and weight rules on every path, #hk needs a tap, partial saves, progress and Cancel");
+  {
+    const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+    const openImport = async (p) => { await p.goto(BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400); await p.click("[data-act=past-toggle]"); await sleep(400); };
+    const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+    const dmy = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+
+    // a) day-first paste: two real days and 31 April (no such day). The dates decide day-first by themselves.
+    {
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const d1 = day(60), d2 = day(61);
+      await p.fill("#wt-paste", [dmy(d1) + ", 180.2", dmy(d2) + ", 180.6", "31/04/2026, 181"].filter((l) => l).join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      const rows = await p.locator(".wt-preview .wt-table tr").count();
+      ok(rows === 2 && /1 line [^.]*skipped/.test(pv) && /Import 2 weigh-ins/.test(pv), "day-first paste: 2 rows previewed and '1 line … skipped' (" + rows + " rows; " + (pv.match(/1 line[^.]*\./) || [""])[0] + ")");
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 2 && sent.every((r) => realDay(r.logged_on) && r.logged_on >= "2000-01-01" && r.logged_on <= today()) && sent.map((r) => r.logged_on).sort().join() === [d2, d1].sort().join(),
+        "day-first paste: the POST carries only the 2 real days (" + sent.map((r) => r.logged_on).join(", ") + ")");
+      ok(m.db.weight_log.filter((w) => w.logged_on === d1 || w.logged_on === d2).length === 2, "day-first paste: both saved (the database's rules accepted the request)");
+      ok(!m.errors.length, "day-first paste: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // b) every date the database would refuse is held back and counted; a year-less date is never read as 2001
+    {
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      await p.fill("#wt-paste", [day(50) + ", 180", "1999-12-31, 180", "12/31, 181", tomorrow + ", 182", "2026-02-29, 183", "March 4, 184"].join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const pv = (await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(/Import 1 weigh-in(?!s)/.test(pv) && /3 lines have a date before 2000, in the future or that doesn.t exist/.test(pv) && /2 lines couldn.t be read/.test(pv),
+        "1999, tomorrow and 2026-02-29 counted as refused dates; '12/31' and 'March 4' (no year) as unreadable; 1 to import (" + (pv.match(/\d+ lines?[^.]*\.|Import \d+ weigh-ins?/g) || []).join(" | ") + ")");
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 1 && sent[0].logged_on === day(50) && !m.db.weight_log.some((w) => /^(1999|2001)-/.test(w.logged_on) || w.logged_on > today()), "only " + day(50) + " is sent; nothing in 1999, 2001 or the future reaches the database");
+      // nothing left to import: the lines left out are still counted under 'No weigh-ins found', and there is no Import
+      if (!(await p.locator("#wt-paste").count())) { await p.click("[data-act=past-toggle]").catch(() => {}); await sleep(300); }
+      await p.fill("#wt-paste", ["1999-12-31, 180", tomorrow + ", 181", "March 2026, 182", "2026-03, 183"].join("\n"));
+      await p.click("[data-act=parse]"); await sleep(500);
+      const tx = (await p.textContent("details.wt-past", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(/No weigh-ins found/.test(tx) && /2 lines have a date before 2000, in the future or that doesn.t exist/.test(tx) && /2 lines couldn.t be read/.test(tx) && !(await p.locator("[data-act=import]").count()),
+        "every line left out: 'No weigh-ins found' still counts the 2 refused dates and the 2 lines with no day ('March 2026', '2026-03'), and offers no Import (" + (tx.match(/No weigh-ins[^.]*\.|\d+ lines?[^.]*\./g) || []).join(" | ") + ")");
+      ok(posts(m).length === 1 && !m.errors.length, "nothing left to import: no further POST, no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // c) 1,200 rows, the second 500-row part fails: the first 500 show, the message says so, a retry finishes; a
+    //    double tap sends nothing extra; the progress count shows while saving
+    {
+      const m = await member(b, { seed: "empty", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const lines = []; for (let k = 1300; k > 100; k--) lines.push(day(k) + ", " + (200 - k / 100).toFixed(1));
+      await p.fill("#wt-paste", lines.join("\n"));
+      await p.click("[data-act=parse]"); await sleep(600);
+      ok(/Import 1200 weigh-ins/.test(await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")), "1,200 lines previewed");
+      m.setFail({ "weight_log:POST": { skip: 1, fail: 1 } }); m.setSlow(700);
+      const box = (await p.locator("[data-act=import]").boundingBox({ timeout: 3000 }).catch(() => null)) || { x: 0, y: 0, width: 0, height: 0 };
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);   // two taps in a row
+      await sleep(250);
+      const prog = (await p.textContent(".wt-impprog", { timeout: 2000 }).catch(() => "")).trim();
+      const st = await p.evaluate(() => { const b = document.querySelector("[data-act=import]"); if (!b) return false; const dis = b.disabled; b.disabled = false; b.click(); return dis; });   // and a tap that gets past the disabled button
+      ok(/^Importing… 0 of 1,200$/.test(prog) && st, "while saving: '" + prog + "' and the Import button is disabled");
+      await sleep(900);
+      const prog2 = (await p.textContent(".wt-impprog", { timeout: 2000 }).catch(() => "")).trim();
+      ok(/^Importing… 500 of 1,200$/.test(prog2), "after the first part: '" + prog2 + "'");
+      await p.waitForFunction(() => !document.querySelector(".wt-impprog"), null, { timeout: 8000 }).catch(() => {});
+      const toast = (await p.textContent(".bm-toast", { timeout: 2000 }).catch(() => "")).trim();
+      const shown = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(posts(m).length === 2, "the double tap and the forced tap sent nothing extra: 2 POSTs (part 1 saved, part 2 failed), no part 3 (" + posts(m).length + ")");
+      ok(/Saved 500 of 1,200\. Try again to finish\./.test(toast) && m.db.weight_log.length === 500 && shown === 500,
+        "part 2 fails: '" + toast + "'; the database has " + m.db.weight_log.length + " and the screen holds " + shown);
+      ok(await p.locator(".mb-book [data-act=edit][data-date]").count() > 0 && !/No weigh-ins yet/.test(await p.textContent("#tracker")), "the logbook shows the 500 saved weigh-ins");
+      ok((await p.textContent(".wt-impnote", { timeout: 3000 }).catch(() => "")).trim() === "Saved 500 of 1,200. Try again to finish.", "the same words stay under the preview after the toast goes");
+      ok(!(await p.locator("[data-act=import]").isDisabled({ timeout: 3000 }).catch(() => true)) && /Import 1200 weigh-ins/.test(await p.textContent(".wt-preview", { timeout: 3000 }).catch(() => "")), "the preview stays, Import is enabled again for the retry");
+      m.setFail({}); m.setSlow(0);
+      const before = posts(m).length;
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(2500);
+      const shown2 = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(m.db.weight_log.length === 1200 && shown2 === 1200 && posts(m).length - before === 3 && !(await p.locator(".wt-preview").count()), "the retry finishes: 1,200 in the database and on screen, 3 parts sent, the preview closes");
+      ok(!m.errors.length, "1,200 rows: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // d) Cancel while saving: stops after the part being sent; what was saved shows
+    {
+      const m = await member(b, { seed: "empty", constraints: dbRules }); const p = m.page;
+      await openImport(p);
+      const lines = []; for (let k = 1300; k > 100; k--) lines.push(day(k) + ", 190");
+      await p.fill("#wt-paste", lines.join("\n")); await p.click("[data-act=parse]"); await sleep(600);
+      m.setSlow(800);
+      await p.click("[data-act=import]", { timeout: 3000 }).catch(() => {}); await sleep(200);
+      await p.click("[data-act=import-cancel]", { timeout: 3000 }).catch(() => {});
+      await p.waitForFunction(() => !document.querySelector(".wt-impprog"), null, { timeout: 8000 }).catch(() => {});
+      const toast = (await p.textContent(".bm-toast", { timeout: 2000 }).catch(() => "")).trim();
+      const shown = await p.evaluate(() => window.BMWeightStore.entries.length);
+      ok(posts(m).length === 1 && m.db.weight_log.length === 500 && shown === 500 && /Saved 500 of 1,200/.test(toast), "Cancel while saving: 1 part sent, 500 saved and shown ('" + toast + "')");
+      await m.ctx.close();
+    }
+    // e) keyboard: Tab reaches the file input, Enter and Space open the chooser; the paste box has a label
+    {
+      const m = await member(b, { seed: "established" }); const p = m.page;
+      await openImport(p);
+      await p.focus("form[data-form=past] button[type=submit]");
+      await p.keyboard.press("Tab");
+      ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-file", "Tab from 'Save these' reaches the file input");
+      const ring = await p.evaluate(() => { const s = getComputedStyle(document.querySelector(".wt-file")); return s.outlineStyle + " " + s.outlineWidth + " " + s.outlineColor; });
+      ok(ring === "solid 3px rgb(29, 27, 46)", "the 'Choose a file' label shows a 3px Midnight Ink ring while the input has focus (" + ring + ")");
+      for (const key of ["Enter", "Space"]) {
+        const fc = p.waitForEvent("filechooser", { timeout: 3000 }).then(() => true, () => false);
+        await p.keyboard.press(key);
+        ok(await fc, key + " on the focused file input opens the file chooser");
+      }
+      ok(await p.getByLabel("or paste it here").count() === 1 && await p.getByLabel("or paste it here").getAttribute("id") === "wt-paste", "the paste box is labelled 'or paste it here'");
+      await p.fill("#wt-paste", "03/04/2026, 180\n05/04/2026, 181"); await p.click("[data-act=parse]"); await sleep(400);
+      const groups = await p.$$eval(".wt-preview [role=group]", (gs) => gs.map((g) => g.getAttribute("aria-label") || (document.getElementById(g.getAttribute("aria-labelledby")) || {}).textContent));
+      ok(groups.join(" | ") === "These weights are in | Date order", "the unit and date-order groups are named (" + groups.join(" | ") + ")");
+      await m.ctx.close();
+    }
+    // f) Apple Health off (HK_LINK empty, D33): no card and no Sync button on an iPhone, and a #hk= link writes nothing
+    const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+    {
+      const m = await member(b, { seed: "established", signedIn: false, ua: IPHONE, local: [{ date: day(3), weight: 181, unit: "lb", note: "", tags: [] }] }); const p = m.page;
+      await p.addInitScript(() => localStorage.setItem("bm.hk", JSON.stringify({ on: true, last: Date.now() })));
+      await p.goto(BASE + "/trending-weight-tracker/"); await sleep(2400);
+      ok(await p.locator(".wt-log").count() > 0 && !(await p.locator(".wt-hkcard").count()) && !(await p.locator(".wt-syncbtn").count()), "iPhone, browser-only: no 'Connect Apple Health' card and no Sync button");
+      await m.ctx.close();
+    }
+    {
+      const m = await member(b, { seed: "established", ua: IPHONE, constraints: dbRules }); const p = m.page;
+      const n0 = m.db.weight_log.length;
+      await p.goto(BASE + "/trending-weight-tracker/#hk=" + day(4) + "|350|lb"); await sleep(2600);
+      await p.evaluate((d) => { location.hash = "hk=" + d + "|351|lb"; }, day(13)); await sleep(1200);   // and while the page is open
+      ok(!posts(m).length && m.db.weight_log.length === n0 && !m.db.weight_log.some((w) => +w.weight >= 350), "a #hk= link (on arrival and while open) sends no weight_log POST and adds nothing");
+      ok(!/#hk=/.test(p.url()) && !(await p.locator("dialog.mb-sheet[open]").count()) && await p.evaluate(() => sessionStorage.getItem("bm.hk.in")) === null, "the address loses '#hk=', no sheet opens, nothing is left in sessionStorage");
+      ok(!m.errors.length, "#hk off: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // g) Apple Health on (HK_LINK set, as if Tony built the Shortcut): the #hk= link opens a preview; Cancel saves
+    //    nothing, Save sends only the valid rows
+    {
+      const m = await member(b, { seed: "established", ua: IPHONE, constraints: dbRules }); const p = m.page;
+      await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
+      const n0 = m.db.weight_log.length, hk = [day(4) + "T07:10|181.2|lb", day(13) + "T07:00|82.4|kg", "1999-12-31|180|lb", tomorrow + "|180|lb", day(22) + "|5|lb"].join(";");
+      await p.goto(BASE + "/trending-weight-tracker/#hk=" + encodeURIComponent(hk)); await sleep(2800);
+      const title = (await p.textContent("dialog.mb-sheet[open] h2", { timeout: 3000 }).catch(() => "")).trim();
+      const body = (await p.textContent("dialog.mb-sheet[open]", { timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
+      ok(title === "Add 2 weigh-ins from Apple Health?" && /3 lines couldn.t be read/.test(body) && !/#hk=/.test(p.url()), "#hk on: the preview asks 'Add 2 weigh-ins from Apple Health?' and counts the 3 refused lines ('" + title + "')");
+      ok(!posts(m).length, "#hk on: nothing is sent before a tap");
+      const tg = await p.$$eval("dialog.mb-sheet[open] [data-act=hk-save], dialog.mb-sheet[open] .mb-link[data-mb=close]", (bs) => bs.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+      ok(tg.length === 2 && tg.every(([w, h]) => w >= 48 && h >= 48), "#hk preview: Save and Cancel are 48px targets (" + tg.map((t) => t.join("x")).join(", ") + ")");
+      await p.click("dialog.mb-sheet[open] .mb-link[data-mb=close]", { timeout: 3000 }).catch(() => {}); await sleep(900);
+      ok(!posts(m).length && m.db.weight_log.length === n0 && !(await p.locator("dialog.mb-sheet[open]").count()), "#hk on: Cancel closes the preview and saves nothing");
+      await p.evaluate((h) => { location.hash = "hk=" + h; }, encodeURIComponent(hk)); await sleep(1400);
+      await p.click("dialog.mb-sheet[open] [data-act=hk-save]", { timeout: 3000 }).catch(() => {}); await sleep(1500);
+      const sent = posts(m).map((x) => JSON.parse(x.body || "[]")).flat();
+      ok(sent.length === 2 && sent.map((r) => r.logged_on + "|" + r.weight + "|" + r.unit).sort().join() === [day(4) + "|181.2|lb", day(13) + "|82.4|kg"].sort().join() && m.db.weight_log.length === n0 + 2,
+        "#hk on: Save sends only the 2 valid rows (" + sent.map((r) => r.logged_on + " " + r.weight + " " + r.unit).join(", ") + ")");
+      ok(!m.errors.length, "#hk on: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // h) Apple Health export.xml: Cancel while a slice is in flight (a test-only gate holds the second 4 MB slice).
+    //    Nothing stale leaks back: no preview, no 'Reading' text, no POST, the controls work. Five times on one page.
+    {
+      const os = require("os"), fs = require("fs"), path = require("path");
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-health-")), big = path.join(dir, "export.xml"), small = path.join(dir, "small", "export.xml");
+      fs.mkdirSync(path.dirname(small));
+      const rec = (d, v) => ' <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" device="&lt;&lt;HKDevice: 0x1&gt;, name:Scale&gt;" unit="lb" creationDate="' + d + ' 08:00:00 -0800" startDate="' + d + ' 07:10:00 -0800" endDate="' + d + ' 07:10:00 -0800" value="' + v + '"/>\n';
+      const filler = ' <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Phone" unit="count" creationDate="2026-01-01 08:00:00 -0800" startDate="2026-01-01 07:00:00 -0800" endDate="2026-01-01 07:30:00 -0800" value="812"/>\n';
+      let x = '<?xml version="1.0" encoding="UTF-8"?>\n<HealthData locale="en_US">\n';
+      for (let k = 400; k > 300; k--) x += rec(day(k), (190 - k / 100).toFixed(1));
+      x += filler.repeat(Math.ceil(12.5 * 1024 * 1024 / filler.length)) + "</HealthData>\n";
+      fs.writeFileSync(big, x);
+      fs.writeFileSync(small, '<?xml version="1.0"?>\n<HealthData>\n' + rec(day(30), 181.2) + rec(day(31), 181.6) + rec(day(32), 182) + "</HealthData>\n");
+      const m = await member(b, { seed: "established", constraints: dbRules }); const p = m.page;
+      await m.ctx.addInitScript(() => {
+        const orig = FileReader.prototype.readAsArrayBuffer;
+        window.__bmArm = () => { window.__bmCalls = 0; window.__bmGate = new Promise((r) => { window.__bmRelease = r; }); };
+        window.__bmArm();
+        FileReader.prototype.readAsArrayBuffer = function (blob) {
+          const self = this;
+          if (window.__bmCalls++ === 0) return orig.call(self, blob);
+          window.__bmGate.then(() => orig.call(self, blob));
+        };
+      });
+      await openImport(p);
+      const settle = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 300)))));
+      let good = 0;
+      for (let i = 1; i <= 5; i++) {
+        await p.evaluate(() => window.__bmArm());
+        await p.setInputFiles("#wt-file", big);
+        await p.waitForFunction(() => /Reading your Apple Health export/.test((document.querySelector(".wt-impmsg") || {}).textContent || "") && window.__bmCalls >= 2, null, { timeout: 8000 }).catch(() => {});
+        const held = await p.evaluate(() => window.__bmCalls);
+        if (i === 1) {
+          const cbox = await p.locator("[data-act=read-cancel]").boundingBox().catch(() => null);
+          ok(!!cbox && cbox.height >= 48 && cbox.width >= 48, "the export.xml Cancel is a 48px target (" + (cbox ? Math.round(cbox.width) + "x" + Math.round(cbox.height) : "missing") + ")");
+        }
+        const clicked = await p.click("[data-act=read-cancel]", { timeout: 3000 }).then(() => true, () => false);
+        await p.evaluate(() => window.__bmRelease()); await settle();
+        const st = await p.evaluate(() => ({ prev: !!document.querySelector(".wt-preview"), reading: /Reading/.test(document.getElementById("tracker").textContent), file: document.getElementById("wt-file") && !document.getElementById("wt-file").disabled, parse: !document.querySelector("[data-act=parse]").disabled }));
+        const okI = held >= 2 && clicked && !st.prev && !st.reading && st.file && st.parse && !posts(m).length && !m.errors.length;
+        if (okI) good++;
+        else console.log("    iteration " + i + ": " + JSON.stringify({ held, clicked, st, posts: posts(m).length, errors: m.errors }));
+      }
+      ok(good === 5, "export.xml Cancel with a slice in flight: no preview, no 'Reading', no POST, controls enabled, no page error, 5 of 5 times (" + good + ")");
+      // variant: Cancel, release the stale slice, then at once choose a small export: its preview lists exactly its 3 days
+      await p.evaluate(() => window.__bmArm());
+      await p.setInputFiles("#wt-file", big);
+      await p.waitForFunction(() => window.__bmCalls >= 2, null, { timeout: 8000 }).catch(() => {});
+      await p.click("[data-act=read-cancel]", { timeout: 3000 }).catch(() => {});
+      await p.evaluate(() => window.__bmRelease());
+      await p.setInputFiles("#wt-file", small);
+      await p.waitForSelector(".wt-preview", { timeout: 6000 }).catch(() => {}); await settle();
+      const days = await p.$$eval(".wt-preview .wt-table tr", (rs) => rs.map((r) => r.textContent));
+      ok(days.length === 3 && !days.some((t) => /\+/.test(t)) && /Found 3 days/.test(await p.textContent(".wt-impmsg", { timeout: 3000 }).catch(() => "")), "a new file chosen right after Cancel: its preview lists exactly its 3 days (" + days.length + ")");
+      ok(!posts(m).length && !m.errors.length, "export.xml: no POST before Import, no page errors " + m.errors.join("; "));
+      fs.rmSync(dir, { recursive: true, force: true });
+      await m.ctx.close();
+    }
+  }
+
+  console.log("14. Moving weigh-ins from this device into the account (W7): cleaned, chunked, newest edit wins");
+  {
+    // a) 3,650 entries on this device; 1,100 of those dates are already in the account (the read cap is 1,000 rows),
+    //    50 of them edited more recently there. Every read URL stays short and the newer edit wins for every date.
+    const now = Date.now(), H = 3600e3, N = 3650;
+    const local = []; for (let k = N; k >= 1; k--) local.push({ date: day(k), weight: 150 + (k % 40) / 10, unit: "lb", note: "", tags: [], edited: new Date(now - 24 * H).toISOString() });
+    const overlap = local.slice(0, 1100).map((e) => e.date), newer = new Set(overlap.slice(1050, 1100));   // the last 50 the account holds: past a single 1,000-row read
+    const seed = () => ({ profiles: [SEEDS.empty().profiles[0]], saved_results: [], weight_log: overlap.map((d, i) => ({ id: "s" + i, user_id: "U", logged_on: d, weight: newer.has(d) ? 199.9 : 111.1, unit: "lb", note: newer.has(d) ? "server" : null, tags: [],
+      updated_at: new Date(now + (newer.has(d) ? H : -48 * H)).toISOString() })) });
+    const m = await member(b, { seed, local, maxRows: 1000, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(3000);
+    ok(new RegExp(N.toLocaleString("en-US").replace(",", ",?") + " weigh-ins saved on this device").test(await p.textContent(".mb-page")), "3,650 entries: the prompt counts them all");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {});
+    await p.waitForFunction(() => !document.querySelector(".mb-import"), null, { timeout: 60000 }).catch(() => {});
+    await sleep(800);
+    const gets = m.log.filter((x) => x.m === "GET" && x.path === "/rest/v1/weight_log");
+    const longest = Math.max.apply(null, gets.map((x) => ("https://bmreview.supabase.co" + x.path + x.q).length).concat([0]));
+    ok(gets.length && gets.every((x) => ("https://bmreview.supabase.co" + x.path + x.q).length < 8000), "every weight_log read URL is under 8,000 characters (" + gets.length + " reads, longest about " + longest + ")");
+    const byDate = {}; m.db.weight_log.forEach((w) => { byDate[w.logged_on] = w; });
+    const keptServer = [...newer].filter((d) => byDate[d] && +byDate[d].weight === 199.9 && byDate[d].note === "server").length;
+    ok(keptServer === 50, "the 50 dates edited later in the account keep the account's values (" + keptServer + " of 50)");
+    const tookLocal = overlap.filter((d) => !newer.has(d)).filter((d) => byDate[d] && +byDate[d].weight !== 111.1).length;
+    ok(tookLocal === 1050, "the 1,050 dates edited later on this device take this device's values (" + tookLocal + " of 1,050)");
+    ok(m.db.weight_log.length === N, "every date is in the account once (" + m.db.weight_log.length + " rows)");
+    const postSizes = m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log").map((x) => JSON.parse(x.body || "[]").length);
+    ok(postSizes.length >= 2 && postSizes.every((n) => n <= 500), "the upload is sent in parts of at most 500 rows (" + postSizes.join(", ") + ")");
+    ok(!statuses.some((s) => s >= 400) && !m.errors.length, "no request refused, no page errors (" + statuses.filter((s) => s >= 400).join(",") + ") " + m.errors.join("; "));
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))), "after every part succeeded, nothing is left on this device");
+    await m.ctx.close();
+  }
+  {
+    // b) rows the database would refuse are never sent, and the prompt counts exactly the rows that are
+    const now = Date.now(), H = 3600e3;
+    const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+    const local = [
+      { date: day(5), weight: 182.4, unit: "lb", edited: new Date(now - 3 * H).toISOString() },
+      { date: "2026-02-30", weight: 180, unit: "lb" }, { date: "2026-13-01", weight: 180, unit: "lb" },
+      { date: day(6), weight: 0.0, unit: "lb" }, { date: day(7), weight: 43.9, unit: "lb" },
+      { date: day(8), weight: 81.2, unit: "kg", edited: new Date(now - 5 * H).toISOString() },
+      { date: day(5), weight: 182.9, unit: "lb", note: "newer", edited: new Date(now - 1 * H).toISOString() },   // the same date, edited later
+      { date: tomorrow, weight: 181, unit: "lb" },
+      { date: day(9), weight: 183, unit: "lb" },
+    ];
+    const m = await member(b, { seed: "empty", local, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(/3 weigh-ins saved on this device/.test(await p.textContent(".mb-page")), "mixed data: the prompt says 3 weigh-ins");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    const toast = ((await p.textContent(".bm-toast", { timeout: 4000 }).catch(() => "")) || "").replace(/\s+/g, " ").trim();
+    await sleep(1200);
+    const sent = m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log").map((x) => JSON.parse(x.body || "[]")).flat();
+    ok(sent.length === 3 && sent.map((r) => r.logged_on).sort().join() === [day(9), day(8), day(5)].sort().join(), "mixed data: the 3 rows the prompt counted are the 3 sent (" + sent.map((r) => r.logged_on).join(", ") + ")");
+    const d5 = m.db.weight_log.find((w) => w.logged_on === day(5));
+    ok(m.db.weight_log.length === 3 && d5 && +d5.weight === 182.9 && d5.note === "newer", "mixed data: 3 rows saved; for the repeated date the later edit is the one kept (" + (d5 && d5.weight) + ")");
+    ok(!statuses.some((s) => s === 400) && statuses.length > 0, "mixed data: the database's rules refused nothing (statuses " + statuses.join(",") + ")");
+    ok(/6\b/.test(toast) && /3 weigh-ins/.test(toast), "mixed data: the toast says 3 were added and mentions the 6 left out ('" + toast + "')");
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.errors.length, "mixed data: everything removed from this device after the upload, including the rows left out; no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // c) a note or tags the account would refuse (an older or hand-edited copy): the weigh-in still goes, trimmed to fit
+    const long = "n".repeat(299) + "😀", many = Array.from({ length: 14 }, (_, i) => "tag" + i), wide = ["a".repeat(250), "b".repeat(200), "c"];
+    const local = [
+      { date: day(2), weight: 180.2, unit: "lb", note: long, tags: [] },
+      { date: day(3), weight: 180.4, unit: "lb", note: "", tags: many },
+      { date: day(4), weight: 180.6, unit: "lb", note: "ok", tags: "morning" },
+      { date: day(5), weight: 180.8, unit: "lb", note: "a\u0000b\uD800", tags: [null, 7, "gym\u0000"] },
+      { date: day(6), weight: 181.0, unit: "lb", note: 42, tags: wide },
+    ];
+    const m = await member(b, { seed: "empty", local, constraints: dbRules }); const p = m.page;
+    const statuses = []; p.on("response", (r) => { if (/supabase\.co\/rest\/v1\/weight_log/.test(r.url())) statuses.push(r.status()); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(/5 weigh-ins saved on this device/.test(await p.textContent(".mb-page")), "notes and tags: the prompt says 5 weigh-ins");
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(1800);
+    ok(!statuses.some((s) => s === 400) && statuses.length > 0, "notes and tags: the database's rules refused nothing (statuses " + statuses.join(",") + ")");
+    const by = {}; m.db.weight_log.forEach((w) => { by[w.logged_on] = w; });
+    ok(m.db.weight_log.length === 5, "notes and tags: all 5 weigh-ins are in the account (" + m.db.weight_log.length + ")");
+    ok(by[day(2)] && [...by[day(2)].note].length === 280 && !/\uD83D$/.test(by[day(2)].note), "notes and tags: a 300-character note is kept to its first 280 characters, no half emoji");
+    ok(by[day(3)] && by[day(3)].tags.length === 12 && by[day(4)] && Array.isArray(by[day(4)].tags) && !by[day(4)].tags.length && by[day(4)].note === "ok", "notes and tags: 14 tags become the first 12; tags that aren't a list are dropped, the note stays");
+    ok(by[day(5)] && by[day(5)].note === "ab" && JSON.stringify(by[day(5)].tags) === '["gym"]' && by[day(6)] && by[day(6)].note == null && JSON.stringify(by[day(6)].tags) === JSON.stringify(wide.slice(0, 1).concat(["c"])), "notes and tags: unusable characters and non-text values are dropped, and tags stop at 400 characters joined (" + JSON.stringify(by[day(6)] && by[day(6)].tags.map((t) => t.length)) + ")");
+    ok(!(await p.evaluate(() => localStorage.getItem("bm.weighins"))) && !m.errors.length, "notes and tags: nothing left on this device, no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // d) nothing new to add (the account's copy is newer) and one row left out: the toast doesn't say "0 weigh-ins … now in your profile"
+    const now = Date.now(), H = 3600e3;
+    const local = [{ date: day(2), weight: 170, unit: "lb", edited: new Date(now - 48 * H).toISOString() }, { date: "2026-02-30", weight: 170, unit: "lb" }];
+    const seed = () => ({ profiles: [SEEDS.empty().profiles[0]], saved_results: [], weight_log: [{ id: "s1", user_id: "U", logged_on: day(2), weight: 171, unit: "lb", note: null, tags: [], updated_at: new Date(now - H).toISOString() }] });
+    const m = await member(b, { seed, local, constraints: dbRules }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-add]", { timeout: 3000 }).catch(() => {}); await sleep(400);
+    const toast = ((await p.textContent(".bm-toast", { timeout: 4000 }).catch(() => "")) || "").replace(/\s+/g, " ").trim();
+    ok(toast && !/\b0 weigh-ins/.test(toast) && /\b1 weigh-in from this device couldn.t be added/.test(toast), "nothing new to add: the toast only mentions the row left out ('" + toast + "')");
+    ok(+m.db.weight_log[0].weight === 171 && m.db.weight_log.length === 1, "nothing new to add: the account's newer value stays");
+    await m.ctx.close();
+  }
+
+  console.log("15. Account deletion (one flow for Settings and the invite card), signing out, and Download my data");
   {
     // the contact address in the copy: the one members.js falls back to when the legal module isn't on the page
     const MAIL = (require("fs").readFileSync(require("path").join(__dirname, "../assets/js/members.js"), "utf8").match(/CONTACT_EMAIL\) \|\| "([^"]+)"/) || [])[1];

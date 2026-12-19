@@ -41,6 +41,11 @@
 .wt-pastrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 0; }
 .wt-file { display: inline-block; margin-top: 8px; }
+.wt-file:focus-within { outline: 3px solid #1d1b2e; outline-offset: 2px; }   /* the file input is sr-only, so its label shows the focus */
+.wt-file:has(input:disabled) { opacity: .45; cursor: not-allowed; }   /* like .pf-mini:disabled, while a file is read or an import saves */
+.wt-readcancel { margin: 4px 0 0 -8px; }                                /* the button's 8px padding: its text lines up with the status above */
+.wt-hkprev { margin-top: 14px; }
+.wt-hkprev tr:first-child td { border-top: 0; }                          /* the sheet header already draws the line */
 .wt-preview { display: grid; gap: 8px; margin-top: 12px; }
 .wt-lbl { margin: 6px 0 0; }
 
