@@ -1,0 +1,69 @@
+// Shared setup for the photo and measurement browser suites (tests/photos-*.browser.js): the seeded fake project
+// (tests/fake-supabase.js), a signed-in page on the test site, and small helpers. tests/body.browser.js keeps its own
+// copy (it predates this file); new photo suites use this one so they don't all edit body.browser.js.
+//   const H = require("./photos-harness.js"); const t = H.counter();
+//   const { ctx, p, db } = await H.open(browser, { path: "/progress-photos/", sessions: [[30, "s1"]], photos: [["s1", "front", "exif.jpg"]] });
+// Network: only the page origin (BASE) and the fake project host are used; nothing leaves the machine.
+"use strict";
+const { devices } = require("playwright");
+const fs = require("fs"), path = require("path");
+const F = require("./fake-supabase.js");
+
+const BASE = process.env.BASE || "http://localhost:8765";
+const STG = "https://stagingtestref.supabase.co";
+const UID = "11111111-2222-3333-4444-555555555555";
+const FIX = path.join(__dirname, "fixtures/photos");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const iso = (off) => { const d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+// Seeded dates keep clear of the fixtures' own dates (the EXIF day 2026-11-20 and the days beside it).
+const FIXED_DAYS = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21"];
+const clear = (off) => { while (FIXED_DAYS.includes(iso(off))) off++; return off; };
+const D30 = clear(30), D60 = clear(60);
+const img = (n) => fs.readFileSync(path.join(FIX, n));
+
+// pass/fail counter printing the "  ok  " / "  FAIL" lines run-browser.js and the coverage check read
+function counter() {
+  const t = { pass: 0, fail: 0 };
+  t.ok = (c, m) => { if (c) { t.pass++; console.log("  ok  ", m); } else { t.fail++; console.log("  FAIL", m); } };
+  t.done = () => { console.log(t.pass + " passed, " + t.fail + " failed"); process.exit(t.fail ? 1 : 0); };
+  return t;
+}
+
+// o.sessions: [[daysBack, id]], o.photos: [[sessionId, angle, fixtureFile]], o.ms: measurement rows, o.weights: false
+// for none; o.dbOpts is passed to F.makeDb (member, consent, ...).
+function seed(o = {}) {
+  const weights = [];
+  if (o.weights !== false) for (let i = 70; i >= 0; i -= 2) weights.push({ id: "w" + i, user_id: UID, logged_on: iso(i), weight: +(190 - (70 - i) * 0.08).toFixed(1), unit: "lb" });
+  const ms = (o.ms || []).map((m, i) => Object.assign({ id: "m" + i, user_id: UID, side: null }, m));
+  const files = {}, photos = [], sessions = (o.sessions || []).map(([off, id]) => ({ id, user_id: UID, taken_on: iso(off) }));
+  (o.photos || []).forEach(([sid, angle, file], i) => {
+    const p = UID + "/" + sid + "_" + angle + ".jpg", t = UID + "/" + sid + "_" + angle + "_t.jpg";
+    const body = img(file || "exif.jpg");
+    files[p] = { type: "image/jpeg", body }; files[t] = { type: "image/jpeg", body };
+    photos.push({ id: "ph" + i, user_id: UID, session_id: sid, angle, path: p, thumb_path: t, mask_path: null, width: 450, height: 600, adjust: {}, source: "upload", captured_at: null });
+  });
+  return F.makeDb(Object.assign({ tables: { weight_log: weights, body_measurements: ms, progress_photo_sessions: sessions, progress_photos: photos, profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] }, files }, o.dbOpts || {}));
+}
+
+// A signed-in page. o.desktop: 1280x900 (else iPhone 13); o.viewport overrides; o.path (default /profile/);
+// o.wait ms after load (default 2200); o.init: an init script; o.ctxOpts: extra context options.
+async function open(b, o = {}) {
+  const db = o.db || seed(o);
+  const view = o.viewport ? { viewport: o.viewport, deviceScaleFactor: 1, isMobile: false, hasTouch: false } : o.desktop ? { viewport: { width: 1280, height: 900 } } : devices["iPhone 13"];
+  const ctx = await b.newContext(Object.assign({}, view, { reducedMotion: "reduce", acceptDownloads: true, permissions: o.noCam ? [] : ["camera"] }, o.ctxOpts || {}));
+  await F.install(ctx, STG, db, UID, o.installOpts || {});
+  if (o.init) await ctx.addInitScript(o.init);
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.envOff ? 'window.BM_HABITS_ENV={"enabled":false};' : `window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"${STG}","supabaseKey":"k"};` }));
+  await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
+  await ctx.addInitScript(([s, signedOut]) => {
+    window.__BM_ANALYTICS_TEST = true;
+    if (!signedOut && !sessionStorage.getItem("seeded")) { localStorage.setItem("sb-stagingtestref-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); }
+  }, [F.session(UID, "t@example.com"), !!o.signedOut]);
+  const p = await ctx.newPage(); const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto(BASE + (o.path || "/profile/")); await sleep(o.wait == null ? 2200 : o.wait);
+  return { ctx, p, db, errors };
+}
+const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
+
+module.exports = { F, BASE, STG, UID, FIX, sleep, iso, D30, D60, img, counter, seed, open, text };
