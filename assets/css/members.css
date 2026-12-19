@@ -61,6 +61,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-btn.mb-ghost { background: var(--mb-card); border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }
 .mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
+.mb-link--btn, .tracker .pf-link.mb-link--btn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; }   /* a standalone text button: a 48px target */
 .mb-center { text-align: center; }
 
 /* "205.6 lb logged today · Edit" */
@@ -534,6 +535,8 @@ html.mb-gin .mb-page > * { opacity: 0; }
 .mb-hbundo-x { flex: none; margin-left: auto; color: #c9c3ef; }
 .mb-hbundo button { flex: none; margin-left: 4px; }
 .mb-hbundo-d + button { margin-left: auto; }
+/* the page's own `body.habits button { color: inherit }` would turn the label white on lavender: ink, and a 48 px target */
+body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 @media (min-width: 720px) { .mb-hbundo { left: 50%; right: auto; transform: translateX(-50%); width: 520px; } }
 @media (max-width: 360px) {
   .mb-row { font-size: 19px; gap: 10px; }
@@ -601,3 +604,9 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
 .mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
 .mb-setav canvas { display: block; }
+
+/* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; Tony picked direction 2) ---------- */
+/* check-in keys, two pressable keys right under the weight card */
+.a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.a9a-2 .mb-btn { margin: 0; min-height: 52px; }
+.a9a-2 .mb-btn:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 3px; }

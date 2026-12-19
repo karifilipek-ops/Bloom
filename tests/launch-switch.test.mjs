@@ -118,8 +118,23 @@ console.log("2. ACCOUNTS_LIVE vs /profile and /trending-weight-tracker");
 
 console.log("3. PHOTOS_LIVE vs /progress-photos and /body-measurements");
 {
-  // F1 (Photos) fills this section in: read PHOTOS_LIVE and call checkSwitch("PHOTOS_LIVE", on,
-  // [["/progress-photos", "x"], ["/body-measurements", "x"]]).
+  // Photos are live only when both switches are on (window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE, C30), and
+  // auth.js turns that into the one A.photos value. No URL parameter or stored key can turn them on.
+  const auth = read("assets/js/auth.js");
+  const ph = layoutSwitch("PHOTOS_LIVE"), acc = layoutSwitch("ACCOUNTS_LIVE");
+  ok(ph !== null, "layout.js declares PHOTOS_LIVE as true or false" + (ph === null ? " (not found)" : ` (${ph})`));
+  ok(/window\.BM_PHOTOS_LIVE\s*=\s*ACCOUNTS_LIVE\s*&&\s*PHOTOS_LIVE\s*;/.test(layout), "window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE (photos need accounts too)");
+  ok(/var PHOTOS = STAGING \|\| \(LIVE_HOST && window\.BM_PHOTOS_LIVE === true\);/.test(auth) && (auth.match(/window\.BM_PHOTOS_LIVE/g) || []).length === 1,
+    "auth.js computes one photos value from BM_PHOTOS_LIVE (A.photos)");
+  ok(!/\bfeatures\s*:/.test(auth), "BMAuth.features does not exist (C30)");
+  ok(!/BM_PHOTOS_LIVE[^\n]*(location\.search|URLSearchParams|localStorage|sessionStorage)/.test(layout + auth) &&
+    !/(localStorage|sessionStorage)\.getItem\([^)]*photo/i.test(layout + auth), "no URL parameter or stored key turns photos on");
+  const live = ph === true && acc === true;
+  if (ph !== null && acc !== null) checkSwitch("PHOTOS_LIVE" + (ph && !acc ? " (without ACCOUNTS_LIVE: off)" : ""), live, [["/progress-photos", "x"], ["/body-measurements", "x"]]);
+  for (const host of LIVE) {
+    ok(firstRedirect(host, "/progress-photos-old/") === null && firstRedirect(host, "/body-measurementsx") === null, `${host}: no photo rule catches a lookalike path`);
+  }
+  if (!live) ok(!/progress-photos|body-measurements/.test(read("sitemap.xml")), "photos off: the photo and measurement pages are not in the sitemap");
 }
 
 console.log("4. Habits launch (BM_XP_ON) vs /habits and /habits/demo");

@@ -1,0 +1,49 @@
+// The photo page's usage line (F5): shown once any per-account limit is 80% used, naming the closest limit; hidden
+// below that. Dates and files come from the loaded rows; photo_usage (asked before an upload) adds bytes.
+//   BASE=http://localhost:8765 node tests/photos-usage.browser.js
+const { chromium } = require("playwright");
+const H = require("./photos-harness.js");
+const t = H.counter(), ok = t.ok, sleep = H.sleep;
+const GB = 1073741824, LIM = { sessions: 1100, files: 10000, bytes: 5 * GB };
+const many = (n) => {
+  const sessions = [], photos = [];
+  for (let i = 0; i < n; i++) { sessions.push([i + 1, "s" + i]); photos.push(["s" + i, "front", "fig0.jpg"]); }
+  return { sessions, photos };
+};
+const line = (p) => p.$eval(".pp-usage", (e) => e.textContent.trim()).catch(() => null);
+
+(async () => {
+  const b = await chromium.launch();
+  try {
+    console.log("1. From the loaded rows");
+    { const { ctx, p } = await H.open(b, Object.assign({ path: "/progress-photos/", wait: 4000 }, many(20)));
+      ok((await line(p)) === null, "20 dates: no usage line (well under every limit)");
+      await ctx.close(); }
+    { const { ctx, p, errors } = await H.open(b, Object.assign({ path: "/progress-photos/", wait: 6000, weights: false }, many(900)));
+      ok((await line(p)) === "You\u2019re using 900 of 1,100 photo dates.", "900 of 1,100 dates (82%): 'You\u2019re using 900 of 1,100 photo dates.' (" + (await line(p)) + ")");
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close(); }
+
+    console.log("2. From photo_usage, once the page has asked for it (before an upload)");
+    for (const [label, u, want] of [
+      ["files at 85%, dates at 50%", { sessions: 550, files: 8500, bytes: 1 * GB }, "You\u2019re using 8,500 of 10,000 photo files."],
+      ["storage at 82%", { sessions: 300, files: 2000, bytes: 4.1 * GB }, "You\u2019re using 4.1 GB of 5 GB of photo storage."],
+    ]) {
+      const db = H.seed(Object.assign({}, many(2), { dbOpts: { usageSeq: [Object.assign({ limits: LIM }, u)] } }));
+      const { ctx, p } = await H.open(b, { db, path: "/progress-photos/", wait: 2600 });
+      ok((await line(p)) === null, label + ": no line before the page knows the usage");
+      await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="upload"]'); await sleep(300);
+      await p.setInputFiles("input[data-files]", [H.FIX + "/fig1.jpg"]);
+      await p.waitForFunction(() => document.querySelectorAll(".pp-ui").length && ![...document.querySelectorAll(".pp-ui")].some((li) => li.classList.contains("reading")), null, { timeout: 8000 });
+      await p.fill("input[name=up-date]", H.iso(40)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+      await p.click('[data-act="up-save"]');
+      await p.waitForFunction(() => [...document.querySelectorAll(".pp-ui")].every((li) => /saved|failed/.test(li.className)), null, { timeout: 10000 }).catch(() => {});
+      for (let i = 0; i < 3 && (await p.$("dialog[open]")); i++) { await p.keyboard.press("Escape"); await sleep(250); }
+      await sleep(400);
+      ok((await line(p)) === want, label + ": '" + want + "' (" + (await line(p)) + ")");
+      await ctx.close();
+    }
+  } catch (e) { ok(false, "suite crashed: " + ((e && e.stack) || e)); }
+  await b.close();
+  t.done();
+})();

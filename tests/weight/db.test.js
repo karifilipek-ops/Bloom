@@ -14,8 +14,8 @@ let pass = 0, fail = 0; const report = (ok, m) => { if (ok) pass++; else fail++;
 const psql = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
 const q1 = (db, sql) => asPg(["psql", "-tAX", db, "-c", sql]).trim();
 const GUARD = "supabase/migrations/20261219000000_weight_log_guards.sql";
-// The date-guard check (also TONY-CHECKLIST S11): BEFORE row triggers on weight_log whose function mentions logged_on.
-// AFTER triggers are left out: Habits' XP trigger (weight_log_xp) reads logged_on but guards nothing.
+// The date-guard check (also TONY-CHECKLIST S11): BEFORE triggers only (t.tgtype & 2 = 2) on weight_log whose function
+// mentions logged_on. AFTER triggers are left out: Habits' XP trigger (weight_log_xp) reads logged_on but guards nothing.
 const ONE_TRIGGER = "select string_agg(t.tgname::text, ',' order by t.tgname) from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.weight_log'::regclass and not t.tgisinternal and t.tgtype & 2 = 2 and p.prosrc ilike '%logged_on%'";
 const SHAPES = [
   ["production", () => shapes.production() + "\ninsert into bm_private.environment values (true, 'production');", "bm_weight_" + process.pid],
@@ -52,12 +52,34 @@ for (const [name, build, DB] of SHAPES) {
   const S = "bm_weight_seed_" + process.pid, P = "bm_weight_seedprod_" + process.pid;
   try {
     asPg(["createdb", S]); psql(S, shapes.staging());
+    // Habits open here (staging's test accounts can use it), so the seed's weigh-ins earn XP and the Undo check below has XP to remove
+    psql(S, "update public.habit_config set mode = 'everyone'");
     psql(S, "insert into auth.users (id, email, email_confirmed_at) values ('cccccccc-0000-0000-0000-00000000000c', 'seed@example.test', now()), ('dddddddd-0000-0000-0000-00000000000d', 'other@example.test', now()); insert into public.weight_log (user_id, logged_on, weight, unit) values ('dddddddd-0000-0000-0000-00000000000d', date '2026-01-01', 150, 'lb');");
     report(/No account with the email/.test(errOf(() => psql(S, SEED))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses until the EMAIL line names an account, nothing changed");
     report(/already has its own weigh-ins/.test(errOf(() => psql(S, named("other@example.test")))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses an account that has its own weigh-ins");
     psql(S, named("seed@example.test")); psql(S, named("seed@example.test"));
     const got = q1(S, "select count(*) || '|' || (max(logged_on) = (now() at time zone 'utc')::date) || '|' || (min(logged_on) = (now() at time zone 'utc')::date - 1199) || '|' || count(distinct logged_on) from public.weight_log where user_id = 'cccccccc-0000-0000-0000-00000000000c'");
     report(got === "1200|true|true|1200" && q1(S, "select count(*) from public.weight_log") === "1201", "seed-1200: 1,200 daily weigh-ins ending today (UTC) for the named account only, and a second run adds nothing (" + got + ")");
+    // the TODAY line: a run with a local date set ends on that date (an empty throwaway account)
+    const today = (email, d) => named(email).replace(/v_local_today date := null;(\s+-- TODAY)/, "v_local_today date := date '" + d + "';$1");
+    psql(S, "insert into auth.users (id, email, email_confirmed_at) values ('eeeeeeee-0000-0000-0000-00000000000e', 'local@example.test', now())");
+    const local = q1(S, "select ((now() at time zone 'utc')::date - 1)::text");
+    psql(S, today("local@example.test", local));
+    const got2 = q1(S, "select count(*) || '|' || max(logged_on) || '|' || min(logged_on) from public.weight_log where user_id = 'eeeeeeee-0000-0000-0000-00000000000e'");
+    report(got2 === "1200|" + local + "|" + q1(S, "select (date '" + local + "' - 1199)::text"), "seed-1200: with the TODAY line set (" + local + "), the 1,200 weigh-ins end on that date (" + got2 + ")");
+    report(/v_today := coalesce\(v_local_today, \(now\(\) at time zone 'utc'\)::date\)/.test(SEED) && /v_local_today date := null;\s+-- TODAY:/.test(SEED), "seed-1200: the TODAY line ships as null (today in UTC)");
+    // the Undo block: removes the seeded weigh-ins and the Habits XP they earned, nothing else
+    const xp = (uid) => q1(S, "select count(*) from public.habit_xp_rewards where user_id = '" + uid + "' and kind = 'weight'");
+    const before = xp("cccccccc-0000-0000-0000-00000000000c");
+    const m = SEED.match(/^-- do \$undo\$[\s\S]*?^-- end \$undo\$;/m);
+    report(!!m, "seed-1200: the file ends with a commented Undo block");
+    const undo = (m ? m[0] : "").split("\n").map((l) => l.replace(/^-- ?/, "")).join("\n")
+      .replace(/'replace-with-the-test-account@example\.com';(\s+-- UNDO-EMAIL)/, "'seed@example.test';$1");
+    psql(S, undo);
+    report(+before > 0 && xp("cccccccc-0000-0000-0000-00000000000c") === "0" && q1(S, "select count(*) from public.weight_log where user_id = 'cccccccc-0000-0000-0000-00000000000c'") === "0",
+      "seed-1200: Undo removes the account's seeded weigh-ins and the Habits XP they earned (" + before + " XP rows before, 0 after)");
+    report(q1(S, "select count(*) from public.weight_log where user_id <> 'cccccccc-0000-0000-0000-00000000000c'") === "1201" && +xp("eeeeeeee-0000-0000-0000-00000000000e") > 0,
+      "seed-1200: Undo leaves every other account's weigh-ins and XP alone");
     asPg(["createdb", P]); psql(P, shapes.production() + "\ninsert into bm_private.environment values (true, 'production');");
     report(/STAGING ONLY/.test(errOf(() => psql(P, named("seed@example.test")))), "seed-1200: refuses a database marked production");
   } catch (e) { report(false, "seed-1200: error: " + String(e.stderr || e.message).slice(0, 400)); }
