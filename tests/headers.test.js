@@ -84,8 +84,8 @@ ok(!has("script-src", "'unsafe-eval'") && !(csp["script-src"] || []).includes("*
 ok(["'self'", "blob:", "data:"].every((s) => has("img-src", s)), "img-src 'self' blob: data:");
 SUPABASE.forEach((h) => ok(has("connect-src", "https://" + h) && has("connect-src", "wss://" + h), `connect-src has https and wss for ${h}`));
 ok(has("script-src", "https://accounts.google.com") && has("frame-src", "https://accounts.google.com") && has("connect-src", "https://accounts.google.com"), "Google sign-in: accounts.google.com in script-src, frame-src, connect-src");
-ok(has("script-src", "https://cdn.jsdelivr.net") && has("connect-src", "https://cdn.jsdelivr.net"), "cdn.jsdelivr.net for the photo silhouette library and its wasm");
-ok(has("connect-src", "https://storage.googleapis.com"), "storage.googleapis.com for the segmentation model");
+// the photo silhouette's library, wasm and model are self-hosted under /assets/vendor/mediapipe (F4): no CDN host
+ok(!Object.values(csp).some((vals) => vals.some((s) => /cdn\.jsdelivr\.net|storage\.googleapis\.com/.test(s))), "no cdn.jsdelivr.net or storage.googleapis.com: the photo silhouette library, wasm and model are served from bodymath.io");
 ok(has("connect-src", "'self'") && !Object.values(csp).some((vals) => vals.some((s) => /posthog/.test(s))), "analytics stays on the same-origin /ingest proxy ('self'), no PostHog host");
 ok(JSON.stringify(csp["frame-ancestors"]) === JSON.stringify(["'none'"]), "frame-ancestors 'none'");
 ok(JSON.stringify(csp["object-src"]) === JSON.stringify(["'none'"]), "object-src 'none'");
@@ -112,6 +112,7 @@ const BUILT = /["'`]\s*(?:https?|wss?):\/\/\s*["'`]\s*\+|`(?:https?|wss?):\/\/\$
 // Hosts the code names but the browser never loads from, so the CSP does not list them (each with its reason).
 // Anything not here and not in the CSP fails: a new third party cannot be added silently.
 const NOT_LOADED = {
+  "cdn.jsdelivr.net": "only an example of a third-party script host in a monitor.js comment (the photo silhouette is self-hosted)",
   "schema.org": "JSON-LD @context value",
   "www.w3.org": "XML/SVG namespace",
   "www.instagram.com": "profile link",
