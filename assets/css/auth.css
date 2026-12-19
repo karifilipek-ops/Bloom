@@ -94,4 +94,9 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 .bm-acct-btn::before { left: auto; right: -1px; transform: translateY(-50%); }
 /* phones: the button is 4px from the top of the page, too close to centre the area on it; the area starts at the page's
    top edge (the button's border box sits 4px down) and grows downwards only, so none of it is off-screen */
-@media (max-width: 480px) { .bm-acct-btn::before { top: -5px; transform: none; } }
+@media (max-width: 480px) {
+  .bm-acct-btn::before { top: -5px; transform: none; }
+  /* the open menu starts below that area (it ends 46px below .bm-acct's top: the button sits 2px down in its line),
+     so no part of the button's area is under the menu (the menu sits about 12px lower than before on phones) */
+  .bm-acct-menu { top: max(calc(100% + 10px), 48px); }
+}
