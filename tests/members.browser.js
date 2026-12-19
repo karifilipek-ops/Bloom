@@ -1861,9 +1861,11 @@ const dbRules = { weight_log: (row, op) => {
     //    'Health data consent: On · Withdraw' (48px) and a tap calls BMAuth.withdrawHealthConsent() once
     {
       const hcRow = (p) => p.evaluate(() => [...document.querySelectorAll("#profile .mb-row")].filter((r) => /health data consent/i.test(r.textContent)).map((r) => ({ t: r.textContent.replace(/\s+/g, " ").trim(), h: r.getBoundingClientRect().height, act: r.getAttribute("data-act"), tag: r.tagName })));
-      // without X6's functions (this branch): no row, and nothing about health consent anywhere on Settings
+      // without X6's functions (taken off BMAuth as auth.js sets it): no row, and nothing about health consent anywhere on Settings
       {
         const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await m.ctx.addInitScript(() => { let v; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; },
+          set(x) { if (x && typeof x === "object") { delete x.hasHealthConsent; delete x.withdrawHealthConsent; } v = x; } }); });
         await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
         const fns = await p.evaluate(() => ({ has: typeof BMAuth.hasHealthConsent, wd: typeof BMAuth.withdrawHealthConsent }));
         const rows = await hcRow(p), txt = (await p.textContent("#profile")) || "";
@@ -1879,7 +1881,8 @@ const dbRules = { weight_log: (row, op) => {
           Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) {
             if (x && typeof x === "object") {
               x.hasHealthConsent = () => Promise.resolve(window.__hc.consent);
-              if (!onlyHas) x.withdrawHealthConsent = () => { window.__hc.withdrawn++; if (rejects) return Promise.reject(new TypeError("Failed to fetch")); window.__hc.consent = false; return Promise.resolve(true); };
+              if (onlyHas) delete x.withdrawHealthConsent;
+              else x.withdrawHealthConsent = () => { window.__hc.withdrawn++; if (rejects) return Promise.reject(new TypeError("Failed to fetch")); window.__hc.consent = false; return Promise.resolve(true); };
             }
             v = x; } });
         }, [consent, !!onlyHas, !!rejects]);
