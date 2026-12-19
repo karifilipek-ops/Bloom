@@ -334,6 +334,7 @@
   var HC_TITLE = "Your health info";
   var HC_TEXT = "Bodymath stores the results, weigh-ins, measurements and habits you save so these tools can work. " +
     "This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.";
+  var HC_DECLINED = "Saving to your account needs your OK to store health info.";   // after "Not now"
   var HC_LATER = "bm.hcLater";                           // sessionStorage: this account said "Not now" in this tab
   var legalP = null;
   function legal() {                                     // window.BMLegal, loading assets/js/legal.js if the page hasn't
@@ -347,13 +348,15 @@
     });
     return legalP;
   }
-  // consent_required from the database. sb-errors.js (BMErrors, C27) owns the classification once it exists.
+  // consent_required from the database: one classifier, BMErrors.kind (assets/js/sb-errors.js, C27)
   function isConsentError(e) {
     if (!e) return false;
-    if (window.BMErrors && window.BMErrors.kind) return window.BMErrors.kind(e) === "consent";
-    return /consent_required/.test([e.message, e.hint, e.details].join(" "));
+    if (window.BMErrors) return BMErrors.kind(e) === "consent";
+    return /consent_required/.test([e.message, e.hint].join(" "));   // remove when sb-errors.js lands (C27)
   }
-  function consentErr() { var e = new Error("consent_required"); e.code = "P0001"; return e; }
+  // the error a write gets after "Not now": BMErrors kind 'consent', flagged consentDeclined so the area's own
+  // error copy stays quiet (the toast below, or the save card, is the one message)
+  function declined(e) { e = e || Object.assign(new Error("consent_required"), { code: "P0001", hint: "consent_required" }); e.consentDeclined = true; return e; }
   var hc = { uid: null };
   function hcFor(uid) { if (hc.uid !== uid) hc = { uid: uid, state: null, read: null, open: null, declined: false }; return hc; }
   function saidLater(uid) { try { return sessionStorage.getItem(HC_LATER) === uid; } catch (e) { return false; } }
@@ -478,9 +481,10 @@
   }
   // Runs fn (a health write: returns a promise, or a Supabase result whose .error may be consent_required). Asks for
   // consent first when there's no current record, and once more if the database still says consent_required; after
-  // "I agree" fn runs again. On "Not now" it rejects with the consent error (or returns fn's result) and fn's unsent
-  // data stays with the caller. opts: auto (not from a tap), quiet (no toast; the caller explains), before() (keep the
-  // unsent data before the sheet opens).
+  // "I agree" fn runs again. On "Not now" it rejects with the consent error (BMErrors kind 'consent', flagged
+  // e.consentDeclined, so the caller shows no generic error of its own) and fn's unsent data stays with the caller.
+  // opts: auto (not from a tap), quiet (no toast; the caller explains), before() (keep the unsent data before the
+  // sheet opens).
   function consentRetry(fn, opts) {
     opts = opts || {};
     var asked = false;
@@ -491,9 +495,8 @@
       return healthConsent(opts.auto ? { auto: true } : { again: true });
     }
     function no(r, e) {
-      if (!opts.quiet) toast("Not saved to your account. Saving there needs your OK to store health info.");
-      if (r !== undefined) return r;
-      throw e || consentErr();
+      if (!opts.quiet) toast(HC_DECLINED);
+      throw declined((r && r.error) || e);
     }
     function again(r, e) {
       if (asked) return no(r, e);                        // asked already and the database still says no

@@ -388,8 +388,9 @@
       S.upsert(entry).then(function (saved) {
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
-      }, function () {
+      }, function (e) {
         busy = false; btn.disabled = false;
+        if (e && e.consentDeclined) return;                // "Not now" on the health sheet: auth.js's toast is the message; the entry stays
         err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
         btn.textContent = "Try again";
         var keep = f.querySelector(".mb-keep"); if (keep) keep.textContent = "Your entry is still here while this form is open.";

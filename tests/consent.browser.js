@@ -4,11 +4,14 @@
 // consent_required to health-table writes while the account has no health_consents row.
 // Synthetic data only; never contacts a real project. Needs the site served on BASE. Run: node tests/consent.browser.js
 const { chromium } = require("playwright");
-const { member, day, POLICY_VERSION } = require("./members-harness");
+const { member, standIn, SEEDS, day, weights, POLICY_VERSION } = require("./members-harness");
+const F = require("./fake-supabase.js"), { devices } = require("playwright");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SHEET = "dialog[data-health-sheet][open]";
+const DECLINED = "Saving to your account needs your OK to store health info.";   // the X6 line after "Not now"
+const toastText = (p) => p.evaluate(() => [...document.querySelectorAll(".bm-toast")].map((t) => t.textContent).join(" | "));
 const TEXT = "Bodymath stores the results, weigh-ins, measurements and habits you save so these tools can work. This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.";
 const noProfile = () => ({ profiles: [], saved_results: [], weight_log: [] });
 const queued = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("bm.saveQueue") || "[]"));
@@ -102,7 +105,9 @@ async function tdeeResult(p, m) {
     ok(!m.db.weight_log.length && !m.db.health_consents.length && JSON.stringify(m.db.profiles) === profiles0, "Not now: nothing written");
     const kept = await p.evaluate(() => { const f = document.querySelector("dialog.mb-sheet[open] form"); return f ? f.querySelector("input[name=w]").value : null; });
     ok(kept === "207.8", "the weigh-in sheet stays open with the entry (" + kept + ")");
-    ok(/needs your OK to store health info/.test(await p.textContent(".bm-toast")), "a note says saving to the account needs consent");
+    ok((await toastText(p)).includes(DECLINED), "the toast says: " + DECLINED);
+    const err3 = await p.evaluate(() => { const e = document.querySelector("dialog.mb-sheet[open] .mb-err"); return e && !e.hidden ? e.textContent : ""; });
+    ok(!err3 && !/connection/i.test(await p.innerText("dialog.mb-sheet[open]")), "no generic 'check your connection' error in the sheet (" + err3 + ")");
     await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1000);
     ok(await p.locator(SHEET).count() === 1, "saving again asks again");
     await p.click(SHEET + " [data-hc=agree]"); await sleep(1600);
@@ -151,6 +156,12 @@ async function tdeeResult(p, m) {
     // withdraw deletes the row; the next health write asks again
     await p.evaluate(() => BMAuth.withdrawHealthConsent());
     ok(!m.db.health_consents.length && await p.evaluate(() => BMAuth.hasHealthConsent()) === false, "withdrawHealthConsent() deletes the row");
+    // after Not now, consentRetry rejects with a consent error flagged consentDeclined (no generic error copy)
+    await p.evaluate(() => { window.__cr = BMAuth.consentRetry(() => Promise.resolve("ran")).then((v) => ({ v }), (e) => ({ declined: e.consentDeclined, msg: e.message, hint: e.hint, consent: BMAuth.isConsentError(e) })); });
+    await sleep(900); await p.click(SHEET + " [data-hc=later]"); await sleep(600);
+    const cr = await p.evaluate(() => window.__cr);
+    ok(cr.declined === true && cr.consent === true && cr.msg === "consent_required" && cr.hint === "consent_required" && cr.v === undefined,
+      "Not now: consentRetry rejects with a consent error flagged consentDeclined (" + JSON.stringify(cr) + ")");
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
@@ -171,6 +182,113 @@ async function tdeeResult(p, m) {
     await p2.click(".bm-save [data-act=save]"); await sleep(1400);
     ok(await p2.locator(SHEET).count() === 0 && m2.db.saved_results.length === 1 && !writes(m2, "health_consents").length, "current consent: no sheet, saved, no consent write");
     await m2.ctx.close();
+  }
+
+
+  console.log("7. The database still says no (consent withdrawn elsewhere): Not now keeps every queued result");
+  {
+    const seed = () => ({ profiles: [], saved_results: [], weight_log: [], health_consents: [{ id: "hc1", user_id: "U", version: POLICY_VERSION, consented_at: "2026-12-01T00:00:00Z" }] });
+    const m = await member(b, { consent: false, seed }); const p = m.page;
+    await tdeeResult(p, m);
+    await p.click(".bm-save [data-act=save]"); await sleep(1400);
+    ok(await p.locator(SHEET).count() === 0 && m.db.saved_results.length === 1, "with a consent record, the first save goes straight through");
+    m.db.health_consents = [];                            // withdrawn on another device: the page still thinks it has consent
+    const extra = await p.evaluate(() => {
+      const row = { client_id: "extra-" + Date.now(), calculator: "tdee", inputs: { weight: "180" }, results: {}, calculated_at: new Date().toISOString(), owner: BMAuth.user().id };
+      localStorage.setItem("bm.saveQueue", JSON.stringify(JSON.parse(localStorage.getItem("bm.saveQueue") || "[]").concat([row])));
+      return row.client_id;
+    });
+    await p.fill("#weight", "195"); await p.click("#form button[type=submit]"); await sleep(1400);
+    await p.click(".bm-save [data-act=save]"); await sleep(1200);
+    ok(await p.locator(SHEET).count() === 1, "the database answers consent_required: the health sheet asks");
+    const q0 = await queued(p);
+    await p.click(SHEET + " [data-hc=later]"); await sleep(1200);
+    const q1 = await queued(p);
+    ok(q1.length === 2 && q1.some((x) => x.client_id === extra) && q1.some((x) => x.client_id !== extra && x.calculator === "tdee"),
+      "Not now: both the extra queued item and the new save stay queued (" + q1.map((x) => x.client_id).join(", ") + "; asking: " + q0.length + ")");
+    ok(m.db.saved_results.length === 1 && !m.db.health_consents.length, "nothing new written");
+    ok(/Kept on this device/.test(await p.textContent(".bm-save")), "the card says it's kept on this device");
+    await p.click(".bm-save [data-act=save]"); await sleep(900);
+    await p.click(SHEET + " [data-hc=agree]"); await sleep(1800);
+    ok(m.db.saved_results.length === 3 && !(await queued(p)).length, "I agree: both queued results go through (" + m.db.saved_results.length + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
+  console.log("8. Weight goal: the save asks; Not now writes nothing and shows only the consent line; I agree saves it");
+  {
+    const seed = () => Object.assign(SEEDS.empty(), { weight_log: weights(40, 207.9, 205.0, true) });
+    const m = await member(b, { consent: false, seed }); const p = m.page;
+    const goal0 = JSON.stringify(m.db.profiles.map((x) => [x.weight_goal, x.goal_mode, x.goal_start]));
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    await p.fill("#wt-target", "195"); await p.click("form[data-form=goal] button[type=submit]"); await sleep(1000);
+    ok(await p.locator(SHEET).count() === 1, "saving a weight goal opens the health sheet");
+    await p.click(SHEET + " [data-hc=later]"); await sleep(1200);
+    ok(JSON.stringify(m.db.profiles.map((x) => [x.weight_goal, x.goal_mode, x.goal_start])) === goal0 && !m.db.health_consents.length, "Not now: no goal written, no consent");
+    const gerr = await p.evaluate(() => { const e = document.querySelector("form[data-form=goal] .pf-err"); return e && !e.hidden ? e.textContent : ""; });
+    ok(!gerr && (await toastText(p)).includes(DECLINED) && !/Couldn.t save/.test(await toastText(p)), "only the consent line shows, no generic error (" + gerr + ")");
+    ok(await p.locator("#wt-target").count() === 1 && (await p.inputValue("#wt-target")) === "195", "the goal form stays open with the target");
+    await p.click("form[data-form=goal] button[type=submit]"); await sleep(1000);
+    await p.click(SHEET + " [data-hc=agree]"); await sleep(1600);
+    ok(m.db.health_consents.length === 1 && +m.db.profiles[0].weight_goal === 195 && m.db.profiles[0].goal_mode === "lose", "I agree: consent recorded, then the goal saved (" + m.db.profiles[0].weight_goal + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
+  console.log("9. Measurements (test database): the save asks; Not now keeps what was typed; I agree saves it");
+  {
+    const STG = "https://stagingtestref.supabase.co", UID = "11111111-2222-3333-4444-555555555555";
+    const db = F.makeDb({ consent: false, tables: { profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    const ctx = await b.newContext(Object.assign({}, devices["iPhone 13"], { reducedMotion: "reduce" }));
+    await F.install(ctx, STG, db, UID);
+    await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"${STG}","supabaseKey":"k"};` }));
+    await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
+    await ctx.addInitScript((sess) => {
+      window.__BM_ANALYTICS_TEST = true;
+      if (!sessionStorage.getItem("seeded")) { localStorage.setItem("sb-stagingtestref-auth-token", JSON.stringify(sess)); sessionStorage.setItem("seeded", "1"); }
+      localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true }));
+    }, F.session(UID, "t@example.com"));
+    const p = await ctx.newPage(); const errors = []; p.on("pageerror", (e) => errors.push(e.message));
+    const base = process.env.BASE || "http://localhost:8765";
+    await p.goto(base + "/profile/?open=measurements"); await sleep(3000);
+    const open = await p.isVisible("dialog.ms-sheet[open]");
+    ok(open, "the measurements sheet opens on the test database");
+    if (open) {
+      await p.fill("#ms-in-waist", "34"); await p.click(".ms-save"); await sleep(1000);
+      ok(await p.locator(SHEET).count() === 1, "saving a measurement opens the health sheet");
+      await p.click(SHEET + " [data-hc=later]"); await sleep(1200);
+      const merr = await p.evaluate(() => { const e = document.querySelector(".ms-sheet .pf-err"); return e ? e.textContent : ""; });
+      ok(!db.tables.body_measurements.length && !db.tables.health_consents.length && !merr, "Not now: nothing written, no generic error in the sheet (" + merr + ")");
+      ok((await p.inputValue("#ms-in-waist")) === "34", "what was typed stays");
+      await p.click(".ms-save"); await sleep(1000);
+      await p.click(SHEET + " [data-hc=agree]"); await sleep(1600);
+      ok(db.tables.health_consents.length === 1 && db.tables.health_consents[0].version === POLICY_VERSION && db.tables.body_measurements.length === 1 && +db.tables.body_measurements[0].value === 34,
+        "I agree: consent recorded, then the measurement saved");
+    }
+    ok(!errors.length, "no page errors " + errors.join("; "));
+    await ctx.close();
+  }
+
+  console.log("10. The stand-ins follow the database's consent rule");
+  {
+    const H = (tok) => ({ authorization: "Bearer " + tok, "content-type": "application/json", prefer: "resolution=ignore-duplicates,return=minimal" });
+    const sb = standIn({ consent: false, seed: () => Object.assign(SEEDS.empty(), { saved_results: [{ id: "s1", user_id: "U", calculator: "tdee", client_id: "c-1", inputs: {}, results: {} }], weight_log: weights(3, 200, 199, false) }) });
+    const tok = sb.session.access_token, url = (q) => "https://bmreview.supabase.co/rest/v1/" + q;
+    const r1 = await sb.handle({ method: "POST", url: url("saved_results?on_conflict=user_id,client_id"), headers: H(tok), body: JSON.stringify([{ calculator: "tdee", client_id: "c-1" }]) });
+    const r2 = await sb.handle({ method: "POST", url: url("saved_results?on_conflict=user_id,client_id"), headers: H(tok), body: JSON.stringify([{ calculator: "tdee", client_id: "c-2" }]) });
+    ok(r1.status < 300 && /consent_required/.test(r2.body), "members stand-in: a saved_results retry of a stored client_id passes; a new one is refused (" + r1.status + ", " + r2.status + ")");
+    const r3 = await sb.handle({ method: "POST", url: url("profiles?on_conflict=user_id"), headers: Object.assign(H(tok), { prefer: "resolution=merge-duplicates" }), body: JSON.stringify({ display_name: "Al", weight_goal_unit: "lb", weight_goal: null }) });
+    const r4 = await sb.handle({ method: "POST", url: url("profiles?on_conflict=user_id"), headers: Object.assign(H(tok), { prefer: "resolution=merge-duplicates" }), body: JSON.stringify({ goal_mode: "lose" }) });
+    ok(r3.status < 300 && /consent_required/.test(r4.body), "members stand-in: a profile body with unchanged goal values passes; a new goal value is refused (" + r3.status + ", " + r4.status + ")");
+    const r5 = await sb.handle({ method: "PATCH", url: url("weight_log?logged_on=eq." + day(1)), headers: H(tok), body: JSON.stringify({ weight: 150 }) });
+    ok(/consent_required/.test(r5.body), "members stand-in: editing a weigh-in (PATCH) without consent is refused (" + r5.status + ")");
+    const UID = "11111111-2222-3333-4444-555555555555", fdb = F.makeDb({ consent: false, tables: { saved_results: [{ id: "s1", user_id: UID, calculator: "tdee", client_id: "c-1" }], profiles: [{ user_id: UID, weight_goal_unit: "lb" }], weight_log: [{ id: "w1", user_id: UID, logged_on: day(1), weight: 200, unit: "lb" }] } });
+    const fh = (method, q, body, prefer) => F.handle(fdb, UID, { method, url: "https://stagingtestref.supabase.co/rest/v1/" + q, headers: { "content-type": "application/json", prefer: prefer || "resolution=ignore-duplicates" }, body: JSON.stringify(body) });
+    const f1 = await fh("POST", "saved_results?on_conflict=user_id,client_id", [{ calculator: "tdee", client_id: "c-1" }]), f2 = await fh("POST", "saved_results?on_conflict=user_id,client_id", [{ calculator: "tdee", client_id: "c-2" }]);
+    const f3 = await fh("POST", "profiles?on_conflict=user_id", { weight_goal_unit: "lb", display_name: "T" }, "resolution=merge-duplicates"), f4 = await fh("POST", "profiles?on_conflict=user_id", { milestone_step: 2 }, "resolution=merge-duplicates");
+    const f5 = await fh("PATCH", "weight_log?logged_on=eq." + day(1), { weight: 150 });
+    ok(f1.status < 300 && /consent_required/.test(f2.body) && f3.status < 300 && /consent_required/.test(f4.body) && /consent_required/.test(f5.body),
+      "fake-supabase: the same rule (retry passes, new result refused, unchanged goal passes, new goal value refused, PATCH refused: " + [f1, f2, f3, f4, f5].map((x) => x.status).join(", ") + ")");
   }
 
   await b.close();

@@ -263,7 +263,7 @@
     if (!rows.length) { if (S.status) return; S.err = "Type at least one measurement. Leave the others blank."; render(); focusFirst(); return; }   // (a second tap right after saving does nothing)
     S.saving = true; render();
     A.client().then(function (c) {
-      return c.from("body_measurements").upsert(rows, { onConflict: "user_id,kind,measured_on" }).select("id, kind, measured_on, value, unit, side, method");
+      return A.consentRetry(function () { return c.from("body_measurements").upsert(rows, { onConflict: "user_id,kind,measured_on" }).select("id, kind, measured_on, value, unit, side, method"); });   // health data (C29)
     }).then(function (r) {
       if (r.error) throw r.error;
       (r.data || rows).forEach(function (s) { S.rows = S.rows.filter(function (x) { return !(x.kind === s.kind && x.measured_on === s.measured_on); }).concat([s]); });
@@ -273,17 +273,17 @@
       render();
       if (A.xpCheck) A.xpCheck("Measurement recorded");
       document.dispatchEvent(new CustomEvent("bm:measurements-saved"));
-    }).catch(function () { S.saving = false; S.err = "Couldn't save just now. Nothing was saved. Try again."; render(); });
+    }).catch(function (e) { S.saving = false; S.err = e && e.consentDeclined ? "" : "Couldn't save just now. Nothing was saved. Try again."; render(); });
   }
   function saveEdit() {
     var r = rowById(S.edit.id), v = parseNum(S.edit.value), lim = limits();
     S.editErr = "";
     if (v == null || v < lim[0] || v > lim[1]) { S.editErr = "Enter a number between " + lim[0] + " and " + lim[1] + " " + S.pref.unit + "."; render(); return; }
-    A.client().then(function (c) { return c.from("body_measurements").update({ value: v, unit: S.pref.unit }).eq("id", r.id).select("id, kind, measured_on, value, unit, side, method"); }).then(function (res) {
+    A.client().then(function (c) { return A.consentRetry(function () { return c.from("body_measurements").update({ value: v, unit: S.pref.unit }).eq("id", r.id).select("id, kind, measured_on, value, unit, side, method"); }); }).then(function (res) {
       if (res.error) throw res.error;
       var s = (res.data && res.data[0]) || Object.assign({}, r, { value: v, unit: S.pref.unit });
       S.rows = S.rows.map(function (x) { return x.id === r.id ? s : x; }); S.edit = null; render(); A.toast("Updated.");
-    }).catch(function () { S.editErr = "Couldn't save just now. Try again."; render(); });
+    }).catch(function (e) { S.editErr = e && e.consentDeclined ? "" : "Couldn't save just now. Try again."; render(); });
   }
   function remove(id) {
     A.client().then(function (c) { return c.from("body_measurements").delete().eq("id", id); }).then(function (res) {

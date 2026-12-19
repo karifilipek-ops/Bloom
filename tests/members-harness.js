@@ -4,7 +4,21 @@ const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview
 // the policy version every consent write stores (assets/js/legal.js is its one source)
 const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
 // health tables (the consent trigger's list); profiles count only when a weight-goal column is set
-const HEALTH = ["saved_results", "weight_log", "body_measurements", "progress_photo_sessions", "progress_photos", "habits"], GOAL_COLS = ["weight_goal", "goal_range_low", "goal_range_high"];
+const HEALTH = ["saved_results", "weight_log", "body_measurements", "progress_photo_sessions", "progress_photos", "habits"], GOAL_COLS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
+// The consent trigger's rule, in small (supabase/migrations/20261220000200_consent.sql): does writing these rows need
+// consent? Health tables: every insert and every edit (PATCH), except an insert into saved_results of a client_id
+// this account already has (an idempotent retry). profiles: only a weight-goal column set to a new non-null value
+// (an unchanged value or clearing passes). rows: the table's current rows; uid: the caller.
+function needsConsent(t, method, list, rows, uid) {
+  const same = (a, b) => (a == null || b == null ? a == b : (isFinite(a) && isFinite(b) ? +a === +b : String(a) === String(b)));
+  if (t === "profiles") {
+    const cur = (rows || []).find((r) => r.user_id === uid) || {};
+    return list.some((x) => x && GOAL_COLS.some((k) => x[k] != null && !same(x[k], cur[k])));
+  }
+  if (!HEALTH.includes(t)) return false;
+  if (method === "POST" && t === "saved_results") return list.some((x) => !(x && x.client_id && (rows || []).some((r) => r.user_id === uid && r.client_id === x.client_id)));
+  return true;
+}
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 function sessionFor(uid, email, provider) {
   const now = Math.floor(Date.now() / 1000);
@@ -190,9 +204,8 @@ function standIn(o = {}) {
         if (u.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(u.searchParams.get("columns"))) u.searchParams.set("columns", u.searchParams.get("columns") + ',"user_id"');
       }
       if (m === "PATCH" && !list.length) return json(200, []);
-      // the consent trigger, in small (consent: false): no health_consents row of any version, no health rows
-      const healthWrite = HEALTH.includes(t) || (t === "profiles" && list.some((x) => GOAL_COLS.some((k) => x[k] != null)));
-      if (o.consent === false && healthWrite && !(db.health_consents || []).some((x) => x.user_id === who))
+      // the consent trigger, in small (consent: false): without a health_consents row of any version, no new or edited health rows
+      if (o.consent === false && !(db.health_consents || []).some((x) => x.user_id === who) && needsConsent(t, m, list, db[t], who))
         return json(400, { code: "P0001", message: "consent_required", details: null, hint: null });
       body = JSON.stringify(m === "PATCH" ? list[0] : list);
     }
