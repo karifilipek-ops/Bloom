@@ -619,7 +619,7 @@
     var undo = canUndoArchive(h);
     return '<section class="hb-card hb-archcard" aria-labelledby="hb-archh"><h2 class="hb-h2" id="hb-archh" style="overflow-wrap:anywhere">' + esc(h.name) + "</h2>" +
       '<p class="hb-small" style="margin:4px 0 14px">' + (undo ? "Archived today. It stops from tomorrow, and you can undo this today." : "Archived. Its history stays, and you can start it again as a new habit from today.") + "</p>" +
-      (undo ? '<button type="button" class="hb-btn2 wide" data-act="unarchive" data-h="' + h.id + '">Undo archive</button>'
+      (undo ? '<button type="button" class="hb-btn2 wide' + (S.unarchiving ? " hb-busy" : "") + '" data-act="unarchive" data-h="' + h.id + '">Undo archive</button>'
         : '<button type="button" class="hb-btn2 wide' + (S.restarting ? " hb-busy" : "") + '" data-act="restart" data-h="' + h.id + '">Start again</button>') +
       (S.archErr ? '<p class="hb-fielderr" role="alert" style="margin-top:10px">' + esc(S.archErr) + "</p>" : "") + "</section>" + deleteBlock(h);
   }
@@ -803,10 +803,12 @@
   }
   function canUndoArchive(h) { return !!(h && h.archived_at && h.archived_on === L.addDays(S.today, 1)); }
   function unarchiveHabit(h) {
+    if (S.unarchiving) return; S.unarchiving = true; S.archErr = ""; render();   // a second tap while saving does nothing
     D.unarchive(h.id).then(function (res) {
       if (res && res.xp) S.xp = res.xp;
-      return refresh().then(function () { refreshXp(); toast("Archive undone."); go({ view: "habit", habit: h.id }, true); });
-    }, function (e) { toast(errText(e)); render(); });
+      return refresh().then(function () { S.unarchiving = false; refreshXp(); toast("Archive undone."); go({ view: "habit", habit: h.id }, true); },
+        function (e) { S.unarchiving = false; toast(errText(e)); render(); });
+    }, function (e) { S.unarchiving = false; toast(errText(e)); render(); });
   }
   function restartPayload(h) {
     var r = L.revisionAt(S.revs, h.id, L.addDays(h.archived_on || S.today, -1)) || revNow(h);
