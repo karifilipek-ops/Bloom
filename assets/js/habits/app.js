@@ -1876,6 +1876,9 @@
     if (document.visibilityState === "visible" && S.loaded) { if (rollover()) checkDevice(); else if (stale()) refresh().then(function () { render(); checkDevice(); }); else render(); }
   });
   rollTimer();
+  // H8: the service worker that keeps the offline page (habits/sw.js) is registered on the app page, push on or off
+  // (never on the demo). Registering it reads nothing from pushManager; only the reminder code does, and only while push is on.
+  if (!window.BM_HABITS_DEMO && P && P.registerWorker) window.addEventListener("load", function () { P.registerWorker(); });
   // the account system (auth.js) tells us when sign-in state is known or changes
   var authUser = undefined;
   function onAuth() {

@@ -72,6 +72,14 @@ function contrast(fg, bg) {
   const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+// every PushManager call the page makes, in window.__pm (H5 Track A / H8: push off means none at all)
+const PM_SPY = () => {
+  window.__pm = [];
+  if (window.PushManager) for (const k of ["subscribe", "getSubscription", "permissionState"]) {
+    const f = PushManager.prototype[k]; if (typeof f === "function") PushManager.prototype[k] = function () { window.__pm.push(k); return f.apply(this, arguments); };
+  }
+};
+
 (async () => {
   const b = await chromium.launch();
 
@@ -711,11 +719,11 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
-  console.log("12. Reminders off (H5 Track A): no reminder UI, route, service worker or reminder fields");
+  console.log("12. Reminders off (H5 Track A): no reminder UI, route, push subscription or reminder fields (the offline shell's service worker only)");
   {
     const today = utcDay(Date.now());
     for (const width of [390, 1280]) {
-      const m = await open(b, { sample: false, width, qs: "?view=reminders" }); const p = m.page;
+      const m = await open(b, { sample: false, width, qs: "?view=reminders", init: PM_SPY }); const p = m.page;
       ok(new URL(p.url()).search === "" && !!(await p.$(".mb-hbday")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
       await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
       ok(new URL(p.url()).search === "", width + ": ?view=setup ends on Today with the URL replaced");
@@ -730,8 +738,12 @@ function contrast(fg, bg) {
       await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await p.click("[data-act=archive]"); await sleep(300);
       const ask = await p.textContent("#habits");
       ok(/Archive .Read.\?/.test(ask) && !/remind/i.test(ask), width + ": the archive confirm says nothing about reminders");
-      const subs = await p.evaluate(async () => { const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription())); return { n: regs.length, subs: s.filter(Boolean).length }; });
-      ok(subs.subs === 0 && subs.n === 0, width + ": no service worker registered for push and no push subscription " + JSON.stringify(subs));
+      // H8: the one registration is the offline shell's (/habits/sw.js, scope /habits/); the page never touched pushManager
+      const pmCalls = await p.evaluate(() => window.__pm.slice());
+      const subs = await p.evaluate(async () => { await navigator.serviceWorker.ready; const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription()));
+        return { n: regs.length, scopes: regs.map((r) => new URL(r.scope).pathname), scripts: regs.map((r) => new URL((r.active || r.waiting || r.installing).scriptURL).pathname), subs: s.filter(Boolean).length }; });
+      ok(subs.subs === 0 && subs.n === 1 && subs.scopes[0] === "/habits/" && subs.scripts[0] === "/habits/sw.js" && pmCalls.length === 0,
+        width + ": only the offline shell's service worker, no push subscription, and the page never called pushManager " + JSON.stringify(Object.assign(subs, { pm: pmCalls })));
       ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
       noErrors(m, "push off at " + width);
       await m.ctx.close();
@@ -1240,6 +1252,87 @@ function contrast(fg, bg) {
     ok(entry(m, "h1").value === 1 && await row(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true" && !(await row(p, "Take creatine").locator(".hb-err").count()), "Retry saves it");
     noErrors(m, "offline and back online");
     await m.ctx.close();
+  }
+
+  console.log("H8. The offline shell: a cold open without a connection shows the branded offline page");
+  {
+    // SHELL as sw.js declares it (tests/habits/branding.test.js checks it against fonts.css and offline.html)
+    const swSrc = fs.readFileSync(path.join(__dirname, "..", "..", "habits/sw.js"), "utf8");
+    const SHELL = (swSrc.match(/var SHELL = \[([\s\S]*?)\];/)[1].match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
+    const SHOTS = process.env.H8_SHOTS || path.join(__dirname, "..", "..", "test-output", "h8-shots");
+    fs.mkdirSync(SHOTS, { recursive: true });
+    const looks = (p, head) => p.evaluate((head) => {
+      const cs = (el) => el ? getComputedStyle(el) : null, h = document.querySelector(head), t = document.querySelector(head === "h1.hb-h1" ? ".hb-sub" : ".hb-row");
+      return { html: cs(document.documentElement).backgroundColor, body: cs(document.body).backgroundColor, head: cs(h) && cs(h).fontFamily, text: cs(t) && cs(t).fontFamily };
+    }, head);
+    const first = (ff) => String(ff || "").split(",")[0].trim().replace(/["']/g, "");
+    for (const width of [390, 1280]) {
+      const m = await open(b, { sample: false, width, dpr: 2, init: PM_SPY }); const p = m.page;
+      const sw = await p.evaluate(() => navigator.serviceWorker.ready.then((r) => new URL(r.active.scriptURL).pathname));
+      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      const ctl = await p.evaluate(() => !!navigator.serviceWorker.controller);
+      ok(sw === "/habits/sw.js" && ctl, width + ": the shell's service worker is installed and controls the page after one reload (" + sw + ", controlled " + ctl + ")");
+      const on = await looks(p, "h1.mb-title");
+      const before = await p.evaluate(() => caches.keys());
+
+      // offline: a cold navigation to the app (Progress here) answers with the offline page, styled from the cache
+      const failed = []; const onFail = (r) => failed.push(new URL(r.url()).pathname); p.on("requestfailed", onFail);
+      await m.ctx.setOffline(true);
+      await p.goto(m.BASE + "/habits/?view=progress").catch(() => {});
+      await p.waitForSelector("#hb-try-again", { timeout: 10000 }).catch(() => {});
+      await p.evaluate(() => document.fonts.ready); await sleep(300);
+      const words = await p.evaluate(() => [document.querySelector("h1") && document.querySelector("h1").textContent, document.querySelector(".hb-sub") && document.querySelector(".hb-sub").textContent].join(" "));
+      ok(words === "You\u2019re offline. Habits needs a connection to load and save. Your check-ins are safe on our servers.", width + ": offline, opening Habits shows 'You’re offline. Habits needs a connection…' (" + JSON.stringify(words) + ")");
+      const off = await looks(p, "h1.hb-h1");
+      ok(off.html === on.html && off.body === on.body && off.html !== "rgba(0, 0, 0, 0)", width + ": the offline page's background is the app's (html " + off.html + " / " + on.html + ", body " + off.body + " / " + on.body + ")");
+      ok(first(off.head) && first(off.head) === first(on.head) && first(off.text) === first(on.text), width + ": heading and body text use the app's font families (heading " + first(off.head) + " / " + first(on.head) + ", text " + first(off.text) + " / " + first(on.text) + ")");
+      // (Habits sets its text in the site's pixel faces, so those are the families checked: each is loaded, from the cache)
+      const fc = await p.evaluate((fams) => ({ checks: fams.map((f) => document.fonts.check('16px "' + f + '"')), loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")) }), [first(off.head), first(off.text)]);
+      ok(fc.checks.every(Boolean) && fc.loaded.includes(first(off.head)) && fc.loaded.includes(first(off.text)), width + ": document.fonts.check is true offline for '" + first(off.head) + "' and '" + first(off.text) + "', loaded: " + JSON.stringify(fc.loaded));
+      const cdp = await m.ctx.newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+      const doc = await cdp.send("DOM.getDocument");
+      const platform = async (sel) => { const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: doc.root.nodeId, selector: sel }); return nodeId ? (await cdp.send("CSS.getPlatformFontsForNode", { nodeId })).fonts : []; };
+      const ph = await platform("h1.hb-h1"), pt = await platform(".hb-sub"), pb = await platform("#hb-try-again");
+      const site = (fs_) => fs_.length > 0 && fs_.every((f) => f.isCustomFont && /^(VT323|Poppins)/i.test(f.familyName));
+      ok(site(ph) && site(pt) && site(pb), width + ": the platform fonts are the site's web fonts, not a system fallback (heading " + JSON.stringify(ph.map((f) => f.familyName)) + ", text " + JSON.stringify(pt.map((f) => f.familyName)) + ", button " + JSON.stringify(pb.map((f) => f.familyName)) + ")");
+      ok(failed.filter((x) => x !== "/habits/").length === 0, width + ": the offline page needed nothing outside the cache (failed: " + JSON.stringify(failed) + ")");
+      const shot = path.join(SHOTS, "offline-" + width + ".png"); await p.screenshot({ path: shot });
+      const tryBox = await p.locator("#hb-try-again").boundingBox();
+      ok(tryBox && tryBox.height >= 48 && tryBox.width >= 48, width + ": Try again is at least 48 px (" + (tryBox && Math.round(tryBox.width) + "x" + Math.round(tryBox.height)) + "), screenshot " + shot);
+      // a file outside SHELL is not served from anywhere while offline (nothing else is cached or answered)
+      ok(await p.evaluate(() => fetch("/assets/js/members.js").then(() => "served", () => "failed")) === "failed", width + ": offline, a file outside the shell is not answered from a cache");
+
+      // what is cached: the shell list exactly, nothing from the API, Supabase or auth
+      const cache = await p.evaluate(async () => { const keys = await caches.keys(); const out = {}; for (const k of keys) out[k] = (await (await caches.open(k)).keys()).map((r) => r.url); return { keys, out }; });
+      const urls = cache.out["bm-habits-shell-v1"] || [], paths = urls.map((u) => new URL(u).pathname).sort();
+      ok(JSON.stringify(cache.keys) === '["bm-habits-shell-v1"]' && JSON.stringify(before) === '["bm-habits-shell-v1"]', width + ": caches.keys() is exactly ['bm-habits-shell-v1'] (" + JSON.stringify(cache.keys) + ")");
+      ok(JSON.stringify(paths) === JSON.stringify(SHELL.slice().sort()) && urls.every((u) => u.startsWith(m.BASE + "/") && !new URL(u).search), width + ": its requests are exactly the SHELL list (" + paths.length + " of " + SHELL.length + ")");
+      ok(!urls.some((u) => /\/rest\/v1|\/auth\/v1|\/api\//.test(u)), width + ": no cached request is from /rest/v1, /auth/v1 or /api/");
+      ok((await p.evaluate(() => window.__pm ? window.__pm.length : 0)) === 0, width + ": the offline page and the app never called pushManager");
+
+      // back online: Try again loads Today
+      p.off("requestfailed", onFail);
+      await m.ctx.setOffline(false);
+      await p.click("#hb-try-again");
+      const back = await p.waitForSelector(".mb-pcounts, .mb-hbday", { timeout: 15000 }).then(() => true, () => false);
+      ok(back && !(await p.$("#hb-try-again")), width + ": back online, Try again loads the app again (" + new URL(p.url()).pathname + new URL(p.url()).search + ")");
+
+      // online, a shell file is fetched from the network first and the cached copy refreshed (never stale CSS)
+      const fresh = await p.evaluate(async () => {
+        const c = await caches.open("bm-habits-shell-v1");
+        await c.put("/assets/css/site.css", new Response("/*stale*/", { headers: { "content-type": "text/css" } }));
+        const served = await (await fetch("/assets/css/site.css")).text();
+        await new Promise((r) => setTimeout(r, 300));
+        const kept = await (await c.match("/assets/css/site.css")).text();
+        await fetch("/assets/css/site.css?v=2"); await fetch("/assets/js/members.js");
+        const n = (await c.keys()).length;
+        return { stale: served === "/*stale*/", len: served.length, refreshed: kept === served, n };
+      });
+      ok(!fresh.stale && fresh.len > 1000 && fresh.refreshed, width + ": online, /assets/css/site.css comes from the network and refreshes the cached copy " + JSON.stringify(fresh));
+      ok(fresh.n === SHELL.length, width + ": a request with a query, or for a file outside the shell, is never cached (" + fresh.n + " entries)");
+      noErrors(m, "offline shell at " + width);
+      await m.ctx.close();
+    }
   }
 
   await b.close();
