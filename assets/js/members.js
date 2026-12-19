@@ -683,6 +683,9 @@
     somePhotos: function (m) { return "Some of your photos were removed, but your account wasn't deleted. Try again, or email " + m + "."; },
     photosOnly: function (m) { return "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + m + "."; },
     signIn: function (m) { return "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + m + "."; },
+    // the first answer was lost (no answer, or not JSON) and the automatic second try removed nothing: with Photos on the
+    // first try may have removed some, so nobody can say "nothing was removed" (copy approved by Tony, 2026-12-19)
+    unsure: function (m) { return "We couldn't confirm what was removed. Your account wasn't deleted. Try again, or email " + m + "."; },
     offline: function () { return "You're offline. Check your connection and try again."; },
     done: "Your account and all your data were deleted."
   };
@@ -738,10 +741,12 @@
         .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b && typeof b === "object" ? b : {}, json: !!b && typeof b === "object" }; }, function () { return { status: r.status, body: {}, json: false }; }); });
     }
     function again(res) { return !res ? navigator.onLine !== false : res.status >= 500 || (!res.json && res.status < 400); }
+    var unknownFirst = false;                             // the first answer said nothing we can trust about what it removed
     return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
       if (!tok) return { status: 401, body: {} };
       return send(tok).then(null, function () { return null; }).then(function (first) {
         if (!again(first)) { if (!first) throw new Error("offline"); return first; }
+        unknownFirst = !first || !first.json;
         if (first) deleteState.removed += Math.max(0, +first.body.removed || 0);   // files the first try removed still count
         if (first && first.body.error === "auth_delete_failed") deleteState.signInLeft = true;
         // its own report name: the monitor sends each name once per page, so the failure that may follow still gets through
@@ -757,6 +762,7 @@
       if (b.error === "auth_delete_failed") { deleteState.signInLeft = true; return failed(b.error, res.status, DELETE_COPY.signIn(m)); }
       var stage = b.error || "http";
       if (deleteState.removed > 0) return failed(stage, res.status, b.error === "wipe_failed" ? DELETE_COPY.somePhotos(m) : DELETE_COPY.photosOnly(m));
+      if (unknownFirst && A.photos && b.removed === 0) return failed(stage, res.status, DELETE_COPY.unsure(m));
       return failed(stage, res.status, DELETE_COPY.nothing(m));
     }, function () {
       return failed("network", 0, DELETE_COPY.offline());   // no answer: we can't say what happened, only how to go on
