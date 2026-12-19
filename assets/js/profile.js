@@ -275,7 +275,7 @@
       var pw = tr.perWeek, pace = pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
         // its name is its visible text (the number, unit and pace), with a few hidden words around it
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><div class="mb-wnum"><div class="mb-big"><span class="sr-only">Weight trend </span>' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>";
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>";
     } else if (n) {
       var l = S.entries[n - 1], lu = weightUnit();
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
