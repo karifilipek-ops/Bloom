@@ -5,6 +5,12 @@
   //        No URL override. Member features are tested on the members branch staging host.
   // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
+  // ===================== LAUNCH SWITCH (progress photos and body measurements) ==================================
+  // false: photos and measurements stay on the test site only (auth.js A.photos). No URL parameter or localStorage
+  //        key turns them on. vercel.json redirects /progress-photos and /body-measurements on the public hosts
+  //        while this is false (tests/launch-switch.test.mjs keeps the two in step).
+  var PHOTOS_LIVE = false;   // needs ACCOUNTS_LIVE too; flip both only with Tony's approval
+  window.BM_PHOTOS_LIVE = ACCOUNTS_LIVE && PHOTOS_LIVE;
   // ==============================================================================================================
   // The public hosts: the live site and the production deployment's own alias. Production Supabase is used only
   // there. Every copy of this host rule must agree, and tests/hosts.test.js checks that they do:
@@ -33,7 +39,7 @@
     if (!window.BM_ACCOUNTS_ON) return;
     try {
       var s = JSON.parse(sessionStorage.getItem("bm.mbShell") || "null"), p = location.pathname;
-      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
+      if (s && s.uid && (p === "/" || /^\/(profile|trending-weight-tracker|progress-photos|habits)\//.test(p)) && !/^\/habits\/demo\//.test(p))
         document.documentElement.classList.add("mb-on", "mb-pre");
     } catch (e) {}
   })();

@@ -373,6 +373,61 @@
       "permanent": false
     },
     {
+      "source": "/progress-photos",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/habits/demo",
       "has": [
         {
