@@ -10,7 +10,7 @@
     "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3).",
     "F8.16: 'Download all photos' is on the photos page (tested); its Settings > Privacy & support entry is a profile.js hook owned by Profile (C31), not yet built.",
     "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it.",
-    "F9.2: the database check that a measurement insert without a health_consents row raises consent_required (and succeeds after t_consent) waits for X6's consent migration (supabase/migrations/20261220000200_consent.sql); until it lands the checks are the migration's guarded attach_health_consent call, with and without the helper."
+    "F9.2: the database check that a measurement insert without a health_consents row raises consent_required (and succeeds after t_consent) waits for X6's consent migration (supabase/migrations/20261220000200_consent.sql); until it lands F9.2 counts no consent check, because the guarded-attach checks (listed under F1.9) cannot fail on missing enforcement."
   ],
   "fixes": {
     "F1.1": [
@@ -3212,14 +3212,6 @@
       {
         "suite": "habits-db",
         "name": "production: measurement: and leaves the other side alone"
-      },
-      {
-        "suite": "habits-db",
-        "name": "photos: the migration applies with no bm_private schema (the guarded consent attach is skipped)"
-      },
-      {
-        "suite": "habits-db",
-        "name": "photos: with the consent helper installed, the migration's last block attaches the consent trigger to body_measurements, progress_photo_sessions and progress_photos"
       }
     ],
     "F9.3": [
