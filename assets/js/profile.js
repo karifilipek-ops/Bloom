@@ -230,7 +230,7 @@
     }
     if (VIEW === "goals") return draw(goalsView());
     if (VIEW === "results") return draw(resultsView());
-    if (VIEW === "settings") return draw(settingsView(), mountSettingsAvatar);
+    if (VIEW === "settings") return draw(settingsView(), function () { mountSettingsAvatar(); checkHealthConsent(); });
     if (VIEW === "privacy") return draw(privacyView());
     draw(homeView(), mountRoom, "pf-page");
     var wc = root.querySelector("#mb-wcard");
@@ -576,9 +576,40 @@
       BE.settingsRows({ A: A }) +
       // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
       (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.ICON.lock + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
+      // health data consent (X6's string, C34): only with X6's BMAuth functions, and only while consent is on
+      (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.ICON.lock + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
+  }
+  // Health data consent (X6: BMAuth.hasHealthConsent and BMAuth.withdrawHealthConsent). Without both nothing shows.
+  // hasHealthConsent is async (one cached read per page), so Settings draws without the row and redraws once it knows.
+  var hc = { uid: null, on: null, busy: false };
+  function hcSupported() { return !!A && typeof A.hasHealthConsent === "function" && typeof A.withdrawHealthConsent === "function"; }
+  function uidNow() { return A && A.user && A.user() ? A.user().id : null; }
+  function checkHealthConsent() {
+    if (!hcSupported() || !uidNow()) return;
+    var uid = uidNow();
+    if (hc.uid === uid && hc.on !== null) return;
+    hc = { uid: uid, on: null, busy: false };
+    Promise.resolve().then(function () { return A.hasHealthConsent(); }).then(function (on) {
+      if (hc.uid !== uid || uidNow() !== uid) return;
+      hc.on = on === true;
+      if (hc.on && VIEW === "settings") render();
+    }, function () {});
+  }
+  function withdrawHealth(btn) {
+    if (hc.busy) return;
+    var uid = uidNow();
+    hc.busy = true; btn.disabled = true;
+    Promise.resolve().then(function () { return A.withdrawHealthConsent(); }).then(function () {
+      hc.busy = false;
+      if (hc.uid === uid) hc.on = false;
+      render();
+    }, function () {
+      hc.busy = false; btn.disabled = false;
+      if (window.BMReport) { try { window.BMReport("health_consent_withdraw", { stage: "withdraw", status: 0 }); } catch (e) {} }
+    });
   }
   function mountSettingsAvatar() {
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
@@ -715,6 +746,7 @@
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
     if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
+    if (act === "hc-withdraw" && hcSupported()) withdrawHealth(t);
     if (act === "photo-withdraw" && window.BMPhotos && typeof window.BMPhotos.withdrawConsent === "function") { e.preventDefault(); window.BMPhotos.withdrawConsent(A); }
     if (act === "measure") openMeasure(t.dataset.view);
   });

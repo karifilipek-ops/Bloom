@@ -1181,6 +1181,7 @@ const dbRules = { weight_log: (row, op) => {
       photosOnly: "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + MAIL + ".",
       signIn: "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + MAIL + ".",
       offline: "You're offline. Check your connection and try again.",
+      unsure: "We couldn't confirm what was removed. Your account wasn't deleted. Try again, or email " + MAIL + ".",
     };
     ok(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(MAIL || ""), "the deletion copy has a contact address");
     const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
@@ -1380,6 +1381,28 @@ const dbRules = { weight_log: (row, op) => {
       ok(m.sb.deleted.has(m.sb.uid) && sent.length === 2 && sent[0].status === 504 && sent[1].status === 200 && second.already === true, "real endpoint, first answer lost (504 HTML) after the work was done: the second try answers 200 already:true (" + sent.map((x) => x.status + " " + x.body.slice(0, 60)).join(" | ") + ")");
       ok(new URL(p.url()).pathname === "/" && /Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast on the home page, signed out (not 'Nothing was removed')");
       await m.ctx.close();
+    }
+    {
+      // (P7, copy approved by Tony 2026-12-19) the first answer is unknown (a gateway's 504 HTML page: the first try may
+      // have removed photos), the automatic second try fails with removed 0. With Photos on nobody can say nothing was
+      // removed, so the 'couldn't confirm' line shows; with Photos off nothing could have been removed: the usual line
+      const unknownThenFail = async (photos) => {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        if (!photos) await m.ctx.addInitScript(() => { let v; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) { if (x && typeof x === "object") x.photos = false; v = x; } }); });
+        await openSheet(p, "settings"); await confirm(p);
+        const sent0 = m.api.log.length;
+        m.api.plan.push({ status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" },
+          { status: 502, body: { error: "delete_failed", removed: 0 } });
+        const r = await tryOnce(p);
+        const out = { r, n: m.api.log.length - sent0, photos: await p.evaluate(() => window.BMAuth.photos), left: m.api.plan.length, here: new URL(p.url()).pathname, errs: m.errors.slice() };
+        await m.ctx.close(); return out;
+      };
+      let u = await unknownThenFail(true);
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && u.here === "/profile/" && !u.errs.length,
+        "Photos on, 504 HTML then {error:'delete_failed', removed:0}: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(false);
+      ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos off, 504 HTML then {error:'delete_failed', removed:0}: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
     }
     {
       // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
@@ -1803,6 +1826,60 @@ const dbRules = { weight_log: (row, op) => {
         "What gets saved?, " + what + ": " + (want ? "says 'Measurements and progress photos, if you use them, with their dates.'" : "says nothing about photos or measurements") + " (" + copy.slice(0, 400) + ")");
       ok(!m.errors.length, "kept-data line, " + what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
+    }
+    // j) (P6, C34) Health data consent row in Settings > Your data: only when X6's BMAuth.hasHealthConsent and
+    //    BMAuth.withdrawHealthConsent exist. Without them nothing renders; with them and consent given, the row says
+    //    'Health data consent: On · Withdraw' (48px) and a tap calls BMAuth.withdrawHealthConsent() once
+    {
+      const hcRow = (p) => p.evaluate(() => [...document.querySelectorAll("#profile .mb-row")].filter((r) => /health data consent/i.test(r.textContent)).map((r) => ({ t: r.textContent.replace(/\s+/g, " ").trim(), h: r.getBoundingClientRect().height, act: r.getAttribute("data-act"), tag: r.tagName })));
+      // without X6's functions (this branch): no row, and nothing about health consent anywhere on Settings
+      {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        const fns = await p.evaluate(() => ({ has: typeof BMAuth.hasHealthConsent, wd: typeof BMAuth.withdrawHealthConsent }));
+        const rows = await hcRow(p), txt = (await p.textContent("#profile")) || "";
+        ok(fns.wd !== "function" && !rows.length && !/health data consent/i.test(txt), "Settings without BMAuth.withdrawHealthConsent: no health data consent row (" + JSON.stringify(fns) + ", " + rows.length + " rows)");
+        ok(!m.errors.length, "health consent row absent: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      // with X6's functions stubbed in (installed on BMAuth as auth.js defines it)
+      const withStub = async (consent, onlyHas) => {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await m.ctx.addInitScript(([consent, onlyHas]) => {
+          window.__hc = { consent, withdrawn: 0 }; let v;
+          Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) {
+            if (x && typeof x === "object") {
+              x.hasHealthConsent = () => Promise.resolve(window.__hc.consent);
+              if (!onlyHas) x.withdrawHealthConsent = () => { window.__hc.withdrawn++; window.__hc.consent = false; return Promise.resolve(true); };
+            }
+            v = x; } });
+        }, [consent, !!onlyHas]);
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        return m;
+      };
+      {
+        const m = await withStub(true); const p = m.page;
+        const rows = await hcRow(p);
+        ok(rows.length === 1 && rows[0].t === "Health data consent: On \u00b7 Withdraw" && rows[0].act === "hc-withdraw" && rows[0].h >= 48,
+          "consent given: Settings shows 'Health data consent: On \u00b7 Withdraw', " + (rows[0] ? Math.round(rows[0].h) : 0) + "px tall (" + JSON.stringify(rows) + ")");
+        ok(await p.evaluate(() => !!document.querySelector("#profile .mb-list [data-act=hc-withdraw]") && document.querySelector("[data-act=hc-withdraw]").closest(".mb-list").textContent.includes("Privacy & support")), "  it sits in the Your data list with the other data rows");
+        await p.click("#profile [data-act=hc-withdraw]", { timeout: 3000 }).catch(() => {}); await sleep(800);
+        const st = await p.evaluate(() => window.__hc);
+        ok(st.withdrawn === 1, "tap: BMAuth.withdrawHealthConsent() is called once (" + st.withdrawn + ")");
+        ok(!(await hcRow(p)).length && new URL(p.url()).pathname === "/profile/", "after withdrawing, the row is gone (consent is off) and Settings stays");
+        ok(!m.errors.length, "health consent row: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(false); const p = m.page;
+        ok(!(await hcRow(p)).length, "consent not given: no row");
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(true, true); const p = m.page;
+        ok(!(await hcRow(p)).length, "hasHealthConsent without withdrawHealthConsent: no row");
+        await m.ctx.close();
+      }
     }
   }
 

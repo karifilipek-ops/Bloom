@@ -30,6 +30,9 @@ console.log("Account deletion: one flow, one copy set, one warning builder (memb
   // the copy and the warning are written once; every entry (Settings, the invite card) uses BMMembers
   ok(JSON.stringify(holding(/Nothing was removed\. Try again, or email/)) === '["assets/js/members.js"]', "the deletion failure copy is only in members.js (" + holding(/Nothing was removed\. Try again, or email/).join(", ") + ")");
   ok(JSON.stringify(holding(/delete your account just now/)) === '["assets/js/members.js"]', "'Couldn't delete your account just now' is only in members.js");
+  // (P7) the 'couldn't confirm what was removed' line (copy approved by Tony 2026-12-19) is in the same one copy set
+  ok(JSON.stringify(holding(/couldn't confirm what was removed\. Your account wasn't deleted\. Try again, or email/)) === '["assets/js/members.js"]', "the 'couldn't confirm what was removed' copy is only in members.js (" + holding(/couldn't confirm what was removed/).join(", ") + ")");
+  ok(/DELETE_COPY = \{[\s\S]*?unsure: function \(m\)[\s\S]*?\n  \};/.test(read("assets/js/members.js")), "it lives in DELETE_COPY with the other deletion strings (DELETE_COPY.unsure)");
   ok(JSON.stringify(holding(/This permanently deletes/)) === '["assets/js/members.js"]', "the warning is only built in members.js (" + holding(/This permanently deletes/).join(", ") + ")");
   ok(JSON.stringify(holding(/Your account and all your data were deleted/)) === '["assets/js/members.js"]', "the 'deleted' toast is only in members.js");
   const m = read("assets/js/members.js");
