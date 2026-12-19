@@ -40,6 +40,8 @@
 //   limits              { sessions, files, bytes } (default 1100, 10000, 5 GB, C36); uploads past files or bytes
 //                       are refused like the Storage limit policy, a new date past sessions like the session guard.
 //   photosLive: false   the real endpoints run as where Photos isn't live (PHOTOS_LIVE unset: no Storage calls)
+// db.uploads lists every stored Storage upload { method, path, cacheControl, upsert, contentType } (the request's own
+// cache-control, x-upsert and content-type headers, F4).
 // db.log lists every request ("METHOD /path?query"); db.unanswered lists requests the browser abandoned before the
 // answer arrived; await db.idle() waits for requests still being handled (delays). db.deleted turns true once the
 // account is deleted (delete_my_account or the admin delete); db.apiPlan and db.apiLog: see install().
@@ -111,7 +113,7 @@ function makeDb(seed = {}) {
   Object.keys(seed.files || {}).forEach((k) => { files[k] = Object.assign({ created_at: old }, seed.files[k]); });
   const db = { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [], photo_consents: [], health_consents: [] }, seed.tables || {}),
     files, xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), delay: Object.assign({}, seed.delay || {}), log: [], unanswered: [],
-    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null,
+    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null, uploads: [],
     member: seed.member, tester: seed.tester, consent: seed.consent === false ? false : true, photosLive: seed.photosLive,
     usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set() };
   db.idle = async () => { while (db.pending.size) await Promise.allSettled([...db.pending]); };
@@ -357,6 +359,7 @@ async function route(db, uid, r) {
       const ks = mine(db, uid);
       if (!db.files[x] && (ks.length >= db.limits.files || ks.reduce((n, k) => n + sizeOf(db.files[k]), 0) >= db.limits.bytes)) return storageDenied();
       db.files[x] = Object.assign(fileFrom(headers["content-type"] || "", raw || Buffer.alloc(0)), { created_at: new Date().toISOString() });
+      db.uploads.push({ method: m, path: x, cacheControl: headers["cache-control"] || null, upsert: headers["x-upsert"] || null, contentType: headers["content-type"] || null });
       return json(200, { Key: BUCKET + "/" + x, Id: "id-" + (++seq) });
     }
     return json(404, { message: "not handled " + m + " " + p });
