@@ -66,6 +66,13 @@ ok(/<meta name="robots" content="noindex, nofollow">/.test(read("habits/index.ht
 const sw = read("habits/sw.js");
 ok(/var FALLBACK = \{ title: "Bodymath",/.test(sw), "the service worker's fallback notification title is 'Bodymath'");
 
+console.log("privacy draft: deleting one habit and downloading habit data (H10)");
+{
+  const draft = read("docs/drafts/privacy.html").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&rarr;/g, "\u2192").replace(/\s+/g, " ");
+  for (const t of ["One habit: open it, tap Edit, then Delete habit. This removes its history and the XP it earned.",
+    "Download your habit data as a CSV from Habits \u2192 Progress."]) ok(draft.includes(t), "privacy draft says '" + t + "'");
+}
+
 console.log("the offline shell (H8): habits/sw.js caches exactly what habits/offline.html needs");
 const shellSrc = (sw.match(/var SHELL = \[([\s\S]*?)\];/) || [])[1] || "";
 const SHELL = (shellSrc.match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
