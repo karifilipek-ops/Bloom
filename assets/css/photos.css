@@ -177,7 +177,7 @@ html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); 
    transparent 48px-tall box centred on each link (at least 48px wide) takes the taps, so the notes keep their line
    height and the sheet its spacing; a link never wraps, so its box is one piece. */
 .pp-consent .ms-note a { position: relative; white-space: nowrap; }
-.pp-consent .ms-note a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; min-width: 48px; height: 48px; margin-top: -24px; }
-/* 'How photos are stored' sits between the age checkbox and Continue: 14px above and below its line leave room for
-   its 48px box without covering either of them (it had 6px above and 12px below) */
-.pp-consent .pp-cage + .ms-note { margin: 14px 0; }
+.pp-consent .ms-note a::before { content: ""; position: absolute; left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px)); top: 50%; height: 48px; margin-top: -24px; }
+/* 'How photos are stored' sits between the age checkbox and Continue: 17px above and below its line leave room for
+   its 48px box with 3px or more clear of both (it had 6px above and 12px below) */
+.pp-consent .pp-cage + .ms-note { margin: 17px 0; }

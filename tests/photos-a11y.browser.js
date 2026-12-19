@@ -232,20 +232,29 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
         const miss = [["left", box.l + 1, cy], ["right", box.r - 1, cy], ["top", cx, box.t + 1], ["bottom", cx, box.b - 1]].filter(([, x, y]) => { const e = document.elementFromPoint(x, y); return !(e && (e === a || a.contains(e))); }).map((x) => x[0]);
         return a.textContent + (miss.length ? " misses " + miss.join("/") : "");
       });
-      // and no link's box covers another control: points 1px inside its corners and its centre hit that control
+      // and no link's box covers another control, with 2px to spare: each link's ::before box (from its computed
+      // left, right, top, height and margin-top) is at least 2px clear of every button's and label's box, and no point
+      // of a 2px grid over each of those controls' whole area hits a link
       const links = notes.map((n) => n.querySelector("a")), covered = [];
       for (const c of document.querySelectorAll("dialog.pp-consent button, dialog.pp-consent label")) {
-        c.scrollIntoView({ block: "center" }); const q = c.getBoundingClientRect();
-        for (const [x, y] of [[q.left + 1, q.top + 1], [q.right - 1, q.top + 1], [q.left + 1, q.bottom - 1], [q.right - 1, q.bottom - 1], [q.left + q.width / 2, q.top + q.height / 2]]) {
-          const e = document.elementFromPoint(x, y); if (links.some((a) => e === a || a.contains(e))) { covered.push((c.textContent || "").trim().slice(0, 20)); break; }
+        c.scrollIntoView({ block: "center" }); const q = c.getBoundingClientRect(); let why = "";
+        for (const a of links) {
+          const r = a.getBoundingClientRect(), cs = getComputedStyle(a, "::before");
+          const L = r.left + parseFloat(cs.left), R = r.right - parseFloat(cs.right), T = r.top + parseFloat(cs.top) + parseFloat(cs.marginTop), B = T + parseFloat(cs.height);
+          const gap = Math.max(q.left - R, L - q.right, q.top - B, T - q.bottom);
+          if (gap < 2) { why = a.textContent + "'s box is " + gap.toFixed(1) + "px from it"; break; }
         }
+        for (let y = q.top + 0.5; y < q.bottom && !why; y += 2) for (let x = q.left + 0.5; x < q.right && !why; x += 2) {
+          const e = document.elementFromPoint(x, y); if (links.some((a) => e === a || a.contains(e))) why = "a link takes " + Math.round(x) + "," + Math.round(y);
+        }
+        if (why) covered.push((c.textContent || "").trim().slice(0, 20) + " (" + why + ")");
       }
       return { now, plain, hits, covered };
     });
     const f = (a) => a.map((x) => x.h.toFixed(1) + "px/" + x.lh).join(", ");
     ok(r.now.length === 2 && r.now.every((x, i) => Math.abs(x.h - r.plain[i].h) < 0.5 && x.lh === r.plain[i].lh), "A11c consent sheet @" + vw + ": each note with a link keeps its height and line height with 48px link targets (" + f(r.now) + "; plain links " + f(r.plain) + ")");
     ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A11c consent sheet @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
-    ok(!r.covered.length, "A11c consent sheet @" + vw + ": no link's 48px box covers the checkbox or a button" + list(r.covered));
+    ok(!r.covered.length, "A11c consent sheet @" + vw + ": no link's 48px box covers the checkbox or a button, with at least 2px clear" + list(r.covered));
     await ctx.close();
   }
 
