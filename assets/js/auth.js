@@ -1083,11 +1083,11 @@
   // Load Supabase now only if it has something to do.
   function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
   function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
-  // Coming back from Google with an error, in this order: disabled sign-ups get the paused copy; access_denied alone
-  // (they pressed Cancel) is "cancelled"; anything else didn't finish, and is reported.
+  // Coming back from Google with an error, in this order: disabled sign-ups get the paused copy; access_denied with no
+  // other error_code (they pressed Cancel) is "cancelled"; anything else didn't finish, and is reported.
   function oauthMessage(o) {
     if (o.error_code === "signup_disabled" || /signups? not allowed/i.test(o.error_description || "")) return SI.paused;
-    if (o.error === "access_denied") return SI.cancelled + keptNote();
+    if (o.error === "access_denied" && (!o.error_code || o.error_code === "access_denied")) return SI.cancelled + keptNote();
     report({ method: "google", step: "oauth_return", status: 0 });
     return SI.oauthOther + keptNote();
   }

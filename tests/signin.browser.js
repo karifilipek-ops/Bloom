@@ -307,6 +307,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     ["otp 429", err(429, { code: 429, error_code: "over_email_send_rate_limit", msg: "email rate limit exceeded" }), null, COPY.tooMany, true],
     ["otp 422 signup_disabled", err(422, { code: 422, error_code: "signup_disabled", msg: "Signups not allowed for this instance" }), null, COPY.paused, false],
     ["otp 422 'Signups not allowed for otp'", err(422, { code: 422, msg: "Signups not allowed for otp" }), null, COPY.paused, false],
+    ["otp 422 otp_disabled (code, API version 2024-01-01)", { status: 422, contentType: "application/json", headers: { "x-supabase-api-version": "2024-01-01", "access-control-expose-headers": "x-supabase-api-version" }, body: JSON.stringify({ code: "otp_disabled", message: "Email logins are disabled" }) }, null, COPY.paused, false],
     ["otp 500", err(500, { code: 500, msg: "Error sending magic link email" }), null, "Sign-in didn\u2019t finish. Try again.", true],
   ];
   for (const [name, otpR, verR, copy, reported] of cases) {
@@ -339,7 +340,9 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   }
 
   console.log("OAuth return");
-  for (const [q, copy] of [["?error=access_denied", COPY.cancelled], ["?error=access_denied&error_code=signup_disabled", COPY.paused], ["?error_code=signup_disabled", COPY.paused], ["?error=server_error", COPY.oauthOther]]) {
+  for (const [q, copy] of [["?error=access_denied", COPY.cancelled], ["?error=access_denied&error_code=signup_disabled", COPY.paused], ["?error_code=signup_disabled", COPY.paused], ["?error=server_error", COPY.oauthOther],
+    ["?error_description=Signups%20not%20allowed%20for%20this%20instance", COPY.paused], ["?error=access_denied&error_code=access_denied", COPY.cancelled],
+    ["?error=access_denied&error_code=unexpected_failure", COPY.oauthOther]]) {
     const m = await visit(b, { ua: UA.chrome }); const p = m.page;
     await p.goto(BASE + CALC + q);
     await p.waitForFunction(() => { const t = document.querySelector(".bm-toast.on"); return t && t.textContent; }, null, { timeout: 10000 }).catch(() => {});
