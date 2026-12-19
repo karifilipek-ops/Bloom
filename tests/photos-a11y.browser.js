@@ -40,9 +40,11 @@ const list = (a) => (a.length ? " (" + a.join("; ") + ")" : "");
 const PENDING_48 = [
   ...[".pp-foot a", ".pp-seg button", ".pp-more", ".pp-scrub input", ".pp-div", ".pp-sl input",
     ".cam-b.sm", ".cam-pill", ".cam-hd", ".cam-link", ".pp-retry",
-    ".ms-back", ".ms-link", ".ms-sheet .pf-x", ".ms-f input", ".ms-f select", ".ms-seg button", ".ms-inwrap input", ".ms-q",
+    ".ms-back", ".ms-link", ".ms-f input", ".ms-f select", ".ms-seg button", ".ms-inwrap input", ".ms-q",
     ".ms-radio", ".ms-editform input"].map((sel) => ({ sel, tag: "A3c" })),
   { sel: ".pp-consent .ms-note a", tag: "A11c" },
+  // (.ms-sheet .pf-x, the measurement sheet's close, reaches 48 x 48 through A3b's invisible hit area on .pf-x in
+  // profile.css on this branch: no longer pending)
 ];
 const pendingSeen = new Map();          // selector -> { under, total } across every state and width
 async function check(p, label, o = {}) {
