@@ -1093,7 +1093,7 @@
   function leaveWeight() { if (weightOn) weightOn.leave(); else bw.seq++; }
   if (calculator && BODY_WEIGHT[calculator]) {
     ["input", "change"].forEach(function (t) {
-      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
+      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) { bw.touched = true; if (weightOn) weightOn.unhint(); } }, true);
     });
   }
 

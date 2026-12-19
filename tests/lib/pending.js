@@ -11,7 +11,8 @@
 // Each entry names the suite(s) that own it (owner): a suite that owns an entry must match at least one control with it.
 // stale() also FAILS when an owned entry matched nothing in its owning suite (a broken or outdated selector would
 // otherwise exempt nothing and never be noticed). Suites pass their name to pendingTracker(ok, suite):
-//   "a11y-members" (tests/a11y-members.browser.js), "members" (members.browser.js), "signin" (signin.browser.js).
+//   "a11y-members" (tests/a11y-members.browser.js), "members" (members.browser.js), "signin" (signin.browser.js),
+//   "weight" (weight.browser.js).
 "use strict";
 const PENDING_HIT = [
 ];

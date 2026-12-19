@@ -1,8 +1,7 @@
 // Weight tracker (W2): logging and editing weigh-ins on a page left open. Midnight rollover, typed values that
-// survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the local form's unit
-// toggle and the past-rows form; the sheet across midnight, decimal commas, the per-unit range words and Delete bound to
-// the entry. PENDING A7-b3 (stale-entry checks): no first-load failure card, plausibility prompt, edit-date hint,
-// try-it link, storage warning or 'Example' label prefix on this branch. The CSV export's cells and its in-app
+// survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the first-load
+// failure card, the local form's unit toggle and the past-rows form; the sheet across midnight, the plausibility
+// prompt, decimal commas, the per-unit range words and the edit-date hint. The CSV export's cells and its in-app
 // Copy as text (W4); no weight, note or name outside a ph-no-capture region during the grow or in a sheet (W10).
 // Synthetic data on the in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/weight.browser.js
@@ -225,9 +224,13 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: "established", reduced: true, failNext: { "weight_log:GET": DOWN() } }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     const txt = await p.textContent("#tracker");
-    ok(!(await p.locator("#tracker .mb-btn[data-act=reload], #tracker [data-act=reload]").count()) && !/Couldn.t load your weigh-ins/.test(txt),
-      "PENDING A7-b3: a first-load GET failure shows no load-failure card and no Try again (.mb-btn[data-act=reload]) (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
-    ok(/Couldn.t save just now/.test(txt) && await p.locator("#mb-wchart").count() === 0, "load failure: the earlier words, no trend card ('" + txt.trim() + "')");
+    ok(/Couldn.t load your weigh-ins\. Check your connection and try again\./.test(txt) && !/Couldn.t save/.test(txt), "load failure: 'Couldn't load your weigh-ins…', not the save words");
+    const btn = p.locator("#tracker .mb-btn[data-act=reload]");
+    ok(await btn.count() === 1 && (await btn.textContent()).trim() === "Try again", "load failure: a Try again button");
+    const look = await btn.evaluate((x) => ({ shell: document.documentElement.classList.contains("mb-on"), bg: getComputedStyle(x).backgroundColor, card: getComputedStyle(x.closest(".mb-card")).backgroundColor }));
+    ok(look.shell && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.bg) && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.card), "load failure: drawn in the Weight tab's frame, a filled button on a card (" + JSON.stringify(look) + ")");
+    await btn.click(); await sleep(2400);
+    ok(await p.locator("#mb-wchart").count() === 1 && /logged today/.test(await p.textContent("#tracker")), "Try again: the Weight tab renders with the data");
     ok(!m.errors.length, "load failure: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
@@ -242,10 +245,11 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const s = await state(p);
     ok(s.w === "182.4" && s.note === "after run" && s.d === day(1) && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true", "182.4 typed, tap kg: the unit changes, the number, note and date stay (" + JSON.stringify(s) + ")");
     await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
-    // 182.4 kg against a 184.2 lb weigh-in reads like a unit mix-up; the prompt is pending, so the first tap saves it as typed
+    // 182.4 kg against a 184.2 lb weigh-in reads like a unit mix-up: asked once, the second tap saves it as typed
+    ok(/Did you mean 182\.4 lb\?/.test(await p.textContent("form[data-form=log] .pf-err")), "182.4 kg against 184.2 lb: 'Did you mean 182.4 lb?' first");
+    await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
     const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
-    ok(l.some((e) => e.date === day(1) && e.weight === 182.4 && e.unit === "kg"), "saved as typed on the first tap: 182.4 kg on " + day(1));
-    ok(!/Did you mean|Save anyway/.test(await p.textContent("#tracker")), "PENDING A7-b3: no 'Did you mean 182.4 lb?' or 'Save anyway' first (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    ok(l.some((e) => e.date === day(1) && e.weight === 182.4 && e.unit === "kg"), "saved as typed: 182.4 kg on " + day(1));
     // past rows: a partly filled row is named, every value stays; fixed, the toast counts what was saved
     await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
     await p.click("[data-unit=lb]"); await sleep(300);
@@ -314,44 +318,70 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("7. PENDING A7-b3: no plausibility prompt on this branch; a weight far from the trend saves on the first tap");
+  console.log("7. Plausibility: far from the trend, or a likely lb/kg mix-up, asks first");
   await step(async () => {
     const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await openFirst(p);
-    ok(!(await p.locator(SH + " .mb-useu, " + SH + " [data-act=use-unit]").count()), "PENDING A7-b3: the sheet has no 'Use kg' row (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
-    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(1300);
-    ok(posts(m).length === 1 && +postBody(m).weight === 220 && postBody(m).unit === "lb" && !(await p.locator(SH).count()) && !/Save anyway|your trend \(/.test(await p.textContent("body")),
-      "PENDING A7-b3: 220 lb on a flat 200 lb trend saves on the first tap, no 'Save anyway' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(postBody(m)) + ")");
-    ok(!m.errors.length, "first-tap save (sheet, jump): no page errors " + m.errors.join("; "));
+    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    const e1 = await sheetErr(p);
+    ok(/^That.s 20\.0 lb above your trend \(200\.0 lb\)\. Save anyway\?$/.test(e1), "220 lb on a flat 200 lb trend: '" + e1 + "'");
+    ok((await p.getAttribute(SH + " .mb-err", "role")) === "alert" && (await p.textContent(SH + " button[type=submit]")).trim() === "Save anyway" && !posts(m).length, "the prompt is an alert, the button says 'Save anyway', nothing was sent");
+    await typeW(p, SH + " input[name=w]", "221");
+    ok(!(await sheetErr(p)) && (await p.textContent(SH + " button[type=submit]")).trim() === "Save weigh-in", "changing the value clears the prompt");
+    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(400);
+    ok(!posts(m).length && /Save anyway/.test(await p.textContent(SH + " button[type=submit]")), "220 again: asked again, still nothing sent");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 220 && postBody(m).unit === "lb", "the second tap sends 220 lb (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "plausibility (sheet, jump): no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
-    // a likely unit mix-up: 90.7 typed in lb against a 200 lb (90.7 kg) trend
+    // a unit mix-up: 90.7 typed in lb against a 200 lb (90.7 kg) trend
     const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await openFirst(p);
-    await typeW(p, SH + " input[name=w]", "90.7"); await p.click(SH + " button[type=submit]"); await sleep(1300);
-    ok(posts(m).length === 1 && +postBody(m).weight === 90.7 && postBody(m).unit === "lb" && !/Did you mean|Use kg/.test(await p.textContent("body")),
-      "PENDING A7-b3: 90.7 lb against a 200 lb trend saves on the first tap, no 'Did you mean 90.7 kg?' / 'Use kg' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(postBody(m)) + ")");
-    ok(!m.errors.length, "first-tap save (sheet, unit): no page errors " + m.errors.join("; "));
+    await typeW(p, SH + " input[name=w]", "90.7"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    const e2 = await sheetErr(p), ub = p.locator(SH + " .mb-useu:not([hidden]) button");
+    ok(e2 === "Did you mean 90.7 kg?" && await ub.count() === 1 && (await ub.textContent()).trim() === "Use kg" && !posts(m).length, "90.7 lb: 'Did you mean 90.7 kg?' with a 'Use kg' button, nothing sent ('" + e2 + "')");
+    await ub.click(); await sleep(200);
+    ok((await p.inputValue(SH + " input[name=w]")) === "90.7" && (await p.textContent(SH + " .mb-u")).trim() === "kg" && (await p.getAttribute(SH + " [data-u=kg]", "aria-pressed")) === "true" && !(await sheetErr(p)), "Use kg: the unit label is kg, the number stays 90.7, the prompt is gone");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 90.7 && postBody(m).unit === "kg", "saving after Use kg sends 90.7 kg (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "plausibility (sheet): no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
-    // the same in the local log form (signed out): localStorage instead of a POST; and the import preview
+    // the same in the local log form (signed out): localStorage instead of a POST
     const local = []; for (let k = 15; k >= 1; k--) local.push(lw(k, 200));
     const m = await member(b, { signedIn: false, local, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
     await openLocalLog(p);
-    ok(!(await p.locator(".wt-useu, [data-act=use-unit]").count()), "PENDING A7-b3: the local form has no 'Use kg' row (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
-    await typeW(p, "#wt-weight", "220"); await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
-    ok((await stored(p)).some((e) => e.date === day(0) && e.weight === 220 && e.unit === "lb") && !/Save anyway|your trend \(/.test(await p.textContent("#tracker")),
-      "PENDING A7-b3: local form, 220 lb on a flat 200 lb trend is stored on the first tap, no 'Save anyway' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    const err = async () => ((await p.locator("form[data-form=log] .pf-err:not([hidden])").count()) ? (await p.textContent("form[data-form=log] .pf-err")).trim() : "");
+    const btn = "form[data-form=log] button[type=submit]";
+    await typeW(p, "#wt-weight", "220"); await p.click(btn); await sleep(400);
+    ok(/^That.s 20\.0 lb above your trend \(200\.0 lb\)\. Save anyway\?$/.test(await err()) && (await p.textContent(btn)).trim() === "Save anyway" && !(await stored(p)).some((e) => e.date === day(0)), "local form, 220 lb: the prompt, 'Save anyway', nothing stored ('" + (await err()) + "')");
+    await p.click(btn); await sleep(500);
+    ok((await stored(p)).some((e) => e.date === day(0) && e.weight === 220 && e.unit === "lb"), "local form: the second tap stores 220 lb");
+    await openLocalLog(p);
+    await p.fill("#wt-date", day(0));
+    await typeW(p, "#wt-weight", "90.7"); await p.click(btn); await sleep(400);
+    const ub = p.locator("form[data-form=log] .wt-useu:not([hidden]) button");
+    ok((await err()) === "Did you mean 90.7 kg?" && await ub.count() === 1 && (await ub.textContent()).trim() === "Use kg", "local form, 90.7 lb: 'Did you mean 90.7 kg?' with 'Use kg' ('" + (await err()) + "')");
+    await typeW(p, "#wt-notetext", "new scale");
+    await ub.click(); await sleep(300);
+    ok((await p.inputValue("#wt-weight")) === "90.7" && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true" && (await p.inputValue("#wt-notetext")) === "new scale" && !(await err()), "Use kg: kg selected, 90.7 and the note stay, the prompt is gone");
+    await p.click(btn); await sleep(500);
+    const t = (await stored(p)).find((e) => e.date === day(0));
+    ok(t && t.weight === 90.7 && t.unit === "kg", "local form: saved as 90.7 kg (" + JSON.stringify(t) + ")");
+    // the import preview flags a row far from the trend
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.click("[data-unit=lb]"); await sleep(300);
     await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
     await p.fill("#wt-paste", day(30) + ", 300\n" + day(31) + ", 200.4"); await p.click("[data-act=parse]"); await sleep(400);
     const cells = await p.$$eval(".wt-preview .wt-table tr", (rs) => rs.map((r) => r.textContent));
-    ok(cells.length === 2 && !cells.some((c) => /check/.test(c)), "PENDING A7-b3: the import preview marks no row 'check' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (" + JSON.stringify(cells) + ")");
-    ok(!m.errors.length, "first-tap save (local): no page errors " + m.errors.join("; "));
+    ok(cells.length === 2 && cells.filter((c) => /check/.test(c)).length === 1 && cells.some((c) => /300\.0 lb/.test(c) && /check/.test(c)), "import preview: the 300 lb row is marked 'check', the 200.4 lb row isn't (" + JSON.stringify(cells) + ")");
+    ok(!m.errors.length, "plausibility (local): no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 
@@ -429,7 +459,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     });
   }
 
-  console.log("10. Edit mode, another date: Delete bound to the entry (the hint is PENDING A7-b3)");
+  console.log("10. Edit mode, another date: the hint, and Delete bound to the entry");
   await step(async () => {
     // established: day(4) has no weigh-in (the seed skips it); day(3) and day(5) have one
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -439,11 +469,10 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
     await p.fill(SH + " input[name=date]", d4); await sleep(200);
     const foot = (await p.textContent(SH + " .mb-upd")).trim();
-    ok(!/adds a new entry|entry stays/.test(await p.textContent(SH)) && foot === "This updates your existing entry for " + lab(d3) + ".",
-      "PENDING A7-b3: edit " + d3 + ", pick empty " + d4 + ": no 'This adds a new entry for …' hint ('" + foot + "') (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
-    ok(await p.locator(SH + " [data-act=del]").isVisible(), "PENDING A7-b3: Delete entry is not hidden for a date with no entry (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    ok(foot === "This adds a new entry for " + lab(d4) + ". Your " + lab(d3) + " entry stays.", "edit " + d3 + ", pick empty " + d4 + ": '" + foot + "'");
+    ok(!(await p.locator(SH + " [data-act=del]").isVisible()), "Delete entry is hidden for a date with no entry");
     await p.fill(SH + " input[name=date]", d5); await sleep(200);
-    ok(await p.locator(SH + " [data-act=del]").isVisible(), "pick " + d5 + " (logged): Delete is shown");
+    ok(/This updates your existing entry for/.test(await p.textContent(SH + " .mb-upd")) && await p.locator(SH + " [data-act=del]").isVisible(), "pick " + d5 + " (logged): the update line and Delete are back");
     await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
     ok(!rowsFor(m.db, d5).length && rowsFor(m.db, d3).length === 1, "Delete removes " + d5 + "'s entry (the picked date's own), " + d3 + " stays");
     ok(/Entry deleted/.test(await p.textContent("body")), "and says 'Entry deleted.'");
@@ -461,7 +490,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(/Save weigh-in/.test(await p.textContent(SH + " button[type=submit]")), "the button says Save weigh-in for the new date");
     await p.click(SH + " button[type=submit]"); await sleep(1300);
     ok(rowsFor(m.db, d4).length === 1 && rowsFor(m.db, d2).length === 1 && rowsFor(m.db, d2)[0].weight === w2, "saved a new entry for " + d4 + "; " + d2 + " unchanged");
-    ok(!m.errors.length, "edit, another date: no page errors " + m.errors.join("; "));
+    ok(!m.errors.length, "edit-date hint: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
@@ -553,13 +582,11 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
   await step(async () => {
-    // the landing: the example's label is the plain chart summary, with the unit, both ends and the direction
-    // (the 'Example chart, not your data.' prefix is PENDING A7-b3)
+    // the landing: the example's label says it is an example, with the unit, both ends and the direction
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     const l = await p.getAttribute("#wt-chart svg", "aria-label"), now = num(await p.textContent(".wt-statrow .wt-st b"));
-    ok(!/^Example/.test(l || "") && /^Weight trend,/.test(l || ""), "PENDING A7-b3: the landing chart's label doesn't start with 'Example' (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) ('" + l + "')");
-    const g = /^Weight trend, last (\d+) days: ([\d.,]+) to ([\d.,]+) lb, (down|up) ([\d.]+) lb\. Latest weigh-in [\d.,]+ lb on \w{3} \d{1,2}\.$/.exec(l || "");
+    const g = /^Example\b.*Weight trend, last (\d+) days: ([\d.,]+) to ([\d.,]+) lb, (down|up) ([\d.]+) lb\. Latest weigh-in [\d.,]+ lb on \w{3} \d{1,2}\.$/.exec(l || "");
     ok(g && Math.abs(num(g[3]) - now) < 0.051 && Math.abs(Math.abs(num(g[3]) - num(g[2])) - num(g[5])) < 0.051 && (g[4] === "down") === (num(g[3]) < num(g[2])), "landing: the example chart's label ('" + l + "')");
     ok(!(await p.locator("#tracker a[href='#wt-logbook']").count()), "landing: no logbook to link to");
     await m.ctx.close();
@@ -583,36 +610,95 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("13. Without an account (W6): two tabs keep each other's saves (the try-it link and the storage warning are PENDING A7-b3)");
+  console.log("12. The charts end at the last weigh-in (W3, pending A3e): stale data, and the projection from a 5-day gap");
+  await step(async () => {
+    // 30 weigh-ins, the last one 60 days ago (as members.browser.js section 10), motion on
+    const rows = []; for (let i = 0; i < 30; i++) rows.push({ id: "s" + i, user_id: "U", logged_on: day(89 - i), weight: +(210 - 2.1 * i / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const seed = () => ({ profiles: [SEEDS.established().profiles[0]], saved_results: [], weight_log: rows.map((r) => Object.assign({}, r)) });
+    const m = await member(b, { seed }); const p = m.page, lastIn = day(60);
+    const lastPt = (sel) => p.$eval(sel, (e) => { const a = JSON.parse(e.getAttribute("data-pts")); return a[a.length - 1][0]; }).catch((e) => "none: " + e.message.split("\n")[0]);
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(3200);
+    const w = await lastPt("#mb-wchart path[data-pts]");
+    ok(w === lastIn, "stale 60 days: the Weight chart's last data-pts date is the last weigh-in " + lastIn + " (" + w + ")");
+    ok(/Your last weigh-in was 60 days ago\./.test(await p.textContent("#mb-wchart")), "stale 60 days: 'Your last weigh-in was 60 days ago.' under the chart");
+    ok(!(await p.locator("#wt-proj, #wt-proj .wc-proj").count()), "stale 60 days: no projection");
+    await p.click(".mb-tab[href='/profile/']"); await sleep(3200);
+    const pr = await lastPt("#mb-wcard .mb-spark path[data-pts]");
+    ok(pr === lastIn, "stale 60 days: the Profile sparkline ends on the same date (" + pr + ")");
+    await p.click(".mb-tab[href='/trending-weight-tracker/']"); await sleep(2600);
+    await p.click(".mb-tab[href='/profile/']"); await sleep(2600);
+    ok(!m.errors.length, "stale 60 days: Weight → Profile → Weight → Profile with motion on, no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: gapSeed(null), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const g = await p.evaluate(() => {
+      const svg = document.querySelector("#wt-proj svg"), pts = JSON.parse(svg.querySelector("path[data-pts]").getAttribute("data-pts"));
+      const line = svg.querySelector(".wc-proj"), today = [...svg.querySelectorAll("text")].find((t) => t.textContent === "Today");
+      const mk = [...svg.querySelectorAll("circle.wc-mark")].map((c) => [+c.getAttribute("cx"), +c.getAttribute("cy")]);
+      return { last: pts[pts.length - 1], todayX: today ? +today.getAttribute("x") : null, proj: JSON.parse(line.getAttribute("data-proj")),
+        l: ["x1", "y1", "x2", "y2"].map((k) => +line.getAttribute(k)), mk };
+    });
+    ok(g.last[0] === model.lastDate, "5-day gap: the predictions chart's last data-pts date is the last weigh-in " + model.lastDate + " (" + g.last[0] + ")");
+    ok(g.todayX != null && g.todayX > g.last[1] + 1, "5-day gap: the 'Today' tick (x " + g.todayX + ") is right of the last weigh-in's point (x " + g.last[1] + ")");
+    // the drawn line, read back from data-proj and interpolated by day number, against the list
+    const dn = (iso) => TR.dayNum(iso), [[d0, v0], [d1, v1]] = g.proj, at = (iso) => v0 + (v1 - v0) * (dn(iso) - dn(d0)) / (dn(d1) - dn(d0));
+    ok(d0 === model.lastDate && d1 === isoPlus(day(0), 30), "5-day gap: data-proj runs from the last weigh-in to today + 30 (" + JSON.stringify(g.proj) + ")");
+    const rows = await predRows(p), r7 = rows.find((r) => r.name === "In 7 days"), r30 = rows.find((r) => r.name === "In 30 days");
+    const l7 = at(isoPlus(day(0), 7)), l30 = at(isoPlus(day(0), 30));
+    ok(r7 && Math.abs(num(r7.v) - l7) <= 0.1, "5-day gap: 'In 7 days' (" + (r7 && r7.v) + ") is on the drawn line at today + 7 (" + l7.toFixed(2) + ")");
+    ok(r30 && Math.abs(num(r30.v) - l30) <= 0.1, "5-day gap: 'In 30 days' (" + (r30 && r30.v) + ") is on the drawn line at today + 30 (" + l30.toFixed(2) + ")");
+    const chip7 = await p.$eval("#wt-proj .wc-chip .wc-chipw", (e) => e.textContent.trim()).catch(() => "");
+    ok(r7 && chip7 === r7.v.trim(), "5-day gap: the 7d chip says the 'In 7 days' value (" + chip7 + ")");
+    const [x1, y1, x2, y2] = g.l, c = g.mk[0], yAt = c ? y1 + (y2 - y1) * (c[0] - x1) / (x2 - x1) : NaN;
+    ok(c && Math.abs(yAt - c[1]) < 0.5, "5-day gap: the 7d circle.wc-mark lies on the drawn line (|" + (yAt - (c ? c[1] : 0)).toFixed(2) + "| px)");
+    ok(/Your last weigh-in was 5 days ago\./.test(await p.textContent("#mb-wchart")), "5-day gap: 'Your last weigh-in was 5 days ago.' under the trend chart");
+    ok(!m.errors.length, "5-day gap chart: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("13. Without an account (W6): try it on this device, two tabs, the storage warning");
+  const RISK = "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit). Sign in to keep it, or export a CSV.";
   const weightLogHits = (m) => m.log.filter((x) => /weight_log/.test(x.path || "")).length;
   await step(async () => {
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    ok(!(await p.locator("[data-act=try-local]").count()) && !/Or try it on this device first/.test(await p.textContent("body")), "PENDING A7-b3: the landing has no 'Or try it on this device first' ([data-act=try-local]) (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
     const note = (await p.textContent(".wt-ctanote").catch(() => "")).trim();
-    // P1 (email sign-in) already names no method here, so the note is P1's wording (signin.browser.js checks it too)
-    ok(note === "Free · Sign in to keep it on every device", "the CTA note names no sign-in method: P1's 'Free · Sign in to keep it on every device' ('" + note + "')");
-    await m.ctx.close();
-  });
-  await step(async () => {
-    // saved on this device (one weigh-in): the earlier one-line note, no storage-risk sentence
-    const m = await member(b, { signedIn: false, local: [lw(2, 200)], reduced: true }); const p = m.page;
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    ok(!(await p.locator(".wt-storage").count()) && !/Browsers can clear it/.test(await p.textContent("body")), "PENDING A7-b3: no storage-risk sentence ('Browsers can clear it …') (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
-    const where = (await p.textContent(".wt-where p").catch(() => "")).replace(/\s+/g, " ").trim();
-    ok(where === "Saved on this device only. Sign in to keep it." && await p.locator(".wt-where [data-act=signin]").count() === 1, "the earlier note: 'Saved on this device only.' with a 'Sign in to keep it.' button ('" + where + "')");
+    ok(note === "Free · Sign in to keep it on every device", "landing: the CTA note is 'Free · Sign in to keep it on every device' ('" + note + "')");
+    ok(!/account required/i.test(note) && !/google/i.test(note), "landing: the CTA note says neither 'account required' nor 'Google'");
+    const tl = p.locator(".wt-ctabox [data-act=try-local]");
+    ok(await tl.count() === 1 && (await tl.textContent()).trim() === "Or try it on this device first" && await tl.getAttribute("type") === "button",
+      "landing: 'Or try it on this device first' is a button under the CTA");
+    await tl.click(); await sleep(500);
+    ok(!(await p.locator(".wt-ctabox, .wt-example").count()) && await p.locator("#wt-weight").count() === 1, "one tap: the open log card, no landing");
+    ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-weight", "the weight field has focus");
+    await p.reload(); await sleep(2400);
+    ok(await p.locator("#wt-weight").count() === 1 && !(await p.locator(".wt-ctabox").count()), "reload before saving: still the log card (kept for this tab)");
+    await p.fill("#wt-weight", "200"); await p.click("form[data-form=log] button[type=submit]"); await sleep(700);
+    const l = await stored(p);
+    ok(l.length === 1 && l[0].weight === 200 && l[0].date === day(0), "save 200: localStorage bm.weighins has 1 entry (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
+    await p.reload(); await sleep(2400);
+    ok(await p.locator(".wt-trend").count() === 1 && await p.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "reload: local mode shows the trend card and the entry");
+    const risk = (await p.textContent(".wt-storage p").catch(() => "")).replace(/\s+/g, " ").trim();
+    ok(risk === RISK, "the storage warning, word for word ('" + risk + "')");
+    ok(!(await p.getByText("Saved on this device only.", { exact: true }).count()), "the old one-line 'Saved on this device only.' is gone");
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }), p.click(".wt-storage [data-act=export]")]);
+    const csv = require("fs").readFileSync(await dl.path(), "utf8");
+    ok(/\.csv$/.test(dl.suggestedFilename()) && csv.split("\n")[1].startsWith(day(0) + ",200,lb"), "its 'export a CSV' link downloads the weigh-in (" + dl.suggestedFilename() + ": " + JSON.stringify(csv.split("\n")[1]) + ")");
+    ok(await p.locator(".wt-storage [data-act=signin]").count() === 1, "and 'Sign in to keep it' is a button in the same sentence");
     ok(weightLogHits(m) === 0, "no request reached weight_log (" + weightLogHits(m) + ")");
-    ok(!m.errors.length, "saved on this device: no page errors " + m.errors.join("; "));
+    ok(!m.errors.length, "try it on this device: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
-    // two tabs of one browser, saving on this device: B opens first, A saves day(1), then B saves day(0)
-    const m = await member(b, { signedIn: false, local: [lw(3, 200)], reduced: true }); const pB = m.page, errs = [];
+    // two tabs of one browser, both trying it on this device: B opens first, A saves day(1), then B saves day(0)
+    const m = await member(b, { signedIn: false, reduced: true }); const pB = m.page, errs = [];
     await pB.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    await openLocalLog(pB);
+    await pB.click("[data-act=try-local]"); await sleep(400);
     const pA = await m.ctx.newPage(); pA.on("pageerror", (e) => errs.push(e.message));
     await pA.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    await openLocalLog(pA);
+    await pA.click("[data-act=try-local]"); await sleep(400);
     await pB.fill("#wt-weight", "199.4"); await pB.fill("#wt-notetext", "typed in B"); await pB.click("#wt-notetext");
     await pA.fill("#wt-date", day(1)); await pA.fill("#wt-weight", "201.2"); await pA.click("form[data-form=log] button[type=submit]"); await sleep(900);
     const bNow = await pB.evaluate(() => ({ w: document.querySelector("#wt-weight").value, n: document.querySelector("#wt-notetext").value, f: document.activeElement && document.activeElement.id }));
@@ -620,8 +706,8 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(bNow.w === "199.4" && bNow.n === "typed in B" && bNow.f === "wt-notetext", "tab B's typed weight and note survive the redraw, focus stays (" + JSON.stringify(bNow) + ")");
     await pB.click("form[data-form=log] button[type=submit]"); await sleep(900);
     const l = await stored(pB), dates = l.map((e) => e.date).sort();
-    ok(dates.length === 3 && dates[0] === day(3) && dates[1] === day(1) && dates[2] === day(0), "localStorage has all three weigh-ins (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
-    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1 && await pB.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "tab B shows both new ones");
+    ok(dates.length === 2 && dates[0] === day(1) && dates[1] === day(0), "localStorage has both weigh-ins (" + JSON.stringify(l.map((e) => [e.date, e.weight])) + ")");
+    ok(await pB.locator(`.wt-daybtn[data-date="${day(1)}"]`).count() === 1 && await pB.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "tab B shows both");
     await sleep(500);
     ok(await pA.locator(`.wt-daybtn[data-date="${day(0)}"]`).count() === 1, "and tab A shows tab B's weigh-in too");
     ok(weightLogHits(m) === 0, "two tabs: no request reached weight_log");
@@ -629,15 +715,18 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
   await step(async () => {
-    // inside an app's browser, saving on this device: the app warning, and no storage-risk sentence after it
-    const m = await member(b, { signedIn: false, local: [lw(2, 200)], reduced: true, ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0" }); const p = m.page;
+    // inside an app's browser: the app warning comes first, then the storage warning
+    const m = await member(b, { signedIn: false, reduced: true, ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0" }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    ok(await p.locator(".wt-inapp").count() >= 1 && !(await p.locator(".wt-storage").count()), "PENDING A7-b3: in Instagram's browser, the app warning and no storage-risk sentence (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3)");
+    await p.click("[data-act=try-local]"); await sleep(400);
+    const order = await p.evaluate(() => [...document.querySelectorAll(".wt-inapp, .wt-storage, .wt-log")].map((e) => e.classList.contains("wt-inapp") ? "inapp" : e.classList.contains("wt-storage") ? "storage" : "log"));
+    ok(order.join(",") === "inapp,storage,log", "in Instagram's browser: the app warning, then the storage warning, then the log card (" + order + ")");
+    ok(await p.evaluate(() => document.activeElement && document.activeElement.closest(".wt-inapp") && document.activeElement.dataset.si) === "copy", "focus is on the warning's Copy link (P1's sign-in box), not the weight field");
     ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 
-  console.log("14. The CSV export (W4): formula-like notes and tags are written as text");
+  console.log("14. The CSV export (W4): formula-like notes and tags are written as text; in an app's browser, Copy as text");
   const WI = require("../assets/js/weight-import.js");
   const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0";
   const COPY_INAPP = "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.";
@@ -670,6 +759,116 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!m.errors.length, "CSV cells: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
+  await step(async () => {
+    // Instagram's browser, signed in: Export opens the sheet; Copy as text puts the whole CSV on the clipboard
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    ok(await noDownload(p, "[data-act=export]"), "Instagram: Export starts no download within 3 s");
+    const sh = p.locator("dialog.mb-sheet[open].wt-exportsheet");
+    ok(await sh.count() === 1 && (await sh.locator(".mb-body").textContent()).trim() === COPY_INAPP, "it opens the in-app export sheet, word for word");
+    ok(await sh.locator("[data-act=copy-csv]").textContent() === "Copy as text" && await sh.locator("[data-act=copy]").textContent() === "Copy link", "the sheet has 'Copy as text' (primary) and 'Copy link'");
+    await sh.locator("[data-act=copy-csv]").click(); await sleep(700);
+    const n = m.db.weight_log.length, text = await clip(p), lines = text.replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === n + 1 && lines.slice(1).every((l) => /^\d{4}-\d{2}-\d{2},/.test(l)), "Copy as text: the clipboard holds the header and " + n + " rows (" + (lines.length - 1) + ")");
+    ok(await toastText(p) === "Copied " + n + " weigh-ins.", "the toast says 'Copied " + n + " weigh-ins.' ('" + await toastText(p) + "')");
+    await sleep(700);
+    ok(!(await p.locator("dialog.mb-sheet[open]").count()), "and the sheet closes");
+    ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  // The hidden-textarea copy, under three clipboards. Headless Chromium shares one clipboard between contexts, so each
+  // check first writes a sentinel with the real writeText (kept as window.__realWrite before it is replaced) and the
+  // result must replace it. execCommand is wrapped to record where the textarea sits when it copies, and can be made
+  // to fail.
+  //   mode "refused":  writeText rejects, execCommand works
+  //   mode "missing":  no writeText at all, execCommand works (the copy runs inside the click)
+  //   mode "fails":    writeText rejects and execCommand copies nothing
+  const SENTINEL = "SENTINEL-" + Date.now();
+  async function textareaCopy(mode) {
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await m.ctx.addInitScript((mode) => {
+      try {
+        const real = Clipboard.prototype.writeText;
+        window.__realWrite = (t) => real.call(navigator.clipboard, t);
+        if (mode === "missing") Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: undefined });
+        else Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: () => Promise.reject(new Error("blocked")) });
+        const exec = Document.prototype.execCommand; window.__copies = [];
+        Document.prototype.execCommand = function (cmd) {
+          if (cmd !== "copy") return exec.apply(this, arguments);
+          const a = document.activeElement;
+          window.__copies.push({ tag: a && a.tagName, inDialog: !!(a && a.closest && a.closest("dialog.mb-sheet[open]")), len: a && a.value ? a.value.length : 0 });
+          return mode === "fails" ? false : exec.apply(this, arguments);
+        };
+      } catch (e) {}
+    }, mode);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.evaluate((s) => window.__realWrite(s), SENTINEL);
+    const before = await clip(p);
+    await p.click("[data-act=export]"); await sleep(500);
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const r = { m, p, before, n: m.db.weight_log.length, text: await clip(p), copies: await p.evaluate(() => window.__copies) };
+    r.lines = r.text.replace(/\n$/, "").split("\n");
+    return r;
+  }
+  for (const mode of ["refused", "missing"]) {
+    await step(async () => {
+      const { m, p, before, n, text, lines, copies } = await textareaCopy(mode);
+      const what = mode === "refused" ? "writeText refused" : "no writeText";
+      ok(before === SENTINEL, what + ": the clipboard held the sentinel before the click ('" + before.slice(0, 30) + "')");
+      ok(text !== SENTINEL && lines[0] === HEAD() && lines.length === n + 1, what + ": the textarea copy replaces it with the header and " + n + " rows (" + (lines.length - 1) + ")");
+      ok(copies.length === 1 && copies[0].tag === "TEXTAREA" && copies[0].inDialog && copies[0].len === text.length,
+        what + ": execCommand('copy') ran once, from a textarea inside the open sheet, holding the whole CSV (" + JSON.stringify(copies) + ")");
+      ok(await toastText(p) === "Copied " + n + " weigh-ins." && !(await p.locator("dialog.mb-sheet[open] textarea").count()), what + ": the same toast, and no textarea is left behind");
+      if (mode === "missing") {
+        // element.click() runs the listeners before it returns, and no promise callback can run until this script ends,
+        // so a copy counted right after it was made inside the click itself (where Safari still counts the tap)
+        await sleep(700); await p.click("[data-act=export]"); await sleep(500);
+        const now = await p.evaluate(() => { const k = window.__copies.length; document.querySelector("dialog.mb-sheet[open] [data-act=copy-csv]").click(); return window.__copies.length - k; });
+        ok(now === 1, "no writeText: the textarea copy runs inside the click itself, not after a promise (" + now + " copy before the click returned)");
+      }
+      ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    });
+  }
+  await step(async () => {
+    // both ways refused: an alert under the button, focus back on it, the sheet stays open, the clipboard untouched
+    const { m, p, text, copies } = await textareaCopy("fails");
+    const st = await p.evaluate(() => {
+      const sh = document.querySelector("dialog.mb-sheet[open].wt-exportsheet"), btn = sh && sh.querySelector("[data-act=copy-csv]");
+      const er = sh && sh.querySelector(".mb-err");
+      return { open: !!sh, err: er ? er.textContent : null, role: er && er.getAttribute("role"), after: !!(btn && btn.nextElementSibling === er),
+        focus: document.activeElement && document.activeElement.dataset.act, disabled: btn ? btn.disabled : null, want: window.BM_WEIGHT_COPY.copyFailed,
+        textarea: sh ? sh.querySelectorAll("textarea").length : -1, n: sh ? sh.querySelectorAll(".mb-err").length : -1 };
+    });
+    ok(copies.length === 1, "copy fails: the textarea copy was tried (" + JSON.stringify(copies) + ")");
+    ok(st.open && st.err === st.want && st.role === "alert" && st.after, "copy fails: the sheet stays open with .mb-err[role=alert] '" + st.want + "' right after the button (" + JSON.stringify(st) + ")");
+    ok(st.focus === "copy-csv" && st.disabled === false, "copy fails: focus is back on 'Copy as text', which can be pressed again");
+    ok(text === SENTINEL && await toastText(p) === "" && st.textarea === 0, "copy fails: no toast, the clipboard is untouched, no textarea left behind");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    ok(await p.locator("dialog.mb-sheet[open] .mb-err[role=alert]").count() === 1, "a second failed try still shows one alert, not two");
+    ok(!m.errors.length, "copy fails: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the Skip confirmation's 'Export them first' (W7), in Instagram's browser: the same sheet, this device's weigh-ins
+    const local = [lw(3, 210), Object.assign(lw(2, 209.5), { note: "=2+2" })];
+    const m = await member(b, { seed: "empty", local, reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]"); await sleep(500);
+    ok(await noDownload(p, "[data-act=local-export]"), "Instagram, Export them first: no download within 3 s");
+    ok(await p.locator("dialog.mb-sheet[open].wt-exportsheet").count() === 1, "it opens the in-app export sheet");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const lines = (await clip(p)).replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === 3 && lines[1].startsWith(day(3) + ",210,lb") && lines[2].includes(",'=2+2,"), "Copy as text: the header and this device's 2 weigh-ins, the formula-like note as text (" + JSON.stringify(lines) + ")");
+    ok(await toastText(p) === "Copied 2 weigh-ins.", "the toast says 'Copied 2 weigh-ins.'");
+    ok((await stored(p)).length === 2 && !m.db.weight_log.length, "the weigh-ins stay on this device, nothing uploaded");
+    ok(!m.errors.length, "in-app Export them first: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   console.log("15. Nothing personal outside a ph-no-capture region (W10): the Profile → Weight grow, the help and log sheets");
   // every text node outside #tracker that shows a weight (182.4 lb, 80 kg) or the display name, and every filled
   // field there, that has no ph-no-capture ancestor
@@ -783,6 +982,278 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("17. On-system colours on the Weight screens (W11, pending A3d): ink text, Lavender selected buttons, Haze edges >= 3:1");
+  // computed colours as #rrggbb; contrast by WCAG relative luminance
+  const hex = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // every element matching sel: the computed property, as hex (a set, so one stray rule shows up)
+  const cols = (p, sel, prop) => p.$$eval(sel, (els, pr) => [...new Set(els.map((e) => getComputedStyle(e)[pr]))], prop).then((l) => l.map(hex));
+  const is = async (p, sel, prop, want, what) => { const got = await cols(p, sel, prop); ok(got.length > 0 && got.every((c) => c === want), what + ": " + sel + " " + prop + " " + want + " (" + (got.join(", ") || "none on the page") + ")"); };
+  // the first opaque background behind an element (its own, then its ancestors')
+  const bgOf = (p, sel) => p.$eval(sel, (e) => { for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && !/rgba\(.*, 0\)$/.test(c) && c !== "transparent") return c; } return "rgb(255, 255, 255)"; }).then(hex);
+  const edge = async (p, sel, what, prop = "borderTopColor") => { const [c] = await cols(p, sel, prop), bg = await bgOf(p, sel), r = c ? ratio(c, bg) : 0;
+    ok(r >= 3, what + ": " + sel + " edge " + c + " on " + bg + " is " + r.toFixed(2) + ":1 (>= 3:1)"); };
+  // a rule whose markup only some states draw (the plain landing's tag, an older CTA link, the chart's day marks):
+  // the rule is checked on an element added for the check inside the tracker
+  const probe = (p, html, sel, prop) => p.evaluate(([h, s, pr]) => { const d = document.createElement("div"); d.innerHTML = h; document.querySelector("#tracker").appendChild(d);
+    const v = getComputedStyle(d.querySelector(s))[pr]; d.remove(); return v; }, [html, sel, prop]).then(hex);
+  const DUSK = "#4d5170", INK = "#1d1b2e", LAV = "#bcb2f6";
+  await step(async () => {
+    const m = await member(b, { seed: predSeed, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(await p.locator(".wt-predwhen").count() > 0, "predictions with dates on the member Weight tab");
+    await is(p, ".wt-predlist li > b", "color", DUSK, "prediction days and dates (was purple #8467d4)");
+    await is(p, ".wt-predwhen small", "color", "#6c7090", "the dates under them stay Haze on white");
+    await is(p, ".wt-trend .wc-label", "fill", DUSK, "trend chart labels (was #6d6787)");
+    await is(p, ".wt-predict .wc-label", "fill", DUSK, "predictions chart labels (was #6d6787)");
+    await is(p, ".wc-chipday", "fill", DUSK, "the 7d / 30d chip days (was #6d6787)");
+    await is(p, "html.mb-on .wt-member .mb-wtcard .wt-st:first-child b", "color", INK, "the big Trend number (was #6e5eae)");
+    ok(await probe(p, '<svg class="wt-predict"><text class="wc-markday">7d</text><text class="wp-label">Today</text></svg>', ".wc-markday", "fill") === DUSK, "the 7- and 30-day point labels: .wc-markday fill " + DUSK);
+    ok(await probe(p, '<svg><text class="wp-label">Today</text></svg>', ".wp-label", "fill") === DUSK, "the projection chart's labels: .wp-label fill " + DUSK);
+    await m.ctx.close();
+  });
+  await step(async () => {
+    for (const [name, seed] of [["a reached goal (lose)", reachedSeed], ["maintain, inside the range", maintainSeed]]) {
+      const m = await member(b, { seed, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+      await p.click("[data-act=goal-cancel]"); await sleep(500);
+      await is(p, ".wt-goalbig.wt-toward", "color", INK, name + " (was #8c80dc)");
+      await m.ctx.close();
+    }
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await is(p, ".mb-book .mb-tr", "color", INK, "member logbook trend column (was #6e5eae)");
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(500);
+    await edge(p, "dialog.mb-sheet[open] .mb-step", "the sheet's weight field");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await is(p, ".wt-hero .wt-hook:not(.wt-caption)", "color", INK, "landing hook (was purple #8467d4)");
+    await is(p, ".wt-caption", "color", INK, "landing caption (was purple #8467d4)");
+    await is(p, ".wt-example .wt-st:first-child b", "color", INK, "landing example's Trend number (was #6e5eae)");
+    await is(p, ".wt-example .wc-label", "fill", DUSK, "landing chart labels");
+    const sel = ".wt-trend .wt-ranges button[aria-pressed='true']";
+    await is(p, sel, "backgroundColor", LAV, "selected range (was #a58ae0)"); await is(p, sel, "borderTopColor", INK, "selected range edge (an Ink edge, section 26; was Lavender)"); await is(p, sel, "color", INK, "selected range text (was white)");
+    await edge(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "an unselected range button");
+    ok(await probe(p, '<p class="wt-extag">Example</p>', ".wt-extag", "color") === INK, "the plain landing's example tag: .wt-extag " + INK + " (was #8467d4)");
+    ok(await probe(p, '<p class="wt-ctanote"><button class="pf-link">Sign in</button></p>', ".wt-ctanote .pf-link", "color") === INK, "the CTA note link: .wt-ctanote .pf-link " + INK + " (was #8467d4)");
+    ok(await probe(p, '<p class="wt-toward">x</p>', ".wt-toward", "color") === INK, ".wt-toward text is ink (was #8c80dc)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await is(p, ".wt-logbook .wt-trendcell", "color", DUSK, "local logbook trend cells (was #8467d4)");
+    await openLocalLog(p);
+    const u = ".wt-unitseg button[aria-pressed='true']";
+    await is(p, u, "backgroundColor", LAV, "selected unit (was #a58ae0)"); await is(p, u, "color", INK, "selected unit text (was white)");
+    await edge(p, ".wt-unitseg", "the unit toggle");
+    await edge(p, "#wt-weight", "the weight field (#wt-weight)");
+    await m.ctx.close();
+  });
+
+  console.log("18. 48px targets on the Weight screens (W11, pending A3c): member and local mode, the sheet, the logbook, import, goals");
+  // every visible control in the scope is at least 48x48. Skipped only: the two links inside the storage-warning sentence
+  // (WCAG 2.5.8 inline exception) and the import's sr-only file input, whose label (.wt-file) is the target and is
+  // measured on its own. Controls waiting on the Profile area's A3b/A3c CSS (tests/lib/pending.js) are listed, not failed.
+  const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT, pendingTracker } = require("./lib/pending");
+  // the local note's inline-sentence links: "Saved on this device only. Sign in to keep it." on the main line, or, with
+  // A7 batch 3 (-pending-A7-b3), the storage warning's two links; "@storage" in an expected list stands for whichever is shown
+  const INLINE = [".wt-where p .pf-link", ".wt-storage p .pf-link", "#wt-file"];
+  const storageWant = (p) => p.evaluate(() => document.querySelector(".wt-storage")
+    ? ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"] : document.querySelector(".wt-where p .pf-link") ? ["button.pf-link 'SIGN IN TO KEEP IT.'"] : []);
+  const expandWant = async (p, want) => { const out = []; for (const w of want) { if (w === "@storage") out.push(...(await storageWant(p))); else out.push(w); } return out; };
+  // Two of Profile's entries are left out of the Weight sweeps, because what they match on the Weight screens is this
+  // branch's own (A3c) and already 48px: the tracker's .pf-mini buttons (.tracker .pf-mini; the entry is for the history
+  // sheet's Delete/Cancel) and the weigh-in sheet's only .mb-link, Delete entry (.mb-link--btn; the entry is for
+  // Profile's sheets). A small one of those here is a Weight failure, and the entries would otherwise read as stale from
+  // controls they were never meant for. pend18 counts sections 18 and 23 together; its stale check runs after 23.
+  const WT_PENDING = PENDING_HIT.filter((e) => e.sel !== ".pf-mini" && e.sel !== "dialog.mb-sheet .mb-link");
+  const pend18 = pendingTracker(ok, "weight");
+  const sweep = async (p, what, inlineWant) => {
+    const scope = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : "#tracker";
+    const r = pend18.note(await targets48(p, scope, { inlineExpected: INLINE, pending: WT_PENDING }));
+    const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
+    const want = await expandWant(p, inlineWant);
+    ok(r.boxes.length > 0 && !r.small.length, what + ": every control in " + scope + " is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; pending elsewhere: " + r.pendingSmall.length : "") + ")");
+    ok(JSON.stringify(skipped) === JSON.stringify(want.slice().sort()), what + ": the skipped list is exactly " + JSON.stringify(want) + " (" + JSON.stringify(skipped) + ")");
+    ok(!r.overlaps.length, what + ": no two hit boxes overlap " + JSON.stringify(r.overlaps));
+  };
+  const box = async (p, sel, what, o = {}) => { const h = await p.$(sel); if (!h) return ok(false, what + ": " + sel + " is on the page");
+    const x = await hitbox(p, h), w = o.h ? 47.5 : 47.5; ok(x.h >= 47.5 && (o.h || x.w >= w), what + ": " + sel + " " + x.w.toFixed(1) + "x" + x.h.toFixed(1) + (o.h ? " (48 tall)" : " (>= 48x48)")); };
+  const FILE = ["input.sr-only ''"];
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await sweep(p, "member Weight tab", []);
+    await box(p, ".mb-help", "the '?' help button (was 44x44)");
+    await box(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", "a range button (was 44 tall)");
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600);
+    await sweep(p, "the edit sheet", []);
+    await box(p, "dialog.mb-sheet[open] [data-act=del]", "Delete entry (was 31 tall)", { h: 1 });
+    await p.keyboard.press("Escape"); await sleep(700);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await sweep(p, "member logbook", []);
+    await box(p, ".mb-pen", "the logbook pencil (was 40x32)");
+    const rows = await p.$$eval(".mb-book tbody tr", (r) => r.map((x) => x.getBoundingClientRect().height));
+    ok(rows.length > 5 && Math.min(...rows) >= 48, "logbook rows are at least 48 tall (shortest " + Math.min(...rows).toFixed(1) + ")");
+    await box(p, ".mb-titlerow [data-act=export]", "Export CSV (was 31 tall)", { h: 1 });
+    await box(p, ".mb-book [data-act=more]", "Show more (was 31 tall)", { h: 1 });
+    await box(p, "[data-act=past-toggle]", "Import previous weigh-ins (was 31 tall)", { h: 1 });
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await sweep(p, "member import open", FILE);
+    await box(p, "label.wt-file", "Choose a file (the label of the sr-only input; was 36 tall)");
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    ok(await p.locator("form[data-form=goal] .seg button:disabled").count() > 0, "goal form with the mode locked by the calorie goal: a disabled mode button");
+    await sweep(p, "goal editing (locked mode)", []);
+    await box(p, "form[data-form=goal] [data-act=goal-cancel]", "goal Cancel (.tracker .pf-mini, was 36 tall)");
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    await sweep(p, "goal card", []);
+    ok(!m.errors.length, "member 48px sweeps: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", local: [lw(3, 184.2)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await box(p, "[data-act=local-skip]", "Skip (weigh-ins from this device)", { h: 1 });
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await sweep(p, "signed-out landing", []);
+    await box(p, ".wt-example .wt-ranges button[aria-pressed='false']", "a landing range button (was 40 tall)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), ua: IPHONE, reduced: true }); const p = m.page;
+    await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const STORAGE = ["@storage"];
+    ok(await p.locator(".wt-hkcard").count() === 1, "local mode on an iPhone with Apple Health on: the hk card is shown");
+    await sweep(p, "local mode, 20 weigh-ins", STORAGE);
+    // a <button> computes display inline-block whatever the CSS says, so the inline exception is keyed on the selector:
+    // both storage links sit in the sentence's line box (one text line tall, text on both sides)
+    ok(await p.evaluate(() => { const two = document.querySelector(".wt-storage"), l = [...document.querySelectorAll(two ? ".wt-storage p .pf-link" : ".wt-where p .pf-link")];
+      return l.length === (two ? 2 : 1) && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.previousSibling.textContent.trim()); }),
+      "the local note's inline links sit inside its sentence (one line tall, text before each)");
+    for (const [sel, what] of [[".wt-export [data-act=export]", "Export CSV"], [".wt-logbook [data-act=more]", "Show more"], ["[data-act=hk-sync]", "hk 'Already added the shortcut?'"], ["[data-act=hk-hide]", "hk 'Not now'"], [".wt-trend a.pf-link", "See all weigh-ins"]]) await box(p, sel, what + " (was 25 tall)", { h: 1 });
+    await box(p, ".wt-logbook .wt-daybtn", "a logbook day button (was 44 tall)");
+    await box(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "a range button (was 40 tall)");
+    await p.click(".wt-daybtn"); await sleep(400);
+    await sweep(p, "local mode, a logbook row open", STORAGE);
+    await box(p, ".wt-row.open + tr .pf-mini, .wt-ask .pf-mini", "the open row's Edit (.tracker .pf-mini)");
+    await p.click("[data-act=log-open]"); await sleep(400);
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
+    await sweep(p, "local mode, the log form open with past rows", STORAGE.concat(FILE));
+    await box(p, ".wt-logclose", "Hide (was 25 tall)", { h: 1 });
+    await box(p, ".wt-unitseg button[aria-pressed='false']", "the lb/kg toggle (was 32 tall)");
+    await box(p, ".wt-log .wt-past summary", "'Past weigh-ins' (was 36 tall)", { h: 1 });
+    await box(p, "form[data-form=past] [data-act=addrow]", "Add another row (was 36 tall)");
+    ok(!m.errors.length, "local 48px sweeps: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  await step(async () => {
+    // a day not yet logged: '+ Log today's weight' on the Weight tab (was 46 tall at phone widths)
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await box(p, ".wt-member .mb-logfirst", "'+ Log today's weight' (was 46 tall)");
+    await m.ctx.close();
+  });
+
+  console.log("19. The pixel check before 'Goal reached' and 'inside your range' (W11, pending A3g)");
+  // the glyph is the site's existing pixel check: the same data URI as day.css's selected-toggle check, not a new drawing
+  const DAYCHECK = (require("fs").readFileSync(require("path").join(__dirname, "../assets/css/day.css"), "utf8").match(/::before \{[^}]*?url\("(data:image\/svg\+xml,[^"]*)"\)/) || [])[1];
+  const checkAt = (p, sel) => p.$$eval(sel, (els) => els.map((e) => { const c = e.firstElementChild, cs = c && getComputedStyle(c);
+    return { text: e.textContent.trim(), first: c && c.className, hidden: c && c.getAttribute("aria-hidden"), empty: c && c.textContent === "", bg: cs && cs.backgroundImage, w: c && c.getBoundingClientRect().width, r: cs && cs.borderRadius }; }));
+  const checkOk = (c) => c.first === "wt-check" && c.hidden === "true" && c.empty && c.w >= 14 && !!DAYCHECK && c.bg.replace(/^url\("|"\)$/g, "") === DAYCHECK && c.r === "6px";   // DESIGN.md's badge radius, as day.css's check badge
+  ok(!!DAYCHECK, "day.css's pixel check data URI was found");
+  await step(async () => {
+    for (const [name, seed, re, tab] of [["a reached goal (lose)", reachedSeed, /^You.ve reached your target\.$/, ".mb-msc h2.mb-k"], ["maintain, inside the range", maintainSeed, /^Your trend has been inside your range for \d+ days\.$/, ".mb-msc .mb-note"]]) {
+      const m = await member(b, { seed, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      const t = await checkAt(p, tab);
+      ok(t.length === 1 && checkOk(t[0]), name + ", Weight tab: the milestone card starts with the pixel check, aria-hidden (" + JSON.stringify(t.map((x) => [x.text, x.first, x.hidden])) + ")");
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+      await p.click("[data-act=goal-cancel]"); await sleep(500);
+      const g = await checkAt(p, ".wt-goalbig.wt-toward");
+      ok(g.length === 1 && checkOk(g[0]) && re.test(g[0].text), name + ", goal card: the pixel check before the unchanged words, aria-hidden, day.css's check (" + JSON.stringify(g.map((x) => [x.text, x.first, x.hidden, x.w])) + ")");
+      await m.ctx.close();
+    }
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;   // on the way, not reached: no check
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    ok(await p.locator(".wt-check").count() === 0, "a goal not yet reached: no check mark");
+    await m.ctx.close();
+  });
+
+  console.log("20. The focus ring without an account (W11, pending A3a): Tab through the landing and the browser-only tracker");
+  // every element Tab reaches inside #tracker: outline >= 2px, Midnight Ink, >= 3:1 against the background behind it
+  // its own colour maths (this section stands without section 17's helpers)
+  const toHex = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const L = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const cr = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, MIDNIGHT = "#1d1b2e";
+  const tabWalk = async (p, what, max) => {
+    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    const seen = [], bad = [];
+    for (let i = 0; i < max; i++) {
+      await p.keyboard.press("Tab");
+      const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker") || e.matches("#wt-file")) return null;
+        const cs = getComputedStyle(e); let bg = "rgb(255, 255, 255)";
+        for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+        return { name: e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'", style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+      if (!f) continue;
+      seen.push(f.name);
+      const c = toHex(f.c), r = cr(c, toHex(f.bg));
+      if (f.style === "none" || f.w < 2 || c !== MIDNIGHT || r < 3) bad.push(f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1");
+    }
+    ok(seen.length >= 4 && !bad.length, what + ": " + seen.length + " focus stops in the tracker, each a >= 2px Midnight Ink ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).join(" | ") : ""));
+  };
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await tabWalk(p, "signed-out landing", 14);
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=log-open]"); await sleep(400);
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
+    await tabWalk(p, "browser-only tracker, log form open", 45);
+    const ring = await p.evaluate(() => { const l = document.querySelector("label.wt-file"); document.querySelector("#wt-file").focus(); const cs = getComputedStyle(l); return [cs.outlineStyle, cs.outlineWidth, cs.outlineColor]; });
+    ok(ring[0] === "solid" && parseFloat(ring[1]) >= 3 && toHex(ring[2]) === MIDNIGHT, "the sr-only file input focused: its 'Choose a file' label shows the Midnight Ink ring (" + ring.join(" ") + ")")
+    // the lb/kg segment clips what is outside it (overflow hidden): each button's whole ring must stay inside every
+    // ancestor that clips, so the ring reads as a ring, not a dark bar between lb and kg
+    for (const u of ["lb", "kg"]) {
+      await p.keyboard.press("Tab"); await p.focus(`.wt-unitseg button[data-unit="${u}"]`); await sleep(50);
+      const r = await p.evaluate((u) => {
+        const e = document.querySelector(`.wt-unitseg button[data-unit="${u}"]`), cs = getComputedStyle(e), b = e.getBoundingClientRect();
+        const w = parseFloat(cs.outlineWidth) || 0, o = parseFloat(cs.outlineOffset) || 0, out = w + o;
+        const ring = { l: b.left - out, t: b.top - out, r: b.right + out, b: b.bottom + out }, clipped = [];
+        for (let a = e.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+          const ac = getComputedStyle(a); if (ac.overflowX === "visible" && ac.overflowY === "visible") continue;
+          const ab = a.getBoundingClientRect(), bl = parseFloat(ac.borderLeftWidth), bt = parseFloat(ac.borderTopWidth), br = parseFloat(ac.borderRightWidth), bb = parseFloat(ac.borderBottomWidth);
+          if (ring.l < ab.left + bl - 0.5 || ring.t < ab.top + bt - 0.5 || ring.r > ab.right - br + 0.5 || ring.b > ab.bottom - bb + 0.5) clipped.push(a.className || a.tagName);
+        }
+        return { focused: document.activeElement === e && e.matches(":focus-visible"), style: cs.outlineStyle, w, colour: cs.outlineColor, clipped };
+      }, u);
+      ok(r.focused && r.style === "solid" && r.w >= 3 && toHex(r.colour) === MIDNIGHT && !r.clipped.length, "browser-only log form: the " + u + " button's Midnight Ink ring is whole, clipped by no ancestor (" + JSON.stringify(r) + ")");
+    }
+
+    await m.ctx.close();
+  });
+
+
   console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
   // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
   const { textColours } = require("./lib/colours");
@@ -806,21 +1277,111 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await ctx.close();
   });
 
-  console.log("22. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
+  console.log("22. Members-wide text colours (W11, pending A3f): Dusk Ink for the muted grey and the tab labels, Midnight Ink links, Flare Red Delete");
+  // computed colours of the exact members.css selectors A3f changes, on the pages that draw them. A rule whose markup
+  // the seeded pages don't draw is read from an element added for the check inside the same container.
+  const hx = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const A3F = { DUSK: "#4d5170", INK: "#1d1b2e", FLARE: "#c42b3c" };
+  const colourIs = async (p, sel, want, what, prop = "color") => {
+    const got = [...new Set(await p.$$eval(sel, (els, pr) => els.map((e) => getComputedStyle(e)[pr]), prop))].map(hx);
+    ok(got.length > 0 && got.every((c) => c === want), what + ": " + sel + " " + want + " (" + (got.join(", ") || "none on the page") + ")");
+  };
+  const probeIn = (p, where, html, sel) => p.evaluate(([w, h, s]) => { const d = document.createElement("div"); d.innerHTML = h; document.querySelector(w).appendChild(d);
+    const v = getComputedStyle(d.querySelector(s)).color; d.remove(); return v; }, [where, html, sel]).then(hx);
+  const muted = (p, sel) => p.evaluate((s) => { const d = document.createElement("div"); d.className = s; document.body.appendChild(d);
+    const v = getComputedStyle(d).getPropertyValue("--mb-muted").trim(); d.remove(); return v.toLowerCase(); }, sel);
   await step(async () => {
-    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
-    const m = await member(b, { seed: "empty", local, reduced: true }); const p = m.page;
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
-    const st = await p.$eval(".mb-import [data-act=local-remove]", (e) => { const c = getComputedStyle(e); return { inline: e.getAttribute("style"), cls: e.className, bg: c.backgroundColor, sh: c.boxShadow }; }).catch(() => null);
-    ok(st && st.inline === null && /\bwt-btn-danger\b/.test(st.cls), "the remove button has no inline style and the class wt-btn-danger (" + JSON.stringify(st) + ")");
-    ok(st && st.bg === "rgb(253, 236, 238)" && /rgb\(239, 179, 187\) 0px 4px 0px/.test(st.sh), "it keeps the soft error fill #fdecee and its #efb3bb lip (" + (st && st.bg) + ", " + (st && st.sh) + ")");
-    if (process.env.SHOT_DIR) await p.locator(".mb-import").screenshot({ path: require("path").join(process.env.SHOT_DIR, "w7-skip-confirm-390.png") });
-    ok(!m.errors.length, "Skip confirmation: no page errors " + m.errors.join("; "));
+    await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "tab labels (was #5b5875)");
+    await colourIs(p, ".mb-tab[aria-current='page']", A3F.INK, "the current tab stays Midnight Ink");
+    await colourIs(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", A3F.DUSK, "unselected range buttons (--mb-muted, was #5d5a78)");
+    ok(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mb-muted").trim().toLowerCase()) === A3F.DUSK, "html.mb-on --mb-muted is Dusk Ink (was #5d5a78)");
+    for (const s of ["bm-save bm-beta", "mb-mytools", "mb-invite"]) ok(await muted(p, s) === A3F.DUSK, "." + s.replace(" ", ".") + " --mb-muted is Dusk Ink (was #5d5a78)");
+    ok(await probeIn(p, "main", '<p class="mb-ok">Saved</p>', ".mb-ok") === A3F.INK, ".mb-ok text is Midnight Ink (was --mb-good #6e5eae)");
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(500);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector("dialog.mb-sheet[open]")).getPropertyValue("--mb-muted").trim().toLowerCase()) === A3F.DUSK, "dialog.mb-sheet --mb-muted is Dusk Ink (was #5d5a78)");
+    await colourIs(p, "dialog.mb-sheet[open] .mb-nl small, dialog.mb-sheet[open] p.mb-foot", A3F.DUSK, "the sheet's 'Optional' and footnote (was #5d5a78)");
+    await colourIs(p, "dialog.mb-sheet[open] .mb-link.mb-danger", A3F.FLARE, "Delete entry (was #a3324a)");
+    await p.keyboard.press("Escape"); await sleep(600);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await colourIs(p, ".mb-link:not(.mb-danger)", A3F.INK, "logbook links: Export CSV, Show more, Import (was --mb-good #6e5eae)");
+    ok((await p.$$eval(".mb-link:not(.mb-danger)", (l) => l.map((e) => getComputedStyle(e).textDecorationLine))).every((d) => /underline/.test(d)), ".mb-link keeps its underline");
+    await colourIs(p, ".mb-book th", A3F.DUSK, "logbook column heads (--mb-muted, was #5d5a78)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
+    await colourIs(p, ".pf-plus", A3F.INK, "Profile '+' (.pf-plus, was #6e5eae)");
+    await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
+    ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
+    await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");
+    await p.goto(m.BASE + "/habits/"); await sleep(2800);
+    await colourIs(p, ".mb-hbseg a:not([aria-current='page'])", A3F.DUSK, "Habits: the unselected Today / Progress segment (was #5d5a78)");
+    const HB = [['<div class="mb-hbweek"><button class="mb-hbgo">x</button></div>', ".mb-hbweek .mb-hbgo"], ['<div class="mb-pctop"><p>Dec</p></div>', ".mb-pctop p"],
+      ['<ul class="mb-pcdow"><li>M</li></ul>', ".mb-pcdow li"], ['<div class="mb-pc">3</div>', ".mb-pc"], ['<div class="mb-pclegend">Done</div>', ".mb-pclegend"],
+      ['<div class="mb-pcounts"><span>days</span></div>', ".mb-pcounts span"], ['<div class="mb-hbnm"><small>daily</small></div>', ".mb-hbnm small"], ['<div class="mb-hbpreview"><span class="mb-k">Preview</span></div>', ".mb-hbpreview .mb-k"]];
+    for (const [h, sel] of HB) ok(await probeIn(p, "main", h, sel) === A3F.DUSK, "Habits: " + sel + " is Dusk Ink (was #5d5a78)");
+    ok(!m.errors.length, "Profile and Habits: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 
-  console.log("23. The footer's @trainbloom handle (A4): Midnight Ink, underlined on hover, and axe finds no contrast issue in it");
+  console.log("23. Every Weight state at 390 and 360 (W11, pending A3c A3d A3f A3g): axe 0, on-system text colours, 48px targets");
+  // one sweep per state: axe-core (WCAG 2.2 AA) finds nothing, every visible text is an allowed colour (tests/lib/colours.js),
+  // and every control is 48x48 except the recorded inline-sentence links (section 18's INLINE) and controls waiting on the
+  // Profile area's CSS (tests/lib/pending.js, reported as pending, never as passing).
+  const { axe: axeRun } = require("./lib/axe");
+  const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
+  // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
+  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
+  const STORAGE23 = ["@storage"];
+  const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
+  const STATES = [
+    ["member Weight tab", { seed: "established" }, "/", null, []],
+    ["the sheet, new weigh-in", { seed: "notToday" }, "/", async (p) => { await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }, []],
+    ["the sheet, editing", { seed: "established" }, "/", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }, []],
+    ["the logbook", { seed: "established" }, "/?view=logbook", null, []],
+    ["import open", { seed: "established" }, "/?view=logbook", async (p) => { await p.click("[data-act=past-toggle]"); await sleep(500); }, ["input.sr-only ''"]],
+    ["goal editing, the mode locked", { seed: "established" }, "/?view=goal", async (p) => { ok(await p.locator("form[data-form=goal] .seg button:disabled").count() > 0, "goal editing: a disabled mode button (locked by the calorie goal)"); }, []],
+    ["a reached goal (lose), Weight tab", { seed: reachedSeed }, "/", null, []],
+    ["a reached goal (lose), goal card", { seed: reachedSeed }, "/?view=goal", async (p) => { await p.click("[data-act=goal-cancel]"); await sleep(500); }, []],
+    ["maintain inside the range, Weight tab", { seed: maintainSeed }, "/", null, []],
+    ["maintain inside the range, goal card", { seed: maintainSeed }, "/?view=goal", async (p) => { await p.click("[data-act=goal-cancel]"); await sleep(500); }, []],
+    ["predictions with dates", { seed: predSeed }, "/", async (p) => { ok(await p.locator(".wt-predwhen").count() > 0 && await p.locator(".wc-chipday").count() > 0, "predictions with dates: .wt-predwhen and the chart chips are drawn"); }, []],
+    ["the signed-out landing", { signedIn: false }, "/", null, []],
+    ["local mode, 20 weigh-ins, log form open", { signedIn: false, local: local20(), ua: IPHONE, hk: true }, "/", async (p) => {
+      ok(await p.locator(".wt-hkcard").count() === 1 && await p.locator(".wt-logbook [data-act=more]").count() === 1 && await p.locator(".wt-export [data-act=export]").count() === 1, "local mode: the hk card, Show more and Export CSV are on the page");
+      await p.click("[data-act=log-open]"); await sleep(400); ok(await p.locator(".wt-logclose").isVisible(), "local mode: the log form is open with Hide"); }, STORAGE23.concat(["input.sr-only ''"])],
+  ];
+  for (const w of [390, 360]) {
+    for (const [what, o, url, act, inlineWant] of STATES) {
+      await step(async () => {
+        const m = await member(b, Object.assign({ reduced: true, width: w, height: 844 }, o)); const p = m.page;
+        if (o.hk) await hkRoute(m);
+        await p.goto(m.BASE + "/trending-weight-tracker" + url); await sleep(2600);
+        if (act) await act(p);
+        const tag = what + " at " + w;
+        const dlg = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : null;
+        const v = await axeRun(p, dlg ? ["main", dlg] : ["main"], { exclude: AXE_EXCLUDE });
+        ok(!v.length, tag + ": axe finds no violations" + (v.length ? " " + JSON.stringify(v.map((x) => [x.id, x.targets.slice(0, 3)])) : ""));
+        const c = await textColours(p, { exceptions: COLOUR_EXC });
+        ok(c.checked > 5 && !c.bad.length, tag + ": every visible text is an on-system colour (" + c.checked + " checked" + (c.skipped.length ? "; disabled, skipped: " + c.skipped.join(", ") : "") + (c.bad.length ? "; off: " + c.bad.slice(0, 6).join(" | ") : "") + ")");
+        const r = pend18.note(await targets48(p, dlg || "#tracker", { inlineExpected: INLINE, pending: WT_PENDING }));
+        const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
+        const want = await expandWant(p, inlineWant);
+        ok(r.boxes.length > 0 && !r.small.length, tag + ": every control is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; waiting on the Profile area's CSS: " + r.pendingSmall.join(" | ") : "") + ")");
+        ok(JSON.stringify(skipped) === JSON.stringify(want.slice().sort()), tag + ": the inline skipped list is exactly " + JSON.stringify(want) + " (" + JSON.stringify(skipped) + ")");
+        ok(!m.errors.length, tag + ": no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      });
+    }
+  }
+  // a PENDING entry whose every control on the Weight screens (sections 18 and 23) is 48x48 already holds: it comes off
+  // tests/lib/pending.js in the change that lands its CSS
+  await step(async () => { pend18.stale("Weight 48px sweeps (sections 18 and 23)"); });
+  console.log("28. The footer's @trainbloom handle (A4): Midnight Ink, underlined on hover, and axe finds no contrast issue in it");
   await step(async () => {
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
     for (const path of ["/trending-weight-tracker/", "/", "/protein-calculator-1/"]) {
@@ -835,6 +1396,144 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       ok(v.v === 0 && v.pass > 0, path + ": axe color-contrast passes on the handle (" + JSON.stringify(v) + ")");
     }
     ok(!m.errors.length, "handle: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("24. The member focus ring on the Weight tab and in the sheet (W11, pending A3a): checked with the Profile area's ring rule");
+  // On member views the ring comes from one members-wide rule owned by the Profile area (A3a), which waits on its own side
+  // branch, so on this branch the Weight controls still show the browser's default there. The walk records those stops
+  // (printed, as pending), then adds that rule exactly as it is written on claude/youthful-hopper-2u9hml-pending-A3a and walks
+  // again: every stop must then show a >= 2px ring at >= 3:1 against what is behind it, so nothing on the Weight screens
+  // (an outline: none, a clipped ring, a dark fill) is left for the Profile change to miss. Two rings that rule can't give
+  // are this branch's own (members.css, A3a): the weigh-in number (the rule leaves .mb-step input out, so its .mb-step box
+  // is checked) and a date input, whose own fields take the focus.
+  const PROFILE_A3A = 'html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 2px; }';
+  const memberWalk = async (p, max) => {
+    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.focus(); else { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); } });
+    const stops = [];
+    for (let i = 0; i < max; i++) {
+      await p.keyboard.press("Tab");
+      const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker, .mb-tabs, dialog.mb-sheet[open]") || e.matches("#wt-file")) return null;
+        const step = e.matches(".mb-step input") ? e.closest(".mb-step") : null, t = step || e, cs = getComputedStyle(t);
+        let bg = "rgb(255, 255, 255)";
+        for (let n = t.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+        const name = e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'";
+        return { name: name + (step ? " (its .mb-step box)" : ""), style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+      if (!f) continue;
+      const c = toHex(f.c), r = cr(c, toHex(f.bg));
+      stops.push({ name: f.name, style: f.style, w: f.w, c, bad: f.style === "none" || f.w < 2 || r < 3, desc: f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1" });
+    }
+    return stops;
+  };
+  for (const [what, open] of [["member Weight tab", null], ["the open sheet", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }]]) {
+    await step(async () => {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      if (open) await open(p);
+      const before = await memberWalk(p, open ? 14 : 30), waiting = before.filter((s) => s.bad);
+      // before Profile's rule: every stop without a qualifying ring must be one that rule is waiting to fix, i.e. still the
+      // browser default (outline-style auto) or an old Starlight Lavender ring (the tab bar, the sheet's note; known gap 3). A Weight
+      // control that hides its ring (outline: none) or draws an off-system one fails here, on this branch, whatever lands.
+      // Once the A3a side branch is merged the count reads 0 of N.
+      const waitingOn = (s) => s.style === "auto" || s.c === "#bcb2f6";   // the default, or an old Lavender ring (gap 3)
+      ok(before.length >= (open ? 4 : 8) && waiting.every(waitingOn), what + ", before Profile's ring rule: " + waiting.length + " of " + before.length + " stops still on the browser default or an old 1.94:1 Lavender ring, pending A3a (claude/youthful-hopper-2u9hml-pending-A3a)" + (waiting.length ? ": " + waiting.map((s) => s.name + " " + s.style + " " + s.w + "px " + s.c).join(" | ") : "") + (waiting.every(waitingOn) ? "" : "; NOT waiting on A3a: " + waiting.filter((s) => !waitingOn(s)).map((s) => s.desc).join(" | ")));
+      await p.addStyleTag({ content: PROFILE_A3A });
+      const after = await memberWalk(p, open ? 14 : 30), bad = after.filter((s) => s.bad);
+      ok(after.length >= (open ? 4 : 8) && !bad.length, what + ", with the Profile area's ring rule: " + after.length + " focus stops, each a >= 2px ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).map((s) => s.desc).join(" | ") : ""));
+      await m.ctx.close();
+    });
+  }
+  console.log("25. Reflow at 640x450 (1280x900 at 200%) and 320x640 (W11, pending A3c A3d A3f A3g): no sideways scroll, no clipped text");
+  const REFLOW_DIR = process.env.W11_REFLOW_DIR || "";
+  // elements that cut their own text: overflow hidden or clip (or an ellipsis) with more content than width. sr-only
+  // boxes (1px) are meant to be clipped and are left out.
+  const clipped = (p) => p.evaluate(() => [...document.querySelectorAll("main *, dialog[open] *")].filter((e) => {
+    const cs = getComputedStyle(e); if (e.clientWidth <= 1 || !e.textContent.trim() || !e.checkVisibility()) return false;
+    const cuts = /hidden|clip/.test(cs.overflowX) || cs.textOverflow === "ellipsis";
+    return cuts && e.scrollWidth > e.clientWidth + 1;
+  }).map((e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).join(".") : "") + " '" + e.textContent.trim().slice(0, 30) + "' " + e.scrollWidth + ">" + e.clientWidth));
+  const REFLOW = [
+    ["Weight tab", "/", null],
+    ["logbook", "/?view=logbook", null],
+    ["open sheet", "/", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }],
+    ["open import", "/?view=logbook", async (p) => { await p.click("[data-act=past-toggle]"); await sleep(500); }],
+    ["goal editing", "/?view=goal", null],
+    // signed out (W6): the landing, and the browser-only tracker with 20 weigh-ins and the log form and past rows open
+    ["landing (signed out)", "/", null, { signedIn: false }],
+    ["local mode, 20 weigh-ins, log form open", "/", async (p) => { await p.click("[data-act=log-open]"); await sleep(400);
+      await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
+      ok(await p.locator(".wt-logclose").isVisible() && await p.locator(".wt-logbook [data-act=more]").count() === 1, "reflow, local mode: the log form is open, Show more is on the page"); }, { signedIn: false, local: local20() }],
+  ];
+  for (const [w, h] of [[640, 450], [320, 640]]) {
+    for (const [what, url, act, who] of REFLOW) {
+      await step(async () => {
+        const m = await member(b, Object.assign({ seed: "established", reduced: true, width: w, height: h, dpr: 1 }, who || {})); const p = m.page;
+        await p.setViewportSize({ width: w, height: h });
+        await p.goto(m.BASE + "/trending-weight-tracker" + url); await sleep(2600);
+        if (act) await act(p);
+        const tag = what + " at " + w + "x" + h;
+        const sw = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+        ok(sw[0] <= sw[1], tag + ": no sideways scroll (scrollWidth " + sw[0] + " <= " + sw[1] + ")");
+        const cut = await clipped(p);
+        ok(!cut.length, tag + ": no text cut off by its box" + (cut.length ? " (" + cut.slice(0, 5).join(" | ") + ")" : ""));
+        if (REFLOW_DIR) { require("fs").mkdirSync(REFLOW_DIR, { recursive: true }); await p.screenshot({ path: require("path").join(REFLOW_DIR, what.replace(/\s+/g, "-") + "-" + w + "x" + h + ".png"), fullPage: true }); }
+        await m.ctx.close();
+      });
+    }
+  }
+  console.log("26. The selected range and unit (W11, pending A3d): the selected state's edge is >= 3:1 against what is around it");
+  // WCAG 1.4.11: what marks the selected button must stand out at >= 3:1 from the track or card behind it. Measured: the
+  // selected button's visible edge (an inset box-shadow ring, else its border when it has one, else its fill) against
+  // the first opaque background behind the button. Member Weight tab, the landing's example chart, the local unit toggle.
+  const selEdge = (p, sel) => p.$eval(sel, (e) => {
+    const cs = getComputedStyle(e), ring = (cs.boxShadow.match(/^(rgba?\([^)]*\)) 0px 0px 0px [\d.]+px inset$/) || [])[1];
+    const edge = ring || (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" ? cs.borderTopColor : cs.backgroundColor);
+    let bg = "rgb(255, 255, 255)";
+    for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+    return { edge, bg, fill: cs.backgroundColor, text: cs.color };
+  });
+  // its own colour maths, so this A3d section stands without section 20 (A3a)
+  const hex26 = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const lum26 = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const cr26 = (a, b) => { const x = lum26(a), y = lum26(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const selOk = async (p, sel, what) => {
+    const x = await selEdge(p, sel), e = hex26(x.edge), g = hex26(x.bg), r = cr26(e, g);
+    ok(r >= 3 && hex26(x.fill) === "#bcb2f6" && hex26(x.text) === "#1d1b2e", what + ": Starlight Lavender with Midnight Ink text, its edge " + e + " on " + g + " at " + r.toFixed(2) + ":1 (>= 3:1)");
+  };
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, the selected range (was a white pill on #e7e8f6, 1.22:1)");
+    await p.click("html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']"); await sleep(400);
+    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, another range picked");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, ".wt-trend .wt-ranges button[aria-pressed='true']", "local mode, the selected range (was a Lavender border on white, 1.94:1)");
+    await openLocalLog(p);
+    await selOk(p, ".wt-unitseg button[aria-pressed='true']", "local mode, the selected unit (was a Lavender fill beside white, 1.94:1)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, ".wt-example .wt-ranges button[aria-pressed='true']", "signed-out landing, the selected range");
+    await m.ctx.close();
+  });
+
+  console.log("27. The Skip confirmation's remove button (W7): its look comes from a class, not an inline style");
+  await step(async () => {
+    const local = [{ date: day(3), weight: 210, unit: "lb", note: "", tags: [], edited: new Date().toISOString() }];
+    const m = await member(b, { seed: "empty", local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]", { timeout: 3000 }).catch(() => {}); await sleep(500);
+    const st = await p.$eval(".mb-import [data-act=local-remove]", (e) => { const c = getComputedStyle(e); return { inline: e.getAttribute("style"), cls: e.className, bg: c.backgroundColor, sh: c.boxShadow }; }).catch(() => null);
+    ok(st && st.inline === null && /\bwt-btn-danger\b/.test(st.cls), "the remove button has no inline style and the class wt-btn-danger (" + JSON.stringify(st) + ")");
+    ok(st && st.bg === "rgb(253, 236, 238)" && /rgb\(239, 179, 187\) 0px 4px 0px/.test(st.sh), "it keeps the soft error fill #fdecee and its #efb3bb lip (" + (st && st.bg) + ", " + (st && st.sh) + ")");
+    if (process.env.SHOT_DIR) await p.locator(".mb-import").screenshot({ path: require("path").join(process.env.SHOT_DIR, "w7-skip-confirm-390.png") });
+    ok(!m.errors.length, "Skip confirmation: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 
