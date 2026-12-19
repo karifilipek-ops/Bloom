@@ -16,7 +16,10 @@ import { projectConfig } from "./_lib/env.mjs";
 import { secretMatches } from "./_lib/habits.mjs";
 import { opsRpc, tokenBucket, json } from "./_lib/ops.mjs";
 
-const allow = tokenBucket(30, 60);
+// Per-instance limits: one bucket for requests without a valid bearer (a wrong bearer counts here), and one for the
+// monitor, used only once the bearer has matched.
+const allowAnon = tokenBucket(30, 60);
+const allowMonitor = tokenBucket(30, 60);
 
 // Overridable in tests. Habits' module is optional: a failed import means "not installed", never an error.
 export const deps = { loadHabitsHealth: () => import("./_lib/habits-health.mjs") };
@@ -39,7 +42,7 @@ export async function GET(request) {
   const authed = !!m && secretMatches(m[1].trim(), process.env.OPS_HEALTH_SECRET || "");
 
   if (url.searchParams.get("simulate") === "fail") return json(503, authed ? { ok: false, reasons: ["simulated"] } : { ok: false });
-  if (!allow()) return json(429, { ok: false }, { "retry-after": "30" });
+  if (!(authed ? allowMonitor() : allowAnon())) return json(429, { ok: false }, { "retry-after": "30" });
 
   const c = projectConfig();
   const reasons = [];
