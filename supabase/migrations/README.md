@@ -32,6 +32,7 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261220000800 | 20261220000800_habits_xp_rewards.sql | H7 | XP for weight, measurements, profile and first result (policy 2): triggers only, nothing stored outside the Habits mode |
 | 20261220000900 | 20261220000900_habits_ops.sql | H7 (H6, H11) | habit_ops_status (reads the marker), habit_launch_stats, and last the closing grants for every habit_ function |
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
+| 20261220001200 | 20261220001200_anon_sequences.sql | X5b | Tightens default privileges on public sequences |
 
 A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.

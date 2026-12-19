@@ -219,7 +219,10 @@ section("(4) verify_production.sql on the production-only build", () => {
   const faults = [
     ["alter table public.weight_log disable row level security", /^rls: every public table/],
     ["create policy t_anon on public.profiles for select to anon using (true)", /^rls: no public policy applies to anon/],
-    ["grant select on public.saved_results to anon", /^grants: anon has no table privileges/],
+    ["grant select on public.saved_results to anon", /^grants: anon has no table/],
+    ["grant select (calculator) on public.saved_results to anon", /^grants: anon has no table/],
+    ["grant update (display_name) on public.profiles to anon", /^grants: anon has no table/],
+    ["create sequence public.t_fault_seq; grant usage on sequence public.t_fault_seq to anon", /^grants: anon has no table/],
     ["grant execute on function public.habit_today_for(uuid) to anon", /^grants: anon EXECUTE/],
     ["grant execute on function public.habit_cleanup() to authenticated", /^authenticated can call only the client_functions list$/],
     ["revoke execute on function public.habit_create(jsonb) from authenticated", /^grants: every client_functions entry exists/],

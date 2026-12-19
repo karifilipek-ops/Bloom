@@ -314,9 +314,18 @@ rows("check", platform, ok, detail, n) as (
     coalesce('anon or public policies: ' || string_agg(t || ' "' || p || '"', ', ' order by t collate "C", p collate "C"), 'none'), 811
   from pol where s = 'public' and roles && array['anon', 'public']::name[]
   union all
-  select 'grants: anon has no table privileges in public', false, count(*) = 0,
-    coalesce('anon may use: ' || string_agg(t, ', ' order by t collate "C"), 'none'), 812
-  from pub_tables where has_table_privilege('anon', oid, 'select,insert,update,delete,truncate,references,trigger')
+  -- table privileges, column-level grants (has_any_column_privilege) and sequence privileges, all in schema public
+  select 'grants: anon has no table, column or sequence privileges in public', false, count(*) = 0,
+    coalesce('anon may use: ' || string_agg(what, ', ' order by what collate "C"), 'none'), 812
+  from (
+    select 'table ' || t as what from pub_tables where has_table_privilege('anon', oid, 'select,insert,update,delete,truncate,references,trigger')
+    union all
+    select 'columns of ' || t from pub_tables
+     where not has_table_privilege('anon', oid, 'select,insert,update,references') and has_any_column_privilege('anon', oid, 'select,insert,update,references')
+    union all
+    select 'sequence ' || c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public' and case when c.relkind = 'S' then has_sequence_privilege('anon', c.oid, 'usage,select,update') else false end
+  ) g
   union all
   -- decision: anon may call exactly habit_status() (the anon_functions list); any other anon EXECUTE is a failure
   select 'grants: anon EXECUTE set equals the anon_functions list', false,

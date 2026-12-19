@@ -17,7 +17,7 @@ every function in public and bm_private pins search_path|f|t
 authenticated can call only the client_functions list|f|t
 rls: every public table has row level security|f|t
 rls: no public policy applies to anon|f|t
-grants: anon has no table privileges in public|f|t
+grants: anon has no table, column or sequence privileges in public|f|t
 grants: anon EXECUTE set equals the anon_functions list|f|t
 grants: every client_functions entry exists and authenticated may call it|f|t
 ops entry point: public.habit_ops_status|f|t

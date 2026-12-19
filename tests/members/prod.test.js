@@ -112,7 +112,7 @@ async function main() {
     const bad = verify(DB).filter((r) => r[1] === "f" && r[2] === "f").map((r) => r[0]).sort();
     report(JSON.stringify(bad) === JSON.stringify(["anon has no access to profiles", "authenticated can call only the client_functions list", "delete_my_account callable by authenticated, not by anon",
       "every function in public and bm_private pins search_path", "rls on weight_log", "trigger bm_20_saved_results_cap enabled on saved_results",
-      "grants: anon EXECUTE set equals the anon_functions list", "grants: anon has no table privileges in public", "rls: every public table has row level security"].sort()),
+      "grants: anon EXECUTE set equals the anon_functions list", "grants: anon has no table, column or sequence privileges in public", "rls: every public table has row level security"].sort()),
       "verify_production.sql flags each broken protection: " + bad.join("; "));
   } catch (e) { report(false, "production build: " + String(e.stderr || e.message).slice(0, 600)); }
 

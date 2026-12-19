@@ -8,7 +8,7 @@
 -- An existing project must be marked 'staging' first (supabase/staging/README.md); only a brand-new, empty project
 -- is marked here.
 --
--- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000200_consent.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 010_staging_gate.sql
+-- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000200_consent.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 20261220001200_anon_sequences.sql, 010_staging_gate.sql
 -- ============================================================================================================
 do $guard$
 begin
@@ -3587,6 +3587,15 @@ comment on function public.delete_my_account() is
 
 revoke all on function public.delete_my_account() from public, anon, authenticated, service_role;
 grant execute on function public.delete_my_account() to authenticated;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220001200_anon_sequences.sql
+-- ============================================================================================================
+-- tighten default privileges on public sequences
+
+revoke all on all sequences in schema public from public, anon;
+alter default privileges in schema public revoke all on sequences from public, anon;
 
 
 -- ============================================================================================================
