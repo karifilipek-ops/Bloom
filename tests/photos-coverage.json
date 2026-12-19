@@ -4655,7 +4655,11 @@
       },
       {
         "suite": "photos-usage",
-        "name": "files at 85%, dates at 50%: 'You’re using 8,500 of 10,000 photo files.'"
+        "name": "files at 85%, dates at 50%: on load, with no upload: 'You’re using 8,500 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 86% when the upload asks: 'You’re using 4.3 GB of 5 GB of photo storage.'"
       }
     ],
     "F12.9": [
