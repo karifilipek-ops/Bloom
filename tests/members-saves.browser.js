@@ -400,4 +400,50 @@ async function p5() {
     ok(rows && rows.length === 50 && rows[0].client_id === "c-q1" && toastTxt === "Only your latest 50 unsaved results are kept on this device.", "queue overflow: 50 kept, the oldest dropped, and the toast says so (" + (rows && rows.length) + ", '" + toastTxt + "')");
     await b.close();
   }
+  // 9. The signed-in code (assets/js/auth-member.js, loaded by auth.js): a signed-out visitor never asks for it; once a
+  // session exists it is fetched once; BMAuth.signOut and beforeSignOut called before it arrives wait for it; and when it
+  // can't load, signing out still removes the session while the held-back save stays on this device
+  const MEMBER_JS = /\/assets\/js\/auth-member\.js/;
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
+    const got = []; p.on("request", (r) => { if (MEMBER_JS.test(r.url())) got.push(r.url()); });
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(1200);
+    const sheet = !!(await p.$("dialog.mb-sheet[open]"));
+    await p.goto(m.BASE + "/"); await sleep(1500);
+    ok(sheet && got.length === 0 && await p.evaluate(() => !window.BMAuthMember && !window.BMAuth.user()),
+      "auth-member.js: a signed-out visitor never requests it (a calculator with Save and its sign-in sheet, then home: " + got.length + " requests)");
+    ok(!m.errors.length, "auth-member.js signed out: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    const got = []; p.on("request", (r) => { if (MEMBER_JS.test(r.url())) got.push(r.url()); });
+    await p.route("**/assets/js/auth-member.js*", async (r) => { await sleep(3000); await r.continue(); });
+    await p.goto(m.BASE + "/protein-calculator-1/", { waitUntil: "domcontentloaded" });   // its load event waits for the held-back file
+    await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {});
+    const early = await p.evaluate(() => !window.BMAuthMember);
+    const r = await p.evaluate((tk) => { window.__hook = 0; BMAuth.beforeSignOut(() => { window.__hook++; });
+      return BMAuth.signOut().then((x) => ({ x, hook: window.__hook, loaded: typeof window.BMAuthMember === "function", token: !!localStorage.getItem(tk), user: !!BMAuth.user() })); }, TOKEN);
+    ok(got.length === 1 && early, "auth-member.js: requested once a session exists, while signed in (" + got.length + " request, not yet in when signOut was called: " + early + ")");
+    ok(r.x && r.x.ok === true && r.hook === 1 && r.loaded && !r.token && !r.user, "BMAuth.signOut called before auth-member.js arrived: waits for it, runs the hook added early, signs out (" + JSON.stringify(r) + ")");
+    await p.reload(); await sleep(1500);
+    ok(got.length === 1, "auth-member.js: signed out again, the next page doesn't request it (" + got.length + " in all)");
+    ok(!m.errors.length, "auth-member.js signed in: no page errors " + m.errors.join("; "));
+    await b.close();
+  }
+  {
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    await m.ctx.addInitScript(() => { window.__reports = []; window.BMReport = (n, d) => { window.__reports.push([n, d]); }; });
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1200);
+    await p.evaluate(([k, row]) => localStorage.setItem(k, JSON.stringify([row])), [QK, blockedRow("c-keep", "limit")]);
+    await p.route("**/assets/js/auth-member.js*", (r) => r.abort("internetdisconnected"));
+    await p.reload();
+    await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {}); await sleep(1200);
+    const r = await p.evaluate((tk) => BMAuth.signOut().then((x) => ({ x, token: !!localStorage.getItem(tk), user: !!BMAuth.user() })), TOKEN);
+    const rows = await q(p), reps = (await p.evaluate(() => window.__reports)).filter((x) => x[0] === "auth_member");
+    ok(r.x && r.x.ok === true && !r.token && !r.user, "auth-member.js can't load: signing out still removes the session (" + JSON.stringify(r) + ")");
+    ok(rows && rows.length === 1 && rows[0].client_id === "c-keep" && rows[0].blocked === "limit", "auth-member.js can't load: the held-back save stays on this device (" + JSON.stringify(rows && rows.map((x) => x.client_id)) + ")");
+    ok(reps.length === 1 && reps[0][1] && reps[0][1].stage === "load", "auth-member.js can't load: one BMReport('auth_member', { stage: 'load' }) for the page (" + JSON.stringify(reps) + ")");
+    await b.close();
+  }
 }

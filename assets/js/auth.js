@@ -178,7 +178,7 @@
     var was = user;
     authKnown = true;
     user = session && session.user ? session.user : null;
-    if (user) signingIn = false;
+    if (user) { signingIn = false; member().catch(function () {}); }   // the signed-in code, once (see member())
     if (was && (!user || user.id !== was.id)) leaveWeight();   // their weigh-in never stays for the next person
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
@@ -195,9 +195,14 @@
           memberState = m.member ? "member" : m.error ? "unknown" : "not";
           if (!m.member) { refreshCards(); return; }
           fillWeight(signedAs);
-          if (fresh || unblockDue(signedAs)) { set(UNBLOCK_KEY + signedAs, String(Date.now())); clearBlocked(signedAs, "all"); }
-          upload().catch(function () {});                // kept on this device; the card says so
-          pendingDeletes().forEach(removeSaved);
+          member().then(function (m) {
+            if (!user || user.id !== signedAs) return;
+            if (fresh || m.unblockDue(signedAs)) { set(UNBLOCK_KEY + signedAs, String(Date.now())); m.clearBlocked(signedAs, "all"); }
+          }, function () {}).then(function () {          // without auth-member.js, held-back saves simply stay held back
+            if (!user || user.id !== signedAs) return;
+            upload().catch(function () {});              // kept on this device; the card says so
+            pendingDeletes().forEach(removeSaved);
+          });
         });
         // this browser's weigh-ins are never sent from here: only the Weight tab's Add (importWeighins) sends them
       }
@@ -276,7 +281,7 @@
     return consentRetry(function () { return uploadOnce(extra); }, { auto: !extra, quiet: true, before: function () {
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
     } }).catch(function (e) {
-      if (uid && (isConsentError(e) || (e && e.consentDeclined))) { block(ids, "consent", uid, extra); setTimeout(refreshCards, 0); }
+      if (uid && (isConsentError(e) || (e && e.consentDeclined))) member().then(function (m) { m.block(ids, "consent", uid, extra); }, function () {}).then(function () { setTimeout(refreshCards, 0); });
       throw e;
     });
   }
@@ -302,14 +307,18 @@
     // Resolves { ok: rows saved, err, rest: rows not saved }.
     uploading = client().then(function (c) {
       return put(c, rows).then(function () { return { ok: rows, err: null, rest: [] }; }, function (err) {
-        if (rows.length < 2 || refusal(err) !== "limit") return { ok: [], err: err, rest: rows };
-        var ok = [];
-        function next(i) {
-          if (i >= rows.length) return { ok: ok, err: null, rest: [] };
-          return put(c, [rows[i]]).then(function () { ok.push(rows[i]); return next(i + 1); },
-            function (e) { return { ok: ok, err: e, rest: rows.slice(i) }; });
-        }
-        return next(0);
+        var whole = { ok: [], err: err, rest: rows };
+        if (rows.length < 2) return whole;
+        return refusalOf(err).then(function (why) {
+          if (why !== "limit") return whole;
+          var ok = [];
+          function next(i) {
+            if (i >= rows.length) return { ok: ok, err: null, rest: [] };
+            return put(c, [rows[i]]).then(function () { ok.push(rows[i]); return next(i + 1); },
+              function (e) { return { ok: ok, err: e, rest: rows.slice(i) }; });
+          }
+          return next(0);
+        });
       });
     }, function (err) { return { ok: [], err: err, rest: rows }; }).then(function (res) {
       var sent = res.ok.map(function (r) { return r.client_id; });
@@ -329,16 +338,17 @@
       if (!res.err) return { saved: sent.length };
       var err = res.err, rest = res.rest.map(function (r) { return r.client_id; });
       // a refusal the queue holds back (limit; consent: upload() asks again, and holds them back after Not now) is not an error
-      var why = refusal(err);
-      if (!why) {
-        window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
-        rest.forEach(function (id) { failed[id] = true; });
-      }
-      setTimeout(refreshCards, 0);
-      // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
-      if (extra && rest.indexOf(extra.client_id) >= 0 && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
-      if (why === "limit") block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
-      throw err;
+      return refusalOf(err).then(function (why) {
+        if (!why) {
+          window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
+          rest.forEach(function (id) { failed[id] = true; });
+        }
+        setTimeout(refreshCards, 0);
+        // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
+        if (extra && rest.indexOf(extra.client_id) >= 0 && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
+        if (why === "limit") M.block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
+        throw err;
+      });
     }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
     return uploading;
   }
@@ -413,69 +423,46 @@
       (url ? ' <a class="mb-link" href="' + esc(url) + '" target="_blank" rel="noopener">Health data policy</a>' : "") + "</p>";
   }
 
-  // ---------- saves the database refused: the saved-results cap, or no OK to store health info yet ----------
-  function refusal(err) {                              // "limit" | "consent" | null (any other error: retried as before)
-    var kind = null;
-    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(err) : null; } catch (e) {}
-    var text = String((err && err.message) || "") + " " + String((err && err.hint) || "");
-    if (kind === "consent" || (!kind && /consent_required/.test(text))) return "consent";
-    if (/saved_results_limit/.test(text)) return "limit";
-    return null;
+  // ---------- the signed-in code: assets/js/auth-member.js (refused saves, signing out) ----------
+  // Fetched once a session exists, or first by whatever needs it (signOut, unblockQueue, a refused save); signed-out
+  // visitors never download it. If it can't load nothing is lost: the queue stays (a refused save is kept and retried
+  // like any failed one) and signOut still removes the session (endSession). One report per page; a later call retries.
+  var MEMBER_JS = "/assets/js/auth-member.js", M = null, memberP = null, memberReported = false;
+  function member() {
+    if (memberP) return memberP;
+    memberP = new Promise(function (res, rej) {
+      if (window.BMAuthMember) return res();
+      var old = document.querySelector("script[data-bm-auth-member]");
+      if (old) old.parentNode.removeChild(old);
+      var s = document.createElement("script");
+      s.src = MEMBER_JS; s.async = true; s.setAttribute("data-bm-auth-member", "1");
+      s.onload = function () { if (window.BMAuthMember) res(); else rej(new Error("auth-member")); };
+      s.onerror = function () { rej(new Error("auth-member")); };
+      document.head.appendChild(s);
+    }).then(function () {
+      M = window.BMAuthMember({ get: get, set: set, del: del, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
+        uploadOnce: uploadOnce, signinMod: signinMod, cards: function () { return cards; }, user: function () { return user; }, hooks: signOutHooks,
+        endSession: endSession, leaveWeight: leaveWeight, signedOut: signedOut, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY,
+        UNBLOCK_EVERY: UNBLOCK_EVERY, RESUME_KEY: RESUME_KEY, DEL_KEY: DEL_KEY, TOKEN_KEY: TOKEN_KEY, SAVE_COPY: SAVE_COPY });
+      // saves held back before it arrived: the cards and History say so now
+      if (cards.some(function (c) { return c.isConnected && M.blockedOf(c.dataset.cid); })) refreshCards();
+      var b = M.blockedCounts(); if (b.limit || b.consent) emit("bm:queue-change", {});
+      return M;
+    }, function (e) {
+      memberP = null;
+      if (!memberReported) { memberReported = true; try { if (window.BMReport) window.BMReport("auth_member", { stage: "load" }); } catch (x) {} }
+      throw e;
+    });
+    return memberP;
   }
-  var limitSaid = false, consentAsked = false;
-  function block(ids, why, uid, extra) {
-    var q = queue(), n = 0;
-    q.forEach(function (x) { if (ids.indexOf(x.client_id) >= 0) { x.blocked = why; if (!x.owner) x.owner = uid; n++; } });
-    if (n) set(QUEUE_KEY, JSON.stringify(q));
-    set(UNBLOCK_KEY + uid, String(Date.now()));        // the 24-hour retry counts from this try
-    emit("bm:queue-change", {});
-    if (why === "consent") return;                     // upload() has asked already (consentRetry); the card says it
-    var onCard = extra && cards.some(function (c) { return c.isConnected && c.dataset.cid === extra.client_id; });
-    if (!limitSaid && !onCard) toast(SAVE_COPY.limit); // once per page; a card says it in place
-    limitSaid = true;
-  }
-  function blockedOf(cid) { var r = queue().filter(function (x) { return x.client_id === cid; })[0]; return r && r.blocked || null; }
-  // X6's health consent sheet (BMAuth.healthConsent), at most once per page unless asked again from a button.
-  function askConsent(again) {
-    var A = window.BMAuth;
-    refreshCards();
-    if (!A || typeof A.healthConsent !== "function" || (consentAsked && !again)) return Promise.resolve(false);
-    consentAsked = true;
-    return Promise.resolve().then(function () { return A.healthConsent(again ? { again: true } : undefined); }).then(function (ok) {
-      if (ok) return unblockQueue("consent").then(function () { return true; });
-      refreshCards(); return false;
-    }, function () { return false; });
+  function refusalOf(err) { return member().then(function (m) { return m.refusal(err); }, function () { return null; }); }
+  function blockedOf(cid) { return M ? M.blockedOf(cid) : null; }
+  function unblockQueue(reason) {                      // see auth-member.js
+    if (!user || HABITS) return Promise.resolve({ saved: 0 });
+    return member().then(function (m) { return m.unblockQueue(reason); }, function () { return { saved: 0 }; });
   }
   document.addEventListener("bm:consent-given", function () { unblockQueue("consent"); });
   document.addEventListener("bm:health-consent", function (e) { if (e.detail && e.detail.on) unblockQueue("consent"); });   // X6's I agree
-  // unblockQueue(reason): clears blocked: reason ("limit", "consent", or "all") on this account's pending saves and
-  // uploads once; a repeated refusal marks them again (no loop). Called when: a saved result is deleted in History
-  // (limit); Profile reads fewer than 1,000 saved results (limit); bm:consent-given (consent); every new sign-in
-  // (all); and on page load at most once every 24 hours, by UNBLOCK_KEY + uid (all).
-  function clearBlocked(uid, reason) {
-    var q = queue(), n = 0;
-    q.forEach(function (x) { if (x.blocked && x.owner === uid && (reason === "all" || x.blocked === reason)) { delete x.blocked; n++; } });
-    if (n) { set(QUEUE_KEY, JSON.stringify(q)); emit("bm:queue-change", {}); }
-    return n;
-  }
-  function unblockQueue(reason) {
-    if (!user || HABITS) return Promise.resolve({ saved: 0 });
-    if (!clearBlocked(user.id, reason || "all")) return Promise.resolve({ saved: 0 });
-    refreshCards();
-    return upload().catch(function () { return { saved: 0 }; });
-  }
-  function unblockDue(uid) {                           // the once-a-day retry (space freed or consent given elsewhere)
-    if (!queue().some(function (x) { return x.blocked && x.owner === uid; })) return false;
-    var at = +get(UNBLOCK_KEY + uid) || 0, now = Date.now();
-    if (now - at < UNBLOCK_EVERY && at < now + UNBLOCK_EVERY) return false;
-    set(UNBLOCK_KEY + uid, String(now));
-    return true;
-  }
-  function blockedCounts() {                           // for History: this account's blocked saves on this device
-    var out = { limit: 0, consent: 0 };
-    if (user) queue().forEach(function (x) { if (x.blocked && x.owner === user.id && out[x.blocked] != null) out[x.blocked]++; });
-    return out;
-  }
 
   // ---------- reading a calculation off the page ----------
   function snapshot() {
@@ -547,7 +534,7 @@
         if (!b) return;
         e.preventDefault();                               // the card sits inside the calculator <form>
         if (b.dataset.act === "save") save(card);
-        if (b.dataset.act === "consent") askConsent(true);
+        if (b.dataset.act === "consent") member().then(function (m) { return m.askConsent(true); }).catch(function () {});
         if (b.dataset.act === "recheck" && user && window.BMMembers && window.BMAuth) {   // ask again, then upload if it says member
           b.disabled = true;
           window.BMMembers.memberAllowed(window.BMAuth, true).then(function (m) {
@@ -951,7 +938,7 @@
         if (!b) return;
         if (b.dataset.act === "out") {
           acct.open(false);
-          signOutSafely().then(function (r) { if (r && r.ok) toast(SIGNED_OUT); else if (r && !r.cancelled) toast(SIGN_OUT_FAILED); });
+          signOut().then(function (r) { if (r && r.ok) toast(SIGNED_OUT); else if (r && !r.cancelled) toast(SIGN_OUT_FAILED); });
         }
       });
     }
@@ -1118,88 +1105,36 @@
   if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); emit("bm:auth-change", {}); });
   if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
 
-  // ---------- signing out, and what this browser keeps afterwards ----------
-  // signOutSafely(opts): Habits' own before-sign-out step (its push device), then every A.beforeSignOut(fn) hook in
-  // order (a hook resolving {cancel: true} stops here: nothing changes). Then this device's session only (scope
-  // 'local'); if Supabase can't be reached, the session is removed from this browser anyway. Then everything of this
-  // account in this browser (clearUserLocal, clearHabitsLocal). Signed-out weigh-ins kept on this device
-  // (bm.weighins, bm.weightSettings) stay. {skipHooks: true}: after deleting the account, when there is nothing to ask.
-  // Resolves {ok: true} once no session is left in this browser; {ok: false} when it is still there (nothing claims
-  // the person signed out, and the page stays signed in); {ok: false, cancelled: true} when a hook stopped it.
+  // ---------- signing out (auth-member.js's signOutSafely; see its comment) ----------
+  // A.beforeSignOut(fn) hooks wait here, in order, until it runs them.
   var signOutHooks = [];
   var SIGNED_OUT = "Signed out on this device.", SIGN_OUT_FAILED = "Couldn't sign out. Try again.";   // the menu and Settings
   function beforeSignOut(fn) { if (typeof fn === "function") signOutHooks.push(fn); }
-  // Saves of this account still on this device (blocked ones too): try to upload them, then ask before signing out,
-  // since signing out removes them. 'Stay signed in' (or closing the sheet) cancels the sign-out.
-  beforeSignOut(function pendingSaves() {
-    if (!user || HABITS) return null;
-    var uid = user.id, mine = function () { return queue().filter(function (x) { return x.owner === uid; }).length; };
-    if (!mine()) return null;
-    return Promise.race([uploadOnce().catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
-      var n = mine();
-      return n ? confirmSignOut(n) : null;
-    });
-  });
-  function confirmSignOut(n) {                         // 'Stay signed in' / 'Sign out anyway' (assets/js/signin.js draws it)
-    var msg = (n === 1 ? "1 result hasn\u2019t" : n + " results haven\u2019t") + " reached your profile yet. Signing out removes " + (n === 1 ? "it" : "them") + " from this device.";
-    var ask = function () { return window.confirm(msg) ? null : { cancel: true }; };
-    if (!window.BMMembers || !window.BMMembers.sheet) return ask();
-    return signinMod().then(function (s) { return s.confirmSignOut(msg); }, ask);
+  // This device's session only (scope 'local'), removed from this browser even if Supabase can't be reached.
+  // Resolves true once no session is left in this browser.
+  function endSession() {
+    return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
+      .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
+      .then(function (err) {
+        // the session first: only once it is gone from this browser is anything else of the account cleared
+        del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
+        var stuck = !!get(TOKEN_KEY);
+        // one report: 'failed' when the session is still here, 'fallback' when the server call failed but it is gone
+        if ((err || stuck) && window.BMReport) { try { window.BMReport("signout", { stage: stuck ? "failed" : "fallback", status: (err && err.status) || 0 }); } catch (e) {} }
+        return !stuck;
+      });
   }
-  function clearUserLocal(uid) {
-    if (uid) {
-      var q = queue(), keep = q.filter(function (x) { return x.owner !== uid; });
-      if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
-      del("bm.unblockAt." + uid);
-      try { sessionStorage.removeItem("bm.charDraft." + uid); } catch (e) {}   // the character editor's unsaved draft
-    }
-    del(RESUME_KEY); del(DEL_KEY);
-    del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
+  function signedOut() {
+    var was = user; user = null;
+    if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
   }
-  // Habits keeps a draft, the last view, its push installation and a "may use Habits" note per account: none of it
-  // stays after sign-out or deletion, on any page, and this browser's push subscription for Habits ends.
-  function clearHabitsLocal() {
-    [localStorage, sessionStorage].forEach(function (st) {
-      try {
-        for (var i = st.length - 1; i >= 0; i--) {
-          var k = st.key(i);
-          if (k && (st === localStorage ? k.indexOf("bm.habits") === 0 : k.indexOf("bm.habitsOk.") === 0)) st.removeItem(k);
-        }
-      } catch (e) {}
-    });
-    try {
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-        navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; })
-          .then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {});
-      }
-    } catch (e) {}
-  }
-  function signOutSafely(opts) {
-    opts = opts || {};
-    var uid = user ? user.id : null;
-    var steps = opts.skipHooks ? [] : [function () { return window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : null; }].concat(signOutHooks);
-    var chain = Promise.resolve(null);
-    steps.forEach(function (fn) {
-      chain = chain.then(function (r) { return r && r.cancel ? r : Promise.resolve().then(fn).then(function (x) { return x && x.cancel ? x : null; }, function () { return null; }); });
-    });
-    return chain.then(function (r) {
-      if (r && r.cancel) return { ok: false, cancelled: true };
-      return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
-        .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
-        .then(function (err) {
-          // the session first: only once it is gone from this browser is anything else of the account cleared
-          del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
-          var stuck = !!get(TOKEN_KEY);
-          // one report: 'failed' when the session is still here, 'fallback' when the server call failed but it is gone
-          if ((err || stuck) && window.BMReport) { try { window.BMReport("signout", { stage: stuck ? "failed" : "fallback", status: (err && err.status) || 0 }); } catch (e) {} }
-          if (stuck) return { ok: false };                // the session is still in this browser: still signed in, and said so; nothing cleared
-          leaveWeight();
-          clearUserLocal(uid);
-          clearHabitsLocal();
-          var was = user; user = null;
-          if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
-          return { ok: true };
-        });
+  function signOut(opts) {
+    return member().then(function (m) { return m.signOutSafely(opts); }, function () {
+      return endSession().then(function (gone) {
+        if (!gone) return { ok: false };
+        leaveWeight(); signedOut();
+        return { ok: true };
+      });
     });
   }
 
@@ -1261,13 +1196,15 @@
     copyLink: copyLink,
     toast: toast,
     networkCopy: SI.network,                             // P1's approved network line, for other screens' failures
-    signOut: signOutSafely,                              // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
-    signOutSafely: signOutSafely,
+    signOut: signOut,                                    // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
+    signOutSafely: signOut,
     beforeSignOut: beforeSignOut,
-    clearUserLocal: clearUserLocal,
-    clearHabitsLocal: clearHabitsLocal,
+    clearUserLocal: function (uid) {                     // without auth-member.js, at least the session goes
+      return member().then(function (m) { m.clearUserLocal(uid); }, function () { del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier"); });
+    },
+    clearHabitsLocal: function () { return member().then(function (m) { m.clearHabitsLocal(); }, function () {}); },
     unblockQueue: unblockQueue,                          // retry saves held back by the cap or for consent (see its comment)
-    blocked: blockedCounts,                              // { limit, consent }: this account's held-back saves on this device
+    blocked: function () { return M ? M.blockedCounts() : { limit: 0, consent: 0 }; },   // { limit, consent }: this account's held-back saves on this device (bm:queue-change once known)
     habits: HABITS,
     staging: STAGING,                                    // the test site, on the staging database
     photos: PHOTOS,                                      // progress photos and measurements are on for this site
