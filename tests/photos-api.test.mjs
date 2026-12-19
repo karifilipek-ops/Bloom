@@ -11,15 +11,18 @@ const TOKENS = { [TOK_A]: A, [TOK_B]: B };
 const { generateKeyPairSync, createHmac, sign: signWith } = await import("node:crypto");
 const KID = "kid-project-1", JWT_SECRET = "jwt-secret-for-tests-only-32-chars-long!";
 const EC = generateKeyPairSync("ec", { namedCurve: "P-256" }), FORGER = generateKeyPairSync("ec", { namedCurve: "P-256" });
-const JWKS = [Object.assign(EC.publicKey.export({ format: "jwk" }), { kid: KID, alg: "ES256", use: "sig" })];
+const RSA = generateKeyPairSync("rsa", { modulusLength: 2048 }), KID_RSA = "kid-project-rsa";
+const JWKS = [Object.assign(EC.publicKey.export({ format: "jwk" }), { kid: KID, alg: "ES256", use: "sig" }),
+  Object.assign(RSA.publicKey.export({ format: "jwk" }), { kid: KID_RSA, alg: "RS256", use: "sig" })];
 const b64 = (o) => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url");
 function jwt(claims = {}, o = {}) {
   const now = Math.floor(Date.now() / 1000), alg = o.alg || "ES256";
-  const head = Object.assign({ alg, typ: "JWT" }, alg === "ES256" ? { kid: KID } : {}, o.head || {});
+  const head = Object.assign({ alg, typ: "JWT" }, alg === "ES256" ? { kid: KID } : alg === "RS256" ? { kid: KID_RSA } : {}, o.head || {});
   const body = Object.assign({ sub: A, aud: "authenticated", role: "authenticated", iss: URL0 + "/auth/v1", iat: now, exp: now + 3600 }, claims);
   const input = b64(head) + "." + b64(body);
   let sig = "";
   if (alg === "ES256") sig = signWith("sha256", Buffer.from(input), { key: (o.key || EC).privateKey, dsaEncoding: "ieee-p1363" }).toString("base64url");
+  else if (alg === "RS256") sig = signWith("sha256", Buffer.from(input), (o.key || RSA).privateKey).toString("base64url");
   else if (alg === "HS256" || alg === "HS512") sig = createHmac(alg === "HS256" ? "sha256" : "sha512", o.secret || JWT_SECRET).update(input).digest("base64url");
   else if (alg === "none") sig = o.sig || "";
   return input + "." + (sig || "x");
@@ -379,6 +382,42 @@ const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", 
   setEnv(LIVE); const p = project({ files: [...filesOf(A, 1), ...filesOf(B, 2)] });
   const [ra, rb] = await quiet(() => Promise.all([call(del, { token: TOK_A }), call(del, { token: TOK_B })]));
   ok(!ra.body.already && !rb.body.already && ra.body.removed === 1 && rb.body.removed === 2 && !p.users.size, "two different accounts at once: both really deleted (removed 1 and 2)");
+}
+
+console.log("7b. the local token check: more claims, RS256, and how often the signing keys are fetched again");
+{
+  const now = Math.floor(Date.now() / 1000);
+  for (const [what, claims, o, want] of [
+    ["nbf in the future (beyond the 30 s skew)", { nbf: now + 120 }, {}, 401],
+    ["iat in the future (beyond the 30 s skew)", { iat: now + 120 }, {}, 401],
+    ["a valid RS256 token", {}, { alg: "RS256" }, 200],
+    ["aud as an array containing 'authenticated' (kept: Auth may emit arrays)", { aud: ["authenticated", "other"] }, {}, 200],
+    ["aud as an array without 'authenticated'", { aud: ["anon", "other"] }, {}, 401],
+  ]) {
+    setEnv(LIVE); const p = project(); p.users.delete(A); jwtLib.clearJwksCache();
+    const r = await quiet(() => call(del, { token: tokenFor(claims, o) }));
+    ok(r.status === want && (want === 200 ? r.body.already === true && kinds(p).includes("lookup") : silent(p)),
+      what + ", Auth refuses it, admin lookup 404: " + want + (want === 200 ? " already:true" : "") + " (" + JSON.stringify(r.body) + ")");
+  }
+}
+{
+  // a token naming a kid the cached keys don't have makes the keys be fetched again, but at most once a minute
+  setEnv(LIVE); jwtLib.clearJwksCache();
+  const now0 = lib.deps.now; let shift = 0; lib.deps.now = () => Date.now() + shift;
+  const jwksCalls = (p) => kinds(p).filter((k) => k === "jwks").length;
+  let p = project(); p.users.delete(A);
+  await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-1" } }) }));
+  const first = jwksCalls(p);
+  p = project(); p.users.delete(A); shift = 5000;
+  const r2 = await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-2" } }) }));
+  ok(first === 2 && jwksCalls(p) === 0 && r2.status === 401, "two unknown-kid tokens within 60 s: one forced refetch (first " + first + " fetches incl. the initial load, then " + jwksCalls(p) + ")");
+  p = project(); p.users.delete(A); shift = 61000;
+  await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-3" } }) }));
+  ok(jwksCalls(p) === 1, "  after 60 s another unknown kid may refetch once (" + jwksCalls(p) + ")");
+  p = project(); p.users.delete(A); shift = 62000;
+  const r4 = await quiet(() => call(del, { token: tokenFor() }));
+  ok(r4.status === 200 && r4.body.already === true && jwksCalls(p) === 0, "  a known kid still verifies from the cache (" + JSON.stringify(r4.body) + ")");
+  lib.deps.now = now0;
 }
 
 console.log("8. logs: counts and codes only");

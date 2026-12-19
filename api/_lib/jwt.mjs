@@ -2,8 +2,10 @@
 // vouch for the token: account deletion asks it when GET /auth/v1/user refuses (the account may already be gone).
 //   verifyAccessToken(c, token) -> Promise<{ sub } | null>
 // Accepts only ES256 / RS256, checked against the project's public signing keys from <url>/auth/v1/.well-known/jwks.json
-// (matched by kid); no secret is needed or held. Any other alg ('none', HS256 and the rest) is refused before anything
-// else is looked at: a project still on the legacy shared secret simply gets no local check (the caller stays 401).
+// (matched by kid; a kid not in the cached keys refetches them, at most once a minute); no secret is needed or held.
+// Any other alg ('none', HS256 and the rest) is refused before anything else is looked at: a project still on the legacy
+// shared secret gets no local check here (account deletion then relies on Auth's own user_not_found answer).
+// aud may be a string or an array; it must contain 'authenticated'.
 // Then: exp in the future, nbf (if present) not ahead, aud 'authenticated', iss '<url>/auth/v1', role 'authenticated'
 // when present, sub a UUID. Returns null for anything else; the token itself is never logged.
 import { createPublicKey, verify as verifySig } from "node:crypto";
@@ -12,9 +14,11 @@ import { deps, isUuid } from "./habits.mjs";
 const ALGS = { ES256: "ec", RS256: "rsa" };
 const SKEW = 30;                                         // seconds of clock skew allowed on nbf and iat only (never on exp)
 const JWKS_TTL = 10 * 60 * 1000;
+const REFRESH_GAP = 60 * 1000;                           // a forced refetch (unknown kid) at most once a minute
 let jwks = { url: "", at: 0, keys: [] };
+let forced = { url: "", at: -Infinity };
 
-export function clearJwksCache() { jwks = { url: "", at: 0, keys: [] }; }
+export function clearJwksCache() { jwks = { url: "", at: 0, keys: [] }; forced = { url: "", at: -Infinity }; }
 
 function part(s) {
   try { return JSON.parse(Buffer.from(s, "base64url").toString("utf8")); } catch { return null; }
@@ -23,7 +27,12 @@ function b64url(s) { return /^[A-Za-z0-9_-]*$/.test(s); }
 
 async function keysFor(c, force) {
   const url = c.url + "/auth/v1/.well-known/jwks.json";
+  const cached = jwks.url === url ? jwks.keys : [];
   if (!force && jwks.url === url && deps.now() - jwks.at < JWKS_TTL) return jwks.keys;
+  if (force) {
+    if (forced.url === url && deps.now() - forced.at < REFRESH_GAP) return cached;
+    forced = { url, at: deps.now() };
+  }
   let r;
   try { r = await deps.fetch(url, { headers: { apikey: c.publishable } }); } catch { return []; }
   if (!r || !r.ok) return [];
