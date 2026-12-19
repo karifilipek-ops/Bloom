@@ -6,6 +6,8 @@
 //      that holds a member's sign-in and member shell; and each page stays within its budget against main (below).
 //   2. Where accounts can be on (localhost with a stand-in staging database): a member's first frame still has the
 //      member code in and the member chrome drawn (no flash), and a signed-out visitor's first frame doesn't wait for it.
+//      A returning member's home (opened again in the tab, or reloaded) shows at once, with no public fade-in; a
+//      signed-out visitor keeps the fade-in.
 // Run: python3 -m http.server 8765 (in the repo), then BASE=http://localhost:8765 node tests/page-weight.browser.js
 // MEASURE=1 prints each page's first-party requests and bytes on www.bodymath.io instead of checking anything.
 "use strict";
@@ -74,13 +76,22 @@ function returningMember() {
 }
 
 // The state of the page's first frame (its first requestAnimationFrame comes with the first rendering opportunity).
+// shown: main's children drawn above the fold, each with how visible it really is (its opacity times its ancestors':
+// html.loading hides <main> itself while the public fade waits). reveal: how many of main's children layout.js's
+// bloomShow animates in (counted at bloom:shown, which it fires once it has started them).
 function firstFrame() {
+  const seen = (el) => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= +getComputedStyle(e).opacity; return Math.round(o * 100) / 100; };
   requestAnimationFrame(() => {
     const css = document.querySelector('link[href="/assets/css/members.css"]'), tabs = document.querySelector("nav.mb-tabs"), foot = document.querySelector(".site-footer");
+    const shown = Array.from(document.querySelectorAll("main > *")).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && getComputedStyle(el).visibility !== "hidden"; })
+      .map((el) => ({ el: (typeof el.className === "string" && el.className.split(" ")[0]) || el.tagName.toLowerCase(), o: seen(el) }));
     window.__firstFrame = { t: performance.now(), css: !!(css && css.sheet), html: document.documentElement.className,
-      tabs: !!tabs && getComputedStyle(tabs).position === "fixed", footer: foot ? getComputedStyle(foot).display : null };
+      tabs: !!tabs && getComputedStyle(tabs).position === "fixed", footer: foot ? getComputedStyle(foot).display : null, shown,
+      nav: (performance.getEntriesByType("navigation")[0] || {}).type };
   });
+  document.addEventListener("bloom:shown", () => { window.__reveal = Array.from(document.querySelectorAll("main > *")).filter((el) => el.getAnimations().length > 0).length; }, { once: true });
 }
+const opacities = (ff) => JSON.stringify((ff.shown || []).map((x) => x.el + " " + x.o));
 async function frameAndSheet(page) {
   await page.waitForFunction(() => window.__firstFrame, null, { timeout: 15000 }).catch(() => {});
   return page.evaluate(() => {
@@ -125,14 +136,32 @@ async function frameAndSheet(page) {
       let s = await frameAndSheet(m.page);
       ok(s.ff.css && s.cssEnd !== null && s.ff.t >= s.cssEnd, `member, home: the first frame comes after members.css arrived and has it (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms)`);
       ok(/\bmb-on\b/.test(s.ff.html) && s.ff.tabs && s.ff.footer === "none", `member, home: the first frame already shows the member chrome (mb-on, the tab bar, no public footer: ${s.ff.html}, footer ${s.ff.footer})`);
+      // A returning member (this tab's member shell: mb-pre) gets no public fade-in: the brand, the hero and the tools are
+      // all there in the first frame, as when the page linked members.js ahead of layout.js (members.js's early() shows
+      // the page at once, and since layout.js loads it that call reaches layout.js's own bloomShow). Arriving from Profile
+      // the weight card grows in (bm.grow) instead; a reload, Back, or home opened again from a calculator has no grow.
+      const atOnce = (ff, nav) => /\bmb-pre\b/.test(ff.html || "") && ff.nav === nav && (ff.shown || []).length > 0 && ff.shown.every((x) => x.o === 1);
+      ok(atOnce(s.ff, "navigate"), `member, home from Profile in this tab: the first frame (mb-pre) shows main's content at once (${opacities(s.ff)})`);
       await sleep(1500);
       ok(await m.page.isVisible(".mb-mytools") && await m.page.isVisible("nav.mb-tabs"), "member, home: My tools and the tab bar once sign-in is known");
+      await m.page.reload({ waitUntil: "load" });
+      s = await frameAndSheet(m.page);
+      ok(atOnce(s.ff, "reload"), `member, home reloaded: the first frame (mb-pre) shows main's content at once, not fading in (${s.ff.nav}: ${opacities(s.ff)})`);
+      await sleep(1500);
       await m.page.goto(BASE + "/calorie-calculator-tdee/", { waitUntil: "load" });
       s = await frameAndSheet(m.page);
       ok(s.ff.css && s.ff.t >= s.cssEnd, `member, TDEE: the first frame has members.css (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms)`);
       await sleep(1500);
       await m.page.fill("#weight", "193"); await m.page.click("#form button[type=submit]"); await sleep(1500);
       ok(await m.page.isVisible(".bm-save.bm-beta"), "member, TDEE: the members beta Save card after Calculate");
+      await m.page.goBack({ waitUntil: "load" });
+      s = await frameAndSheet(m.page);
+      ok(atOnce(s.ff, "back_forward"), `member, home on Back from TDEE: the first frame (mb-pre) shows main's content at once, not fading in (${s.ff.nav}: ${opacities(s.ff)})`);
+      await sleep(1500);
+      await m.page.goto(BASE + "/calorie-calculator-tdee/", { waitUntil: "load" }); await sleep(1500);
+      await m.page.goto(BASE + "/", { waitUntil: "load" });
+      s = await frameAndSheet(m.page);
+      ok(atOnce(s.ff, "navigate"), `member, home opened again in this tab from TDEE: the first frame (mb-pre) shows main's content at once, not fading in (${opacities(s.ff)})`);
       ok(!m.errors.length, "member: no page errors" + (m.errors.length ? " (" + m.errors[0] + ")" : ""));
       await m.ctx.close();
     }
@@ -144,6 +173,10 @@ async function frameAndSheet(page) {
         await m.page.goto(BASE + p, { waitUntil: "load" });
         const s = await frameAndSheet(m.page);
         ok(!s.ff.css && s.cssEnd !== null && s.ff.t < s.cssEnd, `signed out, ${p}: the first frame doesn't wait for members.css (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms)`);
+        // the public fade-in stays: the first frame holds main's content back (html.loading), then the reveal animates it in
+        const reveal = await m.page.waitForFunction(() => window.__reveal, null, { timeout: 8000 }).then((h) => h.jsonValue()).catch(() => 0);
+        ok(/\bloading\b/.test(s.ff.html) && !/\bmb-(on|pre)\b/.test(s.ff.html) && (s.ff.shown || []).length > 0 && s.ff.shown.every((x) => x.o === 0) && reveal > 0,
+          `signed out, ${p}: the public fade-in as before (first frame ${s.ff.html}: ${opacities(s.ff)}; the reveal animates ${reveal} of main's children)`);
       }
       await sleep(2000);
       await m.page.fill("#weight", "193"); await m.page.click("#form button[type=submit]"); await sleep(1500);

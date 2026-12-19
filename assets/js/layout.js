@@ -1406,6 +1406,9 @@
     var plainShow = window.bloomShow;
     window.bloomShow = function () {
       if (!document.documentElement.classList.contains("loading")) return;
+      // A member back in this tab (its member shell: html.mb-pre) sees the page at once, as members.js's early() asks:
+      // the member chrome and the last view are already there. Everyone else gets the fade-in below.
+      if (document.documentElement.classList.contains("mb-pre")) return plainShow();
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seq = [], vh = window.innerHeight;
       var add = function (el, d) { if (el && el.getBoundingClientRect().top < vh) seq.push([el, d]); };
