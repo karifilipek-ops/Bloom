@@ -528,6 +528,14 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(r30 && Math.abs(num(r30.v) - w30) < 0.051, "no goal: 'In 30 days' = trend + perDay × (5 + 30) = " + w30.toFixed(2) + " (shown " + (r30 && r30.v) + ")");
     const chips = await p.$$eval("#wt-proj .wc-chipw", (e) => e.map((x) => x.textContent.trim()));
     ok(r7 && chips[0] === r7.v.trim() && r30 && chips[1] === r30.v.trim(), "the chart's 7d and 30d chips say the list's values (" + JSON.stringify(chips) + ")");
+    // the drawn projection runs through the 7d and 30d marks (it starts at the model's value today)
+    const onLine = await p.evaluate(() => {
+      const l = document.querySelector("#wt-proj .wc-proj"), ms = [...document.querySelectorAll("#wt-proj circle.wc-mark")];
+      if (!l || ms.length < 2) return null;
+      const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map((a) => +l.getAttribute(a));
+      return ms.slice(0, 2).map((c) => { const cx = +c.getAttribute("cx"), cy = +c.getAttribute("cy"); return Math.abs(y1 + (y2 - y1) * (cx - x1) / (x2 - x1) - cy); });
+    });
+    ok(onLine && onLine.every((d) => d < 0.5), "the 7d and 30d marks sit on the drawn projection (off by " + JSON.stringify(onLine && onLine.map((d) => +d.toFixed(2))) + " px)");
     // the summaries: unit, first and last trend values, direction, latest weigh-in
     const tl = await p.getAttribute("#wt-chart svg", "aria-label"), real = model.days.filter((d) => !d.held).slice(-30);
     const f = (real[0].filtered / LBK).toFixed(1), t = (model.trend / LBK).toFixed(1), dn = (Math.round(+t * 10) - Math.round(+f * 10)) / 10;

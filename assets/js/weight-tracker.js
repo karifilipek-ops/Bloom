@@ -549,6 +549,7 @@
     }
     // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
     ui.proj = { perDay: perDay, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
+      from: valAt(0),   // the model's value today (the chart still ends at today, so its projection starts from there)
       marks: [7, 30].map(function (d) { return { v: valAt(d), days: d, label: fmtW(valAt(d)) }; }) };
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
@@ -583,7 +584,7 @@
       var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
       CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictSummary(signedNum(res.weeklyRate) + " " + C.units[unit], ui.proj.marks[0].label, ui.proj.marks[1].label),
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
-        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
+        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, from: ui.proj.from, away: ui.proj.away, todayLabel: C.todayLabel,
           endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));
     }
     var wk = root.querySelector("#wt-walker");
