@@ -12,9 +12,9 @@
 // a weigh-in is deleted through POST /api/account/delete with no request to /storage/v1/ or /api/photos/wipe.
 //
 // X5b walk (C23), after P2 and P7: the same live site walked end to end with the members stand-in in live mode
-// (tests/members-harness.js member({ live: true }), max-rows 1000). /api/habits/env and /api/account/delete run the
-// REAL api/ modules with the production environment (HABITS_MODE=live, SUPABASE_URL = the production project,
-// PHOTOS_LIVE unset). Cases: X5b-1 signed out (calculators, zero Supabase traffic); X5b-2 one member from sign-in to
+// (tests/members-harness.js member({ live: true }), max-rows 1000). /api/habits/env, /api/account/delete and
+// /api/health run the REAL api/ modules with the production environment (HABITS_MODE=live, SUPABASE_URL = the
+// production project, PHOTOS_LIVE unset). Cases: X5b-1 signed out (calculators, zero Supabase traffic); X5b-2 one member from sign-in to
 // export (Google through the production project, the queued save, profile, 1,200 weigh-ins at max-rows 1,000, Habits
 // off then everyone, export; deletion is P7's case above); X5b-3 the member pages signed out and /api/health; X5b-4
 // the launch copy left in the client source. Steps another part has not shipped yet print a line starting with
@@ -99,9 +99,9 @@ const pend = (id, owner, what) => { pending.push(id + " (" + owner + ")"); conso
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 // ---- the real api/ modules, run here with the production environment ----
-let envMod = null;
+let envMod = null, healthMods = null;
 async function runWithEnv(env, fn) {
-  const names = Object.keys(PROD_ENV).concat(["HABITS_ALLOWED_HOSTS", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY", "HABITS_VAPID_PUBLIC_KEY", "HABITS_VAPID_PRIVATE_KEY", "HABITS_VAPID_SUBJECT"]);
+  const names = Object.keys(PROD_ENV).concat(["OPS_HEALTH_SECRET", "HABITS_ALLOWED_HOSTS", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY", "HABITS_VAPID_PUBLIC_KEY", "HABITS_VAPID_PRIVATE_KEY", "HABITS_VAPID_SUBJECT"]);
   const keep = {}; names.forEach((k) => { keep[k] = process.env[k]; delete process.env[k]; });
   Object.assign(process.env, env);
   try { return await fn(); } finally { names.forEach((k) => { if (keep[k] === undefined) delete process.env[k]; else process.env[k] = keep[k]; }); }
@@ -124,8 +124,30 @@ async function prod(b, o) {
     m.envAnswers.push({ status: res.status, body });
     return route.fulfill({ status: res.status, contentType: res.headers.get("content-type") || "application/javascript", body });
   });
-  // /api/health: a healthy production deployment, as a header-less monitor sees it
-  await m.ctx.route(LIVE + "/api/health**", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "cache-control": "public, max-age=30" }, body: '{"ok":true}' }));
+  // /api/health: the real api/health.mjs with the production environment. As in tests/ops/api.test.mjs, its project
+  // calls go through api/_lib/ops.mjs's deps.fetch, here answered as the production database (ops_health with
+  // m.opsReasons, empty = healthy), and Habits' optional module is stubbed out (deps.loadHabitsHealth -> null)
+  m.opsReasons = []; m.healthUpstream = [];
+  await m.ctx.route(LIVE + "/api/health**", async (route) => {
+    healthMods = healthMods || { health: await import(path.join(ROOT, "api/health.mjs")), ops: await import(path.join(ROOT, "api/_lib/ops.mjs")) };
+    const { health, ops } = healthMods;
+    const req = route.request();
+    const res = await runWithEnv(PROD_ENV, async () => {
+      const fetch0 = ops.deps.fetch, load0 = health.deps.loadHabitsHealth;
+      ops.deps.fetch = async (url, init = {}) => {
+        const hd = {}; Object.entries(init.headers || {}).forEach(([k, v]) => { hd[k.toLowerCase()] = v; });
+        m.healthUpstream.push({ method: init.method || "GET", url: String(url), apikey: hd.apikey || "" });
+        if (String(url) === PROD_SB + "/rest/v1/rpc/ops_health" && hd.apikey === PROD_ENV.SUPABASE_SECRET_KEY)
+          return new Response(JSON.stringify({ environment: "production", reasons: m.opsReasons, open_alerts: [] }), { status: 200, headers: { "content-type": "application/json" } });
+        return new Response('{"message":"not found"}', { status: 404, headers: { "content-type": "application/json" } });
+      };
+      health.deps.loadHabitsHealth = async () => null;
+      try { return await health.GET(new Request(req.url(), { headers: req.headers() })); }
+      finally { ops.deps.fetch = fetch0; health.deps.loadHabitsHealth = load0; }
+    });
+    const headers = {}; res.headers.forEach((v, k) => { headers[k] = v; });
+    return route.fulfill({ status: res.status, headers, body: await res.text() });
+  });
   // /api/account/delete (D25-A): the real module with the production environment, against the stand-in
   m.api = await require("./lib/account-api.js").route(m.ctx, { plan: [], log: [], env: PROD_ENV,
     project: (req) => { m.apiUpstream.push(req.method + " " + req.url); return m.sb.handle(req); } });
@@ -427,8 +449,18 @@ const PREFLIP_COPY = [
       const hits = [];
       for (const pg of MEMBER_PAGES) { await p.goto(LIVE + pg); await sleep(1500); (await screenCopy(p)).forEach((l) => hits.push(pg + ": " + l.trim().slice(0, 80))); }
       ok(!hits.length, "signed out on the member pages: no 'beta', 'invite-only' or 'Bodymath Test' on screen (" + (hits.join(" | ") || "none") + ")");
-      const h = await p.evaluate(() => fetch("/api/health").then((r) => r.json().then((j) => ({ s: r.status, j }))).catch((e) => ({ s: 0, e: String(e) })));
-      ok(h.s === 200 && h.j && h.j.ok === true && Object.keys(h.j).join() === "ok", "/api/health on the live site: 200 {ok:true} and nothing else without the bearer");
+      // /api/health is the REAL api/health.mjs (production environment), its ops_health call answered as a healthy
+      // production database; then the database reports a reason and the same endpoint turns 503
+      const getHealth = () => p.evaluate(() => fetch("/api/health").then((r) => r.json().then((j) => ({ s: r.status, cc: r.headers.get("cache-control"), j }))).catch((e) => ({ s: 0, e: String(e) })));
+      const h = await getHealth();
+      ok(h.s === 200 && h.j && h.j.ok === true && Object.keys(h.j).join() === "ok" && h.cc === "public, max-age=30", "/api/health on the live site: 200 {ok:true} and nothing else without the bearer, cache-control public, max-age=30 (" + JSON.stringify(h) + ")");
+      const up = (m.healthUpstream || []).filter((x) => x.url === PROD_SB + "/rest/v1/rpc/ops_health");
+      ok(up.length === 1 && up[0].method === "POST" && up[0].apikey === PROD_ENV.SUPABASE_SECRET_KEY && (m.healthUpstream || []).every((x) => x.url.startsWith(PROD_SB + "/")),
+        "the endpoint asked the production project's ops_health with the secret key, nothing else (" + (m.healthUpstream || []).map((x) => x.method + " " + x.url).join(", ") + ")");
+      m.opsReasons = ["environment_unmarked"];
+      const bad = await getHealth();
+      ok(bad.s === 503 && bad.j && bad.j.ok === false && Object.keys(bad.j).join() === "ok", "the database reports environment_unmarked: /api/health answers 503 {ok:false}, still nothing else without the bearer (" + JSON.stringify(bad) + ")");
+      m.opsReasons = [];
       hostCheck(m, "signed out, member pages");
       await m.ctx.close();
     }
