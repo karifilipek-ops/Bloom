@@ -968,20 +968,24 @@
   // ---------- coming back to an open page ----------
   // A new day since the last render: redraw (softly). Back after more than 5 minutes hidden, signed in: fetch the
   // weigh-ins again in the background; if that fails, the screen stays and the next return tries again.
-  var hiddenAt = 0, quietBusy = false, QUIET_AFTER = 5 * 60 * 1000;
+  // hiddenAt is the start of the current absence only (cleared on every return); quietDue stays set until a quiet
+  // load succeeds, so a failed one is tried again on the next return, however short that absence was.
+  var hiddenAt = 0, quietDue = false, quietBusy = false, QUIET_AFTER = 5 * 60 * 1000;
   function onReturn() {
     if (!loaded || !A || document.visibilityState === "hidden") return;
-    if (S.mode === "account" && hiddenAt && Date.now() - hiddenAt > QUIET_AFTER) {
+    if (S.mode === "account" && quietDue) {
       if (quietBusy) return;
       quietBusy = true;
-      load({ quiet: true }).then(function () { quietBusy = false; hiddenAt = 0; }, function () { quietBusy = false; if (today() !== shownDay) softRender(); });
+      load({ quiet: true }).then(function () { quietBusy = false; quietDue = false; }, function () { quietBusy = false; if (today() !== shownDay) softRender(); });
       return;
     }
     if (today() !== shownDay || softWaiting) softRender();
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") { if (!hiddenAt) hiddenAt = Date.now(); return; }
-    if (S.mode !== "account") hiddenAt = 0;
+    var away = hiddenAt ? Date.now() - hiddenAt : 0;
+    hiddenAt = 0;
+    if (S.mode === "account" && away > QUIET_AFTER) quietDue = true;
     onReturn();
   });
   window.addEventListener("pageshow", onReturn);

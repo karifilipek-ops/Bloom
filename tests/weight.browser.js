@@ -157,7 +157,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const typed = await p.inputValue("#wt-target"), g0 = weightGets(m);
     await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
     ok(weightGets(m) > g0, "(d) back after 6 minutes: the weigh-ins were fetched again (" + g0 + " -> " + weightGets(m) + " reads)");
-    ok(await p.locator("form[data-form=goal]").count() === 1 && (await p.inputValue("#wt-target")) === typed && typed !== "", "(d) the goal form stays open with what was typed ('" + typed + "')");
+    ok(await p.locator("form[data-form=goal]").count() === 1 && typed === "75,5" && (await p.inputValue("#wt-target")) === "75,5", "(d) the goal form stays open with '75,5' as typed ('" + typed + "' -> '" + (await p.inputValue("#wt-target")) + "')");
     ok(!m.errors.length, "(d) no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
@@ -173,6 +173,24 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
     ok(/204\.4 lb logged today/.test(await p.textContent("body")), "back after more than 5 minutes: the other device's weigh-in shows (204.4 lb logged today)");
     ok(!m.errors.length, "refresh: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // only the latest absence counts: a 2-minute hide, 10 minutes back on the page, then a 10-second hide fetches
+    // nothing, and neither does a plain window focus with no hide at all (each checked on its own)
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await m.clock(Date.now());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const g0 = weightGets(m);
+    await hide(p); await p.clock.fastForward("02:00"); await show(p); await sleep(600);
+    await p.clock.fastForward("10:00"); await sleep(300);
+    await p.evaluate(() => window.dispatchEvent(new Event("focus"))); await sleep(900);
+    ok(weightGets(m) === g0, "2-minute hide, 10 minutes on the page, then a window focus: no refetch (" + g0 + " -> " + weightGets(m) + " reads)");
+    await hide(p); await p.clock.fastForward("00:10"); await show(p); await sleep(900);
+    ok(weightGets(m) === g0, "then a 10-second hide: no refetch (" + g0 + " -> " + weightGets(m) + " reads)");
+    await hide(p); await p.clock.fastForward("06:00"); await show(p); await sleep(900);
+    ok(weightGets(m) > g0, "a later absence of more than 5 minutes still refetches (" + g0 + " -> " + weightGets(m) + " reads)");
+    ok(!m.errors.length, "short hides: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
   await step(async () => {
