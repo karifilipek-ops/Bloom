@@ -62,7 +62,6 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
 .mb-link--btn, .tracker .pf-link.mb-link--btn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; }   /* a standalone text button: a 48px target */
-.mb-link--btn[hidden], .tracker .pf-link.mb-link--btn[hidden] { display: none; }   /* its display must not undo [hidden] (the sheet's Delete entry on a date with no entry) */
 .mb-center { text-align: center; }
 
 /* "205.6 lb logged today · Edit" */
@@ -213,13 +212,13 @@ html body .mb-step input:focus { box-shadow: none; border: 0; }
 }
 
 /* ---------- Weight tab (mockups 8, 26-29) ---------- */
-.mb-help { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #c9cbe6; background: #fff; font-family: var(--vt-native); font-size: 24px; color: var(--mb-ink); cursor: pointer; flex: none; }
+.mb-help { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c9cbe6; background: #fff; font-family: var(--vt-native); font-size: 24px; color: var(--mb-ink); cursor: pointer; flex: none; }
 .wt-member .mb-loggedtop { margin: 0 0 18px; }
 .wt-member .mb-logfirst { margin: 0 0 22px; }
 html.mb-on .wt-member .pf-box.mb-wtcard { border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 16px 18px 18px; margin: 0 0 22px; background: #fff; }
 html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges { background: #e7e8f6; border-radius: 12px; padding: 4px; gap: 4px; }
-html.mb-on .wt-member .mb-wtcard .wt-ranges button { border: 0; background: none; box-shadow: none; min-height: 48px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-muted); border-radius: 9px; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges button { border: 0; background: none; box-shadow: none; min-height: 44px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-muted); border-radius: 9px; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { background: #bcb2f6; color: var(--mb-ink); box-shadow: inset 0 0 0 1.5px #1d1b2e; }   /* W11 (A3d): Starlight Lavender with an Ink edge, so the selected range reads at >= 3:1 on the track (white was 1.22:1) */
 .mb-msc { margin-bottom: 14px; }
 .mb-msv { font-family: var(--vt-native); font-size: 30px; letter-spacing: .02em; }
@@ -241,8 +240,8 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-book tr:last-child td { border-bottom: 0; }
 .mb-book td small { display: block; font-size: 18px; color: var(--mb-muted); margin-top: 6px; }
 .mb-book .mb-tr { color: #1d1b2e; }
-.mb-book td:last-child { width: 48px; text-align: right; }
-.mb-pen { width: 48px; height: 48px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
+.mb-book td:last-child { width: 44px; text-align: right; }
+.mb-pen { width: 40px; height: 32px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
 html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
 html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #1d1b2e; }
 .wt-example .wt-th { display: none; }
@@ -330,7 +329,7 @@ html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 32p
 .mb-wtcard .wt-chart, .wt-example .wt-chart { margin-top: 8px; }
 .mb-wtcard .wt-legend, .wt-example .wt-legend { margin-top: 4px; font-size: 16px; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges, .wt-example .wt-ranges { margin-top: 10px; padding-top: 0; border-top: 0; }
-html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 48px; }
+html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 44px; }
 .mb-wtcard .wc-tip-dot, .wt-example .wc-tip-dot { fill: #a99be6; }
 .mb-wtcard .wc-branch, .wt-example .wc-branch { stroke: #c4baf0; stroke-width: 1.2; opacity: 1; }
 .mb-wtcard .wc-grid:not(.wc-vgrid), .wt-example .wc-grid:not(.wc-vgrid) { stroke: #e3e1f3; }
@@ -349,7 +348,7 @@ html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; ga
 .wt-example.pf-box { padding: 12px 14px 12px; }
 .wt-example .mb-exhead { padding-bottom: 8px; margin-bottom: 8px; }
 .wt-example .wt-ranges { gap: 6px; }
-.wt-example .wt-ranges button { min-height: 48px; padding: 6px 0; }
+.wt-example .wt-ranges button { min-height: 40px; padding: 6px 0; }
 .wt-caption { margin: 12px auto 0; font-size: 21px; line-height: 1.2; }
 .wt-caption + .wt-ctabox { margin-top: 12px; }
 .mb-msc .mb-k { line-height: 1.1; }
@@ -472,7 +471,7 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 .mb-hbform .mb-btn svg { width: 20px; height: 20px; }
 .mb-testchip { left: calc(50% + 104px); top: max(6px, env(safe-area-inset-top)); font-size: 12px; line-height: 14px; padding: 0 4px; letter-spacing: .1em; }
 .mb-tpl { font-size: 18px; line-height: 1.15; }
-.wt-member .mb-logfirst { margin: 0 0 12px; min-height: 48px; }
+.wt-member .mb-logfirst { margin: 0 0 12px; min-height: 46px; }
 /* desktop browsers: the page keeps its width whether or not it scrolls, so moving between member screens never
    changes the viewport (that also stopped the page transition there) */
 html.mb-on { scrollbar-gutter: stable; }

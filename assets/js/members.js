@@ -419,7 +419,7 @@
       '<p class="mb-center mb-useu" hidden><button type="button" class="mb-link mb-link--btn" data-act="use-unit"></button></p>' +
       (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(dayShort(date)) + ".</p>" : "") +
       '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(dayShort(date)) + " weigh-in" : "Save weigh-in") + "</button>" +
-      (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-link--btn mb-danger" data-act="del">Delete entry</button></p>' :
+      (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del">Delete entry</button></p>' :
         '<p class="mb-foot mb-keep">Adds this entry to ' + (o.name ? esc(o.name) + "&rsquo;s" : "your") + " logbook</p>") + "</form>";
     var sh = sheet(html, { title: title, cls: "mb-logsheet" }), d = sh.el, f = d.querySelector("form"), busy = false;
     var w = f.querySelector('input[name="w"]'), dIn = f.querySelector('input[name="date"]'), useu = f.querySelector(".mb-useu");
