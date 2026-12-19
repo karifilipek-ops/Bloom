@@ -75,6 +75,18 @@ async function sendCode(p, scope, email) {
   try { await p.waitForSelector(scope + " .bm-signin input[autocomplete=one-time-code]", { timeout: 8000 }); return true; } catch (e) { return false; }
 }
 const queueLen = (p) => p.evaluate(() => { try { return JSON.parse(localStorage.getItem("bm.saveQueue") || "[]").length; } catch (e) { return -1; } });
+// a field's border against the first opaque background behind it (WCAG 1.4.11), its border width and its box
+const fieldEdge = (p, sel) => p.evaluate((s) => {
+  const f = document.querySelector(s); if (!f) return null;
+  const cs = getComputedStyle(f), r = f.getBoundingClientRect();
+  const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+  let n = f.parentElement, bg = null;
+  while (n) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.9)) { bg = c; break; } n = n.parentElement; }
+  bg = bg || [255, 255, 255];
+  const lum = (c) => { const [r, g, b] = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = lum(rgb(cs.borderTopColor)), bb = lum(bg);
+  return { ratio: (Math.max(a, bb) + 0.05) / (Math.min(a, bb) + 0.05), w: parseFloat(cs.borderTopWidth), bw: r.width, bh: r.height, color: cs.borderTopColor };
+}, sel);
 const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm-save"); return c ? c.innerText.replace(/\s+/g, " ").trim() : ""; });
 
 (async () => {
@@ -378,6 +390,39 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const ph = await p.evaluate(() => JSON.stringify(window.__ph || []));
     ok(!/private\.person|987654/.test(ph), "no analytics call carries the email or the code (" + ph.length + " bytes captured)");
     ok(await p.evaluate(() => [...document.querySelectorAll(".bm-signin")].every((x) => x.classList.contains("ph-no-capture")) && document.querySelector(".bm-acct").classList.contains("ph-no-capture")), "every sign-in root has the ph-no-capture class");
+    await m.ctx.close();
+  }
+
+  // ---------- 11. step 2 everywhere: field boundaries over page rules (body.clean, .tracker), 48px boxes ----------
+  console.log("Step 2 on every surface");
+  const SURF = [
+    ["calculator menu", CALC, ".bm-acct-menu", ".bm-acct-menu .bm-signin", openMenu],
+    ["calculator save sheet", CALC, "dialog.mb-sheet[open]", "dialog.mb-sheet[open] .bm-signin", calcAndSave],
+    ["/profile/ panel", "/profile/", ".pf-signin", ".pf-signin .bm-signin", (p) => p.waitForSelector(".pf-signin .bm-signin input[type=email]", { timeout: 15000 })],
+    ["tracker box", "/trending-weight-tracker/", ".wt-inapp", ".wt-inapp .bm-signin", (p) => p.waitForSelector(".wt-inapp .bm-signin input[type=email]", { timeout: 15000 })],
+  ];
+  for (const width of [360, 390, 1280]) for (const [name, url, scope, tscope, open] of SURF) {
+    const m = await visit(b, { width, height: width > 500 ? 900 : 844, ua: UA.instagram }); const p = m.page;
+    await settle(p, BASE + url); await open(p); await sleep(300);
+    const edge = (f) => f ? `${f.ratio.toFixed(2)}:1, ${f.w}px, ${f.bw.toFixed(0)}x${f.bh.toFixed(0)}` : "missing";
+    if (width !== 360) {
+      const e = await fieldEdge(p, tscope + " input[name=email]");
+      ok(e && e.ratio >= 3 && e.w >= 1 && e.bh >= 47.5, `${width} ${name}: the email field's boundary is at least 3:1 and 1px, 48px tall (${edge(e)})`);
+    }
+    const sent = await sendCode(p, scope, "edge-" + width + "@example.com");
+    ok(sent, `${width} ${name}: Send code reaches step 2`);
+    if (!sent) { await m.ctx.close(); continue; }
+    await sleep(300);
+    if (width !== 360) {
+      const c = await fieldEdge(p, tscope + " input[name=code]");
+      ok(c && c.ratio >= 3 && c.w >= 1, `${width} ${name}: the code field's boundary is at least 3:1 and 1px (${edge(c)})`);
+    }
+    if (name !== "calculator menu") {
+      const t = await targets48(p, tscope);
+      ok(t.boxes.length >= 4 && !t.small.length, `${width} ${name}: every control at step 2 (${t.boxes.length}) has a 48x48 hit box` + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
+      ok(!t.overlaps.length, `${width} ${name}: no two hit boxes at step 2 overlap` + (t.overlaps.length ? " (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")" : ""));
+    }
+    ok(!m.errors.length, `${width} ${name}: no page errors ` + m.errors.join("; "));
     await m.ctx.close();
   }
 

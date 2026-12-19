@@ -106,14 +106,16 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 .bm-si-form { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
 .bm-si-form > * { margin: 0; }
 .bm-si-label { font-family: var(--vt-native, monospace); font-size: 19px; letter-spacing: .03em; color: var(--si-ink); }
-.bm-si-input {
+/* The fields carry html body .bm-signin input.bm-si-input (0,2,3), so the pages' own field rules never restyle them:
+   body.clean input[type="text"] (day.css, calculators) and .tracker input[type="text"] (the weight tracker). */
+html body .bm-signin input.bm-si-input {
   box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; margin: 0;
   font-family: var(--vt-native, monospace); font-size: 22px; letter-spacing: .02em; color: var(--si-ink);
   background: #fff; border: 1px solid var(--si-edge); border-radius: 10px; caret-color: var(--si-ink);
 }
-.bm-si-input::placeholder { color: var(--si-soft); }
-.bm-si-input[aria-invalid="true"] { border: 2px solid var(--si-red); background: #fff8f9; }
-.bm-si-code { font-size: 28px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
+html body .bm-signin input.bm-si-input::placeholder { color: var(--si-soft); }
+html body .bm-signin input.bm-si-input[aria-invalid="true"] { border: 2px solid var(--si-red); background: #fff8f9; }
+html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
 .bm-si-sent { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.3; color: var(--si-soft); overflow-wrap: anywhere; }
 .bm-si-sent b { font-weight: 400; color: var(--si-ink); }
 .bm-si-err { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.25; color: var(--si-red); }
