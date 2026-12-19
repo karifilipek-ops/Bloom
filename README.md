@@ -156,9 +156,16 @@ days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV
 
 - **Built; who gets it is set by the database's mode.** `habit_config.mode` is `off`, `testers`, `members` or
   `everyone`; the member tab and the directory link show only to accounts the mode lets in. Production is installed
-  with mode `off`, and until the launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json) and the API
-  answers 404 unless `HABITS_MODE=live`. The rollout, in order, is the "Habits rollout" section of
-  `docs/launch-runbook.md`; the staging (test) project's setup is `supabase/staging/habits/README.md`.
+  with mode `off`, and until the launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json). On the public
+  hosts the API follows `HABITS_MODE` (`api/_lib/habits.mjs`): with `HABITS_MODE=off` every `/api/habits/*` request
+  answers 404; with it unset (which means `staging`), `/api/habits/env` answers 200 with
+  `{enabled: false, reason: "host"}` and `/api/habits/device`, `/api/habits/test` and `/api/habits/dispatch` answer
+  404; only `HABITS_MODE=live` serves Habits there (on bodymath.io and www.bodymath.io). The rollout, in order, is the
+  "Habits rollout" section of `docs/launch-runbook.md`; the staging (test) project's setup is
+  `supabase/staging/habits/README.md`.
+- **Home page.** Habits' member-directory card is the "My tools" card on the home page (D44). A future home-page grid
+  tile for Habits must use the shared Option A trip in `assets/js/handoff.js`, following the Supplement Research Index
+  (SRI) pattern, which needs an `/habits/` arrival design approved by Tony.
 - **Private.** Habit names and check-ins never go to analytics: `layout.js` doesn't load analytics on `/habits/` (or
   the other member pages). The pages are noindex and `no-store`.
 
@@ -175,8 +182,10 @@ default, D10-A) launches Habits this way. Turning them on is Track B (D10-B) and
 3. SQL, on the production database: `update habit_config set push_enabled = true;` (`habit_config.push_enabled=true`).
    While it is false the database refuses device registration and test sends and queues no reminder.
 
-Pass: `GET /api/habits/env` on bodymath.io returns `pushReady: true`. Turning them off again is the runbook's
-Rollback plan (Trigger 4).
+Pass: both of these. `GET /api/habits/env` on bodymath.io returns `pushReady: true` (it reads only the Vercel
+variables), and on the production database `select habit_ops_status()->'push_enabled';` returns `true` (the database
+switch from step 3; on staging, `supabase/staging/habits/admin.sql` shows "reminders on"). Turning them off again is
+the runbook's Rollback plan (Trigger 4).
 
 ## Tiny (character artwork & animation)
 
