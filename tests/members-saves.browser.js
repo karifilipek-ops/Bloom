@@ -110,7 +110,7 @@ async function run(name, url, setup, read, calc, unit) {
 })();
 
 // ---------- P5: the save sheet's guard and focus, held-back saves (the cap, consent), sign-out with pending saves ----------
-const { axe } = require("./lib/axe"); const { R } = require("./members-harness");
+const { targets48 } = require("./lib/hitbox"); const { axe } = require("./lib/axe"); const { R } = require("./members-harness");
 const QK = "bm.saveQueue", UID = "11111111-2222-3333-4444-555555555555", TOKEN = "sb-bmreview-auth-token";
 const LIMIT_COPY = "You\u2019ve saved 1,000 results. Delete a few in your profile\u2019s History to save more.";
 const CONSENT_COPY = "Kept on this device. Saving to your profile needs your OK to store health info.";
@@ -141,7 +141,7 @@ async function p5() {
     ok(!m.errors.length, "double tap: no page errors " + m.errors.join("; "));
     await b.close();
   }
-  // 2. Escape, 'Maybe later' and X give focus back to Save and clear the pending row; axe
+  // 2. Escape, 'Maybe later' and X give focus back to Save and clear the pending row; 48px targets; axe
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
     await protein(p, m);
@@ -155,6 +155,9 @@ async function p5() {
       ok(f === "save" && (await q(p)) === null, how + ": focus is back on Save (" + f + ") and nothing is pending");
     }
     await p.click(".bm-save [data-act=save]"); await sleep(1000);
+    const t = await targets48(p, "dialog.mb-sheet[open]");
+    ok(!t.small.length, "save sheet: every link and button is at least 48x48 (" + (t.small.join("; ") || t.boxes.length + " checked") + ")");
+    ok(!t.overlaps.length, "save sheet: no two targets overlap (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")");
     const v = await axe(p, ["dialog.mb-sheet[open]"]);
     ok(!v.length, "save sheet: axe, 0 violations (" + v.map((x) => x.id + " " + x.targets.join(",")).join("; ") + ")");
     await b.close();
@@ -274,6 +277,8 @@ async function p5() {
     const outSheet = async () => { await p.click(".bm-acct-btn"); await sleep(400); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1500); return p.$eval("dialog.mb-sheet[open]", (d) => d.innerText.replace(/\s+/g, " ")).catch(() => null); };
     const s1 = await outSheet().catch(() => null);
     ok(s1 && s1.includes("1 result hasn\u2019t reached your profile yet. Signing out removes it from this device."), "sign-out: the confirm sheet names the pending save (" + s1 + ")");
+    const t48 = await targets48(p, "dialog.mb-sheet[open]");
+    ok(!t48.small.length && !t48.overlaps.length, "sign-out sheet: 48px targets, no overlaps (" + t48.small.join("; ") + ")");
     const before = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
     await p.click("dialog.mb-sheet[open] [data-act=stay]", { timeout: 3000 }).catch(() => {}); await sleep(1200);
     const after = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
