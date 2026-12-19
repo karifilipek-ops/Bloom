@@ -1,7 +1,7 @@
 // Bodymath Habits: service worker, scope /habits/ only.
 //
-// Offline shell (H8): a fixed list of static files (the offline page, its stylesheets and every font file fonts.css
-// names) is cached so the installed app opens to a branded "You're offline" page instead of the browser's error.
+// Offline shell (H8): a fixed list of static files (the offline page, the error monitor it loads first, its stylesheets
+// and every font file fonts.css names) is cached so the installed app opens to a branded "You're offline" page instead of the browser's error.
 // One fetch handler, GET and same-origin only:
 //   (a) a navigation under /habits/: network first; when the network fails, the cached offline page;
 //   (b) a request whose path is exactly one in SHELL, with no query string: network first, refreshing the cached
@@ -16,6 +16,7 @@
 var SHELL_CACHE = "bm-habits-shell-v1";
 var SHELL = [
   "/habits/offline.html",
+  "/assets/js/monitor.js",
   "/assets/css/fonts.css",
   "/assets/css/site.css",
   "/assets/css/habits.css",

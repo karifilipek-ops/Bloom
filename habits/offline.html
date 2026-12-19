@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Offline | Bodymath.io</title>
   <!-- Bodymath Habits: the page the installed app shows when it is opened without a connection (served by
-       /habits/sw.js from its shell cache). Static: no data, no scripts beyond Try again, nothing private. Every file it
-       links is in sw.js SHELL (tests/habits/branding.test.js checks). -->
+       /habits/sw.js from its shell cache). Static: no data, nothing private; its only scripts are the error monitor
+       (first, as on every page) and Try again. Every file it loads is in sw.js SHELL (tests/habits/branding.test.js
+       checks). -->
+  <script src="/assets/js/monitor.js"></script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="same-origin">
   <meta name="theme-color" content="#EEF0F7">

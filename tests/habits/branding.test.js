@@ -77,8 +77,20 @@ const off = read("habits/offline.html");
 const sheets = [...off.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map((t) => (t[0].match(/href="([^"]+)"/) || [])[1]);
 const wantSheets = ["/assets/css/fonts.css", "/assets/css/site.css", "/assets/css/habits.css", "/assets/css/members.css"];
 ok(JSON.stringify(sheets) === JSON.stringify(wantSheets) && sheets.every((u) => SHELL.includes(u)), "habits/offline.html links fonts, site, habits and members CSS, all in SHELL: " + sheets.join(", "));
-ok(SHELL.includes("/habits/offline.html") && SHELL.length === 1 + wantSheets.length + new Set(fontUrls).size, "SHELL is the offline page, its stylesheets and the font files, nothing else");
-ok(!/<script\b[^>]*\bsrc=/.test(off) && !/<img\b|url\(/.test(off), "the offline page loads no script, image or other file outside SHELL");
+const MON = "/assets/js/monitor.js";
+{
+  const want = ["/habits/offline.html", MON, ...wantSheets, ...new Set(fontUrls)].sort();
+  ok(JSON.stringify(SHELL.slice().sort()) === JSON.stringify(want), "SHELL is exactly the offline page, monitor.js, its four stylesheets and the font files, nothing else (" + SHELL.length + " of " + want.length + ")");
+}
+{
+  // its scripts: monitor.js, first in <head> and from SHELL (tests/monitor-order.test.js checks every page the same way),
+  // then the one inline Try again handler; no other script, image or file
+  const html = off.replace(/<!--[\s\S]*?-->/g, "");
+  const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((t) => t[0]), srcs = scripts.map((t) => (t.match(/\bsrc="([^"]+)"/) || [])[1]).filter(Boolean);
+  ok(JSON.stringify(srcs) === JSON.stringify([MON]) && scripts[0] === '<script src="' + MON + '">' && html.indexOf(scripts[0]) < html.indexOf("</head>") && scripts.length === 2 && SHELL.includes(MON),
+    "the offline page's scripts: monitor.js first in <head> (in SHELL), then only the inline Try again handler (" + JSON.stringify(scripts) + ")");
+  ok(!/<img\b|url\(|<iframe\b|<link\b(?![^>]*rel="stylesheet")[^>]*\bhref=/.test(html), "the offline page loads no image or other file outside SHELL");
+}
 ok(off.includes("<h1 class=\"hb-h1\">You&rsquo;re offline.</h1>") && off.includes("Habits needs a connection to load and save. Your check-ins are safe on our servers.") && />Try again<\/button>/.test(off),
   "the offline page's copy: 'You’re offline. Habits needs a connection to load and save. Your check-ins are safe on our servers.' and Try again");
 ok(/<meta name="robots" content="noindex, nofollow">/.test(off) && title("habits/offline.html") === "Offline | Bodymath.io", "the offline page is noindex, titled 'Offline | Bodymath.io'");
