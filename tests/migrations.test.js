@@ -14,6 +14,7 @@
 //        nothing; with habit_config mode 'everyone' the Habits tables follow the same rule, with mode 'off' they read 0
 //   (6)  the staging build (`node tools/build-staging-setup.mjs --list`) on a database marked 'staging': the invite
 //        allowlist is_member_id/is_member, an uninvited account refused, habit_config mode 'testers', verify (staging)
+//   (6b) every consent health table carries the consent trigger, in both builds (X6's consent migration)
 //   (7)  upgrade of the existing staging project: stub + tests/fixtures/staging-993ecb1.sql + seeded rows in every
 //        user table, the marker, today's setup-all.sql: row counts unchanged, verify (staging) ok, policies as specified
 // Run: node tests/migrations.test.js (skips without a local Postgres; with CI, REQUIRE_PG or REQUIRE_DB set, a missing
@@ -51,6 +52,18 @@ const PLATFORM_EXPECTED = read("supabase/ops/verify_production.platform.expected
 const verifyRaw = (db, target) => asPg(["psql", "-X", "-q", "-A", "-t", "-F", "|", "-v", "ON_ERROR_STOP=1", ...(target ? ["-v", "target=" + target] : []), db], VERIFY).split("\n").filter(Boolean);
 const verify = (db, target) => verifyRaw(db, target).map((l) => { const [check, platform, ok, ...d] = l.split("|"); return { line: l, check, platform: platform === "t", ok: ok === "t", detail: d.join("|") }; });
 const rowOf = (rows, re) => rows.find((r) => re.test(r.check)) || { ok: null, detail: "(row missing)", check: String(re) };
+// the consent health-table list, the one constant in the consent migration
+const HEALTH = (read("supabase/migrations/20261220000200_consent.sql").match(/health_tables\(\)[\s\S]*?array\[([^\]]*)\]/) || [, ""])[1].match(/'([a-z_]+)'/g).map((s) => s.slice(1, -1));
+const healthTriggers = (db) => q1(db, `select coalesce(string_agg(t || ':' || (to_regclass('public.' || t) is not null) || ':' || exists (select 1 from pg_trigger g where g.tgrelid = to_regclass('public.' || t) and g.tgname = 'bm_10_health_consent' and g.tgfoid = 'bm_private.require_health_consent()'::regprocedure and (g.tgtype::int & 23) = 23), ',' order by t), '')
+  from unnest(array[${HEALTH.map((t) => `'${t}'`).join(", ")}]) t`).split(",").map((s) => s.split(":"));
+const checkHealth = (db, label) => {
+  const rows = healthTriggers(db);
+  const missing = rows.filter(([, present, trig]) => present === "true" && trig !== "true").map(([t]) => t);
+  const absent = rows.filter(([, present]) => present !== "true").map(([t]) => t);
+  report(HEALTH.length >= 7 && !missing.length, `(6b) ${label}: every health table present (${rows.length - absent.length} of ${HEALTH.length}) carries bm_10_health_consent, before insert or update, for each row` + (missing.length ? " (without: " + missing.join(", ") + ")" : ""));
+  report(!absent.length, `(6b) ${label}: all ${HEALTH.length} health tables exist` + (absent.length ? " (absent: " + absent.join(", ") + ")" : ""));
+};
+
 const A = "aaaaaaaa-0000-4000-8000-00000000000a", B = "bbbbbbbb-0000-4000-8000-00000000000b";
 // rows for two users in every user table: works on today's schema and on the frozen 993ecb1 staging schema (as the
 // database owner, with no JWT, so RLS and the consent trigger let it through, like the SQL editor)
@@ -111,6 +124,7 @@ section("(1) migrations on the stub, twice", () => {
   report(!e2 && sortedDump(P1) === d1, "(1) every migration applied again succeeds and the schema dump is identical (idempotent)" + (e2 ? ": " + firstErr(e2) : ""));
   const memberPol = q1(P1, "select coalesce(string_agg(schemaname || '.' || tablename || ' ' || policyname, ', '), '') from pg_policies where coalesce(qual, '') || coalesce(with_check, '') ~ '(is_member\\(|habit_testers|member_invites)'");
   report(memberPol === "", "(1) production build: no policy calls is_member() or names habit_testers or member_invites" + (memberPol ? " (" + memberPol + ")" : ""));
+  checkHealth(P1, "production-only build");
   const staged = q1(P1, "select coalesce(string_agg(x, ','), '') from (select 'member_invites' x where to_regclass('public.member_invites') is not null union all select proname from pg_proc where proname in ('member_me', 'member_access_status', 'member_invite', 'member_revoke') union all select 'marker row' where exists (select 1 from bm_private.environment)) s");
   report(staged === "", "(1) production build: no staging-only object and no marker row (the marker is a runbook step)" + (staged ? " (" + staged + ")" : ""));
 });
@@ -270,6 +284,7 @@ section("(4) verify_production.sql on the production-only build", () => {
     ["create or replace function public.is_member_id(p_user uuid) returns boolean language sql stable security definer set search_path = '' as $f$ select p_user is not null and exists (select 1 from auth.users where id = p_user) or p_user is null $f$", /^members: is_member_id/],
     ["create policy t_test on public.weight_log for select to authenticated using (exists (select 1 from public.habit_testers))", /^policies: none names/],
     ["grant usage on schema ops to authenticated", /^grants: ops and bm_private/],
+    ["drop trigger bm_10_health_consent on public.habits", /^consent:/],
     ["alter function public.delete_my_account() security invoker", /^delete_my_account is security definer/],
     ["insert into habit_config (id, mode) values (false, 'off') on conflict do nothing", /^habits: habit_config has one row/],
   ];
@@ -304,7 +319,7 @@ section("(4) verify_production.sql on the production-only build", () => {
 // ================= (5) RLS: own rows only, anon nothing =================
 section("(5) RLS on the production-only build", () => {
   const P5 = fresh("p5");
-  psql(P5, shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" + SEED);
+  psql(P5, shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" + read("tests/lib/consent-helper.sql") + SEED);
   const miss = unseeded(P5);
   report(!miss.length, `(5) every public table with a user_id column (${userTables(P5).length}) has rows for both users` + (miss.length ? " (not seeded: " + miss.join(", ") + ")" : ""));
   const tables = q1(P5, `select string_agg(c.relname || ':' || exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'user_id' and not a.attisdropped)
@@ -356,8 +371,8 @@ section("(6) staging build from --list", () => {
   const rows = verify(S6, "staging").filter((r) => !r.platform);
   report(rows.length > 15 && rows.every((r) => r.ok), "(6) verify_production.sql (target=staging): every non-platform row ok on the staging build" + rows.filter((r) => !r.ok).map((r) => "; " + r.check + ": " + r.detail).join(""));
   const U = "cccccccc-0000-4000-8000-00000000000c", I = "dddddddd-0000-4000-8000-00000000000d";
-  psql(S6, `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'uninvited@seed.test', now()), ('${I}', 'invited@seed.test', now());
-insert into public.member_invites (email) values ('invited@seed.test');
+  psql(S6, read("tests/lib/consent-helper.sql") + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'uninvited@seed.test', now()), ('${I}', 'invited@seed.test', now());
+insert into public.member_invites (email) values ('invited@seed.test'); select public.t_consent('${U}'), public.t_consent('${I}');
 insert into public.profiles (user_id, display_name) values ('${U}', 'Uninvited'), ('${I}', 'Invited');`);
   report(q1(S6, `select public.is_member_id('${U}') || ',' || public.is_member_id('${I}')`) === "false,true", "(6) is_member_id: the uninvited account false, the invited account true");
   const as = (u, sql) => asPg(["psql", "-X", "-q", "-tA", "-v", "ON_ERROR_STOP=1", S6], `begin;\nset local "request.jwt.claims" to '{"sub":"${u}","role":"authenticated"}';\nset local "request.jwt.claim.sub" to '${u}';\nset local role authenticated;\n${sql}\ncommit;\n`).trim().split("\n").pop();
@@ -368,6 +383,7 @@ insert into public.profiles (user_id, display_name) values ('${U}', 'Uninvited')
   report(!eOk, "(6) the invited account can save a result" + (eOk ? ": " + firstErr(eOk) : ""));
   const mode = q1(S6, "select count(*) || ':' || min(mode) from habit_config");
   report(mode === "1:testers", `(6) habit_config: one row, mode 'testers' (${mode})`);
+  checkHealth(S6, "staging build");
   drop(S6);
 });
 

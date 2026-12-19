@@ -37,6 +37,7 @@ staging-only: restrictive "members only" policies absent|f|t
 habits: every Habits policy is user_id = (select auth.uid()) and (select habit_access_ok())|f|t
 policies: none names habit_testers, member_invites or a tester helper|f|t
 grants: ops and bm_private closed to anon and authenticated|f|t
+consent: every health table carries bm_10_health_consent|f|t
 extension: pg_cron|t|t
 extension: pg_net|t|t
 extension: vault|t|t

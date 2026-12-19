@@ -3,6 +3,8 @@
 //     README.md); the 14-digit prefixes (Supabase's version numbers) are unique, and a duplicate names both files;
 //   - the sorted file list equals the manifest table in supabase/migrations/README.md (version, file, owner part);
 //   - no migration calls cron.schedule (schedulers live in supabase/ops, never in migrations);
+//   - every migration after the consent migration that creates a table in the consent health-table list (the one
+//     constant, bm_private.health_tables() in the consent migration) ends with the guarded attach block;
 //   - tests/fixtures/prod-schema.sql, once committed, has no ^CREATE SCHEMA public;, COMMENT ON SCHEMA public or
 //     \restrict / \unrestrict line (until then this check is PENDING, listed by name, not a pass).
 // Run: node tests/migration-names.test.js
@@ -43,6 +45,18 @@ ok(!noOwner.length, "each README row names an owner part and a purpose" + (noOwn
 
 const cron = files.filter((f) => /cron\s*\.\s*schedule/i.test(read(f)));
 ok(!cron.length, "no migration contains cron.schedule" + (cron.length ? " (found in: " + cron.join(", ") + ")" : ""));
+
+// consent: the health-table list, and the guarded attach block at the end of every later file creating one of them
+const CONSENT = files.find((f) => /_consent\.sql$/.test(f));
+ok(!!CONSENT, "the consent migration is in the folder (" + CONSENT + ")");
+const listSrc = CONSENT ? (read(CONSENT).match(/function bm_private\.health_tables\(\)[\s\S]*?array\[([^\]]*)\]/) || [, ""])[1] : "";
+const HEALTH = [...listSrc.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+ok(HEALTH.length >= 7 && ["saved_results", "weight_log", "habits", "profiles"].every((t) => HEALTH.includes(t)), `read the consent health-table list from bm_private.health_tables() (${HEALTH.join(", ")})`);
+const GUARDED = "do $$ begin if to_regprocedure('bm_private.attach_health_consent()') is not null then perform bm_private.attach_health_consent(); end if; end $$;";
+const lastStatement = (sql) => sql.replace(/--[^\n]*/g, "").trim().replace(/\s+/g, " ");
+const creators = files.filter((f) => CONSENT && f > CONSENT).map((f) => [f, HEALTH.filter((t) => new RegExp(`create\\s+table\\s+(if\\s+not\\s+exists\\s+)?(public\\.)?"?${t}"?[\\s(]`, "i").test(read(f)))]).filter(([, ts]) => ts.length);
+const unguarded = creators.filter(([f]) => !lastStatement(read(f)).endsWith(GUARDED)).map(([f, ts]) => `${f} (${ts.join(", ")})`);
+ok(creators.length > 0 && !unguarded.length, `every later migration creating a health table ends with the guarded attach block (${creators.map(([f, ts]) => f.slice(0, 14) + ": " + ts.join("/")).join("; ")})` + (unguarded.length ? " (does not: " + unguarded.join("; ") + ")" : ""));
 
 // the normalised production schema snapshot, once Tony's dump is committed
 const FIX = path.join(ROOT, "tests/fixtures/prod-schema.sql");

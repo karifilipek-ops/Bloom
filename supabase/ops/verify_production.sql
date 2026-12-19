@@ -186,6 +186,19 @@ fn(name, oid, secdef, path_empty, src, anon_x, auth_x, svc_x) as (
 gated_tables as (  -- the private member tables: public tables with policies, other than Habits, health_consents and member_invites
   select distinct t from pol where s = 'public' and t !~ '^habit' and t <> 'health_consents' and t <> 'member_invites'
 ),
+-- X6's consent list (bm_private.health_tables(), read through query_to_xml so a missing function is a failed row)
+health as (
+  select unnest(case when to_regprocedure('bm_private.health_tables()') is null then null::text[]
+    else string_to_array((xpath('/row/t/text()', query_to_xml($q$select array_to_string(bm_private.health_tables(), ',') as t$q$, false, true, '')))[1]::text, ',') end) as t
+),
+health_rows as (
+  select h.t,
+    exists (select 1 from pg_trigger g where g.tgrelid = to_regclass('public.' || quote_ident(h.t)) and g.tgname = 'bm_10_health_consent'
+      and g.tgfoid = coalesce(to_regprocedure('bm_private.require_health_consent()'), 0) and g.tgenabled <> 'D'
+      and (g.tgtype::int & 1) = 1 and (g.tgtype::int & 2) = 2 and (g.tgtype::int & 4) = 4 and (g.tgtype::int & 16) = 16) as has_trigger,
+    to_regclass('public.' || quote_ident(h.t)) is not null as present
+  from health h
+),
 cfg as (
   select case when to_regclass('public.habit_config') is null then null else
     (xpath('/row/v/text()', query_to_xml($q$select count(*) || '|' || coalesce(min(mode::text), '') || '|' || coalesce(bool_or(push_enabled)::text, '') as v from public.habit_config$q$, false, true, '')))[1]::text end as v
@@ -457,6 +470,16 @@ rows("check", platform, ok, detail, n) as (
   select 'grants: ops and bm_private closed to anon and authenticated', false, count(*) = 0,
     coalesce(string_agg(what, ', ' order by what collate "C"), 'none'), 870
   from private_grants
+  union all
+  -- X6: the consent trigger (before insert or update, for each row, enabled) on every table in the consent list
+  select 'consent: every health table carries bm_10_health_consent', false,
+    count(*) > 0 and bool_and(present and has_trigger) and coalesce((select prosecdef from pg_proc where oid = to_regprocedure('bm_private.require_health_consent()')), false),
+    case when count(*) = 0 then 'bm_private.health_tables() missing' else count(*) || ' health tables'
+      || coalesce('; missing table: ' || string_agg(t, ', ' order by t collate "C") filter (where not present), '')
+      || coalesce('; no trigger (before insert or update, row): ' || string_agg(t, ', ' order by t collate "C") filter (where present and not has_trigger), '')
+      || case when coalesce((select prosecdef from pg_proc where oid = to_regprocedure('bm_private.require_health_consent()')), false) then '' else '; require_health_consent() NOT security definer' end end,
+    880
+  from health_rows
   union all
   -- ===== X5b: platform checks (platform = true): only a real Supabase project has these =====
   select 'extension: ' || x.label, true,
