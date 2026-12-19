@@ -365,17 +365,19 @@ async function tdeeResult(p, m) {
 
   console.log("13. A full save queue keeps every queued save and says so; the new one isn't queued");
   {
-    const FULL = "You have 20 results waiting to save. Sign in or try again later to save them before adding more.";
+    const MAXQ = +(/var MAX_QUEUE = (\d+);/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/auth.js"), "utf8")) || [])[1];
+    ok(MAXQ > 0, "auth.js has a MAX_QUEUE constant (" + MAXQ + ")");
+    const FULL = "You have " + MAXQ + " results waiting to save. Sign in or try again later to save them before adding more.";
     const m = await member(b, { consent: false, seed: noProfile, signedIn: false }); const p = m.page;
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200);
-    const ids = await p.evaluate(() => {
-      const rows = []; for (let i = 0; i < 20; i++) rows.push({ client_id: "old-" + i, calculator: "tdee", inputs: { weight: 150 + i }, results: {}, calculated_at: new Date(Date.now() - 1e6 + i).toISOString() });
+    const ids = await p.evaluate((n) => {
+      const rows = []; for (let i = 0; i < n; i++) rows.push({ client_id: "old-" + i, calculator: "tdee", inputs: { weight: 150 + i }, results: {}, calculated_at: new Date(Date.now() - 1e6 + i).toISOString() });
       localStorage.setItem("bm.saveQueue", JSON.stringify(rows)); return rows.map((r) => r.client_id);
-    });
+    }, MAXQ);
     await tdeeResult(p, m);
     await p.click(".bm-save [data-act=save]"); await sleep(1200);
     const q = await queued(p);
-    ok(q.length === 20 && ids.every((id, i) => q[i] && q[i].client_id === id), "all 20 queued saves are still there, in order (" + q.length + ")");
+    ok(q.length === MAXQ && ids.every((id, i) => q[i] && q[i].client_id === id), "all " + MAXQ + " queued saves are still there, in order (" + q.length + ")");
     const cid = await p.evaluate(() => document.querySelector(".bm-save").dataset.cid);
     ok(!!cid && !q.some((x) => x.client_id === cid), "the new save is not queued");
     await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.close(); }); await sleep(300);
