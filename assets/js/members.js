@@ -800,7 +800,8 @@
       if (b.error === "auth_delete_failed") { deleteState.signInLeft = true; return failed(b.error, res.status, DELETE_COPY.signIn(m)); }
       var stage = b.error || "http";
       if (deleteState.removed > 0) return failed(stage, res.status, b.error === "wipe_failed" ? DELETE_COPY.somePhotos(m) : DELETE_COPY.photosOnly(m));
-      if (unknownFirst && A.photos && b.removed === 0) return failed(stage, res.status, DELETE_COPY.unsure(m));
+      // removed unknown (a second gateway page, a 500 with no body) or 0: after an unknown first try, photos may be gone
+      if (unknownFirst && A.photos && !(+b.removed > 0)) return failed(stage, res.status, DELETE_COPY.unsure(m));
       return failed(stage, res.status, DELETE_COPY.nothing(m));
     }, function () {
       return failed("network", 0, DELETE_COPY.offline());   // no answer: we can't say what happened, only how to go on

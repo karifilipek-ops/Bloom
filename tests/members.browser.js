@@ -1386,13 +1386,13 @@ const dbRules = { weight_log: (row, op) => {
       // (P7, copy approved by Tony 2026-12-19) the first answer is unknown (a gateway's 504 HTML page: the first try may
       // have removed photos), the automatic second try fails with removed 0. With Photos on nobody can say nothing was
       // removed, so the 'couldn't confirm' line shows; with Photos off nothing could have been removed: the usual line
-      const unknownThenFail = async (photos) => {
+      const GATEWAY = { status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" };
+      const unknownThenFail = async (photos, second) => {
         const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
         if (!photos) await m.ctx.addInitScript(() => { let v; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) { if (x && typeof x === "object") x.photos = false; v = x; } }); });
         await openSheet(p, "settings"); await confirm(p);
         const sent0 = m.api.log.length;
-        m.api.plan.push({ status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" },
-          { status: 502, body: { error: "delete_failed", removed: 0 } });
+        m.api.plan.push(Object.assign({}, GATEWAY), second || { status: 502, body: { error: "delete_failed", removed: 0 } });
         const r = await tryOnce(p);
         const out = { r, n: m.api.log.length - sent0, photos: await p.evaluate(() => window.BMAuth.photos), left: m.api.plan.length, here: new URL(p.url()).pathname, errs: m.errors.slice() };
         await m.ctx.close(); return out;
@@ -1403,6 +1403,17 @@ const dbRules = { weight_log: (row, op) => {
       u = await unknownThenFail(false);
       ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
         "Photos off, 504 HTML then {error:'delete_failed', removed:0}: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
+      // the second try says nothing usable about what it removed either (a second gateway page, or a 500 with no body):
+      // with Photos on that is still 'couldn't confirm', never 'Nothing was removed'; with Photos off nothing could go
+      u = await unknownThenFail(true, Object.assign({}, GATEWAY));
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos on, 504 HTML twice: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(true, { status: 500, body: {} });
+      ok(u.photos === true && u.r.shown && u.r.text === COPY.unsure && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos on, 504 HTML then 500 {}: '" + u.r.text + "' (" + u.n + " requests, button back)");
+      u = await unknownThenFail(false, Object.assign({}, GATEWAY));
+      ok(u.photos === false && u.r.shown && u.r.text === COPY.nothing && u.r.enabled && u.n === 2 && !u.left && !u.errs.length,
+        "Photos off, 504 HTML twice: 'Nothing was removed' as before ('" + u.r.text + "', " + u.n + " requests)");
     }
     {
       // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
