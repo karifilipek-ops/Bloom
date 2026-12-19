@@ -36,6 +36,24 @@ async function healthSheet(p) {
   });
 }
 
+// In-app browsers (Instagram, TikTok) ignore a[download] on a blob. inAppInit fakes one: it records every anchor click
+// that would download (a[download]), and, by mode, removes navigator.share ("none"), or stubs it to resolve ("ok") or
+// reject with an AbortError ("abort"), recording each file it was given.
+const IG_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,5; iOS 17_0)";
+const IN_APP_LINE = "Open this page in Safari or Chrome to download.";
+const inAppInit = (mode) => `(() => {
+  window.__aclicks = []; window.__shared = [];
+  const click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () { if (this.hasAttribute("download")) window.__aclicks.push(this.download); return click.apply(this, arguments); };
+  try { delete Navigator.prototype.share; delete Navigator.prototype.canShare; } catch (e) {}
+  if (${JSON.stringify(mode)} === "none") return;
+  Navigator.prototype.canShare = function (d) { return !!(d && d.files && d.files.length); };
+  Navigator.prototype.share = function (d) {
+    window.__shared.push((d && d.files || []).map((f) => ({ name: f.name, type: f.type, size: f.size })));
+    return ${JSON.stringify(mode)} === "abort" ? Promise.reject(new DOMException("Share canceled", "AbortError")) : Promise.resolve();
+  };
+})()`;
+
 (async () => {
   const b = await chromium.launch();
 
@@ -311,6 +329,29 @@ async function healthSheet(p) {
     ok(lines[4] === iso(3) + ",thigh,right,mid_relaxed,'-15,in", "CSV: a value cell starting with '-' gets a leading apostrophe (" + lines[4] + ")");
     ok(lines[5] === iso(2) + ",arm,left,'\t=HYPERLINK(1),15,in", "CSV: a cell starting with a tab gets a leading apostrophe (" + JSON.stringify(lines[5]) + ")");
     ok(!errors.length, "CSV (formula prefixes): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("CSV in an in-app browser (Instagram): shared, or the sheet says to open it in Safari or Chrome");
+  for (const mode of ["none", "ok", "abort"]) {
+    const label = { none: "CSV, Instagram, no navigator.share", ok: "CSV, Instagram, share resolves", abort: "CSV, Instagram, share cancelled (AbortError)" }[mode];
+    const ms = [{ kind: "waist", method: "navel", measured_on: iso(4), value: 34, unit: "in" }];
+    const { ctx, p, errors } = await H.open(b, Object.assign({ ms, ctxOpts: { userAgent: IG_UA } }, OPEN, { init: "(" + INTRO + ")();" + inAppInit(mode) }));
+    let downloads = 0; p.on("download", () => downloads++);
+    await p.click('[data-act="history"]'); await sleep(200);
+    await p.click(".ms-csv"); await sleep(600);
+    const shared = await p.evaluate(() => window.__shared), clicks = await p.evaluate(() => window.__aclicks);
+    const st = await p.$$eval("dialog.ms-sheet [role=status]", (n) => n.map((e) => e.textContent.trim()).filter(Boolean));
+    ok(!downloads && !clicks.length, label + ": no a[download] click and no download (" + clicks.length + " clicks, " + downloads + " downloads)");
+    if (mode === "none") ok(st.length === 1 && st[0] === IN_APP_LINE, label + ": a role=status line says '" + IN_APP_LINE + "' (" + st.join(" | ") + ")");
+    if (mode === "ok") {
+      const f = shared[0] && shared[0][0];
+      ok(shared.length === 1 && shared[0].length === 1 && f.name === "bodymath-measurements-" + iso(0) + ".csv" && /^text\/csv/.test(f.type) && f.size > 0,
+        label + ": navigator.share is called once with one file, bodymath-measurements-<today>.csv, text/csv (" + JSON.stringify(shared) + ")");
+      ok(!st.length, label + ": no status line after a share that went through (" + st.join(" | ") + ")");
+    }
+    if (mode === "abort") ok(shared.length === 1 && !st.length, label + ": navigator.share was called, and no status line claims a download (" + st.join(" | ") + ")");
+    ok(!st.some((x) => /ready|downloaded/i.test(x)), label + ": nothing says the file is ready");
+    ok(!errors.length, label + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
   await b.close();
