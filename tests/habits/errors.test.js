@@ -34,7 +34,6 @@ is({ message: "too many habits", code: "54000" }, null, ACTIVE, "too many habits
 ok(errText({ message: "too many habits in total" }) !== errText({ message: "too many habits" }), "the total and the active limit read differently");
 is({ message: "too many requests", code: "54000" }, null, "You’re going a bit fast. Try again in a minute.", "too many requests");
 is({ message: "habits unavailable", code: "42501" }, null, "Habits isn’t available on this account.", "habits unavailable");
-is(err("not an approved tester"), null, "Habits isn’t available on this account.", "not an approved tester (old name)");
 const NOT_OPEN = "You changed time zone recently. You can check this day off in a few hours.";
 is({ message: "time zone changed recently: date not open yet", code: "22023" }, null, NOT_OPEN, "the time zone ceiling has its own copy");
 ok(errText({ message: "time zone changed recently: date not open yet" }) !== "You can change your time zone again in a few hours." &&

@@ -57,7 +57,7 @@
     [/too many habits in total/, COPY.total],
     [/too many habits/, COPY.active],
     [/too many requests|too many test notifications/, COPY.fast],
-    [/habits unavailable|not an approved tester/, COPY.access],
+    [/habits unavailable/, COPY.access],
     [/date not open yet/, COPY.notOpen],
     [/time zone changed recently/, COPY.cooldown],
     [/invalid time zone/, function (ctx) { return ctx && ctx.tzKeep ? tzKept(ctx) : COPY.tzFirstRun; }],
