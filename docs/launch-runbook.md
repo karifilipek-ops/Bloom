@@ -311,6 +311,25 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 | Vercel plan | | | |
 | Security Advisor WARN findings noted | | | |
 
+## Local rehearsal (session)
+
+The session's run of the database path on local Postgres 16 (throwaway databases, stub roles, auth and storage from `tests/habits/supabase-stub.sql`); it does not replace Phase 2, and until the S17 dump lands its stand-in fixture is the four pre-launch migrations, dumped with `pg_dump --schema-only --no-owner --schema=public` and normalised.
+
+| # | Check | Date | Who | Result |
+|---|---|---|---|---|
+| 1 | Normaliser on the stand-in dump: rules print create-schema-public 1, comment-schema-public 1, restrict-lines 2, supabase-roles 0; the output has 0 `CREATE SCHEMA public;`, 0 `\restrict`/`\unrestrict`, 0 `COMMENT ON SCHEMA public` | 2026-12-19 | Claude | PASS |
+| 2 | Public-schema-only restore on a fresh stub with `psql -v ON_ERROR_STOP=1 -f`: exit 0; `select count(*) from public.profiles` returns 0 | 2026-12-19 | Claude | PASS |
+| 3 | `preflight_production.sql`: exit 0, `transaction_read_only` on, marker `(table absent)` | 2026-12-19 | Claude | PASS |
+| 4 | Marker bootstrap (Phase 3 step 5 SQL) before the migrations: `production`, 1 row | 2026-12-19 | Claude | PASS |
+| 5 | Repair path: the four existing versions recorded, then each newer file in one transaction with ON_ERROR_STOP and its version recorded; versions equal the README manifest (19); habit_config mode `off` | 2026-12-19 | Claude | PASS |
+| 6 | Every migration applied again, each in one transaction: all 19 exit 0, full dump (schema and data) identical | 2026-12-19 | Claude | PASS |
+| 7 | `ops_cron_enable.sql`: cron.job lists exactly habits-cleanup, ops-check, ops-retention | 2026-12-19 | Claude | N/A: pg_cron is not installed locally (with the tests' cron stand-in the list is exactly those three) |
+| 8 | `setup-all.sql` on the production-marked database stops with STAGING ONLY (psql exit 3); preflight before and after identical (25 tables, same counts) | 2026-12-19 | Claude | PASS |
+| 9 | `verify_production.sql` (runbook command), non-platform rows diffed against `verify_production.ci.expected`: no diff (40 rows) | 2026-12-19 | Claude | PASS |
+| 9b | The same verify straight after row 5, before row 6 | 2026-12-19 | Claude | FAIL: the four grants rows read not ok; a schema-only restore gives the three restored tables the target's default grants, and the repaired files don't run. Row 6's re-run sets them back; Phase 2 step 17 will likely show the same |
+| 10 | Upgrade from the old staging shape (`tests/fixtures/staging-993ecb1.sql` plus rows in 21 tables), the staging marker, then `setup-all.sql` (every migration plus the overlay): exit 0, row counts unchanged, verify (staging) 40 non-platform rows ok; also `tests/migrations.test.js` case (7) | 2026-12-19 | Claude | PASS |
+| 11 | Suites: migrations 100 passed, 1 pending (case 2 waits on S17); migration-names 11 passed, 1 pending (same); launch-runbook 69 passed | 2026-12-19 | Claude | PASS |
+
 ## Rehearsal results
 
 Filled in during Phase 2. Every row must read PASS before Phase 3.
