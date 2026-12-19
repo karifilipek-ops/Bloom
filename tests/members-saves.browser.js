@@ -411,7 +411,7 @@ async function p5() {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1000);
     await p.evaluate(([k, rows]) => localStorage.setItem(k, JSON.stringify(rows)), [QK, Array.from({ length: 50 }, (_, i) => blockedRow("c-q" + i, null, null))]);
-    await protein(p, m); await p.click(".bm-save [data-act=save]"); await p.waitForSelector(".bm-toast.on", { timeout: 10000 }).catch(() => {});
+    await protein(p, m); await p.click(".bm-save [data-act=save]"); await sleep(800);
     const rows = await q(p), toastTxt = await p.$eval(".bm-toast.on", (e) => e.textContent).catch(() => "");
     ok(rows && rows.length === 50 && rows[0].client_id === "c-q1" && toastTxt === "Only your latest 50 unsaved results are kept on this device.", "queue overflow: 50 kept, the oldest dropped, and the toast says so (" + (rows && rows.length) + ", '" + toastTxt + "')");
     await b.close();
