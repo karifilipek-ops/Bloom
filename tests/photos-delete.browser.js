@@ -8,6 +8,7 @@ const { chromium } = require("playwright");
 const H = require("./photos-harness.js");
 const { UID, D30, sleep, text } = H;
 const t = H.counter(), ok = t.ok;
+const until = async (fn, ms = 8000, step = 100) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await sleep(step); } return false; };
 
 const KEY = "bm.photos.pendingRemove." + UID;
 const DEL = "DELETE /storage/v1/object/progress-photos";
@@ -63,7 +64,7 @@ async function toastWithin(p, ms) {
       await p.click('[data-act="m-del-session"]'); await sleep(200);
       await p.click('[data-act="del-yes"]');
       ok((await toastWithin(p, 1500)) >= 0, "whole date: the toast says 'Deleted.'");
-      await sleep(5200); await db.idle();
+      await until(async () => { const x = await queue(p); return Array.isArray(x) && x.length >= all.length; }, 15000); await db.idle();
       const q = await queue(p);
       ok(deletes(db, mark) === 3 && Array.isArray(q) && q.length === all.length && all.every((x) => q.includes(x)) && db.tables.progress_photos.length === 0,
         "whole date: 3 remove attempts, then all " + all.length + " paths of the date are queued (" + deletes(db, mark) + " tries, " + JSON.stringify(q) + ")");
@@ -191,7 +192,7 @@ async function toastWithin(p, ms) {
       await db.idle(); const mark = db.log.length;
       db.failNext.progress_photos = 1; db.failNext["storage-delete"] = 3;
       const r = await p.evaluate(() => window.__cam.previous("front").then((prev) => window.__cam.saveMask(prev.photo, new Blob([new Uint8Array([137, 80, 78, 71])], { type: "image/png" })).then(() => "saved", () => "failed")));
-      await sleep(5200); await db.idle();
+      await until(async () => { const x = await queue(p); return Array.isArray(x) && x.length >= 1; }, 15000); await db.idle();
       const masks = Object.keys(db.files).filter((k) => /_m\.png$/.test(k)), q = await queue(p);
       ok(r === "failed" && masks.length === 1 && deletes(db, mark) === 3 && JSON.stringify(q) === JSON.stringify(masks),
         "mask: removing the unnamed mask was tried 3 times, then its path is queued (" + deletes(db, mark) + " tries, " + JSON.stringify(q) + ")");

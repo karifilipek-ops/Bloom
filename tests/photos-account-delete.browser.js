@@ -42,7 +42,8 @@ async function confirmAndDelete(p) {
   await p.click(SHEET + " [data-act=acct-yes]");
 }
 async function afterTry(p) {
-  await sleep(900);
+  await p.waitForSelector(SHEET + " .mb-err", { state: "visible", timeout: 10000 }).catch(() => {});
+  await p.waitForFunction((s) => { const b = document.querySelector(s + " [data-act=acct-yes]"); return !!b && !b.disabled; }, SHEET, { timeout: 5000 }).catch(() => {});
   return { text: ((await p.textContent(SHEET + " .mb-err").catch(() => "")) || "").trim(), shown: await p.locator(SHEET + " .mb-err").isVisible().catch(() => false),
     enabled: await p.locator(SHEET + " [data-act=acct-yes]").isEnabled().catch(() => false) };
 }

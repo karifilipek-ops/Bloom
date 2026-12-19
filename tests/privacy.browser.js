@@ -38,6 +38,12 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
     ok(/Withdraw photo consent, at the bottom of the Progress photos page/.test(all) && !/Settings &gt; Withdraw photo consent|Settings > Withdraw photo consent/.test(all) && /data-act="withdraw"/.test(photos),
       "withdraw: the page names the photos-page button (not a Settings entry), which photos.js draws");
     ok(/only look at your photos if you ask us to help with a problem/.test(sec), "staff access: the D18 sentence");
+    const members = read("assets/js/members.js");
+    ok(/One photo or date: open the photo, tap ··· then Delete\. Photo files are removed from storage right away, or within 24 hours if something goes wrong\./.test(all) && /data-act="m-del-photo"|m-del-photo/.test(photos),
+      "deleting one photo or date: the page says how (··· then Delete) and the timing, and photos.js has that menu item");
+    ok(/Delete my account also deletes all your measurements and progress photos\./.test(all), "deleting everything: the page says Delete my account also deletes measurements and progress photos");
+    ok(/members screen still has Delete my account and data\./.test(all) && /acct-delete/.test(members) && /Delete my account and data/.test(members),
+      "not in the members beta: the page names the invite screen's Delete my account and data, which members.js draws");
   } catch (e) { ok(false, "suite crashed: " + ((e && e.stack) || e)); }
   await b.close();
   console.log(pass + " passed, " + fail + " failed"); process.exit(fail || !pass ? 1 : 0);

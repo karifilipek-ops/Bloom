@@ -7,7 +7,9 @@
     "fixCounts is how many fixes each part's Fixes list has; the check fails if any id in those ranges is missing from \"fixes\" (or an id falls outside them).",
     "F10.9: the deletion copy is covered; the Terms link waits until /terms/ leaves DRAFT (G3).",
     "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2).",
-    "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3)."
+    "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3).",
+    "F8.16: 'Download all photos' is on the photos page (tested); its Settings > Privacy & support entry is a profile.js hook owned by Profile (C31), not yet built.",
+    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it."
   ],
   "fixes": {
     "F1.1": [
@@ -2600,10 +2602,6 @@
       },
       {
         "suite": "photos-account-delete",
-        "name": "test site: 'your consent records' is listed exactly when the consent check (X6, BMAuth.hasHealthConsent) is on this branch"
-      },
-      {
-        "suite": "photos-account-delete",
         "name": "bodymath.io, ACCOUNTS_LIVE on, PHOTOS_LIVE off: BMAuth.photos is false on the production site"
       },
       {
@@ -3067,6 +3065,18 @@
       {
         "suite": "privacy",
         "name": "withdraw: the page names the photos-page button (not a Settings entry), which photos.js draws"
+      },
+      {
+        "suite": "privacy",
+        "name": "deleting one photo or date: the page says how (··· then Delete) and the timing, and photos.js has that menu item"
+      },
+      {
+        "suite": "privacy",
+        "name": "deleting everything: the page says Delete my account also deletes measurements and progress photos"
+      },
+      {
+        "suite": "privacy",
+        "name": "not in the members beta: the page names the invite screen's Delete my account and data, which members.js draws"
       }
     ],
     "F8.18": [
