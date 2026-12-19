@@ -691,7 +691,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
     {
       // the Habits page's own Sign out (its "No access" screen) goes through the same sign-out: nothing of Habits stays
-      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      // (testers mode, and this account is not a tester, so /habits/ shows the No access screen)
+      const m = await member(b, { seed: "established", reduced: true, mode: "testers", tester: false }); const p = m.page;
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habits.lv." + u, "x");
         sessionStorage.setItem("bm.habitsOk." + u, "0"); localStorage.setItem("bm.weighins", "[]"); } }, m.sb.uid);
       await p.goto(m.BASE + "/habits/"); await sleep(3000);
@@ -760,7 +761,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
     {
       // every Habits and XP table the account can read is in the file: settings, schedule changes, paused weeks and the
-      // weekly bonuses too; XP for weigh-ins is earned without Habits, so it is in every account's file
+      // weekly bonuses too. An account outside the Habits mode has no Habits or XP rows at all (H7: the XP reward
+      // triggers store nothing for it, and every habit_* table answers only inside the mode)
       const seed = () => ({ profiles: [], saved_results: [], weight_log: [],
         habits: [{ id: "h1", user_id: "U", name: "Walk" }], habit_revisions: [{ habit_id: "h1", user_id: "U", effective_from: "2026-01-01", target: 1 }],
         habit_entries: [{ habit_id: "h1", user_id: "U", local_date: "2026-12-01", value: 1 }],
@@ -773,9 +775,9 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
         const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), p.click("[data-act=export]")]);
         const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
-        const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : ["habit_xp_rewards"];
+        const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : [];
         const missing = want.filter((k) => !(Array.isArray(file[k]) ? file[k].length : file[k]));
-        ok(!!dl && !missing.length && (tester || !("habits" in file)), (tester ? "Habits tester" : "no Habits") + ": the file has " + want.join(", ") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
+        ok(!!dl && !missing.length && (tester || !Object.keys(file).some((k) => /^habit/.test(k) && (Array.isArray(file[k]) ? file[k].length : file[k]))), (tester ? "Habits tester" : "no Habits") + ": the file has " + (want.join(", ") || "no Habits or XP rows") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
         if (tester) ok(file.habit_settings && file.habit_settings.time_zone === "Europe/London" && file.habit_xp_rewards[0].kind === "weight", "the Habits settings row and the weigh-in XP are the account's own");
         await m.ctx.close();
       }
