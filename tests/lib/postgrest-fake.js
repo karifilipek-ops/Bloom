@@ -19,7 +19,9 @@
 //     primaryKey     upsert target when the request has no on_conflict (default ["id"])
 //     unique         unique keys: ["a","b"] or [["a","b"], ["c"]]. Plain inserts that collide with an existing
 //                    (or earlier, same-request) row on any of them, or on the primary key, answer 409 23505.
-//                    As in SQL, a key containing null or undefined never collides.
+//                    As in SQL, a key containing null or undefined never collides, unless the key is given as
+//                    { columns: ["a","b"], nullsNotDistinct: true } (UNIQUE NULLS NOT DISTINCT: nulls compare equal,
+//                    for collisions and for an on_conflict target naming exactly those columns).
 //     visible(row, method)   row-level filter, like an RLS USING clause (GET/HEAD/PATCH/DELETE see only rows
 //                    for which it returns true). Default: every row.
 //     constraints    (row, op, ctx) => null | { status, code, message, details, hint }, or an object of such
@@ -281,17 +283,21 @@ function failurePlan(plan, defaults) {
 }
 
 // ---------- writes ----------
+// each key is an array of column names; a NULLS NOT DISTINCT key carries .nnd = true
 function keysOf(options) {
   const u = options.unique || [];
-  const list = u.length && typeof u[0] === "string" ? [u] : u.slice();
+  const list = (u.length && typeof u[0] === "string" ? [u] : u.slice()).map((k) => {
+    if (Array.isArray(k)) return k;
+    const cols = k.columns.slice(); if (k.nullsNotDistinct) cols.nnd = true; return cols;
+  });
   const pk = options.primaryKey || ["id"];
   if (!list.some((k) => k.join() === pk.join())) list.unshift(pk);
   return list;
 }
 function keyVal(row, cols) {
   const vals = cols.map((c) => row[c]);
-  if (vals.some((v) => v === null || v === undefined)) return null;
-  return JSON.stringify(vals.map((v) => (isNum(v) ? v : String(v))));
+  if (!cols.nnd && vals.some((v) => v === null || v === undefined)) return null;
+  return JSON.stringify(vals.map((v) => (v === null || v === undefined ? null : isNum(v) ? v : String(v))));
 }
 function dupError(table, cols, row) {
   return new FakeError(409, "23505", 'duplicate key value violates unique constraint "' + table + "_" + cols.join("_") + '_key"',
@@ -360,8 +366,10 @@ function handle(req, rows, options) {
         const o = {}; cols.forEach((c) => { if (c in x) o[c] = x[c]; else if (pref.missing !== "default") o[c] = null; }); return o;
       });
       const upsert = pref.resolution === "merge-duplicates" ? "merge" : pref.resolution === "ignore-duplicates" ? "ignore" : null;
-      const target = p.has("on_conflict") ? p.get("on_conflict").split(",").map((c) => c.trim()) : (options.primaryKey || ["id"]);
+      const target = p.has("on_conflict") ? p.get("on_conflict").split(",").map((c) => c.trim()) : (options.primaryKey || ["id"]).slice();
       const keys = keysOf(options);
+      // an on_conflict target that names a NULLS NOT DISTINCT key matches nulls too
+      if (keys.some((k) => k.nnd && k.slice().sort().join() === target.slice().sort().join())) target.nnd = true;
       // plan the whole request first, so a failure writes nothing
       const plan = [], added = [], touched = new Set();
       batch.forEach((x, index) => {
