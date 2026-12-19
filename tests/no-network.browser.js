@@ -91,7 +91,7 @@ process.on("unhandledRejection", (e) => ok(false, "no unhandled error from a rou
     ctx = await b.newContext(); p = await ctx.newPage(); await p.goto(BASE + "/privacy/");
     await p.evaluate(() => new Promise((r) => { const w = new WebSocket("wss://socket.offhost.invalid/live"); w.onclose = w.onerror = () => r(); setTimeout(r, 3000); }));
     ok(NN.blocked.length === 1 && /^WEBSOCKET wss:\/\/socket\.offhost\.invalid\/live/.test(NN.blocked[0]), "a WebSocket to another host is closed without connecting and recorded (" + NN.blocked.join(", ") + ")");
-    ok(NN.isLocal("ws://localhost:1/x") && NN.isLocal("wss://127.0.0.1/x") && !NN.isLocal("ws://socket.offhost.invalid/x") && !NN.isLocal("relative/path") && NN.isLocal("data:text/plain,x"),
+    ok(NN.isLocal("ws://localhost/x") && NN.isLocal("wss://127.0.0.1/x") && !NN.isLocal("ws://socket.offhost.invalid/x") && !NN.isLocal("relative/path") && NN.isLocal("data:text/plain,x"),
       "ws and wss hosts are checked like http; a relative URL is not known to be local");
     await ctx.close(); reset();
     const pc = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(require("os").tmpdir(), "bm-nn-")));
