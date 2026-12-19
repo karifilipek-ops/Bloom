@@ -401,8 +401,25 @@
       '<button type="button" class="btn pf-log" data-act="add">Add photos</button></section>' + note();
   }
   function head() { return '<header class="pp-head"><p class="ms-eyebrow">Your body</p><h1 class="pp-h1">Progress photos</h1></header>'; }
+  // F5: a usage line once any per-account limit is 80% used, naming the closest one. Dates and files come from the
+  // rows this page loaded; photo_usage (asked before each upload) adds bytes and replaces them when it is known, so
+  // this costs no extra request.
+  var LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };       // D36, the photo_limits defaults
+  function usageLine() {
+    var u = S.usage || {}, lim = u.limits || LIMITS, files = 0;
+    S.photos.forEach(function (p) { [p.path, p.thumb_path, p.mask_path].forEach(function (x) { if (x) files++; }); });
+    var have = { sessions: Math.max(S.sessions.length, +u.sessions || 0), files: Math.max(files, +u.files || 0), bytes: +u.bytes || 0 };
+    var best = null;
+    ["sessions", "files", "bytes"].forEach(function (k) { var r = +lim[k] ? have[k] / +lim[k] : 0; if (!best || r > best.r) best = { k: k, r: r }; });
+    if (!best || best.r < 0.8) return "";
+    var n = function (x) { return Number(x).toLocaleString("en-US"); }, gb = function (x) { var v = x / 1073741824; return (Math.round(v * 10) / 10).toString(); };
+    var t = best.k === "sessions" ? "You\u2019re using " + n(have.sessions) + " of " + n(lim.sessions) + " photo dates."
+      : best.k === "files" ? "You\u2019re using " + n(have.files) + " of " + n(lim.files) + " photo files."
+      : "You\u2019re using " + gb(have.bytes) + " GB of " + gb(lim.bytes) + " GB of photo storage.";
+    return '<p class="pf-note pp-usage">' + esc(t) + "</p>";
+  }
   function note() {
-    return '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a> · <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+    return usageLine() + '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a> · <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
       '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
       '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "") +
       // withdrawing photo consent (F10; Settings > Your data has the same, through BMPhotos.withdrawConsent)

@@ -5,9 +5,8 @@
     "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Every fix id of F1 to F12 is listed (fixCounts).",
     "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet.",
     "fixCounts is how many fixes each part's Fixes list has; the check fails if any id in those ranges is missing from \"fixes\" (or an id falls outside them).",
-    "F5.8: the hint copy is covered; its footer usage line ('You're using 950 of 1,100 photo dates.') is not built yet, so F5.8 is only partly proven until that lands with its own check.",
     "F10.9: the deletion copy is covered; the Terms link waits until /terms/ leaves DRAFT (G3).",
-    "F10.10 is the profile area's in-app privacy line, deferred with the privacy text (G3)."
+    "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2)."
   ],
   "fixes": {
     "F1.1": [
@@ -1346,20 +1345,7 @@
         "name": "B's own list failing before the revoke FAILs B's control and 'revoked B can't list its own files' never PASSes"
       }
     ],
-    "F4.10": [
-      {
-        "suite": "vendor-hashes",
-        "name": "tests/body.browser.js has no 'npm pack' or 'tasks-vision' download"
-      },
-      {
-        "suite": "vendor-hashes",
-        "name": "tests/body.browser.js doesn't download or route the model"
-      },
-      {
-        "suite": "photos-loaders",
-        "name": "no aborts: the silhouette runs the vendored MediaPipe to a result"
-      }
-    ],
+    "F4.10": "DEFERRED: F12-A4 (Tony step listed by the lead: the licence-cleared person photo; the vendored MediaPipe half is tested under F4.2)",
     "F5.1": [
       {
         "suite": "habits-db",
@@ -1590,6 +1576,22 @@
       {
         "suite": "photos-sync",
         "name": "any other failure keeps its own copy ('Couldn't save just now. Nothing was saved. Try again.')"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "20 dates: no usage line (well under every limit)"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "900 of 1,100 dates (82%): 'You’re using 900 of 1,100 photo dates.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "files at 85%, dates at 50%: 'You’re using 8,500 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 82%: 'You’re using 4.1 GB of 5 GB of photo storage.'"
       }
     ],
     "F5.9": [
@@ -1936,7 +1938,7 @@
         "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
-    "F6.10": "DEFERRED: not required for A, product choice (F6)",
+    "F6.10": "DEFERRED: FIX-PLAN-4 F6 says side-by-side is not required for A (a later product choice for Tony)",
     "F7.1": [
       {
         "suite": "habits-db",
@@ -2234,6 +2236,62 @@
       }
     ],
     "F8.4": [
+      {
+        "suite": "photos-api",
+        "name": "no token: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "an invalid token: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET: 405"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no project config: 503 JSON {error:'not_configured'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "order: Storage list and delete until empty, then rpc/delete_my_account, then the admin delete"
+      },
+      {
+        "suite": "photos-api",
+        "name": "every list and DELETE uses only the verified account's folder, though the body named another account"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the RPC carries the caller's own token and the publishable key (not the secret)"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the admin delete carries the secret key and the verified id"
+      },
+      {
+        "suite": "photos-api",
+        "name": "admin delete answering 404 (already gone): still 200"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Storage 500 after 2 removals: 502 {error:'wipe_failed', removed:2}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "and neither the RPC nor the admin delete is called"
+      },
+      {
+        "suite": "photos-api",
+        "name": "'photos remain' (55000) once: exactly one more wipe and one retry, then 200"
+      },
+      {
+        "suite": "photos-api",
+        "name": "55000 twice: 502 {error:'delete_failed', removed:2}, no third try, no admin delete"
+      },
+      {
+        "suite": "photos-api",
+        "name": "admin delete 500: 502 {error:'auth_delete_failed', removed:0}"
+      },
       {
         "suite": "rls-probe",
         "name": "--delete-check against a stub preview: PASS 'removed 4 files', 'no rows for C', 'auth user gone', then 'cleaned up'"
@@ -3356,7 +3414,7 @@
         "name": "with Photos on it lists body measurements and progress photos"
       }
     ],
-    "F10.10": "DEFERRED: G3 (privacy text with Tony/legal; the profile's 'What gets saved?' line is the profile area's page: wording sent to the lead)",
+    "F10.10": "DEFERRED: profile.js belongs to the Profile session (C34/C23); the exact line was sent to the lead in report 3, for Tony's G3 review of in-app privacy copy",
     "F11.1": [
       {
         "suite": "photos-a11y",
@@ -4285,7 +4343,7 @@
         "name": "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)"
       }
     ],
-    "F12.10": "DEFERRED: F12-A4 (Tony provides the licence-cleared photo)",
+    "F12.10": "DEFERRED: F12-A4 (Tony step listed by the lead: the licence-cleared person photo; until it lands body.browser.js still fetches the sample photo and prints a NOTE, not an ok, when it can't)",
     "F12.11": [
       {
         "suite": "habits-db",

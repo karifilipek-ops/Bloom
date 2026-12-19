@@ -359,7 +359,7 @@ async function layout(p, scope) {
       await p.click('[data-a="flip"]'); await sleep(1500);
       ok(!(await p.$eval(".cam-sil", (c) => c.classList.contains("mirror"))), "rear camera: not mirrored");
       await p.click('[data-a="flip"]'); await sleep(1200);
-    } else ok(true, "silhouette checks skipped (no person photo yet: tests/fixtures/photos/person.jpg, F12)");
+    } else console.log("NOTE silhouette checks not run: no person photo (tests/fixtures/photos/person.jpg, F12-A4 Tony step)");
     // guides: move the eye line, remembered per angle
     await p.click('[data-a="guides"]'); await p.click('[data-a="g-move"]'); await sleep(100);
     await p.focus('.cam-hd[data-line="eye"]'); for (let i = 0; i < 5; i++) await p.keyboard.press("ArrowDown");
