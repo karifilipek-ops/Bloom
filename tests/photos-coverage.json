@@ -6,7 +6,8 @@
     "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet.",
     "fixCounts is how many fixes each part's Fixes list has; the check fails if any id in those ranges is missing from \"fixes\" (or an id falls outside them).",
     "F10.9: the deletion copy is covered; the Terms link waits until /terms/ leaves DRAFT (G3).",
-    "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2)."
+    "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2).",
+    "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3)."
   ],
   "fixes": {
     "F1.1": [
@@ -183,7 +184,16 @@
         "name": "uninvited: the card says progress photos are invite-only"
       }
     ],
-    "F1.6": "DEFERRED: A9a (Tony picks the entry direction)",
+    "F1.6": [
+      {
+        "suite": "photos-access",
+        "name": "profile > progress photos: one tap on the Photos key reaches /progress-photos/"
+      },
+      {
+        "suite": "body",
+        "name": "A9a: one tap on the profile's Measure key opens the measurements sheet"
+      }
+    ],
     "F1.7": [
       {
         "suite": "photos-access",
@@ -858,7 +868,16 @@
         "name": "after the sheet closes every object URL is revoked"
       }
     ],
-    "F3.4": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
+    "F3.4": [
+      {
+        "suite": "privacy",
+        "name": "metadata: the section says location and camera data are left out (the re-encode on the device, F3)"
+      },
+      {
+        "suite": "privacy",
+        "name": "time taken: the section says date and time, and captured_at (a timestamp) is stored"
+      }
+    ],
     "F4.1": [
       {
         "suite": "photos-viewer",
@@ -2836,7 +2855,16 @@
         "name": "90 entries round-trip byte for byte"
       }
     ],
-    "F8.17": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
+    "F8.17": [
+      {
+        "suite": "privacy",
+        "name": "deletion timing: right away or within 24 hours, and the daily sweep (photo_orphans, 24 hours) exists"
+      },
+      {
+        "suite": "privacy",
+        "name": "withdraw: the page names the photos-page button (not a Settings entry), which photos.js draws"
+      }
+    ],
     "F8.18": [
       {
         "suite": "body",
@@ -3136,7 +3164,52 @@
         "name": "measurements: with side left and unit in, only the left arm shows, labelled 'Upper arm (left)', in inches; another method is left out"
       }
     ],
-    "F10.1": "DEFERRED: G3 (privacy text with Tony/legal; wording sent to the lead for Cross's page)",
+    "F10.1": [
+      {
+        "suite": "privacy",
+        "name": "the page has a Progress photos section with id=photos"
+      },
+      {
+        "suite": "privacy",
+        "name": "age: the section says 18 or older, and legal.js has PHOTOS_MIN_AGE 18"
+      },
+      {
+        "suite": "privacy",
+        "name": "links: the section says 10 minutes, and photos.js signs links for 600 s"
+      },
+      {
+        "suite": "privacy",
+        "name": "outline guide: made on the device from files served by bodymath.io, and photo-silhouette.js loads only same-origin files"
+      },
+      {
+        "suite": "privacy",
+        "name": "nothing on the page still names jsDelivr or Google Cloud Storage"
+      },
+      {
+        "suite": "privacy",
+        "name": "time taken: the section says date and time, and captured_at (a timestamp) is stored"
+      },
+      {
+        "suite": "privacy",
+        "name": "metadata: the section says location and camera data are left out (the re-encode on the device, F3)"
+      },
+      {
+        "suite": "privacy",
+        "name": "deletion timing: right away or within 24 hours, and the daily sweep (photo_orphans, 24 hours) exists"
+      },
+      {
+        "suite": "privacy",
+        "name": "export: the section names Download all photos at the bottom of the page, where photos.js puts it"
+      },
+      {
+        "suite": "privacy",
+        "name": "withdraw: the page names the photos-page button (not a Settings entry), which photos.js draws"
+      },
+      {
+        "suite": "privacy",
+        "name": "staff access: the D18 sentence"
+      }
+    ],
     "F10.2": [
       {
         "suite": "habits-db",
@@ -4179,6 +4252,178 @@
       {
         "suite": "photos-coverage",
         "name": "fixCounts: a fix id inside a part's count that the map leaves out exits 1"
+      },
+      {
+        "suite": "photos-members",
+        "name": "member: reads its own date, photo, measurement, consent row and file"
+      },
+      {
+        "suite": "photos-members",
+        "name": "member: changes its own measurement"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: reads 0 photo dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: reads 0 photos"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: reads 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: reads 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: lists 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: cannot add a photo date"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: cannot add a photo"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: cannot add a measurement"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: cannot write a photo consent row"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: cannot upload a progress-photos file"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: changes 0 photo dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: changes 0 photos"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: changes 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: changes 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: renames 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: deletes 0 photos and dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: deletes 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: deletes 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: deletes 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "uninvited: objects in another bucket are unaffected (add, list, delete)"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: reads 0 photo dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: reads 0 photos"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: reads 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: reads 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: lists 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: cannot add a photo date"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: cannot add a photo"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: cannot add a measurement"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: cannot write a photo consent row"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: cannot upload a progress-photos file"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: changes 0 photo dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: changes 0 photos"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: changes 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: changes 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: renames 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: deletes 0 photos and dates"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: deletes 0 measurements"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: deletes 0 photo consent rows"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: deletes 0 progress-photos files"
+      },
+      {
+        "suite": "photos-members",
+        "name": "revoked: objects in another bucket are unaffected (add, list, delete)"
+      },
+      {
+        "suite": "photos-members",
+        "name": "afterwards: the uninvited and revoked accounts' rows and files are untouched, and nothing was added"
       }
     ],
     "F12.13": [
