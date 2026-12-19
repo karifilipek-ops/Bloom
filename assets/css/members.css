@@ -4,8 +4,8 @@
 
 html.mb-on {
   --mb-ink: #1d1b2e; --mb-sky: #e7ebf8; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6;
-  --mb-card: #ffffff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #4d5170; --mb-faint: #8d8aa8;
-  --mb-good: #6e5eae; --mb-danger: #c42b3c; --mb-tabs-h: 75px;
+  --mb-card: #ffffff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-faint: #8d8aa8;
+  --mb-good: #6e5eae; --mb-danger: #a3324a; --mb-tabs-h: 75px;
 }
 html.mb-on body { padding-bottom: calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px)); }
 html.mb-on body.mb-notabs { padding-bottom: 0; }
@@ -31,7 +31,7 @@ html.mb-on .bm-acct { display: none !important; }               /* account lives
 .mb-sec { font-family: var(--vt-native); font-size: 23.5px; letter-spacing: .105em; text-transform: uppercase; margin: 22px 0 10px; font-weight: 400; }
 html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-sechead { display: flex; align-items: baseline; justify-content: space-between; }
-.mb-sechead a { font-family: var(--vt-native); font-size: 19px; letter-spacing: .06em; color: var(--mb-ink, #1d1b2e); text-decoration: none; }
+.mb-sechead a { font-family: var(--vt-native); font-size: 19px; letter-spacing: .06em; color: var(--mb-good); text-decoration: none; }
 
 /* cards: the main one has the dark edge, the rest a soft edge; both sit on a lavender lip */
 .mb-card {
@@ -45,7 +45,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-big { font-family: var(--vt-native); font-size: 46px; line-height: 1; letter-spacing: .02em; }
 .mb-big small { font-size: 20px; color: var(--mb-muted); margin-left: 6px; letter-spacing: .03em; }
 .mb-note { font-family: var(--vt-native); font-size: 19px; line-height: 1.4; color: var(--mb-muted); letter-spacing: .02em; margin: 10px 0 0; }
-.mb-ok { display: flex; align-items: center; gap: 8px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-ink, #1d1b2e); letter-spacing: .03em; }
+.mb-ok { display: flex; align-items: center; gap: 8px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-good); letter-spacing: .03em; }
 .mb-ok svg { width: 24px; height: 24px; flex: none; }
 
 /* buttons */
@@ -59,7 +59,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-btn:active, .mb-btn.mb-press { transform: translateY(2px); box-shadow: 0 2px 0 var(--mb-action-lip); }   /* press 2px */
 .mb-btn[disabled] { opacity: .6; cursor: default; }
 .mb-btn.mb-ghost { background: var(--mb-card); border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }
-.mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-ink, #1d1b2e); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
+.mb-link { font-family: var(--vt-native); font-size: 19px; color: var(--mb-good); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; letter-spacing: .04em; padding: 6px 0; }
 .mb-link.mb-danger { color: var(--mb-danger); }
 .mb-link--btn, .tracker .pf-link.mb-link--btn { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; }   /* a standalone text button: a 48px target */
 .mb-link--btn[hidden], .tracker .pf-link.mb-link--btn[hidden] { display: none; }   /* its display must not undo [hidden] (the sheet's Delete entry on a date with no entry) */
@@ -136,7 +136,7 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 }
 .mb-tab {
   position: relative; flex: 1; max-width: 156px; height: 55px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: #4d5170; text-decoration: none; font-family: var(--vt-native); font-size: 19px; letter-spacing: .05em; border-radius: 14px; -webkit-tap-highlight-color: transparent;
+  color: #5b5875; text-decoration: none; font-family: var(--vt-native); font-size: 19px; letter-spacing: .05em; border-radius: 14px; -webkit-tap-highlight-color: transparent;
 }
 .mb-tab svg { width: 24px; height: 24px; position: relative; z-index: 1; }
 .mb-tab span { position: relative; z-index: 1; }
@@ -257,13 +257,13 @@ html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-
 .mb-wtcard .wt-li:nth-child(3), .wt-example .wt-li:nth-child(3) { display: none; }
 
 /* ---------- calculator results: the Save control (mockups 10, 11, 16, 17), members beta only ---------- */
-.bm-save.bm-beta { background: none; border: 0; box-shadow: none; padding: 0; margin: 18px 0 4px; text-align: center; --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-muted: #4d5170; --mb-good: #6e5eae; }
+.bm-save.bm-beta { background: none; border: 0; box-shadow: none; padding: 0; margin: 18px 0 4px; text-align: center; --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-muted: #5d5a78; --mb-good: #6e5eae; }
 .bm-save.bm-beta .mb-btn { margin: 0; min-height: 52px; }
 .bm-save.bm-beta .bm-savebtn svg { width: 20px; height: 20px; }
 .bm-save-free { margin: 12px 0 0; font-family: var(--vt-native); font-size: 19px; letter-spacing: .03em; color: #4a4766; }
 .bm-saved { margin: 0 0 12px; font-family: var(--vt-native); font-size: 22px; letter-spacing: .04em; color: #6e5eae; }
 .bm-save.bm-beta .bm-save-k { font-size: 22px; margin: 0 0 4px; }
-dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #4d5170; --mb-good: #6e5eae; --mb-danger: #c42b3c; }
+dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-good: #6e5eae; --mb-danger: #a3324a; }
 .bm-chip { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid #c9c3ef; border-radius: 12px; background: #f1effd; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
 .bm-chip img { width: 28px; height: 28px; object-fit: contain; }
 .bm-chip span { flex: 1; text-align: center; }
@@ -271,7 +271,7 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .bm-google.bm-google-wide { display: flex; width: 100%; min-height: 56px; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; border-radius: 28px; font-size: 18px; }
 .bm-sheetfoot { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 0; }
 /* the directory's My tools (members only, under the eight tools) */
-.mb-mytools { margin: 22px 0 4px; --mb-ink: #1d1b2e; --mb-muted: #4d5170; }
+.mb-mytools { margin: 22px 0 4px; --mb-ink: #1d1b2e; --mb-muted: #5d5a78; }
 .mb-mytools .mb-k { font-size: 21px; }
 .mb-mtgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
 .mb-mt { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; background: #fff; border: 1px solid #dcdde3; border-radius: 12px; box-shadow: 0 4px 0 #cfd0d8;
@@ -300,7 +300,7 @@ body.hb-member .hb-head { display: none; }
 .mb-addbtn { display: inline-flex; align-items: center; min-height: 47px; padding: 0 18px; background: #bcb2f6; border: 1px solid #1d1b2e; border-radius: 10px; box-shadow: 0 4px 0 #8f84d6;
   font-family: var(--vt-native); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: #1d1b2e; text-decoration: none; }
 .mb-hbseg { margin: 0 0 18px; }
-.mb-hbseg a { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #4d5170; text-decoration: none; }
+.mb-hbseg a { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #5d5a78; text-decoration: none; }
 .mb-hbseg a[aria-current="page"] { background: #fff; color: #1d1b2e; box-shadow: 0 2px 0 #c9cbe6; }
 html.mb-on main.home .tile[data-accounts] { display: none !important; }   /* Weight lives under My tools */
 html.mb-on .pf-title.mb-title { text-align: left; }
@@ -423,7 +423,7 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-hbsec span { font-family: var(--vt-native, VT323), monospace; font-size: 17px; letter-spacing: .04em; }
 .mb-hblist .hb-row { min-height: 62px; padding-top: 8px; padding-bottom: 8px; }
 .mb-hblist .hb-rowact { margin-top: 2px; }
-.mb-hbweek .mb-hbgo { width: 44px; height: 44px; border: 0; background: none; color: #4d5170; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.mb-hbweek .mb-hbgo { width: 44px; height: 44px; border: 0; background: none; color: #5d5a78; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
 /* Progress: the 28-day grid first */
 .mb-pchead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .mb-pcpick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #1d1b2e; cursor: pointer;
@@ -431,17 +431,17 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-pcpick .hb-ic { width: 28px; height: 28px; }
 .mb-pcard { padding: 14px 16px 14px; margin: 0 0 14px; }
 .mb-pctop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.mb-pctop p { margin: 0; font-family: var(--vt-native, VT323), monospace; font-size: 19px; color: #4d5170; letter-spacing: .03em; }
+.mb-pctop p { margin: 0; font-family: var(--vt-native, VT323), monospace; font-size: 19px; color: #5d5a78; letter-spacing: .03em; }
 .mb-pctop b { font-size: 30px; color: #1d1b2e; font-weight: 400; margin-right: 4px; }
 .mb-pcpct { text-transform: uppercase; letter-spacing: .1em !important; font-size: 17px !important; }
 .mb-pcdow, .mb-pcgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.mb-pcdow li { text-align: center; font-family: var(--vt-native, VT323), monospace; font-size: 16px; color: #4d5170; padding-bottom: 4px; }
-.mb-pc { height: 34px; border-radius: 6px; display: grid; place-items: center; border: 1px solid #d6d8ec; background: #f6f6fc; color: #4d5170; font-family: var(--vt-native, VT323), monospace; font-size: 18px; box-sizing: border-box; }
+.mb-pcdow li { text-align: center; font-family: var(--vt-native, VT323), monospace; font-size: 16px; color: #5d5a78; padding-bottom: 4px; }
+.mb-pc { height: 34px; border-radius: 6px; display: grid; place-items: center; border: 1px solid #d6d8ec; background: #f6f6fc; color: #5d5a78; font-family: var(--vt-native, VT323), monospace; font-size: 18px; box-sizing: border-box; }
 .mb-pc.done { background: #8a77e6; border-color: #6e5eae; color: #fff; }
 .mb-pc.partial { background: #e6e3fa; border-color: #bcb2f6; color: #1d1b2e; }
 .mb-pc.missed { background: #fff; }
 .mb-pc.future, .mb-pc.inactive, .mb-pc.off { background: transparent; border-style: dashed; }
-.mb-pclegend { display: flex; gap: 16px; justify-content: center; margin: 12px 0 0; font-family: var(--vt-native, VT323), monospace; font-size: 16px; color: #4d5170; }
+.mb-pclegend { display: flex; gap: 16px; justify-content: center; margin: 12px 0 0; font-family: var(--vt-native, VT323), monospace; font-size: 16px; color: #5d5a78; }
 .mb-pclegend span { display: inline-flex; align-items: center; gap: 6px; }
 .mb-pclegend .mb-pc { width: 12px; height: 12px; border-radius: 3px; }
 .mb-plv { display: grid; grid-template-columns: 64px 1fr; align-items: center; column-gap: 14px; padding: 12px 16px; margin: 0 0 12px; border-radius: 14px; min-height: 0; }
@@ -452,7 +452,7 @@ body.hb-member .mb-hbseg { margin-bottom: 14px; }
 .mb-pcounts div { text-align: center; padding: 10px 4px; font-family: var(--vt-native, VT323), monospace; }
 .mb-pcounts div + div { border-left: 1px solid #d6d8ec; }
 .mb-pcounts b { display: block; font-size: 26px; font-weight: 400; color: #1d1b2e; }
-.mb-pcounts span { font-size: 16px; color: #4d5170; letter-spacing: .03em; }
+.mb-pcounts span { font-size: 16px; color: #5d5a78; letter-spacing: .03em; }
 .mb-ptoday { margin-bottom: 12px; }
 .mb-ptoday svg { width: 20px; height: 20px; }
 /* choosing and setting up a habit (36-39) */
@@ -467,11 +467,11 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 .mb-hbname .hb-ic { width: 40px; height: 40px; flex: none; }
 .mb-hbnm { flex: 1; min-width: 0; font-family: var(--vt-native, VT323), monospace; }
 .mb-hbnm b { display: block; font-weight: 400; font-size: 24px; letter-spacing: .03em; }
-.mb-hbnm small { font-size: 17px; color: #4d5170; letter-spacing: .03em; }
+.mb-hbnm small { font-size: 17px; color: #5d5a78; letter-spacing: .03em; }
 .mb-hbpen { width: 44px; height: 44px; border: 0; background: none; color: #1d1b2e; display: grid; place-items: center; cursor: pointer; }
 .mb-hbform .hb-label, .mb-hbform .hb-field > label { font-family: var(--vt-native, VT323), monospace; font-size: 20px; letter-spacing: .03em; color: #1d1b2e; }
 .mb-hbpreview { margin: 14px 0 0; padding: 12px 14px; background: #eeedfb; border-radius: 12px; }
-.mb-hbpreview .mb-k { font-size: 17px; color: #4d5170; }
+.mb-hbpreview .mb-k { font-size: 17px; color: #5d5a78; }
 .mb-hbpreview p:last-child { margin: 6px 0 0; font-family: var(--vt-native, VT323), monospace; font-size: 22px; letter-spacing: .03em; color: #1d1b2e; }
 .mb-hbform .hb-remind { margin: 0 0 16px; }
 .mb-hbform .mb-btn svg { width: 20px; height: 20px; }
@@ -528,7 +528,7 @@ html.mb-gin .mb-page > * { opacity: 0; }
   padding: 8px 8px 8px 16px; border-radius: 12px; background: #1d1b2e; color: #fff; font-family: var(--vt-native, VT323), monospace; font-size: 19px; letter-spacing: .03em; box-shadow: 0 6px 18px rgba(29,27,46,.25); max-width: calc(100vw - 32px); }
 .mb-hbundo button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: #bcb2f6; color: #1d1b2e; font-family: inherit; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 /* the invite-only screen sits outside the member layout (no tabs), so it carries its own colours */
-.mb-invite { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #4d5170; --mb-good: #6e5eae;
+.mb-invite { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d1b2e; --mb-action-lip: #8f84d6; --mb-card: #fff; --mb-edge: #d6d8ec; --mb-lip: #c9cbe6; --mb-soft: #eeedfb; --mb-muted: #5d5a78; --mb-good: #6e5eae;
   max-width: 440px; margin: 28px auto 0; }
 .mb-invite .mb-card { background: var(--mb-card); border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 22px 20px 20px; }
 .mb-invite .mb-btn + .mb-btn { margin-top: 12px; }
@@ -579,7 +579,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-statlist .mb-rv small { font-size: 16px; color: var(--mb-muted); margin-left: 2px; }
 .pf-statlist .mb-row > .mb-chev { width: 9px; height: 14px; }
 svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
-.pf-plus { font-family: var(--vt-native); font-size: 28px; line-height: 1; color: var(--mb-ink, #1d1b2e); padding: 0 1px; }
+.pf-plus { font-family: var(--vt-native); font-size: 28px; line-height: 1; color: var(--mb-good); padding: 0 1px; }
 /* Current goals: three equal columns, a thin rule between them */
 .pf-goalrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 8px; }
 .pf-gcol { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 2px 4px; color: var(--mb-ink); text-decoration: none; text-align: center; border-radius: 10px; font-family: var(--vt-native); }
@@ -588,7 +588,7 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .pf-gv { font-size: 32px; line-height: 1.05; letter-spacing: .02em; max-width: 100%; overflow-wrap: anywhere; }
 .pf-gv.pf-grange { font-size: 25px; line-height: 1.3; }
 .pf-gu { font-size: 16px; letter-spacing: .04em; color: var(--mb-muted); }
-.pf-gset .pf-gu { color: var(--mb-ink, #1d1b2e); }
+.pf-gset .pf-gu { color: var(--mb-good); }
 .pf-gset .pf-plus { font-size: 32px; }
 @media (max-width: 360px) {
   .pf-statlist { padding: 0 12px; }
