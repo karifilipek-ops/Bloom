@@ -428,29 +428,35 @@
 
   // ---------- the signed-in code: assets/js/auth-member.js (refused saves) ----------
   // Fetched once a session exists, or first by whatever needs it (unblockQueue, a refused save); signed-out visitors
-  // never download it. Signing out never waits for it. If it can't load nothing is lost: the queue stays (a refused
-  // save is kept and retried like any failed one). One report per page; a later call retries.
-  var MEMBER_JS = "/assets/js/auth-member.js", M = null, memberP = null, memberReported = false;
+  // never download it. Signing out never waits for it. If it can't load (an error, no answer within MEMBER_WAIT, or its
+  // factory throws) nothing is lost: the queue stays (a refused save is kept and retried like any failed one). One
+  // report per page; a later call tries again. window.BM_MEMBER_WAIT (ms) shortens the wait for tests.
+  var MEMBER_JS = "/assets/js/auth-member.js", MEMBER_WAIT = 10000, M = null, memberP = null, memberReported = false, memberTries = 0;
   function member() {
     if (memberP) return memberP;
+    var wait = typeof window.BM_MEMBER_WAIT === "number" ? window.BM_MEMBER_WAIT : MEMBER_WAIT;
     memberP = new Promise(function (res, rej) {
       if (window.BMAuthMember) return res();
       var old = document.querySelector("script[data-bm-auth-member]");
       if (old) old.parentNode.removeChild(old);
       var s = document.createElement("script");
-      s.src = MEMBER_JS; s.async = true; s.setAttribute("data-bm-auth-member", "1");
+      s.src = MEMBER_JS + (memberTries++ ? "?try=" + memberTries : ""); s.async = true;   // a retry never joins a stalled request
+      s.setAttribute("data-bm-auth-member", "1");
       s.onload = function () { if (window.BMAuthMember) res(); else rej(new Error("auth-member")); };
       s.onerror = function () { rej(new Error("auth-member")); };
+      setTimeout(function () { rej(new Error("auth-member")); }, wait);   // a request that never answers counts as failed
       document.head.appendChild(s);
     }).then(function () {
-      M = window.BMAuthMember({ get: get, set: set, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
+      var m = window.BMAuthMember({ get: get, set: set, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
         cards: function () { return cards; }, user: function () { return user; }, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY,
         UNBLOCK_EVERY: UNBLOCK_EVERY, SAVE_COPY: SAVE_COPY });
+      if (!m) throw new Error("auth-member");
+      M = m;
       // saves held back before it arrived: the cards and History say so now
       if (cards.some(function (c) { return c.isConnected && M.blockedOf(c.dataset.cid); })) refreshCards();
       var b = M.blockedCounts(); if (b.limit || b.consent) emit("bm:queue-change", {});
       return M;
-    }, function (e) {
+    }).catch(function (e) {                              // a failed load, or a factory that throws
       memberP = null;
       if (!memberReported) { memberReported = true; try { if (window.BMReport) window.BMReport("auth_member", { stage: "load" }); } catch (x) {} }
       throw e;

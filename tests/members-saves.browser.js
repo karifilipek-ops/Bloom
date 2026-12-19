@@ -418,7 +418,8 @@ async function p5() {
   }
   // 9. The signed-in code (assets/js/auth-member.js, loaded by auth.js): a signed-out visitor never asks for it; once a
   // session exists it is fetched once; signing out never waits for it (before it arrives, when it can't load, or when
-  // its request never answers): the hooks run, the session goes and everything of this account is cleared.
+  // its request never answers): the hooks run, the session goes and everything of this account is cleared. A load
+  // that never answers or whose factory throws counts as failed (one report) and a later call tries again.
   const MEMBER_JS = /\/assets\/js\/auth-member\.js/;
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
@@ -492,6 +493,37 @@ async function p5() {
       return Promise.race([BMAuth.signOut(), new Promise((res) => setTimeout(() => res("stalled"), 3000))])
         .then((x) => ({ x, hook: window.__hook, token: !!localStorage.getItem(tk), user: !!BMAuth.user() })); }, TOKEN);
     ok(r.x && r.x.ok === true && r.hook === 1 && !r.token && !r.user, "auth-member.js never answers: signOut resolves within 3 s, runs the hook and removes the session (" + JSON.stringify(r) + ")");
+    await b.close();
+  }
+  {   // a load that never answers settles as failed after BM_MEMBER_WAIT: one report, and a later call asks again
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    await m.ctx.addInitScript(() => { window.BM_MEMBER_WAIT = 1500; window.__reports = []; window.BMReport = (n, d) => { window.__reports.push([n, d]); }; });
+    const got = []; p.on("request", (r) => { if (MEMBER_JS.test(r.url())) got.push(r.url()); });
+    let routed = 0; await p.route("**/assets/js/auth-member.js*", (r) => { if (++routed > 1) r.continue(); });   // the first request never answers
+    await p.goto(m.BASE + "/protein-calculator-1/", { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {});
+    await sleep(2500);
+    const reps = (await p.evaluate(() => window.__reports)).filter((x) => x[0] === "auth_member");
+    ok(got.length === 1 && reps.length === 1 && reps[0][1].stage === "load", "auth-member.js stalls: the load settles as failed after the wait, one report (" + got.length + " request, " + JSON.stringify(reps) + ")");
+    await p.evaluate(() => BMAuth.unblockQueue("all")); await until(p, () => typeof window.BMAuthMember === "function");
+    const reps2 = (await p.evaluate(() => window.__reports)).filter((x) => x[0] === "auth_member");
+    ok(got.length === 2 && (await p.evaluate(() => typeof window.BMAuthMember === "function")) && reps2.length === 1, "auth-member.js stalls: a later call asks again and loads it, no second report (" + got.length + " requests, " + reps2.length + " report)");
+    await b.close();
+  }
+  {   // its factory throws: a failed load (one report, nothing set), and a later call tries again
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    await m.ctx.addInitScript(() => { window.__reports = []; window.BMReport = (n, d) => { window.__reports.push([n, d]); }; });
+    await p.route("**/assets/js/auth-member.js*", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body:
+      "window.__calls = 0; window.BMAuthMember = function () { if (++window.__calls === 1) throw new Error('boom');" +
+      " return { askConsent: function () { return Promise.resolve(false); }, clearBlocked: function () { return 0; }, unblockQueue: function () { return Promise.resolve({ saved: 0 }); }," +
+      " unblockDue: function () { return false; }, blockedCounts: function () { return { limit: 7, consent: 0 }; } }; };" }));
+    await p.goto(m.BASE + "/protein-calculator-1/");
+    await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {}); await until(p, () => window.__calls >= 1); await sleep(1500);
+    const r1 = await p.evaluate(() => ({ calls: window.__calls, reps: window.__reports.filter((x) => x[0] === "auth_member") }));
+    ok(r1.reps.length === 1 && r1.reps[0][1].stage === "load", "auth-member.js's factory throws: counted as a failed load, one report (" + JSON.stringify(r1) + ")");
+    if (r1.calls < 2) { await p.evaluate(() => BMAuth.unblockQueue("all")); await sleep(300); }   // the page's own sign-in steps may have asked again already
+    const r2 = await p.evaluate(() => ({ calls: window.__calls, reps: window.__reports.filter((x) => x[0] === "auth_member").length, blocked: BMAuth.blocked() }));
+    ok(r2.calls === 2 && r2.reps === 1 && r2.blocked.limit === 7, "auth-member.js's factory throws: a later call tries again and works, no second report (" + JSON.stringify(r2) + ")");
     await b.close();
   }
 }
