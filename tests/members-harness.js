@@ -57,7 +57,9 @@ const SEEDS = {
 // setTzLockedUntil, setConsent, giveConsent(id), setRateLimit(bucket, max, ms), resetBytes.
 // Time zones (H1): tz is the account's zone (default UTC; "today" is the harness clock's date there); noSettings starts
 // the account with no habit_settings row (first run); habit_save_settings stores the zone and refuses one the database
-// wouldn't take ('invalid time zone') or a change inside tzLockedUntil ('time zone changed recently').
+// wouldn't take ('invalid time zone') or a change inside the lock ('time zone changed recently'). Like the migration, a
+// saved change locks the zone for 12 hours (habit_me.tz_locked_until) and for 26 hours caps log_max at today in the zone
+// it left (the earliest clock through a chain of changes); tzLockedUntil / setTzLockedUntil set a lock directly.
 // setRpcFail(fn, n, status, body) answers with that body instead of { message: "upstream down" }. otpError: the body
 // (with .status) /auth/v1/otp answers with, like Supabase's throttle. member(): timezoneId sets the browser's time zone,
 // pushReady the env's pushReady, xpOn the live site's XP switch (layout.js XP_LIVE). weightXp: a weigh-in dated today
@@ -167,12 +169,23 @@ function standIn(o = {}) {
   const access = (who) => !!who && (mode === "everyone" ? true : mode === "members" ? members.has(who) || testers.has(who) : mode === "testers" ? testers.has(who) : false);
   // habit_me extras: log_max (a time-zone ceiling below today, setLogMax), tz_locked_until, push_enabled, rewards_enabled
   let logMax = o.logMax || null, tzLockedUntil = o.tzLockedUntil || null;
+  // a saved time zone change, per account (habit_settings.tz_changed_at and prev_time_zone): for 12 hours the zone can't
+  // change again (tz_locked_until), and for 26 hours log_max stops at today in prev (habit_log_max_for)
+  const tzChange = {};
+  const H12 = 12 * 36e5, H26 = 26 * 36e5;
+  const wall = (tz, ms) => new Intl.DateTimeFormat("sv-SE", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date(ms));
+  const lockFor = (who) => { const c = tzChange[who]; return tzLockedUntil || (c && c.at > now() - H12 ? new Date(c.at + H12).toISOString() : null); };
+  const logMaxFor = (who, today) => {
+    let t = today; const c = tzChange[who];
+    if (c && c.at > now() - H26) { const p = dateIn(c.prev, now()); if (p < t) t = p; }
+    return logMax && logMax < t ? logMax : t;
+  };
   const meFor = (who, cx) => {
     const acc = access(who);
     if (!acc) return { signed_in: true, tester: false, access: false, mode };
     const tz = tzOf[who];
     return { signed_in: true, tester: true, access: true, mode, push_enabled: !!o.pushEnabled, rewards_enabled: o.rewardsEnabled !== false,
-      settings: tz ? { time_zone: tz, reminders_paused: false, show_names: false } : null, today: tz ? cx.today : null, log_max: tz ? cx.logMax : null, tz_locked_until: tzLockedUntil };
+      settings: tz ? { time_zone: tz, reminders_paused: false, show_names: false } : null, today: tz ? cx.today : null, log_max: tz ? cx.logMax : null, tz_locked_until: lockFor(who) };
   };
   // PostgREST's status for a raised SQLSTATE (its documented mapping)
   const pgStatus = (c, authed) => (c === "42501" ? (authed ? 403 : 401) : c === "P0001" ? 400 : c === "23503" || c === "23505" ? 409 : c === "25006" ? 405
@@ -239,10 +252,19 @@ function standIn(o = {}) {
     habit_save_settings: { run(a, who, cx) {
       const tz = a.p_time_zone;
       if (!tzOk(tz)) raise("22023", "invalid time zone");
-      if (tzOf[who] && tzOf[who] !== tz && tzLockedUntil && Date.parse(tzLockedUntil) > now()) raise("22023", "time zone changed recently");
+      const cur = tzOf[who];
+      if (cur && cur !== tz) {                                             // a change (the first save sets it freely)
+        const lock = lockFor(who);
+        if (lock && Date.parse(lock) > now()) raise("22023", "time zone changed recently");
+        // the zone whose date caps logging: while a cap is on, whichever of it and the zone being left has the earlier
+        // wall clock now (a tie keeps the cap); otherwise the zone being left
+        const c = tzChange[who], t0 = now();
+        const ceiling = c && c.at > t0 - H26 ? (wall(cur, t0) < wall(c.prev, t0) ? cur : c.prev) : cur;
+        tzChange[who] = { at: t0, prev: ceiling };
+      }
       tzOf[who] = tz;
       const t = dateIn(tz, now());
-      return meFor(who, { today: t, logMax: logMax && logMax < t ? logMax : t });
+      return meFor(who, { today: t, logMax: logMaxFor(who, t) });
     } },
     habit_device_status: { run: () => ({ state: "none" }) },
     habit_xp_state: { run: (a, who, cx) => xpState(cx.today, who) },
@@ -306,10 +328,11 @@ function standIn(o = {}) {
     } },
     habit_unarchive: { run(a, who, cx) {
       const h = owned(who, a.p_habit);
-      if (!h.archived_at || h.archived_on !== HL.addDays(cx.today, 1)) raise("22023", "can only undo today");
+      if (!h.archived_at && !h.archived_on) return { id: h.id, archived_on: null, version: h.version, xp: xpState(cx.today, who) };   // a repeated Undo
+      if (h.archived_on !== HL.addDays(cx.today, 1)) raise("22023", "can only undo today");
       if (activeCount(who) >= 30) raise("54000", "too many habits");
       h.archived_at = null; h.archived_on = null; h.reminder_enabled = false; h.version++; h.updated_at = stamp();
-      return { id: h.id, version: h.version, xp: xpState(cx.today, who) };
+      return { id: h.id, archived_on: null, version: h.version, xp: xpState(cx.today, who) };
     } },
     habit_delete: { run(a, who, cx) {
       const h = owned(who, a.p_habit), gone = (r) => r.habit_id !== h.id;
@@ -394,7 +417,7 @@ function standIn(o = {}) {
         if (!r.anon && !who) raise("42501", "permission denied for function " + fn);
         if (!r.open && !access(who)) raise("42501", "habits unavailable");
         if (r.bucket) rate(who, r.bucket);
-        out = json(200, r.run(args, who, { today: tzToday, logMax: logMax && logMax < tzToday ? logMax : tzToday }));
+        out = json(200, r.run(args, who, { today: tzToday, logMax: logMaxFor(who, tzToday) }));
       } catch (e) { if (!e.sqlstate) throw e; out = json(pgStatus(e.sqlstate, !!who), { code: e.sqlstate, message: e.message, details: null, hint: null }); }
       if (lag.after) await wait(lag.after);
       return out;

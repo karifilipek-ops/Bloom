@@ -153,6 +153,31 @@ function contrast(fg, bg) {
     ok(r.body.message === "too many requests" && r3.status === 200, "the third write in a minute: 'too many requests'; a minute later it works (" + r.body.message + ", " + r3.status + ")");
     // response bytes are counted
     ok(sb.bytes.total > 1000 && sb.bytes.byPath["/rest/v1/rpc/habit_me"] > 0, "response bytes are counted (" + sb.bytes.total + " in total)");
+    // a time zone change, like habit_save_settings / habit_log_max_for: a 12-hour lock, and for 26 hours log_max stops at
+    // today in the zone with the earliest clock among the zones involved (chain rule)
+    const dIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(sb.now()));
+    const near = (iso, ms) => iso && Math.abs(Date.parse(iso) - ms) < 60000;
+    sb.setNow(Date.parse(today + "T12:00:00Z")); sb.setRateLimit("writes", 200, 60000);
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Kiritimati" });   // UTC+14: tomorrow there
+    let meZ = (await rpc("habit_me")).body;
+    ok(r.status === 200 && near(r.body.tz_locked_until, sb.now() + 12 * 36e5) && near(meZ.tz_locked_until, sb.now() + 12 * 36e5),
+      "right after a zone change, habit_save_settings and habit_me report the 12-hour lock (" + r.body.tz_locked_until + ", " + meZ.tz_locked_until + ")");
+    ok(meZ.today === dIn("Pacific/Kiritimati") && meZ.log_max === dIn("UTC") && meZ.log_max < meZ.today, "and log_max stops at today in the zone it left (" + meZ.log_max + " < " + meZ.today + ")");
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: meZ.today, p_done: true });
+    ok(r.status === 400 && /time zone changed recently/.test(r.body.message), "the new zone's today can't be logged yet (" + r.body.message + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "America/New_York" });
+    ok(r.status === 400 && r.body.message === "time zone changed recently" && sb.tzOf[sb.uid] === "Pacific/Kiritimati", "a second change inside 12 hours is refused and keeps the zone (" + r.body.message + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Kiritimati", p_show_names: true });
+    ok(r.status === 200, "saving the same zone again is not a change, even inside the lock (" + r.status + ")");
+    sb.advanceNow(12 * 36e5 + 60000);
+    meZ = (await rpc("habit_me")).body;
+    ok(meZ.tz_locked_until === null && meZ.log_max === dIn("UTC"), "12 hours on: no lock, the ceiling still on (" + meZ.log_max + ")");
+    r = await rpc("habit_save_settings", { p_time_zone: "Pacific/Honolulu" });       // UTC-10: the chain keeps the earliest clock
+    ok(r.status === 200 && r.body.log_max === [dIn("Pacific/Honolulu"), dIn("UTC")].sort()[0] && near(r.body.tz_locked_until, sb.now() + 12 * 36e5),
+      "a chained change: log_max is the earliest of the zones' todays (" + r.body.log_max + ") and a new lock");
+    sb.advanceNow(26 * 36e5 + 60000);
+    meZ = (await rpc("habit_me")).body;
+    ok(meZ.tz_locked_until === null && meZ.log_max === meZ.today && meZ.today === dIn("Pacific/Honolulu"), "26 hours after the last change: log_max is today again (" + meZ.log_max + ")");
   }
   {
     // H12: consent: false -> habit_create raises consent_required until a health_consents row exists
@@ -174,8 +199,10 @@ function contrast(fg, bg) {
     ok(r.body.archived_on === L.addDays(today, 1), "habit_archive stops it from tomorrow");
     r = await rpc("habit_unarchive", { p_habit: made[0].id });
     ok(r.status === 200 && made[0].archived_on === null, "habit_unarchive on the same day restores it");
+    const v0 = made[0].version;
     r = await rpc("habit_unarchive", { p_habit: made[0].id });
-    ok(r.status === 400 && r.body.message === "can only undo today", "habit_unarchive on an active habit: 'can only undo today'");
+    ok(r.status === 200 && r.body.id === made[0].id && r.body.archived_on === null && r.body.version === v0 && made[0].version === v0 && r.body.xp && typeof r.body.xp.total === "number",
+      "habit_unarchive on an active habit (a repeated Undo): success with nothing changed, like the migration " + JSON.stringify(r.body).slice(0, 90));
     await rpc("habit_set_done", { p_habit: made[0].id, p_date: today, p_done: true });
     r = await rpc("habit_delete", { p_habit: made[0].id });
     ok(r.body.deleted === true && !sb.db.habits.some((h) => h.id === made[0].id) && !sb.db.habit_entries.some((e) => e.habit_id === made[0].id), "habit_delete removes the habit and its check-ins");
