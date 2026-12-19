@@ -145,7 +145,7 @@ The ops details (queries, digest, the incident issue flow) are in `docs/ops.md`.
 
 ## Phase 8: Live checks within 15 minutes, then Habits testers
 
-1. **[L12]** Owner: session. `tests/live-smoke.browser.js` against the live site. Pass: it exits 0.
+1. **[L12]** Owner: session, then Tony sets the variable. `node tests/live-smoke.browser.js` against the live site. It reads the launch mode from the site itself (`GET /profile/` answering 200, or `BM_ACCOUNTS_ON` true), so its first line must say `post-launch mode`; the ops-watch smoke run started by the launch merge checks the same way. Then, and not before the launch deployment is Ready, Tony sets the repository variable `OPS_PRODUCTION_LIVE` to `true` (GitHub > Settings > Secrets and variables > Actions > Variables; see `docs/ops.md`). Pass: it exits 0 in post-launch mode, and `OPS_PRODUCTION_LIVE` is listed as `true`.
 2. **[T8]** Owner: Tony. The live device smoke test on iPhone and Android (save, weigh-in, photo, export, delete a throwaway account; tracker landing in a private window; /habits/ says it isn't available). Pass: every T8 line works and Supabase > Logs (Auth) shows no errors.
 3. **[L12]** Owner: Tony. `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/settings?apikey=<publishable key>`. Pass: `"google": true`, `"email": true` and `disable_signup` false (D8-A open sign-up).
 4. **[L12]** Owner: session or Tony. `GET https://www.bodymath.io/api/habits/env`. Pass: `enabled: true, live: true`.
