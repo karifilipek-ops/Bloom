@@ -73,11 +73,21 @@ function session(uid, email) {
   return { access_token: token, refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600,
     user: { id: uid, aud: "authenticated", role: "authenticated", email, app_metadata: {}, user_metadata: { given_name: "Tony" }, created_at: new Date().toISOString() } };
 }
-// unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent.
+// unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent. Like
+// Postgres, an on_conflict target must name the columns of one of these keys or the table's primary key (PRIMARY,
+// default ["id"]); any other target answers 400 42P10 and writes nothing.
 // body_measurements: one reading per kind, side and day, with a null side counted as one value (NULLS NOT DISTINCT, F9).
 const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "measured_on"], nullsNotDistinct: true }, weight_log: ["user_id", "logged_on"],
   progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"],
-  photo_consents: ["user_id"], health_consents: ["user_id"] };
+  photo_consents: ["user_id"], health_consents: ["user_id"], saved_results: ["user_id", "client_id"] };
+const PRIMARY = { profiles: ["user_id"], photo_consents: ["user_id"], health_consents: ["user_id"] };
+// null when the on_conflict target matches a unique key or the primary key of table t
+function conflictTargetError(t, onConflict) {
+  const want = onConflict.split(",").map((c) => c.trim()).sort().join();
+  const keys = [UNIQUE[t] && (UNIQUE[t].columns || UNIQUE[t]), PRIMARY[t] || ["id"]].filter(Boolean);
+  if (keys.some((k) => k.slice().sort().join() === want)) return null;
+  return pgErr(400, "42P10", "there is no unique or exclusion constraint matching the ON CONFLICT specification");
+}
 // tables behind the members-only policies (C2), and the tables the consent trigger guards (C9; photos need both rows)
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
@@ -367,6 +377,7 @@ async function route(db, uid, r) {
   // ---------- REST tables: rows, filters, order, paging and upserts come from the shared PostgREST fake ----------
   const t = key;
   if (!db.tables[t]) return { status: 404, body: "" };
+  if (m === "POST" && url.searchParams.has("on_conflict")) { const bad = conflictTargetError(t, url.searchParams.get("on_conflict")); if (bad) return bad; }
   // members mode: reads, updates and deletes see no rows (the restrictive policy's USING), inserts fail its WITH CHECK
   const hidden = denied && MEMBERS_ONLY.includes(t);
   if (hidden && m === "POST") return rls(t);
@@ -445,4 +456,4 @@ async function install(ctx, host, db, uid, opts = {}) {
     env: { SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: "sb_secret_test_fake", PHOTOS_LIVE: db.photosLive === false ? "" : "1" },
     project: (req) => handle(db, uid, req) });
 }
-module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };
+module.exports = { session, makeDb, install, handle, UNIQUE, PRIMARY, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };
