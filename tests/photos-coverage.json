@@ -517,6 +517,26 @@
       {
         "suite": "photos-viewer",
         "name": "retry: when the new link fails too, the thumbnail falls back to the empty placeholder (no src)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "signing: every sign request, the load's and the 8-minute refresh's, asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every sign request asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: no image error event fired"
       }
     ],
     "F5.1": [
@@ -741,6 +761,14 @@
       {
         "suite": "photos-viewer",
         "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
       }
     ],
     "F5.11": [

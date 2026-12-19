@@ -6,6 +6,9 @@ const H = require("./photos-harness.js");
 const t = H.counter(), ok = t.ok, sleep = H.sleep;
 
 const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\/progress-photos$/.test(r.url().split("?")[0])) { try { out.push(JSON.parse(r.postData() || "{}").paths || []); } catch (e) { out.push([]); } } }); return out; };
+// every link the page asks for: its lifetime (expiresIn, seconds) from each sign request's body, batch or single
+const signTTLs = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\//.test(r.url())) { try { out.push(JSON.parse(r.postData() || "{}").expiresIn); } catch (e) { out.push(null); } } }); return out; };
+const token = (src) => { const m = /[?&]token=(\d+)/.exec(src || ""); return m ? +m[1] : 0; };
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 
 (async () => {
@@ -27,6 +30,46 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     const first = await p.$eval('.pp-th[data-id="s149"] img', (i) => !!i.getAttribute("src"));
     const thumbs2 = new Set([].concat(...bodies).filter((x) => /_t\.jpg$/.test(x)));
     ok(first && thumbs2.has(H.UID + "/s149_front_t.jpg") && thumbs2.size < 60, "signing: scrolling to the oldest dates signs their thumbnails as they come into view [" + thumbs2.size + "]");
+    await ctx.close();
+  }
+
+  // ---------- links that expire while their thumbnails are out of view are signed again before they're used ----------
+  {
+    let ttls = null;
+    const sessions = [], photos = [];
+    for (let i = 0; i < 150; i++) { sessions.push([i, "s" + i]); photos.push(["s" + i, "front", "fig0.jpg"]); }
+    const init = () => { window.__imgErr = []; document.addEventListener("error", (e) => { if (e.target && e.target.tagName === "IMG") window.__imgErr.push(e.target.getAttribute("src") || ""); }, true); };
+    const { ctx, p, db, errors } = await H.open(b, { path: "/progress-photos/", sessions, photos, wait: 3000, init, before: async (c) => { ttls = signTTLs(c); await c.clock.install(); } });
+    const inView = () => p.$$eval(".pp-thumbs img", (l) => l.filter((i) => { const r = i.getBoundingClientRect(), L = i.closest(".pp-thumbs").getBoundingClientRect(); return r.right > L.left && r.left < L.right; }).map((i) => i.dataset.path));
+    const seen0 = new Set(await inView());
+    const signedOff = await p.$$eval(".pp-thumbs img", (l) => l.filter((i) => { const r = i.getBoundingClientRect(), L = i.closest(".pp-thumbs").getBoundingClientRect(); return i.getAttribute("src") && !(r.right > L.left && r.left < L.right); }).length);
+    // 11 minutes pass without scrolling: every link signed at load (tokens up to T) has expired. The links renewed by
+    // the 8-minute refresh on the way (tokens after T) are 3 minutes old and still valid.
+    await db.idle(); const T = db.signSeq;
+    await p.clock.fastForward("11:00"); await sleep(800); await db.idle(); await sleep(200);
+    const mark = db.log.length;
+    await p.evaluate(() => { window.__imgErr = []; });
+    // scroll the timeline back to the oldest dates: first a jump of 300 px (past the thumbnails signed at load, faster
+    // than the timeline's look-ahead), then 150 px at a time; each time, look at once (before any new link can have
+    // arrived) and again once it has settled
+    let stale = [], pending = [], shown = new Set(), steps = 0;
+    for (let left = await p.$eval(".pp-thumbs", (l) => l.scrollLeft); ; ) {
+      left = Math.max(0, left - (steps ? 150 : 300)); steps++;
+      const now = await p.$eval(".pp-thumbs", (l, x) => { l.scrollLeft = x; const L = l.getBoundingClientRect(); return [].filter.call(l.querySelectorAll("img"), (i) => { const r = i.getBoundingClientRect(); return r.right > L.left && r.left < L.right; }).map((i) => ({ path: i.dataset.path, src: i.getAttribute("src") || "" })); }, left);
+      now.forEach((x) => { if (!seen0.has(x.path) && x.src && token(x.src) <= T) stale.push(x.path.replace(/^.*\//, "") + "@" + token(x.src)); });
+      await sleep(250);
+      const later = await p.$eval(".pp-thumbs", (l) => { const L = l.getBoundingClientRect(); return [].filter.call(l.querySelectorAll("img"), (i) => { const r = i.getBoundingClientRect(); return r.right > L.left && r.left < L.right; }).map((i) => ({ path: i.dataset.path, src: i.getAttribute("src") || "" })); });
+      later.forEach((x) => { if (seen0.has(x.path)) return; shown.add(x.path); if (!x.src) pending.push(x.path); else if (token(x.src) <= T) stale.push(x.path.replace(/^.*\//, "") + "@" + token(x.src)); });
+      if (left === 0 || steps > 80) break;
+    }
+    const oldGets = db.log.slice(mark).filter((l) => /^GET .*\/object\/sign\/progress-photos\/.*[?&]token=(\d+)/.test(l) && +/token=(\d+)/.exec(l)[1] <= T);
+    const imgErr = await p.evaluate(() => window.__imgErr);
+    ok(signedOff > 0 && shown.size > 100 && shown.has(H.UID + "/s149_front_t.jpg"), "expiry: the test scrolls from the newest dates to the oldest, past thumbnails signed at load but out of view [" + signedOff + " signed out of view, " + shown.size + " newly shown]");
+    ok(!stale.length && !oldGets.length, "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched [" + stale.slice(0, 6).join(",") + (oldGets.length ? "; fetched " + oldGets.length + " old" : "") + "]");
+    ok(!pending.length, "expiry: every thumbnail scrolled into view has its new link once it settles [" + pending.length + " without]");
+    ok(!imgErr.length, "expiry: no image error event fired [" + imgErr.length + "]");
+    ok(ttls.length > 0 && ttls.every((x) => typeof x === "number" && x > 0 && x <= 600), "expiry: every sign request asks for a link that lives 600 seconds or less [" + [...new Set(ttls)].join(",") + " over " + ttls.length + "]");
+    ok(!errors.length, "expiry: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
 

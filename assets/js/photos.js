@@ -1224,6 +1224,7 @@
   function fill() {
     root.querySelectorAll("img[data-path]").forEach(function (im) {
       if (im.dataset.gone) return;
+      if (io && vis && !vis.has(im) && im.closest(".pp-thumbs")) return;   // out of view: links go in as it comes into view
       var p = pathOf(im), u = url(p);
       if (!u && im.dataset.thumb && !im.getAttribute("src")) { p = im.dataset.thumb; u = url(p); }   // the thumbnail meanwhile
       if (u && im.getAttribute("src") !== u) { im.src = u; im.dataset.cur = p; }
@@ -1303,18 +1304,25 @@
         var im = en.target;
         if (!en.isIntersecting) { vis.delete(im); return; }
         vis.add(im);
-        if (!im.dataset.gone && !url(pathOf(im))) need.push(pathOf(im));
+        if (im.dataset.gone) return;
+        var p = pathOf(im), u = url(p);
+        // a link that expired while the thumbnail was out of view is taken out before the browser can use it, and
+        // signed again; a link still valid goes straight in
+        if (!u) { if (im.getAttribute("src")) { im.removeAttribute("src"); delete im.dataset.cur; } need.push(p); }
+        else if (im.getAttribute("src") !== u) { im.src = u; im.dataset.cur = p; }
       });
       if (need.length) signed(need).then(fill, noop);
     }, { root: list, rootMargin: "0px 120px" });
     ims.forEach(function (im) { io.observe(im); });
   }
-  // while the page is visible, the links of the images on screen are renewed every 8 minutes, before they expire
+  // while the page is visible, the links of the images on screen are renewed every 8 minutes, before they expire. A
+  // thumbnail out of the timeline's view isn't renewed: its link is taken out instead (it would expire before the next
+  // renewal), and it is signed again when it comes back into view
   function refreshLinks() {
     var need = [];
     root.querySelectorAll("img[data-path]").forEach(function (im) {
       if (im.dataset.gone || !im.getAttribute("src")) return;
-      if (io && im.closest(".pp-thumbs") && !vis.has(im)) return;
+      if (io && im.closest(".pp-thumbs") && !vis.has(im)) { im.removeAttribute("src"); delete im.dataset.cur; return; }
       need.push(pathOf(im)); if (im.dataset.cur) need.push(im.dataset.cur);
     });
     if (need.length) signed(need, REFRESH_MS + 60000).then(fill, noop);
