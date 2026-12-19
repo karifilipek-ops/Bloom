@@ -124,5 +124,99 @@ const mem = read("assets/js/members.js");
 ok(/<span class="mb-testchip" hidden>Test<\/span>/.test(mem) && /chip\.hidden = !\(A && A\.staging\)/.test(mem), "members.js: the shared header's Test chip starts hidden and shell() shows it only when A.staging");
 ok(/<span class="hb-test">Demo<\/span>/.test(read("habits/demo/index.html")), "the demo page keeps its Demo label");
 
+// H4.4: Habits copy never says "streak" (XP, levels and badges are the rewards; no copy suggests a run to keep alive).
+// What a visitor can read: every string literal in assets/js/habits/*.js and habits/sw.js (COPY_ constants and the
+// HTML templates included, comments left out), the text and the read-aloud or shown attributes of the habits/ pages,
+// and the Habits sections of README.md and PRODUCT.md. Tags, class names and other markup inside them are not read.
+console.log("no Habits copy says 'streak'");
+const STREAK = /streak/i;
+// The string literals of a script (quotes and template text; ${...} parts are code), comments and regex literals skipped.
+function jsStrings(src) {
+  const out = [];
+  let i = 0, prev = "";
+  const REGEX_AFTER = /[(,=:[!&|?{};+\-*%<>~^]|^$|\b(return|typeof|case|in|of|void|delete|new)$/;
+  function code(stopAtBrace) {
+    let depth = 0;
+    while (i < src.length) {
+      const c = src[i], d = src[i + 1];
+      if (c === "/" && d === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+      if (c === "/" && d === "*") { const e = src.indexOf("*/", i + 2); i = e < 0 ? src.length : e + 2; continue; }
+      if (c === '"' || c === "'") { let j = i + 1, t = ""; while (j < src.length && src[j] !== c) { if (src[j] === "\\") { t += src[j] + src[j + 1]; j += 2; } else t += src[j++]; } out.push(t); i = j + 1; prev = "x"; continue; }
+      if (c === "`") { i++; template(); prev = "x"; continue; }
+      if (c === "/" && REGEX_AFTER.test(prev)) {
+        let j = i + 1, cls = false;
+        while (j < src.length && (cls || src[j] !== "/")) { if (src[j] === "\\") j++; else if (src[j] === "[") cls = true; else if (src[j] === "]") cls = false; j++; }
+        i = j + 1; while (/[a-z]/.test(src[i] || "")) i++; prev = "x"; continue;
+      }
+      if (stopAtBrace) { if (c === "{") depth++; else if (c === "}") { if (depth === 0) { i++; return; } depth--; } }
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[\w$]/.test(c)) { let j = i; while (/[\w$]/.test(src[j] || "")) j++; prev = src.slice(i, j); i = j; continue; }
+      prev = c; i++;
+    }
+  }
+  function template() {
+    let t = "";
+    while (i < src.length && src[i] !== "`") {
+      if (src[i] === "\\") { t += src[i] + src[i + 1]; i += 2; }
+      else if (src[i] === "$" && src[i + 1] === "{") { out.push(t); t = ""; i += 2; code(true); }
+      else t += src[i++];
+    }
+    out.push(t); i++;
+  }
+  code(false);
+  return out.map((t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16))));
+}
+// What a reader sees of a piece of HTML: its text plus the attributes that are shown or read aloud; tags otherwise dropped.
+const SHOWN_ATTR = /\s(?:aria-label|aria-description|title|alt|placeholder|value|content|data-label)\s*=\s*("[^"]*"|'[^']*')/gi;
+function shownText(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]*>/g, (tag) => " " + Array.from(tag.matchAll(SHOWN_ATTR), (m) => m[1].slice(1, -1)).join(" ") + " ");
+}
+// A Markdown section: from its heading line to the next heading of the same or a higher level.
+function mdSection(src, heading) {
+  const lines = src.split("\n"), at = lines.findIndex((l) => l.trim() === heading);
+  if (at < 0) return "";
+  const level = heading.match(/^#+/)[0].length;
+  const end = lines.findIndex((l, k) => k > at && /^#+\s/.test(l) && l.match(/^#+/)[0].length <= level);
+  return lines.slice(at, end < 0 ? lines.length : end).join("\n");
+}
+// A Markdown paragraph or list: from the line that starts with `start` to the next blank line.
+function mdBlock(src, start) {
+  const lines = src.split("\n"), at = lines.findIndex((l) => l.startsWith(start));
+  if (at < 0) return "";
+  const end = lines.findIndex((l, k) => k > at && l.trim() === "");
+  return lines.slice(at, end < 0 ? lines.length : end).join("\n");
+}
+const habitsJs = fs.readdirSync(path.join(ROOT, "assets/js/habits")).filter((f) => /\.js$/.test(f)).map((f) => "assets/js/habits/" + f).concat(["habits/sw.js"]);
+const habitsHtml = walk("habits", []).filter((f) => /\.html$/.test(f));
+const streakHits = [];
+const literals = {};
+for (const f of habitsJs) {
+  literals[f] = jsStrings(read(f));
+  for (const t of literals[f]) if (STREAK.test(shownText(t))) streakHits.push(f + ": " + JSON.stringify(t.slice(0, 120)));
+}
+for (const f of habitsHtml) if (STREAK.test(shownText(read(f)))) streakHits.push(f + ": " + (shownText(read(f)).match(/[^\n]*streak[^\n]*/i) || [""])[0].trim().slice(0, 120));
+const readmeHabits = mdSection(read("README.md"), "## Habits");
+const productHabits = [mdBlock(read("PRODUCT.md"), "**Built, rolled out by its mode: Habits**"), mdBlock(read("PRODUCT.md"), "- Habits:")].join("\n");
+if (STREAK.test(readmeHabits)) streakHits.push("README.md ## Habits: " + readmeHabits.match(/[^\n]*streak[^\n]*/i)[0].trim().slice(0, 120));
+if (STREAK.test(productHabits)) streakHits.push("PRODUCT.md Habits: " + productHabits.match(/[^\n]*streak[^\n]*/i)[0].trim().slice(0, 120));
+// the scan reaches what it claims to: every COPY_ constant, the rendered templates, both pages and both docs' sections
+const appJs = read("assets/js/habits/app.js");
+const copyConsts = Array.from(appJs.matchAll(/\bCOPY_\w+\s*=\s*"((?:[^"\\]|\\.)*)"/g), (m) => m[1].replace(/\\u([0-9a-fA-F]{4})/g, (x, h) => String.fromCharCode(parseInt(h, 16))));
+ok(copyConsts.length >= 10 && copyConsts.every((c) => literals["assets/js/habits/app.js"].includes(c)),
+  "every COPY_ constant in app.js is among the scanned strings (" + copyConsts.length + " constants, " + Object.values(literals).reduce((n, a) => n + a.length, 0) + " literals in " + habitsJs.length + " files)");
+ok(literals["assets/js/habits/app.js"].some((t) => t.includes('<p class="hb-sub">')) && shownText('<p class="hb-sub">Keep it up</p>').trim() === "Keep it up" &&
+  literals["assets/js/habits/logic.js"].length > 0, "the rendered HTML templates in app.js are scanned for their text, and logic.js is scanned");
+ok(habitsHtml.includes("habits/index.html") && habitsHtml.includes("habits/demo/index.html") && /Bodymath Habits/.test(shownText(read("habits/index.html"))),
+  "the scan covers the text of " + habitsHtml.join(" and "));
+ok(/Bodymath Habits/.test(readmeHabits) && /Push reminders/.test(readmeHabits) && /XP and levels/.test(productHabits) && /check-in/.test(productHabits),
+  "the scan covers README.md's Habits section and PRODUCT.md's Habits capability and vocabulary lines");
+// the scanner itself: strings and template text are seen, comments, regex literals, ${} code and markup are not
+const probe = jsStrings('var a = "Day streak"; // streak\n/* streak */ var r = /streak/i; var t = `x ${streak} Keep your streak`; var c = \'<b class="streak-x">ok</b>\';');
+ok(probe.some((t) => t === "Day streak") && probe.some((t) => / Keep your streak$/.test(t)) && !probe.some((t) => /^\s*streak\s*$/.test(t)) &&
+  !STREAK.test(shownText(probe[probe.length - 1])) && STREAK.test(shownText('<button aria-label="Streak">x</button>')),
+  "the scanner keeps strings, template text and shown attributes, and drops comments, regex literals, ${} code and class names");
+ok(streakHits.length === 0, "no Habits copy contains 'streak'" + (streakHits.length ? "\n        " + streakHits.join("\n        ") : ""));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
