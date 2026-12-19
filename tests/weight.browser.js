@@ -966,6 +966,29 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
+  // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
+  const { textColours } = require("./lib/colours");
+  await step(async () => {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+    await p.setContent(`<!doctype html><body style="margin:0;background:#e7ebf8"><main style="background:#fff">
+      <p style="color:#1d1b2e">ink</p><p style="color:#4d5170">dusk</p><p style="color:#6c7090">haze on white</p>
+      <div style="background:#1d1b2e"><p style="color:#fff">white on ink</p></div><p class="mb-err" style="color:#c42b3c">an error</p>
+      <p style="color:#8467d4" class="bad-purple">purple</p><div style="background:#ece6fa"><p style="color:#6c7090" class="bad-haze">haze on lavender</p></div>
+      <p style="color:#c42b3c" class="bad-red">red, not an error</p><p style="color:#fff" class="bad-white">white on white</p>
+      <p style="color:#1d1b2e;opacity:.5" class="bad-faded">faded ink</p><p style="color:#5d5a78" class="ok-recorded">recorded exception</p>
+      <button disabled style="color:#a0a0b0">Gain</button><p hidden style="color:#f00">hidden</p><p style="color:#f00;display:none">gone</p>
+      <svg width="200" height="40"><text x="0" y="20" style="fill:#4d5170">7D</text><text x="60" y="20" class="bad-svg" style="fill:#6d6787">30D</text></svg>
+    </main><p style="color:#f00">outside the roots</p></body>`);
+    const r = await textColours(p, { exceptions: [{ sel: ".ok-recorded", colours: ["#5d5a78"], why: "self-test" }] });
+    const kinds = ["bad-purple", "bad-haze", "bad-red", "bad-white", "bad-faded", "bad-svg"];
+    ok(r.checked === 13, "self-test: 13 visible text nodes checked inside main (hidden, display:none, disabled and outside-the-roots text left out) (" + r.checked + ")");
+    ok(r.bad.length === kinds.length && kinds.every((k) => r.bad.some((x) => x.includes("." + k))), "self-test: exactly the six off-system texts fail: purple, Haze on lavender, red outside an error, white on white, faded ink, an off-system SVG fill (" + r.bad.join(" | ") + ")");
+    ok(!r.bad.some((x) => /ok-recorded/.test(x)), "self-test: a recorded exception passes");
+    ok(r.skipped.length === 1 && /button/.test(r.skipped[0]) && /Gain/.test(r.skipped[0]), "self-test: the disabled button is skipped and listed (" + JSON.stringify(r.skipped) + ")");
+    await ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
