@@ -107,9 +107,12 @@ async function main() {
     // the rows notice a broken production: drop the protections one by one
     psql(DB, "alter table public.weight_log disable row level security; grant select on public.profiles to anon; alter table public.saved_results disable trigger bm_20_saved_results_cap;"
       + " create function public.p8_unpinned() returns int language sql as 'select 1'; grant execute on function public.delete_my_account() to anon;");
-    const bad = verify(DB).filter((r) => r[2] === "f").map((r) => r[0]).sort();
+    // non-platform rows only (the platform rows, extensions and cron, can't pass on a local database); X5b's broader
+    // rows (every table's RLS, anon's table grants, anon's EXECUTE set) notice the same faults
+    const bad = verify(DB).filter((r) => r[1] === "f" && r[2] === "f").map((r) => r[0]).sort();
     report(JSON.stringify(bad) === JSON.stringify(["anon has no access to profiles", "authenticated can call only the client_functions list", "delete_my_account callable by authenticated, not by anon",
-      "every function in public and bm_private pins search_path", "rls on weight_log", "trigger bm_20_saved_results_cap enabled on saved_results"].sort()),
+      "every function in public and bm_private pins search_path", "rls on weight_log", "trigger bm_20_saved_results_cap enabled on saved_results",
+      "grants: anon EXECUTE set equals the anon_functions list", "grants: anon has no table privileges in public", "rls: every public table has row level security"].sort()),
       "verify_production.sql flags each broken protection: " + bad.join("; "));
   } catch (e) { report(false, "production build: " + String(e.stderr || e.message).slice(0, 600)); }
 
@@ -143,7 +146,7 @@ async function main() {
   const NOLIM = fresh("nolimits");
   try {
     psql(NOLIM, shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => f !== LIMITS)) + "\ninsert into bm_private.environment values (true, 'production');");
-    const bad = verify(NOLIM).filter((r) => r[2] === "f").map((r) => r[0]).sort();
+    const bad = verify(NOLIM).filter((r) => r[1] === "f" && r[2] === "f").map((r) => r[0]).sort();
     report(JSON.stringify(bad) === JSON.stringify(["constraint profiles_display_name_chars validated", "saved_results_guard has search_path pinned", "trigger bm_20_saved_results_cap enabled on saved_results"]),
       "without the limits migration, exactly its three rows read ok = false: " + bad.join("; "));
   } catch (e) { report(false, "no-limits build: " + String(e.stderr || e.message).slice(0, 600)); }
