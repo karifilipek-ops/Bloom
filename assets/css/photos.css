@@ -135,6 +135,8 @@ html.cam-on, html.cam-on body { overflow: hidden; }
 .cam-v span { top: 6px; left: 6px; }
 .cam-hd { position: absolute; right: 6px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: rgba(14, 13, 22, .6); cursor: ns-resize; touch-action: none; }
 .cam-hd::after { content: "\2195"; color: #fff; font-size: 20px; }
+/* Up and Down beside each line's drag handle: moving the lines without dragging (sized by .cam-b.sm) */
+.cam-lb { position: absolute; right: 58px; top: -22px; display: flex; gap: 6px; }
 
 .cam-count { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: rgba(14, 13, 22, .25); }
 .cam-n { font-family: var(--pixel); font-size: 120px; line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }

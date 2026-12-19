@@ -147,7 +147,8 @@ async function layout(p, scope) {
     await p.uncheck('input[name=ms-pick][value=hips]'); await p.check('input[name=ms-side][value=left]'); await sleep(100);
     await p.click('.ms-sheet [data-act="back"]'); await sleep(150);
     ok((await p.$$(".ms-row")).length === 4 && !(await p.$("#ms-in-hips")) && /Upper arm \(left\)/.test(await text(p, ".ms-rows")), "chosen measurements only; side shown");
-    ok(/taken right side\. Saving replaces it/.test(await text(p, '[data-last="arm"]')) && !/Last:/.test(await text(p, '[data-last="arm"]')), "the other side's reading isn't shown as the last one; it says which side it was");
+    // both sides of a day are kept (D37-A): today's right reading is neither the left side's last reading nor replaced by a left save
+    ok(await text(p, '[data-last="arm"]') === "No reading yet", "the other side's reading isn't shown as the last one, and a save on this side doesn't replace it");
     await p.click('[data-act="close"]'); await sleep(150);
     await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);   // members beta: the profile has no button; the old link opens it
     ok((await p.$$(".ms-row")).length === 4, "the choice is remembered");

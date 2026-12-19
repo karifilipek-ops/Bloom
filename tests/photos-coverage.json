@@ -1219,6 +1219,114 @@
         "name": "upgraded staging: photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
       }
     ],
+    "F8.12": [
+      {
+        "suite": "photos-api",
+        "name": "api/photos/sweep.mjs answers GET and POST"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "CRON_SECRET unset: every bearer gets 401, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no project config: 503 JSON {error:'not_configured'}, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Photos off (PHOTOS_LIVE unset): 200 {removed:0, done:true, skipped:'photos_off'} with zero fetch calls"
+      },
+      {
+        "suite": "photos-api",
+        "name": "1,201 orphans: 200 {removed:1201, done:true}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "two batches, then an empty one: orphans,delete,orphans,delete,orphans"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch is POST rpc/photo_orphans {p_limit:1000} with the secret key"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the DELETE bodies are exactly the full names photo_orphans returned"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch takes 3 s: it stops after the 8-second budget with {done:false, removed:3000}, 3 batches"
+      },
+      {
+        "suite": "photos-api",
+        "name": "photo_orphans fails: 502 {error:'sweep_failed', removed:0}, nothing deleted"
+      },
+      {
+        "suite": "photos-api",
+        "name": "a batch whose DELETE removes nothing: 502 after that one batch, never a loop"
+      },
+      {
+        "suite": "photos-api",
+        "name": "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name"
+      }
+    ],
+    "F8.13": [
+      {
+        "suite": "photos-api",
+        "name": "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)"
+      },
+      {
+        "suite": "photos-api",
+        "name": "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses an existing database with no marker (public.profiles, no bm_private.environment); no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a database marked 'production'; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a marker table with no row; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable schedules exactly one 'photos-sweep' job, daily at 17 4 * * *, active"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "running the job POSTs to https://<url>/api/photos/sweep with the CRON_SECRET bearer and the bypass header"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "a second run still leaves exactly one 'photos-sweep' job (and the other job alone)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "disable removes the 'photos-sweep' job and leaves the other jobs alone"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "neither file is in build-staging-setup --list"
+      }
+    ],
     "F8.14": [
       {
         "suite": "photos-delete",
@@ -1419,6 +1527,138 @@
         "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
       }
     ],
+    "F9.3": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: with a right reading today, the left field shows the left side's last reading, not 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the same side on the same date says 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: without a reload, History lists both of today's readings"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the detail chart uses the selected side only"
+      }
+    ],
+    "F9.4": [
+      {
+        "suite": "photos-measure",
+        "name": "consent: a save refused with consent_required opens the health sheet"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: nothing is written and the typed value stays in the input"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'Not now' writes nothing"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: after 'I agree' the same save is retried automatically"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: the waist row exists with the typed value"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: no profiles row was created or changed"
+      }
+    ],
+    "F9.5": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      }
+    ],
+    "F9.6": [
+      {
+        "suite": "photos-measure",
+        "name": "paging: waist 'Last' is the newest reading"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: History counts every reading taken the same way"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: the arm detail lists all 433 arm readings, both sides"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: BMFetchAll keyset pages (order=measured_on.asc,id.asc, then an or= cursor): 4 requests"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: no request uses offset or a Range header"
+      }
+    ],
+    "F9.7": [
+      {
+        "suite": "photos-measure",
+        "name": "focus: after the 'cm' unit toggle, focus stays on the cm button (aria-pressed=true)"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: the waist help toggle keeps focus when it opens"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: after Edit > Save, focus returns to that row's Edit button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Delete > Keep returns focus to that row's Delete button"
+      }
+    ],
+    "F9.8": [
+      {
+        "suite": "photos-measure",
+        "name": "CSV: History has a 'Download CSV' button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the file is named bodymath-measurements-YYYY-MM-DD.csv"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the header row is date, measurement, side, method, value, unit"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the rows equal the seeded readings, oldest first"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a cell starting with '=' is written with a leading apostrophe"
+      }
+    ],
     "F10.2": [
       {
         "suite": "habits-db",
@@ -1519,6 +1759,78 @@
       {
         "suite": "photos-viewer",
         "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      }
+    ],
+    "F11.6": [
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line ▲ clicked 3 times lowers the stored guide eye value by 0.03"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line is drawn where it is stored"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: keyboard only, the knee line ▼ moves it down 0.01 per press and keeps focus"
+      }
+    ],
+    "F11.7": [
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: focus moves inside the camera when it opens"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: with the camera running, focus is on the shutter"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: 30 Tab presses never leave the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: the page behind (main) is inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: A.toast('x') while open: the .bm-toast element has no inert ancestor"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, inert is removed from every element"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, focus returns to the control that opened it (Add photos)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: Close also removes every inert and gives focus back"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, focus is on Close camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, Tab still stays inside"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: nothing is left inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be focused"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be activated (Enter closes the sheet)"
       }
     ],
     "F12.2": [
@@ -1823,114 +2135,6 @@
       {
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
-      }
-    ],
-    "F8.12": [
-      {
-        "suite": "photos-api",
-        "name": "api/photos/sweep.mjs answers GET and POST"
-      },
-      {
-        "suite": "photos-api",
-        "name": "GET without a bearer: 401 JSON {error:'unauthorized'}"
-      },
-      {
-        "suite": "photos-api",
-        "name": "GET with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
-      },
-      {
-        "suite": "photos-api",
-        "name": "POST without a bearer: 401 JSON {error:'unauthorized'}"
-      },
-      {
-        "suite": "photos-api",
-        "name": "POST with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
-      },
-      {
-        "suite": "photos-api",
-        "name": "CRON_SECRET unset: every bearer gets 401, no request made"
-      },
-      {
-        "suite": "photos-api",
-        "name": "no project config: 503 JSON {error:'not_configured'}, no request made"
-      },
-      {
-        "suite": "photos-api",
-        "name": "Photos off (PHOTOS_LIVE unset): 200 {removed:0, done:true, skipped:'photos_off'} with zero fetch calls"
-      },
-      {
-        "suite": "photos-api",
-        "name": "1,201 orphans: 200 {removed:1201, done:true}"
-      },
-      {
-        "suite": "photos-api",
-        "name": "two batches, then an empty one: orphans,delete,orphans,delete,orphans"
-      },
-      {
-        "suite": "photos-api",
-        "name": "each batch is POST rpc/photo_orphans {p_limit:1000} with the secret key"
-      },
-      {
-        "suite": "photos-api",
-        "name": "the DELETE bodies are exactly the full names photo_orphans returned"
-      },
-      {
-        "suite": "photos-api",
-        "name": "each batch takes 3 s: it stops after the 8-second budget with {done:false, removed:3000}, 3 batches"
-      },
-      {
-        "suite": "photos-api",
-        "name": "photo_orphans fails: 502 {error:'sweep_failed', removed:0}, nothing deleted"
-      },
-      {
-        "suite": "photos-api",
-        "name": "a batch whose DELETE removes nothing: 502 after that one batch, never a loop"
-      },
-      {
-        "suite": "photos-api",
-        "name": "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name"
-      }
-    ],
-    "F8.13": [
-      {
-        "suite": "photos-api",
-        "name": "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)"
-      },
-      {
-        "suite": "photos-api",
-        "name": "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "enable refuses an existing database with no marker (public.profiles, no bm_private.environment); no job is scheduled"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "enable refuses a database marked 'production'; no job is scheduled"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "enable refuses a marker table with no row; no job is scheduled"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "enable schedules exactly one 'photos-sweep' job, daily at 17 4 * * *, active"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "running the job POSTs to https://<url>/api/photos/sweep with the CRON_SECRET bearer and the bypass header"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "a second run still leaves exactly one 'photos-sweep' job (and the other job alone)"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "disable removes the 'photos-sweep' job and leaves the other jobs alone"
-      },
-      {
-        "suite": "photos-ops",
-        "name": "neither file is in build-staging-setup --list"
       }
     ]
   }
