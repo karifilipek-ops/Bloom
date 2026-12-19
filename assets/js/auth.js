@@ -984,7 +984,7 @@
         if (!b) return;
         if (b.dataset.act === "out") {
           acct.open(false);
-          signOutSafely().then(function (r) { if (r && r.ok) toast("Signed out."); });
+          signOutSafely().then(function (r) { if (r && r.ok) toast(SIGNED_OUT); else if (r && !r.cancelled) toast(SIGN_OUT_FAILED); });
         }
       });
     }
@@ -1211,8 +1211,10 @@
   // 'local'); if Supabase can't be reached, the session is removed from this browser anyway. Then everything of this
   // account in this browser (clearUserLocal, clearHabitsLocal). Signed-out weigh-ins kept on this device
   // (bm.weighins, bm.weightSettings) stay. {skipHooks: true}: after deleting the account, when there is nothing to ask.
-  // Resolves {ok} (true once no session is left in this browser) or {ok: false, cancelled: true}.
+  // Resolves {ok: true} once no session is left in this browser; {ok: false} when it is still there (nothing claims
+  // the person signed out, and the page stays signed in); {ok: false, cancelled: true} when a hook stopped it.
   var signOutHooks = [];
+  var SIGNED_OUT = "Signed out on this device.", SIGN_OUT_FAILED = "Couldn't sign out. Try again.";   // the menu and Settings
   function beforeSignOut(fn) { if (typeof fn === "function") signOutHooks.push(fn); }
   // Saves of this account still on this device (blocked ones too): try to upload them, then ask before signing out,
   // since signing out removes them. 'Stay signed in' (or closing the sheet) cancels the sign-out.
@@ -1284,9 +1286,10 @@
           leaveWeight();
           clearUserLocal(uid);
           clearHabitsLocal();
+          if (get(TOKEN_KEY)) return { ok: false };      // the session is still in this browser: still signed in, and said so
           var was = user; user = null;
           if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
-          return { ok: !get(TOKEN_KEY) };
+          return { ok: true };
         });
     });
   }
@@ -1300,6 +1303,8 @@
     // For the profile page (profile.js):
     known: function () { return authKnown && !signingIn; },
     email: function () { return user && user.email || ""; },
+    provider: function () { return (user && user.app_metadata && user.app_metadata.provider) || ""; },   // 'google' or 'email'
+    signOutCopy: { done: SIGNED_OUT, failed: SIGN_OUT_FAILED },
     firstName: function () {                             // from Google; the default display name on the profile
       var m = (user && user.user_metadata) || {};
       var n = m.given_name || (m.full_name || m.name || "").split(" ")[0] || "";
