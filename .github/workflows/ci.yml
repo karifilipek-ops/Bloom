@@ -180,13 +180,11 @@ jobs:
         run: |
           echo "$RESULTS"
           test "${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}" = true
-      # The photo fix-to-test map (tests/photos-coverage.json) against every job's logs. It runs only when no needed job
-      # failed or was cancelled: a red suite is already reported by its own job and by the step above, and its missing or
-      # FAIL lines would only repeat here.
+      # The photo fix-to-test map (tests/photos-coverage.json) against every job's logs. Like every step after the gate
+      # step above, it runs only when that step passed (no needed job failed or was cancelled): a red suite is already
+      # reported by its own job, and its missing or FAIL lines would only repeat here.
       - uses: actions/setup-node@v4
-        if: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
         with:
           node-version: 22
       - name: Photo coverage map (every fix id has a passing named check, or a recorded deferral)
-        if: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
         run: node tests/photos-coverage.check.mjs --logs test-output-all
