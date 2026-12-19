@@ -179,8 +179,10 @@ default, D10-A) launches Habits this way. Turning them on is Track B (D10-B) and
 3. SQL, on the production database: `update habit_config set push_enabled = true;` (`habit_config.push_enabled=true`).
    While it is false the database refuses device registration and test sends and queues no reminder.
 
-Pass: `GET /api/habits/env` on bodymath.io returns `pushReady: true`. Turning them off again is the runbook's
-Rollback plan (Trigger 4).
+Pass: both of these. `GET /api/habits/env` on bodymath.io returns `pushReady: true` (it reads only the Vercel
+variables), and on the production database `select habit_ops_status()->'push_enabled';` returns `true` (the database
+switch from step 3; on staging, `supabase/staging/habits/admin.sql` shows "reminders on"). Turning them off again is
+the runbook's Rollback plan (Trigger 4).
 
 ## Tiny (character artwork & animation)
 

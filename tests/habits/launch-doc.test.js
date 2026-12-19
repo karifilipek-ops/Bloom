@@ -108,6 +108,14 @@ console.log("README");
   ok(/`update habit_config set push_enabled = true;`/.test(push) && /habit_config\.push_enabled=true/.test(push), "README: enabling push runs update habit_config set push_enabled = true (habit_config.push_enabled=true)");
   ok(/Track B/.test(push) && /docs\/launch-runbook\.md/.test(push) && /\*\*\[L9\]\*\*/.test(push) && /\[L9\][^\n]*Track B only/.test(doc),
     "README: enabling push names the Track B steps and the runbook's [L9] step (which the runbook marks Track B only)");
+  // LOW-4: pushReady reads only the Vercel variables (cfg().pushEnabled and the VAPID keys), so the Pass line also
+  // needs the database switch: habit_ops_status() reports habit_config.push_enabled as push_enabled
+  const env = fs.readFileSync(path.join(ROOT, "api/habits/env.mjs"), "utf8"), ops = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261220000900_habits_ops.sql"), "utf8");
+  const pass = (/^Pass: [\s\S]*?(?=\n\n|(?![\s\S]))/m.exec(habits.slice(Math.max(0, p))) || [""])[0].replace(/\s+/g, " ");
+  ok(/const pushReady = c\.pushEnabled && !missing\(c, \[/.test(env) && !/habit_config|rpc\(/.test(env) && /'push_enabled', coalesce\(c\.push_enabled, false\)/.test(ops),
+    "pushReady in api/habits/env.mjs reads only Vercel variables; habit_ops_status() reports push_enabled from habit_config");
+  ok(/`pushReady: true`/.test(pass) && /`select habit_ops_status\(\)->'push_enabled';` returns `true`/.test(pass) && /admin\.sql/.test(pass) && /reminders on/.test(pass),
+    "README's push Pass line needs both pushReady: true and habit_ops_status() showing push_enabled true (admin.sql's 'reminders on' on staging)");
 }
 
 {
