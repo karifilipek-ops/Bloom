@@ -203,6 +203,10 @@ The privacy page belongs to X6 (C34). X4 supplies this sentence for X6 to place 
 
 > If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.
 
+The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="error-reports"`), awaiting Tony's sign-off, and `docs/data-inventory.md` has the matching "Error reports" row. The live `/privacy/` page does not have it yet.
+
+**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical error report"` must print 1 or more.
+
 ## 15. Habits operations (H11)
 
 - Production follows Track A (D10 = A): Habits runs without push, so there is no `habits-dispatch` job, no dispatch heartbeat and no `dispatch_stale` check. `habits-cleanup` still runs daily, scheduled by `ops_cron_enable.sql`.
