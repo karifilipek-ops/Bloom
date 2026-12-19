@@ -293,8 +293,10 @@ async function p5() {
     const outSheet = async () => { await p.click(".bm-acct-btn"); await sleep(400); await p.click(".bm-acct-menu [data-act=out]"); await p.waitForSelector("dialog.mb-sheet[open] [data-act=out-anyway]", { timeout: 10000 }).catch(() => {}); return p.$eval("dialog.mb-sheet[open]", (d) => d.innerText.replace(/\s+/g, " ")).catch(() => null); };
     const s1 = await outSheet().catch(() => null);
     ok(s1 && s1.includes("1 result hasn\u2019t reached your profile yet. Signing out removes it from this device."), "sign-out: the confirm sheet names the pending save (" + s1 + ")");
+    // measured once the sheet has settled: its content steps in, and boxes mid-animation can overlap
+    await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"), null, { timeout: 5000 }).catch(() => {}); await sleep(200);
     const t48 = await targets48(p, "dialog.mb-sheet[open]");
-    ok(!t48.small.length && !t48.overlaps.length, "sign-out sheet: 48px targets, no overlaps (" + t48.small.join("; ") + ")");
+    ok(!t48.small.length && !t48.overlaps.length, "sign-out sheet: 48px targets, no overlaps (" + t48.small.join("; ") + (t48.overlaps.length ? " | overlaps: " + t48.overlaps.map((x) => x.join(" / ")).join("; ") : "") + ")");
     const before = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
     await p.click("dialog.mb-sheet[open] [data-act=stay]", { timeout: 3000 }).catch(() => {}); await sheetGone(p); await sleep(1200);
     const after = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
