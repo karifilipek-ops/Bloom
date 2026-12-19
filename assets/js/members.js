@@ -2,7 +2,7 @@
 //   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
 //   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
 //   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
-//   BMMembers.habitsAllowed(A)         true only for an existing allowlisted Habits tester on the test database
+//   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
   // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
@@ -28,20 +28,6 @@
     pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
   };
 
-  // ---------- who may see Habits: an existing allowlisted tester, on the test database only ----------
-  var habitsAsk = null;
-  function habitsAllowed(A) {
-    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
-    var key = "bm.habitsOk." + A.user().id;
-    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
-    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
-      var ok = !!(r && !r.error && r.data && r.data.tester === true);
-      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
-      return ok;
-    }, function () { return false; });
-    return habitsAsk;
-  }
-
   // ---------- header + tab bar ----------
   // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
   // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
@@ -58,7 +44,7 @@
     var head = document.querySelector(".site-header");
     if (!head && document.querySelector(".hb-top")) {     // Habits draws its own app header: members get the shared one
       head = document.createElement("header"); head.className = "site-header mb-header";
-      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip">Test</span>';
+      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip" hidden>Test</span>';   // shown by shell() on the test site only
       document.body.insertBefore(head, document.body.firstChild);
     }
     if (head && !head.querySelector(".mb-gear")) {
@@ -103,17 +89,28 @@
     if (growPending()) growStart();
     if (!early.done) { early.done = 1; restore(s.uid); }
   }
-  var habitsAsk = null;
+  // ---------- who may see Habits: whoever the database's Habits mode lets in (habit_me.access) ----------
+  // A yes is remembered in this tab for at most 5 minutes ({ok, at} in sessionStorage), so turning Habits off
+  // (habit_config.mode = 'off') takes the tab away on any page load more than 5 minutes later, or in a new tab.
+  // A no (or no answer) is never remembered: the next page load asks again.
+  var HABITS_OK_MS = 5 * 60 * 1000, habitsAsk = {};
   function habitsAllowed(A) {
-    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
-    var key = "bm.habitsOk." + A.user().id;
-    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
-    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
-      var ok = !!(r && !r.error && r.data && r.data.tester === true);
-      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+    if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
+    var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (c && c.ok === true && typeof c.at === "number" && t >= c.at && t - c.at < HABITS_OK_MS) return Promise.resolve(true);
+      if (c) sessionStorage.removeItem(key);
+    } catch (e) { try { sessionStorage.removeItem(key); } catch (e2) {} }
+    var mem = habitsAsk[uid];
+    if (mem && t - mem.at < HABITS_OK_MS) return mem.p;
+    var p = A.client().then(function (cl) { return cl.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.access === true);
+      try { if (ok) sessionStorage.setItem(key, JSON.stringify({ ok: true, at: Date.now() })); else sessionStorage.removeItem(key); } catch (e) {}
       return ok;
     }, function () { return false; });
-    return habitsAsk;
+    habitsAsk[uid] = { p: p, at: t };
+    return p;
   }
   // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
   // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
@@ -160,6 +157,8 @@
     if (was && was.uid !== uid) { forget(); was = null; }  // someone else signed in on this tab: nothing of theirs stays
     de.classList.add("mb-on"); de.classList.remove("mb-pre");
     var head = header();
+    var chip = head && head.querySelector(".mb-testchip");
+    if (chip) chip.hidden = !(A && A.staging);           // the Test marker: the test site (staging database) only
     var back = head && head.querySelector(".mb-back");
     if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
     if (back) {
@@ -377,7 +376,7 @@
         b.disabled = true;
         if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
         S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
-          function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+          function (e) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: e && e.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
       }
     });
     f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
@@ -394,7 +393,8 @@
       S.upsert(entry).then(function (saved) {
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
-      }, function () {
+      }, function (e) {
+        window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code });
         busy = false; btn.disabled = false;
         err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
         btn.textContent = "Try again";

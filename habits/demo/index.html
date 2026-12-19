@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Habits demo (test) | Bodymath.io</title>
-  <!-- DEMO of the private Habits test: the real screens with made-up data kept in this browser only.
-       No account, no database, no notifications. Not linked anywhere; refused on bodymath.io (vercel.json). -->
+  <title>Habits demo | Bodymath.io</title>
+  <!-- DEMO of Habits: the real screens with made-up data kept in this browser only.
+       No account, no database, no notifications. Not linked anywhere; noindex; redirected to /habits/ on every
+       production host (vercel.json). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/habits/icon-192.png" sizes="192x192">
   <meta name="theme-color" content="#EEF0F7">
@@ -14,6 +15,7 @@
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/habits.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>
     (function () {
       var live = /^((www\.)?bodymath\.io|(www\.)?trainbloom\.com|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);

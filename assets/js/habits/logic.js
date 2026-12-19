@@ -34,6 +34,8 @@
   var DOW = ["M", "T", "W", "T", "F", "S", "S"], DOW_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function longDate(s) { var p = s.split("-"); return DOW_LONG[isoDow(s) - 1] + ", " + MONTHS[+p[1] - 1] + " " + (+p[2]); }
+  // "Sat, Dec 19": the day line on small phones (D46), where the long form would wrap
+  function dayDate(s) { var p = s.split("-"); return DOW_LONG[isoDow(s) - 1].slice(0, 3) + ", " + MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
   function shortDate(s) { var p = s.split("-"); return MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
   // "Today", "Yesterday", "Tomorrow", else the weekday and date
   function relDay(s, today) {
@@ -213,6 +215,16 @@
     }
     return null;
   }
+  // every built-in template key (the Mobility focus options too) and its group: {steps: "Move", ...}. The database has
+  // the same map (habit_template_groups in supabase/migrations/20261220000600_habits.sql); the tests keep them equal.
+  function templateGroups() {
+    var m = {};
+    TEMPLATES.forEach(function (t) {
+      if (t.template && t.group) m[t.template] = t.group;
+      (t.options || []).forEach(function (o) { if (t.group) m[o.template] = t.group; });
+    });
+    return m;
+  }
   function wholeNumber(v, min, max) { var s = String(v == null ? "" : v).trim(); if (!/^\d+$/.test(s)) return null; var n = +s; return n >= min && n <= max ? n : null; }
   // returns { ok, errors: {field: message}, value }
   function validateHabit(d) {
@@ -261,20 +273,22 @@
   }
 
   // ---------- XP and levels (policy 1) ----------
-  // The database (supabase/staging/habits/005_xp.sql) decides real XP; these are the same numbers, for the demo and
+  // The database (supabase/migrations/20261220000700_habits_xp.sql) decides real XP; these are the same numbers, for the demo and
   // for showing levels. A test checks they match the database's policy row.
   //   +35 per completed habit, at most 3 different habits a local date (105); +45 once a week (Monday–Sunday) for
   //   meeting the chosen weekly goal, outside the daily cap. A perfect week is 7 × 105 + 45 = 780.
-  //   Outside the cap (policy 2, 006_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
+  //   Outside the cap (policy 2, 20261220000800_habits_xp_rewards.sql): +10 for logging weight (once per date), +20 for a body
   //   measurement (once per calendar month), +20 for creating a profile and +20 for the first saved calculator
   //   result (once each).
   var XP = { version: 2, habit: 35, daily: 3, weekly: 45, weight: 10, measure: 20, profile: 20, result: 20 };
   var REWARD_LINK = { weight: "weigh_in", measure: "measure" };     // the habit a reward's entry checks off
-  // [cumulative XP the level starts at, title]
-  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2700, "Gym Rat"], [3700, "Sleeper Build"],
-    [4800, "Built Different"], [6000, "Absolute Unit"], [7250, "Final Form"], [8600, "Final Boss"], [10000, "Legend"]];
+  // [cumulative XP the level starts at, title]. The steps between levels never shrink: 300, then 900 five times, then
+  // 1,000, 1,100 and 1,200 (the table before 2026-12 was 0, 300, 1,200, 2,700, 3,700, 4,800, 6,000, 7,250, 8,600,
+  // 10,000; every threshold here is at or below the old one, so no total maps to a lower level than before).
+  var LEVELS = [[0, "Day One"], [300, "Regular"], [1200, "Locked In"], [2100, "Gym Rat"], [3000, "Sleeper Build"],
+    [3900, "Built Different"], [4800, "Absolute Unit"], [5800, "Final Form"], [6900, "Final Boss"], [8100, "Legend"]];
   // Level from total XP: the highest threshold reached. Progress is within the level, overflow kept
-  // (290 + 35 = 325 -> level 2, 25 / 900). At 10,000+ the bar is full and the total keeps counting.
+  // (290 + 35 = 325 -> level 2, 25 / 900). At 8,100+ the bar is full and the total keeps counting.
   function levelInfo(total) {
     var xp = Math.max(0, Math.floor(+total || 0)), n = 1;
     while (n < LEVELS.length && LEVELS[n][0] <= xp) n++;
@@ -285,6 +299,9 @@
 
   // The XP ledger rules, as pure functions over a store like the database's (used by the demo backend, and tested
   // against the same cases as the database). store = { habits, revs, entries, pauses, xp: { from, goal, awards, weeks } }
+  // Back-dating earns for 7 days: xpSync's `today` is the latest date that may be logged (the database's log_max);
+  // free slots fill only for dates from today - 6 to today, a week's bonus is created or earned only for a week ending on
+  // or after today - 6, and a reward no longer earned is always removed (an undo of any age takes its XP back).
   // awards: { "habitId|date": { xp, policy, at } }, weeks: { weekStart: { goal, target, bonus, earned, first, policy } }
   function xpEligible(st, date) {
     var out = [];
@@ -308,18 +325,19 @@
     return st.entries.filter(function (e) { return e.habit_id === id && e.local_date >= from && e.local_date <= to && e.value >= 1 && h && e.local_date >= h.start_date && (!h.archived_on || e.local_date < h.archived_on); }).length;
   }
   function xpSync(st, date, today, now) {
-    var x = st.xp, at = now || Date.now();
-    if (date >= x.from && date <= today) {
-      var elig = xpEligible(st, date), keep = {}, n = 0;
-      elig.forEach(function (id) { keep[id] = 1; });
-      Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+    var x = st.xp, at = now || Date.now(), first = addDays(today, -6);
+    var elig = xpEligible(st, date), keep = {}, n = 0;
+    elig.forEach(function (id) { keep[id] = 1; });
+    Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+    if (date >= x.from && date <= today && date >= first) {
       elig.forEach(function (id) { if (n < XP.daily && !x.awards[id + "|" + date]) { x.awards[id + "|" + date] = { xp: XP.habit, policy: XP.version, at: at }; n++; } });
-      xpLinkSync(st, date);
     }
+    xpLinkSync(st, date);
     var ws = weekStart(date), from = ws > x.from ? ws : x.from, to = addDays(ws, 6) < today ? addDays(ws, 6) : today;
     if (addDays(ws, 6) < x.from || ws > today) return;
     var w = x.weeks[ws];
     if (!w) {
+      if (addDays(ws, 6) < first) return;                 // outside the window: no new bonus row
       var g = xpPickGoal(st, ws);
       if (!g || !xpSessions(st, g, from, to)) return;
       var h = null; st.habits.forEach(function (y) { if (y.id === g) h = y; });
@@ -328,10 +346,11 @@
     }
     var paused = st.pauses.some(function (p) { return p.habit_id === w.goal && p.week_start === ws; });
     var ok = !!w.goal && xpSessions(st, w.goal, from, to) >= w.target && !paused;
+    if (ok && !w.earned && addDays(ws, 6) < first) ok = false;   // earned again only inside the window
     if (ok && !w.first) w.first = at;
     w.earned = ok;
   }
-  // Other rewards (like 006_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
+  // Other rewards (like 20261220000800_habits_xp_rewards.sql). A linked habit's reward on the same date replaces the smaller one.
   function xpLinkSync(st, date) {
     var x = st.xp; if (!x.rewards) return;
     Object.keys(x.rewards).forEach(function (k) {
@@ -367,10 +386,52 @@
         earned: !!(w && w.earned), bonus: w ? w.bonus : XP.weekly, snapshot: !!w } };
   }
 
+  // ---------- lifetime stats (Progress: check-ins, perfect days, a weekly goal met, a rounded week) ----------
+  // The page's rules (player() in app.js) over every daily habit's days from `from` (a Monday, or null for the whole
+  // history) to today, and every weekly goal's weeks starting from `from`. The database computes the same numbers for
+  // the days and weeks BEFORE a Monday (habit_lifetime_stats); because the split is on a Monday no day or week is in
+  // both, so combineLifetime(rpc, lifetimeStats(..., from = rpc.before, today)) equals lifetimeStats(..., null, today).
+  // entries: an array, or an index from index().
+  function lifetimeStats(habits, revs, entries, pauses, from, today) {
+    if (from && isoDow(from) !== 1) throw new Error("lifetimeStats: from must be a Monday");
+    var ix = Array.isArray(entries) ? index(entries) : (entries || {}), groups = templateGroups();
+    var checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
+    var mark = function (ws, g) { (weeks[ws] = weeks[ws] || {})[g] = 1; };
+    (habits || []).forEach(function (h) {
+      var g = groups[h.template] || "Other";
+      if (h.cadence === "weekly") {
+        var w0 = weekStart(h.start_date);
+        for (var ws = from && from > w0 ? from : w0; ws <= today; ws = addDays(ws, 7)) {
+          var w = weekStatus(h, revs, ix, pauses, ws, today);
+          if (w.state === "inactive" || w.state === "future") continue;
+          checks += w.sessions;
+          if (w.sessions) mark(ws, g);
+          if (w.state === "met") weekMet = true;
+        }
+        return;
+      }
+      for (var d = from && from > h.start_date ? from : h.start_date; d <= today; d = addDays(d, 1)) {
+        var st = dayStatus(h, revs, ix, d, today).status;
+        if (st === "done") { checks++; mark(weekStart(d), g); }
+        if (st === "done" || st === "missed" || st === "partial" || st === "pending") { var o = days[d] = days[d] || { n: 0, done: 0 }; o.n++; if (st === "done") o.done++; }
+      }
+    });
+    Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
+    var rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
+    return { checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded };
+  }
+  // the database's part (habit_lifetime_stats: {before, checks, perfect_days, week_met, rounded_week}) plus the window's
+  function combineLifetime(rpc, win) {
+    if (!rpc) return win;
+    return { checks: (+rpc.checks || 0) + win.checks, perfect: (+rpc.perfect_days || 0) + win.perfect,
+      weekMet: !!rpc.week_met || win.weekMet, rounded: !!rpc.rounded_week || win.rounded };
+  }
+
   var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
-    todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
+    todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, dayDate: dayDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
-    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
+    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, templateGroups: templateGroups,
+    lifetimeStats: lifetimeStats, combineLifetime: combineLifetime, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
   if (typeof module === "object" && module.exports) module.exports = API; else root.HabitLogic = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);

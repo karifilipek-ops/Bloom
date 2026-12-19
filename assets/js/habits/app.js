@@ -1,5 +1,5 @@
-// Bodymath Habits (PRIVATE TEST): the screens. Rules live in logic.js, server calls in data.js, this device's
-// reminder connection in push.js. Access is decided by the staging database (tester allowlist + RLS); this
+// Bodymath Habits: the screens. Rules live in logic.js, server calls in data.js, this device's
+// reminder connection in push.js. Access is decided by the database (habit_config.mode, habit_me.access and RLS); this
 // file only shows what the server returns, and never shows a change as saved before the server confirmed it.
 (function () {
   "use strict";
@@ -67,9 +67,10 @@
   function errText(e) {
     if (!e) return "Something went wrong.";
     if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
+    if (e.status === 0 || e.status === 408 || e.status >= 500) window.BMReport && window.BMReport("habit_save", { stage: "not_saved", status: e.status });
     if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
     var m = String(e.message || "");
-    if (/not an approved tester/.test(m)) return "This account doesn't have access.";
+    if (/not an approved|habits unavailable/.test(m)) return "This account doesn't have access.";
     if (/future/.test(m)) return "You can check this off on the day.";
     if (/changed elsewhere/.test(m)) return "This habit changed on another device. Reload to see it.";
     if (/already complete/.test(m)) return "It's already done. Undo it first.";
@@ -186,24 +187,28 @@
     // signed out, not set up, or not on the Habits list: no member tab bar here (the page's own header shows)
     if (window.BMMembers && !(S.member && S.loaded)) { var Mm = window.BMMembers; if (D.auth.user && !D.auth.user()) Mm.unshell(); else if (Mm.holding()) Mm.unshell(); }
     document.body.classList.remove("hb-form-view"); root.classList.add("hb-wide-off", "hb-gated"); root.innerHTML = '<main class="hb-main hb-gate" id="hb-main" tabindex="-1">' + html + "</main>"; }
+  // copy (H7): who may use Habits right now comes from the database's mode (habit_status signed out, habit_me signed in)
+  var COPY_UNAVAILABLE = "Habits isn\u2019t available right now.";
+  var COPY_SIGNIN = "Sign in to track your habits. It\u2019s free.";
+  var COPY_SIGNIN_TESTERS = "Habits is open to a small group of testers right now. Sign in if you\u2019re one of them.";
+  var COPY_NO_ACCESS_TESTERS = "Habits isn\u2019t on for this account yet. It\u2019s open to a small group of testers right now.";
   function renderUnavailable() {
-    var why = ENV && ENV.reason === "config" ? "This test site isn't configured yet." : "Habits isn't available here.";
-    gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(why) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
+    gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(COPY_UNAVAILABLE) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
   }
   function renderSignIn() {
     var o = S.otp;
     var codeForm = o.step === "email"
       ? '<form class="hb-field" data-form="otp-email"><label for="hb-otp-email">Email</label><input class="hb-input" id="hb-otp-email" type="email" autocomplete="email" required value="' + esc(o.email) + '"><button class="hb-btn2 wide" type="submit">Email me a sign-in code</button></form>'
       : '<form class="hb-field" data-form="otp-code"><p class="hb-help" style="margin:0 0 8px">Check your email (' + esc(o.email) + '). Tap the <b>Sign in</b> link in it, in this browser. If the email has a code instead, enter it here.</p><label for="hb-otp-code">Code from the email</label><input class="hb-input" id="hb-otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required><button class="hb-btn wide" type="submit">Sign in</button><button class="hb-link" type="button" data-act="otp-restart">Use a different email</button></form>';
-    gate('<p class="hb-eyebrow">Private test</p><h1 class="hb-h1">Bodymath Habits.</h1>' +
-      '<p class="hb-sub">Sign in with an approved test account.</p>' +
+    gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Habits.</h1>' +
+      '<p class="hb-sub">' + esc(S.mode === "testers" ? COPY_SIGNIN_TESTERS : COPY_SIGNIN) + '</p>' +
       (S.gateMsg ? '<p class="hb-fielderr" role="alert">' + esc(S.gateMsg) + "</p>" : "") +
       '<div class="hb-card">' + (P.standalone ? "" : '<button type="button" class="hb-btn wide" data-act="google">Continue with Google</button><p class="hb-help hb-center">or</p>') + codeForm +
       (P.standalone ? '<p class="hb-help">In the Home Screen app, sign in with an email code.</p>' : "") + "</div>");
   }
   function renderNoAccess() {
-    gate('<p class="hb-eyebrow">Private test</p><h1 class="hb-h1">No access.</h1>' +
-      "<p class=\"hb-sub\">This account doesn't have access to the Habits test.</p>" +
+    gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">No access.</h1>' +
+      '<p class="hb-sub">' + esc(COPY_NO_ACCESS_TESTERS) + '</p>' +
       (S.email ? '<p class="hb-small">Signed in as ' + esc(S.email) + "</p>" : "") +
       '<button type="button" class="hb-btn2" data-act="signout">Sign out</button>');
   }
@@ -372,7 +377,7 @@
     var dx = dailyXpNums();
     var main = '<section class="hb-game mb-hbday" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' +
       '<div class="hb-stage hb-ministage mb-hbstage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span></div>' +
-      '<div class="mb-hbdaytxt"><p class="mb-hbdate">' + esc(L.longDate(date)) + '</p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
+      '<div class="mb-hbdaytxt"><p class="mb-hbdate"><span class="mb-dlong">' + esc(L.longDate(date)) + '</span><span class="mb-dshort">' + esc(L.dayDate(date)) + '</span></p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
       '<p class="mb-hblvl">Level ' + pl.lvl + "</p>" +
       '<span class="mb-hbsegs" aria-hidden="true">' + segs + "</span></section>" +
       '<nav class="mb-hbnav" aria-label="Choose a day"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, -1) + '">' + icon("back", 16) + " " + esc(L.relDay(L.addDays(date, -1), S.today) === "Yesterday" ? "Yesterday" : "Earlier") + "</button>" +
@@ -701,7 +706,7 @@
 
   // ---------- progress ----------
   // ---------- progress: a character stat screen ----------
-  // XP is decided by the database (005_xp.sql), never here: 35 per completed habit, up to 3 different habits a day,
+  // XP is decided by the database (20261220000700_habits_xp.sql), never here: 35 per completed habit, up to 3 different habits a day,
   // and 45 once a week for the weekly goal. The page shows the total it's given (S.xp) as a level (L.levelInfo, the
   // one level table). Stats are the last 28 days of each category of built-in habits (Move, Fuel, Focus; habits
   // you make yourself are "Own"); check-ins, perfect days and badges are counted from history.
@@ -989,21 +994,21 @@
   }
 
   // ---------- reminders ----------
-  var TROUBLE = '<ul style="text-align:left;margin:0;padding-left:20px;color:var(--hb-soft);font-size:15px"><li>Check Focus or Do Not Disturb isn&rsquo;t on.</li><li>iPhone: Settings → Notifications → Bodymath Test → Allow Notifications.</li><li>Open Bodymath Test from its Home Screen icon (not Safari), then try again.</li><li>Still nothing? Turn off on this device, then reconnect.</li></ul>';
+  var TROUBLE = '<ul style="text-align:left;margin:0;padding-left:20px;color:var(--hb-soft);font-size:15px"><li>Check Focus or Do Not Disturb isn&rsquo;t on.</li><li>iPhone: Settings → Notifications → Habits → Allow Notifications.</li><li>Open Habits from its Home Screen icon (not Safari), then try again.</li><li>Still nothing? Turn off on this device, then reconnect.</li></ul>';
   function deviceCard() {
     var d = S.device, lbl = esc(d.label || "device");
     var card = function (cls, title, text, action) { return '<div class="hb-device ' + cls + '"><span class="hb-ic ' + (cls === "ok" ? "mint" : "lavender") + '">' + icon("phone") + '</span><div style="flex:1;min-width:0"><b>' + title + "</b><p>" + text + "</p></div>" + (action || "") + "</div>"; };
     switch (d.state) {
       case "connected": return card("ok", "This " + lbl, "● Connected", icon("check", 22));
-      case "install": return card("warn", "Add to your Home Screen", "On iPhone, reminders work from the Bodymath Test icon.", "") + '<p style="margin-top:10px"><a class="hb-btn wide" href="' + href({ view: "setup" }) + '">Set up this iPhone</a></p>';
+      case "install": return card("warn", "Add to your Home Screen", "On iPhone, reminders work from the Habits icon.", "") + '<p style="margin-top:10px"><a class="hb-btn wide" href="' + href({ view: "setup" }) + '">Set up this iPhone</a></p>';
       case "not_requested": return card("warn", "Finish reminder setup", "Reminders aren&rsquo;t on for this " + lbl + " yet.", "") + '<p style="margin-top:10px"><a class="hb-btn wide" href="' + href({ view: "setup" }) + '">Enable reminders</a></p>';
-      case "denied": return card("warn", "Notifications are off for Bodymath Test", P.isIOS ? "Turn them on in Settings → Notifications → Bodymath Test → Allow Notifications, then come back." : "Allow notifications for this site in your browser&rsquo;s site settings, then come back.", "") +
+      case "denied": return card("warn", "Notifications are off for Habits", P.isIOS ? "Turn them on in Settings → Notifications → Habits → Allow Notifications, then come back." : "Allow notifications for this site in your browser&rsquo;s site settings, then come back.", "") +
         '<p style="margin-top:10px"><button type="button" class="hb-btn2 wide" data-act="recheck">I&rsquo;ve turned them on</button></p>';
       case "no_subscription": case "save_failed": case "off_here":
         return card("warn", d.state === "off_here" ? "Off on this " + lbl : "Not connected", d.state === "save_failed" ? "This " + lbl + " has permission, but saving the connection failed." : d.state === "off_here" ? "Reminders are turned off here." : "Permission is on, but this " + lbl + " isn&rsquo;t connected.", "") +
           '<p style="margin-top:10px"><button type="button" class="hb-btn wide" data-act="enable">' + (d.state === "save_failed" ? "Retry" : d.state === "off_here" ? "Turn on again" : "Reconnect") + "</button></p>";
       case "unsupported": return card("warn", "This browser can&rsquo;t get reminders", P.isIOS ? "iPhone reminders need iOS 16.4 or newer, from a Home Screen icon." : "Try Chrome, Edge or Firefox, or an iPhone with iOS 16.4+.", "");
-      case "unconfigured": return card("warn", "Reminders aren&rsquo;t set up on this test site yet", "Habits still track normally.", "");
+      case "unconfigured": return card("warn", "Reminders aren&rsquo;t set up yet", "Habits still track normally.", "");
       case "offline": return card("warn", "You&rsquo;re offline", "Connect to check this device.", '<button type="button" class="hb-btn2" data-act="recheck">Retry</button>');
       default: return card("", "Checking this device&hellip;", "", "");
     }
@@ -1049,14 +1054,14 @@
     if (d.state === "install") {
       shell("setup", '<a class="hb-link" href="' + href({ view: "reminders" }) + '" style="padding:0;display:inline-flex;align-items:center">' + icon("back", 18) + " Back</a>" +
         '<p class="hb-eyebrow" style="margin-top:12px">iPhone setup · 1 of 2</p><h1 class="hb-h1">Your reminder.<br>On your phone.</h1>' +
-        '<p class="hb-sub">Add Bodymath Test to your Home Screen to receive habit reminders. Your habit is already saved.</p>' +
+        '<p class="hb-sub">Add Habits to your Home Screen to receive habit reminders. Your habit is already saved.</p>' +
         '<ol class="hb-steps"><li><b>Open in Safari</b><span>You&rsquo;re here. Tap Share ' + icon("share", 16) + ' (tap ••• first if you don&rsquo;t see it).</span></li>' +
         "<li><b>Add to Home Screen</b><span>Choose Add to Home Screen, then Add.</span></li>" +
-        "<li><b>Open the new icon</b><span>Launch Bodymath Test from your Home Screen and sign in there.</span></li>" +
+        "<li><b>Open the new icon</b><span>Launch Habits from your Home Screen and sign in there.</span></li>" +
         "<li><b>Enable reminders</b><span>Tap Enable reminders, then Allow.</span></li></ol>" +
         '<div class="hb-tip"><p><b>If you see &ldquo;Open as Web App&rdquo;</b></p><p class="hb-small">Leave it switched on before tapping Add.</p></div>' +
-        '<div class="hb-device"><img src="/habits/icon-180.png" width="52" height="52" alt="" style="border-radius:12px"><div><b>Bodymath Test</b><p>Your new Home Screen icon</p></div></div>' +
-        '<p class="hb-small hb-center" style="margin-top:22px">Already added? Open the Bodymath Test icon.</p>' +
+        '<div class="hb-device"><img src="/habits/icon-180.png" width="52" height="52" alt="" style="border-radius:12px"><div><b>Habits</b><p>Your new Home Screen icon</p></div></div>' +
+        '<p class="hb-small hb-center" style="margin-top:22px">Already added? Open the Habits icon.</p>' +
         '<details class="hb-details hb-card"><summary>Need help?</summary><ul style="margin:6px 0 0;padding-left:20px;color:var(--hb-soft)"><li>Use Safari. Other browsers on iPhone can&rsquo;t add it with notifications.</li><li>You need iOS 16.4 or newer (Settings → General → About).</li><li>The Home Screen app keeps its own sign-in, so you may need to sign in again there (an email code works best).</li></ul></details>', null);
       return;
     }
@@ -1069,7 +1074,7 @@
       main += deviceCard();
     } else {
       main += '<div class="hb-bell">' + icon("bell", 48) + '</div><h1 class="hb-h1 hb-center">One last step.</h1><p class="hb-sub hb-center">Let Bodymath remind you at the times you choose.</p>' +
-        '<div class="hb-example" aria-hidden="true"><div class="top"><span>Bodymath Test</span><span>now</span></div><b>Bodymath Test</b><span>Your habit reminder is ready.</span></div><p class="hb-small hb-center" style="margin:0">Example notification</p>' +
+        '<div class="hb-example" aria-hidden="true"><div class="top"><span>Habits</span><span>now</span></div><b>Bodymath</b><span>Your habit reminder is ready.</span></div><p class="hb-small hb-center" style="margin:0">Example notification</p>' +
         '<ul class="hb-ticks"><li>' + icon("check", 20) + "Your schedule, your time.</li><li>" + icon("check", 20) + "Finished habits stay quiet.</li><li>" + icon("check", 20) + "Change reminders anytime.</li></ul>" +
         (d.state === "denied" ? deviceCard() : '<button type="button" class="hb-btn wide" data-act="enable"' + (S.swReady ? "" : ' aria-disabled="true"') + ">Enable reminders " + icon("bell", 20) + '</button><p class="hb-small hb-center">' + (P.isIOS ? "Then choose Allow in the iPhone prompt." : "Then choose Allow when your browser asks.") + "</p>") +
         (d.state === "save_failed" ? '<p class="hb-fielderr" role="alert">Permission is on, but saving the connection failed. Tap Enable reminders to retry.</p>' : "");
@@ -1415,7 +1420,7 @@
       S.device = Object.assign({}, S.device, st);
       if (st.state === "connected") { toast("Reminders are on for this device."); go({ view: "reminders" }); }
       else render();
-    }, function (e) { S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
+    }, function (e) { window.BMReport && window.BMReport("push_subscribe", { stage: "enable", code: e && e.code, status: e && e.status }); S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
   }
   function sendTest() {
     S.test = { state: "sending" }; render();
@@ -1462,14 +1467,36 @@
   var booting = false;
   function boot() {
     if (booting) return; booting = true;
+    var chip = document.querySelector(".hb-top .hb-test[data-staging-only]");   // the Test marker: test site only
+    if (chip) chip.hidden = !(window.BMAuth && window.BMAuth.staging);
     if (!ENV || !ENV.enabled || !D.auth.enabled()) { booting = false; renderUnavailable(); return; }
     var u = D.auth.user();
-    if (!u) { booting = false; S.userId = null; if (D.auth.known()) renderSignIn(); return; }
+    if (!u) {
+      S.userId = null;
+      if (!D.auth.known()) { booting = false; return; }
+      // signed out: ask the database's mode first (habit_status, as anon), before showing anything. off -> not
+      // available, no sign-in form; testers -> the sign-in gate with the testers line; members or everyone -> the
+      // normal sign-in gate. No answer -> the normal sign-in gate (access is still checked after sign-in).
+      (D.status ? D.status() : Promise.resolve(null)).then(function (st) { return st && st.mode; }, function () { return null; }).then(function (mode) {
+        booting = false;
+        if (D.auth.user()) { boot(); return; }         // signed in meanwhile: draw the signed-in page instead
+        S.mode = mode || null;
+        if (mode === "off") renderUnavailable(); else renderSignIn();
+      });
+      return;
+    }
     S.userId = u.id; S.email = D.auth.email();
     if (!(window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root))) root.innerHTML = '<p class="hb-loading" role="status">Loading&hellip;</p>';
     D.me().then(function (me) {
-      if (!me || !me.tester) { booting = false; renderNoAccess(); return; }
-      // members beta: an allowlisted tester sees Habits as the fourth tab (the shared tab bar replaces this page's own)
+      S.mode = me && me.mode || null;
+      if (!me || me.access !== true) {
+        booting = false;
+        if (me && me.mode === "off") renderUnavailable();
+        else if (me && me.mode === "members" && window.BMMembers && window.BMMembers.inviteOnly) window.BMMembers.inviteOnly(root);   // (staging only)
+        else renderNoAccess();
+        return;
+      }
+      // members layout: anyone the mode lets in sees Habits as the fourth tab (the shared tab bar replaces this page's own)
       S.member = !!(window.BMMembers && window.BMAuth && !/\/demo\//.test(location.pathname) && !window.__BM_HABITS_CLASSIC);   // (the flag: tests of the classic layout only)
       if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
       return P.claimOwner(u.id).then(function (switched) {

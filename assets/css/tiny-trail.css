@@ -1,0 +1,35 @@
+/* Tiny's Trail: the Fiber Calculator's activity picker (assets/js/tiny-trail.js). Ported unchanged from Tony's
+   approved handoff (component/tiny-trail.css) except: the site's own VT323 Native face is used, so the spare font
+   rule and file are left out; the title uses the form's label style; and nothing fills the trail before a level is
+   picked (.bm-unset). */
+.bm-trail{container-type:inline-size;width:100%;min-width:0;color:#1d1b2e;font:400 22px/1.1 "VT323 Native",VT323,monospace;-webkit-font-smoothing:antialiased;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+.bm-trail,.bm-trail *{box-sizing:border-box}
+.bm-description{font-family:inherit;font-weight:400;letter-spacing:normal;font-size:18px;line-height:21px;color:#515572;text-align:center;min-height:21px;margin:13px auto 0;text-wrap:balance}
+.bm-trail canvas{image-rendering:pixelated;display:block}
+.bm-world{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;height:98px;border:1px solid #c6c6d8;background:#e6e6fc;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.bm-world:active{cursor:grabbing}
+.bm-scene{position:absolute;inset:0;width:100%;height:100%}
+.bm-runner{position:absolute;left:var(--at);bottom:16px;width:54px;height:62px;transform:translateX(-50%);pointer-events:none;z-index:2}
+.bm-track{position:absolute;left:0;bottom:7px;height:10px;width:100%;background:#bdbddc;border-top:2px solid #75749c;border-bottom:2px solid #75749c}
+.bm-track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,#fff5 0px 2px,transparent 2px 11px)}
+.bm-on{position:absolute;left:0;top:-2px;bottom:-2px;background:#9886ec;border-block:2px solid #55468e;width:var(--at)}
+.bm-stop{position:absolute;bottom:4px;transform:translateX(-50%);background:#fff;border-radius:50%;border:3px solid #78789d;width:16px;height:16px}
+.bm-stop.bm-past{background:#baabff;border-color:#564d8b}
+.bm-stop.bm-sel{width:20px;height:20px;bottom:2px;background:#7561bc;border:3px solid #54448d;box-shadow:inset 0 0 0 3px white}
+.bm-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.bm-labels button{position:relative;display:flex;justify-content:center;align-items:center;gap:0;min-width:0;height:48px;cursor:pointer;appearance:none;margin:0;font:inherit;font-size:20.5px;line-height:1;letter-spacing:.055em;text-transform:uppercase;color:#1d1b2e;background:#fff;border:1px solid #c9cad2;border-radius:12px;padding:0 12px;transition:background-color .1s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bm-labels button[aria-checked=true]{background:#eeedfc;border-color:#aa9ff0;box-shadow:0 0 0 3px #bcb2f6}
+.bm-labels button::before,.bm-labels button::after{content:none;display:none}
+.bm-labels button:focus-visible{outline:2px solid #504387;outline-offset:4px}
+@media(hover:hover){.bm-labels button[aria-checked=false]:hover{background:#f2f1ff;border-color:#b6afe3}}
+@container(max-width:560px){.bm-labels button{padding:0 2px}}
+@container(max-width:475px){
+ .bm-labels{margin-top:12px;gap:7px}
+ .bm-labels button{font-size:clamp(12px,5cqw,20.5px);letter-spacing:.035em}
+ .bm-world{height:90px}
+ .bm-description{min-height:42px;padding:0 3px}
+}
+@container(max-width:325px){.bm-labels{gap:6px}.bm-labels button{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.bm-labels button{transition:none}}
+/* Bodymath: nothing picked yet: no purple fill under Tiny */
+.bm-unset .bm-on{display:none}

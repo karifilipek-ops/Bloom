@@ -635,6 +635,8 @@
   // what a failure means, asking the database what it needs to know (still a member? storage full?)
   function explain(e, it) {
     var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, storage: !!(e && e.storage), usage: S.usage };
+    // every failed save (sheet queue and camera) passes here once; a Stop never does
+    window.BMReport && window.BMReport("photo_upload", { stage: e && e.storage ? "storage" : e && e.rpc ? "save" : e && e.timeout ? "timeout" : "upload", status: e && e.status, code: e && (e.code || e.hint) });
     var pre = Promise.resolve();
     var ms = timeoutMs();                    // each question answers in time, or the copy goes without it
     if (e && e.hint === "photo_exists") pre = within(ms, function (sig) { return client().then(function (c) { return readDate(c, it.date, sig); }); }).then(mergeDate).catch(noop);
@@ -944,7 +946,7 @@
       reindex();
       if (whole || !photosOf(sess.id).length) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
       closeSheet(true); render(); A.toast("Deleted.");
-    }).catch(function () { d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
+    }).catch(function (e) { window.BMReport && window.BMReport("photo_delete", { stage: "delete", status: e && e.status, code: e && e.code }); d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
   }
 
   // ---------- adjust (position by dragging the photo, size and rotation sliders) ----------
