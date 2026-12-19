@@ -87,6 +87,7 @@ select t_err($q$ select habit_enroll_tester('o@access.test') $q$, 'a tester cann
 reset role;
 
 -- ================= XP rewards store nothing for accounts outside the mode =================
+select as_user(null);   -- written as the administrator: no signed-in account's JWT left over
 -- Written as the service would (no client policies in the way): profile, first saved result, a weigh-in today and,
 -- when the measurements table exists, a measurement. Mode 'testers': only T earns. (habit_xp_accounts rows come from
 -- the habit check-in triggers of the XP file, not from these rewards.)

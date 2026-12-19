@@ -101,6 +101,7 @@ select as_user('aaaa0000-0000-0000-0000-000000000001');
 select t_ok((select count(*) from body_measurements) = 0, 'client: can''t read another account''s measurements');
 select t_err($q$ insert into body_measurements (user_id, kind, measured_on, value, unit) values ('aaaa0000-0000-0000-0000-000000000003', 'waist', t_today(), 30, 'in') $q$, 'client: can''t add a measurement for another account', 'row-level security');
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 select t_ok(t_total('aaaa0000-0000-0000-0000-000000000003') = 30 + 20 * (select count(*) from habit_xp_rewards where user_id = 'aaaa0000-0000-0000-0000-000000000003' and kind = 'measure') + 20 + 20,
   'total: the rewards add up (weight 30 + measurements + profile 20 + first result 20)');
 
@@ -149,6 +150,7 @@ select as_user('aaaa0000-0000-0000-0000-00000000000f');
 insert into weight_log (logged_on, weight, unit) values (t_today(), 150, 'lb');
 select t_ok(t_total('aaaa0000-0000-0000-0000-00000000000f') = 10, 'smaller first: weight earns 10');
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into habits (id, user_id, name, template, kind, cadence, start_date, sort_order) values
   ('ffff0000-0000-0000-0000-000000000001', 'aaaa0000-0000-0000-0000-00000000000f', 'Log my weight', 'weigh_in', 'binary', 'daily', t_today(), 1);
 insert into habit_revisions values ('ffff0000-0000-0000-0000-000000000001', 'aaaa0000-0000-0000-0000-00000000000f', t_today(), 1, 127);

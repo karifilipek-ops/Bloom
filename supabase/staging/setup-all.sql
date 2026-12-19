@@ -782,13 +782,15 @@ grant execute on function public.ops_report(text, text, text, integer, text, tex
 -- maintenance) and the service_role key.
 -- Order of the answers, so a refused write always gets the same answer whatever the consent rows say:
 --   1. exempt (above): passes.
---   2. a non-member (public.is_member() false) writing a table behind the staging overlay's restrictive "members
+--   2. a row for another account (or for nobody): 42501, raised at once, before any consent row is read, so the
+--      answer is the same whatever that account has agreed to and whatever later guard the row would meet.
+--   3. a non-member (public.is_member() false) writing a table behind the staging overlay's restrictive "members
 --      only" policy: the trigger lets the row through to row-level security, which refuses it. BEFORE triggers run
 --      before the row-level security WITH CHECK, so the trigger has to step aside for membership to answer first.
---   3. only then the row owner's consent rows (health_consents, and photo_consents for the photo tables). A row for
---      another account is never answered consent_required: 42501 from the trigger, or from row-level security.
+--   4. only then the caller's own consent rows (health_consents, and photo_consents for the photo tables).
 -- The trigger function is security definer (search_path '', every object schema-qualified), so the consent lookup
--- does not depend on what row-level security lets the caller see; it reads only the row owner's consent rows.
+-- does not depend on what row-level security lets the caller see; it reads only the caller's own consent rows
+-- (another account's row is refused first).
 -- Nobody can execute it directly (a trigger needs no EXECUTE grant for the writer).
 --
 -- Health tables (one list, equal to the 'health: yes' tables in docs/data-inventory.md), all BEFORE INSERT OR UPDATE:
@@ -896,12 +898,13 @@ begin
     return new;
   end if;
 
-  -- 2. Whose row: the caller's own is the normal case. A row for another account (or for nobody) is never answered
-  --    with consent_required: where consent is missing it is refused like row-level security refuses it (42501),
-  --    and otherwise row-level security refuses it (42501) itself, so the answer never tells whether another
-  --    account has agreed.
+  -- 2. Whose row: only the caller's own goes on. A row for another account (or for nobody) is refused here with
+  --    42501, before any consent row is read.
   owner := new.user_id;
   foreign_row := owner is null or owner::text is distinct from coalesce(j ->> 'sub', legacy_sub);
+  if foreign_row then
+    raise exception 'new row violates row-level security policy for table "%"', tg_table_name using errcode = '42501';
+  end if;
 
   -- 3. Membership answers before consent. Postgres runs BEFORE row triggers ahead of the row-level security WITH
   --    CHECK, so on a table behind the staging overlay's restrictive "members only" policy a non-member would
@@ -931,17 +934,14 @@ begin
   end if;
 
   -- 5. saved_results: an INSERT that retries the caller's own result already stored (same client_id) passes
-  if tg_table_name = 'saved_results' and tg_op = 'INSERT' and not foreign_row then
+  if tg_table_name = 'saved_results' and tg_op = 'INSERT' then
     if exists (select 1 from public.saved_results s where s.user_id = owner and s.client_id = new.client_id) then
       return new;
     end if;
   end if;
 
-  -- 6. the row owner's consent rows (only theirs), read whatever row-level security would show the caller
-  if owner is null or not exists (select 1 from public.health_consents c where c.user_id = owner) then
-    if foreign_row then
-      raise exception 'new row violates row-level security policy for table "%"', tg_table_name using errcode = '42501';
-    end if;
+  -- 6. the caller's own consent rows, read whatever row-level security would show the caller
+  if not exists (select 1 from public.health_consents c where c.user_id = owner) then
     raise exception 'consent_required' using errcode = 'P0001', hint = 'consent_required';
   end if;
 
@@ -951,9 +951,6 @@ begin
       execute 'select exists (select 1 from public.photo_consents p where p.user_id = $1)' into has_photo using owner;
     end if;
     if not coalesce(has_photo, false) then
-      if foreign_row then
-        raise exception 'new row violates row-level security policy for table "%"', tg_table_name using errcode = '42501';
-      end if;
       raise exception 'consent_required' using errcode = 'P0001', hint = 'consent_required';
     end if;
   end if;
@@ -963,7 +960,7 @@ end;
 $$;
 
 comment on function bm_private.require_health_consent() is
-  'Refuses new or edited health rows (P0001 consent_required) for a caller''s JWT without a health_consents row (photos: also photo_consents). Security definer: reads only the row owner''s consent rows, after the exemption and members-only checks; another account''s row is answered 42501, never consent_required. Deletes are never checked. Exempt: no JWT claims, service_role.';
+  'Refuses new or edited health rows (P0001 consent_required) for a caller''s JWT without a health_consents row (photos: also photo_consents). Security definer: another account''s row is refused 42501 before any consent row is read; then the members-only check, then the caller''s own consent rows. Deletes are never checked. Exempt: no JWT claims, service_role.';
 revoke all on function bm_private.require_health_consent() from public, anon, authenticated;
 
 -- ---------- attach it to every health table that exists ----------

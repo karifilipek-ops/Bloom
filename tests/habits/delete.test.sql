@@ -144,6 +144,7 @@ end $f$;
 select t_ok(e = '', :'build' || ' (b): a full account, made as the user' || t_why(e)) from (select t_full_account('d0000000-0000-0000-0000-00000000000b', 'b') e) s;
 select t_ok(e = '', :'build' || ': the other user''s full account, made as that user' || t_why(e)) from (select t_full_account('d0000000-0000-0000-0000-0000000000ff', 'o') e) s;
 -- (c): 30 habits x 400 days of check-ins (bulk, like an account with a long history; the XP triggers run on each row)
+select as_user(null);   -- written as the administrator: no signed-in account's JWT left over from t_try_as
 insert into public.habit_settings (user_id, time_zone) values ('d0000000-0000-0000-0000-00000000000c', 'UTC');
 insert into public.habits (id, user_id, name, kind, cadence, start_date)
   select md5('c' || n)::uuid, 'd0000000-0000-0000-0000-00000000000c', 'H' || n, 'binary', 'daily', current_date - 399 from generate_series(1, 30) n;

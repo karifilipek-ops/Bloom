@@ -84,6 +84,7 @@ select t_err($q$ select habit_set_done('a0000001-0000-0000-0000-000000000000', t
 reset role;
 
 -- ================= new account (created after XP went live): America/New_York =================
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into habit_settings (user_id, time_zone) values ('22222222-2222-2222-2222-222222222222', 'America/New_York');
 create function t_ny() returns date language sql stable as $$ select (now() at time zone 'America/New_York')::date $$;
 grant execute on function t_ny() to authenticated;
@@ -222,6 +223,7 @@ select as_user('22222222-2222-2222-2222-222222222222');
 
 -- ================= 6. periods: midnight on opposite sides of the date line, Monday boundary, DST =================
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into habit_settings (user_id, time_zone) values ('33333333-3333-3333-3333-333333333333', 'Pacific/Kiritimati'), ('44444444-4444-4444-4444-444444444444', 'Pacific/Pago_Pago');
 insert into habits (id, user_id, name, kind, cadence, start_date) values
   ('c0000001-0000-0000-0000-000000000000', '33333333-3333-3333-3333-333333333333', 'East', 'binary', 'daily', t_today() - 10),
@@ -272,6 +274,7 @@ select t_ok((select bool_and(policy = 1) from habit_xp_awards) and (select bool_
 
 -- ================= 7. back-dating earns for 7 days (log_max - 6 to log_max); undoing always takes XP back =================
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into auth.users (id, email, email_confirmed_at) values ('77777777-7777-7777-7777-777777777777', 'window@example.test', now());
 select t_consent('77777777-7777-7777-7777-777777777777');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('window@example.test');
@@ -317,6 +320,7 @@ select t_ok((select earned and bonus = 45 from habit_xp_weeks where user_id = '7
 -- ================= 7b. a weekly bonus lost by an uncheck isn't earned again once its week is out of the window =================
 -- (the bonus row exists with earned = false; re-checking the old session 10+ days later must not pay the 45 again)
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into auth.users (id, email, email_confirmed_at) values ('88888888-8888-8888-8888-888888888888', 'relost@example.test', now());
 select t_consent('88888888-8888-8888-8888-888888888888');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('relost@example.test');
@@ -356,6 +360,7 @@ select t_clock_reset();
 -- Honolulu's tomorrow: raising or creating an entry there is refused, but unchecking / lowering it works and takes
 -- the XP back. The lower bounds still apply.
 reset role;
+select as_user(null);   -- fixtures as the administrator: no signed-in account's JWT left over
 insert into auth.users (id, email, email_confirmed_at) values ('99999999-9999-9999-9999-999999999999', 'zone-west@example.test', now());
 select t_consent('99999999-9999-9999-9999-999999999999');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('zone-west@example.test');

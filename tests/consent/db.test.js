@@ -68,6 +68,11 @@ for (const [name, build, DB] of SHAPES) {
     const present = q1(DB, PRESENT), attached = q1(DB, ATTACHED);
     report(present.length > 0 && attached === present, name + ": the consent trigger is on every existing health table (" + attached + ")");
     // both shapes now have all seven: production gets habits from 20261220000600_habits.sql (its last block attaches)
+    if (name === "staging") {   // the consent trigger lets a non-member's row on a 'members only' table through to row-level security, so no security definer function may write one
+      const gatedT = q1(DB, "select coalesce(string_agg(c.relname::text, ',' order by c.relname::text collate \"C\"), '') from pg_policy p join pg_class c on c.oid = p.polrelid join pg_namespace s on s.oid = c.relnamespace where s.nspname = 'public' and p.polname = 'members only' and not p.polpermissive");
+      const writers = gatedT ? q1(DB, "select coalesce(string_agg(distinct p.proname || ' -> ' || t, ', '), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace, unnest(string_to_array('" + gatedT + "', ',')) t where n.nspname = 'public' and p.prosecdef and p.prosrc ~* ('(insert\\s+into|update)\\s+(only\\s+)?(\"?public\"?\\.)?\"?' || t || '\"?([^a-z0-9_]|$)')") : "";
+      report(gatedT.split(",").includes("weight_log") && writers === "", name + ": no security definer function in public inserts into or updates a table with the restrictive 'members only' policy (" + gatedT + ")" + (writers ? "; writes: " + writers : ""));
+    }
     report(attached === HEALTH.slice().sort().join(","), name + ": the " + name + " build has all seven health tables, every one with the trigger (habits and the photo tables included)");
     psql(DB, read(MIG) + "\n" + read(MIG));
     report(q1(DB, ATTACHED) === present && q1(DB, "select count(*) from pg_trigger where tgname = 'bm_10_health_consent'") === String(present.split(",").length),
@@ -75,7 +80,7 @@ for (const [name, build, DB] of SHAPES) {
     const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/consent/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", name + ": " + l.slice(4)));
-    report(rows.length === 117, name + ": every check in db.test.sql ran (" + rows.length + ")");   // both shapes have the real habits table now
+    report(rows.length === 121, name + ": every check in db.test.sql ran (" + rows.length + ")");   // both shapes have the real habits table now
   } catch (e) { report(false, name + ": error: " + String(e.stderr || e.message).slice(0, 800)); }
   finally { try { asPg(["dropdb", "--if-exists", DB]); } catch (e) {} }
 }

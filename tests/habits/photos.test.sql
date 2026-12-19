@@ -362,6 +362,7 @@ reset role;
 -- =============================================================================================================
 -- the default limits agree with each other: 1,100 dates x 3 angles x 3 files at 1.2 MB, 50 KB and 50 KB
 -- =============================================================================================================
+select as_user(null);   -- written as the administrator: no signed-in account's JWT left over
 insert into progress_photo_sessions (user_id, taken_on) select 'f6000000-0000-0000-0000-000000000006', date '2020-01-01' + g from generate_series(0, 1098) g;
 insert into storage.objects (bucket_id, name, metadata)
 select 'progress-photos', 'f6000000-0000-0000-0000-000000000006/' || g || '_' || a || f.suffix, jsonb_build_object('size', f.size, 'mimetype', f.mime)

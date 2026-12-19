@@ -137,7 +137,7 @@ update habits set archived_on = t_in('UTC') where id = (select id from ids where
 set role authenticated;
 select t_errcode(format('select habit_unarchive(%L)', (select id from ids where k = 'a3')), '22023', '^can only undo today$', 'unarchive an older archive: can only undo today');
 select t_ok((select archived_on = t_in('UTC') from habits where id = (select id from ids where k = 'a3')), 'the older archive stays archived');
-reset role;
+reset role; select as_user(null);   -- the administrator writes another account's rows: no JWT left over
 -- 30 active habits: undoing an archive would make 31
 insert into habits (id, user_id, name, kind, cadence, start_date)
   select ('e1b00000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'e1000000-0000-0000-0000-00000000000d', 'D' || n, 'binary', 'daily', t_in('UTC') from generate_series(1, 31) n;
@@ -147,7 +147,7 @@ update habits set archived_at = now(), archived_on = t_in('UTC') + 1 where id = 
 set role authenticated;
 select as_user('e1000000-0000-0000-0000-00000000000d');
 select t_errcode($q$ select habit_unarchive('e1b00000-0000-0000-0000-000000000031') $q$, '54000', '^too many habits$', 'unarchive with 30 active habits: too many habits');
-reset role;
+reset role; select as_user(null);   -- the administrator writes another account's rows: no JWT left over
 
 -- ================= at most 100 habits per account, archived ones included (H1) =================
 insert into habit_settings (user_id, time_zone) values ('e1000000-0000-0000-0000-00000000000c', 'UTC');
@@ -165,7 +165,7 @@ select t_errcode($q$ select habit_create('{"name":"One more","kind":"binary","ca
 select habit_archive((select id from ids where k = 'c100'));
 select t_errcode($q$ select habit_create('{"name":"One more","kind":"binary","cadence":"daily"}') $q$, '54000', '^too many habits in total$', 'cap: with 29 active and 71 archived, the 101st habit is refused (too many habits in total)');
 select t_ok((select count(*) from habits) = 100, 'cap: still 100 habits');
-reset role;
+reset role; select as_user(null);   -- the administrator writes another account's rows: no JWT left over
 
 -- ================= habit_check_log_date: the 4-argument version (H1/H4) =================
 insert into habits (id, user_id, name, kind, cadence, start_date) values ('e1f00000-0000-0000-0000-000000000001', 'e1000000-0000-0000-0000-00000000000b', 'Log date', 'binary', 'daily', t_in('UTC') - 5);
@@ -263,7 +263,7 @@ reset role;
 update habit_settings set tz_changed_at = now() - interval '27 hours' where user_id = 'e1000000-0000-0000-0000-000000000011';
 set role authenticated;
 select habit_save_settings('Pacific/Tongatapu');
-reset role;
+reset role; select as_user(null);   -- the administrator writes another account's rows: no JWT left over
 select t_ok((select prev_time_zone from habit_settings where user_id = 'e1000000-0000-0000-0000-000000000011') = 'Pacific/Kiritimati'
   and habit_log_max_for('e1000000-0000-0000-0000-000000000011') = least(t_in('Pacific/Kiritimati'), t_in('Pacific/Tongatapu')),
   'after the ceiling expired: a change caps at the zone being left (Kiritimati)');

@@ -199,6 +199,7 @@ select t_ok(habit_local_to_utc('2026-06-02 00:00', 'Pacific/Auckland') = '2026-0
 
 -- ============ scheduler ============
 -- fixtures written as the administrator, on fixed dates, so "now" can be chosen
+reset role; select as_user(null);   -- the administrator: no signed-in account's JWT left over
 do $$
 declare u uuid := '11111111-1111-1111-1111-111111111111'; dev uuid; dev2 uuid;
 begin

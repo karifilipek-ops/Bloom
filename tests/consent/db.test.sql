@@ -261,6 +261,33 @@ select as_jwt('a0000000-0000-0000-0000-00000000000a');
 select t_err($q$ insert into weight_log (user_id, logged_on, weight, unit) values ('c0000000-0000-0000-0000-00000000000c', date '2023-02-03', 150, 'lb') $q$,
   'an account without consent cannot write into a consenting account', '42501', 'row-level security');
 
+-- future-dated rows for another account: the same 42501 whether that account has agreed (C) or not (F), never the
+-- date guards' answer (the consent trigger sorts first and refuses another account's row before reading consent)
+reset role;
+create function t_errtext(q text) returns text language plpgsql as $$
+begin execute q; return 'no error';
+exception when others then return sqlstate || ' ' || sqlerrm; end $$;
+grant execute on function t_errtext(text) to authenticated, anon, service_role;
+create function t_future(t text, u uuid) returns text language plpgsql as $$
+begin
+  return case t
+    when 'weight_log' then format('insert into public.weight_log (user_id, logged_on, weight, unit) values (%L, current_date + 30, 150, ''lb'')', u)
+    when 'body_measurements' then format('insert into public.body_measurements (user_id, kind, measured_on, value, unit) values (%L, ''waist'', current_date + 30, 34, ''in'')', u)
+    when 'progress_photo_sessions' then format('insert into public.progress_photo_sessions (user_id, taken_on) values (%L, current_date + 30)', u)
+  end;
+end $$;
+grant execute on function t_future(text, uuid) to authenticated, anon, service_role;
+create table t_fut as select t from unnest(array['weight_log', 'body_measurements', 'progress_photo_sessions']) t
+  where exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = t and column_name in ('logged_on', 'measured_on', 'taken_on'));
+grant select on t_fut to authenticated;
+set role authenticated; select as_jwt('a0000000-0000-0000-0000-00000000000a');
+select t_ok((select count(*) from t_fut) = 3, 'future-dated foreign rows: weight_log, body_measurements and progress_photo_sessions are real tables here');
+select t_ok(t_errtext(t_future(t, 'c0000000-0000-0000-0000-00000000000c')) = t_errtext(t_future(t, 'd0000000-0000-0000-0000-00000000000d'))
+  and t_errtext(t_future(t, 'c0000000-0000-0000-0000-00000000000c')) ~ '^42501 new row violates row-level security policy',
+  'a future-dated ' || t || ' row for another account: identical 42501 for a victim with consent and one without, not the date guard ('
+  || t_errtext(t_future(t, 'c0000000-0000-0000-0000-00000000000c')) || ' | ' || t_errtext(t_future(t, 'd0000000-0000-0000-0000-00000000000d')) || ')')
+  from t_fut order by t;
+
 -- ===== service_role and no JWT: not checked =====
 reset role; set role service_role; select as_jwt('a0000000-0000-0000-0000-00000000000a', 'service_role');
 select t_pass(t_direct(t, 'a0000000-0000-0000-0000-00000000000a'), 'service_role claims: ' || t || ' stored without consent') from t_writes order by ord;
