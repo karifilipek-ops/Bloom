@@ -8,6 +8,7 @@
 // ceiling, rewards, XP copy, level-up once) and H5 Track A (no reminder UI, route or service worker while push is off).
 // H2 Ticking off and Undo: the write queue (check, Undo and keyboard repeats end on the last intent), real conflicts
 // only, rapid quick adds, refresh during a write, XP order across habits, failed saves, midnight, the Undo bar.
+// H12 coverage (20): amount (quick add, Edit amount), skip and unskip, a weekly session and pause, Edit target/days, archive.
 // H3 History: the 400-day window with the database's counts before it, navigation, the reload throttle, memoization
 // and the cold-open egress budget (H11). H2 re-grade: focus after Undo, intents sent on leaving, a failed quick add
 // keeping its taps, conflict and XP copy, the new-day line, the server's day around midnight.
@@ -1071,6 +1072,133 @@ function contrast(fg, bg) {
       noErrors(m, "weekly session saving contrast");
       await m.ctx.close();
     }
+  }
+
+  console.log("H8. Offline and back online");
+  {
+    // a check-off tapped offline fails on its row with Retry; back online the row says so (nothing is resent by
+    // itself), and Retry saves it
+    const m = await open(b, { sample: false }); const p = m.page;
+    // (the stand-in answers routed requests even while the context is offline, so the write is cut off as offline too)
+    const cut = (r) => r.abort("internetdisconnected");
+    await m.ctx.setOffline(true); await m.ctx.route("**/rest/v1/rpc/habit_set_done", cut); await sleep(300);
+    await tap(p, row(p, "Take creatine").locator(".hb-check"));
+    await settle(m, 800);
+    const r = row(p, "Take creatine"), err1 = (await r.locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(/Not saved/.test(err1) && await r.locator(".hb-err [data-act=retry]").count() === 1, "offline: the row says it isn't saved, with Retry (" + JSON.stringify(err1) + ")");
+    const sent0 = calls(m, "habit_set_done").length;
+    await m.ctx.unroute("**/rest/v1/rpc/habit_set_done", cut); await m.ctx.setOffline(false); await sleep(1200);
+    const err2 = (await r.locator(".hb-err").textContent().catch(() => "")).trim();
+    ok(err2 === "Back online. Tap Retry to save. Retry" && await r.locator(".hb-err[role=alert]").count() === 1, "back online: 'Back online. Tap Retry to save.' with its Retry (" + JSON.stringify(err2) + ")");
+    ok(calls(m, "habit_set_done").length === sent0 && entry(m, "h1").value === 0, "coming back online resends nothing by itself");
+    await r.locator("[data-act=retry]").click();
+    await settle(m, 600);
+    ok(entry(m, "h1").value === 1 && await row(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true" && !(await row(p, "Take creatine").locator(".hb-err").count()), "Retry saves it");
+    noErrors(m, "offline and back online");
+    await m.ctx.close();
+  }
+
+  console.log("20. The member layout's everyday controls (H12 coverage): amount, skip, weekly, edit, archive");
+  const toastSaid = (p, re) => p.waitForFunction((src) => { const t = document.querySelector(".hb-toast"); return !!t && !t.hidden && new RegExp(src).test(t.textContent); }, re.source, { timeout: 5000 }).then(() => true, () => false);
+  {
+    // amount: one quick add, then Edit amount to an exact figure
+    const m = await open(b, { sample: false }); const p = m.page;
+    await tapIn(p, row(p, "Steps").locator(".hb-plus")); await settle(m, 600);
+    const qa = calls(m, "habit_add_amount");
+    ok(qa.length === 1 && qa[0].p_delta === 1000 && qa[0].p_date === m.today && entry(m, "h3").value === 1000 && /1,000 \/ 8,000/.test(await row(p, "Steps").textContent()),
+      "quick add: one habit_add_amount of +1,000 for today, the database has 1,000 and the row reads 1,000 / 8,000 (" + JSON.stringify(qa) + ")");
+    await tapIn(p, row(p, "Steps").locator("[data-act=editamt]"));
+    await p.fill(".hb-amtedit input", "5500"); await p.click(".hb-amtedit button[type=submit]"); await settle(m, 600);
+    const sa = calls(m, "habit_set_amount");
+    ok(sa.length === 1 && sa[0].p_value === 5500 && sa[0].p_date === m.today && entry(m, "h3").value === 5500 && /5,500 \/ 8,000/.test(await row(p, "Steps").textContent()) && !(await p.locator(".hb-amtedit").count()),
+      "Edit amount 5500: one habit_set_amount, the database has 5,500, the row reads 5,500 / 8,000 and the form closes (" + JSON.stringify(sa) + ")");
+    noErrors(m, "amount");
+    await m.ctx.close();
+  }
+  {
+    // skip, then unskip, on a daily habit's own page
+    const m = await open(b, { sample: false, qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }); const p = m.page;
+    await tapIn(p, p.locator("[data-act=skip]").first()); await settle(m, 600);
+    let e = entry(m, "h1");
+    ok(e.skipped === true && e.value === 0 && JSON.stringify(calls(m, "habit_set_skip").map((c) => [c.p_date, c.p_skip])) === JSON.stringify([[m.today, true]]) &&
+      await p.locator("[data-act=unskip]").count() === 1 && /Skipped today · not counted/.test(await p.textContent("#habits")),
+      "Skip today: saved skipped for today, the page says 'Skipped today · not counted' and offers Unskip (" + JSON.stringify(e) + ")");
+    await tapIn(p, p.locator("[data-act=unskip]").first()); await settle(m, 600);
+    e = entry(m, "h1");
+    ok(e.skipped === false && calls(m, "habit_set_skip").length === 2 && calls(m, "habit_set_skip")[1].p_skip === false && await p.locator("[data-act=unskip]").count() === 0 &&
+      await p.locator("[data-act=skip]").count() === 1 && !/Skipped today/.test(await p.textContent("#habits")),
+      "Unskip: saved not skipped, Skip today is back and the skipped line is gone (" + JSON.stringify(e) + ")");
+    noErrors(m, "skip and unskip");
+    await m.ctx.close();
+  }
+  {
+    // a weekly goal: log a session, then pause and resume the week
+    const m = await open(b, { sample: false, weekly: true, qs: "?view=habit&habit=h5", wait: "[data-act=session]" }); const p = m.page;
+    const ws = L.weekStart(m.today), card = () => p.locator(".hb-card", { hasText: "Weekly goal" }).first().textContent();
+    await tapIn(p, p.locator("[data-act=session]").first()); await settle(m, 600);
+    ok(entry(m, "h5").value === 1 && /1 of 3/.test(await card()) && /Logged today/.test(await p.locator("[data-act=session]").first().textContent()),
+      "Log a session: saved for today, the card reads 1 of 3 and Logged today");
+    await tapIn(p, p.locator("[data-act=weekpause]").first()); await settle(m, 600);
+    const pz = calls(m, "habit_set_week_pause");
+    ok(m.db.habit_week_pauses.length === 1 && m.db.habit_week_pauses[0].habit_id === "h5" && m.db.habit_week_pauses[0].week_start === ws && pz.length === 1 && pz[0].p_paused === true &&
+      /Paused this week\. It won.t count either way\./.test(await card()) && /Resume this week/.test(await p.locator("[data-act=weekpause]").first().textContent()),
+      "Pause this week: a pause row for the week of " + ws + ", the card says it won't count and offers Resume (" + JSON.stringify(pz) + ")");
+    await tapIn(p, p.locator("[data-act=weekpause]").first()); await settle(m, 600);
+    ok(!m.db.habit_week_pauses.length && calls(m, "habit_set_week_pause")[1].p_paused === false && !/Paused this week/.test(await card()) &&
+      /Pause this week/.test(await p.locator("[data-act=weekpause]").first().textContent()) && /Logged today/.test(await p.locator("[data-act=session]").first().textContent()),
+      "Resume this week: the pause row is gone and the session is still logged");
+    noErrors(m, "weekly session and pause");
+    await m.ctx.close();
+  }
+  {
+    // Edit: a new daily target and new days start tomorrow; today keeps what it had
+    const m = await open(b, { sample: false }); const p = m.page, tomorrow = L.addDays(m.today, 1);
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h3"); await p.waitForSelector("#hb-target", { timeout: 15000 }); await sleep(300);
+    await p.fill("#hb-target", "10000"); await p.click(".hb-formfoot button[type=submit]");
+    const saved = await toastSaid(p, /^Saved\.$/); await settle(m, 400);
+    const up = calls(m, "habit_update"), rev = m.db.habit_revisions.filter((r) => r.habit_id === "h3");
+    ok(saved && up.length === 1 && up[0].p.target === 10000 && !("days" in up[0].p) && rev.some((r) => r.effective_from === tomorrow && r.target === 10000) && rev.some((r) => r.effective_from < tomorrow && r.target === 8000),
+      "Edit target to 10000: habit_update sends the target only, the database gets a revision from tomorrow and keeps 8,000 before it, 'Saved.' shows (" + JSON.stringify(rev.map((r) => [r.effective_from, r.target])) + ")");
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+    {
+      // the amount line itself (the row's text runs the '+1,000' button straight into it: "+1,0000 / 8,000")
+      const amt = ((await row(p, "Steps").locator(".hb-amt > span").first().textContent()) || "").replace(/\s+/g, " ").trim();
+      ok(amt === "0 / 8,000 steps", "Today still counts against today's 8,000 (" + JSON.stringify(amt) + ")");
+    }
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h3"); await p.waitForSelector("#hb-target", { timeout: 15000 }); await sleep(300);
+    ok(await p.inputValue("#hb-target") === "10000", "opening Edit again shows the new target (" + await p.inputValue("#hb-target") + ")");
+    // days on a binary daily habit: Choose days (weekdays), then Monday off
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("form[data-form=habit]", { timeout: 15000 }); await sleep(300);
+    await p.click("[data-seg=Schedule][data-v=days]"); await sleep(200);
+    await p.click(".hb-days button[aria-label=Monday]"); await sleep(200);
+    await p.click(".hb-formfoot button[type=submit]");
+    const saved2 = await toastSaid(p, /^Saved\.$/); await settle(m, 400);
+    const up2 = calls(m, "habit_update")[1] || { p: {} }, r2 = m.db.habit_revisions.find((r) => r.habit_id === "h2" && r.effective_from === tomorrow);
+    ok(saved2 && up2.p.days === 30 && !("target" in up2.p) && r2 && r2.days === 30 && m.db.habit_revisions.some((r) => r.habit_id === "h2" && r.effective_from < tomorrow && r.days === 127),
+      "Edit days to Tuesday-Friday: habit_update sends days 30, a revision from tomorrow has days 30, every day before it (" + JSON.stringify(up2.p) + ")");
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("form[data-form=habit]", { timeout: 15000 }); await sleep(300);
+    ok(await p.getAttribute("[data-seg=Schedule][data-v=days]", "aria-pressed") === "true" && await p.$$eval(".hb-days button[aria-pressed=true]", (x) => x.map((e) => e.getAttribute("aria-label")).join(",")) === "Tuesday,Wednesday,Thursday,Friday",
+      "opening Edit again shows Choose days with Tuesday to Friday");
+    noErrors(m, "edit target and days");
+    await m.ctx.close();
+  }
+  {
+    // Archive: asks first; Cancel writes nothing; Archive stops it from tomorrow and keeps its history
+    const today = utcDay(Date.now());
+    const m = await open(b, { sample: false, entries: [{ habit_id: "h2", local_date: L.addDays(today, -1), value: 1 }] }); const p = m.page;
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 }); await sleep(300);
+    await p.click("[data-act=archive]"); await sleep(200);
+    await p.click("[data-act=archive-no]"); await sleep(200);
+    ok(!calls(m, "habit_archive").length && m.db.habits.find((h) => h.id === "h2").archived_on === null && await p.locator("[data-act=archive]").count() === 1, "Archive, then Cancel: nothing sent, the habit stays active");
+    await p.click("[data-act=archive]"); await sleep(200);
+    await p.click("[data-act=archive-yes]");
+    // ('Archived. Its history is kept.' here; 'Archived.' with an Undo button once A10's Undo archive lands)
+    const said = await toastSaid(p, /^Archived\./); await settle(m, 400);
+    const h2 = m.db.habits.find((h) => h.id === "h2");
+    ok(said && calls(m, "habit_archive").length === 1 && h2.archived_on === L.addDays(today, 1) && m.db.habit_entries.some((e) => e.habit_id === "h2" && e.value === 1) && new URL(p.url()).searchParams.get("view") === "progress",
+      "Archive: one habit_archive, archived from tomorrow (" + h2.archived_on + "), its check-ins kept, an 'Archived.' toast and on to Progress");
+    noErrors(m, "archive");
+    await m.ctx.close();
   }
 
   await b.close();
