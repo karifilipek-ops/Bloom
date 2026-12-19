@@ -62,6 +62,11 @@
       return Array.prototype.map.call(new Uint8Array(buf), function (x) { return (x + 256).toString(16).slice(1); }).join("");
     });
   }
+  function existingSub() {
+    if (swReg) return currentSub();
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.getRegistration) return Promise.resolve(null);
+    return navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; }).catch(function () { return null; });
+  }
   function currentSub() { return swReg && swReg.pushManager ? swReg.pushManager.getSubscription().catch(function () { return null; }) : Promise.resolve(null); }
 
   var last = { state: "unknown", elsewhere: 0 };
@@ -123,7 +128,8 @@
   // With a session: tell the server. Always: drop the browser's subscription, so the old endpoint stops working.
   function detach(withServer) {
     var p = withServer ? D().deviceForget(installation()).catch(function () {}) : Promise.resolve();
-    return p.then(registerWorker).then(function () { return currentSub(); }).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
+    // only a service worker that is already there: detaching never installs one (push may be off on this site)
+    return p.then(existingSub).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
       .then(function () { try { localStorage.removeItem(OWNER); } catch (e) {} });
   }
   // Called once the signed-in user is known. Returns true if a previous account's connection was removed.

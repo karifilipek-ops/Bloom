@@ -404,9 +404,10 @@ function contrast(fg, bg) {
       await m.ctx.close();
     }
     // (d) back to the page on a new day: Today moves on and this device's reminder status is checked again, as before
+    // (with push on: pushReady and habit_config.push_enabled; while push is off the device is never checked, section 12)
     {
       const spy = () => { let hp; Object.defineProperty(window, "HabitPush", { configurable: true, get() { return hp; }, set(v) { const c = v.check; v.check = function () { window.__pushChecks = (window.__pushChecks || 0) + 1; return c.apply(this, arguments); }; hp = v; } }); };
-      const m = await open(b, { clockAt: T, sample: false, init: spy }); const p = m.page;
+      const m = await open(b, { clockAt: T, sample: false, init: spy, pushReady: true, pushEnabled: true }); const p = m.page;
       await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
       await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
       const n0 = await p.evaluate(() => window.__pushChecks || 0);
@@ -520,6 +521,42 @@ function contrast(fg, bg) {
     m = await live({ mode: "everyone", env: null });
     ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
       "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
+    await m.ctx.close();
+  }
+
+  console.log("12. Reminders off (H5 Track A): no reminder UI, route, service worker or reminder fields");
+  {
+    const today = utcDay(Date.now());
+    for (const width of [390, 1280]) {
+      const m = await open(b, { sample: false, width, qs: "?view=reminders" }); const p = m.page;
+      ok(new URL(p.url()).search === "" && !!(await p.$(".mb-hbday")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
+      await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      ok(new URL(p.url()).search === "", width + ": ?view=setup ends on Today with the URL replaced");
+      const views = [["Today", "/habits/", ".mb-hbday"], ["Progress", "/habits/?view=progress", ".mb-pcounts"], ["New", "/habits/?view=new", ".mb-tpl"],
+        ["Edit", "/habits/?view=edit&habit=h2", "form[data-form=habit]"], ["a pending daily habit", "/habits/?view=habit&habit=h1", "[data-act=skip]"]];
+      for (const [name, url, sel] of views) {
+        await p.goto(m.BASE + url); await p.waitForSelector(sel, { timeout: 15000 }); await sleep(300);
+        const txt = await p.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")).join(" "));
+        ok(!/remind/i.test(txt) && !(await p.locator(".hb-switch[role=switch], .hb-remind, .hb-preview").count()), width + ": no reminder text or control on " + name + (/remind/i.test(txt) ? " (found: " + txt.match(/.{0,40}remind.{0,40}/i)[0] + ")" : ""));
+      }
+      ok(/Skipping a day doesn.t count against you\. It isn.t a completion\./.test(await p.textContent("#habits")), width + ": the pending-day line says skipping doesn't count, nothing about reminders");
+      const subs = await p.evaluate(async () => { const regs = await navigator.serviceWorker.getRegistrations(); const s = await Promise.all(regs.map((r) => r.pushManager.getSubscription())); return { n: regs.length, subs: s.filter(Boolean).length }; });
+      ok(subs.subs === 0 && subs.n === 0, width + ": no service worker registered for push and no push subscription " + JSON.stringify(subs));
+      ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
+      noErrors(m, "push off at " + width);
+      await m.ctx.close();
+    }
+    // creating and editing a habit send no reminder fields
+    const m = await open(b, { sample: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+    await p.click(".mb-hbform button[type=submit]"); await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {}); await sleep(300);
+    await p.goto(m.BASE + "/habits/?view=edit&habit=h2"); await p.waitForSelector("form[data-form=habit]", { timeout: 15000 }); await sleep(300);
+    await p.fill("#hb-name", "Read more"); await p.click("form[data-form=habit] button[type=submit]"); await sleep(1200);
+    const cr = calls(m, "habit_create"), up = calls(m, "habit_update");
+    ok(cr.length === 1 && !Object.keys(cr[0].p).some((k) => /^reminder/.test(k)), "habit_create sends no reminder_* fields " + JSON.stringify(Object.keys((cr[0] || {}).p || {})));
+    ok(up.length === 1 && !Object.keys(up[0].p).some((k) => /^reminder/.test(k)) && m.db.habits.find((h) => h.id === "h2").name === "Read more", "habit_update sends no reminder_* fields " + JSON.stringify(Object.keys((up[0] || {}).p || {})));
+    noErrors(m, "push off: create and edit");
     await m.ctx.close();
   }
 
