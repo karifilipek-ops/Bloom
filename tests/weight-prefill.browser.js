@@ -131,7 +131,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
 
   console.log("7. the age cut-off (30 days) and the 'From your … weigh-in' line");
   const AXE = require("fs").readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-  const label = (k) => { const d = new Date(); d.setDate(d.getDate() - k); d.setHours(12); const o = { month: "short", day: "numeric" }; if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return d.toLocaleDateString("en-US", o); };
+  const label = (k) => { const d = new Date(); d.setDate(d.getDate() - k); d.setHours(12); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };   // month and day: the hint covers 30 days at most
   const hint = (p, id) => p.evaluate((id) => { const el = document.getElementById(id), d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean), h = document.querySelector(".bm-bwfrom");
     return { n: document.querySelectorAll(".bm-bwfrom").length, text: h ? h.textContent : null, linked: !!h && d.includes(h.id) && document.getElementById(h.id) === h, dangling: d.filter((x) => !document.getElementById(x)).length, field: !!h && !!h.closest(".field") && h.closest(".field").contains(el) }; }, id);
   m = await member(b, { seed: seedWith([wl(31, 212.6), wl(40, 214.0)]) }); p = m.page;
