@@ -1197,6 +1197,60 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, "kept-data line, " + what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // j) (P6, C34) Health data consent row in Settings > Your data: only when X6's BMAuth.hasHealthConsent and
+    //    BMAuth.withdrawHealthConsent exist. Without them nothing renders; with them and consent given, the row says
+    //    'Health data consent: On · Withdraw' (48px) and a tap calls BMAuth.withdrawHealthConsent() once
+    {
+      const hcRow = (p) => p.evaluate(() => [...document.querySelectorAll("#profile .mb-row")].filter((r) => /health data consent/i.test(r.textContent)).map((r) => ({ t: r.textContent.replace(/\s+/g, " ").trim(), h: r.getBoundingClientRect().height, act: r.getAttribute("data-act"), tag: r.tagName })));
+      // without X6's functions (this branch): no row, and nothing about health consent anywhere on Settings
+      {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        const fns = await p.evaluate(() => ({ has: typeof BMAuth.hasHealthConsent, wd: typeof BMAuth.withdrawHealthConsent }));
+        const rows = await hcRow(p), txt = (await p.textContent("#profile")) || "";
+        ok(fns.wd !== "function" && !rows.length && !/health data consent/i.test(txt), "Settings without BMAuth.withdrawHealthConsent: no health data consent row (" + JSON.stringify(fns) + ", " + rows.length + " rows)");
+        ok(!m.errors.length, "health consent row absent: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      // with X6's functions stubbed in (installed on BMAuth as auth.js defines it)
+      const withStub = async (consent, onlyHas) => {
+        const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+        await m.ctx.addInitScript(([consent, onlyHas]) => {
+          window.__hc = { consent, withdrawn: 0 }; let v;
+          Object.defineProperty(window, "BMAuth", { configurable: true, get() { return v; }, set(x) {
+            if (x && typeof x === "object") {
+              x.hasHealthConsent = () => Promise.resolve(window.__hc.consent);
+              if (!onlyHas) x.withdrawHealthConsent = () => { window.__hc.withdrawn++; window.__hc.consent = false; return Promise.resolve(true); };
+            }
+            v = x; } });
+        }, [consent, !!onlyHas]);
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+        return m;
+      };
+      {
+        const m = await withStub(true); const p = m.page;
+        const rows = await hcRow(p);
+        ok(rows.length === 1 && rows[0].t === "Health data consent: On \u00b7 Withdraw" && rows[0].act === "hc-withdraw" && rows[0].h >= 48,
+          "consent given: Settings shows 'Health data consent: On \u00b7 Withdraw', " + (rows[0] ? Math.round(rows[0].h) : 0) + "px tall (" + JSON.stringify(rows) + ")");
+        ok(await p.evaluate(() => !!document.querySelector("#profile .mb-list [data-act=hc-withdraw]") && document.querySelector("[data-act=hc-withdraw]").closest(".mb-list").textContent.includes("Privacy & support")), "  it sits in the Your data list with the other data rows");
+        await p.click("#profile [data-act=hc-withdraw]", { timeout: 3000 }).catch(() => {}); await sleep(800);
+        const st = await p.evaluate(() => window.__hc);
+        ok(st.withdrawn === 1, "tap: BMAuth.withdrawHealthConsent() is called once (" + st.withdrawn + ")");
+        ok(!(await hcRow(p)).length && new URL(p.url()).pathname === "/profile/", "after withdrawing, the row is gone (consent is off) and Settings stays");
+        ok(!m.errors.length, "health consent row: no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(false); const p = m.page;
+        ok(!(await hcRow(p)).length, "consent not given: no row");
+        await m.ctx.close();
+      }
+      {
+        const m = await withStub(true, true); const p = m.page;
+        ok(!(await hcRow(p)).length, "hasHealthConsent without withdrawHealthConsent: no row");
+        await m.ctx.close();
+      }
+    }
   }
 
   console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
