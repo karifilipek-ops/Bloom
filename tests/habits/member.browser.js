@@ -1014,6 +1014,38 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("16. The Undo bar and toasts (H2, pending A3c): no overlap, rows kept clear of the bar");
+  {
+    const nine = (today) => () => { const s = SEEDS.notToday(), st = L.addDays(today, -30);
+      s.habits = Array.from({ length: 9 }, (_, i) => ({ id: "h" + i, user_id: "U", name: "Habit " + (i + 1), template: null, icon: "check", color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: "daily",
+        start_date: st, archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: i, version: 1 }));
+      s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: 1, days: 127 })); s.habit_entries = []; s.habit_week_pauses = []; return s; };
+    for (const width of [390, 1280]) {
+      const m = await open(b, { sample: false, width, phone: width < 500, dpr: 1, seed: nine(utcDay(Date.now())) }); const p = m.page;
+      // the first habit's XP answer arrives while the bar is up for the second: its toast shows with the bar
+      m.setLatency("habit_set_done", (a) => (a.p_habit === "h0" ? 150 : 900));
+      await p.locator('.hb-check[data-h="h0"]').click(); await sleep(20);
+      await p.locator('.hb-check[data-h="h1"]').click(); await sleep(400);
+      const r = await p.evaluate(() => { const g = (sel) => { const e = document.querySelector(sel); if (!e || e.hidden) return null; const x = e.getBoundingClientRect(); return { top: x.top, bottom: x.bottom }; };
+        return { toast: g(".hb-toast"), text: (document.querySelector(".hb-toast") || {}).textContent, bar: g(".mb-hbundo"), tabs: g(".mb-tabs") }; });
+      ok(r.toast && r.bar && r.toast.bottom <= r.bar.top && (!r.tabs || r.toast.bottom <= r.tabs.top), width + ": the XP toast ('" + r.text + "') sits above the Undo bar and the tab bar (" + JSON.stringify(r) + ")");
+      await settle(m, 600);
+      // with the bar up, a row's check focused under it scrolls clear of it
+      await p.locator('.hb-check[data-h="h2"]').click(); await sleep(300);
+      const f = await p.evaluate(() => {
+        const bar = document.querySelector(".mb-hbundo").getBoundingClientRect(), checks = [...document.querySelectorAll(".hb-check")];
+        const c = checks[checks.length - 2], q0 = c.getBoundingClientRect();
+        window.scrollBy(0, (q0.top + q0.height / 2) - (bar.top + bar.height / 2));
+        const under = c.getBoundingClientRect(); if (document.activeElement) document.activeElement.blur(); c.focus();
+        const q = c.getBoundingClientRect(), b2 = document.querySelector(".mb-hbundo").getBoundingClientRect();
+        return { under: under.bottom > b2.top, bottom: q.bottom, barTop: b2.top };
+      });
+      ok(f.under && f.bottom <= f.barTop, width + ": a check focused under the Undo bar scrolls clear of it (bottom " + Math.round(f.bottom) + ", bar top " + Math.round(f.barTop) + ")");
+      noErrors(m, width + ": toast and bar");
+      await m.ctx.close();
+    }
+  }
+
   console.log("18. The Undo bar: contrast and size");
   for (const w of [360, 390, 1280]) {
     const m = await open(b, { width: w }); const p = m.page;
