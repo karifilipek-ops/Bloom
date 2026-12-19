@@ -43,12 +43,6 @@
 .wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 0; }
 .wt-file { display: inline-block; margin-top: 8px; }
 .wt-file:focus-within { outline: 3px solid #1d1b2e; outline-offset: 2px; }   /* the file input is sr-only, so its label shows the focus */
-/* W11 (A3a): the focus ring on the signed-out landing and the browser-only tracker (Midnight Ink, 3px, offset 2px);
-   member views get the same ring from the members-wide html.mb-on rule, so this one stays out of their way. A date input's own fields
-   (and its calendar button) take the focus, where the input stops matching :focus-visible and even :focus in
-   Chromium: it gets the ring on :focus-within */
-html:not(.mb-on) .tracker :is(button, a, summary, input, textarea, select, [tabindex]):focus-visible,
-html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 .wt-file:has(input:disabled) { opacity: .45; cursor: not-allowed; }   /* like .pf-mini:disabled, while a file is read or an import saves */
 .wt-readcancel { margin: 4px 0 0 -8px; }                                /* the button's 8px padding: its text lines up with the status above */
 .wt-hkprev { margin-top: 14px; }
