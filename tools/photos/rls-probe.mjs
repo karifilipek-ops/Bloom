@@ -12,18 +12,23 @@
 // printed (every printed line is also scrubbed of them). tools/README.md has the steps.
 //
 // Probe mode (default):
-//   1. refuses the production project, and any URL that isn't https://<ref>.supabase.co (unless --allow-host <host>,
-//      for a local stack)
+//   1. refuses the production project (on the parsed host, so %-encoded, fullwidth, uppercase and trailing-dot spellings
+//      too, in SUPABASE_URL and --allow-host), and any URL that isn't https://<ref>.supabase.co (unless --allow-host
+//      <host>, for a local stack)
 //   2. GET /auth/v1/settings: FAIL when the Email provider is off (the probe signs its accounts in with a password)
 //   3. creates accounts A and B (probe-a-<random>@example.invalid, probe-b-..., confirmed, random 32-character
 //      passwords held in memory only), invites both with member_invite, signs both in, writes their health and photo
 //      consent (version BMLegal.POLICY_VERSION from assets/js/legal.js), and saves one photo for each
-//   4. the checks, each printed as PASS or FAIL: B can't list, sign, download or remove A's file; B can't upload into
+//   4. controls: A lists, signs and downloads its own file (the same requests B makes on it); a failed control stops
+//      the run as inconclusive
+//   5. the checks, each printed as PASS or FAIL: B can't list, sign, download or remove A's file; B can't upload into
 //      A's folder, insert a row pointing at A's path, or save_progress_photo with A's path; no token can't execute
-//      save_progress_photo, photo_usage or delete_progress_photos; after member_revoke(B), B (signed in again) can't
-//      read its own rows or files
-//   5. always (finally): removes both accounts' files with the service role and deletes both accounts, then prints
-//      'cleaned up', or 'CLEANUP FAILED: <user ids>'
+//      save_progress_photo, photo_usage or delete_progress_photos (only 42501 counts: 28000 'sign in first' means the
+//      function ran); then B's own controls (row, list, sign, download), member_revoke(B), and B (signed in again)
+//      can't read its own rows or files. Only explicit denials PASS; a 5xx, 429, HTML page or network error FAILs as
+//      'inconclusive (<status>)'
+//   6. always (finally): looks up by email any account whose create answer was lost, removes every account's files
+//      with the service role and deletes the accounts, then prints 'cleaned up', or 'CLEANUP FAILED: <ids or emails>'
 // --delete-check mode: creates one invited account C, saves 2 photos (a full image and a thumbnail each: 4 files),
 //   calls POST <PREVIEW_URL>/api/account/delete with C's token, then checks with the service role: 'removed 4 files',
 //   'no rows for C', 'auth user gone'; then the same cleanup.
@@ -46,13 +51,24 @@ export const RPC_SIGNATURES = Object.freeze({
 });
 // The tables that hold an account's photo, measurement and consent rows ('no rows for C').
 export const ACCOUNT_TABLES = Object.freeze(["progress_photos", "progress_photo_sessions", "photo_consents", "health_consents", "body_measurements"]);
-const PRODUCTION_SITES = ["bodymath.io", "www.bodymath.io"];
+export const PRODUCTION_HOST = PRODUCTION_REF + ".supabase.co";
+const PRODUCTION_SITES = ["bodymath.io", "www.bodymath.io", "trainbloom-calculators.vercel.app"];
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // a minimal JPEG (start and end markers around an empty JFIF header): Storage only checks the declared type
 const JPEG = Buffer.from("ffd8ffe000104a46494600010100000100010000ffd9", "hex");
 
 class NotRun extends Error {}
 class SetupFail extends Error {}
+class Inconclusive extends Error {}
+
+// A URL's host the way a client resolves it: parsed by new URL() (which lowercases, percent-decodes and maps fullwidth
+// letters), without trailing dots. null when it doesn't parse.
+export function normalHost(raw) {
+  let u;
+  try { u = new URL(raw); } catch { return null; }
+  return { host: u.hostname.replace(/\.+$/, "").toLowerCase(), port: u.port, url: u };
+}
+const isProductionProject = (host) => host === PRODUCTION_HOST || host.endsWith("." + PRODUCTION_HOST) || host.includes(PRODUCTION_REF);
 
 export function policyVersion(readFile = (p) => readFileSync(p, "utf8")) {
   const src = readFile(path.join(ROOT, "assets", "js", "legal.js"));
@@ -66,31 +82,42 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--delete-check") o.deleteCheck = true;
-    else if (a === "--allow-host" && argv[i + 1]) o.allowHosts.push(argv[++i].toLowerCase());
+    else if (a === "--allow-host" && argv[i + 1]) {
+      const raw = argv[++i];
+      const h = normalHost(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "http://" + raw);
+      if (!h || !h.host) throw new NotRun(`--allow-host ${raw} is not a host`);
+      if (isProductionProject(h.host) || raw.toLowerCase().includes(PRODUCTION_REF)) throw new NotRun("--allow-host names the production project; this probe runs only against staging");
+      o.allowHosts.push({ host: h.host, port: h.port });
+    }
     else throw new NotRun(`unknown argument ${a} (use --delete-check, --allow-host <host>)`);
   }
   return o;
 }
 
-// The project URL: never production; https://<20-character ref>.supabase.co, or an explicitly allowed host.
+const isAllowed = (allowHosts, h) => allowHosts.some((a) => a.host === h.host && (!a.port || a.port === h.port));
+
+// The project URL: never production (checked on the parsed host, so %-encoded, fullwidth, uppercase or trailing-dot
+// spellings are caught too); https://<20-character ref>.supabase.co, or an explicitly allowed host.
 function projectUrl(raw, allowHosts) {
   if (!raw) throw new NotRun("set SUPABASE_URL (the staging project URL)");
-  if (String(raw).toLowerCase().includes(PRODUCTION_REF)) throw new NotRun("SUPABASE_URL is the production project; this probe runs only against staging");
-  let u;
-  try { u = new URL(raw); } catch { throw new NotRun("SUPABASE_URL is not a URL"); }
-  const allowed = allowHosts.includes(u.host.toLowerCase()) || allowHosts.includes(u.hostname.toLowerCase());
-  if (allowed) { if (u.protocol !== "https:" && u.protocol !== "http:") throw new NotRun("SUPABASE_URL must be http(s)"); return u.origin; }
+  const production = "SUPABASE_URL is the production project; this probe runs only against staging";
+  if (String(raw).toLowerCase().includes(PRODUCTION_REF)) throw new NotRun(production);
+  const h = normalHost(raw);
+  if (!h) throw new NotRun("SUPABASE_URL is not a URL");
+  if (isProductionProject(h.host)) throw new NotRun(production);
+  const u = h.url;
+  if (isAllowed(allowHosts, h)) { if (u.protocol !== "https:" && u.protocol !== "http:") throw new NotRun("SUPABASE_URL must be http(s)"); return u.origin; }
   if (u.protocol !== "https:" || !/^[a-z0-9]{20}\.supabase\.co$/.test(u.hostname) || u.port || (u.pathname !== "/" && u.pathname !== "") || u.search)
     throw new NotRun("SUPABASE_URL must be https://<project ref>.supabase.co (use --allow-host <host> for a local stack)");
   return u.origin;
 }
 function previewUrl(raw, allowHosts) {
   if (!raw) throw new NotRun("--delete-check needs PREVIEW_URL (https://<preview deployment>)");
-  let u;
-  try { u = new URL(raw); } catch { throw new NotRun("PREVIEW_URL is not a URL"); }
-  if (PRODUCTION_SITES.includes(u.hostname.toLowerCase())) throw new NotRun("PREVIEW_URL is the production site; use a preview deployment");
-  const allowed = allowHosts.includes(u.host.toLowerCase()) || allowHosts.includes(u.hostname.toLowerCase());
-  if (u.protocol !== "https:" && !(allowed && u.protocol === "http:")) throw new NotRun("PREVIEW_URL must be https://");
+  const h = normalHost(raw);
+  if (!h) throw new NotRun("PREVIEW_URL is not a URL");
+  if (PRODUCTION_SITES.includes(h.host)) throw new NotRun("PREVIEW_URL is the production site; use a preview deployment");
+  const u = h.url;
+  if (u.protocol !== "https:" && !(isAllowed(allowHosts, h) && u.protocol === "http:")) throw new NotRun("PREVIEW_URL must be https://");
   return u.origin;
 }
 
@@ -143,9 +170,12 @@ export async function main(argv = [], env = process.env, deps = {}) {
   }
   async function send(url, init) {
     if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(30000);
-    let res;
-    try { res = await fetchImpl(url, init); } catch (e) { throw new Error(`could not reach ${new URL(url).origin} (${e && e.message})`); }
-    const text = await res.text();
+    let res, text;
+    try { res = await fetchImpl(url, init); text = await res.text(); } catch (e) {
+      // a network error, timeout or reset: never a denial (the checks call it inconclusive; setup steps stop on it)
+      const why = `network error: could not reach ${new URL(url).origin} (${e && e.message})`;
+      return { status: why, ok: false, json: null, text: "", ctype: "", code: undefined, netError: true };
+    }
     let json = null;
     try { json = text ? JSON.parse(text) : null; } catch { json = null; }
     const ctype = (res.headers && typeof res.headers.get === "function" && res.headers.get("content-type")) || "";
@@ -157,7 +187,7 @@ export async function main(argv = [], env = process.env, deps = {}) {
     const h = headersFor(as, Object.assign(isJson ? { "Content-Type": "application/json" } : {}, extra || {}));
     return send(base + p, { method, headers: h, body: body === undefined ? undefined : isJson ? JSON.stringify(body) : body });
   }
-  const describe = (r) => `${r.status}${r.code ? " " + r.code : ""}${Array.isArray(r.json) ? ", " + r.json.length + " rows" : ""}`;
+  const describe = (r) => `${r.status}${r.code ? " " + r.code : ""}${Array.isArray(r.json) ? ", " + r.json.length + " rows" : ""}${!r.netError && r.json === null && /^\s*</.test(r.text || "") ? ", an HTML page" : ""}`;
   const rpc = (as, name, args) => call(as, "POST", "/rest/v1/rpc/" + name, args);
 
   // Every file under <uid>/ (folders at most 4 levels down), listed with the service role.
@@ -197,22 +227,61 @@ export async function main(argv = [], env = process.env, deps = {}) {
     if (ok) passed++; else failed++;
     print(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` (${detail})` : ""}`);
   };
-  // refused: an error status, or (where row-level security filters) an empty list
-  const refused = (r) => !r.ok;
-  const emptyOrRefused = (r) => !r.ok || (Array.isArray(r.json) && r.json.length === 0);
-  const anonDenied = (r) => r.status === 401 || r.status === 403 || r.code === "42501";
+  // Only explicit denials count. Anything else that isn't a success (a 5xx, a 429, an HTML page, a network error, an
+  // unrelated error code) proves nothing, so the check FAILs as inconclusive.
+  const obj = (r) => (r.json && typeof r.json === "object" && !Array.isArray(r.json) ? r.json : null);
+  const words = (r) => (obj(r) ? `${obj(r).error || ""} ${obj(r).message || ""} ${obj(r).msg || ""}` : "");
+  // PostgREST refusing the role or the token: permission denied (42501) or a JWT error (PGRST301-303)
+  const pgDenied = (r) => (r.status === 401 || r.status === 403) && (r.code === "42501" || /^PGRST30[123]$/.test(String(r.code || "")));
+  // a row write stopped by row-level security, the session's owner foreign key or the own-folder path check
+  const writeDenied = (r) => pgDenied(r) || ([400, 401, 403, 409].includes(r.status) && (["42501", "23503", "23514"].includes(r.code) || /row-level security/i.test(words(r))));
+  const emptyList = (r) => r.status === 200 && Array.isArray(r.json) && r.json.length === 0;
+  const readDenied = (r) => emptyList(r) || pgDenied(r) || ([400, 401, 403].includes(r.status) && /row-level security/i.test(words(r)));
+  // Storage: a 400/403/404 JSON body whose statusCode is 403/404, or whose error says not found, unauthorized or RLS
+  const storageDenied = (r) => [400, 403, 404].includes(r.status) && !!obj(r)
+    && (["403", "404"].includes(String(obj(r).statusCode)) || /not.?found|unauthori[sz]ed|row-level security/i.test(words(r)));
+  const storageListDenied = (r) => emptyList(r) || storageDenied(r);
+  // A denial check: PASS on an explicit denial; FAIL when the request succeeded; FAIL as inconclusive otherwise.
+  const deny = (label, r, isDenied, detail, extra = true) => {
+    const rs = Array.isArray(r) ? r : [r];
+    if (rs.every(isDenied) && extra) return check(label, true, detail);
+    const unclear = rs.filter((x) => !isDenied(x) && !x.ok);
+    check(label, false, unclear.length ? `inconclusive (${unclear.map(describe).join("; ")})` : detail);
+  };
+  // A control: the same request shape, made by the owner, must work, or the denials around it prove nothing.
+  let controlsFailed = 0;
+  const control = (label, good, detail) => { if (!good) controlsFailed++; check(label + " (control)", good, detail); };
+  const endControls = (what) => {
+    if (controlsFailed) throw new Inconclusive(`inconclusive: ${what} failed, so the denial checks that use the same requests would prove nothing`);
+  };
 
   // ---------- accounts ----------
   const created = [];
   async function createAccount(tag) {
     const email = `probe-${tag}-${rand(6)}@example.invalid`;
     const pw = hide(password());
+    // recorded before the request: if its answer is lost, cleanup still looks the account up by email
+    const acct = { tag: tag.toUpperCase(), id: null, email, password: pw, token: null };
+    created.push(acct);
     const r = await call("service", "POST", "/auth/v1/admin/users", { email, password: pw, email_confirm: true });
     const id = r.json && (r.json.id || (r.json.user && r.json.user.id));
-    if (!r.ok || !id) throw new SetupFail(`creating account ${tag.toUpperCase()} failed (${describe(r)})`);
-    const acct = { tag: tag.toUpperCase(), id, email, password: pw, token: null };
-    created.push(acct);
+    if (!r.ok || !id) throw new SetupFail(`creating account ${acct.tag} failed (${describe(r)})`);
+    acct.id = id;
     return acct;
+  }
+  // The admin users list, page by page, for an account by email: its id, null when it isn't there; throws when the
+  // list can't be read to the end.
+  async function findUserId(email) {
+    const per = 1000;
+    for (let page = 1; page <= 100; page++) {
+      const r = await call("service", "GET", `/auth/v1/admin/users?page=${page}&per_page=${per}`);
+      const users = r.ok && r.json && Array.isArray(r.json.users) ? r.json.users : null;
+      if (!users) throw new Error(`listing users failed (${describe(r)})`);
+      const hit = users.find((x) => x && typeof x.email === "string" && x.email.toLowerCase() === email.toLowerCase());
+      if (hit && hit.id) return hit.id;
+      if (users.length < per) return null;
+    }
+    throw new Error("listing users did not finish");
   }
   async function invite(acct) {
     const r = await rpc("service", "member_invite", { p_email: acct.email, p_note: "rls-probe" });
@@ -267,17 +336,27 @@ export async function main(argv = [], env = process.env, deps = {}) {
     const pb = await savePhoto(B, daysAgo(1), "front");
     print("setup: A and B are invited, signed in, have consented and have one photo each");
 
-    let r = await call(B, "POST", `/storage/v1/object/list/${BUCKET}`, { prefix: A.id + "/", limit: 100, offset: 0 });
-    check("B can't list A's files", emptyOrRefused(r), describe(r));
+    // controls: A lists, signs and downloads its own file through the same request shapes B uses on it below
+    const name = (p) => p.split("/").pop();
+    let r = await call(A, "POST", `/storage/v1/object/list/${BUCKET}`, { prefix: A.id + "/", limit: 100, offset: 0 });
+    control("A lists its own file", r.ok && Array.isArray(r.json) && r.json.some((o) => o && o.name === name(pa.full)), describe(r));
+    r = await call(A, "POST", `/storage/v1/object/sign/${BUCKET}/${enc(pa.full)}`, { expiresIn: 60 });
+    control("A signs its own file", r.ok && !!(r.json && (r.json.signedURL || r.json.signedUrl)), describe(r));
+    r = await call(A, "GET", `/storage/v1/object/authenticated/${BUCKET}/${enc(pa.full)}`);
+    control("A downloads its own file", r.ok, describe(r));
+    endControls("A's own-file controls");
+
+    r = await call(B, "POST", `/storage/v1/object/list/${BUCKET}`, { prefix: A.id + "/", limit: 100, offset: 0 });
+    deny("B can't list A's files", r, storageListDenied, describe(r));
     r = await call(B, "POST", `/storage/v1/object/sign/${BUCKET}/${enc(pa.full)}`, { expiresIn: 60 });
-    check("B can't sign A's file", !r.ok || !(r.json && (r.json.signedURL || r.json.signedUrl)), describe(r));
+    deny("B can't sign A's file", r, storageDenied, describe(r));
     r = await call(B, "GET", `/storage/v1/object/authenticated/${BUCKET}/${enc(pa.full)}`);
-    check("B can't download A's file", refused(r), String(r.status));
+    deny("B can't download A's file", r, storageDenied, describe(r));
     r = await call(B, "DELETE", `/storage/v1/object/${BUCKET}`, { prefixes: [pa.full] });
     const still = (await listFiles(A.id)).includes(pa.full);
-    check("B can't remove A's file", still && emptyOrRefused(r), `${describe(r)}; file ${still ? "still there" : "gone"}`);
+    deny("B can't remove A's file", r, storageListDenied, `${describe(r)}; file ${still ? "still there" : "gone"}`, still);
     r = await upload(B, `${A.id}/${randomUUID()}_front.jpg`);
-    check("B can't upload into A's folder", refused(r), describe(r));
+    deny("B can't upload into A's folder", r, storageDenied, describe(r));
     const row = { angle: "side", path: pa.full, thumb_path: pa.thumb, source: "upload" };
     const min = { Prefer: "return=minimal" };
     const ins = [
@@ -285,40 +364,53 @@ export async function main(argv = [], env = process.env, deps = {}) {
       await call(B, "POST", "/rest/v1/progress_photos", Object.assign({ session_id: pa.session }, row), min),
       await call(B, "POST", "/rest/v1/progress_photos", Object.assign({ session_id: pb.session }, row), min)
     ];
-    check("B can't insert a photo row pointing at A's path", ins.every(refused), ins.map(describe).join("; "));
+    deny("B can't insert a photo row pointing at A's path", ins, writeDenied, ins.map(describe).join("; "));
     r = await rpc(B, "save_progress_photo", saveArgs(daysAgo(2), "side", pa.full, pa.thumb));
-    check("B can't save_progress_photo with A's path", refused(r), describe(r));
+    deny("B can't save_progress_photo with A's path", r, writeDenied, describe(r));
     r = await call(B, "GET", `/rest/v1/progress_photos?select=id&user_id=eq.${A.id}`);
-    check("B can't read A's photo rows", emptyOrRefused(r), describe(r));
+    deny("B can't read A's photo rows", r, readDenied, describe(r));
 
     const anonArgs = {
       save_progress_photo: saveArgs(daysAgo(3), "back", pa.full, pa.thumb),
       photo_usage: {},
       delete_progress_photos: { p_session: pa.session, p_angle: null }
     };
-    for (const name of ["save_progress_photo", "photo_usage", "delete_progress_photos"]) {
-      r = await rpc("anon", name, anonArgs[name]);
+    // Only 42501 (permission denied for function) proves the EXECUTE grant is gone: with a leaked grant, the functions
+    // run and raise 28000 'sign in first', which PostgREST also answers with 403.
+    const noExecute = (x) => (x.status === 401 || x.status === 403) && x.code === "42501";
+    for (const fn of ["save_progress_photo", "photo_usage", "delete_progress_photos"]) {
+      r = await rpc("anon", fn, anonArgs[fn]);
       const unknown = r.status === 404 && r.code === "PGRST202";
-      check(`no token can't execute ${name}`, !unknown && anonDenied(r), unknown ? "unknown function: the probe is out of date" : describe(r));
+      if (unknown) check(`no token can't execute ${fn}`, false, "unknown function: the probe is out of date");
+      else if (r.code === "28000") check(`no token can't execute ${fn}`, false, `${describe(r)}: the function ran, so a signed-out caller can execute it`);
+      else deny(`no token can't execute ${fn}`, r, noExecute, describe(r));
     }
 
-    // revoke B: first prove B can read its own photo (so the checks after the revoke mean something)
+    // revoke B: first prove B can read its own photo row and list, sign and download its own file (so the checks after
+    // the revoke mean something)
     r = await call(B, "GET", `/rest/v1/progress_photos?select=id&user_id=eq.${B.id}`);
-    check("B reads its own photo row before the revoke (control)", r.ok && Array.isArray(r.json) && r.json.length === 1, describe(r));
+    control("B reads its own photo row before the revoke", r.ok && Array.isArray(r.json) && r.json.length >= 1, describe(r));   // more when B's inserts above leaked
+    r = await call(B, "POST", `/storage/v1/object/list/${BUCKET}`, { prefix: B.id + "/", limit: 100, offset: 0 });
+    control("B lists its own file before the revoke", r.ok && Array.isArray(r.json) && r.json.some((o) => o && o.name === name(pb.full)), describe(r));
+    r = await call(B, "POST", `/storage/v1/object/sign/${BUCKET}/${enc(pb.full)}`, { expiresIn: 60 });
+    control("B signs its own file before the revoke", r.ok && !!(r.json && (r.json.signedURL || r.json.signedUrl)), describe(r));
+    r = await call(B, "GET", `/storage/v1/object/authenticated/${BUCKET}/${enc(pb.full)}`);
+    control("B downloads its own file before the revoke", r.ok, describe(r));
+    endControls("B's own controls before the revoke");
     r = await rpc("service", "member_revoke", { p_email: B.email });
     if (!r.ok) throw new SetupFail(`member_revoke for B failed (${describe(r)})`);
     print(`member_revoke(B): ${r.json}`);
     await signIn(B);
     r = await call(B, "GET", `/rest/v1/progress_photos?select=id&user_id=eq.${B.id}`);
-    check("revoked B can't read its own photo rows", emptyOrRefused(r), describe(r));
+    deny("revoked B can't read its own photo rows", r, readDenied, describe(r));
     r = await call(B, "GET", `/rest/v1/progress_photo_sessions?select=id&user_id=eq.${B.id}`);
-    check("revoked B can't read its own photo dates", emptyOrRefused(r), describe(r));
+    deny("revoked B can't read its own photo dates", r, readDenied, describe(r));
     r = await call(B, "GET", `/rest/v1/photo_consents?select=user_id&user_id=eq.${B.id}`);
-    check("revoked B can't read its own photo consent", emptyOrRefused(r), describe(r));
+    deny("revoked B can't read its own photo consent", r, readDenied, describe(r));
     r = await call(B, "POST", `/storage/v1/object/list/${BUCKET}`, { prefix: B.id + "/", limit: 100, offset: 0 });
-    check("revoked B can't list its own files", emptyOrRefused(r), describe(r));
+    deny("revoked B can't list its own files", r, storageListDenied, describe(r));
     r = await call(B, "GET", `/storage/v1/object/authenticated/${BUCKET}/${enc(pb.full)}`);
-    check("revoked B can't download its own file", refused(r), String(r.status));
+    deny("revoked B can't download its own file", r, storageDenied, describe(r));
   }
 
   // ---------- --delete-check ----------
@@ -333,6 +425,7 @@ export async function main(argv = [], env = process.env, deps = {}) {
     const h = { Authorization: "Bearer " + C.token, Accept: "application/json" };
     if (BYPASS) h["x-vercel-protection-bypass"] = BYPASS;
     const d = await send(preview + "/api/account/delete", { method: "POST", headers: h });
+    if (d.netError) { check("the preview's /api/account/delete answered", false, `inconclusive (${describe(d)})`); return; }
     const html = /text\/html/i.test(d.ctype) || /^\s*</.test(d.text || "");
     if (html || d.json === null || typeof d.json !== "object") {
       check("the preview's /api/account/delete answered JSON", false,
@@ -366,7 +459,7 @@ export async function main(argv = [], env = process.env, deps = {}) {
       if (opts.deleteCheck) await deleteCheck(); else await probe();
     } catch (e) {
       stopped = true;
-      print(`FAIL ${e instanceof SetupFail ? "setup: " : "probe stopped: "}${e && e.message}`);
+      print(`FAIL ${e instanceof SetupFail ? "setup: " : "probe stopped: "}${e && e.message}`);   // Inconclusive: 'probe stopped: inconclusive: ...'
     }
     print(stopped ? `the probe stopped early: ${passed} PASS and ${failed} FAIL before it stopped`
       : failed ? `${failed} of ${passed + failed} checks FAILED` : `all ${passed} checks PASS`);
@@ -376,10 +469,16 @@ export async function main(argv = [], env = process.env, deps = {}) {
   } finally {
     if (created.length) {
       const bad = [];
+      // an account whose create answer was lost: look it up by email; not confirmed either way means CLEANUP FAILED
       for (const a of created) {
+        if (a.id) continue;
+        try { a.id = await findUserId(a.email); a.gone = !a.id; } catch { bad.push(a.email); }
+      }
+      const real = created.filter((a) => a.id);
+      for (const a of real) {
         try { await removeFiles(a.id); } catch { bad.push(a.id); }
       }
-      for (const a of created) {
+      for (const a of real) {
         try {
           const r = await call("service", "DELETE", `/auth/v1/admin/users/${a.id}`);
           if (!r.ok && r.status !== 404) throw new Error(describe(r));

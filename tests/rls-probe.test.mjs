@@ -23,7 +23,11 @@ const BUCKET = "progress-photos";
 // ---------- the in-memory Supabase ----------
 // leaky: B and no-token callers are let through everywhere; email: the Email provider's state; previewHtml: the
 // preview answers with a login page (Deployment Protection); throwOn(req): return an Error to make that fetch throw.
-function model({ leaky = false, email = true, previewHtml = false, throwOn = () => null } = {}) {
+// anonGrant: a signed-out caller may EXECUTE the photo functions, which then raise 28000 'sign in first' (403);
+// override(req, ctx): return a response to answer that request instead (ctx.foreign(req): B, a revoked account or a
+// signed-out caller reaching for something that isn't theirs); dropCreate: admin create makes the user, then the
+// response is lost; listUsers: false makes the admin users list fail.
+function model({ leaky = false, email = true, previewHtml = false, throwOn = () => null, anonGrant = false, override = () => null, listUsers = true } = {}) {
   const users = new Map();           // id -> { email, password }
   const tokens = new Map();          // access token -> id
   const invites = new Map();         // email -> active
@@ -53,6 +57,17 @@ function model({ leaky = false, email = true, previewHtml = false, throwOn = () 
     return J(200, { session: { id: s.id, taken_on: s.taken_on }, photo, old: [] });
   }
 
+  // a request by B (or a signed-out or revoked caller) that targets another account's folder, rows or functions
+  const uidsIn = (v) => (JSON.stringify(v || "").match(/0000000\d+-aaaa-4000-8000-\d{12}/g) || []);
+  const foreign = (req) => {
+    if (req.as === "service") return false;
+    if (req.as === "anon") return req.path.startsWith("/rest/v1/rpc/");
+    if (!member(req.as)) return req.path.startsWith("/rest/v1/") || req.path.startsWith("/storage/");
+    const named = [...uidsIn(req.path), ...uidsIn(req.query.get("user_id")), ...uidsIn(req.body)];
+    return named.some((x) => x !== req.as && users.has(x));
+  };
+  const ctx = { foreign, member };
+
   function handle(method, url, headers, body) {
     const u = new URL(url);
     const h = Object.fromEntries(Object.entries(headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
@@ -63,8 +78,10 @@ function model({ leaky = false, email = true, previewHtml = false, throwOn = () 
     const json = typeof body === "string" ? JSON.parse(body) : undefined;
     const req = { method, origin: u.origin, path: u.pathname, query: u.searchParams, as, body: json, headers: h };
     log.push(req);
-    const boom = throwOn(req);
+    const boom = throwOn(req, ctx);
     if (boom) throw boom;
+    const over = override(req, ctx);
+    if (over) return over;
 
     // the preview deployment
     if (u.origin === PREVIEW) {
@@ -80,6 +97,13 @@ function model({ leaky = false, email = true, previewHtml = false, throwOn = () 
 
     const p = u.pathname;
     if (p === "/auth/v1/settings" && method === "GET") return J(200, { external: { email, google: true }, disable_signup: false });
+    if (p === "/auth/v1/admin/users" && method === "GET") {
+      if (!service) return J(401, {});
+      if (!listUsers) return J(500, { msg: "Database error finding users" });
+      const per = Number(u.searchParams.get("per_page") || 50), page = Number(u.searchParams.get("page") || 1);
+      const all = [...users.entries()].map(([uid, x]) => ({ id: uid, email: x.email }));
+      return J(200, { users: all.slice((page - 1) * per, page * per), aud: "authenticated" });
+    }
     if (p === "/auth/v1/admin/users" && method === "POST") {
       if (!service) return J(401, { msg: "not admin" });
       const nid = id();
@@ -113,6 +137,7 @@ function model({ leaky = false, email = true, previewHtml = false, throwOn = () 
       }
       if (!["save_progress_photo", "photo_usage", "delete_progress_photos"].includes(fn)) return J(404, { code: "PGRST202" });
       if (as === "anon") {
+        if (anonGrant) return J(403, { code: "28000", message: "sign in first" });
         if (!leaky) return denied(401);
         return fn === "save_progress_photo" ? J(400, { code: "28000", message: "sign in first" }) : J(200, fn === "photo_usage" ? { files: 0 } : []);
       }
@@ -369,6 +394,109 @@ const leaked = (out, m, extra = []) => {
   const r = await run(["--delete-check"], Object.assign({ PREVIEW_URL: PREVIEW }, ENV), m);
   ok(r.code === 1 && r.out.some((l) => /^FAIL .*Deployment Protection/.test(l)) && r.last === "cleaned up" && m.users.size === 0 && m.files.size === 0,
     "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up");
+}
+
+// ---------- 11. a leaked EXECUTE grant: 'sign in first' (28000, 403) is not a denial ----------
+{
+  const m = model({ anonGrant: true });
+  const r = await run([], ENV, m);
+  const names = ["save_progress_photo", "photo_usage", "delete_progress_photos"];
+  const failing = names.filter((n) => r.out.some((l) => l.startsWith(`FAIL no token can't execute ${n}`)));
+  ok(r.code === 1 && failing.length === 3 && r.last === "cleaned up",
+    "a signed-out caller answered 403 28000 'sign in first' FAILs every 'no token can't execute' check: only 42501 proves the grant is revoked" + (failing.length < 3 ? ` (FAILed: ${failing.join(", ") || "none"})` : ""));
+}
+
+// ---------- 12. errors that prove nothing are inconclusive, never a PASS ----------
+{
+  const DENIALS = ["B can't list A's files", "B can't sign A's file", "B can't download A's file", "B can't remove A's file",
+    "B can't upload into A's folder", "B can't insert a photo row pointing at A's path", "B can't save_progress_photo with A's path",
+    "B can't read A's photo rows", "no token can't execute save_progress_photo", "no token can't execute photo_usage",
+    "no token can't execute delete_progress_photos", "revoked B can't read its own photo rows", "revoked B can't read its own photo dates",
+    "revoked B can't read its own photo consent", "revoked B can't list its own files", "revoked B can't download its own file"];
+  const answers = {
+    "502 HTML": () => ({ status: 502, ctype: "text/html", text: "<!doctype html><title>502 Bad Gateway</title>" }),
+    "503": () => ({ status: 503, json: { message: "upstream unavailable" } }),
+    "429": () => ({ status: 429, json: { message: "too many requests" } })
+  };
+  for (const [what, answer] of Object.entries(answers)) {
+    const m = model({ leaky: true, override: (req, ctx) => (ctx.foreign(req) ? answer() : null) });
+    const r = await run([], ENV, m);
+    const bad = DENIALS.filter((d) => !r.out.some((l) => l.startsWith(`FAIL ${d} (inconclusive (`)));
+    ok(r.code === 1 && bad.length === 0 && !r.out.some((l) => DENIALS.some((d) => l.startsWith("PASS " + d))) && r.last === "cleaned up",
+      `a leaky project answering ${what} on the denial routes: every denial check FAILs as inconclusive, none PASSes` + (bad.length ? " not inconclusive: " + bad.join(", ") : ""));
+  }
+  const m = model({ leaky: true, throwOn: (req, ctx) => (ctx.foreign(req) ? new Error("connection reset") : null) });
+  const r = await run([], ENV, m);
+  const bad = DENIALS.filter((d) => !r.out.some((l) => l.startsWith(`FAIL ${d} (inconclusive (network error`)));
+  ok(r.code === 1 && bad.length === 0 && r.last === "cleaned up", "a network error on a denial route FAILs that check as inconclusive (network error), and the run goes on" + (bad.length ? " not inconclusive: " + bad.join(", ") : ""));
+}
+
+// ---------- 13. hostname tricks don't get past the production refusal ----------
+{
+  let calls = 0;
+  const counting = async () => { calls++; throw new Error("no request expected"); };
+  const full = [...PRODUCTION_REF].map((c) => String.fromCodePoint(c.codePointAt(0) + 0xfee0)).join("");
+  const tricks = [`https://${PRODUCTION_REF}.supabase.co.`, `https://%69${PRODUCTION_REF.slice(1)}.supabase.co`, `https://${full}.supabase.co`,
+    `https://${PRODUCTION_REF.toUpperCase()}.Supabase.Co`, `https://${PRODUCTION_REF.slice(0, 5)}%${PRODUCTION_REF.charCodeAt(5).toString(16)}${PRODUCTION_REF.slice(6)}.supabase.co/`];
+  for (const url of tricks) {
+    const out = []; calls = 0;
+    const code = await main([], Object.assign({}, ENV, { SUPABASE_URL: url }), { fetch: counting, print: (l) => out.push(l) });
+    ok(code === 2 && /production/i.test(out.join("\n")) && calls === 0, `refuses a disguised production URL (${url.replace(PRODUCTION_REF, "<ref>")}): exit 2, says production, no request made`);
+  }
+  for (const h of [`%69${PRODUCTION_REF.slice(1)}.supabase.co`, `${full}.supabase.co`, `${PRODUCTION_REF}.supabase.co.`]) {
+    const out = []; calls = 0;
+    const code = await main(["--allow-host", h], Object.assign({}, ENV, { SUPABASE_URL: "http://127.0.0.1:54321" }), { fetch: counting, print: (l) => out.push(l) });
+    ok(code === 2 && /production/i.test(out.join("\n")) && calls === 0, `refuses a disguised production host passed to --allow-host (${h.replace(PRODUCTION_REF, "<ref>").replace(full, "<fullwidth ref>")})`);
+  }
+  for (const site of ["https://bodymath.io.", "https://WWW.BODYMATH.IO", "https://%62odymath.io", "https://trainbloom-calculators.vercel.app", "https://trainbloom-calculators.vercel.app."]) {
+    const out = []; calls = 0;
+    const code = await main(["--delete-check"], Object.assign({ PREVIEW_URL: site }, ENV), { fetch: counting, print: (l) => out.push(l) });
+    ok(code === 2 && /production site/i.test(out.join("\n")) && calls === 0, `--delete-check refuses a production site as PREVIEW_URL (${site})`);
+  }
+}
+
+// ---------- 14. an account whose create response is lost is still found and deleted ----------
+{
+  const m = model();
+  let dropped = 0;
+  const f = async (url, init = {}) => {
+    const res = await m.fetch(url, init);
+    if (String(url) === URL_OK + "/auth/v1/admin/users" && init.method === "POST" && dropped++ === 1) throw new Error("socket hang up");
+    return res;
+  };
+  const r = await run([], ENV, Object.assign({}, m, { fetch: f }));
+  const looked = m.log.some((q) => q.method === "GET" && q.path === "/auth/v1/admin/users" && q.as === "service");
+  ok(r.code === 1 && m.users.size === 0 && looked && r.last === "cleaned up",
+    "an account whose admin-create response was lost (B) is found in the admin users list by email and deleted: no account left, 'cleaned up'");
+}
+{
+  const m = model({ listUsers: false });
+  let dropped = 0;
+  const f = async (url, init = {}) => {
+    const res = await m.fetch(url, init);
+    if (String(url) === URL_OK + "/auth/v1/admin/users" && init.method === "POST" && dropped++ === 0) return { status: 200, headers: { get: () => "application/json" }, text: async () => "{}" };
+    return res;
+  };
+  const r = await run([], ENV, Object.assign({}, m, { fetch: f }));
+  const email = [...m.users.values()].map((x) => x.email)[0];
+  ok(r.code === 1 && m.users.size === 1 && /^probe-a-[0-9a-f]{12}@example\.invalid$/.test(email) && r.last === `CLEANUP FAILED: ${email}`,
+    "a 2xx create without an id, when the users list can't be read: 'CLEANUP FAILED: <email>' and exit 1");
+}
+
+// ---------- 15. Storage controls: the owner's own reads must work, or the denials prove nothing ----------
+{
+  const m = model({ override: (req) => (req.as !== "service" && req.path.startsWith(`/storage/v1/object/sign/${BUCKET}/`) ? { status: 400, json: { statusCode: "404", error: "not_found", message: "Object not found" } } : null) });
+  const r = await run([], ENV, m);
+  ok(r.code === 1 && r.out.some((l) => l.startsWith("FAIL A signs its own file (control)")) && !r.out.some((l) => l.startsWith("PASS B can't sign A's file"))
+    && r.out.some((l) => /^FAIL probe stopped: inconclusive/.test(l)) && r.last === "cleaned up",
+    "a sign route broken for everyone FAILs A's own-file control and stops as inconclusive; 'B can't sign A's file' never PASSes");
+}
+{
+  const m = model({ override: (req, ctx) => (req.as !== "service" && req.as !== "anon" && ctx.member(req.as) && req.path === `/storage/v1/object/list/${BUCKET}` && req.body.prefix === req.as + "/"
+    && m.log.some((q) => q.path === "/rest/v1/rpc/delete_progress_photos" && q.as === "anon") ? { status: 200, json: [] } : null) });
+  const r = await run([], ENV, m);
+  ok(r.code === 1 && r.out.some((l) => l.startsWith("FAIL B lists its own file before the revoke (control)")) && !r.out.some((l) => l.startsWith("PASS revoked B can't list its own files"))
+    && r.last === "cleaned up", "B's own list failing before the revoke FAILs B's control and 'revoked B can't list its own files' never PASSes");
 }
 
 // ---------- 10. the probe's RPC argument names match the SQL ----------

@@ -61,13 +61,17 @@ files), that a signed-out visitor can't call the photo functions, and that a rev
 photos. It creates its own throwaway accounts (`probe-a-<random>@example.invalid`, `probe-b-...`, random passwords
 held in memory only) and always deletes them and their files at the end, even when a check fails or the run stops.
 
-It refuses the production project, and any URL that isn't `https://<ref>.supabase.co` (pass `--allow-host <host>`
-only for a local Supabase stack). It needs the Email provider on in staging (Authentication > Sign In / Providers >
+It refuses the production project (checked on the parsed host, so `%`-encoded, fullwidth, uppercase and trailing-dot
+spellings are refused too, in `SUPABASE_URL` and in `--allow-host`), and any URL that isn't `https://<ref>.supabase.co`
+(pass `--allow-host <host>` only for a local Supabase stack). It needs the Email provider on in staging (Authentication > Sign In / Providers >
 Email), because it signs its accounts in with a password; with it off it prints a FAIL before creating anything.
 
 ### Run it
 
-Keys go in environment variables only; paste the secret at a prompt so it stays out of your shell history:
+It needs both staging keys: `SUPABASE_SECRET_KEY` (to create and delete the throwaway accounts) and
+`SUPABASE_PUBLISHABLE_KEY` (to sign them in and to call as a signed-out visitor, as the site does). Without either it
+prints `probe not run` and exits 2. Keys go in environment variables only; paste the secret at a prompt so it stays out
+of your shell history:
 
 ```bash
 read -rs SUPABASE_SECRET_KEY; export SUPABASE_SECRET_KEY
@@ -76,8 +80,14 @@ SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publi
 ```
 
 Pass: every check line starts with `PASS`, the last line is `cleaned up`, and the exit code is 0. A `FAIL` line (exit 1)
-means stop and report the full output. `CLEANUP FAILED: <user ids>` means delete those users (and their folders in
-Storage > progress-photos) by hand in the staging dashboard. `probe not run: ...` (exit 2) is a setup problem.
+means stop and report the full output. Only an explicit denial passes: a signed-out call must be refused with `42501`
+(a `28000 sign in first` answer means the function ran), and a 5xx, 429, HTML page or network error is
+`FAIL ... (inconclusive (<status>))`: run it again later, and report it if it repeats. Before B's attempts, A lists,
+signs and downloads its own file (`(control)` lines), and B does the same before the revoke; a failed control stops the
+run as `inconclusive`, because the denials would prove nothing. `CLEANUP FAILED: <user ids or emails>` means delete
+those users (and their folders in Storage > progress-photos) by hand in the staging dashboard; an email there is an
+account whose create answer was lost and which the probe couldn't find again. `probe not run: ...` (exit 2) is a setup
+problem.
 
 ### Account deletion check (`--delete-check`)
 
@@ -93,5 +103,6 @@ SUPABASE_URL=https://<staging ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publi
 
 `VERCEL_BYPASS` is the project's Protection Bypass for Automation secret (leave it empty when Deployment Protection
 is off). Pass: `PASS removed 4 files`, `PASS no rows for C`, `PASS auth user gone`, and the last line `cleaned up`. If
-the preview answers with an HTML page, the probe FAILs naming Vercel Deployment Protection. `tests/rls-probe.test.mjs`
+the preview answers with an HTML page, the probe FAILs naming Vercel Deployment Protection. `PREVIEW_URL` may not be
+the production site (`bodymath.io`, `www.bodymath.io` or `trainbloom-calculators.vercel.app`, however spelled). `tests/rls-probe.test.mjs`
 checks the probe against an in-memory Supabase.

@@ -2746,6 +2746,54 @@
       {
         "suite": "rls-probe",
         "name": "every RPC the probe calls exists with exactly the argument names it sends"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a signed-out caller answered 403 28000 'sign in first' FAILs every 'no token can't execute' check: only 42501 proves the grant is revoked"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 502 HTML on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 503 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 429 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a network error on a denial route FAILs that check as inconclusive (network error), and the run goes on"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses a disguised production URL"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses a disguised production host passed to --allow-host"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check refuses a production site as PREVIEW_URL"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "an account whose admin-create response was lost (B) is found in the admin users list by email and deleted: no account left, 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a 2xx create without an id, when the users list can't be read: 'CLEANUP FAILED: <email>' and exit 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a sign route broken for everyone FAILs A's own-file control and stops as inconclusive; 'B can't sign A's file' never PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "B's own list failing before the revoke FAILs B's control and 'revoked B can't list its own files' never PASSes"
       }
     ],
     "F8.4": [
