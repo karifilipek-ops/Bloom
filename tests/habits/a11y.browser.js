@@ -262,13 +262,15 @@ async function targets(p) {
     // the skip link has a box only while it has focus
     const prev = f.focus ? await p.evaluateHandle((s) => { const a = document.activeElement; document.querySelector(s).focus({ preventScroll: true }); return a; }, sel) : null;
     let hb = await hitbox(p, sel);
-    // as above: the larger box counts only where a tap 2 px inside each of its corners lands on the element (or inside it)
+    // as above: the larger box counts only where a tap 2 px inside each of its corners, at the middle of each edge and at
+    // its centre lands on the element (or inside it), so a hit area split in two around a gap cannot pass
     const lands = await p.evaluate(([s, b]) => {
       const el = document.querySelector(s), sx = scrollX, sy = scrollY, r0 = el.getBoundingClientRect();
       el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
       const r1 = el.getBoundingClientRect(), dx = r1.left - r0.left, dy = r1.top - r0.top, I = 2;
       const hit = (x, y) => { const e = document.elementFromPoint(x + dx, y + dy); return !!(e && (e === el || el.contains(e))); };
-      const ok = hit(b.x + I, b.y + I) && hit(b.x + b.w - I, b.y + I) && hit(b.x + I, b.y + b.h - I) && hit(b.x + b.w - I, b.y + b.h - I);
+      const xs = [b.x + I, b.x + b.w / 2, b.x + b.w - I], ys = [b.y + I, b.y + b.h / 2, b.y + b.h - I];
+      const ok = xs.every((x) => ys.every((y) => hit(x, y)));
       scrollTo({ left: sx, top: sy, behavior: "instant" });
       return ok;
     }, [sel, hb]);
