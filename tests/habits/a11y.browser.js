@@ -2,7 +2,8 @@
 //   python3 -m http.server 8765   (in the repo), then   BASE=http://localhost:8765 node tests/habits/a11y.browser.js
 // Prints "N passed, M failed"; exits 1 when anything failed. A11Y_REPORT=1 also prints every finding as JSON.
 //
-// For each view at 360, 390 and 1280 wide: axe-core (WCAG 2.0/2.1 A and AA, 2.2 AA) and a 48 px scan of every visible interactive element in #habits, the tab bar, the
+// For each view at 360, 390 and 1280 wide: axe-core (WCAG 2.0/2.1 A and AA, 2.2 AA; the color-contrast nodes axe leaves
+// undecided are measured on screen) and a 48 px scan of every visible interactive element in #habits, the tab bar, the
 // Undo bar and the page header (with the skip link). Then the date line at 360, keyboard-only
 // check-off focus, reduced motion, and the names screen readers hear (+amount buttons, the Undo bar, progress bars).
 //
@@ -32,6 +33,8 @@ const KNOWN_GAPS = [
   { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
   { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
+  { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
+  { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
   // sizes (A3c: 48 px targets)
   { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
   { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
@@ -103,20 +106,118 @@ function contrast(fg, bg) {
   const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-// axe on the whole page; each violating node comes back with the CSS selectors of the known gaps it matches
+// a PNG screenshot (8-bit RGB or RGBA, not interlaced, as Playwright writes them) as { w, h, px: RGBA bytes }
+function decodePng(buf) {
+  const zlib = require("zlib");
+  let o = 8, w = 0, h = 0, type = 0; const idat = [];
+  while (o < buf.length) {
+    const len = buf.readUInt32BE(o), t = buf.toString("ascii", o + 4, o + 8), d = buf.subarray(o + 8, o + 8 + len);
+    if (t === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); type = d[9]; if (d[8] !== 8 || d[12] !== 0 || (type !== 2 && type !== 6)) throw new Error("unexpected PNG format"); }
+    else if (t === "IDAT") idat.push(d); else if (t === "IEND") break;
+    o += 12 + len;
+  }
+  const bpp = type === 6 ? 4 : 3, raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * bpp, px = Buffer.alloc(w * h * 4);
+  let prev = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], line = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+    for (let x = 0; x < stride; x++) {
+      const A = x >= bpp ? line[x - bpp] : 0, B = prev[x], C = x >= bpp ? prev[x - bpp] : 0;
+      const pr = () => { const q = A + B - C, pa = Math.abs(q - A), pb = Math.abs(q - B), pc = Math.abs(q - C); return pa <= pb && pa <= pc ? A : pb <= pc ? B : C; };
+      line[x] = (line[x] + (f === 1 ? A : f === 2 ? B : f === 3 ? (A + B) >> 1 : f === 4 ? pr() : 0)) & 255;
+    }
+    for (let x = 0; x < w; x++) { px[(y * w + x) * 4] = line[x * bpp]; px[(y * w + x) * 4 + 1] = line[x * bpp + 1]; px[(y * w + x) * 4 + 2] = line[x * bpp + 2]; px[(y * w + x) * 4 + 3] = bpp === 4 ? line[x * bpp + 3] : 255; }
+    prev = line;
+  }
+  return { w, h, px };
+}
+// the WCAG contrast ratio of two colours given as [r, g, b] (0-255) or rgb()/rgba() strings (alpha ignored)
+function contrast(fg, bg) {
+  const lum = (c) => { const [r, g, b] = (typeof c === "string" ? c.match(/[\d.]+/g) : c).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// axe on the whole page; each violating node comes back with the CSS selectors of the known gaps it matches.
+// color-contrast nodes axe could not decide ("incomplete": text over another element, a gradient, a pseudo-element,
+// a glyph) are measured here from the rendered page: with that text made transparent, a screenshot gives the
+// background under the text's own line boxes; the text colour (its alpha and every ancestor's opacity applied) is
+// laid over each background pixel, and the contrast that at least 90% of those pixels reach must be AA (4.5:1; 3:1 for
+// large text, and for a lone symbol hidden from screen readers, a graphic under 1.4.11). Below that it is a finding,
+// matched against KNOWN_GAPS like any axe violation.
 async function axe(p) {
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
-  return p.evaluate(async ({ tags, gaps }) => {
-    const r = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
+  const raw = await p.evaluate(async ({ tags, gaps }) => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations", "incomplete"] });
     const out = [];
+    const gapsFor = (id, el) => gaps.filter((g) => g.check === "axe:" + id && el && el.matches(g.selector)).map((g) => g.selector);
     for (const v of r.violations) for (const n of v.nodes) {
       const el = document.querySelector(n.target[0]);
-      out.push({ check: "axe:" + v.id, target: n.target.join(" "), html: n.html.slice(0, 120), summary: (n.failureSummary || "").split("\n").slice(1, 2).join(""),
-        gaps: gaps.filter((g) => g.check === "axe:" + v.id && el && el.matches(g.selector)).map((g) => g.selector) });
+      out.push({ check: "axe:" + v.id, target: n.target.join(" "), html: n.html.slice(0, 120), summary: (n.failureSummary || "").split("\n").slice(1, 2).join(""), gaps: gapsFor(v.id, el) });
+    }
+    let k = 0;
+    for (const v of r.incomplete.filter((x) => x.id === "color-contrast")) for (const n of v.nodes) {
+      const el = document.querySelector(n.target[0]);
+      if (!el) continue;
+      const cs = getComputedStyle(el), m = (cs.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+      let opacity = m.length > 3 ? m[3] : 1;
+      for (let e = el; e && e.nodeType === 1; e = e.parentElement) opacity *= +getComputedStyle(e).opacity;
+      el.setAttribute("data-a11y-cc", String(k));
+      const size = parseFloat(cs.fontSize), bold = (+cs.fontWeight || 400) >= 700;
+      // a lone symbol hidden from screen readers (a cell's ✓ × ○ ·, its state read out from the hb-sr text next to it) is a
+      // graphic, not text: WCAG 1.4.11's 3:1. Letters and digits stay text.
+      const glyph = !!el.closest('[aria-hidden="true"]') && /^[^\p{L}\p{N}]$/u.test(el.textContent.trim());
+      out.push({ incomplete: k++, check: "axe:color-contrast", target: n.target.join(" "), html: n.html.slice(0, 120), fg: m.slice(0, 3), alpha: opacity,
+        large: size >= 24 || (bold && size >= 18.66), glyph, why: ((n.any[0] || {}).data || {}).messageKey || "", gaps: gapsFor("color-contrast", el) });
     }
     return out;
   }, { tags: TAGS, gaps: KNOWN_GAPS });
+  const todo = raw.filter((f) => f.incomplete !== undefined);
+  if (todo.length) {
+    const hide = await p.addStyleTag({ content: "[data-a11y-cc], [data-a11y-cc] * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }" });
+    const shots = new Map();
+    for (const f of todo) {
+      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer): scrolled to
+      // the middle of the screen first when they aren't; a box still covered there is left out
+      const boxes = async () => p.evaluate((i) => {
+        const el = document.querySelector('[data-a11y-cc="' + i + '"]'), out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let hidden = false;
+        for (let t; (t = tw.nextNode());) {
+          if (!t.textContent.trim()) continue;
+          const rg = document.createRange(); rg.selectNodeContents(t);
+          for (const b of rg.getClientRects()) {
+            if (!(b.width > 0 && b.height > 0)) continue;
+            const top = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+            if (top && (top === el || el.contains(top))) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
+          }
+        }
+        return { out, hidden, sy: scrollY, vw: innerWidth };
+      }, f.incomplete);
+      let b = await boxes();
+      if (b.hidden) { await p.evaluate((i) => document.querySelector('[data-a11y-cc="' + i + '"]').scrollIntoView({ block: "center" }), f.incomplete); b = await boxes(); }
+      if (!b.out.length) continue;
+      if (!shots.has(b.sy)) shots.set(b.sy, decodePng(await p.screenshot({ type: "png", animations: "disabled", caret: "hide" })));
+      const img = shots.get(b.sy), dpr = img.w / b.vw, list = [];
+      for (const [l, t, r, bt] of b.out) for (let y = Math.max(0, Math.floor(t * dpr)); y < Math.min(img.h, Math.ceil(bt * dpr)); y++)
+        for (let x = Math.max(0, Math.floor(l * dpr)); x < Math.min(img.w, Math.ceil(r * dpr)); x++) {
+          const q = (y * img.w + x) * 4, bg = [img.px[q], img.px[q + 1], img.px[q + 2]];
+          list.push(contrast(f.fg.map((c, j) => c * f.alpha + bg[j] * (1 - f.alpha)), bg));
+        }
+      if (!list.length) continue;
+      list.sort((x, y) => x - y);
+      f.cr = list[Math.floor(list.length * 0.1)];
+    }
+    await hide.evaluate((e) => { e.remove(); document.querySelectorAll("[data-a11y-cc]").forEach((x) => x.removeAttribute("data-a11y-cc")); });
+  }
+  const out = [];
+  for (const f of raw) {
+    if (f.incomplete === undefined) { out.push(f); continue; }
+    const need = f.large || f.glyph ? 3 : 4.5;
+    if (f.cr === undefined || f.cr >= need) continue;
+    out.push({ check: f.check, target: f.target, html: f.html, gaps: f.gaps,
+      summary: "axe incomplete (" + (f.why || "undecided") + "), measured on screen: " + f.cr.toFixed(2) + ":1 for 90% of the text's area, needs " + need + ":1" });
+  }
+  return out;
 }
+
 // every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
 // header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
 // button; the skip link is measured while it has focus, as that is when it shows): its box must be at least 48 x 48 (inline text links
