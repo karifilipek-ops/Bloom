@@ -1721,6 +1721,28 @@
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
       }
     ],
+    "F11.3": [
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a form control with only a name gets focus back by its name"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a radio with only a name gets focus back by its name and value (the same radio, not the first)"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: changing a photo's date re-renders the sheet and focus stays on that date input"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: Replace ticked with Space keeps focus, also across a re-render of the sheet"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: its heading is the focus fallback (tabindex=-1, data-focus-fallback)"
+      }
+    ],
     "F11.4": [
       {
         "suite": "photos-viewer",

@@ -433,7 +433,8 @@
     if (S.sheet === "adjust") { S.adjust = null; render(); }
     S.sheet = null; sheet.close();
   }
-  function sheetHead(t) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t">' + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
+  // fb: the heading is where focus goes when the control that had it is gone after a re-render (BMProfile.keepFocus)
+  function sheetHead(t, fb) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t"' + (fb ? ' tabindex="-1" data-focus-fallback' : "") + ">" + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
 
   // focus inside the sheet stays on the same control across a re-render (BMProfile.keepFocus, C25)
   function renderSheet() { P.keepFocus(sheet, drawSheet); }
@@ -487,7 +488,7 @@
   // d.replace: a fixed angle and date (the menu's Replace sheet, or d.adding for 'Add <angle> photo' on a date without it)
   function uploadHTML() {
     var d = S.sd, items = d.items || [];
-    var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos");
+    var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos", true);
     if (d.adding) h += '<p class="ms-note">For ' + esc(day(d.replace.date)) + ".</p>";
     if (d.stop) h += '<div class="ms-ask" role="alert"><p>' + esc(COPY.stop) + '</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-stop">Stop</button><button type="button" class="ms-link" data-act="up-go">Keep uploading</button></div></div>';
     else if (d.ask) h += '<div class="ms-ask" role="alert"><p>Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
@@ -500,10 +501,10 @@
       var pic = it.preview ? '<img src="' + esc(it.preview) + '" alt="">' : '<span class="pp-noprev" aria-hidden="true"></span>';
       var fields = it.state === "unsupported" || it.state === "reading" ? "" : d.replace ? '<p class="ms-note">' + esc(NAME[d.replace.angle] + " · " + day(d.replace.date)) + "</p>" :
         '<div class="pp-seg pp-seg-s" role="group" aria-label="Angle for photo ' + (i + 1) + '">' + ANGLES.map(function (a) { return '<button type="button" data-act="up-angle" data-i="' + i + '" data-v="' + a[0] + '" aria-pressed="' + (it.angle === a[0]) + '">' + a[1] + "</button>"; }).join("") + "</div>" +
-        '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>';
+        '<label class="ms-f"><span>' + (it.exif ? "Date taken (from the photo)" : "When was this taken?") + '</span><input type="date" data-act="up-date" data-i="' + i + '" name="up-date" value="' + esc(it.date || "") + '" max="' + today() + '" min="2000-01-01" required></label>';
       var status = it.state === "uploading" ? "Uploading…" : it.state === "checking" ? COPY.checking : it.state === "saved" ? "Saved" : it.state === "failed" ? "Didn’t upload. " + (it.err || "") : it.err || "";
       return '<li class="pp-ui ' + it.state + '">' + pic + '<div class="pp-uif">' + fields +
-        (conflict ? '<label class="pp-rep"><input type="checkbox" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
+        (conflict ? '<label class="pp-rep"><input type="checkbox" data-act="up-rep" data-i="' + i + '" name="up-rep"' + (it.rep ? " checked" : "") + "> Replace the " + NAME[it.angle].toLowerCase() + " photo already saved for " + esc(day(it.date)) + "</label>" : "") +
         '<p class="pp-ust" role="status">' + esc(status) + "</p>" +
         (it.state === "failed" ? '<button type="button" class="ms-link" data-act="up-retry" data-i="' + i + '">Retry</button>' : "") +
         (open && !d.running ? '<button type="button" class="ms-link pp-rm" data-act="up-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">Remove</button>' : "") + "</div></li>";
