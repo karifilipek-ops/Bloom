@@ -57,7 +57,7 @@ console.log("docs/ops.md alert keys and reasons");
   const fromSql = [...mig.matchAll(/\|\|\s*'([a-z_]+)'::text/g)].map((m) => m[1]);
   const fromJs = [...hl.matchAll(/reasons\.push\("([a-z_]+)"\)/g), ...hl.matchAll(/reasons:\s*\[\s*"([a-z_]+)"\s*\]/g)].map((m) => m[1]);
   const keys = [...new Set([...fromSql, ...fromJs])].sort();
-  ok(fromSql.length >= 6 && fromJs.length >= 3, "found the alert keys and reasons in the ops migration and api/health.mjs (" + keys.join(", ") + ")");
+  ok(fromSql.length >= 5 && fromJs.length >= 4, "found the alert keys and reasons in the ops migration and api/health.mjs (" + keys.join(", ") + ")");
   for (const k of keys) ok(doc.includes("`" + k + "`"), "docs/ops.md documents `" + k + "`");
   ok(!/client_errors_spike/.test(doc), "docs/ops.md does not use the old name client_errors_spike");
 }

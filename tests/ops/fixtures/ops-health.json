@@ -1,7 +1,4 @@
 {
-  "habits": {
-    "projectRef": "abc"
-  },
   "db_size": 8576023,
   "reasons": [
     "backlog"
@@ -24,7 +21,7 @@
   "open_alerts": [
     {
       "key": "backlog",
-      "opened_at": "2026-12-18T23:50:35.177077+00:00"
+      "opened_at": "2026-12-19T00:20:35.182747+00:00"
     }
   ],
   "signups_24h": null,
@@ -46,5 +43,10 @@
   "storage_quota_bytes": 1073741824,
   "client_errors_hourly_median_7d": 0,
   "ok": false,
-  "projectRef": "abc"
+  "projectRef": "abc",
+  "habits": {
+    "mode": "testers",
+    "push_enabled": false,
+    "projectRef": "abc"
+  }
 }

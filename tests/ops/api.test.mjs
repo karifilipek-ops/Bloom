@@ -208,8 +208,12 @@ try {
   h = await H("", "wrong");
   ok(JSON.stringify(h.body) === '{"ok":true}', "a wrong bearer gets the same {ok} only");
   h = await H("", HEALTH);
-  ok(h.status === 200 && h.body.ok === true && h.body.environment === "staging" && h.body.projectRef === "abc" && h.body.habits && h.body.habits.projectRef === "abc" && Array.isArray(h.body.reasons) && !h.body.reasons.length && h.cc === "no-store",
-    "right bearer: the detail JSON with environment 'staging', projectRef 'abc' (top level and habits.projectRef), no-store");
+  ok(h.status === 200 && h.body.ok === true && h.body.environment === "staging" && h.body.projectRef === "abc" && Array.isArray(h.body.reasons) && !h.body.reasons.length && h.cc === "no-store",
+    "right bearer: the detail JSON with environment 'staging', projectRef 'abc' at the top level, no-store");
+  ok(!("habits" in h.body), "Habits' module (api/_lib/habits-health.mjs) is not installed here: no 'habits' key, no crash");
+  // Habits' module, stubbed through the deps hook: its section goes under 'habits', its reasons join the top level.
+  const realLoad = health.deps.loadHabitsHealth;
+  const habitsStub = (reasons) => async () => ({ habitsHealth: async (cfg) => ({ reasons, habits: { mode: "testers", push_enabled: false, projectRef: new URL(cfg.url).hostname.split(".")[0] } }) });
   ok("client_errors_1h" in h.body && "csp_reports_24h" in h.body && "open_alerts" in h.body && "db_size" in h.body && "scheduler_age_s" in h.body, "detail carries the counts (errors, CSP, alerts, db size, scheduler age)");
 
   // The digest fixture: a REAL /api/health detail (ops_health() plus what health.mjs adds), with a few errors, CSP
@@ -225,7 +229,9 @@ try {
     for (let i = 0; i < 3; i++) await call("ops_report", { p_kind: "error", p_message: "TypeError: x is undefined", p_path: "/habits/" });
     await call("ops_report", { p_kind: "rejection", p_message: "Failed to fetch", p_path: "/profile/" });
     for (let i = 0; i < 2; i++) await call("ops_report", { p_kind: "csp", p_message: "script-src-elem https://evil.example", p_path: "/" });
+    health.deps.loadHabitsHealth = habitsStub([]);
     const live = (await H("", HEALTH)).body;
+    health.deps.loadHabitsHealth = realLoad;
     const raw = await (await call("ops_health")).json();
     sql("delete from storage.objects where bucket_id = 'ops-fixture'; delete from storage.buckets where id = 'ops-fixture'; alter table storage.objects drop column metadata; delete from ops.alerts; delete from ops.client_errors; delete from ops.error_counts;");
     const shape = (o) => JSON.stringify(Object.keys(o).sort());
@@ -269,13 +275,24 @@ try {
   h = await H("", HEALTH);
   ok(h.status === 503 && h.body.reasons.includes("backlog") && h.body.dispatch_backlog === 300, "300 overdue pending reminders: reason backlog (dispatch_backlog 300)");
   sql("drop table public.habit_dispatch;");
-  sql(`create function public.habit_ops_status() returns jsonb language sql security definer set search_path = '' as $$ select jsonb_build_object('reasons', jsonb_build_array('cleanup', 'cleanup_not_scheduled'), 'pending', 0, 'push_enabled', false) $$;`);
+  health.deps.loadHabitsHealth = habitsStub(["cleanup", "cleanup_not_scheduled"]);
   h = await H("", HEALTH);
-  ok(h.status === 503 && h.body.reasons.includes("cleanup") && h.body.reasons.includes("cleanup_not_scheduled") && h.body.habits.push_enabled === false && h.body.habits.projectRef === "abc",
-    "Habits' habit_ops_status(), when present: its result under 'habits' (with projectRef) and its reasons merged");
+  ok(h.status === 503 && h.body.reasons.includes("cleanup") && h.body.reasons.includes("cleanup_not_scheduled") && h.body.habits.push_enabled === false && h.body.habits.projectRef === "abc" && h.body.projectRef === "abc",
+    "Habits' module, when present: its result under 'habits' (habits.projectRef from the module) and its reasons merged into the top level");
   h = await H("");
   ok(h.status === 503 && JSON.stringify(h.body) === '{"ok":false}', "and without the bearer still only {ok:false}");
-  sql("drop function public.habit_ops_status();");
+  health.deps.loadHabitsHealth = habitsStub([]);
+  h = await H("", HEALTH);
+  ok(h.status === 200 && h.body.ok === true && h.body.habits.mode === "testers", "Habits' module with no reasons: ok stays true");
+  health.deps.loadHabitsHealth = async () => ({ habitsHealth: async () => { throw new Error("boom"); } });
+  h = await H("", HEALTH);
+  ok(h.status === 503 && h.body.reasons.includes("habits_unavailable") && h.body.habits.error === true && !JSON.stringify(h.body).includes("boom"), "Habits' module that throws: reason habits_unavailable, no error text leaked");
+  health.deps.loadHabitsHealth = async () => { throw Object.assign(new Error("Cannot find module"), { code: "ERR_MODULE_NOT_FOUND" }); };
+  h = await H("", HEALTH);
+  ok(h.status === 200 && !("habits" in h.body), "a failed import of the module: treated as not installed (no habits key, ok true)");
+  health.deps.loadHabitsHealth = realLoad;
+  ok(!/habit_ops_status|habits_status_failed/.test(readFileSync(new URL("../../supabase/migrations/20261220000100_ops.sql", import.meta.url), "utf8")) && !("habits" in (await (await call("ops_health")).json())),
+    "public.ops_health() is ops only: no Habits merge in SQL, no 'habits' key");
   sql("insert into ops.alerts (key) values ('error_spike');");
   h = await H("", HEALTH);
   ok(h.status === 503 && h.body.reasons.includes("error_spike") && h.body.open_alerts.length === 1, "an open alert makes ok false and is listed");

@@ -1530,9 +1530,9 @@ end $$;
 -- no keys, no URLs. Keys: environment, the ops_signals() numbers, db_size, db_quota_bytes, storage_quota_bytes,
 -- storage_pct (null when storage.objects is not readable), signups_24h, open_alerts [{key, opened_at}],
 -- top_errors [{count, kind, message, path}] (last 24 h, at most 5), csp_by_directive {message: count} (last 24 h),
--- habits, reasons. tests/ops/fixtures/ops-health.json is a real response; tests/ops/api.test.mjs keeps it in step.
--- reasons: environment_unmarked (no marker row), every firing signal and open alert key, and, when Habits' own
--- public.habit_ops_status() exists, its reasons (its whole result is under 'habits').
+-- reasons. tests/ops/fixtures/ops-health.json is a real /api/health response; tests/ops/api.test.mjs keeps it in step.
+-- reasons: environment_unmarked (no marker row), every firing signal and open alert key. Ops only: the Habits
+-- section and its reasons are added by api/health.mjs from Habits' own module (api/_lib/habits-health.mjs).
 create or replace function public.ops_health()
 returns jsonb
 language plpgsql
@@ -1545,7 +1545,6 @@ declare
   v_s jsonb := ops.ops_signals();
   v_reasons text[] := array(select jsonb_array_elements_text(v_s->'firing'));
   v_alerts jsonb;
-  v_habits jsonb;
   v_signups numeric;
   v_top jsonb;
   v_csp jsonb;
@@ -1560,18 +1559,6 @@ begin
          v_reasons || coalesce(array_agg(a.key), '{}')
     into v_alerts, v_reasons
   from ops.alerts a where a.closed_at is null;
-
-  if to_regprocedure('public.habit_ops_status()') is not null then
-    begin
-      execute 'select to_jsonb(public.habit_ops_status())' into v_habits;
-      if jsonb_typeof(v_habits->'reasons') = 'array' then
-        v_reasons := v_reasons || array(select jsonb_array_elements_text(v_habits->'reasons'));
-      end if;
-    exception when others then
-      v_habits := jsonb_build_object('error', true);
-      v_reasons := v_reasons || 'habits_status_failed'::text;
-    end;
-  end if;
 
   v_signups := ops.try_number($q$select count(*) from auth.users where created_at > now() - interval '24 hours'$q$);
 
@@ -1606,7 +1593,6 @@ begin
     'open_alerts', v_alerts,
     'top_errors', v_top,
     'csp_by_directive', v_csp,
-    'habits', v_habits,
     'reasons', to_jsonb(array(select distinct r from unnest(v_reasons) r order by r))
   );
 end $$;
