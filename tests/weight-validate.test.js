@@ -128,8 +128,11 @@ console.log("7. Every weight and goal input takes a decimal comma: text inputs r
   ok(C.weightRange("lb") === "Enter a weight between 44 and 1,499 lb." && C.weightRange("kg") === "Enter a weight between 20 and 700 kg.", "range words per unit");
   ok(V.BOUNDS.lb.min === 44 && Math.floor(V.BOUNDS.lb.max) === 1499 && V.BOUNDS.kg.min === 20 && V.BOUNDS.kg.max === 700 && V.validWeight(44, "lb") && !V.validWeight(43.9, "lb") && V.validWeight(1499.9, "lb") && !V.validWeight(1499.96, "lb") && V.validWeight(20, "kg") && V.validWeight(700, "kg") && !V.validWeight(700.1, "kg"),
     "the range words match validWeight's bounds (44-1,499.9 lb, 20-700 kg)");
-  ok(C.plausJump("20.0 lb", "200.0 lb", true) === "That’s 20.0 lb above your trend (200.0 lb). Save anyway?" && C.plausUnit("90.7 kg") === "Did you mean 90.7 kg?" && C.useUnit("kg") === "Use kg" && C.saveAnyway === "Save anyway",
-    "plausibility words (plan wording)");
+  // PENDING (A7 batch 3): the plausibility prompt's words and screens wait for Tony; plausible() above stays
+  ok(["plausJump", "plausUnit", "useUnit", "saveAnyway", "importCheck", "editNewDate", "loadFailed", "tryAgain"].every((k) => !(k in C)),
+    "PENDING A7-b3: no plausibility, edit-date hint or load-failure words in weight-copy.js (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (stale-entry check)");
+  ok(!/\.plausible\(|plausJump|saveAnyway|editNewDate|loadFailed/.test(src["members.js"] + src["weight-tracker.js"]),
+    "PENDING A7-b3: neither the sheet nor the tracker calls plausible() or shows those words (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (stale-entry check)");
 }
 
 console.log("W3. The charts' summaries (plan wording) and no dead prediction tabs");
@@ -139,7 +142,8 @@ console.log("W3. The charts' summaries (plan wording) and no dead prediction tab
   const C = win.BM_WEIGHT_COPY;
   ok(C.chartSummary(30, "207.1", "205.0", "lb", "down 2.1 lb", "205.6 lb", "Dec 18") === "Weight trend, last 30 days: 207.1 to 205.0 lb, down 2.1 lb. Latest weigh-in 205.6 lb on Dec 18.", "chartSummary: the plan's example");
   ok(C.predictSummary("−0.6 lb", "204.4 lb", "202.4 lb") === "At −0.6 lb a week: 204.4 lb in 7 days, 202.4 lb in 30 days.", "predictSummary: the plan's example");
-  ok(C.seeAllWeighins === "See all weigh-ins" && /^Example\b/.test(C.exampleSummary("x")), "'See all weigh-ins', and the example's summary starts with 'Example'");
+  ok(C.seeAllWeighins === "See all weigh-ins", "'See all weigh-ins'");
+  ok(!("exampleSummary" in C), "PENDING A7-b3: no 'Example chart, not your data.' summary prefix (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (stale-entry check)");
   // the predictions box once had Current / Overall tabs; no markup renders them, so neither the CSS nor a handler stays
   const css = fs.readdirSync(path.join(__dirname, "..", "assets", "css")).map((f) => read("css/" + f)).join("\n");
   ok(!/wt-predtabs/.test(css) && !/wt-predtabs|dataset\.pred\b/.test(read("js/weight-tracker.js")), "no .wt-predtabs rule in assets/css and no data-pred handler in weight-tracker.js");
@@ -150,12 +154,12 @@ console.log("W6. Without an account: the copy (plan wording), local saves that k
   const read = (f) => fs.readFileSync(path.join(__dirname, "..", "assets", f), "utf8");
   const win = {}; new Function("window", read("js/weight-copy.js"))(win);
   const C = win.BM_WEIGHT_COPY;
-  ok(C.landCtaNoteFree === "Free · Sign in to keep it on every device" && !/account required|google/i.test(C.landCtaNoteFree), "the CTA note: 'Free · Sign in to keep it on every device' (no 'account required', no sign-in method)");
-  ok(C.tryLocal === "Or try it on this device first", "the try-it link: 'Or try it on this device first'");
-  ok(C.storageRisk + " " + C.storageRiskSignIn + C.storageRiskOr + C.storageRiskExport + C.storageRiskEnd ===
-    "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit). Sign in to keep it, or export a CSV.", "the storage warning's parts read as the plan's sentence");
   const wt = read("js/weight-tracker.js"), ws = read("js/weight-store.js");
-  ok(!/Free account required|Sign in with Google/.test(wt), "weight-tracker.js no longer says 'Free account required' or 'Sign in with Google'");
+  // PENDING (A7 batch 3): the new CTA note, the try-it link and the storage warning wait for Tony
+  ok(["landCtaNoteFree", "tryLocal", "storageRisk", "storageRiskSignIn", "storageRiskOr", "storageRiskExport", "storageRiskEnd"].every((k) => !(k in C)) && !/try-local|bm\.wtLocal/.test(wt),
+    "PENDING A7-b3: no new CTA note, try-it link or storage warning (on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3) (stale-entry check)");
+  ok(C.savedLocalSignIn === "Saved on this device only." && C.signInToKeep === "Sign in to keep it." && /Free account required · /.test(wt),
+    "the earlier words stay: 'Saved on this device only. Sign in to keep it.' and 'Free account required · …'");
   const listeners = (src) => (src.match(/addEventListener\(\s*["']storage["']/g) || []).length;
   ok(listeners(ws) === 1 && listeners(wt) === 0 && /S\.onChange\s*=/.test(wt), "one storage listener, in weight-store.js; weight-tracker.js sets S.onChange (" + listeners(ws) + " + " + listeners(wt) + ")");
 
