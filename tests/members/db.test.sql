@@ -138,11 +138,11 @@ set role authenticated;
 select as_user('cccccccc-0000-0000-0000-000000000003');
 select t_err(t_nm_write(t, 'cccccccc-0000-0000-0000-000000000003'), 'non-member with consent rows: ' || t || ' is refused by row-level security, not consent_required', 'row-level security')
   from t_nm order by ord;
-select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member with consent rows: habits refused by the Habits allowlist, not consent_required', 'not an approved tester');
+select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member with consent rows: habits refused by the Habits allowlist, not consent_required', '^habits unavailable$');
 select as_user('ffffffff-0000-0000-0000-000000000006');
 select t_err(t_nm_write(t, 'ffffffff-0000-0000-0000-000000000006'), 'non-member without consent rows: ' || t || ' is refused by row-level security, not consent_required', 'row-level security')
   from t_nm order by ord;
-select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member without consent rows: habits refused by the Habits allowlist, not consent_required', 'not an approved tester');
+select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member without consent rows: habits refused by the Habits allowlist, not consent_required', '^habits unavailable$');
 select t_err($q$ select save_progress_photo('2026-11-02', 'front', 'ffffffff-0000-0000-0000-000000000006/a.jpg', 'ffffffff-0000-0000-0000-000000000006/a_t.jpg', 9, 9, 'upload', null) $q$,
   'non-member without consent rows: save_progress_photo is refused by row-level security', 'row-level security');
 reset role; select as_user(null);
