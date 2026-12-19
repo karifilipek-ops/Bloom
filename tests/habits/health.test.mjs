@@ -135,5 +135,24 @@ console.log("5. nothing private in any body");
   ok(!/Drink water|habit:/i.test(all) && !all.includes("debug"), "no habit name; unknown status fields dropped");
 }
 
+console.log("6. docs/ops.md matches the code");
+{
+  const fs = await import("node:fs");
+  const root = new URL("../../", import.meta.url);
+  const doc = fs.readFileSync(new URL("docs/ops.md", root), "utf8");
+  const sec = doc.split(/^## Habits$/m)[1] || "";
+  ok(sec.length > 0, "docs/ops.md has a '## Habits' section");
+  const sql = fs.readFileSync(new URL("supabase/migrations/20261220000900_habits_ops.sql", root), "utf8");
+  const mod = fs.readFileSync(new URL("api/_lib/habits-health.mjs", root), "utf8");
+  const reasons = new Set([...sql.matchAll(/array_append\(reasons, '([a-z_]+)'\)/g)].map((m) => m[1]));
+  for (const m of mod.matchAll(/fail\("([a-z_]+)"\)/g)) reasons.add(m[1]);
+  ok(reasons.size >= 9, "reasons collected from the SQL and the module (" + [...reasons].join(", ") + ")");
+  const missing = [...reasons].filter((r) => !new RegExp("^\\| `" + r + "`", "m").test(sec));
+  ok(missing.length === 0, "every reason has a row in the thresholds table" + (missing.length ? " (missing: " + missing.join(", ") + ")" : ""));
+  ok(sec.includes("ibuoklisbfeomrtjedui") && /`habits\.environment` \| `production`/.test(sec), "production projectRef and environment are documented");
+  ok(sec.includes("supabase/ops/ops_cron_enable.sql") && sec.includes("simulate = true") && sec.includes("disabled_reason = 'push_off'"), "runbook: cleanup schedule file, alert test, push one-off step");
+  ok(/260 KB/.test(sec) && /pending H3 client work/.test(sec), "egress budget line (measurement pending H3)");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail || !pass ? 1 : 0);
