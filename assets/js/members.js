@@ -377,7 +377,7 @@
         b.disabled = true;
         if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
         S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
-          function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+          function (e) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: e && e.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
       }
     });
     f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
@@ -394,7 +394,8 @@
       S.upsert(entry).then(function (saved) {
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
-      }, function () {
+      }, function (e) {
+        window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code });
         busy = false; btn.disabled = false;
         err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
         btn.textContent = "Try again";

@@ -88,7 +88,7 @@
         if (!x.sub) return done("no_subscription");
         if (x.st.here === "connected") return done("connected");
         // granted + live subscription, but the server has none, an old one, or an expired one: save it again
-        return save(x.sub).then(function () { return done("connected"); }, function (e) { return done("save_failed", { error: e }); });
+        return save(x.sub).then(function () { return done("connected"); }, function (e) { window.BMReport && window.BMReport("push_device", { stage: "resave", status: e && e.status }); return done("save_failed", { error: e }); });
       });
     }).catch(function (e) { return done(e && e.offline ? "offline" : "save_failed", { error: e }); });
   }
@@ -111,7 +111,7 @@
         });
       }).then(function (sub) {
         return save(sub).then(function () { last = Object.assign({}, last, { state: "connected" }); return last; },
-          function (e) { last = Object.assign({}, last, { state: "save_failed", error: e }); return last; });
+          function (e) { window.BMReport && window.BMReport("push_device", { stage: "register", status: e && e.status }); last = Object.assign({}, last, { state: "save_failed", error: e }); return last; });
       });
     });
   }

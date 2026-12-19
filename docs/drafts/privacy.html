@@ -12,6 +12,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>(function(h){h.classList.add("loading");window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
@@ -103,7 +104,7 @@
         <li data-inv="reminder-content">Reminders are encrypted for your device before they're sent, so the push services (Apple, Google, Mozilla or Microsoft) see delivery details but not what the reminder says. If you turn on &ldquo;show names on Lock Screen&rdquo;, the habit's name appears on your Lock Screen; otherwise the reminder doesn&rsquo;t name it.</li>
       </ul>
 
-      <p><strong>Error reports.</strong> TONY: add one sentence here when error reporting ships (what a report contains and that it's kept 30 days). Not in the site yet.</p>
+      <p data-inv="error-reports"><strong>Error reports.</strong> If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.</p>
 
       <p data-inv="supplement-check-submissions"><strong>Supplement Check.</strong> If you send &ldquo;Can&rsquo;t find your supplement?&rdquo; or &ldquo;Report a problem&rdquo;, we receive the brand, product, barcode, any links and your email address if you add one. It's saved as a private issue on GitHub for us to review. Your IP address is only used, scrambled, to stop spam, and isn&rsquo;t stored. <span data-inv="nih-label-lookup">When you open a product, your browser asks the NIH label database for that label directly.</span></p>
 

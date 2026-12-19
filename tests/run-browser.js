@@ -5,7 +5,7 @@
 // Env: PORT (default 8765) is where the repo is served; each suite gets BASE=http://localhost:$PORT.
 //
 // Before running, it checks that every tests/**/*.browser.js file and tests/habits/browser.test.js is in exactly one
-// shard, and that every registered file exists (a suite on the expected-fail list may not exist yet). Any problem
+// shard (NOT_SHARDED lists the exceptions), and that every registered file exists (a suite on the expected-fail list may not exist yet). Any problem
 // exits 1 and names the file. If node_modules/playwright, axe-core or posthog-js is missing it runs
 // `npm ci --no-audit --no-fund` first; it never installs browsers.
 //
@@ -25,12 +25,14 @@ const SHARDS = {
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
-  launch: ["tests/analytics-scope.browser.js"],
+  launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
 };
 const MAY_BE_EMPTY = new Set(["launch"]);
+// Browser suites deliberately in no shard: the live smoke test talks to the real site (package.json "test:live").
+const NOT_SHARDED = new Set(["tests/live-smoke.browser.js"]);
 
 // --- self-check: every browser suite in exactly one shard, every registered suite present ---
 function walk(dir, out) {
@@ -47,7 +49,7 @@ function selfCheck() {
   const where = {};
   for (const [shard, files] of Object.entries(SHARDS)) for (const f of files) (where[f] = where[f] || []).push(shard);
   for (const f of browserFiles) {
-    if (!where[f]) problems.push(`orphan: ${f} is in no shard (add it to one shard in tests/run-browser.js)`);
+    if (!where[f] && !NOT_SHARDED.has(f)) problems.push(`orphan: ${f} is in no shard (add it to one shard in tests/run-browser.js)`);
   }
   for (const [f, shards] of Object.entries(where)) {
     if (shards.length > 1) problems.push(`duplicate: ${f} is in more than one shard (${shards.join(", ")})`);

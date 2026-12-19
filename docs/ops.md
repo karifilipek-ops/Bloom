@@ -1,0 +1,239 @@
+# Bodymath ops: monitoring, alerts and first steps
+
+This is the one ops document (X4). It covers error reports, health checks, scheduled jobs, the alerts they raise, and what to do about each one. The launch runbook (`docs/launch-runbook.md`) links here and doesn't repeat it. `docs/` is never deployed (`.vercelignore`), and the live smoke test checks that https://www.bodymath.io/docs/ops.md returns 404.
+
+## 1. The monitoring decision (D7)
+
+- **Choice: A**, recorded 2026-12-18 (DECISIONS-AND-APPROVALS D7). Self-hosted, with no new vendor and no cost. Browser error reports and CSP reports go to Vercel functions, which store them in a Supabase `ops` schema. pg_cron runs stale checks, `/api/health` reports status, and a GitHub Actions watch (`.github/workflows/ops-watch.yml`) opens and closes `incident` issues. GitHub emails those issues to Tony.
+- **Uptime monitor: yes.** A free UptimeRobot or Better Stack account checks every 5 minutes and emails Tony. The URLs are in section 9.
+- Related decisions: **D10 = A** (Track A: Habits launches on production without push, so production has no `habits-dispatch` job and no dispatch heartbeat). **D21 = A** (PostHog never loads on the health pages). **D22 = A** (PostHog is cookieless). Errors never go to PostHog: there is no `$exception` capture, and the PostHog alerts in S27 are an optional extra on non-health pages.
+
+## 2. How it fits together
+
+| Piece | What it does |
+|---|---|
+| `assets/js/monitor.js` | The first script in every page's `<head>`, and not affected by `?notrack`. It reports uncaught errors, unhandled rejections and CSP violations seen in the page, plus `window.BMReport(kind, detail)` calls from known failure points, to `POST /api/monitor/report`. Reports are scrubbed in the browser: the message is cut to 200 characters, emails become `[email]`, digit runs longer than 6 become `[n]`, and paths lose their query and hash. No user id, input values or habit names are sent. It sends at most 5 reports per page load. |
+| `POST /api/monitor/report` | Checks the origin, size and type, adds `release` (the short commit) and `env` (`VERCEL_ENV`), and calls `public.ops_report`. Always answers 204. |
+| `POST /api/monitor/csp` | Takes browser CSP reports (`application/csp-report` or `application/reports+json`) and stores them as `kind = 'csp'`, with the directive and the blocked origin only. Always answers 204. |
+| `ops.client_errors` | One row per fingerprint, with `count`, `first_seen` and `last_seen`. Rows are kept for 30 days. |
+| `ops.heartbeats` | `dispatch` is written by `/api/habits/dispatch` after its secret check (ok, skipped or fail). A failed run's `detail.reason` is `claim failed` (the claim call failed) or `send_failures` (reminders were claimed but every send failed and none went out); a run that keeps failing leaves `last_ok_at` behind, so `dispatch_stale` opens. Unauthenticated calls only count into `ops.unauth_hits`, so they can't fake or hide an alert. |
+| `ops.ops_check()` | pg_cron job `ops-check`, every 5 minutes. It opens and closes rows in `ops.alerts` (section 4). |
+| `ops.ops_retention()` | pg_cron job `ops-retention`, at 03:41 UTC daily. It deletes client errors older than 30 days, unauth hits older than 7 days and closed alerts older than 90 days. |
+| `GET /api/health` | The only health endpoint. Without a secret it returns `{ok}` only (200 or 503). With `Authorization: Bearer <OPS_HEALTH_SECRET>` it returns the `public.ops_health()` detail plus `projectRef`. `?simulate=fail` returns 503 and changes nothing. There is no `/api/habits/health` and no `HABITS_HEALTH_SECRET`. |
+| `ops-watch.yml` | Runs the checks every 15 minutes for `production` and `staging`, posts the digest daily at 14:37 UTC, and runs the live smoke test after Production deploys (section 6). |
+
+The four HTTP entry points (`public.ops_report`, `ops_heartbeat`, `ops_unauth_hit`, `ops_health`) are security definer functions with `search_path ''` that only `service_role` can execute. The `ops` schema is never exposed through the Data API (exposed schemas: `public` only).
+
+## 3. Who gets emails (S24)
+
+- **Incident and digest issues:** everyone watching the repo with Watch > Custom > **Issues** (or All activity). That means Tony. GitHub emails each new `incident` issue, each comment on it (posted only when the set of failing checks changes) and the `recovered` comment. The S31 drill (or the S26 `simulate` run) is how we check the email arrives.
+- **Uptime monitor:** whoever the UptimeRobot or Better Stack account emails (Tony).
+- **Supabase:** organisation billing and usage emails, with the Spend Cap on (Tony turns these on).
+- **Vercel:** Spend Management alerts at 50, 80 and 100%, if the account is on Pro (Tony).
+- **Vercel plan (S19):** `<plan name, whether it allows commercial use, and the date checked>`. Deployment-failure notifications on: `<yes/no and date>`.
+
+## 4. Alert keys (`ops.alerts`, opened and closed by `ops.ops_check()`)
+
+An open alert makes `/api/health` answer `ok: false`, so ops-watch opens an incident for that target. The alert closes by itself on the next `ops-check` run after the condition clears, and the issue closes on the next ops-watch run after that (allow up to about 20 minutes).
+
+| Key | Opened when | Meaning | First steps |
+|---|---|---|---|
+| `dispatch_stale` | The `dispatch` heartbeat is more than 5 minutes old **while a `habits-dispatch` cron job is active**. It is skipped where there is no such job: production on Track A. | Reminders aren't being sent. The scheduler isn't calling `/api/habits/dispatch`, or every call fails before the heartbeat. | 1) `select jobname, active from cron.job;` 2) `select status_code, created from net._http_response order by created desc limit 10;` (401: the `habits_dispatch_secret` Vault secret and `HABITS_DISPATCH_SECRET` differ; 404 or 0: the `habits_dispatch_url` Vault secret is wrong; 401 from Vercel: the bypass secret). 3) `select * from ops.heartbeats;` 4) If it can't be fixed quickly, stop reminders (section 5). |
+| `backlog` | More than 50 dispatch rows are pending and over 10 minutes overdue. | The sender can't keep up, or claims are failing. | Check the dispatch heartbeat `detail` (counts and reason) and the Vercel function logs for `/api/habits/dispatch`. If sends are failing, see `failed_sends`. |
+| `failed_sends` | More than 20 failed sends in the last hour. | The push service is rejecting sends: expired subscriptions, wrong VAPID keys, or a push service outage. | Look at the heartbeat `detail` and the Vercel logs. If the VAPID keys changed, devices must re-subscribe. If the cause is unclear, stop reminders (section 5). |
+| `error_spike` | At least `c_spike_floor` (20) client errors in the last hour **and** more than 10 times the 7-day hourly median. | Something in the site is breaking for visitors, often right after a deploy. It can also be caused by forged reports: `/api/monitor/report` is public, so anyone can send fake ones. Neither the floor nor the rate limits stop that (see the floor below). | **Look at the fingerprints before rolling back.** Read `ops.client_errors` (section 7): real breakage shows a few messages from real pages, spread over browsers, with the `release` of the latest deploy. Many distinct or nonsense messages, one browser family, or paths that don't exist point to forged reports: don't roll back for those. If the new fingerprints are real and started with the latest deploy, use Vercel Instant Rollback (section 5), then fix forward. |
+
+### The `error_spike` floor (`c_spike_floor`)
+
+- **What it is:** `c_spike_floor constant integer := 20;`, declared at the top of `ops.ops_signals()` in `supabase/migrations/20261220000100_ops.sql` (`ops.ops_check()` reads its signals from that function). `error_spike` needs at least `c_spike_floor` (20) errors in the last hour **and** more than 10 times the 7-day hourly median, so with a busier baseline the 10x rule is what decides (a median of 20 needs 201).
+- **Why 20:** it is noise control for when the 7-day median is 0, as it usually is on a small site. `monitor.js` sends at most 5 reports per page load, so 20 in an hour means at least four separate broken page loads. That is a real break, even at night.
+- **It is not a defence against forged reports.** Anyone can post to `/api/monitor/report`, and forged reports can pass any floor. Check the fingerprints before acting (the `error_spike` row above).
+- **How to change it:** before launch (the migration is not applied anywhere yet), edit the constant in the migration, then run `node tools/build-staging-setup.mjs` and `node tools/build-staging-setup.mjs --check`, and update the `(d)` cases in `tests/ops/db.test.sql` and this section (`tests/ops/config.test.js` checks that this page names the migration's value). After launch, never edit an applied migration: add a follow-up migration that runs `create or replace function ops.ops_signals()` with the whole function copied from the latest version and the new value, and update this section in the same PR.
+
+## 5. First steps that apply to many alerts
+
+- **Roll back the site (Vercel Instant Rollback).** Vercel > the project > Deployments > the previous Production deployment that was healthy > the three-dot menu > **Instant Rollback**. It takes effect within a minute and needs no build. Accounts go back to the earlier state with it. Afterwards, fix forward on a branch. Database migrations stay: they only add things, and we never drop tables that hold user data.
+- **Stop Habits reminders.** In the SQL editor of the affected project, run `select cron.unschedule('habits-dispatch');`. Then, in Vercel > Settings > Environment Variables, remove `HABITS_DISPATCH_ENABLED` (Production, or Preview for staging) and redeploy, because env changes apply only to new deployments. The variable is named `HABITS_DISPATCH_ENABLED`; there is no `DISPATCH_ENABLED`. To restart reminders, run `supabase/ops/scheduler_enable.sql` (staging always; production only with D10 = B) and set the variable back to `1`.
+- **Stop the ops jobs** (only if they misbehave themselves): `supabase/ops/ops_cron_disable.sql`. See section 8.
+- **Triggers for a rollback** (from the runbook): sign-in fails for more than 5 minutes, client errors pass 10 times the 7-day hourly baseline (`error_spike`, at least `c_spike_floor` = 20 in an hour, after checking the fingerprints are real), or a data-isolation bug is suspected.
+
+## 6. Health reasons and ops-watch checks
+
+### `/api/health` reasons
+
+`ok` is false whenever `reasons` is not empty. The detail view (with the bearer) lists them.
+
+| Reason | Meaning | First steps |
+|---|---|---|
+| `environment_unmarked` | `bm_private.environment` has no row, so the database doesn't say whether it is production or staging. | Production: run the Phase 3 marker step from the runbook. Staging: run the S9a marker SQL. Never mark a database you aren't sure about. |
+| `config` | The function's project settings are missing or inconsistent: the project URL doesn't parse (`projectRef` is null), or two env names for the same value differ (for example `SUPABASE_URL` and `HABITS_SUPABASE_URL`). | Check the Vercel env vars for that environment against the C13 list in the runbook, then redeploy. |
+| `database` | `/api/health` could not read `public.ops_health()`: the database call failed (project down, wrong secret key, or the ops migration is missing). | Open the Supabase dashboard for that project and check its status. Then check `SUPABASE_SECRET_KEY` in Vercel for that environment, and that `select public.ops_health();` runs in the SQL editor. |
+| `habits_unavailable` | Habits' health module (`api/_lib/habits-health.mjs`) is installed but its check threw, so the `habits` section of the detail is `{"error": true}`. `public.ops_health()` itself is ops only and never reads Habits. | Read the Vercel function logs for `/api/health`, then run `select public.habit_ops_status();` in the SQL editor. Usually a Habits migration was applied only in part: re-run the missing one. |
+| `simulated` | The call used `?simulate=fail`. Nothing is wrong: this tests the alert path. | None. Run ops-watch again with `simulate = false`. |
+| an alert key | An open `ops.alerts` row (section 4). | See section 4. |
+| `backlog` (Habits) | H11's Habits status: too many overdue pending reminders while push is on. | As for the `backlog` alert. |
+| `failures` (Habits) | H11: too many failed sends recently. | As for `failed_sends`. |
+| `dispatch` (Habits) | H11: push is on but the dispatcher hasn't run recently. | As for `dispatch_stale`. |
+| `cleanup` (Habits) | H11: `habit_cleanup()` last ran more than 26 hours ago. | `select * from cron.job_run_details where jobid = (select jobid from cron.job where jobname = 'habits-cleanup') order by start_time desc limit 5;` If it errored, read the message. If the job is missing, re-run `ops_cron_enable.sql`. |
+| `cleanup_not_scheduled` (Habits) | There is no `habits-cleanup` cron job. | Run `supabase/ops/ops_cron_enable.sql` (after the Habits migrations, so `habit_cleanup()` exists). |
+| `receipts` (Habits) | H11's check on reminder send records failed. | Read the `habits` section of the detail JSON for the counts, then the dispatch logs. |
+
+### ops-watch checks (one incident issue per target)
+
+Issues are labelled `incident` plus `production`, `staging` or `smoke`, and titled `Bodymath <target> incident: <checks>`.
+
+| Check | What failed | First steps |
+|---|---|---|
+| `home` | `https://<host>/` didn't answer 200 with "bodymath" in the page. | Check the Vercel status page and the latest deployment. Roll back if the latest deploy broke it. |
+| `calculator` | `/protein-calculator-1/` didn't answer 200. | As above. |
+| `health` | `/api/health` wasn't 200 with `ok: true`, or its `environment` didn't match the target. The issue lists the reasons. | Sections 4 and 6. |
+| `supabase` | The Supabase auth health URL (with `?apikey=`) didn't answer 200, or staging's `/api/habits/env` didn't give the URL and key. | Check status.supabase.com and the project's dashboard (paused? over quota?). |
+| live smoke (`smoke` label) | `node tests/live-smoke.browser.js` failed after a Production deploy or a manual run. The run log names each failing assertion. | Usually the deploy itself: roll back, then fix forward. |
+
+Settings it reads:
+
+- **Secrets:** `OPS_HEALTH_SECRET` (production) and `OPS_STAGING_HEALTH_SECRET` (staging), two different values; `OPS_STAGING_URL` (the staging host); and `VERCEL_BYPASS_SECRET` only if Deployment Protection is on. With `OPS_STAGING_URL` unset, the staging job is skipped cleanly and never opens an incident.
+- **Repository variable `OPS_PRODUCTION_LIVE`:** before launch, a failing production `/api/health` is shown in the run summary but is **not an incident**, because the production env doesn't exist yet. Set it to `true` (Settings > Secrets and variables > Actions > Variables) in runbook Phase 8, right after the launch. The same variable switches the live smoke test to post-launch mode (`LIVE_LAUNCHED=1`).
+- **Repository variable `LIVE_EXPECT_HEADERS`:** set it to `1` once the X5 security headers are live on production. The live smoke test then also asserts X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy and the CSP-Report-Only header. Before that, it checks HSTS only, which is all today's live site sends.
+- **Repository variable `LIVE_EXPECT_HOTFIX`:** set it to `1` once the X1 accounts-switch hotfix (`claude/hotfix-accounts-switch`) is deployed to production. Before launch, the live smoke test then also checks that `?accounts=1` and a stale `bm.accounts` value keep accounts off on bodymath.io and the vercel.app alias. Before that, it checks a plain visit only.
+- **Manual inputs** (Actions > ops-watch > Run workflow): `digest` (post the digest now), `simulate` (production `/api/health?simulate=fail`, which always counts, even before launch), and `smoke` (run the live smoke test).
+
+## 7. Reading `ops.client_errors`
+
+In the Supabase SQL editor of the project (staging or production):
+
+```sql
+-- what is happening now (last hour), newest first
+select kind, message, source, line, path, area, release, env, ua_family, count, first_seen, last_seen
+from ops.client_errors
+where last_seen > now() - interval '1 hour'
+order by last_seen desc
+limit 50;
+
+-- top fingerprints in the last 24 hours, and which release brought them
+select fingerprint, kind, left(message, 120) as message, path, release, count, first_seen
+from ops.client_errors
+where last_seen > now() - interval '24 hours'
+order by count desc
+limit 20;
+
+-- errors that first appeared with a given release (short commit sha)
+select kind, message, path, count from ops.client_errors where release = '<sha7>' order by count desc;
+
+-- open alerts
+select id, key, opened_at, detail from ops.alerts where closed_at is null order by opened_at;
+```
+
+`count` adds up repeats of one fingerprint (kind + message + source + line). `area` is the first path segment, and `signed_in` is only ever a yes/no. Rows never hold a user id, an email address or anything a visitor typed.
+
+### Script loads and how their failures are reported
+
+`monitor.js` reports a same-site `<script>` that fails to load only when nothing handles the failure. A script element with its own `onerror` is ignored, so every **required** load with its own handler must call `window.BMReport && window.BMReport('<name>', { stage: 'load' })` in it. `tests/monitor.browser.js` (8b) checks `auth_library` and the silent optional `/api/habits/env`.
+
+| Script | Loaded by | Own `onerror` | Required? | How a failure is reported |
+|---|---|---|---|---|
+| Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
+| `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
+| `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
+| Google One Tap (`accounts.google.com/gsi/client`) | `auth.js:679` `oneTap()` | yes | optional (the normal Google button still works) | none |
+| `/api/habits/env` | `layout.js:84` | yes (`env.onerror = loadAuth`) | optional (no staging database on this host) | none |
+| `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
+| PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
+| Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
+
+The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is not reported.
+
+## 8. The ops cron jobs (`supabase/ops/`)
+
+No migration schedules anything. Jobs are created only by these scripts, which you run in the SQL editor:
+
+- `supabase/ops/ops_cron_enable.sql`: runs only on a database marked `production` or `staging`, and needs pg_cron only (no Vault, no push). It schedules `ops-check` (`*/5 * * * *`), `ops-retention` (`41 3 * * *`) and, once `habit_cleanup()` exists, `habits-cleanup` (`17 4 * * *`). Before that it prints a notice: re-run it after the Habits migrations. Without pg_cron it stops with "pg_cron is required: enable it in Database -> Extensions, then re-run" and changes nothing. Running it again is safe.
+- `supabase/ops/ops_cron_disable.sql`: unschedules all three.
+- `supabase/ops/scheduler_enable.sql` / `scheduler_disable.sql`: `habits-dispatch` only (`* * * * *`; needs pg_cron, pg_net and the three Vault secrets). Run on staging always, and on production only with D10 = B.
+
+Expected `select jobname from cron.job order by 1;` (C7):
+
+| Environment | Track A (D10 = A, chosen) | Track B (D10 = B) |
+|---|---|---|
+| Production | habits-cleanup, ops-check, ops-retention | habits-cleanup, habits-dispatch, ops-check, ops-retention |
+| Staging | habits-cleanup, habits-dispatch, ops-check, ops-retention, photos-sweep | the same |
+
+Recorded output (filled in when each is run):
+
+- Staging (S9c): `<paste the jobname list and the date here>`
+- Production (runbook Phase 6): `<paste the jobname list and the date here>`
+
+## 9. Uptime monitor (S26)
+
+Free UptimeRobot or Better Stack, checking every 5 minutes and emailing Tony:
+
+1. `https://www.bodymath.io/`
+2. `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/health?apikey=sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD`. The key is the publishable key that is already public in `assets/js/auth.js` (`SUPABASE_KEY`); if that file's key ever changes, update this monitor. Without `?apikey=` the gateway answers 401 and the monitor always reads Down. The query form needs no custom header, which free plans can't send.
+3. After launch: `https://www.bodymath.io/api/health` (no header needed: 200 when healthy, 503 when not).
+
+The authenticated health check (with the secret) is run by ops-watch, not by the free monitor.
+
+Alert test: point monitor 3 at `https://www.bodymath.io/api/health?simulate=fail` for one check. An alert email should arrive within 10 minutes; then switch it back. Also, even with no uptime monitor: Actions > ops-watch > Run workflow with `simulate = true` should email an `incident` issue within 10 minutes, and a second run with `simulate = false` closes it with "recovered".
+
+Pass (S26): monitors 1 and 2 (and 3 after launch) show Up with HTTP 200 continuously for 24 hours (screenshots), a paused-monitor test notification reaches Tony, and the simulate test above works.
+
+## 10. Silencing a known issue
+
+There is no mute switch: a real failure keeps its issue open until it recovers. To keep the noise down:
+
+- **Leave the incident issue open while you work on it.** ops-watch comments only when the set of failing checks changes, so a known, ongoing incident doesn't email every 15 minutes. If you close it by hand while the check still fails, the next run opens a new issue.
+- **Mute one issue's emails:** on the issue, click Unsubscribe. New incidents still email.
+- **Pause the whole watch** (for example, during planned maintenance): Actions > ops-watch > the three-dot menu > **Disable workflow**. Enable it again afterwards. While it is disabled, nothing is watched.
+- **Pause only the database checks:** `select cron.alter_job(jobid, active := false) from cron.job where jobname = 'ops-check';` (use `active := true` to resume). Retention and Habits cleanup keep running. An alert that is already open stays open until `ops-check` runs again.
+- **A known noisy client error** (for example, a browser extension's error): its fingerprint only affects `error_spike` through the hourly count. Fix the cause or filter it in `monitor.js` in a normal PR. Don't delete rows to hide a spike: the evidence is what the rollback rule relies on.
+
+## 11. CSP promotion query (14 days, X5 / L17)
+
+The site-wide CSP stays Report-Only until 14 clean days have passed. A day is clean when no unexpected CSP report arrived on production. Run this on production:
+
+```sql
+select message as directive_and_blocked_origin, sum(count) as reports, min(first_seen) as first_seen, max(last_seen) as last_seen
+from ops.client_errors
+where kind = 'csp' and env = 'production' and last_seen > now() - interval '14 days'
+group by 1
+order by reports desc;
+```
+
+The policy may be promoted to enforced (the `claude/csp-enforce` PR, L17) only when this returns no rows, or only rows you have checked and recorded as browser-extension noise (with the reason) in the PR. Any other row means the policy is missing a source: add the source to the Report-Only policy, deploy, and start the 14 days again.
+
+## 12. Staging alarm drill (S31: a Tony step)
+
+Run this after S9c (staging set up, including `ops_cron_enable.sql`), S23 (secrets), S24 (watching Issues) and L4 (ops-watch on main).
+
+1. In the **staging** Supabase project: Project Settings > Vault > the secret `habits_dispatch_url`. Copy its current value into a private note, then edit it to an invalid address (add `-broken` to the end) and save.
+2. Wait. Within 5 minutes the scheduler's calls fail, so the `dispatch` heartbeat goes stale. Within 10 minutes `ops-check` opens `dispatch_stale`, and staging `/api/health` answers 503.
+3. **Pass 1:** within 30 minutes, GitHub opens an issue titled `Bodymath staging incident: health`, labelled `incident` and `staging`, and its email reaches you. Fail: no issue after 30 minutes. In that case, send the session the latest ops-watch run link for staging.
+4. Put the real value back in `habits_dispatch_url` (from your note) and save.
+5. **Pass 2:** within 30 minutes the issue gets a `recovered` comment and is closed. Fail: still open after 30 minutes.
+6. Send the session both run links (the one that opened the issue and the one that closed it), so they can be recorded here:
+   - Run that opened the incident: `<run link>`
+   - Run that closed it: `<run link>`
+
+## 13. Evidence (filled in as each is done)
+
+- Staging error capture (A criterion): an error thrown on a staging page appears in staging `ops.client_errors` within 60 seconds, scrubbed, with `release` and `env` set. Screenshot of the SQL result from section 7: `<screenshot link>`
+- Digest from a scheduled 14:37 UTC run (A criterion): `<link to the digest comment on the pinned 'Ops digest' issue>`
+- Cron job lists: section 8.
+- Drill run links: section 12.
+
+## 14. Privacy page sentence (owned by X6)
+
+The privacy page belongs to X6 (C34). X4 supplies this sentence for X6 to place on `/privacy/`, and nothing here changes that page:
+
+> If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.
+
+The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="error-reports"`), awaiting Tony's sign-off, and `docs/data-inventory.md` has the matching "Error reports" row. The live `/privacy/` page does not have it yet.
+
+**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical error report"` must print 1 or more.
+
+## 15. Habits operations (H11)
+
+- Production follows Track A (D10 = A): Habits runs without push, so there is no `habits-dispatch` job, no dispatch heartbeat and no `dispatch_stale` check. `habits-cleanup` still runs daily, scheduled by `ops_cron_enable.sql`.
+- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm.
+- The `habits` section of the `/api/health` detail comes from Habits' own module, `api/_lib/habits-health.mjs` (`habitsHealth(cfg)` returns `{reasons, habits}`), which `api/health.mjs` loads when it exists; its reasons join the top-level `reasons`, and `habits.projectRef` is set by that module (the top-level `projectRef` is always computed by `api/health.mjs`). Without the module there is no `habits` key. `public.ops_health()` is ops only. Habits documents its own reasons in this section.
+- Switching on push for production later (D10 = B) is a runbook step: H5's device reset, Vault secrets, `scheduler_enable.sql`, `HABITS_DISPATCH_ENABLED=1` and `HABITS_PUSH_ENABLED=1`. After that, the dispatch heartbeat should be fresh within 2 minutes.
