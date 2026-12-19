@@ -150,7 +150,69 @@ console.log("4. Habits launch (BM_XP_ON) vs /habits and /habits/demo");
 
 console.log("5. Tracker noindex and sitemap vs ACCOUNTS_LIVE");
 {
-  // W6 (Weight) fills this section in: the tracker's noindex and its sitemap entry follow ACCOUNTS_LIVE.
+  // W6 (Weight): the tracker's noindex and its sitemap entry follow ACCOUNTS_LIVE, and so do its four redirects
+  // (section 2 matches them the way Vercel does). Launch day, only with Tony's go: remove the 4 redirects, the noindex
+  // line, add the sitemap entry and flip ACCOUNTS_LIVE in one change. The checker is a pure function over the files;
+  // the in-memory copies below show it catches a half-flipped launch.
+  const TRACKER_URL = "https://www.bodymath.io/trending-weight-tracker/";
+  const TRACKER_SOURCES = ["/trending-weight-tracker", "/trending-weight-tracker/", "/trending-weight-tracker/:path+", "/trending-weight-tracker/:path+/"];
+
+  // files: { layout, vercel (parsed JSON), html, sitemap } → a list of problems (empty: consistent)
+  function checkTracker(files) {
+    const out = [];
+    const m = /\bvar\s+ACCOUNTS_LIVE\s*=\s*(true|false)\s*;/.exec(files.layout);
+    if (!m) return ["layout.js: no 'var ACCOUNTS_LIVE = true|false;'"];
+    const live = m[1] === "true";
+    const redirects = (files.vercel.redirects || []).filter((r) => r.source === "/trending-weight-tracker" || String(r.source).startsWith("/trending-weight-tracker/"));
+    const noindex = /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(files.html);
+    const inSitemap = files.sitemap.includes("<loc>" + TRACKER_URL + "</loc>");
+    if (live) {
+      if (redirects.length) out.push("ACCOUNTS_LIVE is true but vercel.json still redirects " + redirects.map((r) => r.source).join(", "));
+      if (noindex) out.push("ACCOUNTS_LIVE is true but trending-weight-tracker/index.html is still noindex");
+      if (!inSitemap) out.push("ACCOUNTS_LIVE is true but sitemap.xml does not list " + TRACKER_URL);
+    } else {
+      const have = redirects.map((r) => r.source);
+      TRACKER_SOURCES.forEach((s) => { if (!have.includes(s)) out.push("ACCOUNTS_LIVE is false but the redirect for " + s + " is missing"); });
+      redirects.forEach((r) => (r.has || []).forEach((h) => { if (!h || !h.type) out.push("the redirect for " + r.source + " has a 'has' entry without a type"); }));
+      if (!noindex) out.push("ACCOUNTS_LIVE is false but trending-weight-tracker/index.html has no noindex meta");
+      if (inSitemap) out.push("ACCOUNTS_LIVE is false but sitemap.xml lists " + TRACKER_URL);
+    }
+    return out;
+  }
+
+  {
+    const real = { layout: read("assets/js/layout.js"), vercel: JSON.parse(read("vercel.json")), html: read("trending-weight-tracker/index.html"), sitemap: read("sitemap.xml") };
+    const now = checkTracker(real);
+    ok(now.length === 0, "the repo as it is: consistent" + (now.length ? " (" + now.join("; ") + ")" : ""));
+    const live = /\bvar\s+ACCOUNTS_LIVE\s*=\s*true\b/.test(real.layout);
+    console.log("        (ACCOUNTS_LIVE is " + live + ")");
+
+    // in-memory copies: the switch flipped alone, and a launch half done the other way round
+    const flip = (src, to) => src.replace(/(\bvar\s+ACCOUNTS_LIVE\s*=\s*)(true|false)/, "$1" + to);
+    const noRedirects = (v) => Object.assign({}, v, { redirects: v.redirects.filter((r) => !(r.source === "/trending-weight-tracker" || String(r.source).startsWith("/trending-weight-tracker/"))) });
+    const dropNoindex = (h) => h.replace(/<meta\s+name=["']robots["'][^>]*>/i, "");
+    const addSitemap = (s) => s.replace("</urlset>", "  <url><loc>" + TRACKER_URL + "</loc></url>\n</urlset>");
+    const offBase = { layout: flip(real.layout, "false"), vercel: JSON.parse(read("vercel.json")), html: real.html, sitemap: real.sitemap };
+    if (!live) {
+      const half = checkTracker(Object.assign({}, real, { layout: flip(real.layout, "true") }));
+      ok(half.length === 3, "ACCOUNTS_LIVE flipped to true with the redirects, noindex and sitemap untouched: caught (" + half.length + " problems)");
+      const oneGone = Object.assign({}, real, { vercel: Object.assign({}, real.vercel, { redirects: real.vercel.redirects.filter((r) => r.source !== "/trending-weight-tracker/:path+") }) });
+      const r1 = checkTracker(oneGone);
+      ok(r1.length === 1 && /:path\+ is missing/.test(r1[0]), "ACCOUNTS_LIVE false with one redirect removed: caught (" + r1.join("; ") + ")");
+      const untyped = JSON.parse(read("vercel.json")); untyped.redirects.find((r) => r.source === "/trending-weight-tracker").has[0] = { value: "bodymath.io" };
+      ok(checkTracker(Object.assign({}, real, { vercel: untyped })).some((p) => /without a type/.test(p)), "ACCOUNTS_LIVE false with a 'has' entry that has no type: caught");
+      ok(checkTracker(Object.assign({}, real, { html: dropNoindex(real.html) })).length === 1, "ACCOUNTS_LIVE false without the noindex meta: caught");
+      ok(checkTracker(Object.assign({}, real, { sitemap: addSitemap(real.sitemap) })).length === 1, "ACCOUNTS_LIVE false with the tracker in the sitemap: caught");
+      const launched = { layout: flip(real.layout, "true"), vercel: noRedirects(real.vercel), html: dropNoindex(real.html), sitemap: addSitemap(real.sitemap) };
+      ok(checkTracker(launched).length === 0, "a full launch (all four edits together) passes");
+      ok(checkTracker(Object.assign({}, launched, { vercel: real.vercel })).length === 1, "a launch that keeps the redirects: caught");
+    } else {
+      const half = checkTracker(Object.assign({}, real, { layout: flip(real.layout, "false") }));
+      ok(half.length >= 3, "ACCOUNTS_LIVE flipped back to false alone: caught (" + half.length + " problems)");
+      ok(checkTracker(offBase).length > 0, "ACCOUNTS_LIVE false on the launched files: caught");
+    }
+    ok(checkTracker({ layout: "var X = 1;", vercel: { redirects: [] }, html: "", sitemap: "" }).length === 1, "no ACCOUNTS_LIVE line at all: caught");
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
