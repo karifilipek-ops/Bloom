@@ -224,6 +224,7 @@
   var COPY_SIGNIN = "Sign in to track your habits. It\u2019s free.";
   var COPY_SIGNIN_TESTERS = "Habits is open to a small group of testers right now. Sign in if you\u2019re one of them.";
   var COPY_NO_ACCESS_TESTERS = "Habits isn\u2019t on for this account yet. It\u2019s open to a small group of testers right now.";
+  var COPY_SIGNIN_STANDALONE = "Your Home Screen app has its own sign-in. We\u2019ll email you a 6-digit code.";   // H8: the installed app
   function renderUnavailable() {
     gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">Not available.</h1><p class="hb-sub">' + esc(COPY_UNAVAILABLE) + '</p><a class="hb-btn2" href="/">See the calculators</a>');
   }
@@ -236,7 +237,7 @@
       '<p class="hb-sub">' + esc(S.mode === "testers" ? COPY_SIGNIN_TESTERS : COPY_SIGNIN) + '</p>' +
       (S.gateMsg ? '<p class="hb-fielderr" role="alert">' + esc(S.gateMsg) + "</p>" : "") +
       '<div class="hb-card">' + (P.standalone ? "" : '<button type="button" class="hb-btn wide" data-act="google">Continue with Google</button><p class="hb-help hb-center">or</p>') + codeForm +
-      (P.standalone ? '<p class="hb-help">In the Home Screen app, sign in with an email code.</p>' : "") + "</div>");
+      (P.standalone ? '<p class="hb-help">' + esc(COPY_SIGNIN_STANDALONE) + "</p>" : "") + "</div>");
   }
   function renderNoAccess() {
     gate('<p class="hb-eyebrow">Bodymath Habits</p><h1 class="hb-h1">No access.</h1>' +

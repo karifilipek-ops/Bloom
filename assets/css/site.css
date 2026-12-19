@@ -331,7 +331,7 @@ a { color: inherit; }
 .row { display: flex; gap: 8px; }
 .row > * { flex: 1; min-width: 0; }
 
-input[type="number"], input[type="date"], select {
+input[type="number"], input.bm-num, input[type="date"], select {
   width: 100%; font: inherit; font-family: var(--mono); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--text);
   padding: 11px 14px; border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--paper);
   appearance: none; -webkit-appearance: none; -moz-appearance: textfield;
@@ -690,8 +690,8 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .peek-shadow.on { transform: scaleX(1); }
 .site-footer .by { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; margin: 0; font-family: var(--pixel); line-height: 1.15; text-align: left; }
 .site-footer .by-name { font-size: 22px; letter-spacing: .02em; color: var(--ink); }
-.site-footer .by-ig { font-size: 19px; letter-spacing: .02em; color: var(--lav-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-.site-footer .by-ig:hover { color: var(--ink); }
+.site-footer .by-ig { font-size: 19px; letter-spacing: .02em; color: #1d1b2e; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.site-footer .by-ig:hover { color: #1d1b2e; text-decoration: underline; text-underline-offset: 3px; }   /* A4: the handle is Midnight Ink, so hover underlines it */
 .site-footer .by-arrow { font-size: 15px; }
 /* TDEE page: me on a treadmill to the right of the text (35x35 sprite frames at 2x) */
 .site-footer .by-wrap.tm-wrap { padding-right: 112px; }

@@ -23,9 +23,9 @@ const SCOPE = ["#photos", "dialog[open]", ".cam"];
 const file = (name) => ({ name, mimeType: "image/jpeg", buffer: H.img(name) });
 const until = async (fn, ms = 8000, step = 100) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await sleep(step); } return false; };
 const states = (p) => p.$$eval(".pp-ui", (x) => x.map((e) => e.className.replace("pp-ui ", "")));
-// DESIGN.md's [Legacy] Comet Violet: the site footer's @trainbloom handle measures 3.79:1 (a listed accessibility gap in
-// the shared footer, fixed only with Tony's approval, not on the photo pages). Every other node is checked.
-const KNOWN_GAPS = [".site-footer .by-ig"];
+// The footer's @trainbloom handle used to be DESIGN.md's [Legacy] Comet Violet (3.79:1); since A4 it is Midnight Ink,
+// so nothing is excluded: every node is checked.
+const KNOWN_GAPS = [];
 // The measurements form's sticky Save button: rows scroll underneath it, so wherever the sheet is scrolled a row can
 // peek out above it by a few pixels, which axe's target-size rule counts as a target obscured by Save. A layout
 // change (Save outside the scrolling area) needs Tony's approval; until then these nodes are printed as NOTE lines.

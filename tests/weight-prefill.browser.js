@@ -129,5 +129,29 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok((await val(p, "weight")) === want, "still signed in, Back to the calculator: " + want);
   ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
 
+  console.log("7. the age cut-off (30 days); the 'From your … weigh-in' line waits on Tony (A7 batch 3, side branch -pending-A7-b3)");
+  // PENDING (A7 batch 3): the line is built and tested on claude/youthful-hopper-2u9hml-area-weight-pending-A7-b3.
+  // Stale-entry check: while it is pending, no page may show it; the commit that lands it replaces this section.
+  const noLine = (p) => p.evaluate(() => document.querySelectorAll(".bm-bwfrom").length === 0);
+  m = await member(b, { seed: seedWith([wl(31, 212.6), wl(40, 214.0)]) }); p = m.page;
+  for (const [path, id] of [["/calorie-calculator-tdee/", "weight"], ["/strength-standards-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]]) {
+    await p.goto(m.BASE + path); await sleep(1600);
+    ok((await val(p, id)) === "", path + ": latest weigh-in 31 days old: the field stays empty (got '" + (await val(p, id)) + "')");
+  }
+  ok(reads(m).length > 0, "the log was read (the field is empty because of the age, not because nothing ran)");
+  ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
+  m = await member(b, { seed: seedWith([wl(29, 208.8), wl(31, 212.6)]) }); p = m.page;
+  await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1600);
+  ok((await val(p, "weight")) === "208.8", "latest weigh-in 29 days old: 208.8 (got " + (await val(p, "weight")) + ")");
+  ok(await noLine(p), "PENDING A7-b3: no 'From your … weigh-in' line on this branch (stale-entry check)");
+  await p.evaluate(() => window.BMAuth.signOut()); await sleep(800);
+  ok((await val(p, "weight")) === "", "signing out clears the weigh-in");
+  ok(writes(m).length === 0, "nothing was written to the weight log");
+  ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
+  m = await member(b, { seed: seedWith([wl(30, 207.0)]) }); p = m.page;
+  await p.goto(m.BASE + "/creatine-calculator/"); await sleep(1600);
+  ok((await val(p, "weight")) === "207", "exactly 30 days old still fills");
+  await m.ctx.close();
+
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0; await b.close();
 })();
