@@ -419,11 +419,12 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
 3. **Enable pg_cron on production.** Supabase dashboard, production project, Database, Extensions: turn on `pg_cron`.
    Pass: `select extname from pg_extension where extname = 'pg_cron'` returns one row.
 
-4. **Production migrations, then the production marker (L7).** Run `supabase db push` for production (or paste the
-   files in `supabase/migrations/` in filename order). The Habits files are 20261220000500_habits_access.sql through
-   20261220000900_habits_ops.sql; they start Habits with the database mode `off`. Right after the migrations, insert the
-   production marker: `insert into bm_private.environment values (true,'production');`, then run
-   `supabase/ops/ops_cron_enable.sql`.
+4. **Production marker, migrations, ops jobs (L7), in Phase 3's order.** Follow Phase 3 of this runbook: the
+   marker bootstrap FIRST (Phase 3 step 5, **[L7.6]**: it creates `bm_private.environment` and marks it
+   `production` before any migration), then `supabase db push` (Phase 3 step 8, **[L7.5]**; the Habits files are
+   20261220000500_habits_access.sql through 20261220000900_habits_ops.sql and start Habits with the database mode
+   `off`), then `supabase/ops/ops_cron_enable.sql` (Phase 3 step 9, **[L7.6b]**). Do not insert the marker again
+   after the migrations.
    Pass: `select count(*) from pg_tables where tablename like 'habit%'` is at least 12; `select mode from habit_config`
    returns `off`; `select name from bm_private.environment` returns `production`;
    `select to_regprocedure('public.is_member_id(uuid)') is not null` is true;
@@ -436,7 +437,9 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
    Pass: the Production environment lists exactly these values and no `HABITS_PUSH_ENABLED`.
 
 6. **Launch deploy, with the database mode still `off`.** The deploy that removes the six `/habits` redirects from
-   `vercel.json` (flip `LAUNCHED` to `true` in `tests/habits/vercel-config.test.js` in the same change), keeps the
+   `vercel.json` (in the same deploy PR: flip `LAUNCHED` to `true` in `tests/habits/vercel-config.test.js`, and change
+   `tests/merge-guard.test.js`'s expected `/habits` redirect rules from two per production host to none, keeping only
+   the two `/habits/demo` rules), keeps the
    `/habits/demo` redirects and the `/habits` no-store and noindex headers, and sets `window.BM_XP_ON = true`. Needs
    deploy approval.
    Pass, checked BOTH signed out (a private window) AND signed in as a member:
@@ -446,7 +449,7 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
    - the signed-in member sees no Habits tab.
 
 7. **Production API checks (L12).** `GET https://www.bodymath.io/api/habits/env` returns `enabled:true, live:true` and no
-   project URL or key. the health check from Phase 6 (`read -rs OPS_HEALTH_SECRET`, then `curl` with that variable as the bearer, never typed inline)
+   project URL or key. The health check from Phase 8 step 5 (`read -rs OPS_HEALTH_SECRET`, then `curl` with that variable as the bearer, never typed inline)
    returns `habits.projectRef` `ibuoklisbfeomrtjedui`, `habits.environment` `production` and `habits.mode` `off`; then
    run the ops-watch simulate alert test (`/api/health?simulate=fail` answers 503).
    Pass: all three answers match.
