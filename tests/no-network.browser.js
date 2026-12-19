@@ -129,6 +129,7 @@ process.on("unhandledRejection", (e) => ok(false, "no unhandled error from a rou
       ["staging-site.browser.js", "route.fetch({ url: BASE + url.pathname + url.search })"],
       ["members.browser.js", 'route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch();'],   // a local asset
       ["members.browser.js", "route.fetch({ url: BASE + u.pathname + u.search })"],   // www.bodymath.io answered by the local server
+      ["members.browser.js", "(await p.request.get(m.BASE + u)).status()"],   // P6: the legal pages, from the local server (m.BASE)
     ];
     const hits = [];
     suites.concat(["photos-harness.js", "fake-supabase.js", "members-harness.js", "lib/account-api.js"]).forEach((f) => read(f).split("\n").forEach((l, i) => {
