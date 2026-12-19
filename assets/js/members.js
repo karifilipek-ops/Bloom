@@ -94,7 +94,7 @@
   }
   // ---------- who may see Habits: whoever the database's Habits mode lets in (habit_me.access) ----------
   // A yes is remembered in this tab for at most 5 minutes ({ok, at} in sessionStorage), so turning Habits off
-  // (habit_config.mode = 'off') takes the tab away on any page load more than 5 minutes later, or in a new tab.
+  // (habit_config.mode = 'off') takes the tab away on any page load more than 5 minutes later, or in a tab opened fresh.
   // A no (or no answer) is never remembered: the next page load asks again.
   var HABITS_OK_MS = 5 * 60 * 1000;
   var habitsAsk = {};                                    // uid -> {p, at}: the answer habitsAllowed shares in this tab
