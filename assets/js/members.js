@@ -158,7 +158,8 @@
     de.classList.add("mb-on"); de.classList.remove("mb-pre");
     var head = header();
     var back = head && head.querySelector(".mb-back");
-    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
+    // Back is the header's first child, so the tab order matches what is seen: Back, the wordmark, Settings
+    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.insertBefore(back, head.firstChild); }
     if (back) {
       if (o.back) { back.href = o.back; back.hidden = false; } else back.hidden = true;
     }

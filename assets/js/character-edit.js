@@ -6,14 +6,16 @@
   var P = window.BMProfile, C = window.BMCharacters, esc = P.esc, A = null;
   var spec = null, remembered = {}, prof = null, av = null, state = "loading", saving = false;
 
-  function render() {
+  function render() { return P.keepFocus(root, draw); }
+  function draw() {
+    if (!(window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root))) P.setBusy(root, false);   // loading() marks it busy again
     if (!A || !A.enabled) return P.notAvailable(root);
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to customize your character");
     if (window.BMMembers) window.BMMembers.shell(A, { tab: "profile", back: "/profile/" });
     if (state === "loading") return P.loading(root);
     if (state === "error") {
-      root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your character.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
+      root.innerHTML = '<div class="pf-box pf-center">' + P.srH1("Edit profile") + '<p>Couldn&rsquo;t load your character.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
       return;
     }
     var def = C.defs[spec.id];

@@ -33,9 +33,48 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
+  // ---------- keeping keyboard focus across a redraw (CONTRACTS C25) ----------
+  // keepFocus(container, fn): fn replaces the container's HTML. If focus was inside the container (not the container
+  // itself), the control with the same key gets it back afterwards (no scroll); if that control is gone, the
+  // container's [data-focus-fallback], else its h1 (made focusable with tabindex=-1). Focus elsewhere is left alone.
+  var FOCUS_KEYS = ["data-v", "data-id", "data-i", "data-scrub", "data-unit", "data-filter", "data-hist", "data-res", "data-char"];
+  function cssStr(v) { return '"' + String(v).replace(/["\\]/g, "\\$&") + '"'; }
+  function focusKey(el) {
+    var sel = "", i, k;
+    if (el.hasAttribute("data-act")) sel += "[data-act=" + cssStr(el.getAttribute("data-act")) + "]";
+    if (el.hasAttribute("data-opt") || el.hasAttribute("data-slot")) {
+      k = el.hasAttribute("data-opt") ? "data-opt" : "data-slot";
+      sel += "[" + k + "=" + cssStr(el.getAttribute(k)) + "][data-val=" + cssStr(el.getAttribute("data-val") || "") + "]";
+    } else {
+      for (i = 0; i < FOCUS_KEYS.length; i++) if (el.hasAttribute(FOCUS_KEYS[i])) { sel += "[" + FOCUS_KEYS[i] + "=" + cssStr(el.getAttribute(FOCUS_KEYS[i])) + "]"; break; }
+    }
+    if (!sel && el.id) sel = "#" + (window.CSS && CSS.escape ? CSS.escape(el.id) : el.id);
+    return sel ? el.tagName.toLowerCase() + sel : null;
+  }
+  function focusFallback(container) {
+    var f = container.querySelector("[data-focus-fallback]") || container.querySelector("h1");
+    if (f && f.tagName === "H1" && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
+    return f;
+  }
+  function keepFocus(container, fn) {
+    var a = document.activeElement, inside = !!(container && a && a !== container && container.contains(a));
+    var key = inside ? focusKey(a) : null, out = fn();
+    if (!inside) return out;
+    var t = key ? container.querySelector(key) : null;
+    if (!t || t.disabled || t.hidden || t.closest("[hidden]")) t = focusFallback(container);
+    if (t && t.focus) t.focus({ preventScroll: true });
+    return out;
+  }
+
+  // the page's name for its one h1 in the states without a visible heading: the title before " | Bodymath.io"
+  function pageName() { return (document.title || "").split(" | ")[0] || "Your profile"; }
+  function srH1(text) { return '<h1 class="sr-only" tabindex="-1">' + esc(text || pageName()) + "</h1>"; }
+  function setBusy(root, on) { if (on) root.setAttribute("aria-busy", "true"); else root.removeAttribute("aria-busy"); }
+
   // ---------- panels shared by both pages ----------
-  function notAvailable(root) {
-    root.innerHTML = '<div class="pf-box pf-center"><p>Profiles aren&rsquo;t available yet.</p>' +
+  function notAvailable(root, title) {
+    setBusy(root, false);
+    root.innerHTML = '<div class="pf-box pf-center">' + srH1(title) + '<p>Profiles aren&rsquo;t available yet.</p>' +
       '<p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>';
   }
   // The sign-in panel (profile, character, photos): BMAuth.mountSignIn inside it. Asked again while still signed out
@@ -43,14 +82,16 @@
   function signInPanel(root, A, title) {
     var have = root.querySelector(":scope > .pf-signin");
     if (have && have.getAttribute("data-title") === title && have.querySelector(".bm-signin")) return;
-    root.innerHTML = '<div class="pf-box pf-center pf-signin"><h2>' + esc(title) + "</h2></div>";
+    setBusy(root, false);
+    root.innerHTML = '<div class="pf-box pf-center pf-signin"><h1>' + esc(title) + "</h1></div>";
     var box = root.querySelector(".pf-signin");
     box.setAttribute("data-title", title);
     if (A.mountSignIn) A.mountSignIn(box, { context: "panel" });
   }
-  function loading(root, text) {
+  function loading(root, text, title) {
+    setBusy(root, true);                                  // the page is busy until the real view replaces this
     if (window.BMMembers && window.BMMembers.holding && window.BMMembers.holding(root)) return;   // the last view stays until the real one is ready
-    root.innerHTML = '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
+    root.innerHTML = srH1(title) + '<p class="pf-loading"><span class="sr-only">' + esc(text || "Loading") + "</span></p>"; }
 
   // ---------- the profile row ----------
   function loadProfile(A) {
@@ -110,7 +151,7 @@
 
   window.BMProfile = {
     esc: esc, whenAuth: whenAuth, fmtNum: fmtNum, toUnit: toUnit, day: day, todayISO: todayISO,
-    notAvailable: notAvailable, signInPanel: signInPanel, loading: loading,
+    notAvailable: notAvailable, signInPanel: signInPanel, loading: loading, keepFocus: keepFocus, srH1: srH1, setBusy: setBusy,
     loadProfile: loadProfile, saveProfile: saveProfile, avatar: avatar, LB_PER_KG: LB_PER_KG
   };
 })();
