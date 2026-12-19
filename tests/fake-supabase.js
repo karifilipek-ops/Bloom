@@ -11,7 +11,10 @@ function session(uid, email) {
     user: { id: uid, aud: "authenticated", role: "authenticated", email, app_metadata: {}, user_metadata: { given_name: "Tony" }, created_at: new Date().toISOString() } };
 }
 // unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent
-const UNIQUE = { body_measurements: ["user_id", "kind", "measured_on"], weight_log: ["user_id", "logged_on"], progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"] };
+// the policy version consent writes store (assets/js/legal.js), and the consent trigger's health tables
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
+const HEALTH = ["saved_results", "weight_log", "body_measurements", "progress_photo_sessions", "progress_photos", "habits"], GOAL_COLS = ["weight_goal", "goal_range_low", "goal_range_high"];
+const UNIQUE = { health_consents: ["user_id"], body_measurements: ["user_id", "kind", "measured_on"], weight_log: ["user_id", "logged_on"], progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"] };
 let seq = 0;
 // an upload body: raw bytes, or (what supabase-js sends for a Blob) multipart form data with the file in one part
 function fileFrom(ct, buf) {
@@ -29,11 +32,13 @@ function fileFrom(ct, buf) {
   }
   return { type: "application/octet-stream", body: buf };
 }
-// seed: { tables, files, xp, maxRows (rows per read, default 1000 like Supabase), failNext, constraints (see tests/lib/postgrest-fake.js) }
+// seed: { tables, files, xp, maxRows (rows per read, default 1000 like Supabase), failNext, constraints (see tests/lib/postgrest-fake.js),
+//   consent (default true: the signed-in account gets a health_consents row at the current policy version on its first
+//   request; false: no row, and while it has none, health-table writes answer 400 consent_required like the trigger) }
 function makeDb(seed = {}) {
-  return { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [] }, seed.tables || {}),
+  return { tables: Object.assign({ body_measurements: [], weight_log: [], profiles: [], saved_results: [], progress_photo_sessions: [], progress_photos: [], health_consents: [] }, seed.tables || {}),
     files: Object.assign({}, seed.files || {}), xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), log: [],
-    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null };
+    maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null, consent: seed.consent !== false };
 }
 // One request to the stand-in project, without a browser. req: { method, url, headers, body (Buffer or string or null) }.
 // Returns what route.fulfill takes: { status, contentType?, headers?, body }.
@@ -86,6 +91,10 @@ async function handle(db, uid, req) {
   // ---------- REST tables: rows, filters, order, paging and upserts come from the shared PostgREST fake ----------
   const t = p.replace("/rest/v1/", "");
   if (!db.tables[t]) return { status: 404, body: "" };
+  if (db.consent && !db.consentSeeded) {                 // consent given by default (once: a withdrawal stays withdrawn)
+    db.consentSeeded = true;
+    if (!db.tables.health_consents.some((x) => x.user_id === uid)) db.tables.health_consents.push({ id: "hc-" + uid, user_id: uid, version: POLICY_VERSION, consented_at: new Date().toISOString() });
+  }
   const failed = failurePlan(db.failNext).take(t);
   if (failed) return json(failed.status, failed.body, failed.headers);
   let body = raw;
@@ -95,6 +104,12 @@ async function handle(db, uid, req) {
     if (list) {
       for (const x of list) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
       body = JSON.stringify(list.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
+      // the consent trigger, in small (consent: false): health rows need a health_consents row of any version, and
+      // photo rows also a photo_consents row when that table exists
+      const photo = /^progress_photo/.test(t), has = (tb) => (db.tables[tb] || []).some((x) => x.user_id === uid);
+      const healthWrite = HEALTH.includes(t) || (t === "profiles" && list.some((x) => x && GOAL_COLS.some((k) => x[k] != null)));
+      if (!db.consent && healthWrite && (!has("health_consents") || (photo && db.tables.photo_consents && !has("photo_consents"))))
+        return json(400, { code: "P0001", message: "consent_required", details: null, hint: null });
       // a body that named columns must name user_id too, now that every row has it
       if (url.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(url.searchParams.get("columns"))) url.searchParams.set("columns", url.searchParams.get("columns") + ',"user_id"');
     }
@@ -116,4 +131,4 @@ async function install(ctx, host, db, uid) {
     return route.fulfill(await handle(db, uid, { method: r.method(), url: r.url(), headers: r.headers(), body: r.postDataBuffer() }));
   });
 }
-module.exports = { session, makeDb, install, handle, UNIQUE };
+module.exports = { session, makeDb, install, handle, UNIQUE, POLICY_VERSION };

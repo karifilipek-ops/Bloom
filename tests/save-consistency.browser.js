@@ -50,6 +50,7 @@ async function setup(browser, o = {}) {
       if (failWrites > 0) { failWrites--; return json(500, { message: "down" }); }
       posts.push(JSON.parse(r.postData() || "[]")); return route.fulfill({ status: 201, body: "" });
     }
+    if (u.includes("/rest/v1/health_consents")) return json(200, [{ user_id: session.user.id, version: require("./members-harness").POLICY_VERSION }]);   // consent given (X6)
     if (u.includes("/rest/v1/")) return json(200, []);
     return route.fulfill({ status: 404, body: "" });
   });
