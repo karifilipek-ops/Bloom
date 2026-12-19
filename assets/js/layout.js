@@ -81,14 +81,6 @@
     lg.async = false;
     document.head.appendChild(lg);
   }
-  // One error classifier (window.BMErrors, assets/js/sb-errors.js): auth.js tells the consent refusal apart with it.
-  // Member pages include it before their area scripts; elsewhere (calculator save card) it is loaded once, before auth.js.
-  if (!window.BMErrors && !document.querySelector('script[src="/assets/js/sb-errors.js"]')) {
-    var se = document.createElement("script");
-    se.src = "/assets/js/sb-errors.js";
-    se.async = false;
-    document.head.appendChild(se);
-  }
   function loadAuth() {
     var au = document.createElement("script");
     au.src = "/assets/js/auth.js";

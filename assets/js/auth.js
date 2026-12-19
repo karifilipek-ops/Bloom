@@ -156,6 +156,7 @@
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
       legal().catch(function () {});                     // the policy version, for the health-data consent check
+      errors();                                          // the error classifier, for the same check
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         dropOthers(user.id);                             // a pending save from another account never goes into this one
         claimQueue(user.id);                             // one saved while signed out is this account's from now on
@@ -354,6 +355,20 @@
     });
     return legalP;
   }
+  var errorsP = null;
+  function errors() {                                    // window.BMErrors, loading assets/js/sb-errors.js if the page hasn't
+    // (member pages include it before their area scripts; calculator pages don't). Always resolves: without the
+    // classifier a consent refusal reads as an ordinary failure, and the save stays queued on this device.
+    if (window.BMErrors) return Promise.resolve(window.BMErrors);
+    if (!errorsP) errorsP = new Promise(function (res) {
+      var s = document.querySelector('script[src="/assets/js/sb-errors.js"]') || document.createElement("script");
+      var done = function () { if (!window.BMErrors) errorsP = null; res(window.BMErrors || null); };
+      s.addEventListener("load", done); s.addEventListener("error", done);
+      setTimeout(done, 5000);                            // a tag that already failed never fires again
+      if (!s.parentNode) { s.src = "/assets/js/sb-errors.js"; document.head.appendChild(s); }
+    });
+    return errorsP;
+  }
   // consent_required from the database: one classifier, BMErrors.kind (assets/js/sb-errors.js, C27)
   function isConsentError(e) {
     return !!(window.BMErrors && BMErrors.kind(e) === "consent");
@@ -515,7 +530,7 @@
         return again(undefined, e);
       });
     }
-    return consentState().then(function (st) {
+    return errors().then(consentState).then(function (st) {   // the classifier first: run() tells consent_required apart with it
       if (st === "yes" || st === "unknown") return run();   // unknown: the database decides, and we ask if it says no
       return ask().then(function (ok) { return ok ? run() : no(); });
     });
