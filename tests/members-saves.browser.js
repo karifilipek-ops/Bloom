@@ -417,8 +417,8 @@ async function p5() {
     await b.close();
   }
   // 9. The signed-in code (assets/js/auth-member.js, loaded by auth.js): a signed-out visitor never asks for it; once a
-  // session exists it is fetched once; BMAuth.signOut and beforeSignOut called before it arrives wait for it; and when it
-  // can't load, signing out still removes the session while the held-back save stays on this device
+  // session exists it is fetched once; signing out never waits for it (before it arrives, when it can't load, or when
+  // its request never answers): the hooks run, the session goes and everything of this account is cleared.
   const MEMBER_JS = /\/assets\/js\/auth-member\.js/;
   {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty" }); const p = m.page;
@@ -441,7 +441,7 @@ async function p5() {
     const r = await p.evaluate((tk) => { window.__hook = 0; BMAuth.beforeSignOut(() => { window.__hook++; });
       return BMAuth.signOut().then((x) => ({ x, hook: window.__hook, loaded: typeof window.BMAuthMember === "function", token: !!localStorage.getItem(tk), user: !!BMAuth.user() })); }, TOKEN);
     ok(got.length === 1 && early, "auth-member.js: requested once a session exists, while signed in (" + got.length + " request, not yet in when signOut was called: " + early + ")");
-    ok(r.x && r.x.ok === true && r.hook === 1 && r.loaded && !r.token && !r.user, "BMAuth.signOut called before auth-member.js arrived: waits for it, runs the hook added early, signs out (" + JSON.stringify(r) + ")");
+    ok(r.x && r.x.ok === true && r.hook === 1 && !r.loaded && !r.token && !r.user, "BMAuth.signOut called before auth-member.js arrived: doesn't wait for it, runs the hook added early, signs out (" + JSON.stringify(r) + ")");
     await p.reload(); await sleep(1500);
     ok(got.length === 1, "auth-member.js: signed out again, the next page doesn't request it (" + got.length + " in all)");
     ok(!m.errors.length, "auth-member.js signed in: no page errors " + m.errors.join("; "));
@@ -451,15 +451,47 @@ async function p5() {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
     await m.ctx.addInitScript(() => { window.__reports = []; window.BMReport = (n, d) => { window.__reports.push([n, d]); }; });
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1200);
-    await p.evaluate(([k, row]) => localStorage.setItem(k, JSON.stringify([row])), [QK, blockedRow("c-keep", "limit")]);
+    const OTHER = "99999999-0000-0000-0000-000000000000";
+    await p.evaluate(([k, rows, uid, other]) => {
+      localStorage.setItem(k, JSON.stringify(rows)); localStorage.setItem("bm.resume", JSON.stringify({ page: "/x/", t: Date.now() }));
+      localStorage.setItem("bm.pendingDelete", JSON.stringify(["c-old"])); localStorage.setItem("bm.unblockAt." + uid, String(Date.now()));
+      localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "week");
+      sessionStorage.setItem("bm.charDraft." + uid, "{}"); sessionStorage.setItem("bm.habitsOk." + uid, "1"); sessionStorage.setItem("bm.charDraft." + other, "{}");
+    }, [QK, [blockedRow("c-keep", "limit")], UID, OTHER]);
     await p.route("**/assets/js/auth-member.js*", (r) => r.abort("internetdisconnected"));
     await p.reload();
     await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {}); await sleep(1200);
-    const r = await p.evaluate((tk) => BMAuth.signOut().then((x) => ({ x, token: !!localStorage.getItem(tk), user: !!BMAuth.user() })), TOKEN);
-    const rows = await q(p), reps = (await p.evaluate(() => window.__reports)).filter((x) => x[0] === "auth_member");
-    ok(r.x && r.x.ok === true && !r.token && !r.user, "auth-member.js can't load: signing out still removes the session (" + JSON.stringify(r) + ")");
-    ok(rows && rows.length === 1 && rows[0].client_id === "c-keep" && rows[0].blocked === "limit", "auth-member.js can't load: the held-back save stays on this device (" + JSON.stringify(rows && rows.map((x) => x.client_id)) + ")");
+    await p.evaluate((tk) => {
+      window.__habits = 0; window.__hook = 0; window.BMHabitsBeforeSignOut = () => { window.__habits++; return null; };
+      BMAuth.beforeSignOut(() => { window.__hook++; });
+      window.__out = BMAuth.signOut().then((x) => ({ x, token: !!localStorage.getItem(tk), user: !!BMAuth.user() }));
+    }, TOKEN);
+    await p.waitForSelector("dialog.mb-sheet[open] [data-act=out-anyway]", { timeout: 10000 }).catch(() => {});
+    const asked = await p.$eval("dialog.mb-sheet[open]", (d) => d.innerText.replace(/\s+/g, " ")).catch(() => null);
+    await p.click("dialog.mb-sheet[open] [data-act=out-anyway]", { timeout: 3000 }).catch(() => {});
+    const r = await p.evaluate(() => Promise.race([window.__out, new Promise((res) => setTimeout(() => res("stalled"), 10000))]));
+    const ls = await p.evaluate(() => Object.assign({}, localStorage)), ss = await p.evaluate(() => Object.keys(sessionStorage));
+    const rows = JSON.parse(ls[QK] || "[]"), hooks = await p.evaluate(() => [window.__habits, window.__hook]);
+    const reps = (await p.evaluate(() => window.__reports)).filter((x) => x[0] === "auth_member");
+    ok(asked && asked.includes("1 result hasn\u2019t reached your profile yet."), "auth-member.js can't load: signing out still asks about this account's held-back save (" + asked + ")");
+    ok(r && r.x && r.x.ok === true && !r.token && !r.user && !ls[TOKEN + "-code-verifier"], "auth-member.js can't load: signing out removes the session (" + JSON.stringify(r) + ")");
+    ok(hooks[0] === 1 && hooks[1] === 1, "auth-member.js can't load: Habits' step and the beforeSignOut hook ran once each (" + hooks + ")");
+    ok(!rows.some((x) => x.owner === UID) && !ls["bm.resume"] && !ls["bm.pendingDelete"] && !ls["bm.unblockAt." + UID],
+      "auth-member.js can't load: this account's queue rows, resume note, pending deletes and retry time are gone (" + Object.keys(ls).join(", ") + ")");
+    ok(!Object.keys(ls).some((k) => k.indexOf("bm.habits") === 0) && !ss.includes("bm.habitsOk." + UID) && !ss.includes("bm.charDraft." + UID) && ss.includes("bm.charDraft." + OTHER),
+      "auth-member.js can't load: Habits keys and this account's character draft are gone (" + ss.join(", ") + ")");
     ok(reps.length === 1 && reps[0][1] && reps[0][1].stage === "load", "auth-member.js can't load: one BMReport('auth_member', { stage: 'load' }) for the page (" + JSON.stringify(reps) + ")");
+    await b.close();
+  }
+  {   // its request never answers: signing out doesn't wait for it
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, seed: "empty" }); const p = m.page;
+    await p.route("**/assets/js/auth-member.js*", () => {});   // never answered
+    await p.goto(m.BASE + "/protein-calculator-1/", { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => window.BMAuth && window.BMAuth.user && window.BMAuth.user(), null, { timeout: 10000 }).catch(() => {});
+    const r = await p.evaluate((tk) => { window.__hook = 0; BMAuth.beforeSignOut(() => { window.__hook++; });
+      return Promise.race([BMAuth.signOut(), new Promise((res) => setTimeout(() => res("stalled"), 3000))])
+        .then((x) => ({ x, hook: window.__hook, token: !!localStorage.getItem(tk), user: !!BMAuth.user() })); }, TOKEN);
+    ok(r.x && r.x.ok === true && r.hook === 1 && !r.token && !r.user, "auth-member.js never answers: signOut resolves within 3 s, runs the hook and removes the session (" + JSON.stringify(r) + ")");
     await b.close();
   }
 }

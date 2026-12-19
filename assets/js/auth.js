@@ -426,10 +426,10 @@
       (url ? ' <a class="mb-link" href="' + esc(url) + '" target="_blank" rel="noopener">Health data policy</a>' : "") + "</p>";
   }
 
-  // ---------- the signed-in code: assets/js/auth-member.js (refused saves, signing out) ----------
-  // Fetched once a session exists, or first by whatever needs it (signOut, unblockQueue, a refused save); signed-out
-  // visitors never download it. If it can't load nothing is lost: the queue stays (a refused save is kept and retried
-  // like any failed one) and signOut still removes the session (endSession). One report per page; a later call retries.
+  // ---------- the signed-in code: assets/js/auth-member.js (refused saves) ----------
+  // Fetched once a session exists, or first by whatever needs it (unblockQueue, a refused save); signed-out visitors
+  // never download it. Signing out never waits for it. If it can't load nothing is lost: the queue stays (a refused
+  // save is kept and retried like any failed one). One report per page; a later call retries.
   var MEMBER_JS = "/assets/js/auth-member.js", M = null, memberP = null, memberReported = false;
   function member() {
     if (memberP) return memberP;
@@ -443,10 +443,9 @@
       s.onerror = function () { rej(new Error("auth-member")); };
       document.head.appendChild(s);
     }).then(function () {
-      M = window.BMAuthMember({ get: get, set: set, del: del, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
-        uploadOnce: uploadOnce, signinMod: signinMod, cards: function () { return cards; }, user: function () { return user; }, hooks: signOutHooks,
-        endSession: endSession, leaveWeight: leaveWeight, signedOut: signedOut, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY,
-        UNBLOCK_EVERY: UNBLOCK_EVERY, RESUME_KEY: RESUME_KEY, DEL_KEY: DEL_KEY, TOKEN_KEY: TOKEN_KEY, SAVE_COPY: SAVE_COPY });
+      M = window.BMAuthMember({ get: get, set: set, queue: queue, emit: emit, toast: toast, refreshCards: refreshCards, upload: upload,
+        cards: function () { return cards; }, user: function () { return user; }, HABITS: HABITS, QUEUE_KEY: QUEUE_KEY, UNBLOCK_KEY: UNBLOCK_KEY,
+        UNBLOCK_EVERY: UNBLOCK_EVERY, SAVE_COPY: SAVE_COPY });
       // saves held back before it arrived: the cards and History say so now
       if (cards.some(function (c) { return c.isConnected && M.blockedOf(c.dataset.cid); })) refreshCards();
       var b = M.blockedCounts(); if (b.limit || b.consent) emit("bm:queue-change", {});
@@ -941,7 +940,7 @@
         if (!b) return;
         if (b.dataset.act === "out") {
           acct.open(false);
-          signOut().then(function (r) { if (r && r.ok) toast(SIGNED_OUT); else if (r && !r.cancelled) toast(SIGN_OUT_FAILED); });
+          signOutSafely().then(function (r) { if (r && r.ok) toast(SIGNED_OUT); else if (r && !r.cancelled) toast(SIGN_OUT_FAILED); });
         }
       });
     }
@@ -1111,36 +1110,90 @@
   if (get(TOKEN_KEY)) client().catch(function () { authKnown = true; renderAccount(); emit("bm:auth-change", {}); });
   if (document.body) renderAccount(); else document.addEventListener("DOMContentLoaded", renderAccount);
 
-  // ---------- signing out (auth-member.js's signOutSafely; see its comment) ----------
-  // A.beforeSignOut(fn) hooks wait here, in order, until it runs them.
+  // ---------- signing out, and what this browser keeps afterwards ----------
+  // All of it lives here, so signing out never waits for a lazily loaded file (only the confirm sheet draws through
+  // signin.js, with window.confirm if that can't load).
+  // signOutSafely(opts): Habits' own before-sign-out step (its push device), then every A.beforeSignOut(fn) hook in
+  // order (a hook resolving {cancel: true} stops here: nothing changes). Then this device's session only (scope
+  // 'local'); if Supabase can't be reached, the session is removed from this browser anyway. Then everything of this
+  // account in this browser (clearUserLocal, clearHabitsLocal). Signed-out weigh-ins kept on this device
+  // (bm.weighins, bm.weightSettings) stay. {skipHooks: true}: after deleting the account, when there is nothing to ask.
+  // Resolves {ok: true} once no session is left in this browser; {ok: false} when it is still there (nothing claims
+  // the person signed out, and the page stays signed in); {ok: false, cancelled: true} when a hook stopped it.
   var signOutHooks = [];
   var SIGNED_OUT = "Signed out on this device.", SIGN_OUT_FAILED = "Couldn't sign out. Try again.";   // the menu and Settings
   function beforeSignOut(fn) { if (typeof fn === "function") signOutHooks.push(fn); }
-  // This device's session only (scope 'local'), removed from this browser even if Supabase can't be reached.
-  // Resolves true once no session is left in this browser.
-  function endSession() {
-    return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
-      .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
-      .then(function (err) {
-        // the session first: only once it is gone from this browser is anything else of the account cleared
-        del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
-        var stuck = !!get(TOKEN_KEY);
-        // one report: 'failed' when the session is still here, 'fallback' when the server call failed but it is gone
-        if ((err || stuck) && window.BMReport) { try { window.BMReport("signout", { stage: stuck ? "failed" : "fallback", status: (err && err.status) || 0 }); } catch (e) {} }
-        return !stuck;
-      });
+  // Saves of this account still on this device (blocked ones too): try to upload them, then ask before signing out,
+  // since signing out removes them. 'Stay signed in' (or closing the sheet) cancels the sign-out.
+  beforeSignOut(function pendingSaves() {
+    if (!user || HABITS) return null;
+    var uid = user.id, mine = function () { return queue().filter(function (x) { return x.owner === uid; }).length; };
+    if (!mine()) return null;
+    return Promise.race([uploadOnce().catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
+      var n = mine();
+      return n ? confirmSignOut(n) : null;
+    });
+  });
+  function confirmSignOut(n) {                         // 'Stay signed in' / 'Sign out anyway' (assets/js/signin.js draws it)
+    var msg = (n === 1 ? "1 result hasn\u2019t" : n + " results haven\u2019t") + " reached your profile yet. Signing out removes " + (n === 1 ? "it" : "them") + " from this device.";
+    var ask = function () { return window.confirm(msg) ? null : { cancel: true }; };
+    if (!window.BMMembers || !window.BMMembers.sheet) return ask();
+    return signinMod().then(function (s) { return s.confirmSignOut(msg); }, ask);
   }
-  function signedOut() {
-    var was = user; user = null;
-    if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
+  function clearUserLocal(uid) {
+    if (uid) {
+      var q = queue(), keep = q.filter(function (x) { return x.owner !== uid; });
+      if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
+      del("bm.unblockAt." + uid);
+      try { sessionStorage.removeItem("bm.charDraft." + uid); } catch (e) {}   // the character editor's unsaved draft
+    }
+    del(RESUME_KEY); del(DEL_KEY);
+    del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
   }
-  function signOut(opts) {
-    return member().then(function (m) { return m.signOutSafely(opts); }, function () {
-      return endSession().then(function (gone) {
-        if (!gone) return { ok: false };
-        leaveWeight(); signedOut();
-        return { ok: true };
-      });
+  // Habits keeps a draft, the last view, its push installation and a "may use Habits" note per account: none of it
+  // stays after sign-out or deletion, on any page, and this browser's push subscription for Habits ends.
+  function clearHabitsLocal() {
+    [localStorage, sessionStorage].forEach(function (st) {
+      try {
+        for (var i = st.length - 1; i >= 0; i--) {
+          var k = st.key(i);
+          if (k && (st === localStorage ? k.indexOf("bm.habits") === 0 : k.indexOf("bm.habitsOk.") === 0)) st.removeItem(k);
+        }
+      } catch (e) {}
+    });
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; })
+          .then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function signOutSafely(opts) {
+    opts = opts || {};
+    var uid = user ? user.id : null;
+    var steps = opts.skipHooks ? [] : [function () { return window.BMHabitsBeforeSignOut ? window.BMHabitsBeforeSignOut() : null; }].concat(signOutHooks);
+    var chain = Promise.resolve(null);
+    steps.forEach(function (fn) {
+      chain = chain.then(function (r) { return r && r.cancel ? r : Promise.resolve().then(fn).then(function (x) { return x && x.cancel ? x : null; }, function () { return null; }); });
+    });
+    return chain.then(function (r) {
+      if (r && r.cancel) return { ok: false, cancelled: true };
+      return client().then(function (c) { return c.auth.signOut({ scope: "local" }); })
+        .then(function (res) { return res && res.error ? res.error : null; }, function (e) { return e || new Error("sign-out"); })
+        .then(function (err) {
+          // the session first: only once it is gone from this browser is anything else of the account cleared
+          del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier");
+          var stuck = !!get(TOKEN_KEY);
+          // one report: 'failed' when the session is still here, 'fallback' when the server call failed but it is gone
+          if ((err || stuck) && window.BMReport) { try { window.BMReport("signout", { stage: stuck ? "failed" : "fallback", status: (err && err.status) || 0 }); } catch (e) {} }
+          if (stuck) return { ok: false };                // the session is still in this browser: still signed in, and said so; nothing cleared
+          leaveWeight();
+          clearUserLocal(uid);
+          clearHabitsLocal();
+          var was = user; user = null;
+          if (was) { emit("bm:signed-out", {}); emit("bm:auth-change", {}); renderAccount(); refreshCards(); }
+          return { ok: true };
+        });
     });
   }
 
@@ -1202,13 +1255,11 @@
     copyLink: copyLink,
     toast: toast,
     networkCopy: SI.network,                             // P1's approved network line, for other screens' failures
-    signOut: signOut,                                    // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
-    signOutSafely: signOut,
+    signOut: signOutSafely,                              // {skipHooks} only after deleting the account; resolves {ok} or {cancelled}
+    signOutSafely: signOutSafely,
     beforeSignOut: beforeSignOut,
-    clearUserLocal: function (uid) {                     // without auth-member.js, at least the session goes
-      return member().then(function (m) { m.clearUserLocal(uid); }, function () { del(TOKEN_KEY); del(TOKEN_KEY + "-code-verifier"); });
-    },
-    clearHabitsLocal: function () { return member().then(function (m) { m.clearHabitsLocal(); }, function () {}); },
+    clearUserLocal: clearUserLocal,
+    clearHabitsLocal: clearHabitsLocal,
     unblockQueue: unblockQueue,                          // retry saves held back by the cap or for consent (see its comment)
     blocked: function () { return M ? M.blockedCounts() : { limit: 0, consent: 0 }; },   // { limit, consent }: this account's held-back saves on this device (bm:queue-change once known)
     habits: HABITS,
