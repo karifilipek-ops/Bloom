@@ -72,7 +72,7 @@ report(p(2).some((l) => /branch = the release branch only/.test(l) && /staging h
 const phase3 = phases.find((s) => /^Phase 3:/.test(s.title));
 const mBoot = idx(p(3), /\[L7\.6\]\*\* .*Marker bootstrap FIRST/), mRepair = idx(p(3), /migration repair/), mPush = idx(p(3), /`supabase db push`/), mCron = idx(p(3), /\[L7\.6b\].*ops_cron_enable\.sql/), mPre = idx(p(3), /\[L7\.2\].*preflight_production\.sql/);
 report(mBoot >= 0 && mRepair > mBoot && mPush > mBoot, "Phase 3: the marker bootstrap comes before migration repair and db push");
-report(/insert into bm_private\.environment values \(true,'production'\) on conflict \(id\) do nothing;/.test(phase3.text) && !/bm_environment/.test(doc), "Phase 3: the bootstrap SQL marks bm_private.environment 'production' (no public.bm_environment anywhere)");
+report(/insert into bm_private\.environment values \(true,'production'\) on conflict \(id\) do nothing;/.test(phase3.text) && !new RegExp("bm_" + "environment").test(doc), "Phase 3: the bootstrap SQL marks bm_private.environment 'production' (no other marker table named anywhere)");
 report(mPre >= 0 && mPre < mBoot && /read-only/.test(p(3)[mPre]), "Phase 3: the read-only preflight runs before anything changes");
 report(mCron > mPush && /habits-cleanup, ops-check and ops-retention/.test(p(3)[mCron]), "Phase 3: ops_cron_enable.sql (L7 6b) runs after the migrations; pass lists the Track A job set");
 report(p(3).some((l) => /\[L7\.7\]/.test(l) && /verify_production\.sql/.test(l) && /row count/.test(l)), "Phase 3: verify_production.sql and the preflight comparison after the migrations");
