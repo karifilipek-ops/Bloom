@@ -1162,6 +1162,64 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("17. Download my habit data (H10, pending A10): two CSV files, complete and injection-safe, and in-app browsers");
+  {
+    const today = utcDay(Date.now());
+    const exportSeed = () => { const s = SEEDS.notToday(), st = L.addDays(today, -299);
+      const H = (id, name, tpl, so) => ({ id, user_id: "U", name, template: tpl, icon: "check", color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: "daily", start_date: st, archived_at: null, archived_on: null,
+        reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: so, version: 1 });
+      s.habits = [H("e1", "Take creatine", "creatine", 1), H("e2", "Read", "read", 2), H("e3", "Journal", "journal", 3), H("e4", "Steps", "steps", 4), H("e5", '=HYPERLINK("x")', null, 5)];
+      s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: 1, days: 127 }));
+      s.habit_entries = []; for (let k = 0; k < 300; k++) s.habits.forEach((h) => s.habit_entries.push({ habit_id: h.id, user_id: "U", local_date: L.addDays(today, -k), value: 1, skipped: false, version: 1 }));
+      s.habit_week_pauses = []; return s; };
+    const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,2; iOS 17_0; en_US)";
+    {
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed }); const p = m.page;
+      const btn = p.locator("[data-act=export]");
+      const below = await p.evaluate(() => { const bc = document.querySelector(".hb-badgecard"), x = document.querySelector("[data-act=export]"); return !!(bc && x && (bc.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+      const box = await btn.boundingBox();
+      ok(/Download my habit data \(CSV\)/i.test(await btn.textContent()) && below && box && box.height >= 48, "Progress has 'Download my habit data (CSV)' below Badges, " + (box && Math.round(box.height)) + " px tall");
+      const files = {}; p.on("download", async (d) => { files[d.suggestedFilename()] = d; });
+      await btn.scrollIntoViewIfNeeded(); await btn.click();
+      for (let i = 0; i < 50 && Object.keys(files).length < 2; i++) await sleep(200);
+      const names = Object.keys(files).sort();
+      ok(JSON.stringify(names) === JSON.stringify(["habit-data-" + today + ".csv", "habits-" + today + ".csv"]), "two downloads: " + JSON.stringify(names));
+      const read = async (n) => files[n] ? fs.readFileSync(await files[n].path(), "utf8") : "";
+      const data = await read("habit-data-" + today + ".csv"), hab = await read("habits-" + today + ".csv");
+      const lines = data.split("\r\n").filter(Boolean);
+      ok(lines[0] === '"date","habit","category","kind","value","target","unit","status","skipped"', "habit-data header: " + lines[0]);
+      ok(lines.length - 1 === 1500, "one row per check-in, all 1,500 behind the 1,000-row cap (" + (lines.length - 1) + ")");
+      ok(hab.split("\r\n")[0] === '"habit","kind","unit","cadence","schedule","start_date","archived_on"', "habits header: " + hab.split("\r\n")[0]);
+      ok(hab.includes(`"'=HYPERLINK(""x"")"`) && data.includes(`"'=HYPERLINK(""x"")"`) && !/(^|,)"=HYPERLINK/m.test(hab + data), "a habit named =HYPERLINK(\"x\") is exported as \"'=HYPERLINK(\"\"x\"\")\"");
+      ok(/"XP total","1495"/.test(hab), "the habits file ends with the account's XP total, 1,390 + 3 x 35 today (" + (hab.match(/"XP total","\d+"/) || ["none"])[0] + ")");
+      const entryReqs = m.log.filter((x) => x.path === "/rest/v1/habit_entries");
+      ok(entryReqs.some((x) => !/local_date=gte/.test(x.q)), "the export reads habit_entries with no date window");
+      noErrors(m, "export");
+      await m.ctx.close();
+    }
+    {
+      // Instagram's browser, no share sheet for files: the open-in-browser line with Copy link, and no download
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed, userAgent: IG }); const p = m.page;
+      let dl = 0; p.on("download", () => { dl++; });
+      await p.locator("[data-act=export]").scrollIntoViewIfNeeded(); await p.click("[data-act=export]"); await sleep(2500);
+      const t = await p.textContent("#habits"), cp = await p.locator("[data-act=export-copy]").boundingBox().catch(() => null);
+      ok(/Downloads don\u2019t work inside Instagram or TikTok\. Open this page in Safari or Chrome to download\./.test(t) && cp && cp.height >= 48 && dl === 0, "Instagram: the open-in-browser line, a Copy link button (" + (cp && Math.round(cp.height)) + " px) and no download (" + dl + ")");
+      noErrors(m, "export in Instagram");
+      await m.ctx.close();
+    }
+    {
+      // Instagram's browser with a share sheet that takes files: both files go to it
+      const init = () => { window.__shared = null; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { window.__shared = d.files.map((f) => f.name + ":" + f.type + ":" + f.size); return Promise.resolve(); }; };
+      const m = await open(b, { sample: false, qs: "?view=progress", wait: ".hb-badgecard", seed: exportSeed, userAgent: IG, init }); const p = m.page;
+      await p.reload(); await p.waitForSelector(".hb-badgecard"); await sleep(500);
+      await p.locator("[data-act=export]").scrollIntoViewIfNeeded(); await p.click("[data-act=export]"); await sleep(2500);
+      const shared = await p.evaluate(() => window.__shared);
+      ok(Array.isArray(shared) && shared.length === 2 && shared[0].startsWith("habit-data-" + today + ".csv:text/csv:") && !/Downloads don/.test(await p.textContent("#habits")), "Instagram with a file share sheet: both files go to it " + JSON.stringify(shared));
+      noErrors(m, "export share sheet");
+      await m.ctx.close();
+    }
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
