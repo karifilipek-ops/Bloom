@@ -900,6 +900,101 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("18. 48px targets on the Weight screens (W11, pending A3c): member and local mode, the sheet, the logbook, import, goals");
+  // every visible control in the scope is at least 48x48. Skipped only: the two links inside the storage-warning sentence
+  // (WCAG 2.5.8 inline exception) and the import's sr-only file input, whose label (.wt-file) is the target and is
+  // measured on its own. Controls waiting on the Profile area's A3b/A3c CSS (tests/lib/pending.js) are listed, not failed.
+  const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT } = require("./lib/pending");
+  const INLINE = [".wt-storage p .pf-link", "#wt-file"];
+  const sweep = async (p, what, inlineWant) => {
+    const scope = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : "#tracker";
+    const r = await targets48(p, scope, { inlineExpected: INLINE, pending: PENDING_HIT });
+    const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
+    ok(r.boxes.length > 0 && !r.small.length, what + ": every control in " + scope + " is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; pending elsewhere: " + r.pendingSmall.length : "") + ")");
+    ok(JSON.stringify(skipped) === JSON.stringify(inlineWant.slice().sort()), what + ": the skipped list is exactly " + JSON.stringify(inlineWant) + " (" + JSON.stringify(skipped) + ")");
+    ok(!r.overlaps.length, what + ": no two hit boxes overlap " + JSON.stringify(r.overlaps));
+  };
+  const box = async (p, sel, what, o = {}) => { const h = await p.$(sel); if (!h) return ok(false, what + ": " + sel + " is on the page");
+    const x = await hitbox(p, h), w = o.h ? 47.5 : 47.5; ok(x.h >= 47.5 && (o.h || x.w >= w), what + ": " + sel + " " + x.w.toFixed(1) + "x" + x.h.toFixed(1) + (o.h ? " (48 tall)" : " (>= 48x48)")); };
+  const FILE = ["input.sr-only ''"];
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await sweep(p, "member Weight tab", []);
+    await box(p, ".mb-help", "the '?' help button (was 44x44)");
+    await box(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", "a range button (was 44 tall)");
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600);
+    await sweep(p, "the edit sheet", []);
+    await box(p, "dialog.mb-sheet[open] [data-act=del]", "Delete entry (was 31 tall)", { h: 1 });
+    await p.keyboard.press("Escape"); await sleep(700);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await sweep(p, "member logbook", []);
+    await box(p, ".mb-pen", "the logbook pencil (was 40x32)");
+    const rows = await p.$$eval(".mb-book tbody tr", (r) => r.map((x) => x.getBoundingClientRect().height));
+    ok(rows.length > 5 && Math.min(...rows) >= 48, "logbook rows are at least 48 tall (shortest " + Math.min(...rows).toFixed(1) + ")");
+    await box(p, ".mb-titlerow [data-act=export]", "Export CSV (was 31 tall)", { h: 1 });
+    await box(p, ".mb-book [data-act=more]", "Show more (was 31 tall)", { h: 1 });
+    await box(p, "[data-act=past-toggle]", "Import previous weigh-ins (was 31 tall)", { h: 1 });
+    await p.click("[data-act=past-toggle]"); await sleep(400);
+    await sweep(p, "member import open", FILE);
+    await box(p, "label.wt-file", "Choose a file (the label of the sr-only input; was 36 tall)");
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+    ok(await p.locator("form[data-form=goal] .seg button:disabled").count() > 0, "goal form with the mode locked by the calorie goal: a disabled mode button");
+    await sweep(p, "goal editing (locked mode)", []);
+    await box(p, "form[data-form=goal] [data-act=goal-cancel]", "goal Cancel (.tracker .pf-mini, was 36 tall)");
+    await p.click("[data-act=goal-cancel]"); await sleep(500);
+    await sweep(p, "goal card", []);
+    ok(!m.errors.length, "member 48px sweeps: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", local: [lw(3, 184.2)], reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await box(p, "[data-act=local-skip]", "Skip (weigh-ins from this device)", { h: 1 });
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await sweep(p, "signed-out landing", []);
+    await box(p, ".wt-example .wt-ranges button[aria-pressed='false']", "a landing range button (was 40 tall)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), ua: IPHONE, reduced: true }); const p = m.page;
+    await m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const STORAGE = ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"];
+    ok(await p.locator(".wt-hkcard").count() === 1, "local mode on an iPhone with Apple Health on: the hk card is shown");
+    await sweep(p, "local mode, 20 weigh-ins", STORAGE);
+    // a <button> computes display inline-block whatever the CSS says, so the inline exception is keyed on the selector:
+    // both storage links sit in the sentence's line box (one text line tall, text on both sides)
+    ok(await p.$$eval(".wt-storage p .pf-link", (l) => l.length === 2 && l.every((e) => e.getBoundingClientRect().height <= 24 && e.previousSibling && e.previousSibling.nodeType === 3 && e.nextSibling && e.nextSibling.nodeType === 3)), "'Sign in to keep it' and 'export a CSV' sit inside the warning's sentence (one line tall, text around them)");
+    for (const [sel, what] of [[".wt-export [data-act=export]", "Export CSV"], [".wt-logbook [data-act=more]", "Show more"], ["[data-act=hk-sync]", "hk 'Already added the shortcut?'"], ["[data-act=hk-hide]", "hk 'Not now'"], [".wt-trend a.pf-link", "See all weigh-ins"]]) await box(p, sel, what + " (was 25 tall)", { h: 1 });
+    await box(p, ".wt-logbook .wt-daybtn", "a logbook day button (was 44 tall)");
+    await box(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "a range button (was 40 tall)");
+    await p.click(".wt-daybtn"); await sleep(400);
+    await sweep(p, "local mode, a logbook row open", STORAGE);
+    await box(p, ".wt-row.open + tr .pf-mini, .wt-ask .pf-mini", "the open row's Edit (.tracker .pf-mini)");
+    await p.click("[data-act=log-open]"); await sleep(400);
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
+    await sweep(p, "local mode, the log form open with past rows", STORAGE.concat(FILE));
+    await box(p, ".wt-logclose", "Hide (was 25 tall)", { h: 1 });
+    await box(p, ".wt-unitseg button[aria-pressed='false']", "the lb/kg toggle (was 32 tall)");
+    await box(p, ".wt-log .wt-past summary", "'Past weigh-ins' (was 36 tall)", { h: 1 });
+    await box(p, "form[data-form=past] [data-act=addrow]", "Add another row (was 36 tall)");
+    ok(!m.errors.length, "local 48px sweeps: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  await step(async () => {
+    // a day not yet logged: '+ Log today's weight' on the Weight tab (was 46 tall at phone widths)
+    const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await box(p, ".wt-member .mb-logfirst", "'+ Log today's weight' (was 46 tall)");
+    await m.ctx.close();
+  });
+
   console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
   // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
   const { textColours } = require("./lib/colours");

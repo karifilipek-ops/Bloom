@@ -98,7 +98,7 @@
     if (n) h += trendCard();
     h += logCard() + hkCard();
     if (n) h += goalCard() + predictCard() + logbookCard();
-    if (n) h += '<p class="wt-export"><button type="button" class="pf-link" data-act="export">' + esc(C.exportCsv) + "</button></p>";
+    if (n) h += '<p class="wt-export"><button type="button" class="pf-link mb-link--btn" data-act="export">' + esc(C.exportCsv) + "</button></p>";
     root.innerHTML = h;
     afterRender();
   }
@@ -122,10 +122,10 @@
         (ui.localErr ? '<p class="mb-err" role="alert">' + esc(C.localAddFailed) + "</p>" : "") +
         '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="local-skip">Skip</button></p></section>';
     if (VIEW === "logbook") {
-      h = '<div class="mb-titlerow"><h1 class="mb-title">' + esc(C.logbookTitle) + "</h1>" + (n ? '<button type="button" class="mb-link" data-act="export">' + esc(C.exportCsv) + "</button>" : "") + "</div>" +
+      h = '<div class="mb-titlerow"><h1 class="mb-title">' + esc(C.logbookTitle) + "</h1>" + (n ? '<button type="button" class="mb-link mb-link--btn" data-act="export">' + esc(C.exportCsv) + "</button>" : "") + "</div>" +
         (n ? memberLogbook() : '<p class="mb-note">No weigh-ins yet.</p>') +
         '<button type="button" class="mb-btn" data-act="sheet">Add a weigh-in</button>' +
-        '<p class="mb-center" style="margin:14px 0 0"><button type="button" class="mb-link" data-act="past-toggle" aria-expanded="' + !!ui.pastOpen + '">Import previous weigh-ins</button></p>' +
+        '<p class="mb-center" style="margin:14px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="past-toggle" aria-expanded="' + !!ui.pastOpen + '">Import previous weigh-ins</button></p>' +
         (ui.pastOpen ? pastCard() : "");
     } else if (VIEW === "goal") {
       if (ui.goalEdit == null || ui.goalEdit === false && !ui.goalShown) { ui.goalEdit = true; ui.goalShown = true; }
@@ -154,7 +154,7 @@
       h += "<tr><td>" + esc(dayLabel(e.date)) + (note ? '<small>' + esc(note) + "</small>" : "") + "</td><td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="mb-tr">' + (d ? esc(fmtKg(d.filtered)) : "") +
         '</td><td><button type="button" class="mb-pen" data-act="edit" data-date="' + e.date + '" aria-label="Edit ' + esc(dayLabel(e.date, true)) + '">' + P8 + "</button></td></tr>";
     });
-    return h + "</tbody></table>" + (S.entries.length > ui.logLimit ? '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+    return h + "</tbody></table>" + (S.entries.length > ui.logLimit ? '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
   }
   function milestoneCard() {
     var g = goalNumbers(), trend = fromKg(res.trend);
@@ -276,7 +276,7 @@
     }
     var d = ui.editDate || today(), e = S.find(d), note = e ? e.note : "";
     return '<section class="pf-box wt-log"><div class="wt-log-top"><div class="wt-avatar" id="wt-avatar"></div><h2>' + esc(C.logTitle) + "</h2>" +
-      (S.entries.length ? '<button type="button" class="pf-link wt-logclose" data-act="log-close" aria-expanded="true">' + esc(C.hide) + "</button>" : "") + "</div>" +
+      (S.entries.length ? '<button type="button" class="pf-link mb-link--btn wt-logclose" data-act="log-close" aria-expanded="true">' + esc(C.hide) + "</button>" : "") + "</div>" +
       '<form data-form="log" novalidate><div class="wt-logrow">' +
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
       '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
@@ -303,7 +303,7 @@
     return '<section class="pf-box wt-hkcard"><div class="wt-hkrow"><div class="wt-hkicon">' + HEART + '</div><p><b>' + esc(C.hkTitle) + "</b>" + esc(C.hkPitch) + "</p></div>" +
       '<button type="button" class="btn pf-log wt-hkbtn" data-act="hk-connect">' + esc(C.hkConnect) + "</button>" +
       '<p class="wt-hknote">' + esc(C.hkNote) + "</p>" +
-      '<p class="wt-hklinks"><button type="button" class="pf-link" data-act="hk-sync">' + esc(C.hkHaveIt) + '</button><button type="button" class="pf-link" data-act="hk-hide">' + esc(C.hkNotNow) + "</button></p></section>";
+      '<p class="wt-hklinks"><button type="button" class="pf-link mb-link--btn" data-act="hk-sync">' + esc(C.hkHaveIt) + '</button><button type="button" class="pf-link mb-link--btn" data-act="hk-hide">' + esc(C.hkNotNow) + "</button></p></section>";
   }
   // Runs the shortcut. If Safari is still showing this page a few seconds later, Shortcuts probably didn't open.
   function hkRun() {
@@ -386,7 +386,7 @@
       '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
       '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
       Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div>" +
-      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</section>";
+      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link mb-link--btn" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</section>";
   }
   function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
   // the trend chart's text alternative: the range, the first and last trend values, the direction, the latest weigh-in
@@ -515,7 +515,7 @@
       });
       h += "</tbody></table>";
     });
-    return h + (S.entries.length > ui.logLimit ? '<p class="wt-center"><button type="button" class="pf-link" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
+    return h + (S.entries.length > ui.logLimit ? '<p class="wt-center"><button type="button" class="pf-link mb-link--btn" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
   }
 
   // d4. predictions, small: the next milestone and the goal (or 4 and 12 weeks out) at the current or overall rate
