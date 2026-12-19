@@ -220,12 +220,24 @@
     if (VIEW === "results") return draw(resultsView());
     if (VIEW === "settings") return draw(settingsView(), mountSettingsAvatar);
     if (VIEW === "privacy") return draw(privacyView());
+    drawnDay = P.todayISO();
     draw(homeView(), mountRoom, "pf-page");
     var wc = root.querySelector("#mb-wcard");
     if (wc) { M.growMark("profile", wc, wc.querySelector(".mb-spark")); M.growIn("profile", wc, wc.querySelector(".mb-spark")); }
     BE.mounted(root, { A: A });
     showHighlight();
   }
+  // A tab left open overnight: on return, a new day redraws the main view so "Logged today" and "+ Log today's weight"
+  // follow the date (the same rule as the tracker, W2). It has no typed fields; it waits while a sheet is open, and the
+  // other views (settings has a form) are left alone.
+  var drawnDay = null;
+  function dayCheck() {
+    if (document.visibilityState === "hidden" || state !== "ready" || VIEW || !drawnDay || !A || !A.user()) return;
+    if (P.todayISO() !== drawnDay && !document.querySelector("dialog.mb-sheet[open]")) render();
+  }
+  document.addEventListener("visibilitychange", dayCheck);
+  window.addEventListener("pageshow", dayCheck);
+  window.addEventListener("focus", dayCheck);
   function draw(html, after, cls) {
     root.classList.toggle("pf-home", cls === "pf-page");  // the main view ends 28px above the tab bar
     root.innerHTML = '<div class="mb-page' + (cls ? " " + cls : "") + '">' + html + "</div>";

@@ -18,6 +18,9 @@
 //   - hkRows(raw, todayIso)        -> { list: [{ date, weight, unit }], skipped }: hkParse, then both rules
 //   - healthScanner()              Apple Health export.xml, fed in slices: push(text) per slice, end(text) once ->
 //                                  an imp object like parseCsv's (health: true), each day's first weigh-in
+//   - csvCell(s)                   one cell for the CSV export: a cell that starts with = + - @ tab or CR gets a
+//                                  leading apostrophe, so spreadsheets show it as text; a cell with " , CR or LF is
+//                                  quoted ("" inside)
 (function (root) {
   "use strict";
   var V = typeof module === "object" && module.exports ? require("./weight-validate.js") : root.BMWeightValidate;
@@ -161,6 +164,13 @@
     return { list: list, skipped: skipped };
   }
 
+  // ---------- the CSV export's cells ----------
+  function csvCell(s) {
+    s = String(s == null ? "" : s);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
   // ---------- Apple Health export.xml ----------
   // Every weight is a <Record type="HKQuantityTypeIdentifierBodyMass" ... unit="lb" startDate="2024-01-02 07:10:00
   // -0800" value="182.4">. The device attribute holds "<<HKDevice ...>" (angle brackets inside quotes), so attributes
@@ -213,7 +223,7 @@
   }
 
   var api = { acceptDate: acceptDate, hasYear: hasYear, splitRecords: splitRecords, parseCsv: parseCsv, importEntries: importEntries,
-              hkParse: hkParse, hkRows: hkRows, healthScanner: healthScanner };
+              hkParse: hkParse, hkRows: hkRows, healthScanner: healthScanner, csvCell: csvCell };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.BMWeightImport = api;
 })(this);
