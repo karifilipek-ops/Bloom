@@ -109,6 +109,13 @@ async function tabWalk(p, label, max) {
     await p.goto(m.BASE + "/profile/?view=settings"); await settle(p);
     await p.click("[data-act=delete]"); await sleep(400);
     await scan(p, width + " delete sheet", "dialog[open]");
+    await p.keyboard.press("Escape"); await sleep(400);
+    // the leave guard on the character editor: 'Discard your changes?'
+    await p.goto(m.BASE + "/profile/character/"); await settle(p);
+    await p.fill("#pf-name", "Unsaved"); await p.click(".site-header .mb-back"); await p.waitForSelector("dialog.mb-sheet[open] [data-act=leave-keep]", { timeout: 4000 }).catch(() => {}); await sleep(400);
+    ok((await p.locator("dialog.mb-sheet[open] h2").textContent().catch(() => "")) === "Discard your changes?", width + " leave sheet: 'Discard your changes?' is open");
+    await scan(p, width + " leave sheet", "dialog[open]");
+    await p.click("dialog.mb-sheet[open] [data-act=leave-keep]").catch(() => {}); await sleep(400);
     ok(!m.errors.length, width + ": no page errors " + m.errors.join("; "));
     await m.ctx.close();
     // signed out: the sign-in panel
@@ -131,6 +138,17 @@ async function tabWalk(p, label, max) {
     const tabbed = [];
     for (let i = 0; i < 4; i++) { await p.keyboard.press("Tab"); tabbed.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.classList.contains("brand-mark") ? "brand" : e.tagName; })); }
     ok(tabbed.indexOf("Back") > -1 && tabbed.indexOf("Back") < tabbed.indexOf("brand") && tabbed.indexOf("brand") < tabbed.indexOf("Settings"), "Settings: Tab reaches Back, then the brand, then Settings (" + tabbed.join(", ") + ")");
+    // the focus ring is the ink colour (#1d1b2e) on member controls: the header's Back and Settings, a tab, a row
+    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    const rings = {};
+    for (let i = 0; i < 40 && Object.keys(rings).length < 4; i++) {
+      await p.keyboard.press("Tab"); await sleep(30);
+      const r = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null;
+        const k = e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.closest(".mb-tabs") ? "tab" : e.closest("#profile") && (e.matches("a, button")) ? "row" : null;
+        const cs = getComputedStyle(e); return k ? { k, color: cs.outlineColor, style: cs.outlineStyle } : null; });
+      if (r && !rings[r.k]) rings[r.k] = r.style === "none" ? "none" : r.color;
+    }
+    ok(["Back", "Settings", "tab", "row"].every((k) => rings[k] === "rgb(29, 27, 46)"), "focus ring colour is rgb(29, 27, 46) (#1d1b2e) on Back, Settings, a tab and a profile row (" + JSON.stringify(rings) + ")");
     await p.goto(m.BASE + "/profile/"); await settle(p);
     ok(!(await p.getAttribute("#profile", "aria-live")) && !(await p.locator("#profile[aria-live], #profile [aria-live] [aria-live]").count()), "#profile has no aria-live (no page-wide live region)");
     ok(!(await p.getAttribute("#profile", "aria-busy")), "#profile is not marked busy once the view is ready");
