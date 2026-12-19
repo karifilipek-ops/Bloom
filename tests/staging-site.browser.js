@@ -2,6 +2,7 @@
 //   python3 -m http.server 8765 (in the repo), then node tests/staging-site.browser.js
 // Both Supabase projects are replaced by fakes; nothing real is contacted. /api/habits/env is answered by the test.
 const { chromium, devices } = require("playwright");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const STG = "https://stagingtestref.supabase.co";
@@ -281,6 +282,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await ctx.close(); }
 
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();

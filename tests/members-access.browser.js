@@ -3,6 +3,7 @@
 // tests/members-harness.js, which applies the same rules as supabase/staging/overlay/010_staging_gate.sql (own rows
 // only, members only). The real rule itself is tested in tests/members/db.test.js. Run: node tests/members-access.browser.js
 const { chromium } = require("playwright"); const { member, SEEDS, R, day } = require("./members-harness");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calculator-1/", { weight: "180" }], ["/1-rep-max-calculator/", { weight: "225" }],
@@ -170,5 +171,6 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await m.ctx.close();
   }
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 })();
