@@ -290,6 +290,11 @@ const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", 
     const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
     ok(r.status === 200 && r.body.already === true && kinds(p).length === 0, "HS256, Auth answers 404 user_not_found (older Auth): 200 already:true, nothing else called");
   }
+  {
+    setEnv(LIVE); const p = project({ plan: { user: [{ status: 403, body: { code: "user_not_found", message: "User from sub claim in JWT does not exist" } }] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 200 && r.body.already === true && kinds(p).length === 0, "HS256, Auth answers 403 {code:'user_not_found', message} (newer error format): 200 already:true, nothing else called");
+  }
   // any other refusal is not proof: an HS256 token stays 401
   for (const [what, plan] of [
     ["403 session_not_found", { status: 403, body: { code: 403, error_code: "session_not_found", msg: "Session not found" } }],

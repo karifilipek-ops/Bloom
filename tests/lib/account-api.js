@@ -5,7 +5,8 @@
 //     project(req) -> { status, contentType?, headers?, body }   answers the endpoint's own Supabase calls
 //     env          the endpoint's environment (SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, PHOTOS_LIVE)
 //     plan         optional queue: { path?, status, body } answers given instead of running the module (failure copy tests);
-//                  { text, contentType } instead of body answers raw text (a gateway's HTML timeout page); { abort: true } no answer
+//                  { text, contentType } instead of body answers raw text (a gateway's HTML timeout page); { abort: true } no answer;
+//                  with run: true the real module runs first (its work is done) and the page still gets the planned answer
 //     log          array: one { path, status, body, auth } per call, in order
 "use strict";
 const path = require("path");
@@ -45,7 +46,7 @@ async function route(ctx, o) {
       const go = chain.then(async () => {
         if (req.method() !== "POST") return { status: 405, body: '{"error":"method_not_allowed"}' };
         const i = (o.plan || []).findIndex((x) => !x.path || x.path === p);
-        if (i >= 0) { const x = o.plan.splice(i, 1)[0]; if (x.abort) return { abort: true }; return { status: x.status, body: x.text != null ? x.text : JSON.stringify(x.body || {}), contentType: x.contentType }; }
+        if (i >= 0) { const x = o.plan.splice(i, 1)[0]; if (x.run) await run(o, which, req); if (x.abort) return { abort: true }; return { status: x.status, body: x.text != null ? x.text : JSON.stringify(x.body || {}), contentType: x.contentType }; }
         return run(o, which, req);
       });
       chain = go.catch(() => {});

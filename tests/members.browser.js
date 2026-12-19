@@ -642,6 +642,21 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await m.ctx.close();
     }
     {
+      // the same against the real endpoint: the first try really deletes the account but the page gets a gateway's 504
+      // page; the automatic second try carries a session token (HS256 here) whose account is gone, Auth answers
+      // user_not_found, and the server says already:true, so the page finishes (never 'Nothing was removed')
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ run: true, status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+      await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+      const sent = m.api.log.slice(sent0), second = (() => { try { return JSON.parse(sent[1].body); } catch { return {}; } })();
+      ok(m.sb.deleted.has(m.sb.uid) && sent.length === 2 && sent[0].status === 504 && sent[1].status === 200 && second.already === true, "real endpoint, first answer lost (504 HTML) after the work was done: the second try answers 200 already:true (" + sent.map((x) => x.status + " " + x.body.slice(0, 60)).join(" | ") + ")");
+      ok(new URL(p.url()).pathname === "/" && /Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast on the home page, signed out (not 'Nothing was removed')");
+      await m.ctx.close();
+    }
+    {
       // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
       // offline copy shows (Playwright still routes requests while offline, so the one try is scripted to get no answer)
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page; await report(m.ctx);

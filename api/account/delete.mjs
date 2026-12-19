@@ -54,7 +54,8 @@ async function authUser(c, token) {
   if (!r) return {};
   const b = await r.json().catch(() => null);
   if (r.ok) return b && isUuid(b.id) ? { user: { id: b.id } } : {};
-  if ((r.status === 403 || r.status === 404) && b && typeof b === "object" && b.error_code === "user_not_found") return { notFound: true };
+  // Auth's error body is { code: <status>, error_code, msg }, or { code: <error code>, message } on newer API versions
+  if ((r.status === 403 || r.status === 404) && b && typeof b === "object" && (b.error_code === "user_not_found" || b.code === "user_not_found")) return { notFound: true };
   return {};
 }
 
