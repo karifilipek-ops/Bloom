@@ -562,6 +562,8 @@
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
+      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.ICON.lock + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
@@ -701,6 +703,7 @@
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
     if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
+    if (act === "photo-withdraw" && window.BMPhotos && typeof window.BMPhotos.withdrawConsent === "function") { e.preventDefault(); window.BMPhotos.withdrawConsent(A); }
   });
   // Sign out (this device only): the message is carried to the home page; nothing changes when a step cancels it
   // (e.g. a save still on its way), and when the session couldn't be removed it says so and the button comes back.

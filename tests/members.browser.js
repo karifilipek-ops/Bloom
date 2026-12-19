@@ -1147,6 +1147,27 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // h) (P6, Photos hook) Settings > Your data: 'Withdraw photo consent' only when Photos is on; it calls
+    //    BMPhotos.withdrawConsent(A) when the photo module is on the page, else it links to /progress-photos/
+    for (const [what, opt, want, stub] of [["Photos on, no photo module", {}, true, false], ["Photos on, BMPhotos.withdrawConsent present", {}, true, true], ["live site, Photos off", { live: true }, false, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      if (stub) await p.addInitScript(() => { window.BMPhotos = Object.assign(window.BMPhotos || {}, { withdrawConsent: (a) => { (window.__wd = window.__wd || []).push(a === window.BMAuth); return Promise.resolve(true); } }); });
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const row = p.locator("#profile .mb-list .mb-row", { hasText: "Withdraw photo consent" });
+      const n = await row.count();
+      const inData = n ? await row.evaluate((e) => { const l = e.closest(".mb-list"), h = l && l.previousElementSibling; return !!h && h.textContent.trim() === "Your data"; }) : false;
+      if (!want) { ok(n === 0, "Settings, " + what + ": no 'Withdraw photo consent' row (" + n + ")"); }
+      else {
+        const href = n ? await row.getAttribute("href") : null;
+        ok(n === 1 && inData && href === "/progress-photos/", "Settings, " + what + ": a 'Withdraw photo consent' row under Your data, linking /progress-photos/ (" + n + ", " + href + ")");
+        if (n) { await row.click(); await sleep(900); }
+        const at = new URL(p.url()).pathname, calls = await p.evaluate(() => window.__wd || null).catch(() => null);
+        if (stub) ok(at === "/profile/" && JSON.stringify(calls) === "[true]", "Settings, " + what + ": the row calls BMPhotos.withdrawConsent(BMAuth) once and stays on the page (" + at + ", " + JSON.stringify(calls) + ")");
+        else ok(at === "/progress-photos/", "Settings, " + what + ": the row opens /progress-photos/, where the button is (" + at + ")");
+      }
+      ok(!m.errors.length, "withdraw row, " + what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
