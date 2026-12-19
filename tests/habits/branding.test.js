@@ -71,6 +71,14 @@ const shellSrc = (sw.match(/var SHELL = \[([\s\S]*?)\];/) || [])[1] || "";
 const SHELL = (shellSrc.match(/"[^"]+"/g) || []).map((x) => JSON.parse(x));
 ok(SHELL.length > 0 && new Set(SHELL).size === SHELL.length && SHELL.every((u) => /^\/[^?#]*$/.test(u)), "sw.js SHELL is a list of distinct same-origin paths without queries (" + SHELL.length + ")");
 ok(/var SHELL_CACHE = "bm-habits-shell-v\d+";/.test(sw), "the shell cache is named bm-habits-shell-v<n>");
+{
+  // a changed offline page or SHELL list comes with a new SHELL_CACHE name, so installed apps fetch the new shell. After
+  // changing either one: bump SHELL_CACHE in habits/sw.js, then put that version and the hash this prints here
+  const PIN = { version: 1, sha256: "23a1c5b8e3c471ad350d64dc686889adaad317aec8c56aec5040168bd929341e" };
+  const v = +((sw.match(/var SHELL_CACHE = "bm-habits-shell-v(\d+)";/) || [])[1]);
+  const hash = require("crypto").createHash("sha256").update(read("habits/offline.html") + "\n" + SHELL.join("\n")).digest("hex");
+  ok(v === PIN.version && hash === PIN.sha256, "SHELL_CACHE v" + v + " matches habits/offline.html and SHELL as pinned (v" + PIN.version + ", sha256 " + hash + ")");
+}
 const fontUrls = [...read("assets/css/fonts.css").matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map((x) => x[1]);
 ok(fontUrls.length >= 8 && fontUrls.every((u) => SHELL.includes(u)), "every url() in assets/css/fonts.css is in SHELL (" + [...new Set(fontUrls)].length + " files" + (fontUrls.filter((u) => !SHELL.includes(u)).length ? "; missing " + fontUrls.filter((u) => !SHELL.includes(u)).join(", ") : "") + ")");
 const off = read("habits/offline.html");

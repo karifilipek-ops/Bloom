@@ -7,7 +7,8 @@
 //   (b) a request whose path is exactly one in SHELL, with no query string: network first, refreshing the cached
 //       copy on a 200, so online pages never get stale CSS; the cached copy only when the network fails;
 //   (c) everything else (the API, Supabase, any other path or query): not handled and never cached.
-// Bump SHELL_CACHE whenever SHELL changes; activate deletes the older bm-habits-shell-* caches.
+// Bump SHELL_CACHE whenever SHELL or habits/offline.html changes (tests/habits/branding.test.js pins both to its
+// version); activate deletes the older bm-habits-shell-* caches.
 //
 // Every push that arrives is shown (Safari requires it, and the server already decided it was needed).
 // Tapping a notification only opens the habit and date; it never marks anything done.
