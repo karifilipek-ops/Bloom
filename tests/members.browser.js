@@ -720,8 +720,11 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(o1.join(",") === "habits,one,two" && calls.length === 0 && (await tokenKeys(p)).length === 1 && await p.locator(".mb-btn[data-act=out]").isEnabled() && new URL(p.url()).pathname === "/profile/",
         "a before-sign-out hook that cancels: hooks ran in order (" + o1.join(",") + "), still signed in, no sign-out request, the button is back");
       await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
-      await p.evaluate(() => { window.__order = []; window.BMHabitsBeforeSignOut = () => { __order.push("habits"); }; BMAuth.beforeSignOut(() => { __order.push("one"); }); });
+      await p.evaluate(() => { const rec = (x) => { const o = JSON.parse(sessionStorage.getItem("__order") || "[]"); o.push(x); sessionStorage.setItem("__order", JSON.stringify(o)); };
+        sessionStorage.removeItem("__order"); window.BMHabitsBeforeSignOut = () => { rec("habits"); }; BMAuth.beforeSignOut(() => { rec("one"); }); BMAuth.beforeSignOut(() => new Promise((r) => setTimeout(() => { rec("two"); r(); }, 50))); });
       await p.click(".mb-btn[data-act=out]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(800);
+      const o2 = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__order") || "[]"));
+      ok(o2.join(",") === "habits,one,two", "Sign out: Habits' hook ran first, then the registered hooks in the order they were added (" + o2.join(",") + ")");
       ok(calls.length === 1 && /scope=local/.test(calls[0]), "Sign out: one sign-out request for this device only (" + (calls[0] || "none").replace(/^.*\/auth/, "/auth") + ")");
       const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage) }));
       ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.resume$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "after sign-out: no session, Habits keys or resume note left (" + left.keys.join(",") + ")");
