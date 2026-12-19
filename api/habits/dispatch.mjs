@@ -7,6 +7,10 @@ import { cfg, hostAllowed, missing, json, rpc, sendPush, secretMatches, deps } f
 
 const BATCH = 50, MAX_BATCHES = 6, BUDGET_MS = 20000, CONCURRENCY = 8;
 
+// Ops heartbeat (public.ops_heartbeat) after the secret check; refused calls only count in public.ops_unauth_hit.
+// Neither can change this function's answer.
+const beat = (c, ok, detail) => rpc(c, "ops_heartbeat", { p_name: "dispatch", p_ok: ok, p_detail: detail }).catch(() => {});
+
 async function pool(items, n, fn) {
   const out = []; let i = 0;
   await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); } }));
@@ -17,8 +21,8 @@ export async function POST(request) {
   const c = cfg();
   if (!hostAllowed(request, c)) return json(404, { error: "Not found." });
   const m = /^Bearer\s+(.+)$/.exec(request.headers.get("authorization") || "");
-  if (!m || !secretMatches(m[1], c.dispatchSecret)) return json(401, { error: "Unauthorized." });
-  if (!c.dispatchEnabled) return json(200, { ok: true, skipped: "HABITS_DISPATCH_ENABLED is off" });
+  if (!m || !secretMatches(m[1], c.dispatchSecret)) { await rpc(c, "ops_unauth_hit", {}).catch(() => {}); return json(401, { error: "Unauthorized." }); }
+  if (!c.dispatchEnabled) { await beat(c, true, { skipped: true }); return json(200, { ok: true, skipped: "HABITS_DISPATCH_ENABLED is off" }); }
   const need = missing(c, ["url", "secret", "vapidPublic", "vapidPrivate", "vapidSubject"]);
   if (need.length) return json(503, { error: "Not configured.", missing: need });
 
@@ -26,7 +30,7 @@ export async function POST(request) {
   for (let b = 0; b < MAX_BATCHES && deps.now() - started < BUDGET_MS; b++) {
     let rows;
     try { rows = await rpc(c, "habit_dispatch_claim", { p_limit: BATCH, p_lease_seconds: 120 }); }
-    catch (e) { return json(502, { error: "claim failed", counts }); }
+    catch (e) { await beat(c, false, { reason: "claim failed", counts }); return json(502, { error: "claim failed", counts }); }
     if (!Array.isArray(rows) || !rows.length) break;
     counts.claimed += rows.length;
     await pool(rows, CONCURRENCY, async (row) => {
@@ -37,6 +41,9 @@ export async function POST(request) {
     });
     if (rows.length < BATCH) break;
   }
+  // Reminders were claimed, every attempt failed and none went out: record the run as failed so the heartbeat shows it.
+  const allFailed = counts.claimed > 0 && counts.sent === 0 && counts.fail > 0;
+  await beat(c, !allFailed, allFailed ? { reason: "send_failures", ...counts } : counts);
   return json(200, { ok: true, counts });
 }
 

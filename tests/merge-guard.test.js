@@ -12,7 +12,9 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fai
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
 // md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
-const TINY_V4_MD5 = "8eee9a939740385a91fb521b4103c31e";
+// Main changed the block in 6fc57b4 (2026-12-18, the Fiber Calculator joins the list and reuses the protein scene);
+// before that it was 8eee9a939740385a91fb521b4103c31e.
+const TINY_V4_MD5 = "cb7ed71bc61516756a3abb10dcbecb0e";
 // git blob id of assets/icons/weight.png (decision D5: keep this one).
 const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";

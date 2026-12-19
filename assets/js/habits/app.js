@@ -67,6 +67,7 @@
   function errText(e) {
     if (!e) return "Something went wrong.";
     if (e.offline || !navigator.onLine) return "You're offline. Not saved yet.";
+    if (e.status === 0 || e.status === 408 || e.status >= 500) window.BMReport && window.BMReport("habit_save", { stage: "not_saved", status: e.status });
     if (e.status === 0 || e.status === 408 || e.status >= 500) return COPY_NOT_SAVED;   // network or server trouble: never the raw text
     var m = String(e.message || "");
     if (/not an approved tester/.test(m)) return "This account doesn't have access.";
@@ -1415,7 +1416,7 @@
       S.device = Object.assign({}, S.device, st);
       if (st.state === "connected") { toast("Reminders are on for this device."); go({ view: "reminders" }); }
       else render();
-    }, function (e) { S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
+    }, function (e) { window.BMReport && window.BMReport("push_subscribe", { stage: "enable", code: e && e.code, status: e && e.status }); S.device = Object.assign({}, S.device, { state: e && e.code === "unsupported" ? "unsupported" : "save_failed" }); render(); });
   }
   function sendTest() {
     S.test = { state: "sending" }; render();

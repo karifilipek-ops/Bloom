@@ -29,7 +29,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "frame-ancestors 'none'; report-uri /api/monitor/csp; report-to csp"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://ibuoklisbfeomrtjedui.supabase.co https://ybhxqpeylfomfprdbkud.supabase.co; font-src 'self' data:; connect-src 'self' blob: data: https://ibuoklisbfeomrtjedui.supabase.co wss://ibuoklisbfeomrtjedui.supabase.co https://ybhxqpeylfomfprdbkud.supabase.co wss://ybhxqpeylfomfprdbkud.supabase.co https://cdn.jsdelivr.net https://storage.googleapis.com https://api.ods.od.nih.gov; media-src 'self' blob: mediastream:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/monitor/csp; report-to csp"
         }
       ]
     },
@@ -448,5 +448,13 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/habits/dispatch.mjs": { "maxDuration": 30 },
+    "api/health.mjs": { "maxDuration": 10 },
+    "api/monitor/report.mjs": { "maxDuration": 10 },
+    "api/monitor/csp.mjs": { "maxDuration": 10 },
+    "api/account/delete.mjs": { "maxDuration": 15 },
+    "api/photos/wipe.mjs": { "maxDuration": 15 }
+  }
 }

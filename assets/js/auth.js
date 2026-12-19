@@ -144,7 +144,7 @@
     sbP = new Promise(function (res, rej) {
       if (window.supabase && window.supabase.createClient) return res();
       var s = document.createElement("script");
-      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; var e = new Error("Couldn't load sign-in"); e.load = true; rej(e); };
+      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; window.BMReport && window.BMReport("auth_library", { stage: "load" }); var e = new Error("Couldn't load sign-in"); e.load = true; rej(e); };
       document.head.appendChild(s);
     }).then(function () {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -287,6 +287,7 @@
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
+      window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
       sent.forEach(function (id) { failed[id] = true; });
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
