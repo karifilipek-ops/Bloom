@@ -575,8 +575,10 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = pageCalls(p);
       await report(m.ctx);
       // a Habits tester with check-ins and XP (habit_xp_rewards included), so "every row is gone" covers those tables
+      (m.db.habits = m.db.habits || []).push({ id: "hdel1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+      (m.db.habit_entries = m.db.habit_entries || []).push({ habit_id: "hdel1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 });
       (m.db.habit_xp_rewards = m.db.habit_xp_rewards || []).push({ user_id: m.sb.uid, kind: "weight", period: "2026-12-01", local_date: "2026-12-01", base: 10, xp: 10, policy: 1 });
-      (m.db.habit_xp_awards = m.db.habit_xp_awards || []).push({ user_id: m.sb.uid, habit_id: "h1", local_date: "2026-12-01", xp: 35, policy: 1 });
+      (m.db.habit_xp_awards = m.db.habit_xp_awards || []).push({ user_id: m.sb.uid, habit_id: "hdel1", local_date: "2026-12-01", xp: 35, policy: 1 });
       ok(["habits", "habit_entries", "habit_xp_rewards", "habit_xp_awards"].every((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "deletion fixture: the account has habits, check-ins and XP rows");
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
         localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
