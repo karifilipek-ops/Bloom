@@ -78,11 +78,31 @@ function session(uid, email) {
   return { access_token: token, refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600,
     user: { id: uid, aud: "authenticated", role: "authenticated", email, app_metadata: {}, user_metadata: { given_name: "Tony" }, created_at: new Date().toISOString() } };
 }
-// unique keys per table (the real tables' constraints); upserts use on_conflict, or these when it is absent.
+// Unique keys per table, each table a list of keys, as the migrations declare them
+// (supabase/migrations/20261202000000_saved_results.sql, 20261203120000_profiles_weight_log.sql and
+// 20261220000400_progress_photos_measurements.sql; health_consents as C9 specifies it). A plain insert that repeats
+// any key is 409 23505; an upsert with no on_conflict uses the primary key. The primary key is PRIMARY[t], default
+// ["id"] (the fake's generated ids are unique, so "id" isn't listed as a key).
 // body_measurements: one reading per kind, side and day, with a null side counted as one value (NULLS NOT DISTINCT, F9).
-const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "measured_on"], nullsNotDistinct: true }, weight_log: ["user_id", "logged_on"],
-  progress_photo_sessions: ["user_id", "taken_on"], progress_photos: ["user_id", "session_id", "angle"], profiles: ["user_id"],
-  photo_consents: ["user_id"], health_consents: ["user_id"] };
+const UNIQUE = {
+  body_measurements: [{ columns: ["user_id", "kind", "side", "measured_on"], nullsNotDistinct: true }],
+  weight_log: [["user_id", "logged_on"]],
+  saved_results: [["user_id", "client_id"]],
+  progress_photo_sessions: [["user_id", "taken_on"], ["id", "user_id"]],
+  progress_photos: [["session_id", "angle"]],
+  profiles: [["user_id"]], photo_consents: [["user_id"]], health_consents: [["user_id"]],
+};
+const PRIMARY = { profiles: ["user_id"], photo_consents: ["user_id"], health_consents: ["user_id"] };
+// Like PostgREST, on_conflict only matters with a Prefer: resolution header (merge-duplicates or ignore-duplicates;
+// PostgREST's Plan.hs adds the ON CONFLICT clause only then, so without one it is a plain insert). With one, the target
+// must name the columns of one of the table's unique keys or its primary key, in any order (PostgREST strips spaces
+// around each name); any other target is Postgres's 400 42P10 and nothing is written. null when the target is fine.
+function conflictTargetError(t, onConflict) {
+  const want = onConflict.split(",").map((c) => c.trim()).sort().join();
+  const keys = (UNIQUE[t] || []).map((k) => k.columns || k).concat([PRIMARY[t] || ["id"]]);
+  if (keys.some((k) => k.slice().sort().join() === want)) return null;
+  return pgErr(400, "42P10", "there is no unique or exclusion constraint matching the ON CONFLICT specification");
+}
 // tables behind the members-only policies (C2), and the tables the consent trigger guards (C9; photos need both rows)
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
@@ -384,6 +404,7 @@ async function route(db, uid, r) {
   // ---------- REST tables: rows, filters, order, paging and upserts come from the shared PostgREST fake ----------
   const t = key;
   if (!db.tables[t]) return { status: 404, body: "" };
+  if (m === "POST" && url.searchParams.has("on_conflict") && /resolution=(merge|ignore)-duplicates/i.test(String(headers.prefer || ""))) { const bad = conflictTargetError(t, url.searchParams.get("on_conflict")); if (bad) return bad; }
   // members mode: reads, updates and deletes see no rows (the restrictive policy's USING), inserts fail its WITH CHECK
   const hidden = denied && MEMBERS_ONLY.includes(t);
   if (hidden && m === "POST") return rls(t);
@@ -414,7 +435,7 @@ async function route(db, uid, r) {
   const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid) && !db.consentTouched.has(t + ":" + uid);
   const rowsIn = given ? db.tables[t].concat([{ user_id: uid, version: POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" }]) : db.tables[t];
   const out = PG.handle({ method: m, url, headers, body }, rowsIn, {
-    table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,
+    table: t, maxRows: db.maxRows, unique: UNIQUE[t] || [], constraints: db.constraints,
     visible: (row) => !hidden && row.user_id === uid,   // own rows only, for reads too (RLS)
     insertDefaults: () => ({ id: "r" + (++seq) + "-" + t, created_at: now(), updated_at: now() }),
     updateDefaults: () => ({ updated_at: now() }),
@@ -464,4 +485,4 @@ async function install(ctx, host, db, uid, opts = {}) {
     env: { SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: "sb_secret_test_fake", PHOTOS_LIVE: db.photosLive === false ? "" : "1" },
     project: (req) => handle(db, uid, req) });
 }
-module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };
+module.exports = { session, makeDb, install, handle, UNIQUE, PRIMARY, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };

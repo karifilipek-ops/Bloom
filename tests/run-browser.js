@@ -48,7 +48,8 @@ const SHARDS = {
     "tests/photos-access.browser.js",
     "tests/photos-consent.browser.js",
     "tests/photos-a11y.browser.js",
-    "tests/privacy.browser.js"],
+    "tests/privacy.browser.js",
+    "tests/no-network.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {

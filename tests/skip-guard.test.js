@@ -4,7 +4,8 @@
 "use strict";
 const { spawnSync } = require("child_process"), path = require("path");
 const ROOT = path.join(__dirname, "..");
-const SUITES = ["tests/weight/db.test.js", "tests/members/db.test.js", "tests/members/prod.test.js", "tests/habits/db.test.js", "tests/habits/api.test.mjs"];
+const SUITES = ["tests/weight/db.test.js", "tests/members/db.test.js", "tests/members/prod.test.js", "tests/habits/db.test.js", "tests/habits/api.test.mjs",
+  "tests/photos-members.test.js", "tests/photos-ops.test.js"];
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else fail++; console.log((c ? "  ok   " : "  FAIL ") + m); };
 const closed = { PGHOST: "127.0.0.1", PGPORT: "1" };
 function run(f, extra) {

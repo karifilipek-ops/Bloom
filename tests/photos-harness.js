@@ -3,9 +3,13 @@
 // copy (it predates this file); new photo suites use this one so they don't all edit body.browser.js.
 //   const H = require("./photos-harness.js"); const t = H.counter();
 //   const { ctx, p, db } = await H.open(browser, { path: "/progress-photos/", sessions: [[30, "s1"]], photos: [["s1", "front", "exif.jpg"]] });
-// Network: only the page origin (BASE) and the fake project host are used; nothing leaves the machine.
+// Network: only the page origin (BASE) and the fake project host are used; nothing leaves the machine. Requiring this
+// file turns on tests/lib/no-network.js for every browser the suite launches (a request to any other host is aborted),
+// and counter().done() prints its check, "network: no request left this machine", before the totals.
 "use strict";
-const { devices } = require("playwright");
+const { devices, chromium } = require("playwright");
+const NN = require("./lib/no-network.js");
+NN.guard(chromium);
 const fs = require("fs"), path = require("path");
 const F = require("./fake-supabase.js");
 
@@ -25,7 +29,7 @@ const img = (n) => fs.readFileSync(path.join(FIX, n));
 function counter() {
   const t = { pass: 0, fail: 0 };
   t.ok = (c, m) => { if (c) { t.pass++; console.log("  ok  ", m); } else { t.fail++; console.log("  FAIL", m); } };
-  t.done = () => { console.log(t.pass + " passed, " + t.fail + " failed"); process.exit(t.fail ? 1 : 0); };
+  t.done = () => { NN.report(t.ok); console.log(t.pass + " passed, " + t.fail + " failed"); process.exit(t.fail ? 1 : 0); };
   return t;
 }
 
