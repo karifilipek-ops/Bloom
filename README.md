@@ -36,6 +36,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save, as on the live site. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
+
 Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
 
 ## Running the tests
@@ -52,6 +54,16 @@ npm ci
 - Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
 - The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
 - Logs go to `test-output/` (git-ignored), one file per suite.
+
+### Habits suites
+
+| Where it runs | Suites (under `tests/habits/`) |
+|---|---|
+| `habits` shard (`node tests/run-browser.js habits`) | `browser.test.js` (classic/demo layout), `paging.browser.js` (the real data layer against the 1,000-row cap), `member.browser.js` (the members layout real users see, on the `tests/members-harness.js` stand-in; starts with the stand-in's self-checks), `a11y.browser.js` (axe-core, with the contrast axe leaves undecided measured on screen, and 48 px targets on every Habits view and the page header at 360, 390 and 1280; keyboard focus, reduced motion, screen-reader names; visual fixes waiting for approval are listed in its KNOWN_GAPS). |
+| `npm test` (no database) | `logic.test.js`, `errors.test.js`, `branding.test.js`, `vercel-config.test.js`, `launch-doc.test.js`, `rls-probe.test.mjs`, `health.test.mjs` |
+| `npm run test:db` (Postgres) | `db.test.js` (runs `db.test.sql`, `access.test.sql`, `ops.test.sql`, `delete.test.sql`, `rules.test.sql`, `photos.test.sql`, `xp.test.sql` and `xp2.test.sql` on throwaway databases), `api.test.mjs` (`/api/habits/*` against Postgres, with Web Push faked) |
+
+One suite on its own: `node tests/habits/logic.test.js` (any Node suite), `node tests/habits/db.test.js` (needs Postgres, or it skips), or `npm run serve` and then `BASE=http://localhost:8765 node tests/habits/member.browser.js`. `npm run test:habits` runs logic, db and api together.
 
 CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when a label is added, so labelling a pull request `launch` starts a run) and on pushes to `main` and `claude/**`: static-unit, db on Postgres 15 and 17, the five browser shards and, on pull requests into `main` or labelled `launch`, behind-main. Its last job fails if any of them failed or was cancelled. Only a pull request run into `main` reports that job as `main-checks`, the check the `main` ruleset requires; other runs report it as `main-checks (push)`, `main-checks (workflow_dispatch)` or `main-checks (into <branch>)`, so a green push run can never stand in for a red pull request run on the same commit.
 

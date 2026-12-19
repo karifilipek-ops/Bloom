@@ -92,13 +92,14 @@ async function offCase(b, label, start, second) {
       await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
       await sleep(500);
       const tile = await page.locator('a.tile[href="/trending-weight-tracker/"]').isVisible().catch(() => false);
+      const teaser = await page.locator('a.tile[data-preview-tile="trending-weight-tracker"]').isVisible().catch(() => false);
       // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/
       await page.goto(BASE + "/privacy/", { waitUntil: "load" });
       await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
       await sleep(500);
       await page.click(".nav-toggle").catch(() => {}); await sleep(300);
       const menu = !!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]'));
-      return { tile, menu };
+      return { tile, menu, teaser };
     }
     console.log("localhost with the staging settings (members branch)");
     {
@@ -111,6 +112,7 @@ async function offCase(b, label, start, second) {
       ok(s.key === null, "the old setting is cleared here too");
       const t = await homeTracker(page);
       ok(t.tile && t.menu, "the Trending Weight tile and its menu link are visible");
+      ok(!t.teaser, "its Coming soon teaser is not (the real tool is there)");
       ok(!sb.some((r) => r.includes(PROD)), "zero requests to the production project");
       ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
       await ctx.close();
@@ -125,6 +127,7 @@ async function offCase(b, label, start, second) {
       ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
       const t = await homeTracker(page);
       ok(!t.tile && !t.menu, "no Trending Weight tile and no menu link after bm:auth-ready");
+      ok(t.teaser, "the tracker's Coming soon teaser shows instead, from the start, as on the live site");
       ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb[0] + ")" : ""));
       ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
       await ctx.close();

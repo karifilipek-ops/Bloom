@@ -1,0 +1,372 @@
+// Habits accessibility (H9), in the members layout on the members stand-in (tests/members-harness.js). Synthetic data only.
+//   python3 -m http.server 8765   (in the repo), then   BASE=http://localhost:8765 node tests/habits/a11y.browser.js
+// Prints "N passed, M failed"; exits 1 when anything failed. A11Y_REPORT=1 also prints every finding as JSON.
+//
+// For each view at 360, 390 and 1280 wide: axe-core (WCAG 2.0/2.1 A and AA, 2.2 AA; the color-contrast nodes axe leaves
+// undecided are measured on screen) and a 48 px scan of every visible interactive element in #habits, the tab bar, the
+// Undo bar and the page header (with the skip link). Then the date line at 360, keyboard-only
+// check-off focus, reduced motion, and the names screen readers hear (+amount buttons, the Undo bar, progress bars).
+//
+// KNOWN_GAPS lists the findings whose fix is visual (colour or size) and so waits for Tony's screenshots-first approval
+// on a side branch. The suite asserts that exactly those gaps fail: a finding not on the list fails the run, and so
+// does a gap that no longer shows anywhere (take it off the list in the commit that fixes it).
+const { chromium } = require("playwright");
+const fs = require("fs"), path = require("path");
+const { member, SEEDS } = require("../members-harness");
+const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
+
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const REPORT = !!process.env.A11Y_REPORT;
+
+// axe-core from the one pinned copy (root package.json devDependencies, CONTRACTS C18)
+const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const WIDTHS = [360, 390, 1280];
+
+// Findings that need a visual change (side branch, screenshots first). check: "axe:<rule id>" or "target48".
+// selector: the elements it covers (CSS, matched with Element.matches). fixedOn: the side branch that fixes it.
+const KNOWN_GAPS = [
+  // colour (A3d: an existing DESIGN.md ink token with at least 4.5:1 on the real background)
+  { check: "axe:color-contrast", selector: ".hb-qsub", fixedOn: "pending-A3d" },
+  { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
+  { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
+  { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
+  { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
+  { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
+  // sizes (A3c: 48 px targets)
+  { check: "target48", selector: ".mb-addbtn", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".mb-hbseg a", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-link", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".mb-hbgo", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".mb-hbpen", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".mb-pcpick", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-seg button", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".mb-link", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-card h3 > button", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-details summary", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-rw .hb-btn2", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-switch", fixedOn: "pending-A3c" },
+  // the page header
+  { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
+  { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
+  // the members layout's shared header (members.js and members.css draw it on every members page, not only Habits):
+  // for that header's owner to size, not a Habits change
+  { check: "target48", selector: ".mb-header .brand-mark", fixedOn: "the shared members header (members.js / members.css)" },
+  { check: "target48", selector: ".mb-header .mb-gear", fixedOn: "the shared members header (members.js / members.css)" },
+  { check: "target48", selector: ".mb-header .mb-back", fixedOn: "the shared members header (members.js / members.css)" },
+  // the site's account button (auth.js draws it on every page with accounts; the Habits sign-in gate shows it)
+  { check: "target48", selector: ".bm-acct-btn", fixedOn: "the shared account button (auth.js / its stylesheet)" },
+];
+
+// Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.
+const INLINE_OK = [
+  ".hb-row .hb-name",          // a habit's name in its row opens it; the row's check/+ button is the 48 x 48 target
+  ".hb-card h3 > button",      // a weekly goal's name in its card heading (Log a session is the full-width target)
+  ".hb-link",                  // underlined text buttons: Undo, Edit amount, Retry, Skip today, Pause this week, back links
+  ".mb-link",                  // 'Choose a different habit'
+];
+
+// four daily habits (one an amount), a weekly goal and an archived habit; Steps has 6,000 of 8,000 today
+function seedFor(today) {
+  return () => {
+    const s = SEEDS.notToday(), st = L.addDays(today, -30);
+    const H = (id, name, tpl, icon, kind, unit, qa, so, x) => Object.assign({ id, user_id: "U", name, template: tpl, icon, color: "lavender", kind, unit, quick_add: qa, cadence: "daily", start_date: st,
+      archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: so, version: 1 }, x || {});
+    s.habits = [H("h1", "Take creatine", "creatine", "jar", "binary", null, null, 1), H("h2", "Read", "read", "book", "binary", null, null, 2),
+      H("h3", "Steps", "steps", "steps", "amount", "steps", 1000, 3), H("h4", "Journal", "journal", "pen", "binary", null, null, 4),
+      H("h5", "Gym", "gym", "dumbbell", "binary", null, null, 5, { cadence: "weekly" }),
+      H("h6", "Stretch", "stretch", "check", "binary", null, null, 6, { archived_at: L.addDays(today, -4) + "T09:00:00Z", archived_on: L.addDays(today, -3) })];
+    s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: h.kind === "amount" ? 8000 : h.cadence === "weekly" ? 3 : 1, days: 127 }));
+    const E = (h, d, v) => ({ user_id: "U", habit_id: h, local_date: L.addDays(today, -d), value: v, skipped: false, version: 1 });
+    s.habit_entries = [E("h3", 0, 6000), E("h1", 1, 1), E("h1", 2, 1), E("h2", 1, 1), E("h3", 1, 8000), E("h5", 8, 1), E("h5", 9, 1), E("h6", 5, 1), E("h6", 6, 1)];
+    s.habit_week_pauses = [];
+    return s;
+  };
+}
+const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+async function open(b, o = {}) {
+  const today = o.clockAt != null ? utcDay(o.clockAt) : utcDay(Date.now());
+  const m = await member(b, Object.assign({ tester: true, reduced: o.reduced !== false, seed: seedFor(today) }, o));
+  if (o.clockAt != null) await m.clock(o.clockAt);
+  await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
+  await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
+  await sleep(600);
+  m.today = today;
+  return m;
+}
+const row = (p, name) => p.locator(".hb-row", { hasText: name }).first();
+async function tap(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
+
+// the WCAG contrast ratio of two opaque colours given as rgb()/rgba() strings (the same helper as member.browser.js)
+function contrast(fg, bg) {
+  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// a PNG screenshot (8-bit RGB or RGBA, not interlaced, as Playwright writes them) as { w, h, px: RGBA bytes }
+function decodePng(buf) {
+  const zlib = require("zlib");
+  let o = 8, w = 0, h = 0, type = 0; const idat = [];
+  while (o < buf.length) {
+    const len = buf.readUInt32BE(o), t = buf.toString("ascii", o + 4, o + 8), d = buf.subarray(o + 8, o + 8 + len);
+    if (t === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); type = d[9]; if (d[8] !== 8 || d[12] !== 0 || (type !== 2 && type !== 6)) throw new Error("unexpected PNG format"); }
+    else if (t === "IDAT") idat.push(d); else if (t === "IEND") break;
+    o += 12 + len;
+  }
+  const bpp = type === 6 ? 4 : 3, raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * bpp, px = Buffer.alloc(w * h * 4);
+  let prev = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], line = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+    for (let x = 0; x < stride; x++) {
+      const A = x >= bpp ? line[x - bpp] : 0, B = prev[x], C = x >= bpp ? prev[x - bpp] : 0;
+      const pr = () => { const q = A + B - C, pa = Math.abs(q - A), pb = Math.abs(q - B), pc = Math.abs(q - C); return pa <= pb && pa <= pc ? A : pb <= pc ? B : C; };
+      line[x] = (line[x] + (f === 1 ? A : f === 2 ? B : f === 3 ? (A + B) >> 1 : f === 4 ? pr() : 0)) & 255;
+    }
+    for (let x = 0; x < w; x++) { px[(y * w + x) * 4] = line[x * bpp]; px[(y * w + x) * 4 + 1] = line[x * bpp + 1]; px[(y * w + x) * 4 + 2] = line[x * bpp + 2]; px[(y * w + x) * 4 + 3] = bpp === 4 ? line[x * bpp + 3] : 255; }
+    prev = line;
+  }
+  return { w, h, px };
+}
+// the WCAG contrast ratio of two colours given as [r, g, b] (0-255) or rgb()/rgba() strings (alpha ignored)
+function contrast(fg, bg) {
+  const lum = (c) => { const [r, g, b] = (typeof c === "string" ? c.match(/[\d.]+/g) : c).slice(0, 3).map((v) => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// axe on the whole page; each violating node comes back with the CSS selectors of the known gaps it matches.
+// color-contrast nodes axe could not decide ("incomplete": text over another element, a gradient, a pseudo-element,
+// a glyph) are measured here from the rendered page: with that text made transparent, a screenshot gives the
+// background under the text's own line boxes; the text colour (its alpha and every ancestor's opacity applied) is
+// laid over each background pixel, and the contrast that at least 90% of those pixels reach must be AA (4.5:1; 3:1 for
+// large text, and for a lone symbol hidden from screen readers, a graphic under 1.4.11). Below that it is a finding,
+// matched against KNOWN_GAPS like any axe violation.
+async function axe(p) {
+  if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
+  const raw = await p.evaluate(async ({ tags, gaps }) => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations", "incomplete"] });
+    const out = [];
+    const gapsFor = (id, el) => gaps.filter((g) => g.check === "axe:" + id && el && el.matches(g.selector)).map((g) => g.selector);
+    for (const v of r.violations) for (const n of v.nodes) {
+      const el = document.querySelector(n.target[0]);
+      out.push({ check: "axe:" + v.id, target: n.target.join(" "), html: n.html.slice(0, 120), summary: (n.failureSummary || "").split("\n").slice(1, 2).join(""), gaps: gapsFor(v.id, el) });
+    }
+    let k = 0;
+    for (const v of r.incomplete.filter((x) => x.id === "color-contrast")) for (const n of v.nodes) {
+      const el = document.querySelector(n.target[0]);
+      if (!el) continue;
+      const cs = getComputedStyle(el), m = (cs.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+      let opacity = m.length > 3 ? m[3] : 1;
+      for (let e = el; e && e.nodeType === 1; e = e.parentElement) opacity *= +getComputedStyle(e).opacity;
+      el.setAttribute("data-a11y-cc", String(k));
+      const size = parseFloat(cs.fontSize), bold = (+cs.fontWeight || 400) >= 700;
+      // a lone symbol hidden from screen readers (a cell's ✓ × ○ ·, its state read out from the hb-sr text next to it) is a
+      // graphic, not text: WCAG 1.4.11's 3:1. Letters and digits stay text.
+      const glyph = !!el.closest('[aria-hidden="true"]') && /^[^\p{L}\p{N}]$/u.test(el.textContent.trim());
+      out.push({ incomplete: k++, check: "axe:color-contrast", target: n.target.join(" "), html: n.html.slice(0, 120), fg: m.slice(0, 3), alpha: opacity,
+        large: size >= 24 || (bold && size >= 18.66), glyph, why: ((n.any[0] || {}).data || {}).messageKey || "", gaps: gapsFor("color-contrast", el) });
+    }
+    return out;
+  }, { tags: TAGS, gaps: KNOWN_GAPS });
+  const todo = raw.filter((f) => f.incomplete !== undefined);
+  if (todo.length) {
+    const hide = await p.addStyleTag({ content: "[data-a11y-cc], [data-a11y-cc] * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }" });
+    const shots = new Map();
+    for (const f of todo) {
+      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer): scrolled to
+      // the middle of the screen first when they aren't; a box still covered there is left out
+      const boxes = async () => p.evaluate((i) => {
+        const el = document.querySelector('[data-a11y-cc="' + i + '"]'), out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let hidden = false;
+        for (let t; (t = tw.nextNode());) {
+          if (!t.textContent.trim()) continue;
+          const rg = document.createRange(); rg.selectNodeContents(t);
+          for (const b of rg.getClientRects()) {
+            if (!(b.width > 0 && b.height > 0)) continue;
+            const top = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+            if (top && (top === el || el.contains(top))) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
+          }
+        }
+        return { out, hidden, sy: scrollY, vw: innerWidth };
+      }, f.incomplete);
+      let b = await boxes();
+      if (b.hidden) { await p.evaluate((i) => document.querySelector('[data-a11y-cc="' + i + '"]').scrollIntoView({ block: "center" }), f.incomplete); b = await boxes(); }
+      if (!b.out.length) continue;
+      if (!shots.has(b.sy)) shots.set(b.sy, decodePng(await p.screenshot({ type: "png", animations: "disabled", caret: "hide" })));
+      const img = shots.get(b.sy), dpr = img.w / b.vw, list = [];
+      for (const [l, t, r, bt] of b.out) for (let y = Math.max(0, Math.floor(t * dpr)); y < Math.min(img.h, Math.ceil(bt * dpr)); y++)
+        for (let x = Math.max(0, Math.floor(l * dpr)); x < Math.min(img.w, Math.ceil(r * dpr)); x++) {
+          const q = (y * img.w + x) * 4, bg = [img.px[q], img.px[q + 1], img.px[q + 2]];
+          list.push(contrast(f.fg.map((c, j) => c * f.alpha + bg[j] * (1 - f.alpha)), bg));
+        }
+      if (!list.length) continue;
+      list.sort((x, y) => x - y);
+      f.cr = list[Math.floor(list.length * 0.1)];
+    }
+    await hide.evaluate((e) => { e.remove(); document.querySelectorAll("[data-a11y-cc]").forEach((x) => x.removeAttribute("data-a11y-cc")); });
+  }
+  const out = [];
+  for (const f of raw) {
+    if (f.incomplete === undefined) { out.push(f); continue; }
+    const need = f.large || f.glyph ? 3 : 4.5;
+    if (f.cr === undefined || f.cr >= need) continue;
+    out.push({ check: f.check, target: f.target, html: f.html, gaps: f.gaps,
+      summary: "axe incomplete (" + (f.why || "undecided") + "), measured on screen: " + f.cr.toFixed(2) + ":1 for 90% of the text's area, needs " + need + ":1" });
+  }
+  return out;
+}
+
+// every visible interactive element in #habits, the tab bar, the Undo bar and the page header (the shared members
+// header with its brand, Back and Settings, or Habits' own header with its brand and links, and the site's account
+// button; the skip link is measured while it has focus, as that is when it shows): its box must be at least
+// 48 x 48 (inline text links on INLINE_OK: 48 tall)
+async function targets(p) {
+  return p.evaluate(({ gaps, inline }) => {
+    const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
+    const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .site-header, .hb-top, .bm-acct")];
+    const seen = new Set(), out = [];
+    const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
+      (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
+    const measure = (el) => {
+      let box = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || !el.getClientRects().length) return;
+      // a visually hidden native input is tapped through its label
+      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
+      if (box.width === 0 && box.height === 0) return;
+      const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
+      const isInline = inline.some((s) => el.matches(s));
+      const small = isInline ? h < 48 : (h < 48 || w < 48);
+      if (!small) return;
+      out.push({ check: "target48", target: desc(el), size: w + "x" + h, gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
+    };
+    for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
+      if (seen.has(el) || el.matches(".hb-skip")) continue; seen.add(el);
+      measure(el);
+    }
+    // the skip link shows only while it has focus: measured then
+    for (const el of document.querySelectorAll(".hb-skip")) {
+      const prev = document.activeElement;
+      el.focus({ preventScroll: true }); measure(el);
+      if (prev && prev.focus && prev !== document.body) prev.focus({ preventScroll: true }); else el.blur();
+    }
+    return out;
+  }, { gaps: KNOWN_GAPS, inline: INLINE_OK });
+}
+
+const observed = new Set();   // known gaps seen failing somewhere ("check|selector")
+const unknown = [];
+async function audit(p, label) {
+  const found = (await axe(p)).concat(await targets(p));
+  const bad = found.filter((f) => !f.gaps.length);
+  found.forEach((f) => f.gaps.forEach((g) => observed.add(f.check + "|" + g)));
+  if (REPORT) console.log("REPORT " + label + " " + JSON.stringify(found));
+  bad.forEach((f) => unknown.push(label + ": " + f.check + " " + f.target + (f.size ? " " + f.size : "") + (f.summary ? " (" + f.summary.trim() + ")" : "")));
+  ok(!bad.length, label + ": no axe violations or small targets beyond the known gaps" + (bad.length ? " -> " + bad.map((f) => f.check + " " + f.target + (f.size ? " " + f.size : "")).join(" | ") : "") +
+    (found.length - bad.length ? " (" + (found.length - bad.length) + " known)" : ""));
+}
+
+// the views that exist on this branch: [label, open options, then (page, m) -> reach the state]
+const VIEWS = [
+  ["Today with the Undo bar", {}, async (p) => { await tap(p, row(p, "Read").locator(".hb-check")); await p.waitForSelector(".mb-hbundo", { timeout: 3000 }); await sleep(150); }],
+  ["Progress", { qs: "?view=progress", wait: ".mb-pcounts" }],
+  ["New: the template picker", { qs: "?view=new", wait: ".mb-tpl" }],
+  ["New: the form", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-hbown"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
+  ["New: the form from a template", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-tpl"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
+  ["Edit a daily habit", { qs: "?view=edit&habit=h2", wait: "form[data-form=habit]" }],
+  ["Edit a daily habit, push on (reminder switch)", { pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }],
+  ["Edit an amount habit", { qs: "?view=edit&habit=h3", wait: "form[data-form=habit]" }],
+  ["Edit a weekly habit", { qs: "?view=edit&habit=h5", wait: "form[data-form=habit]" }],
+  ["Daily habit detail", { qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }],
+  ["Weekly habit detail", { qs: "?view=habit&habit=h5", wait: "[data-act=session]" }],
+  ["Archived habit detail", { qs: "?view=habit&habit=h6", wait: ".hb-habitpanel" }],
+  ["Today with an error row", {}, async (p, m) => { m.setRpcFail("habit_set_done", 1, 503); await tap(p, row(p, "Journal").locator(".hb-check")); await p.waitForSelector(".hb-err", { timeout: 5000 }); await sleep(300); }],
+  ["Sign-in gate", { signedIn: false, mode: "everyone", wait: "#hb-otp-email" }],
+];
+
+(async () => {
+  const b = await chromium.launch();
+
+  console.log("1. axe and 48 px targets on every view at 360, 390 and 1280");
+  for (const [label, o, reach] of VIEWS) for (const width of WIDTHS) {
+    const m = await open(b, Object.assign({ width }, o)); const p = m.page;
+    try {
+      if (reach) await reach(p, m);
+      await audit(p, label + " @" + width);
+      const sx = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: innerWidth }));
+      ok(sx.sw <= sx.w, label + " @" + width + ": no sideways scroll (" + sx.sw + " <= " + sx.w + ")");
+      if (/Undo bar/.test(label)) ok(await p.locator(".mb-hbundo").count() === 1, label + " @" + width + ": the Undo bar was still up for the whole check");
+    } catch (e) { ok(false, label + " @" + width + ": " + e.message.split("\n")[0]); }
+    ok(!m.errors.length, label + " @" + width + ": no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+  for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  console.log("2. The date line at 360 on Wednesday, September 30");
+  {
+    const m = await open(b, { width: 360, clockAt: Date.parse("2026-09-30T15:00:00Z") }); const p = m.page;
+    const d = await p.evaluate(() => {
+      const el = document.querySelector(".mb-hbdate"), cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      const shown = [...el.children].filter((c) => getComputedStyle(c).display !== "none").map((c) => c.textContent).join("");
+      return { h: el.getBoundingClientRect().height, lh, lines: el.getClientRects().length, shown, rects: [...el.children].filter((c) => getComputedStyle(c).display !== "none").map((c) => c.getClientRects().length) };
+    });
+    ok(d.shown === "Wed, Sep 30" || d.shown === "Wednesday, September 30", "the date line shows a form of the date: " + JSON.stringify(d.shown));
+    ok(d.h <= d.lh * 1.5 && d.rects.every((n) => n === 1), "the date line is one line at 360 (height " + d.h + ", line-height " + d.lh + ", " + JSON.stringify(d.rects) + " line boxes)");
+    await m.ctx.close();
+  }
+
+  console.log("3. Keyboard only: checking a habit off keeps focus on that habit in its new place");
+  for (const reduced of [true, false]) {
+    const m = await open(b, { width: 390, reduced }); const p = m.page;
+    // Tab from the top of the page until the first habit check has focus
+    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    let h = null;
+    for (let i = 0; i < 60 && !h; i++) { await p.keyboard.press("Tab"); h = await p.evaluate(() => { const a = document.activeElement; return a && a.classList.contains("hb-check") ? a.dataset.h : null; }); }
+    ok(!!h, (reduced ? "reduced motion" : "motion on") + ": Tab reaches a habit check (" + h + ")");
+    const before = await p.evaluate(() => { const r = document.activeElement.closest(".hb-row"); return r ? r.getBoundingClientRect().top : null; });
+    await p.keyboard.press("Space");
+    await sleep(reduced ? 300 : 900);
+    const after = await p.evaluate(() => { const a = document.activeElement; return { h: a && a.dataset.h, cls: a && a.className, pressed: a && a.getAttribute("aria-pressed"), top: a && a.closest(".hb-row") ? a.closest(".hb-row").getBoundingClientRect().top : null, inDone: !!(a && [...document.querySelectorAll(".mb-hbsec")].some((s) => /Done/.test(s.textContent) && s.nextElementSibling && s.nextElementSibling.contains(a))) }; });
+    ok(after.h === h && /hb-check/.test(after.cls) && after.pressed === "true", (reduced ? "reduced motion" : "motion on") + ": after Space, focus is on the same habit's check, now pressed " + JSON.stringify(after));
+    ok(after.inDone && after.top !== before, (reduced ? "reduced motion" : "motion on") + ": that check is in its new place, under Done (" + before + " -> " + after.top + ")");
+    if (reduced) {
+      const n = await p.evaluate(() => document.getAnimations().length);
+      ok(n === 0, "reduced motion: no animations running after a check-off (" + n + ")");
+    }
+    await p.keyboard.press("Space"); await sleep(reduced ? 300 : 900);
+    const back = await p.evaluate(() => { const a = document.activeElement; return { h: a && a.dataset.h, pressed: a && a.getAttribute("aria-pressed") }; });
+    ok(back.h === h && back.pressed === "false", (reduced ? "reduced motion" : "motion on") + ": Space again un-checks it and focus stays on it " + JSON.stringify(back));
+    ok(!m.errors.length, "keyboard: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+
+  console.log("4. What a screen reader hears");
+  {
+    const m = await open(b, { width: 390 }); const p = m.page;
+    const plus = await p.evaluate(() => [...document.querySelectorAll(".hb-plus")].map((e) => ({ text: e.innerText.trim(), name: e.getAttribute("aria-label") || e.innerText.trim() })));
+    ok(plus.length > 0 && plus.every((x) => x.name.toLowerCase().startsWith(x.text.toLowerCase())), "+amount buttons: the accessible name starts with the visible text (label in name) " + JSON.stringify(plus));
+    ok(plus.some((x) => x.name === "+1,000 steps, add to Steps"), "the Steps button is called '+1,000 steps, add to Steps' " + JSON.stringify(plus.map((x) => x.name)));
+    const named = await p.getByRole("button", { name: "+1,000 steps, add to Steps", exact: true }).count();
+    ok(named === 1, "and Playwright finds it by that role and name (" + named + ")");
+    const bars = await p.evaluate(() => [...document.querySelectorAll(".hb-row [role=progressbar]")].map((e) => ({ label: e.getAttribute("aria-label"), text: e.getAttribute("aria-valuetext") })));
+    ok(bars.some((x) => x.label === "Steps progress" && x.text === "6,000 of 8,000 steps"), "the Steps progress bar says '6,000 of 8,000 steps' (aria-valuetext) " + JSON.stringify(bars));
+    await tap(p, row(p, "Take creatine").locator(".hb-check"));
+    await p.waitForSelector(".mb-hbundo", { timeout: 3000 });
+    const u = await p.evaluate(() => {
+      const el = document.querySelector(".mb-hbundo");
+      // the text a screen reader announces from the live region: what isn't aria-hidden, with button names
+      const said = (n) => n.nodeType === 3 ? n.textContent : n.nodeType !== 1 || n.getAttribute("aria-hidden") === "true" ? "" : n.tagName === "BUTTON" ? " " + (n.getAttribute("aria-label") || n.textContent) : [...n.childNodes].map(said).join("");
+      return { role: el.getAttribute("role"), said: said(el).replace(/\s+/g, " ").trim(), btn: el.querySelector("button").textContent.trim() };
+    });
+    ok(u.role === "status" && u.said === "Take creatine done. Undo.", "the Undo bar (role=status) says 'Take creatine done. Undo.' " + JSON.stringify(u));
+    ok(u.btn === "Undo", "its button is still called Undo");
+    ok(!m.errors.length, "screen reader names: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+
+  if (unknown.length) console.log("\nUnlisted findings:\n  " + unknown.join("\n  "));
+  await b.close();
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log("FAIL", e && e.stack || e); process.exit(1); });
