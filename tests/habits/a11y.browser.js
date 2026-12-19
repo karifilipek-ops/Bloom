@@ -27,11 +27,6 @@ const WIDTHS = [360, 390, 1280];
 // Findings that need a visual change (side branch, screenshots first). check: "axe:<rule id>" or "target48".
 // selector: the elements it covers (CSS, matched with Element.matches). fixedOn: the side branch that fixes it.
 const KNOWN_GAPS = [
-  // colour (A3d: an existing DESIGN.md ink token with at least 4.5:1 on the real background)
-  { check: "axe:color-contrast", selector: ".hb-qsub", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-quest.archived .hb-qname small", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.in_progress", fixedOn: "pending-A3d" },
-  { check: "axe:color-contrast", selector: ".hb-cell.not_met", fixedOn: "pending-A3d" },
 ];
 
 // Inline text links that only need to be 48 px tall (WCAG 2.5.8's inline exception), reviewed one by one.

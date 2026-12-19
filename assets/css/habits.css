@@ -362,6 +362,10 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-cell.missed, .hb-cell.not_met { background: var(--hb-missed); color: var(--hb-missed-ink); border: 1.5px solid var(--hb-missed-edge); }
 .hb-cell.skipped, .hb-cell.paused { background: #fff; color: var(--hb-muted); border: 1.5px dashed var(--hb-lav); }
 .hb-cell.pending, .hb-cell.in_progress { background: #fff; color: var(--hb-primary); border: 1.5px dashed var(--hb-primary); }
+/* text in a week that's under way or missed: Midnight Ink on white, Dusk Ink on the pale wash (both pass AA; the purple
+   and Haze they had didn't, H9) */
+.hb-cell.in_progress { color: var(--hb-ink); }
+.hb-cell.not_met { color: var(--hb-soft); }
 .hb-cell.off, .hb-cell.none, .hb-cell.inactive, .hb-cell.future { background: transparent; color: #9a9eba; border: 1px solid var(--hb-line); }
 
 /* forms */
@@ -479,6 +483,9 @@ body.habits *, body.habits *::before, body.habits *::after { font-weight: 400; }
 .hb-qbar i { height: 8px; }
 .hb-quest[aria-pressed="true"] { border: 2px solid var(--hb-ink); background: var(--hb-sel); box-shadow: 0 3px 0 var(--hb-lip); }
 .hb-quest.archived { opacity: .7; }
+/* the quest line in Dusk Ink (Haze fails on the lilac of the open quest); faded archived rows keep Midnight Ink so it still passes (H9) */
+.hb-qname small { color: var(--hb-soft); }
+.hb-quest.archived .hb-qname small { color: var(--hb-ink); }
 
 /* the open quest */
 .hb-quest-open { margin-top: 22px; scroll-margin-top: 76px; }
