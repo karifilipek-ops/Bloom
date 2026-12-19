@@ -3136,6 +3136,66 @@
       {
         "suite": "zip-store",
         "name": "90 entries round-trip byte for byte"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, no navigator.share: no a[download] click and no download"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, no navigator.share: the status line says 'Open this page in Safari or Chrome to download.'"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, no navigator.share: the status line never says the zip is ready"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, no navigator.share: the button is usable again"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, no navigator.share: no page errors"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share resolves: no a[download] click and no download"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share resolves: navigator.share is called once with one file, bodymath-progress-photos-<today>.zip, application/zip"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share resolves: no fallback line and no error after a share that went through"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share resolves: the button is usable again"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share resolves: no page errors"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share cancelled (AbortError): no a[download] click and no download"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share cancelled (AbortError): navigator.share was called"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share cancelled (AbortError): the status line never says the zip is ready, nor the fallback line"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share cancelled (AbortError): the button is usable again"
+      },
+      {
+        "suite": "photos-export",
+        "name": "Instagram, share cancelled (AbortError): no page errors"
       }
     ],
     "F8.17": [
@@ -3500,9 +3560,134 @@
       {
         "suite": "photos-measure",
         "name": "Settings: 'Measurements & export' opens the measurements History, with Download CSV"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, no navigator.share: no a[download] click and no download"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, no navigator.share: a role=status line says 'Open this page in Safari or Chrome to download.'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, no navigator.share: nothing says the file is ready"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, no navigator.share: no page errors"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share resolves: no a[download] click and no download"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share resolves: navigator.share is called once with one file, bodymath-measurements-<today>.csv, text/csv"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share resolves: no status line after a share that went through"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share resolves: nothing says the file is ready"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share resolves: no page errors"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share cancelled (AbortError): no a[download] click and no download"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share cancelled (AbortError): navigator.share was called, and no status line claims a download"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share cancelled (AbortError): nothing says the file is ready"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV, Instagram, share cancelled (AbortError): no page errors"
       }
     ],
-    "F9.9": "DEFERRED: A3c (screenshots first; the measurement controls' 48px change is on -pending-A3c-photos, tracked by PENDING_48)",
+    "F9.9": [
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @1280: every control not waiting on A3c/A11c is at least 48x48"
+      }
+    ],
     "F9.10": [
       {
         "suite": "habits-db",
