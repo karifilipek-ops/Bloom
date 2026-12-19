@@ -338,6 +338,53 @@ async function tdeeResult(p, m) {
     await m.ctx.close();
   }
 
+  console.log("12. No classifier (sb-errors.js blocked) and consent_required for a client that thinks consent is current: nothing dropped, retried on reload");
+  {
+    const seed = () => ({ profiles: [], saved_results: [], weight_log: [], health_consents: [{ id: "hc1", user_id: "U", version: POLICY_VERSION, consented_at: "2026-12-01T00:00:00Z" }] });
+    const m = await member(b, { consent: false, seed }); const p = m.page;
+    const block = (r) => r.abort();
+    await m.ctx.route("**/assets/js/sb-errors.js*", block);
+    await tdeeResult(p, m);
+    ok(await p.evaluate(() => BMAuth.hasHealthConsent()) === true, "the page reads a current consent record (and keeps it)");
+    m.db.health_consents = [];                            // withdrawn elsewhere: the database now answers consent_required
+    await p.click(".bm-save [data-act=save]"); await sleep(6500);   // errors() gives up on the blocked script, then the write fails
+    ok(await p.evaluate(() => !window.BMErrors), "sb-errors.js never loaded (BMErrors is missing)");
+    const q = await queued(p), card = (await p.textContent(".bm-save")).replace(/\s+/g, " ");
+    ok(q.length === 1 && q[0].calculator === "tdee", "the save stays queued on this device (" + q.length + ")");
+    ok(!m.db.saved_results.length, "nothing was written");
+    ok(/Couldn.t save just now/.test(card) && /kept on this device and will upload next time/.test(card), "the card shows the 'kept on this device' failure (" + card.trim() + ")");
+    await m.ctx.unroute("**/assets/js/sb-errors.js*", block);
+    await p.reload(); await sleep(3500);
+    const asked = await p.locator(SHEET).count() === 1;
+    ok(asked || m.db.saved_results.length === 1, "reloaded with sb-errors.js: the queued save is retried (the health sheet asks: " + asked + ")");
+    if (asked) { await p.click(SHEET + " [data-hc=agree]"); await sleep(1800); }
+    ok(m.db.saved_results.length === 1 && m.db.saved_results[0].client_id === q[0].client_id && !(await queued(p)).length, "after I agree the queued save is in the account and the queue is empty");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
+  console.log("13. A full save queue keeps every queued save and says so; the new one isn't queued");
+  {
+    const FULL = "You have 20 results waiting to save. Sign in or try again later to save them before adding more.";
+    const m = await member(b, { consent: false, seed: noProfile, signedIn: false }); const p = m.page;
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200);
+    const ids = await p.evaluate(() => {
+      const rows = []; for (let i = 0; i < 20; i++) rows.push({ client_id: "old-" + i, calculator: "tdee", inputs: { weight: 150 + i }, results: {}, calculated_at: new Date(Date.now() - 1e6 + i).toISOString() });
+      localStorage.setItem("bm.saveQueue", JSON.stringify(rows)); return rows.map((r) => r.client_id);
+    });
+    await tdeeResult(p, m);
+    await p.click(".bm-save [data-act=save]"); await sleep(1200);
+    const q = await queued(p);
+    ok(q.length === 20 && ids.every((id, i) => q[i] && q[i].client_id === id), "all 20 queued saves are still there, in order (" + q.length + ")");
+    const cid = await p.evaluate(() => document.querySelector(".bm-save").dataset.cid);
+    ok(!!cid && !q.some((x) => x.client_id === cid), "the new save is not queued");
+    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.close(); }); await sleep(300);
+    const card = (await p.textContent(".bm-save")).replace(/\s+/g, " ");
+    ok(card.includes(FULL), "the card says: " + FULL + " (" + card.trim() + ")");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

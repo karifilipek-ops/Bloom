@@ -320,13 +320,20 @@
     var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
     if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
   }
+  // At most MAX_QUEUE pending saves. A full queue never drops one to make room: every queued save is kept, the new
+  // one isn't queued (enqueue returns false) and its card says so (queueFull, FULL_NOTE).
   function enqueue(row) {
     if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
-    var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
+    var all = queue(), q = all.filter(function (x) { return x.client_id !== row.client_id; });
+    if (q.length === all.length && q.length >= MAX_QUEUE) return false;   // full, and this one is new
     q.push(row);
-    if (q.length > MAX_QUEUE) q = q.slice(q.length - MAX_QUEUE);   // keep the newest
     return set(QUEUE_KEY, JSON.stringify(q));
   }
+  function queueFull(cid) {                              // this save isn't queued because the queue is full
+    var q = queue();
+    return q.length >= MAX_QUEUE && q.every(function (x) { return x.client_id !== cid; });
+  }
+  var FULL_NOTE = "You have " + MAX_QUEUE + " results waiting to save. Sign in or try again later to save them before adding more.";
 
   // ---------- health-data consent (saved results, weigh-ins and goals, measurements, photos, habits) ----------
   // One record per account (public.health_consents: user_id, version, consented_at), written here directly, never
@@ -796,8 +803,13 @@
     else if (st === "saving" && blocked[cid]) st = card.dataset.state = "consent";
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
+    if ((st === "local" || st === "nolocal" || st === "consent" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
     var html;
-    if (st === "saved") {
+    if (st === "full") {
+      html = '<div class="bm-save-k">Not saved yet</div><p>' + esc(FULL_NOTE) + '</p>' +
+        (user ? '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>'
+          : IN_APP ? '' : '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+    } else if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
         '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
     } else if (st === "saving") {
@@ -833,6 +845,7 @@
     if (st === "saving" && blocked[cid]) st = card.dataset.state = "consent";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
+    if ((st === "local" || st === "nolocal" || st === "consent" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
@@ -849,6 +862,7 @@
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
+    else if (st === "full") html = '<p class="bm-save-k">Not saved yet</p><p class="bm-save-free">' + esc(FULL_NOTE) + "</p>" + btn(user ? "Try again" : w[0], "save");
     else if (st === "consent") html = '<p class="bm-save-k">Kept on this device</p><p class="bm-save-free">' + CONSENT_NOTE + "</p>" + btn(w[0], "save");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
     else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">Sign in to finish saving. It&rsquo;s free.</p>';
@@ -887,6 +901,11 @@
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
     var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
+    if (!kept && queueFull(row.client_id)) {               // full: every queued save stays, this one isn't added (FULL_NOTE)
+      card.dataset.state = "full"; drawCard(card);
+      if (BETA && !IN_APP) { client().catch(function () {}); saveSheet(card, row); }
+      return;
+    }
     if (BETA) {                                            // members beta: ask to sign in (mockups 11, 17); cancel returns to the result
       if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); }
       card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
