@@ -1331,7 +1331,7 @@
   // The workout tracker hides the shared footer, so it gets the same links above its tab bar (lift.css .lift-legal).
   // The hrefs are the same literals as BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (tests/legal-links.browser.js).
   // Added after the Tiny V4 block (kept byte for byte), so his scenes and the pop-up are untouched.
-  var FOOTER_LEGAL = "";
+  var FOOTER_LEGAL = "A";
   if (FOOTER_LEGAL) {
     var legalHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
       '<span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';

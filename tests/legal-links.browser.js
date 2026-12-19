@@ -37,8 +37,10 @@ const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
   "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
 // pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
-const OWN_NAV = ["/workout-tracker/"];
-const PAGES = ["/"].concat(CALCS, ["/privacy/", "/terms/", "/consumer-health-data/", "/workout-tracker/"]);
+// [pending A11a] the Supplement Research Index and the coming-soon pages carry the links as static markup
+const STATIC_NAV = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
+const OWN_NAV = ["/workout-tracker/"].concat(STATIC_NAV);
+const PAGES = ["/"].concat(CALCS, ["/privacy/", "/terms/", "/consumer-health-data/", "/workout-tracker/"], STATIC_NAV);
 // pages without layout.js: with the switch off they show no legal links, exactly as before A11a
 const NO_LAYOUT = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
 const ALL_PAGES = PAGES.concat(NO_LAYOUT);
@@ -157,6 +159,14 @@ async function tabReaches(page) {
       ok(!errors.length, `off ${w}: no page errors` + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close(); await bare.close();
     }
+  }
+
+  console.log("1a. [pending A11a] The static legal navs carry exactly layout.js's three links");
+  for (const p of STATIC_NAV) {
+    const html = fs.readFileSync(path.join(ROOT, p.replace(/^\//, ""), "index.html"), "utf8");
+    const navs = html.match(/<nav class="bm-legal"[^>]*>[\s\S]*?<\/nav>/g) || [];
+    const links = navs.length === 1 ? [...navs[0].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((x) => [x[2], x[1]]) : [];
+    ok(JSON.stringify(links) === JSON.stringify(WANT), p + ": one static nav.bm-legal with Privacy, Health data and Terms (" + JSON.stringify(links) + ")");
   }
 
   console.log("1. Each legal URL resolves");
