@@ -31,6 +31,7 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('b2222222-2222-2222-2222-222222222222', 'm@access.test', now()),
   ('b3333333-3333-3333-3333-333333333333', 'o@access.test', now());
 select habit_enroll_tester('t@access.test');
+select t_consent(id) from auth.users where email like '%@access.test';  -- health-data consent (tests/lib/consent-helper.sql)
 do $$ begin
   if to_regclass('public.member_invites') is not null then
     execute $q$insert into public.member_invites (email) values ('m@access.test')$q$;

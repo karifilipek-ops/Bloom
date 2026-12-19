@@ -204,7 +204,7 @@ function habitsAccessCases() {
     asPg(["createdb", A]);
     try {
       asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", A], schema);
-      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
+      o += psqlT(A, CONSENT + read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
         "select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;");
     } finally { asPg(["dropdb", A]); }
   });
@@ -243,7 +243,7 @@ function opsCases() {
   asPg(["createdb", O]);
   try {
     const sql = shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" +
-      read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
+      CONSENT + read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
       "\nselect case when ok then 't' else 'f' end || '|' || msg from t_results order by n;";
     return psqlT(O, sql);
   } finally { asPg(["dropdb", O]); }
@@ -255,7 +255,7 @@ function rulesCases() {
   const D = DB + "_rules";
   asPg(["createdb", D]);
   try {
-    return psqlT(D, shapes.production() + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
+    return psqlT(D, shapes.production() + CONSENT + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
   } finally { asPg(["dropdb", D]); }
 }
 

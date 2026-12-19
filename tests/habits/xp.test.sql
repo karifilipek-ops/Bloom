@@ -273,6 +273,7 @@ select t_ok((select bool_and(policy = 1) from habit_xp_awards) and (select bool_
 -- ================= 7. back-dating earns for 7 days (log_max - 6 to log_max); undoing always takes XP back =================
 reset role;
 insert into auth.users (id, email, email_confirmed_at) values ('77777777-7777-7777-7777-777777777777', 'window@example.test', now());
+select t_consent('77777777-7777-7777-7777-777777777777');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('window@example.test');
 insert into habit_settings (user_id, time_zone) values ('77777777-7777-7777-7777-777777777777', 'UTC');
 insert into habits (id, user_id, name, kind, cadence, start_date, reminder_days, sort_order) values
@@ -317,6 +318,7 @@ select t_ok((select earned and bonus = 45 from habit_xp_weeks where user_id = '7
 -- (the bonus row exists with earned = false; re-checking the old session 10+ days later must not pay the 45 again)
 reset role;
 insert into auth.users (id, email, email_confirmed_at) values ('88888888-8888-8888-8888-888888888888', 'relost@example.test', now());
+select t_consent('88888888-8888-8888-8888-888888888888');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('relost@example.test');
 insert into habit_settings (user_id, time_zone) values ('88888888-8888-8888-8888-888888888888', 'UTC');
 insert into habits (id, user_id, name, kind, cadence, start_date, reminder_days, sort_order) values
@@ -355,6 +357,7 @@ select t_clock_reset();
 -- the XP back. The lower bounds still apply.
 reset role;
 insert into auth.users (id, email, email_confirmed_at) values ('99999999-9999-9999-9999-999999999999', 'zone-west@example.test', now());
+select t_consent('99999999-9999-9999-9999-999999999999');  -- health-data consent (tests/lib/consent-helper.sql)
 select habit_enroll_tester('zone-west@example.test');
 insert into habits (id, user_id, name, kind, unit, quick_add, cadence, start_date, sort_order) values
   ('f9000001-0000-0000-0000-000000000000', '99999999-9999-9999-9999-999999999999', 'E1', 'binary', null, null, 'daily', t_today() - 10, 1),

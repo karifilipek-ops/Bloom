@@ -19,13 +19,7 @@ exception when others then
 end $$;
 create function as_user(u uuid) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
--- health consent for a test user, once the consent migration (X6) exists
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-end $$;
+-- t_consent(uid) (health-data consent for a test user) comes from tests/lib/consent-helper.sql, loaded in front of this file
 -- local today in a zone
 create function t_in(tz text) returns date language sql stable as $$ select (now() at time zone tz)::date $$;
 -- every row a habit has, by table (0 everywhere once it is deleted)
