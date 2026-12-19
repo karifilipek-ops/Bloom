@@ -52,7 +52,7 @@
 
   // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
   var accountsOn = window.BM_ACCOUNTS_ON;
-  if (accountsOn === undefined) accountsOn = !/^(www\.)?bodymath\.io$/.test(location.hostname);   // a page without layout.js
+  if (accountsOn === undefined) accountsOn = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // a page without layout.js
   if (!accountsOn) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
