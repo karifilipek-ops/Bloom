@@ -181,7 +181,7 @@ section("(4) verify_production.sql on the production-only build", () => {
   const statements = code.split("\n").filter((l) => !/^\s*\\/.test(l)).join("\n").split(";").map((s) => s.trim().replace(/\s+/g, " ")).filter(Boolean);
   report(/^begin transaction read only$/i.test(statements[0]) && /^rollback$/i.test(statements[statements.length - 1]), "(4) the file is one read-only transaction, rolled back (" + statements.length + " statements)");
   report(statements.length === 5 && statements.slice(1, 3).every((s) => /^set local /i.test(s)) && /^with /i.test(statements[3]), "(4) in between: two set local and one select (one result set)");
-  const writeWord = code.match(/\b(insert|update|delete|merge|create|drop|alter|grant|revoke|truncate|copy|commit|vacuum|call|do|lock|refresh|nextval|setval|set_config|dblink)\b/i);
+  const writeWord = code.match(/\b(insert|update|delete|merge|create|drop|alter|grant|revoke|truncate|copy|commit|vacuum|call|do|lock|refresh|(?:next|set)val|set_config|dblink)\b/i);
   report(!writeWord, "(4) no statement or function that writes appears outside comments and strings" + (writeWord ? " (found '" + writeWord[1] + "')" : ""));
   const sync = (() => { try { execFileSync(process.execPath, [path.join(root, "tools/sync-verify-allowlist.mjs"), "--check"], { encoding: "utf8", stdio: "pipe" }); return ""; } catch (e) { return (String(e.stdout || "") + String(e.stderr || "")).trim() || "error"; } })();
   report(!sync, "(4) the allowlist in the file is generated from the Habits closing grants block (tools/sync-verify-allowlist.mjs --check)" + (sync ? ": " + sync.split("\n").join(" | ") : ""));
@@ -346,8 +346,8 @@ section("(5) RLS on the production-only build", () => {
     psql(P5, `update habit_config set mode = '${mode}';`);
     for (const [u, name] of [[A, "user A"], [B, "user B"]]) {
       const got = asUser(u, "authenticated");
-      const leaks = Object.entries(got).filter(([, v]) => v.other !== 0).map(([t, v]) => t + " " + v.other);
-      report(!leaks.length, `(5) mode ${mode}, ${name}: reads no other account's row in any table it can read (${Object.keys(got).length} tables incl. storage.objects)` + (leaks.length ? " (leaks: " + leaks.join(", ") + ")" : ""));
+      const others = Object.entries(got).filter(([, v]) => v.other !== 0).map(([t, v]) => t + " " + v.other);
+      report(!others.length, `(5) mode ${mode}, ${name}: reads no other account's row in any table it can read (${Object.keys(got).length} tables incl. storage.objects)` + (others.length ? " (other rows in: " + others.join(", ") + ")" : ""));
       const wrongOwn = tables.filter((x) => x.au && x.uid).filter((x) => got[x.t].own !== (isHabit(x.t) && mode === "off" ? 0 : seeded(x.t, u))).map((x) => x.t + " " + got[x.t].own);
       if (got["storage.objects"].own !== 2) wrongOwn.push("storage.objects " + got["storage.objects"].own);
       report(!wrongOwn.length, `(5) mode ${mode}, ${name}: sees exactly its own rows` + (mode === "off" ? " (Habits tables: none, Habits is off)" : " (Habits tables included)") + (wrongOwn.length ? " (wrong: " + wrongOwn.join(", ") + ")" : ""));
