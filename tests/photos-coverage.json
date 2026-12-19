@@ -9,7 +9,8 @@
     "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2).",
     "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3).",
     "F8.16: 'Download all photos' is on the photos page (tested); its Settings > Privacy & support entry is a profile.js hook owned by Profile (C31), not yet built.",
-    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it."
+    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it.",
+    "F9.2: the database check that a measurement insert without a health_consents row raises consent_required (and succeeds after t_consent) waits for X6's consent migration (supabase/migrations/20261220000200_consent.sql); until it lands F9.2 counts no consent check, because the guarded-attach checks (listed under F1.9) cannot fail on missing enforcement."
   ],
   "fixes": {
     "F1.1": [
@@ -3117,6 +3118,30 @@
       {
         "suite": "staging-site",
         "name": "the old measurements address opens the sheet on the profile"
+      },
+      {
+        "suite": "body",
+        "name": "test site: the profile shows the Progress photos and Measurements entry"
+      },
+      {
+        "suite": "body",
+        "name": "A9a: one tap on the profile's Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the profile shows the Measure key"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: one tap on the Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: a waist reading saves to the production project"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the measurements sheet asks only the production project"
       }
     ],
     "F9.2": [
@@ -3171,6 +3196,22 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: the same side twice on one day is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: a kind without a side twice on one day is refused (nulls not distinct)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: an upsert on (user_id, kind, side, measured_on) updates that side"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: and leaves the other side alone"
       }
     ],
     "F9.3": [
@@ -3197,6 +3238,18 @@
       {
         "suite": "photos-measure",
         "name": "both sides: the detail chart uses the selected side only"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: the left side shows its own last reading, not the right side's"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: saving the right arm replaces that reading (one right arm row today, mid_relaxed, 15.5)"
       }
     ],
     "F9.4": [
@@ -3241,6 +3294,22 @@
       {
         "suite": "photos-measure",
         "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert on (user_id, kind, side, measured_on) keeps the left and right readings of one day"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "the same side again updates its reading"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a null side is one value (nulls not distinct): the second waist reading of the day updates the first"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain insert of a second null-side waist reading that day is 409 23505"
       }
     ],
     "F9.6": [
@@ -3343,6 +3412,14 @@
       {
         "suite": "photos-measure",
         "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: Your data has a 'Measurements & export' row"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: 'Measurements & export' opens the measurements History, with Download CSV"
       }
     ],
     "F9.9": "DEFERRED: A3c (screenshots first; the measurement controls' 48px change is on -pending-A3c-photos, tracked by PENDING_48)",
