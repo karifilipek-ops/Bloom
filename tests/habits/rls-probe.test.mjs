@@ -181,10 +181,10 @@ console.log("the command");
 // ---------- signatures against supabase/migrations (production files only) ----------
 console.log("signatures");
 
-// Functions that another branch adds to supabase/migrations/20261220000600_habits.sql. While one is absent from
-// the migrations it is skipped here; once present, it must have exactly this signature. Empty this list when that
-// branch is merged (the merge reviewer's job): every entry then gets the full check below.
-const PENDING = { habit_unarchive: ["p_habit"], habit_delete: ["p_habit"], habit_log_max_for: ["u"] };
+// Functions another branch adds to supabase/migrations: while one is absent it is skipped here; once present, it must
+// have exactly this signature. Empty now that every function the probe names is in the migrations.
+const PENDING = {};
+ok(Object.keys(PENDING).length === 0, "PENDING is empty: every function the probe calls gets the full signature check");
 
 // The last definition of each public function, in migration order, unless a later `drop function` removed it.
 function parseMigrations() {

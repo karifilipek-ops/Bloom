@@ -44,7 +44,7 @@ export const RPC_SIGNATURES = Object.freeze({
   habit_rate: ["p_user", "p_bucket", "p_max", "p_window"],
   habit_access_ok_id: ["p_user"],
   is_member_id: ["p_user"],
-  habit_log_max_for: ["u"],
+  habit_log_max_for: ["p_user"],
   habit_ops_status: [],
   habit_xp_sync: ["p_user", "p_date"],
   // the one function a signed-out visitor may call
@@ -92,7 +92,7 @@ function rpcArgs(name, ctx) {
   const values = {
     p_habit: ctx.habit, p_date: ctx.date, p_done: true, p_expected_version: null, p_delta: 1, p_request: randomUUID(),
     p_value: 1, p_skip: true, p: {}, p_week_start: mondayOf(ctx.date), p_paused: true,
-    p_user: ctx.userB, u: ctx.userB, p_bucket: "rls-probe", p_max: 1, p_window: "1 minute"
+    p_user: ctx.userB, p_bucket: "rls-probe", p_max: 1, p_window: "1 minute"
   };
   const args = {};
   for (const k of RPC_SIGNATURES[name]) {
