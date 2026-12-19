@@ -257,6 +257,69 @@ const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", 
   ok(r.status === 401 && kinds(p).filter((k) => k !== "user").length === 0, "legacy HS256 token on an already-deleted account: 401, no JWKS fetch, lookup or deletion (" + kinds(p).join(",") + ")");
 }
 {
+  // The same three cases for a legacy HS256 session token and an ES256 one, side by side. GoTrue checks a token's
+  // signature before it looks the account up, so its "user_not_found" answer means a genuinely signed token whose
+  // account is gone; the local check (HS256 refused) is used only after Auth refuses, never on the primary path.
+  const NF = { status: 403, body: { code: 403, error_code: "user_not_found", msg: "User from sub claim in JWT does not exist" } };
+  for (const alg of ["HS256", "ES256"]) {
+    {
+      setEnv(LIVE); const p = project({ files: [...filesOf(A, 2), ...filesOf(B, 1)] });
+      const r = await quiet(() => call(del, { token: tokenFor({}, { alg }) }));
+      ok(r.status === 200 && r.body.deleted === true && r.body.removed === 2 && !r.body.already && kinds(p).join(",") === "list,delete,list,rpc,admin" && !p.users.has(A) && p.users.has(B),
+        alg + " (1) valid session (Auth answers 200): deletion proceeds, wipe, rpc and admin delete as usual (" + kinds(p).join(",") + ", " + JSON.stringify(r.body) + ")");
+    }
+    {
+      setEnv(LIVE); const p = project({ files: filesOf(A, 1), plan: { user: [{ status: 401, body: { code: 401, error_code: "bad_jwt", msg: "invalid JWT: signature is invalid" } }] } });
+      const t = alg === "HS256" ? tokenFor({}, { alg, secret: "not-the-project-secret-xxxxxxxxxxxxxxx" }) : tokenFor({}, { key: FORGER });
+      const r = await quiet(() => call(del, { token: t }));
+      ok(r.status === 401 && r.body.error === "unauthorized" && silent(p) && p.files.size === 1 && p.users.has(A),
+        alg + " (2) bad signature (Auth answers 401 bad_jwt): 401, nothing touched, no Storage, RPC, lookup or admin delete (" + kinds(p).join(",") + ")");
+    }
+    {
+      setEnv(LIVE); const p = project({ files: filesOf(B, 1), plan: { user: [Object.assign({}, NF)] } }); p.users.delete(A);
+      const r = await quiet(() => call(del, { token: tokenFor({}, { alg }) }));
+      ok(r.status === 200 && r.body.deleted === true && r.body.removed === 0 && r.body.already === true && kinds(p).length === 0 && p.files.size === 1 && p.users.has(B),
+        alg + " (3) Auth answers 403 user_not_found: 200 {deleted:true, removed:0, already:true}, no JWKS, lookup, Storage, RPC or admin delete (" + kinds(p).join(",") + ", " + JSON.stringify(r.body) + ")");
+    }
+  }
+  {
+    setEnv(LIVE); const p = project({ plan: { user: [{ status: 404, body: { code: 404, error_code: "user_not_found", msg: "User not found" } }] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 200 && r.body.already === true && kinds(p).length === 0, "HS256, Auth answers 404 user_not_found (older Auth): 200 already:true, nothing else called");
+  }
+  // any other refusal is not proof: an HS256 token stays 401
+  for (const [what, plan] of [
+    ["403 session_not_found", { status: 403, body: { code: 403, error_code: "session_not_found", msg: "Session not found" } }],
+    ["403 with no error_code", { status: 403, body: { msg: "user_not_found" } }],
+    ["500 user_not_found", { status: 500, body: { error_code: "user_not_found" } }],
+    ["401 user_not_found", { status: 401, body: { error_code: "user_not_found" } }],
+    ["403 user_not_found as plain text", { status: 403, body: "user_not_found" }],
+  ]) {
+    setEnv(LIVE); const p = project({ files: filesOf(A, 1), plan: { user: [plan] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 401 && r.body.error === "unauthorized" && silent(p) && p.files.size === 1, "HS256 token, Auth answers " + what + ": 401, nothing touched (" + kinds(p).join(",") + ")");
+  }
+  // overlap: a second call arriving while the first is deleting (Auth already says user_not_found, because
+  // delete_my_account removed the sign-in) waits for the first and answers already:true; the work runs once
+  setEnv(LIVE); const p = project({ files: filesOf(A, 2) });
+  const t = tokenFor({}, { alg: "HS256" });
+  const f0 = lib.deps.fetch; let second = null;
+  lib.deps.fetch = async (url, init) => {
+    const r = await f0(url, init);
+    if (!second && String(url).endsWith("/rest/v1/rpc/delete_my_account")) {
+      p.plan.user = [Object.assign({}, NF)];
+      second = call(del, { token: t });
+      await new Promise((res) => setTimeout(res, 20));
+    }
+    return r;
+  };
+  const r1 = await quiet(() => call(del, { token: t }));
+  const r2 = await quiet(() => second);
+  lib.deps.fetch = f0;
+  ok(r1.status === 200 && r1.body.removed === 2 && !r1.body.already && r2 && r2.status === 200 && r2.body.already === true && r2.body.removed === 0, "user_not_found during a running deletion: the first answers removed 2, the second already:true (" + JSON.stringify([r1.body, r2 && r2.body]) + ")");
+  ok(kinds(p).filter((k) => k === "rpc").length === 1 && kinds(p).filter((k) => k === "admin").length === 1 && !p.users.has(A), "  delete_my_account and the admin delete ran once");
+}
+{
   // a genuine token whose account still exists, but Auth refuses it (signed out elsewhere): still 401, nothing deleted
   setEnv(LIVE); const p = project({ files: filesOf(A, 2), plan: { user: [{ status: 403, body: { message: "session_not_found" } }] } });
   const r = await quiet(() => call(del, { token: tokenFor() }));

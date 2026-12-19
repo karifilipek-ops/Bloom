@@ -11,12 +11,16 @@
 // an empty folder makes step 2 a no-op. Logs carry counts and codes only.
 //
 // Asking again after the account is gone (the page's first try timed out after the work was done): Supabase Auth now
-// refuses the token, so the token is checked here instead (api/_lib/jwt.mjs: signature, exp, aud, iss), and only when
+// refuses the token. When Auth's answer is 403 (or 404) with error_code 'user_not_found', that alone settles it: Auth
+// checks the token's signature before it looks the account up, so the token is genuine and its account is gone; the
+// answer is 200 { deleted: true, removed: 0, already: true } (this works for every signing method, the legacy shared
+// secret included, with no secret held here). For any other refusal the token is checked here instead (api/_lib/jwt.mjs: signature, exp, aud, iss), and only when
 // it is genuine AND Auth's admin lookup says that account no longer exists is the answer 200
 // { deleted: true, removed: 0, already: true }. Anything else stays 401. Two calls for one account at once on this
 // instance run one after the other: the second answers already:true once the first has deleted the account.
-import { cfg, configProblem, json, verifiedUser, bearer, photosLive, wipeUser, deleteAccountRow, deleteAuthUser, lookupAuthUser, logOutcome } from "../_lib/photos.mjs";
+import { cfg, configProblem, json, deps, bearer, photosLive, wipeUser, deleteAccountRow, deleteAuthUser, lookupAuthUser, logOutcome } from "../_lib/photos.mjs";
 import { verifyAccessToken } from "../_lib/jwt.mjs";
+import { isUuid } from "../_lib/habits.mjs";
 
 const running = new Map();                              // account id -> Promise<status> of a deletion in progress here
 const unauthorized = () => json(401, { error: "unauthorized" });
@@ -31,7 +35,9 @@ export async function POST(request) {
   if (bad) { logOutcome("account_delete", { outcome: "not_configured" }); return bad; }
   const token = bearer(request);
   if (!token) return unauthorized();
-  const user = await verifiedUser(request, c);
+  const a = await authUser(c, token);
+  if (a.notFound) return goneForAuth(token);
+  const user = a.user;
   if (!user) return gone(c, token);
   // another deletion of this account in progress here: wait for it (no await between this check and running.set)
   while (running.has(user.id)) { if ((await running.get(user.id)) === 200) return already("overlap"); }
@@ -39,6 +45,26 @@ export async function POST(request) {
   const status = job.then((r) => r.status, () => 500);
   running.set(user.id, status);
   try { return await job; } finally { if (running.get(user.id) === status) running.delete(user.id); }
+}
+
+// GET /auth/v1/user with the caller's token (as habits.mjs verifiedUser does), keeping how Auth refused it:
+// -> { user: { id } } | { notFound: true } (403/404 with error_code 'user_not_found') | {}
+async function authUser(c, token) {
+  const r = await deps.fetch(c.url + "/auth/v1/user", { headers: { apikey: c.publishable, authorization: "Bearer " + token } }).catch(() => null);
+  if (!r) return {};
+  const b = await r.json().catch(() => null);
+  if (r.ok) return b && isUuid(b.id) ? { user: { id: b.id } } : {};
+  if ((r.status === 403 || r.status === 404) && b && typeof b === "object" && b.error_code === "user_not_found") return { notFound: true };
+  return {};
+}
+
+// Auth vouched that the token is genuine and its account is gone. A deletion of that account still running here
+// (delete_my_account already removed the sign-in) is waited for first; the token's sub is read only to find it.
+async function goneForAuth(token) {
+  let sub = null;
+  try { sub = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString("utf8")).sub; } catch { /* no sub: nothing to wait for */ }
+  if (isUuid(sub)) while (running.has(sub)) await running.get(sub);
+  return already("auth");
 }
 
 // Auth refused the token: is it a genuine token for an account that no longer exists?
