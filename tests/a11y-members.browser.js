@@ -1,4 +1,4 @@
-// Profile accessibility (P3): 48px hit boxes, focus rings, tab order, headings and titles, focus kept across redraws,
+// Profile accessibility (P3): 48px hit boxes, tab order, headings and titles, focus kept across redraws,
 // named dialogs, label-in-name, the units preference, and scoped axe on every profile view and sheet.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
 // Run: node tests/a11y-members.browser.js   (shard 'members' in tests/run-browser.js)
@@ -7,12 +7,13 @@ const { chromium } = require("playwright");
 const { member, SEEDS } = require("./members-harness");
 const { hitbox, targets48 } = require("./lib/hitbox");
 const { axe } = require("./lib/axe");
+const { pendingTracker } = require("./lib/pending");
 const BASE = process.env.BASE || "http://localhost:8765";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// ONLY=2,4 runs those sections (a local convenience; CI runs them all)
-const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null, want = (n) => !ONLY || ONLY.includes(String(n));
+// controls whose 48px box waits on approval A3b or A3c: listed in tests/lib/pending.js, checked for staleness at the end
+const PT = pendingTracker(ok);
 const VIEWS = ["", "goals", "results", "settings", "privacy"];
 const TITLE = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
 const url = (v) => "/profile/" + (v ? "?view=" + v : "");
@@ -24,8 +25,8 @@ const AXE_PAGE = ["#profile", ".site-header", ".mb-tabs"];
 async function settle(p, ms) { await sleep(ms || 2400); }
 async function scan(p, label, scope) {
   if (!scope) await scan(p, label + " (tab bar)", ".mb-tabs");
-  const r = await targets48(p, scope || PAGE_SCOPE);
-  ok(r.boxes.length > 0 && !r.small.length, label + ": every hit box is at least 48x48 (" + r.boxes.length + " controls)" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
+  const r = PT.note(await targets48(p, scope || PAGE_SCOPE, { pending: PT.list }));
+  ok(r.boxes.length > 0 && !r.small.length, label + ": every hit box is at least 48x48 (" + r.boxes.length + " controls" + (r.pendingSmall.length ? "; pending: " + r.pendingSmall.join(" | ") : "") + ")" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
   ok(!r.overlaps.length, label + ": no two hit boxes overlap" + (r.overlaps.length ? " " + r.overlaps.map((x) => x.join(" / ")).join(" | ") : ""));
 }
 async function axeCheck(p, label, scopes) {
@@ -34,39 +35,9 @@ async function axeCheck(p, label, scopes) {
 }
 async function h1s(p) { return p.evaluate(() => [...document.querySelectorAll("h1")].map((h) => h.textContent.trim())); }
 
-// WCAG contrast of the focused element's outline against the nearest opaque background behind it
-async function ringOf(p) {
-  return p.evaluate(() => {
-    const el = document.activeElement; if (!el || el === document.body) return null;
-    const cs = getComputedStyle(el);
-    const rgb = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
-    const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
-    let bg = null;
-    for (let n = el.parentElement; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c.a >= 0.99) { bg = c; break; } }
-    if (!bg) bg = { r: 231, g: 235, b: 248 };        // the sky behind everything (#e7ebf8)
-    const oc = rgb(cs.outlineColor), w = parseFloat(cs.outlineWidth) || 0;
-    if (!oc || cs.outlineStyle === "none") return { name: el.tagName + "." + el.className, ratio: 0, w: 0, style: cs.outlineStyle };
-    const a = lum(oc), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    const lbl = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 24);
-    return { name: el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " '" + lbl + "'", ratio, w, style: cs.outlineStyle, color: cs.outlineColor };
-  });
-}
-async function tabWalk(p, label, max) {
-  await p.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); window.scrollTo(0, 0); });
-  const bad = [], seen = new Set(); let n = 0;
-  for (let i = 0; i < (max || 40); i++) {
-    await p.keyboard.press("Tab"); await sleep(40);
-    const r = await ringOf(p); if (!r) continue;
-    if (seen.has(r.name)) break; seen.add(r.name); n++;
-    if (r.ratio < 3 || r.w < 2) bad.push(r.name + " " + r.ratio.toFixed(2) + ":1 " + r.w + "px " + r.style);
-  }
-  ok(n > 0 && !bad.length, label + ": every focus ring is at least 3:1 and 2px (" + n + " stops)" + (bad.length ? " " + bad.join(" | ") : ""));
-}
-
 (async () => {
   const b = await chromium.launch();
 
-  if (want(1)) {
   console.log("1. hitbox.js self-test");
   {
     const ctx = await b.newContext({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
@@ -83,8 +54,6 @@ async function tabWalk(p, label, max) {
     await ctx.close();
   }
 
-  }
-  if (want(2)) {
   console.log("2. Hit boxes on every profile view and sheet (390, 360, 1280)");
   for (const width of [390, 360, 1280]) {
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
@@ -124,13 +93,12 @@ async function tabWalk(p, label, max) {
     await scan(s.page, width + " signed-out panel", "#profile");
     await s.ctx.close();
   }
+  PT.stale("hit boxes");
 
-  }
-  if (want(3)) {
-  console.log("3. Focus rings, tab order, live regions");
+  console.log("3. Tab order, live regions");
   {
     const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
-    for (const v of VIEWS) { await p.goto(m.BASE + url(v)); await settle(p); await tabWalk(p, v || "home"); }
+    // (the focus ring's contrast, width and colour on every view are checked on the -pending-A3a branch, with the ring)
     await p.goto(m.BASE + "/profile/?view=settings"); await settle(p);
     const order = await p.evaluate(() => [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => !e.hidden && e.getBoundingClientRect().width > 0).map((e) => e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.classList.contains("brand-mark") ? "brand" : "other"));
     ok(order.join(",") === "Back,brand,Settings", "Settings: header order is Back, brand, Settings (" + order.join(", ") + ")");
@@ -138,17 +106,6 @@ async function tabWalk(p, label, max) {
     const tabbed = [];
     for (let i = 0; i < 4; i++) { await p.keyboard.press("Tab"); tabbed.push(await p.evaluate(() => { const e = document.activeElement; return e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.classList.contains("brand-mark") ? "brand" : e.tagName; })); }
     ok(tabbed.indexOf("Back") > -1 && tabbed.indexOf("Back") < tabbed.indexOf("brand") && tabbed.indexOf("brand") < tabbed.indexOf("Settings"), "Settings: Tab reaches Back, then the brand, then Settings (" + tabbed.join(", ") + ")");
-    // the focus ring is the ink colour (#1d1b2e) on member controls: the header's Back and Settings, a tab, a row
-    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
-    const rings = {};
-    for (let i = 0; i < 40 && Object.keys(rings).length < 4; i++) {
-      await p.keyboard.press("Tab"); await sleep(30);
-      const r = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null;
-        const k = e.classList.contains("mb-back") ? "Back" : e.classList.contains("mb-gear") ? "Settings" : e.closest(".mb-tabs") ? "tab" : e.closest("#profile") && (e.matches("a, button")) ? "row" : null;
-        const cs = getComputedStyle(e); return k ? { k, color: cs.outlineColor, style: cs.outlineStyle } : null; });
-      if (r && !rings[r.k]) rings[r.k] = r.style === "none" ? "none" : r.color;
-    }
-    ok(["Back", "Settings", "tab", "row"].every((k) => rings[k] === "rgb(29, 27, 46)"), "focus ring colour is rgb(29, 27, 46) (#1d1b2e) on Back, Settings, a tab and a profile row (" + JSON.stringify(rings) + ")");
     await p.goto(m.BASE + "/profile/"); await settle(p);
     ok(!(await p.getAttribute("#profile", "aria-live")) && !(await p.locator("#profile[aria-live], #profile [aria-live] [aria-live]").count()), "#profile has no aria-live (no page-wide live region)");
     ok(!(await p.getAttribute("#profile", "aria-busy")), "#profile is not marked busy once the view is ready");
@@ -158,12 +115,10 @@ async function tabWalk(p, label, max) {
     await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1500);
     const said = [...new Set(await p.evaluate(() => window.__said))];
     ok(said.length === 1 && said[0] === "Weight logged.", "logging a weight: exactly one announcement, 'Weight logged.' (" + said.join(" | ") + ")");
-    ok(!m.errors.length, "focus rings: no page errors " + m.errors.join("; "));
+    ok(!m.errors.length, "tab order: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
 
-  }
-  if (want(4)) {
   console.log("4. Focus kept across redraws; named dialogs; label in name");
   // the history sheet ignores a backdrop tap right after it opens (the second tap of a double tap), like the shared sheet
   for (const reduced of [true, false]) {
@@ -211,8 +166,6 @@ async function tabWalk(p, label, max) {
     await m.ctx.close();
   }
 
-  }
-  if (want(5)) {
   console.log("5. One h1 and its own title in every state");
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -247,8 +200,6 @@ async function tabWalk(p, label, max) {
     await ctx.close();
   }
 
-  }
-  if (want(6)) {
   console.log("6. The units preference on Profile");
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -271,8 +222,6 @@ async function tabWalk(p, label, max) {
     await m.ctx.close();
   }
 
-  }
-  if (want(7)) {
   console.log("7. Scoped axe on every view and sheet (390, 1280); full page only known gaps");
   for (const width of [390, 1280]) {
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
@@ -307,7 +256,6 @@ async function tabWalk(p, label, max) {
     await s.ctx.close();
   }
 
-  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

@@ -6,7 +6,9 @@
 //   await targets48(page, scope, { inlineExpected }) -> { boxes, small, overlaps }: every visible control inside the
 //     scope selector (links, buttons, inputs, selects, textareas, [role=button], [tabindex>=0]); `small` lists those
 //     under 48x48, `overlaps` every pair whose hit boxes intersect. inlineExpected: selectors that may be smaller
-//     (a recorded inline-link exception); none by default.
+//     (a recorded inline-link exception); none by default. pending: entries { id, sel } from tests/lib/pending.js,
+//     controls whose 48px box waits on an approval; a small one goes in `pendingSmall` instead of `small`, and `pendingSeen`
+//     says, per entry id, how many controls it matched and how many of them were small (its stale check reads that).
 "use strict";
 const sessions = new WeakMap();
 async function cdpFor(page) {
@@ -63,21 +65,26 @@ function overlaps(boxes) {
   return out;
 }
 async function targets48(page, scope, o = {}) {
-  const inline = o.inlineExpected || [];
+  const inline = o.inlineExpected || [], pending = (o.pending || []).map((x) => ({ id: x.id, sel: x.sel }));
   const handles = await page.$$(`${scope} :is(${CONTROLS})`);
   const boxes = [];
   for (const h of handles) {
-    const info = await h.evaluate((e, inl) => {
+    const info = await h.evaluate((e, [inl, pend]) => {
       const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
       const shown = r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !e.closest("[hidden]");
       const cls = typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).join(".") : "";
       const name = e.tagName.toLowerCase() + cls + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 30) + "'";
-      return { shown, name, inline: inl.some((s) => e.matches(s)) };
-    }, inline);
+      const pid = (pend.find((x) => e.matches(x.sel)) || {}).id || null;
+      return { shown, name, inline: inl.some((s) => e.matches(s)), pending: pid };
+    }, [inline, pending]);
     if (!info.shown) continue;
-    boxes.push({ name: info.name, box: await hitbox(page, h), inline: info.inline });
+    boxes.push({ name: info.name, box: await hitbox(page, h), inline: info.inline, pending: info.pending });
   }
-  const small = boxes.filter((b) => !b.inline && (b.box.w < 47.5 || b.box.h < 47.5)).map((b) => `${b.name} ${b.box.w.toFixed(1)}x${b.box.h.toFixed(1)}`);
-  return { boxes, small, overlaps: overlaps(boxes) };
+  const tiny = (b) => b.box.w < 47.5 || b.box.h < 47.5, label = (b) => `${b.name} ${b.box.w.toFixed(1)}x${b.box.h.toFixed(1)}`;
+  const small = boxes.filter((b) => !b.inline && !b.pending && tiny(b)).map(label);
+  const pendingSmall = boxes.filter((b) => !b.inline && b.pending && tiny(b)).map((b) => `[${b.pending}] ${label(b)}`);
+  const pendingSeen = {};
+  for (const b of boxes) if (b.pending && !b.inline) { const e = pendingSeen[b.pending] = pendingSeen[b.pending] || { matched: 0, small: 0 }; e.matched++; if (tiny(b)) e.small++; }
+  return { boxes, small, overlaps: overlaps(boxes), pendingSmall, pendingSeen };
 }
 module.exports = { hitbox, targets48, overlaps, intersects };

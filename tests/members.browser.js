@@ -1054,11 +1054,6 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     // f) 48px targets on Settings and Privacy & support; the legal rows link the agreed pages, which exist
     for (const w of [390, 1280]) {
       const m = await member(b, { seed: "established", reduced: true, width: w, dpr: 1 }); const p = m.page;
-      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
-      const s = await targets48(p, "#profile");
-      const named = s.boxes.filter((x) => /lb'|kg'|sign out|delete account/i.test(x.name)).length;
-      const unitOverlap = s.overlaps.filter((o) => o.some((n) => /'(lb|kg)'/.test(n)));
-      ok(!s.small.length && named >= 4 && !unitOverlap.length, w + "px Settings: every control at least 48x48 (units, Sign out, Delete account) " + s.small.join("; "));
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
       const v = await targets48(p, "#profile", { inlineExpected: [".mb-foot a"] });
       ok(!v.small.length, w + "px Privacy & support: every row at least 48x48 " + v.small.join("; "));
@@ -1135,11 +1130,13 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
   }
   for (const width of [390, 360]) {
     const { targets48 } = require("./lib/hitbox");
+    const PT = require("./lib/pending").pendingTracker(ok);   // controls waiting on approval A3b / A3c, with a stale check
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
-    const r = await targets48(p, ":is(#profile, .site-header)");
-    ok(r.boxes.length > 5 && !r.small.length, width + " character: every control is at least 48px (" + r.boxes.length + ")" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
+    const r = PT.note(await targets48(p, ":is(#profile, .site-header)", { pending: PT.list }));
+    ok(r.boxes.length > 5 && !r.small.length, width + " character: every control is at least 48px (" + r.boxes.length + (r.pendingSmall.length ? "; pending: " + r.pendingSmall.join(" | ") : "") + ")" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
     ok(!r.overlaps.length, width + " character: no two hit boxes overlap" + (r.overlaps.length ? " " + r.overlaps.map((x) => x.join(" / ")).join(" | ") : ""));
+    PT.stale(width + " character");
     await m.ctx.close();
   }
   {

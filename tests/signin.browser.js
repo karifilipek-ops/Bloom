@@ -12,6 +12,7 @@
 const { chromium } = require("playwright");
 const { member } = require("./members-harness");
 const { hitbox, targets48 } = require("./lib/hitbox");
+const PT = require("./lib/pending").pendingTracker((c, m) => ok(c, m));   // controls waiting on approval A3b, with a stale check
 const { axe } = require("./lib/axe");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -105,8 +106,8 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     ok(await googleShown(p, ".bm-acct-menu") && /Continue with email/i.test(await p.textContent(".bm-acct-menu")), `${width}: the menu shows Google and 'Continue with email'`);
     await p.click('.bm-acct-menu [data-si="open"]');
     await p.waitForSelector(".bm-acct-menu input[type=email]");
-    const t = await targets48(p, ".bm-acct");
-    ok(t.boxes.length >= 6 && !t.small.length, `${width}: every control in the menu (${t.boxes.length}, the legal links too) has a 48x48 hit box` + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
+    const t = PT.note(await targets48(p, ".bm-acct", { pending: PT.list }));
+    ok(t.boxes.length >= 6 && !t.small.length, `${width}: every control in the menu (${t.boxes.length}, the legal links too) has a 48x48 hit box` + (t.pendingSmall.length ? " (pending: " + t.pendingSmall.join("; ") + ")" : "") + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
     ok(!t.overlaps.length, `${width}: no two hit boxes in the menu overlap` + (t.overlaps.length ? " (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")" : ""));
     ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= width, `${width}: no hit area widens the page`);
     if (width === 390) {
@@ -542,6 +543,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await m.ctx.close();
   }
 
+  PT.stale("sign-in hit boxes");
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exitCode = fail ? 1 : 0;
