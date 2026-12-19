@@ -18,8 +18,8 @@ const q1 = (db, sql) => asPg(["psql", "-tAX", db, "-c", sql]).trim();
 const MIG = "supabase/migrations/20261220000200_consent.sql";
 const HEALTH = ["saved_results", "weight_log", "body_measurements", "progress_photo_sessions", "progress_photos", "habits", "profiles"];
 // the health tables carrying the trigger, and those that exist, in this database
-const ATTACHED = "select coalesce(string_agg(c.relname::text, ',' order by c.relname), '') from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace s on s.oid = c.relnamespace where s.nspname = 'public' and t.tgname = 'bm_10_health_consent'";
-const PRESENT = "select coalesce(string_agg(t, ',' order by t), '') from unnest(array[" + HEALTH.map((t) => "'" + t + "'").join(",") + "]) t where to_regclass('public.' || t) is not null";
+const ATTACHED = "select coalesce(string_agg(c.relname::text, ',' order by c.relname collate \"C\"), '') from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace s on s.oid = c.relnamespace where s.nspname = 'public' and t.tgname = 'bm_10_health_consent'";
+const PRESENT = "select coalesce(string_agg(t, ',' order by t collate \"C\"), '') from unnest(array[" + HEALTH.map((t) => "'" + t + "'").join(",") + "]) t where to_regclass('public.' || t) is not null";
 const SHAPES = [
   ["production", () => shapes.production() + "\ninsert into bm_private.environment values (true, 'production');", "bm_consent_" + process.pid],
   ["staging", () => shapes.staging(), "bm_consent_staging_" + process.pid],

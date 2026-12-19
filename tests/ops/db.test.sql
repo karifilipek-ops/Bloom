@@ -19,7 +19,7 @@ exception when others then
   perform t_ok(st = code, m || ' [' || st || ': ' || msg || ']');
 end $$;
 grant execute on function t_ok(boolean, text), t_err(text, text, text) to authenticated, anon, service_role;
-create function t_alerts() returns text language sql as $$ select coalesce(string_agg(key, ',' order by key), '') from ops.alerts where closed_at is null $$;
+create function t_alerts() returns text language sql as $$ select coalesce(string_agg(key, ',' order by key collate "C"), '') from ops.alerts where closed_at is null $$;
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- (b) anon and authenticated reach nothing in ops; the four public entry points are service_role only
@@ -69,7 +69,7 @@ delete from ops.client_errors; delete from ops.error_counts; delete from ops.hea
 create temp table t_r (k text, v text);
 insert into t_r values ('first', public.ops_report('error', 'a', '/a.js', 1, '/p/'));
 insert into t_r values ('second', public.ops_report('error', 'a', '/a.js', 1, '/p/'));
-select t_ok((select string_agg(v, ',' order by k) from t_r) = 'new,counted' and (select count from ops.client_errors) = 2, '(c) a repeat increments count on the same fingerprint (new, then counted)');
+select t_ok((select string_agg(v, ',' order by k collate "C") from t_r) = 'new,counted' and (select count from ops.client_errors) = 2, '(c) a repeat increments count on the same fingerprint (new, then counted)');
 select t_ok(public.ops_report('nonsense', 'a') = 'invalid' and (select count(*) from ops.client_errors) = 1, '(c) an unknown kind is refused');
 insert into t_r values ('long', public.ops_report('report', repeat('m', 500)));
 select t_ok((select v from t_r where k = 'long') = 'new' and (select max(length(message)) from ops.client_errors) = 200, '(c) messages are cut to 200 characters');
@@ -147,5 +147,5 @@ select t_ok(ops.ops_retention() = '{"alerts": 1, "unauth_hits": 1, "error_counts
 select t_ok((select string_agg(fingerprint, ',') from ops.client_errors) = 'new', '(e) client errors last seen within 30 days are kept, older deleted');
 select t_ok((select count(*) from ops.unauth_hits) = 1 and (select min(bucket) from ops.unauth_hits) > now() - interval '7 days', '(e) refused-call buckets older than 7 days deleted');
 select t_ok((select count(*) from ops.error_counts) = 1 and (select min(bucket) from ops.error_counts) > now() - interval '30 days', '(e) error count buckets older than 30 days deleted');
-select t_ok((select string_agg(key, ',' order by key) from ops.alerts) = 'old_open,recent_closed', '(e) alerts closed over 90 days ago deleted; recent closed and open alerts kept');
+select t_ok((select string_agg(key, ',' order by key collate "C") from ops.alerts) = 'old_open,recent_closed', '(e) alerts closed over 90 days ago deleted; recent closed and open alerts kept');
 select t_ok(ops.ops_retention() = '{"alerts": 0, "unauth_hits": 0, "error_counts": 0, "client_errors": 0}'::jsonb, '(e) a second run deletes nothing');

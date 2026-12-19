@@ -52,7 +52,7 @@ select t_ok(exists (select 1 from pg_constraint where conrelid = 'public.health_
 select t_ok((select relrowsecurity from pg_class where oid = 'public.health_consents'::regclass), 'health_consents: row-level security is on');
 select t_ok((select count(*) from pg_policies where schemaname = 'public' and tablename = 'health_consents' and roles = '{authenticated}'
     and coalesce(qual, with_check) ~ 'auth\.uid\(\)' and coalesce(with_check, qual) ~ 'auth\.uid\(\)') = 4
-  and (select string_agg(cmd, ',' order by cmd) from pg_policies where schemaname = 'public' and tablename = 'health_consents') = 'DELETE,INSERT,SELECT,UPDATE',
+  and (select string_agg(cmd, ',' order by cmd collate "C") from pg_policies where schemaname = 'public' and tablename = 'health_consents') = 'DELETE,INSERT,SELECT,UPDATE',
   'health_consents: four owner-only policies (select, insert, update, delete) on (select auth.uid())');
 select t_ok(not has_table_privilege('anon', 'public.health_consents', 'select') and not has_table_privilege('anon', 'public.health_consents', 'insert')
   and has_table_privilege('authenticated', 'public.health_consents', 'select, insert, update, delete'),
