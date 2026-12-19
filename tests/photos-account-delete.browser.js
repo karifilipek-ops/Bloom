@@ -10,6 +10,7 @@
 //      what the fake project holds afterwards; the button is back; trying again finishes the job and lands on /.
 //   2b. The first answer lost (P7): aborted after the server finished (the retry lands on /, also when it gets a 401),
 //      and a gateway's 504 page after 3 files went: 'We couldn't confirm what was removed', never 'Nothing was removed'.
+//   2c. A failed delete gives keyboard focus back to the button (the invite card and Settings).
 //   3. The sheet lists exactly the enabled categories: on the test site (Photos on) and on an emulated bodymath.io
 //      with ACCOUNTS_LIVE on and PHOTOS_LIVE off / on (auth.js's own A.photos, no stand-in object).
 //   BASE=http://localhost:8765 node tests/photos-account-delete.browser.js
@@ -164,6 +165,22 @@ async function afterTry(p) {
         ok(db.deleted === true && new URL(p.url()).pathname === "/" && (await text(p, ".bm-toast")) === COPY.done, c.what + ": trying again completes and lands on / with the toast");
       }
       ok(!errors.length, c.what + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
+
+    console.log("2c. Focus after a failed delete (P7): the button gets it back, on the invite card and in Settings");
+    for (const where of ["/progress-photos/", "/profile/?view=settings"]) {
+      const db = seed(where === "/progress-photos/" ? { dbOpts: { member: false } } : {});
+      const { ctx, p, errors } = await H.open(b, { db, path: where, wait: 2800 });
+      await p.click(where === "/progress-photos/" ? ".mb-invite [data-act=acct-delete]" : '[data-act="delete"]');
+      await p.waitForSelector(SHEET + " #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(400);
+      db.failNext["storage-list"] = 2;                     // both tries fail before anything is removed
+      await p.fill(SHEET + " #pf-confirm", "DELETE");
+      await p.focus(SHEET + " [data-act=acct-yes]"); await p.keyboard.press("Enter");
+      const r = await afterTry(p);
+      const fx = await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + (a.dataset && a.dataset.act ? "[data-act=" + a.dataset.act + "]" : "") : "none"; });
+      ok(r.shown && r.text === COPY.nothing && fx === "BUTTON[data-act=acct-yes]", where + ": after the failure ('" + r.text + "') keyboard focus is back on 'Delete my account' (" + fx + ")");
+      ok(!errors.length, where + " focus: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close();
     }
 
