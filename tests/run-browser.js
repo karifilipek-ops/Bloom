@@ -33,7 +33,7 @@ const SHARDS = {
     "tests/photos-measure.browser.js",
     "tests/photos-loaders.browser.js",
     "tests/photos-csp.browser.js"],
-  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
+  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
   launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
