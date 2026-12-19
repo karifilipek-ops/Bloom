@@ -83,7 +83,7 @@
   function go(params, replace) {
     var url = href(params);
     if (replace) history.replaceState(null, "", url); else history.pushState(null, "", url);
-    S.test = null; S.archiveAsk = false;
+    S.test = null; S.archiveAsk = false; S.delAsk = false; S.archErr = ""; S.tzEdit = false;
     render(true);
   }
   var toastEl = null, toastT = 0;
@@ -421,6 +421,7 @@
       if (!items.length) return "";
       return '<div class="hb-sec mb-hbsec"><h2>' + title + "</h2><span>" + right + '</span></div><ul class="hb-list mb-hblist">' + items.map(function (x) { return row(x.habit, x.s, date); }).join("") + "</ul>";
     }
+    main += tzCard();
     var left = past ? notDone : pending;
     main += list(date > S.today ? "Planned" : past ? "Not done" : "Up next", left.length + " habit" + (left.length === 1 ? "" : "s"), left);
     if (!sum.daily.length) main += '<p class="hb-empty" style="margin-top:16px">No daily habits scheduled ' + (isToday ? "today" : "this day") + ".</p>";
@@ -519,7 +520,9 @@
       (pushOn() ? "<br>" + (h.reminder_enabled ? "Reminder " + esc(L.timeLabel(h.reminder_time)) + " · " + esc(L.tzLabel(S.tz)) + " time" + (h.reminder_paused ? " · paused" : "") : "No reminder") : "") + "</p></div>" +
       (h.archived_at ? "" : '<a class="hb-btn2" href="' + href({ view: "edit", habit: h.id }) + '">Edit</a>') + "</div>";
     var hq = questRate(h);
+    var archActs = h.archived_at ? archivedActions(h) : "";
     main += '<div class="hb-hprate"><span>' + (h.cadence === "weekly" ? "Last 12 weeks" : "Last 28 days") + '</span><b>' + (hq.rate == null ? "—" : Math.round(hq.rate * 100) + "%") + "</b>" + blocks(hq.rate, "hb-xp") + "</div></section>";
+    main += archActs;
     if (!h.archived_at) {
       if (h.cadence === "weekly") main += '<div style="margin-top:20px">' + weeklyCard(h, date) + "</div>";
       else {
@@ -605,6 +608,21 @@
       : 'No protein goal on your profile yet. Get one from the <a href="/protein-calculator-1/">protein calculator</a>, or type your own below.') + "</p>";
     return h + '<p class="hb-help">Amounts are just starting points. Change anything.</p></div>';
   }
+  // Delete a habit (Edit and an archived habit's page): a text button, then a confirm card
+  function deleteBlock(h) {
+    if (S.delAsk) return '<div class="hb-card hb-delask" role="group" aria-label="Delete habit"><p style="margin:0 0 12px">Delete &ldquo;' + esc(h.name) + "&rdquo; and all of its history? Its check-ins and the XP they earned are removed. This can&rsquo;t be undone.</p>" +
+      '<button type="button" class="hb-btn2 danger' + (S.deleting ? " hb-busy" : "") + '" data-act="delete-yes" data-h="' + h.id + '">Delete for good</button> <button type="button" class="hb-link" data-act="delete-no">Cancel</button></div>';
+    return '<p class="hb-endacts"><button type="button" class="hb-link hb-danger" data-act="delete" data-h="' + h.id + '">Delete habit</button></p>';
+  }
+  // An archived habit's page: Undo archive on the day it was archived, else Start again; then Delete
+  function archivedActions(h) {
+    var undo = canUndoArchive(h);
+    return '<section class="hb-card hb-archcard" aria-labelledby="hb-archh"><h2 class="hb-h2" id="hb-archh" style="overflow-wrap:anywhere">' + esc(h.name) + "</h2>" +
+      '<p class="hb-small" style="margin:4px 0 14px">' + (undo ? "Archived today. It stops from tomorrow, and you can undo this today." : "Archived. Its history stays, and you can start it again as a new habit from today.") + "</p>" +
+      (undo ? '<button type="button" class="hb-btn2 wide" data-act="unarchive" data-h="' + h.id + '">Undo archive</button>'
+        : '<button type="button" class="hb-btn2 wide' + (S.restarting ? " hb-busy" : "") + '" data-act="restart" data-h="' + h.id + '">Start again</button>') +
+      (S.archErr ? '<p class="hb-fielderr" role="alert" style="margin-top:10px">' + esc(S.archErr) + "</p>" : "") + "</section>" + deleteBlock(h);
+  }
   function ferr(k) { return S.formErrors[k] ? '<p class="hb-fielderr" id="err-' + k + '">' + esc(S.formErrors[k]) + "</p>" : ""; }
   function renderForm() {
     var p = q(), editing = p.view === "edit", h = editing ? habitById(p.habit) : null;
@@ -657,8 +675,9 @@
     if (S.formErr) main += '<p class="hb-fielderr" role="alert">' + esc(S.formErr) + "</p>";
     main += '<div class="hb-formfoot"><button type="submit" class="hb-btn wide' + (S.saving ? " hb-busy" : "") + '">' + esc(primary) + " " + icon(editing ? "check" : "plus", 20) + "</button></div>";
     if (editing) main += S.archiveAsk
-      ? '<div class="hb-card"><p style="margin:0 0 12px">Archive &ldquo;' + esc(h.name) + "&rdquo;? It stops from tomorrow" + (pushOn() ? " and its reminders stop now" : "") + ". Its history stays.</p><button type=\"button\" class=\"hb-btn2 danger\" data-act=\"archive-yes\">Archive</button> <button type=\"button\" class=\"hb-link\" data-act=\"archive-no\">Cancel</button></div>"
-      : '<button type="button" class="hb-btn2 danger" data-act="archive">Archive habit</button>';
+      ? '<div class="hb-card"><p style="margin:0 0 12px">Archive &ldquo;' + esc(h.name) + "&rdquo;? It stops from tomorrow" + (pushOn() ? " and its reminders stop now" : "") + ". You can undo this today. After that, you can start it again as a new habit.</p><button type=\"button\" class=\"hb-btn2 danger\" data-act=\"archive-yes\">Archive</button> <button type=\"button\" class=\"hb-link\" data-act=\"archive-no\">Cancel</button></div>"
+      : '<div class="hb-endacts"><button type="button" class="hb-btn2 danger" data-act="archive">Archive habit</button></div>';
+    if (editing) main += deleteBlock(h);
     main += "</form>";
     shell(editing ? "edit" : "new", main, null);
   }
@@ -780,7 +799,7 @@
     D.remove(h.id).then(function () {
       S.deleting = false; S.delAsk = false; S.form = null; S.edit = null; S.formErr = "";
       return refresh().then(function () { refreshXp(); toast("Deleted."); go({}, true); });
-    }, function (e) { S.deleting = false; S.formErr = errText(e); toast(errText(e)); render(); });
+    }, function (e) { S.deleting = false; S.formErr = S.archErr = errText(e); render(); });
   }
   function canUndoArchive(h) { return !!(h && h.archived_at && h.archived_on === L.addDays(S.today, 1)); }
   function unarchiveHabit(h) {
@@ -797,13 +816,13 @@
     return p;
   }
   function restartHabit(h) {
-    if (S.restarting) return; S.restarting = true; S.formErr = ""; render();
+    if (S.restarting) return; S.restarting = true; S.archErr = ""; render();
     var p = S.restartP && S.restartP.from === h.id ? S.restartP.p : restartPayload(h);
     S.restartP = { from: h.id, p: p };                   // a retry after "Not now" resends the same request
     createWithConsent(p).then(function (res) {
       S.restarting = false; S.restartP = null;
       return refresh().then(function () { refreshXp(); toast("Started again."); go(res && res.id ? { view: "habit", habit: res.id } : {}, true); });
-    }, function (e) { S.restarting = false; S.formErr = errText(e); render(); });
+    }, function (e) { S.restarting = false; S.archErr = errText(e); render(); });
   }
 
   // ---------- progress ----------
@@ -963,6 +982,34 @@
         '<span class="hb-sr">' + (x[3] ? "Unlocked" : "Locked") + "</span></li>";
     }).join("") + "</ul>" };
   }
+  // ---------- time zone: a row on Progress and a card on Today when the phone is on another zone ----------
+  function tzLocked() { return !!(S.tzLockedUntil && Date.parse(S.tzLockedUntil) > Date.now()); }
+  function tzOffset(tz) {
+    try { var p = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(new Date()); for (var i = 0; i < p.length; i++) if (p[i].type === "timeZoneName") return p[i].value; } catch (e) {}
+    return null;
+  }
+  var tzList = null;
+  function tzZones() {
+    if (!tzList) { try { tzList = (Intl.supportedValuesOf ? Intl.supportedValuesOf("timeZone") : []).filter(L.validTz); } catch (e) { tzList = []; } if (tzList.indexOf("UTC") < 0) tzList.unshift("UTC"); }
+    return S.tz && tzList.indexOf(S.tz) < 0 ? [S.tz].concat(tzList) : tzList;
+  }
+  function tzRow() {
+    if (!S.tz) return "";
+    var body = S.tzEdit
+      ? '<label class="hb-label" for="hb-tz">Choose a time zone</label><select class="hb-select hb-tzsel" id="hb-tz">' + tzZones().map(function (z) { return '<option value="' + esc(z) + '"' + (z === S.tz ? " selected" : "") + ">" + esc(z.replace(/_/g, " ")) + "</option>"; }).join("") + "</select>" +
+        '<div class="hb-tzbtns"><button type="button" class="hb-btn2" data-act="tz-save">Save</button><button type="button" class="hb-link" data-act="tz-cancel">Cancel</button></div>'
+      : '<div class="hb-tzline"><p><b>' + esc(L.tzLabel(S.tz)) + "</b> time</p>" + '<button type="button" class="hb-btn2" data-act="tz-change" aria-label="Change time zone">Change</button></div>';
+    return '<section class="hb-card hb-tzrow" aria-labelledby="hb-tzh"><div class="hb-sec" style="margin-top:0"><h2 id="hb-tzh">Time zone</h2><span></span></div>' + body +
+      '<p class="hb-small" style="margin:10px 0 0">' + (tzLocked() ? "You can change your time zone again in a few hours." : "Your days start and end at midnight in this time zone.") + "</p></section>";
+  }
+  function tzCard() {
+    var dev = L.deviceTz();
+    if (!S.tz || !S.userId || !L.validTz(dev) || dev === S.tz || tzOffset(dev) === tzOffset(S.tz) || get("bm.habits.tzask." + S.userId) === dev) return "";
+    var here = L.tzLabel(dev), there = L.tzLabel(S.tz);
+    return '<section class="hb-banner hb-tzcard" aria-label="Time zone"><p>Your phone is on <b>' + esc(here) + "</b> time. Your habits use <b>" + esc(there) + "</b> time.</p>" +
+      '<div class="hb-tzbtns">' + (tzLocked() ? '<p class="hb-small" style="margin:0">You can change your time zone again in a few hours.</p>' : '<button type="button" class="hb-btn2" data-act="tz-switch" data-tz="' + esc(dev) + '">Switch to ' + esc(here) + "</button>") +
+      '<button type="button" class="hb-link" data-act="tz-keep" data-tz="' + esc(dev) + '">Keep ' + esc(there) + "</button></div></section>";
+  }
   function renderProgress() {
     var list = S.habits.slice();
     if (!list.length) { shell("progress", '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to start earning XP.</p>', null); return; }
@@ -1006,6 +1053,7 @@
       '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. ' +
       (S.rewardsOn ? "Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. " : "") +
       "A missed day never costs XP. Check-ins count for XP on the day or up to 6 days later. Undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>";
+    main += tzRow();
     shell("progress", main, null);
     mountChar(!!S.member);
     levelFx(pl);
@@ -1594,7 +1642,10 @@
         saveSettings({ tz: nz }).then(function (saved) { if (saved) S.tzEdit = false; render(); }); } return;
       case "tz-switch": { var dz = b.dataset.tz; if (dz) saveSettings({ tz: dz }); } return;
       case "tz-keep": { var kz = b.dataset.tz; if (kz && S.userId) put("bm.habits.tzask." + S.userId, kz); render(); } return;
-      case "archive-yes": D.archive(S.edit.id).then(function () { S.form = null; S.edit = null; return refresh(); }).then(function () { toast("Archived. Its history is kept."); go({ view: "progress" }); }, function (e) { S.formErr = errText(e); render(); }); return;
+      case "archive-yes": { var ah = habitById(S.edit.id);
+        D.archive(S.edit.id).then(function () { S.form = null; S.edit = null; return refresh(); }).then(function () {
+          go({ view: "progress" }); toast("Archived.", function () { var x = habitById(ah.id); if (x) unarchiveHabit(x); }, "Undo");
+        }, function (e) { S.formErr = errText(e); render(); }); } return;
       case "pause-all": saveSettings({ paused: !(S.settings && S.settings.reminders_paused) }); return;
       case "names": saveSettings({ names: !(S.settings && S.settings.show_names) }); return;
       case "use-tz": saveSettings({ tz: b.dataset.tz }); return;
