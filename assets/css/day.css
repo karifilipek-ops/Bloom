@@ -452,8 +452,8 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 /* ---------- Footer: same as before, on the sky; room for the planet curve under it ---------- */
 .site-footer { padding-bottom: 96px; }
 .site-footer .by-name { color: var(--text); }
-.site-footer .by-ig { color: #6f69d4; }                 /* the handle (and its little arrow) stays light purple */
-.site-footer .by-ig:hover { color: var(--text); }
+.site-footer .by-ig { color: #1d1b2e; }                 /* A4: the handle (and its little arrow) in Midnight Ink */
+.site-footer .by-ig:hover { color: #1d1b2e; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Page transitions (browsers with cross-document view transitions) ---------- */
 @view-transition { navigation: auto; }
