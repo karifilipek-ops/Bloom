@@ -9,6 +9,8 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
 // every link the page asks for: its lifetime (expiresIn, seconds) from each sign request's body, batch or single
 const signTTLs = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.method() === "POST" && /\/storage\/v1\/object\/sign\//.test(r.url())) { try { out.push(JSON.parse(r.postData() || "{}").expiresIn); } catch (e) { out.push(null); } } }); return out; };
 const token = (src) => { const m = /[?&]token=(\d+)/.exec(src || ""); return m ? +m[1] : 0; };
+// polls fn until it returns something truthy, or ms pass (then the last value)
+const until = async (fn, ms) => { let v; for (const t0 = Date.now(); Date.now() - t0 < ms; await sleep(100)) { v = await fn(); if (v) return v; } return v; };
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 
 (async () => {
@@ -30,6 +32,21 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     const first = await p.$eval('.pp-th[data-id="s149"] img', (i) => !!i.getAttribute("src"));
     const thumbs2 = new Set([].concat(...bodies).filter((x) => /_t\.jpg$/.test(x)));
     ok(first && thumbs2.has(H.UID + "/s149_front_t.jpg") && thumbs2.size < 60, "signing: scrolling to the oldest dates signs their thumbnails as they come into view [" + thumbs2.size + "]");
+    await ctx.close();
+  }
+
+  // ---------- without IntersectionObserver every thumbnail is signed at once, still 100 paths or fewer per request ----------
+  {
+    let bodies = null;
+    const sessions = [], photos = [];
+    for (let i = 0; i < 150; i++) { sessions.push([i, "s" + i]); photos.push(["s" + i, "front", "fig0.jpg"]); }
+    const { ctx, p, db, errors } = await H.open(b, { path: "/progress-photos/", sessions, photos, wait: 0, init: "delete window.IntersectionObserver;", before: async (c) => { bodies = signBodies(c); } });
+    const all = await until(async () => (await p.$$eval(".pp-thumbs img", (l) => l.length && l.every((i) => !!i.getAttribute("src")))), 15000);
+    await db.idle();
+    const thumbs = new Set([].concat(...bodies).filter((x) => /_t\.jpg$/.test(x)));
+    ok(all && thumbs.size === 150, "signing: with no IntersectionObserver all 150 thumbnails are signed and shown [" + thumbs.size + "]");
+    ok(bodies.length >= 2 && bodies.every((x) => x.length <= 100), "signing: with no IntersectionObserver the 150 thumbnails go in requests of 100 paths or fewer [" + bodies.map((x) => x.length).join(",") + "]");
+    ok(!errors.length, "signing: no IntersectionObserver, no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
 
@@ -108,7 +125,8 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
       }).observe(document.getElementById("photos"), { subtree: true, attributes: true, attributeFilter: ["src", "alt"], childList: true });
     });
     async function scrub(key) {
-      await p.evaluate(() => { window.__scrub = []; });
+      // the page's own elements, to see whether scrubbing redraws them (it shouldn't: it updates them in place)
+      await p.evaluate(() => { window.__scrub = []; window.__kept = { range: document.querySelector("[data-scrub]"), thumbs: document.querySelector(".pp-thumbs"), viewer: document.querySelector(".pp-viewer") }; });
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
       let kept = true;
       for (let i = 0; i < 10; i++) {
@@ -119,7 +137,8 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
       }
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
       const res = await p.evaluate(() => window.__scrub);
-      return { res, ms: res.map((x) => x.ms), alts: new Set(res.map((x) => x.alt)), kept };
+      const same = await p.evaluate(() => { const k = window.__kept; return k.range === document.querySelector("[data-scrub]") && k.thumbs === document.querySelector(".pp-thumbs") && k.viewer === document.querySelector(".pp-viewer") && k.range.isConnected; });
+      return { res, ms: res.map((x) => x.ms), alts: new Set(res.map((x) => x.alt)), kept, same };
     }
     await p.focus("[data-scrub]");
     await p.keyboard.press("Home"); await sleep(800);
@@ -127,6 +146,7 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     ok(view.res.length === 10 && view.alts.size === 10, "perf: each of 10 ArrowRight presses updates the frame (10 different photos) [" + view.res.length + ", " + view.alts.size + "]");
     ok(view.res.length === 10 && median(view.ms) < 50, "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + view.ms.map((x) => x.toFixed(1)).join(", ") + "]");
     ok(view.kept, "perf: focus stays on the scrubber the whole time");
+    ok(view.same, "scrub: the scrubber, the timeline and the viewer are updated in place, not drawn again");
     const v = await p.$eval("[data-scrub]", (r) => +r.value);
     ok(v === 10 && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s1194", "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)");
 
@@ -138,9 +158,23 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     ok(cmp.res.length === 10 && cmp.alts.size === 10, "perf: compare: each of 10 presses updates the later photo (10 different dates) [" + cmp.res.length + ", " + cmp.alts.size + "]");
     ok(cmp.res.length === 10 && median(cmp.ms) < 50, "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + cmp.ms.map((x) => x.toFixed(1)).join(", ") + "]");
     ok(cmp.kept, "perf: compare: focus stays on the scrubber the whole time");
+    ok(cmp.same, "scrub: compare: the scrubber, the timeline and the viewer are updated in place, not drawn again");
     const cs = await p.evaluate(() => { const c = window.BMPhotos.state().cmp; return { a: c.a, b: c.b }; });
     const cv = await p.$eval("[data-scrub]", (r) => +r.value);
     ok(cv === 1194 && cs.b === "s10" && cs.a === "s1204" && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s10", "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back) [" + cv + ", " + JSON.stringify(cs) + "]");
+    // a full draw (switching the angle in Compare, after the timing above) finds each date's photos through the index,
+    // not by searching the whole photo list once per date: the number of photo-list reads stays a small multiple of the
+    // 3,600 photos (a search per date would be about 1,205 x 3,600)
+    const draw = await p.evaluate(async () => {
+      const S = window.BMPhotos.state(), list = S.photos; let reads = 0;
+      S.photos = new Proxy(list, { get(t, k, r) { if (typeof k === "string" && /^\d+$/.test(k)) reads++; return Reflect.get(t, k, r); } });
+      try {
+        document.querySelector('.pp-viewer [data-act="cangle"][data-v="side"]').click();
+        await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+        return { reads, thumbs: document.querySelectorAll(".pp-th").length, pressed: document.querySelector('.pp-viewer [data-act="cangle"][aria-pressed="true"]').dataset.v };
+      } finally { S.photos = list; }
+    });
+    ok(draw.thumbs === 1205 && draw.pressed === "side" && draw.reads <= 4 * 3600, "scale: a full draw at 1,205 dates reads the photo list at most 4 times over (the per-date index), not once per date [" + draw.reads + " reads]");
     ok(!errors.length, "scale: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }
