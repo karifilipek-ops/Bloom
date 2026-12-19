@@ -1204,6 +1204,47 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!m.errors.length, "name rules: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  console.log("15. Time zones (P11): today's weigh-in, 'logged today' and History dates in UTC, Kiritimati (UTC+14) and Los Angeles");
+  {
+    // the person's own calendar day decides 'today', so each zone's seeds are computed in that zone
+    const zoneISO = (tz, ms) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(ms);
+    const zoneDay = (tz, k) => { const [y, mo, d] = zoneISO(tz, Date.now()).split("-").map(Number); return new Date(Date.UTC(y, mo - 1, d - k)).toISOString().slice(0, 10); };
+    const zoneLabel = (tz, ms) => new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" }).format(ms);
+    const wrow = (date, w) => ({ id: "tz-" + date, user_id: "U", logged_on: date, weight: w, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const now = new Date(), U = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 3);
+    const T1 = U + 5 * 3600000, T2 = U + 11 * 3600000;   // 05:00 and 11:00 UTC, three days ago: different days in some zones
+    for (const tz of ["UTC", "Pacific/Kiritimati", "America/Los_Angeles"]) {
+      const seed = (withToday) => () => { const s = SEEDS.notToday();
+        s.weight_log = []; for (let k = withToday ? 0 : 1; k <= 10; k++) s.weight_log.push(wrow(zoneDay(tz, k), +(200 + k * 0.3).toFixed(1)));
+        s.saved_results = [Object.assign(R.tdee(3), { id: "tz-a", calculated_at: new Date(T1).toISOString() }), Object.assign(R.protein(3), { id: "tz-b", calculated_at: new Date(T2).toISOString() })];
+        return s; };
+      // a) a weigh-in dated the zone's today: 'logged today', with Edit for that date
+      {
+        const m = await member(b, { seed: seed(true), timezoneId: tz, reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/"); await sleep(2400);
+        const c = await p.evaluate(() => { const l = document.querySelector("#mb-wcard .mb-logged"); return { text: l ? l.textContent : "", date: l && l.querySelector("[data-act=log]") ? l.querySelector("[data-act=log]").dataset.date : null, today: window.BMProfile.todayISO() }; });
+        ok(/logged today/i.test(c.text) && c.date === zoneDay(tz, 0) && c.today === zoneDay(tz, 0), tz + ": a weigh-in on the zone's today (" + zoneDay(tz, 0) + ") shows 'logged today' with Edit for that date (" + JSON.stringify(c) + ")");
+        // b) History dates follow the zone
+        await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+        const got = await p.evaluate(() => ({ a: (document.querySelector('.mb-row[data-res="tz-a"] small') || {}).textContent, b: (document.querySelector('.mb-row[data-res="tz-b"] small') || {}).textContent }));
+        const want = { a: zoneLabel(tz, T1), b: zoneLabel(tz, T2) };
+        ok(got.a === want.a && got.b === want.b, tz + ": History dates are the zone's days (" + JSON.stringify(got) + ", expected " + JSON.stringify(want) + ")");
+        ok(!m.errors.length, tz + ": no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+      // c) the last weigh-in was the zone's yesterday: Log today's weight saves the zone's today
+      {
+        const m = await member(b, { seed: seed(false), timezoneId: tz, reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/"); await sleep(2400);
+        ok(!(await p.locator("#mb-wcard .mb-logged").count()) && /Log today/.test(await p.textContent("#mb-wcard [data-act=log]").catch(() => "")), tz + ": with the last weigh-in on the zone's yesterday, the card offers Log today's weight");
+        await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "199.4"); await submitLog(p); await sleep(1400);
+        const row = m.db.weight_log.find((w) => +w.weight === 199.4);
+        ok(row && row.logged_on === zoneDay(tz, 0) && /logged today/i.test(await p.textContent("#mb-wcard").catch(() => "")), tz + ": today's weigh-in is dated the zone's today (" + (row && row.logged_on) + " = " + zoneDay(tz, 0) + ") and the card says logged today");
+        ok(!m.errors.length, tz + ": no page errors " + m.errors.join("; "));
+        await m.ctx.close();
+      }
+    }
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
