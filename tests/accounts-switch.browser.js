@@ -23,7 +23,7 @@ const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ 
 async function setup(b) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const sb = [], errors = [];
-  // Left in the browser by an older version of the site: a stale override, and a production sign-in. A page that
+  // Left in the browser by an older version of the site: an old setting, and a production sign-in. A page that
   // turned accounts on would use that session and contact production, so "zero Supabase requests" can fail.
   await ctx.addInitScript((s) => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bm.accounts", "1"); localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } } catch (e) {} }, SESSION);
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, (route) => {
@@ -66,7 +66,7 @@ async function offCase(b, label, start, second) {
   let s = await state(page);
   ok(s.on === false, "BM_ACCOUNTS_ON is false");
   ok(s.enabled === false, "BMAuth is not enabled");
-  ok(s.key === null, "the old bm.accounts key is removed");
+  ok(s.key === null, "the old setting is cleared");
   ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
   if (second) {
     await page.goto(second, { waitUntil: "load" });
@@ -81,8 +81,8 @@ async function offCase(b, label, start, second) {
 (async () => {
   const b = await chromium.launch();
   try {
-    await offCase(b, "the live site with ?accounts=1 and a stale override", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
-    await offCase(b, "the production alias with ?accounts=1", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
+    await offCase(b, "the live site, with the old test switch in the address and an old setting left in the browser", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
+    await offCase(b, "the production alias, with the old test switch in the address", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
     await offCase(b, "a preview link", HOSTS.preview + "/?accounts=1", HOSTS.preview + "/protein-calculator-1/");
 
     console.log("local development (localhost)");
@@ -91,7 +91,7 @@ async function offCase(b, label, start, second) {
     const s = await state(page);
     ok(s.on === true, "BM_ACCOUNTS_ON is true on localhost");
     ok(s.enabled === true, "BMAuth is enabled on localhost");
-    ok(s.key === null, "the old bm.accounts key is removed here too");
+    ok(s.key === null, "the old setting is cleared here too");
     ok(sb.every((r) => r.includes(PROD)), "only the (faked) project is contacted");
     ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
     await ctx.close();
