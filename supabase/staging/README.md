@@ -8,15 +8,16 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 `node tools/build-staging-setup.mjs --list` prints its parts) and holds, in order:
 
 1. the guard (below);
-2. `habits/001_habits.sql`;
-3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`);
-4. `habits/005_xp.sql`, `habits/006_xp_rewards.sql` (staging 007, photos and measurements, left the list when
-   `supabase/migrations/20261220000400_progress_photos_measurements.sql` took over its tables);
-5. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
-   `overlay/README.md`).
+2. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`),
+   photos and measurements (`20261220000400`) and Habits (`20261220000500` to `20261220000900`) included;
+3. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
+   `overlay/README.md`; it also sets the staging Habits mode, 'testers' with reminders on).
 
-The staging files in step 2 and 4 leave the list as their production migrations arrive; in the end staging is the
-production migrations plus the overlay.
+Every staging schema file has left the list: staging is the production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
+are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
+hand too: `ops_cron_enable.sql` / `ops_cron_disable.sql` (the always-on jobs: ops-check, ops-retention and the daily
+habits-cleanup; needs pg_cron, Database -> Extensions -> pg_cron) and `scheduler_enable.sql` /
+`scheduler_disable.sql` (the reminder scheduler, habits-dispatch).
 
 ## Which project is which: the environment marker
 Every project has a one-row table `bm_private.environment` that says `production` or `staging`. The production
@@ -25,7 +26,8 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
 - `setup-all.sql` runs only on a project marked `staging`, or on a **brand-new, empty** project, which it marks
   `staging` itself. It refuses an existing project that isn't marked ("UNMARKED existing database"), a project marked
   `production` or with an empty marker table ("STAGING ONLY"), and, as a second check, any project with the member
-  tables but no Habits tables ("This looks like the PRODUCTION database").
+  tables but without the staging-only `member_invites` table ("This looks like the PRODUCTION database"; production
+  has the Habits tables too now, so they no longer tell the two apart).
 - Every other file in this folder (habits/, overlay/) runs only on a project already marked `staging`.
 - A refusal changes nothing in the SQL Editor (it stops at the first error). From the command line, always run these
   files with `psql -v ON_ERROR_STOP=1`: without it psql carries on after the refusal and runs the rest of the file.
@@ -64,6 +66,11 @@ marked. Do this once.
    or an error; screenshot it and send it to Claude. Nothing else needs to change.
 6. Then `habits/004_check.sql` works as before, and the existing testers still sign in and see their habits on the
    staging host.
+7. New query: paste ALL of `supabase/ops/ops_cron_enable.sql`, **Run**. It replaces the old daily cleanup schedule
+   with one `habits-cleanup` job (and adds `ops-check` and `ops-retention` once their functions exist; until then it
+   says so in a notice, which is fine). Expected: a table with a `habits-cleanup` row, `17 4 * * *`. If it says
+   pg_cron is not enabled: Database -> Extensions -> pg_cron, enable it, run the file again. Reminders
+   (`supabase/ops/scheduler_enable.sql`) are a separate switch and stay as they are.
 
 Undo of step 3 (only if Claude asks): `drop table bm_private.environment;` (the project then refuses every staging
 file again until it is marked).

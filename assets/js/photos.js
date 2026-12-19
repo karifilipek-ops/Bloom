@@ -542,6 +542,8 @@
   // what a failure means, asking the database what it needs to know (still a member? storage full?)
   function explain(e, it) {
     var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, storage: !!(e && e.storage), usage: S.usage };
+    // every failed save (sheet queue and camera) passes here once; a Stop never does
+    window.BMReport && window.BMReport("photo_upload", { stage: e && e.storage ? "storage" : e && e.rpc ? "save" : e && e.timeout ? "timeout" : "upload", status: e && e.status, code: e && (e.code || e.hint) });
     var pre = Promise.resolve();
     var ms = timeoutMs();                    // each question answers in time, or the copy goes without it
     if (e && e.hint === "photo_exists") pre = within(ms, function (sig) { return client().then(function (c) { return readDate(c, it.date, sig); }); }).then(mergeDate).catch(noop);
@@ -695,7 +697,7 @@
       done();
       return saved(c, uid, r.data);
     }).catch(function (e) {
-      done(); window.BMReport && window.BMReport("photo_upload", { stage: e && e.rpc ? "rpc" : "upload", status: e && e.status, code: e && e.code });
+      done();
       if (!t.rpcSent) { removeFiles(c, uid, t.planned); throw t.cancelled ? cancelledError(t) : e; }
       if (e && e.rpc && rolledBack(e) && !t.cancelled) { removeFiles(c, uid, t.planned); throw e; }   // the database refused: nothing references them
       if (e && e.savedLocally) throw e;

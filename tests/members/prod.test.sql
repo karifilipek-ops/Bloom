@@ -75,6 +75,8 @@ do $$ declare e text; begin
     -- R is not a Habits tester (on staging a tester counts as a member, and R is to be revoked)
     if to_regprocedure('public.habit_enroll_tester(text,text)') is not null and e <> 'prod-r@example.test' then perform public.habit_enroll_tester(e); end if;
   end loop;
+  -- production starts with Habits off (habit_config mode 'off'); the testers use it in testers mode
+  if to_regclass('public.habit_config') is not null then update public.habit_config set mode = 'testers'; end if;
 end $$;
 insert into public.profiles (user_id, display_name, weight_goal, weight_goal_unit) select id, 'Prod', 170, 'lb' from auth.users where email like 'prod-%@example.test';
 insert into public.weight_log (user_id, logged_on, weight, unit, note, tags)

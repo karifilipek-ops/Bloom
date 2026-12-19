@@ -92,6 +92,101 @@ function contrast(fg, bg) {
     sb.setNow(Date.parse(L.addDays(today, 1) + "T00:00:05Z"));
     r = await rpc("habit_me");
     ok(r.body.today === L.addDays(today, 1), "setNow moves habit_me.today (" + r.body.today + ")");
+    ok(r.body.access === true && r.body.tester === true && r.body.mode === "testers" && r.body.log_max === r.body.today && "tz_locked_until" in r.body && r.body.push_enabled === false,
+      "habit_me carries access, mode, log_max, tz_locked_until and push_enabled " + JSON.stringify(r.body).slice(0, 120));
+    // H12: an RPC the stand-in doesn't model is PostgREST's 404, and lands in errors (no silent 200 null)
+    ok(!sb.errors.length, "no stand-in errors so far");
+    r = await rpc("habit_not_a_function", { p_habit: "h1" });
+    ok(r.status === 404 && r.body.code === "PGRST202", "an unmodelled RPC answers 404 PGRST202 (" + r.status + " " + r.body.code + ")");
+    ok(sb.errors.length === 1 && /unknown RPC habit_not_a_function/.test(sb.errors[0]), "and is recorded in the harness errors " + JSON.stringify(sb.errors));
+    // habit_status tells anyone only the mode, signed out too
+    const anon = async (fn) => { const x = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/rpc/" + fn, headers: { "content-type": "application/json" }, body: "{}" }); return { status: x.status, body: JSON.parse(x.body) }; };
+    r = await anon("habit_status");
+    ok(r.status === 200 && JSON.stringify(r.body) === '{"mode":"testers"}', "habit_status returns only {mode} (the default is the staging mode, testers): " + JSON.stringify(r.body));
+    r = await anon("habit_xp_state");
+    ok(r.status === 401 && r.body.code === "42501", "signed out, other habit RPCs are refused (" + r.status + ")");
+    r = await anon("habit_me");
+    ok(r.status === 401 && r.body.code === "42501", "signed out, habit_me is refused too: it is granted to authenticated only (" + r.status + ")");
+    const anonRows = await sb.handle({ method: "GET", url: "https://bmreview.supabase.co/rest/v1/habits?select=id", headers: {} });
+    ok(anonRows.status === 401 && JSON.parse(anonRows.body).code === "42501", "signed out, a habit table read is 401 42501, not an empty list (" + anonRows.status + ")");
+    // habit_me.tester is always the same as access (the migration's alias), whatever the mode
+    sb.setMode("everyone"); sb.removeTester(sb.uid);
+    let me0 = (await rpc("habit_me")).body;
+    ok(me0.access === true && me0.tester === true, "mode everyone, not on the testers list: access and tester both true " + JSON.stringify({ access: me0.access, tester: me0.tester }));
+    // mode members on staging admits invited members AND testers (the overlay's is_member_id)
+    sb.setMode("members"); sb.setMember(sb.uid, false);
+    me0 = (await rpc("habit_me")).body;
+    ok(me0.access === false && me0.tester === false, "mode members, neither invited nor a tester: no access");
+    sb.addTester(sb.uid);
+    me0 = (await rpc("habit_me")).body;
+    ok(me0.access === true && me0.tester === true, "mode members, a tester who isn't invited: access");
+    sb.removeTester(sb.uid); sb.setMember(sb.uid, true);
+    ok((await rpc("habit_me")).body.access === true, "mode members, an invited member: access");
+    sb.addTester(sb.uid); sb.setMode("testers");
+    // the mode: outside it every habit RPC says 'habits unavailable' and the tables are empty
+    sb.setMode("testers"); sb.removeTester(sb.uid);
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: L.addDays(today, 1), p_done: false });
+    const me = await rpc("habit_me");
+    const rows = await sb.handle({ method: "GET", url: "https://bmreview.supabase.co/rest/v1/habits?select=id", headers: H });
+    ok(r.status === 403 && r.body.message === "habits unavailable" && me.body.access === false && rows.body === "[]", "mode 'testers' without the account: 'habits unavailable', access false, no habit rows (" + r.status + ")");
+    sb.addTester(sb.uid);
+    r = await rpc("habit_status");
+    ok(r.body.mode === "testers" && (await rpc("habit_me")).body.access === true, "on the testers list: access again");
+    sb.setMode("everyone");
+    // a time-zone ceiling (log_max) below today has its own message
+    sb.setLogMax(today);
+    r = await rpc("habit_set_done", { p_habit: "h2", p_date: L.addDays(today, 1), p_done: false });
+    ok(r.status === 400 && /time zone changed recently/.test(r.body.message), "a date above log_max: 'time zone changed recently: date not open yet' (" + r.body.message + ")");
+    sb.setLogMax(null);
+    // throttles
+    sb.setRateLimit("writes", 2, 60000);
+    await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: false });
+    r = await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    sb.advanceNow(61000);
+    const r3 = await rpc("habit_set_done", { p_habit: "h4", p_date: L.addDays(today, 1), p_done: true });
+    ok(r.body.message === "too many requests" && r3.status === 200, "the third write in a minute: 'too many requests'; a minute later it works (" + r.body.message + ", " + r3.status + ")");
+    // response bytes are counted
+    ok(sb.bytes.total > 1000 && sb.bytes.byPath["/rest/v1/rpc/habit_me"] > 0, "response bytes are counted (" + sb.bytes.total + " in total)");
+  }
+  {
+    // H12: consent: false -> habit_create raises consent_required until a health_consents row exists
+    const today = utcDay(Date.now()), sb = standIn({ tester: true, consent: false, seed: seedFor(today) });
+    const H = { authorization: "Bearer " + sb.session.access_token, "content-type": "application/json" };
+    const rpc = async (fn, args) => { const r = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/rpc/" + fn, headers: H, body: JSON.stringify(args || {}) }); return { status: r.status, body: JSON.parse(r.body) }; };
+    const p = { name: "Meal prep", template: "meal-prep", icon: "check", kind: "binary", cadence: "daily", days: 127, request_id: "bbbbbbbb-0000-4000-8000-000000000001" };
+    let r = await rpc("habit_create", { p });
+    ok(r.status === 400 && r.body.code === "P0001" && r.body.message === "consent_required" && sb.db.habits.length === 4, "consent: false: habit_create raises consent_required and creates nothing (" + r.status + " " + r.body.message + ")");
+    const w = await sb.handle({ method: "POST", url: "https://bmreview.supabase.co/rest/v1/health_consents", headers: H, body: JSON.stringify({ policy_version: "test" }) });
+    ok(w.status === 201 && sb.db.health_consents.length === 1 && sb.db.health_consents[0].user_id === sb.uid, "a health_consents write is stored for the account (" + w.status + ")");
+    r = await rpc("habit_create", { p });
+    const again = await rpc("habit_create", { p });
+    const made = sb.db.habits.filter((h) => h.name === "Meal prep");
+    ok(r.status === 200 && r.body.start_date === today && made.length === 1 && again.body.id === r.body.id, "after consent: created once, today, and a retried request id returns the same habit");
+    ok(sb.db.habit_revisions.some((x) => x.habit_id === r.body.id && x.effective_from === today && x.target === 1), "with its first revision from today");
+    // archive, undo the archive, then delete
+    r = await rpc("habit_archive", { p_habit: made[0].id });
+    ok(r.body.archived_on === L.addDays(today, 1), "habit_archive stops it from tomorrow");
+    r = await rpc("habit_unarchive", { p_habit: made[0].id });
+    ok(r.status === 200 && made[0].archived_on === null, "habit_unarchive on the same day restores it");
+    r = await rpc("habit_unarchive", { p_habit: made[0].id });
+    ok(r.status === 400 && r.body.message === "can only undo today", "habit_unarchive on an active habit: 'can only undo today'");
+    await rpc("habit_set_done", { p_habit: made[0].id, p_date: today, p_done: true });
+    r = await rpc("habit_delete", { p_habit: made[0].id });
+    ok(r.body.deleted === true && !sb.db.habits.some((h) => h.id === made[0].id) && !sb.db.habit_entries.some((e) => e.habit_id === made[0].id), "habit_delete removes the habit and its check-ins");
+    r = await rpc("habit_delete", { p_habit: made[0].id });
+    ok(r.status === 500 && r.body.message === "habit not found", "deleting it again: 'habit not found' (PostgREST answers P0002 with " + r.status + ")");
+    // lifetime stats over the days before a Monday, with logic.js's rules
+    const mon = L.weekStart(today), d1 = L.addDays(mon, -2), d2 = L.addDays(mon, -3);
+    ["h1", "h2", "h4"].forEach((id) => { sb.db.habit_entries.push({ habit_id: id, user_id: sb.uid, local_date: d1, value: 1, skipped: false, version: 1 }); });
+    sb.db.habit_entries.push({ habit_id: "h1", user_id: sb.uid, local_date: d2, value: 1, skipped: false, version: 1 }, { habit_id: "h1", user_id: sb.uid, local_date: mon, value: 1, skipped: false, version: 1 });
+    sb.db.habit_entries.push({ habit_id: "h3", user_id: sb.uid, local_date: d1, value: 9000, skipped: false, version: 1 });
+    r = await rpc("habit_lifetime_stats", { p_before: mon });
+    ok(r.body.before === mon && r.body.checks === 5 && r.body.perfect_days === 1 && r.body.rounded_week === true && r.body.week_met === false,
+      "habit_lifetime_stats counts only days before " + mon + ": " + JSON.stringify(r.body));
+    r = await rpc("habit_lifetime_stats", { p_before: L.addDays(mon, 1) });
+    ok(r.status === 400 && r.body.code === "22023", "habit_lifetime_stats refuses a p_before that isn't a Monday");
+    ok(!sb.errors.length, "no stand-in errors " + JSON.stringify(sb.errors));
   }
 
   console.log("1. Check and Undo end on the last intent (600 ms latency)");
@@ -262,10 +357,10 @@ function contrast(fg, bg) {
     // (a) left alone: the 30 s check moves Today on, with no visibility change
     {
       const m = await open(b, { clockAt: T, sample: false }); const p = m.page;
-      ok(await p.textContent(".mb-hbdate") === L.longDate(oldDay), "before midnight: " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(oldDay), "before midnight: " + await p.textContent(".mb-hbdate .mb-dlong"));
       await m.advance(40000);
       await sleep(1500);
-      ok(await p.textContent(".mb-hbdate") === L.longDate(newDay), "40 s later, no reload or visibility change: the heading shows " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "40 s later, no reload or visibility change: the heading shows " + await p.textContent(".mb-hbdate .mb-dlong"));
       ok(/new day/i.test(await p.locator(".hb-toast").textContent().catch(() => "")), "and says it's a new day");
       ok(await p.locator(`.hb-check[data-d="${newDay}"]`).count() > 0 && !(await p.locator(`.hb-check[data-d="${oldDay}"]`).count()), "the rows are the new day's");
       noErrors(m, "midnight timer");
@@ -282,7 +377,7 @@ function contrast(fg, bg) {
       await tap(p, old);
       await sleep(1200);
       ok(!calls(m, "habit_set_done").some((c) => c.p_date === oldDay), "the tap sent nothing for " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_done")) + ")");
-      ok(await p.textContent(".mb-hbdate") === L.longDate(newDay), "and Today moved on to " + await p.textContent(".mb-hbdate"));
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "and Today moved on to " + await p.textContent(".mb-hbdate .mb-dlong"));
       noErrors(m, "tap after midnight");
       await m.ctx.close();
     }
@@ -294,7 +389,7 @@ function contrast(fg, bg) {
       await p.clock.pauseAt(mid.getTime() - 5000); m.setNow(mid.getTime() - 5000);
       await p.clock.runFor(7000); m.setNow(mid.getTime() + 2000);
       await p.click(".hb-amtedit button[type=submit]"); await sleep(1200);
-      ok(!calls(m, "habit_set_amount").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Edit amount saved at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_amount")) + "), Today moved on");
+      ok(!calls(m, "habit_set_amount").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "Edit amount saved at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_amount")) + "), Today moved on");
       await m.ctx.close();
     }
     {
@@ -304,7 +399,7 @@ function contrast(fg, bg) {
       const un = p.locator("[data-act=unskip]").first();
       ok(await un.getAttribute("data-d") === oldDay, "00:00:02, the old day's Unskip still on screen");
       await tapIn(p, un); await sleep(1200);
-      ok(!calls(m, "habit_set_skip").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate") === L.longDate(newDay), "Unskip at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_skip")) + "), Today moved on");
+      ok(!calls(m, "habit_set_skip").some((c) => c.p_date === oldDay) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "Unskip at 00:00:02: nothing written to " + oldDay + " (" + JSON.stringify(calls(m, "habit_set_skip")) + "), Today moved on");
       noErrors(m, "old-day writes after midnight");
       await m.ctx.close();
     }
@@ -318,10 +413,114 @@ function contrast(fg, bg) {
       await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
       await sleep(1000);
       const n1 = await p.evaluate(() => window.__pushChecks || 0);
-      ok(n0 > 0 && n1 > n0 && await p.textContent(".mb-hbdate") === L.longDate(newDay), "visible again after midnight: Today moves on and the device check runs again (" + n0 + " -> " + n1 + ")");
+      ok(n0 > 0 && n1 > n0 && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(newDay), "visible again after midnight: Today moves on and the device check runs again (" + n0 + " -> " + n1 + ")");
       noErrors(m, "visible on a new day");
       await m.ctx.close();
     }
+  }
+
+  console.log("8. Member-layout smoke: create, tick, Undo, Progress");
+  {
+    const m = await open(b, { sample: false }); const p = m.page;
+    const checkins = async () => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, -1])[1];
+    // Progress renders after the view switch; wait (up to 5 s) for the count to reach the expected value, then read it
+    const checkinsWhen = async (want) => { await p.waitForSelector(".mb-pcounts"); for (let i = 0; i < 25 && await checkins() !== want; i++) await sleep(200); return checkins(); };
+    await p.click(".mb-addbtn"); await sleep(600);
+    await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+    await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {});
+    await settle(m, 400);
+    const made = m.db.habits.find((h) => /screen time/.test(h.name));
+    ok(!!made && calls(m, "habit_create").length === 1 && made.start_date === m.today && await row(p, "screen time").count() === 1, "create: one habit_create, the habit starts today and is on Today");
+    await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+    const e1 = m.db.habit_entries.find((e) => made && e.habit_id === made.id && e.local_date === m.today);
+    ok(e1 && e1.value === 1 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "true", "tick: saved done and shown done");
+    await tapIn(p, p.locator(".mb-hbundo button")); await settle(m, 500);
+    ok(e1 && e1.value === 0 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo: back to not done in the database and on screen");
+    await p.click(".mb-hbseg a[data-nav=progress]");
+    const c0 = await checkinsWhen(0);
+    await p.click(".mb-hbseg a[data-nav=today]").catch(() => p.goto(m.BASE + "/habits/")); await p.waitForSelector(".mb-hbday"); await sleep(400);
+    await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+    await p.click(".mb-hbseg a[data-nav=progress]");
+    const c1 = await checkinsWhen(1);
+    ok(c0 === 0 && c1 === 1, "Progress counts the check-in: " + c0 + " after Undo, " + c1 + " after ticking again");
+    noErrors(m, "member smoke (and no unmodelled RPCs)");
+    await m.ctx.close();
+  }
+
+  console.log("9. Turning it on for the public (H7): the live site, by the database's Habits mode");
+  {
+    const PUB = "sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD";            // the production publishable key (auth.js)
+    const FORBIDDEN = /test site|approved test|habits test|bodymath test|\(test\)|private test/i;
+    const UNAVAILABLE = /Habits isn.t available right now\./, SIGNIN = /Sign in to track your habits\. It.s free\./;
+    const TESTERS_IN = /Habits is open to a small group of testers right now\. Sign in if you.re one of them\./;
+    const TESTERS_NO = /Habits isn.t on for this account yet\. It.s open to a small group of testers right now\./;
+    // open /habits/ on www.bodymath.io (HABITS_MODE=live) and wait for the gate or Today
+    const live = async (o) => {
+      const today = utcDay(Date.now());
+      const m = await member(b, Object.assign({ live: true, reduced: true, seed: seedFor(today) }, o));
+      await m.page.goto(m.BASE + (o.path || "/habits/"));
+      await m.page.waitForSelector(o.wait || "#habits .hb-gate, .mb-hbday", { timeout: 15000 }).catch(() => {});
+      await sleep(900);
+      m.text = (await m.page.textContent("#habits").catch(() => "")) || "";
+      m.tabs = await m.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+      return m;
+    };
+    const statusCalls = (m) => m.log.filter((x) => x.path === "/rest/v1/rpc/habit_status");
+    const hasForm = (p) => p.evaluate(() => !!document.querySelector("#habits input[type=email], #habits [data-act=google], #habits form"));
+
+    let m = await live({ mode: "everyone" });
+    const shown = await m.page.evaluate(() => ({ title: document.title, body: document.body.innerText, chip: [...document.querySelectorAll(".mb-testchip, .hb-test")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0),
+      host: location.hostname, env: window.BM_HABITS_ENV, staging: window.BMAuth && window.BMAuth.staging }));
+    ok(shown.host === "www.bodymath.io" && shown.env && shown.env.live === true && shown.staging === false && !!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs),
+      "live (env {enabled, live}), mode everyone: a member sees Today and the Habits tab (tabs " + m.tabs + ")");
+    ok(shown.title === "Habits | Bodymath.io" && !/\(test\)/i.test(shown.title), "live: the title is '" + shown.title + "'");
+    ok(!FORBIDDEN.test(shown.body) && !shown.chip, "live: no test branding on screen and no Test marker");
+    ok(m.log.some((x) => /^\/rest\/v1\/rpc\/habit_me$/.test(x.path)), "live: Habits asked the production project (habit_me)");
+    noErrors(m, "live, everyone");
+    await m.ctx.close();
+
+    m = await live({ mode: "off" });
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !/Habits/.test(m.tabs), "live, mode off, signed in: 'Habits isn’t available right now.', no Today, no Habits tab (tabs " + (m.tabs || "none") + ")");
+    noErrors(m, "live, off, signed in");
+    await m.ctx.close();
+
+    m = await live({ mode: "off", signedIn: false });
+    const sc = statusCalls(m);
+    ok(UNAVAILABLE.test(m.text) && !(await hasForm(m.page)), "live, mode off, signed out: 'Habits isn’t available right now.', no sign-in form, no email field");
+    ok(sc.length === 1 && sc[0].apikey === PUB && (sc[0].auth === null || sc[0].auth === "Bearer " + PUB),
+      "signed out: exactly one habit_status call, with the publishable key only (" + sc.length + " call(s), auth " + (sc[0] && sc[0].auth ? sc[0].auth.slice(0, 20) + "…" : sc[0] && sc[0].auth) + ")");
+    ok(!m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"), "signed out: habit_me is never asked");
+    noErrors(m, "live, off, signed out");
+    await m.ctx.close();
+
+    m = await live({ mode: "testers", signedIn: false });
+    ok(TESTERS_IN.test(m.text) && await hasForm(m.page), "live, mode testers, signed out: the sign-in gate with the testers line");
+    await m.ctx.close();
+    m = await live({ mode: "everyone", signedIn: false });
+    ok(SIGNIN.test(m.text) && !TESTERS_IN.test(m.text) && await hasForm(m.page) && !FORBIDDEN.test(m.text), "live, mode everyone, signed out: 'Sign in to track your habits. It’s free.'");
+    await m.ctx.close();
+    { // habit_status answering 500: the normal sign-in gate (no dead end)
+      const mm = await member(b, { live: true, reduced: true, mode: "off", signedIn: false, seed: seedFor(utcDay(Date.now())) });
+      mm.setRpcFail("habit_status", 5, 500);
+      await mm.page.goto(mm.BASE + "/habits/"); await mm.page.waitForSelector("#habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(900);
+      const t = await mm.page.textContent("#habits");
+      ok(SIGNIN.test(t) && await hasForm(mm.page) && statusCalls(mm).length >= 1, "habit_status 500, signed out: the normal sign-in gate");
+      await mm.ctx.close();
+    }
+
+    m = await live({ mode: "testers", tester: false });
+    ok(TESTERS_NO.test(m.text) && !/Habits/.test(m.tabs) && !(await m.page.$(".mb-hbday")), "live, mode testers, a signed-in non-tester: the testers no-access copy and no Habits tab (tabs " + (m.tabs || "none") + ")");
+    noErrors(m, "live, testers, non-tester");
+    await m.ctx.close();
+    m = await live({ mode: "testers", tester: true });
+    ok(!!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs), "live, mode testers, a tester: Today and the Habits tab");
+    await m.ctx.close();
+
+    m = await live({ mode: "everyone", env: null });
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
+      "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
+    await m.ctx.close();
   }
 
   await b.close();

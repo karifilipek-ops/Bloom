@@ -131,14 +131,18 @@ console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMEr
 {
   const ERR = "/assets/js/sb-errors.js";
   const MEMBER_PAGES = ["profile/index.html", "profile/character/index.html", "trending-weight-tracker/index.html", "progress-photos/index.html", "habits/index.html", "habits/demo/index.html"];
-  // every first-party script on a member page counts as an area script here (the env script from /api is not one)
+  // every first-party script on a member page counts as an area script here (the env script from /api is not one),
+  // except the error monitor: X4 makes /assets/js/monitor.js the first script on every page (tests/monitor-order.test.js),
+  // and it may come before sb-errors.js only because it never uses BMErrors (checked just below)
+  const MONITOR = "/assets/js/monitor.js";
+  ok(!/\bBMErrors\b/.test(read("assets/js/monitor.js").replace(/^\s*\/\/.*$/gm, "")), "monitor.js never uses BMErrors, so it may load before sb-errors.js");
   MEMBER_PAGES.forEach((f) => {
     const list = scripts(read(f)).filter((s) => s.src);
     const at = list.findIndex((s) => s.src === ERR);
     ok(at >= 0 && list.filter((s) => s.src === ERR).length === 1, f + " loads " + ERR + " once");
     if (at < 0) return;
     ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[at].attrs), f + ": sb-errors.js is a plain synchronous script");
-    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR && s.src !== "/assets/js/monitor.js");   // monitor.js is first on every page by design (X4, C32); it uses no BMErrors
+    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR && s.src !== MONITOR);
     ok(firstArea > at, f + ": sb-errors.js comes before the first area script (" + (list[firstArea] || {}).src + ")");
   });
   // wherever a script that uses BMErrors is loaded, the classifier comes first

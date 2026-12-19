@@ -1,7 +1,10 @@
--- XP tests, part 1: an account that already has history BEFORE 005_xp.sql is installed (run after 001, before 005).
+-- XP tests, part 1: an account that already has history BEFORE the XP file (20261220000700_habits_xp.sql) is installed
+-- (run after the files before it in the staging build).
 -- After the migration it must not be paid for its history; today's completions are credited once, within the cap.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
+-- Habits open to testers, as on the staging project (its overlay, which sets this, runs later in the build)
+update habit_config set mode = 'testers';
 insert into auth.users (id, email, email_confirmed_at) values
   ('11111111-1111-1111-1111-111111111111', 'legacy@example.test', now()),
   ('22222222-2222-2222-2222-222222222222', 'new@example.test', now()),

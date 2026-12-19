@@ -87,6 +87,8 @@ do $$ declare e text; begin
     if to_regprocedure('public.member_invite(text,text)') is not null then perform public.member_invite(e); end if;
     if to_regprocedure('public.habit_enroll_tester(text,text)') is not null then perform public.habit_enroll_tester(e); end if;
   end loop;
+  -- production starts with Habits off (habit_config mode 'off'); these accounts use it in testers mode
+  if to_regclass('public.habit_config') is not null then update public.habit_config set mode = 'testers'; end if;
 end $$;
 
 -- ============ the account rows every build has: profile, weight log, saved results (B and the other user) ============
@@ -133,6 +135,10 @@ begin
   values (md5(tag || 'dev')::uuid, u, gen_random_uuid(), 'https://push.example.test/' || tag, md5(tag), 'p', 'a');
   insert into public.habit_dispatch (kind, user_id, habit_id, device_id, local_date, due_at, expires_at)
   values ('reminder', u, (select id from ids where k = tag || 'daily'), md5(tag || 'dev')::uuid, today, now(), now() + interval '1 hour');
+  -- a throttle row (habit_rate_hits), so the account owns rows in that table too
+  if to_regclass('public.habit_rate_hits') is not null then
+    execute 'insert into public.habit_rate_hits (user_id, bucket) values ($1, ''create'')' using u;
+  end if;
   return '';
 end $f$;
 select t_ok(e = '', :'build' || ' (b): a full account, made as the user' || t_why(e)) from (select t_full_account('d0000000-0000-0000-0000-00000000000b', 'b') e) s;

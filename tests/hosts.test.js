@@ -78,14 +78,28 @@ const authRules = all.filter((r) => r.file === "assets/js/auth.js");
 ok(authRules.length === (hasOneTap ? 2 : 1), `auth.js has exactly ${hasOneTap ? "LIVE_HOST and ONE_TAP_HOST" : "one host rule, LIVE_HOST"} (found ${authRules.length})`);
 
 console.log("no URL override is left");
-const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n")
-  .filter((f) => f && !f.startsWith("tests/") && /\.(js|mjs|html|json)$/.test(f) && !f.startsWith("supplement-check/data/"));
-const withOverride = tracked.filter((f) => read(f).includes("accounts=1"));
-ok(withOverride.length === 0, "no shipped file mentions accounts=1" + (withOverride.length ? " (" + withOverride.join(", ") + ")" : ""));
-const keyUses = [];
-for (const f of tracked) read(f).split("\n").forEach((l, i) => { if (l.includes("bm.accounts")) keyUses.push(f + ":" + (i + 1) + " " + l.trim()); });
-ok(keyUses.length === 1 && /layout\.js/.test(keyUses[0]) && /removeItem\("bm\.accounts"\)/.test(keyUses[0]),
-  "the only bm.accounts use outside tests is layout.js removing it" + (keyUses.length !== 1 ? " (" + keyUses.join(" | ") + ")" : ""));
+// Every tracked file outside tests/, whatever its type (code, docs, workflows, data): the same files as
+// git grep -n "accounts=1\|bm\.accounts" -- ':!tests/**'
+const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0")
+  .filter((f) => f && !f.startsWith("tests/"));
+ok(tracked.some((f) => f.endsWith(".md")) && tracked.some((f) => f.endsWith(".js")), `reads every tracked file outside tests/, docs included (${tracked.length} files)`);
+const withOverride = [], keyUses = [];
+for (const f of tracked) read(f).split("\n").forEach((l, i) => {
+  if (l.includes("accounts=1")) withOverride.push(f + ":" + (i + 1));
+  if (l.includes("bm.accounts")) keyUses.push(f + ":" + (i + 1) + " " + l.trim());
+});
+ok(withOverride.length === 0, "no tracked file outside tests/ mentions accounts=1" + (withOverride.length ? " (" + withOverride.join(", ") + ")" : ""));
+ok(keyUses.length === 1 && /^assets\/js\/layout\.js:/.test(keyUses[0]) && /removeItem\("bm\.accounts"\)/.test(keyUses[0]),
+  "the only bm.accounts line outside tests/ is layout.js removing it" + (keyUses.length !== 1 ? " (" + keyUses.join(" | ") + ")" : ""));
+
+console.log("the README describes the old alias the way vercel.json treats it");
+const r0 = (JSON.parse(read("vercel.json")).redirects || [])[0] || {};
+ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+  JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: PUBLIC[2] }]), "vercel.json's first redirect sends the alias to www.bodymath.io (permanent, 308)");
+const aliasLines = read("README.md").split("\n").map((l, i) => ({ l, n: i + 1 })).filter((x) => x.l.includes(PUBLIC[2]));
+const stale = aliasLines.filter((x) => !(/permanently redirects \(308\)/.test(x.l) && x.l.includes("https://www.bodymath.io")));
+ok(aliasLines.length > 0 && stale.length === 0, "every README.md line naming the alias says it permanently redirects (308) to https://www.bodymath.io" +
+  (stale.length ? " (README.md:" + stale.map((x) => x.n).join(", ") + ")" : aliasLines.length ? "" : " (no README line names it)"));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

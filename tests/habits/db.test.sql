@@ -1,4 +1,4 @@
--- Database tests for the Habits staging migration. Run by tests/habits/db.test.js on a throwaway local
+-- Database tests for the Habits migrations (staging build). Run by tests/habits/db.test.js on a throwaway local
 -- Postgres database (never a Supabase project). Each check records a row in t_results; the runner prints them.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
@@ -52,8 +52,8 @@ set role authenticated;
 select as_user('22222222-2222-2222-2222-222222222222');
 select t_ok((select habit_me()->>'tester') = 'false', 'ordinary account: habit_me says no access');
 select t_ok(not habit_am_i_tester(), 'ordinary account: not a tester');
-select t_err($q$ select habit_save_settings('America/Los_Angeles') $q$, 'ordinary account: cannot save settings', 'not an approved tester');
-select t_err($q$ select habit_create('{"name":"x","kind":"binary","cadence":"daily"}') $q$, 'ordinary account: cannot create a habit', 'not an approved tester');
+select t_err($q$ select habit_save_settings('America/Los_Angeles') $q$, 'ordinary account: cannot save settings', 'habits unavailable');
+select t_err($q$ select habit_create('{"name":"x","kind":"binary","cadence":"daily"}') $q$, 'ordinary account: cannot create a habit', 'habits unavailable');
 select t_err($q$ insert into habit_testers (user_id) values ('22222222-2222-2222-2222-222222222222') $q$, 'ordinary account: cannot add itself to the allowlist', 'permission denied');
 select t_err($q$ select habit_enroll_tester('ordinary@example.test') $q$, 'ordinary account: cannot call enrollment', 'permission denied');
 select t_err($q$ select * from habit_testers $q$, 'ordinary account: cannot read the allowlist', 'permission denied');
@@ -215,7 +215,7 @@ begin
   perform habit_device_register(u, 'cccccccc-0000-0000-0000-000000000002', 'https://fcm.googleapis.com/fcm/send/xyz', 'p', 'a', 'Android');
 end $$;
 select t_ok((select count(*) from habit_devices where enabled) = 2, 'two devices registered');
-select t_err($q$ select habit_device_register('22222222-2222-2222-2222-222222222222', gen_random_uuid(), 'https://web.push.apple.com/zzz', 'p', 'a') $q$, 'sender refuses to register a device for a non-tester', 'not an approved tester');
+select t_err($q$ select habit_device_register('22222222-2222-2222-2222-222222222222', gen_random_uuid(), 'https://web.push.apple.com/zzz', 'p', 'a') $q$, 'sender refuses to register a device for a non-tester', 'habits unavailable');
 
 -- before 09:00 local on Mon 2026-11-09 (PST, UTC-8): nothing due
 select t_ok((select count(*) from habit_dispatch_claim('2026-11-09 16:59+00')) = 0, 'nothing due before the reminder time');
@@ -323,7 +323,7 @@ select t_ok((select user_id from habit_devices where endpoint = 'https://web.pus
 select habit_device_register('11111111-1111-1111-1111-111111111111', 'cccccccc-0000-0000-0000-000000000009', 'https://web.push.apple.com/t', 'p', 'a', 'iPhone');
 select habit_test_claim('11111111-1111-1111-1111-111111111111', 'cccccccc-0000-0000-0000-000000000009') from generate_series(1, 5);
 select t_err($q$ select habit_test_claim('11111111-1111-1111-1111-111111111111', 'cccccccc-0000-0000-0000-000000000009') $q$, 'test sends: 6th within 10 minutes refused', 'too many');
-select t_err($q$ select habit_test_claim('22222222-2222-2222-2222-222222222222', 'cccccccc-0000-0000-0000-000000000009') $q$, 'test sends: non-tester refused', 'not an approved tester');
+select t_err($q$ select habit_test_claim('22222222-2222-2222-2222-222222222222', 'cccccccc-0000-0000-0000-000000000009') $q$, 'test sends: non-tester refused', 'habits unavailable');
 
 -- device status as the client sees it
 set role authenticated;

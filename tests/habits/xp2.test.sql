@@ -1,4 +1,4 @@
--- XP rewards tests, part 2 (after xp2.pre.sql, then 006_xp_rewards.sql twice). Each check records a row in t_results.
+-- XP rewards tests, part 2 (after xp2.pre.sql, then 20261220000800_habits_xp_rewards.sql twice). Each check records a row in t_results.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 create table t_results (n serial, ok boolean, msg text);
