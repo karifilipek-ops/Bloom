@@ -80,10 +80,12 @@
         <p><strong>Progress photos.</strong> Progress photos are for people 18 or older.</p>
         <ul>
           <li data-inv="progress-photo-files">Your photos, a small thumbnail of each, and the outline used by the camera guide are kept in private storage that only your account can open. Each viewing link expires after 10 minutes.</li>
-          <li>Before upload, your phone or computer re-saves each photo as a JPEG (JPEG or PNG, up to 4 MB). That leaves out the hidden details in the original file, such as location and camera data. We keep the date the photo was taken, which is read on your device.</li>
+          <li>Before upload, your phone or computer re-saves each photo as a JPEG (JPEG or PNG, up to 4 MB). That leaves out the hidden details in the original file, such as location and camera data. If the photo file says when it was taken, we keep that date and time, read on your device.</li>
           <li data-inv="progress-photo-sessions">We also store the date of each set, the angle (front, side or back), the photo's size, any position and zoom adjustments you make, and whether it came from the camera or an upload.</li>
-          <li data-inv="mediapipe-library-host">The camera's outline guide is made on your device. The first time you switch it on, your browser downloads the tool that makes it from <span data-inv="segmentation-model-host">jsDelivr and Google Cloud Storage</span>. No photo is sent to them.</li>
+          <li data-inv="mediapipe-library-host">The camera's outline guide is <span data-inv="segmentation-model-host">made on your device</span>, with the tool and model files <span>served from bodymath.io</span>. No photo is sent anywhere to make it.</li>
           <li>We only look at your photos if you ask us to help with a problem.</li>
+          <li>Deleting a photo, a date or your account removes the files from storage right away, or within 24 hours if something goes wrong.</li>
+          <li>To get a copy of all your photos at once, use Download all photos at the bottom of the Progress photos page.</li>
         </ul>
       </section>
 
@@ -124,7 +126,6 @@
         <li data-inv="google-sign-in-host"><strong>Google</strong> (sign-in with Google only).</li>
         <li><strong>TONY: email provider</strong> (sends sign-in codes).</li>
         <li><strong>Apple, Google, Mozilla and Microsoft push services</strong> (<span data-inv="apple-push-service">deliver</span> <span data-inv="google-push-service">reminders</span> <span data-inv="mozilla-push-service">you</span> <span data-inv="windows-push-service">turn on</span>; they see delivery details only).</li>
-        <li><strong>jsDelivr and Google Cloud Storage</strong> (download the photo outline tool; no personal data beyond a normal download).</li>
         <li data-inv="nih-label-links"><strong>NIH</strong> (the supplement label database Supplement Check reads from your browser).</li>
         <li><strong>GitHub</strong> (stores Supplement Check submissions as private issues).</li>
       </ul>
@@ -161,7 +162,7 @@
         <li><strong>Correct:</strong> edit any entry, goal or name in the app.</li>
         <li><strong>Delete one item:</strong> delete a saved result in your profile, a weigh-in in the weight log, a measurement in Body measurements, or a photo or date in Progress photos.</li>
         <li><strong>Delete everything:</strong> Settings &gt; Delete account. This permanently removes your account and everything in it: saved results, weight log and goal, body measurements, progress photos, habits, reminders and XP, your consent records, your name and character.</li>
-        <li><strong>Withdraw consent:</strong> Settings &gt; Health data consent &gt; Withdraw stops any new health information being saved (photos included). Settings &gt; Withdraw photo consent does the same for photos. Both offer to download and delete what&rsquo;s already there.</li>
+        <li><strong>Withdraw consent:</strong> Settings &gt; Health data consent &gt; Withdraw stops any new health information being saved (photos included). Health data consent also offers to download and delete what&rsquo;s already there. Withdraw photo consent, at the bottom of the Progress photos page, deletes all your progress photos and stops new ones being saved (use Download all photos first if you want a copy).</li>
         <li><strong>By email:</strong> write to <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a> from the address you sign in with to ask for a copy, a correction or deletion.</li>
         <li><strong>If you&rsquo;re in the EU or UK:</strong> you also have the right to object, to restrict processing and to complain to your data protection authority. We answer within one month.</li>
         <li><strong>If you&rsquo;re in the US:</strong> we don&rsquo;t sell or share personal data, and we treat a Global Privacy Control signal as an opt-out. We answer requests within 45 days.</li>
