@@ -214,6 +214,22 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
   // edge of a 48x48 box (at least the link's width) centred on each link hit that link. (2) A value and its unit in the
   // measurements log never break apart. (3) The camera preview keeps its size at 1280x900 (the 44px controls' layout,
   // measured on ae7b2cb).
+  // the controls whose area (a 4px grid of points over the whole box, 1px in from its edges) any of the given link hit
+  // boxes covers: elementFromPoint returns one of those links (not the control itself) somewhere in it
+  const coveredBy = (linkSel, ctlSel) => {
+    const links = [...document.querySelectorAll(linkSel)], out = [];
+    for (const c of document.querySelectorAll(ctlSel)) {
+      const q0 = c.getBoundingClientRect(); if (!q0.width || !q0.height) continue;
+      c.scrollIntoView({ block: "center" }); const q = c.getBoundingClientRect(); let hit = null;
+      for (let y = q.top + 1; y <= q.bottom - 1 && !hit; y += Math.min(4, Math.max(1, q.height - 2))) for (let x = q.left + 1; x <= q.right - 1 && !hit; x += 4) {
+        if (y < 0 || y >= innerHeight || x < 0 || x >= innerWidth) continue;
+        const e = document.elementFromPoint(x, y), a = links.find((l) => l !== c && (e === l || l.contains(e)));
+        if (a && !c.contains(a)) hit = a.textContent.trim() + " at " + Math.round(x) + "," + Math.round(y);
+      }
+      if (hit) out.push((c.textContent || c.tagName).trim().slice(0, 24) + " (" + hit + ")");
+    }
+    return out;
+  };
   console.log("A3c: layout kept");
   for (const vw of [360, 390, 1280]) {
     const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[vw] }));
@@ -236,6 +252,21 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     });
     ok(Math.abs(r.now.h - r.plain.h) < 0.5 && r.now.lh === r.plain.lh, "A3c footer @" + vw + ": p.pp-foot keeps its height and line height with 48px link targets (" + r.now.h.toFixed(1) + "px / " + r.now.lh + "; plain links " + r.plain.h.toFixed(1) + "px / " + r.plain.lh + ")");
     ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A3c footer @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
+    const cov = await p.evaluate(coveredBy, ["p.pp-foot a", "#photos button, #photos a[href], #photos input, #photos label, .site-footer a[href]"]);
+    ok(!cov.length, "A3c footer @" + vw + ": no footer link's 48px box covers a neighbouring control (the other link included)" + list(cov));
+    await ctx.close();
+  }
+  // 320x568 with WCAG 1.4.12 text spacing, and with the footer at 125%: the links wrap instead of running off screen
+  for (const [label, css] of [["WCAG 1.4.12 text spacing", "* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }"], ["the footer at 125%", "p.pp-foot { font-size: 125% !important; }"]]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: { width: 320, height: 568 } }));
+    await p.addStyleTag({ content: css }); await sleep(200);
+    const r = await p.evaluate(() => {
+      const foot = document.querySelector("p.pp-foot"), fr = foot.getBoundingClientRect();
+      const bad = [...foot.querySelectorAll("a")].map((a) => { const q = a.getBoundingClientRect(); return { t: a.textContent, l: q.left, r: q.right, frags: a.getClientRects().length }; })
+        .filter((x) => x.l < 0 || x.r > innerWidth || x.l < fr.left - 0.5 || x.r > fr.right + 0.5 || x.frags !== 1).map((x) => x.t + " " + Math.round(x.l) + "-" + Math.round(x.r));
+      return { bad, w: innerWidth, sw: document.documentElement.scrollWidth };
+    });
+    ok(!r.bad.length && r.sw <= r.w, "A3c footer @320 with " + label + ": every link is whole and inside the screen and the paragraph, nothing clipped (scrollWidth " + r.sw + ")" + list(r.bad));
     await ctx.close();
   }
   for (const vw of [360, 390]) {
