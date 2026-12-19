@@ -71,3 +71,42 @@ file again until it is marked).
 ## Never run again
 `members/008_member_invites.sql`, its down file and 009 are gone: the staging gate in `overlay/` replaces them and
 `setup-all.sql` applies it. A copy of 008 you may still have open somewhere must not be run.
+
+## Photo sweep (daily clean-up of orphaned progress photo files)
+`/api/photos/sweep` removes progress photo files that no account or photo row owns any more (accounts deleted outside
+the app, and files no photo points to after 24 hours). Production runs it from Vercel Cron (`vercel.json` `crons`);
+staging runs it from Supabase Cron with `supabase/ops/photos_sweep_enable.sql` (not a migration, not part of
+`setup-all.sql`; it refuses any project not marked `staging`). Off again: `supabase/ops/photos_sweep_disable.sql`.
+
+**Tony: production check (after the deploy that adds the cron)**
+1. vercel.com, the bodymath project, **Settings > Cron Jobs**. **Pass**: `/api/photos/sweep` is listed, schedule
+   `17 4 * * *`. 2. Within 24 hours, its **View Logs**. **Pass**: a run with status 200 (with Photos not yet live the
+   body is `{"removed":0,"done":true,"skipped":"photos_off"}`). A 401 means CRON_SECRET is missing in Production.
+
+**Tony: turn it on for staging (about 5 minutes)**
+1. Vercel Preview environment has SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, PHOTOS_LIVE=1 and
+   CRON_SECRET (any long random value, at least 16 characters).
+2. supabase.com, **bodymath-test** (address contains `ybhxqpeylfomfprdbkud`), **SQL Editor**, new query. Replace the
+   three `<...>` with the real values (keep the quotes; nothing else changes) and **Run**:
+   ```
+   select vault.create_secret('<https://the stable staging host, no path>', 'photos_sweep_url');
+   select vault.create_secret('<the CRON_SECRET value from Vercel Preview>', 'photos_sweep_cron_secret');
+   select vault.create_secret('<the Vercel Protection Bypass for Automation secret, or nothing between the quotes>', 'photos_sweep_vercel_bypass');
+   ```
+   (To change one later: `select vault.update_secret((select id from vault.secrets where name = 'photos_sweep_url'), '<new value>');`.)
+3. New query: paste ALL of `supabase/ops/photos_sweep_enable.sql`, **Run**. **Pass**: one row `photos-sweep |
+   17 4 * * * | true`. Red "STAGING ONLY" or "UNMARKED": wrong project, stop.
+4. The next day (or right away: `select cron.schedule('photos-sweep-now', '* * * * *', (select command from cron.job where jobname = 'photos-sweep'));`,
+   wait 2 minutes, then `select cron.unschedule('photos-sweep-now');`), run:
+   ```
+   select status from cron.job_run_details where command like '%photos/sweep%' order by start_time desc limit 1;
+   select status_code, content from net._http_response order by created desc limit 1;
+   ```
+   **Pass**: `succeeded`, and status_code `200` with content like `{"removed":0,"done":true}`. A 401 means the Vault
+   CRON_SECRET doesn't match Vercel's; an HTML page means the bypass secret is missing or wrong.
+
+**Tony: known-orphan check (staging)**
+On bodymath-test, sign in on the staging site with a throwaway test account, upload 2 progress photos, note its user
+id (Authentication > Users), then delete that user from **Authentication > Users** (the dashboard, not the app).
+**Pass**: within 24 hours (or after a manual run as in step 4), **Storage > progress-photos** has no folder named after
+that user id.
