@@ -1,0 +1,49 @@
+-- Bodymath Habits: remove what seed_1500.sql added to ONE test account on the STAGING (test) project: its five
+-- "Seed · …" habits with their check-ins, and the XP they earned (the account's XP is recalculated, as Delete habit does).
+-- Nothing else of that account, and nothing of any other account, is touched. Not part of setup-all.sql and never
+-- run on production.
+--
+-- How: change the email on the line marked EDIT below (the same one you seeded), paste the whole file into the staging
+-- SQL Editor and press Run. Safe to run again: with nothing left to remove it changes nothing.
+
+-- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
+do $x5a$
+begin
+  if to_regclass('bm_private.environment') is null then
+    if to_regclass('public.profiles') is not null then
+      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
+    end if;
+    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
+  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+end $x5a$;
+
+do $cleanup$
+declare
+  v_email text := 'you@example.com';  -- EDIT: the test account's email (the only parameter)
+  u uuid; ids uuid[]; dts date[]; wks date[]; d date;
+begin
+  if coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
+    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
+  end if;
+  select id into u from auth.users where lower(email) = lower(btrim(v_email));
+  if u is null then
+    raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
+  end if;
+  perform public.habit_xp_lock(u);
+  select array_agg(id) into ids from public.habits where user_id = u and left(name, 7) = 'Seed · ';
+  if ids is null then
+    raise notice 'Nothing to remove: % has no "Seed · " habits.', v_email;
+    return;
+  end if;
+  -- as habit_delete does: read the dates they earned XP on and the weeks they were the goal for, remove them, then
+  -- recalculate those dates and weeks (another habit done that day can take a freed slot)
+  select coalesce(array_agg(distinct local_date), '{}') into dts from public.habit_xp_awards where habit_id = any (ids);
+  select coalesce(array_agg(week_start), '{}') into wks from public.habit_xp_weeks where user_id = u and goal_habit = any (ids);
+  delete from public.habit_xp_weeks where user_id = u and goal_habit = any (ids);
+  delete from public.habits where user_id = u and id = any (ids);
+  foreach d in array dts loop perform public.habit_xp_sync(u, d); end loop;
+  foreach d in array wks loop perform public.habit_xp_sync(u, d); end loop;
+  raise notice 'Removed % "Seed · " habits and their check-ins for %.', cardinality(ids), v_email;
+end $cleanup$;
