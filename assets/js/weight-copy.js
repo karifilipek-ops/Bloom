@@ -51,8 +51,6 @@ window.BM_WEIGHT_COPY = {
   demoCaption: "The dots jump around. The trend line shows what’s really happening.",
 
   // where it's saved
-  savedLocalSignIn: "Saved on this device only.",
-  signInToKeep: "Sign in to keep it.",
   savedLocalOnly: "Saved on this device only.",
   inApp: function (app) { return "You’re in " + app + "’s browser. Weigh-ins saved here stay in " + app + " and won’t carry over. Open this page in Safari or Chrome instead."; },
   copyLink: "Copy link",
@@ -95,6 +93,17 @@ window.BM_WEIGHT_COPY = {
   // the database refused the value or the date (BMMembers.errText picks these; a lost connection keeps the message above)
   errValidation: "That weight or date can’t be saved. Check it and try again.",
   errFuture: "That date is in the future. Pick today or earlier.",
+  // the first load of the tracker failed (offline, a server error); a background refresh never shows this
+  loadFailed: "Couldn’t load your weigh-ins. Check your connection and try again.",   // W2 (plan wording, A8)
+  tryAgain: "Try again",   // W2 (plan wording, A8)
+  // a weigh-in far from the trend, or a likely lb/kg mix-up: asked once, a second tap saves (amounts arrive formatted
+  // with their unit, e.g. "20.0 lb"; up: above the trend, else below)
+  plausJump: function (amt, ref, up) { return "That’s " + amt + (up ? " above" : " below") + " your trend (" + ref + "). Save anyway?"; },   // W2 (plan wording, A8); "below" is the same sentence the other way
+  plausUnit: function (w) { return "Did you mean " + w + "?"; },   // W2 (plan wording, A8)
+  useUnit: function (u) { return "Use " + u; },   // W2 (plan wording, A8)
+  saveAnyway: "Save anyway",   // W2 (plan wording, A8)
+  // the weigh-in sheet in edit mode, another date picked that has no entry yet (days arrive formatted, e.g. "Dec 5")
+  editNewDate: function (newDay, oldDay) { return "This adds a new entry for " + newDay + ". Your " + oldDay + " entry stays."; },   // W2 (plan wording, A8)
   notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
 
   // tags (keys are stored; labels can change freely)
@@ -123,6 +132,7 @@ window.BM_WEIGHT_COPY = {
   importOr: "or paste it here",
   importPreview: "Check before saving",
   importNew: "new",
+  importCheck: "check",   // W2 (plan wording, A8): a row far from the trend, or a likely lb/kg mix-up
   importReplaces: "replaces",
   importUnit: "These weights are in",
   importAmbiguous: "Some dates could be read two ways. Which comes first?",
@@ -284,6 +294,23 @@ window.BM_WEIGHT_COPY = {
   predictSummary: function (rate, in7, in30) { return "At " + rate + " a week: " + in7 + " in 7 days, " + in30 + " in 30 days."; },
   // W3 (plan wording, A8)
   seeAllWeighins: "See all weigh-ins",
+  // NEW: waits for Tony's OK (W3)
+  exampleSummary: function (s) { return "Example chart, not your data. " + s; },
+
+  // signed out: the landing's note under "Start tracking free", the way to try it without an account, and (saved on
+  // this device) what browsers can do to the data. The four storageRisk parts read as one sentence:
+  // storageRisk + " " + storageRiskSignIn + storageRiskOr + storageRiskExport + storageRiskEnd (the two links inline).
+  // W6 (plan wording, A8)
+  landCtaNoteFree: "Free · Sign in to keep it on every device",
+  // W6 (plan wording, A8)
+  tryLocal: "Or try it on this device first",
+  // W6 (plan wording, A8)
+  storageRisk: "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit).",
+  storageRiskSignIn: "Sign in to keep it",
+  storageRiskOr: ", or ",
+  storageRiskExport: "export a CSV",
+  storageRiskEnd: ".",
+
   // export
   exportCsv: "Export CSV",
   exportEmpty: "Nothing to export yet.",
