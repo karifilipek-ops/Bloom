@@ -55,6 +55,13 @@ const SEEDS = {
 // errors (which member() shares with page errors), so a suite that asserts errors is empty catches it. bytes counts
 // response body bytes ({ total, byPath }). More controls: setMode, addTester/removeTester, setLogMax,
 // setTzLockedUntil, setConsent, giveConsent(id), setRateLimit(bucket, max, ms), resetBytes.
+// Time zones (H1): tz is the account's zone (default UTC; "today" is the harness clock's date there); noSettings starts
+// the account with no habit_settings row (first run); habit_save_settings stores the zone and refuses one the database
+// wouldn't take ('invalid time zone') or a change inside tzLockedUntil ('time zone changed recently').
+// setRpcFail(fn, n, status, body) answers with that body instead of { message: "upstream down" }. otpError: the body
+// (with .status) /auth/v1/otp answers with, like Supabase's throttle. member(): timezoneId sets the browser's time zone,
+// pushReady the env's pushReady, xpOn the live site's XP switch (layout.js XP_LIVE). weightXp: a weigh-in dated today
+// earns the +10 weight reward in the XP stand-in.
 function standIn(o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
   const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [], habit_week_pauses: [], health_consents: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
@@ -77,6 +84,10 @@ function standIn(o = {}) {
   // per-RPC failure plan ({ fn: { n, status } }: the next n calls answer status with a raw server message) and
   // per-RPC latency (ms, or a function of the call's arguments): the call is applied at once, its answer comes back late
   const rpcFail = {}, latency = {};
+  // the account's time zone, per account (no entry: no settings yet, the first run); "today" is the clock's date there
+  const tzOf = {}; if (!o.noSettings) tzOf[uid] = o.tz || "UTC";
+  const dateIn = (tz, ms) => new Intl.DateTimeFormat("en-CA", { timeZone: tz || "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
+  const tzOk = (tz) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); } catch (e) { return false; } return /^(UTC|[A-Za-z]+(\/[A-Za-z0-9_+-]+){1,2})$/.test(String(tz)); };
   // Check-ins, modelled on the habits migration (habit_set_done, habit_add_amount, habit_set_amount, habit_set_skip):
   // the same versions, conflicts, no-op answers, request-id receipts, date checks and error messages.
   const raise = (sqlstate, message) => { const e = new Error(message); e.sqlstate = sqlstate; throw e; };
@@ -159,8 +170,9 @@ function standIn(o = {}) {
   const meFor = (who, cx) => {
     const acc = access(who);
     if (!acc) return { signed_in: true, tester: false, access: false, mode };
+    const tz = tzOf[who];
     return { signed_in: true, tester: true, access: true, mode, push_enabled: !!o.pushEnabled, rewards_enabled: o.rewardsEnabled !== false,
-      settings: { time_zone: "UTC", reminders_paused: false, show_names: false }, today: cx.today, log_max: cx.logMax, tz_locked_until: tzLockedUntil };
+      settings: tz ? { time_zone: tz, reminders_paused: false, show_names: false } : null, today: tz ? cx.today : null, log_max: tz ? cx.logMax : null, tz_locked_until: tzLockedUntil };
   };
   // PostgREST's status for a raised SQLSTATE (its documented mapping)
   const pgStatus = (c, authed) => (c === "42501" ? (authed ? 403 : 401) : c === "P0001" ? 400 : c === "23503" || c === "23505" ? 409 : c === "25006" ? 405
@@ -181,11 +193,15 @@ function standIn(o = {}) {
   // a small stand-in for the XP ledger (the real rules are tested in tests/habits/db.test.js): 35 XP for each habit
   // done today, up to 3 a day; undo takes it back. 1,390 XP from earlier days.
   const xpGoal = {};
-  const xpState = (today) => {
+  const xpState = (today, who) => {
     const doneToday = new Set(db.habit_entries.filter((e) => e.local_date === today && !e.skipped && e.value >= (((db.habit_revisions || []).find((r) => r.habit_id === e.habit_id) || {}).target || 1)).map((e) => e.habit_id));
     const n = Math.min(doneToday.size, 3);
-    return { total: 1390 + 35 * n, today: { date: today, xp: 35 * n, rewards: n, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45 } };
+    // the weight reward (006), with weightXp: +10 once a day for a weigh-in dated today
+    const w = !!o.weightXp && !!who && (db.weight_log || []).some((r) => r.user_id === who && r.logged_on === today);
+    return { total: 1390 + 35 * n + (w ? 10 : 0), today: { date: today, xp: 35 * n, rewards: n, max: 105 }, rules: { habit_xp: 35, daily_rewards: 3, weekly_xp: 45, weight_xp: 10, measure_xp: 20, profile_xp: 20, result_xp: 20 },
+      rewards: { weight: { earned: w, xp: w ? 10 : 0, date: today }, measure: { earned: false, xp: 0 }, profile: { earned: false, xp: 0 }, first_result: { earned: false, xp: 0 } } };
   };
+
   const stamp = () => new Date(now()).toISOString();
   // lifetime stats before a Monday (H3): the page's player() rules over the stored days < p_before and weeks starting
   // before it, from logic.js so they can't drift
@@ -216,13 +232,20 @@ function standIn(o = {}) {
   const activeCount = (who) => db.habits.filter((x) => x.user_id === who && !x.archived_at).length;
   // Every RPC the stand-in answers. anon: callable signed out; open: not behind the Habits mode; bucket: throttled.
   // Anything else is an unknown function (404 PGRST202, recorded in errors).
-  const ck = (f) => ({ bucket: "writes", run: (a, who, cx) => Object.assign(f(a, who, cx.today, cx.logMax), { xp: xpState(cx.today) }) });
+  const ck = (f) => ({ bucket: "writes", run: (a, who, cx) => Object.assign(f(a, who, cx.today, cx.logMax), { xp: xpState(cx.today, who) }) });
   const RPCS = {
     habit_status: { anon: true, open: true, run: () => ({ mode }) },
     habit_me: { open: true, run: (a, who, cx) => meFor(who, cx) },          // granted to authenticated only
-    habit_save_settings: { run: (a, who, cx) => meFor(who, cx) },
+    habit_save_settings: { run(a, who, cx) {
+      const tz = a.p_time_zone;
+      if (!tzOk(tz)) raise("22023", "invalid time zone");
+      if (tzOf[who] && tzOf[who] !== tz && tzLockedUntil && Date.parse(tzLockedUntil) > now()) raise("22023", "time zone changed recently");
+      tzOf[who] = tz;
+      const t = dateIn(tz, now());
+      return meFor(who, { today: t, logMax: logMax && logMax < t ? logMax : t });
+    } },
     habit_device_status: { run: () => ({ state: "none" }) },
-    habit_xp_state: { run: (a, who, cx) => xpState(cx.today) },
+    habit_xp_state: { run: (a, who, cx) => xpState(cx.today, who) },
     habit_set_done: ck(CHECKINS.habit_set_done), habit_add_amount: ck(CHECKINS.habit_add_amount),
     habit_set_amount: ck(CHECKINS.habit_set_amount), habit_set_skip: ck(CHECKINS.habit_set_skip),
     habit_create: { bucket: "create", run(a, who, cx) {
@@ -286,7 +309,7 @@ function standIn(o = {}) {
       if (!h.archived_at || h.archived_on !== HL.addDays(cx.today, 1)) raise("22023", "can only undo today");
       if (activeCount(who) >= 30) raise("54000", "too many habits");
       h.archived_at = null; h.archived_on = null; h.reminder_enabled = false; h.version++; h.updated_at = stamp();
-      return { id: h.id, version: h.version, xp: xpState(cx.today) };
+      return { id: h.id, version: h.version, xp: xpState(cx.today, who) };
     } },
     habit_delete: { run(a, who, cx) {
       const h = owned(who, a.p_habit), gone = (r) => r.habit_id !== h.id;
@@ -294,7 +317,7 @@ function standIn(o = {}) {
       if (db.habit_week_pauses) db.habit_week_pauses = db.habit_week_pauses.filter(gone);
       db.habits = db.habits.filter((x) => x.id !== h.id);
       if (xpGoal[who] === h.id) xpGoal[who] = null;
-      return { id: h.id, deleted: true, xp: xpState(cx.today) };
+      return { id: h.id, deleted: true, xp: xpState(cx.today, who) };
     } },
     habit_set_week_pause: { run(a, who, cx) {
       const h = owned(who, a.p_habit), ws = a.p_week_start;
@@ -311,7 +334,7 @@ function standIn(o = {}) {
       if (h.cadence !== "weekly") raise("22023", "only a weekly goal can earn the weekly bonus");
       if (h.archived_at) raise("22023", "habit is archived");
       xpGoal[who] = h.id;
-      return xpState(cx.today);
+      return xpState(cx.today, who);
     } },
     habit_lifetime_stats: { run(a, who, cx) {
       if (!HL.isDate(a.p_before) || HL.isoDow(a.p_before) !== 1) raise("22023", "p_before must be a Monday");
@@ -335,9 +358,10 @@ function standIn(o = {}) {
     if (u.pathname.startsWith("/auth/v1/token")) return json(200, sessions[current] || session);
     if (u.pathname === "/rest/v1/rpc/member_me" && memberDown) return json(503, { message: "upstream unavailable" });
     if (u.pathname === "/rest/v1/rpc/member_me") return o.noMemberRule ? json(404, { code: "PGRST202", message: "Could not find the function public.member_me without parameters" }) : json(200, { member: members.has(who), tester: testers.has(who) });
+    if (u.pathname === "/auth/v1/otp" && o.otpError) return json(o.otpError.status || 429, o.otpError);
     if (u.pathname.startsWith("/auth/v1/")) return json(200, {});
-    // the account's time zone is UTC; "today" follows the harness clock (setNow / advance), like the page's clock
-    const tzToday = utcDate(now());
+    // "today" is the harness clock's date (setNow / advance, like the page's clock) in the account's time zone
+    const tzToday = dateIn(tzOf[who] || "UTC", now());
     const fn = u.pathname.startsWith("/rest/v1/rpc/") ? u.pathname.slice(13) : null;
     if (fn === "delete_my_account") { const rf = rpcFail[fn]; if (rf && rf.n > 0) { rf.n--; return json(rf.status, { message: "upstream down" }); } }
     // delete_my_account, in small: every row of the caller in every table, the invitation and the account
@@ -348,7 +372,7 @@ function standIn(o = {}) {
     }
     if (u.pathname.startsWith("/auth/v1/admin/users/") && m === "DELETE") return deleted.has(decodeURIComponent(u.pathname.split("/").pop())) ? json(404, { message: "User not found" }) : json(200, {});
     if (fn) {
-      const rf = rpcFail[fn]; if (rf && rf.n > 0) { rf.n--; return json(rf.status, { message: "upstream down" }); }
+      const rf = rpcFail[fn]; if (rf && rf.n > 0) { rf.n--; return json(rf.status, rf.body || { message: "upstream down" }); }
       if (fn === "habit_me" && o.noHabits) return json(404, { message: "Could not find the function public.habit_me" });
       let args = {}; try { args = JSON.parse(text || "{}") || {}; } catch (e) {}
       const r = RPCS[fn];
@@ -415,18 +439,19 @@ function standIn(o = {}) {
     get current() { return current; }, setCurrent: (id) => { current = id; },
     setFail: (f) => { fail = f; }, setSlow: (ms) => { slow = ms; },
     now, setNow, advanceNow: (ms) => setNow(now() + ms),
-    setRpcFail: (fname, n, status) => { rpcFail[fname] = { n: n == null ? 1 : n, status: status || 503 }; },
+    setRpcFail: (fname, n, status, body) => { rpcFail[fname] = { n: n == null ? 1 : n, status: status || 503, body: body || null }; },
+    tzOf, setTz: (id, tz) => { tzOf[id || uid] = tz; },
     setLatency: (fname, ms) => { latency[fname] = ms; },
     setMemberDown: (on) => { memberDown = on; }, setMember: (id, on) => { if (on) members.add(id); else members.delete(id); }, invite: (id) => members.add(id) };
 }
 async function member(browser, o = {}) {
   const phone = o.width ? o.width <= 500 : o.phone !== false;
   const ctx = await browser.newContext(Object.assign(phone ? { viewport: { width: o.width || 390, height: o.height || 844 }, deviceScaleFactor: o.dpr || 2, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
-    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.userAgent ? { userAgent: o.userAgent } : {}));
+    : { viewport: { width: o.width || 1440, height: 900 }, deviceScaleFactor: o.dpr || 1, reducedMotion: o.reduced ? "reduce" : "no-preference" }, o.userAgent ? { userAgent: o.userAgent } : {}, o.timezoneId ? { timezoneId: o.timezoneId } : {}));
   const sb = standIn(o), { uid, db, log, session, sessions } = sb;
   const live = !!o.live, KEY = live ? PROD_KEY : STAGING_KEY, base = live ? LIVE_BASE : BASE;
-  const envBody = o.env !== undefined ? o.env : live ? { enabled: true, live: true, vapidPublicKey: null, pushReady: false }
-    : { enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false, membersRule: !!o.membersRule };
+  const envBody = o.env !== undefined ? o.env : live ? { enabled: true, live: true, vapidPublicKey: null, pushReady: !!o.pushReady }
+    : { enabled: true, supabaseUrl: SB, supabaseKey: "sb_publishable_review", vapidPublicKey: o.pushReady ? "BAx" : null, pushReady: !!o.pushReady, membersRule: !!o.membersRule };
   await ctx.route("**/api/habits/env", (r) => envBody === null ? r.fulfill({ status: 404, contentType: "application/json", body: '{"error":"Not found."}' })
     : r.fulfill({ contentType: "application/javascript", body: `window.BM_HABITS_ENV=${JSON.stringify(envBody)};` }));
   if (live) {
@@ -437,6 +462,7 @@ async function member(browser, o = {}) {
       const res = await route.fetch({ url: BASE + u.pathname + u.search });
       let body = await res.body();
       if (u.pathname === "/assets/js/layout.js" && o.accountsLive !== false) body = Buffer.from(body.toString("utf8").replace("var ACCOUNTS_LIVE = false;", "var ACCOUNTS_LIVE = true;"));
+      if (u.pathname === "/assets/js/layout.js" && o.xpOn) body = Buffer.from(body.toString("utf8").replace("var XP_LIVE = false;", "var XP_LIVE = true;"));   // the launch deploy's XP switch
       return route.fulfill({ response: res, body });
     });
     await ctx.route(PROD_SB + "/**", async (route) => {
@@ -469,7 +495,7 @@ async function member(browser, o = {}) {
   const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
   return { ctx, page, db, log, errors, BASE: base, api, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
     setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance, sb, bytes: sb.bytes,
-    setMode: sb.setMode, addTester: sb.addTester, setLogMax: sb.setLogMax, setConsent: sb.setConsent, giveConsent: sb.giveConsent,
+    setMode: sb.setMode, addTester: sb.addTester, setLogMax: sb.setLogMax, setTz: sb.setTz, setTzLockedUntil: sb.setTzLockedUntil, setConsent: sb.setConsent, giveConsent: sb.giveConsent,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }
 module.exports = { member, standIn, sessionFor, SEEDS, R, day, weights, BASE };
