@@ -1,5 +1,5 @@
 // The Habits rollout is written down in an order that can be run (H7): the 'Habits rollout' section of
-// docs/launch-runbook.md (the one runbook; docs/habits-launch.md never exists).
+// docs/launch-runbook.md (the one runbook; docs/habits-launch.md never exists). Also README's Habits suites table (H12).
 //   node tests/habits/launch-doc.test.js
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -84,6 +84,17 @@ ok(/\/api\/health/.test(sec) && /OPS_HEALTH_SECRET/.test(sec), "names /api/healt
 ok(!new RegExp("HABITS_HEALTH_SECRET|bm_" + "environment|/api/habits/health").test(sec), "never HABITS_HEALTH_SECRET, the old public marker table or /api/habits/health");
 ok(/SUPABASE_URL/.test(sec) && /SUPABASE_SECRET_KEY/.test(sec), "the production credentials use the shared SUPABASE_* names");
 ok(/### Kill switch/.test(sec) && /update habit_config set mode='off'/.test(sec) && /5 minutes/.test(sec) && /new tab/.test(sec), "the kill switch: mode='off', the 5-minute bound, a new tab");
+
+console.log("README");
+{
+  // README's 'Habits suites' table: the habits shard row names exactly the suites tests/run-browser.js runs in that shard
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const rowLine = (readme.match(/^\| `habits` shard[^\n]*$/m) || [""])[0];
+  const shard = JSON.parse(require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tests/run-browser.js"), "--list"], { encoding: "utf8" })).habits || [];
+  const named = [...rowLine.matchAll(/`([\w.-]+\.(?:browser|test)\.js)`/g)].map((m) => "tests/habits/" + m[1]).sort();
+  ok(shard.length >= 4 && JSON.stringify(named) === JSON.stringify([...shard].sort()) && !/joins this shard/.test(rowLine),
+    "README's habits shard row names exactly the shard's suites: " + named.map((f) => f.replace(/^.*\//, "")).join(", ") + (JSON.stringify(named) === JSON.stringify([...shard].sort()) ? "" : " (the shard: " + shard.join(", ") + ")"));
+}
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
