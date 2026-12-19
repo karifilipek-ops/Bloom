@@ -24,7 +24,7 @@ body.habits *, body.habits *::before, body.habits *::after { box-sizing: border-
 body.habits button, body.habits input, body.habits select { font: inherit; color: inherit; }
 body.habits button { cursor: pointer; }
 body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offset: 2px; border-radius: 6px; }
-.hb-skip { position: absolute; left: -999px; top: 8px; background: var(--hb-surface); padding: 10px 14px; border-radius: 8px; z-index: 99; }
+.hb-skip { position: absolute; left: -999px; top: 8px; background: var(--hb-surface); padding: 10px 14px; border-radius: 8px; z-index: 99; min-height: 48px; display: inline-flex; align-items: center; }
 .hb-skip:focus { left: 12px; }
 .hb-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -34,11 +34,11 @@ body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offse
   padding: max(10px, env(safe-area-inset-top)) 72px 10px max(16px, env(safe-area-inset-left));
   min-height: 60px; background: var(--hb-surface); border-bottom: 1px solid var(--hb-line);
 }
-.hb-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--hb-text); font-family: var(--mono); font-size: 28px; line-height: 1; min-height: 44px; }
+.hb-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--hb-text); font-family: var(--mono); font-size: 28px; line-height: 1; min-height: 48px; }
 .hb-brand .io { color: var(--hb-soft); }
 .hb-test { font-family: var(--pixel); font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-primary); background: var(--hb-sel); border: 1px solid var(--hb-edge); border-radius: 6px; padding: 1px 7px 0; }
 .hb-topnav { display: none; margin-left: auto; gap: 28px; }
-.hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 44px; display: inline-flex; align-items: center; }
+.hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
 .hb-topnav a[aria-current] { color: var(--hb-text); font-weight: 600; }
 body.habits .bm-acct { position: fixed; top: max(11px, calc(env(safe-area-inset-top) + 1px)); right: max(16px, env(safe-area-inset-right)); z-index: 45; }
 body.habits .bm-acct-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hb-edge); font-family: var(--sans); font-size: 19px; font-weight: 600; color: var(--hb-primary); background: var(--hb-sel); border-color: var(--hb-edge); box-shadow: none; }

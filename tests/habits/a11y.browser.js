@@ -31,10 +31,6 @@ const KNOWN_GAPS = [
   // colour (A3d) and sizes (A3c) found by the wider scan and the undecided-contrast measuring (batch 5)
   { check: "axe:color-contrast", selector: ".hb-cell.off, .hb-cell.off > span", fixedOn: "pending-A3d" },   // the '·' of a day off (a graphic: 3:1)
   { check: "axe:color-contrast", selector: ".hb-sessions span", fixedOn: "pending-A3d" },                 // a weekly goal's session numbers
-  // the page header
-  { check: "target48", selector: ".hb-skip", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-brand", fixedOn: "pending-A3c" },
-  { check: "target48", selector: ".hb-topnav a", fixedOn: "pending-A3c" },
   // the members layout's shared header (members.js and members.css draw it on every members page, not only Habits):
   // for that header's owner to size, not a Habits change
   { check: "target48", selector: ".mb-header .brand-mark", fixedOn: "the shared members header (members.js / members.css)" },
