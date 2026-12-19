@@ -5,7 +5,10 @@
 // step, PHOTOS_LIVE right before the merge, the ruleset switch after it); the rollback plan has explicit triggers; the
 // CSP promotion uses 14 days and the ops query; the environment table names every variable; the rehearsal results
 // table exists; the reserved sections exist, including the exact heading '## Habits rollout' that
-// tests/habits/launch-doc.test.js reads. Run: node tests/launch-runbook.test.js
+// tests/habits/launch-doc.test.js reads; checks target www.bodymath.io (never the apex) and the rollback check asserts
+// the exact gating redirect; the marker bootstrap carries the environment migration's DDL; the rehearsal exercises the
+// migration repair path; secrets are never typed inline; the CSP promotion defines its allowlist and handles
+// 'unsafe-inline'. Run: node tests/launch-runbook.test.js
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -116,6 +119,43 @@ report(RESERVED.every((re) => sections.filter((s) => re.test(s.title)).length ==
 report(lines.filter((l) => l === "## Habits rollout").length === 1, "exactly one line '## Habits rollout' (tests/habits/launch-doc.test.js reads that section)");
 const del = section(/^Deletion requests by email/);
 report(!!del && /Delete user/.test(del.text) && /rows_left/.test(del.text) && /storage\.objects/.test(del.text) && /never in this public repo/.test(del.text), "the emailed-deletion process (D27-A): verify the sender, delete the user, check rows and Storage, keep requests out of the repo");
+
+// 10. Checks target the canonical host; the gating redirect is asserted exactly.
+const apexChecks = [...doc.matchAll(/\b(?:curl|GET|POST|HEAD|PUT|PATCH|DELETE)\b[^\n`]*?\bhttps?:\/\/bodymath\.io\b[^\s`]*/g)].map((m) => m[0]);
+report(apexChecks.length === 0, "no curl/GET/POST check targets the apex host https://bodymath.io (the apex only redirects to www)" + (apexChecks.length ? ": " + apexChecks.join(" | ") : ""));
+const apexAny = [...doc.matchAll(/https?:\/\/bodymath\.io\b(?!\/\*\*)[^\s`]*/g)].map((m) => m[0]);
+report(apexAny.length === 0, "the apex URL appears only as the Auth Redirect URL pattern https://bodymath.io/**" + (apexAny.length ? ": " + apexAny.join(" | ") : ""));
+const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+const gate = (vj.redirects || []).find((r) => r.source === "/profile/" && (r.has || []).some((h) => h.type === "host" && new RegExp("^(?:" + h.value + ")$").test("www.bodymath.io")));
+report(!gate || (gate.destination === "/" && gate.permanent === false), "vercel.json's /profile/ gating redirect on www is destination '/', permanent false (307), as the rollback check expects" + (gate ? "" : " (redirect already removed by the launch PR)"));
+report(!!rb && /`curl -sI https:\/\/www\.bodymath\.io\/profile\/` returns status `307` with `location: \/`/.test(rb.text), "rollback Code check: www /profile/ returns exactly 307 with location / (not just any redirect)");
+report(p(8).some((l) => /`GET https:\/\/www\.bodymath\.io\/api\/habits\/env`/.test(l)) && p(8).some((l) => /`POST https:\/\/www\.bodymath\.io\/api\/habits\/device` returns 404/.test(l)) && p(7).some((l) => /`curl -sI https:\/\/www\.bodymath\.io\/progress-photos\/`/.test(l)),
+  "Phase 7 step 3 and Phase 8 steps 4 and 7 check www.bodymath.io");
+
+// 11. Headers: live list, rehearsal target, custom Auth domain, CSP promotion.
+const live = p(7).find((l) => /Live headers/.test(l)) || "";
+report(live.includes('`Reporting-Endpoints: csp="/api/monitor/csp"`'), "Phase 7 live headers include Reporting-Endpoints: csp=\"/api/monitor/csp\"");
+const hdr = p(2).find((l) => /Header order/.test(l)) || "";
+report(/curl -sI <release-branch preview URL>\/habits\/`/.test(hdr) && /curl -sI <release-branch preview URL>\/`/.test(hdr) && !/<staging host>\//.test(hdr), "Phase 2 header curls run against the release-branch Preview URL, not the staging host");
+const d15 = p(4).find((l) => /\[D15\]/.test(l)) || "";
+report(["`https://<custom domain>`", "`wss://<custom domain>`", "`connect-src`", "`img-src`", "launch PR", "tests/headers.test.js", "curl -sI"].every((x) => d15.includes(x)), "Phase 4 D15: the custom Auth domain goes into the CSP (https and wss, connect-src and img-src) and the client URL; pass = headers test and curl");
+report(!!csp && ["`chrome-extension:`", "`moz-extension:`", "`safari-web-extension:`"].every((x) => csp.text.includes(x)) && /allowlist is the policy's own sources/.test(csp.text), "CSP promotion defines the allowlist (the policy's own sources) and ignores browser-extension schemes");
+report(!!csp && /the report-only window gives no data on inline scripts/.test(csp.text) && /claude\/csp-enforce/.test(csp.text) && /replaces `'unsafe-inline'` in `script-src` with the hashes/.test(csp.text) && /sha256/.test(csp.text) && /Tony's dated decision to keep `'unsafe-inline'`/.test(csp.text),
+  "CSP promotion: 'unsafe-inline' gives no inline-script data; csp-enforce swaps it for generated hashes or records Tony's decision");
+
+// 12. Marker bootstrap, migration repair rehearsal, secrets, Production names, staging gate.
+const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261220000000_environment.sql"), "utf8").replace(/--[^\n]*/g, "");
+const norm = (x) => x.replace(/\s+/g, " ").replace(/\s*([(),;])\s*/g, "$1").trim().toLowerCase();
+const boot = (phase3.text.match(/```[ \t]*\n\s*(create schema if not exists bm_private;[^`]*)```/) || [])[1] || "";
+const migStmts = mig.split(";").map(norm).filter((x) => /^(create schema|revoke|create table)/.test(x));
+const missingDdl = migStmts.filter((x) => !norm(boot).includes(x));
+report(boot && migStmts.some((x) => x.startsWith("revoke all on table")) && missingDdl.length === 0, "Phase 3 bootstrap carries the environment migration's DDL, both revokes included" + (missingDdl.length ? "; missing: " + missingDdl.join(" | ") : ""));
+report(/\[L7\.6\]\*\* .*Why first: .*staging-only script.*ops_cron_enable\.sql.*unmarked production database/.test(p(3)[mBoot] || ""), "Phase 3 marker step explains why: no staging script or ops_cron_enable ever sees an unmarked production database");
+const rRepair = idx(p(2), /supabase migration repair --status applied 20261202000000 20261203000000 20261203120000 20261204000000/);
+report(rRepair > rMarker && rRepair < rPush, "Phase 2 exercises the migration repair path after the marker and before db push");
+report(!/Bearer <|Bearer [A-Za-z0-9_-]{8,}/.test(doc) && /read -rs OPS_HEALTH_SECRET/.test(doc) && doc.includes('-H "Authorization: Bearer $OPS_HEALTH_SECRET"'), "the health bearer is read with read -s into a variable, never typed inline");
+report(/remove it from Production/.test(p(5)[0] || "") && /`HABITS_SUPABASE_\*`, `PHOTOS_SUPABASE_\*`/.test(p(5)[0] || ""), "Phase 5 step 1 tells Tony to remove HABITS_SUPABASE_* / PHOTOS_SUPABASE_* names from Production");
+report(p(0).some((l) => /^\d+\. \*\*\[S9\]\*\*/.test(l) && /select name from bm_private\.environment` returns `staging`/.test(l) && /setup-all\.sql/.test(l) && /row counts/.test(l)), "Phase 0 has the S9 gate (staging marked and rebuilt) with its pass check");
 
 // 9. Public repo hygiene: no internal plan file names.
 report(!/FIX-PLAN|CONTRACTS\.md|TONY-CHECKLIST|DECISIONS-AND-APPROVALS|PROGRESS\.md/.test(doc), "no internal plan file is named");

@@ -25,9 +25,10 @@ L5 comes before L6). Phase 0 must be ticked before Phase 3. Phases 3 to 9 run in
 1. **[L6]** Owner: session prepares, Tony confirms. The latest re-grade report (run after G1 to G5 and T1 to T5) grades every part A, or "A pending Tony <ID>" where every pending ID is L7 or later or a step already passed with its evidence recorded here. Pass: the report is linked in the Go log and lists no other pending item.
 2. **[L6]** Owner: session. X1 to X4 and X6 are done to the same standard. Pass: each shows A (or an allowed pending ID) in the report.
 3. **[T1]** Owner: Tony. Sign-in on every phone and in-app browser passed on staging. Pass: all four T1 lines PASS, with screenshots sent.
-4. **[G5]** Owner: Tony. The legal go is recorded. Pass: `docs/legal-signoff.md` shows the dated G5 go.
-5. **[L6]** Owner: session. CI is green on the launch PR head and the branch is not behind `main`. Pass: every job (`static-unit`, `db (15)`, `db (17)`, the five `browser (...)` shards, `behind-main`, `main-checks`) is green on the same commit.
-6. **[L6]** Owner: Tony. Tony approves the launch itself. Pass: a dated "go" for the launch in the Go log.
+4. **[S9]** Owner: Tony runs, session checks. Staging is marked and rebuilt: S9a (marker), the latest S9b (regenerated `supabase/staging/setup-all.sql`) and S9c (ops scripts and the full pass list) are done on the commit the session names, and no staging SQL has changed since. Pass: on staging, `select name from bm_private.environment` returns `staging`; the latest `setup-all.sql` run said "Success" and `004_check.sql` showed the same row counts before and after it; the staging variant of `verify_production.sql` shows every non-marker row ok; the commit and the date of that run are in the Go log.
+5. **[G5]** Owner: Tony. The legal go is recorded. Pass: `docs/legal-signoff.md` shows the dated G5 go.
+6. **[L6]** Owner: session. CI is green on the launch PR head and the branch is not behind `main`. Pass: every job (`static-unit`, `db (15)`, `db (17)`, the five `browser (...)` shards, `behind-main`, `main-checks`) is green on the same commit.
+7. **[L6]** Owner: Tony. Tony approves the launch itself. Pass: a dated "go" for the launch in the Go log.
 
 ## Phase 1: Plans, facts and backup tools
 
@@ -36,7 +37,7 @@ L5 comes before L6). Phase 0 must be ticked before Phase 3. Phases 3 to 9 run in
 3. **[S19]** Owner: Tony. Vercel plan allows commercial use (Pro if commercial); deployment-failure notifications on; spend alerts on if Pro. Pass: notification and billing pages show these (screenshots); the plan is recorded in `docs/ops.md`.
 4. **[S15]** Owner: Tony, session records. Region and Postgres version of each project, backup retention, and whether a GitHub integration is connected (Project Settings > Integrations). Pass: each value is in the Facts table below and in `docs/data-inventory.md`, and the CI `db` matrix includes production's Postgres major version.
 5. **[S12]** Owner: Tony. Max rows on both projects (Project Settings > Data API > Max rows). Pass: both read 1000, recorded in the Facts table.
-6. **[L7.1]** Owner: Tony. Backup tool prerequisite, checked now so Phase 3 does not stall: **either** Docker Desktop is running (the Supabase CLI runs pg_dump in a container) **or** a local `pg_dump` of the same major version as production is installed. `[terminal]` Pass: `docker info` prints a "Server:" section and `supabase --version` prints a version, **or** `pg_dump --version` prints the same major version as production (Facts table). Without a terminal: Phase 3 step 2 uses the Pro plan's daily backup instead.
+6. **[L7.1]** Owner: Tony. Backup tool prerequisite, checked now so Phase 3 does not stall: **either** Docker Desktop is running (the Supabase CLI runs pg_dump in a container) **or** a local `pg_dump` of the same major version as production is installed. `[terminal]` Pass: `docker info` prints a "Server:" section and `supabase --version` prints a version, **or** `pg_dump --version` prints the same major version as production (Facts table). Without a terminal: Phase 3 step 3 uses the Pro plan's daily backup instead.
 7. **[D15]** Owner: Tony. Custom sign-in domain (such as auth.bodymath.io), default "yes if the add-on cost is acceptable". Pass: the decision is recorded in the Decisions table; if yes, it is set up in Phase 4 step 8.
 
 ## Phase 2: Rehearsal on a throwaway project
@@ -45,7 +46,7 @@ The rehearsal runs the whole production path on a NEW project named `bodymath-re
 launch PR's code on a Preview environment scoped to the release branch. Record every result in the Rehearsal results
 table below.
 
-1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 17. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
+1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 18. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
 2. **[S17]** Owner: session. The normalised production schema fixture `tests/fixtures/prod-schema.sql` is committed (made from Tony's S17 dump with `tools/normalize-prod-schema.mjs`; the raw dump never enters the repo) and the migrations test restores it. Pass: `grep -c '^CREATE SCHEMA public;' tests/fixtures/prod-schema.sql` prints 0, `grep -cE '^\\(un)?restrict' tests/fixtures/prod-schema.sql` prints 0, `grep -c 'COMMENT ON SCHEMA public' tests/fixtures/prod-schema.sql` prints 0, and `db (15)` and `db (17)` are green.
 3. **[L5]** Owner: Tony. Create the project `bodymath-rehearsal` in the same region as production. Pass: its project ref is neither `ibuoklisbfeomrtjedui` nor `ybhxqpeylfomfprdbkud`.
 4. **[L5]** Owner: Tony. `[terminal]` Restore ONLY the committed public-schema fixture. The auth and storage schemas are never restored (the new project already has them, owned by Supabase roles), and the Phase 3 backups are never used here. Pass: the command below exits 0, and `psql "$REHEARSAL_DB_URL" -tAc 'select count(*) from public.profiles'` prints 0. Without a terminal: paste the whole fixture into the rehearsal SQL Editor; pass = "Success" and the same count query returns 0.
@@ -54,17 +55,18 @@ table below.
    ```
 5. **[L5]** Owner: Tony. Practice the preflight on the rehearsal project. Pass: `psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/ops/preflight_production.sql` exits 0, its `transaction_read_only` row reads `on`, and its environment marker row reads `(table absent)`.
 6. **[L5]** Owner: Tony. Marker bootstrap with `production`, BEFORE any migration (the same SQL as Phase 3 step 5), so the staging guards are tested against a production-marked database for real. Pass: `select name from bm_private.environment` returns `production`.
-7. **[L5]** Owner: Tony. `[terminal]` Apply the migrations: `supabase link --project-ref <rehearsal ref>`, then `supabase db push`. Pass: `select version from supabase_migrations.schema_migrations order by 1` equals the versions in `supabase/migrations/README.md`, and `select mode from habit_config` returns `off`.
-8. **[L5]** Owner: Tony. Database > Extensions: enable pg_cron, then run `supabase/ops/ops_cron_enable.sql`. Do NOT run `scheduler_enable.sql` (Track A, D10-A). Pass: `select jobname from cron.job order by 1` lists exactly habits-cleanup, ops-check and ops-retention.
-9. **[L5]** Owner: Tony. Staging guard proof: paste `supabase/staging/setup-all.sql` into the rehearsal SQL Editor and Run. Pass: it stops with "STAGING ONLY" and a second preflight run shows the same tables and row counts as before it.
-10. **[L5]** Owner: Tony. Configure Auth on the rehearsal project exactly as Phase 4 will configure production (SMTP, templates, rate limits, Google, URLs with the rehearsal Preview host). Pass: `https://<rehearsal ref>.supabase.co/auth/v1/settings?apikey=<rehearsal publishable key>` shows `"google": true` and `"email": true`.
-11. **[L5]** Owner: Tony. Vercel > Settings > Environment Variables > Preview, **branch = the release branch only**: the rehearsal project's `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` plus the production-style switches from the Environment variables table (Track A). Deploy the launch PR's code there with `ACCOUNTS_LIVE` true. Pass: the release-branch preview's `/api/habits/env` names the rehearsal project, and the staging host's `/api/habits/env` still returns the staging URL (`ybhxqpeylfomfprdbkud`).
-12. **[L5]** Owner: session. Header order on the staging host. Pass: `curl -sI <staging host>/habits/` shows `Referrer-Policy: same-origin` and `curl -sI <staging host>/` shows `Referrer-Policy: strict-origin-when-cross-origin`; both outputs pasted into the Rehearsal results table.
-13. **[T7]** Owner: Tony. Device checks on the rehearsal Preview URL: Google sign-in on desktop, iPhone and Android; email code from the Instagram and TikTok in-app browsers; every journey by hand (save a result, profile, weight, photos, measurements, habits tick and Undo, export, delete account). Pass: every T7 row in the Rehearsal results table reads PASS.
-14. **[L5]** Owner: Tony with the session. Seed a 1,500-row weight log and 1,200 habit entries for one rehearsal test account. Pass: the Weight tab and Habits show the newest entries.
-15. **[L5]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against the rehearsal project (publishable key and two throwaway accounts). Pass: every line PASS and the last line says both accounts are cleaned up.
-16. **[L5]** Owner: Tony. `supabase/ops/verify_production.sql` on the rehearsal project, plus the Track A checks: no reminder UI appears, and `POST <rehearsal preview>/api/habits/device` returns 404. Pass: every verify row reads ok = true, and both Track A checks hold.
-17. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
+7. **[L5]** Owner: Tony. `[terminal]` Exercise the migration repair path, exactly as Phase 3 step 7 will on production: `supabase link --project-ref <rehearsal ref>`, then, because the restored fixture brings the four existing migrations' objects but no `supabase_migrations.schema_migrations` rows (the preflight in step 5 shows no versions), `supabase migration repair --status applied 20261202000000 20261203000000 20261203120000 20261204000000`. Without this step, the push in step 8 would simply re-apply those four files (they are idempotent), and the repair path would first be exercised on production. Pass: `supabase migration list` shows those four versions as applied on the remote and every newer version as local only.
+8. **[L5]** Owner: Tony. `[terminal]` Apply the migrations: `supabase db push`. Pass: `supabase db push` lists only versions newer than 20261204000000 (none of the four repaired ones), `select version from supabase_migrations.schema_migrations order by 1` equals the versions in `supabase/migrations/README.md`, and `select mode from habit_config` returns `off`.
+9. **[L5]** Owner: Tony. Database > Extensions: enable pg_cron, then run `supabase/ops/ops_cron_enable.sql`. Do NOT run `scheduler_enable.sql` (Track A, D10-A). Pass: `select jobname from cron.job order by 1` lists exactly habits-cleanup, ops-check and ops-retention.
+10. **[L5]** Owner: Tony. Staging guard proof: paste `supabase/staging/setup-all.sql` into the rehearsal SQL Editor and Run. Pass: it stops with "STAGING ONLY" and a second preflight run shows the same tables and row counts as before it.
+11. **[L5]** Owner: Tony. Configure Auth on the rehearsal project exactly as Phase 4 will configure production (SMTP, templates, rate limits, Google, URLs with the rehearsal Preview host). Pass: `https://<rehearsal ref>.supabase.co/auth/v1/settings?apikey=<rehearsal publishable key>` shows `"google": true` and `"email": true`.
+12. **[L5]** Owner: Tony. Vercel > Settings > Environment Variables > Preview, **branch = the release branch only**: the rehearsal project's `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` plus the production-style switches from the Environment variables table (Track A). Deploy the launch PR's code there with `ACCOUNTS_LIVE` true. Pass: the release-branch preview's `/api/habits/env` names the rehearsal project, and the staging host's `/api/habits/env` still returns the staging URL (`ybhxqpeylfomfprdbkud`).
+13. **[L5]** Owner: session. Header order on the release-branch Preview URL from step 12 (where the launch PR's code and its vercel.json are deployed; the staging host still runs older code). Pass: `curl -sI <release-branch preview URL>/habits/` shows `Referrer-Policy: same-origin` and `curl -sI <release-branch preview URL>/` shows `Referrer-Policy: strict-origin-when-cross-origin`, `Reporting-Endpoints: csp="/api/monitor/csp"` and `Content-Security-Policy-Report-Only`; both outputs pasted into the Rehearsal results table.
+14. **[T7]** Owner: Tony. Device checks on the rehearsal Preview URL: Google sign-in on desktop, iPhone and Android; email code from the Instagram and TikTok in-app browsers; every journey by hand (save a result, profile, weight, photos, measurements, habits tick and Undo, export, delete account). Pass: every T7 row in the Rehearsal results table reads PASS.
+15. **[L5]** Owner: Tony with the session. Seed a 1,500-row weight log and 1,200 habit entries for one rehearsal test account. Pass: the Weight tab and Habits show the newest entries.
+16. **[L5]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against the rehearsal project (publishable key and two throwaway accounts). Pass: every line PASS and the last line says both accounts are cleaned up.
+17. **[L5]** Owner: Tony. `supabase/ops/verify_production.sql` on the rehearsal project, plus the Track A checks: no reminder UI appears, and `POST <rehearsal preview>/api/habits/device` returns 404. Pass: every verify row reads ok = true, and both Track A checks hold.
+18. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
 
 ## Phase 3: Production database
 
@@ -81,9 +83,9 @@ secrets.
    pg_dump --no-owner --schema=public --schema=storage --schema=auth "$PROD_DB_URL" -f prod-<date>.sql
    ```
 4. **[L7.2]** Owner: Tony. Preflight BEFORE: `psql "$PROD_DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/ops/preflight_production.sql > preflight-before.txt` (or the SQL Editor route at the top of the file), and paste the output. It runs in a read-only transaction and ends with a rollback, so it cannot change anything. Pass: it finishes without an error, the `transaction_read_only` row reads `on`, and the output is saved for step 10.
-5. **[L7.6]** Owner: Tony. Marker bootstrap FIRST, before any migration, so no staging script can ever see an unmarked production database once the Habits tables exist (the environment migration then applies as a no-op). This deliberately moves the checklist's L7 step 6 ahead of steps 4 and 5. Pass: `select name, (select count(*) from bm_private.environment) from bm_private.environment` returns `production | 1`.
+5. **[L7.6]** Owner: Tony. Marker bootstrap FIRST, before any migration (the environment migration then applies as a no-op; the SQL below is that migration's DDL, revokes included, plus the insert). Why first: every staging-only script decides which database it is on from this marker alone, and `supabase/ops/ops_cron_enable.sql` requires it to read `production` or `staging`; marking production before anything else means no staging script and no ops script ever runs against an unmarked production database, not even one pasted into the wrong project halfway through the launch. This deliberately moves the checklist's L7 step 6 ahead of steps 4 and 5. Pass: `select name, (select count(*) from bm_private.environment) from bm_private.environment` returns `production | 1`.
    ```
-   create schema if not exists bm_private; revoke all on schema bm_private from public, anon, authenticated; create table if not exists bm_private.environment(id boolean primary key default true check (id), name text not null check (name in ('production','staging'))); insert into bm_private.environment values (true,'production') on conflict (id) do nothing;
+   create schema if not exists bm_private; revoke all on schema bm_private from public, anon, authenticated; create table if not exists bm_private.environment(id boolean primary key default true check (id), name text not null check (name in ('production','staging'))); revoke all on table bm_private.environment from public, anon, authenticated; insert into bm_private.environment values (true,'production') on conflict (id) do nothing;
    ```
 6. **[L7.3]** Owner: Tony. Database > Extensions: enable **pg_cron** before the Habits migrations. Pass: `select extname from pg_extension where extname = 'pg_cron'` returns one row.
 7. **[L7.4]** Owner: Tony. `[terminal]` Only if the preflight's migration versions row lacks the four existing versions: `supabase migration repair --status applied 20261202000000 20261203000000 20261203120000 20261204000000`. Pass: `supabase migration list` shows those four as applied on the remote (or the step was not needed, noted).
@@ -110,7 +112,7 @@ The detailed Auth steps live in the "Auth steps (P1)" section below; this phase 
 5. **[S7]** Owner: Tony. Google Cloud: consent screen app name Bodymath, logo, authorized domain bodymath.io, privacy and terms URLs, publishing status **In production**; the OAuth client's redirect URI `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/callback` and JavaScript origin `https://www.bodymath.io`. Pass: the consent screen shows both links and "In production" (the non-test-user sign-in is checked in Phase 8).
 6. **[S8]** Owner: Tony. URL Configuration: Site URL `https://www.bodymath.io`; Redirect URLs exactly `https://www.bodymath.io/**` and `https://bodymath.io/**` (remove the vercel.app alias, localhost and preview wildcards). Pass: production lists only those two redirect URLs.
 7. **[L8.1]** Owner: Tony. API settings: exposed schemas = `public` only (not `ops`, not `bm_private`); Max rows 1000; pg_graphql off if unused. Pass: Settings > API shows exposed schemas `public` only and Max rows 1000.
-8. **[D15]** Owner: Tony. Only if D15 = yes: the custom Auth domain, with the Google redirect URI updated to it. Pass: the Google account chooser names bodymath.io (checked in Phase 8), or "not used" is recorded.
+8. **[D15]** Owner: Tony, then the session. Only if D15 = yes: Tony sets up the custom Auth domain, with the Google redirect URI updated to it; the session then adds `https://<custom domain>` and `wss://<custom domain>` to the site CSP in vercel.json (`connect-src` and `img-src`) and switches the client's Supabase URL to the custom domain, both in the launch PR. Pass: `node tests/headers.test.js` is green on the launch PR; `curl -sI <release-branch preview URL>/` (and after the flip `curl -sI https://www.bodymath.io/`) shows the custom domain in `Content-Security-Policy-Report-Only`; the Google account chooser names bodymath.io (checked in Phase 8). With D15 = no: "not used" is recorded.
 9. **[D11]** Owner: Tony. No Sign in with Apple at launch (D11-A). Pass: the Apple provider is off.
 
 ## Phase 5: Vercel production environment
@@ -118,7 +120,7 @@ The detailed Auth steps live in the "Auth steps (P1)" section below; this phase 
 The variable names are fixed by the Environment variables table below. Tony types every value; never paste one into
 the chat.
 
-1. **[L8.2]** Owner: Tony. Vercel > Settings > Environment Variables, scope **Production**: `SUPABASE_URL=https://ibuoklisbfeomrtjedui.supabase.co`, `SUPABASE_PUBLISHABLE_KEY` (production publishable key), `SUPABASE_SECRET_KEY` (a production secret key), `HABITS_MODE=live`, `CRON_SECRET` and `OPS_HEALTH_SECRET` (production values). `PHOTOS_LIVE` waits for Phase 7. Pass: the Production scope lists exactly these names (plus Vercel's own) and nothing named `HABITS_SUPABASE_*`, `PHOTOS_SUPABASE_*` or `HABITS_HEALTH_SECRET`.
+1. **[L8.2]** Owner: Tony. Vercel > Settings > Environment Variables, scope **Production**: `SUPABASE_URL=https://ibuoklisbfeomrtjedui.supabase.co`, `SUPABASE_PUBLISHABLE_KEY` (production publishable key), `SUPABASE_SECRET_KEY` (a production secret key), `HABITS_MODE=live`, `CRON_SECRET` and `OPS_HEALTH_SECRET` (production values). `PHOTOS_LIVE` waits for Phase 7. If any `HABITS_SUPABASE_*`, `PHOTOS_SUPABASE_*` or `HABITS_HEALTH_SECRET` name is present in the Production scope, remove it from Production (the Preview scope keeps its staging `HABITS_SUPABASE_*` until they are retired). Pass: the Production scope lists exactly these names (plus Vercel's own) and nothing named `HABITS_SUPABASE_*`, `PHOTOS_SUPABASE_*` or `HABITS_HEALTH_SECRET`.
 2. **[S20, D10]** Owner: Tony. Track A: no push variables on Production. Pass: none of `HABITS_PUSH_ENABLED`, `HABITS_VAPID_PUBLIC_KEY`, `HABITS_VAPID_PRIVATE_KEY`, `HABITS_VAPID_SUBJECT`, `HABITS_DISPATCH_SECRET` or `HABITS_DISPATCH_ENABLED` is listed in the Production scope.
 3. **[L8.3]** Owner: Tony. Do not redeploy now: the server code these settings feed only reaches production with the launch PR (Phase 7), and its checks run in Phase 8 (L12). Pass: Vercel > Deployments shows no new production deployment since step 1.
 4. **[S23]** Owner: Tony. GitHub > Settings > Secrets and variables > Actions holds `OPS_HEALTH_SECRET` (the same production value), `OPS_STAGING_HEALTH_SECRET` and `OPS_STAGING_URL`. Pass: the three secrets are listed (values are never shown).
@@ -137,19 +139,24 @@ The ops details (queries, digest, the incident issue flow) are in `docs/ops.md`.
 
 1. **[L11]** Owner: Tony, session prepares. The session's draft PR "Members launch (do not merge)" holds the launch changes (accounts and photos switched on, live-host redirects removed except /habits/demo/, tracker indexable and in sitemap.xml, beta and test wording removed, Habits app name per D44, footer legal links, PRODUCT.md and README updates). Tony marks it "Ready for review". Pass: every CI job is green on its head commit.
 2. **[L11]** Owner: Tony. **Immediately before merging**, set `PHOTOS_LIVE=1` in Vercel Production (the server switch; the PR flips the matching client constant). Pass: `PHOTOS_LIVE` is listed in the Production scope, and the time it was set is in the Go log.
-3. **[L11]** Owner: Tony. Merge the launch PR with "Create a merge commit"; Vercel deploys it. Habits stays `off` in the database. Pass: `curl -sI https://bodymath.io/progress-photos/` and `curl -sI https://bodymath.io/trending-weight-tracker/` return 200 (not 307); https://bodymath.io/habits/ returns 200 and shows "Habits isn't available right now." signed out and signed in; /habits/demo/ redirects to /habits/.
+3. **[L11]** Owner: Tony. Merge the launch PR with "Create a merge commit"; Vercel deploys it. Habits stays `off` in the database. Pass: `curl -sI https://www.bodymath.io/progress-photos/` and `curl -sI https://www.bodymath.io/trending-weight-tracker/` return 200 (not 307); https://www.bodymath.io/habits/ returns 200 and shows "Habits isn't available right now." signed out and signed in; https://www.bodymath.io/habits/demo/ redirects to /habits/.
 4. **[S21]** Owner: Tony. Ruleset switch, right after the merge: "main protection" required checks become `static-unit`, `db (15)`, `db (17)`, `browser (members)`, `browser (flows)`, `browser (tools)`, `browser (habits)`, `browser (launch)` and `main-checks`, keeping the D6-A bypass. Pass: a test PR into main lists all nine as Required and they report; the next Supplement Check run still lands its commit.
-5. **[L11]** Owner: session. Live headers. Pass: `curl -sI https://www.bodymath.io/` shows `Strict-Transport-Security: max-age=63072000` (D14-A: no includeSubDomains or preload unless Tony confirmed), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` and `Content-Security-Policy-Report-Only`; `/habits/` shows `Referrer-Policy: same-origin`; `/progress-photos/` shows an enforced `Content-Security-Policy` (D47-A).
+5. **[L11]** Owner: session. Live headers. Pass: `curl -sI https://www.bodymath.io/` shows `Strict-Transport-Security: max-age=63072000` (D14-A: no includeSubDomains or preload unless Tony confirmed), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY`, `Reporting-Endpoints: csp="/api/monitor/csp"` and `Content-Security-Policy-Report-Only`; `/habits/` shows `Referrer-Policy: same-origin`; `/progress-photos/` shows an enforced `Content-Security-Policy` (D47-A).
 
 ## Phase 8: Live checks within 15 minutes, then Habits testers
 
 1. **[L12]** Owner: session. `tests/live-smoke.browser.js` against the live site. Pass: it exits 0.
 2. **[T8]** Owner: Tony. The live device smoke test on iPhone and Android (save, weigh-in, photo, export, delete a throwaway account; tracker landing in a private window; /habits/ says it isn't available). Pass: every T8 line works and Supabase > Logs (Auth) shows no errors.
 3. **[L12]** Owner: Tony. `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/settings?apikey=<publishable key>`. Pass: `"google": true`, `"email": true` and `disable_signup` false (D8-A open sign-up).
-4. **[L12]** Owner: session or Tony. `GET https://bodymath.io/api/habits/env`. Pass: `enabled: true, live: true`.
-5. **[L12]** Owner: Tony. `[terminal]` `curl -H 'Authorization: Bearer <OPS_HEALTH_SECRET>' https://www.bodymath.io/api/health`. Without a terminal: the first production ops-watch run after the flip, read by the session. Pass: `habits.projectRef` is `ibuoklisbfeomrtjedui`, `habits.environment` is `production`, `habits.mode` is `off`, and no `cleanup_not_scheduled` reason.
+4. **[L12]** Owner: session or Tony. `GET https://www.bodymath.io/api/habits/env`. Pass: `enabled: true, live: true`.
+5. **[L12]** Owner: Tony. `[terminal]` The health check, with the secret read from the keyboard into a shell variable (nothing is echoed, and only the variable name reaches the shell history), never typed into the command itself: the block below. Without a terminal: the first production ops-watch run after the flip, read by the session. Pass: `habits.projectRef` is `ibuoklisbfeomrtjedui`, `habits.environment` is `production`, `habits.mode` is `off`, and no `cleanup_not_scheduled` reason.
+   ```
+   read -rs OPS_HEALTH_SECRET
+   curl -sS -H "Authorization: Bearer $OPS_HEALTH_SECRET" https://www.bodymath.io/api/health
+   unset OPS_HEALTH_SECRET
+   ```
 6. **[L12]** Owner: Tony. Vercel > Settings > Cron Jobs lists `/api/photos/sweep`. Pass: listed now, and within 24 hours its log shows a run with status 200.
-7. **[S20]** Owner: session. Track A: `POST https://bodymath.io/api/habits/device` returns 404. Pass: 404.
+7. **[S20]** Owner: session. Track A: `POST https://www.bodymath.io/api/habits/device` returns 404. Pass: 404.
 8. **[L9]** Owner: Tony. Track B only (D10-B): the one-off device reset, Vault secrets, `supabase/ops/scheduler_enable.sql`, `HABITS_DISPATCH_ENABLED=1` and `HABITS_PUSH_ENABLED=1`, then `update habit_config set push_enabled = true;`. With D10-A (the default) this step is skipped. Pass: with D10-A, "not applicable (Track A)" recorded; with D10-B, both habits jobs active, the latest `net._http_response` status 200 and the dispatch heartbeat fresh within 2 minutes.
 9. **[L10]** Owner: Tony. Habits in "testers" mode, following the "Habits rollout" section. Pass: the L10 checks in that section all pass.
 10. **[L10]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against production (publishable key, two throwaway accounts). Pass: every line PASS and both accounts cleaned up; the output is pasted into the Production check log.
@@ -225,7 +232,7 @@ Triggers (any one is enough to roll back the code at once):
 - **Trigger 5 (Habits only):** a Habits problem that does not need the rest of the site rolled back.
 
 Actions:
-- **Code (Triggers 1, 2, 3):** Vercel > Deployments > the previous production deployment > Instant Rollback. Accounts are off again within a minute. Pass: `curl -sI https://bodymath.io/profile/` redirects as before the flip.
+- **Code (Triggers 1, 2, 3):** Vercel > Deployments > the previous production deployment > Instant Rollback. Accounts are off again within a minute. Pass: `curl -sI https://www.bodymath.io/profile/` returns status `307` with `location: /`, the pre-flip gating redirect in vercel.json (`/profile/` on the live hosts, destination `/`, `permanent: false`); any other status or Location means the rollback did not take.
 - **Data isolation (Trigger 3), in addition:** `update habit_config set mode = 'off';`, turn off "Allow new users to sign up" (the kill switch in "Sign-up policy (P2)"), keep every row, and tell the session at once.
 - **Habits (Trigger 5):** `update habit_config set mode = 'off';` (no deploy). Pass: `select mode from habit_config` reads `off` and /habits/ says it isn't available.
 - **Scheduler (Trigger 4):** `select cron.unschedule('habits-dispatch');` and unset `HABITS_DISPATCH_ENABLED` and `HABITS_PUSH_ENABLED` in Vercel Production. The ops jobs are stopped with `supabase/ops/ops_cron_disable.sql` only if they misbehave themselves.
@@ -246,14 +253,36 @@ The check, run daily for the 14 days and recorded in `docs/ops.md`:
 select message, count from ops.client_errors where kind='csp' and last_seen > now() - interval '14 days';
 ```
 
-Pass: for 14 days in a row the result shows only allowlisted origins (any new origin restarts the 14 days). Then the
-session opens `claude/csp-enforce` (report-only becomes enforced) and Tony approves it. Rollback: revert that PR.
+The allowlist is the policy's own sources: `'self'` (www.bodymath.io), every host written in the
+`Content-Security-Policy-Report-Only` value in vercel.json (the two Supabase projects, accounts.google.com,
+cdn.jsdelivr.net, storage.googleapis.com and the other hosts `tests/headers.test.js` holds it to), and the `blob:`,
+`data:` and `mediastream:` schemes where the policy lists them. Reports whose blocked URI is a browser-extension scheme
+(`chrome-extension:`, `moz-extension:`, `safari-web-extension:`) come from visitors' extensions, not the site, and are
+ignored. Any other blocked origin is non-allowlisted.
+
+Inline scripts: while `script-src` contains `'unsafe-inline'`, the browser allows every inline script and reports none,
+so **the report-only window gives no data on inline scripts**. 14 clean days say nothing about them.
+
+Pass: for 14 days in a row the result shows only allowlisted origins (any new origin restarts the 14 days). Then:
+
+1. In `claude/csp-enforce`, the session replaces `'unsafe-inline'` in `script-src` with the hashes of the inline
+   scripts, or records Tony's dated decision to keep `'unsafe-inline'` (in the Go log). The hashes come from a script
+   step the session runs and commits with the PR: for every served `*.html` (tracked, not excluded by `.vercelignore`),
+   take each `<script>` element without `src` whose type is JavaScript (JSON-LD and other data blocks are not run, so
+   they need none), compute `'sha256-' + base64(sha256(exact body text))`, and print the de-duplicated list;
+   `tests/headers.test.js` then recomputes the list and fails if `script-src` does not hold exactly those hashes. The
+   same step lists inline event-handler attributes (`onclick=` and the like) and `javascript:` URLs, which hashes do
+   not cover; each is moved into a script file first. Pass: `script-src` has no `'unsafe-inline'` and the hash test
+   is green, or Tony's decision to keep it is in the Go log.
+2. The session turns the report-only header into the enforced `Content-Security-Policy` in the same PR, and Tony
+   approves it. Pass: `curl -sI https://www.bodymath.io/` shows `Content-Security-Policy` with the same sources.
+   Rollback: revert that PR.
 
 ## Decisions this runbook assumes
 
 | ID | Answer used | Where it shows up |
 |---|---|---|
-| D4 | A: Deployment Protection off until launch | no bypass secret; curl checks on the staging host need no token |
+| D4 | A: Deployment Protection off until launch | no bypass secret; curl checks on preview and staging hosts need no token |
 | D6 | A: GitHub Actions bypass actor for Supplement Check | kept in the Phase 7 ruleset switch |
 | D8 | A: open sign-up | "Sign-up policy (P2)"; Phase 8 checks `disable_signup` false |
 | D10 | A: Track A, push built but off | no push variables, no habits-dispatch on production |
@@ -288,28 +317,29 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 | 2 | Fixture restore exits 0; `select count(*) from public.profiles` returns 0 | | | |
 | 3 | Preflight on rehearsal exits 0, read only, marker absent | | | |
 | 4 | Marker bootstrap reads production before the migrations | | | |
-| 5 | Migration versions equal the README manifest; habit_config mode off | | | |
-| 6 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
-| 7 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
-| 8 | Auth settings: google true, email true | | | |
-| 9 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
-| 10 | Staging headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
-| 11 | T7: Google sign-in, desktop | | | |
-| 12 | T7: Google sign-in, iPhone | | | |
-| 13 | T7: Google sign-in, Android | | | |
-| 14 | T7: email code, Instagram in-app browser | | | |
-| 15 | T7: email code, TikTok in-app browser | | | |
-| 16 | T7: save a result and see it on the profile | | | |
-| 17 | T7: weight log, add, edit, delete | | | |
-| 18 | T7: photos upload and compare; measurements | | | |
-| 19 | T7: habits tick and Undo | | | |
-| 20 | T7: export | | | |
-| 21 | T7: delete account; Storage has no folder for that user | | | |
-| 22 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
-| 23 | tools/rls-probe.mjs all PASS, cleaned up | | | |
-| 24 | verify_production.sql every row ok | | | |
-| 25 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
-| 26 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
+| 5 | Migration repair: the four existing versions applied on the remote, newer ones local only | | | |
+| 6 | Migration versions equal the README manifest; habit_config mode off | | | |
+| 7 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
+| 8 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
+| 9 | Auth settings: google true, email true | | | |
+| 10 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
+| 11 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
+| 12 | T7: Google sign-in, desktop | | | |
+| 13 | T7: Google sign-in, iPhone | | | |
+| 14 | T7: Google sign-in, Android | | | |
+| 15 | T7: email code, Instagram in-app browser | | | |
+| 16 | T7: email code, TikTok in-app browser | | | |
+| 17 | T7: save a result and see it on the profile | | | |
+| 18 | T7: weight log, add, edit, delete | | | |
+| 19 | T7: photos upload and compare; measurements | | | |
+| 20 | T7: habits tick and Undo | | | |
+| 21 | T7: export | | | |
+| 22 | T7: delete account; Storage has no folder for that user | | | |
+| 23 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
+| 24 | tools/rls-probe.mjs all PASS, cleaned up | | | |
+| 25 | verify_production.sql every row ok | | | |
+| 26 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
+| 27 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
 
 ## Production check log
 
