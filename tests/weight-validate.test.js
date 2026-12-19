@@ -132,5 +132,13 @@ console.log("7. Every weight and goal input takes a decimal comma: text inputs r
     "plausibility words (plan wording)");
 }
 
+console.log("W3. No dead prediction tabs");
+{
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", "assets", f), "utf8");
+  // the predictions box once had Current / Overall tabs; no markup renders them, so neither the CSS nor a handler stays
+  const css = fs.readdirSync(path.join(__dirname, "..", "assets", "css")).map((f) => read("css/" + f)).join("\n");
+  ok(!/wt-predtabs/.test(css) && !/wt-predtabs|dataset\.pred\b/.test(read("js/weight-tracker.js")), "no .wt-predtabs rule in assets/css and no data-pred handler in weight-tracker.js");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -13,7 +13,7 @@
   var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null, profName = "";
   // members beta: signed in, the tracker is the Weight tab (BMMembers shell). ?view=logbook | goal are its inner screens.
   var M = window.BMMembers, VIEW = new URLSearchParams(location.search).get("view") || "";
-  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current",
+  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false,
              impReadId: 0, reading: false, busy: null, impStop: false };
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
@@ -777,7 +777,6 @@
     }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
-    if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
     if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { if (!impLocked()) { ui.imp.unit = b.dataset.impunit; render(); } return; }
