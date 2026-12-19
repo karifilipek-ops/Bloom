@@ -22,6 +22,21 @@ create function t_total(u uuid) returns int language sql as $$
         + coalesce((select sum(bonus) from habit_xp_weeks where user_id = u and earned), 0))::int $$;
 create function t_day(u uuid, d date) returns int language sql as $$
   select coalesce(sum(xp), 0)::int from habit_xp_awards where user_id = u and local_date = d $$;
+-- A simulated clock for sections that need a whole past week to be loggable at once (check-ins only earn XP on their
+-- date or up to 6 days later): t_clock(d) makes "today" d for every account (habit_today_for and habit_log_max_for, the
+-- two functions every date rule reads), t_clock_reset() puts the real definitions back.
+create table t_real_clock as select pg_get_functiondef(p.oid) as def from pg_proc p
+  where p.oid in ('public.habit_today_for(uuid)'::regprocedure, 'public.habit_log_max_for(uuid)'::regprocedure);
+create function t_clock(d date) returns void language plpgsql as $f$
+begin
+  execute format($q$create or replace function public.habit_today_for(p_user uuid) returns date language sql stable security definer set search_path = public as $b$ select %L::date $b$$q$, d);
+  execute format($q$create or replace function public.habit_log_max_for(p_user uuid) returns date language sql stable security definer set search_path = public as $b$ select %L::date $b$$q$, d);
+end $f$;
+create function t_clock_reset() returns void language plpgsql as $f$
+declare r record;
+begin
+  for r in select def from t_real_clock loop execute r.def; end loop;
+end $f$;
 
 -- ================= 9. migration: existing history isn't paid; today is credited once, within the cap =================
 select t_ok((select count(*) from habit_xp_policy) = 1, 'migration: policy 1 installed once (file run twice)');
@@ -119,7 +134,7 @@ reset role;
 update habit_revisions set days = 0 + 1 where habit_id = 'b0000003-0000-0000-0000-000000000000';  -- Mondays only
 set role authenticated;
 select as_user('22222222-2222-2222-2222-222222222222');
-create temp table t_offday as select d::date d from generate_series(t_ny() - 13, t_ny() - 8, interval '1 day') d where extract(isodow from d) <> 1 limit 1;
+create temp table t_offday as select d::date d from generate_series(t_ny() - 6, t_ny() - 2, interval '1 day') d where extract(isodow from d) <> 1 and d::date <> t_ny() - 3 limit 1;
 select habit_set_done('b0000003-0000-0000-0000-000000000000', (select d from t_offday), true);
 select t_ok(t_day('22222222-2222-2222-2222-222222222222', (select d from t_offday)) = 0, 'schedule: a habit done on a day it isn''t scheduled earns nothing');
 reset role;
@@ -135,9 +150,11 @@ select habit_set_done('b0000002-0000-0000-0000-000000000000', t_ny() - 3, false)
 select t_ok(t_day('22222222-2222-2222-2222-222222222222', t_ny() - 3) = 35, 'undo: 2 done -> 1 done = 35');
 
 -- ================= 3. a full week, and the weekly bonus once (two weeks ago, Monday–Sunday) =================
+-- logged as if it were that week's Sunday (the simulated clock), so every day of the week can still earn
 reset role;
 create temp table t_w as select habit_week_start(t_ny()) - 14 as ws;
 grant select on t_w to authenticated;
+select t_clock((select ws from t_w) + 6);
 set role authenticated;
 select as_user('22222222-2222-2222-2222-222222222222');
 select habit_set_done(h, (select ws from t_w) + i, true)
@@ -186,12 +203,17 @@ select habit_set_week_pause('b0000007-0000-0000-0000-000000000000', (select ws f
 select t_ok((select not earned from habit_xp_weeks where user_id = '22222222-2222-2222-2222-222222222222' and week_start = (select ws from t_w)), 'week pause: a paused week earns no bonus');
 select habit_set_week_pause('b0000007-0000-0000-0000-000000000000', (select ws from t_w), false);
 select t_ok((select earned from habit_xp_weeks where user_id = '22222222-2222-2222-2222-222222222222' and week_start = (select ws from t_w)), 'week un-pause: bonus back');
--- the next week (chosen goal b8 from now on): the snapshot follows the new choice
+-- the next week (chosen goal b8 from now on): the snapshot follows the new choice (as if it were that week's Tuesday)
+reset role;
+select t_clock((select ws from t_w) + 8);
+set role authenticated;
+select as_user('22222222-2222-2222-2222-222222222222');
 select habit_set_done('b0000008-0000-0000-0000-000000000000', (select ws from t_w) + 7, true);
 select habit_set_done('b0000008-0000-0000-0000-000000000000', (select ws from t_w) + 8, true);
 select t_ok((select goal_habit = 'b0000008-0000-0000-0000-000000000000' and target = 2 and earned from habit_xp_weeks where user_id = '22222222-2222-2222-2222-222222222222' and week_start = (select ws from t_w) + 7), 'week: a new choice applies from the following week');
 -- maximum XP for any one week (the weeks above)
 reset role;
+select t_clock_reset();
 select t_ok((select max(t) from (select habit_week_start(local_date) w, sum(xp) t from habit_xp_awards where user_id = '22222222-2222-2222-2222-222222222222' group by 1) a) <= 735, 'week: habit XP never exceeds 735 in a week');
 select t_ok((select max(n) from (select local_date, count(*) n from habit_xp_awards group by user_id, local_date) a) <= 3, 'cap: no account has more than 3 rewards on any date');
 set role authenticated;
@@ -246,5 +268,48 @@ reset role;
 select t_ok(((select s from t_state)->>'total')::int = t_total('22222222-2222-2222-2222-222222222222'), 'state: total equals the ledger');
 select t_ok(((select s from t_state)->'week'->>'goal')::uuid = 'b0000008-0000-0000-0000-000000000000', 'state: this week''s goal is the chosen one');
 select t_ok((select bool_and(policy = 1) from habit_xp_awards) and (select bool_and(policy = 1 and bonus = 45) from habit_xp_weeks), 'grants record the policy and amount they were given with');
+
+-- ================= 7. back-dating earns for 7 days (log_max - 6 to log_max); undoing always takes XP back =================
+reset role;
+insert into auth.users (id, email, email_confirmed_at) values ('77777777-7777-7777-7777-777777777777', 'window@example.test', now());
+select habit_enroll_tester('window@example.test');
+insert into habit_settings (user_id, time_zone) values ('77777777-7777-7777-7777-777777777777', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date, reminder_days, sort_order) values
+  ('f7000001-0000-0000-0000-000000000000', '77777777-7777-7777-7777-777777777777', 'W1', 'binary', 'daily', t_today() - 30, null, 1),
+  ('f7000002-0000-0000-0000-000000000000', '77777777-7777-7777-7777-777777777777', 'W2', 'binary', 'daily', t_today() - 30, null, 2),
+  ('f7000003-0000-0000-0000-000000000000', '77777777-7777-7777-7777-777777777777', 'W3', 'binary', 'weekly', t_today() - 30, 127, 3);
+insert into habit_revisions select id, user_id, start_date, 1, 127 from habits where user_id = '77777777-7777-7777-7777-777777777777';
+create temp table t_old as select habit_week_start(t_today() - 16) as ws;    -- a week that ended 10 or more days ago
+grant select on t_old to authenticated;
+set role authenticated;
+select as_user('77777777-7777-7777-7777-777777777777');
+select habit_set_done('f7000001-0000-0000-0000-000000000000', t_today() - 7, true);
+select t_ok((select value from habit_entries where habit_id = 'f7000001-0000-0000-0000-000000000000' and local_date = t_today() - 7) = 1
+  and t_day('77777777-7777-7777-7777-777777777777', t_today() - 7) = 0, 'window: a check-in dated log_max - 7 is saved but earns no XP');
+select habit_set_done('f7000001-0000-0000-0000-000000000000', t_today() - 6, true);
+select t_ok(t_day('77777777-7777-7777-7777-777777777777', t_today() - 6) = 35, 'window: a check-in dated log_max - 6 earns 35');
+select habit_set_done('f7000002-0000-0000-0000-000000000000', t_today() - 2, true);
+select t_ok(t_day('77777777-7777-7777-7777-777777777777', t_today() - 2) = 35, 'window: a check-in two days back earns 35');
+-- 8 days pass (the habit's start, schedule, check-in and award move 8 days back): the award now sits 10 days back
+reset role;
+set session_replication_role = replica;
+update habits set start_date = start_date - 8 where id = 'f7000002-0000-0000-0000-000000000000';
+update habit_revisions set effective_from = effective_from - 8 where habit_id = 'f7000002-0000-0000-0000-000000000000';
+update habit_entries set local_date = local_date - 8 where habit_id = 'f7000002-0000-0000-0000-000000000000';
+update habit_xp_awards set local_date = local_date - 8 where habit_id = 'f7000002-0000-0000-0000-000000000000';
+set session_replication_role = origin;
+set role authenticated;
+select as_user('77777777-7777-7777-7777-777777777777');
+select habit_set_done('f7000002-0000-0000-0000-000000000000', t_today() - 10, false);
+select t_ok(not exists (select 1 from habit_xp_awards where habit_id = 'f7000002-0000-0000-0000-000000000000'), 'window: unchecking a check-in whose XP was earned 10 days back still takes the XP back');
+-- weekly bonus: a back-dated session in a week that ended 10+ days ago earns none; this week's does
+select habit_set_done('f7000003-0000-0000-0000-000000000000', (select ws from t_old) + 2, true);
+select t_ok((select value from habit_entries where habit_id = 'f7000003-0000-0000-0000-000000000000' and local_date = (select ws from t_old) + 2) = 1
+  and not exists (select 1 from habit_xp_weeks where user_id = '77777777-7777-7777-7777-777777777777' and week_start = (select ws from t_old) and earned),
+  'window: a back-dated session in a week that ended 10 or more days ago earns no weekly bonus');
+select habit_set_done('f7000003-0000-0000-0000-000000000000', t_today(), true);
+reset role;
+select t_ok((select earned and bonus = 45 from habit_xp_weeks where user_id = '77777777-7777-7777-7777-777777777777' and week_start = habit_week_start(t_today())),
+  'window: a session this week earns the weekly bonus (target 1)');
 
 select (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;
