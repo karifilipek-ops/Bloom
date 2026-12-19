@@ -192,7 +192,9 @@ body.habits .hb-ctrl.hb-busy button, body.habits button.hb-busy[data-act="sessio
 .hb-remind { background: var(--hb-sel); border-radius: var(--hb-r); padding: 16px 18px; display: grid; gap: 12px; border: 1px solid var(--hb-line); }
 .hb-switchrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
 .hb-switchrow label, .hb-switchrow .hb-label { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-.hb-switch { position: relative; width: 72px; height: 48px; flex: none; border-radius: 24px; border: 7px solid transparent; background: #B2ADC4; background-clip: padding-box; padding: 0; }
+.hb-switch { position: relative; width: 68px; height: 44px; flex: none; border-radius: 22px; border: 5px solid transparent; background: #B2ADC4; background-clip: padding-box; padding: 0; }
+/* a 72x48 hit area around the switch without changing how big it looks (H9) */
+.hb-switch::before { content: ""; position: absolute; top: -7px; right: -7px; bottom: -7px; left: -7px; }
 .hb-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #F8F7F3; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .hb-switch[aria-checked="true"] { background: var(--hb-primary); }
 .hb-switch[aria-checked="true"]::after { transform: translateX(24px); }

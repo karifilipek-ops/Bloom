@@ -98,6 +98,16 @@ async function targets(p) {
       // a visually hidden native input is tapped through its label
       if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) continue; box = lb.getBoundingClientRect(); }
       if (box.width === 0 && box.height === 0) continue;
+      // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing)
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pe);
+        if (ps.content === "none" || ps.position !== "absolute" || ps.pointerEvents === "none") continue;
+        const ox = box.left + parseFloat(cs.borderLeftWidth), oy = box.top + parseFloat(cs.borderTopWidth);
+        const pw = parseFloat(ps.width), ph = parseFloat(ps.height), l = ox + parseFloat(ps.left), t = oy + parseFloat(ps.top);
+        if (!(pw > 0 && ph > 0) || isNaN(l) || isNaN(t)) continue;
+        const L0 = Math.min(box.left, l), T0 = Math.min(box.top, t), R0 = Math.max(box.right, l + pw), B0 = Math.max(box.bottom, t + ph);
+        box = { left: L0, top: T0, right: R0, bottom: B0, width: R0 - L0, height: B0 - T0 };
+      }
       const w = Math.round(box.width * 10) / 10, h = Math.round(box.height * 10) / 10;
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
@@ -155,6 +165,17 @@ const VIEWS = [
     await m.ctx.close();
   }
   for (const g of KNOWN_GAPS) ok(observed.has(g.check + "|" + g.selector), "known gap still fails somewhere (else take it off KNOWN_GAPS): " + g.check + " " + g.selector + " -> " + g.fixedOn);
+
+  {
+    // the reminder switch's 48 px hit area: a tap 1 px outside what is drawn still reaches it
+    const m = await open(b, { width: 390, pushReady: true, pushEnabled: true, qs: "?view=edit&habit=h2", wait: ".hb-switch" }); const p = m.page;
+    await p.evaluate(() => document.querySelector(".hb-switch").scrollIntoView({ block: "center" }));
+    const r = await p.evaluate(() => { const el = document.querySelector(".hb-switch"), b = el.getBoundingClientRect(), cy = b.top + b.height / 2, cx = b.left + b.width / 2;
+      const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+      return { size: b.width + "x" + b.height, above: hit(cx, b.top - 1), below: hit(cx, b.bottom + 1), left: hit(b.left - 1, cy), right: hit(b.right + 1, cy) }; });
+    ok(r.size === "68x44" && r.above && r.below && r.left && r.right, "the reminder switch looks 68x44 and a tap just outside it still lands on it " + JSON.stringify(r));
+    await m.ctx.close();
+  }
 
   console.log("2. The date line at 360 on Wednesday, September 30");
   {
