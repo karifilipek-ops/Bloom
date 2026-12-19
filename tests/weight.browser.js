@@ -496,6 +496,103 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("11. Predictions from the last weigh-in (W3): a 5-day gap, values and dates against the model; chart summaries");
+  // a steady -2 lb/week series, one weigh-in a day, the last one 5 days ago (rate ready, not stale)
+  const TR = require("../assets/js/trend.js"), LBK = TR.KG_PER_LB, GAP = 5;
+  const gapRows = () => { const r = []; for (let k = 40; k >= GAP; k--) r.push({ id: "g" + k, user_id: "U", logged_on: day(k), weight: +(200 + 2 * (k - GAP) / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() }); return r; };
+  const model = TR.compute(gapRows().map((r) => ({ date: r.logged_on, kg: r.weight * LBK })), { today: day(0) });
+  const trendLb = model.trend / LBK, perDayLb = model.weeklyRate / 7 / LBK;
+  const gapSeed = (goal) => () => { const s = SEEDS.empty(); s.weight_log = gapRows(); if (goal) Object.assign(s.profiles[0], goal); return s; };
+  const num = (t) => parseFloat(String(t).replace(/[^0-9.\-]/g, ""));
+  const lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const pageLab = (p, iso) => p.evaluate((d) => window.BMProfile.day(new Date(d + "T12:00:00"), false), iso);   // the page's dayLabel
+  const isoPlus = (iso, k) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const predRows = (p) => p.$$eval(".wt-predlist li", (li) => li.map((x) => ({ name: (x.querySelector("span") || x).firstChild.textContent.trim(), v: (x.querySelector("span b") || {}).textContent || "",
+    when: x.querySelector(".wt-predwhen") ? x.querySelector(".wt-predwhen").firstChild.textContent.trim() : null, date: x.querySelector(".wt-predwhen small") ? x.querySelector(".wt-predwhen small").textContent.trim() : null })));
+  ok(model.daysSince === GAP && !model.stale && model.weeklyRate != null && Math.abs(model.weeklyRate / LBK + 2) < 0.3, "the 5-day-gap seed: daysSince 5, not stale, about -2 lb/week (" + (model.weeklyRate / LBK).toFixed(2) + ")");
+  await step(async () => {
+    const m = await member(b, { seed: gapSeed(null), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), r7 = rows.find((r) => r.name === "In 7 days"), r30 = rows.find((r) => r.name === "In 30 days");
+    const w7 = trendLb + perDayLb * (GAP + 7), w30 = trendLb + perDayLb * (GAP + 30);
+    ok(r7 && Math.abs(num(r7.v) - w7) < 0.051, "no goal: 'In 7 days' = trend + perDay × (5 + 7) = " + w7.toFixed(2) + " (shown " + (r7 && r7.v) + ")");
+    ok(r30 && Math.abs(num(r30.v) - w30) < 0.051, "no goal: 'In 30 days' = trend + perDay × (5 + 30) = " + w30.toFixed(2) + " (shown " + (r30 && r30.v) + ")");
+    const chips = await p.$$eval("#wt-proj .wc-chipw", (e) => e.map((x) => x.textContent.trim()));
+    ok(r7 && chips[0] === r7.v.trim() && r30 && chips[1] === r30.v.trim(), "the chart's 7d and 30d chips say the list's values (" + JSON.stringify(chips) + ")");
+    // the summaries: unit, first and last trend values, direction, latest weigh-in
+    const tl = await p.getAttribute("#wt-chart svg", "aria-label"), real = model.days.filter((d) => !d.held).slice(-30);
+    const f = (real[0].filtered / LBK).toFixed(1), t = (model.trend / LBK).toFixed(1), dn = (Math.round(+t * 10) - Math.round(+f * 10)) / 10;
+    ok(dn < 0 && tl === "Weight trend, last 30 days: " + f + " to " + t + " lb, down " + Math.abs(dn).toFixed(1) + " lb. Latest weigh-in " + (model.latest.kg / LBK).toFixed(1) + " lb on " + lab(model.lastDate) + ".", "member Weight tab: the trend chart's label ('" + tl + "')");
+    const pl = await p.getAttribute("#wt-proj svg", "aria-label");
+    ok(r7 && r30 && pl === "At −" + Math.abs(model.weeklyRate / LBK).toFixed(1) + " lb a week: " + r7.v.trim() + " in 7 days, " + r30.v.trim() + " in 30 days.", "member Weight tab: the predictions chart's label ('" + pl + "')");
+    ok(!m.errors.length, "5-day gap, no goal: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a lose goal 6 lb below the trend, started 6 lb above it: milestones every 2.5 lb, the goal row shown
+    const target = Math.round((trendLb - 6) * 10) / 10, start = Math.round((trendLb + 6) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: start, milestone_step: null }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), goal = rows.find((r) => r.name === "Your goal"), mdays = Math.round((target - trendLb) / perDayLb), gl = await pageLab(p, isoPlus(model.lastDate, mdays));
+    ok(goal && goal.date === gl, "lose goal: the goal's date = last weigh-in + round((target − trend) / perDay) = " + gl + " (shown " + (goal && goal.date) + "; rows " + JSON.stringify(rows) + ")");
+    ok(goal && goal.when === (mdays - GAP) + " days", "lose goal: its 'N days' = that minus 5 = " + (mdays - GAP) + " (shown " + (goal && goal.when) + ")");
+    // the next milestone (trend − 1, crossed by the model before today) has no row: never 0 or negative days
+    ok(!rows.some((r) => r.name === "Next milestone"), "lose goal: the milestone the model passed before today has no row (" + JSON.stringify(rows) + ")");
+    const head = await p.textContent(".wt-predhead").catch(() => "");
+    const wantHead = await p.evaluate(([v, d]) => { const C = window.BM_WEIGHT_COPY; return C.predictHead(v, C.howLong(d)); }, [goal ? goal.v.trim() : "", mdays - GAP]);
+    ok(head === wantHead, "lose goal: the headline counts the same days ('" + head + "', want '" + wantHead + "')");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // milestones every 4 lb from 0.5 lb above the trend: the next one (3.5 lb below the trend) is ahead of today
+    const target = Math.round((trendLb - 12) * 10) / 10, start = Math.round((trendLb + 0.5) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: start, milestone_step: 4 }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), next = rows.find((r) => r.name === "Next milestone"), nd = Math.round((start - 4 - trendLb) / perDayLb);
+    const nl = await pageLab(p, isoPlus(model.lastDate, nd));
+    ok(next && Math.abs(num(next.v) - (start - 4)) < 0.01 && next.when === (nd - GAP) + " days" && next.date === nl, "next milestone " + (start - 4).toFixed(1) + ": " + (nd - GAP) + " days, " + nl + " (shown " + JSON.stringify(next) + ")");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the model crossed the target before today (0.5 lb below the trend, about 2 days after the last weigh-in)
+    const target = Math.round((trendLb - 0.5) * 10) / 10;
+    const m = await member(b, { seed: gapSeed({ goal_mode: "lose", weight_goal: target, goal_start: Math.round((trendLb + 6) * 10) / 10, milestone_step: null }), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const rows = await predRows(p), bad = rows.filter((r) => r.when != null && !(parseInt(r.when, 10) >= 1));
+    const head = await p.locator(".wt-predhead").count() ? await p.textContent(".wt-predhead") : "";
+    ok(!bad.length && !/\bin (0|-\d+|−\d+) days?\b/.test(head), "target 0.5 lb below the trend: no row (or headline) with 0 or negative days (" + JSON.stringify(rows) + ", '" + head + "')");
+    ok(!m.errors.length, "crossing before today: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the landing: the example's label says it is an example, with the unit, both ends and the direction
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const l = await p.getAttribute("#wt-chart svg", "aria-label"), now = num(await p.textContent(".wt-statrow .wt-st b"));
+    const g = /^Example\b.*Weight trend, last (\d+) days: ([\d.,]+) to ([\d.,]+) lb, (down|up) ([\d.]+) lb\. Latest weigh-in [\d.,]+ lb on \w{3} \d{1,2}\.$/.exec(l || "");
+    ok(g && Math.abs(num(g[3]) - now) < 0.051 && Math.abs(Math.abs(num(g[3]) - num(g[2])) - num(g[5])) < 0.051 && (g[4] === "down") === (num(g[3]) < num(g[2])), "landing: the example chart's label ('" + l + "')");
+    ok(!(await p.locator("#tracker a[href='#wt-logbook']").count()), "landing: no logbook to link to");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // signed out with weigh-ins on this device: the label, and 'See all weigh-ins' jumps to the logbook
+    const loc = []; for (let k = 20; k >= 1; k--) loc.push(lw(k, +(190 - k * 0.2).toFixed(1)));
+    const m = await member(b, { signedIn: false, local: loc, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const mm = TR.compute(loc.map((e) => ({ date: e.date, kg: e.weight * LBK })), { today: day(0) }), real = mm.days.filter((d) => !d.held);
+    const f = (real[0].filtered / LBK).toFixed(1), t = (mm.trend / LBK).toFixed(1), dv = (Math.round(+t * 10) - Math.round(+f * 10)) / 10;
+    const want = "Weight trend, last " + real.length + " days: " + f + " to " + t + " lb, " + (dv > 0 ? "up " : "down ") + Math.abs(dv).toFixed(1) + " lb. Latest weigh-in " + (mm.latest.kg / LBK).toFixed(1) + " lb on " + lab(mm.lastDate) + ".";
+    const l = await p.getAttribute("#wt-chart svg", "aria-label");
+    ok(l === want, "local view: the trend chart's label ('" + l + "', want '" + want + "')");
+    const a = p.locator(".wt-trend a[href='#wt-logbook']");
+    ok(await a.count() === 1 && (await a.textContent()).trim() === "See all weigh-ins" && await p.locator("#wt-logbook.wt-logbook").count() === 1, "local view: 'See all weigh-ins' next to the chart, pointing at the logbook");
+    await a.click(); await sleep(600);
+    const top = await p.evaluate(() => document.querySelector("#wt-logbook").getBoundingClientRect().top);
+    ok(Math.abs(top) < 60 && /#wt-logbook$/.test(p.url()), "local view: the link jumps to the logbook (top " + Math.round(top) + " px)");
+    ok(!m.errors.length, "local view: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

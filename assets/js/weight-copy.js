@@ -288,6 +288,18 @@ window.BM_WEIGHT_COPY = {
   predictNote: "Days to get there at your current pace. An estimate, not a promise.",
   predictNoteNoGoal: "Where your trend would be at your current pace. An estimate, not a promise. Set a goal to see milestones.",
 
+  // the charts' text alternatives (aria-label), and the link from the local chart to the logbook
+  // W3 (plan wording, A8)
+  chartSummary: function (span, from, to, u, change, latest, latestDay) {
+    return "Weight trend, last " + span + (span === 1 ? " day" : " days") + ": " + from + " to " + to + " " + u + ", " + change + ". Latest weigh-in " + latest + " on " + latestDay + ".";
+  },
+  // W3 (plan wording, A8)
+  predictSummary: function (rate, in7, in30) { return "At " + rate + " a week: " + in7 + " in 7 days, " + in30 + " in 30 days."; },
+  // W3 (plan wording, A8)
+  seeAllWeighins: "See all weigh-ins",
+  // NEW: waits for Tony's OK (W3)
+  exampleSummary: function (s) { return "Example chart, not your data. " + s; },
+
   // export
   exportCsv: "Export CSV",
   exportEmpty: "Nothing to export yet.",

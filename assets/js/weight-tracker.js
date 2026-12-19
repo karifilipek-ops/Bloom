@@ -367,9 +367,17 @@
       '<p class="wt-legend"><span class="wt-li"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '</span><span class="wt-li"><span class="wt-l-branch"></span>' + esc(C.legendDaily) +
       '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
       '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
-      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div></section>";
+      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div>" +
+      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</section>";
   }
   function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
+  // the trend chart's text alternative: the range, the first and last trend values, the direction, the latest weigh-in
+  function chartLabel(days) {
+    var from = fromKg(days[0].smoothed), to = fromKg(days[days.length - 1].smoothed), v = Math.round(to * 10) / 10 - Math.round(from * 10) / 10, u = C.units[unit];
+    var change = Math.abs(v) < 0.05 ? C.noChange : (v < 0 ? C.down : C.up) + " " + fmt(Math.abs(v)) + " " + u;
+    var s = C.chartSummary(Math.min(+ui.range || days.length, days.length), fmt(from), fmt(to), u, change, fmtW(fromKg(res.latest.kg)), dayLabel(res.latest.date));
+    return LAND ? C.exampleSummary(s) : s;
+  }
 
   // d2. goal / next milestone
   function goalNumbers() {
@@ -469,7 +477,7 @@
   function logbookCard() {
     var list = S.entries.slice().reverse().slice(0, ui.logLimit), months = [], cur = null;
     list.forEach(function (e) { var k = e.date.slice(0, 7); if (!cur || cur.k !== k) { cur = { k: k, rows: [] }; months.push(cur); } cur.rows.push(e); });
-    var h = '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
+    var h = '<section class="pf-box wt-logbook" id="wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
     months.forEach(function (m) {
       var label = new Date(m.k + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
       h += '<h3 class="wt-month">' + esc(label) + '</h3><table class="wt-table"><thead><tr><th>' + esc(C.colDate) + "</th><th>" + esc(C.colWeighin) + "</th><th>" + esc(C.colTrend) + "</th></tr></thead><tbody>";
@@ -502,7 +510,11 @@
     if (res.stale) return h + '<p class="wt-prednote">' + esc(C.predictStale) + "</p></section>";   // no projection from old data
     if (rate == null) return h + '<p class="wt-prednote">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
     var perWeek = fromKg(rate) - fromKg(0), g = goalNumbers(), rows = [], t0 = T.dayNum(today()), head = "", away = false;
-    var daysTo = function (v) { var w = (v - trend) / perWeek; return w > 0 && w < 520 ? Math.max(1, Math.round(w * 7)) : null; };
+    // the trend and the pace are the model at the last weigh-in, ds days ago: a value d days from today is ds + d
+    // model days on from it, and a crossing on or before today is no row at all (never 0 or a negative count)
+    var ds = res.daysSince || 0, perDay = perWeek / 7;
+    var valAt = function (d) { return trend + perDay * (ds + d); };
+    var daysTo = function (v) { var m = (v - trend) / perDay; if (!(m > 0) || m / 7 >= 520) return null; var d = Math.round(m) - ds; return d >= 1 ? d : null; };
     var dateIn = function (d) { return dayLabel(T.dateStr(t0 + d), d > 300); };
     if ((g.mode === "lose" || g.mode === "gain") && g.target != null) {
       var p = progress(g, trend);
@@ -515,11 +527,11 @@
         head = gd != null ? C.predictHead(fmtW(g.target), C.howLong(gd)) : "";
       }
     } else {
-      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
+      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(valAt(d)), null]); });
     }
     // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
-    ui.proj = { perDay: perWeek / 7, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
-      marks: [7, 30].map(function (d) { return { v: trend + perWeek * d / 7, days: d, label: fmtW(trend + perWeek * d / 7) }; }) };
+    ui.proj = { perDay: perDay, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
+      marks: [7, 30].map(function (d) { return { v: valAt(d), days: d, label: fmtW(valAt(d)) }; }) };
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
     if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
@@ -543,7 +555,7 @@
       var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
       var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22, no scroll growth
       // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
         height: compact ? (LAND ? 150 : 160) : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
         unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
@@ -551,7 +563,7 @@
     if (pj && res && ui.proj) {
       var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
       var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
-      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
+      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictSummary(signedNum(res.weeklyRate) + " " + C.units[unit], ui.proj.marks[0].label, ui.proj.marks[1].label),
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
         future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
           endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));

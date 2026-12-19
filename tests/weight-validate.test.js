@@ -132,9 +132,14 @@ console.log("7. Every weight and goal input takes a decimal comma: text inputs r
     "plausibility words (plan wording)");
 }
 
-console.log("W3. No dead prediction tabs");
+console.log("W3. The charts' summaries (plan wording) and no dead prediction tabs");
 {
   const read = (f) => fs.readFileSync(path.join(__dirname, "..", "assets", f), "utf8");
+  const win = {}; new Function("window", read("js/weight-copy.js"))(win);
+  const C = win.BM_WEIGHT_COPY;
+  ok(C.chartSummary(30, "207.1", "205.0", "lb", "down 2.1 lb", "205.6 lb", "Dec 18") === "Weight trend, last 30 days: 207.1 to 205.0 lb, down 2.1 lb. Latest weigh-in 205.6 lb on Dec 18.", "chartSummary: the plan's example");
+  ok(C.predictSummary("−0.6 lb", "204.4 lb", "202.4 lb") === "At −0.6 lb a week: 204.4 lb in 7 days, 202.4 lb in 30 days.", "predictSummary: the plan's example");
+  ok(C.seeAllWeighins === "See all weigh-ins" && /^Example\b/.test(C.exampleSummary("x")), "'See all weigh-ins', and the example's summary starts with 'Example'");
   // the predictions box once had Current / Overall tabs; no markup renders them, so neither the CSS nor a handler stays
   const css = fs.readdirSync(path.join(__dirname, "..", "assets", "css")).map((f) => read("css/" + f)).join("\n");
   ok(!/wt-predtabs/.test(css) && !/wt-predtabs|dataset\.pred\b/.test(read("js/weight-tracker.js")), "no .wt-predtabs rule in assets/css and no data-pred handler in weight-tracker.js");
