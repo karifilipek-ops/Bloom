@@ -314,7 +314,7 @@
       var x = days[d]; return { date: d, weight: Math.round((x.u === "kg" ? x.kg : x.kg / LB) * 10) / 10, unit: x.u };
     });
     if (!add.length) { render(); A.toast(raw && !keys.length ? C.hkBad : C.hkNone); return; }
-    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function () { A.toast(C.saveFailed); });
+    S.upsert(add).then(function () { render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); }).catch(function (e) { window.BMReport && window.BMReport("weight_import", { stage: "health", status: e && e.status }); A.toast(C.saveFailed); });
   }
 
   // c. past weigh-ins + CSV import
@@ -568,7 +568,7 @@
       if (hasNote && S.mode === "account" && !S.settings.notes_notice_seen) { ui.notice = true; S.saveSettings({ notes_notice_seen: true }).catch(function () {}); }
       render(); if (av) av.happy();
       A.toast(existed ? C.updated : C.saved);
-    }).catch(function () { btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, C.saveFailed); });
+    }).catch(function (e) { window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code }); btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, C.saveFailed); });
   }
   function savePast(form) {
     var list = [];
@@ -578,7 +578,7 @@
     });
     if (!list.length) return;
     S.upsert(list).then(function () { ui.pastRows = 3; ui.pastOpen = false; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); })
-      .catch(function () { A.toast(C.saveFailed); });
+      .catch(function (e) { window.BMReport && window.BMReport("weight_save", { stage: "past", status: e && e.status }); A.toast(C.saveFailed); });
   }
   function saveGoal(form) {
     var mode = ui.formMode || lockedMode() || goalNumbers().mode || "lose", trend = Math.round(fromKg(res.trend) * 10) / 10;
@@ -768,7 +768,7 @@
     if (act === "import") {
       var list = importEntries();
       list.forEach(function (x) { var old = S.find(x.date); if (old) { x.note = old.note; x.tags = old.tags; } });
-      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function () { A.toast(C.saveFailed); });
+      S.upsert(list).then(function () { ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); }).catch(function (e) { window.BMReport && window.BMReport("weight_import", { stage: "import", status: e && e.status }); A.toast(C.saveFailed); });
     }
     if (act === "goal-edit") { ui.goalEdit = true; ui.formMode = null; render(); }
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
@@ -778,7 +778,7 @@
     if (act === "del") { ui.confirmDel = b.dataset.date; render(); }
     if (act === "del-no") { ui.confirmDel = null; render(); }
 
-    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function () { b.disabled = false; A.toast(C.saveFailed); }); }
+    if (act === "del-yes") { b.disabled = true; S.remove(b.dataset.date).then(function () { ui.confirmDel = null; ui.openRow = null; render(); A.toast(C.deleted); }).catch(function (e) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: e && e.status }); b.disabled = false; A.toast(C.saveFailed); }); }
     if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });

@@ -22,3 +22,5 @@ export function projectConfig(env = process.env) {
 }
 
 export function photosLive(env = process.env) { return env.PHOTOS_LIVE === "1"; }
+
+export const PROJECT_ENV_NAMES = NAMES;

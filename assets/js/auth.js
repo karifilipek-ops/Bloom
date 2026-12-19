@@ -133,7 +133,7 @@
     sbP = new Promise(function (res, rej) {
       if (window.supabase && window.supabase.createClient) return res();
       var s = document.createElement("script");
-      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; rej(new Error("Couldn't load sign-in")); };
+      s.src = LIB; s.onload = res; s.onerror = function () { sbP = null; window.BMReport && window.BMReport("auth_library", { stage: "load" }); rej(new Error("Couldn't load sign-in")); };
       document.head.appendChild(s);
     }).then(function () {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -276,6 +276,7 @@
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
+      window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
       sent.forEach(function (id) { failed[id] = true; });
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
@@ -922,12 +923,13 @@
 
   // Load Supabase now only if it has something to do.
   function keptNote() { return queue().length ? " Your result is still saved on this device." : ""; }
-  function signInFailed(msg) { signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
+  function signInFailed(msg) { window.BMReport && window.BMReport("auth_oauth", { stage: "exchange" }); signingIn = false; toast(msg); refreshCards(); emit("bm:auth-change", {}); }
   if (oauth && oauth.code) {
     client().then(function (c) { return c.auth.exchangeCodeForSession(oauth.code); }).then(function (r) {
       if (r.error) signInFailed("Sign-in didn't finish." + keptNote());
     }).catch(function () { signInFailed("Sign-in didn't finish." + keptNote()); });
   } else if (oauth && oauth.error) {
+    window.BMReport && window.BMReport("auth_oauth", { stage: "provider" });
     toast("Sign-in was cancelled." + keptNote());
   }
   // The calculator page's own script runs after this file may have loaded, so wait for it before refilling the form.

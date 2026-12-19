@@ -45,7 +45,8 @@
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
     "/creatine-calculator/": "creatine",
-    "/how-long-should-i-diet-calculator/": "diet_length"
+    "/how-long-should-i-diet-calculator/": "diet_length",
+    "/fiber-calculator/": "fiber"
   };
   var page = path.replace(/index\.html$/, "");
   if (page.slice(-1) !== "/") page += "/";
@@ -77,6 +78,7 @@
   var s = document.createElement("script");
   s.async = true;
   s.src = "/ingest/static/array.js";
+  s.onerror = function () {};   // optional (content blockers stop it): monitor.js skips loads with their own handler, so no report
   s.onload = function () {
     if (stopped || !window.posthog || !window.posthog.init) return;
     window.posthog.init(KEY, {
