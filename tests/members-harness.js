@@ -401,6 +401,9 @@ function standIn(o = {}) {
       if (!HL.isDate(a.p_before) || HL.isoDow(a.p_before) !== 1) raise("22023", "p_before must be a Monday");
       return lifetimeStats(who, a.p_before, cx.today);
     } },
+    // F5 (Photos): the photos page asks for the caller's usage once its list loads. This stand-in keeps no photos, so it
+    // answers none used, with the limits tests/fake-supabase.js uses (P6's Settings row opens /progress-photos/).
+    photo_usage: { open: true, run: () => ({ sessions: 0, files: 0, bytes: 0, limits: { sessions: 1100, files: 10000, bytes: 5368709120 } }) },
   };
   const caller = (h) => { const tok = String(h["authorization"] || "").replace(/^Bearer /, "").split("."); try { return JSON.parse(Buffer.from(tok[1], "base64url").toString()).sub || null; } catch (e) { return null; } };
   // req: { method, url, headers, body (string or null) } -> what route.fulfill takes
