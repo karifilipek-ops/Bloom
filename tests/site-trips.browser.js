@@ -97,18 +97,19 @@ async function memberCalc(page, label, p) {
 
 // Signed out: the live site's address, answered from BASE. At most 4 requests at a time: a burst of parallel requests
 // from the test runner can overflow the static server's small listen queue and wait about a second for a retry, which
-// is the test rig, not the page, and would skew the timing checks.
+// is the test rig, not the page, and would skew the timing checks. Pages, scripts and stylesheets go to the front of
+// the line, as a browser would put them, so the arriving page's <head> isn't kept waiting behind the page it left.
 async function plainContext(browser, o) {
   const phone = o.width <= 500;
   const ctx = await browser.newContext(phone ? { viewport: { width: o.width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, reducedMotion: o.reduced ? "reduce" : "no-preference" }
     : { viewport: { width: o.width, height: 900 }, deviceScaleFactor: 1, reducedMotion: o.reduced ? "reduce" : "no-preference" });
   let busy = 0; const queue = [];
-  const take = () => new Promise((go) => { if (busy < 4) { busy++; go(); } else queue.push(go); });
+  const take = (first) => new Promise((go) => { if (busy < 4) { busy++; go(); } else if (first) queue.unshift(go); else queue.push(go); });
   const give = () => { const next = queue.shift(); if (next) next(); else busy--; };
   await ctx.route(LIVE + "/**", async (route) => {
     const u = new URL(route.request().url());
     if (u.pathname.startsWith("/ingest/")) return route.fulfill({ contentType: "application/javascript", body: POSTHOG });
-    await take();
+    await take(["document", "script", "stylesheet"].includes(route.request().resourceType()));
     try { await route.fulfill({ response: await route.fetch({ url: BASE + u.pathname + u.search }) }); }
     catch (e) { await route.abort().catch(() => {}); }
     finally { give(); }
