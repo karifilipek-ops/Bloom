@@ -186,7 +186,8 @@ function habitsAccessCases() {
     } finally { asPg(["dropdb", T2]); }
   });
   // (2) the access matrix, grants and fixed checks, on the production build and on the staging build
-  [["production", shapes.production() + MIG], ["staging", STAGING]].forEach(([build, schema]) => {
+  // one pass of the migrations each (a second pass would re-close and re-grant, hiding a missing closing block)
+  [["production", shapes.production()], ["staging", STAGING]].forEach(([build, schema]) => {
     const A = DB + "_ac_" + build;
     asPg(["createdb", A]);
     try {
