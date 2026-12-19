@@ -832,7 +832,7 @@
   var REWARDS = [
     // [kind, name, how often, policy amount, message, where to do it, link text]
     ["weight", "Log your weight", "Once a day", "weight_xp", "Weight logged", "/trending-weight-tracker/", "Log it"],
-    ["measure", "Record a body measurement", "Once a month (waist, chest, arms…)", "measure_xp", "Measurement recorded", "/body-measurements/", "Log one"],
+    ["measure", "Record a body measurement", "Once a month (waist, chest, arms…)", "measure_xp", "Measurement recorded", "/profile/?open=measurements", "Log one"],
     ["profile", "Create a profile", "Once", "profile_xp", "Profile created", "/profile/", "Open"],
     ["first_result", "Save your first calculator result", "Once", "result_xp", "First result saved", "/", "Pick one"]
   ];

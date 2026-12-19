@@ -36,6 +36,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save, as on the live site. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
+
 Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
 
 ## Running the tests

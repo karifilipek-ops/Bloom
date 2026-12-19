@@ -1015,6 +1015,65 @@ function contrast(fg, bg) {
     }
   }
 
+  console.log("18. The Undo bar: contrast and size");
+  for (const w of [360, 390, 1280]) {
+    const m = await open(b, { width: w }); const p = m.page;
+    await row(p, "Take creatine").locator(".hb-check").click();
+    await p.waitForSelector(".mb-hbundo button", { timeout: 3000 });
+    const st = await p.evaluate(() => { const u = document.querySelector(".mb-hbundo button"), cs = getComputedStyle(u); return { fg: cs.color, bg: cs.backgroundColor, h: u.getBoundingClientRect().height }; });
+    const cr = contrast(st.fg, st.bg);
+    ok(cr >= 4.5 && st.h >= 48, w + " px: Undo is " + st.fg + " on " + st.bg + " (" + cr.toFixed(2) + ":1), " + st.h + " px tall");
+    if (w === 390) {
+      await p.addScriptTag({ content: fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8") });
+      const v = await p.evaluate(() => window.axe.run(document, { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on Today with the Undo bar visible" + (v.length ? " (" + v.join(", ") + ")" : ""));
+    }
+    await m.ctx.close();
+  }
+
+  console.log("19. Saving controls that can still be tapped keep full contrast");
+  {
+    const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+    // the effective opacity of an element: its own times every ancestor's
+    const look = (loc) => loc.evaluate((e) => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; return { o, busy: !!e.closest(".hb-busy"), pe: getComputedStyle(e).pointerEvents, cur: getComputedStyle(e).cursor }; });
+    const axeOn = (p, sel) => p.evaluate((s) => window.axe.run(document.querySelector(s), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ") + ": " + n.failureSummary.replace(/\s+/g, " ")))), sel);
+    for (const w of [390, 1280]) {
+      const m = await open(b, { width: w }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000); m.setLatency("habit_add_amount", 4000);
+      await tapIn(p, row(p, "Take creatine").locator(".hb-check"));
+      await tapIn(p, row(p, "Steps").locator(".hb-plus"));
+      await p.waitForSelector('[data-row^="h1|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      await p.waitForSelector('[data-row^="h3|"] .hb-ctrl.hb-busy', { timeout: 2000 });
+      for (const [name, sel] of [["Take creatine", ".hb-check"], ["Steps", ".hb-plus"]]) {
+        const st = await look(row(p, name).locator(sel));
+        ok(st.busy && st.pe !== "none" && st.o === 1, w + " px: " + name + " while saving is still tappable at full opacity (busy " + st.busy + ", pointer-events " + st.pe + ", opacity " + st.o + ")");
+        ok(st.cur === "progress", w + " px: " + name + " while saving shows the progress cursor (cursor " + st.cur + ")");
+      }
+      const v = await axeOn(p, '[data-row^="h3|"]'), v1 = await axeOn(p, '[data-row^="h1|"]');
+      ok(!v.length && !v1.length, w + " px: axe finds no color-contrast issue on the saving rows" + (v.length || v1.length ? " (" + v.concat(v1).join(" | ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, w + " px saving contrast");
+      await m.ctx.close();
+    }
+    {
+      // a weekly goal's Log a session button, also tappable while saving
+      const m = await open(b, { weekly: true, qs: "?view=habit&habit=h5", wait: "[data-act=session]" }); const p = m.page;
+      await p.addScriptTag({ content: axeSrc });
+      m.setLatency("habit_set_done", 4000);
+      await tapIn(p, p.locator("[data-act=session]").first());
+      await p.waitForSelector("[data-act=session].hb-busy", { timeout: 2000 });
+      const st = await look(p.locator("[data-act=session]").first());
+      ok(st.pe !== "none" && st.o === 1, "weekly Log a session while saving is tappable at full opacity (pointer-events " + st.pe + ", opacity " + st.o + ")");
+      ok(st.cur === "progress", "weekly Log a session while saving shows the progress cursor (cursor " + st.cur + ")");
+      const v = await p.evaluate(() => window.axe.run(document.querySelector("[data-act=session]"), { runOnly: { type: "rule", values: ["color-contrast"] } }).then((r) => r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(" ")))));
+      ok(!v.length, "axe: no color-contrast issue on the saving session button" + (v.length ? " (" + v.join(", ") + ")" : ""));
+      await settle(m, 4500);
+      noErrors(m, "weekly session saving contrast");
+      await m.ctx.close();
+    }
+  }
+
   console.log("H8. Offline and back online");
   {
     // a check-off tapped offline fails on its row with Retry; back online the row says so (nothing is resent by

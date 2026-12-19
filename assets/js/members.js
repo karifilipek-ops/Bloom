@@ -5,8 +5,8 @@
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
-  // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
-  // are looked up when used, not now
+  // loaded early (the member pages link it before their own scripts; home and the calculators get it from layout.js,
+  // before the first frame when the browser holds a sign-in), so the profile helpers are looked up when used, not now
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -36,7 +36,7 @@
   var SHELL = "bm.mbShell";
   function tabFor(p) {
     p = p || location.pathname;
-    return /^\/profile\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
+    return /^\/(profile|progress-photos)\//.test(p) ? "profile" : /^\/trending-weight-tracker\//.test(p) ? "weight" : /^\/habits\//.test(p) ? "habits" : p === "/" ? "calc" : null;
   }
   var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
     '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
@@ -73,7 +73,7 @@
       // pages that load this before layout.js (Habits, the directory) decide here, the same way layout.js does
       var on = window.BM_ACCOUNTS_ON, p = location.pathname;
       if (on === undefined) on = !/^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
-      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
+      if (!on || !(p === "/" || /^\/(profile|trending-weight-tracker|progress-photos|habits)\//.test(p)) || /^\/habits\/demo\//.test(p)) return;
       de.classList.add("mb-on", "mb-pre");
     }
     if (!de.classList.contains("mb-pre")) return;
@@ -139,13 +139,19 @@
   function inviteOnly(root, error, A) {
     unshell();
     root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
-      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
-      (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
+      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
+      (error ? '<button type="button" class="mb-btn" data-act="mb-reload">Try again</button>' : "") +
       '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
       (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="acct-delete" style="min-height:48px">' + INVITE_DELETE + "</button></p>") +
       '<p class="mb-foot">The calculators are free for everyone.</p></section></div>';
     var del = root.querySelector('[data-act="acct-delete"]');
     if (del) del.addEventListener("click", function () { openDelete(A || window.BMAuth); });
+    // 'Try again' reloads through one delegated listener per root (no inline handler, so it works under a strict CSP).
+    // Its own name, so a page's in-place data-act="reload" retry on the same root never reloads the page.
+    if (!root.dataset.mbReload) {
+      root.dataset.mbReload = "1";
+      root.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('[data-act="mb-reload"]')) location.reload(); });
+    }
   }
 
   var bar = null;
@@ -178,12 +184,25 @@
   function unshell() {
     var de = document.documentElement;
     de.classList.remove("mb-on", "mb-pre");
+    habitsTeaser(false);
     if (bar) { bar.remove(); bar = null; }
     document.querySelectorAll(".mb-hbtn, .mb-header").forEach(function (b) { b.remove(); });
     release(true);
     forget();
   }
+  // The Habit Tracker teaser on home is for visitors who don't have Habits: whoever gets the Habits tab doesn't see it.
+  // While they have it, it's marked data-guests, so the home filter, handoff.js and layout.js keep it hidden (accounts
+  // are on for them); unmarked, it follows the home filter again.
+  function habitsTeaser(has) {
+    var t = document.querySelector('main.home .tile[data-preview-tile="habit-tracker"]');
+    if (!t || t.hasAttribute("data-guests") === !!has) return;
+    if (has) { t.setAttribute("data-guests", ""); t.hidden = true; return; }
+    t.removeAttribute("data-guests");
+    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
+    t.hidden = f !== "all" && t.getAttribute("data-c") !== f;
+  }
   function drawTabs(tab, habits) {
+    habitsTeaser(habits);
     var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
     if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
     tabs.push(["calc", "/", "Calculators", ICON.calc]);
@@ -321,6 +340,26 @@
   }
   var sheetN = 0;
 
+  // ---------- weigh-in write errors (C27) ----------
+  // What a failed weigh-in save or delete was: "future" (the database's logged_on_future refusal), "validation" (a
+  // weight or date it refused), "auth", "consent", or "network" (connection, server, anything else). BMErrors.kind
+  // (sb-errors.js) decides first; this only narrows it for weigh-ins.
+  function errKind(e) {
+    var k = window.BMErrors ? window.BMErrors.kind(e) : "network";
+    if (k === "hint") return e && e.hint === "logged_on_future" ? "future" : "validation";
+    return k === "validation" || k === "auth" || k === "consent" ? k : "network";
+  }
+  // The words for it: the weight copy (weight-copy.js) for a refused weight or date; `fallback`, the place's own
+  // connection message, for everything else. Never the server's own text.
+  function errText(e, fallback) {
+    var C = window.BM_WEIGHT_COPY || {}, k = errKind(e);
+    if (k === "future" && C.errFuture) return C.errFuture;
+    if (k === "validation" && C.errValidation) return C.errValidation;
+    return fallback;
+  }
+  // a typed weight: BMWeightValidate.parseWeight (dot or comma) where the page loads weight-validate.js
+  function readWeight(s) { var V = window.BMWeightValidate; return V ? V.parseWeight(s) : parseFloat(s); }
+
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
   function logWeight(o) {
@@ -343,7 +382,7 @@
       (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '" placeholder="0.0"><span class="mb-u">' + unit + '</span></label><button type="button" data-step="1" aria-label="Increase">+</button></div>' +
       '<div class="mb-nl"><label for="mb-note">Note</label><small>Optional</small></div>' +
       '<input id="mb-note" class="mb-note-in" name="note" maxlength="280" autocomplete="off" placeholder="Add a note…" value="' + esc(existing ? existing.note || "" : "") + '">' +
-      '<p class="mb-err" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
+      '<p class="mb-err" id="mb-logerr" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
       (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(P.day(new Date(date + "T12:00:00"))) + ".</p>" : "") +
       '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(P.day(new Date(date + "T12:00:00"))) + " weigh-in" : "Save weigh-in") + "</button>" +
       (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del">Delete entry</button></p>' :
@@ -353,7 +392,7 @@
     if (!reduced) setTimeout(function () { w.focus({ preventScroll: true }); }, 380);
     function setUnit(u) {
       if (u === unit) return;
-      var v = parseFloat(w.value); if (v > 0) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
+      var v = readWeight(w.value); if (v > 0) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
       unit = u; f.querySelector(".mb-u").textContent = u;
       f.querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.u === u ? "true" : "false"); });
     }
@@ -368,7 +407,7 @@
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
       if (b.dataset.u) setUnit(b.dataset.u);
       if (b.dataset.step) {
-        var v = parseFloat(w.value); if (!(v > 0)) v = last ? +last.weight : unit === "kg" ? 80 : 180;
+        var v = readWeight(w.value); if (!(v > 0)) v = last ? +last.weight : unit === "kg" ? 80 : 180;
         w.value = Math.max(1, Math.round((v + 0.1 * +b.dataset.step) * 10) / 10).toFixed(1);
       }
       if (b.dataset.act === "del") {
@@ -376,16 +415,22 @@
         b.disabled = true;
         if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
         S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
-          function (e) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: e && e.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+          function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = errText(er, "That entry wasn’t deleted. Check your connection and try again."); });
       }
     });
     f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (busy) return;                                  // one write per tap
-      var v = parseFloat(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
-      if (!(v > 0 && v < 1500)) { w.focus(); err.hidden = false; err.textContent = "Enter your weight."; return; }
-      if (date > P.todayISO()) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
+      var V = window.BMWeightValidate, C = window.BM_WEIGHT_COPY || {}, today = P.todayISO();
+      var v = readWeight(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
+      function bad(msg) { w.setAttribute("aria-invalid", "true"); w.setAttribute("aria-describedby", "mb-logerr"); w.focus(); err.hidden = false; err.textContent = msg; }
+      w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby");
+      // the one weight rule (weight-validate.js, through BMAuth where that file isn't loaded): lb 44-1,499.9, kg 20-700
+      var okW = V ? V.validWeight(v, unit) : !!(o.A && o.A.okWeight && o.A.okWeight(v, unit));
+      if (!okW) return bad(!String(w.value).trim() || !C.weightRange ? "Enter your weight." : C.weightRange(unit));
+      if (date > today) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
+      if (V && !V.okDate(date, today)) { err.hidden = false; err.textContent = C.errValidation || "Pick today or an earlier day."; return; }
       if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. This weigh-in wasn’t saved; reload the page."; return; }
       busy = true; btn.disabled = true; err.hidden = true;
       var prev = S.find(date);
@@ -393,10 +438,12 @@
       S.upsert(entry).then(function (saved) {
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
-      }, function (e) {
-        window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code });
+      }, function (er) {
+        window.BMReport && window.BMReport("weight_save", { stage: "save", status: er && er.status, code: er && er.code });
         busy = false; btn.disabled = false;
-        err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
+        err.hidden = false; err.textContent = errText(er, "This weigh-in hasn’t been saved. Check your connection and try again.");
+        var k = errKind(er);
+        if (k === "future" || k === "validation") return;     // the same values would be refused again: fix, don't retry
         btn.textContent = "Try again";
         var keep = f.querySelector(".mb-keep"); if (keep) keep.textContent = "Your entry is still here while this form is open.";
       });
@@ -712,6 +759,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
   early();
 })();
