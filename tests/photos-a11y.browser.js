@@ -74,6 +74,15 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       } else ok(false, "withdraw confirm" + at + ": the page has its 'Withdraw photo consent' button");
       await ctx.close(); }
 
+    { // the consent sheet without the health paragraph (health consent current, photo consent missing)
+      const db = H.seed(Object.assign({}, PHOTOS, { dbOpts: { consent: false } }));
+      db.tables.health_consents.push({ user_id: H.UID, version: H.F.POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" });
+      const { ctx, p } = await H.open(b, Object.assign({ db }, PHOTOS, V));
+      await p.click('[data-act="add"]'); await sleep(300); await p.click('.pp-sheet [data-act="upload"]'); await sleep(600);
+      ok(await p.isVisible("dialog.pp-consent") && !(await p.$("dialog.pp-consent .pp-chealth")), "consent sheet, no health paragraph" + at + ": 'Before your first photo' is open without the health paragraph");
+      await check(p, "consent sheet, no health paragraph" + at);
+      await ctx.close(); }
+
     { // viewer, compare, menu, edit date, delete confirm, adjust, the add sheet
       const { ctx, p, errors } = await H.open(b, Object.assign({}, PHOTOS, V));
       await until(() => p.evaluate(() => { const i = document.querySelector("#photos .pp-img[src]"); return !!(i && i.complete); }), 4000);
@@ -176,7 +185,7 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       const { ctx, p } = await H.open(b, Object.assign({ db, wait: 2800 }, PHOTOS, V, { path: "/profile/" }));   // the members invite screen
       const btn = p.locator(".mb-invite [data-act=acct-delete]");
       ok((await btn.count()) === 1, "invite" + at + ": the invite screen shows with 'Delete my account and data'");
-      await check(p, "invite screen" + at, { scope: [".mb-invite"], noTargets: true });
+      await check(p, "invite screen" + at, { scope: [".mb-invite"] });
       await btn.click(); await p.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }).catch(() => {}); await sleep(400);
       ok(await p.isVisible("dialog.mb-sheet[open]"), "invite" + at + ": the delete confirm sheet opens");
       await check(p, "invite delete confirm" + at, { noTargets: true });
@@ -193,6 +202,20 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await p.click('[data-act="add"]'); await sleep(200); await p.click('[data-act="upload"]'); await sleep(200);
     await p.setInputFiles("input[data-files]", [file("fig0.jpg"), file("fig1.jpg")]); await sleep(1500);
     await noSideScroll(p, "upload sheet");
+    await ctx.close(); }
+  { const V = { viewport: { width: 320, height: 568 } };
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, V));
+    await p.click(".pp-more"); await sleep(300); await p.click('[data-act="m-adjust"]'); await sleep(400);
+    await noSideScroll(p, "adjust sheet");
+    await p.keyboard.press("Escape"); await sleep(300);
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
+    await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
+    await noSideScroll(p, "camera");
+    await ctx.close(); }
+  { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: { width: 320, height: 568 }, dbOpts: { consent: false } }));
+    await p.click('[data-act="add"]'); await sleep(300); await p.click('.pp-sheet [data-act="upload"]'); await sleep(600);
+    ok(await p.isVisible("dialog.pp-consent"), "consent sheet @320: it is open");
+    await noSideScroll(p, "consent sheet");
     await ctx.close(); }
   { const { ctx, p } = await H.open(b, { ms: MS, viewport: { width: 320, height: 568 } });
     await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
