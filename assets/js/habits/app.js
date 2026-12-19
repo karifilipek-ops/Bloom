@@ -23,7 +23,9 @@
   // copy shown by the check-off queue and the midnight rollover
   var COPY_NOT_SAVED = "Not saved. Check your connection.";
   var COPY_NEW_DAY = "It\u2019s a new day. Here\u2019s today\u2019s list.";
-  var COPY_CONFLICT = "Changed on another device. Showing the latest.";
+  var COPY_NEW_DAY_ELSEWHERE = "It\u2019s a new day.";            // (Progress, a habit's page or another day: no list to point at)
+  // a real second writer: which habit, and that the screen now shows the other device's change
+  function conflictCopy(h) { return h ? "\u201C" + h.name + "\u201D was changed on another device. This shows that change." : "Changed on another device. This shows that change."; }
   var COPY_NOT_OPEN = "You changed time zone recently. You can check this day off in a few hours.";
   var COPY_OLDER = "Older days are in Progress.";
 
@@ -840,17 +842,26 @@
         toast("Done. Today's XP is maxed (" + fmtN(next.today.max) + " / " + fmtN(next.today.max) + ").");
       return;
     }
-    var gain = next.total - prev.total, wk = 0, label = "";
+    toast(xpGainText(prev, next));
+  }
+  // What a gain was made of: the habits' part ("+70 XP" for two), each reward that became earned with its own amount
+  // ("+10 XP · Weight logged"), then the weekly bonus. Parts are joined with ", ".
+  function xpGainText(prev, next) {
+    var gain = next.total - prev.total, wk = 0, parts = [], rw = [];
     if (prev.week && next.week && prev.week.start === next.week.start && !prev.week.earned && next.week.earned) wk = next.week.bonus;
-    var pr = prev.rewards || {}, nr = next.rewards || {};
-    REWARDS.forEach(function (r) {                    // a reward that became earned names the gain ("Weight logged")
+    var pr = prev.rewards || {}, nr = next.rewards || {}, rwXp = 0;
+    REWARDS.forEach(function (r) {                    // a reward that became earned is named with what it added
       var a = pr[r[0]], b = nr[r[0]];
-      if (b && b.earned && !(a && a.earned) && (r[0] !== "weight" || !a || a.date === b.date) && (r[0] !== "measure" || !a || a.month === b.month)) label = label || r[4];
+      if (b && b.earned && !(a && a.earned) && (r[0] !== "weight" || !a || a.date === b.date) && (r[0] !== "measure" || !a || a.month === b.month)) {
+        var x = Math.max(0, Math.min(+b.xp || 0, gain - wk - rwXp)); rwXp += x;
+        if (x > 0) rw.push("+" + fmtN(x) + " XP · " + r[4]);
+      }
     });
-    var parts = [], rest = gain - wk;
-    if (rest > 0) parts.push("+" + fmtN(rest) + " XP" + (label ? " · " + label : ""));
+    var rest = gain - wk - rwXp;
+    if (rest > 0) parts.push("+" + fmtN(rest) + " XP");
+    parts = parts.concat(rw);
     if (wk) parts.push("Weekly goal complete! +" + fmtN(wk) + " XP");
-    toast(parts.join(" · "));
+    return parts.join(", ");
   }
   // More ways to earn XP, apart from habits (on top of the daily cap): what each is worth and whether it's earned
   function rewardsCard() {
@@ -1191,9 +1202,18 @@
     var el = null;
     if (key[0] === "#") el = document.getElementById(key.slice(1));
     else { var all = root.querySelectorAll("button, a, input, select"); for (var i = 0; i < all.length; i++) if (focusKey(all[i]) === key) { el = all[i]; break; } }
+    if (!el) el = focusFallback(key);
     if (!el) return;
     el.focus({ preventScroll: true });
     if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {}
+  }
+  // The focused control went away (an Undo in the row or in the Undo bar, a row that moved): keyboard focus goes to
+  // that habit's own check (or +amount, or session button) for that day, not back to the top of the page.
+  function focusFallback(key) {
+    var parts = String(key).split("|"), h = parts[2], d = parts[3];
+    if (!h || !d) return null;
+    var sel = '[data-h="' + h.replace(/"/g, "") + '"][data-d="' + d.replace(/"/g, "") + '"]';
+    return root.querySelector(".hb-check" + sel) || root.querySelector(".hb-plus" + sel) || root.querySelector('[data-act="session"]' + sel);
   }
   function render(focus) {
     var ae = document.activeElement, fk = focus ? null : focusKey(ae), sel = null;
@@ -1227,18 +1247,20 @@
       return fn().then(function (res) {
         delete S.busy[k];
         if (res && res.habit_id) {
-          if (res.conflict) toast(COPY_CONFLICT);
+          if (res.conflict) toast(conflictCopy(habitById(res.habit_id)));
           if (res.value > 0 && !res.skipped) S.cheerUntil = Date.now() + 2200;   // the character cheers
           putEntry(res);
         }
         if (after) after(res);
         if (res && res.xp) applyXp(res.xp, seq, res); else refreshXp();
         mutDone(k, res);
+        xpCatchUp();
         render();
       }, function (e) {
         delete S.busy[k];
         S.errors[k] = { msg: rowErrText(e), retry: function () { S.busy[k] = true; delete S.errors[k]; render(); run(); } };
         mutDone(k, null);
+        xpCatchUp();
         render();
       });
     };
@@ -1256,9 +1278,10 @@
     if (!S.q[k]) { var e = L.entryOf(S.ix, h.id, date); S.q[k] = { k: k, h: h, d: date, inflight: false, sending: null, want: null, addPend: 0, inflightDelta: 0, setTo: null, confirmed: e ? entryCopy({ habit_id: h.id, local_date: date, value: e.value, skipped: e.skipped, version: e.version }) : null }; }
     return S.q[k];
   }
-  function pendingQ(Q) { return Q.inflight || Q.want !== null || Q.addPend > 0 || Q.setTo !== null; }
+  function pendingQ(Q) { return Q.inflight || !!Q.flush || Q.want !== null || Q.addPend > 0 || Q.setTo !== null; }
   // what the row shows while writes are on their way: the latest intent on top of the server's last answer
   function shownQ(Q) {
+    if (Q.flush) return Object.assign({}, Q.flush.shown, { version: Q.confirmed ? Q.confirmed.version : 0 });   // sent on leaving
     var c = Q.confirmed || { value: 0, skipped: false, version: 0 }, v, sk = c.skipped, s = Q.sending;
     var done = Q.want !== null ? Q.want : s && s.fn === "done" ? s.want : null;
     if (done !== null) { v = done ? 1 : 0; if (done) sk = false; }
@@ -1280,7 +1303,7 @@
     showQ(Q); pump(Q);
   }
   function pump(Q) {
-    if (Q.inflight || S.mut[Q.k]) return;
+    if (Q.inflight || Q.flush || S.mut[Q.k]) return;
     if (Q.want !== null) { var want = Q.want; Q.want = null; return send(Q, { fn: "done", want: want }); }
     if (Q.setTo !== null) { var to = Q.setTo; Q.setTo = null; return send(Q, { fn: "amount", value: to }); }
     if (Q.addPend > 0) { var dl = Q.addPend; Q.addPend = 0; return send(Q, { fn: "add", delta: dl, req: uuid() }); }
@@ -1303,7 +1326,7 @@
     var more = pendingQ(Q);
     if (res && res.xp) applyXp(res.xp, seq, res, more);              // (no XP notice for a state already replaced)
     if (more) { showQ(Q); pump(Q); render(); return; }               // a newer intent: send it with this answer's version
-    if (res && res.conflict && !newer) toast(COPY_CONFLICT);         // a real second writer, and nothing newer here
+    if (res && res.conflict && !newer) toast(conflictCopy(Q.h));     // a real second writer, and nothing newer here
     if (res && res.habit_id && res.value > 0 && !res.skipped && res.changed !== false) S.cheerUntil = Date.now() + 2200;   // the character cheers
     settleQ(Q);
   }
@@ -1317,31 +1340,40 @@
   function failedQ(Q, op, e) {
     // back to what the server last confirmed; whatever was still waiting is dropped, and Retry repeats the last intent
     var last = op.fn === "done" && Q.want !== null ? { fn: "done", want: Q.want } : op.fn === "add" ? op : op.fn === "amount" && Q.setTo !== null ? { fn: "amount", value: Q.setTo } : op;
+    // a failed quick add keeps the taps made behind it: Retry sends the failed batch (same request id), then those
+    var held = op.fn === "add" && Q.setTo === null ? Q.addPend : 0;
     Q.inflight = false; Q.sending = null; Q.want = null; Q.addPend = 0; Q.inflightDelta = 0; Q.setTo = null;
     if (S.q[Q.k] === Q) delete S.q[Q.k];
     delete S.busy[Q.k];
     if (Q.confirmed) putEntry(Q.confirmed); else dropEntry(Q.h.id, Q.d);
-    if (S.undo && S.undo.h === Q.h.id && S.undo.d === Q.d) { S.undo = null; clearTimeout(S.undoT); var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }
+    if (S.undo && S.undo.h === Q.h.id && S.undo.d === Q.d) { S.undo = null; clearTimeout(S.undoT); dropUndoBar(); }
     var h = Q.h, d = Q.d;
-    S.errors[Q.k] = { msg: rowErrText(e), retry: function () { retryQ(h, d, last); } };
+    S.errors[Q.k] = { msg: rowErrText(e), retry: function () { retryQ(h, d, last, held); } };
     xpCatchUp();
     render();
   }
-  function retryQ(h, d, op) {
+  function retryQ(h, d, op, held) {
     delete S.errors[h.id + "|" + d];
     if (op.fn === "done") return setDone(h, d, op.want);
     var Q = qFor(h, d);
     if (op.fn === "amount") { Q.setTo = op.value; Q.addPend = 0; }
-    else if (Q.inflight) Q.addPend += op.delta;
-    else { send(Q, op); showQ(Q); render(); return; }               // the same delta and request id: counted once
+    else if (Q.inflight || Q.flush) Q.addPend += op.delta + (held || 0);
+    else { send(Q, op); Q.addPend += held || 0; showQ(Q); render(); return; }   // the same delta and request id: counted once; then the held taps
     showQ(Q); pump(Q); render();
+  }
+  // the Undo bar goes; if it had keyboard focus, focus moves to its habit's check
+  function dropUndoBar() {
+    var u = root.querySelector(".mb-hbundo"); if (!u) return;
+    var b = u.querySelector("button"), had = b && document.activeElement === b, k = had ? focusKey(b) : null;
+    u.remove();
+    if (k) { var f = focusFallback(k); if (f) f.focus({ preventScroll: true }); }
   }
   function setDone(h, date, on) {
     var k = h.id + "|" + date;
     if (S.member) {                                      // members: the tick shows at once; a failed save puts it back
       var row0 = root.querySelector('[data-row="' + k + '"]');
       if (row0) S.flip = { k: k, top: row0.getBoundingClientRect().top, t0: performance.now() };
-      if (on) { S.undo = { h: h.id, d: date, until: Date.now() + 5000 }; clearTimeout(S.undoT); S.undoT = setTimeout(function () { S.undo = null; var u = root.querySelector(".mb-hbundo"); if (u) u.remove(); }, 5000); }
+      if (on) { S.undo = { h: h.id, d: date, until: Date.now() + 5000 }; clearTimeout(S.undoT); S.undoT = setTimeout(function () { S.undo = null; dropUndoBar(); }, 5000); }
       else { S.undo = null; var tn = document.querySelector(".hb-toast"); if (tn) tn.hidden = true; }   // the reward goes with it
     }
     var Q = qFor(h, date);
@@ -1361,6 +1393,50 @@
     Q.setTo = v; Q.addPend = 0; showQ(Q);
     pump(Q); render();
   }
+  // ---------- leaving the page with taps still queued behind a write ----------
+  // Leaving (beforeunload, pagehide, or the tab going to the background): every intent still waiting behind a write on its way is sent at
+  // once with fetch keepalive, which the browser finishes after the page is gone, and with no expected version, so the
+  // server ends on the last intent even when the write ahead of it lands first. If the page stays, the answers come back
+  // here like any other: the row settles on whichever answer is newer.
+  function leaveOp(Q) {
+    if (Q.want !== null) { var w = Q.want; Q.want = null; return { op: { fn: "done", want: w }, call: { fn: "habit_set_done", args: { p_habit: Q.h.id, p_date: Q.d, p_done: w, p_expected_version: null } } }; }
+    if (Q.setTo !== null) { var v = Math.min(1000000, Math.max(0, Q.setTo + Q.addPend)); Q.setTo = null; Q.addPend = 0; return { op: { fn: "amount", value: v }, call: { fn: "habit_set_amount", args: { p_habit: Q.h.id, p_date: Q.d, p_value: v, p_expected_version: null } } }; }
+    if (Q.addPend > 0) { var dl = Q.addPend, req = uuid(); Q.addPend = 0; return { op: { fn: "add", delta: dl, req: req }, call: { fn: "habit_add_amount", args: { p_habit: Q.h.id, p_date: Q.d, p_delta: dl, p_request: req } } }; }
+    return null;
+  }
+  function flushQueues() {
+    if (!D.flush) return;
+    var list = [];
+    Object.keys(S.q).forEach(function (k) {
+      var Q = S.q[k]; if (!Q.inflight || Q.flush) return;        // (a queue with nothing on its way has already sent)
+      var shown = shownQ(Q), x = leaveOp(Q); if (!x) return;
+      Q.flush = { op: x.op, shown: shown }; list.push({ Q: Q, call: x.call });
+    });
+    if (!list.length) return;
+    var ps = D.flush(list.map(function (x) { return x.call; }));
+    list.forEach(function (x, i) { var Q = x.Q, seq = ++S.xpSeq; ps[i].then(function (res) { flushed(Q, res, seq); }, function (e) { flushFailed(Q, e); }); });
+  }
+  function flushed(Q, res, seq) {
+    Q.flush = null;
+    if (res && res.habit_id && (!Q.confirmed || (res.version || 0) >= (Q.confirmed.version || 0))) { Q.confirmed = entryCopy(res); S.known[Q.k] = Q.confirmed; }
+    if (res && res.xp) applyXp(res.xp, seq, res, true);
+    if (!Q.inflight) { if (pendingQ(Q)) { showQ(Q); pump(Q); render(); } else settleQ(Q); }
+    else render();
+  }
+  function flushFailed(Q, e) {
+    var op = Q.flush.op; Q.flush = null;
+    if (Q.inflight) {                                     // the page is still here: send it the normal way after the answer
+      if (op.fn === "done") { if (Q.want === null) Q.want = op.want; }
+      else if (op.fn === "amount") { if (Q.setTo === null) Q.setTo = op.value; }
+      else Q.addPend += op.delta;
+      return;
+    }
+    failedQ(Q, op, e);
+  }
+  // (beforeunload too: a navigation can cancel the write on its way before pagehide fires, which would drop the queue)
+  window.addEventListener("beforeunload", flushQueues);
+  window.addEventListener("pagehide", flushQueues);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushQueues(); });
   // a reload of everything (visibility, online, midnight, after archive) must not undo what is still on its way:
   // rows with a write in flight keep their intent unless the server already has a newer write from elsewhere, and
   // no row goes back to a version older than an answer this page has already had
@@ -1383,14 +1459,28 @@
   // ---------- a page left open past midnight ----------
   // Today moves on by itself (every 30 s while the page is visible, when it becomes visible, and before any check-off),
   // and a tap on the old day's row in that moment is not logged to the old date.
+  // The day moves on only when the server agrees (habit_me.today): a device clock a little ahead of the server's around
+  // midnight would otherwise show a day the server can't log yet. While the server is asked, taps on the old day's rows
+  // are held back (returns true); if the server's day hasn't changed, it isn't asked again for a minute and the page
+  // stays on the server's day. No answer (offline): the device's clock decides, as before.
   function rollover() {
     if (!S.loaded || !S.tz) return false;
     var t = L.todayIn(S.tz);
     if (!S.today || t <= S.today) return false;           // only ever forward
-    var wasToday = !q().date;
-    S.today = t; S.undo = null; S.flip = null;
-    render();
-    refresh().then(function () { refreshXp(); render(); if (wasToday) toast(COPY_NEW_DAY); }, function () { render(); });
+    var a = S.dayAsk;
+    if (a && a.t === t) { if (a.pending) return true; if (Date.now() - a.at < 60000) return false; }
+    var ask = S.dayAsk = { t: t, pending: true, at: Date.now() }, from = S.today;
+    Promise.resolve(D.me ? D.me() : null).then(function (me) { return me && me.today ? me : null; }, function () { return null; }).then(function (me) {
+      ask.pending = false; ask.at = Date.now();
+      if (S.today !== from) return;                       // moved on meanwhile (a reload, a time zone change)
+      var next = me ? me.today : t;
+      if (!(next > S.today)) { render(); return; }        // the server's day hasn't changed yet
+      var wasToday = !q().date, onList = wasToday && (q().view || "today") === "today";
+      if (me) applyMe(me); else S.today = next;
+      S.dayAsk = null; S.undo = null; S.flip = null;
+      render();
+      refresh().then(function () { refreshXp(); render(); if (wasToday) toast(onList ? COPY_NEW_DAY : COPY_NEW_DAY_ELSEWHERE); }, function () { render(); });
+    });
     return true;
   }
   var rollT = 0;
@@ -1687,5 +1777,5 @@
   if (window.BMAuth) onAuth();
   // if the account system never loads (blocked script), say so rather than spin forever
   setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
-  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); } });   // tests only (errors.js adds errText)
+  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); }, xpGainText: xpGainText });   // tests only (errors.js adds errText)
 })();

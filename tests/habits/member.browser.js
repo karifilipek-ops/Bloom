@@ -9,7 +9,8 @@
 // H2 Ticking off and Undo: the write queue (check, Undo and keyboard repeats end on the last intent), real conflicts
 // only, rapid quick adds, refresh during a write, XP order across habits, failed saves, midnight, the Undo bar.
 // H3 History: the 400-day window with the database's counts before it, navigation, the reload throttle, memoization
-// and the cold-open egress budget (H11).
+// and the cold-open egress budget (H11). H2 re-grade: focus after Undo, intents sent on leaving, a failed quick add
+// keeping its taps, conflict and XP copy, the new-day line, the server's day around midnight.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
@@ -829,6 +830,125 @@ function contrast(fg, bg) {
       ok(cold <= 260 * 1024, "a cold open reads " + (cold / 1024).toFixed(1) + " KB of uncompressed JSON (budget 260 KB)");
       ok(entriesReqs(m) === n0, "opening the page again within 60 s reads no habit_entries (" + n0 + " -> " + entriesReqs(m) + ")");
       noErrors(m, "egress");
+      await m.ctx.close();
+    }
+  }
+
+  console.log("14. Ticking off, re-grade (H2): focus after Undo, leaving mid-save, a failed quick add, copy, the server's day");
+  {
+    const focused = (p) => p.evaluate(() => { const a = document.activeElement; return a ? (a.className || a.tagName) + "|" + (a.dataset.act || "") + "|" + (a.dataset.h || "") : "none"; });
+    // (1) keyboard focus after Undo: the bar's Undo, the row's Undo, and the bar timing out while focused
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      await row(p, "Take creatine").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      await p.focus(".mb-hbundo button"); await p.keyboard.press("Enter"); await settle(m, 400);
+      const f1 = await focused(p);
+      ok(entry(m, "h1").value === 0 && /hb-check\|done\|h1/.test(f1), "Undo in the bar by keyboard: focus goes to that habit's check (" + f1 + ")");
+      await row(p, "Read").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      await row(p, "Read").locator("[data-act=undo]").focus(); await p.keyboard.press("Enter"); await settle(m, 400);
+      const f2 = await focused(p);
+      ok(entry(m, "h2").value === 0 && /hb-check\|done\|h2/.test(f2), "Undo in the row by keyboard: focus goes to that habit's check (" + f2 + ")");
+      await row(p, "Journal").locator(".hb-check").focus(); await p.keyboard.press("Enter"); await settle(m, 300);
+      await p.focus(".mb-hbundo button"); await sleep(5600);
+      const f3 = await focused(p);
+      ok(!(await p.locator(".mb-hbundo").count()) && /hb-check\|done\|h4/.test(f3), "the bar times out while its Undo has focus: focus goes to the habit's check (" + f3 + ")");
+      noErrors(m, "focus after Undo");
+      await m.ctx.close();
+    }
+    // (2) leaving the page with an Undo queued behind a check that is still on its way
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setLatency("habit_set_done", 600);
+      await tap(p, row(p, "Take creatine").locator(".hb-check")); await sleep(120);
+      await tap(p, p.locator(".mb-hbundo button")); await sleep(30);
+      const queued = await p.evaluate(() => Object.values(window.__habits.state().q).map((x) => [x.inflight, x.want]));
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(1800);
+      const sent = calls(m, "habit_set_done").map((c) => [c.p_done, c.p_expected_version]);
+      ok(entry(m, "h1").value === 0, "check, Undo, then leave before the check's answer: the database ends on the Undo (value " + entry(m, "h1").value + ", queued " + JSON.stringify(queued) + ", sent " + JSON.stringify(sent) + ")");
+      ok(JSON.stringify(sent) === "[[true,0],[false,null]]", "the queued Undo went out on leaving, with no expected version " + JSON.stringify(sent));
+      await m.ctx.close();
+    }
+    {
+      // the same with quick adds: + three times, leave during the first save: all three counted
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setLatency("habit_add_amount", 600);
+      await p.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelector('.hb-row[data-row^="h3|"] .hb-plus').click(); });
+      await sleep(30);
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(1800);
+      ok(entry(m, "h3").value === 3000, "three quick adds, leaving during the first save: 3,000 saved (" + entry(m, "h3").value + ", deltas " + JSON.stringify(calls(m, "habit_add_amount").map((c) => c.p_delta)) + ")");
+      await m.ctx.close();
+    }
+    // (3) a failed quick add keeps the taps queued behind it
+    {
+      const m = await open(b, { sample: false }); const p = m.page;
+      m.setRpcFail("habit_add_amount", 1, 503);
+      await p.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelector('.hb-row[data-row^="h3|"] .hb-plus').click(); });
+      await settle(m, 600);
+      const err = await row(p, "Steps").locator(".hb-err").textContent().catch(() => "");
+      await row(p, "Steps").locator("[data-act=retry]").click(); await settle(m, 800);
+      const adds = calls(m, "habit_add_amount");
+      ok(/Not saved/.test(err) && entry(m, "h3").value === 3000, "three quick adds, the first fails: Retry saves all 3,000 (" + entry(m, "h3").value + ", deltas " + JSON.stringify(adds.map((c) => c.p_delta)) + ")");
+      ok(adds.length === 3 && adds[1].p_request === adds[0].p_request && adds[1].p_delta === 1000 && adds[2].p_delta === 2000 && adds[2].p_request !== adds[0].p_request,
+        "Retry first resends the failed batch with its request id, then the two held taps as one batch");
+      ok(/3,000 \/ 8,000/.test(await row(p, "Steps").textContent()), "the row reads 3,000 / 8,000");
+      noErrors(m, "failed quick add");
+      await m.ctx.close();
+    }
+    // (5) copy: a real conflict names the habit; the XP toast splits several rewards
+    {
+      const m = await open(b, { sample: false, entries: [{ habit_id: "h2", local_date: utcDay(Date.now()), value: 0, version: 1 }] }); const p = m.page;
+      entry(m, "h2").version += 2;
+      await tap(p, row(p, "Read").locator(".hb-check")); await settle(m, 600);
+      const t = await p.locator(".hb-toast").textContent().catch(() => "");
+      ok(t.indexOf("\u201CRead\u201D was changed on another device. This shows that change.") === 0, "a real conflict says which habit and what the screen shows: " + JSON.stringify(t));
+      const x = await p.evaluate(() => {
+        const st = (total, w, weekEarned) => ({ total, week: { start: "2026-12-14", earned: !!weekEarned, bonus: 45 }, rewards: { weight: w ? { earned: true, xp: 10, date: "2026-12-19" } : { earned: false, xp: 0, date: "2026-12-19" }, measure: { earned: false, xp: 0 } } });
+        const f = window.__habits.xpGainText;
+        return [f(st(1000), st(1070)), f(st(1000), st(1045, true)), f(st(1000), st(1010, true)), f(st(1000), st(1080, false, true))];
+      });
+      ok(JSON.stringify(x) === JSON.stringify(["+70 XP", "+35 XP, +10 XP · Weight logged", "+10 XP · Weight logged", "+35 XP, Weekly goal complete! +45 XP"]), "XP toasts: two habits, a habit and a weigh-in, a weigh-in alone, a habit and the weekly bonus: " + JSON.stringify(x));
+      noErrors(m, "conflict and XP copy");
+      await m.ctx.close();
+    }
+    // (5) the new-day line on Progress, and the server's day around midnight
+    {
+      const mid = new Date(); mid.setUTCHours(0, 0, 0, 0);
+      const m = await open(b, { sample: false, clockAt: mid.getTime() - 20000, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+      await p.evaluate(() => { window.__toasts = []; setInterval(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden && window.__toasts[window.__toasts.length - 1] !== t.textContent) window.__toasts.push(t.textContent); }, 25); });
+      await m.advance(40000); await sleep(1500);
+      const ts = await p.evaluate(() => window.__toasts);
+      ok(ts.includes("It\u2019s a new day.") && !ts.some((x) => /today\u2019s list/.test(x)), "on Progress at midnight: 'It’s a new day.', without pointing at a list (" + JSON.stringify(ts) + ")");
+      await m.ctx.close();
+    }
+    {
+      // this device's clock is 60 s ahead of the server's: at 00:00:10 on the device the server still says 23:59:10
+      const mid = new Date(); mid.setUTCHours(0, 0, 0, 0);
+      const oldDay = utcDay(mid.getTime() - 1000);
+      const m = await open(b, { sample: false, clockAt: mid.getTime() - 60000, today: oldDay }); const p = m.page;
+      await p.clock.runFor(70000); m.setNow(mid.getTime() - 50000); await sleep(1200);
+      const heading = await p.textContent(".mb-hbdate .mb-dlong");
+      await tapIn(p, row(p, "Take creatine").locator(".hb-check")); await settle(m, 800);
+      const e = m.db.habit_entries.find((x) => x.habit_id === "h1" && x.local_date === oldDay);
+      ok(heading === L.longDate(oldDay), "the device passed midnight before the server: Today stays on the server's day (" + heading + ")");
+      ok(e && e.value === 1 && !(await p.locator(".hb-err").count()), "and a tap saves to the server's day " + oldDay + " with no error (" + JSON.stringify(calls(m, "habit_set_done").map((c) => c.p_date)) + ")");
+      m.setNow(mid.getTime() + 5000); await m.advance(95000); await sleep(1500);   // (asked again after a minute)
+      ok(await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(utcDay(mid.getTime())), "once the server's day changes too, Today moves on (" + await p.textContent(".mb-hbdate .mb-dlong") + ")");
+      noErrors(m, "clock ahead of the server");
+      await m.ctx.close();
+    }
+    // (5) XP answers that arrive out of order: the newest request wins, then one catch-up read
+    {
+      const m = await open(b); const p = m.page;
+      m.setLatency("habit_set_done", (a) => (a.p_habit === "h1" ? { before: 700, after: 0 } : 100));
+      await tap(p, row(p, "Take creatine").locator(".hb-check")); await sleep(50);
+      const n0 = calls(m, "habit_xp_state").length;
+      await tap(p, row(p, "Read").locator(".hb-check"));
+      await settle(m, 1800); await sleep(500);
+      const xs = (await seen(p)).xp;
+      ok(xs[xs.length - 1] === 70 && calls(m, "habit_xp_state").length > n0, "the older check-off's answer (applied last) is dropped, then XP is read once more: ends at 70 (" + [...new Set(xs)].join(" -> ") + ")");
+      noErrors(m, "XP out of order");
       await m.ctx.close();
     }
   }

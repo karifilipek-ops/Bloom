@@ -17,7 +17,11 @@
     return r.data;
   }
   function isOffline(err) { return !navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err))); }
+  // the session token the last call used, kept for flush() (a page that is unloading can't wait for a lookup)
+  var lastToken = null;
+  function keepToken() { try { var a = A(); if (a && a.accessToken) a.accessToken().then(function (t) { if (t) lastToken = t; }, function () {}); } catch (e) {} }
   function rpc(fn, args) {
+    keepToken();
     return c().then(function (cl) { return cl.rpc(fn, args || {}); }).then(unwrap, function (e) { e.offline = isOffline(e); throw e; });
   }
   // Shown when the history needs more than HISTORY_MAX_PAGES requests (or the pager can't finish).
@@ -87,6 +91,23 @@
     // Progress's counts for the days and weeks before `before` (a Monday): {before, checks, perfect_days, week_met,
     // rounded_week}, with the page's own rules (habit_lifetime_stats)
     lifetime: function (before) { return rpc("habit_lifetime_stats", { p_before: before }); },
+    // Writes still waiting when the page is left (pagehide, or the tab hidden): sent with fetch keepalive, which the
+    // browser finishes after the page is gone. calls: [{fn, args}]; one promise per call (the answer, when the page is
+    // still here to read it). The token is the one the last write used (no async lookup while the page unloads).
+    flush: function (calls) {
+      var a = A(), url = a && a.supabaseUrl, key = a && a.publishableKey;
+      return calls.map(function (x) {
+        if (!url || !key || !lastToken) return Promise.reject(Object.assign(new Error("Not saved. Check your connection."), { offline: true }));
+        return fetch(url + "/rest/v1/rpc/" + x.fn, { method: "POST", keepalive: true, credentials: "omit",
+          headers: { apikey: key, authorization: "Bearer " + lastToken, "content-type": "application/json" }, body: JSON.stringify(x.args) })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (b) {
+              if (!r.ok) { var e = new Error((b && b.message) || "Couldn't save"); e.code = b && b.code; e.status = r.status; throw e; }
+              return b;
+            });
+          }, function (e) { e.offline = isOffline(e); throw e; });
+      });
+    },
     // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
     // "Meet my calorie target" and "Hit my protein goal" habits. Null when there's none, or the project has no
     // saved results (the staging test project doesn't): the habits then use a number the person types.
