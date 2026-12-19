@@ -368,7 +368,7 @@
       '<div class="wt-st"><span>' + esc(C.latestShort) + "</span><b>" + esc(fmt(fromKg(latest.kg))) + " <small>" + esc(C.units[unit]) + "</small></b>" + ago + "</div>" + rateCell + "</div>" +
       (rate == null ? '<p class="wt-sub">' + esc(res.rateStale ? C.rateStale : C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>" : "") +
       (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : "") +
-      '<div class="wt-chart wt-main" id="wt-chart"></div>' +
+      '<div class="wt-chart wt-main" id="wt-chart"></div>' + (res.daysSince >= 2 ? '<p class="wt-sub">' + esc(C.lastWeighinAgo(res.daysSince)) + "</p>" : "") +
       '<p class="wt-legend"><span class="wt-li"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '</span><span class="wt-li"><span class="wt-l-branch"></span>' + esc(C.legendDaily) +
       '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
       '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
@@ -535,7 +535,6 @@
     }
     // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
     ui.proj = { perDay: perDay, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
-      from: valAt(0),   // the model's value today (the chart still ends at today, so its projection starts from there)
       marks: [7, 30].map(function (d) { return { v: valAt(d), days: d, label: fmtW(valAt(d)) }; }) };
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
@@ -567,10 +566,11 @@
     var pj = root.querySelector("#wt-proj");
     if (pj && res && ui.proj) {
       var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
-      var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
+      // real days only, the last two weeks up to the last weigh-in; the projection starts there, daysSince before today
+      var pastDays = realDays().slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
       CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictSummary(signedNum(res.weeklyRate) + " " + C.units[unit], ui.proj.marks[0].label, ui.proj.marks[1].label),
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
-        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, from: ui.proj.from, away: ui.proj.away, todayLabel: C.todayLabel,
+        future: { perDay: ui.proj.perDay, horizon: F, startOffset: res.daysSince || 0, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
           endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));
     }
     var wk = root.querySelector("#wt-walker");
