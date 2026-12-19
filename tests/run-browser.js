@@ -33,14 +33,14 @@ const SHARDS = {
     "tests/photos-camera.browser.js",
     "tests/photos-measure.browser.js",
     "tests/photos-loaders.browser.js",
-    "tests/photos-csp.browser.js",
-    "tests/photos-access.browser.js",
-    "tests/photos-consent.browser.js",
-    "tests/photos-a11y.browser.js",
     "tests/photos-sync.browser.js",
     "tests/photos-usage.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
-  launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js"],
+  launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js",
+    "tests/photos-csp.browser.js",
+    "tests/photos-access.browser.js",
+    "tests/photos-consent.browser.js",
+    "tests/photos-a11y.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
