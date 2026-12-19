@@ -33,8 +33,8 @@ const KNOWN_AXE = [{ rule: "target-size", related: ".ms-log .ms-save" }];
 const list = (a) => (a.length ? " (" + a.join("; ") + ")" : "");
 
 // the two checks every state gets
-// Controls whose 48px change waits on a screenshots-first approval (A3c: the photo and measurement controls; A11c:
-// the consent sheet's links). On this tree they are still their old size: each one under 48px prints a NOTE, and every
+// Controls whose 48px change waits on a screenshots-first approval (A3c: the photo and measurement controls; the A11c
+// consent-sheet links are 48px on this branch). On this tree they are still their old size: each one under 48px prints a NOTE, and every
 // other control must be 48x48. An entry no tested control ever measures under 48px is stale and fails (end of run), so
 // the list goes when the approved change lands.
 const PENDING_48 = [
@@ -42,7 +42,6 @@ const PENDING_48 = [
     ".cam-b.sm", ".cam-pill", ".cam-hd", ".cam-link", ".pp-retry",
     ".ms-back", ".ms-link", ".ms-sheet .pf-x", ".ms-f input", ".ms-f select", ".ms-seg button", ".ms-inwrap input", ".ms-q",
     ".ms-radio", ".ms-editform input"].map((sel) => ({ sel, tag: "A3c" })),
-  { sel: ".pp-consent .ms-note a", tag: "A11c" },
 ];
 const pendingSeen = new Map();          // selector -> { under, total } across every state and width
 async function check(p, label, o = {}) {
