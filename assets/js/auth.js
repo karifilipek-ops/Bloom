@@ -1027,6 +1027,9 @@
       setTimeout(function () {
         apply(true);                                   // controls inside the result (TDEE goal and pace)
         var card = results && results.querySelector(".bm-save");
+        // what a later Save or Try again sends is the restored result, goal and pace included: bm:result-changed leaves
+        // the snapshot alone while the card is saving, and on a slow device the restore can land while it still is
+        if (card && card.dataset.cid === r.cid && card.dataset.state !== "stale") card._snap = snapshot();
         if (resuming) { resuming = false; settleGoal(); }
         if (card && !results.hidden) {
           if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();
