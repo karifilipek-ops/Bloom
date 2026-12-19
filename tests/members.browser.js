@@ -1215,8 +1215,8 @@ const dbRules = { weight_log: (row, op) => {
       const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
       const built = await p.evaluate(() => BMMembers.deleteWarning(BMAuth).then((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; }));
       ok(body === built + " Download your data first.", "Settings: the delete sheet is deleteWarning(A) + 'Download your data first.' (" + body + ")");
-      ok(body === "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, habits, check-ins and XP and your name and character. It can\u2019t be undone. Download your data first.",
-        "Settings: test site + Habits tester: the list names photos, measurements, and habits, check-ins and XP, in order");
+      ok(body === "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, habits, check-ins and XP, your consent records and your name and character. It can\u2019t be undone. Download your data first.",
+        "Settings: test site + Habits tester: the list names photos, measurements, habits, check-ins and XP, and the consent records (X6), in order");
       ok(await p.getAttribute("dialog.mb-sheet[open] .pf-zap a.mb-link", "href") === "/profile/?view=privacy", "Settings: 'Download your data first' goes to Privacy & support");
       const c = await confirm(p);
       ok(c.before && !c.after, "the Delete button wakes only once DELETE is typed (case-insensitive)");

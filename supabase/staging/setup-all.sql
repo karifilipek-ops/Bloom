@@ -8,7 +8,7 @@
 -- An existing project must be marked 'staging' first (supabase/staging/README.md); only a brand-new, empty project
 -- is marked here.
 --
--- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 010_staging_gate.sql
+-- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000200_consent.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 20261220001100_habits_me_has_data.sql, 20261220001200_anon_sequences.sql, 010_staging_gate.sql
 -- ============================================================================================================
 do $guard$
 begin
@@ -837,6 +837,230 @@ revoke all on function public.ops_report(text, text, text, integer, text, text, 
   public.ops_heartbeat(text, boolean, jsonb), public.ops_unauth_hit(), public.ops_health() from public, anon, authenticated;
 grant execute on function public.ops_report(text, text, text, integer, text, text, text, text, text, jsonb),
   public.ops_heartbeat(text, boolean, jsonb), public.ops_unauth_hit(), public.ops_health() to service_role;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220000200_consent.sql
+-- ============================================================================================================
+-- bodymath.io: health-data consent, recorded and enforced by the database.
+--
+-- public.health_consents: one row per person who agreed to Bodymath storing their health data (the version of the
+-- policy they agreed to, and when). The site writes it directly when someone taps 'I agree'; withdrawing deletes the
+-- row; deleting the account removes it (on delete cascade).
+--
+-- bm_private.require_health_consent(): a trigger that refuses to store health data for someone with no consent row,
+-- with errcode P0001 and message 'consent_required' (the site keeps the unsent data, asks, and retries). The two
+-- progress-photo tables also need a photo_consents row; while that table doesn't exist, nobody has photo consent.
+-- The check follows the CALLER's JWT, never current_user, so security definer functions (habit_create and the
+-- rest, which run as their owner) are checked too. Exempt only: no JWT claims at all (SQL editor, migrations,
+-- maintenance) and the service_role key.
+-- Order of the answers, so a refused write always gets the same answer whatever the consent rows say:
+--   1. exempt (above): passes.
+--   2. a row for another account (or for nobody): 42501, raised at once, before any consent row is read, so the
+--      answer is the same whatever that account has agreed to and whatever later guard the row would meet.
+--   3. a non-member (public.is_member() false) writing a table behind the staging overlay's restrictive "members
+--      only" policy: the trigger lets the row through to row-level security, which refuses it. BEFORE triggers run
+--      before the row-level security WITH CHECK, so the trigger has to step aside for membership to answer first.
+--   4. only then the caller's own consent rows (health_consents, and photo_consents for the photo tables).
+-- The trigger function is security definer (search_path '', every object schema-qualified), so the consent lookup
+-- does not depend on what row-level security lets the caller see; it reads only the caller's own consent rows
+-- (another account's row is refused first).
+-- Nobody can execute it directly (a trigger needs no EXECUTE grant for the writer).
+--
+-- Health tables (one list, equal to the 'health: yes' tables in docs/data-inventory.md), all BEFORE INSERT OR UPDATE:
+--   saved_results, weight_log, body_measurements, progress_photo_sessions, progress_photos, habits: every new row
+--   and every edit needs consent. Withdrawing consent stops all new saves, edits of existing rows included (so
+--   archiving a habit, an UPDATE, is refused too until the person agrees again). DELETE is never checked: anyone
+--   can always remove their data.
+--   profiles: refused only when one of the weight-goal columns (goal_cols in the trigger, equal to the inventory's
+--   'Weight goal' row: weight_goal, weight_goal_unit, goal_mode, goal_start, milestone_step, goal_range_low,
+--   goal_range_high) is set to a new non-null value. A name or character alone always passes, and
+--   so does clearing the goal (setting those columns to null).
+-- saved_results: an INSERT that retries a row already stored (same user_id and client_id) passes, so uploads stay
+-- safe to retry.
+--
+-- bm_private.attach_health_consent() attaches the trigger, named bm_10_health_consent (it fires before
+-- bm_20_saved_results_cap, weight_log_date_guard and the photo guards), to every listed table that exists. Every
+-- later file that creates a listed table, and the last staging overlay file, calls it again with the guarded block
+-- at the end of this file. Idempotent: safe to run again.
+
+create schema if not exists bm_private;
+revoke all on schema bm_private from public, anon, authenticated;
+
+-- ---------- health_consents ----------
+create table if not exists public.health_consents (
+  user_id      uuid primary key references auth.users (id) on delete cascade,
+  version      text not null,
+  consented_at timestamptz not null default now()
+);
+
+alter table public.health_consents enable row level security;
+
+drop policy if exists "Users can read their own health consent" on public.health_consents;
+create policy "Users can read their own health consent" on public.health_consents
+  for select to authenticated using ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can record their own health consent" on public.health_consents;
+create policy "Users can record their own health consent" on public.health_consents
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can update their own health consent" on public.health_consents;
+create policy "Users can update their own health consent" on public.health_consents
+  for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can withdraw their own health consent" on public.health_consents;
+create policy "Users can withdraw their own health consent" on public.health_consents
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+revoke all on table public.health_consents from anon, authenticated;
+grant select, insert, update, delete on table public.health_consents to authenticated;
+grant select, insert, update, delete on table public.health_consents to service_role;
+
+comment on table public.health_consents is
+  'Explicit consent to store health data: one row per person (policy version, time). Withdraw = delete the row.';
+
+-- ---------- the list of health tables (the one constant) ----------
+create or replace function bm_private.health_tables()
+returns text[]
+language sql
+immutable
+set search_path = ''
+as $$
+  select array['saved_results', 'weight_log', 'body_measurements', 'progress_photo_sessions', 'progress_photos', 'habits', 'profiles']::text[]
+$$;
+revoke all on function bm_private.health_tables() from public, anon, authenticated;
+
+-- ---------- the trigger ----------
+create or replace function bm_private.require_health_consent()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+-- Security definer, so the consent lookup never depends on the caller's row-level security: it reads the consent
+-- rows of the row's owner (new.user_id) only, and only once that owner is known to be the caller. Who the caller is
+-- comes from the JWT claims alone (inside this function the role is its owner, so the role tells nothing).
+declare
+  claims text := nullif(pg_catalog.btrim(coalesce(pg_catalog.current_setting('request.jwt.claims', true), '')), '');
+  legacy_sub text := nullif(pg_catalog.btrim(coalesce(pg_catalog.current_setting('request.jwt.claim.sub', true), '')), '');
+  legacy_role text := nullif(pg_catalog.btrim(coalesce(pg_catalog.current_setting('request.jwt.claim.role', true), '')), '');
+  j jsonb;
+  owner uuid;
+  foreign_row boolean;
+  gated boolean;
+  member boolean;
+  has_photo boolean;
+  -- the profiles columns that hold a weight goal (the inventory's 'Weight goal' row)
+  goal_cols constant text[] := array['weight_goal', 'weight_goal_unit', 'goal_mode', 'goal_start', 'milestone_step', 'goal_range_low', 'goal_range_high'];
+  nj jsonb;
+  oj jsonb;
+begin
+  -- 1. Exempt: no JWT at all (SQL editor, migrations, maintenance), or the service_role key. Decided from the JWT
+  --    claims only, never from the database role (security definer functions run as their owner).
+  if claims is null and legacy_sub is null and legacy_role is null then
+    return new;
+  end if;
+  if claims is not null then
+    begin
+      j := claims::jsonb;
+    exception when others then
+      j := null;                                   -- unreadable claims are never an exemption
+    end;
+  end if;
+  if coalesce(j ->> 'role', legacy_role) = 'service_role' then
+    return new;
+  end if;
+
+  -- 2. Whose row: only the caller's own goes on. A row for another account (or for nobody) is refused here with
+  --    42501, before any consent row is read.
+  owner := new.user_id;
+  foreign_row := owner is null or owner::text is distinct from coalesce(j ->> 'sub', legacy_sub);
+  if foreign_row then
+    raise exception 'new row violates row-level security policy for table "%"', tg_table_name using errcode = '42501';
+  end if;
+
+  -- 3. Membership answers before consent. Postgres runs BEFORE row triggers ahead of the row-level security WITH
+  --    CHECK, so on a table behind the staging overlay's restrictive "members only" policy a non-member would
+  --    otherwise hear consent_required for a write that row-level security refuses anyway. When the caller is not a
+  --    member (public.is_member(), from the caller's JWT; on production every signed-in account is one) and this
+  --    table carries that restrictive policy, the row goes on unchanged and row-level security refuses it. Only
+  --    gated tables defer: Habits (no such policy) is always checked here. No security definer function writes a
+  --    gated table, so a deferred row always meets row-level security.
+  select exists (select 1 from pg_catalog.pg_policy p
+                  where p.polrelid = tg_relid and p.polname = 'members only' and not p.polpermissive) into gated;
+  if gated and pg_catalog.to_regprocedure('public.is_member()') is not null then
+    execute 'select public.is_member()' into member;
+    if not coalesce(member, false) then
+      return new;
+    end if;
+  end if;
+
+  -- 4. profiles: only a weight-goal column being set to a new non-null value needs consent; clearing one never does
+  if tg_table_name = 'profiles' then
+    nj := pg_catalog.to_jsonb(new);
+    oj := case when tg_op = 'UPDATE' then pg_catalog.to_jsonb(old) else '{}'::jsonb end;
+    if not exists (select 1 from pg_catalog.unnest(goal_cols) col
+                   where coalesce(nj -> col, 'null'::jsonb) operator(pg_catalog.<>) 'null'::jsonb
+                     and (nj -> col) is distinct from (oj -> col)) then
+      return new;
+    end if;
+  end if;
+
+  -- 5. saved_results: an INSERT that retries the caller's own result already stored (same client_id) passes
+  if tg_table_name = 'saved_results' and tg_op = 'INSERT' then
+    if exists (select 1 from public.saved_results s where s.user_id = owner and s.client_id = new.client_id) then
+      return new;
+    end if;
+  end if;
+
+  -- 6. the caller's own consent rows, read whatever row-level security would show the caller
+  if not exists (select 1 from public.health_consents c where c.user_id = owner) then
+    raise exception 'consent_required' using errcode = 'P0001', hint = 'consent_required';
+  end if;
+
+  if tg_table_name in ('progress_photo_sessions', 'progress_photos') then
+    has_photo := false;                            -- no photo_consents table yet: nobody has photo consent
+    if pg_catalog.to_regclass('public.photo_consents') is not null then
+      execute 'select exists (select 1 from public.photo_consents p where p.user_id = $1)' into has_photo using owner;
+    end if;
+    if not coalesce(has_photo, false) then
+      raise exception 'consent_required' using errcode = 'P0001', hint = 'consent_required';
+    end if;
+  end if;
+
+  return new;
+end;
+$$;
+
+comment on function bm_private.require_health_consent() is
+  'Refuses new or edited health rows (P0001 consent_required) for a caller''s JWT without a health_consents row (photos: also photo_consents). Security definer: another account''s row is refused 42501 before any consent row is read; then the members-only check, then the caller''s own consent rows. Deletes are never checked. Exempt: no JWT claims, service_role.';
+revoke all on function bm_private.require_health_consent() from public, anon, authenticated;
+
+-- ---------- attach it to every health table that exists ----------
+create or replace function bm_private.attach_health_consent()
+returns void
+language plpgsql
+set search_path = ''
+as $$
+declare
+  t text;
+begin
+  foreach t in array bm_private.health_tables() loop
+    if to_regclass('public.' || t) is not null then
+      execute format('drop trigger if exists bm_10_health_consent on public.%I', t);
+      execute format('create trigger bm_10_health_consent before insert or update on public.%I '
+                  || 'for each row execute function bm_private.require_health_consent()', t);
+    end if;
+  end loop;
+end;
+$$;
+
+comment on function bm_private.attach_health_consent() is
+  'Attaches trigger bm_10_health_consent to every health table that exists. Idempotent; called again by each later health-table file.';
+revoke all on function bm_private.attach_health_consent() from public, anon, authenticated;
+
+do $$ begin if to_regprocedure('bm_private.attach_health_consent()') is not null then perform bm_private.attach_health_consent(); end if; end $$;
 
 
 -- ============================================================================================================
@@ -3363,6 +3587,120 @@ comment on function public.delete_my_account() is
 
 revoke all on function public.delete_my_account() from public, anon, authenticated, service_role;
 grant execute on function public.delete_my_account() to authenticated;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220001100_habits_me_has_data.sql
+-- ============================================================================================================
+-- bodymath.io Habits, file 6: habit_me() tells a signed-in account Habits is not open to whether Habits data is still
+-- stored for it, so the account page can say so before deleting the account (Profile P7).
+-- * habit_me(): the same function as in 20261220000600_habits.sql, word for word, except the no-access answer, which
+--   adds has_data: true when any Habits table holds a row with the caller's own user id (habits, habit_settings,
+--   habit_revisions, habit_entries, habit_week_pauses, habit_receipts, habit_devices, habit_dispatch, habit_rate_hits,
+--   habit_xp_accounts, habit_xp_awards, habit_xp_weeks, habit_xp_rewards; habit_testers is the access list, not data).
+--   Only auth.uid() is ever looked up, so no caller learns anything about another account. Signed out: unchanged.
+-- * Last: a copy of the closing grants block of 20261220000900_habits_ops.sql (habit_me keeps its grants).
+-- Safe to run more than once. Rollback: supabase/rollback/habits_down.sql removes every habit_ function.
+
+-- What the page asks first. Never raises: a signed-out visitor learns only that it has no access (and the mode, which
+-- habit_status tells anyone); an account Habits isn't open to also learns whether its own Habits data is still stored
+-- (has_data). 'tester' is the old name of 'access' (one release). log_max is the latest local date that may be logged
+-- (habit_log_max_for: today, or earlier for 26 hours after a time zone change), tz_locked_until when the time zone may
+-- change again (null when it may change now).
+create or replace function public.habit_me() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := auth.uid(); s public.habit_settings; c public.habit_config; ok boolean; today date;
+begin
+  select * into c from public.habit_config;
+  if u is null then
+    return jsonb_build_object('signed_in', false, 'access', false, 'tester', false, 'mode', coalesce(c.mode, 'off'));
+  end if;
+  ok := public.habit_access_ok_id(u);
+  if not ok then
+    return jsonb_build_object('signed_in', true, 'access', false, 'tester', false, 'mode', coalesce(c.mode, 'off'),
+      'has_data', exists (select 1 from public.habits where user_id = u)
+        or exists (select 1 from public.habit_settings where user_id = u)
+        or exists (select 1 from public.habit_revisions where user_id = u)
+        or exists (select 1 from public.habit_entries where user_id = u)
+        or exists (select 1 from public.habit_week_pauses where user_id = u)
+        or exists (select 1 from public.habit_receipts where user_id = u)
+        or exists (select 1 from public.habit_devices where user_id = u)
+        or exists (select 1 from public.habit_dispatch where user_id = u)
+        or exists (select 1 from public.habit_rate_hits where user_id = u)
+        or exists (select 1 from public.habit_xp_accounts where user_id = u)
+        or exists (select 1 from public.habit_xp_awards where user_id = u)
+        or exists (select 1 from public.habit_xp_weeks where user_id = u)
+        or exists (select 1 from public.habit_xp_rewards where user_id = u));
+  end if;
+  select * into s from public.habit_settings where user_id = u;
+  today := case when s.user_id is null then null else (now() at time zone s.time_zone)::date end;
+  return jsonb_build_object('signed_in', true, 'access', true, 'tester', true, 'mode', c.mode,
+    'push_enabled', coalesce(c.push_enabled, false),
+    'rewards_enabled', exists (select 1 from pg_trigger where tgname = 'weight_log_xp' and not tgisinternal),
+    'settings', case when s.user_id is null then null else jsonb_build_object(
+      'time_zone', s.time_zone, 'reminders_paused', s.reminders_paused, 'show_names', s.show_names) end,
+    'today', today,
+    'log_max', case when s.user_id is null then null else public.habit_log_max_for(u) end,
+    'tz_locked_until', case when s.tz_changed_at > now() - interval '12 hours' then s.tz_changed_at + interval '12 hours' end);
+end $$;
+
+-- =============================================================================================================
+-- Closing grants: the LAST block of the last Habits file. Any later Habits migration ends with a copy of it.
+-- Every public habit_ function and public.is_member_id(uuid): closed to public, anon and authenticated, open to
+-- service_role. Then anon gets exactly habit_status(), and authenticated exactly the client list below. A listed
+-- function that doesn't exist stops the migration (a renamed function can't silently lose its grant).
+-- =============================================================================================================
+do $grants$
+declare
+  f text;
+  anon_list text[] := array['public.habit_status()'];
+  -- BEGIN client_functions
+  client_list text[] := array[
+    'public.habit_status()',
+    'public.habit_am_i_tester()',
+    'public.habit_access_ok()',
+    'public.habit_me()',
+    'public.habit_save_settings(text, boolean, boolean)',
+    'public.habit_create(jsonb)',
+    'public.habit_update(uuid, jsonb, integer)',
+    'public.habit_archive(uuid)',
+    'public.habit_delete(uuid)',
+    'public.habit_unarchive(uuid)',
+    'public.habit_lifetime_stats(date)',
+    'public.habit_set_done(uuid, date, boolean, integer)',
+    'public.habit_add_amount(uuid, date, integer, uuid)',
+    'public.habit_set_amount(uuid, date, integer, integer)',
+    'public.habit_set_skip(uuid, date, boolean)',
+    'public.habit_set_week_pause(uuid, date, boolean)',
+    'public.habit_device_status(uuid, text)',
+    'public.habit_valid_tz(text)',
+    'public.habit_xp_state()',
+    'public.habit_set_xp_goal(uuid)'];
+  -- END client_functions
+begin
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and (p.proname like 'habit\_%' or p.oid = 'public.is_member_id(uuid)'::regprocedure) loop
+    execute format('revoke all on function %s from public, anon, authenticated', f);
+    execute format('grant execute on function %s to service_role', f);
+  end loop;
+  foreach f in array anon_list loop
+    if to_regprocedure(f) is null then raise exception 'closing grants: % does not exist', f; end if;
+    execute format('grant execute on function %s to anon', f);
+  end loop;
+  foreach f in array client_list loop
+    if to_regprocedure(f) is null then raise exception 'closing grants: % does not exist', f; end if;
+    execute format('grant execute on function %s to authenticated', f);
+  end loop;
+end $grants$;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220001200_anon_sequences.sql
+-- ============================================================================================================
+-- tighten default privileges on public sequences
+
+revoke all on all sequences in schema public from public, anon;
+alter default privileges in schema public revoke all on sequences from public, anon;
 
 
 -- ============================================================================================================

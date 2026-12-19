@@ -41,7 +41,7 @@ const verify = (db) => asPg(["psql", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STO
 
 // delete_my_account() as the account's owner calls it, on both schema shapes (checks in tests/members/prod.test.sql)
 function deletion() {
-  const TEST = read("tests/members/prod.test.sql");
+  const TEST = read("tests/lib/consent-helper.sql") + read("tests/members/prod.test.sql");   // t_consent(uid) first
   for (const [tag, shape, want] of [["p", PRODUCTION(), 11], ["s", shapes.staging(), 17]]) {
     const name = tag === "p" ? "production-only" : "staging";
     try {
@@ -65,7 +65,7 @@ async function main() {
   const DB = fresh("main");
   try {
     psql(DB, PRODUCTION());
-    const out = psql(DB, read("tests/members/prod-security.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
+    const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/members/prod-security.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", l.slice(4)));
     report(rows.length >= 50, "prod.test.sql ran to the end (" + rows.length + " checks)");
@@ -107,9 +107,12 @@ async function main() {
     // the rows notice a broken production: drop the protections one by one
     psql(DB, "alter table public.weight_log disable row level security; grant select on public.profiles to anon; alter table public.saved_results disable trigger bm_20_saved_results_cap;"
       + " create function public.p8_unpinned() returns int language sql as 'select 1'; grant execute on function public.delete_my_account() to anon;");
-    const bad = verify(DB).filter((r) => r[2] === "f").map((r) => r[0]).sort();
+    // non-platform rows only (the platform rows, extensions and cron, can't pass on a local database); X5b's broader
+    // rows (every table's RLS, anon's table grants, anon's EXECUTE set) notice the same faults
+    const bad = verify(DB).filter((r) => r[1] === "f" && r[2] === "f").map((r) => r[0]).sort();
     report(JSON.stringify(bad) === JSON.stringify(["anon has no access to profiles", "authenticated can call only the client_functions list", "delete_my_account callable by authenticated, not by anon",
-      "every function in public and bm_private pins search_path", "rls on weight_log", "trigger bm_20_saved_results_cap enabled on saved_results"].sort()),
+      "every function in public and bm_private pins search_path", "rls on weight_log", "trigger bm_20_saved_results_cap enabled on saved_results",
+      "grants: anon EXECUTE set equals the anon_functions list", "grants: anon has no table, column or sequence privileges in public", "rls: every public table has row level security"].sort()),
       "verify_production.sql flags each broken protection: " + bad.join("; "));
   } catch (e) { report(false, "production build: " + String(e.stderr || e.message).slice(0, 600)); }
 
@@ -133,6 +136,7 @@ async function main() {
     report(names === "<null>,<null>,evil,Zoë 💪,<null>", "upgrade: the migration applies over existing bad names; all-forbidden and spaces-only names become NULL, '\\u202Eevil\\u0007' becomes 'evil', clean names untouched (" + names + ")");
     report(q1(OLD, "select convalidated from pg_constraint where conname = 'profiles_display_name_chars'") === "t", "upgrade: the constraint ends up validated");
     report(q1(OLD, "select count(*) from public.saved_results") === "1003", "upgrade: existing saved results are kept, even above the cap or dated ahead (the cap applies to new saves)");
+    psql(OLD, read("tests/lib/consent-helper.sql") + "\nselect t_consent('d0000000-0000-0000-0000-000000000001');");   // past the consent trigger, so the cap answers
     const err = errOf(() => psql(OLD, `set role authenticated; select set_config('request.jwt.claim.sub', 'd0000000-0000-0000-0000-000000000001', false); insert into public.saved_results (calculator, client_id) values ('tdee', gen_random_uuid());`));
     report(/saved_results_limit/.test(err), "upgrade: an account already above 1,000 can't add more");
     psql(OLD, read(LIMITS));
@@ -143,7 +147,7 @@ async function main() {
   const NOLIM = fresh("nolimits");
   try {
     psql(NOLIM, shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => f !== LIMITS)) + "\ninsert into bm_private.environment values (true, 'production');");
-    const bad = verify(NOLIM).filter((r) => r[2] === "f").map((r) => r[0]).sort();
+    const bad = verify(NOLIM).filter((r) => r[1] === "f" && r[2] === "f").map((r) => r[0]).sort();
     report(JSON.stringify(bad) === JSON.stringify(["constraint profiles_display_name_chars validated", "saved_results_guard has search_path pinned", "trigger bm_20_saved_results_cap enabled on saved_results"]),
       "without the limits migration, exactly its three rows read ok = false: " + bad.join("; "));
   } catch (e) { report(false, "no-limits build: " + String(e.stderr || e.message).slice(0, 600)); }

@@ -2,6 +2,25 @@
 const PG = require("./lib/postgrest-fake"), { failurePlan } = PG;
 const { randomUUID } = require("crypto"), HL = require("../assets/js/habits/logic.js");
 const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview.supabase.co", STAGING_KEY = "sb-bmreview-auth-token";
+// the policy version every consent write stores (assets/js/legal.js is its one source)
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
+// health tables the harness serves (the consent trigger's list, less the photo tables: those live on
+// tests/fake-supabase.js, F12); profiles count only when a weight-goal column is set
+const HEALTH = ["saved_results", "weight_log", "body_measurements", "habits"], GOAL_COLS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
+// The consent trigger's rule, in small (supabase/migrations/20261220000200_consent.sql): does writing these rows need
+// consent? Health tables: every insert and every edit (PATCH), except an insert into saved_results of a client_id
+// this account already has (an idempotent retry). profiles: only a weight-goal column set to a new non-null value
+// (an unchanged value or clearing passes). rows: the table's current rows; uid: the caller.
+function needsConsent(t, method, list, rows, uid) {
+  const same = (a, b) => (a == null || b == null ? a == b : (isFinite(a) && isFinite(b) ? +a === +b : String(a) === String(b)));
+  if (t === "profiles") {
+    const cur = (rows || []).find((r) => r.user_id === uid) || {};
+    return list.some((x) => x && GOAL_COLS.some((k) => x[k] != null && !same(x[k], cur[k])));
+  }
+  if (!HEALTH.includes(t)) return false;
+  if (method === "POST" && t === "saved_results") return list.some((x) => !(x && x.client_id && (rows || []).some((r) => r.user_id === uid && r.client_id === x.client_id)));
+  return true;
+}
 // live: true (H7) puts the page on the live site: www.bodymath.io served from BASE, /api/habits/env answering like
 // HABITS_MODE=live ({enabled, live}; env: null answers 404 like HABITS_MODE=off), the production project's URL answered
 // by the stand-in, and layout.js with ACCOUNTS_LIVE flipped on (accountsLive: false keeps it off).
@@ -44,10 +63,11 @@ const SEEDS = {
 // Options (shared names with tests/fake-supabase.js): seed, ua and timezoneId (member() only: the browser's user agent and time zone), uid, email, provider, member (false: not invited),
 // failNext (alias fail): { "table:METHOD": n | { count, status, body } | { skip, fail } }, delay (alias slow): ms
 // before each table write or read, maxRows (rows per read, default 1000 like Supabase), constraints (per-table
-// row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits,
-// consent (false: saved_results inserts, and habit_create below, need a health_consents row for the caller, else P0001 consent_required, like
-// X6's bm_10_health_consent; setConsent switches both), savedCap (default 1000: like bm_20_saved_results_cap, a new saved result past it is
-// P0001 saved_results_limit, the whole request refused; an existing (user_id, client_id) passes both checks).
+// row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits, consent (default true: the
+// account has a health_consents row at the current policy version; false: no row, and while the caller has no row of
+// any version, writes to health tables answer 400 consent_required like the database's consent trigger; saved_results
+// inserts and habit_create also follow setConsent), savedCap (default 1000: like bm_20_saved_results_cap, a new saved
+// result past it is P0001 saved_results_limit, the whole request refused; an existing (user_id, client_id) passes both checks).
 // Habits check-ins answer like the habits migration (versions, conflicts, receipts, date checks). Controls returned:
 // setRpcFail(fn, n, status), setLatency(fn, ms | { before, after } | args => either), setNow(ms) / now() for the stand-in's clock (habit_me
 // today, the date checks and the XP "today"); member() adds clock(ms) and advance(ms), which move page.clock with it.
@@ -70,8 +90,9 @@ const SEEDS = {
 // earns the +10 weight reward in the XP stand-in.
 function standIn(o = {}) {
   const uid = o.uid || "11111111-2222-3333-4444-555555555555";
-  const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [], habit_week_pauses: [], health_consents: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
-  Object.keys(db).forEach((t) => db[t].forEach((r) => { if (r.user_id === "U" || (r.user_id == null && ["profiles", "weight_log", "saved_results", "body_measurements"].includes(t))) r.user_id = uid; }));
+  const db = Object.assign({ habits: [], habit_revisions: [], habit_entries: [], habit_week_pauses: [] }, typeof o.seed === "function" ? o.seed() : (SEEDS[o.seed || "established"])());
+  if (!db.health_consents) db.health_consents = o.consent === false ? [] : [{ id: "hc1", user_id: "U", version: POLICY_VERSION, consented_at: "2026-12-01T00:00:00Z" }];
+  Object.keys(db).forEach((t) => db[t].forEach((r) => { if (r.user_id === "U" || (r.user_id == null && ["profiles", "weight_log", "saved_results", "body_measurements", "health_consents"].includes(t))) r.user_id = uid; }));
   // errors: problems the stand-in found (an unknown RPC); member() also collects page errors here. bytes: response
   // body bytes served, in total and per path (the egress tests)
   const errors = o.errors || [], bytes = { total: 0, byPath: {} };
@@ -80,7 +101,7 @@ function standIn(o = {}) {
   const session = sessionFor(uid, o.email || "member@example.com", o.provider, o.tokenTtl);
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
   const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]), deleted = new Set();
-  const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements", "health_consents"];
+  const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];   // members only; health_consents is owner-only (no members rule), see own below
   // the saved_results triggers, in their firing order (consent, then the cap), then any rules the test passed
   const savedCap = o.savedCap === undefined ? 1000 : o.savedCap;
   const constraints = (row, op, ctx) => {
@@ -443,11 +464,11 @@ function standIn(o = {}) {
     if (slow) await new Promise((res) => setTimeout(res, slow));
     const f = failed.take(t + ":" + m); if (f) return json(f.status, f.body);
     // the database's rules, in small: private tables show and take only the caller's own rows, and only for members
-    const own = PRIVATE.includes(t);
+    const own = PRIVATE.includes(t) || t === "health_consents";   // health_consents: owner-only, like its RLS
     // Habits tables answer only inside the Habits mode (RLS: own rows and habit_access_ok())
     if (/^habit/.test(t) && !who) return json(401, { code: "42501", message: "permission denied for table " + t });   // no anon grants
     if (/^habit/.test(t) && !access(who)) return m === "GET" || m === "HEAD" ? json(200, []) : json(403, { code: "42501", message: 'new row violates row-level security policy for table "' + t + '"' });
-    if (own && !members.has(who)) return m === "GET" || m === "HEAD" ? json(200, []) : json(403, { code: "42501", message: 'new row violates row-level security policy "members only"' });
+    if (PRIVATE.includes(t) && !members.has(who)) return m === "GET" || m === "HEAD" ? json(200, []) : json(403, { code: "42501", message: 'new row violates row-level security policy "members only"' });
     let body = text;
     if (m === "POST" || m === "PATCH") {
       let data = []; try { data = JSON.parse(text || "[]"); } catch (e) {}
@@ -458,6 +479,9 @@ function standIn(o = {}) {
         if (u.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(u.searchParams.get("columns"))) u.searchParams.set("columns", u.searchParams.get("columns") + ',"user_id"');
       }
       if (m === "PATCH" && !list.length) return json(200, []);
+      // the consent trigger, in small (consent: false): without a health_consents row of any version, no new or edited health rows
+      if (o.consent === false && !(db.health_consents || []).some((x) => x.user_id === who) && needsConsent(t, m, list, db[t], who))
+        return json(400, { code: "P0001", message: "consent_required", details: null, hint: null });
       body = JSON.stringify(m === "PATCH" ? list[0] : list);
     }
     // filters, order, paging and upserts: the shared PostgREST fake
@@ -539,4 +563,4 @@ async function member(browser, o = {}) {
     setMode: sb.setMode, addTester: sb.addTester, setLogMax: sb.setLogMax, setTz: sb.setTz, setTzLockedUntil: sb.setTzLockedUntil, setConsent: sb.setConsent, giveConsent: sb.giveConsent,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }
-module.exports = { member, standIn, sessionFor, SEEDS, R, day, weights, BASE };
+module.exports = { member, standIn, sessionFor, SEEDS, R, day, weights, BASE, POLICY_VERSION };

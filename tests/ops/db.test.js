@@ -30,9 +30,9 @@ const CRON = read("tests/lib/cron-stub.sql");
 // Habits objects (habit_dispatch, habit_cleanup) in place use it; the full shape is shapes.production()
 const noHabits = () => shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_habits(_[a-z_]+)?\.sql$/.test(f)));
 const MARK = (name) => `insert into bm_private.environment values (true, '${name}');`;
-const jobs = (db) => q1(db, "select coalesce(string_agg(jobname || ' ' || schedule, ', ' order by jobname), '') from cron.job");
-const opsShape = (db) => q1(db, "select string_agg(c.relname || ':' || c.relkind::text, ',' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'ops'") + "|" +
-  q1(db, "select string_agg(p.oid::regprocedure::text || ':' || md5(p.prosrc) || ':' || coalesce(array_to_string(p.proacl, ' '), ''), ',' order by p.oid::regprocedure::text) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'ops' or p.proname like 'ops\\_%'");
+const jobs = (db) => q1(db, "select coalesce(string_agg(jobname || ' ' || schedule, ', ' order by jobname collate \"C\"), '') from cron.job");
+const opsShape = (db) => q1(db, "select string_agg(c.relname || ':' || c.relkind::text, ',' order by c.relname collate \"C\") from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'ops'") + "|" +
+  q1(db, "select string_agg(p.oid::regprocedure::text || ':' || md5(p.prosrc) || ':' || coalesce(array_to_string(p.proacl, ' '), ''), ',' order by p.oid::regprocedure::text collate \"C\") from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'ops' or p.proname like 'ops\\_%'");
 
 // ===== (a) the migrations need no pg_cron or pg_net, apply twice, and schedule nothing =====
 console.log("(a) migrations");
@@ -104,7 +104,7 @@ console.log("(f) ops cron scripts");
     psql(d, "select cron.schedule('habits-dispatch', '* * * * *', 'select 1');");   // the push scheduler's job is never touched
     const out = both(d, "set client_min_messages = notice;\n" + ENABLE);
     report(jobs(d) === "habits-dispatch * * * * *, ops-check */5 * * * *, ops-retention 41 3 * * *", "(f) marker 'staging', no habit_cleanup(): exactly ops-check (*/5) and ops-retention (41 3) added (" + jobs(d) + ")");
-    report(q1(d, "select string_agg(btrim(command), ' | ' order by jobname) from cron.job where jobname like 'ops-%'") === "select ops.ops_check() | select ops.ops_retention()", "(f) the jobs call ops.ops_check() and ops.ops_retention()");
+    report(q1(d, "select string_agg(btrim(command), ' | ' order by jobname collate \"C\") from cron.job where jobname like 'ops-%'") === "select ops.ops_check() | select ops.ops_retention()", "(f) the jobs call ops.ops_check() and ops.ops_retention()");
     report(/NOTICE:\s+habit_cleanup\(\) not installed yet; re-run after the Habits migrations/.test(out), "(f) a NOTICE says habit_cleanup() is not installed yet");
     psql(d, "create function public.habit_cleanup() returns void language sql as $$ select $$;");
     psql(d, ENABLE);

@@ -1,6 +1,7 @@
--- Bodymath Habits: undo the five Habits migrations (supabase/migrations/20261220000500_habits_access.sql to
--- 20261220000900_habits_ops.sql). Not a migration: run it by hand in the SQL Editor only when Habits has to be taken
--- out of a database completely. To turn Habits off for everyone, use the kill switch instead (nothing is deleted):
+-- Bodymath Habits: undo the six Habits migrations (supabase/migrations/20261220000500_habits_access.sql to
+-- 20261220000900_habits_ops.sql, and 20261220001100_habits_me_has_data.sql, whose habit_me() goes with every other
+-- habit_ function). Not a migration: run it by hand in the SQL Editor only when Habits has to be taken out of a
+-- database completely. To turn Habits off for everyone, use the kill switch instead (nothing is deleted):
 --   update public.habit_config set mode = 'off';
 --
 -- DELETES every habit, check-in, reminder device, XP award and the testers list, for every account. Export first if
@@ -10,7 +11,7 @@
 -- is_member() (they belong to 20261220000300_members.sql), and the pgcrypto extension (other code may use it).
 --
 -- Works on production and staging alike, and safely when there is nothing to undo. All or nothing: one transaction.
--- To install Habits again afterwards, run the five migrations again (setup-all.sql on staging).
+-- To install Habits again afterwards, run the six migrations again (setup-all.sql on staging).
 begin;
 set local lock_timeout = '10s';
 set local statement_timeout = '120s';

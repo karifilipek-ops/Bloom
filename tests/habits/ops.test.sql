@@ -136,6 +136,7 @@ select t_ok((select count(*) from habit_rate_hits where user_id = 'e2222222-2222
 -- owner with the account's id set, so they can archive between creates (30 active habits is a separate limit).
 update habit_config set mode = 'everyone';
 insert into auth.users (id, email, email_confirmed_at) values ('e5555555-5555-5555-5555-555555555555', 'rate@ops.test', now());
+select t_consent('e5555555-5555-5555-5555-555555555555');  -- health-data consent (tests/lib/consent-helper.sql)
 insert into habit_settings (user_id, time_zone) values ('e5555555-5555-5555-5555-555555555555', 'UTC');
 select as_user('e5555555-5555-5555-5555-555555555555');
 do $$ begin

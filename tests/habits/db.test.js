@@ -21,6 +21,8 @@ const STAGING = shapes.staging();
 // the staging shape up to (not including) the first --list part matching re, and that part
 const before = (re) => shapes.stub() + shapes.markStaging() + shapes.join(FILES.slice(0, shapes.partIndex(re)));
 const part = (re) => read(FILES[shapes.partIndex(re)]);
+// t_consent(uid): health-data consent for test users (tests/lib/consent-helper.sql), loaded in front of each test file
+const CONSENT = read("tests/lib/consent-helper.sql");
 const XP = /_xp\.sql$/, XP_REWARDS = /_xp_rewards\.sql$/;
 const PHOTO_MIGRATION = "supabase/migrations/20261220000400_progress_photos_measurements.sql";
 // the lines only in a, and only in b (for a failing schema comparison)
@@ -176,6 +178,14 @@ function habitsAccessCases() {
     clientKeys = [...CLIENT_FUNCTIONS].sort().join(",");
   o += (callKeys === clientKeys ? "t" : "f") + "|coverage: the mode matrix has a call for every client function, each raising habits unavailable outside the mode unless it only answers about access" + (callKeys === clientKeys ? "" : " (" + callKeys + " vs " + clientKeys + ")") + "\n";
   o += (fromBlock === CLIENT_FUNCTIONS.map((f) => f.replace(/\s+/g, "")).sort().join(",") ? "t" : "f") + "|grants: the closing grants block's client list equals the test's expected list\n";
+  // every Habits file after 20261220000900 ends with a word-for-word copy of its closing grants block
+  {
+    const closing = (f) => { const s = read(f), i = s.indexOf("-- Closing grants"); return i < 0 ? null : s.slice(s.lastIndexOf("\n-- ====", i)).trimEnd(); };
+    const want = closing("supabase/migrations/20261220000900_habits_ops.sql");
+    const later = shapes.migrationFiles().filter((f) => /_habits(_[a-z_]+)?\.sql$/.test(f) && f > "supabase/migrations/20261220000900_habits_ops.sql");
+    const bad = later.filter((f) => closing(f) !== want || !read(f).trimEnd().endsWith(want));
+    o += (want && later.length >= 1 && !bad.length ? "t" : "f") + "|grants: every later Habits file (" + later.map((f) => f.replace(/^.*\//, "")).join(", ") + ") ends with the closing grants block of 20261220000900" + (bad.length ? " (differs: " + bad.join(", ") + ")" : "") + "\n";
+  }
   // (1) twice on a fresh unmarked stub, on one marked production and on one marked staging: the second run changes nothing
   const twice = [
     ["unmarked", shapes.production(), MIG],
@@ -202,7 +212,7 @@ function habitsAccessCases() {
     asPg(["createdb", A]);
     try {
       asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", A], schema);
-      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
+      o += psqlT(A, CONSENT + read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
         "select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;");
     } finally { asPg(["dropdb", A]); }
   });
@@ -241,7 +251,7 @@ function opsCases() {
   asPg(["createdb", O]);
   try {
     const sql = shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" +
-      read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
+      CONSENT + read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
       "\nselect case when ok then 't' else 'f' end || '|' || msg from t_results order by n;";
     return psqlT(O, sql);
   } finally { asPg(["dropdb", O]); }
@@ -253,7 +263,7 @@ function rulesCases() {
   const D = DB + "_rules";
   asPg(["createdb", D]);
   try {
-    return psqlT(D, shapes.production() + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
+    return psqlT(D, shapes.production() + CONSENT + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
   } finally { asPg(["dropdb", D]); }
 }
 
@@ -517,13 +527,13 @@ insert into habit_entries (habit_id, user_id, local_date, value) values ('${H}',
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
-  const sql = STAGING + shapes.join(FILES) + read("tests/habits/db.test.sql");
+  const sql = STAGING + shapes.join(FILES) + CONSENT + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
   // XP: an account with history before XP existed (xp.pre.sql), then the XP part twice (it must run safely again), then xp.test.sql
   const XDB = DB + "_xp";
   asPg(["createdb", XDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + CONSENT + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
   // the one-file setup (supabase/staging/setup-all.sql): up to date, marks and sets up a brand-new project, runs twice
   execFileSync(process.execPath, [path.join(root, "tools/build-staging-setup.mjs"), "--check"], { stdio: "pipe" });
@@ -607,7 +617,7 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
     const DDB = DB + tag;
     asPg(["createdb", DDB]);
     try {
-      out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DDB], shape + read("tests/habits/delete.test.sql"));
+      out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DDB], shape + CONSENT + read("tests/habits/delete.test.sql"));
     } finally { asPg(["dropdb", DDB]); }
   }
   // progress photos and body measurements (supabase/migrations/20261220000400_progress_photos_measurements.sql), with a
@@ -615,7 +625,7 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
   // (setup-all's parts, twice) and "upgraded staging", the existing staging project upgraded (the frozen 993ecb1 build,
   // tests/fixtures/staging-993ecb1.sql, which holds the retired staging 007 and 008, then today's parts, twice).
   // tests/habits/photos.test.sql runs on each; its lines get the database's name in front.
-  const PH = read(PHOTO_MIGRATION), PH_TEST = read("tests/habits/photos.test.sql");
+  const PH = read(PHOTO_MIGRATION), PH_TEST = CONSENT + read("tests/habits/photos.test.sql");
   const tag = (name, text) => text.split("\n").filter((l) => /^[tf]\|/.test(l)).map((l) => l.slice(0, 2) + name + ": " + l.slice(2)).join("\n") + "\n";
   out += (shapes.migrationFiles().includes(PHOTO_MIGRATION) && FILES.includes(PHOTO_MIGRATION) && !FILES.some((f) => /007_photos_measurements/.test(f))
     && !fs.existsSync(path.join(root, "supabase/staging/habits/007_photos_measurements.sql")) ? "t" : "f")
@@ -715,12 +725,12 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
     out += (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "t" : "f") + "|photos: on a server older than PostgreSQL 15 the migration stops with 'Needs PostgreSQL 15+' and creates nothing"
       + (/Needs PostgreSQL 15\+/.test(err) && left === "true" ? "" : " [" + err.split("\n")[0] + ", nothing created: " + left + "]") + "\n";
   } finally { asPg(["dropdb", VDB]); }
-  // the migration with no bm_private schema at all (the consent attach block is skipped), then with a consent helper
+  // the migration with no bm_private schema at all and no consent migration (the consent attach block is skipped), then with a consent helper
   // present (it is called, and its trigger lands on the three photo and measurement tables)
   const NDB = DB + "_phn";
   asPg(["createdb", NDB]);
   try {
-    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_members\.sql$/.test(f) && f <= PHOTO_MIGRATION)));
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_environment\.sql$|_consent\.sql$|_members\.sql$/.test(f) && f <= PHOTO_MIGRATION)));
     const none = asPg(["psql", "-tAX", NDB, "-c", "select to_regnamespace('bm_private') is null and to_regclass('public.progress_photos') is not null and to_regclass('public.photo_consents') is not null"]).trim();
     out += (none === "t" ? "t" : "f") + "|photos: the migration applies with no bm_private schema (the guarded consent attach is skipped)\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", NDB], `create schema bm_private;
@@ -754,7 +764,7 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + CONSENT + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
   out += rulesCases();
@@ -834,7 +844,7 @@ let pass = 0, fail = 0;
   const db4 = DB + "_prace";
   const U = "a1000000-0000-0000-0000-000000000001";
   asPg(["createdb", db4]);
-  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db4], shapes.production() + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now());`);
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db4], shapes.production() + CONSENT + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now()); select t_consent('${U}');`);
   const { spawn } = require("child_process");
   const run = (sql) => new Promise((res) => {
     const root0 = process.getuid && process.getuid() === 0;

@@ -25,6 +25,9 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('c3333333-0000-0000-0000-000000000003', 'photo-uninvited@example.test', now());
 select member_invite('photo-member@example.test');
 select member_invite('photo-revoked@example.test');
+-- health-data consent first (X6's consent trigger on the health tables); the photo consent rows are written below
+insert into health_consents (user_id, version)
+  select u, 'test' from (values ('a1111111-0000-0000-0000-000000000001'::uuid), ('b2222222-0000-0000-0000-000000000002'), ('c3333333-0000-0000-0000-000000000003')) v(u);
 
 -- every account has a date, a photo, a measurement, a consent row and a file (written by the service, as before a revoke)
 insert into progress_photo_sessions (id, user_id, taken_on) values

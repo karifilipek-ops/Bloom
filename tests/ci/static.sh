@@ -32,6 +32,9 @@ step design-json 'bash tests/ci/design-json-check.sh'
 # supabase/staging/setup-all.sql is up to date with its parts.
 step staging-setup 'node tools/build-staging-setup.mjs --check'
 
+# supabase/ops/verify_production.sql's function lists are generated from the Habits closing grants block (C12).
+step verify-allowlist 'node tools/sync-verify-allowlist.mjs --check'
+
 # No secrets in tracked files, tests/ included: test fixtures may only use sb_secret_test_ literals, and a fake private
 # key only in a tests/fixtures/ file listed in tests/ci/secret-allow.txt.
 step secrets 'bash tests/ci/secrets.sh'

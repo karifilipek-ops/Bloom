@@ -20,17 +20,7 @@ create function t_ok(c boolean, m text) returns void language sql as $$ insert i
 grant execute on function t_ok(boolean, text) to authenticated, anon, service_role;
 create function as_user(u uuid) returns void language plpgsql as $$ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
--- health consent for a test user, once the consent migration (X6) exists; before that there is nothing to record
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-  if to_regclass('public.photo_consents') is not null then
-    -- version is required (20261220000400: the policy version the client showed)
-    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;
-  end if;
-end $$;
+-- t_consent(uid) (health and photo consent for a test user) comes from tests/lib/consent-helper.sql, loaded in front of this file
 -- runs a statement as the signed-in user u; returns '' or the error it raised
 create function t_try_as(u uuid, q text) returns text language plpgsql as $$
 begin
@@ -154,6 +144,7 @@ end $f$;
 select t_ok(e = '', :'build' || ' (b): a full account, made as the user' || t_why(e)) from (select t_full_account('d0000000-0000-0000-0000-00000000000b', 'b') e) s;
 select t_ok(e = '', :'build' || ': the other user''s full account, made as that user' || t_why(e)) from (select t_full_account('d0000000-0000-0000-0000-0000000000ff', 'o') e) s;
 -- (c): 30 habits x 400 days of check-ins (bulk, like an account with a long history; the XP triggers run on each row)
+select as_user(null);   -- written as the administrator: no signed-in account's JWT left over from t_try_as
 insert into public.habit_settings (user_id, time_zone) values ('d0000000-0000-0000-0000-00000000000c', 'UTC');
 insert into public.habits (id, user_id, name, kind, cadence, start_date)
   select md5('c' || n)::uuid, 'd0000000-0000-0000-0000-00000000000c', 'H' || n, 'binary', 'daily', current_date - 399 from generate_series(1, 30) n;

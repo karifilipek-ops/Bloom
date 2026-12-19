@@ -138,6 +138,22 @@ async function consents() {
   db = F.makeDb();
   r = await req(db, "POST", "/rest/v1/weight_log", { body: [{ logged_on: day(0), weight: 180, unit: "lb" }] });
   ok(r.status === 201, "by default consent is given and nothing is checked");
+
+  // membership answers before consent, as in the database (the consent trigger steps aside for a non-member on a
+  // members-only table, so row-level security refuses): with or without consent rows, never consent_required
+  for (const rows of [false, true]) {
+    db = F.makeDb({ member: false, consent: false });
+    if (rows) { db.tables.health_consents.push({ user_id: U, version: "v1" }); db.tables.photo_consents.push({ user_id: U, version: "v1" }); }
+    const label = rows ? "with consent rows" : "without consent rows";
+    const answers = [];
+    answers.push(await save(db, day(0), "front"));
+    answers.push(await req(db, "POST", "/rest/v1/progress_photo_sessions", { body: [{ taken_on: day(0) }] }));
+    answers.push(await req(db, "POST", "/rest/v1/weight_log", { body: [{ logged_on: day(0), weight: 180, unit: "lb" }] }));
+    answers.push(await req(db, "POST", "/rest/v1/saved_results", { body: [{ client_id: "c9", calculator: "tdee" }] }));
+    answers.push(await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "waist", side: null, measured_on: day(0), value: 30, unit: "in" }] }));
+    answers.push(await req(db, "POST", "/rest/v1/profiles", { body: { display_name: "N", weight_goal: 150, weight_goal_unit: "lb" } }));
+    ok(answers.every((a) => a.status === 403 && a.json.code === "42501"), "member:false + consent:false, " + label + ": every health write answers 403 42501 (row-level security), never consent_required");
+  }
 }
 
 async function members() {

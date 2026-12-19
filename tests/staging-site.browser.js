@@ -61,6 +61,7 @@ async function fake(ctx, host, db, reqs) {
       if (m === "GET") return /vnd\.pgrst\.object/.test(r.headers()["accept"] || "") ? json(200, db.profile) : json(200, [db.profile]);
       Object.assign(db.profile, JSON.parse(body || "{}")); return route.fulfill({ status: 201, body: "" });
     }
+    if (u.includes("/rest/v1/health_consents")) return json(200, [{ user_id: UID, version: require("./members-harness").POLICY_VERSION }]);   // consent given (X6)
     if (u.includes("/rest/v1/saved_results")) return m === "GET" ? json(200, []) : route.fulfill({ status: 201, body: "" });
     return route.fulfill({ status: 404, body: "" });
   });

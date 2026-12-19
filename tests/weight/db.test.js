@@ -37,7 +37,7 @@ for (const [name, build, DB] of SHAPES) {
     psql(DB, read(GUARD) + "\n" + read(GUARD));
     report(q1(DB, ONE_TRIGGER) === "weight_log_date_guard" && q1(DB, "select count(*) from pg_trigger where tgrelid = 'public.weight_log'::regclass and tgname = 'weight_log_date_guard'") === "1",
       name + ": the migration runs twice more safely, still one guard trigger");
-    const out = psql(DB, read("tests/weight/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
+    const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/weight/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", name + ": " + l.slice(4)));
     report(rows.length === 22, name + ": every check in db.test.sql ran (" + rows.length + ")");

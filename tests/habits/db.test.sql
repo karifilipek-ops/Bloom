@@ -25,6 +25,7 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('22222222-2222-2222-2222-222222222222', 'ordinary@example.test', now()),
   ('33333333-3333-3333-3333-333333333333', 'unverified@example.test', null),
   ('44444444-4444-4444-4444-444444444444', 'second-tester@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 
 -- ============ the Supabase stand-in ============
 -- real Storage keeps each object's size and type in storage.objects.metadata (the F5 storage limit policy sums it)
@@ -183,6 +184,11 @@ set role authenticated;
 select as_user('44444444-4444-4444-4444-444444444444');
 select t_ok((select habit_me()->>'tester') = 'false', 'removed tester: no access');
 select t_ok((select count(*) from habit_settings) = 0, 'removed tester: own rows hidden by RLS');
+-- has_data (for the account page's delete warning): only ever about the caller's own rows
+select t_ok(habit_me() ? 'has_data' and (habit_me()->>'has_data')::boolean, 'removed tester with Habits rows: habit_me says has_data true');
+select as_user('22222222-2222-2222-2222-222222222222');
+select t_ok(habit_me() ? 'has_data' and not (habit_me()->>'has_data')::boolean,
+  'never a tester, no Habits rows (while two other accounts have some): habit_me says has_data false');
 reset role;
 select habit_enroll_tester('second-tester@example.test');
 
@@ -198,6 +204,7 @@ select t_ok(habit_local_to_utc('2026-06-02 00:00', 'Pacific/Auckland') = '2026-0
 
 -- ============ scheduler ============
 -- fixtures written as the administrator, on fixed dates, so "now" can be chosen
+reset role; select as_user(null);   -- the administrator: no signed-in account's JWT left over
 do $$
 declare u uuid := '11111111-1111-1111-1111-111111111111'; dev uuid; dev2 uuid;
 begin
@@ -337,6 +344,62 @@ select as_user('11111111-1111-1111-1111-111111111111');
 select habit_archive((select id from ids where k = 'creatine'));
 select t_ok((select archived_on from habits where id = (select id from ids where k = 'creatine')) = (habit_me()->>'today')::date + 1
   and (select count(*) from habit_entries where habit_id = (select id from ids where k = 'creatine')) > 0, 'archive: history kept, tracking ends tomorrow');
+reset role;
+
+-- ============ has_data: every Habits table with a user_id, each on its own ============
+-- habit_me's no-access answer names every Habits table that has a user_id (habit_testers is the access list, not data)
+select t_ok((select count(*) from information_schema.columns c join information_schema.tables tb using (table_schema, table_name)
+   where c.table_schema = 'public' and c.column_name = 'user_id' and tb.table_type = 'BASE TABLE' and (c.table_name = 'habits' or c.table_name like 'habit\_%')
+     and c.table_name <> 'habit_testers' and position(format('exists (select 1 from public.%s where user_id = u)', c.table_name) in pg_get_functiondef('public.habit_me()'::regprocedure)) > 0) = 13
+  and (select count(*) from information_schema.columns c join information_schema.tables tb using (table_schema, table_name)
+   where c.table_schema = 'public' and c.column_name = 'user_id' and tb.table_type = 'BASE TABLE' and (c.table_name = 'habits' or c.table_name like 'habit\_%')) = 14,
+  'has_data looks at all 13 Habits tables with a user_id (14 with habit_testers, which it leaves out)');
+-- the XP tables this file doesn't otherwise fill get one row each, another account's (a Monday week, policy in use), so
+-- every one of the 13 tables is checked below
+insert into habit_xp_awards (user_id, habit_id, local_date, xp, policy)
+  select h.user_id, h.id, date '2000-01-03', 10, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
+insert into habit_xp_rewards (user_id, kind, period, base, xp, policy)
+  select h.user_id, 'first_result', 'once', 10, 10, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
+insert into habit_xp_weeks (user_id, week_start, target, bonus, policy)
+  select h.user_id, date '2000-01-03', 3, 45, (select max(version) from habit_xp_policy) from habits h
+  where h.user_id <> '22222222-2222-2222-2222-222222222222' order by h.id limit 1 on conflict do nothing;
+-- for each of them that holds another account's row here: the never-tester sees has_data false, then true once that one
+-- row is its own (moved in a rolled-back step, triggers and foreign-key checks off)
+create table t_hd (tbl text, other_rows boolean, before_move boolean, after_move boolean);
+do $$
+declare t text; me uuid := '22222222-2222-2222-2222-222222222222'; n bigint; r1 boolean; r2 boolean;
+begin
+  for t in select c.table_name from information_schema.columns c join information_schema.tables tb using (table_schema, table_name)
+            where c.table_schema = 'public' and c.column_name = 'user_id' and tb.table_type = 'BASE TABLE'
+              and (c.table_name = 'habits' or c.table_name like 'habit\_%') and c.table_name <> 'habit_testers' order by 1 loop
+    execute format('select count(*) from public.%I where user_id is distinct from $1', t) into n using me;
+    r1 := null; r2 := null;
+    if n > 0 then
+      begin
+        perform set_config('request.jwt.claim.sub', me::text, true);
+        set local role authenticated;
+        r1 := (public.habit_me()->>'has_data')::boolean;
+        reset role;
+        set local session_replication_role = replica;
+        execute format('update public.%I set user_id = $1 where ctid = (select ctid from public.%I where user_id is distinct from $1 limit 1)', t, t) using me;
+        set local role authenticated;
+        r2 := (public.habit_me()->>'has_data')::boolean;
+        raise exception 'undo the move' using errcode = 'P0001';
+      exception when sqlstate 'P0001' then null;
+      end;
+    end if;
+    insert into t_hd values (t, n > 0, r1, r2);
+  end loop;
+end $$;
+select t_ok(not exists (select 1 from t_hd where other_rows and (before_move is distinct from false or after_move is distinct from true))
+  and (select count(*) from t_hd where other_rows) = 13,
+  'never a tester: another account''s row in a Habits table never counts, its own one row does, table by table ('
+  || (select string_agg(tbl || case when not other_rows then ' (no rows here)' when before_move = false and after_move then '' else ' FAIL ' || coalesce(before_move::text, '?') || '/' || coalesce(after_move::text, '?') end, ', ' order by tbl) from t_hd) || ')');
+set role authenticated;
+select as_user('22222222-2222-2222-2222-222222222222');
+select t_ok(not (habit_me()->>'has_data')::boolean, 'never a tester: still has_data false after the table-by-table checks (every move rolled back)');
 reset role;
 
 select ok, msg from t_results order by n;

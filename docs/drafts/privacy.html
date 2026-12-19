@@ -54,15 +54,15 @@
 
       <p><strong>Calculators.</strong> Nothing you type into a calculator is stored or sent anywhere unless you tap Save. This browser remembers your lb or kg choice (<code data-inv="remembered-units">bloom.seg.units</code>).</p>
 
-      <p><strong>Your account.</strong> Accounts are optional.</p>
+      <p><strong>Your account.</strong> Accounts are optional. You sign in with Google or with a 6-digit code sent to your email.</p>
       <ul>
-        <li data-inv="account"><strong>Sign in with Google:</strong> we receive your email address and your name from Google (TONY: confirm whether your profile picture is also stored). We use your first name as your profile name until you change it.</li>
-        <li data-inv="email-codes"><strong>Sign in with an email code:</strong> we receive only your email address. The code is sent by email through TONY: the email (SMTP) provider.</li>
+        <li data-inv="account"><strong>Sign in with Google:</strong> we receive your email address, your name and a link to your Google profile picture. Supabase keeps them with your sign-in. We use your first name as your profile name until you change it, and we never show or use the picture.</li>
+        <li data-inv="email-codes"><strong>Sign in with an email code:</strong> we receive only your email address. We email you a 6-digit code (never a link), and the code works once. Supabase, which runs sign-in for us, sends it through TONY: email (SMTP) provider, which receives your email address and the code.</li>
         <li data-inv="sign-in-records"><strong>Sign-in records:</strong> Supabase, which runs sign-in for us, keeps sign-in records for security (TONY: what they contain, for example IP address, and how long they're kept).</li>
         <li><strong>Your consent:</strong> when you agree to us storing health information or progress photos, we record the date and the version of this policy you agreed to.</li>
       </ul>
 
-      <p><strong>Saved results.</strong> <span data-inv="saved-results">When you save a result, we store that calculator's inputs (for example weight, height or body fat percentage), its results, and when you calculated it.</span> If you tap Save while signed out, the result is kept only in this browser until you sign in; then it's moved to your account and removed from the browser.</p>
+      <p><strong>Saved results.</strong> <span data-inv="saved-results">When you save a result, we store that calculator's inputs (for example weight, height or body fat percentage), its results, and when you calculated it.</span> If you tap Save while signed out, the result is kept only in this browser until you sign in; then it's moved to your account and removed from the browser. An account keeps up to 1,000 saved results. If your account can't take a result yet (you've reached 1,000 saved results, or you haven't agreed to us storing health information), it stays in this browser and we try again later.</p>
 
       <p><strong>Profile and character.</strong> <span data-inv="profile-name-and-character">The name you show, the character and colours you pick, your preferred unit, and which stats you've filled in before.</span></p>
 
@@ -74,18 +74,26 @@
         <li data-inv="apple-health-hand-over"><strong>Apple Health shortcut:</strong> weigh-ins the shortcut sends arrive in the page address. The site moves them out of the address before anything else (analytics included) can read it.</li>
       </ul>
 
-      <p data-inv="body-measurements"><strong>Body measurements.</strong> Which measurement (for example waist or upper arm), the side, how you measured it, the value, the unit and the date.</p>
-
       <section id="photos" data-inv="progress-photos">
-        <p><strong>Progress photos.</strong> Progress photos are for people 18 or older.</p>
+        <h3>Progress photos and body measurements</h3>
         <ul>
-          <li data-inv="progress-photo-files">Your photos, a small thumbnail of each, and the outline used by the camera guide are kept in private storage that only your account can open. Each viewing link expires after 10 minutes.</li>
-          <li>Before upload, your phone or computer re-saves each photo as a JPEG (JPEG or PNG, up to 4 MB). That leaves out the hidden details in the original file, such as location and camera data. If the photo file says when it was taken, we keep that date and time, read on your device.</li>
-          <li data-inv="progress-photo-sessions">We also store the date of each set, the angle (front, side or back), the photo's size, any position and zoom adjustments you make, and whether it came from the camera or an upload.</li>
-          <li data-inv="mediapipe-library-host">The camera's outline guide is <span data-inv="segmentation-model-host">made on your device</span>, with the tool and model files <span>served from bodymath.io</span>. No photo is sent anywhere to make it.</li>
-          <li>We only look at your photos if you ask us to help with a problem.</li>
-          <li>Deleting a photo, a date or your account removes the files from storage right away, or within 24 hours if something goes wrong.</li>
+          <li>These are optional and only for signed-in members.</li>
+          <li data-inv="progress-photo-files">What we store: the photos you take or upload (front, side and back), resized to at most 2,000 pixels, with a small preview copy; <span data-inv="progress-photo-sessions">the date you say they were taken</span>; any position, size or rotation adjustments; the date and time the photo was taken, if the photo file includes it (read on your device); and, if you use the camera&rsquo;s silhouette guide, an outline of your body made from your last photo.</li>
+          <li>Hidden details in the photo file, such as location and camera data (make and model), are removed on your device before upload.</li>
+          <li data-inv="body-measurements">Measurements: the measurements you log, with their date, unit, side and how they were taken.</li>
+          <li>Where: Supabase stores them in a private area tied to your account (region: TONY: confirm). Photos are shown through links, and each link expires after 10 minutes.</li>
+          <li>We don&rsquo;t use them for analytics, advertising or AI training, and we never sell or share them. We only look at your photos if you ask us to help with a problem. We don&rsquo;t run analytics on the photos page.</li>
+          <li data-inv="photo-outline-tool">The silhouette guide is made on your device, using files served from bodymath.io.</li>
+          <li>They&rsquo;re kept until you delete them. Deleting a photo, a date or your account removes the files from storage right away, or within 24 hours if something goes wrong.</li>
+          <li>Withdraw photo consent, at the bottom of the Progress photos page, deletes all your progress photos and stops new ones being saved (use Download all photos first if you want a copy).</li>
+          <li>Progress photos are only for people 18 or older.</li>
           <li>To get a copy of all your photos at once, use Download all photos at the bottom of the Progress photos page.</li>
+        </ul>
+        <p id="photos-delete"><strong>Deleting photos.</strong></p>
+        <ul>
+          <li>One photo or date: open the photo, tap ··· then Delete. Photo files are removed from storage right away, or within 24 hours if something goes wrong.</li>
+          <li>Everything: Delete my account also deletes all your measurements and progress photos.</li>
+          <li>If your account isn't (or is no longer) in the members beta, the members screen still has Delete my account and data. To delete only your photos instead, email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>.</li>
         </ul>
       </section>
 
@@ -95,6 +103,8 @@
         <li data-inv="habit-check-ins">Your check-ins: what you did each day, days you skipped and <span data-inv="habit-week-pauses">weeks you paused</span>, plus <span data-inv="habit-schedule-history">the history of schedule changes</span> so past days keep the target they had.</li>
         <li data-inv="habit-settings">Your time zone (so &ldquo;today&rdquo; is your today), whether reminders are paused, and whether habit names may show on your Lock Screen.</li>
         <li data-inv="habit-request-receipts">Short-lived receipts that stop a retried tap from counting twice. They&rsquo;re deleted after 3 days.</li>
+        <li data-inv="habits-request-limits">A note of when your account made a change, so one account can&rsquo;t make too many changes in a short time. It&rsquo;s deleted after 2 days.</li>
+        <li data-inv="habits-switch">Whether Habits is open, and to whom, is a site setting, not your data.</li>
       </ul>
 
       <p><strong>XP and levels.</strong> <span data-inv="xp-rewards">The XP you earn and the date you earned it, including XP for logging a weight or measurement (the date only, not the value).</span> <span data-inv="xp-habit-awards">XP per habit</span>, <span data-inv="xp-weekly-bonus">your weekly bonus</span> and <span data-inv="xp-start-date">the day your XP started</span> are kept with your account. <span data-inv="xp-amounts">How much XP each action earns is a site setting, not your data.</span></p>
@@ -106,11 +116,13 @@
         <li data-inv="reminder-content">Reminders are encrypted for your device before they're sent, so the push services (Apple, Google, Mozilla or Microsoft) see delivery details but not what the reminder says. If you turn on &ldquo;show names on Lock Screen&rdquo;, the habit's name appears on your Lock Screen; otherwise the reminder doesn&rsquo;t name it.</li>
       </ul>
 
-      <p data-inv="error-reports"><strong>Error reports.</strong> If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.</p>
+      <p data-inv="error-reports"><strong>Error reports.</strong> If something breaks, your browser sends us a short technical report: the page path, the error message (with email addresses, long numbers and web addresses stripped out), the script and line, your browser type, and whether you were signed in (yes or no). It never includes your account, your email or anything you typed. We keep these for 30 days.</p>
 
       <p data-inv="supplement-check-submissions"><strong>Supplement Check.</strong> If you send &ldquo;Can&rsquo;t find your supplement?&rdquo; or &ldquo;Report a problem&rdquo;, we receive the brand, product, barcode, any links and your email address if you add one. It's saved as a private issue on GitHub for us to review. Your IP address is only used, scrambled, to stop spam, and isn&rsquo;t stored. <span data-inv="nih-label-lookup">When you open a product, your browser asks the NIH label database for that label directly.</span></p>
 
       <p data-inv="workout-tracker-log"><strong>Workout tracker.</strong> Workouts you log there are saved on your device only. We never receive them.</p>
+
+      <p data-inv="consent-records"><strong>Consent records.</strong> When you agree to Bodymath storing your health info, we keep a record of the date and the policy version you agreed to (and, for Progress photos, your photo consent the same way). Withdrawing consent in Settings deletes the record, and so does deleting your account.</p>
 
       <p data-inv="member-invites"><strong>Invitations.</strong> While the member area is invite-only, we keep the email addresses we invite (and, for <span data-inv="habits-test-group">the Habits test group</span>, which accounts are in it) until the invitation is removed.</p>
 
@@ -120,11 +132,11 @@
       <h2 id="processors">5. Who processes your data</h2>
       <p>We don&rsquo;t sell or share your personal data for advertising. These companies process it for us, only to run the site:</p>
       <ul>
-        <li data-inv="production-database-host"><strong>Supabase</strong> (database, sign-in and photo storage). Data is stored in TONY: Supabase project region. <span data-inv="test-database-host">The test site uses a separate Supabase project.</span></li>
+        <li data-inv="production-database-host"><strong>Supabase</strong> (database, sign-in and photo storage). Supabase stores accounts, saved results, weigh-ins, measurements and progress photos. Data is stored in TONY: Supabase project region. <span data-inv="test-database-host">The test site uses a separate Supabase project.</span></li>
         <li data-inv="hosting-and-request-logs"><strong>Vercel</strong> (hosting the website and its server functions; standard server logs). TONY: Vercel region and log retention.</li>
         <li data-inv="posthog-library"><strong>PostHog</strong> (analytics, US servers), as described above. <span data-inv="posthog-app-link">Requests go through this site&rsquo;s own address.</span></li>
         <li data-inv="google-sign-in-host"><strong>Google</strong> (sign-in with Google only).</li>
-        <li><strong>TONY: email provider</strong> (sends sign-in codes).</li>
+        <li><strong>TONY: email (SMTP) provider</strong> (sends sign-in codes; receives your email address and the code).</li>
         <li><strong>Apple, Google, Mozilla and Microsoft push services</strong> (<span data-inv="apple-push-service">deliver</span> <span data-inv="google-push-service">reminders</span> <span data-inv="mozilla-push-service">you</span> <span data-inv="windows-push-service">turn on</span>; they see delivery details only).</li>
         <li data-inv="nih-label-links"><strong>NIH</strong> (the supplement label database Supplement Check reads from your browser).</li>
         <li><strong>GitHub</strong> (stores Supplement Check submissions as private issues).</li>
@@ -136,21 +148,23 @@
       <p>We don&rsquo;t set cookies. Analytics stores nothing in your browser. The site keeps a few things in your browser&rsquo;s local storage or session storage so it works:</p>
       <ul>
         <li><strong>Your sign-in session:</strong> <code data-inv="sign-in-session">sb-&hellip;-auth-token</code>, plus <code data-inv="sign-in-code-verifier">&hellip;-code-verifier</code> and <code data-inv="google-return-code">bm.oauth</code> briefly while you sign in with Google. <span data-inv="sign-in-library-lock-flag">The sign-in library also reads one debug setting it never writes.</span> <span data-inv="sign-in-library-links">Its error messages link to its own documentation; nothing is fetched from there.</span></li>
-        <li><strong>Saving before you sign in:</strong> <code data-inv="results-waiting-to-save">bm.saveQueue</code>, <code data-inv="sign-in-resume-point">bm.resume</code> (30 minutes) and <code data-inv="pending-result-deletions">bm.pendingDelete</code>.</li>
+        <li><strong>Saving before you sign in:</strong> <code data-inv="results-waiting-to-save">bm.saveQueue</code> (up to 50 results, including any your account couldn&rsquo;t take yet), <code data-inv="saved-results-retry-time">bm.unblockAt.&hellip;</code> (when this browser last retried them), <code data-inv="sign-in-resume-point">bm.resume</code> (30 minutes) and <code data-inv="pending-result-deletions">bm.pendingDelete</code>.</li>
         <li><strong>Weight tracker without an account:</strong> <code data-inv="local-weight-settings">bm.weightSettings</code>, the weigh-ins described above, and <code data-inv="apple-health-shortcut-state">bm.hk</code> for the Apple Health shortcut.</li>
         <li><strong>Habits and reminders on this device:</strong> <code data-inv="reminder-installation-id">bm.habits.installation</code> (a random id for this device), <code data-inv="reminder-owner">bm.habits.owner</code>, <code data-inv="habit-form-draft">bm.habits.draft</code> and <code data-inv="habits-level-shown">bm.habits.lv.&hellip;</code>.</li>
         <li><strong>Your analytics choice:</strong> <code data-inv="analytics-opt-out">bm.notrack</code>, if you used ?notrack=1. <span data-inv="analytics-visitor-id">Analytics itself keeps no random ID in your browser.</span></li>
-        <li><strong>Interface state</strong>, such as camera settings (<code data-inv="camera-timer">bm.photo.timer</code>, <code data-inv="camera-guides">bm.photo.guides</code>, <code data-inv="camera-guides-switch">bm.photo.showGuides</code>), <code data-inv="measurement-preferences">bm.measure.v1</code>, and page transitions (<code data-inv="page-transition">bmNav</code>, <code data-inv="sky-clock">bmSkyEpoch</code>, <code data-inv="sky-scroll">bmSkyY</code>, <code data-inv="sky-depth">bmSkyDepth</code>, <code data-inv="tool-icon-trip">bmIcon</code>, <code data-inv="home-trip">bmHomeTrip</code>, <code data-inv="typing-played">bmTyped</code>). Member screens keep, in this tab only, <code data-inv="member-screen-marker">bm.mbShell</code>, a copy of the last screen you saw (<code data-inv="member-screen-copies">bm.mbSnap</code>) so it shows instantly when you come back, <code data-inv="member-transition">bm.grow</code>, <code data-inv="habits-access-check">bm.habitsOk</code>, <code data-inv="just-saved-marker">bm.justSaved</code>, <code data-inv="notice-message">bm.toast</code>, <code data-inv="character-saved-marker">bm.characterSaved</code> and <code data-inv="after-sign-in-step">bm.afterSignin</code>. Signing out clears the member copies. <span data-inv="old-accounts-override">A test switch left by an older version is removed if it&rsquo;s found.</span> <span data-inv="habits-demo-data">The Habits demo keeps its sample data in fake.habits.db.</span></li>
+        <li><strong>Interface state</strong>, such as camera settings (<code data-inv="camera-timer">bm.photo.timer</code>, <code data-inv="camera-guides">bm.photo.guides</code>, <code data-inv="camera-guides-switch">bm.photo.showGuides</code>), <code data-inv="measurement-preferences">bm.measure.v1</code>, and page transitions (<code data-inv="page-transition">bmNav</code>, <code data-inv="sky-clock">bmSkyEpoch</code>, <code data-inv="sky-scroll">bmSkyY</code>, <code data-inv="sky-depth">bmSkyDepth</code>, <code data-inv="tool-icon-trip">bmIcon</code>, <code data-inv="home-trip">bmHomeTrip</code>, <code data-inv="typing-played">bmTyped</code>). Member screens keep, in this tab only, <code data-inv="member-screen-marker">bm.mbShell</code>, a copy of the last screen you saw (<code data-inv="member-screen-copies">bm.mbSnap</code>) so it shows instantly when you come back, <code data-inv="member-transition">bm.grow</code>, <code data-inv="habits-access-check">bm.habitsOk</code>, <code data-inv="just-saved-marker">bm.justSaved</code>, <code data-inv="notice-message">bm.toast</code>, <code data-inv="character-saved-marker">bm.characterSaved</code>, your unsaved character edits (<code data-inv="character-draft">bm.charDraft.&hellip;</code>), whether you said Not now to the health data consent step (<code data-inv="health-consent-not-now">bm.hcLater</code>) and <code data-inv="after-sign-in-step">bm.afterSignin</code>. Signing out clears the member copies. <span data-inv="old-accounts-override">A test switch left by an older version is removed if it&rsquo;s found.</span> <span data-inv="habits-demo-data">The Habits demo keeps its sample data in fake.habits.db.</span></li>
       </ul>
+      <p>Signing out (Settings &gt; Sign out, or the account menu) signs you out on this browser only; your other devices stay signed in. It removes your sign-in session from this browser, along with this account&rsquo;s results waiting to save (we ask first if any haven&rsquo;t reached your profile), its retry time, your unsaved character edits, Habits data on this device and the member screen copies.</p>
       <p>You can clear all of it any time in your browser settings.</p>
 
       <h2 id="retention">7. How long we keep it</h2>
       <ul>
         <li>Account data (saved results, profile, weigh-ins, goal, measurements, photos, habits, XP and consent records): until you delete it or your account.</li>
-        <li>Deleted data leaves the live database right away. It can stay in backups for up to TONY: Supabase backup retention days, then it&rsquo;s gone.</li>
+        <li>Deleted data leaves the live database right away. Supabase&rsquo;s backups are overwritten within TONY (S15): Supabase backup retention days, so deleted data is gone from them after that.</li>
         <li>Photo files: removed from storage right away when you delete a photo, and before your account is deleted.</li>
         <li>Reminder delivery log: 30 days. Habit request receipts: 3 days.</li>
-        <li>Analytics: kept by PostHog for TONY: PostHog data retention setting.</li>
+        <li>Analytics: what PostHog recorded is never linked to your account, so it isn&rsquo;t deleted with it. PostHog keeps it for TONY (S15): PostHog data retention setting. Before TONY: date the cookieless change went live, PostHog received a random account ID while you were signed in; that data is kept on the same terms.</li>
+        <li>Error reports: 30 days.</li>
         <li>Server logs: kept by Vercel for TONY: Vercel log retention.</li>
         <li>Sign-in records and email logs: TONY: Supabase Auth and email provider retention.</li>
         <li>Supplement Check submissions: until we&rsquo;ve dealt with them (TONY: confirm how long issues are kept).</li>
@@ -158,10 +172,13 @@
 
       <h2 id="rights">8. Your rights and how to use them</h2>
       <ul>
-        <li><strong>Download:</strong> Settings &gt; Download my data gives you a copy of everything in your account (TONY: confirm the wording when the download ships). Your weigh-ins can also be downloaded as a CSV from the weight log.</li>
+        <li><strong>Download:</strong> Settings (the gear, top right) &gt; Privacy &amp; support &gt; Download my data gives you one file (JSON) with everything in your account. Your weigh-ins can also be downloaded as a CSV from the weight log, and with Progress photos, Privacy &amp; support &gt; Download all photos gives you a zip of your photos. Habits has its own data export: CSV files of your habit history (each day&rsquo;s value, target and whether you skipped), your habits and their schedules, and your XP.</li>
         <li><strong>Correct:</strong> edit any entry, goal or name in the app.</li>
         <li><strong>Delete one item:</strong> delete a saved result in your profile, a weigh-in in the weight log, a measurement in Body measurements, or a photo or date in Progress photos.</li>
-        <li><strong>Delete everything:</strong> Settings &gt; Delete account. This permanently removes your account and everything in it: saved results, weight log and goal, body measurements, progress photos, habits, reminders and XP, your consent records, your name and character.</li>
+        <li><strong>One photo or date:</strong> open the photo, tap &middot;&middot;&middot; then Delete. Photo files are removed from storage right away, or within 24 hours if something goes wrong.</li>
+        <li><strong>Not (or no longer) in the members beta:</strong> the members screen still has Delete my account and data. To delete only your photos instead, email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>.</li>
+        <li><strong>Delete everything:</strong> Settings &gt; Delete account. This permanently removes your account and everything in it: saved results, weight log and goal, body measurements, progress photos, habits, reminders and XP, your consent records, your name and character. Delete my account also deletes all your measurements and progress photos.</li>
+        <li><strong>How deleting everything runs:</strong> Settings (the gear, top right) &gt; Delete account, then type DELETE and tap Delete my account. Weigh-ins go with their notes and tags, and the photo files are removed first. You&rsquo;re then signed out and taken to the home page. If something fails partway, the message says what was removed; tap Delete my account again to finish (trying again is safe), or email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>. Backups and analytics are covered under <a href="#retention">How long we keep it</a>.</li>
         <li><strong>Withdraw consent:</strong> Settings &gt; Health data consent &gt; Withdraw stops any new health information being saved (photos included). Health data consent also offers to download and delete what&rsquo;s already there. Withdraw photo consent, at the bottom of the Progress photos page, deletes all your progress photos and stops new ones being saved (use Download all photos first if you want a copy).</li>
         <li><strong>By email:</strong> write to <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a> from the address you sign in with to ask for a copy, a correction or deletion.</li>
         <li><strong>If you&rsquo;re in the EU or UK:</strong> you also have the right to object, to restrict processing and to complain to your data protection authority. We answer within one month.</li>

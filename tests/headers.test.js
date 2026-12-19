@@ -263,6 +263,7 @@ const iHabits = idx((r) => r.source === "/habits"), iAlias = idx((r) => r.source
 ok(iHabits > 0 && iAlias > iHabits && iBody > iAlias, "existing rules keep their order after the global block (/habits, alias rule, /body-measurements)");
 
 // ---------------------------------------------------------------- /progress-photos (F4's rule, when it exists)
+// The photo rule's own header assertions live in tests/photos-headers.test.mjs; this section only checks how it sits among the others.
 console.log("- /progress-photos");
 if (rules.some(isPhotos)) {
   const pp = resolve("/progress-photos/");

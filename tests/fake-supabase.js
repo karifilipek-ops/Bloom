@@ -18,14 +18,19 @@
 //                       DEFINER) still answer. The service role (the secret key, as the site's endpoints send it)
 //                       bypasses all of this, like the real one: it lists, signs and removes any account's files.
 //                       db.member can be flipped between requests. tester: false makes member_me report tester false.
+//                       With consent: false as well, membership answers first (403 42501, never consent_required, with
+//                       or without consent rows), as the database's consent trigger steps aside for a non-member.
 //   consent: false      the health-consent gate (C9): inserts into body_measurements, weight_log, saved_results,
 //                       habits, progress_photo_sessions and progress_photos, save_progress_photo, and a profiles
 //                       insert or update that sets weight_goal, goal_range_low or goal_range_high, answer 400 P0001
 //                       consent_required while the account has no health_consents row (photo writes also need a
-//                       photo_consents row). Default: consent given, nothing is checked, and a read of
-//                       health_consents or photo_consents for an account without a row answers one current row
-//                       ({ user_id, version: BMLegal.POLICY_VERSION from assets/js/legal.js }, not stored in db.tables),
-//                       so the photos page's consent check (F10) sees consent given too.
+//                       photo_consents row). Inserts and edits (PATCH) both count, as the trigger's BEFORE INSERT OR
+//                       UPDATE; a profiles write passes when its goal values are unchanged or cleared, and a saved
+//                       result already stored (same client_id) passes. Default: consent given, nothing is checked,
+//                       and a read of health_consents or photo_consents for an account without a row answers one
+//                       current row ({ user_id, version: POLICY_VERSION from assets/js/legal.js }, not stored in
+//                       db.tables), so BMAuth's health check and the photos page's consent check (F10) see consent
+//                       given too, until the page writes that table (then it answers as stored: a withdrawal stays).
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -82,15 +87,28 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
-// the consent records (C9, C29) and the policy version they must carry, read from the one source (assets/js/legal.js)
+// the consent records (C9, C29): each reads one current row by default (see consent above)
 const CONSENT_TABLES = ["health_consents", "photo_consents"];
-const POLICY_VERSION = (() => {
-  try { return /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/legal.js"), "utf8"))[1]; } catch (e) { return null; }
-})();
-// profiles is gated only when a write sets a weight-goal column (C9)
-const GOAL_COLUMNS = ["weight_goal", "goal_range_low", "goal_range_high"];
+// profiles is gated only when a write sets a weight-goal column to a new non-null value (C9; the trigger's goal_cols)
+const GOAL_COLUMNS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
 const BUCKET = "progress-photos";
+// the policy version consent writes store (assets/js/legal.js)
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
+// The consent trigger's rule, in small (supabase/migrations/20261220000200_consent.sql): does writing these rows need
+// consent? Health tables: every insert and every edit (PATCH), except an insert into saved_results of a client_id
+// this account already has (an idempotent retry). profiles: only a weight-goal column set to a new non-null value
+// (an unchanged value or clearing passes). rows: the table's current rows; uid: the caller.
+function needsConsent(t, method, list, rows, uid) {
+  const same = (a, b) => (a == null || b == null ? a == b : (isFinite(a) && isFinite(b) ? +a === +b : String(a) === String(b)));
+  if (t === "profiles") {
+    const cur = (rows || []).find((r) => r.user_id === uid) || {};
+    return list.some((x) => x && GOAL_COLUMNS.some((k) => x[k] != null && !same(x[k], cur[k])));
+  }
+  if (!CONSENTED.includes(t)) return false;
+  if (method === "POST" && t === "saved_results") return list.some((x) => !(x && x.client_id && (rows || []).some((r) => r.user_id === uid && r.client_id === x.client_id)));
+  return true;
+}
 let seq = 0;
 // an upload body: raw bytes, or (what supabase-js sends for a Blob) multipart form data with the file in one part
 function fileFrom(ct, buf) {
@@ -115,7 +133,7 @@ function makeDb(seed = {}) {
     files, xp: seed.xp || 100, failNext: Object.assign({}, seed.failNext || {}), delay: Object.assign({}, seed.delay || {}), log: [], unanswered: [],
     maxRows: seed.maxRows === undefined ? 1000 : seed.maxRows, constraints: seed.constraints || null, uploads: [],
     member: seed.member, tester: seed.tester, consent: seed.consent === false ? false : true, photosLive: seed.photosLive,
-    usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set() };
+    usageSeq: seed.usageSeq ? seed.usageSeq.slice() : null, limits: Object.assign({}, LIMITS, seed.limits || {}), signSeq: 0, pending: new Set(), consentTouched: new Set() };
   db.idle = async () => { while (db.pending.size) await Promise.allSettled([...db.pending]); };
   return db;
 }
@@ -177,7 +195,6 @@ function consentRefusal(db, uid, photos) {
   if (has(db, "health_consents", uid) && (!photos || has(db, "photo_consents", uid))) return null;
   return pgErr(400, "P0001", "consent_required", "consent_required");
 }
-const setsGoal = (row) => !!row && GOAL_COLUMNS.some((c) => row[c] != null);
 // every file path a photo row names
 const pathsOf = (ph) => [ph.path, ph.thumb_path, ph.mask_path].filter(Boolean);
 function dropSessions(db, uid, ids) {
@@ -371,28 +388,30 @@ async function route(db, uid, r) {
   const hidden = denied && MEMBERS_ONLY.includes(t);
   if (hidden && m === "POST") return rls(t);
   let body = raw;
+  // the consent trigger, in small (consent: false): a write that needsConsent() answers 400 P0001 consent_required
+  // while the account has no health_consents row (photo rows: also no photo_consents row); null: it may go ahead
+  const refuses = (list) => (needsConsent(t, m, list, db.tables[t], uid) ? consentRefusal(db, uid, PHOTO_TABLES.includes(t)) : null);
+  if (m === "PATCH" && !hidden) {                         // members mode: the update matches no rows, so no trigger fires
+    let patch; try { patch = JSON.parse(text() || "{}"); } catch (e) { patch = null; }
+    const refused = patch && refuses([patch]); if (refused) return refused;
+  }
   if (m === "POST") {
     // the policies, in small: a row is written for the signed-in account (user_id defaults to it), never for another
-    let rows; try { rows = [].concat(JSON.parse(text() || "[]")); } catch (e) { rows = null; }
-    if (rows) {
-      for (const x of rows) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
-      // the consent trigger fires on insert; a saved result that is already stored (same client_id) passes, like a retry
-      if (CONSENTED.includes(t) && !(t === "saved_results" && rows.every((x) => x && x.client_id != null && db.tables[t].some((s) => s.user_id === uid && s.client_id === x.client_id)))) {
-        const refused = consentRefusal(db, uid, PHOTO_TABLES.includes(t)); if (refused) return refused;
-      }
-      if (t === "profiles" && rows.some(setsGoal)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
-      body = JSON.stringify(rows.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
+    let list; try { list = [].concat(JSON.parse(text() || "[]")); } catch (e) { list = null; }
+    if (list) {
+      for (const x of list) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
+      const refused = refuses(list); if (refused) return refused;
+      body = JSON.stringify(list.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
       // a body that named columns must name user_id too, now that every row has it
       if (url.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(url.searchParams.get("columns"))) url.searchParams.set("columns", url.searchParams.get("columns") + ',"user_id"');
     }
   }
-  if (m === "PATCH" && t === "profiles") {
-    let patch; try { patch = JSON.parse(text() || "null"); } catch (e) { patch = null; }
-    if (patch && setsGoal(patch)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
-  }
   const now = () => new Date().toISOString();
-  // consent given (the default): an account without a consent row reads one current row, never stored
-  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid);
+  // consent given (the default): an account without a consent row reads one current row, never stored, until the
+  // page writes that table itself (a record or a withdrawal: from then on the table answers as stored, so a withdrawal
+  // stays withdrawn)
+  if (m !== "GET" && m !== "HEAD" && CONSENT_TABLES.includes(t)) db.consentTouched.add(t + ":" + uid);
+  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid) && !db.consentTouched.has(t + ":" + uid);
   const rowsIn = given ? db.tables[t].concat([{ user_id: uid, version: POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" }]) : db.tables[t];
   const out = PG.handle({ method: m, url, headers, body }, rowsIn, {
     table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,

@@ -693,6 +693,13 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .by-ig { font-size: 19px; letter-spacing: .02em; color: var(--lav-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .site-footer .by-ig:hover { color: var(--ink); }
 .site-footer .by-arrow { font-size: 15px; }
+/* Footer legal links (layout.js FOOTER_LEGAL): 48px targets; A under the credit, B (.bm-legal-b) a bottom strip */
+.site-footer .bm-legal{margin:4px 0 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.site-footer .bm-legal a{display:inline-block;min-width:48px;padding:12px 8px;line-height:24px;font-family:var(--pixel);font-size:19px;letter-spacing:.02em;color:#1d1b2e;text-decoration:underline;text-underline-offset:3px}
+.site-footer .bm-legal span{color:#4d5170;font-family:var(--pixel);font-size:19px}
+.site-footer .bm-legal.bm-legal-b{margin:22px auto 0;max-width:560px;border-top:1px solid rgba(77,81,112,.25);padding-top:4px}
+.site-footer .bm-legal.bm-legal-b a{font-size:14px;color:#4d5170}
+.site-footer .bm-legal.bm-legal-b span{color:#6c7090;font-size:14px}
 /* TDEE page: me on a treadmill to the right of the text (35x35 sprite frames at 2x) */
 .site-footer .by-wrap.tm-wrap { padding-right: 112px; }
 .site-footer .tm { position: absolute; right: 0; top: 0; width: 70px; height: 70px; background: url(/assets/img/treadmill.png) 0 0 / 200% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }

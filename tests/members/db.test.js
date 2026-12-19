@@ -35,7 +35,7 @@ try {
   report(!/members only/.test(before) && q1(DB, PROD_BODY) === "t", "staging shape minus the gate: no members-only rule, is_member_id has its production body");
   psql(DB, UP + UP);                                     // runs twice safely
   report(true, "the staging gate applies, and applies again safely");
-  const out = psql(DB, read("tests/members/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
+  const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/members/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
   out.trim().split("\n").filter((l) => l.startsWith("R|")).forEach((l) => report(l.slice(2, 3) === "t", l.slice(4)));
   psql(DB, "drop table t_results cascade; drop function t_ok(boolean, text); drop function t_err(text, text, text); drop function t_count(text); drop function as_user(uuid);");
   const withGate = policies(DB), objWithGate = objects(DB);

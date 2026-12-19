@@ -139,10 +139,10 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 |---|---|---|---|---|
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
 | `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
-| `signin-email.js` (the email-code form of the sign-in component) | `auth.js` `emailForm()`, the first time the form opens ('Continue with email', or at once in an in-app browser) | yes | required (email sign-in) | `signin` report, stage `load` (`tests/signin.browser.js` §15); the component shows the network line, and opening the form again retries |
+| `signin.js` with `signin.css` (the sign-in component: Google and the email-code form, the save sheet, the sign-out confirm) | `auth.js` `signinMod()`, the first time a surface mounts the component (the menu, a save sheet, a sign-in panel) | yes | required (sign-in) | `signin` report, stage `load`, once per page (`tests/signin.browser.js` §15); the component's place shows the network line under 'Continue with email', and opening it again retries |
 | `body-data.js`, `measure-panel.js` | `profile.js` `loadScript`, called from `openMeasure()` (measurements, test site) | yes | required (measurements) | `measure_library` report (`tests/monitor.browser.js` 8c) |
-| `/api/habits/env` | `layout.js:141` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
-| `members.js` (with `members.css`) on home and the calculators | `layout.js:108-136`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |
+| `/api/habits/env` | `layout.js:143` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
+| `members.js` (with `members.css`) on home and the calculators | `layout.js:102-137`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |
 | `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
 | Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
@@ -231,11 +231,11 @@ Run this after S9c (staging set up, including `ops_cron_enable.sql`), S23 (secre
 
 The privacy page belongs to X6 (C34). X4 supplies this sentence for X6 to place on `/privacy/`, and nothing here changes that page:
 
-> If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.
+> If something breaks, your browser sends us a short technical report: the page path, the error message (with email addresses, long numbers and web addresses stripped out), the script and line, your browser type, and whether you were signed in (yes or no). It never includes your account, your email or anything you typed. We keep these for 30 days.
 
 The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="error-reports"`), awaiting Tony's sign-off, and `docs/data-inventory.md` has the matching "Error reports" row. The live `/privacy/` page does not have it yet.
 
-**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical error report"` must print 1 or more.
+**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical report"` must print 1 or more.
 
 ## 15. Habits operations (H11)
 

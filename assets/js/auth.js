@@ -77,8 +77,7 @@
   var UNBLOCK_KEY = "bm.unblockAt.", UNBLOCK_EVERY = 24 * 60 * 60 * 1000;
   var SAVE_COPY = {
     limit: "You\u2019ve saved 1,000 results. Delete a few in your profile\u2019s History to save more.",
-    consent: "Kept on this device. Saving to your profile needs your OK to store health info.",
-    overflow: "Only your latest 50 unsaved results are kept on this device."
+    consent: "Kept on this device. Saving to your profile needs your OK to store health info."
   };
   var tokenAtLoad = !!(function () { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } })();   // a sign-in after this is a new one
   var MAX_JSON = 8192;                                   // the database refuses inputs/results bigger than 8 KB
@@ -181,6 +180,7 @@
     if (was && (!user || user.id !== was.id)) leaveWeight();   // their weigh-in never stays for the next person
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
+      consent().then(function (c) { c.warm(); }, function () {});
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         dropOthers(user.id);                             // a pending save from another account never goes into this one
         claimQueue(user.id);                             // one saved while signed out is this account's from now on
@@ -227,41 +227,13 @@
     return xpChain;
   }
 
-  // ---------- weigh-ins kept in this browser (Trending Weight Tracker) -> the account ----------
-  // Sent only when the person taps Add on the Weight tab (importWeighins); nothing here runs on sign-in.
-  // Cleaned first (cleanLocal): one row per date (the latest local edit), and only rows an account would accept
-  // (localRowOk), so the "N weigh-ins" prompt counts exactly the rows that can be sent. For a date that exists in
-  // both places, the most recently edited entry wins (weight, note and tags together). The account's dates are read
-  // 200 at a time (short URLs, each answer far under the 1,000-row cap) and the rows are sent 500 at a time, one part
-  // after another; a retry sends the same rows again harmlessly. The browser copy (rows left out included) is cleared
-  // only after every part succeeded. A goal set while signed out is carried over only if the account doesn't have one.
+  // ---------- weigh-ins kept in this browser -> the account (W7; the rules: assets/js/auth-weight.js) ----------
   var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
-  var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
-  var W_READ_CHUNK = 200, W_SEND_CHUNK = 500;
   var weighinUpload = null;
   function readLocal() {
     var l = [];
     try { l = JSON.parse(get(W_LOCAL) || "[]"); } catch (e) {}
     return Array.isArray(l) ? l : [];
-  }
-  // a note and tags the account accepts (weight_log: note at most 280 characters, at most 12 tags and 400 characters
-  // joined by commas; text without NUL or unpaired surrogates). Entries saved by this site already fit; older or
-  // hand-edited copies are trimmed to fit rather than left to make the whole upload fail.
-  function okText(s) { return String(s).replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1"); }
-  function noteFor(v) {
-    if (typeof v !== "string") return null;
-    var s = Array.from(okText(v)).slice(0, 280).join("");
-    return s ? s : null;
-  }
-  function tagsFor(v) {
-    var out = [], len = 0;
-    (Array.isArray(v) ? v : []).forEach(function (t) {
-      if (typeof t !== "string" || out.length >= 12) return;
-      t = okText(t); var add = Array.from(t).length + (out.length ? 1 : 0);
-      if (len + add > 400) return;
-      out.push(t); len += add;
-    });
-    return out;
   }
   function editedAt(r) { var t = r && r.edited ? Date.parse(r.edited) : NaN; return isFinite(t) ? t : -Infinity; }
   function cleanLocal(list) {                           // { rows: one valid row per date, newest edit kept; skipped }
@@ -275,62 +247,43 @@
     rows = rows.map(function (d) { return byDate[d]; });
     return { rows: rows, skipped: list.length - rows.length };
   }
-  function chunks(list, n) { var out = []; for (var i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
-  function inSeries(parts, fn) {                        // one part after another; stops at the first failure
-    return parts.reduce(function (p, part) { return p.then(function () { return fn(part); }); }, Promise.resolve());
-  }
   function uploadWeighins() {
     var local = readLocal(), settings = null;
     try { settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
     if (weighinUpload) return weighinUpload;
     if (!user || (!local.length && !settings)) return null;
-    var uid = user.id, clean = cleanLocal(local), remote = {};
-    weighinUpload = client().then(function (c) {
-      return inSeries(chunks(clean.rows.map(function (e) { return e.date; }), W_READ_CHUNK), function (dates) {
-        return c.from("weight_log").select("logged_on, updated_at").eq("user_id", uid).in("logged_on", dates).then(function (r) {
-          if (r.error) throw sbErr(r);
-          (r.data || []).forEach(function (x) { remote[x.logged_on] = x.updated_at; });
-        });
-      }).then(function () {
-        var send = clean.rows.filter(function (e) {
-          return !remote[e.date] || editedAt(e) > Date.parse(remote[e.date]);
-        }).map(function (e) {
-          return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: noteFor(e.note), tags: tagsFor(e.tags) };
-        });
-        return inSeries(chunks(send, W_SEND_CHUNK), function (part) {
-          return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).then(function (u) { if (u.error) throw sbErr(u); });
-        }).then(function () { return send.length; });
-      }).then(function (n) {
-        if (!settings) return n;
-        return c.from("profiles").select("weight_goal, goal_mode, goal_range_low").maybeSingle().then(function (p) {
-          if (p.error) throw sbErr(p);
-          var d = p.data || {};
-          if (d.weight_goal != null || d.goal_mode != null || d.goal_range_low != null) return n;
-          var row = { user_id: uid };
-          W_SETTING_KEYS.forEach(function (k) { if (settings[k] != null) row[k] = settings[k]; });
-          return c.from("profiles").upsert(row, { onConflict: "user_id" }).then(function (u) { if (u.error) throw sbErr(u); return n; });
-        });
-      }).then(function (n) {
-        del(W_LOCAL); del(W_SET);
-        if (n) xpCheck("Weight logged");
-        var copy = window.BM_WEIGHT_COPY;
-        if (n || clean.skipped) toast(copy && copy.uploadedSkipped ? copy.uploadedSkipped(n, clean.skipped) : n + " weigh-ins from this device are now in your profile.");
-        emit("bm:weighins-uploaded", { count: n, skipped: clean.skipped });
-        weighinUpload = null;
-        return { sent: n, skipped: clean.skipped };
-      });
-    }).catch(function (e) { weighinUpload = null; throw e; });   // the browser copy stays; the Weight tab says so
+    var uid = user.id, clean = cleanLocal(local);
+    weighinUpload = consentRetry(function () { return weightMod().then(function (w) { return w.upload(uid, clean, settings); }); })
+      .then(function (r) { weighinUpload = null; return r; }, function (e) { weighinUpload = null; throw e; });   // the browser copy stays; the Weight tab says so
     return weighinUpload;
   }
 
   // ---------- uploading saved results ----------
   var uploading = null, failed = {};
+  // this account's pending saves that go up now (held-back ones wait for unblockQueue)
+  function mine() { return queue().filter(function (r) { return !r.blocked && (!r.owner || (user && r.owner === user.id)); }); }
+  function toSend(extra, q) {
+    var seen = {};
+    return (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });
+  }
+  // Saved results are health data (C29): unsent saves stay queued until consent; `extra` (tapped now) asks again.
+  // After "Not now" they are held back (blocked: "consent") until bm:consent-given / bm:health-consent or a new sign-in.
   function upload(extra) {
+    var ids = user ? toSend(extra, mine()).map(function (r) { return r.client_id; }) : [], uid = user && user.id;
+    if (!ids.length) return uploadOnce(extra);
+    return consentRetry(function () { return uploadOnce(extra); }, { auto: !extra, quiet: true, before: function () {
+      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
+    } }).catch(function (e) {
+      if (uid && (isConsentError(e) || (e && e.consentDeclined))) { block(ids, "consent", uid, extra); setTimeout(refreshCards, 0); }
+      throw e;
+    });
+  }
+  function uploadOnce(extra) {
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
-    if (uploading) return uploading.then(function () { return upload(extra); });
-    var q = queue().filter(function (r) { return !r.blocked && (!r.owner || (user && r.owner === user.id)); });
-    var seen = {}, rows = (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });   // one row per save
+    if (uploading) return uploading.then(function () { return uploadOnce(extra); });
+    var q = mine();
+    var rows = toSend(extra, q);
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
     var uid = user.id;
     function put(c, list) {
@@ -373,7 +326,8 @@
       }
       if (!res.err) return { saved: sent.length };
       var err = res.err, rest = res.rest.map(function (r) { return r.client_id; });
-      var why = refusal(err);                            // a refusal the queue holds back (limit, consent) is not an error
+      // a refusal the queue holds back (limit; consent: upload() asks again, and holds them back after Not now) is not an error
+      var why = refusal(err);
       if (!why) {
         window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
         rest.forEach(function (id) { failed[id] = true; });
@@ -381,7 +335,7 @@
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
       if (extra && rest.indexOf(extra.client_id) >= 0 && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
-      if (why) block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
+      if (why === "limit") block(rest, why, uid, extra && rest.indexOf(extra.client_id) >= 0 ? extra : null);
       throw err;
     }).then(function (r) { uploading = null; return r; }, function (e) { uploading = null; throw e; });
     return uploading;
@@ -399,12 +353,68 @@
     var q = queue(), keep = q.filter(function (x) { return !x.owner || x.owner === uid; });
     if (keep.length !== q.length) { if (keep.length) set(QUEUE_KEY, JSON.stringify(keep)); else del(QUEUE_KEY); }
   }
+  // At most MAX_QUEUE pending saves; when full, the new one isn't queued (returns false) and its card says so.
   function enqueue(row) {
     if (user && !row.owner) row = Object.assign({}, row, { owner: user.id });
-    var q = queue().filter(function (x) { return x.client_id !== row.client_id; });
+    var all = queue(), q = all.filter(function (x) { return x.client_id !== row.client_id; });
+    if (q.length === all.length && q.length >= MAX_QUEUE) return false;
     q.push(row);
-    if (q.length > MAX_QUEUE) { q = q.slice(q.length - MAX_QUEUE); toast(SAVE_COPY.overflow); }   // keep the newest, and say so
     return set(QUEUE_KEY, JSON.stringify(q));
+  }
+  function queueFull(cid) {
+    var q = queue();
+    return q.length >= MAX_QUEUE && q.every(function (x) { return x.client_id !== cid; });
+  }
+  var FULL_NOTE = "You have " + MAX_QUEUE + " results waiting to save. Sign in or try again later to save them before adding more.";
+
+  // ---------- health-data consent (C29): assets/js/consent.js, loaded on sign-in or first use ----------
+  // BMAuth's consent API hands over to it. Signed out, or if it can't load: no consent, and consentRetry runs fn.
+  var HC_TITLE = "Your health info";
+  var HC_TEXT = "Bodymath stores the results, weigh-ins, measurements and habits you save so these tools can work. " +
+    "This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.";
+  function isConsentError(e) { return !!(window.BMErrors && BMErrors.kind(e) === "consent"); }
+  var consentP = null;
+  function lazy(src, name, host) {                       // the API window[name](host) from src
+    return new Promise(function (res, rej) {
+      var sc = document.createElement("script");
+      sc.src = src;
+      sc.onload = function () { if (window[name]) res(window[name](host)); else rej(new Error(src)); };
+      sc.onerror = function () { rej(new Error(src)); };
+      document.head.appendChild(sc);
+    });
+  }
+  function consent() {
+    if (!consentP) consentP = lazy("/assets/js/consent.js", "BMConsent", { user: function () { return user; }, client: client, emit: emit, toast: toast,
+      esc: esc, sbErr: sbErr, isConsentError: isConsentError, HC_TITLE: HC_TITLE, HC_TEXT: HC_TEXT })
+      .catch(function (e) { consentP = null; throw e; });
+    return consentP;
+  }
+  var weightP = null;
+  function weightMod() {
+    if (!weightP) weightP = lazy("/assets/js/auth-weight.js", "BMAuthWeight", { client: client, sbErr: sbErr, del: del, get: get, xpCheck: xpCheck,
+      toast: toast, emit: emit, editedAt: editedAt, W_LOCAL: W_LOCAL, W_SET: W_SET, TOKEN_KEY: TOKEN_KEY, bw: bw, bwField: bwField,
+      user: function () { return user; }, memberState: function () { return memberState; }, resumedCid: function () { return resumedCid; } })
+      .then(function (w) { weightOn = w; return w; }, function (e) { weightP = null; throw e; });
+    return weightP;
+  }
+  function viaConsent(name, signedOut, failed) {
+    return function () {
+      var a = arguments;
+      if (!user) return signedOut(a);
+      return consent().then(function (c) { return c[name].apply(null, a); }, function (e) { return failed(a, e); });
+    };
+  }
+  var notYet = function () { return Promise.resolve(false); }, refuse = function (a, e) { return Promise.reject(e || new Error("signed out")); };
+  var runFn = function (a) { return Promise.resolve().then(a[0]); };
+  var hasHealthConsent = viaConsent("hasHealthConsent", notYet, notYet);
+  var healthConsent = viaConsent("healthConsent", notYet, notYet);
+  var recordHealthConsent = viaConsent("recordHealthConsent", refuse, refuse);
+  var withdrawHealthConsent = viaConsent("withdrawHealthConsent", refuse, refuse);
+  var consentRetry = viaConsent("consentRetry", runFn, runFn);
+  function healthParagraphHTML() {
+    var url = window.BMLegal && window.BMLegal.HEALTH_DATA_URL;
+    return '<p class="mb-body bm-hc-p" data-health-paragraph><strong>' + esc(HC_TITLE) + ".</strong> " + esc(HC_TEXT) +
+      (url ? ' <a class="mb-link" href="' + esc(url) + '" target="_blank" rel="noopener">Health data policy</a>' : "") + "</p>";
   }
 
   // ---------- saves the database refused: the saved-results cap, or no OK to store health info yet ----------
@@ -423,7 +433,7 @@
     if (n) set(QUEUE_KEY, JSON.stringify(q));
     set(UNBLOCK_KEY + uid, String(Date.now()));        // the 24-hour retry counts from this try
     emit("bm:queue-change", {});
-    if (why === "consent") { askConsent(); return; }
+    if (why === "consent") return;                     // upload() has asked already (consentRetry); the card says it
     var onCard = extra && cards.some(function (c) { return c.isConnected && c.dataset.cid === extra.client_id; });
     if (!limitSaid && !onCard) toast(SAVE_COPY.limit); // once per page; a card says it in place
     limitSaid = true;
@@ -435,12 +445,13 @@
     refreshCards();
     if (!A || typeof A.healthConsent !== "function" || (consentAsked && !again)) return Promise.resolve(false);
     consentAsked = true;
-    return Promise.resolve().then(function () { return A.healthConsent(); }).then(function (ok) {
+    return Promise.resolve().then(function () { return A.healthConsent(again ? { again: true } : undefined); }).then(function (ok) {
       if (ok) return unblockQueue("consent").then(function () { return true; });
       refreshCards(); return false;
     }, function () { return false; });
   }
   document.addEventListener("bm:consent-given", function () { unblockQueue("consent"); });
+  document.addEventListener("bm:health-consent", function (e) { if (e.detail && e.detail.on) unblockQueue("consent"); });   // X6's I agree
   // unblockQueue(reason): clears blocked: reason ("limit", "consent", or "all") on this account's pending saves and
   // uploads once; a repeated refusal marks them again (no loop). Called when: a saved result is deleted in History
   // (limit); Profile reads fewer than 1,000 saved results (limit); bm:consent-given (consent); every new sign-in
@@ -508,7 +519,6 @@
 
   // ---------- the "Save this to your profile" card, under each result ----------
   var cards = [], done = {};
-  var G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
   // Where the card goes on each calculator: right after this part of the results.
   var PLACE = {
@@ -663,46 +673,17 @@
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
   var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm-bar", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", creatine: "creatine", diet_length: "diet" };
-  // The sign-in sheet after Save while signed out. The result waits in bm.saveQueue. Closing the sheet drops it only
-  // before sign-in started ('Maybe later', X or Escape at the email step); once a code was sent, closing keeps it
-  // queued and the card says how to finish; after a verified code the sheet closes itself and the upload runs.
+  // The sign-in sheet after Save while signed out (assets/js/signin.js draws it). The result waits in bm.saveQueue.
   function saveSheet(card, row) {
-    var w = words(), M = window.BMMembers;
-    var body = '<div class="bm-chip"><img src="/assets/icons/' + ICONS[calculator] + '.png" alt=""><span>' + esc(chipValue(card)) + "</span><small>" + esc(w[2]) + "</small></div>" +
-      '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (calculator === "tdee" || calculator === "protein" ? "goal" : "result") + ' on all your devices.</p>' +
-      '<div class="bm-si-host"></div>' +
-      '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';
-    var signed = null, verified = false, si = null;
-    var sh = M.sheet(body, { title: w[1], returnFocus: function () {   // the card was redrawn: back to its Save button
-      if (!card.isConnected) return;
-      var b = card.querySelector(".bm-savebtn:not([disabled])");
-      if (b) { b.focus({ preventScroll: true }); return; }
-      if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");   // no Save button now (saving, signed in): the card itself
-      card.focus({ preventScroll: true });
-    }, onClose: function () {
-      if (si) { si.destroy(); si = null; }
-      if (verified || signed === "google") return;         // signed in, or on the way to Google: keep the pending save
-      if (em.step === 2 && !user) {                        // a code is on its way (from here or the menu): keep it, say how to finish
-        card._finish = true; card.dataset.state = "local"; drawCard(card); return;
-      }
-      var left = queue().filter(function (x) { return x.client_id !== row.client_id; });   // cancelled: nothing pending, back to the result
-      if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
-      card.dataset.state = "idle"; drawCard(card);
-    } });
-    si = mountSignIn(sh.el.querySelector(".bm-si-host"), { context: "save",
-      onStart: function (how) { signed = how; },
-      onDone: function () { verified = true; card._finish = false; card.dataset.state = "saving"; drawCard(card); sh.close(); } });
-    // 'Maybe later' and X ignore taps for the same moments after opening as the backdrop (a fast second tap of the
-    // Save button can land on them and would cancel the save)
-    var openedAt = performance.now(), guardMs = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 650;
-    sh.el.addEventListener("click", function (e) {
-      var t = e.target.closest && e.target.closest("[data-act=later], [data-mb=close]");
-      if (t && performance.now() - openedAt < guardMs) { e.preventDefault(); e.stopPropagation(); }
-    }, true);
-    sh.el.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button"); if (!b) return;
-      if (b.dataset.act === "later") sh.close();
-    });
+    var w = words();
+    signinMod().then(function (s) {
+      s.saveSheet(card, row, { title: w[1], label: w[2], value: chipValue(card), icon: ICONS[calculator], goal: calculator === "tdee" || calculator === "protein",
+        signedIn: function () { return !!user; }, redraw: drawCard, mount: mountSignIn,
+        drop: function () {                                // cancelled: nothing pending, back to the result
+          var left = queue().filter(function (x) { return x.client_id !== row.client_id; });
+          if (left.length) set(QUEUE_KEY, JSON.stringify(left)); else del(QUEUE_KEY);
+        } });
+    }, function () {});
   }
   function justSaved(cid) {                              // the profile briefly highlights the saved value once, for this account
     if (!BETA || !user || noted[cid]) return; noted[cid] = true;
@@ -739,9 +720,19 @@
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
     var html, bq = done[cid] ? null : blockedOf(cid);
+    if (bq === "consent") {                              // held back for consent: Save asks again
+      card.dataset.state = bq;
+      card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + CONSENT_NOTE + '</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+      return;
+    }
     if (bq) { card.dataset.state = bq; card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + esc(SAVE_COPY[bq]) + "</p>"; return; }
     if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : "saving";
-    if (st === "saved") {
+    if ((st === "local" || st === "nolocal" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
+    if (st === "full") {
+      html = '<div class="bm-save-k">Not saved yet</div><p>' + esc(FULL_NOTE) + '</p>' +
+        (user ? '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>' : '<div class="bm-si-host"></div>');
+    } else if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
         '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
     } else if (st === "saving") {
@@ -772,6 +763,7 @@
     else if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : failed[cid] ? "error" : "saving";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
+    if ((st === "local" || st === "nolocal" || st === "consent" || st === "error") && queueFull(cid)) st = card.dataset.state = "full";
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
@@ -788,14 +780,17 @@
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
+    else if (st === "full") html = '<p class="bm-save-k">Not saved yet</p><p class="bm-save-free">' + esc(FULL_NOTE) + "</p>" + btn(user ? "Try again" : w[0], "save");
     else if (st === "limit") html = '<p class="bm-save-free">' + esc(SAVE_COPY.limit) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/?view=results">Open History</a>';
-    else if (st === "consent") html = '<p class="bm-save-free">' + esc(SAVE_COPY.consent) + "</p>" + (window.BMAuth && typeof window.BMAuth.healthConsent === "function" ? btn("Give your OK", "consent").replace(BOOKMARK, "") : "");
+    // consent: tapping it saves again, which asks again (consentRetry); I agree then uploads it
+    else if (st === "consent") html = '<p class="bm-save-free">' + esc(SAVE_COPY.consent) + "</p>" + btn("Give your OK", "save").replace(BOOKMARK, "");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
     else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">' + (card._finish ? "Finish signing in to save this result." : "Sign in to finish saving. It&rsquo;s free.") + "</p>";
     else html = btn(w[0], "save") + (user ? "" : '<p class="bm-save-free">Free with a Bodymath account</p>');
     card.innerHTML = html;
   }
 
+  var CONSENT_NOTE = "Saving it to your account needs your OK to store health info.";
   function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
 
   function save(card) {
@@ -814,11 +809,22 @@
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
-        function () { card.dataset.state = blockedOf(row.client_id) || "error"; drawCard(card); });
+        function (e) {
+          card.dataset.state = blockedOf(row.client_id) || (isConsentError(e) ? "consent" : "error"); drawCard(card);
+          if (isConsentError(e)) setTimeout(function () {          // focus the redrawn button
+            var a = document.activeElement, again = card.querySelector("[data-act=save]");
+            if (again && (!a || a === document.body)) again.focus({ preventScroll: true });
+          }, 0);
+        });
       return;
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
     var kept = enqueue(row) && queue().some(function (x) { return x.client_id === row.client_id; });
+    if (!kept && queueFull(row.client_id)) {
+      card.dataset.state = "full"; drawCard(card);
+      if (BETA) { if (!IN_APP) client().catch(function () {}); saveSheet(card, row); }
+      return;
+    }
     if (BETA) {                                            // members beta: ask to sign in (mockups 11, 17); cancel returns to the result
       if (get(TOKEN_KEY)) { client().then(function (c) { return c.auth.getSession(); }).catch(function () {}); }
       card.dataset.state = kept ? "local" : "nolocal"; drawCard(card);
@@ -832,7 +838,7 @@
   }
 
   // Google sign-in is Supabase's redirect flow only. The privacy page says this site keeps nothing in the browser for
-  // third parties: that statement must change before Google One Tap or any other third-party widget is added here.
+  // third parties: that statement must change before any third-party sign-in widget is added here.
   function googleSignIn() {
     if (IN_APP) return;
     rememberPlace();
@@ -856,6 +862,9 @@
   // draws it into container and returns { el, destroy }. The email flow's state lives here, not in the surface, so a
   // re-render (an auth event, a page redraw, a cold Supabase client firing INITIAL_SESSION) never loses step 2.
   // Codes only: never a link (a link opens in Safari, without this tab's pending save or sign-in verifier).
+  // The component itself is assets/js/signin.js (with assets/css/signin.css), loaded the first time a surface mounts it.
+  // These stay here: the copy for a Google return (read as this file starts), the report, the legal line, and the two
+  // code calls BMAuth also hands out.
   var SI = {
     inApp: function () { return "Google sign-in doesn\u2019t work inside " + APP_NAME + "\u2019s browser. Sign in with your email instead: we\u2019ll send you a 6-digit code."; },
     paused: "New sign-ups are paused right now. The calculators are still free, and your result is kept on this device.",
@@ -864,23 +873,12 @@
     cancelled: "Sign-in was cancelled.",
     oauthOther: "Sign-in didn\u2019t finish. Try again, or sign in with your email."
   };
-  // the email state, shared by every surface (assets/js/signin-email.js reads and writes it; it keeps none of its own)
-  var em = { step: 1, email: "", draft: "", code: "", open: IN_APP, busy: false, error: "", cool: {}, announce: "" };
-  var mounts = [], siSeq = 0;
   // never the email or the code; the monitor keeps only stage, status and code, so the step also goes as the stage
   function report(d) { try { if (window.BMReport) window.BMReport("signin", Object.assign({ stage: d.step }, d)); } catch (e) {} }
-  // The legal line's age and links come only from assets/js/legal.js (loaded here when the page doesn't have it).
-  function legalReady() {
-    if (window.BMLegal || document.querySelector('script[data-bm-legal]')) return;
-    var s = document.createElement("script");
-    s.src = "/assets/js/legal.js"; s.async = true; s.setAttribute("data-bm-legal", "1");
-    s.onload = function () { mounts.forEach(siRender); };
-    document.head.appendChild(s);
-  }
   function legalHTML() {
     var L = window.BMLegal;
     if (!L) return "";
-    return '<p class="bm-legal">By continuing you confirm you&rsquo;re ' + esc(L.MIN_AGE) + ' or older and agree to <span class="bm-legal-links">the <a href="' + esc(L.TERMS_URL) +
+    return '<p class="bm-legal">By continuing you confirm you&rsquo;re ' + esc(L.MIN_AGE) + ' or older and agree to <span class="bm-legal-links">the <a href="' + esc(L.TERMS_URL) +   // L: BMLegal.MIN_AGE
       '">Terms</a> and <a href="' + esc(L.PRIVACY_URL) + '">Privacy Policy</a>.</span></p>';
   }
   function emailCode(email) {
@@ -891,88 +889,54 @@
     return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "email" }); })
       .then(function (r) { if (r && r.error) throw sbErr({ error: r.error, status: r.error.status }); return r && r.data; });   // auth errors carry their own status
   }
-  // The email form (fields, Send code / Verify, the 60 s wait, OTP error copy) is assets/js/signin-email.js, fetched when
-  // a sign-in component first mounts on the page, so pages that never draw one (accounts off, signed in) never pay for
-  // it. If the form is opened before it arrives, its place stays empty and focus waits for it. If it can't load, the
-  // open form says so with the network line (reported once per page); opening the form again retries.
-  var EMAIL_JS = "/assets/js/signin-email.js", siEmail = null, siLoad = null, siReported = false;   // siLoad: "loading" | "failed" | null
-  function emailForm() {
-    if (siEmail || siLoad) return;                       // loading, or failed (opening the form again clears it)
-    if (window.BMSignInEmail) { siEmail = startEmail(); return; }
-    siLoad = "loading";
-    var old = document.querySelector('script[data-bm-signin-email]');
-    if (old) old.parentNode.removeChild(old);
-    var s = document.createElement("script");
-    s.src = EMAIL_JS; s.async = true; s.setAttribute("data-bm-signin-email", "1");
-    s.onload = function () { siLoad = null; if (window.BMSignInEmail) siEmail = startEmail(); else siLoad = "failed"; siAll(); };
-    s.onerror = function () {
-      siLoad = "failed";
-      if (!siReported) { siReported = true; report({ method: "email", step: "load", status: 0 }); }
-      siAll();
-    };
-    document.head.appendChild(s);
-  }
-  function startEmail() {
-    return window.BMSignInEmail({ em: em, SI: SI, IN_APP: IN_APP, esc: esc, report: report, emailCode: emailCode, verifyCode: verifyCode,
-      mounts: function () { return mounts; }, siAll: siAll, markSigningIn: function () { if (!user) signingIn = true; } });
-  }
-  function siHTML(m) {
-    var id = "bm-si-" + m.id, h = "", open = IN_APP || em.open || em.step === 2;
-    if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
-    else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
-    if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
-      '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
-    if (open) {
-      if (!siEmail) emailForm();
-      h += '<div class="bm-si-form" id="' + id + '-f" role="group" aria-label="Sign in with email">' +
-        (siEmail ? siEmail.form(id) : siLoad === "failed" ? '<p class="bm-si-err" role="alert">' + esc(SI.network) + "</p>" : "") + "</div>";
-    }
-    if (IN_APP) h += '<p class="bm-si-copy"><button type="button" class="bm-si-link" data-si="copy">Copy link</button></p>';
-    return h + legalHTML();
-  }
-  function siRender(m) {
-    var a = document.activeElement, key = null, sel = null;
-    if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
-    m.body.innerHTML = siHTML(m);
-    if (siEmail) siEmail.timers();
-    var want = m.focus || key;
-    if (siEmail || siLoad === "failed" || !m.body.querySelector(".bm-si-form")) m.focus = null;   // else it waits for the form
-    if (!want) return;
-    var t = m.body.querySelector('[data-si="' + want + '"], [name="' + want + '"]');
-    if (!t || t.disabled) t = m.body.querySelector(".bm-si-input");
-    if (!t) return;
-    t.focus({ preventScroll: true });
-    if (sel && t === m.body.querySelector('[name="' + key + '"]') && sel[0] != null) try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {}
-  }
-  function siAll() {
-    mounts = mounts.filter(function (m) { return m.root.isConnected; });
-    mounts.forEach(siRender);
-    if (em.announce) { var say = em.announce; em.announce = ""; mounts.forEach(function (m) { m.status.textContent = say; }); }
-  }
-  function mountSignIn(container, o) {
-    var m = { id: ++siSeq, o: o || {}, root: el("div", "bm-signin ph-no-capture"), focus: null };
-    m.root.setAttribute("data-context", m.o.context || "panel");
-    m.body = el("div", "bm-si-body"); m.status = el("p", "sr-only"); m.status.setAttribute("role", "status");
-    m.root.appendChild(m.body); m.root.appendChild(m.status);
-    container.appendChild(m.root);
-    m.root.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-si]");
-      if (!b || b.tagName !== "BUTTON" || b.disabled) return;
-      e.preventDefault();                                 // a card's component sits inside the calculator form
-      var act = b.getAttribute("data-si");
-      if (b.getAttribute("aria-disabled") === "true") return;
-      if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
-      else if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; if (em.open && siLoad === "failed") siLoad = null; siAll(); }
-      else if (act === "copy") copyLink(b);
-      else if (siEmail) siEmail.act(m, act);
+  var siP = null, siCss = null;
+  function signinMod() {
+    if (!siCss) siCss = new Promise(function (res) {      // its stylesheet first, so the component never draws unstyled
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/signin.css"; l.onload = l.onerror = res;
+      document.head.appendChild(l);
     });
-    m.root.addEventListener("input", function (e) { if (siEmail) siEmail.input(e); });
-    m.root.addEventListener("keydown", function (e) { if (siEmail) siEmail.key(m, e); });
-    mounts.push(m);
-    legalReady();
-    emailForm();
-    siRender(m);
-    return { el: m.root, destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); if (siEmail) siEmail.timers(); } };
+    if (!siP) siP = Promise.all([siCss,
+      lazy("/assets/js/signin.js", "BMSignIn", { IN_APP: IN_APP, APP_NAME: APP_NAME, SI: SI, esc: esc, el: el, report: report, legalHTML: legalHTML,
+        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink,
+        verified: function () { if (!user) signingIn = true; } })
+    ]).then(function (v) { return v[1]; }, function (e) { siP = null; throw e; });
+    return siP;
+  }
+  // If signin.js can't load, the component's place says so with the network line under 'Continue with email' (open at
+  // once in an in-app browser), reported once per page. Only opening it again tries the load again.
+  var siDown = false, siReported = false, siOpen = IN_APP;
+  function mountSignIn(container, o) {
+    o = o || {};
+    var root = el("div", "bm-signin ph-no-capture"), gone = false, h = null;
+    root.setAttribute("data-context", o.context || "panel");
+    container.appendChild(root);
+    function failed() {
+      siDown = true;
+      if (!siReported) { siReported = true; report({ method: "email", step: "load", status: 0 }); }
+      var draw = function () {
+        root.innerHTML = '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + siOpen + '">Continue with email</button>' +
+          (siOpen ? '<div class="bm-si-form" role="group" aria-label="Sign in with email"><p class="bm-si-err" role="alert">' + esc(SI.network) + "</p></div>" : "");
+      };
+      draw();
+      root.onclick = function (e) {
+        var b = e.target.closest && e.target.closest('[data-si="open"]'); if (!b) return;
+        e.preventDefault();
+        siOpen = !siOpen || IN_APP;
+        if (siOpen) { root.onclick = null; load(true); } else draw();
+      };
+    }
+    function load(opened) {
+      signinMod().then(function (s) {
+        siDown = false;
+        if (gone) return;
+        root.textContent = "";
+        h = s.mount(root, o);
+        var b = opened && !IN_APP && root.querySelector('[data-si="open"]');
+        if (b && b.getAttribute("aria-expanded") !== "true") b.click();   // it was opened while the file was missing
+      }, function () { if (!gone) failed(); });
+    }
+    if (siDown) failed(); else load(false);
+    return { el: root, destroy: function () { gone = true; if (h) h.destroy(); else if (root.parentNode) root.parentNode.removeChild(root); } };
   }
   // ---------- top right: "sign in" when signed out, their initial when signed in ----------
   // Redrawn only when the signed-in account actually changes, so an auth event never resets the open menu.
@@ -1114,74 +1078,20 @@
     });
   }
 
-  // ---------- body weight from the weight tracker (members beta) ----------
-  // On a calculator that asks for the person's own body weight, a signed-in member's empty field starts at their
-  // latest logged weigh-in (by date; never the trend or the goal), in the units the calculator shows. It is only a
-  // starting value: it never replaces anything typed or restored (also while the account is still loading), it's
-  // read-only (nothing here writes to the log), and it leaves with the account: signing out or switching accounts
-  // clears it while it's still the untouched weigh-in. Weights lifted (1RM, the strength standards lifts) are never filled.
+  // ---------- body weight from the weight tracker (members beta; the rules: assets/js/auth-weight.js) ----------
   var BODY_WEIGHT = { tdee: "weight", protein: "weight", creatine: "weight", diet_length: "weight", muscle_gain: "weight",
     strength_standards: "bw", vo2_max: "weight" };
-  var LB_PER_KG = 2.2046226218;                          // as the weight tracker converts (profile-common.js)
-  var bw = { touched: false, filled: null, seq: 0, setting: false };
+  var bw = { touched: false, filled: null, seq: 0, setting: false }, weightOn = null;
   function bwField() { var id = calculator && BODY_WEIGHT[calculator]; return id ? document.getElementById(id) : null; }
-  function bwUnit() { var g = document.querySelector('.seg[data-name="units"]'); return g && g.dataset.value === "metric" ? "kg" : "lb"; }
-  function bwText(e, unit) {
-    var w = e.unit === unit ? e.weight : unit === "kg" ? e.weight / LB_PER_KG : e.weight * LB_PER_KG;
-    return String(Math.round(w * 10) / 10);
-  }
-  function bwSet(el, v) {                                // through the page's own listeners, like a restored value
-    bw.setting = true;
-    try { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-    finally { bw.setting = false; }
-  }
-  function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;
-    client().then(function (c) {
-      return c.from("weight_log").select("weight, unit, logged_on").eq("user_id", uid).order("logged_on", { ascending: false }).limit(1);
-    }).then(function (r) {
-      if (seq !== bw.seq || !user || user.id !== uid || memberState !== "member") return;   // another account by now
-      var e = r && !r.error && r.data && r.data[0], el = bwField(), results = document.getElementById("results");
-      if (!e || !(+e.weight > 0) || (e.unit !== "lb" && e.unit !== "kg") || !el) return;
-      if (bw.touched || el.value !== "" || document.activeElement === el || resumedCid || (results && !results.hidden)) return;
-      var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
-      bwSet(el, v);
-      bw.filled = { value: v, entry: entry, uid: uid };
-    }).catch(function () {});
+    weightMod().then(function (w) { w.fill(uid, seq); }, function () {});
   }
-  function leaveWeight() {
-    bw.seq++;                                            // a weigh-in still on its way is dropped
-    var el = bwField();
-    if (el && bwHeld(el)) bwSet(el, "");
-    bw.filled = null;
-  }
+  function leaveWeight() { if (weightOn) weightOn.leave(); else bw.seq++; }
   if (calculator && BODY_WEIGHT[calculator]) {
     ["input", "change"].forEach(function (t) {
       document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
-    });
-    document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
-      var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = bwField();
-      if (!b || !el || !bwHeld(el)) return;
-      var v = bwText(bw.filled.entry, bwUnit());
-      if (v !== el.value) bwSet(el, v);
-      bw.filled.value = v;
-    });
-    // Leaving the page, the browser keeps no copy of the weigh-in (Back can restore form fields, or the whole page,
-    // after a sign-out elsewhere). The same page back from memory gets it again only for the same account.
-    addEventListener("pagehide", function () {
-      var el = bwField();
-      if (el && bwHeld(el)) { el.value = ""; bw.away = true; }
-    });
-    addEventListener("pageshow", function (e) {
-      var el = bwField(), back = bw.away;
-      bw.away = false;
-      if (!back || !el || !bw.filled) return;
-      var uid = null;
-      try { uid = JSON.parse(get(TOKEN_KEY) || "null").user.id; } catch (x) {}
-      if (e.persisted && el.value === "" && uid === bw.filled.uid) el.value = bw.filled.value;
-      else bw.filled = null;
     });
   }
 
@@ -1240,25 +1150,16 @@
     if (!user || HABITS) return null;
     var uid = user.id, mine = function () { return queue().filter(function (x) { return x.owner === uid; }).length; };
     if (!mine()) return null;
-    return Promise.race([upload().catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
+    return Promise.race([uploadOnce().catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
       var n = mine();
       return n ? confirmSignOut(n) : null;
     });
   });
-  function confirmSignOut(n) {
+  function confirmSignOut(n) {                         // 'Stay signed in' / 'Sign out anyway' (assets/js/signin.js draws it)
     var msg = (n === 1 ? "1 result hasn\u2019t" : n + " results haven\u2019t") + " reached your profile yet. Signing out removes " + (n === 1 ? "it" : "them") + " from this device.";
-    var M = window.BMMembers;
-    if (!M || !M.sheet) return window.confirm(msg) ? null : { cancel: true };
-    return new Promise(function (res) {
-      var out = false;
-      var sh = M.sheet('<p class="mb-body">' + esc(msg) + '</p><button type="button" class="mb-btn" data-act="stay">Stay signed in</button>' +
-        '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="out-anyway">Sign out anyway</button></p>',
-        { title: "Sign out?", cls: "bm-outsheet", onClose: function () { res(out ? null : { cancel: true }); } });
-      sh.el.addEventListener("click", function (e) {
-        var b = e.target.closest && e.target.closest("button[data-act]"); if (!b) return;
-        out = b.dataset.act === "out-anyway"; sh.close();
-      });
-    });
+    var ask = function () { return window.confirm(msg) ? null : { cancel: true }; };
+    if (!window.BMMembers || !window.BMMembers.sheet) return ask();
+    return signinMod().then(function (s) { return s.confirmSignOut(msg); }, ask);
   }
   function clearUserLocal(uid) {
     if (uid) {
@@ -1400,7 +1301,14 @@
     inApp: IN_APP,
     appName: APP_NAME,
     queue: queue,
-    calculator: calculator
+    calculator: calculator,
+    hasHealthConsent: hasHealthConsent,
+    healthConsent: healthConsent,
+    recordHealthConsent: recordHealthConsent,
+    withdrawHealthConsent: withdrawHealthConsent,
+    consentRetry: consentRetry,
+    isConsentError: isConsentError,
+    healthParagraphHTML: healthParagraphHTML
   };
   emit("bm:auth-ready", {});
 })();

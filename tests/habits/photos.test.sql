@@ -38,16 +38,7 @@ grant execute on function t_ok(boolean, text), t_err(text, text, text), t_hint(t
 create function as_user(u uuid) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
--- health and photo consent for a test user, once the consent tables exist (C9)
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-  if to_regclass('public.photo_consents') is not null then
-    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;
-  end if;
-end $$;
+-- t_consent(uid) (health and photo consent for a test user) comes from tests/lib/consent-helper.sql, loaded in front of this file
 -- the same paths, in any order (no collation dependence)
 create function t_same(a text[], b text[]) returns boolean language sql as $$
   select coalesce(array(select x from unnest(a) x order by x collate "C") = array(select x from unnest(b) x order by x collate "C"), false) $$;
@@ -371,6 +362,7 @@ reset role;
 -- =============================================================================================================
 -- the default limits agree with each other: 1,100 dates x 3 angles x 3 files at 1.2 MB, 50 KB and 50 KB
 -- =============================================================================================================
+select as_user(null);   -- written as the administrator: no signed-in account's JWT left over
 insert into progress_photo_sessions (user_id, taken_on) select 'f6000000-0000-0000-0000-000000000006', date '2020-01-01' + g from generate_series(0, 1098) g;
 insert into storage.objects (bucket_id, name, metadata)
 select 'progress-photos', 'f6000000-0000-0000-0000-000000000006/' || g || '_' || a || f.suffix, jsonb_build_object('size', f.size, 'mimetype', f.mime)

@@ -106,3 +106,22 @@ is off). Pass: `PASS removed 4 files`, `PASS no rows for C`, `PASS auth user gon
 the preview answers with an HTML page, the probe FAILs naming Vercel Deployment Protection. `PREVIEW_URL` may not be
 the production site (`bodymath.io`, `www.bodymath.io` or `trainbloom-calculators.vercel.app`, however spelled). `tests/rls-probe.test.mjs`
 checks the probe against an in-memory Supabase.
+## Production schema fixture (`normalize-prod-schema.mjs`)
+
+Turns Tony's raw public-schema dump (`pg_dump --schema-only --schema=public`, checklist S17) into
+`tests/fixtures/prod-schema.sql`, which `tests/migrations.test.js` case (2) and the launch rehearsal restore:
+`node tools/normalize-prod-schema.mjs raw.sql`. It rewrites `CREATE SCHEMA public;` to `IF NOT EXISTS`, drops
+`COMMENT ON SCHEMA public`, the `\restrict`/`\unrestrict` lines and every statement naming a Supabase-only role, and
+prints a count per rule. It refuses (exit 1, nothing written) a dump with data (INSERT/COPY) or the auth or storage
+schema. The raw dump never enters the repo. Tested by `tests/normalize-prod-schema.test.js`.
+
+## Production check allowlist (`sync-verify-allowlist.mjs`)
+
+`supabase/ops/verify_production.sql` compares the functions anon and authenticated may call with allowlists. SQL
+can't read files, so the lists are written into the file, one signature per line in the canonical regprocedure
+spelling, between `-- BEGIN client_functions` / `-- END client_functions` (authenticated), `-- BEGIN anon_functions`
+(anon) and `-- BEGIN staging_functions` (added on staging), generated from their one source (decision C12): the
+closing grants block of `supabase/migrations/20261220000900_habits_ops.sql` (client and anon lists) plus the `grant
+execute ... to authenticated` statements in `supabase/migrations` and the staging overlay. After changing any of
+those, run `node tools/sync-verify-allowlist.mjs`; `--check` (run by `tests/ci/static.sh`) fails when a block is stale
+and names what differs; `--json` prints the source lists, the generated blocks and the blocks as the file holds them.

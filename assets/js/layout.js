@@ -1372,6 +1372,28 @@
   }
   // END Bodymath Tiny V4 calculators
 
+  // Legal links in the footer (X6, A11a): "" off, "A" under the credit, "B" a bottom strip (tests/legal-links)
+  var FOOTER_LEGAL = "A";
+  if (FOOTER_LEGAL) {
+    var legalHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
+      '<span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';
+    var legalNav = function (cls) {
+      var n = document.createElement("nav");
+      n.className = cls;
+      n.setAttribute("aria-label", "Legal");
+      // Parsed in a <template>, not nav.innerHTML: in Chrome 153 that innerHTML ended the #sky-ready hold on home
+      var t = document.createElement("template"); t.innerHTML = legalHTML; n.appendChild(t.content);
+      return n;
+    };
+    var legalFooter = document.querySelector("body > footer.site-footer");
+    if (legalFooter && !legalFooter.querySelector(".bm-legal")) {
+      Array.prototype.forEach.call(legalFooter.querySelectorAll(".by-legal"), function (el) { el.parentNode.removeChild(el); });
+      legalFooter.appendChild(legalNav(FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal"));
+    }
+    var liftTabs = document.querySelector("body.lift-page > nav.tabbar");
+    if (liftTabs && !document.querySelector(".lift-legal")) liftTabs.parentNode.insertBefore(legalNav("bm-legal lift-legal"), liftTabs);
+  }
+
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.
   // A seeded random keeps the layout the same on every visit.

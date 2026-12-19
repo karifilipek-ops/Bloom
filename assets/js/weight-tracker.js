@@ -313,7 +313,7 @@
       var b = e.target.closest && e.target.closest("[data-act=hk-save]"); if (!b || b.disabled) return;
       b.disabled = true;
       S.upsert(add).then(function () { sh.close(); render(); if (av) av.happy(); A.toast(C.hkNew(add.length)); })
-        .catch(function (err) { window.BMReport && window.BMReport("weight_import", { stage: "health", status: err && err.status }); b.disabled = false; if (err && err.saved) render(); A.toast(err && err.saved ? C.importPartial(err.saved, err.total) : failText(err, C.saveFailed)); });
+        .catch(function (err) { b.disabled = false; if (err && err.saved) render(); if (err && err.consentDeclined) return; window.BMReport && window.BMReport("weight_import", { stage: "health", status: err && err.status }); A.toast(err && err.saved ? C.importPartial(err.saved, err.total) : failText(err, C.saveFailed)); });
     });
   }
 
@@ -591,7 +591,7 @@
       if (hasNote && S.mode === "account" && !S.settings.notes_notice_seen) { ui.notice = true; S.saveSettings({ notes_notice_seen: true }).catch(function () {}); }
       render(); if (av) av.happy();
       A.toast(existed ? C.updated : C.saved);
-    }).catch(function (e) { window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code }); btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, failText(e, C.saveFailed)); });
+    }).catch(function (e) { btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); if (e && e.consentDeclined) return setErr(form, ""); window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code }); setErr(form, failText(e, C.saveFailed)); });   // declined consent: auth.js's toast is the message
   }
   function savePast(form) {
     // every filled row must pass the weight rule and the date bound; one that doesn't stops the save and is named,
@@ -609,7 +609,7 @@
     if (!list.length) { setErr(form, C.enterWeight); return; }
     setErr(form, "");
     S.upsert(list).then(function () { ui.pastRows = 3; ui.pastOpen = false; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length)); })
-      .catch(function (e) { window.BMReport && window.BMReport("weight_save", { stage: "past", status: e && e.status }); A.toast(failText(e, C.saveFailed)); });
+      .catch(function (e) { if (e && e.consentDeclined) return; window.BMReport && window.BMReport("weight_save", { stage: "past", status: e && e.status }); A.toast(failText(e, C.saveFailed)); });
   }
   function saveGoal(form) {
     var mode = ui.formMode || lockedMode() || goalNumbers().mode || "lose", trend = Math.round(fromKg(res.trend) * 10) / 10;
@@ -636,8 +636,9 @@
       Object.assign(patch, { weight_goal: target, goal_start: trend, milestone_step: step, goal_range_low: null, goal_range_high: null });
     }
     bad(null, "");
-    S.saveSettings(patch).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
+    A.consentRetry(function () { return S.saveSettings(patch); }).then(function () { ui.goalEdit = false; ui.formMode = null; render(); if (av) av.happy(); A.toast(C.goalSaved); })
       .catch(function (err) {
+        if (err && err.consentDeclined) return setErr(form, "");   // "Not now": auth.js's toast is the message
         // the database's own number checks (a check constraint, a malformed or out-of-range number): say which number
         // to fix; any other refusal or a lost connection: the weigh-in words (BMMembers.errText, C27)
         var k = M && M.errKind ? M.errKind(err) : "network", code = err && err.code;
@@ -735,8 +736,9 @@
       if (saved.stopped) { ui.impNote = C.importPartial(saved.length, saved.total); render(); A.toast(ui.impNote); return; }
       ui.imp = null; ui.impMsg = null; render(); if (av) av.happy(); A.toast(C.rowsSaved(list.length));
     }).catch(function (e) {
-      window.BMReport && window.BMReport("weight_import", { stage: "import", status: e && e.status });
+      if (!(e && e.consentDeclined)) window.BMReport && window.BMReport("weight_import", { stage: "import", status: e && e.status });
       done(); ui.impNote = e && e.saved ? C.importPartial(e.saved, e.total) : null; render();
+      if (e && e.consentDeclined && !ui.impNote) return;   // "Not now": auth.js's toast is the message; the preview stays
       A.toast(ui.impNote || failText(e, C.saveFailed));
     });
   }
@@ -766,8 +768,10 @@
     if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
     if (act === "local-add") {
       b.disabled = true; ui.localErr = false; var le = root.querySelector(".mb-import .mb-err"); if (le) le.remove();
-      A.importWeighins().then(function () { load(); }, function () {
-        b.disabled = false; ui.localErr = true;
+      A.importWeighins().then(function () { load(); }, function (er) {
+        b.disabled = false;
+        if (er && er.consentDeclined) return;                // "Not now": auth.js's toast is the message; the browser copy stays
+        ui.localErr = true;
         var e2 = document.createElement("p"); e2.className = "mb-err"; e2.setAttribute("role", "alert"); e2.textContent = C.localAddFailed;
         b.insertAdjacentElement("afterend", e2);               // the same words a re-render would show; the button keeps focus
       });

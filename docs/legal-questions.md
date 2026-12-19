@@ -13,7 +13,7 @@ The drafts: `docs/drafts/privacy.html` (the /privacy/ rewrite), `terms/index.htm
 | 1 | Effective date for all three pages (one date, for example 2027-01-15) | Your choice, after sign-off | All three drafts (`data-effective` spans, including each "What changed" line) |
 | 2 | Bloom Training LLC: state of formation and postal address | Formation documents | Privacy sections 1 and 13; Terms section 12; consumer health data section 8 |
 | 3 | Privacy contact address: keep anthony@trainbloom.com or switch to privacy@bodymath.io once it exists | Your email setup | Privacy section 1; `CONTACT_EMAIL` in `assets/js/legal.js`; every mailto link |
-| 4 | Supabase region of the production project, and of the staging project | Supabase > Project Settings > General | Inventory rows Account, Production database host, Test database host; privacy sections 5 and 11 |
+| 4 | Supabase region of the production project, and of the staging project | Supabase > Project Settings > General | Inventory rows Account, Production database host, Test database host; privacy sections 5 and 11, and the "Where" item in the privacy draft's Progress photos and body measurements section (#photos), where photos and measurements are stored |
 | 5 | Supabase backup retention on your plan | Supabase > Database > Backups | Privacy section 7 |
 | 6 | Supabase Auth sign-in records: what they hold (IP address?), how long they're kept, and whether they're removed with the account | Supabase > Authentication > Audit logs, and Supabase's docs | Inventory row Sign-in records; privacy section 3 (Your account) and section 7 |
 | 7 | Whether Supabase stores the Google profile picture for Google sign-ins | Supabase > Authentication > Users > a Google user's metadata | Privacy section 3 (Your account) |

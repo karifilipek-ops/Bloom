@@ -162,6 +162,8 @@ async function noNavigation(p, ms, fn) {
     ok(await p.evaluate(() => typeof (window.BMAuth && window.BMAuth.mountSignIn)) === "function", "Instagram, signed out: the sign-in comes from BMAuth.mountSignIn (C28)");
     ok(/Continue with email|We sent|Send code/i.test(tx) && await p.isVisible('#photos .pf-signin .bm-signin input[type=email]'), "Instagram, signed out: the email-code form is open in /progress-photos/'s sign-in panel");
     ok(await p.isVisible('#photos .pf-signin [data-si="copy"]') && (await text(p, '#photos [data-si="copy"]')) === "Copy link", "Instagram, signed out: a Copy link button (secondary)");
+    // P1's sign-in component: in an in-app browser it says Google sign-in doesn't work there and opens the email code form
+    ok(/Google sign-in doesn.t work inside Instagram.s browser/.test(tx) && await p.isVisible("#photos .pf-signin input[type=email]"), "Instagram, signed out: the email code form, and why Google isn't offered");
     ok(!(await p.$("#photos .bm-google")), "Instagram, signed out: no Google button");
     await ctx.close(); }
 

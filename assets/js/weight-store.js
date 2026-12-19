@@ -85,7 +85,8 @@
       return parts.reduce(function (p, part, k) {
         return p.then(function () {
           if (stopped || k > 0 && opts.stop && opts.stop()) { stopped = true; return; }
-          return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS)
+          // health data: asks for consent first when needed (BMAuth.consentRetry), once per part at most
+          return (S.A.consentRetry || function (f) { return f(); })(function () { return c.from("weight_log").upsert(part, { onConflict: "user_id,logged_on" }).select(COLS); })
             .then(function (r) { if (r.error) throw sbErr(r); out = out.concat((r.data || []).map(fromRow)); progress(out.length); });
         });
       }, Promise.resolve());

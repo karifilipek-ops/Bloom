@@ -73,7 +73,7 @@
     health: "Bodymath stores the weigh-ins, measurements, progress photos and habits you add so these tools can work. This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.",
     healthLink: "Health data policy",
     photos: "Your progress photos are private to your account and stored by our database provider, Supabase. Location and camera details are removed before upload. You can delete any photo, or all of them, at any time.",
-    age: function (n) { return "I'm " + n + " or older, and I agree to Bodymath storing my progress photos."; },
+    age: function (n) { return "I'm " + n + " or older, and I agree to Bodymath storing my progress photos."; },   // n: BMLegal.PHOTOS_MIN_AGE
     how: "How photos are stored",
     yes: "Continue",
     no: "Not now",

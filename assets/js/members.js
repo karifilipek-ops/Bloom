@@ -40,15 +40,18 @@
   }
   var LOGO = '<svg width="21" height="21" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
     '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+  // Markup set through a <template> (the same nodes as el.innerHTML = h): in Chrome 153, innerHTML on a header, nav,
+  // section or main, or markup with SVG in it, ended the page's #sky-ready first-frame hold. Used by early()'s path.
+  function setHTML(el, h) { var t = document.createElement("template"); t.innerHTML = h; el.textContent = ""; el.appendChild(t.content); }
   function header() {
     var head = document.querySelector(".site-header");
     if (!head && document.querySelector(".hb-top")) {     // Habits draws its own app header: members get the shared one
       head = document.createElement("header"); head.className = "site-header mb-header";
-      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip" hidden>Test</span>';   // shown by shell() on the test site only
+      setHTML(head, '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip" hidden>Test</span>');   // shown by shell() on the test site only
       document.body.insertBefore(head, document.body.firstChild);
     }
     if (head && !head.querySelector(".mb-gear")) {
-      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); g.innerHTML = ICON.gear;
+      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); setHTML(g, ICON.gear);
       head.appendChild(g);
     }
     return head;
@@ -218,10 +221,10 @@
     bar.dataset.n = tabs.length; bar.dataset.tab = tab;
     // the page keeps the bar's real height (home indicator included) clear at the bottom, so the last row is reachable
     var setH = function () { if (bar) document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); };
-    bar.innerHTML = tabs.map(function (t) {
+    setHTML(bar, tabs.map(function (t) {
       var on = t[0] === tab;
       return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
-    }).join("");
+    }).join(""));
     setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
     // a tap registers once: the second tap on the way out does nothing
     bar.onclick = function (e) {
@@ -275,7 +278,7 @@
     var r = rootEl(), snap = null; if (!r) return;
     try { snap = JSON.parse(sessionStorage.getItem(snapKey()) || "null"); } catch (e) {}
     if (!snap || snap.uid !== uid || Date.now() - snap.t > 30 * 60 * 1000) return;
-    r.innerHTML = snap.html; r.setAttribute("aria-busy", "true"); r.classList.add("mb-held");
+    setHTML(r, snap.html); r.setAttribute("aria-busy", "true"); r.classList.add("mb-held");
     held = { root: r, tap: null, uid: uid };
     // one tap on a button while it's a copy: kept, then made on the real screen
     held.onTap = function (e) {
@@ -483,8 +486,9 @@
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
       }, function (er) {
-        window.BMReport && window.BMReport("weight_save", { stage: "save", status: er && er.status, code: er && er.code });
         busy = false; btn.disabled = false;
+        if (er && er.consentDeclined) return;              // "Not now" on the health sheet: auth.js's toast is the message; the entry stays
+        window.BMReport && window.BMReport("weight_save", { stage: "save", status: er && er.status, code: er && er.code });
         err.hidden = false; err.textContent = errText(er, "This weigh-in hasn’t been saved. Check your connection and try again.");
         var k = errKind(er);
         if (k === "future" || k === "validation") return;     // the same values would be refused again: fix, don't retry

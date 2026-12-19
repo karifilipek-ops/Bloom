@@ -377,8 +377,24 @@ try {
   for (let i = 0; i < 70; i++) statuses.add((await report.POST(beacon({ ...valid, message: "flood " + i }))).status);
   const added = Number(sql("select count(*) from ops.client_errors")) - n0;
   ok(statuses.size === 1 && statuses.has(204) && added <= 60, "report flood: always 204, at most 60 stored by one instance (" + added + ")");
+  const st = async (q, auth) => (await health.GET(hreq(q, auth))).status;
+  const wrong = [];
+  for (let i = 0; i < 30; i++) wrong.push(await st("", "not-the-health-secret"));
+  ok(wrong.every((s) => s !== 429) && (await st("")) === 429, "health: requests with a wrong bearer use the anonymous bucket (30 of them empty it for requests with no bearer)");
   let last; for (let i = 0; i < 40; i++) last = await health.GET(hreq(""));
   ok(last.status === 429, "health: rate-limited per instance (429)");
+  h = await H("", HEALTH);
+  // (the report flood above opened an error_spike, so the answer is 503 with its reasons: what matters is that it is
+  // the full bearer body and not a 429)
+  ok((h.status === 200 || h.status === 503) && Array.isArray(h.body.reasons) && h.body.reasons.includes("error_spike") && h.body.projectRef === "abc" && "top_errors" in h.body,
+    "health: with the anonymous bucket empty, a request with the bearer still gets its answer and the full body (" + h.status + ", reasons " + h.body.reasons + ")");
+  const wrong2 = [];
+  for (let i = 0; i < 40; i++) wrong2.push(await st("", "not-the-health-secret"));
+  const monitor = [];
+  for (let i = 0; i < 25; i++) monitor.push(await st("", HEALTH));
+  ok(wrong2.every((s) => s === 429) && monitor.every((s) => s !== 429), "health: wrong-bearer requests are refused from the anonymous bucket and never use the monitor's (25 bearer requests after them: none 429)");
+  h = await H("?simulate=fail");
+  ok(h.status === 503 && JSON.stringify(h.body) === '{"ok":false}', "health: ?simulate=fail without the bearer still answers 503 {ok:false} with the anonymous bucket empty");
 } catch (e) {
   ok(false, "error: " + String(e.stack || e).slice(0, 800) + " " + String(e.stderr || "").slice(0, 400));
 } finally {
