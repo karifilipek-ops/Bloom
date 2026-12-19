@@ -312,4 +312,40 @@ reset role;
 select t_ok((select earned and bonus = 45 from habit_xp_weeks where user_id = '77777777-7777-7777-7777-777777777777' and week_start = habit_week_start(t_today())),
   'window: a session this week earns the weekly bonus (target 1)');
 
+-- ================= 7b. a weekly bonus lost by an uncheck isn't earned again once its week is out of the window =================
+-- (the bonus row exists with earned = false; re-checking the old session 10+ days later must not pay the 45 again)
+reset role;
+insert into auth.users (id, email, email_confirmed_at) values ('88888888-8888-8888-8888-888888888888', 'relost@example.test', now());
+select habit_enroll_tester('relost@example.test');
+insert into habit_settings (user_id, time_zone) values ('88888888-8888-8888-8888-888888888888', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date, reminder_days, sort_order) values
+  ('f8000001-0000-0000-0000-000000000000', '88888888-8888-8888-8888-888888888888', 'Gym', 'binary', 'weekly', t_today() - 60, 127, 1);
+insert into habit_revisions select id, user_id, start_date, 1, 127 from habits where user_id = '88888888-8888-8888-8888-888888888888';
+create temp table t_lost as select habit_week_start(t_today()) - 28 as ws;
+grant select on t_lost to authenticated;
+select t_clock((select ws from t_lost) + 6);                       -- that week's Sunday
+set role authenticated;
+select as_user('88888888-8888-8888-8888-888888888888');
+select habit_set_done('f8000001-0000-0000-0000-000000000000', (select ws from t_lost) + 2, true);
+reset role;
+select t_ok((select earned and bonus = 45 from habit_xp_weeks where user_id = '88888888-8888-8888-8888-888888888888' and week_start = (select ws from t_lost))
+  and t_total('88888888-8888-8888-8888-888888888888') = 80, 'lost bonus: a session in its own week earns 35 + the 45 bonus');
+set role authenticated;
+select as_user('88888888-8888-8888-8888-888888888888');
+select habit_set_done('f8000001-0000-0000-0000-000000000000', (select ws from t_lost) + 2, false);
+reset role;
+select t_ok((select not earned from habit_xp_weeks where user_id = '88888888-8888-8888-8888-888888888888' and week_start = (select ws from t_lost))
+  and t_total('88888888-8888-8888-8888-888888888888') = 0, 'lost bonus: unchecking the session loses the bonus and the 35 (row kept, earned false)');
+create temp table t_lost_total as select t_total('88888888-8888-8888-8888-888888888888') t;
+select t_clock((select ws from t_lost) + 6 + 10);                  -- 10 days after the week ended
+set role authenticated;
+select as_user('88888888-8888-8888-8888-888888888888');
+select habit_set_done('f8000001-0000-0000-0000-000000000000', (select ws from t_lost) + 2, true);
+reset role;
+select t_ok((select value from habit_entries where habit_id = 'f8000001-0000-0000-0000-000000000000' and local_date = (select ws from t_lost) + 2) = 1
+  and (select not earned from habit_xp_weeks where user_id = '88888888-8888-8888-8888-888888888888' and week_start = (select ws from t_lost)),
+  'lost bonus: re-checking the session 10 days after its week ended saves it, but the bonus stays unearned');
+select t_ok(t_total('88888888-8888-8888-8888-888888888888') = (select t from t_lost_total), 'lost bonus: the XP total is unchanged by the late re-check');
+select t_clock_reset();
+
 select (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;
