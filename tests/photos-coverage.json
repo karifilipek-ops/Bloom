@@ -1709,11 +1709,11 @@
       },
       {
         "suite": "photos-usage",
-        "name": "files at 85%, dates at 50%: 'You’re using 8,500 of 10,000 photo files.'"
+        "name": "files at 85%, dates at 50%: on load, with no upload: 'You’re using 8,500 of 10,000 photo files.'"
       },
       {
         "suite": "photos-usage",
-        "name": "storage at 82%: 'You’re using 4.1 GB of 5 GB of photo storage.'"
+        "name": "storage at 82%: on load, with no upload: 'You’re using 4.1 GB of 5 GB of photo storage.'"
       },
       {
         "suite": "body",
@@ -1721,15 +1721,31 @@
       },
       {
         "suite": "photos-usage",
-        "name": "dates at 82% and files at 91%: the closer one: 'You’re using 9,100 of 10,000 photo files.'"
+        "name": "dates at 82% and files at 91%: the closer one: on load, with no upload: 'You’re using 9,100 of 10,000 photo files.'"
       },
       {
         "suite": "photos-usage",
-        "name": "dates at 95% and files at 85%: the closer one: 'You’re using 1,045 of 1,100 photo dates.'"
+        "name": "dates at 95% and files at 85%: the closer one: on load, with no upload: 'You’re using 1,045 of 1,100 photo dates.'"
       },
       {
         "suite": "photos-usage",
-        "name": "storage at 92% and files at 85%: the closer one: 'You’re using 4.6 GB of 5 GB of photo storage.'"
+        "name": "storage at 92% and files at 85%: the closer one: on load, with no upload: 'You’re using 4.6 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 82%: photo_usage was asked exactly once"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 20% on load: no line"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "upload: storage at 86% when the upload asks: 'You’re using 4.3 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "signed out: no photo_usage request and no usage line"
       }
     ],
     "F5.9": [
