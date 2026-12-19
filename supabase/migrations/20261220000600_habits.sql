@@ -556,6 +556,90 @@ begin
   return jsonb_build_object('id', h.id, 'archived_on', null, 'version', h.version + 1, 'xp', public.habit_xp_state_for(u));
 end $$;
 
+-- ---------- lifetime stats: what Progress shows for the history before the window the page loads ----------
+-- The group each built-in habit belongs to (logic.js TEMPLATES, including the Mobility focus options). Generated from
+-- logic.js; tests/habits/db.test.js checks it equals tests/habits/fixtures/template-groups.json, which
+-- tests/habits/logic.test.js checks against TEMPLATES. Custom and unknown templates have no group.
+create or replace function public.habit_template_groups() returns table (template text, grp text)
+language sql immutable set search_path = '' as $$
+  values ('steps', 'Move'), ('train', 'Move'), ('cardio', 'Move'), ('mobility', 'Move'), ('mobility_hips', 'Move'),
+    ('mobility_upper_back', 'Move'), ('mobility_shoulders', 'Move'), ('mobility_ankles', 'Move'), ('mobility_full', 'Move'),
+    ('calorie_target', 'Fuel'), ('protein_goal', 'Fuel'), ('fiber', 'Fuel'), ('water', 'Fuel'), ('fruit_veg', 'Fuel'),
+    ('creatine', 'Fuel'), ('meal_prep', 'Fuel'), ('read', 'Focus'), ('meditate', 'Focus'), ('journal', 'Focus'),
+    ('screen_time', 'Focus'), ('weigh_in', 'Focus'), ('measure', 'Focus'), ('skill', 'Focus')
+$$;
+create or replace function public.habit_template_group(p_template text) returns text
+language sql immutable set search_path = '' as $$
+  select g.grp from public.habit_template_groups() g where g.template = p_template
+$$;
+
+-- The page's Progress rules (player() in assets/js/habits/app.js; logic.js lifetimeStats) over the days before p_before
+-- (daily habits) and the weeks starting before it (weekly goals), with p_today as today. p_before is a Monday, so no
+-- day or week is split between this part and the window the page counts itself.
+--   checks: daily habits done + weekly sessions; perfect_days: days with 2+ daily habits due and all done;
+--   week_met: a closed weekly goal week met; rounded_week: a week with a Move, a Fuel and a Focus habit all done.
+create or replace function public.habit_lifetime_stats_for(p_user uuid, p_before date, p_today date) returns jsonb
+language sql stable security definer set search_path = public as $$
+  with
+  dd as (                                    -- daily habits: each day from the start, before p_before, up to today
+    select h.id, h.template, g.d::date as d, h.start_date
+      from public.habits h
+      cross join lateral generate_series(h.start_date, least(p_before - 1, p_today, coalesce(h.archived_on - 1, p_today)), interval '1 day') g(d)
+     where h.user_id = p_user and h.cadence = 'daily'),
+  ds as (
+    select dd.id, dd.template, dd.d,
+           case when r.target is null or (r.days & public.habit_day_bit(dd.d)) = 0 then null      -- inactive or off
+                when coalesce(e.value, 0) >= r.target then 'done'
+                when coalesce(e.skipped, false) then 'skipped'
+                when dd.d = p_today then 'pending'
+                else 'open' end as st
+      from dd
+      left join lateral (select x.target, x.days from public.habit_revisions x
+                          where x.habit_id = dd.id and x.effective_from <= dd.d order by x.effective_from desc limit 1) r on true
+      left join public.habit_entries e on e.habit_id = dd.id and e.local_date = dd.d),
+  ww as (                                    -- weekly goals: each week from the start week, starting before p_before
+    select h.id, h.template, h.start_date, h.archived_on, g.ws::date as ws
+      from public.habits h
+      cross join lateral generate_series(public.habit_week_start(h.start_date), least(p_before - 1, p_today), interval '7 days') g(ws)
+     where h.user_id = p_user and h.cadence = 'weekly' and (h.archived_on is null or g.ws::date < h.archived_on)),
+  wk as (
+    select ww.id, ww.template, ww.ws,
+           (select count(*) from public.habit_entries e
+             where e.habit_id = ww.id and e.local_date between ww.ws and ww.ws + 6 and e.value >= 1
+               and e.local_date >= ww.start_date and (ww.archived_on is null or e.local_date < ww.archived_on)
+               and e.local_date <= p_today)::int as sessions,
+           p_today > ww.ws + 6
+             and not exists (select 1 from public.habit_week_pauses p where p.habit_id = ww.id and p.week_start = ww.ws)
+             and ww.start_date <= ww.ws
+             and (select count(*) from public.habit_entries e
+                   where e.habit_id = ww.id and e.local_date between ww.ws and ww.ws + 6 and e.value >= 1
+                     and e.local_date >= ww.start_date and (ww.archived_on is null or e.local_date < ww.archived_on))
+                 >= coalesce((public.habit_revision_at(ww.id, ww.ws)).target, (public.habit_revision_at(ww.id, ww.start_date)).target, 1) as met
+      from ww),
+  marks as (                                 -- (week, group) pairs with something done
+    select public.habit_week_start(d) as ws, coalesce(public.habit_template_group(template), 'Other') as grp from ds where st = 'done'
+    union
+    select ws, coalesce(public.habit_template_group(template), 'Other') from wk where sessions > 0)
+  select jsonb_build_object(
+    'before', p_before,
+    'checks', (select count(*) from ds where st = 'done') + (select coalesce(sum(sessions), 0) from wk),
+    'perfect_days', (select count(*) from (select d from ds where st in ('done', 'open', 'pending') group by d
+                                             having count(*) >= 2 and bool_and(st = 'done')) p),
+    'week_met', exists (select 1 from wk where met),
+    'rounded_week', exists (select 1 from marks group by ws having count(*) filter (where grp in ('Move', 'Fuel', 'Focus')) = 3))
+$$;
+
+-- The signed-in account's lifetime stats before p_before (a Monday; the page passes the first day of its loaded window).
+create or replace function public.habit_lifetime_stats(p_before date) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.habit_require_user();
+begin
+  if p_before is null or extract(isodow from p_before) <> 1 then
+    raise exception 'lifetime stats start on a Monday' using errcode = '22023';
+  end if;
+  return public.habit_lifetime_stats_for(u, p_before, public.habit_today_for(u));
+end $$;
+
 -- Binary and weekly habits: set the desired state explicitly (never a blind toggle). A stale version only
 -- conflicts if the stored value differs from what was asked for.
 create or replace function public.habit_set_done(p_habit uuid, p_date date, p_done boolean, p_expected_version int default null) returns jsonb
@@ -925,6 +1009,7 @@ grant execute on function public.habit_update(uuid, jsonb, int) to authenticated
 grant execute on function public.habit_archive(uuid) to authenticated;
 grant execute on function public.habit_delete(uuid) to authenticated;
 grant execute on function public.habit_unarchive(uuid) to authenticated;
+grant execute on function public.habit_lifetime_stats(date) to authenticated;
 grant execute on function public.habit_set_done(uuid, date, boolean, int) to authenticated;
 grant execute on function public.habit_add_amount(uuid, date, int, uuid) to authenticated;
 grant execute on function public.habit_set_amount(uuid, date, int, int) to authenticated;

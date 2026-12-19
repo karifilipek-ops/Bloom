@@ -33,7 +33,7 @@ let out = "";
 const CLIENT_FUNCTIONS = [
   "public.habit_status()", "public.habit_am_i_tester()", "public.habit_access_ok()", "public.habit_me()",
   "public.habit_save_settings(text, boolean, boolean)", "public.habit_create(jsonb)", "public.habit_update(uuid, jsonb, integer)",
-  "public.habit_archive(uuid)", "public.habit_delete(uuid)", "public.habit_unarchive(uuid)",
+  "public.habit_archive(uuid)", "public.habit_delete(uuid)", "public.habit_unarchive(uuid)", "public.habit_lifetime_stats(date)",
   "public.habit_set_done(uuid, date, boolean, integer)", "public.habit_add_amount(uuid, date, integer, uuid)",
   "public.habit_set_amount(uuid, date, integer, integer)", "public.habit_set_skip(uuid, date, boolean)",
   "public.habit_set_week_pause(uuid, date, boolean)", "public.habit_device_status(uuid, text)", "public.habit_valid_tz(text)",
@@ -44,6 +44,7 @@ const NEVER_CLIENT = ["public.habit_access_ok_id(uuid)", "public.is_member_id(uu
   "public.habit_ops_status()", "public.habit_xp_sync(uuid, date)", "public.habit_enroll_tester(text, text)", "public.habit_remove_tester(text)",
   "public.habit_device_register(uuid, uuid, text, text, text, text)", "public.habit_dispatch_claim(timestamp with time zone, integer, integer)",
   "public.habit_cleanup()", "public.habit_log_max_for(uuid)", "public.habit_check_log_date(habits, date, date, date)",
+  "public.habit_lifetime_stats_for(uuid, date, date)", "public.habit_template_group(text)", "public.habit_template_groups()",
   "public.habit_test_claim(uuid, uuid)"];
 const sqlArr = (a) => "array[" + a.map((f) => `'${f}'`).join(", ") + "]::text[]";
 const grantsSql = () => `
@@ -83,6 +84,7 @@ const CLIENT_CALLS = {
   "public.habit_archive(uuid)": { call: "habit_archive(gen_random_uuid())" },
   "public.habit_delete(uuid)": { call: "habit_delete(gen_random_uuid())" },
   "public.habit_unarchive(uuid)": { call: "habit_unarchive(gen_random_uuid())" },
+  "public.habit_lifetime_stats(date)": { call: "habit_lifetime_stats(date '2026-12-14')" },
   "public.habit_set_done(uuid, date, boolean, integer)": { call: "habit_set_done(gen_random_uuid(), current_date, true, null)" },
   "public.habit_add_amount(uuid, date, integer, uuid)": { call: "habit_add_amount(gen_random_uuid(), current_date, 1, gen_random_uuid())" },
   "public.habit_set_amount(uuid, date, integer, integer)": { call: "habit_set_amount(gen_random_uuid(), current_date, 1, null)" },
@@ -249,6 +251,61 @@ function rulesCases() {
   try {
     return psqlT(D, shapes.production() + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
   } finally { asPg(["dropdb", D]); }
+}
+
+// ================= lifetime stats (production build): the SQL template -> group map, and the database's part before
+// a Monday plus logic.js over the window equals logic.js over the whole history =================
+function lifetimeCases() {
+  let o = "";
+  const L = require("../../assets/js/habits/logic.js");
+  const F = require("./fixtures/lifetime-fixture.js").build();
+  const FIX = JSON.parse(read("tests/habits/fixtures/template-groups.json"));
+  const canon = (m) => JSON.stringify(Object.keys(m).sort().map((k) => [k, m[k]]));
+  const D = DB + "_life";
+  asPg(["createdb", D]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", D], shapes.production());
+    // (1) the group map: every template in the fixture (which logic.test.js keeps equal to logic.js TEMPLATES)
+    const sqlMap = JSON.parse(one(D, "select coalesce(jsonb_object_agg(template, grp), '{}') from habit_template_groups()"));
+    const sqlCount = +one(D, "select count(*) from habit_template_groups()");
+    const wrong = Object.keys(FIX).filter((k) => one(D, `select coalesce(habit_template_group('${k}'), 'NULL')`) !== FIX[k]);
+    o += (!wrong.length && sqlCount === Object.keys(FIX).length && canon(sqlMap) === canon(FIX) ? "t" : "f") +
+      `|lifetime: habit_template_group gives the group in tests/habits/fixtures/template-groups.json for every one of its ${Object.keys(FIX).length} templates, and the SQL map has the same count (${sqlCount})` + (wrong.length ? " (wrong: " + wrong.join(", ") + ")" : "") + "\n";
+    o += (canon(sqlMap) === canon(L.templateGroups()) ? "t" : "f") + "|lifetime: the SQL template -> group map equals logic.js TEMPLATES (templateGroups)\n";
+    o += (one(D, "select habit_template_group('retired_template') is null and habit_template_group('') is null and habit_template_group(null) is null") === "t" ? "t" : "f") +
+      "|lifetime: an unknown, empty or missing template has no group in SQL (null)\n";
+    // (2) the mixed 600-day fixture, written directly (XP triggers off: they play no part here)
+    const U = "f1000000-0000-0000-0000-0000000000ff";
+    const q = (v) => v == null ? "null" : typeof v === "number" || typeof v === "boolean" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
+    const rows = (list, cols) => list.map((r) => "(" + cols.map((c) => c === "user_id" ? q(U) : q(r[c])).join(", ") + ")").join(",\n");
+    const HC = ["id", "user_id", "name", "template", "kind", "unit", "quick_add", "cadence", "start_date", "archived_on", "reminder_days", "sort_order"];
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", D], `set session_replication_role = replica;
+insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'lifetime@example.test', now());
+insert into habits (${HC.join(", ")}) values\n${rows(F.habits, HC)};
+update habits set archived_at = archived_on::timestamptz where archived_on is not null;
+insert into habit_revisions (habit_id, user_id, effective_from, target, days) values\n${rows(F.revisions, ["habit_id", "user_id", "effective_from", "target", "days"])};
+insert into habit_entries (habit_id, user_id, local_date, value, skipped) values\n${rows(F.entries, ["habit_id", "user_id", "local_date", "value", "skipped"])};
+insert into habit_week_pauses (habit_id, user_id, week_start) values\n${rows(F.pauses, ["habit_id", "user_id", "week_start"])};
+`);
+    const full = L.lifetimeStats(F.habits, F.revisions, F.entries, F.pauses, null, F.today);
+    const earliest = L.addDays(L.weekStart(F.habits.map((h) => h.start_date).sort()[0]), -7);
+    const rpcAt = (pb) => JSON.parse(one(D, `select habit_lifetime_stats_for('${U}', '${pb}', '${F.today}')`));
+    for (const [label, pb] of [["the window start", F.histFrom], ["a week before it", L.addDays(F.histFrom, -7)], ["a Monday before every start date", earliest],
+      ["this week's Monday (the window alone has no met week)", L.weekStart(F.today)]]) {
+      const rpc = rpcAt(pb), win = L.lifetimeStats(F.habits, F.revisions, F.entries, F.pauses, pb, F.today), got = L.combineLifetime(rpc, win);
+      o += (JSON.stringify(got) === JSON.stringify(full) && rpc.before === pb ? "t" : "f") +
+        `|lifetime parity, p_before = ${label} (${pb}): SQL habit_lifetime_stats before it + logic.js over [p_before, today] equals logic.js over the whole history (${JSON.stringify(got)} vs ${JSON.stringify(full)})\n`;
+    }
+    const before = rpcAt(F.histFrom), win = L.lifetimeStats(F.habits, F.revisions, F.entries, F.pauses, F.histFrom, F.today), none = rpcAt(earliest);
+    o += (before.checks > 0 && win.checks > 0 && before.perfect_days > 0 && win.perfect > 0 && before.rounded_week && win.rounded && before.week_met && win.weekMet ? "t" : "f") +
+      `|lifetime fixture: check-ins, a perfect day, a rounded week and a met weekly goal on each side of the window start (${JSON.stringify(before)} | ${JSON.stringify(win)})\n`;
+    o += (none.checks === 0 && none.perfect_days === 0 && !none.week_met && !none.rounded_week ? "t" : "f") + "|lifetime: before every start date the SQL part is empty\n";
+    const cur = L.lifetimeStats(F.habits, F.revisions, F.entries, F.pauses, L.weekStart(F.today), F.today);
+    o += (!cur.weekMet ? "t" : "f") + "|lifetime fixture: a window of only this week has no met weekly goal, so that parity case needs the SQL part's week_met\n";
+    o += (F.entries.some((e) => e.local_date === F.histFrom && F.habits.find((h) => h.id === e.habit_id).cadence === "weekly" && e.value >= 1) ? "t" : "f") +
+      "|lifetime fixture: a weekly goal has a session in the week that starts exactly on the window start\n";
+  } finally { asPg(["dropdb", D]); }
+  return o;
 }
 
 // ================= supabase/ops/ops_cron_enable.sql and ops_cron_disable.sql (with tests/lib/cron-stub.sql) =================
@@ -463,6 +520,7 @@ try {
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
   out += rulesCases();
+  out += lifetimeCases();
   out += opsCases();
   out += opsCronCases();
   out += upgradeCase();

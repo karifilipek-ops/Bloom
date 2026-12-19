@@ -110,6 +110,7 @@ declare
     'public.habit_archive(uuid)',
     'public.habit_delete(uuid)',
     'public.habit_unarchive(uuid)',
+    'public.habit_lifetime_stats(date)',
     'public.habit_set_done(uuid, date, boolean, integer)',
     'public.habit_add_amount(uuid, date, integer, uuid)',
     'public.habit_set_amount(uuid, date, integer, integer)',

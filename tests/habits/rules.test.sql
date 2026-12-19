@@ -274,4 +274,14 @@ select t_ok((select prev_time_zone from habit_settings where user_id = 'e1000000
   and habit_log_max_for('e1000000-0000-0000-0000-000000000011') = least(t_in('Pacific/Kiritimati'), t_in('Pacific/Tongatapu')),
   'after the ceiling expired: a change caps at the zone being left (Kiritimati)');
 
+-- ================= lifetime stats: before a Monday (H3) =================
+set role authenticated;
+select as_user('e1000000-0000-0000-0000-00000000000a');
+select t_errcode($q$ select habit_lifetime_stats(date '2026-12-15') $q$, '22023', 'Monday', 'lifetime stats: a p_before that is not a Monday raises 22023');
+select t_errcode($q$ select habit_lifetime_stats(null) $q$, '22023', 'Monday', 'lifetime stats: a missing p_before raises 22023');
+select t_ok((select array_agg(k order by k) from jsonb_object_keys(habit_lifetime_stats(date '2026-12-14')) k) = array['before', 'checks', 'perfect_days', 'rounded_week', 'week_met']
+  and (habit_lifetime_stats(date '2026-12-14')->>'before')::date = date '2026-12-14',
+  'lifetime stats: a Monday returns before, checks, perfect_days, week_met and rounded_week');
+reset role;
+
 select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;

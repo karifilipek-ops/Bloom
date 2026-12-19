@@ -263,5 +263,44 @@ console.log("XP and levels");
   set(st, "a", Y, 1); eq(total(st), 0, "history: a day before XP started earns nothing");
 }
 
+console.log("Template groups (the database's habit_template_groups uses the same map)");
+{
+  const fs = require("fs"), path = require("path"), file = path.join(__dirname, "fixtures/template-groups.json");
+  const want = {};
+  L.TEMPLATES.forEach((t) => { if (t.template) want[t.template] = t.group; (t.options || []).forEach((o) => { want[o.template] = t.group; }); });
+  const sorted = (m) => { const o = {}; Object.keys(m).sort().forEach((k) => { o[k] = m[k]; }); return o; };
+  if (process.env.UPDATE_FIXTURES === "1") fs.writeFileSync(file, JSON.stringify(sorted(want), null, 2) + "\n");
+  const fix = JSON.parse(fs.readFileSync(file, "utf8"));
+  eq(sorted(L.templateGroups()), sorted(want), "templateGroups: every TEMPLATES entry and Mobility focus option, with its group");
+  eq(sorted(fix), sorted(want), "tests/habits/fixtures/template-groups.json equals every template in TEMPLATES (regenerate: UPDATE_FIXTURES=1 node tests/habits/logic.test.js)");
+  ok(Object.values(want).every((g) => ["Move", "Fuel", "Focus"].includes(g)) && Object.keys(want).length === 23, "23 templates, each in Move, Fuel or Focus");
+}
+
+console.log("Lifetime stats (Progress)");
+{
+  const T2 = "2026-12-09";                                   // a Wednesday
+  const hs = [
+    { id: "m", template: "steps", cadence: "daily", kind: "binary", start_date: "2026-11-30" },
+    { id: "f", template: "water", cadence: "daily", kind: "binary", start_date: "2026-11-30" },
+    { id: "x", template: "mobility_hips", cadence: "daily", kind: "binary", start_date: "2026-11-30", archived_on: "2026-12-03" },
+    { id: "w", template: "read", cadence: "weekly", kind: "binary", start_date: "2026-11-30" },
+    { id: "c", template: null, cadence: "daily", kind: "binary", start_date: "2026-12-01" }];
+  const rv = hs.map((h) => ({ habit_id: h.id, effective_from: h.start_date, target: h.cadence === "weekly" ? 2 : 1, days: 127 }));
+  const en = [
+    ["m", "2026-11-30"], ["f", "2026-11-30"], ["x", "2026-11-30"], ["w", "2026-12-01"], ["w", "2026-12-03"],   // a perfect Monday; read twice: met
+    ["m", "2026-12-01"], ["c", "2026-12-01"],                                                                   // 2 of 4 done
+    ["m", "2026-12-07"], ["f", "2026-12-07"], ["c", "2026-12-07"],                                              // perfect (x archived)
+    ["m", "2026-12-09"], ["f", "2026-12-09"]].map(([h, d]) => ({ habit_id: h, local_date: d, value: 1 }));        // today: c pending
+  en.push({ habit_id: "f", local_date: "2026-12-02", value: 0, skipped: true });
+  const all = L.lifetimeStats(hs, rv, en, [], null, T2);
+  eq(all, { checks: 12, perfect: 2, weekMet: true, rounded: true }, "the whole history: 12 check-ins, 2 perfect days, a met week, a rounded week");
+  const win = L.lifetimeStats(hs, rv, L.index(en), [], "2026-12-07", T2);
+  eq(win, { checks: 5, perfect: 1, weekMet: false, rounded: false }, "from Monday 2026-12-07 (entries as an index): 5 check-ins, 1 perfect day, no met or rounded week yet");
+  eq(L.combineLifetime({ before: "2026-12-07", checks: 7, perfect_days: 1, week_met: true, rounded_week: true }, win), all,
+    "the database's part before the Monday plus the window equals the whole history");
+  eq(L.combineLifetime(null, win), win, "no database part yet: the window alone");
+  ok((() => { try { L.lifetimeStats(hs, rv, en, [], "2026-12-08", T2); return false; } catch (e) { return true; } })(), "a window that doesn't start on a Monday is refused");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

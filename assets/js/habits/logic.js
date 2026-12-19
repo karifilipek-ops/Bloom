@@ -213,6 +213,16 @@
     }
     return null;
   }
+  // every built-in template key (the Mobility focus options too) and its group: {steps: "Move", ...}. The database has
+  // the same map (habit_template_groups in supabase/migrations/20261220000600_habits.sql); the tests keep them equal.
+  function templateGroups() {
+    var m = {};
+    TEMPLATES.forEach(function (t) {
+      if (t.template && t.group) m[t.template] = t.group;
+      (t.options || []).forEach(function (o) { if (t.group) m[o.template] = t.group; });
+    });
+    return m;
+  }
   function wholeNumber(v, min, max) { var s = String(v == null ? "" : v).trim(); if (!/^\d+$/.test(s)) return null; var n = +s; return n >= min && n <= max ? n : null; }
   // returns { ok, errors: {field: message}, value }
   function validateHabit(d) {
@@ -325,6 +335,7 @@
     if (addDays(ws, 6) < x.from || ws > today) return;
     var w = x.weeks[ws];
     if (!w) {
+      if (addDays(ws, 6) < first) return;                 // outside the window: no new bonus row
       var g = xpPickGoal(st, ws);
       if (!g || !xpSessions(st, g, from, to)) return;
       var h = null; st.habits.forEach(function (y) { if (y.id === g) h = y; });
@@ -373,10 +384,52 @@
         earned: !!(w && w.earned), bonus: w ? w.bonus : XP.weekly, snapshot: !!w } };
   }
 
+  // ---------- lifetime stats (Progress: check-ins, perfect days, a weekly goal met, a rounded week) ----------
+  // The page's rules (player() in app.js) over every daily habit's days from `from` (a Monday, or null for the whole
+  // history) to today, and every weekly goal's weeks starting from `from`. The database computes the same numbers for
+  // the days and weeks BEFORE a Monday (habit_lifetime_stats); because the split is on a Monday no day or week is in
+  // both, so combineLifetime(rpc, lifetimeStats(..., from = rpc.before, today)) equals lifetimeStats(..., null, today).
+  // entries: an array, or an index from index().
+  function lifetimeStats(habits, revs, entries, pauses, from, today) {
+    if (from && isoDow(from) !== 1) throw new Error("lifetimeStats: from must be a Monday");
+    var ix = Array.isArray(entries) ? index(entries) : (entries || {}), groups = templateGroups();
+    var checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
+    var mark = function (ws, g) { (weeks[ws] = weeks[ws] || {})[g] = 1; };
+    (habits || []).forEach(function (h) {
+      var g = groups[h.template] || "Other";
+      if (h.cadence === "weekly") {
+        var w0 = weekStart(h.start_date);
+        for (var ws = from && from > w0 ? from : w0; ws <= today; ws = addDays(ws, 7)) {
+          var w = weekStatus(h, revs, ix, pauses, ws, today);
+          if (w.state === "inactive" || w.state === "future") continue;
+          checks += w.sessions;
+          if (w.sessions) mark(ws, g);
+          if (w.state === "met") weekMet = true;
+        }
+        return;
+      }
+      for (var d = from && from > h.start_date ? from : h.start_date; d <= today; d = addDays(d, 1)) {
+        var st = dayStatus(h, revs, ix, d, today).status;
+        if (st === "done") { checks++; mark(weekStart(d), g); }
+        if (st === "done" || st === "missed" || st === "partial" || st === "pending") { var o = days[d] = days[d] || { n: 0, done: 0 }; o.n++; if (st === "done") o.done++; }
+      }
+    });
+    Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
+    var rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
+    return { checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded };
+  }
+  // the database's part (habit_lifetime_stats: {before, checks, perfect_days, week_met, rounded_week}) plus the window's
+  function combineLifetime(rpc, win) {
+    if (!rpc) return win;
+    return { checks: (+rpc.checks || 0) + win.checks, perfect: (+rpc.perfect_days || 0) + win.perfect,
+      weekMet: !!rpc.week_met || win.weekMet, rounded: !!rpc.rounded_week || win.rounded };
+  }
+
   var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
     todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
-    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
+    daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, templateGroups: templateGroups,
+    lifetimeStats: lifetimeStats, combineLifetime: combineLifetime, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
   if (typeof module === "object" && module.exports) module.exports = API; else root.HabitLogic = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);
