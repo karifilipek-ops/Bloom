@@ -127,7 +127,7 @@ async function noNavigation(p, ms, fn) {
     ok((await p.$eval(".site-header .mb-back", (a) => a.getAttribute("href")).catch(() => null)) === "/profile/" && await p.isVisible(".site-header .mb-back"), "member: a back link to /profile/");
     ok(!(await p.isVisible(".site-footer").catch(() => false)) && !(await p.isVisible(".site-header .nav").catch(() => false)), "member: no public footer or Calculators menu");
     await ctx.close(); }
-  { // from the profile to the photos page (by URL: the profile's entry row waits on A9a), at 390x844: the public
+  { // from the profile to the photos page in one tap on its Photos key (A9a direction 2), at 390x844: the public
     // header nav and footer never show, sampled on every mutation and animation frame from the first one
     const { ctx, p } = await H.open(b, { path: "/profile/", viewport: { width: 390, height: 844 }, sessions: SEED.sessions, photos: SEED.photos, wait: 2500 });
     await ctx.addInitScript(() => {
@@ -138,7 +138,10 @@ async function noNavigation(p, ms, fn) {
       const loop = () => { check(); if (performance.now() < 6000) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     });
     ok(!!(await p.$(".mb-tabs")), "profile: the member tabs are on (the shell is remembered for this tab)");
-    await p.goto(BASE + "/progress-photos/"); await sleep(3000);
+    const key = '#profile .a9a-2 a[href="/progress-photos/"]';
+    ok(!!(await p.$(key)), "profile: the Photos key links to /progress-photos/");
+    await Promise.all([p.waitForNavigation({ timeout: 8000 }).catch(() => {}), p.click(key)]); await sleep(3000);
+    ok(new URL(p.url()).pathname === "/progress-photos/", "profile > progress photos: one tap on the Photos key reaches /progress-photos/ (" + new URL(p.url()).pathname + ")");
     const pub = await p.evaluate(() => window.__pub || ["no sampler"]);
     ok(pub.length === 0, "profile > progress photos: the public Calculators menu and footer never show [" + JSON.stringify(pub.slice(0, 4)) + "]");
     ok(!!(await p.$(".mb-tabs")) && await photosShown(p), "profile > progress photos: the tab bar stays and the photos show");
