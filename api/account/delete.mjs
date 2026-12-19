@@ -13,8 +13,8 @@
 // Asking again after the account is gone (the page's first try timed out after the work was done): Supabase Auth now
 // refuses the token. When Auth's answer is 403 (or 404) with error_code 'user_not_found', that alone settles it: Auth
 // checks the token's signature before it looks the account up, so the token is genuine and its account is gone; the
-// answer is 200 { deleted: true, removed: 0, already: true } (this works for every signing method, the legacy shared
-// secret included, with no secret held here). For any other refusal the token is checked here instead (api/_lib/jwt.mjs: signature, exp, aud, iss), and only when
+// answer is 200 { deleted: true, removed: 0, already: true } (for every signing method, with no secret held here).
+// For any other refusal the token is checked here instead (api/_lib/jwt.mjs: signature, exp, aud, iss), and only when
 // it is genuine AND Auth's admin lookup says that account no longer exists is the answer 200
 // { deleted: true, removed: 0, already: true }. Anything else stays 401. Two calls for one account at once on this
 // instance run one after the other: the second answers already:true once the first has deleted the account.
