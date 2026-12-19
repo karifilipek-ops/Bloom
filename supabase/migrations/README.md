@@ -19,10 +19,11 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261219000000 | 20261219000000_weight_log_guards.sql | W9 | weight_log_date_guard: refuses weigh-ins dated after tomorrow (UTC), 23514 with hint logged_on_future; the only weight_log date trigger |
 | 20261220000000 | 20261220000000_environment.sql | X5a | bm_private schema and the bm_private.environment marker table (no row) |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
+| 20261220000400 | 20261220000400_progress_photos_measurements.sql | F1 (F4, F5, F7, F8, F9, F10) | body_measurements, progress photo dates and photos, photo_consents, the private progress-photos bucket (4 MB, JPEG/PNG) with owner-folder rules, per-account limits and future-date guards, save/delete/usage/withdraw and photo_orphans functions, guarded consent attach |
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
 20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
-20261220000400 (progress photos and measurements), 20261220000500 to 20261220000900 (Habits: access, habits, XP,
+20261220000500 to 20261220000900 (Habits: access, habits, XP,
 XP rewards, ops). A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.

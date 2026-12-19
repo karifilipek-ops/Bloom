@@ -10,7 +10,8 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 1. the guard (below);
 2. `habits/001_habits.sql`;
 3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`);
-4. `habits/005_xp.sql`, `habits/006_xp_rewards.sql`, `habits/007_photos_measurements.sql`;
+4. `habits/005_xp.sql`, `habits/006_xp_rewards.sql` (staging 007, photos and measurements, left the list when
+   `supabase/migrations/20261220000400_progress_photos_measurements.sql` took over its tables);
 5. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
    `overlay/README.md`).
 

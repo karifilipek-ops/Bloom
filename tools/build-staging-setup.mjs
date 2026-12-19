@@ -8,10 +8,10 @@
 //                                                schema from it: supabase-stub.sql, tests/lib/mark-staging.sql, then these)
 // Never run the result on the production project (ibuoklisbfeomrtjedui): its guard refuses anything not marked staging.
 //
-// Parts, in order: [guard, staging 001, ...supabase/migrations/*.sql sorted, staging 005, 006, 007,
+// Parts, in order: [guard, staging 001, ...supabase/migrations/*.sql sorted, staging 005, 006,
 // ...supabase/staging/overlay/*.sql sorted (without *_down.sql and *preflight.sql)].
 // This is the interim list. A staging file leaves it, and is git rm'd, in the PR that adds its production
-// equivalent (007 with the photos and measurements migration; 001, 005 and 006 with the Habits migrations).
+// equivalent (001, 005 and 006 with the Habits migrations; 007 already left with 20261220000400_progress_photos_measurements.sql).
 // End state: [guard, ...supabase/migrations, ...overlay].
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -23,7 +23,7 @@ const sqlIn = (dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith(".s
 const main = sqlIn("supabase/migrations");
 const overlay = sqlIn("supabase/staging/overlay").filter((p) => !/_down\.sql$|preflight\.sql$/.test(p));
 const parts = ["supabase/staging/habits/001_habits.sql", ...main, "supabase/staging/habits/005_xp.sql", "supabase/staging/habits/006_xp_rewards.sql",
-  "supabase/staging/habits/007_photos_measurements.sql", ...overlay];
+  ...overlay];
 
 if (process.argv.includes("--list")) { console.log(JSON.stringify(parts, null, 2)); process.exit(0); }
 

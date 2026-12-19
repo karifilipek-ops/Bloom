@@ -41,8 +41,9 @@ function seed(o = {}) {
 }
 async function open(b, o = {}) {
   const db = o.db || seed(o);
-  const ctx = await b.newContext(Object.assign({}, o.desktop ? { viewport: { width: 1280, height: 900 } } : devices["iPhone 13"], { reducedMotion: "reduce", acceptDownloads: true, permissions: o.noCam ? [] : ["camera"] }));
+  const ctx = await b.newContext(Object.assign({}, o.desktop ? { viewport: { width: 1280, height: 900 } } : devices["iPhone 13"], { reducedMotion: "reduce", acceptDownloads: true, permissions: o.noCam ? [] : ["camera"] }, o.ctxOpts || {}));
   await F.install(ctx, STG, db, UID);
+  if (o.init) await ctx.addInitScript(o.init);
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.envOff ? 'window.BM_HABITS_ENV={"enabled":false};' : `window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"${STG}","supabaseKey":"k"};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
   if (HAVE_MP) {
@@ -350,6 +351,8 @@ async function layout(p, scope) {
       ok(+sil.opacity === 0.2 && sil.mirror, "at 20% opacity, mirrored like the front-camera preview");
       await sleep(800);
       ok(db.tables.progress_photos.find((x) => x.id === "ph3").mask_path && Object.keys(db.files).some((k) => k.endsWith("_m.png")), "the outline is kept (made once, in the account's own folder)");
+      const mk = Object.keys(db.files).find((k) => k.endsWith("_m.png")), mch = mk ? pngChunks(db.files[mk].body) : [];
+      ok(mch[0] === "IHDR" && !mch.some((c) => ["tEXt", "eXIf", "iTXt", "zTXt"].includes(c)), "the stored outline PNG has no text or eXIf chunks (" + mch.join(",") + ")");
       await p.click('[data-a="flip"]'); await sleep(1500);
       ok(!(await p.$eval(".cam-sil", (c) => c.classList.contains("mirror"))), "rear camera: not mirrored");
       await p.click('[data-a="flip"]'); await sleep(1200);
@@ -504,6 +507,618 @@ async function layout(p, scope) {
       ok(sum.endsWith(want), "the waist detail's change uses the trend weights of all 1,200 weigh-ins (" + want + "): " + sum);
       ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close(); }
+  }
+
+  // ---------- 10-16: the upload pipeline (F2), sessions and angles on the client (F7), location and camera data (F3) ----------
+  const UP = "POST /storage/v1/object/progress-photos/";
+  const LIM = { sessions: 1100, files: 10000, bytes: 5368709120 };
+  const uploads = (db, from = 0) => db.log.slice(from).filter((l) => l.startsWith(UP));
+  const calls = (db, name, from = 0) => db.log.slice(from).filter((l) => l.startsWith("POST /rest/v1/rpc/" + name)).length;
+  const mineFiles = (db) => Object.keys(db.files).filter((k) => k.startsWith(UID + "/"));
+  const file = (name, mimeType, buffer) => ({ name, mimeType, buffer });
+  const EXIF = () => file("exif.jpg", "image/jpeg", img("exif.jpg"));           // EXIF date 2026-11-20: date filled, angle front
+  const TIMEOUT = (ms) => `window.BM_PHOTO_TIMEOUT = ${ms};`;
+  async function openUpload(p) {
+    await p.click('[data-act="add"]'); await sleep(150); await p.click('[data-act="upload"]'); await sleep(150);
+  }
+  async function pick(p, files) {
+    await p.setInputFiles("input[data-files]", files);
+    await p.waitForFunction(() => document.querySelectorAll(".pp-ui").length && ![...document.querySelectorAll(".pp-ui")].some((li) => li.classList.contains("reading")), null, { timeout: 8000 });
+    await sleep(100);
+  }
+  async function discard(p) {                                    // close the sheet without saving what's in it
+    if (!(await p.$("dialog.pp-sheet[open]"))) return;
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(120);
+    if (await p.$('[data-act="up-discard"]')) { await p.click('[data-act="up-discard"]'); await sleep(150); }
+  }
+  async function until(fn, ms = 8000, step = 100) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return Date.now() - t0; await sleep(step); } return -1; }
+  const states = (p) => p.$$eval(".pp-ui", (x) => x.map((e) => e.className.replace("pp-ui ", "")));
+  const status = (p) => text(p, ".pp-up");
+  const rpcBodies = (p, name) => { const out = []; p.on("request", (r) => { if (r.url().includes("/rest/v1/rpc/" + name)) { try { out.push(JSON.parse(r.postData() || "{}")); } catch (e) {} } }); return out; };
+
+  // ---------- test images, made by the browser's own encoders, and metadata spliced in (F3 fixtures) ----------
+  const base = await (async () => {
+    const pg = await b.newPage();
+    const out = await pg.evaluate(async () => {
+      const draw = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+        x.fillStyle = "#e7ebf8"; x.fillRect(0, 0, w, h); x.fillStyle = "#6e5eae"; x.fillRect(0, 0, Math.round(w / 2), Math.round(h / 3)); x.fillStyle = "#1d1b2e"; x.fillRect(Math.round(w / 2), Math.round(h / 2), Math.round(w / 3), Math.round(h / 4)); return c; };
+      const enc = (c, t, q) => new Promise((r) => c.toBlob(async (bl) => r(Array.from(new Uint8Array(await bl.arrayBuffer()))), t, q));
+      return { png: await enc(draw(300, 400), "image/png"), webp: await enc(draw(300, 400), "image/webp", 0.9), jpeg: await enc(draw(300, 400), "image/jpeg", 0.9),
+        land: await enc(draw(40, 20), "image/jpeg", 0.95), smallPng: await enc(draw(60, 80), "image/png"), smallWebp: await enc(draw(60, 80), "image/webp", 0.9) };
+    });
+    await pg.close();
+    return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Buffer.from(v)]));
+  })();
+  const zlib = require("zlib");
+  // a TIFF (little-endian) with IFD0 { Make, Model, Orientation, Exif IFD, GPS IFD }, the Exif IFD { DateTimeOriginal,
+  // OffsetTimeOriginal } and a GPS IFD (latitude and longitude)
+  function tiffBlock({ orientation = 1, date = "2026:11:20 08:15:30", offset = null, gps = true, make = "Apple", model = "iPhone" } = {}) {
+    const ifds = [];                                      // [{ entries: [[tag, type, count, valueBuf]] }]
+    const ascii = (s) => Buffer.from(s + "\0", "latin1");
+    const rat = (pairs) => { const b = Buffer.alloc(pairs.length * 8); pairs.forEach(([n, d], i) => { b.writeUInt32LE(n, i * 8); b.writeUInt32LE(d, i * 8 + 4); }); return b; };
+    const short = (v) => { const b = Buffer.alloc(2); b.writeUInt16LE(v); return b; };
+    const ifd0 = [[0x010F, 2, make.length + 1, ascii(make)], [0x0110, 2, model.length + 1, ascii(model)], [0x0112, 3, 1, short(orientation)], [0x8769, 4, 1, null]];
+    if (gps) ifd0.push([0x8825, 4, 1, null]);
+    const exif = [[0x9003, 2, 20, ascii(date)]];
+    if (offset) exif.push([0x9011, 2, 7, ascii(offset)]);
+    const gpsIfd = [[0x0001, 2, 2, ascii("N")], [0x0002, 5, 3, rat([[51, 1], [30, 1], [2615, 100]])], [0x0003, 2, 2, ascii("W")], [0x0004, 5, 3, rat([[0, 1], [7, 1], [3966, 100]])]];
+    ifds.push(ifd0, exif); if (gps) ifds.push(gpsIfd);
+    // layout: header (8) | each IFD (2 + 12n + 4) followed by its out-of-line values
+    const size = (e) => 2 + e.length * 12 + 4 + e.reduce((s, x) => s + (x[3] && x[3].length > 4 ? x[3].length + (x[3].length % 2) : 0), 0);
+    const at = []; let off = 8; ifds.forEach((e) => { at.push(off); off += size(e); });
+    const buf = Buffer.alloc(off); buf.write("II", 0, "latin1"); buf.writeUInt16LE(42, 2); buf.writeUInt32LE(8, 4);
+    ifds.forEach((e, k) => {
+      let p = at[k], extra = p + 2 + e.length * 12 + 4;
+      buf.writeUInt16LE(e.length, p); p += 2;
+      e.sort((a, b2) => a[0] - b2[0]).forEach(([tag, type, count, val]) => {
+        buf.writeUInt16LE(tag, p); buf.writeUInt16LE(type, p + 2); buf.writeUInt32LE(count, p + 4);
+        if (val === null) buf.writeUInt32LE(tag === 0x8769 ? at[1] : at[2], p + 8);
+        else if (val.length <= 4) val.copy(buf, p + 8);
+        else { buf.writeUInt32LE(extra, p + 8); val.copy(buf, extra); extra += val.length + (val.length % 2); }
+        p += 12;
+      });
+      buf.writeUInt32LE(0, p);
+    });
+    return buf;
+  }
+  const seg = (marker, body) => { const h = Buffer.alloc(4); h.writeUInt16BE(marker, 0); h.writeUInt16BE(body.length + 2, 2); return Buffer.concat([h, body]); };
+  function jpegWith(jpg, opts) {                          // SOI + APP1 Exif + APP1 XMP + APP13 IPTC + the rest of the encoder's JPEG
+    const exif = seg(0xFFE1, Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiffBlock(opts)]));
+    const xmp = seg(0xFFE1, Buffer.from("http://ns.adobe.com/xap/1.0/\0<x:xmpmeta><rdf:Description exif:GPSLatitude=\"51,30.4N\" tiff:Make=\"Apple\"/></x:xmpmeta>", "latin1"));
+    const iptc = seg(0xFFED, Buffer.concat([Buffer.from("Photoshop 3.0\0", "latin1"), Buffer.from("8BIM\x04\x04\0\0\0\0\0\x0c\x1c\x02\x5a\0\x06London", "latin1")]));
+    return Buffer.concat([jpg.slice(0, 2), exif, xmp, iptc, jpg.slice(2)]);
+  }
+  const chunk = (type, data) => { const l = Buffer.alloc(4); l.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type, "latin1"), data]); const c = Buffer.alloc(4); c.writeUInt32BE(zlib.crc32(td) >>> 0); return Buffer.concat([l, td, c]); };
+  function pngWith(png) {                                 // eXIf and tEXt chunks right after IHDR
+    const ihdrEnd = 8 + 25;
+    return Buffer.concat([png.slice(0, ihdrEnd), chunk("eXIf", tiffBlock({ offset: "+02:00" })), chunk("tEXt", Buffer.from("Author\0Apple iPhone http://ns.adobe.com/xap/1.0/", "latin1")), png.slice(ihdrEnd)]);
+  }
+  function webpWith(webp, w, h) {                         // the encoder's chunks (its own VP8X dropped) in an extended (VP8X) file with an EXIF chunk
+    const parts = []; let o = 12;
+    while (o + 8 <= webp.length) { const n = webp.readUInt32LE(o + 4), end = o + 8 + n + (n % 2); parts.push([webp.slice(o, o + 4).toString("latin1"), webp.slice(o, end)]); o = end; }
+    const inner = Buffer.concat(parts.filter(([t]) => t !== "VP8X").map(([, c]) => c)), vp8x = Buffer.alloc(10), has = (t) => parts.some(([x]) => x === t);
+    vp8x[0] = 0x08 | (has("ICCP") ? 0x20 : 0) | (has("ALPH") || has("VP8L") ? 0x10 : 0);   // EXIF, plus ICC and alpha when the encoder wrote them
+    vp8x.writeUIntLE(w - 1, 4, 3); vp8x.writeUIntLE(h - 1, 7, 3);
+    const exif = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiffBlock({ offset: "+02:00" })]);
+    const pad = (c) => (c.length % 2 ? Buffer.concat([c, Buffer.alloc(1)]) : c);
+    const body = Buffer.concat([Buffer.from("WEBP", "latin1"), Buffer.from("VP8X", "latin1"), (() => { const l = Buffer.alloc(4); l.writeUInt32LE(10); return l; })(), vp8x, inner,
+      Buffer.from("EXIF", "latin1"), (() => { const l = Buffer.alloc(4); l.writeUInt32LE(exif.length); return l; })(), pad(exif)]);
+    const riff = Buffer.alloc(8); riff.write("RIFF", 0, "latin1"); riff.writeUInt32LE(body.length, 4);
+    return Buffer.concat([riff, body]);
+  }
+  const MARKS = ["Exif\0\0", "http://ns.adobe.com/xap/1.0/", "Photoshop 3.0", "Apple", "iPhone"];
+  const marksIn = (buf) => MARKS.filter((m) => buf.indexOf(Buffer.from(m, "latin1")) >= 0);
+  function jpegSize(buf) {                                // decoded size from the frame header
+    let o = 2;
+    while (o < buf.length) { const mk = buf.readUInt16BE(o), len = buf.readUInt16BE(o + 2); if (mk >= 0xFFC0 && mk <= 0xFFC3) return { h: buf.readUInt16BE(o + 5), w: buf.readUInt16BE(o + 7) }; o += 2 + len; }
+    return null;
+  }
+  function jpegSegments(buf) { const out = []; let o = 2; while (o + 4 <= buf.length) { const mk = buf.readUInt16BE(o); if (mk === 0xFFDA || (mk & 0xFF00) !== 0xFF00) break; out.push(mk); o += 2 + buf.readUInt16BE(o + 2); } return out; }
+  function pngChunks(buf) { const out = []; let o = 8; while (o + 8 <= buf.length) { const l = buf.readUInt32BE(o); out.push(buf.slice(o + 4, o + 8).toString("latin1")); o += 12 + l; } return out; }
+
+  console.log("10. Upload: picking (F2)");
+  { const { ctx, p, db, errors } = await open(b, { path: "/progress-photos/" });
+    const orders = { "PNG, WebP, JPEG": [file("a.png", "image/png", base.png), file("b.webp", "image/webp", base.webp), file("c.jpg", "image/jpeg", img("exif.jpg"))],
+      "JPEG, PNG, WebP": [file("c.jpg", "image/jpeg", img("exif.jpg")), file("a.png", "image/png", base.png), file("b.webp", "image/webp", base.webp)] };
+    for (const [label, files] of Object.entries(orders)) {
+      const seen = [];
+      for (let r = 0; r < 5; r++) {
+        await openUpload(p); await pick(p, files);
+        seen.push((await p.$$eval('.pp-up .pp-seg-s [aria-pressed="true"]', (x) => x.map((e) => e.textContent))).join(","));
+        await discard(p);
+      }
+      ok(seen.every((s) => s === "Front,Side,Back"), "angles follow the pick order (Front, Side, Back) in 5 of 5 picks of " + label + " (" + seen.join(" | ") + ")");
+    }
+    // more than 3
+    await openUpload(p);
+    await pick(p, [file("1.jpg", "image/jpeg", img("fig0.jpg")), file("2.jpg", "image/jpeg", img("fig1.jpg")), file("3.jpg", "image/jpeg", img("fig2.jpg")), file("4.jpg", "image/jpeg", img("exif.jpg"))]);
+    const note = await text(p, '.pp-sheet p.ms-note[role="status"]');
+    ok((await p.$$(".pp-ui")).length === 3 && /^You picked 4 photos\. Only the first 3 were added: one front, one side and one back per date\.$/.test(note), "picking 4 photos keeps 3 and says so: " + note);
+    await discard(p);
+    // a HEIC this browser can't open, and a text file named .jpg: flagged when picked, never uploaded
+    const n0 = Object.keys(db.files).length, u0 = db.log.length;
+    await openUpload(p);
+    await pick(p, [file("x.heic", "image/heic", Buffer.from("ftypheic not really a photo")), file("note.jpg", "image/jpeg", Buffer.from("hello, I am text")), EXIF()]);
+    const st = await states(p), lis = await p.$$eval(".pp-ui", (x) => x.map((e) => e.textContent.replace(/\s+/g, " ")));
+    ok(st[0] === "unsupported" && /This browser can’t open HEIC photos\. On iPhone, choose the photo from Photos in Safari \(it’s converted automatically\), or save it as a JPEG first\./.test(lis[0]),
+      "a HEIC file is flagged when picked, with the HEIC message (" + lis[0] + ")");
+    ok(st[1] === "unsupported" && /This file couldn’t be opened as a photo\. Use a JPEG or PNG\./.test(lis[1]), "a text file named .jpg is flagged when picked: couldn’t be opened as a photo");
+    const rm = await p.$$eval(".pp-ui", (x) => x.map((e) => { const b2 = e.querySelector('[data-act="up-remove"]'); return b2 ? b2.getAttribute("aria-label") : null; }));
+    ok(rm[0] === "Remove photo 1" && rm[1] === "Remove photo 2" && rm[2] === "Remove photo 3", "each unsaved photo has a Remove button (aria-label 'Remove photo N'): " + rm.join(", "));
+    const rmBox = await p.$eval('.pp-ui [data-act="up-remove"]', (e) => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
+    ok(rmBox[1] >= 48 && rmBox[0] >= 48, "Remove is at least 48px (" + rmBox.map(Math.round).join("x") + ")");
+    ok(!(await p.$('.pp-ui.unsupported input[name="up-date"]')) && !(await p.$('.pp-ui.unsupported [data-act="up-angle"]')), "an unsupported photo has no angle or date to fill in");
+    await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p)).includes("saved"));
+    const up = uploads(db, u0);
+    ok(Object.keys(db.files).length === n0 + 2 && up.length === 2 && (await states(p)).join() === "unsupported,unsupported,saved", "Save uploads only the photo that opened (2 files: full and thumbnail); the flagged ones send nothing (" + up.length + " uploads)");
+    await p.click('[data-act="up-remove"][data-i="1"]'); await sleep(150);
+    ok((await p.$$(".pp-ui")).length === 2 && !(await p.$('.pp-ui.saved [data-act="up-remove"]')), "Remove takes a photo out of the list; a saved photo has no Remove");
+    await p.click('[data-act="up-remove"][data-i="0"]'); await sleep(150);
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(150);
+    await openUpload(p); await pick(p, [file("x.heic", "image/heic", Buffer.from("x"))]);
+    await p.click('[data-act="up-remove"][data-i="0"]'); await sleep(150);
+    ok(!(await p.$(".pp-ui")) && /^Choose photos/.test(await text(p, ".pp-pick")) && /JPEG or PNG from your camera roll\. On iPhone, HEIC photos are converted automatically\./.test(await text(p, ".pp-sheet")),
+      "removing the last photo shows the empty picker again, with 'JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.'");
+    await discard(p);
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("11. Upload: one atomic save, and what each failure says (F2, F7)");
+  { const { ctx, p, db, errors } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
+    const s0 = db.tables.progress_photo_sessions.length, f0 = Object.keys(db.files).length;
+    db.failNext["rpc/save_progress_photo"] = 1;
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(db.tables.progress_photo_sessions.length === s0 && Object.keys(db.files).length === f0 && await p.isVisible('[data-act="up-retry"]'),
+      "the save call fails (500): no new date row, no file left behind, and the photo shows Retry (" + (await status(p)) + ")");
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    const nov = db.tables.progress_photo_sessions.find((s) => s.taken_on === "2026-11-20"), row = nov && db.tables.progress_photos.find((x) => x.session_id === nov.id);
+    ok(row && db.files[row.path] && db.files[row.thumb_path] && /^[0-9a-f-]{36}_front\.jpg$/.test(row.path.slice(UID.length + 1)) && row.thumb_path === row.path.replace(/\.jpg$/, "_t.jpg"),
+      "Retry saves it: a date row and its photo in one call, files at <uid>/<uuid>_front.jpg and _t.jpg (" + (row ? row.path.slice(UID.length + 1) : "none") + ")");
+    await discard(p);
+    await p.reload(); await sleep(2200);
+    const ids = await p.$$eval(".pp-th", (x) => x.map((e) => e.dataset.id));
+    ok(ids.length === db.tables.progress_photo_sessions.length && ids.every((id) => db.tables.progress_photos.some((x) => x.session_id === id)), "after a reload the timeline has no date without a photo (" + ids.length + " dates)");
+    // each failure class, one at a time
+    const tries = [
+      ["413 from Storage", () => { db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } }; }, /^Didn’t upload\. This photo is too large to save\.$/],
+      ["the date limit (photo_session_limit)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "You have reached the limit of photo dates", hint: "photo_session_limit" } }; }, /^Didn’t upload\. You’ve reached the limit of 1,100 photo dates\. Delete some older dates to add new ones\.$/],
+      ["a future date (photo_future_date)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "That date is in the future", hint: "photo_future_date" } }; }, /^Didn’t upload\. Pick a date up to today\.$/],
+      ["an unknown server error", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 500, body: { code: "XX000", message: "Simulated failure" } }; }, /^Didn’t upload\. Couldn’t save this photo\. Try again\.$/],
+    ];
+    for (const [label, arm, want] of tries) {
+      const f1 = mineFiles(db).length;
+      await openUpload(p); await pick(p, [file("d.jpg", "image/jpeg", img("fig0.jpg"))]);
+      await p.fill("input[name=up-date]", iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+      arm(); await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+      const msg = await text(p, ".pp-ust");
+      ok(want.test(msg) && mineFiles(db).length === f1, label + ": '" + msg + "', nothing left in Storage");
+      await discard(p);
+    }
+    // offline: the browser reports offline and every request to the project fails at the network
+    await ctx.setOffline(true);
+    const cut = (r) => r.abort("internetdisconnected");
+    await ctx.route(STG + "/**", cut);
+    await openUpload(p); await pick(p, [file("d.jpg", "image/jpeg", img("fig0.jpg"))]);
+    await p.fill("input[name=up-date]", iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+    const u2 = uploads(db).length, c2 = calls(db, "save_progress_photo");
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(/^Didn’t upload\. You’re offline\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")), "offline: 'You’re offline. Check your connection and retry.'");
+    ok(uploads(db).length === u2 && calls(db, "save_progress_photo") === c2, "offline: nothing reached Storage or the database");
+    await discard(p); await ctx.unroute(STG + "/**", cut); await ctx.setOffline(false); await sleep(300);
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // a photo saved for the same date and angle by another device: refused, never replaced silently
+    const { ctx, p, db } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
+    const other = { id: "ph-other", user_id: UID, session_id: "s-other", angle: "front", path: UID + "/other_front.jpg", thumb_path: UID + "/other_front_t.jpg", mask_path: null, width: 450, height: 600, adjust: {}, source: "upload", captured_at: null };
+    db.tables.progress_photo_sessions.push({ id: "s-other", user_id: UID, taken_on: "2026-11-20" }); db.tables.progress_photos.push(Object.assign({}, other));
+    db.files[other.path] = { type: "image/jpeg", body: img("fig1.jpg") }; db.files[other.thumb_path] = { type: "image/jpeg", body: img("fig1.jpg") };
+    const f0 = mineFiles(db).length;
+    await openUpload(p); await pick(p, [EXIF()]);
+    ok(!(await p.$("input[name=up-rep]")), "this page doesn't know about the other device's photo yet (no Replace box)");
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(/^Didn’t upload\. A front photo for Nov 20 is already saved \(maybe from another device\)\. Tick Replace to swap it\.$/.test(await text(p, ".pp-ust")) && await p.isVisible("input[name=up-rep]"),
+      "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows");
+    ok(db.tables.progress_photos.find((x) => x.id === "ph-other").path === other.path && mineFiles(db).length === f0 && db.files[other.path], "the other device's photo and files are untouched; this attempt's files are gone");
+    await p.check("input[name=up-rep]"); await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    await sleep(300); await db.idle();
+    const now = db.tables.progress_photos.filter((x) => x.session_id === "s-other" && x.angle === "front");
+    ok(now.length === 1 && now[0].path !== other.path && !db.files[other.path] && !db.files[other.thumb_path] && db.files[now[0].path], "Replace ticked: one row with the new photo; the replaced files are removed");
+    ok(!(await p.$("input[name=up-rep]")), "after saving over an existing photo with Replace ticked, no Replace box is left in the list");
+    await ctx.close(); }
+
+  console.log("12. Upload: membership and storage refusals (F2, F1 invite screen)");
+  { const { ctx, p, db, errors } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
+    // still a member, but Storage refuses with the generic row-rule 403: the second photo_usage says the account is full
+    db.usageSeq = [{ sessions: 3, files: 10, bytes: 1000, limits: LIM }, { sessions: 3, files: 10000, bytes: 1000, limits: LIM }];
+    db.failNext["storage-upload"] = { count: 1, status: 403, body: { statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" } };
+    await openUpload(p); await pick(p, [EXIF()]);
+    const l0 = db.log.length;
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(/^Didn’t upload\. Your photo storage is full\. Delete some photos to add new ones\.$/.test(await text(p, ".pp-ust")), "a 403 from Storage while still a member and at the file limit: 'Your photo storage is full. Delete some photos to add new ones.'");
+    ok(calls(db, "photo_usage", l0) === 2 && calls(db, "member_me", l0) === 1 && calls(db, "save_progress_photo", l0) === 0,
+      "it asked photo_usage twice (before, and again after the refusal), member_me once (asked again, not cached), and never sent the save call");
+    await discard(p);
+    // the preflight: already at the file limit, nothing is uploaded
+    db.usageSeq = [{ sessions: 3, files: 10000, bytes: 1000, limits: LIM }];
+    const l1 = db.log.length;
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(/Your photo storage is full/.test(await text(p, ".pp-ust")) && uploads(db, l1).length === 0, "photo_usage at the file limit before the first upload: the limit copy, and 0 upload requests");
+    await discard(p);
+    db.usageSeq = [{ sessions: 1100, files: 10, bytes: 1000, limits: LIM }];
+    const l2 = db.log.length;
+    await openUpload(p); await pick(p, [file("d.jpg", "image/jpeg", img("fig0.jpg"))]);
+    await p.fill("input[name=up-date]", iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed");
+    ok(/You’ve reached the limit of 1,100 photo dates/.test(await text(p, ".pp-ust")) && uploads(db, l2).length === 0, "at the date limit, a photo for a new date is stopped before upload with the date-limit copy");
+    await discard(p);
+    db.usageSeq = null;
+    // the save call refused by the row rules, and member_me now says no: the invite screen
+    db.failNext["rpc/save_progress_photo"] = { count: 1, status: 403, body: { code: "42501", message: 'new row violates row-level security policy for table "progress_photo_sessions"' } };
+    db.failNext["rpc/member_me"] = { count: 1, status: 200, body: { member: false, tester: false } };
+    const seen = []; p.on("console", () => {});
+    await openUpload(p); await pick(p, [file("d.jpg", "image/jpeg", img("fig0.jpg"))]);
+    await p.fill("input[name=up-date]", iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
+    await p.click('[data-act="up-save"]'); await until(async () => !!(await p.$(".mb-invite")));
+    const inv = await text(p, "#photos");
+    ok(await p.isVisible(".mb-card") && /Members beta/.test(inv) && !(await p.$("dialog.pp-sheet[open]")) && !/Check your connection/.test(inv + (await text(p, "body"))),
+      "a 403 on the save call when member_me says not a member: the invite screen, the sheet closed, never 'Check your connection'");
+    ok(!/Add photos/.test(inv), "the invite screen offers no upload");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // revoked mid-session: Storage refuses and member_me says no
+    const { ctx, p, db } = await open(b, Object.assign({ path: "/progress-photos/" }, PHOTOS));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.member = false;
+    await p.click('[data-act="up-save"]'); await until(async () => !!(await p.$(".mb-invite")));
+    ok(await p.isVisible(".mb-invite") && !/Check your connection/.test(await text(p, "body")), "a member revoked mid-session (Storage refuses, member_me says no) lands on the invite screen");
+    await ctx.close(); }
+
+  console.log("13. Upload: timeouts, Stop, and files after a timeout (F2)");
+  const E = { path: "/progress-photos/", init: TIMEOUT(2000) };
+  { // timed out before the save call, with Storage storing the file and answering too late
+    const db = seed(); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 6000, 50);
+    const took = Date.now() - t0, first = uploads(db)[0].slice(UP.length).replace(/\?.*$/, "");
+    ok(took < 3000 && await p.isVisible('[data-act="up-retry"]') && /^Didn’t upload\. This is taking too long\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")),
+      "a stalled upload fails within 3 s with Retry and 'This is taking too long. Check your connection and retry.' (" + took + " ms)");
+    await p.click('[data-act="up-retry"]'); await sleep(8000);
+    await p.evaluate((u) => localStorage.removeItem("bm.photos.reconciled." + u), UID); await p.reload(); await sleep(2500); await db.idle();
+    const rows = db.tables.progress_photos;
+    ok(calls(db, "save_progress_photo") === 1, "the timed-out attempt never sent its save call: exactly one reached the database");
+    ok(rows.length === 1 && mineFiles(db).sort().join() === [rows[0].path, rows[0].thumb_path].sort().join(), "Storage holds exactly the Retry's two files (" + mineFiles(db).length + ")");
+    ok(!db.files[first] && first !== rows[0].path, "the timed-out attempt's file, stored after the browser gave up, was removed");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // closing while it uploads: asks, and Stop cancels it
+    const db = seed(); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
+    const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await sleep(400);
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(150);
+    const ask = await text(p, ".pp-sheet .ms-ask p");
+    ok(ask === "Stop uploading? The photo being saved now will be cancelled." && await p.isVisible('[data-act="up-stop"]') && /Keep uploading/.test(await text(p, '[data-act="up-go"]')),
+      "closing while a photo uploads asks: '" + ask + "' (Stop / Keep uploading)");
+    await p.keyboard.press("Escape"); await sleep(100);
+    ok(await p.isVisible("dialog.pp-sheet[open]"), "Esc asks too, and the sheet stays open until you choose");
+    await p.click('[data-act="up-stop"]'); await sleep(300);
+    ok(!(await p.$("dialog.pp-sheet[open]")), "Stop closes the sheet (it can always be closed)");
+    await sleep(6000); await db.idle();
+    ok(calls(db, "save_progress_photo") === 0 && mineFiles(db).length === 0, "the stopped photo never sent its save call, and its stored file was removed");
+    await ctx.close(); }
+  { // timed out after the save call was sent; it committed and answered late
+    const db = seed(); db.delay["rpc/save_progress_photo"] = { ms: 5000, count: 1, mode: "commit-then-respond" };
+    const { ctx, p } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => /saved|failed/.test((await states(p))[0]), 9000);
+    const rows = db.tables.progress_photos.filter((x) => x.angle === "front");
+    ok((await states(p))[0] === "saved" && rows.length === 1 && db.files[rows[0].path] && db.files[rows[0].thumb_path], "the save call committed but answered after the timeout: the re-read finds it, the photo is Saved (not Retry), one row, its files kept");
+    await ctx.close(); }
+  { // timed out after the save call was sent; it commits only later
+    const db = seed(); db.delay["rpc/save_progress_photo"] = { ms: 5000, count: 1, mode: "respond-late" };
+    const { ctx, p } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    const sawChecking = await until(async () => /Checking whether it saved…/.test(await text(p, ".pp-ust")), 4000, 50);
+    await until(async () => (await states(p))[0] === "failed", 5000);
+    ok(sawChecking > 0 && await p.isVisible('[data-act="up-retry"]'), "the save call sent but no answer: 'Checking whether it saved…', then Retry");
+    await sleep(Math.max(0, 8000 - (Date.now() - t0))); await db.idle();
+    ok(!db.log.some((l) => l.startsWith("DELETE /storage/v1/object/progress-photos")), "after the save call was sent, the page never deletes its files (no DELETE to Storage)");
+    const rows = db.tables.progress_photos;
+    ok(rows.length === 1 && rows.every((r) => db.files[r.path] && db.files[r.thumb_path]), "the late commit's row has both of its files");
+    const u1 = uploads(db).length;
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    ok((await states(p))[0] === "saved" && uploads(db).length === u1 && db.tables.progress_photos.length === 1, "Retry finds the late commit: Saved, no new upload, exactly one row");
+    await ctx.close(); }
+  { // the late commit races an early Retry
+    const db = seed(); db.delay["rpc/save_progress_photo"] = { ms: 5000, count: 1, mode: "respond-late" };
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    const bodies = rpcBodies(p, "save_progress_photo");
+    await openUpload(p); await pick(p, [EXIF()]);
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 6000, 50);
+    const at = Date.now() - t0; await p.click('[data-act="up-retry"]');
+    await sleep(10000); await db.idle();
+    const rows = db.tables.progress_photos.filter((x) => x.angle === "front");
+    ok(at < 5000 && rows.length === 1 && db.files[rows[0].path] && db.files[rows[0].thumb_path], "Retry before the late commit: exactly one row, and its files exist (Retry at " + at + " ms)");
+    ok(db.tables.progress_photos.every((r) => db.files[r.path] && db.files[r.thumb_path]), "no row names a missing file");
+    ok(bodies.length === 2 && bodies[1].p_prior_paths.length === 1 && bodies[1].p_prior_paths[0] === bodies[0].p_path && bodies[1].p_replace === false, "the Retry's save call carries the first attempt's path in p_prior_paths (and no Replace)");
+    // the late attempt's files are unreferenced; once they're over an hour old the reconcile removes them
+    const used = new Set(rows.flatMap((r) => [r.path, r.thumb_path]));
+    const loose = mineFiles(db).filter((k) => !used.has(k));
+    loose.forEach((k) => { db.files[k].created_at = new Date(Date.now() - 2 * 3600000).toISOString(); });
+    await p.evaluate((u) => localStorage.removeItem("bm.photos.reconciled." + u), UID); await p.reload(); await sleep(2500); await db.idle();
+    ok(loose.length === 2 && mineFiles(db).every((k) => used.has(k)), "after a reconcile (the leftovers made 2 h old) no unreferenced file remains (" + loose.length + " removed)");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // a stalled network after the save call: the re-read and the Retry's first read each give up in time too
+    const db = seed(); db.delay["rpc/save_progress_photo"] = { ms: 5000, count: 1, mode: "respond-late" };
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.delay.progress_photo_sessions = { ms: 20000, count: 1 };        // the re-read after the timeout hangs
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took = Date.now() - t0;
+    ok(took < 8000 && await p.isVisible('[data-act="up-retry"]') && /^Didn’t upload\. This is taking too long\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")),
+      "the save call timed out and the check that follows hangs too: the photo still ends with Retry and the timeout copy, not 'Checking whether it saved…' for good (" + took + " ms)");
+    await sleep(Math.max(0, 6000 - (Date.now() - t0)));               // the first attempt has committed meanwhile
+    db.delay.progress_photo_sessions = { ms: 20000, count: 1 };        // Retry's first read (did it save after all?) hangs
+    const t1 = Date.now(); await p.click('[data-act="up-retry"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took2 = Date.now() - t1;
+    ok(took2 < 5000 && /This is taking too long/.test(await text(p, ".pp-ust")), "Retry's check for a late save hangs: it fails with the timeout copy in time, never 'Uploading…' for good (" + took2 + " ms)");
+    const u1 = uploads(db).length;
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    ok((await states(p))[0] === "saved" && uploads(db).length === u1 && db.tables.progress_photos.length === 1 && !db.log.some((l) => l.startsWith("DELETE /storage/v1/object/progress-photos")),
+      "once the network answers, Retry finds the late save: Saved, no new upload, one row, nothing deleted");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // the usage check before the first upload hangs: the batch stops with the timeout copy, and Retry goes through
+    const db = seed();
+    const { ctx, p, errors } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.delay["rpc/photo_usage"] = { ms: 20000, count: 1 };
+    const t0 = Date.now(); await p.click('[data-act="up-save"]');
+    await until(async () => (await states(p))[0] === "failed", 12000, 100);
+    const took = Date.now() - t0;
+    ok(took < 5000 && /^Didn’t upload\. This is taking too long\. Check your connection and retry\.$/.test(await text(p, ".pp-ust")) && uploads(db).length === 0,
+      "photo_usage doesn't answer: the photo fails within the timeout with Retry and the timeout copy, nothing uploaded, never 'Saving…' for good (" + took + " ms)");
+    await p.click('[data-act="up-retry"]'); await until(async () => (await states(p))[0] === "saved");
+    ok((await states(p))[0] === "saved" && db.tables.progress_photos.length === 1, "Retry, with the network back: saved");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // cancelling an upload never aborts the page's other requests
+    const db = seed({ sessions: [[30, "s1"]], photos: [["s1", "front", "fig0.jpg"]] }); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
+    const { ctx, p } = await open(b, Object.assign({ db }, E));
+    const failedReq = [], signs = [];
+    p.on("requestfailed", (r) => failedReq.push(r.method() + " " + new URL(r.url()).pathname));
+    p.on("response", (r) => { if (r.url().includes("/storage/v1/object/sign/progress-photos")) signs.push(r.status()); });
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await sleep(500);
+    const res = await p.evaluate(async (path) => {                // a signing request through the shared client, while the upload is stuck
+      const c = await window.BMAuth.client(); await new Promise((r) => setTimeout(r, 1800));
+      const r = await c.storage.from("progress-photos").createSignedUrls([path], 600); return { ok: !r.error && !!(r.data && r.data[0] && r.data[0].signedUrl) };
+    }, UID + "/s1_front_t.jpg");
+    await until(async () => (await states(p))[0] === "failed", 4000);
+    ok(res.ok && signs.length >= 1 && signs.every((s) => s === 200), "a signing request on the shared client during the stalled upload (and its timeout) completes with 200");
+    ok(failedReq.length === 1 && failedReq[0].startsWith("POST /storage/v1/object/progress-photos/" + UID + "/"), "the only request that failed is the upload's own (" + failedReq.join(", ") + ")");
+    await ctx.close(); }
+  { // removing the timed-out attempt's files fails: they wait in localStorage and go on the next load
+    const db = seed(); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
+    const { ctx, p } = await open(b, Object.assign({ db }, E));
+    await openUpload(p); await pick(p, [EXIF()]);
+    db.failNext["storage-delete"] = 1;
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 6000); await sleep(400);
+    const planned = uploads(db).map((l) => l.slice(UP.length - UID.length - 1 + UID.length + 1)).map((x) => x.replace(/\?.*$/, ""));
+    const q = await p.evaluate((u) => JSON.parse(localStorage.getItem("bm.photos.pendingRemove." + u) || "[]"), UID);
+    const full = uploads(db)[0].slice(UP.length).replace(/\?.*$/, ""), thumb = full.replace(/\.jpg$/, "_t.jpg");
+    ok(q.length === 2 && q.includes(full) && q.includes(thumb), "the removal failed: the attempt's two planned paths are queued in bm.photos.pendingRemove.<uid> (" + q.length + ")");
+    await sleep(5000); await db.idle();
+    ok(!!db.files[full], "(the stalled file is in Storage meanwhile)");
+    await p.reload(); await sleep(2500); await db.idle();
+    const q2 = await p.evaluate((u) => localStorage.getItem("bm.photos.pendingRemove." + u), UID);
+    ok(q2 === null && !db.files[full] && planned.length >= 1, "the next load removes them and clears the key");
+    await ctx.close(); }
+
+  console.log("14. Upload: memory, two devices, consent (F2, F7)");
+  { const spy = `(() => { const n = window.__bmSpy = { close: 0, create: 0, revoke: 0 };
+      if (window.ImageBitmap) { const c = ImageBitmap.prototype.close; ImageBitmap.prototype.close = function () { n.close++; return c.call(this); }; }
+      const cr = URL.createObjectURL, rv = URL.revokeObjectURL; URL.createObjectURL = function (o) { n.create++; return cr.call(URL, o); }; URL.revokeObjectURL = function (u) { n.revoke++; return rv.call(URL, u); }; })();`;
+    const { ctx, p, db } = await open(b, { path: "/progress-photos/", init: spy });
+    await openUpload(p); await pick(p, [file("a.jpg", "image/jpeg", img("exif.jpg")), file("b.jpg", "image/jpeg", img("exif.jpg")), file("c.png", "image/png", base.png)]);
+    await p.fill(".pp-ui:nth-child(3) input[name=up-date]", "2026-11-20"); await p.dispatchEvent(".pp-ui:nth-child(3) input[name=up-date]", "change"); await sleep(100);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p)).every((s) => s === "saved"), 12000);
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(300);
+    const n = await p.evaluate(() => window.__bmSpy);
+    ok(db.tables.progress_photos.length === 3 && n.close >= 3, "uploading 3 photos closes their decoded bitmaps (ImageBitmap.close called " + n.close + " times)");
+    ok(!(await p.$("dialog.pp-sheet[open]")) && n.revoke >= n.create, "after the sheet closes every object URL is revoked (created " + n.create + ", revoked " + n.revoke + ")");
+    await ctx.close(); }
+  { // the camera's shots: every object URL it made is revoked (a shot taken again, a partly failed save, the save itself)
+    const spy = `(() => { const n = window.__bmSpy = { create: 0, revoke: 0 }; const cr = URL.createObjectURL, rv = URL.revokeObjectURL;
+      URL.createObjectURL = function (o) { n.create++; return cr.call(URL, o); }; URL.revokeObjectURL = function (u) { n.revoke++; return rv.call(URL, u); }; })();`;
+    const { ctx, p, db, errors } = await open(b, { path: "/progress-photos/", init: spy });
+    await p.click('[data-act="add"]'); await sleep(150); await p.click('[data-act="camera"]'); await sleep(2500);
+    await p.evaluate(() => { localStorage.setItem("bm.photo.timer", "0"); window.BMCamera._state().timer = 0; });
+    const shoot = async () => { await p.click('[data-a="shutter"]'); await until(async () => !!(await p.$('[data-a="use"]')), 4000, 100); await p.click('[data-a="use"]'); await sleep(800); };
+    await shoot();                                                                  // front
+    await shoot();                                                                  // side (the next angle)
+    for (let i = 0; i < 3 && !/Front/.test(await text(p, '[data-a="angle"]')); i++) { await p.click('[data-a="angle"]'); await sleep(100); }
+    await shoot();                                                                  // front again: replaces the first front shot
+    db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } };
+    await p.click('[data-a="save"]'); await until(async () => !!(await p.$(".cam-note")), 8000);
+    await p.click('[data-a="save"]'); await until(async () => !(await p.$(".cam")), 8000); await sleep(300);
+    const n = await p.evaluate(() => window.__bmSpy);
+    ok(db.tables.progress_photos.length === 2 && n.create >= 3 && n.revoke >= n.create, "camera: 3 shots (one taken again), a save that half failed, then saved: every object URL is revoked (created " + n.create + ", revoked " + n.revoke + ")");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // two devices save the same date and angle at the same moment
+    const db = seed();
+    const A1 = await open(b, { db, path: "/progress-photos/" }), A2 = await open(b, { db, path: "/progress-photos/" });
+    for (const x of [A1, A2]) { await openUpload(x.p); await pick(x.p, [EXIF()]); }
+    await Promise.all([A1.p.click('[data-act="up-save"]'), A2.p.click('[data-act="up-save"]')]);
+    await until(async () => { const a = (await states(A1.p))[0], c = (await states(A2.p))[0]; return /saved|failed/.test(a) && /saved|failed/.test(c); }, 10000);
+    const s1 = (await states(A1.p))[0], s2 = (await states(A2.p))[0], win = s1 === "saved" ? A1 : A2, lose = win === A1 ? A2 : A1;
+    const rows = db.tables.progress_photos.filter((x) => x.angle === "front"), ups = uploads(db).map((l) => l.slice(UP.length).replace(/\?.*$/, ""));
+    const winPaths = rows[0] ? [rows[0].path, rows[0].thumb_path] : [], losePaths = ups.filter((x) => !winPaths.includes(x));
+    ok([s1, s2].sort().join() === "failed,saved" && rows.length === 1, "two devices, same date and angle, Save at the same moment: exactly one row (" + s1 + " / " + s2 + ")");
+    ok(/A front photo for Nov 20 is already saved \(maybe from another device\)\. Tick Replace to swap it\./.test(await text(lose.p, ".pp-ust")) && await lose.p.isVisible("input[name=up-rep]"), "the other one says it's already saved, with the Replace box");
+    ok(winPaths.every((k) => db.files[k]) && losePaths.length === 2 && losePaths.every((k) => !db.files[k]), "the winning photo's two files stay; the other's two uploaded files are gone");
+    await lose.p.check("input[name=up-rep]"); await lose.p.click('[data-act="up-save"]'); await until(async () => (await states(lose.p))[0] === "saved");
+    const after = db.tables.progress_photos.filter((x) => x.angle === "front");
+    ok(after.length === 1 && !winPaths.includes(after[0].path) && winPaths.every((k) => !db.files[k]) && db.files[after[0].path], "ticking Replace on the other: one row with its photo, and the replaced photo's files are removed");
+    for (const x of [A1, A2]) { await discard(x.p); await x.p.reload(); await sleep(2200); }
+    const shown = await Promise.all([A1, A2].map((x) => x.p.$eval(".pp-viewer .pp-img", (i) => i.dataset.path)));
+    ok(shown[0] === shown[1] && shown[0] === after[0].path, "after a reload both show the same photo");
+    await A1.ctx.close(); await A2.ctx.close(); }
+  { // consent withdrawn elsewhere: the database refuses the save; the photo consent sheet, then an automatic retry
+    const db = F.makeDb({ consent: false, tables: { photo_consents: [{ user_id: UID, version: "2027-01-a" }], health_consents: [{ user_id: UID, version: "2027-01-a" }], profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    db.tables.health_consents = [];
+    // BMAuth.photoConsent is F10's consent sheet; until it lands this stands in for 'tick the box, Continue'
+    await p.evaluate(() => { window.__asked = 0; window.BMAuth.photoConsent = () => { window.__asked++; return window.BMAuth.client().then((c) => c.from("health_consents").insert({ version: "2027-01-a" })).then((r) => !r.error); }; });
+    const bodies = rpcBodies(p, "save_progress_photo");
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved", 10000);
+    const rows = db.tables.progress_photos, first = bodies[0] || {};
+    ok((await p.evaluate(() => window.__asked)) === 1 && bodies.length === 2, "consent_required on the save call: the photo consent sheet is asked for once, then the save retries by itself");
+    ok(rows.length === 1 && rows[0].path === bodies[1].p_path && !db.files[first.p_path] && !db.files[first.p_thumb_path] && (await states(p))[0] === "saved", "the refused attempt's two files are removed, and the retry saves the photo");
+    await ctx.close(); }
+
+  { // agreeing doesn't help (the database still says consent_required): asked once, then it stops, never a loop of uploads
+    const db = F.makeDb({ consent: false, tables: { profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    await p.evaluate(() => { window.__asked = 0; window.BMAuth.photoConsent = () => { window.__asked++; return Promise.resolve(true); }; });
+    await openUpload(p); await pick(p, [EXIF()]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 10000);
+    await sleep(3000); await db.idle();
+    const asked = await p.evaluate(() => window.__asked), n = calls(db, "save_progress_photo");
+    ok((await states(p))[0] === "failed" && asked === 1 && n === 2 && /^Didn’t upload\. Couldn’t save this photo\. Try again\.$/.test(await text(p, ".pp-ust")) && mineFiles(db).length === 0,
+      "consent_required again right after agreeing: the sheet is asked for once, 2 save calls in all, then 'Couldn’t save this photo. Try again.' and no files left (asked " + asked + ", " + n + " save calls)");
+    await p.click('[data-act="up-retry"]'); await until(async () => (await p.evaluate(() => window.__asked)) === 2, 6000); await until(async () => (await states(p))[0] === "failed", 10000);
+    ok((await p.evaluate(() => window.__asked)) === 2 && calls(db, "save_progress_photo") === 4, "a Retry asks once more (asked 2 times, 4 save calls)");
+    await ctx.close(); }
+
+  console.log("15. Sessions and angles on the client (F7)");
+  { const db = seed(PHOTOS), hour = 3600000;
+    db.tables.progress_photo_sessions.push({ id: "s-old-empty", user_id: UID, taken_on: iso(400), created_at: new Date(Date.now() - 2 * hour).toISOString() },
+      { id: "s-new-empty", user_id: UID, taken_on: iso(401), created_at: new Date(Date.now() - 10 * 60000).toISOString() });
+    const { ctx, p, errors } = await open(b, { db, path: "/progress-photos/" });
+    await db.idle();
+    const ids = await p.$$eval(".pp-th", (x) => x.map((e) => e.dataset.id));
+    ok(!ids.includes("s-old-empty") && !ids.includes("s-new-empty") && ids.length === 3, "dates with no photo are never shown (" + ids.join(", ") + ")");
+    ok(!db.tables.progress_photo_sessions.some((s) => s.id === "s-old-empty") && db.tables.progress_photo_sessions.some((s) => s.id === "s-new-empty"), "an empty date over an hour old is deleted after load; a newer one is left alone");
+    // add a missing angle
+    await p.click('[data-act="pick"][data-id="s2"]'); await sleep(300); await p.click('[data-act="angle"][data-v="side"]'); await sleep(200);
+    await p.click('[data-act="add-angle"]'); await sleep(200);
+    const want = "For " + (await p.evaluate((d) => window.BMProfile.day(window.BMBody.parseDay(d)), iso(30))) + ".";
+    ok((await text(p, "#pp-sheet-t")) === "Add side photo" && (await text(p, ".pp-sheet > .ms-note, .pp-sheet .ms-note")).startsWith(want), "'Add side photo' opens a sheet titled 'Add side photo' with the date it adds to (" + want + ")");
+    const bodies = rpcBodies(p, "save_progress_photo");
+    await pick(p, [file("s.jpg", "image/jpeg", img("fig1.jpg"))]);
+    ok((await text(p, '[data-act="up-save"]')) === "Save photo", "its button says 'Save photo'");
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    ok(bodies.length === 1 && bodies[0].p_replace === false && bodies[0].p_angle === "side" && bodies[0].p_taken_on === iso(30), "it saves with p_replace false (adding never replaces)");
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    // the menu's Replace
+    await p.click('[data-act="pick"][data-id="s3"]'); await sleep(300); await p.click('[data-act="angle"][data-v="front"]'); await sleep(200);
+    const old = Object.assign({}, db.tables.progress_photos.find((x) => x.session_id === "s3" && x.angle === "front"));
+    await p.click('[data-act="menu"]'); await sleep(150); await p.click('[data-act="m-replace"]'); await sleep(150); await p.click('[data-act="rep-upload"]'); await sleep(150);
+    ok((await text(p, "#pp-sheet-t")) === "Replace front photo", "the menu's Replace keeps its 'Replace front photo' title (a photo exists)");
+    await pick(p, [file("r.jpg", "image/jpeg", img("fig2.jpg"))]);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    const now = db.tables.progress_photos.find((x) => x.session_id === "s3" && x.angle === "front");
+    ok(bodies.length === 2 && bodies[1].p_replace === true && now.path !== old.path && !db.files[old.path] && !db.files[old.thumb_path], "the menu's Replace sends p_replace true and replaces the photo (old files removed)");
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    // delete through delete_progress_photos: the paths it returns are removed, even ones this page didn't know about
+    const s1f = db.tables.progress_photos.find((x) => x.session_id === "s1" && x.angle === "front");
+    s1f.mask_path = UID + "/s1_front_m.png"; db.files[s1f.mask_path] = { type: "image/png", body: img("fig0.jpg") };
+    await p.click('[data-act="pick"][data-id="s1"]'); await sleep(300); await p.click('[data-act="angle"][data-v="front"]'); await sleep(200);
+    await p.click('[data-act="menu"]'); await sleep(150); await p.click('[data-act="m-del-photo"]'); await sleep(150); await p.click('[data-act="del-yes"]'); await sleep(800);
+    ok(db.log.some((l) => l.startsWith("POST /rest/v1/rpc/delete_progress_photos")) && !db.files[s1f.path] && !db.files[s1f.thumb_path] && !db.files[s1f.mask_path] && db.tables.progress_photo_sessions.some((s) => s.id === "s1"),
+      "Delete goes through delete_progress_photos and removes exactly the files it returns (a mask this page didn't know about too); the date keeps its side photo");
+    // the date's future-date guard
+    db.failNext.progress_photo_sessions = { count: 1, status: 400, body: { code: "P0001", message: "That date is in the future", hint: "photo_future_date" } };
+    await p.click('[data-act="menu"]'); await sleep(150); await p.click('[data-act="m-date"]'); await sleep(150);
+    await p.fill("input[name=pp-date]", iso(100)); await p.dispatchEvent("input[name=pp-date]", "change"); await p.click('[data-act="date-save"]'); await sleep(500);
+    ok((await text(p, ".pp-sheet .pf-err")) === "Pick a date up to today.", "Edit date refused by the database's future-date guard: 'Pick a date up to today.'");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("16. Location and camera data are removed; the capture time is kept (F3)");
+  { const { ctx, p, db, errors } = await open(b, { path: "/progress-photos/" });
+    const bodies = rpcBodies(p, "save_progress_photo");
+    const fx = [
+      ["JPEG (40x20 pixels, Orientation 6, GPS, Make, Model, XMP, IPTC, offset +02:00)", file("gps.jpg", "image/jpeg", jpegWith(base.land, { orientation: 6, offset: "+02:00" }))],
+      ["PNG (eXIf and tEXt chunks)", file("meta.png", "image/png", pngWith(base.smallPng))],
+      ["WebP (EXIF chunk)", file("meta.webp", "image/webp", webpWith(base.smallWebp, 60, 80))],
+    ];
+    const ANG = ["front", "side", "back"];
+    for (let i = 0; i < fx.length; i++) {
+      const [label, f] = fx[i];
+      ok(marksIn(f.buffer).length >= 3, "(fixture " + label + " carries " + marksIn(f.buffer).map((m) => JSON.stringify(m.replace(/\0/g, ""))).join(", ") + ")");
+      await openUpload(p); await pick(p, [f]);
+      if (i) { await p.fill("input[name=up-date]", "2026-11-20"); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(80); await p.click(`[data-act="up-angle"][data-v="${ANG[i]}"]`); await sleep(80); }
+      await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+      const body = bodies[bodies.length - 1], full = db.files[body.p_path], thumb = db.files[body.p_thumb_path];
+      const left = full && thumb ? [...marksIn(full.body), ...marksIn(thumb.body)] : ["(not saved)"];
+      ok(full && thumb && !left.length, label + ": the stored photo and thumbnail have no Exif, XMP or IPTC block, and no 'Apple' or 'iPhone'" + (left.length ? " (found " + left.join(", ") + ")" : ""));
+      if (i === 0) {
+        const s = jpegSize(full.body), t = jpegSize(thumb.body);
+        ok(s && s.h > s.w && t && t.h > t.w, "a photo encoded 40x20 with Orientation 6 is stored upright, taller than wide (" + (s ? s.w + "x" + s.h : "?") + ", thumbnail " + (t ? t.w + "x" + t.h : "?") + ")");
+        ok(new Date(body.p_captured_at).toISOString() === "2026-11-20T06:15:30.000Z" && body.p_taken_on === "2026-11-20", "with OffsetTimeOriginal +02:00, captured_at is the exact instant (" + body.p_captured_at + " = 06:15:30Z) and the date is Nov 20");
+      }
+      await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    }
+    // the silhouette's outline (a mask) is canvas output too
+    const mask = await p.evaluate(async () => {
+      await new Promise((r, j) => { const s = document.createElement("script"); s.src = "/assets/js/photo-silhouette.js"; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+      const c = document.createElement("canvas"); c.width = 30; c.height = 40; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(5, 5, 20, 30);
+      return Array.from(new Uint8Array(await (await window.BMSilhouette.toBlob(c)).arrayBuffer()));
+    });
+    const mc = pngChunks(Buffer.from(mask));
+    ok(mc[0] === "IHDR" && !mc.includes("tEXt") && !mc.includes("eXIf") && !mc.includes("iTXt") && !mc.includes("zTXt"), "the outline PNG has no text or eXIf chunks (" + mc.join(",") + ")");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // the camera: a failure shows the page's own message for it; today's angle is replaced on purpose; the stored capture has no metadata block
+    const { ctx, p, db, errors } = await open(b, { path: "/progress-photos/", sessions: [[0, "st"]], photos: [["st", "front", "fig0.jpg"]] });
+    const bodies = rpcBodies(p, "save_progress_photo");
+    await p.click('[data-act="add"]'); await sleep(150); await p.click('[data-act="camera"]'); await sleep(2500);
+    await p.evaluate(() => { localStorage.setItem("bm.photo.timer", "0"); window.BMCamera._state().timer = 0; });
+    for (let i = 0; i < 3 && !/Front/.test(await text(p, '[data-a="angle"]')); i++) { await p.click('[data-a="angle"]'); await sleep(100); }
+    await p.click('[data-a="shutter"]'); await sleep(900); await p.click('[data-a="use"]'); await sleep(1200);
+    db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } };
+    await p.click('[data-a="save"]'); await until(async () => !!(await p.$(".cam-note")), 8000);
+    const note = await text(p, ".cam-note");
+    ok(note === "Front: This photo is too large to save." && await p.isVisible(".cam"), "a camera save that fails shows the page's message for that failure, per angle: '" + note + "'");
+    await p.click('[data-a="save"]'); await until(async () => !(await p.$(".cam")), 8000); await sleep(300); await db.idle();
+    const row = db.tables.progress_photos.find((x) => x.session_id === "st" && x.angle === "front"), last = bodies[bodies.length - 1] || {};
+    ok(row && row.source === "camera" && last.p_replace === true && !db.files[UID + "/st_front.jpg"], "saving today's front again from the camera sends p_replace true and replaces it (old files removed)");
+    const segs = row && db.files[row.path] ? jpegSegments(db.files[row.path].body) : [0];
+    ok(row && !segs.includes(0xFFE1) && !segs.includes(0xFFED) && !marksIn(db.files[row.path].body).length, "the stored camera capture has no APP1 (Exif or XMP) or APP13 block (" + segs.map((x) => x.toString(16)).join(",") + ")");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  for (const [tz, want] of [["America/Los_Angeles", "2026-11-20T16:15:30.000Z"], ["Asia/Tokyo", "2026-11-19T23:15:30.000Z"]]) {
+    const { ctx, p } = await open(b, { path: "/progress-photos/", ctxOpts: { timezoneId: tz } });
+    const bodies = rpcBodies(p, "save_progress_photo");
+    await openUpload(p); await pick(p, [file("local.jpg", "image/jpeg", jpegWith(base.land, { offset: null, gps: false }))]);
+    const date = await p.inputValue("input[name=up-date]");
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    const body = bodies[0] || {};
+    ok(body.p_captured_at && new Date(body.p_captured_at).toISOString() === want && body.p_taken_on === "2026-11-20" && date === "2026-11-20",
+      "no EXIF offset, device in " + tz + ": captured_at is 08:15:30 local time as UTC (" + body.p_captured_at + "), the date taken stays Nov 20");
+    // the same photo with OffsetTimeOriginal +02:00: the exact instant whatever the device's own zone
+    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    await openUpload(p); await pick(p, [file("offset.jpg", "image/jpeg", jpegWith(base.land, { offset: "+02:00", gps: false }))]);
+    await p.click('[data-act="up-angle"][data-v="side"]'); await sleep(80);
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
+    const body2 = bodies[1] || {};
+    ok(body2.p_captured_at && new Date(body2.p_captured_at).toISOString() === "2026-11-20T06:15:30.000Z" && body2.p_taken_on === "2026-11-20",
+      "with OffsetTimeOriginal +02:00, device in " + tz + ": captured_at is the exact instant 06:15:30Z (" + body2.p_captured_at + "), the date taken stays Nov 20");
+    await ctx.close();
   }
 
   await b.close();

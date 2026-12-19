@@ -95,6 +95,19 @@ set role anon; select as_user(null);
 select t_err($q$ select * from weight_log $q$, 'signed out: no member data', 'permission denied');
 select t_err($q$ select member_me() $q$, 'signed out: cannot ask member_me', 'permission denied');
 
+-- ===== progress photos and photo consent: members only (the overlay's rule on photo_consents and the photo tables) =====
+set role authenticated; select as_user('cccccccc-0000-0000-0000-000000000003');
+select t_err($q$ select save_progress_photo('2026-11-01', 'front', 'cccccccc-0000-0000-0000-000000000003/a.jpg', 'cccccccc-0000-0000-0000-000000000003/a_t.jpg', 9, 9, 'upload', null) $q$,
+  'uninvited: save_progress_photo is refused', 'row-level security');
+select t_err($q$ insert into photo_consents (user_id, version) values ('cccccccc-0000-0000-0000-000000000003', 'v1') $q$, 'uninvited: cannot record photo consent', 'row-level security');
+select t_ok(t_count('select * from progress_photo_sessions') = 0 and t_count('select * from photo_consents') = 0, 'uninvited: no photo date or consent row was written');
+select as_user('bbbbbbbb-0000-0000-0000-000000000002');
+insert into photo_consents (user_id, version) values ('bbbbbbbb-0000-0000-0000-000000000002', 'v1');
+select save_progress_photo('2026-11-01', 'front', 'bbbbbbbb-0000-0000-0000-000000000002/a.jpg', 'bbbbbbbb-0000-0000-0000-000000000002/a_t.jpg', 9, 9, 'upload', null) is not null as saved \gset
+select t_ok(t_count('select * from progress_photos') = 1 and t_count('select * from photo_consents') = 1, 'member: records photo consent and saves a photo through save_progress_photo');
+reset role;
+select t_ok((select count(*) from pg_policies where tablename = 'photo_consents' and policyname = 'members only' and permissive = 'RESTRICTIVE') = 1, 'photo_consents carries the restrictive members-only rule');
+
 -- ===== the existing Habits tester keeps Profile and Weight =====
 set role authenticated; select as_user('dddddddd-0000-0000-0000-000000000004');
 select t_ok((member_me()->>'member')::boolean and (member_me()->>'tester')::boolean, 'existing Habits tester: member and tester');
