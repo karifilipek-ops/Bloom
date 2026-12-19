@@ -38,7 +38,7 @@ L5 comes before L6). Phase 0 must be ticked before Phase 3. Phases 3 to 9 run in
 4. **[S15]** Owner: Tony, session records. Region and Postgres version of each project, backup retention, and whether a GitHub integration is connected (Project Settings > Integrations). Pass: each value is in the Facts table below and in `docs/data-inventory.md`, and the CI `db` matrix includes production's Postgres major version.
 5. **[S12]** Owner: Tony. Max rows on both projects (Project Settings > Data API > Max rows). Pass: both read 1000, recorded in the Facts table.
 6. **[L7.1]** Owner: Tony. Backup tool prerequisite, checked now so Phase 3 does not stall: **either** Docker Desktop is running (the Supabase CLI runs pg_dump in a container) **or** a local `pg_dump` of the same major version as production is installed. `[terminal]` Pass: `docker info` prints a "Server:" section and `supabase --version` prints a version, **or** `pg_dump --version` prints the same major version as production (Facts table). Without a terminal: Phase 3 step 3 uses the Pro plan's daily backup instead.
-7. **[D15]** Owner: Tony. Custom sign-in domain (such as auth.bodymath.io). Decided 2026-12-19: not at launch. Pass: the decision is recorded in the Decisions table; if yes, it is set up in Phase 4 step 8.
+7. **[D15]** Owner: Tony. Custom sign-in domain (such as auth.bodymath.io). Decided 2026-12-19: not at launch. Pass: the decision is recorded in the Decisions table.
 
 ## Phase 2: Rehearsal on a throwaway project
 
