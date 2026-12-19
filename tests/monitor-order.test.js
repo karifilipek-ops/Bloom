@@ -1,5 +1,5 @@
 // The error monitor is the first script on every public page (X4): every file from
-// `git ls-files '*.html' ':!tools/**' ':!lab/**'` loads <script src="/assets/js/monitor.js"></script> exactly once,
+// `git ls-files '*.html' ':!tools/**' ':!lab/**' ':!supabase/**'` (supabase/ holds email templates, not site pages) loads <script src="/assets/js/monitor.js"></script> exactly once,
 // in the <head>, as its first <script> element (before the fade-in inline script, handoff.js and /api/habits/env),
 // as a plain synchronous script. Also checks monitor.js itself stands alone and keeps the payload schema the server
 // reads. No browser, no network. Run: node tests/monitor-order.test.js
@@ -12,7 +12,7 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const TAG = '<script src="/assets/js/monitor.js"></script>';
 let pages;
 try {
-  pages = execFileSync("git", ["ls-files", "*.html", ":!tools/**", ":!lab/**"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+  pages = execFileSync("git", ["ls-files", "*.html", ":!tools/**", ":!lab/**", ":!supabase/**"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 } catch (e) { console.log("FAIL git ls-files failed: " + e.message); process.exit(1); }
 pages = pages.filter((f) => fs.existsSync(path.join(ROOT, f)));
 

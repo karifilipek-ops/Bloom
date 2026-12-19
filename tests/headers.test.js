@@ -83,7 +83,7 @@ ok(has("script-src", "'self'") && has("script-src", "'unsafe-inline'"), "script-
 ok(!has("script-src", "'unsafe-eval'") && !(csp["script-src"] || []).includes("*"), "script-src has no 'unsafe-eval' or wildcard");
 ok(["'self'", "blob:", "data:"].every((s) => has("img-src", s)), "img-src 'self' blob: data:");
 SUPABASE.forEach((h) => ok(has("connect-src", "https://" + h) && has("connect-src", "wss://" + h), `connect-src has https and wss for ${h}`));
-ok(has("script-src", "https://accounts.google.com") && has("frame-src", "https://accounts.google.com") && has("connect-src", "https://accounts.google.com"), "Google sign-in: accounts.google.com in script-src, frame-src, connect-src");
+ok(!/accounts\.google\.com/.test(g["content-security-policy-report-only"] || ""), "Google sign-in is a top-level redirect (One Tap was removed, P1): accounts.google.com is in no CSP directive");
 // the photo silhouette's library, wasm and model are self-hosted under /assets/vendor/mediapipe (F4): no CDN host
 ok(!Object.values(csp).some((vals) => vals.some((s) => /cdn\.jsdelivr\.net|storage\.googleapis\.com/.test(s))), "no cdn.jsdelivr.net or storage.googleapis.com: the photo silhouette library, wasm and model are served from bodymath.io");
 ok(has("connect-src", "'self'") && !Object.values(csp).some((vals) => vals.some((s) => /posthog/.test(s))), "analytics stays on the same-origin /ingest proxy ('self'), no PostHog host");
@@ -278,6 +278,25 @@ if (rules.some(isPhotos)) {
 } else {
   console.log("  (no /progress-photos rule in vercel.json yet: F4 adds it, and these checks then run)");
 }
+
+// ---------------------------------------------------------------- member pages (P8)
+console.log("- member pages (P8)");
+ok(matchSource("/habits/(.*)", "/habits/sw.js") && matchSource("/habits/(.*)", "/habits/") && !matchSource("/habits", "/habits/x"), "matcher: /habits/(.*) matches /habits/sw.js and /habits/; /habits doesn't match /habits/x");
+const P8_PATHS = ["/profile", "/profile/", "/profile/character/", "/trending-weight-tracker", "/trending-weight-tracker/", "/habits", "/habits/",
+  "/progress-photos", "/progress-photos/", "/body-measurements", "/body-measurements/"];
+P8_PATHS.forEach((p) => {
+  const r = resolve(p);
+  const fa = (k) => JSON.stringify(parseCsp(r[k])["frame-ancestors"] || null) === JSON.stringify(["'none'"]);
+  const photosPending = /^\/progress-photos/.test(p) && !rules.some(isPhotos);
+  ok(r["x-frame-options"] === "DENY" && fa("content-security-policy-report-only") && (!r["content-security-policy"] || fa("content-security-policy")) &&
+    (photosPending || r["referrer-policy"] === "same-origin"),
+    `${p}: X-Frame-Options DENY, Referrer-Policy same-origin, CSP frame-ancestors 'none'` + (photosPending ? " (Referrer-Policy: F4 rule not in vercel.json yet)" : ""));
+});
+const memberRule = (r) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(r.source);
+ok(later.filter(memberRule).every((r) => !setsKey(r, "x-frame-options") && !setsKey(r, "content-security-policy") && !setsKey(r, "content-security-policy-report-only")),
+  "no rule after the global block sets X-Frame-Options or a CSP key on /profile or /trending-weight-tracker paths");
+ok(["/profile", "/profile/(.*)", "/trending-weight-tracker", "/trending-weight-tracker/(.*)"].every((src) => rules.some((r) => r.source === src && !r.has && setsKey(r, "referrer-policy"))),
+  "P8's four member Referrer-Policy rules exist (/profile, /profile/(.*), /trending-weight-tracker, /trending-weight-tracker/(.*))");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

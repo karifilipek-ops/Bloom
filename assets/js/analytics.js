@@ -103,6 +103,12 @@
   };
   document.head.appendChild(s);
 
+  // Signing out (the account menu, or any sign-out through BMAuth): PostHog forgets this visit's id, so nothing
+  // carries over to whoever uses this browser next. Nothing identifies anyone anyway (cookieless, no identify).
+  document.addEventListener("bm:signed-out", function () {
+    if (ready && window.posthog && window.posthog.reset) { try { window.posthog.reset(); } catch (e) {} }
+  });
+
   document.addEventListener("bm:save-clicked", function (e) {
     track("result_save_clicked", { calculator: calculator, signed_in: !!(e.detail && e.detail.signed_in) });
   });

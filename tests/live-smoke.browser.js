@@ -130,6 +130,19 @@ async function main() {
       ok(/\/api\/monitor\/csp/.test(h["reporting-endpoints"] || ""), `${p}: Reporting-Endpoints names /api/monitor/csp (${h["reporting-endpoints"]})`);
     }
 
+    // P8: member pages can't be framed. Before launch they redirect to / and the redirect itself carries the global
+    // headers; after launch they answer 200 with Referrer-Policy same-origin on top.
+    if (EXPECT_HEADERS) {
+      console.log("- member pages (P8)");
+      for (const p of ["/profile/", "/trending-weight-tracker/"]) {
+        const r = await get(api, BASE + p), h = r.headers();
+        const csp = (h["content-security-policy"] || "") + ";" + (h["content-security-policy-report-only"] || "");
+        ok((h["x-frame-options"] || "").toUpperCase() === "DENY" && /frame-ancestors 'none'/.test(csp), `${p} (${r.status()}): X-Frame-Options DENY and a CSP with frame-ancestors 'none'`);
+        if (LAUNCHED) ok(r.status() === 200 && h["referrer-policy"] === "same-origin", `${p}: 200 with Referrer-Policy same-origin (${r.status()}, ${h["referrer-policy"]})`);
+        else ok([302, 307, 308].includes(r.status()), `${p}: redirects before launch (${r.status()})`);
+      }
+    }
+
     console.log("- internal files are not deployed");
     for (const p of NOT_DEPLOYED) {
       const r = await get(api, BASE + p);

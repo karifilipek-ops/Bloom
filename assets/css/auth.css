@@ -83,3 +83,63 @@ html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-acti
 #results.bm-stale > :not(.bm-save) { opacity: .45; transition: opacity .2s; }
 /* Health-data consent sheet (auth.js): the policy link is a full 48px tap target */
 .bm-hc .bm-hc-foot .mb-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
+
+/* ===== Sign-in component (BMAuth.mountSignIn): Google, then a 6-digit email code. New component (A1).
+   Fields: a Haze boundary (4.8:1 on white, WCAG 1.4.11), never the 1.6:1 field grey. Focus: 3px Midnight Ink ring.
+   Every control is at least 48px tall; the two legal links get an invisible 48x48 hit area. ===== */
+.bm-signin { --si-ink: #1d1b2e; --si-soft: #4d5170; --si-edge: #6c7090; --si-red: #c42b3c; text-align: left; color: var(--si-ink); }
+.bm-si-body { display: flex; flex-direction: column; gap: 12px; }
+.bm-si-body > * { margin: 0; }
+.bm-si-note { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.3; letter-spacing: .02em; color: var(--si-soft); }
+.bm-signin .bm-google { width: 100%; justify-content: center; min-height: 0; }
+.bm-signin .bm-google.bm-google-wide { margin: 0; }
+.bm-si-alt, .bm-si-go {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 14px; cursor: pointer;
+  font-family: var(--vt-native, monospace); font-size: 21px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: var(--si-ink);
+  border-radius: 10px; -webkit-tap-highlight-color: transparent; transition: transform .08s, box-shadow .08s;
+}
+.bm-si-alt { background: #fff; border: 1px solid var(--si-edge); box-shadow: 0 3px 0 #c6cae6; }
+.bm-si-alt[aria-expanded="true"] { background: #eeedfc; }
+.bm-si-alt:active { transform: translateY(2px); box-shadow: 0 1px 0 #c6cae6; }
+.bm-si-go { background: #bcb2f6; border: 1px solid #aa9ff0; box-shadow: 0 4px 0 #8c80dc; }
+.bm-si-go:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #8c80dc; }
+.bm-si-go:disabled { cursor: default; background: #e3e6f4; border-color: #c8cce8; box-shadow: 0 4px 0 #c8cce8; color: var(--si-soft); }
+.bm-si-go[aria-disabled="true"] { cursor: progress; }
+.bm-si-form { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.bm-si-form > * { margin: 0; }
+.bm-si-label { font-family: var(--vt-native, monospace); font-size: 19px; letter-spacing: .03em; color: var(--si-ink); }
+/* The fields carry html body .bm-signin input.bm-si-input (0,2,3), so the pages' own field rules never restyle them:
+   body.clean input[type="text"] (day.css, calculators) and .tracker input[type="text"] (the weight tracker). */
+html body .bm-signin input.bm-si-input {
+  box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; margin: 0;
+  font-family: var(--vt-native, monospace); font-size: 22px; letter-spacing: .02em; color: var(--si-ink);
+  background: #fff; border: 1px solid var(--si-edge); border-radius: 10px; caret-color: var(--si-ink);
+}
+html body .bm-signin input.bm-si-input::placeholder { color: var(--si-soft); }
+html body .bm-signin input.bm-si-input[aria-invalid="true"] { border: 2px solid var(--si-red); background: #fff8f9; }
+html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
+.bm-si-sent { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.3; color: var(--si-soft); overflow-wrap: anywhere; }
+.bm-si-sent b { font-weight: 400; color: var(--si-ink); }
+.bm-si-err { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.25; color: var(--si-red); }
+.bm-si-err:empty { display: none; }
+.bm-si-form .bm-si-go { margin-top: 4px; }
+.bm-si-more { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; margin-top: 2px; }
+.bm-si-link {
+  min-height: 48px; padding: 0 2px; background: none; border: 0; cursor: pointer;
+  font-family: var(--vt-native, monospace); font-size: 19px; letter-spacing: .03em; color: var(--si-ink);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.bm-si-link:disabled { cursor: default; color: var(--si-soft); text-decoration: none; }
+.bm-si-copy { text-align: center; }
+.bm-legal { font-family: var(--vt-native, monospace); font-size: 17px; line-height: 1.45; letter-spacing: .02em; color: var(--si-soft); margin: 6px 0 0; }
+.bm-legal-links { white-space: nowrap; }
+.bm-legal a { position: relative; display: inline-block; color: var(--si-ink); text-decoration: underline; text-underline-offset: 3px; }
+.bm-legal a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: 48px; transform: translate(-50%, -50%); }
+.bm-signin :is(.bm-si-alt, .bm-si-go, .bm-si-input, .bm-si-link, .bm-legal a):focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bm-si-alt, .bm-si-go { transition: none; } }
+/* where it sits */
+.bm-acct-menu .bm-signin { width: 288px; max-width: 100%; }
+.bm-acct-menu:has(.bm-signin) { padding: 14px 14px 10px; }
+dialog.mb-sheet .bm-signin { margin-top: 18px; }
+.pf-signin .bm-signin { max-width: 380px; margin: 0 auto; }
+.wt-where .bm-signin { flex: 1 1 100%; max-width: 420px; }

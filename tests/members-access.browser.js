@@ -42,6 +42,11 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(1800);
     ok((await p.textContent(".mb-invite .mb-note")).replace(/\s+/g, " ").trim() === "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn\u2019t on the list yet.",
       "/profile/: the invite copy names the profile, weight tracker, measurements and progress photos");
+    { const foot = () => p.evaluate(() => { const f = document.querySelector(".site-footer"), v = (s) => { const e = f && f.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden"; }; return { name: v(".by-name"), handle: v(".by-ig") }; });
+      const onInvite = await foot();
+      await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1500);
+      const onCalc = await foot();
+      ok(onInvite.name && !onInvite.handle && onCalc.handle, "A6: the uninvited screen's footer keeps 'Built by Tony' without the handle; a calculator's footer still has it " + JSON.stringify({ onInvite, onCalc })); }
     await p.goto(m.BASE + "/"); await sleep(1800);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "home: no My tools, no tabs");
     // later invited: the save kept on this device belongs to this account only
@@ -132,6 +137,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     const reloaded = p.waitForNavigation({ timeout: 5000 }).then(() => true, () => false);
     await p.click('.mb-invite [data-act="mb-reload"]');
     ok(await reloaded, "check down: 'Try again' reloads the page"); await sleep(2000);
+    ok(/couldn.t check your account/i.test(await p.textContent("main")), "check down: after the reload the page still says it couldn't check the account");
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
     ok(/couldn.t check your account/i.test(await p.textContent(".bm-save")) && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "check down: the calculator works, its save card says it couldn't check, nothing sent");
     m.setMemberDown(false);

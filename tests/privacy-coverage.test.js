@@ -87,7 +87,9 @@ console.log("3. Every third-party host in assets/js and api is in the inventory 
     delete hosts[h];
   }
   const names = Object.keys(hosts).sort();
-  ok(names.length >= 5 && names.includes("accounts.google.com"), "found the third-party hosts (" + names.length + "): " + names.join(", "));
+  // accounts.google.com is in a script only while the One Tap loader is (P1 removed it; the Google redirect goes through Supabase)
+  const known = /ONE_TAP_HOST/.test(read("assets/js/auth.js")) ? "accounts.google.com" : "ibuoklisbfeomrtjedui.supabase.co";
+  ok(names.length >= 5 && names.includes(known), "found the third-party hosts (including " + known + ") (" + names.length + "): " + names.join(", "));
   const rowFor = (h) => rows.filter((r) => r.table_or_place.toLowerCase().includes(h));
   const missingInv = names.filter((h) => !rowFor(h).length).map((h) => h + " (" + [...hosts[h]].join(", ") + ")");
   ok(!missingInv.length, "every host is named in an inventory row's table_or_place" + list(missingInv));
@@ -267,8 +269,8 @@ console.log("14. Every profile-area browser key is in the inventory");
   }
 }
 
-console.log("15. No /privacy/health-data/ link on the legal pages");
-for (const f of ["privacy/index.html", PRIVACY_PAGE, "terms/index.html", HEALTH_PAGE]) ok(!/privacy\/health-data/.test(read(f)), f + ": no /privacy/health-data/ link");
+console.log("15. No " + "/privacy/" + "health-data/ link on the legal pages");   // built so this file holds no copy of the retired path
+for (const f of ["privacy/index.html", PRIVACY_PAGE, "terms/index.html", HEALTH_PAGE]) ok(!/privacy\/health-data/.test(read(f)), f + ": no " + "/privacy/" + "health-data/ link");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

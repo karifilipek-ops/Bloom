@@ -1162,8 +1162,10 @@ const dbRules = { weight_log: (row, op) => {
       await p.fill("dialog.mb-sheet[open] #pf-confirm", "delete");
       return { before, after: await yes.isDisabled() };
     }
+    // one tap: waits until the flow has finished (the button is back, or the sheet is gone), the automatic second try included
     async function tryOnce(p) {
-      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(900);
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(300);
+      await p.waitForFunction(() => { const y = document.querySelector("dialog.mb-sheet[open] [data-act=acct-yes]"); return !y || !y.disabled; }, null, { timeout: 8000 }).catch(() => {}); await sleep(300);
       return { text: ((await p.textContent("dialog.mb-sheet[open] .mb-err").catch(() => "")) || "").trim(), shown: await p.locator("dialog.mb-sheet[open] .mb-err").isVisible().catch(() => false),
         enabled: await p.locator("dialog.mb-sheet[open] [data-act=acct-yes]").isEnabled().catch(() => false), label: ((await p.textContent("dialog.mb-sheet[open] [data-act=acct-yes]").catch(() => "")) || "").trim() };
     }
@@ -1213,22 +1215,28 @@ const dbRules = { weight_log: (row, op) => {
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
         localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
       await openSheet(p, "settings"); await confirm(p);
+      // every answer here is a 5xx or no answer while online, so the page tries once more by itself: each tap sends two
+      // requests, and the second answer is the one the copy describes (files removed by both tries are added up)
       const steps = [
-        [{ status: 502, body: { error: "wipe_failed", removed: 0 } }, COPY.nothing, "wipe_failed, nothing removed"],
-        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.nothing, "delete_failed, nothing removed"],
-        [{ abort: true }, COPY.offline, "no answer (offline)"],
-        [{ status: 502, body: { error: "wipe_failed", removed: 3 } }, COPY.somePhotos, "wipe_failed after removing 3 files"],
-        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.photosOnly, "delete_failed, with 3 files removed by the try before"],
-        [{ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, COPY.signIn, "auth_delete_failed"],
+        [[{ status: 502, body: { error: "wipe_failed", removed: 0 } }, { status: 502, body: { error: "wipe_failed", removed: 0 } }], COPY.nothing, "wipe_failed twice, nothing removed"],
+        [[{ status: 502, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } }], COPY.nothing, "delete_failed twice, nothing removed"],
+        [[{ abort: true }, { abort: true }], COPY.offline, "no answer twice (connection lost)"],
+        [[{ status: 502, body: { error: "wipe_failed", removed: 1 } }, { status: 502, body: { error: "wipe_failed", removed: 2 } }], COPY.somePhotos, "wipe_failed after removing 1, then 2 files"],
+        [[{ status: 502, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } }], COPY.photosOnly, "delete_failed, with 3 files removed by the taps before"],
+        [[{ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 502, body: { error: "auth_delete_failed", removed: 0 } }], COPY.signIn, "auth_delete_failed"],
       ];
-      for (const [answer, want, what] of steps) {
-        m.api.plan.push(answer);
+      for (const [answers, want, what] of steps) {
+        const sent0 = m.api.log.length;
+        m.api.plan.push(...answers);
         const r = await tryOnce(p);
-        ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account", what + ": '" + r.text + "', the button is back");
+        ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account" && m.api.log.length - sent0 === 2 && !m.api.plan.length, what + ": '" + r.text + "', the button is back (" + (m.api.log.length - sent0) + " requests)");
       }
       const rep = await reports(p);
-      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:network:0", "account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:auth_delete_failed:502"]),
-        "every failure calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:0", "account_delete:network:0",
+        "account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:502", "account_delete:auth_delete_failed:502"]),
+        "every failure, the first try's included, calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(rep.every((x) => JSON.stringify(Object.keys(x[1]).sort()) === '["stage","status"]' && typeof x[1].stage === "string" && typeof x[1].status === "number") && !JSON.stringify(rep).includes(m.sb.uid) && !/@|Bearer|ey[A-Za-z0-9_-]{10}/.test(JSON.stringify(rep)),
+        "the reports carry the stage and status only: no account id, email or token");
       ok(m.db.weight_log.length > 0 && !m.sb.deleted.has(m.sb.uid) && (await tokenKeys(p)).length === 1, "after the failures nothing local or remote was cleared (still signed in, rows still there)");
       // the real endpoint now: the account and its rows go, the page lands on the home page with the toast
       const before = m.api.log.length;
@@ -1251,7 +1259,7 @@ const dbRules = { weight_log: (row, op) => {
       // after "couldn't finish closing your sign-in" the account is already gone: the next try's 401 means done
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await openSheet(p, "settings"); await confirm(p);
-      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } });
+      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 502, body: { error: "auth_delete_failed", removed: 0 } });   // the automatic second try too
       const r = await tryOnce(p);
       ok(r.text === COPY.signIn, "auth_delete_failed: the sign-in copy");
       m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
@@ -1260,12 +1268,85 @@ const dbRules = { weight_log: (row, op) => {
       await m.ctx.close();
     }
     {
-      // a plain 401 without the earlier sign-in failure is a failure (nothing removed), not a success
+      // the same within one tap: auth_delete_failed, then the automatic second try answers 401 (a server without the
+      // local token check): the account is gone, so that is finished too
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 401, body: { error: "unauthorized" } });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(700);
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0 && !m.api.plan.length, "auth_delete_failed then 401 on the automatic second try: finished, signed out, home page");
+      await m.ctx.close();
+    }
+    {
+      // a plain 401 without the earlier sign-in failure is a failure (nothing removed), not a success, and is never
+      // tried again by itself; nor is any other 4xx, even one that isn't JSON
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      let sent0 = m.api.log.length;
       m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
       const r = await tryOnce(p);
       ok(r.text === COPY.nothing && new URL(p.url()).pathname === "/profile/" && (await tokenKeys(p)).length === 1, "401 on a first try: 'Nothing was removed', still here and signed in");
+      ok(m.api.log.length - sent0 === 1, "a 401 is not tried again automatically (" + (m.api.log.length - sent0) + " request)");
+      sent0 = m.api.log.length;
+      m.api.plan.push({ status: 403, text: "<html><body>Forbidden</body></html>", contentType: "text/html" });
+      const r2 = await tryOnce(p);
+      ok(r2.text === COPY.nothing && m.api.log.length - sent0 === 1 && !m.sb.deleted.has(m.sb.uid), "a 403 HTML page: 'Nothing was removed', not tried again (" + (m.api.log.length - sent0) + " request)");
+      await m.ctx.close();
+    }
+    {
+      // the first answer is a gateway's HTML timeout page (504): the page tries once more by itself, the server says
+      // it's done (already:true, the first try had finished the job), and the deletion completes with the usual toast
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; const seen = [];
+      await m.ctx.exposeFunction("__repNode", (n, d) => { seen.push([n, d]); });
+      await m.ctx.addInitScript(() => { window.BMReport = (n, d) => window.__repNode(n, d); });
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ status: 504, text: "<!doctype html><html><body>An error occurred with your deployment. FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" },
+        { status: 200, body: { deleted: true, removed: 0, already: true } });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+      await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+      ok(new URL(p.url()).pathname === "/" && m.api.log.length - sent0 === 2 && m.api.log[sent0].status === 504 && m.api.log[sent0 + 1].status === 200, "504 HTML, then {deleted:true}: two requests, then the home page (" + m.api.log.slice(sent0).map((x) => x.status).join(",") + ")");
+      ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast, and signed out");
+      ok(JSON.stringify(seen) === '[["account_delete",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
+      await m.ctx.close();
+    }
+    {
+      // the same against the real endpoint: the first try really deletes the account but the page gets a gateway's 504
+      // page; the automatic second try carries a session token (HS256 here) whose account is gone, Auth answers
+      // user_not_found, and the server says already:true, so the page finishes (never 'Nothing was removed')
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ run: true, status: 504, text: "<!doctype html><html><body>FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+      await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+      const sent = m.api.log.slice(sent0), second = (() => { try { return JSON.parse(sent[1].body); } catch { return {}; } })();
+      ok(m.sb.deleted.has(m.sb.uid) && sent.length === 2 && sent[0].status === 504 && sent[1].status === 200 && second.already === true, "real endpoint, first answer lost (504 HTML) after the work was done: the second try answers 200 already:true (" + sent.map((x) => x.status + " " + x.body.slice(0, 60)).join(" | ") + ")");
+      ok(new URL(p.url()).pathname === "/" && /Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast on the home page, signed out (not 'Nothing was removed')");
+      await m.ctx.close();
+    }
+    {
+      // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
+      // offline copy shows (Playwright still routes requests while offline, so the one try is scripted to get no answer)
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; await report(m.ctx);
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ abort: true }, { status: 200, body: { deleted: true, removed: 0 } });   // the second answer must never be asked for
+      await m.ctx.setOffline(true);
+      const r = await tryOnce(p);
+      const rep = await reports(p);
+      await m.ctx.setOffline(false);
+      ok(r.text === COPY.offline && r.enabled && m.api.log.length - sent0 === 1 && m.api.plan.length === 1 && JSON.stringify(rep.map((x) => x[1].stage)) === '["network"]', "offline: the offline copy, one request, no second try (" + JSON.stringify(rep.map((x) => x[1])) + ", " + (m.api.log.length - sent0) + " request)");
+      await m.ctx.close();
+    }
+    {
+      // window.BMReport throwing never breaks the flow: the copy still shows and the page has no errors
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await m.ctx.addInitScript(() => { window.BMReport = () => { throw new Error("monitor down"); }; });
+      await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 503, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } });
+      const r = await tryOnce(p);
+      ok(r.text === COPY.nothing && r.enabled && !m.errors.length, "a BMReport that throws: the copy still shows, no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
 
@@ -1308,8 +1389,11 @@ const dbRules = { weight_log: (row, op) => {
       ok(o1.join(",") === "habits,one,two" && calls.length === 0 && (await tokenKeys(p)).length === 1 && await p.locator(".mb-btn[data-act=out]").isEnabled() && new URL(p.url()).pathname === "/profile/",
         "a before-sign-out hook that cancels: hooks ran in order (" + o1.join(",") + "), still signed in, no sign-out request, the button is back");
       await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
-      await p.evaluate(() => { window.__order = []; window.BMHabitsBeforeSignOut = () => { __order.push("habits"); }; BMAuth.beforeSignOut(() => { __order.push("one"); }); });
+      await p.evaluate(() => { const rec = (x) => { const o = JSON.parse(sessionStorage.getItem("__order") || "[]"); o.push(x); sessionStorage.setItem("__order", JSON.stringify(o)); };
+        sessionStorage.removeItem("__order"); window.BMHabitsBeforeSignOut = () => { rec("habits"); }; BMAuth.beforeSignOut(() => { rec("one"); }); BMAuth.beforeSignOut(() => new Promise((r) => setTimeout(() => { rec("two"); r(); }, 50))); });
       await p.click(".mb-btn[data-act=out]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(800);
+      const o2 = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__order") || "[]"));
+      ok(o2.join(",") === "habits,one,two", "Sign out: Habits' hook ran first, then the registered hooks in the order they were added (" + o2.join(",") + ")");
       ok(calls.length === 1 && /scope=local/.test(calls[0]), "Sign out: one sign-out request for this device only (" + (calls[0] || "none").replace(/^.*\/auth/, "/auth") + ")");
       const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage) }));
       ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.resume$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "after sign-out: no session, Habits keys or resume note left (" + left.keys.join(",") + ")");
@@ -1344,17 +1428,19 @@ const dbRules = { weight_log: (row, op) => {
     // e) Download my data: every row of every table, past 1,000 per table, as one JSON file
     {
       const many = () => { const s = SEEDS.established(); s.saved_results = []; for (let i = 0; i < 1500; i++) s.saved_results.push(Object.assign(R.tdee(i % 300), { id: "r-" + String(i).padStart(5, "0"), calculated_at: new Date(Date.now() - i * 3600000).toISOString() }));
-        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() }); return s; };
+        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() });
+        s.health_consents = [{ user_id: "U", version: 1, agreed_at: "2026-12-01T10:00:00.000Z" }]; return s; };
       const m = await member(b, { seed: many, tester: true, maxRows: 1000, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
-      const row = p.locator("[data-act=export]"); const box = await row.boundingBox().catch(() => null);
-      ok((await row.textContent()).trim() === "Download my data" && box && box.height >= 48, "Privacy & support: 'Download my data', " + (box ? Math.round(box.height) : 0) + "px tall");
+      const row = p.locator("[data-act=export]"); const box = await require("./lib/hitbox").hitbox(p, "[data-act=export]").catch(() => null);
+      ok((await row.textContent()).trim() === "Download my data" && box && box.h >= 48 && box.w >= 48, "Privacy & support: 'Download my data', hit box " + (box ? Math.round(box.w) + "x" + Math.round(box.h) : "none") + " (at least 48x48)");
       const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), row.click()]);
       const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
       ok(dl && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), "the file is bodymath-data-<date>.json (" + (dl && dl.suggestedFilename()) + ")");
       ok((file.saved_results || []).length === 1500 && new Set(file.saved_results.map((x) => x.id)).size === 1500, "all 1,500 saved results are in it (" + (file.saved_results || []).length + ")");
       ok((file.weight_log || []).length === 1200 && file.weight_log.some((w) => w.note === "after holiday" && w.tags[0] === "travel"), "all 1,200 weigh-ins, with notes and tags (" + (file.weight_log || []).length + ")");
       ok(file.format === "bodymath-export-1" && file.profile && file.profile.user_id === m.sb.uid && file.account && file.account.email === "member@example.com", "it has the profile and the account (email)");
+      ok(Array.isArray(file.health_consents) && file.health_consents.length === 1 && file.health_consents[0].agreed_at === "2026-12-01T10:00:00.000Z", "the seeded health consent record is in it (" + JSON.stringify(file.health_consents) + ")");
       ok(Array.isArray(file.body_measurements) && Array.isArray(file.progress_photos) && Array.isArray(file.habits) && Array.isArray(file.habit_entries), "with Photos and Habits on: measurements, photo details, habits and check-ins are in it");
       const reads = m.log.filter((x) => x.m === "GET" && (x.path === "/rest/v1/saved_results" || x.path === "/rest/v1/weight_log") && /limit=1000/.test(x.q));
       ok(reads.length >= 4, "read in pages of 1,000 (" + reads.length + " page reads)");
@@ -1384,6 +1470,18 @@ const dbRules = { weight_log: (row, op) => {
       await p.click("[data-act=export]"); const tab = await popup; await sleep(800);
       ok((await p.textContent("#pf-export-status")).trim() === "Open this page in Safari or Chrome to download your data." && !downloaded && !!tab, "Instagram's browser: the file opens in a tab, the page says to open it in Safari or Chrome");
       ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // in-app browsers that can share files: the JSON goes to the share sheet (navigator.share({files})), no tab opens
+      const m = await member(b, { seed: "established", reduced: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0" }); const p = m.page;
+      await m.ctx.addInitScript(() => { window.__shared = []; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { window.__shared.push(d.files.map((f) => f.name + ":" + f.type + ":" + f.size)); return Promise.resolve(); }; });
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      let tabs = 0; m.ctx.on("page", () => { tabs++; }); let downloaded = false; p.on("download", () => { downloaded = true; });
+      await p.click("[data-act=export]"); await sleep(1500);
+      const shared = await p.evaluate(() => window.__shared);
+      ok(shared.length === 1 && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json:application\/json:\d+$/.test(shared[0][0]) && !tabs && !downloaded, "Instagram's browser with file sharing: the JSON goes to navigator.share, no tab, no download (" + JSON.stringify(shared) + ")");
+      ok(!m.errors.length, "in-app share export: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
     {
@@ -1451,6 +1549,312 @@ const dbRules = { weight_log: (row, op) => {
     await m.ctx.close();
   }
 
+
+  console.log("12. Stored text is shown as text, never as markup (P8)");
+  {
+    // the same markup in every free-text field a member can store: the name, a result value, an input and a weigh-in note
+    const X = "<img src=x onerror=window.__x=1>";
+    const seed = () => {
+      const s = SEEDS.established();
+      s.profiles[0].display_name = X;
+      const t = R.tdee(1); t.id = "r-xss-tdee"; t.results.r_tdee = X; t.inputs.weight = X;
+      const pr = R.protein(1); pr.id = "r-xss-pro"; pr.inputs.weight = X;
+      s.saved_results = [t, pr].concat(s.saved_results);
+      s.weight_log[s.weight_log.length - 1].note = X;
+      return s;
+    };
+    const m = await member(b, { seed, reduced: true }); const p = m.page;
+    await p.addInitScript(() => { window.__x = undefined; });
+    const state = () => p.evaluate((x) => ({ fired: window.__x !== undefined, img: !!document.querySelector('img[src="x"], img[onerror]'),
+      text: document.body.innerText.includes(x) }), X);
+    const seen = {};
+    const check = async (label, mustShow) => {
+      await sleep(300);
+      const st = await state();
+      seen[label] = st.text;
+      ok(!st.fired && !st.img && (!mustShow || st.text), label + ": no element made from stored text, nothing ran" + (mustShow ? ", the text is shown as typed" : "")
+        + (st.fired || st.img || (mustShow && !st.text) ? " (fired " + st.fired + ", img " + st.img + ", text " + st.text + ")" : ""));
+    };
+    await p.goto(m.BASE + "/profile/"); await sleep(2600);
+    await check("/profile/ (the name)", true);
+    // every history sheet on the home view (stats and goals)
+    const hist = await p.locator("[data-hist]").evaluateAll((els) => els.map((e) => e.getAttribute("data-hist")));
+    for (const h of hist) {
+      await p.click(`[data-hist="${h}"]`).catch(() => {}); await sleep(500);
+      await check("/profile/ history sheet " + h, false);
+      await p.keyboard.press("Escape"); await sleep(300);
+    }
+    ok(hist.length > 0, "the home view has history sheets to open (" + hist.join(", ") + ")");
+    for (const v of ["goals", "results", "settings", "privacy"]) {
+      await p.goto(m.BASE + "/profile/?view=" + v); await sleep(2200);
+      await check("/profile/?view=" + v, false);
+    }
+    // the result sheets on the History list, including the two carrying the markup
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2200);
+    const res = await p.locator(".mb-row[data-res]").evaluateAll((els) => els.map((e) => e.getAttribute("data-res")));
+    let shownInSheet = false;
+    for (const id of res) {
+      await p.click(`.mb-row[data-res="${id}"]`); await sleep(500);
+      await check("result sheet " + id, false);
+      if (/xss/.test(id) && seen["result sheet " + id]) shownInSheet = true;
+      await p.keyboard.press("Escape"); await sleep(300);
+    }
+    ok(res.includes("r-xss-tdee") && res.includes("r-xss-pro") && shownInSheet, "the result sheets with markup in a value or an input open and show it as text");
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2200);
+    const nameField = await p.inputValue("#pf-name").catch(() => null);
+    await check("/profile/character/", false);
+    ok(nameField === X, "the name field holds the stored name as plain text" + (nameField !== X ? " (" + nameField + ")" : ""));
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await check("/trending-weight-tracker/", false);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await check("/trending-weight-tracker/?view=logbook (the note)", true);
+    ok(!m.errors.length, "markup in stored fields: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  console.log("13. Settings and sign-out (P6): this device only, honest results, analytics reset, units, email, legal rows, sizes");
+  {
+    const { targets48 } = require("./lib/hitbox");
+    const KEY = "sb-bmreview-auth-token";
+    const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
+    const phKeys = (p) => p.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Object.keys(s)).filter((k) => /^ph_/.test(k)));
+    const logouts = (p) => { const out = []; p.on("request", (r) => { if (/\/auth\/v1\/logout/.test(r.url())) out.push(r.url()); }); return out; };
+    const toastText = (p) => p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.classList.contains("on") ? t.textContent : ""; });
+    // a) Settings, no connection at sign-out: the session still leaves this browser, the page goes home signed out and
+    //    says so there (the message is carried over the page change). Analytics never loads on Settings (D21-A).
+    {
+      const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = logouts(p);
+      await p.addInitScript(() => {
+        if (/^\/profile/.test(location.pathname)) { let v; Object.defineProperty(window, "posthog", { configurable: true, get: () => v, set: (x) => { v = x; sessionStorage.setItem("__phSeen", location.pathname); } }); }
+        if (!sessionStorage.getItem("__hk")) { sessionStorage.setItem("__hk", "1"); localStorage.setItem("bm.habits.draft", "{}"); sessionStorage.setItem("bm.habitsOk.x", "1"); }
+      });
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.route("**/auth/v1/logout**", (r) => r.abort("internetdisconnected"));
+      const before = await p.evaluate(() => typeof window.posthog);
+      await p.click(".mb-btn[data-act=out]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(700);
+      const toast = await toastText(p);
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0, "Settings sign-out offline: on / with no session token left (" + p.url() + ")");
+      ok(toast === "Signed out on this device.", "Settings sign-out: the message is shown after the page change ('" + toast + "')");
+      ok(await p.evaluate(() => !!window.BMAuth && !BMAuth.user()) && (await p.locator(".bm-acct.in").count()) === 0, "Settings sign-out: home is in the signed-out state");
+      ok(calls.length === 1 && /scope=local/.test(calls[0]), "Settings sign-out: one request, this device only (" + (calls[0] || "none").replace(/^.*\/auth/, "/auth") + ")");
+      const hk = await p.evaluate(() => ({ l: Object.keys(localStorage).filter((k) => /^bm\.habits/.test(k)), s: Object.keys(sessionStorage).filter((k) => /^bm\.habitsOk\./.test(k)) }));
+      ok(!hk.l.length && !hk.s.length, "Settings sign-out: no Habits keys left (" + hk.l.concat(hk.s).join(",") + ")");
+      ok(before === "undefined" && !(await p.evaluate(() => sessionStorage.getItem("__phSeen"))) && !(await phKeys(p)).length, "Settings (D21-A): no analytics on the page at any point, and no ph_ keys after sign-out");
+      ok(!m.errors.length, "Settings sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // b) Settings: the session can't be removed from this browser: no false 'signed out', the button comes back
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.route("**/auth/v1/logout**", (r) => r.abort("internetdisconnected"));
+      await p.evaluate((k) => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function (x) { if (x === k) return; return rm.call(this, x); }; }, KEY);
+      await p.click(".mb-btn[data-act=out]"); await sleep(1500);
+      const toast = await toastText(p);
+      ok(new URL(p.url()).pathname === "/profile/" && toast === "Couldn't sign out. Try again." && await p.locator(".mb-btn[data-act=out]").isEnabled(),
+        "Settings: when the session stays in this browser, it says so ('" + toast + "') and Sign out works again");
+      const still = await p.evaluate((k) => ({ token: !!localStorage.getItem(k), carried: sessionStorage.getItem("bm.toast"), view: !!document.querySelector(".mb-btn[data-act=out]") }), KEY);
+      ok(still.token && still.view && !still.carried, "Settings: the session is still here and nothing claims success (Settings stays, no carried message) " + JSON.stringify(still));
+      await m.ctx.close();
+    }
+    // c) the header account menu on a calculator, where analytics loads: one reset(), the message in place, no ph_ keys
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; const calls = logouts(p);
+      await p.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__phReset=0;window.posthog={init(){},register(){},capture(){},reset(){window.__phReset++},get_distinct_id(){return 'anon'}};" }));
+      await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(2600);
+      const loaded = await p.evaluate(() => typeof window.__phReset === "number");
+      // a hook that cancels: nothing happens (no request, no message, still signed in)
+      await p.evaluate(() => { window.__cancel = true; BMAuth.beforeSignOut(() => (window.__cancel ? { cancel: true } : null)); });
+      await p.click(".bm-acct-btn"); await sleep(300); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1000);
+      ok(calls.length === 0 && (await tokenKeys(p)).length === 1 && (await toastText(p)) === "" && await p.evaluate(() => window.__phReset === 0),
+        "menu: a cancelling hook leaves the session, sends nothing and shows no message");
+      await p.evaluate(() => { window.__cancel = false; });
+      await p.click(".bm-acct-btn"); await sleep(300); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1200);
+      const toast = await toastText(p);
+      ok(loaded && await p.evaluate(() => window.__phReset) === 1, "menu sign-out on a calculator: analytics identity reset once (" + (await p.evaluate(() => window.__phReset)) + ")");
+      ok(toast === "Signed out on this device." && (await tokenKeys(p)).length === 0 && new URL(p.url()).pathname === "/calorie-calculator-tdee/", "menu sign-out: '" + toast + "' in place, no session left");
+      ok(calls.length === 1 && /scope=local/.test(calls[0]) && !(await phKeys(p)).length, "menu sign-out: this device only, no ph_ storage keys");
+      ok(!m.errors.length, "menu sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // d) the units switch: disabled while saving, focus stays, an honest revert when the save fails
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      m.setSlow(1200); m.setFail({ "profiles:POST": 1, "profiles:PATCH": 1 });
+      await p.focus("[data-unit=kg]"); await p.keyboard.press("Enter"); await sleep(250);
+      const mid = await p.evaluate(() => ({ dis: [...document.querySelectorAll("[data-unit]")].map((x) => x.getAttribute("aria-disabled")), kg: document.querySelector("[data-unit=kg]").getAttribute("aria-pressed") }));
+      await p.evaluate(() => document.querySelector("[data-unit=lb]").click());   // a second tap while saving (focus stays on kg)
+      await sleep(1800); m.setSlow(0);
+      const after = await p.evaluate(() => ({ lb: document.querySelector("[data-unit=lb]").getAttribute("aria-pressed"), kg: document.querySelector("[data-unit=kg]").getAttribute("aria-pressed"), act: document.activeElement && document.activeElement.dataset.unit, dis: [...document.querySelectorAll("[data-unit]")].map((x) => x.getAttribute("aria-disabled")) }));
+      ok(mid.dis.join() === "true,true" && mid.kg === "true", "units: both buttons disabled while saving (" + mid.dis.join() + ")");
+      ok(after.lb === "true" && after.kg === "false", "units: a failed save goes back to lb (lb " + after.lb + ", kg " + after.kg + ")");
+      ok((await toastText(p)) === "Couldn't change units. Check your connection and try again.", "units: the failure message ('" + (await toastText(p)) + "')");
+      ok(after.act === "kg" && after.dis.every((x) => x !== "true"), "units: focus stays on the units button (" + after.act + ") and the switch works again");
+      const posts = m.log.filter((x) => x.path === "/rest/v1/profiles" && (x.m === "POST" || x.m === "PATCH")).length;
+      ok(posts === 1, "units: a tap while saving sends nothing more (" + posts + " write)");
+      await p.keyboard.press("Enter"); await sleep(900);
+      ok(await p.getAttribute("[data-unit=kg]", "aria-pressed") === "true" && m.db.profiles[0].preferred_unit === "kg" && /Weights will show in kg/.test(await toastText(p)), "units: trying again saves kg");
+      ok(!m.errors.length, "units: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // e) who is signed in, as text (an address with markup in it stays text)
+    for (const [prov, how] of [["google", "Signed in with Google"], ["email", "Signed in with email"]]) {
+      const m = await member(b, { seed: "established", reduced: true, provider: prov, email: "<b>x</b>@example.com" }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const t = await p.evaluate(() => { const e = document.querySelector("#pf-signedin"); return e ? { text: e.textContent, b: e.querySelectorAll("b").length } : null; });
+      ok(t && t.text === how + " \u00b7 <b>x</b>@example.com" && t.b === 0, "Settings shows '" + how + " · <email>' as text (" + (t && t.text) + ")");
+      await m.ctx.close();
+    }
+    // f) 48px targets on Settings and Privacy & support; the legal rows link the agreed pages, which exist
+    for (const w of [390, 1280]) {
+      const m = await member(b, { seed: "established", reduced: true, width: w, dpr: 1 }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const v = await targets48(p, "#profile", { inlineExpected: [".mb-foot a"] });
+      ok(!v.small.length, w + "px Privacy & support: every row at least 48x48 " + v.small.join("; "));
+      if (w === 390) {
+        const L = await p.evaluate(() => ({ want: [BMLegal.PRIVACY_URL, BMLegal.HEALTH_DATA_URL, BMLegal.TERMS_URL], got: [...document.querySelectorAll("#profile a[data-legal]")].map((a) => a.getAttribute("href")) }));
+        ok(L.got.join() === L.want.join() && L.want.join() === "/privacy/,/consumer-health-data/,/terms/", "Privacy & support links exactly the legal pages from BMLegal (" + L.got.join(", ") + ")");
+        const codes = []; for (const u of L.got) codes.push((await p.request.get(m.BASE + u)).status());
+        ok(codes.length === 3 && codes.every((c) => c === 200), "each legal page answers 200 (" + codes.join(",") + ")");
+        const rows = await p.$$eval("#profile .mb-list .mb-row", (els) => els.map((e) => e.textContent.trim()));
+        ok(rows.indexOf("Download my data") >= 0 && rows.indexOf("Privacy policy") > rows.indexOf("Download my data"), "the legal rows sit with Download my data (" + rows.join(" | ") + ")");
+        const copy = await p.textContent("#profile .mb-card");
+        ok(/saved results/i.test(copy) && /weigh-ins with their notes and tags/i.test(copy) && /goals/i.test(copy) && /name and character/i.test(copy), "Privacy & support lists what the account keeps (results, weigh-ins with notes and tags, goals, name and character)");
+      }
+      ok(!m.errors.length, w + "px: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // g) 'Download all photos' (the photo zip on /progress-photos/) sits right after Download my data, only when Photos
+    //    is on: the test site (staging, BMAuth.photos true) has it; the live site with accounts on and Photos off doesn't
+    for (const [what, opt, want] of [["test site, Photos on", {}, true], ["live site, accounts on, Photos off", { live: true }, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const r = await p.evaluate(() => {
+        const rows = [...document.querySelectorAll("#profile .mb-list .mb-row")];
+        const i = rows.findIndex((e) => e.textContent.trim() === "Download all photos");
+        const d = rows.findIndex((e) => e.textContent.trim() === "Download my data");
+        return { photos: !!(window.BMAuth && BMAuth.photos), i, d, href: i >= 0 ? rows[i].getAttribute("href") : null, n: document.querySelectorAll("#profile .mb-row").length };
+      });
+      ok(r.photos === want && r.d >= 0 && (want ? r.i === r.d + 1 && r.href === "/progress-photos/#pp-zip" : r.i === -1),
+        "Privacy & support, " + what + ": 'Download all photos' " + (want ? "right after Download my data, linking /progress-photos/#pp-zip" : "is not shown") + " " + JSON.stringify(r));
+      ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+  }
+
+  console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
+  {
+    // two clothing items for Tiny, so the clothing slots are real radio groups
+    const items = "window.BM_CHARACTER_ITEMS=[{id:'cap-red',slot:'hat',name:'Red cap',art:{tiny:{x:6,y:0,rows:['..OOOO..'],colors:{}}}},{id:'tee-blue',slot:'top',name:'Blue tee',art:{tiny:{x:6,y:12,rows:['OOOO'],colors:{}}}}];";
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await m.ctx.route("**/assets/js/character-items.js", (r) => r.fulfill({ contentType: "application/javascript", body: items }));
+    const act = () => p.evaluate(() => { const e = document.activeElement; return e === document.body ? "BODY" : e.tagName + JSON.stringify(Object.assign({}, e.dataset)) + (e.id ? "#" + e.id : ""); });
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    ok((await p.title()) === "Edit profile | Bodymath.io", "the page title is 'Edit profile | Bodymath.io'");
+    await p.focus("#pf-name"); await p.keyboard.press("Tab");
+    let a = await act();
+    ok(/"char":"tiny"/.test(a) && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "true", "Tab into the Character group lands on the checked character (" + a + ")");
+    const stops = await p.$$eval(".pf-picks [role=radio]", (els) => els.map((e) => e.tabIndex));
+    ok(stops.filter((t) => t === 0).length === 1, "the Character group is one tab stop (" + stops.join(",") + ")");
+    const canvases = await p.$$eval("#pf-avatar canvas", (c) => c.length);
+    await p.keyboard.press("ArrowRight"); await sleep(300);
+    a = await act();
+    ok(/"char":"kiki"/.test(a) && (await p.getAttribute("[data-char=kiki]", "aria-checked")) === "true" && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "false", "ArrowRight chooses the next character; focus stays on it (" + a + ")");
+    await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); await sleep(300);
+    a = await act(); ok(/"char":"oobi"/.test(a) && (await p.getAttribute("[data-char=oobi]", "aria-checked")) === "true", "ArrowLeft wraps from the first to the last (" + a + ")");
+    await p.keyboard.press("Home"); await sleep(300);
+    a = await act(); ok(/"char":"tiny"/.test(a), "Home goes to the first character (" + a + ")");
+    // a colour chip: Enter chooses it in place; focus stays and the name field is untouched
+    await p.fill("#pf-name", "Draft name");
+    const chip = p.locator(".pf-chips[role=radiogroup]").first().locator("[role=radio][aria-checked=false]").first();
+    const val = await chip.getAttribute("data-val"), opt = await chip.getAttribute("data-opt");
+    await p.evaluate(() => { document.querySelector("#pf-name").dataset.mark = "same"; });
+    await chip.focus(); await p.keyboard.press("Enter"); await sleep(250);
+    a = await act();
+    ok(a.indexOf('"opt":"' + opt + '"') > -1 && a.indexOf('"val":"' + val + '"') > -1 && (await p.getAttribute(`[data-opt="${opt}"][data-val="${val}"]`, "aria-checked")) === "true", "Enter on a colour chip chooses it and focus stays on it (" + a + ")");
+    ok((await p.evaluate(() => document.querySelector("#pf-name").dataset.mark)) === "same" && (await p.inputValue("#pf-name")) === "Draft name", "a colour choice updates in place: the name field is the same element, its value kept");
+    ok(canvases >= 1 && (await p.$$eval("#pf-avatar canvas", (c) => c.length)) === canvases, "the character is redrawn in its own box (no full-page redraw)");
+    const groups = await p.$$eval("[role=radiogroup]", (gs) => gs.map((g) => g.getAttribute("aria-label") || (document.getElementById(g.getAttribute("aria-labelledby")) || {}).textContent || ""));
+    ok(groups.includes("Character") && groups.includes("Hat") && groups.includes("Top") && groups.every(Boolean), "every group is a named radio group (" + groups.join(", ") + ")");
+    ok(await p.getByRole("radiogroup", { name: "Hat" }).count() === 1 && await p.getByRole("radiogroup", { name: "Hat" }).getByRole("radio").count() === 2, "the Hat slot is a radio group named 'Hat' (None, Red cap)");
+    await p.focus("[data-slot=hat][data-val='']"); await p.keyboard.press("ArrowRight"); await sleep(250);
+    a = await act(); ok(/"slot":"hat","val":"cap-red"/.test(a) && (await p.getAttribute("[data-slot=hat][data-val=cap-red]", "aria-checked")) === "true", "ArrowRight in the Hat slot chooses Red cap (" + a + ")");
+    ok(!m.errors.length, "keyboard: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  for (const width of [390, 360]) {
+    const { targets48 } = require("./lib/hitbox");
+    const PT = require("./lib/pending").pendingTracker(ok);   // controls waiting on approval A3b / A3c, with a stale check
+    const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    const r = PT.note(await targets48(p, ":is(#profile, .site-header)", { pending: PT.list }));
+    ok(r.boxes.length > 5 && !r.small.length, width + " character: every control is at least 48px (" + r.boxes.length + (r.pendingSmall.length ? "; pending: " + r.pendingSmall.join(" | ") : "") + ")" + (r.small.length ? " small: " + r.small.join(" | ") : ""));
+    ok(!r.overlaps.length, width + " character: no two hit boxes overlap" + (r.overlaps.length ? " " + r.overlaps.map((x) => x.join(" / ")).join(" | ") : ""));
+    PT.stale(width + " character");
+    await m.ctx.close();
+  }
+  {
+    // the leave guard on every in-site exit, then none after Save
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Unsaved");
+    ok(/Unsaved changes/.test(await p.textContent(".pf-dirty")), "a change shows 'Unsaved changes' next to Save");
+    for (const [label, sel] of [["Back", ".site-header .mb-back"], ["Settings gear", ".site-header .mb-gear"], ["a tab", ".mb-tab:has-text('Weight')"], ["the wordmark", ".site-header .brand-mark"]]) {
+      await p.click(sel); await sleep(300);
+      const t = await p.locator("dialog.mb-sheet[open] h2").textContent().catch(() => "");
+      ok(t === "Discard your changes?" && /\/profile\/character\/$/.test(p.url()), label + ": opens 'Discard your changes?' and stays (" + t + ")");
+      await p.click("dialog.mb-sheet[open] [data-act=leave-keep]"); await sleep(300);
+      ok((await p.inputValue("#pf-name")) === "Unsaved" && !(await p.locator("dialog.mb-sheet[open]").count()), label + ": Keep editing keeps the value");
+    }
+    await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "Unsaved", "saved");
+    ok((await p.textContent(".bm-toast").catch(() => "")).trim() === "Profile saved.", "a name-only save says 'Profile saved.'");
+    ok(!(await p.textContent(".pf-dirty")).trim(), "after Save: no 'Unsaved changes'");
+    await p.click(".site-header .mb-back"); await sleep(1200);
+    ok(/\/profile\/$/.test(p.url()) && !(await p.locator("dialog.mb-sheet[open]").count()), "after Save: Back leaves without asking (" + p.url() + ")");
+    // Discard in the sheet: leaves, and the draft is gone
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Throw away");
+    await p.click(".mb-tab:has-text('Weight')"); await sleep(300);
+    await p.click("dialog.mb-sheet[open] [data-act=leave-discard]"); await sleep(1600);
+    const left = await p.evaluate(() => Object.keys(sessionStorage).filter((k) => k.indexOf("bm.charDraft.") === 0));
+    ok(/trending-weight-tracker/.test(p.url()) && !left.length && m.db.profiles[0].display_name === "Unsaved", "Discard: goes to the tab, drops the draft, saves nothing");
+    ok(!m.errors.length, "leave guard: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // the draft survives leaving the site and coming back; Discard brings back the saved name
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    p.on("dialog", (d) => d.accept().catch(() => {}));      // beforeunload (best effort) may ask; the draft is what keeps the edit
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await p.fill("#pf-name", "Draft kept"); await p.click("[data-char=kiki]"); await sleep(300);
+    await p.goto(m.BASE + "/"); await sleep(1200);
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    ok((await p.inputValue("#pf-name")) === "Draft kept" && (await p.getAttribute("[data-char=kiki]", "aria-checked")) === "true", "back on the page: the name and character draft are restored");
+    ok(/Unsaved changes restored\./.test(await p.textContent(".pf-restore").catch(() => "")), "it says 'Unsaved changes restored.'");
+    await p.click(".pf-restore [data-act=discard]"); await sleep(400);
+    ok((await p.inputValue("#pf-name")) === "Alex" && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "true" && !(await p.locator(".pf-restore").count()), "Discard brings back the saved name and character");
+    ok((await p.evaluate(() => document.activeElement && document.activeElement !== document.body)), "after Discard, focus is not lost");
+    ok(!(await p.evaluate(() => Object.keys(sessionStorage).some((k) => k.indexOf("bm.charDraft.") === 0))), "Discard clears the draft");
+    ok(!m.errors.length, "draft: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+  {
+    // name rules on the client: NFC, no control or direction characters, nothing left means no name
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    const setName = (v) => p.evaluate((x) => { const f = document.querySelector("#pf-name"); f.value = x; f.dispatchEvent(new Event("input", { bubbles: true })); }, v);
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    await setName("\u202Eevil\u0007"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "evil", "'\\u202Eevil\\u0007' saves 'evil' (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await setName("\u202E\u0007"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === null, "'\\u202E\\u0007' saves no name (null) (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await setName("Jose\u0301 \uD83D\uDCAA"); await p.click("[data-act=save]"); await sleep(900);
+    ok(m.db.profiles[0].display_name === "Jos\u00e9 \uD83D\uDCAA", "accents are stored composed (NFC), emoji kept (" + JSON.stringify(m.db.profiles[0].display_name) + ")");
+    await p.goto(m.BASE + "/profile/?view=goals"); await sleep(2200);
+    ok(/To clear a goal, open it in Your stats and delete its saves\./.test(await p.textContent("#profile")), "Current goals says how to clear a goal");
+    ok(!m.errors.length, "name rules: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

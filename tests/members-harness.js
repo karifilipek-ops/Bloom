@@ -60,12 +60,14 @@ const SEEDS = {
   oneWeight: () => ({ profiles: [profile({ weight_goal: null, goal_mode: null, goal_start: null })], saved_results: [], weight_log: weights(0, 207.8, 207.8, true) }),
 };
 // The stand-in staging project, without a browser: its tables, accounts and request handler.
-// Options (shared names with tests/fake-supabase.js): seed, uid, email, provider, member (false: not invited),
+// Options (shared names with tests/fake-supabase.js): seed, ua and timezoneId (member() only: the browser's user agent and time zone), uid, email, provider, member (false: not invited),
 // failNext (alias fail): { "table:METHOD": n | { count, status, body } | { skip, fail } }, delay (alias slow): ms
 // before each table write or read, maxRows (rows per read, default 1000 like Supabase), constraints (per-table
 // row rules, see tests/lib/postgrest-fake.js), tester, memberDown, noMemberRule, noHabits, consent (default true: the
 // account has a health_consents row at the current policy version; false: no row, and while the caller has no row of
-// any version, writes to health tables answer 400 consent_required like the database's consent trigger).
+// any version, writes to health tables answer 400 consent_required like the database's consent trigger; saved_results
+// inserts and habit_create also follow setConsent), savedCap (default 1000: like bm_20_saved_results_cap, a new saved
+// result past it is P0001 saved_results_limit, the whole request refused; an existing (user_id, client_id) passes both checks).
 // Habits check-ins answer like the habits migration (versions, conflicts, receipts, date checks). Controls returned:
 // setRpcFail(fn, n, status), setLatency(fn, ms | { before, after } | args => either), setNow(ms) / now() for the stand-in's clock (habit_me
 // today, the date checks and the XP "today"); member() adds clock(ms) and advance(ms), which move page.clock with it.
@@ -100,6 +102,18 @@ function standIn(o = {}) {
   // accounts on this device: the first one, plus any added with signInAs(); membership per account (invite-only beta)
   const sessions = { [uid]: session }, members = new Set(o.member === false ? [] : [uid]), deleted = new Set();
   const PRIVATE = ["profiles", "weight_log", "saved_results", "body_measurements"];   // members only; health_consents is owner-only (no members rule), see own below
+  // the saved_results triggers, in their firing order (consent, then the cap), then any rules the test passed
+  const savedCap = o.savedCap === undefined ? 1000 : o.savedCap;
+  const constraints = (row, op, ctx) => {
+    if (ctx.table === "saved_results" && op === "insert") {
+      const has = (x) => ctx.rows.some((r) => r.user_id === x.user_id && r.client_id === x.client_id);
+      if (!consent && !db.health_consents.some((c) => c.user_id === row.user_id)) return { status: 400, code: "P0001", message: "consent_required" };
+      const earlier = ctx.batch.slice(0, ctx.index).filter((x) => x.user_id === row.user_id && !has(x)).length;
+      if (ctx.rows.filter((r) => r.user_id === row.user_id).length + earlier >= savedCap) return { status: 400, code: "P0001", message: "saved_results_limit" };
+    }
+    const c = o.constraints, f = typeof c === "function" ? c : c && c[ctx.table];
+    return f ? f(row, op, ctx) : null;
+  };
   // unique keys of the real tables that the pages upsert into
   const UNIQUE = { weight_log: ["user_id", "logged_on"], profiles: ["user_id"], saved_results: ["user_id", "client_id"], health_consents: ["user_id"] };
   // the harness clock: real time unless setNow(ms) pinned it; from then on it runs on from that moment, like page.clock
@@ -471,7 +485,7 @@ function standIn(o = {}) {
     }
     // filters, order, paging and upserts: the shared PostgREST fake
     const out = PG.handle({ method: m, url: u, headers: h, body }, db[t] || [], {
-      table: t, maxRows: o.maxRows === undefined ? 1000 : o.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: o.constraints,
+      table: t, maxRows: o.maxRows === undefined ? 1000 : o.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints,
       visible: (row) => !own || row.user_id === who,
       insertDefaults: () => ({ id: t[0] + Math.random().toString(36).slice(2, 8), updated_at: new Date().toISOString(), calculated_at: new Date().toISOString() }),
     });
@@ -543,8 +557,8 @@ async function member(browser, o = {}) {
   // one clock for the page and the stand-in: clock(ms) pins both (call it before page.goto), advance(ms) moves both on
   const clock = async (ms) => { sb.setNow(ms); await page.clock.install({ time: ms }); };
   const advance = async (ms) => { sb.advanceNow(ms); await page.clock.runFor(ms); };
-  return { ctx, page, db, log, errors, BASE: base, api, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
-    setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance, sb, bytes: sb.bytes,
+  return { ctx, page, db, log, errors, BASE: base, SB, session, api, sb, bytes: sb.bytes, setFail: sb.setFail, setSlow: sb.setSlow, signInAs, signOut,
+    setNow: sb.setNow, now: sb.now, setRpcFail: sb.setRpcFail, setLatency: sb.setLatency, clock, advance,
     setMode: sb.setMode, addTester: sb.addTester, setLogMax: sb.setLogMax, setTz: sb.setTz, setTzLockedUntil: sb.setTzLockedUntil, setConsent: sb.setConsent, giveConsent: sb.giveConsent,
     setMemberDown: sb.setMemberDown, setMember: sb.setMember, invite: sb.invite };
 }

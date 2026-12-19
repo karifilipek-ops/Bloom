@@ -16,8 +16,8 @@
   var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current",
              impReadId: 0, reading: false, busy: null, impStop: false };
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
-  var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
-  var APP = /Instagram/i.test(UA) ? "Instagram" : /TikTok|musical_ly|Bytedance|trill_/i.test(UA) ? "TikTok" : "Facebook";
+  var UA = navigator.userAgent || "";
+  function inApp() { return !!(window.BMAuth && window.BMAuth.inApp); }   // auth.js's one rule, read when drawing (it loads after this file)
 
   // ---------- Apple Health (iPhone) ----------
   // A Shortcut named HK_NAME reads recent weigh-ins from Apple Health and opens this page with them in the address
@@ -26,7 +26,7 @@
   // HK_LINK: the shortcut's iCloud share link. While it is empty the feature is off (D33): no card, no Sync button,
   // and anything arriving in #hk= is thrown away unread.
   var HK_NAME = "Bodymath Sync", HK_LINK = "";
-  var IOS = !IN_APP && (/iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  function IOS() { return !inApp() && (/iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)); }
   function hkState() { try { return JSON.parse(localStorage.getItem("bm.hk") || "{}") || {}; } catch (e) { return {}; } }
   function hkSet(patch) { var s = hkState(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); try { localStorage.setItem("bm.hk", JSON.stringify(s)); } catch (e) {} }
 
@@ -181,7 +181,7 @@
   }
 
   function whereNote() {
-    if (IN_APP) return '<div class="wt-where wt-inapp"><p>' + esc(C.inApp(APP)) + '</p><button type="button" class="pf-mini" data-act="copy">' + esc(C.copyLink) + "</button></div>";
+    if (inApp()) return '<div class="wt-where wt-inapp" data-signin="weight"></div>';   // BMAuth.mountSignIn (afterRender)
     if (S.mode === "local") return '<div class="wt-where"><p>' + esc(C.savedLocalSignIn) + ' <button type="button" class="pf-link" data-act="signin">' + esc(C.signInToKeep) + "</button></p></div>";
     return "";
   }
@@ -231,16 +231,16 @@
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
-      var how = "Sign in with Google";
+      var how = "Free · Sign in to keep it on every device";   // names no method: Google and an email code are both offered
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
-      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (IN_APP ? whereNote() : "") + card +
+      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card +
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
-        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">Free account required · ' + how + "</p></div>" +
+        '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + how + "</p></div>" +
         '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
         C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>";
     }
     return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
-      (IN_APP ? whereNote() : "") + cta() + card +
+      (inApp() ? whereNote() : "") + cta() + card +
       '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
       C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta();
   }
@@ -248,7 +248,7 @@
   // b. log a weigh-in: date, weight, notes. Nothing else.
   function logCard() {
     if (!ui.logOpen && !ui.imp) {
-      var hk = IOS && hkState();
+      var hk = IOS() && hkState();
       return '<section class="pf-box wt-log wt-log-closed"><div class="wt-avatar wt-avatar-s" id="wt-avatar"></div>' +
         '<button type="button" class="wt-logbtn" data-act="log-open" aria-expanded="false">+ ' + esc(C.logWeight) + "</button>" +
         (HK_LINK && hk && hk.on ? '<button type="button" class="wt-syncbtn" data-act="hk-sync">' + HEART + esc(C.hkSync) + "</button>" +
@@ -278,7 +278,7 @@
   // b2. Apple Health: Connect (until the first sync), then the Sync button lives in the log bar
   function hkCard() {
     var hk = hkState();
-    if (!IOS || !HK_LINK || hk.on || hk.hide) return "";
+    if (!IOS() || !HK_LINK || hk.on || hk.hide) return "";
     return '<section class="pf-box wt-hkcard"><div class="wt-hkrow"><div class="wt-hkicon">' + HEART + '</div><p><b>' + esc(C.hkTitle) + "</b>" + esc(C.hkPitch) + "</p></div>" +
       '<button type="button" class="btn pf-log wt-hkbtn" data-act="hk-connect">' + esc(C.hkConnect) + "</button>" +
       '<p class="wt-hknote">' + esc(C.hkNote) + "</p>" +
@@ -528,6 +528,8 @@
 
   // ---------- charts and character after the HTML is in place ----------
   function afterRender() {
+    var where = root.querySelector("[data-signin]");
+    if (where && A.mountSignIn) A.mountSignIn(where, { context: "weight" });
     var notes = {};
     S.entries.forEach(function (e) { var t = (e.tags || []).map(function (x) { return C.tags[x] || x; }).concat(e.note ? [e.note] : []).join(" · "); if (t) notes[e.date] = t; });
     var base = { conv: fromKg, unit: unit, fmtDay: dayLabel, fmtW: fmtW, copy: C };
@@ -753,17 +755,12 @@
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { if (!impLocked()) { ui.imp.unit = b.dataset.impunit; render(); } return; }
     if (b.dataset.order) { if (!impLocked()) { ui.imp.order = b.dataset.order; render(); } return; }
-    if (act === "signin") A.signIn();
-    if (act === "start") {                                 // Start tracking free: sign in, then the first weigh-in (never the example data)
-      var sh = M.sheet('<p class="mb-body">Sign in to save weigh-ins and see your trend across devices.</p><div class="mb-signin">' + A.signInHTML() + "</div>" +
-        '<p class="mb-center"><a class="mb-link" href="/privacy/">Privacy</a></p>', { title: "Start tracking free" });
-      sh.el.addEventListener("click", function (e) {
-        var x = e.target.closest && e.target.closest("button"); if (!x) return;
-        try { sessionStorage.setItem("bm.afterSignin", "weight-first"); } catch (er) {}
-        if (x.dataset.act === "google") A.signIn();
-        if (x.dataset.act === "copy") A.copyLink(x);
-      });
-      if (A.bindSignIn) A.bindSignIn(sh.el);
+    if (act === "signin" && !M) { A.signIn(); return; }
+    if (act === "start" || act === "signin") {             // Start tracking free / Sign in to keep it: the sign-in sheet (Google or an email code), then the first weigh-in
+      var sh = M.sheet('<p class="mb-body">Sign in to save weigh-ins and see your trend across devices.</p><div class="mb-signin"></div>' +
+        '<p class="mb-center"><a class="mb-link" href="/privacy/">Privacy</a></p>', { title: act === "start" ? "Start tracking free" : "Sign in", onClose: function () { if (si) si.destroy(); } });
+      var after = function () { if (act === "start") try { sessionStorage.setItem("bm.afterSignin", "weight-first"); } catch (er) {} };   // weigh-ins on this device: the import question comes first
+      var si = A.mountSignIn(sh.el.querySelector(".mb-signin"), { context: "weight", onStart: after, onDone: function () { after(); sh.close(); } });
       return;
     }
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }

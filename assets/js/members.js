@@ -93,7 +93,8 @@
   // A yes is remembered in this tab for at most 5 minutes ({ok, at} in sessionStorage), so turning Habits off
   // (habit_config.mode = 'off') takes the tab away on any page load more than 5 minutes later, or in a new tab.
   // A no (or no answer) is never remembered: the next page load asks again.
-  var HABITS_OK_MS = 5 * 60 * 1000, habitsAsk = {};
+  var HABITS_OK_MS = 5 * 60 * 1000;
+  var habitsAsk = {};                                    // uid -> {p, at}: the answer habitsAllowed shares in this tab
   function habitsAllowed(A) {
     if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
     var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
@@ -166,7 +167,8 @@
     var chip = head && head.querySelector(".mb-testchip");
     if (chip) chip.hidden = !(A && A.staging);           // the Test marker: the test site (staging database) only
     var back = head && head.querySelector(".mb-back");
-    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
+    // Back is the header's first child, so the tab order matches what is seen: Back, the wordmark, Settings
+    if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.insertBefore(back, head.firstChild); }
     if (back) {
       if (o.back) { back.href = o.back; back.hidden = false; } else back.hidden = true;
     }
@@ -315,6 +317,32 @@
     live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 60);
   }
 
+  // ---------- leaving a screen with unsaved edits ----------
+  // setLeaveGuard(fn, { discard }): while fn() is true, Back, the tab bar, the Settings gear and the wordmark ask
+  // "Discard your changes?" before leaving. Discard runs o.discard() and goes; Keep editing stays. setLeaveGuard(null)
+  // removes it. (The page also keeps its own draft, so leaving any other way, swipe-back included, loses nothing.)
+  var LEAVE_COPY = { title: "Discard your changes?", body: "You have changes that aren&rsquo;t saved yet.", keep: "Keep editing", discard: "Discard" };
+  var leaveGuard = null;
+  function setLeaveGuard(fn, o) { leaveGuard = fn ? { fn: fn, o: o || {} } : null; }
+  document.addEventListener("click", function (e) {
+    if (!leaveGuard || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // a new tab leaves this page as it is
+    var a = e.target.closest && e.target.closest("a.mb-tab, a.mb-gear, a.mb-back, .site-header a.brand-mark");
+    if (!a || !a.href) return;
+    if (a.classList.contains("mb-tab") && a.getAttribute("aria-current") === "page" && !location.search) return;   // the tab bar ignores it anyway
+    var g = leaveGuard; if (!g.fn()) return;
+    e.preventDefault(); e.stopPropagation();
+    var href = a.href;
+    var sh = sheet('<p class="mb-body">' + LEAVE_COPY.body + '</p><button type="button" class="mb-btn" data-act="leave-keep">' + LEAVE_COPY.keep + "</button>" +
+      '<button type="button" class="mb-btn mb-ghost" data-act="leave-discard">' + LEAVE_COPY.discard + "</button>", { title: LEAVE_COPY.title, cls: "mb-leave" });
+    sh.el.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-act^='leave-']"); if (!b) return;
+      if (b.dataset.act === "leave-keep") return sh.close();
+      if (leaveGuard === g) leaveGuard = null;
+      if (g.o.discard) { try { g.o.discard(); } catch (x) {} }
+      location.href = href;
+    });
+  }, true);
+
   // ---------- bottom sheet ----------
   function sheet(html, o) {
     o = o || {};
@@ -325,13 +353,23 @@
       '<button type="button" class="mb-x" data-mb="close" aria-label="Close">' + ICON.close + "</button></div>" + html;
     document.body.appendChild(d);
     var opener = document.activeElement, closing = false;
+    // o.returnFocus(): runs after onClose and decides where focus goes (the opener may have been redrawn by onClose)
     function close(val) {
       if (closing) return; closing = true;
       d.classList.remove("mb-in"); d.classList.add("mb-out");
-      setTimeout(function () { d.close(); d.remove(); if (opener && opener.focus && document.contains(opener)) opener.focus(); if (o.onClose) o.onClose(val); }, reduced ? 0 : 600);
+      setTimeout(function () {
+        d.close(); d.remove();
+        if (!o.returnFocus && opener && opener.focus && document.contains(opener)) opener.focus();
+        if (o.onClose) o.onClose(val);
+        if (o.returnFocus) o.returnFocus();
+      }, reduced ? 0 : 600);
     }
+    // A tap outside the panel closes it only when the press also started outside, and not in the first moments after
+    // opening: the second tap of a double tap on the button that opened it lands on the backdrop and must not close it.
+    var openedAt = performance.now(), downOut = false;
+    d.addEventListener("pointerdown", function (e) { downOut = e.target === d; });
     d.addEventListener("click", function (e) {
-      if (e.target === d) return close();                // tap outside the panel
+      if (e.target === d) { var was = downOut; downOut = false; if (was && performance.now() - openedAt > SHEET_GUARD_MS()) close(); return; }
       var b = e.target.closest && e.target.closest("[data-mb='close']"); if (b) close();
     });
     d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
@@ -339,6 +377,7 @@
     return { el: d, close: close };
   }
   var sheetN = 0;
+  function SHEET_GUARD_MS() { return reduced ? 300 : 650; }   // backdrop taps are ignored this long after a sheet opens
 
   // ---------- weigh-in write errors (C27) ----------
   // What a failed weigh-in save or delete was: "future" (the database's logged_on_future refusal), "validation" (a
@@ -705,6 +744,7 @@
     });
   }
   var deleteState = { uid: null, removed: 0, signInLeft: false };
+  var DELETE_RETRY_MS = 1200;                             // the pause before the one automatic second try
   function deleteAccount(A, o) {
     o = o || {};
     var btn = o.btn, box = o.sheet, msg = box && box.querySelector(".mb-err"), label = btn ? btn.textContent : "";
@@ -726,10 +766,23 @@
       return Promise.resolve().then(function () { return A.signOut({ skipHooks: true }); }).catch(function () {})
         .then(function () { location.replace("/"); return { ok: true }; });
     }
+    // One automatic second try, only when the answer can't be trusted to mean "not deleted": no answer although the
+    // device is online (the request may have arrived), a 5xx, or a reply that isn't JSON (a gateway's timeout page).
+    // Never for a 4xx: those are definite. The server makes a repeat safe (it answers already:true once it's done).
+    function send(tok) {
+      return fetch("/api/account/delete", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b && typeof b === "object" ? b : {}, json: !!b && typeof b === "object" }; }, function () { return { status: r.status, body: {}, json: false }; }); });
+    }
+    function again(res) { return !res ? navigator.onLine !== false : res.status >= 500 || (!res.json && res.status < 400); }
     return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
       if (!tok) return { status: 401, body: {} };
-      return fetch("/api/account/delete", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" })
-        .then(function (r) { return r.json().catch(function () { return null; }).then(function (b) { return { status: r.status, body: b || {} }; }); });
+      return send(tok).then(null, function () { return null; }).then(function (first) {
+        if (!again(first)) { if (!first) throw new Error("offline"); return first; }
+        if (first) deleteState.removed += Math.max(0, +first.body.removed || 0);   // files the first try removed still count
+        if (first && first.body.error === "auth_delete_failed") deleteState.signInLeft = true;
+        if (window.BMReport) { try { window.BMReport("account_delete", { stage: "retry", status: first ? first.status : 0 }); } catch (e) {} }
+        return new Promise(function (r) { setTimeout(r, DELETE_RETRY_MS); }).then(function () { return send(tok); });
+      });
     }).then(function (res) {
       var b = res.body, m = contact();
       if (res.status === 200 && b.deleted === true) return done();
@@ -760,6 +813,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, setLeaveGuard: setLeaveGuard };
   early();
 })();

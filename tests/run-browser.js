@@ -20,9 +20,10 @@ const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SHARDS = {
-  members: ["tests/members.browser.js", "tests/members-access.browser.js"],
+  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
-    "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js"],
+    "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
+    "tests/signin.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
     "tests/photos-focus.browser.js",
@@ -37,7 +38,7 @@ const SHARDS = {
     "tests/photos-usage.browser.js",
     "tests/photos-reports.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
-  launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
+  launch: ["tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
     "tests/photos-consent.browser.js",

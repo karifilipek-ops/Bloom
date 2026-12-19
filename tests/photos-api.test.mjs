@@ -6,6 +6,27 @@ const URL0 = "https://proj.supabase.test", PUB = "sb_publishable_test", SECRET =
 const A = "11111111-1111-1111-1111-111111111111", B = "22222222-2222-2222-2222-222222222222";
 const TOK_A = "tok-a-aaaaaaaaaaaaaaaaaaaaaaaaaaaa", TOK_B = "tok-b-bbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 const TOKENS = { [TOK_A]: A, [TOK_B]: B };
+// real signed access tokens for the local check (api/_lib/jwt.mjs): the project's ES256 signing key (published as JWKS)
+// and its legacy HS256 JWT secret; a second EC key stands in for a forger who reuses the project's kid
+const { generateKeyPairSync, createHmac, sign: signWith } = await import("node:crypto");
+const KID = "kid-project-1", JWT_SECRET = "jwt-secret-for-tests-only-32-chars-long!";
+const EC = generateKeyPairSync("ec", { namedCurve: "P-256" }), FORGER = generateKeyPairSync("ec", { namedCurve: "P-256" });
+const RSA = generateKeyPairSync("rsa", { modulusLength: 2048 }), KID_RSA = "kid-project-rsa";
+const JWKS = [Object.assign(EC.publicKey.export({ format: "jwk" }), { kid: KID, alg: "ES256", use: "sig" }),
+  Object.assign(RSA.publicKey.export({ format: "jwk" }), { kid: KID_RSA, alg: "RS256", use: "sig" })];
+const b64 = (o) => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url");
+function jwt(claims = {}, o = {}) {
+  const now = Math.floor(Date.now() / 1000), alg = o.alg || "ES256";
+  const head = Object.assign({ alg, typ: "JWT" }, alg === "ES256" ? { kid: KID } : alg === "RS256" ? { kid: KID_RSA } : {}, o.head || {});
+  const body = Object.assign({ sub: A, aud: "authenticated", role: "authenticated", iss: URL0 + "/auth/v1", iat: now, exp: now + 3600 }, claims);
+  const input = b64(head) + "." + b64(body);
+  let sig = "";
+  if (alg === "ES256") sig = signWith("sha256", Buffer.from(input), { key: (o.key || EC).privateKey, dsaEncoding: "ieee-p1363" }).toString("base64url");
+  else if (alg === "RS256") sig = signWith("sha256", Buffer.from(input), (o.key || RSA).privateKey).toString("base64url");
+  else if (alg === "HS256" || alg === "HS512") sig = createHmac(alg === "HS256" ? "sha256" : "sha512", o.secret || JWT_SECRET).update(input).digest("base64url");
+  else if (alg === "none") sig = o.sig || "";
+  return input + "." + (sig || "x");
+}
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const setEnv = (o) => { for (const k of Object.keys(process.env)) if (/SUPABASE_|^PHOTOS_LIVE$/.test(k)) delete process.env[k]; Object.assign(process.env, o); };
@@ -15,6 +36,7 @@ const lib = await import("../api/_lib/photos.mjs");
 const env = await import("../api/_lib/env.mjs");
 const del = await import("../api/account/delete.mjs");
 const wipe = await import("../api/photos/wipe.mjs");
+const jwtLib = await import("../api/_lib/jwt.mjs");
 const sweep = await import("../api/photos/sweep.mjs").catch((e) => { console.log("  (api/photos/sweep.mjs did not load: " + e.message + ")"); return null; });
 const CRON = "cron-secret-value-never-logged-0123456789";
 
@@ -31,7 +53,18 @@ function project(o = {}) {
     p.calls.push(call);
     if (p.onFetch) p.onFetch(call);
     if (u.origin !== URL0) return res(599, { message: "wrong host" });
-    if (u.pathname === "/auth/v1/user") { const t = (h.authorization || "").replace("Bearer ", ""); return TOKENS[t] && p.users.has(TOKENS[t]) ? res(200, { id: TOKENS[t], email: "x@example.test" }) : res(401, { message: "invalid JWT" }); }
+    if (u.pathname === "/auth/v1/user") {
+      call.user = true;                                  // not a kind: the order checks above list Storage, RPC and admin calls
+      const n = next("user"); if (n) return res(n.status, n.body);
+      const t = (h.authorization || "").replace("Bearer ", ""); return TOKENS[t] && p.users.has(TOKENS[t]) ? res(200, { id: TOKENS[t], email: "x@example.test" }) : res(401, { message: "invalid JWT" });
+    }
+    if (u.pathname === "/auth/v1/.well-known/jwks.json") { call.kind = "jwks"; return res(200, { keys: JWKS }); }
+    if (u.pathname.startsWith("/auth/v1/admin/users/") && m === "GET") {
+      call.kind = "lookup";
+      const n = next("lookup"); if (n) return res(n.status, n.body);
+      if (h.apikey !== SECRET) return res(401, { message: "not admin" });
+      return p.users.has(decodeURIComponent(u.pathname.split("/").pop())) ? res(200, { id: "x" }) : res(404, { message: "User not found" });
+    }
     if (u.pathname === "/storage/v1/object/list/progress-photos") {
       call.kind = "list";
       const n = next("list"); if (n) return res(n.status, n.body);
@@ -215,7 +248,194 @@ console.log("6. photos/wipe");
   ok(o.status === 200 && o.body.removed === 0 && !off.calls.some((c) => c.path.startsWith("/storage/")), "Photos off: {removed:0}, no Storage call");
 }
 
-console.log("7. photos/sweep: the daily clean-up (CRON_SECRET bearer, 8-second budget)");
+console.log("7. account/delete: asking again after the account is gone (the first answer never reached the page)");
+const JWTS = [];
+const tokenFor = (claims, o) => { const t = jwt(claims, o); TOKENS[t] = (claims && claims.sub) || A; JWTS.push(t); return t; };
+const silent = (p) => !kinds(p).some((k) => ["lookup", "list", "delete", "rpc", "admin"].includes(k));
+{
+  // a genuine ES256 token, account already deleted: Auth refuses it, the local check passes, the admin lookup says 404
+  setEnv(LIVE); const p = project({ files: filesOf(B, 1) }); p.users.delete(A); jwtLib.clearJwksCache();
+  const t = tokenFor();
+  const r = await quiet(() => call(del, { token: t }));
+  ok(r.status === 200 && r.body.deleted === true && r.body.removed === 0 && r.body.already === true, "already deleted (valid ES256 token, admin lookup 404): 200 {deleted:true, removed:0, already:true} (" + JSON.stringify(r.body) + ")");
+  ok(p.calls[0].user && kinds(p).join(",") === "jwks,lookup", "  checked against Auth, the project's JWKS, then the admin lookup; no Storage, RPC or admin delete (" + kinds(p).join(",") + ")");
+  const lk = p.calls.find((c) => c.kind === "lookup") || {};
+  ok(lk.path === "/auth/v1/admin/users/" + A && lk.apikey === SECRET, "  the lookup is for the token's verified sub, with the secret key");
+}
+{
+  // a legacy HS256 token can't be checked locally (no shared secret is held, C13): the caller stays 401, nothing looked up
+  setEnv(Object.assign({ SUPABASE_JWT_SECRET: JWT_SECRET }, LIVE)); const p = project(); p.users.delete(A);
+  ok(!("jwtSecret" in env.projectConfig()), "projectConfig() reads no JWT secret, even when SUPABASE_JWT_SECRET is set");
+  const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+  ok(r.status === 401 && kinds(p).filter((k) => k !== "user").length === 0, "legacy HS256 token on an already-deleted account: 401, no JWKS fetch, lookup or deletion (" + kinds(p).join(",") + ")");
+}
+{
+  // The same three cases for a legacy HS256 session token and an ES256 one, side by side. GoTrue checks a token's
+  // signature before it looks the account up, so its "user_not_found" answer means a genuinely signed token whose
+  // account is gone; the local check (HS256 refused) is used only after Auth refuses, never on the primary path.
+  const NF = { status: 403, body: { code: 403, error_code: "user_not_found", msg: "User from sub claim in JWT does not exist" } };
+  for (const alg of ["HS256", "ES256"]) {
+    {
+      setEnv(LIVE); const p = project({ files: [...filesOf(A, 2), ...filesOf(B, 1)] });
+      const r = await quiet(() => call(del, { token: tokenFor({}, { alg }) }));
+      ok(r.status === 200 && r.body.deleted === true && r.body.removed === 2 && !r.body.already && kinds(p).join(",") === "list,delete,list,rpc,admin" && !p.users.has(A) && p.users.has(B),
+        alg + " (1) valid session (Auth answers 200): deletion proceeds, wipe, rpc and admin delete as usual (" + kinds(p).join(",") + ", " + JSON.stringify(r.body) + ")");
+    }
+    {
+      setEnv(LIVE); const p = project({ files: filesOf(A, 1), plan: { user: [{ status: 401, body: { code: 401, error_code: "bad_jwt", msg: "invalid JWT: signature is invalid" } }] } });
+      const t = alg === "HS256" ? tokenFor({}, { alg, secret: "not-the-project-secret-xxxxxxxxxxxxxxx" }) : tokenFor({}, { key: FORGER });
+      const r = await quiet(() => call(del, { token: t }));
+      ok(r.status === 401 && r.body.error === "unauthorized" && silent(p) && p.files.size === 1 && p.users.has(A),
+        alg + " (2) bad signature (Auth answers 401 bad_jwt): 401, nothing touched, no Storage, RPC, lookup or admin delete (" + kinds(p).join(",") + ")");
+    }
+    {
+      setEnv(LIVE); const p = project({ files: filesOf(B, 1), plan: { user: [Object.assign({}, NF)] } }); p.users.delete(A);
+      const r = await quiet(() => call(del, { token: tokenFor({}, { alg }) }));
+      ok(r.status === 200 && r.body.deleted === true && r.body.removed === 0 && r.body.already === true && kinds(p).length === 0 && p.files.size === 1 && p.users.has(B),
+        alg + " (3) Auth answers 403 user_not_found: 200 {deleted:true, removed:0, already:true}, no JWKS, lookup, Storage, RPC or admin delete (" + kinds(p).join(",") + ", " + JSON.stringify(r.body) + ")");
+    }
+  }
+  {
+    setEnv(LIVE); const p = project({ plan: { user: [{ status: 404, body: { code: 404, error_code: "user_not_found", msg: "User not found" } }] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 200 && r.body.already === true && kinds(p).length === 0, "HS256, Auth answers 404 user_not_found (older Auth): 200 already:true, nothing else called");
+  }
+  {
+    setEnv(LIVE); const p = project({ plan: { user: [{ status: 403, body: { code: "user_not_found", message: "User from sub claim in JWT does not exist" } }] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 200 && r.body.already === true && kinds(p).length === 0, "HS256, Auth answers 403 {code:'user_not_found', message} (newer error format): 200 already:true, nothing else called");
+  }
+  // any other refusal is not proof: an HS256 token stays 401
+  for (const [what, plan] of [
+    ["403 session_not_found", { status: 403, body: { code: 403, error_code: "session_not_found", msg: "Session not found" } }],
+    ["403 with no error_code", { status: 403, body: { msg: "user_not_found" } }],
+    ["500 user_not_found", { status: 500, body: { error_code: "user_not_found" } }],
+    ["401 user_not_found", { status: 401, body: { error_code: "user_not_found" } }],
+    ["403 user_not_found as plain text", { status: 403, body: "user_not_found" }],
+  ]) {
+    setEnv(LIVE); const p = project({ files: filesOf(A, 1), plan: { user: [plan] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor({}, { alg: "HS256" }) }));
+    ok(r.status === 401 && r.body.error === "unauthorized" && silent(p) && p.files.size === 1, "HS256 token, Auth answers " + what + ": 401, nothing touched (" + kinds(p).join(",") + ")");
+  }
+  // overlap: a second call arriving while the first is deleting (Auth already says user_not_found, because
+  // delete_my_account removed the sign-in) waits for the first and answers already:true; the work runs once
+  setEnv(LIVE); const p = project({ files: filesOf(A, 2) });
+  const t = tokenFor({}, { alg: "HS256" });
+  const f0 = lib.deps.fetch; let second = null;
+  lib.deps.fetch = async (url, init) => {
+    const r = await f0(url, init);
+    if (!second && String(url).endsWith("/rest/v1/rpc/delete_my_account")) {
+      p.plan.user = [Object.assign({}, NF)];
+      second = call(del, { token: t });
+      await new Promise((res) => setTimeout(res, 20));
+    }
+    return r;
+  };
+  const r1 = await quiet(() => call(del, { token: t }));
+  const r2 = await quiet(() => second);
+  lib.deps.fetch = f0;
+  ok(r1.status === 200 && r1.body.removed === 2 && !r1.body.already && r2 && r2.status === 200 && r2.body.already === true && r2.body.removed === 0, "user_not_found during a running deletion: the first answers removed 2, the second already:true (" + JSON.stringify([r1.body, r2 && r2.body]) + ")");
+  ok(kinds(p).filter((k) => k === "rpc").length === 1 && kinds(p).filter((k) => k === "admin").length === 1 && !p.users.has(A), "  delete_my_account and the admin delete ran once");
+}
+{
+  // a genuine token whose account still exists, but Auth refuses it (signed out elsewhere): still 401, nothing deleted
+  setEnv(LIVE); const p = project({ files: filesOf(A, 2), plan: { user: [{ status: 403, body: { message: "session_not_found" } }] } });
+  const r = await quiet(() => call(del, { token: tokenFor() }));
+  ok(r.status === 401 && r.body.error === "unauthorized" && p.users.has(A) && p.files.size === 2 && !kinds(p).some((k) => ["list", "delete", "rpc", "admin"].includes(k)), "valid token, account still there, Auth refuses it: 401 and nothing touched (" + kinds(p).join(",") + ")");
+}
+{
+  const now = Math.floor(Date.now() / 1000);
+  const bad = [
+    ["forged (signed with another key under the project's kid)", tokenFor({}, { key: FORGER })],
+    ["expired", tokenFor({ iat: now - 7200, exp: now - 10 })],
+    ["no exp", tokenFor({ exp: undefined })],
+    ["alg none", tokenFor({}, { alg: "none" })],
+    ["alg none with a copied signature", (() => { const g = jwt(); const parts = g.split("."); const t = b64({ alg: "none", typ: "JWT" }) + "." + parts[1] + "." + parts[2]; TOKENS[t] = A; JWTS.push(t); return t; })()],
+    ["alg 'None' (case games)", tokenFor({}, { alg: "none", head: { alg: "None" } })],
+    ["HS512 (not allowed)", tokenFor({}, { alg: "HS512" })],
+    ["HS256 signed with the public JWKS as the secret (alg confusion)", tokenFor({}, { alg: "HS256", secret: JSON.stringify(JWKS[0]) })],
+    ["HS256 (refused: only the public-key algorithms are checked)", tokenFor({}, { alg: "HS256" })],
+    ["wrong audience", tokenFor({ aud: "anon" })],
+    ["another project's issuer", tokenFor({ iss: "https://other.supabase.test/auth/v1" })],
+    ["role anon", tokenFor({ role: "anon" })],
+    ["sub not a UUID", tokenFor({ sub: "not-a-uuid" })],
+    ["payload edited after signing (sub swapped)", (() => { const g = jwt(); const parts = g.split("."); const t = parts[0] + "." + b64(Object.assign(JSON.parse(Buffer.from(parts[1], "base64url")), { sub: B })) + "." + parts[2]; TOKENS[t] = B; JWTS.push(t); return t; })()],
+    ["unknown kid", tokenFor({}, { head: { kid: "kid-unknown" } })],
+    ["a crit header", tokenFor({}, { head: { crit: ["exp"] } })],
+    ["not a JWT at all", "tok-nobody-xxxxxxxxxxxxxxxxxxxxxxx"],
+  ];
+  for (const [what, t] of bad) {
+    setEnv(LIVE); const p = project(); p.users.delete(A); p.users.delete(B);
+    const r = await quiet(() => call(del, { token: t }));
+    ok(r.status === 401 && r.body.error === "unauthorized" && silent(p), what + ": 401 {error:'unauthorized'}, no lookup or deletion (" + kinds(p).join(",") + ")");
+  }
+}
+{
+  // the admin lookup can't answer, or says the account exists: 401, never already:true
+  for (const [what, plan] of [["lookup 500", { status: 500, body: {} }], ["lookup 200", { status: 200, body: { id: A } }]]) {
+    setEnv(LIVE); const p = project({ plan: { lookup: [plan] } }); p.users.delete(A);
+    const r = await quiet(() => call(del, { token: tokenFor() }));
+    ok(r.status === 401 && !r.body.already, "valid token, Auth refuses it, " + what + ": 401, not already (" + JSON.stringify(r.body) + ")");
+  }
+}
+{
+  // two calls for one account at once: one deletes (removed 3), the other answers already:true (removed 0); no error,
+  // the files are counted once and the database and admin deletes run once
+  setEnv(LIVE); const p = project({ files: [...filesOf(A, 3), ...filesOf(B, 1)] });
+  const t = tokenFor();
+  const [r1, r2] = await quiet(() => Promise.all([call(del, { token: t }), call(del, { token: t })]));
+  const both = [r1, r2], first = both.find((r) => !r.body.already), second = both.find((r) => r.body.already);
+  ok(both.every((r) => r.status === 200 && r.body.deleted === true), "overlapping calls: both 200 {deleted:true} (" + JSON.stringify(both.map((r) => r.body)) + ")");
+  ok(first && second && first.body.removed === 3 && second.body.removed === 0 && r1.body.removed + r2.body.removed === 3, "  one deleted (removed 3), the other already:true (removed 0): the files are counted once");
+  ok(kinds(p).filter((k) => k === "rpc").length === 1 && kinds(p).filter((k) => k === "admin").length === 1 && !p.users.has(A) && p.users.has(B) && p.files.size === 1, "  delete_my_account and the admin delete ran once; B untouched");
+  // and the retry that comes after the first finished (the page's first answer timed out): already:true
+  const r3 = await quiet(() => call(del, { token: t }));
+  ok(r3.status === 200 && r3.body.already === true && r3.body.removed === 0 && kinds(p).filter((k) => k === "rpc").length === 1, "  a third call afterwards: 200 already:true, nothing run again (" + JSON.stringify(r3.body) + ")");
+}
+{
+  // the overlap check is per account: B's deletion is not held up or answered by A's
+  setEnv(LIVE); const p = project({ files: [...filesOf(A, 1), ...filesOf(B, 2)] });
+  const [ra, rb] = await quiet(() => Promise.all([call(del, { token: TOK_A }), call(del, { token: TOK_B })]));
+  ok(!ra.body.already && !rb.body.already && ra.body.removed === 1 && rb.body.removed === 2 && !p.users.size, "two different accounts at once: both really deleted (removed 1 and 2)");
+}
+
+console.log("7b. the local token check: more claims, RS256, and how often the signing keys are fetched again");
+{
+  const now = Math.floor(Date.now() / 1000);
+  for (const [what, claims, o, want] of [
+    ["nbf in the future (beyond the 30 s skew)", { nbf: now + 120 }, {}, 401],
+    ["iat in the future (beyond the 30 s skew)", { iat: now + 120 }, {}, 401],
+    ["a valid RS256 token", {}, { alg: "RS256" }, 200],
+    ["aud as an array containing 'authenticated' (kept: Auth may emit arrays)", { aud: ["authenticated", "other"] }, {}, 200],
+    ["aud as an array without 'authenticated'", { aud: ["anon", "other"] }, {}, 401],
+  ]) {
+    setEnv(LIVE); const p = project(); p.users.delete(A); jwtLib.clearJwksCache();
+    const r = await quiet(() => call(del, { token: tokenFor(claims, o) }));
+    ok(r.status === want && (want === 200 ? r.body.already === true && kinds(p).includes("lookup") : silent(p)),
+      what + ", Auth refuses it, admin lookup 404: " + want + (want === 200 ? " already:true" : "") + " (" + JSON.stringify(r.body) + ")");
+  }
+}
+{
+  // a token naming a kid the cached keys don't have makes the keys be fetched again, but at most once a minute
+  setEnv(LIVE); jwtLib.clearJwksCache();
+  const now0 = lib.deps.now; let shift = 0; lib.deps.now = () => Date.now() + shift;
+  const jwksCalls = (p) => kinds(p).filter((k) => k === "jwks").length;
+  let p = project(); p.users.delete(A);
+  await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-1" } }) }));
+  const first = jwksCalls(p);
+  p = project(); p.users.delete(A); shift = 5000;
+  const r2 = await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-2" } }) }));
+  ok(first === 2 && jwksCalls(p) === 0 && r2.status === 401, "two unknown-kid tokens within 60 s: one forced refetch (first " + first + " fetches incl. the initial load, then " + jwksCalls(p) + ")");
+  p = project(); p.users.delete(A); shift = 61000;
+  await quiet(() => call(del, { token: tokenFor({}, { head: { kid: "kid-unknown-3" } }) }));
+  ok(jwksCalls(p) === 1, "  after 60 s another unknown kid may refetch once (" + jwksCalls(p) + ")");
+  p = project(); p.users.delete(A); shift = 62000;
+  const r4 = await quiet(() => call(del, { token: tokenFor() }));
+  ok(r4.status === 200 && r4.body.already === true && jwksCalls(p) === 0, "  a known kid still verifies from the cache (" + JSON.stringify(r4.body) + ")");
+  lib.deps.now = now0;
+}
+
+console.log("7c. photos/sweep: the daily clean-up (CRON_SECRET bearer, 8-second budget)");
 {
   ok(!!sweep && typeof sweep.GET === "function" && typeof sweep.POST === "function", "api/photos/sweep.mjs answers GET and POST");
   const S = sweep || { GET: async () => new Response("{}", { status: 404 }), POST: async () => new Response("{}", { status: 404 }) };
@@ -325,6 +545,7 @@ console.log("8. logs: counts and codes only");
   const all = logs.join("\n");
   ok(logs.length > 10 && logs.every((l) => { try { return !!JSON.parse(l).event; } catch { return false; } }), "every log line is one JSON object with an event (" + logs.length + " lines)");
   ok(![TOK_A, TOK_B, A, B, SECRET, PUB, "_front.jpg", "x@example.test"].some((s) => all.includes(s)), "no token, account id, key, file name or email in any log line");
+  ok(JWTS.length > 10 && !JWTS.some((t) => all.includes(t.split(".")[2] || t)) && !all.includes(JWT_SECRET), "no signed token, signature or JWT secret in any log line");
   const sw = logs.filter((l) => { try { return JSON.parse(l).event === "photos_sweep"; } catch { return false; } });
   ok(sw.length >= 6 && ![CRON, SECRET, PUB, "99999999-", "_front.jpg", "old_unreferenced", "Bearer"].some((s) => sw.join("\n").includes(s)) && sw.every((l) => Object.keys(JSON.parse(l)).every((k) => ["event", "outcome", "removed", "batches", "stage", "status"].includes(k))),
     "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name (" + sw.length + " lines)");

@@ -6,6 +6,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const STG = "https://stagingtestref.supabase.co";
 const UID = "11111111-2222-3333-4444-555555555555";
+const PREVIEW = "https://trainbloom-calculators-git-p8-check-bloom-f5b2.vercel.app";   // a Vercel preview URL (not staging)
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -73,11 +74,13 @@ async function setup(b, o = {}) {
   await ctx.route("**/api/habits/env", (r) => { envAsked.push(r.request().url()); if (o.env === 404) return r.fulfill({ status: 404, body: "" }); r.fulfill({ contentType: "application/javascript", body: o.env === false ? ENV_OFF : ENV_ON }); });
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
   // the live host and the production alias, served from the local copy
-  for (const host of ["https://www.bodymath.io", "https://trainbloom-calculators.vercel.app"]) await ctx.route(host + "/**", async (route) => {
+  for (const host of ["https://www.bodymath.io", "https://trainbloom-calculators.vercel.app", PREVIEW]) await ctx.route(host + "/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith("/api/habits/env")) return route.fallback();
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
-    route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) });
+    // a request still in flight when its test closes the context is dropped quietly; any other error still fails the run
+    try { await route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) }); }
+    catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed/i.test(String(e && e.message))) throw e; }
   });
   await ctx.addInitScript(({ s, signed, stale, shell, uid }) => {
     window.__BM_ANALYTICS_TEST = true;
@@ -212,6 +215,30 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
     ok(!!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), "staging, signed in: the Calculators menu keeps the tracker link");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  // P8: a preview host without the staging settings: every member page fails closed, with no way to sign in and not a
+  // single request to any *.supabase.co host (counted from the browser's own request log, not only the fakes).
+  for (const env of [false, 404]) {
+    const { ctx, page, reqs, errors } = await setup(b, { env });
+    const sb = []; ctx.on("request", (r) => { if (/^https:\/\/[^/]*\.supabase\.co(\/|$)/.test(r.url())) sb.push(r.url()); });
+    const label = "preview host, /api/habits/env " + (env === 404 ? "404" : "without staging") + ": ";
+    const SIGNIN = /Continue with Google|Sign in|Sign up|Send (me )?a code|Email me|Log in/i;
+    for (const [p, root, want] of [["/profile/", "#profile", /Profiles aren.t available yet/], ["/profile/character/", "#profile", /Profiles aren.t available yet/],
+      ["/progress-photos/", "#photos", /Progress photos aren.t available yet/], ["/trending-weight-tracker/", "#tracker", /isn.t available yet|Trending Weight/]]) {
+      await page.goto(PREVIEW + p);
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+      await sleep(900);
+      const st = await page.evaluate((sel) => {
+        const r = document.querySelector(sel);
+        const controls = Array.from(document.querySelectorAll("button, a, [role=button], input")).filter((e) => e.offsetParent !== null || e.getClientRects().length);
+        return { text: r ? r.innerText.replace(/\s+/g, " ").trim() : "", on: window.BMAuth && window.BMAuth.enabled,
+          email: !!document.querySelector("input[type=email], input[autocomplete=email]"), labels: controls.map((e) => (e.innerText || e.value || e.getAttribute("aria-label") || "").trim()) };
+      }, root);
+      const signin = st.email || st.labels.some((t) => SIGNIN.test(t));
+      ok(st.on === false && want.test(st.text) && !signin, label + p + " shows the not-available state, no sign-in control" + (want.test(st.text) && !signin ? "" : " (" + st.text.slice(0, 80) + "; " + st.labels.filter((t) => SIGNIN.test(t)).join(", ") + ")"));
+    }
+    ok(sb.length === 0 && !reqs.length, label + "zero requests to *.supabase.co across the four pages" + (sb.length ? " (" + sb[0] + ")" : ""));
+    ok(!errors.length, label + "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { signedIn: false });   // signed out: the public home grid
     await page.goto(BASE + "/"); await sleep(600);

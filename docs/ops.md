@@ -140,9 +140,8 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
 | `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
 | `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
-| Google One Tap (`accounts.google.com/gsi/client`) | `auth.js:679` `oneTap()` | yes | optional (the normal Google button still works) | none |
-| `/api/habits/env` | `layout.js:124` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
-| `members.js` (with `members.css`) on home and the calculators | `layout.js:91-121`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |
+| `/api/habits/env` | `layout.js:143` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
+| `members.js` (with `members.css`) on home and the calculators | `layout.js:102-137`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |
 | `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
 | Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |

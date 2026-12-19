@@ -13,6 +13,9 @@
   var BE = window.BMBodyEntry || { on: function () { return false; }, at: function () { return ""; }, mounted: function () {}, settingsRows: function () { return ""; } };   // A9a: photos and measurements entry (body-entry.js)
   function bodyAt(where) { return BE.at(where, { A: A }); }
   var VIEW = new URLSearchParams(location.search).get("view") || "";
+  // each inner screen has its own title (and the h1 that matches it)
+  var TITLES = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
+  if (TITLES[VIEW] !== undefined) document.title = TITLES[VIEW] + " | Bodymath.io";
 
   // ---------- what each saved calculator result shows ----------
   var CALC = {
@@ -141,7 +144,10 @@
   function valTxt(v, long) { return v.value + (v.unit ? " " + (long && v.long ? v.long : v.unit) : ""); }
 
   // ---------- weight ----------
-  function weightUnit() { var l = S.entries[S.entries.length - 1]; return (l && l.unit) || prof.preferred_unit || prof.weight_goal_unit || "lb"; }
+  // the unit chosen in Settings (or on Weight) wins; then the last weigh-in's unit; then lb. Every weight on Profile
+  // (trend, today's weigh-in, goals) is shown in it, converted where it was saved in the other unit.
+  function weightUnit() { var l = S.entries[S.entries.length - 1]; return prof.preferred_unit || (l && l.unit) || prof.weight_goal_unit || "lb"; }
+  function inUnit(v, from, to) { return Math.round(P.toUnit(+v, from || to, to) * 10) / 10; }
   // Shown once the latest weigh-in is more than 14 days old (BMTrend STALE_DAYS): the trend holds, the pace hides (D30, A8).
   var LAST_WEIGHIN_AGO = function (n) { return "Last weigh-in " + n + " days ago"; };
   function trendNow() {
@@ -196,6 +202,8 @@
       if (res[0].error) throw res[0].error;
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
       data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
+      if (data.rows.length < SAVED_CAP && A.unblockQueue) A.unblockQueue("limit");   // there is room: saves held back for space go now
+      if (!prof.preferred_unit && S.settings && S.settings.preferred_unit) prof.preferred_unit = S.settings.preferred_unit;   // read with the weight store's settings
     });
   }
 
@@ -204,7 +212,9 @@
   function name() { return prof.display_name || A.firstName() || "You"; }
 
   // ---------- render ----------
-  function render() {
+  function render() { return P.keepFocus(root, draw0); }
+  function draw0() {
+    if (!(M.holding && M.holding(root))) P.setBusy(root, false);   // loading() marks it busy again
     if (state !== "ready" || !A || !A.enabled || !A.user()) dropRoom();
     if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
@@ -213,7 +223,7 @@
     if (state === "loading") return P.loading(root, "Loading your profile");   // the tabs wait for the membership answer
     M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });
     if (state === "error") {
-      root.innerHTML = '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
+      root.innerHTML = '<div class="mb-page">' + P.srH1(TITLES[VIEW]) + '<div class="mb-card mb-center"><p class="mb-note">Couldn&rsquo;t load your profile.</p><button type="button" class="mb-btn" data-act="reload">Try again</button></div></div>';
       return;
     }
     if (VIEW === "goals") return draw(goalsView());
@@ -236,8 +246,8 @@
   // One page whichever way it is reached (a calculator save, a tab, a refresh); a value just saved is ringed briefly.
   function homeView() {
     var d = D();
-    var h = '<section class="mb-hero" id="mb-hero"><div class="mb-roomslot"></div>' +
-      '<a class="mb-name" href="/profile/character/" aria-label="Edit profile: ' + esc(name()) + '"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
+    var h = '<section class="mb-hero" id="mb-hero"><h1 class="sr-only" tabindex="-1">Your profile</h1><div class="mb-roomslot"></div>' +
+      '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
     h += weightCard();
     h += bodyAt("weight");
 
@@ -249,7 +259,7 @@
       var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
       var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
       h += e
-        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + '</span><span class="sr-only">, show history</span>' + I.chev + "</button>"
+        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
@@ -275,17 +285,18 @@
     if (tr) {
       var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
-        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Open your weight trend: </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + "</div></div>" + spark(tr.series, tr.dates) + "</a>" +
+        // its name is its visible text (the number, unit and pace), with a few hidden words around it
+        '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '<span class="sr-only">. Open the weight tracker</span></div></div>' + spark(tr.series, tr.dates) + "</a>" +
         (tr.stale ? '<p class="mb-note pf-wnote">' + esc(LAST_WEIGHIN_AGO(tr.daysSince)) + "</p>" : "");
     } else if (n) {
-      var l = S.entries[n - 1];
+      var l = S.entries[n - 1], lu = weightUnit();
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
-        '<div class="mb-big pf-wlast">' + one(+l.weight) + "<small>" + esc(l.unit) + "</small></div>" +
+        '<div class="mb-big pf-wlast">' + one(inUnit(l.weight, l.unit, lu)) + "<small>" + esc(lu) + "</small></div>" +
         '<p class="mb-note pf-wnote">' + (n === 2 ? "Log one more day to see your trend." : "Log a few more days to see your trend.") + "</p>";
     } else {
       h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="pf-wfirst">Your first weigh-in</p><p class="mb-note pf-wnote">Log a few days to see your trend.</p>';
     }
-    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(+today.weight) + " " + today.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
+    if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(inUnit(today.weight, today.unit, tr.unit)) + " " + tr.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
     else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ " + (n ? "Log today&rsquo;s weight" : "Log my first weight") + "</button>";
     return h + "</section>";
   }
@@ -295,11 +306,11 @@
   }
   // Goal weight (or a maintain range) from the tracker, calories and protein from their latest saves.
   function goalCols(d) {
-    var wu = prof.weight_goal_unit || weightUnit(), wg = prof.weight_goal, w = { label: "Weight", url: "/trending-weight-tracker/?view=goal", hl: "g:weight", unit: wu };
+    var wu = weightUnit(), gu = prof.weight_goal_unit || wu, wg = prof.weight_goal, w = { label: "Weight", url: "/trending-weight-tracker/?view=goal", hl: "g:weight", unit: wu };
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
-      var lo = +prof.goal_range_low, hi = +prof.goal_range_high;
+      var lo = inUnit(prof.goal_range_low, gu, wu), hi = inUnit(prof.goal_range_high, gu, wu);
       w.on = true; w.range = true; w.value = P.fmtNum(lo, decimals(lo)) + "–" + P.fmtNum(hi, decimals(hi));
-    } else if (wg != null) { w.on = true; w.value = P.fmtNum(+wg, decimals(+wg)); }
+    } else if (wg != null) { var g1 = inUnit(wg, gu, wu); w.on = true; w.value = P.fmtNum(g1, decimals(g1)); }
     var out = [w];
     GOALS.forEach(function (g) {
       var e = sorted(g.entries(d))[0];
@@ -347,16 +358,31 @@
 
   // ---------- history sheet: tap a goal or a stat ----------
   var sheet = null, sheetKey = null, confirmId = null;
+  // like BMMembers.sheet: a tap outside closes it only when the press also started outside, and not in the first
+  // moments after opening (the second tap of a double tap on the row that opened it lands on the backdrop)
+  var sheetOpenedAt = 0, sheetDownOut = false;
+  function sheetGuardMs() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 650; }
   function openHistory(key) {
     sheetKey = key; confirmId = null;
     if (!sheet) {
       sheet = document.createElement("dialog"); sheet.className = "pf-sheet ph-no-capture"; sheet.id = "pf-sheet";
+      sheet.setAttribute("aria-labelledby", "pf-sheet-title");     // named by its visible heading
       document.body.appendChild(sheet);
+      sheet.addEventListener("pointerdown", function (e) { sheetDownOut = e.target === sheet; });
       sheet.addEventListener("click", onSheetClick);
-      sheet.addEventListener("close", function () { sheetKey = null; });
+      sheet.addEventListener("close", function () {
+        var k = sheetKey; sheetKey = null;
+        // its opener was redrawn while it was open (a delete): focus the same row again, or the page's heading
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (a && a !== document.body && document.contains(a)) return;
+          var t = (k && root.querySelector('[data-hist="' + k + '"]')) || root.querySelector("h1");
+          if (t) { if (t.tagName === "H1" && !t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+        }, 0);
+      });
     }
     drawHistory();
-    if (sheetKey && !sheet.open) sheet.showModal();
+    if (sheetKey && !sheet.open) { sheet.showModal(); sheetOpenedAt = performance.now(); sheetDownOut = false; }
   }
   function historyFor(key) {
     var kind = key.slice(0, 1), k = key.slice(2);
@@ -368,19 +394,19 @@
     var h = historyFor(sheetKey), es = h.es;
     if (!es.length) { if (sheet.open) sheet.close(); sheetKey = null; return; }
     var title = sheetKey === "s:onerm" ? statLabel(h.def, es[0]) : h.def.label;
-    var html = '<div class="pf-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
+    var html = '<div class="pf-sheet-h"><h2 id="pf-sheet-title" tabindex="-1">' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>' +
       '<p class="pf-note">' + (h.kind === "entered" ? "Entered: numbers you typed in. The change is from the entry before." : "Estimated: calculated from what you entered, shown under each value.") + "</p><ol class=\"pf-hist\">";
     es.forEach(function (e, i) {
       var id = e.log ? "w:" + e.log.date : "r:" + e.row.id;
       if (confirmId === id) {
         html += '<li class="pf-ask" data-id="' + esc(id) + '"><p>' + esc(confirmText(e)) + '</p><div class="pf-btns">' +
-          '<button type="button" class="pf-mini pf-danger" data-act="del-yes">Delete</button><button type="button" class="pf-mini" data-act="del-no">Cancel</button></div></li>';
+          '<button type="button" class="pf-mini pf-danger" data-act="del-yes" data-id="' + esc(id) + '">Delete</button><button type="button" class="pf-mini" data-act="del-no" data-id="' + esc(id) + '">Cancel</button></div></li>';
         return;
       }
       var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
       html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
         (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
-        '<button type="button" class="pf-del" data-act="del" aria-label="Delete this entry">' + TRASH + "</button></div>" +
+        '<button type="button" class="pf-del" data-act="del" data-id="' + esc(id) + '" aria-label="' + esc("Delete " + P.day(e.date, true) + ", " + shown(e)) + '">' + TRASH + "</button></div>" +
         '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || SRC[e.row.calculator]))) + "</div></li>";
     });
     sheet.innerHTML = html + "</ol>";
@@ -392,14 +418,21 @@
     return "Delete the " + SRC[r.calculator] + " save from " + P.day(e.date, true) + "?" +
       (also.length > 1 ? " It also removes this save's " + also.join(", ") + "." : "");
   }
+  function cssq(v) { return String(v).replace(/["\\]/g, "\\$&"); }
+  function focusIn(sel) { var t = sheet && sheet.querySelector(sel); if (t) t.focus({ preventScroll: true }); }
   var TRASH = '<svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h-2zM1 1h6v1h-6zM2 2h4v6h-4zM3 3v4h2v-4z"/></svg>';
   function onSheetClick(e) {
-    if (e.target === sheet) { sheet.close(); return; }      // tap outside the panel
+    if (e.target === sheet) {                              // tap outside the panel
+      var was = sheetDownOut; sheetDownOut = false;
+      if (was && performance.now() - sheetOpenedAt > sheetGuardMs()) sheet.close();
+      return;
+    }
     var b = e.target.closest && e.target.closest("button"); if (!b) return;
     var li = b.closest("[data-id]"), id = li && li.dataset.id;
     if (b.dataset.act === "close") sheet.close();
-    if (b.dataset.act === "del") { confirmId = id; drawHistory(); }
-    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); }
+    // focus stays with the entry: Delete? asks on its Cancel button, Cancel goes back to its delete button
+    if (b.dataset.act === "del") { confirmId = id; drawHistory(); focusIn('[data-act="del-no"][data-id="' + cssq(id) + '"]'); }
+    if (b.dataset.act === "del-no") { confirmId = null; drawHistory(); focusIn('[data-act="del"][data-id="' + cssq(id) + '"]'); }
     if (b.dataset.act === "del-yes") {
       b.disabled = true;
       var rid = id.slice(2);
@@ -407,7 +440,15 @@
       (id.slice(0, 1) === "w" ? S.remove(rid) : A.client().then(function (c) { return c.from("saved_results").delete().eq("id", rid); }).then(function (r) {
         if (r.error) throw r.error;
         data.rows = data.rows.filter(function (x) { return x.id !== rid; });
-      })).then(function () { confirmId = null; render(); drawHistory(); A.toast("Deleted."); })
+      })).then(function () {
+        var ids = Array.prototype.map.call(sheet.querySelectorAll("li[data-id]"), function (x) { return x.dataset.id; }), at = ids.indexOf(id);
+        if (A.unblockQueue) A.unblockQueue("limit");        // space was made: a save held back for it goes now
+        confirmId = null; render(); drawHistory(); A.toast("Deleted.");
+        // after a delete: the next entry's delete button (the last one if it was last), or the heading
+        if (!sheet.open) return;
+        var dels = sheet.querySelectorAll(".pf-del"), t = dels[Math.min(at, dels.length - 1)] || sheet.querySelector("#pf-sheet-title");
+        if (t) t.focus({ preventScroll: true });
+      })
         .catch(function () { b.disabled = false; A.toast("Couldn't delete that. Try again."); });
     }
   }
@@ -421,10 +462,10 @@
 
   // ---------- Current goals (40) ----------
   function goalsView() {
-    var tr = trendNow(), wg = prof.weight_goal, wu = prof.weight_goal_unit || weightUnit(), h = '<h1 class="mb-title">Current goals</h1>';
+    var tr = trendNow(), wu = weightUnit(), gu = prof.weight_goal_unit || wu, wg = prof.weight_goal == null ? null : inUnit(prof.weight_goal, gu, wu), h = '<h1 class="mb-title">Current goals</h1>';
     h += '<section class="mb-card mb-main"><div class="mb-kline"><h2 class="mb-k">Weight goal</h2><a href="/trending-weight-tracker/?view=goal" style="color:var(--mb-ink);text-decoration:underline;text-underline-offset:4px">' + (wg != null || prof.goal_range_low != null ? "Edit" : "Set") + "</a></div>";
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null) {
-      h += '<div class="mb-big" style="margin-top:14px">' + one(+prof.goal_range_low) + "&ndash;" + one(+prof.goal_range_high) + "<small>" + esc(wu) + "</small></div><p class=\"mb-note\">Keep your trend weight inside this range.</p>";
+      h += '<div class="mb-big" style="margin-top:14px">' + one(inUnit(prof.goal_range_low, gu, wu)) + "&ndash;" + one(inUnit(prof.goal_range_high, gu, wu)) + "<small>" + esc(wu) + "</small></div><p class=\"mb-note\">Keep your trend weight inside this range.</p>";
     } else if (wg != null) {
       h += '<div class="mb-big" style="margin-top:14px">' + esc(P.fmtNum(+wg, Math.abs(wg - Math.round(wg)) > 1e-9 ? 1 : 0)) + "<small>" + esc(wu) + "</small></div>";
       if (tr) {
@@ -445,9 +486,11 @@
     h += '<h2 class="mb-sec">Daily targets</h2><div class="mb-list">' +
       (cal ? targetRow(cal) : '<a class="mb-row" href="/calorie-calculator-tdee/">' + icon("tdee") + '<span class="mb-rl">Calorie goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
       (pro ? targetRow(pro) : '<a class="mb-row" href="/protein-calculator-1/">' + icon("protein") + '<span class="mb-rl">Protein goal<small>Not set yet</small></span><span class="mb-rv">Find it</span>' + I.chev + "</a>") +
-      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>';
+      '</div><p class="mb-note">Tap a target to open its calculator. Save a new result to change your goal.</p>' +
+      '<p class="mb-note pf-clearnote">' + GOALS_CLEAR_NOTE + "</p>";
     return h;
   }
+  var GOALS_CLEAR_NOTE = "To clear a goal, open it in Your stats and delete its saves.";
   function targetRow(v) { return '<a class="mb-row" href="' + v.url + '">' + icon(v.icon) + '<span class="mb-rl">' + esc(v.label) + "<small>" + esc(P.day(v.date)) + '</small></span><span class="mb-rv">' + esc(valTxt(v)) + "</span>" + I.chev + "</a>"; }
 
   // ---------- Saved results (41) ----------
@@ -458,6 +501,7 @@
       return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
     // only while the list is at the cap (after a delete, what is left is everything there is)
     if (data.rows.length >= SAVED_CAP) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
+    h += blockedNotes();
     var month = null, open = false;
     vs.forEach(function (v) {
       var m = v.date.toLocaleDateString("en-US", { month: "long", year: v.date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
@@ -468,6 +512,15 @@
     if (!vs.length) h += '<p class="mb-note" style="margin-top:18px">' + (filter === "all" ? "Nothing saved yet." : "No " + filter + " results saved yet.") + "</p>";
     h += '<section class="mb-card" style="margin-top:22px"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;display:flex;gap:10px;align-items:center">' + SAVE_IC + 'Keep a result</h2>' +
       '<p class="mb-note">Use Save in any calculator to find that result here later.</p><p style="margin:12px 0 0"><a class="mb-link" href="/" style="text-decoration:none">Browse calculators &rsaquo;</a></p></section>';
+    return h;
+  }
+  // saves this device holds back (the account is at the cap, or no OK to store health info yet): never lost silently
+  function blockedNotes() {
+    var b = A.blocked ? A.blocked() : { limit: 0, consent: 0 }, h = "";
+    var n = function (k) { return k === 1 ? "1 result on this device is" : k + " results on this device are"; };
+    if (b.limit) h += '<p class="mb-note pf-blocked" role="status" data-blocked="limit" style="margin-top:14px">' + n(b.limit) + " waiting for space. Delete a saved result to make room.</p>";
+    if (b.consent) h += '<div class="pf-blocked" role="status" data-blocked="consent"><p class="mb-note" style="margin-top:14px">' + n(b.consent) + " waiting for your OK to store health info.</p>" +
+      (typeof A.healthConsent === "function" ? '<button type="button" class="mb-btn mb-ghost" data-act="consent">Give your OK</button>' : "") + "</div>";
     return h;
   }
   function openResult(id) {
@@ -488,15 +541,16 @@
       A.client().then(function (c) { return c.from("saved_results").delete().eq("id", id); }).then(function (res) {
         if (res.error) throw res.error;
         data.rows = data.rows.filter(function (x) { return x.id !== id; }); sh.close(); render(); A.toast("Deleted.");
+        if (A.unblockQueue) A.unblockQueue("limit");
       }).catch(function () { b.disabled = false; b.textContent = "Couldn't delete it. Try again."; });
     });
   }
 
   // ---------- Settings (43) and Privacy & support (44) ----------
   function settingsView() {
-    var u = A.user(), how = (u.app_metadata && u.app_metadata.provider) === "google" ? "Signed in with Google" : "Signed in with email", wu = prof.preferred_unit || weightUnit();
+    var how = (A.provider && A.provider() === "google" ? "Signed in with Google" : "Signed in with email") + (A.email() ? " \u00b7 " + A.email() : ""), wu = weightUnit();
     return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
-      '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" style="margin:2px 0 0;font-size:18px">' + how + "</div></div></div>" +
+      '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" id="pf-signedin" style="margin:2px 0 0;font-size:18px;overflow-wrap:anywhere">' + esc(how) + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
       '<a class="mb-row" href="/profile/character/">' + PEN_IC + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=goals">' + GOAL_IC + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
@@ -513,16 +567,29 @@
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
     try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 88, expression: "neutral" }); } catch (e) {}   // 88: Tiny's art height, so it is drawn at a whole-pixel scale on every screen (64 gave 88 px on 1x screens, 44 px on 2x)
   }
+  // The legal pages, from assets/js/legal.js (members don't see the site footer, so they are here). Under the
+  // Download my data row; X6 adds the health-data consent row to the same list.
+  var LEGAL_ROWS = [["PRIVACY_URL", "Privacy policy"], ["HEALTH_DATA_URL", "Health data policy"], ["TERMS_URL", "Terms"]];
+  var LEGAL_DEFAULT = { PRIVACY_URL: "/privacy/", HEALTH_DATA_URL: "/consumer-health-data/", TERMS_URL: "/terms/" };   // if legal.js didn't load
+  function legal() { return window.BMLegal || LEGAL_DEFAULT; }
+  // What the account keeps, as the code stores it today (interim: X6 rewrites this from docs/data-inventory.md).
+  function keptCopy() {
+    return "Your account keeps your saved results (the numbers you entered, the result and its date), weigh-ins with their notes and tags, your goals and weight units, and your name and character." +
+      (A.photos ? " With progress photos on, it also keeps your photos and body measurements." : "") +
+      " If you use Habits, it keeps your habits, check-ins and XP.";
+  }
   function privacyView() {
     return '<h1 class="mb-title">Privacy &amp; support</h1><section class="mb-card mb-main"><h2 class="mb-k">What gets saved?</h2>' +
-      '<p class="mb-note" style="color:var(--mb-ink)">Your saved results include the numbers you entered, the result and its date. Weight history includes entries, dates and any notes you add.</p>' +
+      '<p class="mb-note" style="color:var(--mb-ink)">' + keptCopy() + "</p>" +
       '<hr style="border:0;border-top:1px solid var(--mb-edge);margin:18px 0"><h2 class="mb-k">Your choices</h2>' +
       '<p class="mb-note" style="color:var(--mb-ink)">You can use every calculator without an account. In your profile, you can review saved results, export weigh-ins and manage your account.</p>' +
-      '<p style="margin:14px 0 0"><a class="mb-link" href="/privacy/">Read the full privacy policy</a></p></section>' +
+      "</section>" +
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
-      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button></div>" +
+      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
+      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + BOOK_IC + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
+      LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.ICON.lock + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
@@ -615,15 +682,11 @@
     if (t.dataset.hist) return openHistory(t.dataset.hist);
     if (t.dataset.res) return openResult(t.dataset.res);
     if (t.dataset.filter) { filter = t.dataset.filter; render(); return; }
-    if (t.dataset.unit) {
-      var u = t.dataset.unit; prof.preferred_unit = u; render();
-      S.saveSettings({ preferred_unit: u }).then(function () { A.toast("Weights will show in " + u + "."); }, function () { A.toast("Couldn't save that. Try again."); });
-      return;
-    }
+    if (t.dataset.unit) return setUnit(t);
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
     if (act === "log") {
-      M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: prof.preferred_unit || weightUnit(),
+      M.logWeight({ S: S, A: A, date: t.dataset.date, mode: t.dataset.mode, name: name(), unit: weightUnit(),
         onSaved: function () {
           if (room && room.happy) room.happy();
           hl = { key: "s:weight", at: Date.now() };   // the same page, with the new weight picked out for a moment
@@ -631,11 +694,46 @@
         },
         onDeleted: function () { render(); } });
     }
-    if (act === "out") { t.disabled = true; A.signOut().then(function (r) { if (r && r.cancelled) { t.disabled = false; return; } A.toast("Signed out."); location.href = "/"; }); }
+    if (act === "out") signOut(t);
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
+    if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
     if (act === "measure") openMeasure(t.dataset.view);
   });
+  // Sign out (this device only): the message is carried to the home page; nothing changes when a step cancels it
+  // (e.g. a save still on its way), and when the session couldn't be removed it says so and the button comes back.
+  var leaving = false;
+  function signOut(btn) {
+    var copy = A.signOutCopy || { done: "Signed out on this device.", failed: "Couldn't sign out. Try again." };
+    btn.disabled = true; leaving = true;
+    A.signOut().then(function (r) {
+      if (r && r.ok) { try { sessionStorage.setItem("bm.toast", copy.done); } catch (e) {} location.href = "/"; return; }
+      leaving = false; btn.disabled = false;
+      if (!(r && r.cancelled)) A.toast(copy.failed);
+    }, function () { leaving = false; btn.disabled = false; A.toast(copy.failed); });
+  }
+  // Weight units: the switch is changed in place (focus stays on the button pressed), is disabled while saving, and
+  // goes back to the old unit when the save fails. (In place, so it needs no focus restore; P.keepFocus, C25, if
+  // this view is ever redrawn while saving.)
+  var unitSaving = false;
+  function unitButtons(u, busy) {
+    root.querySelectorAll("[data-unit]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.unit === u));
+      if (busy) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function setUnit(b) {
+    var u = b.dataset.unit, was = prof.preferred_unit, shown = was || weightUnit();
+    if (unitSaving || u === shown) return;
+    unitSaving = true; prof.preferred_unit = u; unitButtons(u, true);
+    S.saveSettings({ preferred_unit: u }).then(function () {
+      unitSaving = false; unitButtons(u, false); A.toast("Weights will show in " + u + ".");
+    }, function () {
+      unitSaving = false; prof.preferred_unit = was;
+      if (S.settings) S.settings.preferred_unit = was;
+      unitButtons(shown, false); A.toast("Couldn't change units. Check your connection and try again.");
+    });
+  }
   function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
     var seen = prof.seen_stats || [];
     if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
@@ -667,6 +765,7 @@
   function onAuth() {
     var u = A.user(), uid = u && u.id;
     if (uid && uid !== lastUser) { state = "loading"; hl = null; render(); start2(); }
+    if (!uid && leaving) return;                          // signing out from Settings: the home page is next
     if (!uid) { state = "loading"; if (sheet && sheet.open) sheet.close(); }
     lastUser = uid;
     if (!uid || state !== "loading") render();
@@ -675,5 +774,8 @@
     A = auth;
     render();
     if (A && A.enabled) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
+    // held-back saves changed (History's note), or pending saves reached the account (read them in)
+    document.addEventListener("bm:queue-change", function () { if (state === "ready" && VIEW === "results") render(); });
+    document.addEventListener("bm:results-uploaded", function () { if (state === "ready") load().then(render, function () {}); });
   });
 })();
