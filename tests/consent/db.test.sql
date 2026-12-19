@@ -109,13 +109,15 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('c0000000-0000-0000-0000-00000000000c', 'both@example.test', now()),      -- C: t_consent (health and photos)
   ('d0000000-0000-0000-0000-00000000000d', 'fresh@example.test', now());     -- F: no consent, no profile
 insert into public.health_consents (user_id, version) values ('b0000000-0000-0000-0000-00000000000b', 'test');
--- staging only: the members-only rule (invitations) and the Habits allowlist
+-- the members-only rule (invitations, staging only) and the Habits allowlist; production's Habits switch starts 'off'
+-- (20261220000500), so the testers mode is turned on here for the Habits rows (staging's overlay already has it)
 do $$ begin
   if to_regprocedure('public.member_invite(text,text)') is not null then
     perform public.member_invite(e) from (values ('none@example.test'), ('health@example.test'), ('both@example.test'), ('fresh@example.test')) v(e);
   end if;
   if to_regprocedure('public.habit_enroll_tester(text,text)') is not null then
     perform public.habit_enroll_tester(e) from (values ('none@example.test'), ('health@example.test'), ('both@example.test')) v(e);
+    update public.habit_config set mode = 'testers' where mode = 'off';
     insert into public.habit_settings (user_id, time_zone) select id, 'UTC' from auth.users;
   end if;
 end $$;
@@ -299,6 +301,11 @@ select t_pass($q$ update profiles set display_name = 'Cleo' where user_id = 'c00
 select t_pass(t_remove(t, 'c0000000-0000-0000-0000-00000000000c'), 'after withdrawing: deleting a ' || t || ' row still works')
   from t_writes where t <> 'habits' or not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'habits' and column_name = 'kind')
   order by ord desc;
+-- the real habits table (both shapes now): signed-in accounts have no delete on it, so withdrawing consent leaves
+-- nothing stuck; the habit goes with archiving or account deletion (the stand-in above, when used, takes deletes)
+select t_ok(not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'habits' and column_name = 'kind')
+  or not has_table_privilege('authenticated', 'public.habits', 'DELETE'),
+  'habits: signed-in accounts have no delete on the real table (rows go with the account), so consent never blocks removal');
 
 -- ===== health_consents: own row only; anon gets nothing =====
 reset role; set role anon; select as_nojwt();

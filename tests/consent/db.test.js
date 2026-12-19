@@ -32,6 +32,13 @@ report(shapes.stagingFiles().includes(MIG), "and in the staging build's parts li
 report(read("supabase/staging/setup-all.sql").includes(read(MIG).trim()), "setup-all.sql contains the consent migration, as generated");
 report(read("supabase/migrations/README.md").includes("| 20261220000200 | 20261220000200_consent.sql | X6 |"), "the migrations README lists it (manifest order)");
 report(read(MIG).trim().endsWith(ATTACH_BLOCK), "the migration ends with the guarded attach call");
+{ // every production migration after the consent one that creates a health table ends with the guarded attach block
+  const later = shapes.migrationFiles().filter((f) => f > MIG);
+  const creators = later.filter((f) => HEALTH.some((t) => new RegExp("create table (if not exists )?public\\." + t + "\\s*\\(", "i").test(read(f))));
+  const bad = creators.filter((f) => !read(f).trim().endsWith(ATTACH_BLOCK));
+  report(creators.some((f) => /_habits\.sql$/.test(f)) && creators.some((f) => /_progress_photos_measurements\.sql$/.test(f)) && !bad.length,
+    "every later migration that creates a health table ends with the guarded attach block (" + creators.map((f) => f.replace(/^.*\//, "")).join(", ") + (bad.length ? "; missing: " + bad.join(", ") : "") + ")");
+}
 report(!/cron\.schedule|^\s*(begin|commit)\s*;/im.test(read(MIG)), "the migration schedules nothing and leaves the transaction to the runner");
 report(!/current_user|session_user/i.test(read(MIG).replace(/--.*$/gm, "")), "the exemption never looks at current_user or session_user");
 { // the one list equals the inventory's 'health: yes' database tables (docs/data-inventory.md)
@@ -60,15 +67,15 @@ for (const [name, build, DB] of SHAPES) {
     psql(DB, build());
     const present = q1(DB, PRESENT), attached = q1(DB, ATTACHED);
     report(present.length > 0 && attached === present, name + ": the consent trigger is on every existing health table (" + attached + ")");
-    if (name === "staging") report(attached === HEALTH.slice().sort().join(","), name + ": the staging build has all seven health tables, every one with the trigger");
-    else report(!attached.split(",").includes("habits") && attached.split(",").includes("progress_photos"), name + ": tables this build doesn't have yet (habits) are skipped by attach (no error); the photo tables (20261220000400) have the trigger");
+    // both shapes now have all seven: production gets habits from 20261220000600_habits.sql (its last block attaches)
+    report(attached === HEALTH.slice().sort().join(","), name + ": the " + name + " build has all seven health tables, every one with the trigger (habits and the photo tables included)");
     psql(DB, read(MIG) + "\n" + read(MIG));
     report(q1(DB, ATTACHED) === present && q1(DB, "select count(*) from pg_trigger where tgname = 'bm_10_health_consent'") === String(present.split(",").length),
       name + ": the migration runs twice more safely, still one trigger per table");
     const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/consent/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", name + ": " + l.slice(4)));
-    report(rows.length === (name === "staging" ? 116 : 117), name + ": every check in db.test.sql ran (" + rows.length + ")");   // production also deletes from its habits stand-in
+    report(rows.length === 117, name + ": every check in db.test.sql ran (" + rows.length + ")");   // both shapes have the real habits table now
   } catch (e) { report(false, name + ": error: " + String(e.stderr || e.message).slice(0, 800)); }
   finally { try { asPg(["dropdb", "--if-exists", DB]); } catch (e) {} }
 }
