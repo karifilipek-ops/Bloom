@@ -369,6 +369,10 @@ body.habits.hb-form-view .hb { padding-bottom: 24px; }
 .hb-cell.in_progress { color: var(--hb-ink); }
 .hb-cell.not_met { color: var(--hb-soft); }
 .hb-cell.off, .hb-cell.none, .hb-cell.inactive, .hb-cell.future { background: transparent; color: #9a9eba; border: 1px solid var(--hb-line); }
+/* a day off's '·' in Haze (the pale #9a9eba is 2.2:1 on the card) and a weekly goal's open session numbers in Dusk
+   Ink (Haze is 4.2:1 on their pale wash): existing ink tokens, at AA (H9) */
+.hb-cell.off { color: var(--hb-muted); }
+.hb-sessions span:not(.on) { color: var(--hb-soft); }
 
 /* forms */
 .hb-input, .hb-select, .hb-time { border: 2px solid var(--hb-ink); background: #fff; }
