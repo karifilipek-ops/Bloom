@@ -106,6 +106,67 @@ select t_err($q$ select save_progress_photo('2026-11-01', 'front', 'cccccccc-000
   'uninvited: save_progress_photo is refused', 'row-level security');
 select t_err($q$ insert into photo_consents (user_id, version) values ('cccccccc-0000-0000-0000-000000000003', 'v1') $q$, 'uninvited: cannot record photo consent', 'row-level security');
 select t_ok(t_count('select * from progress_photo_sessions') = 0 and t_count('select * from photo_consents') = 0, 'uninvited: no photo date or consent row was written');
+-- ===== non-members hear the membership answer, never consent_required, on every health table =====
+-- The consent trigger (bm_private.require_health_consent, security definer) steps aside for a non-member on a table
+-- behind the restrictive "members only" policy, so row-level security answers whether or not consent rows exist.
+-- C (uninvited) has health and photo consent rows; F (uninvited) has none. Habits are not behind that policy:
+-- habit_create refuses a non-tester itself.
+reset role; select as_user(null);
+insert into auth.users (id, email, email_confirmed_at) values ('ffffffff-0000-0000-0000-000000000006', 'uninvited-noconsent@example.test', now());
+insert into progress_photo_sessions (user_id, taken_on) values
+  ('cccccccc-0000-0000-0000-000000000003', '2026-10-01'), ('ffffffff-0000-0000-0000-000000000006', '2026-10-01');
+select t_ok((select count(*) from health_consents where user_id = 'cccccccc-0000-0000-0000-000000000003') = 1
+  and (select count(*) from photo_consents where user_id = 'cccccccc-0000-0000-0000-000000000003') = 1
+  and not exists (select 1 from health_consents where user_id = 'ffffffff-0000-0000-0000-000000000006')
+  and not exists (select 1 from photo_consents where user_id = 'ffffffff-0000-0000-0000-000000000006'),
+  'fixture: uninvited C has health and photo consent rows, uninvited F has none');
+create function t_nm_write(t text, u uuid) returns text language sql as $$
+  select case t
+    when 'saved_results' then format('insert into saved_results (user_id, calculator, inputs, results, client_id) values (%L, ''tdee'', ''{}'', ''{}'', gen_random_uuid())', u)
+    when 'weight_log' then format('insert into weight_log (user_id, logged_on, weight, unit) values (%L, current_date - 3, 100, ''lb'')', u)
+    when 'body_measurements' then format('insert into body_measurements (user_id, kind, measured_on, value, unit) values (%L, ''waist'', current_date - 3, 30, ''in'')', u)
+    when 'progress_photo_sessions' then format('insert into progress_photo_sessions (user_id, taken_on) values (%L, ''2026-10-02'')', u)
+    when 'progress_photos' then format('insert into progress_photos (user_id, session_id, angle, path, thumb_path, source) '
+      || 'values (%1$L, (select s.id from progress_photo_sessions s where s.user_id = %1$L and s.taken_on = ''2026-10-01''), ''front'', %1$L || ''/n.jpg'', %1$L || ''/n_t.jpg'', ''upload'')', u)
+    when 'profiles' then format('insert into profiles (user_id, display_name, weight_goal, weight_goal_unit) values (%L, ''N'', 150, ''lb'')', u)
+  end $$;
+grant execute on function t_nm_write(text, uuid) to authenticated;
+create table t_nm (t text, ord int);
+insert into t_nm values ('saved_results', 1), ('weight_log', 2), ('body_measurements', 3), ('progress_photo_sessions', 4), ('progress_photos', 5), ('profiles', 6);
+grant select on t_nm to authenticated;
+set role authenticated;
+select as_user('cccccccc-0000-0000-0000-000000000003');
+select t_err(t_nm_write(t, 'cccccccc-0000-0000-0000-000000000003'), 'non-member with consent rows: ' || t || ' is refused by row-level security, not consent_required', 'row-level security')
+  from t_nm order by ord;
+select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member with consent rows: habits refused by the Habits allowlist, not consent_required', 'not an approved tester');
+select as_user('ffffffff-0000-0000-0000-000000000006');
+select t_err(t_nm_write(t, 'ffffffff-0000-0000-0000-000000000006'), 'non-member without consent rows: ' || t || ' is refused by row-level security, not consent_required', 'row-level security')
+  from t_nm order by ord;
+select t_err($q$ select habit_create('{"name":"Walk","kind":"binary","cadence":"daily"}') $q$, 'non-member without consent rows: habits refused by the Habits allowlist, not consent_required', 'not an approved tester');
+select t_err($q$ select save_progress_photo('2026-11-02', 'front', 'ffffffff-0000-0000-0000-000000000006/a.jpg', 'ffffffff-0000-0000-0000-000000000006/a_t.jpg', 9, 9, 'upload', null) $q$,
+  'non-member without consent rows: save_progress_photo is refused by row-level security', 'row-level security');
+reset role; select as_user(null);
+select t_ok((select count(*) from saved_results where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0
+  and (select count(*) from weight_log where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0
+  and (select count(*) from body_measurements where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0
+  and (select count(*) from progress_photos where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0
+  and (select count(*) from progress_photo_sessions where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 2
+  and (select count(*) from profiles where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0
+  and (select count(*) from habits where user_id in ('cccccccc-0000-0000-0000-000000000003', 'ffffffff-0000-0000-0000-000000000006')) = 0,
+  'non-members: nothing was stored (only the two photo dates the administrator made)');
+-- the member still hears consent_required once their own consent is gone (consent answers only after membership)
+delete from health_consents where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+set role authenticated; select as_user('aaaaaaaa-0000-0000-0000-000000000001');
+select t_err($q$ insert into weight_log (user_id, logged_on, weight, unit) values ('aaaaaaaa-0000-0000-0000-000000000001', current_date - 9, 100, 'lb') $q$, 'member without consent: still refused with consent_required', '^consent_required$');
+reset role; select as_user(null);
+select t_consent('aaaaaaaa-0000-0000-0000-000000000001');
+-- the trigger function: security definer, empty search_path, not callable by clients
+select t_ok((select prosecdef and proconfig @> array['search_path=""'] from pg_proc where oid = 'bm_private.require_health_consent()'::regprocedure)
+  and not has_function_privilege('anon', 'bm_private.require_health_consent()', 'execute')
+  and not has_function_privilege('authenticated', 'bm_private.require_health_consent()', 'execute'),
+  'require_health_consent is security definer with search_path '''' and not executable by anon or authenticated');
+drop table t_nm; drop function t_nm_write(text, uuid);
+set role authenticated;
 select as_user('bbbbbbbb-0000-0000-0000-000000000002');
 insert into photo_consents (user_id, version) values ('bbbbbbbb-0000-0000-0000-000000000002', 'v1');
 select save_progress_photo('2026-11-01', 'front', 'bbbbbbbb-0000-0000-0000-000000000002/a.jpg', 'bbbbbbbb-0000-0000-0000-000000000002/a_t.jpg', 9, 9, 'upload', null) is not null as saved \gset

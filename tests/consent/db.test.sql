@@ -61,6 +61,11 @@ select t_ok(not has_function_privilege('authenticated', 'bm_private.attach_healt
   and not has_function_privilege('anon', 'bm_private.require_health_consent()', 'execute')
   and not has_schema_privilege('authenticated', 'bm_private', 'usage'),
   'the consent functions live in bm_private, which clients cannot use');
+select t_ok((select prosecdef and proconfig = array['search_path=""'] from pg_proc where oid = 'bm_private.require_health_consent()'::regprocedure)
+  and not has_function_privilege('public', 'bm_private.require_health_consent()', 'execute')
+  and not has_function_privilege('anon', 'bm_private.require_health_consent()', 'execute')
+  and not has_function_privilege('authenticated', 'bm_private.require_health_consent()', 'execute'),
+  'the trigger function is security definer with search_path '''' (its consent lookup ignores the caller''s row-level security), and nobody can execute it directly');
 
 -- ===== attach: every table present has the trigger, absent ones are skipped =====
 select t_ok((select count(*) from t_present) >= 3, 'the build has at least saved_results, weight_log and profiles (' || (select string_agg(t, ', ') from t_present) || ')');

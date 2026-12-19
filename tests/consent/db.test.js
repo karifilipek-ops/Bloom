@@ -68,7 +68,7 @@ for (const [name, build, DB] of SHAPES) {
     const out = psql(DB, read("tests/lib/consent-helper.sql") + read("tests/consent/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
     rows.forEach((l) => report(l.slice(2, 3) === "t", name + ": " + l.slice(4)));
-    report(rows.length === (name === "staging" ? 115 : 116), name + ": every check in db.test.sql ran (" + rows.length + ")");   // production also deletes from its habits stand-in
+    report(rows.length === (name === "staging" ? 116 : 117), name + ": every check in db.test.sql ran (" + rows.length + ")");   // production also deletes from its habits stand-in
   } catch (e) { report(false, name + ": error: " + String(e.stderr || e.message).slice(0, 800)); }
   finally { try { asPg(["dropdb", "--if-exists", DB]); } catch (e) {} }
 }
