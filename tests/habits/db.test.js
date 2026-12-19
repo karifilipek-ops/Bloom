@@ -458,6 +458,26 @@ insert into public.habit_dispatch (kind, user_id, due_at, expires_at, status) va
   return o;
 }
 
+// ================= every function the migrations create has a fixed search_path =================
+// Functions in schemas public and bm_private on the production build (supabase/migrations), minus extension members
+// (pgcrypto) and whatever tests/habits/supabase-stub.sql defines, must carry search_path in proconfig.
+function searchPathCase() {
+  const P = DB + "_sp", Q = DB + "_spstub";
+  const FNS = "select coalesce(string_agg(n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' || '#' || " +
+    "(exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%'))::text, ';' order by 1), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace " +
+    "where n.nspname in ('public', 'bm_private') and not exists (select 1 from pg_depend d where d.classid = 'pg_proc'::regclass and d.objid = p.oid and d.deptype = 'e')";
+  asPg(["createdb", P]); asPg(["createdb", Q]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", P], shapes.production());
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", Q], shapes.stub());
+    const stub = new Set(one(Q, FNS).split(";").filter(Boolean).map((x) => x.split("#")[0]));
+    const all = one(P, FNS).split(";").filter(Boolean).map((x) => x.split("#")).filter(([f]) => !stub.has(f));
+    const offenders = all.filter(([, fixed]) => fixed !== "true").map(([f]) => f);
+    return (all.length >= 50 && !offenders.length ? "t" : "f") +
+      `|every function in public and bm_private created by supabase/migrations has a fixed search_path (${all.length} functions${offenders.length ? "; offenders: " + offenders.join(", ") : ""})\n`;
+  } finally { asPg(["dropdb", P]); asPg(["dropdb", Q]); }
+}
+
 // ================= upgrade path: the existing staging project (frozen fixture, tests/fixtures/staging-993ecb1.sql) =================
 // stub + the fixture + a tester with habits rows + the staging marker, then today's setup-all.sql (C3 case 7)
 function upgradeCase() {
@@ -739,6 +759,7 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
   out += opsCases();
   out += opsCronCases();
   out += schedulerCases();
+  out += searchPathCase();
   out += upgradeCase();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
