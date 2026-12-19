@@ -244,20 +244,20 @@ async function healthSheet(p) {
     });
     const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN, V, { init: "(" + FAKE_VV + ")(); (" + INTRO + ")();" }));
     const g0 = await geo(p);
-    ok(g0 && g0.kb === "" && g0.sheetBottom === 844 && g0.inView, "keyboard: with the visual viewport the same as the layout viewport, nothing is set and the sheet sits on the screen's bottom edge " + JSON.stringify(g0));
+    ok(g0 && g0.kb === "" && g0.sheetBottom === 844 && g0.inView, "keyboard: with the visual viewport the same as the layout viewport, nothing is set and the sheet sits on the screen's bottom edge [" + JSON.stringify(g0) + "]");
     await p.focus("#ms-in-waist");
     await p.evaluate(() => window.__vv({ height: 844 - 336 }));  await sleep(150);
     const g1 = await geo(p);
-    ok(g1 && g1.kb === "336px" && g1.sheetBottom === 508 && g1.inView, "keyboard: a keyboard covering the bottom 336px lifts the sheet onto it and Save is fully in view and takes taps " + JSON.stringify(g1));
+    ok(g1 && g1.kb === "336px" && g1.sheetBottom === 508 && g1.inView, "keyboard: a keyboard covering the bottom 336px lifts the sheet onto it and Save is fully in view and takes taps [" + JSON.stringify(g1) + "]");
     ok(g1 && g1.sheetTop >= 0, "keyboard: the lifted sheet still starts on screen (top " + (g1 && g1.sheetTop) + ")");
     await p.evaluate(() => window.__vv({ height: 844 - 336 - 40, offsetTop: 40 })); await sleep(150);
     const g2 = await geo(p);
-    ok(g2 && g2.kb === "336px" && g2.inView, "keyboard: with the visual viewport scrolled down 40px, the inset stays the keyboard's and Save stays in view " + JSON.stringify(g2));
+    ok(g2 && g2.kb === "336px" && g2.inView, "keyboard: with the visual viewport scrolled down 40px, the inset stays the keyboard's and Save stays in view [" + JSON.stringify(g2) + "]");
     await p.evaluate(() => window.__vv({ height: 422, offsetTop: 100, scale: 2 })); await sleep(150);
     ok((await geo(p)).kb === "", "keyboard: pinch-zoomed (scale 2), nothing is set");
     await p.evaluate(() => window.__vv({ height: 844, offsetTop: 0, scale: 1 })); await sleep(150);
     const g3 = await geo(p);
-    ok(g3 && g3.kb === "" && g3.sheetBottom === 844, "keyboard: once it goes away, the inset is removed and the sheet is back on the bottom edge " + JSON.stringify(g3));
+    ok(g3 && g3.kb === "" && g3.sheetBottom === 844, "keyboard: once it goes away, the inset is removed and the sheet is back on the bottom edge [" + JSON.stringify(g3) + "]");
     await p.evaluate(() => window.__vv({ height: 500 })); await sleep(100);
     await p.keyboard.press("Escape"); await sleep(300);
     ok(await p.evaluate(() => document.querySelector("dialog.ms-sheet").style.getPropertyValue("--ms-kb") === ""), "keyboard: closing the sheet clears the inset");
@@ -265,7 +265,7 @@ async function healthSheet(p) {
     await ctx.close();
     const o2 = await H.open(b, Object.assign({ ms }, OPEN, V, { init: "(" + NO_VV + ")(); (" + INTRO + ")();" }));
     const g4 = await geo(o2.p);
-    ok(g4 && g4.kb === "" && g4.sheetBottom === 844 && g4.inView && !o2.errors.length, "keyboard: without window.visualViewport nothing is set, the sheet is where it was and nothing fails " + JSON.stringify(g4) + (o2.errors.length ? " " + o2.errors.join("; ") : ""));
+    ok(g4 && g4.kb === "" && g4.sheetBottom === 844 && g4.inView && !o2.errors.length, "keyboard: without window.visualViewport nothing is set, the sheet is where it was and nothing fails [" + JSON.stringify(g4) + "]" + (o2.errors.length ? " " + o2.errors.join("; ") : ""));
     await o2.ctx.close(); }
 
   console.log("Focus on name-only controls (side, choices, From/To, date)");

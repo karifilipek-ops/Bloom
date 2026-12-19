@@ -45,6 +45,26 @@ async function check(p, label, o = {}) {
   }
   const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) }); ok(!v.length, label + ": axe-core finds 0 WCAG 2.2 AA violations" + list(v));
 }
+// an open sheet or the camera is fixed or in the top layer, so it never makes the page scroll: check it on its own.
+// It doesn't scroll sideways, and every visible control and text inside it is within the screen (a strip that is meant
+// to scroll sideways, such as the thumbnails, is skipped).
+const nothingCut = async (p, label) => {
+  const r = await p.evaluate(() => {
+    const bad = [], boxes = [...document.querySelectorAll("dialog[open], .cam")];
+    for (const o of boxes) {
+      if (o.scrollWidth > o.clientWidth + 1) bad.push((o.className || o.tagName).toString().split(" ")[0] + " scrolls sideways by " + (o.scrollWidth - o.clientWidth) + "px");
+      for (const e of o.querySelectorAll("button, a[href], input, select, label, h2, p, li")) {
+        const cs = getComputedStyle(e), q = e.getBoundingClientRect();
+        if (!q.width || !q.height || cs.visibility === "hidden" || e.closest(".sr-only, [hidden]")) continue;
+        let sc = false; for (let a = e.parentElement; a && a !== o; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if ((ox === "auto" || ox === "scroll") && a.scrollWidth > a.clientWidth) { sc = true; break; } }
+        if (sc) continue;
+        if (q.left < -0.5 || q.right > innerWidth + 0.5) bad.push((e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 20) + " " + Math.round(q.left) + "-" + Math.round(q.right));
+      }
+    }
+    return { n: boxes.length, bad };
+  });
+  ok(r.n > 0 && !r.bad.length, label + ": at 320px nothing in it is cut off or scrolls sideways (" + r.n + " open)" + list(r.bad.slice(0, 6)));
+};
 const noSideScroll = async (p, label) => { const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 320, label + ": no horizontal scroll at 320px (scrollWidth " + w + ")"); };
 
 (async () => {
@@ -202,27 +222,33 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await p.click('[data-act="add"]'); await sleep(200); await p.click('[data-act="upload"]'); await sleep(200);
     await p.setInputFiles("input[data-files]", [file("fig0.jpg"), file("fig1.jpg")]); await sleep(1500);
     await noSideScroll(p, "upload sheet");
+    await nothingCut(p, "upload sheet");
     await ctx.close(); }
   { const V = { viewport: { width: 320, height: 568 } };
     const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, V));
     await p.click(".pp-more"); await sleep(300); await p.click('[data-act="m-adjust"]'); await sleep(400);
     await noSideScroll(p, "adjust sheet");
+    await nothingCut(p, "adjust sheet");
     await p.keyboard.press("Escape"); await sleep(300);
     await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
     await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
     await noSideScroll(p, "camera");
+    await nothingCut(p, "camera");
     await ctx.close(); }
   { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: { width: 320, height: 568 }, dbOpts: { consent: false } }));
     await p.click('[data-act="add"]'); await sleep(300); await p.click('.pp-sheet [data-act="upload"]'); await sleep(600);
     ok(await p.isVisible("dialog.pp-consent"), "consent sheet @320: it is open");
     await noSideScroll(p, "consent sheet");
+    await nothingCut(p, "consent sheet");
     await ctx.close(); }
   { const { ctx, p } = await H.open(b, { ms: MS, viewport: { width: 320, height: 568 } });
     await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
     await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
     await noSideScroll(p, "measurements sheet");
+    await nothingCut(p, "measurements sheet");
     await p.click('[data-act="history"]'); await sleep(300); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(300);
     await noSideScroll(p, "measurements sheet, detail");
+    await nothingCut(p, "measurements sheet, detail");
     await ctx.close(); }
 
   // A3c: the 48px change keeps the layout. (1) The footer links' hit area grows, their line doesn't: p.pp-foot is as

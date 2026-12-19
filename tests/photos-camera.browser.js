@@ -91,7 +91,7 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
       ok(await p.isVisible(".cam-msg") && /Discard 1 photo/.test(await H.text(p, ".cam-msg")), "camera keys: with focus on the page, Escape still reaches the camera (it asks before discarding the photo)");
       ok(await inCam(p) && await focusName(p) === "keep", "camera keys: the discard question takes focus (Keep)");
       const al = await p.evaluate(() => { const q = document.querySelector(".cam-msg"), r = q && q.querySelector("[role=alert]"); return { box: q ? q.getAttribute("role") : "none", tag: r ? r.tagName : "", text: r ? r.textContent : "" }; });
-      ok(al.box === null && al.tag === "P" && /^Discard 1 photo/.test(al.text), "camera live: the discard question is announced from its message alone (role=alert on the <p>, not the box with Keep and Discard) " + JSON.stringify(al));
+      ok(al.box === null && al.tag === "P" && /^Discard 1 photo/.test(al.text), "camera live: the discard question is announced from its message alone (role=alert on the <p>, not the box with Keep and Discard) [" + JSON.stringify(al) + "]");
       await p.keyboard.press("Enter"); await sleep(150);
       ok(!(await p.$(".cam-msg")) && await inCam(p), "camera keys: Keep closes the question and focus stays in the camera");
     }
