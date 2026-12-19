@@ -27,7 +27,8 @@ their own sections here when they land. The Habits section below covers what Hab
 - **Where the numbers come from:** `public.habit_ops_status()` (migration `20261220000900_habits_ops.sql`, service
   role only), called with the service key at the configured Supabase URL.
   - `habits.projectRef` is the first part of the configured Supabase host (`https://<ref>.supabase.co`): which
-    project this server reads.
+    project this server reads. Only a real project host (20 lowercase letters or digits, then `.supabase.co`, over
+    https) gives a ref; any other URL reports `null` and reason `config`.
   - `habits.environment` is `bm_private.environment` inside that database: which database answered.
 - **One alert path:** X4's `.github/workflows/ops-watch.yml` calls `/api/health` and opens a GitHub issue labelled
   `incident` (GitHub emails Tony) when it fails, then closes it with "recovered" when it passes again.
@@ -57,6 +58,7 @@ Every reason makes `/api/health` answer 503. The thresholds are in `habit_ops_st
 | `config` | the server's Supabase settings are missing, unreadable or conflicting (two names, two values) | any |
 | `unreachable` | the status call failed: network error, timeout (5 s) or a non-2xx answer | any |
 | `environment_unmarked` | `bm_private.environment` is missing or empty | any |
+| `environment_mismatch` | the production project (`ibuoklisbfeomrtjedui`) answered with an environment other than `production` | any |
 | `cleanup_not_scheduled` | no `habits-cleanup` job in `cron.job` | any |
 | `cleanup` | no successful `habits-cleanup` run | in the last 26 hours |
 | `receipts` | `habit_receipts` has grown too large | more than 1,000,000 rows |

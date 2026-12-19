@@ -20,11 +20,16 @@ import { projectConfig } from "./env.mjs";
 const STATUS_FIELDS = ["mode", "push_enabled", "accounts_with_habits", "check_ins_24h", "table_rows", "cleanup", "push"];
 const TIMEOUT_MS = 5000;
 
+// The project ref, only from a real Supabase project host (https://<20 lowercase letters or digits>.supabase.co);
+// anything else is null, which habitsHealth reports as 'config'.
+const PROJECT_HOST = /^([a-z0-9]{20})\.supabase\.co$/;
+export const PRODUCTION_REF = "ibuoklisbfeomrtjedui";
 export function projectRefOf(url) {
   try {
     const u = new URL(url);
-    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
-    return u.hostname.split(".")[0] || null;
+    if (u.protocol !== "https:" || u.port || u.username || u.password) return null;
+    const m = PROJECT_HOST.exec(u.hostname);
+    return m ? m[1] : null;
   } catch { return null; }
 }
 
@@ -62,6 +67,8 @@ export async function habitsHealth({ env = process.env, fetch = globalThis.fetch
   for (const k of STATUS_FIELDS) if (k in status) habits[k] = status[k];
   const reasons = Array.isArray(status.reasons) ? status.reasons.filter((r) => typeof r === "string" && /^[a-z_]{1,40}$/.test(r)) : [];
   if (!habits.environment) reasons.push("environment_unmarked");
+  // the production project must answer as the production database (a copied marker or a wrong key would not)
+  else if (projectRef === PRODUCTION_REF && habits.environment !== "production") reasons.push("environment_mismatch");
   habits.reasons = uniq(reasons);
   return { ok: habits.reasons.length === 0, reasons: habits.reasons.slice(), habits };
 }

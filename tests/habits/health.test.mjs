@@ -39,6 +39,24 @@ console.log("1. projectRef from the configured URL");
   ok(projectRefOf(URL0) === REF, "https://<20-character ref>.supabase.co -> the ref");
   ok(projectRefOf("https://ibuoklisbfeomrtjedui.supabase.co/") === "ibuoklisbfeomrtjedui", "production URL -> production ref");
   ok(projectRefOf("not a url") === null, "'not a url' -> null");
+  for (const u of ["https://db.example.com", "https://abc.supabase.co", "https://abcdefghij01234567890.supabase.co", "https://abcdefghij0123456789.supabase.co.evil.test",
+    "https://x.abcdefghij0123456789.supabase.co", "http://abcdefghij0123456789.supabase.co", "https://abcdefghij0123456789.supabase.co:8443", "http://127.0.0.1:54321"])
+    ok(projectRefOf(u) === null, `${u} is not a Supabase project host -> null`);
+  for (const u of ["https://db.example.com", "https://abc.supabase.co", "http://127.0.0.1:54321"]) {
+    const f = fake(); const h = await habitsHealth({ env: { ...ENV, SUPABASE_URL: u }, fetch: f });
+    ok(h.ok === false && h.habits.projectRef === null && JSON.stringify(h.reasons) === '["config"]' && f.calls.length === 0, `SUPABASE_URL ${u}: projectRef null, reason 'config', no request`);
+  }
+  {
+    const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
+    let h = await habitsHealth({ env: { ...ENV, SUPABASE_URL: PROD }, fetch: fake(200, { ...healthy(), environment: "staging" }) });
+    ok(h.ok === false && h.habits.projectRef === "ibuoklisbfeomrtjedui" && h.reasons.includes("environment_mismatch"), "production ref answered by a database marked 'staging': reason 'environment_mismatch'");
+    h = await habitsHealth({ env: { ...ENV, SUPABASE_URL: PROD }, fetch: fake() });
+    ok(h.ok === true && !h.reasons.includes("environment_mismatch"), "production ref with environment 'production': healthy");
+    h = await habitsHealth({ env: ENV, fetch: fake(200, { ...healthy(), environment: "staging" }) });
+    ok(h.ok === true && h.habits.environment === "staging", "another project marked 'staging': no mismatch");
+    const r = await run({ env: { ...ENV, SUPABASE_URL: PROD }, fetch: fake(200, { ...healthy(), environment: "staging" }) });
+    ok(r.status === 503 && r.text === '{"ok":false}', "the mismatch makes the unauthenticated answer 503 {ok:false}");
+  }
   const f = fake();
   const h = await habitsHealth({ env: ENV, fetch: f });
   ok(h.ok === true && h.habits.projectRef === REF && h.habits.environment === "production", "healthy: ok, projectRef from the URL, environment from the RPC");
@@ -178,7 +196,7 @@ console.log("6. docs/ops.md matches the code");
   const sql = fs.readFileSync(new URL("supabase/migrations/20261220000900_habits_ops.sql", root), "utf8");
   const mod = fs.readFileSync(new URL("api/_lib/habits-health.mjs", root), "utf8");
   const reasons = new Set([...sql.matchAll(/array_append\(reasons, '([a-z_]+)'\)/g)].map((m) => m[1]));
-  for (const m of mod.matchAll(/fail\("([a-z_]+)"\)/g)) reasons.add(m[1]);
+  for (const m of mod.matchAll(/(?:fail|reasons\.push)\("([a-z_]+)"\)/g)) reasons.add(m[1]);
   ok(reasons.size >= 9, "reasons collected from the SQL and the module (" + [...reasons].join(", ") + ")");
   const missing = [...reasons].filter((r) => !new RegExp("^\\| `" + r + "`", "m").test(sec));
   ok(missing.length === 0, "every reason has a row in the thresholds table" + (missing.length ? " (missing: " + missing.join(", ") + ")" : ""));
