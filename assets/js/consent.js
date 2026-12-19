@@ -215,8 +215,9 @@
         return ask().then(function (ok) { return ok ? run() : no(); });
       });
     }
-    // warm-up on sign-in: the classifier and the policy version, so the first check needs no extra round trip
-    function warm() { errors(); legal().catch(function () {}); }
+    // warm-up on sign-in: the classifier, the policy version and the record, so the first health write doesn't wait
+    // for a consent read of its own (a 500-row import shows its progress from the first part)
+    function warm() { errors(); legal().catch(function () {}); consentState(); }
     return { hasHealthConsent: hasHealthConsent, healthConsent: healthConsent, recordHealthConsent: recordHealthConsent,
       withdrawHealthConsent: withdrawHealthConsent, consentRetry: consentRetry, warm: warm };
   };
