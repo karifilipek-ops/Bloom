@@ -370,28 +370,32 @@ function handle(req, rows, options) {
       const keys = keysOf(options);
       // an on_conflict target that names a NULLS NOT DISTINCT key matches nulls too
       if (keys.some((k) => k.nnd && k.slice().sort().join() === target.slice().sort().join())) target.nnd = true;
-      // plan the whole request first, so a failure writes nothing
+      // plan the whole request first, so a failure writes nothing. Key lookups go through indexes built once per
+      // request (as a unique index would), so a 500-row upsert into thousands of rows stays quick
       const plan = [], added = [], touched = new Set();
+      const indexBy = (cols) => { const by = new Map(); rows.forEach((r) => { const kv = keyVal(r, cols); if (kv !== null) { if (!by.has(kv)) by.set(kv, []); by.get(kv).push(r); } }); return by; };
+      const stored = keys.map(indexBy), fresh = keys.map(() => new Map());
+      const byTarget = upsert ? indexBy(target) : null, addedByTarget = new Map();
       batch.forEach((x, index) => {
         const ctx = { table, method, rows, batch, index, upsert, onConflict: target };
         const tk = upsert ? keyVal(x, target) : null;
-        const hit = tk === null ? null : rows.find((r) => keyVal(r, target) === tk) || added.find((r) => keyVal(r, target) === tk);
+        const hit = tk === null ? null : (byTarget.get(tk) || [])[0] || addedByTarget.get(tk);
         if (hit && upsert === "ignore") return;
         if (hit) {
           if (touched.has(hit) || added.includes(hit)) throw new FakeError(400, "21000", "ON CONFLICT DO UPDATE command cannot affect row a second time", null, "Ensure that no rows proposed for insertion within the same command have duplicate constrained values.");
           touched.add(hit);
           const patch = Object.assign({}, x, options.updateDefaults ? options.updateDefaults(hit, table) : {});
           const next = Object.assign({}, hit, patch);
-          keys.forEach((k) => { const kv = keyVal(next, k); if (kv !== null && rows.some((r) => r !== hit && keyVal(r, k) === kv)) throw dupError(table, k, next); });
+          keys.forEach((k, i) => { const kv = keyVal(next, k); if (kv !== null && (stored[i].get(kv) || []).some((r) => r !== hit)) throw dupError(table, k, next); });
           check(fn, next, "update", Object.assign(ctx, { existing: hit }));
           plan.push({ kind: "update", hit, patch });
           return;
         }
         const rec = Object.assign({}, options.insertDefaults ? options.insertDefaults(x, table) : {}, x);
         let ignored = false;
-        keys.forEach((k) => {
+        keys.forEach((k, i) => {
           const kv = keyVal(rec, k); if (kv === null || ignored) return;
-          if (rows.some((r) => keyVal(r, k) === kv) || added.some((r) => keyVal(r, k) === kv)) {
+          if (stored[i].has(kv) || fresh[i].has(kv)) {
             if (upsert === "ignore") { ignored = true; return; }
             throw dupError(table, k, rec);
           }
@@ -399,6 +403,8 @@ function handle(req, rows, options) {
         if (ignored) return;
         check(fn, rec, "insert", Object.assign(ctx, { existing: null }));
         added.push(rec); plan.push({ kind: "insert", rec });
+        keys.forEach((k, i) => { const kv = keyVal(rec, k); if (kv !== null && !fresh[i].has(kv)) fresh[i].set(kv, rec); });
+        if (byTarget) { const kv = keyVal(rec, target); if (kv !== null && !addedByTarget.has(kv)) addedByTarget.set(kv, rec); }
       });
       const written = plan.map((s) => (s.kind === "insert" ? s.rec : s.hit));
       if (single) oneOrNone(written);
