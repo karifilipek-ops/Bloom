@@ -26,6 +26,7 @@ window.BM_WEIGHT_COPY = {
   hkBad: "Couldn’t read what Apple Health sent. Try Sync again.",
   hkNoApp: "Shortcuts didn’t open? Check the Shortcuts app is on your iPhone and the shortcut is named “Bodymath Sync”.",
   hkNoLink: "The Apple Health shortcut isn’t ready yet. Check back soon.",
+  // hkAsk: approved by Tony 2026-12-19 (A7 batch 2)
   hkAsk: function (n) { return n === 1 ? "Add 1 weigh-in from Apple Health?" : "Add " + n.toLocaleString("en-US") + " weigh-ins from Apple Health?"; },
 
   // the landing page (signed out, nothing saved yet)
@@ -66,7 +67,7 @@ window.BM_WEIGHT_COPY = {
   localRemoved: "Skipped. They were removed from this device.",
   localAddFailed: "Couldn’t add them just now. They’re still on this device. Try again.",
   // after Add: rows the account can't take (an impossible date or weight, a date after today, a second entry for the
-  // same date) are left out and counted. Wording waits for Tony's OK (W7).
+  // same date) are left out and counted (n = 0 sentence included): approved by Tony 2026-12-19 (A7 batch 2).
   uploadedSkipped: function (n, skipped) {
     var head = n === 1 ? "Your weigh-in from this device is now in your profile." : n + " weigh-ins from this device are now in your profile.";
     if (!skipped) return head;
@@ -129,10 +130,11 @@ window.BM_WEIGHT_COPY = {
   monthFirst: "Month first (03/04 = Mar 4)",
   dayFirst: "Day first (03/04 = 3 Apr)",
   importSkipped: function (n) { return n === 1 ? "1 line couldn’t be read and will be skipped." : n + " lines couldn’t be read and will be skipped."; },
-  // W5: lines whose date the database would refuse (no such day, before 2000, after today). Wording waits on Tony.
+  // W5: lines whose date the database would refuse (no such day, before 2000, after today): approved by Tony 2026-12-19 (A7 batch 2).
   importBadDates: function (n) { return n === 1 ? "1 line has a date before 2000, in the future or that doesn’t exist, and will be skipped." : n.toLocaleString("en-US") + " lines have a date before 2000, in the future or that doesn’t exist, and will be skipped."; },
-  dateOrder: "Date order",
+  dateOrder: "Date order",   // approved by Tony 2026-12-19 (A7 batch 2)
   importSave: function (n) { return n === 1 ? "Import 1 weigh-in" : "Import " + n + " weigh-ins"; },
+  // importProgress and importPartial: approved by Tony 2026-12-19 (A7 batch 2)
   importProgress: function (n, total) { return "Importing… " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US"); },
   importPartial: function (n, total) { return "Saved " + n.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + ". Try again to finish."; },
   importNothing: "No weigh-ins found. Check the file has a date and a weight on each line.",
