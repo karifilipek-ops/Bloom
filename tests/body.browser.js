@@ -8,6 +8,7 @@
 const { chromium, devices } = require("playwright");
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const F = require("./fake-supabase.js");
+const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const BASE = process.env.BASE || "http://localhost:8765", STG = "https://stagingtestref.supabase.co", UID = "11111111-2222-3333-4444-555555555555";
 const FIX = path.join(__dirname, "fixtures/photos"), CACHE = path.join(__dirname, ".cache");
 let pass = 0, fail = 0;
@@ -1145,6 +1146,7 @@ async function layout(p, scope) {
   }
 
   await b.close();
+  NN.report(ok);
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();
