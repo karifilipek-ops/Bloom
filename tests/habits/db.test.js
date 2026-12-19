@@ -632,6 +632,9 @@ insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p2
   try {
     const ME = "5eed0000-0000-0000-0000-000000000001", OTHER = "5eed0000-0000-0000-0000-000000000002";
     const OWN = "5eed0000-0000-0000-0000-0000000000a1", THEIRS = "5eed0000-0000-0000-0000-0000000000b1";
+    // MED-1: two habits the account made by hand, each in its own transaction (so neither shares the seed's created_at):
+    // "Seed · Mine" (the seed's name prefix) and "Seed · Walk" (exactly one of the five seeded names, binary and daily)
+    const MINE = "5eed0000-0000-0000-0000-0000000000a2", HWALK = "5eed0000-0000-0000-0000-0000000000a3";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], STAGING + `
 insert into auth.users (id, email, email_confirmed_at) values ('${ME}', 'Seed.Me@example.test', now()), ('${OTHER}', 'seed.other@example.test', now());
 insert into habit_settings (user_id, time_zone) values ('${ME}', 'Europe/Prague'), ('${OTHER}', 'America/New_York');
@@ -643,33 +646,39 @@ insert into habit_revisions (habit_id, user_id, effective_from, target, days) va
 insert into habit_entries (habit_id, user_id, local_date, value)
   select '${OWN}'::uuid, '${ME}'::uuid, habit_today_for('${ME}') - g, 1 from generate_series(1, 3) g
   union all select '${THEIRS}'::uuid, '${OTHER}'::uuid, habit_today_for('${OTHER}') - g, 1 from generate_series(1, 4) g;`);
+    for (const [id, name] of [[MINE, "Seed · Mine"], [HWALK, "Seed · Walk"]]) asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], `begin;
+insert into habits (id, user_id, name, kind, cadence, start_date) values ('${id}', '${ME}', '${name}', 'binary', 'daily', habit_today_for('${ME}') - 10);
+insert into habit_revisions (habit_id, user_id, effective_from, target, days) values ('${id}', '${ME}', habit_today_for('${ME}') - 10, 1, 127);
+insert into habit_entries (habit_id, user_id, local_date, value) select '${id}'::uuid, '${ME}'::uuid, habit_today_for('${ME}') - g, 1 from generate_series(1, 2) g;
+commit;`);
     const withEmail = (p, email) => { const s = read(p); if (!s.includes("'you@example.com';  -- EDIT")) throw new Error(p + ": no EDIT line"); return s.replace("'you@example.com';  -- EDIT", `'${email}';  -- EDIT`); };
     // the Progress numbers the page shows: lifetime stats over everything up to today (p_before: next Monday)
     const STATS = `select habit_lifetime_stats_for('${ME}', habit_week_start(habit_today_for('${ME}')) + 7, habit_today_for('${ME}'))`;
     const SNAP = `select (select count(*) from habits where user_id = '${OTHER}') || ':' || (select count(*) from habit_entries where user_id = '${OTHER}')
-      || '|' || (select count(*) from habits where id = '${OWN}') || ':' || (select count(*) from habit_entries where habit_id = '${OWN}')`;
+      || '|' || (select count(*) from habits where id = '${OWN}') || ':' || (select count(*) from habit_entries where habit_id = '${OWN}')
+      || '|' || (select string_agg(h.name || ':' || (select count(*) from habit_entries e where e.habit_id = h.id), ',' order by h.id) from habits h where h.id in ('${MINE}', '${HWALK}'))`;
     const base = JSON.parse(one(SDB2, STATS)), snap0 = one(SDB2, SNAP);
     const xp0 = one(SDB2, `select habit_xp_state_for('${ME}')->>'total'`);
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/seed_1500.sql", "seed.me@EXAMPLE.test"));
     const seeded = JSON.parse(one(SDB2, STATS));
     const shape = one(SDB2, `select count(*) || ':' || count(distinct h.id) || ':' || min(e.local_date - habit_today_for('${ME}')) || ':' || max(e.local_date - habit_today_for('${ME}'))
-      from habit_entries e join habits h on h.id = e.habit_id where h.user_id = '${ME}' and h.name like 'Seed · %'`);
+      from habit_entries e join habits h on h.id = e.habit_id where h.user_id = '${ME}' and h.name like 'Seed · %' and h.id not in ('${MINE}', '${HWALK}')`);
     const century = /\["flame", "Century", "100 check-ins", pl\.checks >= (\d+)\]/.exec(read("assets/js/habits/app.js"));
     out += (seeded.checks - base.checks === 1500 && shape === "1500:5:-300:-1" ? "t" : "f") +
       `|seed_1500: 5 seeded habits × 300 days (the days before today; today left open) add exactly 1,500 to Progress 'Check-ins' (${base.checks} -> ${seeded.checks}; ${shape})\n`;
     out += (century && base.checks < +century[1] && seeded.checks >= +century[1] ? "t" : "f") +
       `|seed_1500: the Century badge's threshold in app.js (${century ? century[1] : "not found"} check-ins) is reached after the seed and not before (${base.checks} -> ${seeded.checks})\n`;
-    out += (one(SDB2, SNAP) === snap0 ? "t" : "f") + "|seed_1500: the account's own habit and another account's \"Seed · \" habit are unchanged\n";
+    out += (one(SDB2, SNAP) === snap0 ? "t" : "f") + "|seed_1500: the account's own habits (\"Stretch\", and the hand-made \"Seed · Mine\" and \"Seed · Walk\") and another account's \"Seed · \" habit are unchanged\n";
     const again = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/seed_1500.sql", "seed.me@example.test")));
     out += (/ALREADY SEEDED/.test(again) && JSON.parse(one(SDB2, STATS)).checks === seeded.checks ? "t" : "f") + "|seed_1500 run a second time refuses (ALREADY SEEDED) and adds nothing\n";
     const nobody = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], read("supabase/staging/habits/seed_1500.sql")));
     out += (/No account with the email/.test(nobody) && JSON.parse(one(SDB2, STATS)).checks === seeded.checks ? "t" : "f") + "|seed_1500 with the email line left unedited refuses and adds nothing\n";
     asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/cleanup_1500.sql", "seed.me@example.test"));
     const after = JSON.parse(one(SDB2, STATS));
-    const left = one(SDB2, `select (select count(*) from habits where user_id = '${ME}' and name like 'Seed · %') || ':' || (select count(*) from habit_entries e where not exists (select 1 from habits h where h.id = e.habit_id))
-      || ':' || (select count(*) from habit_xp_awards a where a.user_id = '${ME}' and a.habit_id <> '${OWN}')`);
+    const left = one(SDB2, `select (select count(*) from habits where user_id = '${ME}' and name like 'Seed · %' and id not in ('${MINE}', '${HWALK}')) || ':' || (select count(*) from habit_entries e where not exists (select 1 from habits h where h.id = e.habit_id))
+      || ':' || (select count(*) from habit_xp_awards a where a.user_id = '${ME}' and a.habit_id not in ('${OWN}', '${MINE}', '${HWALK}'))`);
     out += (left === "0:0:0" && after.checks === base.checks && one(SDB2, SNAP) === snap0 ? "t" : "f") +
-      `|cleanup_1500 removes exactly the 5 seeded habits, their check-ins and XP; the account's own habit and another account's "Seed · " habit stay (${left}; checks ${after.checks}, was ${base.checks})\n`;
+      `|cleanup_1500 removes exactly the 5 seeded habits, their check-ins and XP; the account's own habits (the hand-made "Seed · Mine" and "Seed · Walk" included, with their check-ins) and another account's "Seed · " habit stay (${left}; checks ${after.checks}, was ${base.checks})\n`;
     out += (one(SDB2, `select habit_xp_state_for('${ME}')->>'total'`) === xp0 ? "t" : "f") + `|cleanup_1500: the account's XP is recalculated back to what it was before the seed (${xp0})\n`;
     const twice = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", SDB2], withEmail("supabase/staging/habits/cleanup_1500.sql", "seed.me@example.test")));
     out += (twice === "" && one(SDB2, SNAP) === snap0 ? "t" : "f") + "|cleanup_1500 run again with nothing left to remove changes nothing\n";

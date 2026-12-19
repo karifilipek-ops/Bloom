@@ -4,8 +4,10 @@
 --
 -- How: sign in to Habits on the test site once with the test account (so it has a time zone), change the email on the
 -- line marked EDIT below, paste the whole file into the staging SQL Editor and press Run.
--- The seeded habits are the ones named "Seed · …" (cleanup_1500.sql removes exactly those, for that account only).
--- Running it again while they exist refuses (ALREADY SEEDED) and changes nothing.
+-- The seeded set has one fingerprint: the five names below, each a daily done/not-done habit, all five created in this
+-- script's single transaction (the same created_at). cleanup_1500.sql removes exactly that set, for that account only;
+-- a habit the account made by hand ("Seed · Mine", or its own "Seed · Walk") is never part of it.
+-- Running it again while the set exists refuses (ALREADY SEEDED) and changes nothing.
 
 -- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
 do $x5a$
@@ -35,8 +37,11 @@ begin
   if u is null then
     raise exception 'No account with the email "%": change the line marked EDIT. Nothing changed.', v_email;
   end if;
-  if exists (select 1 from public.habits where user_id = u and left(name, 7) = 'Seed · ') then
-    raise exception 'ALREADY SEEDED: this account already has the "Seed · " habits. Run cleanup_1500.sql first. Nothing changed.';
+  -- the seeded set's fingerprint (the same test as cleanup_1500.sql): the five names, binary and daily, created together
+  if exists (select 1 from public.habits
+              where user_id = u and name = any (names) and kind = 'binary' and cadence = 'daily'
+              group by created_at having count(*) = 5 and count(distinct name) = 5) then
+    raise exception 'ALREADY SEEDED: this account already has the seeded "Seed · " habits. Run cleanup_1500.sql first. Nothing changed.';
   end if;
   if not exists (select 1 from public.habit_settings where user_id = u) then
     raise exception 'No time zone for this account yet: open Habits on the test site once, signed in as it. Nothing changed.';
@@ -59,6 +64,6 @@ begin
     select hid, u, d::date, 1 from generate_series(first_day, today - 1, interval '1 day') g(d);
   end loop;
   raise notice 'Seeded 5 habits × 300 days = % check-ins for % (% to %).',
-    (select count(*) from public.habit_entries e join public.habits h on h.id = e.habit_id where h.user_id = u and left(h.name, 7) = 'Seed · '),
+    (select count(*) from public.habit_entries e join public.habits h on h.id = e.habit_id where h.user_id = u and h.name = any (names) and h.created_at = now()),
     v_email, first_day, today - 1;
 end $seed$;
