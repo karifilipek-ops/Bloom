@@ -315,6 +315,17 @@ console.log("8. logs: counts and codes only");
     "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name (" + sw.length + " lines)");
 }
 
+console.log("9. vercel.json: the production schedule and the function limits");
+{
+  const { readFileSync, existsSync } = await import("node:fs");
+  const root = new URL("..", import.meta.url);
+  const v = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
+  const crons = (v.crons || []).filter((c) => c.path === "/api/photos/sweep");
+  ok(crons.length === 1 && crons[0].schedule === "17 4 * * *", "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)");
+  ok(["api/account/delete.mjs", "api/photos/wipe.mjs", "api/photos/sweep.mjs"].every((f) => v.functions && v.functions[f] && v.functions[f].maxDuration === 15 && existsSync(new URL(f, root))),
+    "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)");
+}
+
 process.env = ENV0;
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail || !pass ? 1 : 0);
