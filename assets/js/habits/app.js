@@ -1449,7 +1449,8 @@
     if (!D.flush) return;
     var list = [];
     Object.keys(S.q).forEach(function (k) {
-      var Q = S.q[k]; if (!Q.inflight || Q.flush) return;        // (a queue with nothing on its way has already sent)
+      // a queue with nothing on its way has already sent, unless it waits behind a skip/unskip of the same day
+      var Q = S.q[k]; if ((!Q.inflight && !S.mut[Q.k]) || Q.flush) return;
       var shown = shownQ(Q), x = leaveOp(Q); if (!x) return;
       Q.flush = { op: x.op, shown: shown }; list.push({ Q: Q, call: x.call });
     });

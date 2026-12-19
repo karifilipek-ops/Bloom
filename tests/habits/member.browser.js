@@ -880,6 +880,20 @@ function contrast(fg, bg) {
       ok(entry(m, "h3").value === 3000, "three quick adds, leaving during the first save: 3,000 saved (" + entry(m, "h3").value + ", deltas " + JSON.stringify(calls(m, "habit_add_amount").map((c) => c.p_delta)) + ")");
       await m.ctx.close();
     }
+    {
+      // a check tapped while a skip for the same habit and day is still saving waits behind it; leaving sends it too
+      const m = await open(b, { sample: false, qs: "?view=habit&habit=h1", wait: "[data-act=skip]" }); const p = m.page;
+      m.setLatency("habit_set_skip", 800);
+      await p.click("[data-act=skip]"); await sleep(100);
+      await p.locator('.hb-check[data-h="h1"]').click({ force: true }); await sleep(50);
+      const queued = await p.evaluate(() => Object.values(window.__habits.state().q).map((x) => [x.inflight, x.want]));
+      await p.goto(m.BASE + "/", { waitUntil: "commit" });
+      await sleep(2000);
+      const sent = calls(m, "habit_set_done").map((c) => [c.p_done, c.p_expected_version]);
+      ok(entry(m, "h1").value === 1 && !entry(m, "h1").skipped, "skip still saving, check, then leave: the database ends done (" + JSON.stringify(entry(m, "h1")) + ", queued " + JSON.stringify(queued) + ")");
+      ok(JSON.stringify(sent) === "[[true,null]]", "the check queued behind the skip went out on leaving, with no expected version " + JSON.stringify(sent));
+      await m.ctx.close();
+    }
     // (3) a failed quick add keeps the taps queued behind it
     {
       const m = await open(b, { sample: false }); const p = m.page;
