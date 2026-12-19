@@ -605,3 +605,5 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
 .mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
 .mb-setav canvas { display: block; }
+/* Settings: the lb / kg buttons are at least 48px wide (A3c: was 40) */
+#profile .mb-seg.mb-small button { min-width: 48px; }
