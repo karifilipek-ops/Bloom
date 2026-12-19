@@ -254,8 +254,9 @@ select message, count from ops.client_errors where kind='csp' and last_seen > no
 ```
 
 The allowlist is the policy's own sources: `'self'` (www.bodymath.io), every host written in the
-`Content-Security-Policy-Report-Only` value in vercel.json (the two Supabase projects, accounts.google.com,
-cdn.jsdelivr.net, storage.googleapis.com and the other hosts `tests/headers.test.js` holds it to), and the `blob:`,
+`Content-Security-Policy-Report-Only` value in vercel.json (the two Supabase projects, accounts.google.com
+and the other hosts `tests/headers.test.js` holds it to; the photo silhouette's library, WebAssembly and model are served
+from bodymath.io itself, assets/vendor/mediapipe, so no CDN host is allowed for them), and the `blob:`,
 `data:` and `mediastream:` schemes where the policy lists them. Reports whose blocked URI is a browser-extension scheme
 (`chrome-extension:`, `moz-extension:`, `safari-web-extension:`) come from visitors' extensions, not the site, and are
 ignored. Any other blocked origin is non-allowlisted.

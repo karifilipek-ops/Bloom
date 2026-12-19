@@ -77,6 +77,13 @@ console.log("3. Every third-party host in assets/js and api is in the inventory 
     const h = m[1].toLowerCase();
     if (!NOT_THIRD_PARTY.test(h)) (hosts[h] = hosts[h] || new Set()).add(f);
   }
+  // hosts that appear only in a comment (an example, not a request): each must still be only in // comment lines
+  const COMMENT_ONLY = { "cdn.jsdelivr.net": "an example of a third-party script host in a monitor.js comment (the photo silhouette is served from bodymath.io)" };
+  for (const h of Object.keys(COMMENT_ONLY)) {
+    const inCode = [...(hosts[h] || [])].filter((f) => read(f).split("\n").some((l) => l.includes("https://" + h) && !/^\s*\/\//.test(l)));
+    ok(!inCode.length, h + " appears only in comments (" + COMMENT_ONLY[h] + ")" + list(inCode));
+    delete hosts[h];
+  }
   const names = Object.keys(hosts).sort();
   ok(names.length >= 5 && names.includes("accounts.google.com"), "found the third-party hosts (" + names.length + "): " + names.join(", "));
   const rowFor = (h) => rows.filter((r) => r.table_or_place.toLowerCase().includes(h));
