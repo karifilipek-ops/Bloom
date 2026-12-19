@@ -221,7 +221,7 @@
     if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
     if (!A.user()) { M.unshell(); return P.signInPanel(root, A, "Sign in to see your profile"); }
-    if (state === "invite" || state === "inviteerr") return M.inviteOnly(root, state === "inviteerr");
+    if (state === "invite" || state === "inviteerr") return M.inviteOnly(root, state === "inviteerr", A);
     if (state === "loading") return P.loading(root, "Loading your profile");   // the tabs wait for the membership answer
     M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });
     if (state === "error") {

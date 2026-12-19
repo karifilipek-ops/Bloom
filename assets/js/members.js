@@ -151,7 +151,7 @@
       '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
       (error ? '<button type="button" class="mb-btn" data-act="mb-reload">Try again</button>' : "") +
       '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
-      (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="acct-delete" style="min-height:48px">' + INVITE_DELETE + "</button></p>") +
+      (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger mb-invdel" data-act="acct-delete">' + INVITE_DELETE + "</button></p>") +
       '<p class="mb-foot">The calculators are free for everyone.</p></section></div>';
     var del = root.querySelector('[data-act="acct-delete"]');
     if (del) del.addEventListener("click", function () { openDelete(A || window.BMAuth); });
