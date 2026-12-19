@@ -910,6 +910,38 @@
     finally { bw.setting = false; }
   }
   function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
+  // D34 default: a weigh-in more than this many days before the person's own calendar day is too old to start from.
+  var BW_MAX_AGE_DAYS = 30;
+  function bwAgeDays(iso) {                              // whole calendar days from iso ("YYYY-MM-DD") to localToday()
+    var a = String(iso || "").split("-"), b = localToday().split("-");
+    if (a.length !== 3) return Infinity;
+    var d = (Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 864e5;
+    return isFinite(d) ? d : Infinity;
+  }
+  function bwDayLabel(iso) {                             // "Dec 14", with the year when it isn't this year (as the site writes days)
+    var a = iso.split("-"), d = new Date(+a[0], +a[1] - 1, +a[2], 12), o = { month: "short", day: "numeric" };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+    return d.toLocaleDateString("en-US", o);
+  }
+  // W8 (plan wording, A8)
+  function bwFromText(label) { return "From your " + label + " weigh-in"; }
+  // The line under a pre-filled field that says where the number came from. It belongs to the untouched weigh-in only.
+  function bwHint(el, iso) {
+    bwUnhint();
+    var id = el.id + "-bwfrom", p = document.createElement("p"), after = el.closest(".stepper") || el.closest(".unit-wrap") || el;
+    p.className = "hint bm-bwfrom"; p.id = id; p.textContent = bwFromText(bwDayLabel(iso));
+    after.insertAdjacentElement("afterend", p);
+    var d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (t) { return t && t !== id; });
+    d.push(id); el.setAttribute("aria-describedby", d.join(" "));
+    bw.hint = { el: el, p: p, id: id, iso: iso };
+  }
+  function bwUnhint() {
+    var h = bw.hint; bw.hint = null;
+    if (!h) return;
+    if (h.p.parentNode) h.p.parentNode.removeChild(h.p);
+    var d = (h.el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (t) { return t && t !== h.id; });
+    if (d.length) h.el.setAttribute("aria-describedby", d.join(" ")); else h.el.removeAttribute("aria-describedby");
+  }
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;
@@ -920,20 +952,23 @@
       var e = r && !r.error && r.data && r.data[0], el = bwField(), results = document.getElementById("results");
       if (!e || !(+e.weight > 0) || (e.unit !== "lb" && e.unit !== "kg") || !el) return;
       if (bw.touched || el.value !== "" || document.activeElement === el || resumedCid || (results && !results.hidden)) return;
+      if (!(bwAgeDays(e.logged_on) <= BW_MAX_AGE_DAYS)) return;   // too old to start from: the field stays empty
       var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
       bwSet(el, v);
-      bw.filled = { value: v, entry: entry, uid: uid };
+      bw.filled = { value: v, entry: entry, uid: uid, day: e.logged_on };
+      bwHint(el, e.logged_on);
     }).catch(function () {});
   }
   function leaveWeight() {
     bw.seq++;                                            // a weigh-in still on its way is dropped
     var el = bwField();
     if (el && bwHeld(el)) bwSet(el, "");
+    bwUnhint();
     bw.filled = null;
   }
   if (calculator && BODY_WEIGHT[calculator]) {
     ["input", "change"].forEach(function (t) {
-      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) bw.touched = true; }, true);
+      document.addEventListener(t, function (e) { if (!bw.setting && e.target === bwField()) { bw.touched = true; bwUnhint(); } }, true);
     });
     document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
       var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = bwField();
@@ -946,7 +981,7 @@
     // after a sign-out elsewhere). The same page back from memory gets it again only for the same account.
     addEventListener("pagehide", function () {
       var el = bwField();
-      if (el && bwHeld(el)) { el.value = ""; bw.away = true; }
+      if (el && bwHeld(el)) { el.value = ""; bw.away = true; bwUnhint(); }
     });
     addEventListener("pageshow", function (e) {
       var el = bwField(), back = bw.away;
@@ -954,7 +989,7 @@
       if (!back || !el || !bw.filled) return;
       var uid = null;
       try { uid = JSON.parse(get(TOKEN_KEY) || "null").user.id; } catch (x) {}
-      if (e.persisted && el.value === "" && uid === bw.filled.uid) el.value = bw.filled.value;
+      if (e.persisted && el.value === "" && uid === bw.filled.uid) { el.value = bw.filled.value; bwHint(el, bw.filled.day); }
       else bw.filled = null;
     });
   }
