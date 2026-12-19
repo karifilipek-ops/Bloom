@@ -128,7 +128,6 @@ html.cam-on, html.cam-on body { overflow: hidden; }
 .cam-ov { position: absolute; inset: 0; }
 .cam-b { min-width: 48px; min-height: 48px; padding: 0 10px; border-radius: 24px; border: 1.5px solid rgba(255, 255, 255, .45); background: rgba(14, 13, 22, .55); color: #fff; font-family: var(--vt); font-size: 26px; cursor: pointer; }
 .cam-b.sm { font-size: 18px; min-height: 48px; }
-.cam-line-b { min-width: 48px; min-height: 48px; }
 .cam-b[aria-pressed="true"] { background: #fff; color: #1d1b2e; }
 .cam-pill { min-height: 48px; padding: 0 14px; border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, .45); background: rgba(14, 13, 22, .55); color: #fff; font-family: var(--vt); font-size: 20px; cursor: pointer; }
 .cam-pill small { font-size: 15px; color: #d9cef6; }
@@ -183,5 +182,5 @@ html body .pp-h1 { font-family: var(--f-type); font-size: var(--t-title); letter
 html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
 /* upload sheet: a photo this browser can't open has no preview; each unsaved photo can be removed (48px target) */
 .pp-noprev { display: block; width: 84px; height: 112px; border-radius: 8px; background: #d9dbee; }
-.pp-rm { min-height: 48px; justify-self: start; }
+.pp-rm { justify-self: start; }
 .pp-rm, .pp-retry { min-height: 48px; min-width: 48px; }
