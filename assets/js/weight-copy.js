@@ -314,11 +314,6 @@ window.BM_WEIGHT_COPY = {
   // export
   exportCsv: "Export CSV",
   exportEmpty: "Nothing to export yet.",
-  // inside Instagram's or TikTok's browser (no downloads there): the export sheet copies the same CSV as text
-  exportInApp: "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.",   // W4 (plan wording, A8)
-  copyAsText: "Copy as text",   // W4 (plan wording, A8)
-  copiedN: function (n) { return n === 1 ? "Copied 1 weigh-in." : "Copied " + n + " weigh-ins."; },   // W4 (plan wording, A8); "1 weigh-in" is the same sentence for one
-  copyFailed: "Couldn’t copy. Open this page in Safari or Chrome to download a file.",   // NEW: waits for Tony's OK (W4)
 
   // units
   units: { lb: "lb", kg: "kg" }
