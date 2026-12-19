@@ -6,6 +6,11 @@
 //   - each field shows its last reading as grey text, never prefilled
 //   - first time: a small "How to take measurements" note in the sheet; afterwards a "How to measure" link
 //   - closing with something typed asks first (inside the sheet, not another popup)
+//   - upper arm and thigh: a left and a right reading can both be kept for one day (D37-A)
+//   - a save refused for lack of health consent keeps what's typed, asks for consent (BMAuth.healthConsent) and saves
+//     it after "I agree"
+//   - History: "Download CSV" (every reading)
+//   - focus stays on the control you used across re-renders (BMProfile.keepFocus)
 (function () {
   var B = window.BMBody, P = window.BMProfile, esc = P.esc;
   var KEY = "bm.measure.v1";
@@ -101,11 +106,17 @@
       case "back": S.view = S.view === "detail" ? "history" : "log"; S.edit = null; S.confirmDel = null; render(); return;
       case "detail": S.view = "detail"; S.detail = b.dataset.k; S.from = null; S.to = null; S.edit = null; S.confirmDel = null; render(); return;
       case "edit": { var r = rowById(b.dataset.id); S.edit = { id: r.id, value: String(B.round1(shown(r))) }; S.edit.orig = S.edit.value; S.confirmDel = null; render(); var i = dlg.querySelector("input[name=ms-edit]"); if (i) i.focus(); return; }
-      case "edit-cancel": S.edit = null; render(); return;
-      case "del": S.confirmDel = b.dataset.id; S.edit = null; render(); return;
-      case "del-no": S.confirmDel = null; render(); return;
+      case "edit-cancel": { var ci = S.edit && S.edit.id; S.edit = null; render(); focusRow("edit", ci); return; }
+      case "del": S.confirmDel = b.dataset.id; S.edit = null; render(); focusRow("del-yes", b.dataset.id); return;
+      case "del-no": { var di = S.confirmDel; S.confirmDel = null; render(); focusRow("del", di); return; }
+      case "csv": return downloadCsv();
       case "del-yes": return remove(b.dataset.id);
     }
+  }
+  // after an edit or delete step, focus that row's control (only while focus is in the sheet)
+  function focusRow(a, id) {
+    if (!id || !dlg.contains(document.activeElement)) return;
+    var n = dlg.querySelector('[data-act="' + a + '"][data-id="' + String(id).replace(/["\\]/g, "") + '"]'); if (n) n.focus({ preventScroll: true });
   }
   function rowById(id) { return S.rows.filter(function (r) { return r.id === id; })[0]; }
   function parseNum(s) { s = String(s == null ? "" : s).trim().replace(",", "."); if (!/^\d{1,3}(\.\d)?$/.test(s)) return null; var v = +s; return v > 0 ? v : null; }
@@ -116,9 +127,13 @@
     var rs = S.rows.filter(function (r) { return B.sameWay(r, kind, S.pref.side) && (!beforeOrOn || r.measured_on <= beforeOrOn); });
     return rs.length ? rs[rs.length - 1] : null;
   }
-  function onDate(kind, date) { return S.rows.filter(function (r) { return r.kind === kind && r.measured_on === date; })[0] || null; }
+  // the reading a save on this date would replace: same kind and date, and for upper arm and thigh the same side
+  function onDate(kind, date, side) {
+    var sided = field(kind) && field(kind).sided;
+    return S.rows.filter(function (r) { return r.kind === kind && r.measured_on === date && (!sided || (r.side || null) === (side || null)); })[0] || null;
+  }
   function lastText(f) {
-    var same = onDate(f.kind, S.date);
+    var same = onDate(f.kind, S.date, f.sided ? S.pref.side : null);
     if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + " " + S.pref.unit + ". Saving replaces it.";
     if (same) return "This date already has a " + f.label.toLowerCase() + " reading taken " + (B.wayLabel(same) || "another way") + ". Saving replaces it.";
     var l = last(f.kind);
@@ -130,16 +145,17 @@
   function fieldName(f) { return f.label + (f.sided ? " (" + S.pref.side + ")" : ""); }
 
   // ---------- views ----------
+  // the title is where focus goes when the control that had it is gone (BMProfile.keepFocus), never the page itself
   function head(title, back) {
     return '<div class="pf-sheet-h ms-h">' + (back ? '<button type="button" class="ms-back" data-act="back" aria-label="Back">&lsaquo; ' + esc(back) + "</button>" : "") +
-      '<h2 id="ms-title">' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>';
+      '<h2 id="ms-title" tabindex="-1" data-focus-fallback>' + esc(title) + '</h2><button type="button" class="pf-x" data-act="close" aria-label="Close">&times;</button></div>';
   }
   function askBar() {
     return S.ask ? '<div class="ms-ask" role="alert"><p>Discard what you typed?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="keep">Keep editing</button>' +
       '<button type="button" class="ms-link" data-act="discard">Discard</button></div></div>' : "";
   }
   function unitSeg() {
-    return '<div class="ms-seg" role="group" aria-label="Unit">' + ["in", "cm"].map(function (u) { return '<button type="button" data-act="unit" data-u="' + u + '" aria-pressed="' + (u === S.pref.unit) + '">' + u + "</button>"; }).join("") + "</div>";
+    return '<div class="ms-seg" role="group" aria-label="Unit">' + ["in", "cm"].map(function (u) { return '<button type="button" data-act="unit" data-u="' + u + '" data-unit="' + u + '" aria-pressed="' + (u === S.pref.unit) + '">' + u + "</button>"; }).join("") + "</div>";
   }
   function tipsHTML() { return '<ul class="ms-tips">' + B.TIPS.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
 
@@ -158,7 +174,7 @@
       return '<li class="ms-row"><div class="ms-lab"><label for="' + id + '">' + esc(fieldName(f)) + '</label><span class="ms-how">' + esc(f.how) + "</span>" +
         '<span class="ms-last" data-last="' + k + '">' + esc(lastText(f)) + "</span></div>" +
         '<div class="ms-inwrap"><input id="' + id + '" data-kind="' + k + '" type="text" inputmode="decimal" autocomplete="off" value="' + esc(S.draft[k] || "") + '" aria-describedby="ms-unit-l">' +
-        '<span class="ms-u" aria-hidden="true">' + S.pref.unit + '</span><button type="button" class="ms-q" data-act="help" data-k="' + k + '" aria-expanded="' + !!S.helpOpen[k] + '" aria-label="How to measure ' + esc(f.label) + '">?</button></div>' +
+        '<span class="ms-u" aria-hidden="true">' + S.pref.unit + '</span><button type="button" class="ms-q" data-act="help" data-k="' + k + '" data-v="' + k + '" aria-expanded="' + !!S.helpOpen[k] + '" aria-label="How to measure ' + esc(f.label) + '">?</button></div>' +
         (S.helpOpen[k] ? '<p class="ms-help">' + esc(f.help) + (f.sided ? " Always the same side: " + S.pref.side + "." : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
     h += (S.err ? '<p class="pf-err" role="alert">' + esc(S.err) + "</p>" : "") + (S.status ? '<p class="ms-status" role="status">' + esc(S.status) + "</p>" : "") +
@@ -186,9 +202,28 @@
     if (!kinds.length) return h + '<p class="ms-note">Nothing saved yet. Your measurements will show up here.</p>';
     return h + '<ul class="ms-list">' + kinds.map(function (f) {
       var l = last(f.kind), n = S.rows.filter(function (r) { return B.sameWay(r, f.kind, S.pref.side); }).length;
-      return '<li><button type="button" class="ms-item" data-act="detail" data-k="' + f.kind + '"><span><b>' + esc(fieldName(f)) + "</b><small>" +
+      return '<li><button type="button" class="ms-item" data-act="detail" data-k="' + f.kind + '" data-v="' + f.kind + '"><span><b>' + esc(fieldName(f)) + "</b><small>" +
         (l ? esc(B.fmt(shown(l)) + " " + S.pref.unit + " · " + day(l.measured_on) + " · " + n + (n === 1 ? " reading" : " readings")) : "None taken this way yet") + "</small></span><span aria-hidden=\"true\">&rsaquo;</span></button></li>";
-    }).join("") + "</ul>";
+    }).join("") + "</ul>" + '<p class="ms-foot"><button type="button" class="ms-link ms-csv" data-act="csv">Download CSV</button></p>';
+  }
+
+  // ---------- export ----------
+  // Every reading, oldest first, as stored: date, measurement, side, method, value, unit. A cell that starts with
+  // = + - or @ gets a leading apostrophe so a spreadsheet never runs it as a formula.
+  function csvCell(v) {
+    var s = v == null ? "" : String(v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvText(rows) {
+    var out = [["date", "measurement", "side", "method", "value", "unit"]].concat(rows.map(function (r) { return [r.measured_on, r.kind, r.side, r.method, r.value, r.unit]; }));
+    return out.map(function (line) { return line.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function downloadCsv() {
+    var blob = new Blob([csvText(S.rows)], { type: "text/csv;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "bodymath-measurements-" + today() + ".csv"; a.hidden = true;
+    dlg.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
   }
 
   function chart(list) {
@@ -244,11 +279,11 @@
   function render() {
     if (!dlg) return;
     var html = S.view === "choose" ? viewChoose() : S.view === "history" ? askBar() + viewHistory() : S.view === "detail" ? askBar() + viewDetail() : viewLog();
-    var y = dlg.scrollTop; dlg.innerHTML = html; dlg.scrollTop = y;
+    P.keepFocus(dlg, function () { var y = dlg.scrollTop; dlg.innerHTML = html; dlg.scrollTop = y; });
   }
 
   // ---------- saving ----------
-  function save() {
+  function save(retry) {
     if (S.saving) return;
     S.err = ""; S.status = "";
     var d = S.date, lim = limits(), rows = [], bad = null;
@@ -266,14 +301,31 @@
       return c.from("body_measurements").upsert(rows, { onConflict: "user_id,kind,side,measured_on" }).select("id, kind, measured_on, value, unit, side, method");
     }).then(function (r) {
       if (r.error) throw r.error;
-      (r.data || rows).forEach(function (s) { S.rows = S.rows.filter(function (x) { return !(x.kind === s.kind && x.measured_on === s.measured_on); }).concat([s]); });
+      (r.data || rows).forEach(function (s) { S.rows = S.rows.filter(function (x) { return !(x.kind === s.kind && x.measured_on === s.measured_on && (x.side || null) === (s.side || null)); }).concat([s]); });
       S.rows.sort(function (a, b) { return a.measured_on < b.measured_on ? -1 : a.measured_on > b.measured_on ? 1 : 0; });
       S.saving = false; S.draft = {};
       S.status = "Saved " + rows.map(function (x) { return field(x.kind).label.toLowerCase(); }).join(", ") + " for " + day(d) + ".";
       render();
       if (A.xpCheck) A.xpCheck("Measurement recorded");
       document.dispatchEvent(new CustomEvent("bm:measurements-saved"));
-    }).catch(function () { S.saving = false; S.err = "Couldn't save just now. Nothing was saved. Try again."; render(); });
+    }).catch(function (e) {
+      S.saving = false;
+      // no health consent yet (C29): what's typed stays; ask once, then save the same readings again
+      if (window.BMErrors && BMErrors.kind(e) === "consent" && !retry) {
+        render();
+        return askHealth().then(function (yes) {
+          if (yes) return save(true);
+          S.status = "Saving measurements to your account needs your OK first."; render();
+        });
+      }
+      S.err = "Couldn't save just now. Nothing was saved. Try again."; render();
+    });
+  }
+  // the health-consent sheet (BMAuth.healthConsent, X6); resolves true once agreed
+  function askHealth() {
+    var ask = A && A.healthConsent;
+    if (typeof ask !== "function") return Promise.resolve(false);
+    return Promise.resolve().then(function () { return ask.call(A); }).then(function (y) { return y === true; }, function () { return false; });
   }
   function saveEdit() {
     var r = rowById(S.edit.id), v = parseNum(S.edit.value), lim = limits();
@@ -282,7 +334,7 @@
     A.client().then(function (c) { return c.from("body_measurements").update({ value: v, unit: S.pref.unit }).eq("id", r.id).select("id, kind, measured_on, value, unit, side, method"); }).then(function (res) {
       if (res.error) throw res.error;
       var s = (res.data && res.data[0]) || Object.assign({}, r, { value: v, unit: S.pref.unit });
-      S.rows = S.rows.map(function (x) { return x.id === r.id ? s : x; }); S.edit = null; render(); A.toast("Updated.");
+      S.rows = S.rows.map(function (x) { return x.id === r.id ? s : x; }); S.edit = null; render(); focusRow("edit", r.id); A.toast("Updated.");
     }).catch(function () { S.editErr = "Couldn't save just now. Try again."; render(); });
   }
   function remove(id) {

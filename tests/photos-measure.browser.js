@@ -1,0 +1,148 @@
+// The measurements sheet (F9): every reading through the shared pager, left and right readings on one day, a save
+// refused for lack of health consent (kept, asked, then saved), the CSV export, and focus across re-renders.
+//   BASE=http://localhost:8765 node tests/photos-measure.browser.js
+const { chromium } = require("playwright");
+const H = require("./photos-harness.js");
+const t = H.counter(), ok = t.ok, sleep = H.sleep, iso = H.iso;
+const INTRO = () => { if (!sessionStorage.getItem("msPrefs")) { localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true, side: "right", unit: "in" })); sessionStorage.setItem("msPrefs", "1"); } };
+const OPEN = { path: "/profile/?open=measurements", init: INTRO, wait: 3000 };
+const gets = (db) => db.log.filter((l) => l.startsWith("GET /rest/v1/body_measurements?"));
+const dayOf = (p, d) => p.evaluate((x) => window.BMProfile.day(window.BMBody.parseDay(x)), d);
+const until = async (fn, ms) => { const end = Date.now() + (ms || 5000); while (Date.now() < end) { if (await fn()) return true; await sleep(100); } return false; };
+// a stand-in for X6's health sheet (BMAuth.healthConsent is X6's; this suite checks how the sheet's answer is used)
+async function healthSheet(p) {
+  await p.addScriptTag({ url: H.BASE + "/assets/js/legal.js" });
+  await p.evaluate(() => {
+    window.__hc = 0;
+    window.BMAuth.healthConsent = function () {
+      window.__hc++;
+      return new Promise((res) => {
+        const d = document.createElement("dialog"); d.className = "hc-test";
+        d.innerHTML = '<p>Health data</p><button type="button" data-x="no">Not now</button><button type="button" data-x="yes">I agree</button>';
+        document.body.appendChild(d); d.showModal();
+        d.addEventListener("click", async (e) => {
+          const b = e.target.closest("button"); if (!b) return;
+          let yes = false;
+          if (b.dataset.x === "yes") {
+            const c = await window.BMAuth.client();
+            const r = await c.from("health_consents").upsert({ user_id: window.BMAuth.user().id, version: window.BMLegal.POLICY_VERSION, consented_at: new Date().toISOString() }, { onConflict: "user_id" });
+            yes = !r.error;
+          }
+          d.close(); d.remove(); res(yes);
+        });
+      });
+    };
+  });
+}
+
+(async () => {
+  const b = await chromium.launch();
+
+  console.log("Paging: 1,300 readings, several per date, at max-rows 500");
+  { const K = [["waist", "navel", null], ["hips", "widest", null], ["chest", "nipple_line", null], ["arm", "mid_relaxed", "right"], ["arm", "mid_relaxed", "left"], ["thigh", "mid_relaxed", "right"]];
+    const ms = []; for (let i = 0; i < 1300; i++) { const [kind, method, side] = K[i % 6], k = Math.floor(i / 6) + 1; ms.push({ id: "m" + String((i * 7919) % 100000).padStart(5, "0"), kind, method, side, measured_on: iso(k), value: +(30 + (i % 6) + k / 1000).toFixed(1), unit: "in" }); }
+    const db = H.seed({ ms, dbOpts: { maxRows: 500 } });
+    const ranges = [];
+    const { ctx, p, errors } = await H.open(b, Object.assign({ db, init: INTRO }, { path: "/profile/", wait: 300 }));
+    ctx.on("request", (r) => { if (/\/rest\/v1\/body_measurements\?/.test(r.url()) && r.method() === "GET") ranges.push(r.headers()["range"] || ""); });
+    await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(3000);
+    const d1 = await dayOf(p, iso(1));
+    ok(await H.text(p, '[data-last="waist"]') === "Last: " + (30 + 1 / 1000).toFixed(1).replace(/\.0$/, "") + " in · " + d1, "paging: waist 'Last' is the newest reading (" + await H.text(p, '[data-last="waist"]') + ")");
+    await p.click('[data-act="history"]'); await sleep(200);
+    const hist = await p.$$eval(".ms-item small", (e) => e.map((x) => x.textContent));
+    const want = { waist: 217, hips: 217, chest: 217, arm: 217, thigh: 216 };
+    ok(hist.length === 5 && Object.values(want).every((n, i) => new RegExp("· " + n + " readings$").test(hist[i])), "paging: History counts every reading taken the same way (" + hist.join(" | ") + ")");
+    await p.click('[data-act="detail"][data-k="arm"]'); await sleep(250);
+    ok((await p.$$(".ms-ent li")).length === 433, "paging: the arm detail lists all 433 arm readings, both sides (" + (await p.$$(".ms-ent li")).length + ")");
+    const g = gets(db).map(decodeURIComponent);
+    ok(g.length === 4 && g.every((l) => /order=measured_on\.asc,id\.asc/.test(l) && /limit=1000/.test(l)) && g.slice(1).every((l) => /or=\(measured_on\.gt\.\d{4}-\d\d-\d\d,and\(measured_on\.eq\.\d{4}-\d\d-\d\d,id\.gt\.m\d{5}\)\)/.test(l)),
+      "paging: BMFetchAll keyset pages (order=measured_on.asc,id.asc, then an or= cursor): " + g.length + " requests");
+    ok(g.length > 0 && g.every((l) => !/offset=/.test(l)) && ranges.length === g.length && ranges.every((r) => r === ""), "paging: no request uses offset or a Range header");
+    ok(!errors.length, "paging: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("Both sides on one day (D37-A)");
+  { const ms = [[20, "right", 15.5], [10, "right", 15.2], [20, "left", 14], [10, "left", 14.2]].map(([o, side, value]) => ({ kind: "arm", method: "mid_relaxed", side, measured_on: iso(o), value, unit: "in" }));
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    await p.fill("#ms-in-arm", "15"); await p.click(".ms-save"); await until(async () => /^Saved /.test(await H.text(p, ".ms-status")));
+    await p.click('[data-act="choose"]'); await p.check('input[name="ms-side"][value="left"]'); await p.click('.ms-sheet button.pf-log[data-act="back"]'); await sleep(150);
+    const lt = await H.text(p, '[data-last="arm"]'), d10 = await dayOf(p, iso(10));
+    ok(lt === "Last: 14.2 in · " + d10, "both sides: with a right reading today, the left field shows the left side's last reading, not 'Saving replaces it' (" + lt + ")");
+    await p.fill("#ms-in-arm", "14.5"); await p.click(".ms-save"); await until(async () => /^Saved /.test(await H.text(p, ".ms-status")));
+    const today = db.tables.body_measurements.filter((r) => r.kind === "arm" && r.measured_on === iso(0));
+    ok(today.length === 2 && +today.find((r) => r.side === "right").value === 15 && +today.find((r) => r.side === "left").value === 14.5, "both sides: right then left arm on the same date both exist in the database");
+    ok(await H.text(p, '[data-last="arm"]') === "Saved for this date: 14.5 in. Saving replaces it.", "both sides: the same side on the same date says 'Saving replaces it'");
+    const post = db.log.filter((l) => l.startsWith("POST /rest/v1/body_measurements")).map((l) => new URL("http://x" + l.split(" ")[1]).searchParams.get("on_conflict"));
+    ok(post.length === 2 && post.every((c) => c === "user_id,kind,side,measured_on"), "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on' (" + post.join(" | ") + ")");
+    await p.click('[data-act="history"]'); await p.click('[data-act="detail"][data-k="arm"]'); await sleep(200);
+    const dToday = await dayOf(p, iso(0));
+    const ents = await p.$$eval(".ms-ent li", (ls) => ls.map((l) => l.textContent.replace(/\s+/g, " ")));
+    ok(ents.filter((x) => x.startsWith(dToday)).length === 2 && ents.some((x) => /15 in/.test(x) && x.startsWith(dToday)) && ents.some((x) => /14\.5 in/.test(x) && x.startsWith(dToday)), "both sides: without a reload, History lists both of today's readings");
+    const lab = await p.$eval(".ms-chart svg", (s) => s.getAttribute("aria-label")), dots = (await p.$$(".ms-chart circle")).length;
+    ok(dots === 3 && /between 14 and 14\.5 in$/.test(lab), "both sides: the detail chart uses the selected side only (left: " + dots + " points, " + lab + ")");
+    ok(!errors.length, "both sides: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("Health consent refused, then given");
+  { const { ctx, p, db, errors } = await H.open(b, Object.assign({ dbOpts: { consent: false } }, OPEN));
+    await healthSheet(p);
+    const prof0 = db.tables.profiles.length;
+    await p.fill("#ms-in-waist", "33.3"); await p.click(".ms-save");
+    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent: a save refused with consent_required opens the health sheet");
+    ok(!db.tables.body_measurements.length && await p.inputValue("#ms-in-waist") === "33.3", "consent: nothing is written and the typed value stays in the input");
+    await p.click('dialog.hc-test [data-x="no"]'); await sleep(300);
+    ok(await H.text(p, ".ms-status") === "Saving measurements to your account needs your OK first." && await p.inputValue("#ms-in-waist") === "33.3", "consent: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'");
+    ok(!db.tables.body_measurements.length && !db.tables.health_consents.length, "consent: 'Not now' writes nothing");
+    await p.click(".ms-save");
+    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent: saving again asks again");
+    await p.click('dialog.hc-test [data-x="yes"]');
+    ok(await until(async () => db.tables.body_measurements.length === 1), "consent: after 'I agree' the same save is retried automatically");
+    const hc = db.tables.health_consents, w = db.tables.body_measurements[0];
+    const ver = await p.evaluate(() => window.BMLegal.POLICY_VERSION);
+    ok(hc.length === 1 && hc[0].version === ver && hc[0].user_id === H.UID, "consent: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION (" + ver + ")");
+    ok(w && w.kind === "waist" && +w.value === 33.3 && w.measured_on === iso(0), "consent: the waist row exists with the typed value");
+    ok(db.tables.profiles.length === prof0 && !db.log.some((l) => /^(POST|PATCH) \/rest\/v1\/profiles/.test(l)), "consent: no profiles row was created or changed");
+    ok(await p.evaluate(() => window.__hc) === 2 && /^Saved waist for /.test(await H.text(p, ".ms-status")), "consent: the sheet was asked once per save, and the save reports success");
+    ok(!errors.length, "consent: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("CSV export");
+  { const ms = [{ kind: "waist", method: "navel", measured_on: iso(9), value: 34.4, unit: "in" },
+      { kind: "arm", method: "mid_relaxed", side: "left", measured_on: iso(5), value: 37.6, unit: "cm" },
+      { kind: "chest", method: "=HYPERLINK(\"x\")", measured_on: iso(3), value: 41, unit: "in" }];
+    const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    await p.click('[data-act="history"]'); await sleep(200);
+    ok(await p.isVisible(".ms-csv") && await H.text(p, ".ms-csv") === "Download CSV", "CSV: History has a 'Download CSV' button");
+    const [dl] = await Promise.all([p.waitForEvent("download"), p.click(".ms-csv")]);
+    const name = dl.suggestedFilename();
+    ok(name === "bodymath-measurements-" + iso(0) + ".csv", "CSV: the file is named bodymath-measurements-YYYY-MM-DD.csv (" + name + ")");
+    const body = require("fs").readFileSync(await dl.path(), "utf8"), lines = body.split(/\r\n/).filter(Boolean);
+    ok(lines[0] === "date,measurement,side,method,value,unit", "CSV: the header row is date, measurement, side, method, value, unit");
+    ok(lines.length === 4 && lines[1] === iso(9) + ",waist,,navel,34.4,in" && lines[2] === iso(5) + ",arm,left,mid_relaxed,37.6,cm", "CSV: the rows equal the seeded readings, oldest first");
+    ok(lines[3] === iso(3) + ",chest,,\"'=HYPERLINK(\"\"x\"\")\",41,in", "CSV: a cell starting with '=' is written with a leading apostrophe (" + lines[3] + ")");
+    ok(!errors.length, "CSV: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("Focus across re-renders");
+  { const ms = [[14, 34.4], [7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    await p.focus('[data-act="unit"][data-u="cm"]'); await p.keyboard.press("Enter"); await sleep(150);
+    ok(await p.evaluate(() => { const a = document.activeElement; return a.matches('[data-act="unit"][data-u="cm"]') && a.getAttribute("aria-pressed") === "true"; }), "focus: after the 'cm' unit toggle, focus stays on the cm button (aria-pressed=true)");
+    await p.focus('[data-act="help"][data-k="waist"]'); await p.keyboard.press("Enter"); await sleep(100);
+    ok(await p.evaluate(() => document.activeElement.matches('[data-act="help"][data-k="waist"][aria-expanded="true"]')), "focus: the waist help toggle keeps focus when it opens");
+    await p.click('[data-act="history"]'); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(200);
+    const id = db.tables.body_measurements.find((r) => r.measured_on === iso(14)).id;
+    await p.focus('[data-act="edit"][data-id="' + id + '"]'); await p.keyboard.press("Enter"); await sleep(150);
+    await p.fill("#ms-edit", "87"); await p.focus(".ms-editform button[type=submit]"); await p.keyboard.press("Enter");
+    await until(async () => +db.tables.body_measurements.find((r) => r.id === id).value === 87);
+    await sleep(200);
+    ok(await p.evaluate((x) => document.activeElement.matches('[data-act="edit"][data-id="' + x + '"]'), id), "focus: after Edit > Save, focus returns to that row's Edit button");
+    await p.focus('[data-act="del"][data-id="' + id + '"]'); await p.keyboard.press("Enter"); await sleep(100);
+    await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await sleep(100);
+    ok(await p.evaluate((x) => document.activeElement.matches('[data-act="del"][data-id="' + x + '"]'), id), "focus: Delete > Keep returns focus to that row's Delete button");
+    ok(!errors.length, "focus: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  await b.close();
+  t.done();
+})().catch((e) => { console.log("FAIL", e.message); process.exit(1); });
