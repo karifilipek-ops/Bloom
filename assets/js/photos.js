@@ -119,27 +119,54 @@
 
   // ---------- files to remove, kept until Storage confirms (the F8 retry queue) ----------
   // The page removes only (a) the paths save_progress_photo returned as replaced ('old'), the paths
-  // delete_progress_photos returned, and (b) its own planned paths of an attempt whose save call was never sent.
-  // When Storage can't remove them now, they wait in localStorage and go on the next load.
+  // delete_progress_photos returned, and (b) its own planned paths of an attempt whose save call was never sent, or a
+  // mask whose row update failed. A remove is tried up to 3 times (again after 1 s, then 3 s), in the background: the
+  // page never waits for it. What Storage still hasn't confirmed waits in localStorage and goes on the next load, with
+  // the same retries. Paths still being retried when the page is closed are queued then. The server sweep catches the rest.
+  var RETRY_WAITS = [1000, 3000], retrying = [];
   function pendingKey(uid) { return "bm.photos.pendingRemove." + uid; }
   function pending(uid) { try { var l = JSON.parse(localStorage.getItem(pendingKey(uid)) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
   function setPending(uid, list) {
     try { if (list.length) localStorage.setItem(pendingKey(uid), JSON.stringify(list)); else localStorage.removeItem(pendingKey(uid)); } catch (e) {}
   }
+  function addPending(uid, paths) { var l = pending(uid); setPending(uid, l.concat(paths.filter(function (p, i) { return l.indexOf(p) < 0 && paths.indexOf(p) === i; }))); }
+  // one remove call, tried up to 3 times; resolves true once Storage answered without an error (a path it
+  // didn't list was already gone, or isn't this account's to remove), false after the last failure
+  function removeWithRetry(c, paths) {
+    function attemptRemove(i) {
+      return bucket(c).remove(paths).then(function (r) { if (r && r.error) throw r.error; return true; }).catch(function () {
+        if (i >= RETRY_WAITS.length) return false;
+        return sleep(RETRY_WAITS[i]).then(function () { return attemptRemove(i + 1); });
+      });
+    }
+    return attemptRemove(0);
+  }
   function removeFiles(c, uid, paths) {
-    paths = (paths || []).filter(function (p) { return typeof p === "string" && p.indexOf(uid + "/") === 0; });
+    paths = (paths || []).filter(function (p, i, all) { return typeof p === "string" && p.indexOf(uid + "/") === 0 && all.indexOf(p) === i; });
     if (!paths.length) return Promise.resolve();
-    var later = function () { setPending(uid, pending(uid).concat(paths.filter(function (p) { return pending(uid).indexOf(p) < 0; }))); };
-    return bucket(c).remove(paths).then(function (r) { if (r && r.error) later(); }, later);
+    var job = { uid: uid, paths: paths };
+    retrying.push(job);
+    return removeWithRetry(c, paths).then(function (gone) {
+      retrying = retrying.filter(function (j) { return j !== job; });
+      if (!gone) addPending(uid, paths);
+    });
   }
+  // the queue from earlier visits, in batches of 100; a batch leaves the queue only once Storage confirmed it, and
+  // paths queued meanwhile (by this page or another tab) stay for the next load
   function flushRemoves(c, uid) {
-    var list = pending(uid);
-    if (!list.length) return Promise.resolve();
-    return bucket(c).remove(list).then(function (r) {
-      if (r && r.error) return;
-      setPending(uid, pending(uid).filter(function (p) { return list.indexOf(p) < 0; }));
-    }, noop);
+    var list = pending(uid), batches = [];
+    for (var i = 0; i < list.length; i += 100) batches.push(list.slice(i, i + 100));
+    return batches.reduce(function (pr, b) {
+      return pr.then(function () {
+        return removeWithRetry(c, b).then(function (gone) {
+          if (gone) setPending(uid, pending(uid).filter(function (p) { return b.indexOf(p) < 0; }));
+        });
+      });
+    }, Promise.resolve());
   }
+  window.addEventListener("pagehide", function () {
+    retrying.forEach(function (j) { addPending(j.uid, j.paths); });
+  });
 
   // ---------- loading ----------
   function load() {
@@ -821,7 +848,12 @@
           return client().then(function (c) {
             return bucket(c).upload(path, blob, { contentType: "image/png", upsert: false }).then(function (u) {
               if (u.error) throw u.error;
-              return c.from("progress_photos").update({ mask_path: path }).eq("id", p.id).then(function (r) { if (r.error) throw r.error; p.mask_path = path; });
+              // the database refused the row update: nothing names the mask just uploaded, so it's removed (with the
+              // retries). Without a clear answer the update may have committed; an unnamed mask then goes with the reconcile.
+              return c.from("progress_photos").update({ mask_path: path }).eq("id", p.id).then(function (r) {
+                if (r.error) { var e = failed(r); if (rolledBack(e)) removeFiles(c, A.user().id, [path]); throw e; }
+                p.mask_path = path;
+              });
             });
           });
         },

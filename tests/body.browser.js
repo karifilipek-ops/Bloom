@@ -918,8 +918,8 @@ async function layout(p, scope) {
     const db = seed(); db.delay["storage-upload"] = { ms: 5000, count: 1, mode: "store-then-respond" };
     const { ctx, p } = await open(b, Object.assign({ db }, E));
     await openUpload(p); await pick(p, [EXIF()]);
-    db.failNext["storage-delete"] = 1;
-    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 6000); await sleep(400);
+    db.failNext["storage-delete"] = 3;   // F8: a remove is tried 3 times (again after 1 s, then 3 s) before it's queued
+    await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 6000); await sleep(4400);
     const planned = uploads(db).map((l) => l.slice(UP.length - UID.length - 1 + UID.length + 1)).map((x) => x.replace(/\?.*$/, ""));
     const q = await p.evaluate((u) => JSON.parse(localStorage.getItem("bm.photos.pendingRemove." + u) || "[]"), UID);
     const full = uploads(db)[0].slice(UP.length).replace(/\?.*$/, ""), thumb = full.replace(/\.jpg$/, "_t.jpg");
