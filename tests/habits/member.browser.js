@@ -1384,7 +1384,11 @@ const PM_SPY = () => {
     ok(saved && up.length === 1 && up[0].p.target === 10000 && !("days" in up[0].p) && rev.some((r) => r.effective_from === tomorrow && r.target === 10000) && rev.some((r) => r.effective_from < tomorrow && r.target === 8000),
       "Edit target to 10000: habit_update sends the target only, the database gets a revision from tomorrow and keeps 8,000 before it, 'Saved.' shows (" + JSON.stringify(rev.map((r) => [r.effective_from, r.target])) + ")");
     await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
-    ok(/(^|\D)0 \/ 8,000/.test(await row(p, "Steps").textContent()), "Today still counts against today's 8,000");
+    {
+      // the amount line itself (the row's text runs the '+1,000' button straight into it: "+1,0000 / 8,000")
+      const amt = ((await row(p, "Steps").locator(".hb-amt > span").first().textContent()) || "").replace(/\s+/g, " ").trim();
+      ok(amt === "0 / 8,000 steps", "Today still counts against today's 8,000 (" + JSON.stringify(amt) + ")");
+    }
     await p.goto(m.BASE + "/habits/?view=edit&habit=h3"); await p.waitForSelector("#hb-target", { timeout: 15000 }); await sleep(300);
     ok(await p.inputValue("#hb-target") === "10000", "opening Edit again shows the new target (" + await p.inputValue("#hb-target") + ")");
     // days on a binary daily habit: Choose days (weekdays), then Monday off
