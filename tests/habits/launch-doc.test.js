@@ -47,6 +47,13 @@ const mig = at(/supabase db push/);
     "the migrations step follows Phase 3's order: the marker bootstrap first (L7.6), then supabase db push (L7.5), then ops_cron_enable.sql (L7.6b)");
 }
 ok(steps.slice(0, mig).every((s) => !/values \(true,'production'\)/.test(s.body)), "no production marker before the migrations");
+{
+  // the migrations step names every Habits file in supabase/migrations (the production list)
+  const files = fs.readdirSync(path.join(ROOT, "supabase/migrations")).filter((f) => /_habits(_[a-z_]+)?\.sql$/.test(f)).sort();
+  const b = mig >= 0 ? steps[mig].body.replace(/\s+/g, " ") : "", missing = files.filter((f) => !b.includes(f) &&
+    !(f > files[0] && f <= "20261220000900_habits_ops.sql" && b.includes(files[0] + " through 20261220000900_habits_ops.sql")));
+  ok(files.length >= 6 && !missing.length, "the migrations step names every Habits migration (" + files.length + " files" + (missing.length ? "; missing " + missing.join(", ") : "") + ")");
+}
 const launch = at(/launch deploy/i), testers = at(/mode='testers'/), everyone = at(/mode='everyone'/);
 ok(launch >= 0 && testers > launch, "the launch deploy comes before mode='testers'");
 ok(launch >= 0 && /mode still `off`|mode is still 'off'|still `off`/.test(steps[launch].body), "the launch deploy ships while the database mode is still off");
