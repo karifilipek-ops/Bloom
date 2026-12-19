@@ -100,10 +100,10 @@ async function run(name, url, setup, read, calc, unit) {
     await b.close();
   }
   // Inside Instagram's browser (no Google): Save, sign in with a 6-digit email code, and the same tab shows it saved.
-  // (Pending X6: once the health consent sheet exists, a new account answers it here before the upload.)
+  // A new account (no health consent yet) answers the health-consent sheet ('I agree') before the upload.
   {
     const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0.0 (iPhone14,2; iOS 17_5; en_US)";
-    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", ua: IG }); const p = m.page;
+    const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", ua: IG, consent: false }); const p = m.page;
     await p.route("https://bmreview.supabase.co/auth/v1/verify**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(m.session) }));
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500); await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); await sleep(1300);
     await p.click(".bm-save [data-act=save]"); await sleep(1000);
@@ -111,8 +111,13 @@ async function run(name, url, setup, read, calc, unit) {
     await p.fill("dialog.mb-sheet[open] input[type=email]", "reel.viewer@example.com"); await p.click('dialog.mb-sheet[open] [data-si="send"]');
     await p.waitForSelector("dialog.mb-sheet[open] input[autocomplete=one-time-code]");
     await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456"); await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    const asked = await p.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 10000 }).then(() => true, () => false);
+    ok(asked, "in-app: after the code, the first save asks for health consent ([data-hc=agree])");
+    if (asked) await p.click("dialog.mb-sheet[open] [data-hc=agree]");
     await p.waitForFunction(() => /Protein goal saved/.test(document.querySelector(".bm-save").innerText), null, { timeout: 10000 }).catch(() => {});
     ok(/Protein goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "protein").length === 1, "in-app: after the code, 'Protein goal saved' in the same tab and one saved record (" + (await p.textContent(".bm-save")).trim() + ")");
+    const qlen = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.saveQueue") || "[]").length);
+    ok(m.db.health_consents.length === 1 && m.db.saved_results.length === 1 && qlen === 0, "in-app: 'I agree' leaves exactly one health_consents row, one saved_results row and an empty bm.saveQueue (" + m.db.health_consents.length + ", " + m.db.saved_results.length + ", " + qlen + ")");
     ok(!m.errors.length, "in-app: no page errors " + m.errors.join("; "));
     await b.close();
   }

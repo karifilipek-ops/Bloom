@@ -6,13 +6,13 @@
 // P2, accounts-only case: a brand-new account on the live host goes through home, a calculator, /profile/ and the
 // Trending Weight Tracker. No membership-gate traffic (zero member_me requests: the invite gate is staging-only), no
 // Supabase host but the production project, no beta or invite copy anywhere visible, and the account's first save
-// succeeds. The health-consent 'I agree' step is added here once X6's consent sheet exists (see CONSENT below).
+// succeeds, after the health-consent sheet's 'I agree' (the stand-in starts without consent).
 //
 // P7, accounts-only case: with Photos off (A.photos false, server PHOTOS_LIVE unset) an account with a saved result and
 // a weigh-in is deleted through POST /api/account/delete with no request to /storage/v1/ or /api/photos/wipe.
 //
 // P10, accounts-only launch (Photos off, Habits 'off'): Google (the ?code= return) and the email code both sign in; the
-// first TDEE save (the consent step pending X6), /profile/ shows it, Download my data, sign out, delete account. Only
+// first TDEE save (after 'I agree'), /profile/ shows it, Download my data, sign out, delete account. Only
 // the production project, no member_me, no /storage/v1, no links to the unlaunched pages, no beta or test copy. Plus:
 // with the switch off, ?accounts=1 on www does nothing and removes bm.accounts.
 //
@@ -214,7 +214,7 @@ const PREFLIP_COPY = [
 (async () => {
   const b = await chromium.launch();
   console.log("P2. Accounts only, live host, switch on: a new account, no gate, no beta copy");
-  const m = await setup(b); const p = m.page;
+  const m = await setup(b, null, { sb: { consent: false } }); const p = m.page;   // a brand-new account: no health consent yet
   try {
     const seen = {};
     for (const path of PAGES) {
@@ -232,10 +232,13 @@ const PREFLIP_COPY = [
     await p.goto(WWW + "/calorie-calculator-tdee/"); await sleep(1800);
     await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
     await p.click(".bm-save [data-act=save]"); await sleep(1200);
-    // CONSENT: X6's health-consent sheet ('I agree') is not in this build yet (no BMAuth.healthConsent). When it lands,
-    // the stand-in starts at consent:false and this step taps 'I agree' before the save goes through.
-    const consent = p.locator("dialog.mb-sheet[open] [data-act=agree], dialog.mb-sheet[open] button:has-text('I agree')");
-    if (await consent.count()) { await consent.first().click(); await sleep(1500); }
+    // the health-consent sheet (X6): the first save asks; 'I agree' stores the consent, then the save goes through
+    const asked = await p.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 8000 }).then(() => true, () => false);
+    ok(asked, "the first save asks for health consent (the sheet's 'I agree', [data-hc=agree])");
+    if (asked) { await p.click("dialog.mb-sheet[open] [data-hc=agree]"); await sleep(1500); }
+    const qlen = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.saveQueue") || "[]").length);
+    ok(m.sb.db.health_consents.length === 1 && m.sb.db.saved_results.length === 1 && qlen === 0,
+      "'I agree': exactly one health_consents row, one saved_results row and an empty bm.saveQueue (" + m.sb.db.health_consents.length + ", " + m.sb.db.saved_results.length + ", " + qlen + ")");
     const saves = m.sb.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/saved_results");
     const card = await p.evaluate(() => { const c = document.querySelector(".bm-save"); return c ? c.innerText.replace(/\s+/g, " ").trim() : ""; });
     ok(m.sb.db.saved_results.length === 1 && saves.length >= 1 && m.sb.db.saved_results[0].user_id === m.sb.uid && /saved/i.test(card) && !/try again|couldn.t|invite/i.test(card),
@@ -287,10 +290,9 @@ const PREFLIP_COPY = [
   // P10, accounts-only launch: ACCOUNTS_LIVE true, Photos off (no PHOTOS_LIVE switch, server PHOTOS_LIVE unset), Habits
   // off in the database (mode 'off'). One person's whole first visit on www: Google sign-in (the ?code= return), the
   // first TDEE save, the profile, Download my data, sign out, sign in again with an email code, delete the account.
-  // CONSENT: X6's health-consent sheet (BMAuth.healthConsent) is not in this build yet; pending X6, the save goes
-  // through without it (the same step as P2's CONSENT note taps 'I agree' once the sheet exists).
+  // The account starts without health consent: the first save asks ('I agree') before it goes through.
   console.log("P10. Accounts only (Photos and Habits off): Google and email-code sign-in, first save, export, sign out, delete");
-  const q = await setup(b, null, { signedIn: false, sb: { mode: "off" } }); const qp = q.page;
+  const q = await setup(b, null, { signedIn: false, sb: { mode: "off", consent: false } }); const qp = q.page;
   try {
     const reqs = [], links = [], chrome = [], verify = [], otp = [];
     qp.on("request", (r) => reqs.push(r.method() + " " + r.url()));
@@ -324,10 +326,12 @@ const PREFLIP_COPY = [
     await look("/calorie-calculator-tdee/");
     await qp.fill("#weight", "190"); await qp.click("#form button[type=submit]");
     await qp.waitForSelector(".bm-save [data-act=save]", { timeout: 10000 }); await qp.click(".bm-save [data-act=save]"); await sleep(1500);
-    const consent = qp.locator("dialog.mb-sheet[open] [data-act=agree], dialog.mb-sheet[open] button:has-text('I agree')");
-    const hasConsent = await qp.evaluate(() => typeof (window.BMAuth && window.BMAuth.healthConsent) === "function");
-    if (hasConsent && await consent.count()) { await consent.first().click(); await sleep(1500); }
-    ok(q.sb.db.saved_results.length === 1 && q.sb.db.saved_results[0].calculator === "tdee", "the first TDEE save is stored (" + q.sb.db.saved_results.length + " row" + (hasConsent ? ", after the consent step" : "; consent step pending X6") + ")");
+    const asked = await qp.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 8000 }).then(() => true, () => false);
+    ok(asked, "the first save asks for health consent (the sheet's 'I agree', [data-hc=agree])");
+    if (asked) { await qp.click("dialog.mb-sheet[open] [data-hc=agree]"); await sleep(1500); }
+    const qlen = await qp.evaluate(() => JSON.parse(localStorage.getItem("bm.saveQueue") || "[]").length);
+    ok(q.sb.db.health_consents.length === 1 && q.sb.db.saved_results.length === 1 && q.sb.db.saved_results[0].calculator === "tdee" && qlen === 0,
+      "'I agree': exactly one health_consents row, the first TDEE save stored (one saved_results row) and an empty bm.saveQueue (" + q.sb.db.health_consents.length + ", " + q.sb.db.saved_results.length + ", " + qlen + ")");
 
     // 3. /profile/ shows it
     await qp.goto(WWW + "/profile/?view=results"); await sleep(2600);

@@ -7,7 +7,8 @@
 // field attributes and boundaries, analytics privacy, failure reports (BMReport, no email or code) and scoped axe;
 // step 2 on every surface (boundaries over page field rules, 48px boxes), step 2 begun in the menu then the save
 // sheet, the tracker's sign-in entry points, and stale or orphaned OAuth returns.
-// Pending X6: the health-consent step of the round trip (no consent sheet exists yet); the no-consent path runs now.
+// The round trip starts with no health consent (consent:false): after the code, the first save asks ('I agree'), and
+// one health_consents row, one saved_results row and an empty bm.saveQueue follow.
 "use strict";
 const { chromium } = require("playwright");
 const { member } = require("./members-harness");
@@ -221,7 +222,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   // ---------- 5. the in-app save round trip ----------
   console.log("In-app save round trip (Instagram)");
   {
-    const m = await visit(b, { ua: UA.instagram }); const p = m.page;
+    const m = await visit(b, { ua: UA.instagram, consent: false }); const p = m.page;   // a new account: no health consent yet
     await settle(p, BASE + CALC); await calcAndSave(p);
     ok(!(await googleShown(p, "dialog.mb-sheet[open]")), "the save sheet has no Google button in Instagram");
     const note = await p.evaluate(() => (document.querySelector("dialog.mb-sheet[open] .bm-si-note") || {}).textContent || "");
@@ -232,12 +233,16 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     ok(m.otp.length === 1 && !/redirect/i.test(m.otp[0]) && /"create_user":true/.test(m.otp[0]), "one OTP request, shouldCreateUser, no redirect link (" + m.otp[0] + ")");
     await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
     await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    const asked = await p.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 10000 }).then(() => true, () => false);
+    ok(asked, "after the code, the first save asks for health consent (the sheet's 'I agree', [data-hc=agree])");
+    if (asked) await p.click("dialog.mb-sheet[open] [data-hc=agree]");
     await p.waitForFunction(() => /Protein goal saved/.test((document.querySelector(".bm-save") || {}).innerText || ""), null, { timeout: 10000 }).catch(() => {});
     ok(/Protein goal saved/.test(await cardText(p)), "the card reaches 'Protein goal saved' in the same tab (" + (await cardText(p)) + ")");
     await p.waitForFunction(() => !document.querySelector("dialog.mb-sheet[open]"), null, { timeout: 5000 }).catch(() => {});
     ok(!(await p.$("dialog.mb-sheet[open]")), "the sheet closed itself after the code was verified");
     ok(m.db.saved_results.length === 1 && (await queueLen(p)) === 0, `saved_results holds 1 row and bm.saveQueue is empty (${m.db.saved_results.length}, ${await queueLen(p)})`);
-    console.log("    pending X6: the first-save health consent step (consent:false, 'I agree', health_consents row) runs once X6's consent sheet exists");
+    ok(m.db.health_consents.length === 1 && m.db.saved_results.length === 1 && (await queueLen(p)) === 0,
+      `'I agree': exactly one health_consents row, one saved_results row, and bm.saveQueue is empty (${m.db.health_consents.length}, ${m.db.saved_results.length}, ${await queueLen(p)})`);
     ok(!m.errors.length, "round trip: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
