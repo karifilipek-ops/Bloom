@@ -1173,6 +1173,46 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("20. The focus ring without an account (W11, pending A3a): Tab through the landing and the browser-only tracker");
+  // every element Tab reaches inside #tracker: outline >= 2px, Midnight Ink, >= 3:1 against the background behind it
+  // its own colour maths (this section stands without section 17's helpers)
+  const toHex = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const L = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const cr = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, MIDNIGHT = "#1d1b2e";
+  const tabWalk = async (p, what, max) => {
+    await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    const seen = [], bad = [];
+    for (let i = 0; i < max; i++) {
+      await p.keyboard.press("Tab");
+      const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker") || e.matches("#wt-file")) return null;
+        const cs = getComputedStyle(e); let bg = "rgb(255, 255, 255)";
+        for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+        return { name: e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'", style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+      if (!f) continue;
+      seen.push(f.name);
+      const c = toHex(f.c), r = cr(c, toHex(f.bg));
+      if (f.style === "none" || f.w < 2 || c !== MIDNIGHT || r < 3) bad.push(f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1");
+    }
+    ok(seen.length >= 4 && !bad.length, what + ": " + seen.length + " focus stops in the tracker, each a >= 2px Midnight Ink ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).join(" | ") : ""));
+  };
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await tabWalk(p, "signed-out landing", 14);
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=log-open]"); await sleep(400);
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
+    await tabWalk(p, "browser-only tracker, log form open", 45);
+    const ring = await p.evaluate(() => { const l = document.querySelector("label.wt-file"); document.querySelector("#wt-file").focus(); const cs = getComputedStyle(l); return [cs.outlineStyle, cs.outlineWidth, cs.outlineColor]; });
+    ok(ring[0] === "solid" && parseFloat(ring[1]) >= 3 && toHex(ring[2]) === MIDNIGHT, "the sr-only file input focused: its 'Choose a file' label shows the Midnight Ink ring (" + ring.join(" ") + ")");
+    await m.ctx.close();
+  });
+
+
   console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
   // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
   const { textColours } = require("./lib/colours");
@@ -1196,6 +1236,50 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await ctx.close();
   });
 
+  console.log("24. The member focus ring on the Weight tab and in the sheet (W11, pending A3a): checked with the Profile area's ring rule");
+  // On member views the ring comes from one members-wide rule owned by the Profile area (A3a), which waits on its own side
+  // branch, so on this branch the Weight controls still show the browser's default there. The walk records those stops
+  // (printed, as pending), then adds that rule exactly as it is written on claude/youthful-hopper-2u9hml-pending-A3a and walks
+  // again: every stop must then show a >= 2px ring at >= 3:1 against what is behind it, so nothing on the Weight screens
+  // (an outline: none, a clipped ring, a dark fill) is left for the Profile change to miss. Two rings that rule can't give
+  // are this branch's own (members.css, A3a): the weigh-in number (the rule leaves .mb-step input out, so its .mb-step box
+  // is checked) and a date input, whose own fields take the focus.
+  const PROFILE_A3A = 'html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 2px; }';
+  const memberWalk = async (p, max) => {
+    await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.focus(); else { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); } });
+    const stops = [];
+    for (let i = 0; i < max; i++) {
+      await p.keyboard.press("Tab");
+      const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker, .mb-tabs, dialog.mb-sheet[open]") || e.matches("#wt-file")) return null;
+        const step = e.matches(".mb-step input") ? e.closest(".mb-step") : null, t = step || e, cs = getComputedStyle(t);
+        let bg = "rgb(255, 255, 255)";
+        for (let n = t.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+        const name = e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'";
+        return { name: name + (step ? " (its .mb-step box)" : ""), style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+      if (!f) continue;
+      const c = toHex(f.c), r = cr(c, toHex(f.bg));
+      stops.push({ name: f.name, style: f.style, w: f.w, c, bad: f.style === "none" || f.w < 2 || r < 3, desc: f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1" });
+    }
+    return stops;
+  };
+  for (const [what, open] of [["member Weight tab", null], ["the open sheet", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }]]) {
+    await step(async () => {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      if (open) await open(p);
+      const before = await memberWalk(p, open ? 14 : 30), waiting = before.filter((s) => s.bad);
+      // before Profile's rule: every stop without a qualifying ring must be one that rule is waiting to fix, i.e. still the
+      // browser default (outline-style auto) or an old Starlight Lavender ring (the tab bar, the sheet's note; known gap 3). A Weight
+      // control that hides its ring (outline: none) or draws an off-system one fails here, on this branch, whatever lands.
+      // Once the A3a side branch is merged the count reads 0 of N.
+      const waitingOn = (s) => s.style === "auto" || s.c === "#bcb2f6";   // the default, or an old Lavender ring (gap 3)
+      ok(before.length >= (open ? 4 : 8) && waiting.every(waitingOn), what + ", before Profile's ring rule: " + waiting.length + " of " + before.length + " stops still on the browser default or an old 1.94:1 Lavender ring, pending A3a (claude/youthful-hopper-2u9hml-pending-A3a)" + (waiting.length ? ": " + waiting.map((s) => s.name + " " + s.style + " " + s.w + "px " + s.c).join(" | ") : "") + (waiting.every(waitingOn) ? "" : "; NOT waiting on A3a: " + waiting.filter((s) => !waitingOn(s)).map((s) => s.desc).join(" | ")));
+      await p.addStyleTag({ content: PROFILE_A3A });
+      const after = await memberWalk(p, open ? 14 : 30), bad = after.filter((s) => s.bad);
+      ok(after.length >= (open ? 4 : 8) && !bad.length, what + ", with the Profile area's ring rule: " + after.length + " focus stops, each a >= 2px ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).map((s) => s.desc).join(" | ") : ""));
+      await m.ctx.close();
+    });
+  }
   console.log("26. The selected range and unit (W11, pending A3d): the selected state's edge is >= 3:1 against what is around it");
   // WCAG 1.4.11: what marks the selected button must stand out at >= 3:1 from the track or card behind it. Measured: the
   // selected button's visible edge (an inset box-shadow ring, else its border when it has one, else its fill) against
