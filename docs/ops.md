@@ -230,11 +230,11 @@ Run this after S9c (staging set up, including `ops_cron_enable.sql`), S23 (secre
 
 The privacy page belongs to X6 (C34). X4 supplies this sentence for X6 to place on `/privacy/`, and nothing here changes that page:
 
-> If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.
+> If something breaks, your browser sends us a short technical report: the page path, the error message (with email addresses, long numbers and web addresses stripped out), the script and line, your browser type, and whether you were signed in (yes or no). It never includes your account, your email or anything you typed. We keep these for 30 days.
 
 The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="error-reports"`), awaiting Tony's sign-off, and `docs/data-inventory.md` has the matching "Error reports" row. The live `/privacy/` page does not have it yet.
 
-**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical error report"` must print 1 or more.
+**Runbook gate:** `assets/js/monitor.js` (and the `<script src="/assets/js/monitor.js">` tag on every page) must not reach production until the privacy page with this sentence is signed off by Tony and live on www.bodymath.io. Until then monitor.js runs only on preview and staging deployments. Check before any production deploy that includes it: `curl -s https://www.bodymath.io/privacy/ | grep -c "short technical report"` must print 1 or more.
 
 ## 15. Habits operations (H11)
 

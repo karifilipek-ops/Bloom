@@ -74,7 +74,7 @@ console.log("docs/ops.md alert keys and reasons");
 // ===== error reports are disclosed: draft privacy page, data inventory, production gate =====
 console.log("error report disclosure");
 {
-  const SENTENCE = "If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.";
+  const SENTENCE = "If something breaks, your browser sends us a short technical report: the page path, the error message (with email addresses, long numbers and web addresses stripped out), the script and line, your browser type, and whether you were signed in (yes or no). It never includes your account, your email or anything you typed. We keep these for 30 days.";
   const draft = read("docs/drafts/privacy.html");
   const p = (draft.match(/<p data-inv="error-reports">([\s\S]*?)<\/p>/) || [])[1] || "";
   ok(p.includes(SENTENCE), "docs/drafts/privacy.html has the error-report sentence in a data-inv=\"error-reports\" paragraph");
