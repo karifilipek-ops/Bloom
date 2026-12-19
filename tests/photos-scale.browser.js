@@ -146,7 +146,7 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     ok(view.res.length === 10 && view.alts.size === 10, "perf: each of 10 ArrowRight presses updates the frame (10 different photos) [" + view.res.length + ", " + view.alts.size + "]");
     ok(view.res.length === 10 && median(view.ms) < 50, "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + view.ms.map((x) => x.toFixed(1)).join(", ") + "]");
     ok(view.kept, "perf: focus stays on the scrubber the whole time");
-    ok(view.same, "scrub: the scrubber, the timeline and the viewer are updated in place, not drawn again");
+    ok(view.res.length === 10 && view.same, "scrub: the scrubber, the timeline and the viewer are updated in place, not drawn again");
     const v = await p.$eval("[data-scrub]", (r) => +r.value);
     ok(v === 10 && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s1194", "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)");
 
@@ -158,7 +158,7 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     ok(cmp.res.length === 10 && cmp.alts.size === 10, "perf: compare: each of 10 presses updates the later photo (10 different dates) [" + cmp.res.length + ", " + cmp.alts.size + "]");
     ok(cmp.res.length === 10 && median(cmp.ms) < 50, "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + cmp.ms.map((x) => x.toFixed(1)).join(", ") + "]");
     ok(cmp.kept, "perf: compare: focus stays on the scrubber the whole time");
-    ok(cmp.same, "scrub: compare: the scrubber, the timeline and the viewer are updated in place, not drawn again");
+    ok(cmp.res.length === 10 && cmp.same, "scrub: compare: the scrubber, the timeline and the viewer are updated in place, not drawn again");
     const cs = await p.evaluate(() => { const c = window.BMPhotos.state().cmp; return { a: c.a, b: c.b }; });
     const cv = await p.$eval("[data-scrub]", (r) => +r.value);
     ok(cv === 1194 && cs.b === "s10" && cs.a === "s1204" && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s10", "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back) [" + cv + ", " + JSON.stringify(cs) + "]");
@@ -174,7 +174,7 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
         return { reads, thumbs: document.querySelectorAll(".pp-th").length, pressed: document.querySelector('.pp-viewer [data-act="cangle"][aria-pressed="true"]').dataset.v };
       } finally { S.photos = list; }
     });
-    ok(draw.thumbs === 1205 && draw.pressed === "side" && draw.reads <= 4 * 3600, "scale: a full draw at 1,205 dates reads the photo list at most 4 times over (the per-date index), not once per date [" + draw.reads + " reads]");
+    ok(draw.thumbs === 1205 && draw.pressed === "side" && draw.reads > 0 && draw.reads <= 4 * 3600, "scale: a full draw at 1,205 dates reads the photo list at most 4 times over (the per-date index), not once per date [" + draw.reads + " reads]");
     ok(!errors.length, "scale: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }

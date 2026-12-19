@@ -29,6 +29,8 @@ const line = (p) => p.$eval(".pp-usage", (e) => e.textContent.trim()).catch(() =
       ["files at 85%, dates at 50%", { sessions: 550, files: 8500, bytes: 1 * GB }, "You\u2019re using 8,500 of 10,000 photo files."],
       ["storage at 82%", { sessions: 300, files: 2000, bytes: 4.1 * GB }, "You\u2019re using 4.1 GB of 5 GB of photo storage."],
       ["dates at 82% and files at 91%: the closer one", { sessions: 900, files: 9100, bytes: 1 * GB }, "You\u2019re using 9,100 of 10,000 photo files."],
+      ["dates at 95% and files at 85%: the closer one", { sessions: 1045, files: 8500, bytes: 1 * GB }, "You\u2019re using 1,045 of 1,100 photo dates."],
+      ["storage at 92% and files at 85%: the closer one", { sessions: 300, files: 8500, bytes: 4.6 * GB }, "You\u2019re using 4.6 GB of 5 GB of photo storage."],
     ]) {
       const db = H.seed(Object.assign({}, many(2), { dbOpts: { usageSeq: [Object.assign({ limits: LIM }, u)] } }));
       const { ctx, p } = await H.open(b, { db, path: "/progress-photos/", wait: 2600 });

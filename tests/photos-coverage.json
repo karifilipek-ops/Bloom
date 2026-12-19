@@ -1531,6 +1531,10 @@
       },
       {
         "suite": "habits-db",
+        "name": "upgraded staging: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
         "name": "photos limit race, two connections: a new date added while another new date is uncommitted waits for it, then is refused with photo_session_limit; the account keeps 2 dates, its limit"
       }
     ],
@@ -1718,6 +1722,14 @@
       {
         "suite": "photos-usage",
         "name": "dates at 82% and files at 91%: the closer one: 'You’re using 9,100 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "dates at 95% and files at 85%: the closer one: 'You’re using 1,045 of 1,100 photo dates.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 92% and files at 85%: the closer one: 'You’re using 4.6 GB of 5 GB of photo storage.'"
       }
     ],
     "F5.9": [
