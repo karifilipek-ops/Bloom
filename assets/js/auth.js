@@ -281,7 +281,10 @@
     return consentRetry(function () { return uploadOnce(extra); }, { auto: !extra, quiet: true, before: function () {
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
     } }).catch(function (e) {
-      if (uid && (isConsentError(e) || (e && e.consentDeclined))) member().then(function (m) { m.block(ids, "consent", uid, extra); }, function () {}).then(function () { setTimeout(refreshCards, 0); });
+      if (uid && (isConsentError(e) || (e && e.consentDeclined))) {
+        if (M) { M.block(ids, "consent", uid, extra); setTimeout(refreshCards, 0); }   // held back now, so the card says so as it redraws
+        else member().then(function (m) { m.block(ids, "consent", uid, extra); refreshCards(); }, function () {});
+      }
       throw e;
     });
   }
