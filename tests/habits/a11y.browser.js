@@ -146,8 +146,9 @@ async function axe(p) {
     const hide = await p.addStyleTag({ content: "[data-a11y-cc], [data-a11y-cc] * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }" });
     const shots = new Map();
     for (const f of todo) {
-      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer): scrolled to
-      // the middle of the screen first when they aren't; a box still covered there is left out
+      // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer), at the middle
+      // and 1 px inside each corner, so a box cut by the tab bar's edge doesn't measure the tab bar as its background:
+      // scrolled to the middle of the screen first when they aren't; a box still covered there is left out
       const boxes = async () => p.evaluate((i) => {
         const el = document.querySelector('[data-a11y-cc="' + i + '"]'), out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let hidden = false;
@@ -156,8 +157,10 @@ async function axe(p) {
           const rg = document.createRange(); rg.selectNodeContents(t);
           for (const b of rg.getClientRects()) {
             if (!(b.width > 0 && b.height > 0)) continue;
-            const top = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
-            if (top && (top === el || el.contains(top))) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
+            const on = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && (e === el || el.contains(e))); };
+            const shown = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && on((b.left + b.right) / 2, (b.top + b.bottom) / 2) &&
+              on(b.left + 1, b.top + 1) && on(b.right - 1, b.top + 1) && on(b.left + 1, b.bottom - 1) && on(b.right - 1, b.bottom - 1);
+            if (shown) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
           }
         }
         return { out, hidden, sy: scrollY, vw: innerWidth };
