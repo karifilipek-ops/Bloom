@@ -361,10 +361,42 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const out = await member(b, { signedIn: false }); await out.page.goto(out.BASE + "/profile/"); await sleep(2200);
     ok(!(await out.page.locator(".mb-tabs").count()) && /Sign in|Continue with Google/i.test(await out.page.textContent("#profile")), "signed out: sign-in, no member tabs");
     await out.ctx.close();
-    const three = await member(b, { seed: "established" }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
+    const three = await member(b, { seed: "established", mode: "testers", tester: false }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
     const t3 = await three.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
-    ok(/No access/.test(await three.page.textContent("#habits")) && !/Habits/.test(t3), "signed in, not on the Habits list: /habits/ says No access; tabs " + (t3 || "none"));
+    ok(/No access/.test(await three.page.textContent("#habits")) && /Habits isn.t on for this account yet\. It.s open to a small group of testers right now\./.test(await three.page.textContent("#habits")) && !/Habits/.test(t3),
+      "mode testers, signed in, not on the testers list: /habits/ says No access with the testers line; tabs " + (t3 || "none"));
     await three.ctx.close();
+  }
+  {
+    // f2) the kill switch (H7): habit_config.mode flipped from everyone to off. A yes is remembered in the tab for at most
+    // 5 minutes ({ok, at}), a no never: any page load more than 5 minutes later, or in a new tab, shows no Habits tab
+    const tabsOf = async (p) => p.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+    const m = await member(b, { seed: "established", mode: "everyone" }); const p = m.page;
+    const key = "bm.habitsOk." + m.sb.uid;
+    const t0 = Date.now();
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const cached = await p.evaluate((k) => sessionStorage.getItem(k), key);
+    let c = null; try { c = JSON.parse(cached); } catch (e) {}
+    ok(/Habits/.test(await tabsOf(p)) && c && c.ok === true && Math.abs(c.at - t0) < 60000 && Object.keys(c).sort().join() === "at,ok", "mode everyone: the Habits tab, and the yes is remembered as {ok, at} " + cached);
+    m.setMode("off");
+    await m.ctx.clock.setSystemTime(t0 + 60 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode off, the same tab 60 s later: the tab may still show (the remembered yes is under 5 minutes old)");
+    await m.ctx.clock.setSystemTime(t0 + 301 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const t301 = await tabsOf(p);
+    ok(!/Habits/.test(t301) && t301.length > 0 && await p.evaluate((k) => sessionStorage.getItem(k), key) === null, "mode off, the same tab 301 s later: no Habits tab, and the no isn't remembered (tabs " + t301 + ")");
+    await p.goto(m.BASE + "/habits/"); await sleep(2400);
+    ok(/Habits isn.t available right now\./.test(await p.textContent("#habits")) && !(await p.$(".mb-hbday")), "/habits/ on its next load: 'Habits isn’t available right now.'");
+    m.setMode("everyone");
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode back to everyone: the very next page load shows the tab again (a no was never cached)");
+    await m.ctx.close();
+    const fresh = await member(b, { seed: "established", mode: "off" });
+    await fresh.page.goto(fresh.BASE + "/profile/"); await sleep(2400);
+    const tf = await tabsOf(fresh.page);
+    ok(!/Habits/.test(tf) && tf.length > 0, "mode off, a new tab: no Habits tab (tabs " + tf + ")");
+    await fresh.ctx.close();
   }
   {
     // g) Habits for an existing tester: today first, instant check-off that moves into Done once, Undo, progress grid first
@@ -544,6 +576,12 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     {
       const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = pageCalls(p);
       await report(m.ctx);
+      // a Habits tester with check-ins and XP (habit_xp_rewards included), so "every row is gone" covers those tables
+      (m.db.habits = m.db.habits || []).push({ id: "hdel1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+      (m.db.habit_entries = m.db.habit_entries || []).push({ habit_id: "hdel1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 });
+      (m.db.habit_xp_rewards = m.db.habit_xp_rewards || []).push({ user_id: m.sb.uid, kind: "weight", period: "2026-12-01", local_date: "2026-12-01", base: 10, xp: 10, policy: 1 });
+      (m.db.habit_xp_awards = m.db.habit_xp_awards || []).push({ user_id: m.sb.uid, habit_id: "hdel1", local_date: "2026-12-01", xp: 35, policy: 1 });
+      ok(["habits", "habit_entries", "habit_xp_rewards", "habit_xp_awards"].every((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "deletion fixture: the account has habits, check-ins and XP rows");
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
         localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
       await openSheet(p, "settings"); await confirm(p);
@@ -577,7 +615,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const sent = m.api.log.slice(before);
       ok(new URL(p.url()).pathname === "/" && sent.length === 1 && sent[0].path === "/api/account/delete" && sent[0].status === 200 && /^Bearer ey/.test(sent[0].auth || ""), "trying again: one POST /api/account/delete with the session's token, 200, then the home page");
       ok(!m.log.some((x) => /\/storage\/v1\//.test(x.path)), "Photos off on the server (PHOTOS_LIVE unset): the deletion never touched Storage");
-      ok(m.sb.deleted.has(m.sb.uid) && !["profiles", "weight_log", "saved_results", "habits", "habit_entries"].some((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "the account and every row of it are gone");
+      const leftIn = Object.keys(m.db).filter((t) => Array.isArray(m.db[t]) && m.db[t].some((r) => r.user_id === m.sb.uid));
+      ok(m.sb.deleted.has(m.sb.uid) && !leftIn.length, "the account and every row of it are gone, in every table (left: " + (leftIn.join(", ") || "none") + ")");
       ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")), "the home page says 'Your account and all your data were deleted.'");
       const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage), q: localStorage.getItem("bm.saveQueue") }));
       ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.unblockAt\.|^bm\.resume$|^bm\.pendingDelete$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "nothing of the account is left in this browser (" + left.keys.join(",") + " | " + left.ss.join(",") + ")");
@@ -743,7 +782,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
     {
       // the Habits page's own Sign out (its "No access" screen) goes through the same sign-out: nothing of Habits stays
-      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      // (testers mode, and this account is not a tester, so /habits/ shows the No access screen)
+      const m = await member(b, { seed: "established", reduced: true, mode: "testers", tester: false }); const p = m.page;
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habits.lv." + u, "x");
         sessionStorage.setItem("bm.habitsOk." + u, "0"); localStorage.setItem("bm.weighins", "[]"); } }, m.sb.uid);
       await p.goto(m.BASE + "/habits/"); await sleep(3000);
@@ -826,7 +866,8 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
     {
       // every Habits and XP table the account can read is in the file: settings, schedule changes, paused weeks and the
-      // weekly bonuses too; XP for weigh-ins is earned without Habits, so it is in every account's file
+      // weekly bonuses too. An account outside the Habits mode has no Habits or XP rows at all (H7: the XP reward
+      // triggers store nothing for it, and every habit_* table answers only inside the mode)
       const seed = () => ({ profiles: [], saved_results: [], weight_log: [],
         habits: [{ id: "h1", user_id: "U", name: "Walk" }], habit_revisions: [{ habit_id: "h1", user_id: "U", effective_from: "2026-01-01", target: 1 }],
         habit_entries: [{ habit_id: "h1", user_id: "U", local_date: "2026-12-01", value: 1 }],
@@ -839,9 +880,9 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
         const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), p.click("[data-act=export]")]);
         const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
-        const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : ["habit_xp_rewards"];
+        const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : [];
         const missing = want.filter((k) => !(Array.isArray(file[k]) ? file[k].length : file[k]));
-        ok(!!dl && !missing.length && (tester || !("habits" in file)), (tester ? "Habits tester" : "no Habits") + ": the file has " + want.join(", ") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
+        ok(!!dl && !missing.length && (tester || (!("habits" in file) && !Object.keys(file).some((k) => /^habit/.test(k) && (Array.isArray(file[k]) ? file[k].length : file[k])))), (tester ? "Habits tester" : "no Habits") + ": the file has " + (want.join(", ") || "no 'habits' key and no Habits or XP rows") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
         if (tester) ok(file.habit_settings && file.habit_settings.time_zone === "Europe/London" && file.habit_xp_rewards[0].kind === "weight", "the Habits settings row and the weigh-in XP are the account's own");
         await m.ctx.close();
       }

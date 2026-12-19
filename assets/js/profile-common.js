@@ -35,34 +35,53 @@
 
   // ---------- keeping keyboard focus across a redraw (CONTRACTS C25) ----------
   // keepFocus(container, fn): fn replaces the container's HTML. If focus was inside the container (not the container
-  // itself), the control with the same key gets it back afterwards (no scroll); if that control is gone, the
-  // container's [data-focus-fallback], else its h1 (made focusable with tabindex=-1). Focus elsewhere is left alone.
+  // itself), the control with the same key gets it back afterwards (no scroll); if that control is gone, disabled or
+  // hidden, the container's [data-focus-fallback], else its h1 (made focusable with tabindex=-1). Focus elsewhere
+  // (a dialog, the camera, the page) is left alone. The one shared helper (the Habits app has its own).
+  // Keys, always with the tag name: data-act, then data-opt/data-slot plus data-val, else the first FOCUS_KEYS present
+  // (C25); else the id; else (beyond C25's list) the name, plus the value for a radio or checkbox. When the control
+  // has more than one FOCUS_KEYS attribute, a control matching all of them is tried first (two photos' angle buttons
+  // share data-act and data-v and differ only in data-i), then the C25 key.
   var FOCUS_KEYS = ["data-v", "data-id", "data-i", "data-scrub", "data-unit", "data-filter", "data-hist", "data-res", "data-char"];
   function cssStr(v) { return '"' + String(v).replace(/["\\]/g, "\\$&") + '"'; }
-  function focusKey(el) {
-    var sel = "", i, k;
+  function focusKeys(el) {                                // the selectors to try, most exact first
+    var sel = "", all = "", i, k, n = 0, tag = el.tagName.toLowerCase();
     if (el.hasAttribute("data-act")) sel += "[data-act=" + cssStr(el.getAttribute("data-act")) + "]";
     if (el.hasAttribute("data-opt") || el.hasAttribute("data-slot")) {
       k = el.hasAttribute("data-opt") ? "data-opt" : "data-slot";
       sel += "[" + k + "=" + cssStr(el.getAttribute(k)) + "][data-val=" + cssStr(el.getAttribute("data-val") || "") + "]";
     } else {
-      for (i = 0; i < FOCUS_KEYS.length; i++) if (el.hasAttribute(FOCUS_KEYS[i])) { sel += "[" + FOCUS_KEYS[i] + "=" + cssStr(el.getAttribute(FOCUS_KEYS[i])) + "]"; break; }
+      all = sel;
+      for (i = 0; i < FOCUS_KEYS.length; i++) if (el.hasAttribute(FOCUS_KEYS[i])) {
+        k = "[" + FOCUS_KEYS[i] + "=" + cssStr(el.getAttribute(FOCUS_KEYS[i])) + "]";
+        if (!n) sel += k;
+        all += k; n++;
+      }
     }
     if (!sel && el.id) sel = "#" + (window.CSS && CSS.escape ? CSS.escape(el.id) : el.id);
-    return sel ? el.tagName.toLowerCase() + sel : null;
+    if (!sel && el.getAttribute("name")) {
+      sel = "[name=" + cssStr(el.getAttribute("name")) + "]";
+      if ((el.type === "radio" || el.type === "checkbox") && el.getAttribute("value") !== null) sel += "[value=" + cssStr(el.getAttribute("value")) + "]";
+    }
+    if (!sel) return [];
+    return n > 1 ? [tag + all, tag + sel] : [tag + sel];
   }
   function focusFallback(container) {
     var f = container.querySelector("[data-focus-fallback]") || container.querySelector("h1");
     if (f && f.tagName === "H1" && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
     return f;
   }
+  function usable(t) { return !!t && !t.disabled && !t.hidden && !t.closest("[hidden]"); }
   function keepFocus(container, fn) {
     var a = document.activeElement, inside = !!(container && a && a !== container && container.contains(a));
-    var key = inside ? focusKey(a) : null, out = fn();
+    var keys = inside ? focusKeys(a) : [], out = fn();
     if (!inside) return out;
-    var t = key ? container.querySelector(key) : null;
-    if (!t || t.disabled || t.hidden || t.closest("[hidden]")) t = focusFallback(container);
-    if (t && t.focus) t.focus({ preventScroll: true });
+    var t = null;
+    for (var i = 0; i < keys.length && !t; i++) {
+      try { t = container.querySelector(keys[i]); } catch (e) { t = null; }
+    }
+    if (!usable(t)) t = focusFallback(container);
+    if (t && t.focus) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     return out;
   }
 

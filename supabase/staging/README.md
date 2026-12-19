@@ -8,15 +8,16 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 `node tools/build-staging-setup.mjs --list` prints its parts) and holds, in order:
 
 1. the guard (below);
-2. `habits/001_habits.sql`;
-3. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`);
-4. `habits/005_xp.sql`, `habits/006_xp_rewards.sql` (staging 007, photos and measurements, left the list when
-   `supabase/migrations/20261220000400_progress_photos_measurements.sql` took over its tables);
-5. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
-   `overlay/README.md`).
+2. every production migration in `supabase/migrations/`, in version order (see `supabase/migrations/README.md`),
+   photos and measurements (`20261220000400`) and Habits (`20261220000500` to `20261220000900`) included;
+3. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
+   `overlay/README.md`; it also sets the staging Habits mode, 'testers' with reminders on).
 
-The staging files in step 2 and 4 leave the list as their production migrations arrive; in the end staging is the
-production migrations plus the overlay.
+Every staging schema file has left the list: staging is the production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
+are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
+hand too: `ops_cron_enable.sql` / `ops_cron_disable.sql` (the always-on jobs: ops-check, ops-retention and the daily
+habits-cleanup; needs pg_cron, Database -> Extensions -> pg_cron) and `scheduler_enable.sql` /
+`scheduler_disable.sql` (the reminder scheduler, habits-dispatch).
 
 ## Which project is which: the environment marker
 Every project has a one-row table `bm_private.environment` that says `production` or `staging`. The production
@@ -25,7 +26,8 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
 - `setup-all.sql` runs only on a project marked `staging`, or on a **brand-new, empty** project, which it marks
   `staging` itself. It refuses an existing project that isn't marked ("UNMARKED existing database"), a project marked
   `production` or with an empty marker table ("STAGING ONLY"), and, as a second check, any project with the member
-  tables but no Habits tables ("This looks like the PRODUCTION database").
+  tables but without the staging-only `member_invites` table ("This looks like the PRODUCTION database"; production
+  has the Habits tables too now, so they no longer tell the two apart).
 - Every other file in this folder (habits/, overlay/) runs only on a project already marked `staging`.
 - A refusal changes nothing in the SQL Editor (it stops at the first error). From the command line, always run these
   files with `psql -v ON_ERROR_STOP=1`: without it psql carries on after the refusal and runs the rest of the file.
@@ -33,6 +35,10 @@ migration `20261220000000_environment.sql` creates the table with no row; each p
 ## Tony: mark the existing staging project, then re-run setup-all.sql (about 10 minutes)
 The existing staging project was set up before the marker existed, so the new `setup-all.sql` refuses it until it is
 marked. Do this once.
+
+Until this is done (S9a), staging `GET /api/health` answers **503**: `public.habit_ops_status()` comes with the Habits
+migrations in the new `setup-all.sql`, so the Habits part of the health check can't read it yet (reason
+`unreachable` in the bearer detail). That 503 is expected and is not a failure; it clears once step 4 has run.
 
 1. supabase.com, pick **bodymath-test**. Check the top bar says **bodymath-test** and the address contains
    `ybhxqpeylfomfprdbkud`. If it says **bodymath** or the address has `ibuoklisbfeomrtjedui`, that's production: stop.
@@ -64,6 +70,11 @@ marked. Do this once.
    or an error; screenshot it and send it to Claude. Nothing else needs to change.
 6. Then `habits/004_check.sql` works as before, and the existing testers still sign in and see their habits on the
    staging host.
+7. New query: paste ALL of `supabase/ops/ops_cron_enable.sql`, **Run**. It replaces the old daily cleanup schedule
+   with one `habits-cleanup` job (and adds `ops-check` and `ops-retention` once their functions exist; until then it
+   says so in a notice, which is fine). Expected: a table with a `habits-cleanup` row, `17 4 * * *`. If it says
+   pg_cron is not enabled: Database -> Extensions -> pg_cron, enable it, run the file again. Reminders
+   (`supabase/ops/scheduler_enable.sql`) are a separate switch and stay as they are.
 
 Undo of step 3 (only if Claude asks): `drop table bm_private.environment;` (the project then refuses every staging
 file again until it is marked).
@@ -71,3 +82,42 @@ file again until it is marked).
 ## Never run again
 `members/008_member_invites.sql`, its down file and 009 are gone: the staging gate in `overlay/` replaces them and
 `setup-all.sql` applies it. A copy of 008 you may still have open somewhere must not be run.
+
+## Photo sweep (daily clean-up of orphaned progress photo files)
+`/api/photos/sweep` removes progress photo files that no account or photo row owns any more (accounts deleted outside
+the app, and files no photo points to after 24 hours). Production runs it from Vercel Cron (`vercel.json` `crons`);
+staging runs it from Supabase Cron with `supabase/ops/photos_sweep_enable.sql` (not a migration, not part of
+`setup-all.sql`; it refuses any project not marked `staging`). Off again: `supabase/ops/photos_sweep_disable.sql`.
+
+**Tony: production check (after the deploy that adds the cron)**
+1. vercel.com, the bodymath project, **Settings > Cron Jobs**. **Pass**: `/api/photos/sweep` is listed, schedule
+   `17 4 * * *`. 2. Within 24 hours, its **View Logs**. **Pass**: a run with status 200 (with Photos not yet live the
+   body is `{"removed":0,"done":true,"skipped":"photos_off"}`). A 401 means CRON_SECRET is missing in Production.
+
+**Tony: turn it on for staging (about 5 minutes)**
+1. Vercel Preview environment has SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, PHOTOS_LIVE=1 and
+   CRON_SECRET (any long random value, at least 16 characters).
+2. supabase.com, **bodymath-test** (address contains `ybhxqpeylfomfprdbkud`), **SQL Editor**, new query. Replace the
+   three `<...>` with the real values (keep the quotes; nothing else changes) and **Run**:
+   ```
+   select vault.create_secret('<https://the stable staging host, no path>', 'photos_sweep_url');
+   select vault.create_secret('<the CRON_SECRET value from Vercel Preview>', 'photos_sweep_cron_secret');
+   select vault.create_secret('<the Vercel Protection Bypass for Automation secret, or nothing between the quotes>', 'photos_sweep_vercel_bypass');
+   ```
+   (To change one later: `select vault.update_secret((select id from vault.secrets where name = 'photos_sweep_url'), '<new value>');`.)
+3. New query: paste ALL of `supabase/ops/photos_sweep_enable.sql`, **Run**. **Pass**: one row `photos-sweep |
+   17 4 * * * | true`. Red "STAGING ONLY" or "UNMARKED": wrong project, stop.
+4. The next day (or right away: `select cron.schedule('photos-sweep-now', '* * * * *', (select command from cron.job where jobname = 'photos-sweep'));`,
+   wait 2 minutes, then `select cron.unschedule('photos-sweep-now');`), run:
+   ```
+   select status from cron.job_run_details where command like '%photos/sweep%' order by start_time desc limit 1;
+   select status_code, content from net._http_response order by created desc limit 1;
+   ```
+   **Pass**: `succeeded`, and status_code `200` with content like `{"removed":0,"done":true}`. A 401 means the Vault
+   CRON_SECRET doesn't match Vercel's; an HTML page means the bypass secret is missing or wrong.
+
+**Tony: known-orphan check (staging)**
+On bodymath-test, sign in on the staging site with a throwaway test account, upload 2 progress photos, note its user
+id (Authentication > Users), then delete that user from **Authentication > Users** (the dashboard, not the app).
+**Pass**: within 24 hours (or after a manual run as in step 4), **Storage > progress-photos** has no folder named after
+that user id.

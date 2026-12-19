@@ -1,4 +1,5 @@
--- Bodymath Habits: turn OFF scheduled reminders (STAGING project). Safe to run any time; data is kept.
+-- Bodymath Progress photos: turn OFF the daily photo sweep (STAGING project). Safe to run any time, also when the
+-- sweep was never on; no data or file is touched. Not a migration. Turn it back on: photos_sweep_enable.sql.
 
 -- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
 do $x5a$
@@ -13,7 +14,9 @@ begin
   end if;
 end $x5a$;
 
-select cron.unschedule(jobid) from cron.job where jobname in ('habits-dispatch', 'habits-cleanup');
--- anything already queued is cancelled so it can't go out later
-update public.habit_dispatch set status = 'cancelled', reason = 'scheduler_off', updated_at = now()
- where status in ('pending', 'claimed');
+do $off$
+begin
+  if to_regclass('cron.job') is not null then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'photos-sweep';
+  end if;
+end $off$;

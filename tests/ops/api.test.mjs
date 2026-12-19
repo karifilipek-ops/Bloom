@@ -37,7 +37,10 @@ delete process.env.PHOTOS_SUPABASE_URL; delete process.env.PHOTOS_SUPABASE_SECRE
 
 pg(["createdb", DB]);
 try {
-  psql("set client_min_messages = warning;\n" + shapes.production() + "\n" + readFileSync(new URL("../lib/cron-stub.sql", import.meta.url), "utf8") +
+  // the production shape without the Habits migrations (20261220000500-0900): this suite tests the ops side; Habits'
+  // own server parts are tested in tests/habits/api.test.mjs and tests/habits/health.test.mjs
+  const noHabits = shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_habits(_[a-z_]+)?\.sql$/.test(f)));
+  psql("set client_min_messages = warning;\n" + noHabits + "\n" + readFileSync(new URL("../lib/cron-stub.sql", import.meta.url), "utf8") +
     "\ninsert into bm_private.environment values (true, 'staging');");
 
   const opsLib = await import("../../api/_lib/ops.mjs");
@@ -46,6 +49,11 @@ try {
   const csp = await import("../../api/monitor/csp.mjs");
   const health = await import("../../api/health.mjs");
   const dispatch = await import("../../api/habits/dispatch.mjs");
+  // Habits' module (api/_lib/habits-health.mjs) is on this branch, but this database has no Habits migrations: the
+  // ops cases below run with the module stubbed out, the cases further down plug in their own stand-ins for it, and
+  // "the real Habits block" builds a second database with the Habits migrations and uses the real module.
+  const loadRealHabitsHealth = health.deps.loadHabitsHealth;   // the real loader, kept for "the real Habits block"
+  health.deps.loadHabitsHealth = async () => null;
 
   const rpc = pgrstRpc({ psql, secret: SECRET });
   const fetchFake = async (url, init) => (await rpc(url, init)) || new Response("not found", { status: 404 });
@@ -210,7 +218,7 @@ try {
   h = await H("", HEALTH);
   ok(h.status === 200 && h.body.ok === true && h.body.environment === "staging" && h.body.projectRef === "abc" && Array.isArray(h.body.reasons) && !h.body.reasons.length && h.cc === "no-store",
     "right bearer: the detail JSON with environment 'staging', projectRef 'abc' at the top level, no-store");
-  ok(!("habits" in h.body), "Habits' module (api/_lib/habits-health.mjs) is not installed here: no 'habits' key, no crash");
+  ok(!("habits" in h.body), "with Habits' module stubbed out (deps.loadHabitsHealth returns nothing): no 'habits' key, no crash");
   // Habits' module, stubbed through the deps hook: its section goes under 'habits', its reasons join the top level.
   const realLoad = health.deps.loadHabitsHealth;
   const habitsStub = (reasons) => async () => ({ habitsHealth: async (cfg) => ({ reasons, habits: { mode: "testers", push_enabled: false, projectRef: new URL(cfg.url).hostname.split(".")[0] } }) });
@@ -318,6 +326,49 @@ try {
   const all = bodies.join("\n");
   ok(!all.includes("@") && !/endpoint/i.test(all) && !all.includes("supabase.co") && !all.includes(SECRET) && !all.includes("sb_secret") && !all.includes(HEALTH) && !all.includes("Take creatine"),
     "no response body contains '@', 'endpoint', 'supabase.co', key material or a habit name (" + bodies.length + " bodies)");
+
+  console.log("the real Habits block (production shape with the Habits migrations, the real module)");
+  {
+    // A second database: the full production shape (every migration, Habits included), the cron stub and a marker.
+    // api/health.mjs loads the real api/_lib/habits-health.mjs, whose habit_ops_status() call goes (through the global
+    // fetch, as on Vercel) to this database via the PostgREST stand-in, as does ops_health().
+    const DB2 = DB + "_full";
+    pg(["createdb", DB2]);
+    const psql2 = (q) => pg(["psql", "-qtAX", "-v", "ON_ERROR_STOP=1", DB2], q);
+    const PROD_REF = "ibuoklisbfeomrtjedui", PROD_URL = "https://" + PROD_REF + ".supabase.co";
+    const savedEnv = { SUPABASE_URL: process.env.SUPABASE_URL, HABITS_SUPABASE_URL: process.env.HABITS_SUPABASE_URL };
+    const savedFetch = globalThis.fetch, savedOpsFetch = opsLib.deps.fetch, savedNow = opsLib.deps.now;
+    try {
+      psql2("set client_min_messages = warning;\n" + shapes.production() + "\n" + readFileSync(new URL("../lib/cron-stub.sql", import.meta.url), "utf8") +
+        "\ninsert into bm_private.environment values (true, 'production');");
+      const rpc2 = pgrstRpc({ psql: psql2, secret: SECRET });
+      const fetch2 = async (url, init) => (await rpc2(url, init)) || new Response("not found", { status: 404 });
+      globalThis.fetch = fetch2; opsLib.deps.fetch = fetch2;
+      opsLib.deps.now = () => Date.now() + 3600e3;   // a full rate-limit bucket for these calls, whatever ran before
+      process.env.SUPABASE_URL = PROD_URL; process.env.HABITS_SUPABASE_URL = PROD_URL;
+      health.deps.loadHabitsHealth = loadRealHabitsHealth;
+      const mode = psql2("select mode from public.habit_config").trim();
+      let hb = await H("", HEALTH);
+      ok(rpc2.calls.includes("habit_ops_status") && rpc2.calls.includes("ops_health"), "the real module asked this database for habit_ops_status() (and health.mjs for ops_health()) (" + rpc2.calls.join(", ") + ")");
+      ok(!!hb.body.habits && hb.body.habits.projectRef === PROD_REF && hb.body.habits.environment === "production" && hb.body.habits.mode === mode && !!mode && hb.body.projectRef === PROD_REF,
+        "the habits block: projectRef '" + PROD_REF + "', environment 'production' (the marker), mode '" + mode + "' (habit_config) (" + JSON.stringify(hb.body.habits) + ")");
+      ok(hb.status === 503 && hb.body.habits.reasons.includes("cleanup_not_scheduled") && hb.body.reasons.includes("cleanup_not_scheduled") && hb.body.habits.reasons.every((x) => hb.body.reasons.includes(x)),
+        "no habits-cleanup job: 'cleanup_not_scheduled' in habits.reasons and in the top-level reasons (every Habits reason joins them), 503");
+      hb = await H("");
+      ok(hb.status === 503 && JSON.stringify(hb.body) === '{"ok":false}', "and without the bearer only {ok:false}");
+      psql2("update bm_private.environment set name = 'staging';");
+      hb = await H("", HEALTH);
+      ok(hb.body.habits.environment === "staging" && hb.body.reasons.includes("environment_mismatch") && hb.body.environment === "staging",
+        "the production project answered by a database marked 'staging': 'environment_mismatch' joins the top-level reasons");
+      const txt = bodies.slice(-3).join("\n");
+      ok(!txt.includes("supabase.co") && !txt.includes(SECRET) && !txt.includes("@"), "these bodies hold no full URL, key or email");
+    } finally {
+      globalThis.fetch = savedFetch; opsLib.deps.fetch = savedOpsFetch; opsLib.deps.now = savedNow;
+      Object.assign(process.env, savedEnv);
+      health.deps.loadHabitsHealth = async () => null;
+      pg(["dropdb", DB2]);
+    }
+  }
 
   console.log("rate limits");
   opsLib.deps.now = () => 1e15;   // frozen clock: no refill
