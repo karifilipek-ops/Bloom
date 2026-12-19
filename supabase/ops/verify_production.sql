@@ -24,7 +24,12 @@ client_functions as (
   from pg_catalog.regexp_split_to_table($client_functions$
 -- BEGIN client_functions
 public.delete_my_account()
+public.delete_progress_photos(uuid, text)
 public.is_member()
+public.photo_storage_ok()
+public.photo_usage()
+public.save_progress_photo(date, text, text, text, integer, integer, text, timestamp with time zone, boolean, text[])
+public.withdraw_photo_consent()
 -- END client_functions
 $client_functions$, E'\n') as line
   where btrim(line) <> '' and btrim(line) !~ '^--'
