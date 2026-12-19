@@ -33,11 +33,10 @@ const MAIN = {
   "/creatine-calculator/": [19, 416564], "/how-long-should-i-diet-calculator/": [15, 405996],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
-// the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of auth.js (+60,753 B: +34,680
-// on the working branch, then the profile area's one sign-in component with the 6-digit email code, P1), layout.js
-// (+11,225 B) and analytics.js (+1,394 B), 80.5 KB in all on 2026-12-19 (82,682 B on home); the allowance leaves
-// about 7 KB of room. members.css (48.6 KB) or members.js (53.7 KB) coming back breaks both limits.
-const EXTRA_REQUESTS = 1, EXTRA_BYTES = 88 * 1024;
+// the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of auth.js (+29,026 B), layout.js
+// (about +8.5 KB) and analytics.js (+996 B), 47.7 KB in all on 2026-12-19; the allowance leaves about 8 KB of room.
+// members.css (48.6 KB) or members.js (53.7 KB) coming back breaks both limits.
+const EXTRA_REQUESTS = 1, EXTRA_BYTES = 56 * 1024;
 
 // One page load on a public host name, served from the local copy. Returns the first-party requests made by the time
 // the page has loaded and the network has been quiet for a moment.
