@@ -617,11 +617,12 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 /* ---------- 48px hit areas on member screens (A3b; DESIGN.md gap 5) ----------
    Invisible: a transparent ::after, centred on the control and at least 48 x 48, so the tappable area grows and nothing
    on screen moves or changes. Measured by tests/lib/hitbox.js (the element united with its ::before and ::after).
-   (.mb-hbtn is already absolutely positioned, so its ::after needs no position here.) */
+   (.mb-hbtn is already absolutely positioned, so its ::after needs no position here. Sheets holding the sign-in
+   component keep their own link spacing: its legal links have their own 48px boxes.) */
 html.mb-on .site-header .brand-mark, .mb-name, .pf-headlink, .mb-logged button, .mb-x,
-#profile .mb-seg button, dialog.mb-sheet .mb-seg button, #profile .mb-link, dialog.mb-sheet .mb-link, #profile .mb-foot a { position: relative; }
+#profile .mb-seg button, dialog.mb-sheet .mb-seg button, #profile .mb-link, dialog.mb-sheet:not(:has(.bm-signin)) .mb-link, #profile .mb-foot a { position: relative; }
 html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after, .mb-logged button::after, .mb-x::after,
-#profile .mb-link::after, dialog.mb-sheet .mb-link::after, #profile .mb-foot a::after {
+#profile .mb-link::after, dialog.mb-sheet:not(:has(.bm-signin)) .mb-link::after, #profile .mb-foot a::after {
   content: ""; position: absolute;
   top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
 }
