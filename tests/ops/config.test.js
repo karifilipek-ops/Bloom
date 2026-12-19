@@ -62,6 +62,22 @@ console.log("docs/ops.md alert keys and reasons");
   ok(!/client_errors_spike/.test(doc), "docs/ops.md does not use the old name client_errors_spike");
 }
 
+// ===== error reports are disclosed: draft privacy page, data inventory, production gate =====
+console.log("error report disclosure");
+{
+  const SENTENCE = "If something breaks, your browser sends us a short technical error report (the page, the error message, browser type), with no account ID or anything you typed. We keep these for 30 days.";
+  const draft = read("docs/drafts/privacy.html");
+  const p = (draft.match(/<p data-inv="error-reports">([\s\S]*?)<\/p>/) || [])[1] || "";
+  ok(p.includes(SENTENCE), "docs/drafts/privacy.html has the error-report sentence in a data-inv=\"error-reports\" paragraph");
+  ok(!/TONY: add one sentence here when error reporting ships/.test(draft), "the draft's error-report placeholder is gone");
+  const { parse } = require("../lib/data-inventory.js");
+  const row = parse(path.join(ROOT, "docs/data-inventory.md")).find((r) => r.slug === "error-reports");
+  ok(row && /30 days/.test(row.retention) && /ops\.client_errors/.test(row.table_or_place) && /no account id/i.test(row.table_or_place) && row.health === "no",
+    "docs/data-inventory.md has an 'Error reports' row: ops.client_errors, no account id, kept 30 days");
+  ok(row && draft.toLowerCase().includes(row.privacy_keyword.toLowerCase()), "the row's privacy keyword appears in the draft privacy page");
+  ok(/must not reach production until the privacy page with this sentence is signed off/.test(read("docs/ops.md")), "docs/ops.md gates monitor.js on the signed-off privacy page");
+}
+
 // ===== ops-watch.yml =====
 console.log("ops-watch.yml");
 const WATCH = ".github/workflows/ops-watch.yml";
