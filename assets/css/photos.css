@@ -175,3 +175,6 @@ html body .pp-seg button { font-family: var(--f-type); font-size: var(--t-tab); 
 .pp-noprev { display: block; width: 84px; height: 112px; border-radius: 8px; background: #d9dbee; }
 .pp-rm { min-height: 48px; justify-self: start; }
 .pp-rm, .pp-retry { min-height: 48px; min-width: 48px; }
+
+/* the 'Before your first photo' sheet's links are 48px targets (F11) */
+.pp-consent .ms-note a { display: inline-flex; align-items: center; min-height: 48px; }
