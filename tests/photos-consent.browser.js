@@ -262,6 +262,29 @@ const sec = async (fn) => { try { await fn(); } catch (e) { ok(false, "section c
       ok(!errors.length && !m.errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await m.ctx.close();
     });
+
+    console.log("7. The consent read fails closed; a project without the health-consent table asks for photo consent only");
+    await sec(async () => {
+      const db = seeded({ health: V, photo: V });
+      const before = async (ctx) => { await ctx.route(/\/rest\/v1\/photo_consents\?/, (r) => r.request().method() === "GET" ? r.fulfill({ status: 500, contentType: "application/json", body: '{"message":"down"}' }) : r.fallback()); };
+      const { ctx, p, errors } = await H.open(b, { db, path: "/progress-photos/", init: INIT, wait: 2600, before });
+      await toUpload(p);
+      ok((await opens(p)) === 1 && !(await p.$("input[data-files]")), "a consent read that fails (500) still shows 'Before your first photo' before the picker: it never lets a photo go ahead unasked");
+      ok(!errors.length, "7a: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    });
+    await sec(async () => {
+      const db = seeded({});
+      const before = async (ctx) => { await ctx.route(/\/rest\/v1\/health_consents/, (r) => r.fulfill({ status: 404, contentType: "application/json", body: '{"code":"PGRST205","message":"Could not find the table public.health_consents"}' })); };
+      const { ctx, p, errors } = await H.open(b, { db, path: "/progress-photos/", init: INIT, wait: 2600, before });
+      await toUpload(p);
+      ok((await opens(p)) === 1 && !(await p.$("dialog.pp-consent .pp-chealth")), "no health-consent table yet: the sheet shows without the health paragraph");
+      await p.check("dialog.pp-consent input[name=pp-consent-age]"); await p.click('dialog.pp-consent [data-act="c-yes"]');
+      ok(await until(async () => !(await p.$("dialog.pp-consent[open]")) && !!(await p.$("input[data-files]"))) && db.tables.photo_consents.length === 1 && db.tables.health_consents.length === 0,
+        "Continue writes only photo_consents and opens the picker");
+      ok(!errors.length, "7b: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    });
   } catch (e) { ok(false, "suite crashed: " + (e && e.stack || e)); }
   await b.close();
   t.done();

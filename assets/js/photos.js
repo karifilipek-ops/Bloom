@@ -718,22 +718,30 @@
   // Installed as BMAuth.photoConsent (auth.js has none); askConsent() calls it, also after a server consent_required.
   var CONS = { uid: null, pr: null, st: null, asking: null }, gating = false;
   function legal() { var L = window.BMLegal; return L && L.POLICY_VERSION && L.PHOTOS_MIN_AGE ? L : null; }
-  // { health, photo } (true when current), or null when they couldn't be read (the server still enforces consent,
-  // and its consent_required opens the sheet)
+  // { health, photo } (true when current), or null when they couldn't be read. A failed read never lets a photo go
+  // ahead without the sheet (it fails closed). One exception: a project that doesn't have the health-consent table yet
+  // (Cross's consent migration not applied) has no health consent to give, so only the photo consent is asked for.
+  function tableMissing(r) { var e = r && r.error; return !!e && (r.status === 404 || e.code === "PGRST205" || e.code === "42P01"); }
   function readConsent(force) {
     var u = A && A.user && A.user(), uid = u && u.id, L = legal();
     if (!force && CONS.pr && CONS.uid === uid) return CONS.pr;
     CONS.uid = uid;
     var pr = !uid || !L ? Promise.resolve(null) : client().then(function (c) {
-      function one(t) { return c.from(t).select("version").eq("user_id", uid).then(function (r) { if (r.error) throw failed(r); return (r.data || []).some(function (x) { return x.version === L.POLICY_VERSION; }); }); }
-      return Promise.all([one("health_consents"), one("photo_consents")]);
-    }).then(function (r) { return { health: r[0], photo: r[1] }; }, function () { return null; });
+      function one(t, optional) {
+        return c.from(t).select("version").eq("user_id", uid).then(function (r) {
+          if (optional && tableMissing(r)) return "absent";
+          if (r.error) throw failed(r);
+          return (r.data || []).some(function (x) { return x.version === L.POLICY_VERSION; });
+        });
+      }
+      return Promise.all([one("health_consents", true), one("photo_consents", false)]);
+    }).then(function (r) { CONS.noHealth = r[0] === "absent"; return { health: r[0] === true || r[0] === "absent", photo: r[1] }; }, function () { return null; });
     CONS.pr = pr;
     return pr.then(function (st) { if (CONS.pr === pr) CONS.st = st; return st; });
   }
-  // true when the photo may go ahead (consent current, unknown, or just given)
+  // true when the photo may go ahead: consent current, or just given in the sheet
   function ensureConsent() {
-    return readConsent(false).then(function (st) { return !st || (st.health && st.photo) ? true : askConsent(); });
+    return readConsent(false).then(function (st) { return st && st.health && st.photo ? true : askConsent(); });
   }
   function gate(next) {
     if (gating) return;
@@ -744,7 +752,7 @@
   function photoConsent() {
     if (CONS.asking) return CONS.asking;
     if (!A || !A.user() || !legal()) return Promise.resolve(false);
-    var pr = readConsent(true).then(function (st) { return consentSheet(!(st && st.health)); });
+    var pr = readConsent(true).then(function (st) { return consentSheet(!(st && st.health) && !CONS.noHealth); });
     CONS.asking = pr.then(function (y) { CONS.asking = null; return y === true; }, function () { CONS.asking = null; return false; });
     return CONS.asking;
   }
@@ -789,7 +797,7 @@
     function row() { return { user_id: u.id, version: L.POLICY_VERSION, consented_at: new Date().toISOString() }; }
     function check(r) { if (r.error) throw failed(r); }
     client().then(function (c) {
-      var first = s.health ? c.from("health_consents").upsert(row(), { onConflict: "user_id" }).then(check) : Promise.resolve();
+      var first = s.health && !CONS.noHealth ? c.from("health_consents").upsert(row(), { onConflict: "user_id" }).then(check) : Promise.resolve();
       return first.then(function () { return c.from("photo_consents").upsert(row(), { onConflict: "user_id" }); }).then(check);
     }).then(function () {
       var st = { health: true, photo: true };

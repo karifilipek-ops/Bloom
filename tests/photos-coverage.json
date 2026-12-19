@@ -2647,6 +2647,18 @@
       {
         "suite": "photos-csp",
         "name": "consent sheet: 0 CSP violations"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "a consent read that fails (500) still shows 'Before your first photo' before the picker: it never lets a photo go ahead unasked"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "no health-consent table yet: the sheet shows without the health paragraph"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "Continue writes only photo_consents and opens the picker"
       }
     ],
     "F10.5": [
