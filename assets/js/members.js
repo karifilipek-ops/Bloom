@@ -95,6 +95,7 @@
   // A no (or no answer) is never remembered: the next page load asks again.
   var HABITS_OK_MS = 5 * 60 * 1000;
   var habitsAsk = {};                                    // uid -> {p, at}: the answer habitsAllowed shares in this tab
+  var habitsData = {};                                   // uid -> true when habit_me (no access) says habit rows remain (has_data)
   function habitsAllowed(A) {
     if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
     var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
@@ -107,6 +108,7 @@
     if (mem && t - mem.at < HABITS_OK_MS) return mem.p;
     var p = A.client().then(function (cl) { return cl.rpc("habit_me"); }).then(function (r) {
       var ok = !!(r && !r.error && r.data && r.data.access === true);
+      habitsData[uid] = !!(r && !r.error && r.data && r.data.has_data === true);   // only a server that sends has_data
       try { if (ok) sessionStorage.setItem(key, JSON.stringify({ ok: true, at: Date.now() })); else sessionStorage.removeItem(key); } catch (e) {}
       return ok;
     }, function () { return false; });
@@ -688,11 +690,12 @@
   var REMINDERS_LIVE = false;
   function listWords(items) { return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1]; }
   // What deleting removes, built from what this account and site actually have (async: asks whether Habits is on, at
-  // most 2 s; with no answer Habits is listed, so the list never leaves anything out). Resolves the sheet's HTML.
+  // most 2 s; with no answer Habits is listed, so the list never leaves anything out). Habits is listed too when it
+  // isn't allowed but the account still has habit data (a removed tester: habit_me's has_data). Resolves the sheet's HTML.
   function deleteWarning(A) {
     var habits = new Promise(function (res) {
       var t = setTimeout(function () { res(true); }, 2000);
-      habitsAllowed(A).then(function (ok) { clearTimeout(t); res(!!ok); }, function () { clearTimeout(t); res(true); });
+      habitsAllowed(A).then(function (ok) { clearTimeout(t); res(!!ok || !!(A && A.user && A.user() && habitsData[A.user().id])); }, function () { clearTimeout(t); res(true); });
     });
     return habits.then(function (h) {
       var items = ["saved results", "weigh-ins with their notes and tags", "your goals"];

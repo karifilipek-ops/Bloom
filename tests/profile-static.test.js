@@ -38,7 +38,7 @@ console.log("Account deletion: one flow, one copy set, one warning builder (memb
   ok(/data-act="acct-delete"/.test(m) && /"Delete my account and data"/.test(m), "the invite card has 'Delete my account and data' (data-act=acct-delete)");
   const p = read("assets/js/profile.js");
   // the Privacy & support link to the photo page's zip button (P6) is a page link, not the Storage bucket
-  ok(!/wipePhotos|function deleteAccount|delete_my_account|progress-photos/.test(p.split('href="/progress-photos/#pp-zip"').join("")), "profile.js has no deletion of its own (no wipePhotos, deleteAccount, delete_my_account or Storage)");
+  ok(!/wipePhotos|function deleteAccount|delete_my_account|progress-photos/.test(p.split('href="/progress-photos/#pp-zip"').join("").split('href="/progress-photos/" data-act="photo-withdraw"').join("")), "profile.js has no deletion of its own (no wipePhotos, deleteAccount, delete_my_account or Storage)");
   ok(/M\.openDelete\(A, \{ settings: true \}\)/.test(p), "Settings opens the members.js flow");
   ok(JSON.stringify(holding(/rpc\(["']delete_my_account/)) === "[]", "no page calls rpc('delete_my_account') itself: the server does (D25-A)");
   ok(JSON.stringify(site.filter((f) => /\/admin\/users\//.test(read(f)))) === '["api/_lib/photos.mjs"]', "only the server's helper calls the admin API");

@@ -490,7 +490,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, n + " saved results: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
-    // exactly 1,000 (the cap): the note shows; after deleting one, 999 are all there is, so the note goes
+    // exactly 1,000 (the cap): the note shows; after deleting one, the refill returns 999 (all there is), so the note goes
     {
       const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1000); return s; }, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
@@ -500,6 +500,43 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const left = await p.locator(".mb-row[data-res]").count(), note = await p.locator(".pf-capnote").count();
       ok(left === 999 && note === 0, "after deleting one of 1,000 saved results: 999 listed and no 'Showing your latest 1,000' note (" + left + " listed, " + note + " note)");
       ok(!m.errors.length, "delete at the cap: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // 1,200 on the server (more than one read returns): deleting keeps the note and refills the window to the newest 1,000
+    {
+      const m = await member(b, { seed: () => { const s = SEEDS.established(); s.saved_results = results(1200); return s; }, maxRows: 1000, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2600);
+      const list = () => p.locator(".mb-row[data-res]").evaluateAll((els) => els.map((e) => e.getAttribute("data-res")));
+      const gone = [];
+      for (let k = 0; k < 2; k++) {
+        const id = (await list())[0]; gone.push(id);
+        await p.click('.mb-row[data-res="' + id + '"]'); await sleep(400);
+        await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1300);
+      }
+      // one more from a stat's history sheet on the home view (the same refill)
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      for (const h of await p.locator("[data-hist]").evaluateAll((els) => els.map((e) => e.getAttribute("data-hist")))) {
+        await p.click(`[data-hist="${h}"]`); await sleep(500);
+        const rid = await p.getAttribute('#pf-sheet li[data-id^="r:"] [data-act=del]', "data-id").catch(() => null);
+        if (!rid) { await p.keyboard.press("Escape"); await sleep(300); continue; }
+        await p.click('#pf-sheet [data-act=del][data-id="' + rid + '"]'); await sleep(200);
+        await p.click('#pf-sheet [data-act=del-yes][data-id="' + rid + '"]'); await sleep(1300);
+        gone.push(rid.slice(2)); break;
+      }
+      ok(gone.length === 3, "1,200 saved results: deleted two in History and one in a history sheet (" + gone.join(", ") + ")");
+      await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+      const after = await list(), want = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(m.db.saved_results.length === 1197 && gone.every((id) => !m.db.saved_results.some((r) => r.id === id)), "1,200 saved results: the three are deleted on the server (" + m.db.saved_results.length + " left)");
+      ok(await p.locator(".pf-capnote").count() === 1, "1,200 saved results, after deleting three and reloading: the note shows");
+      ok(JSON.stringify(after) === JSON.stringify(want), "after reloading: the newest 1,000 of what is left, newest first (" + after.length + " listed)");
+      // and without a reload: the window refills in place after each delete
+      await p.click(".mb-row[data-res]"); await sleep(400);
+      await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await p.click("dialog.mb-sheet[open] [data-act=del-res]"); await sleep(1500);
+      const live = await list(), want2 = m.db.saved_results.slice().sort((x, y) => y.calculated_at.localeCompare(x.calculated_at)).slice(0, 1000).map((r) => r.id);
+      ok(await p.locator(".pf-capnote").count() === 1, "after a fourth delete in History (1,196 on the server): the note stays");
+      ok(live.length === 1000 && new Set(live).size === 1000 && JSON.stringify(live) === JSON.stringify(want2) && !live.includes(after[0]),
+        "after the fourth delete: the list refills to 1,000 in place, no duplicate, newest first, the deleted one gone (" + live.length + " listed, " + new Set(live).size + " distinct)");
+      ok(!m.errors.length, "delete beyond the cap: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
   }
@@ -561,6 +598,25 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
       ok(!/habits/i.test(body) && /progress photos/.test(body), "Settings, no Habits for this account: the list leaves Habits out (" + body.slice(64, 170) + ")");
       await m.ctx.close();
+    }
+    {
+      // (P7) a removed Habits tester still has habit rows (habit_remove_tester deletes only the habit_testers row; RLS
+      // hides them, delete_my_account removes them): when habit_me says has_data, the list names Habits; an account that
+      // never had any doesn't; a server without has_data keeps the old answer (Habits only when allowed)
+      const warn = async (o, rows) => {
+        const m = await member(b, Object.assign({ seed: "established", tester: false, reduced: true }, o)); const p = m.page;
+        if (rows) { m.db.habits.push({ id: "hrm1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+          m.db.habit_entries.push({ habit_id: "hrm1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 }); }
+        await openSheet(p, "settings");
+        const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+        const errs = m.errors.slice(); await m.ctx.close(); return { body, errs };
+      };
+      let w = await warn({ habitMeHasData: true }, true);
+      ok(/habits, check-ins and XP/.test(w.body) && !w.errs.length, "Settings, a removed Habits tester with habit data: the list names habits, check-ins and XP (" + w.body.slice(64, 200) + ")");
+      w = await warn({ habitMeHasData: true }, false);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, an account that never had Habits: the list leaves Habits out (" + w.body.slice(64, 200) + ")");
+      w = await warn({}, true);
+      ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, removed tester, server without habit_me.has_data: Habits only when allowed, as before (" + w.body.slice(64, 200) + ")");
     }
     {
       // habit_me never answers: after 2 s the warning is ready anyway, and lists Habits (never leaves anything out)
@@ -1084,6 +1140,38 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(r.photos === want && r.d >= 0 && (want ? r.i === r.d + 1 && r.href === "/progress-photos/#pp-zip" : r.i === -1),
         "Privacy & support, " + what + ": 'Download all photos' " + (want ? "right after Download my data, linking /progress-photos/#pp-zip" : "is not shown") + " " + JSON.stringify(r));
       ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // h) (P6, Photos hook) Settings > Your data: 'Withdraw photo consent' only when Photos is on; it calls
+    //    BMPhotos.withdrawConsent(A) when the photo module is on the page, else it links to /progress-photos/
+    for (const [what, opt, want, stub] of [["Photos on, no photo module", {}, true, false], ["Photos on, BMPhotos.withdrawConsent present", {}, true, true], ["live site, Photos off", { live: true }, false, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      if (stub) await p.addInitScript(() => { window.BMPhotos = Object.assign(window.BMPhotos || {}, { withdrawConsent: (a) => { (window.__wd = window.__wd || []).push(a === window.BMAuth); return Promise.resolve(true); } }); });
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const row = p.locator("#profile .mb-list .mb-row", { hasText: "Withdraw photo consent" });
+      const n = await row.count();
+      const inData = n ? await row.evaluate((e) => { const l = e.closest(".mb-list"), h = l && l.previousElementSibling; return !!h && h.textContent.trim() === "Your data"; }) : false;
+      if (!want) { ok(n === 0, "Settings, " + what + ": no 'Withdraw photo consent' row (" + n + ")"); }
+      else {
+        const href = n ? await row.getAttribute("href") : null;
+        ok(n === 1 && inData && href === "/progress-photos/", "Settings, " + what + ": a 'Withdraw photo consent' row under Your data, linking /progress-photos/ (" + n + ", " + href + ")");
+        if (n) { await row.click(); await sleep(900); }
+        const at = new URL(p.url()).pathname, calls = await p.evaluate(() => window.__wd || null).catch(() => null);
+        if (stub) ok(at === "/profile/" && JSON.stringify(calls) === "[true]", "Settings, " + what + ": the row calls BMPhotos.withdrawConsent(BMAuth) once and stays on the page (" + at + ", " + JSON.stringify(calls) + ")");
+        else ok(at === "/progress-photos/", "Settings, " + what + ": the row opens /progress-photos/, where the button is (" + at + ")");
+      }
+      ok(!m.errors.length, "withdraw row, " + what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // i) (P6, Photos hook) What gets saved? names measurements and progress photos with their dates, only when Photos is on
+    for (const [what, opt, want] of [["Photos on", {}, true], ["live site, Photos off", { live: true }, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const copy = ((await p.textContent("#profile .mb-card").catch(() => "")) || "").replace(/\s+/g, " ");
+      const has = copy.includes("Measurements and progress photos, if you use them, with their dates.");
+      ok(want ? has && !/With progress photos on/.test(copy) : !has && !/photos|measurements/i.test(copy),
+        "What gets saved?, " + what + ": " + (want ? "says 'Measurements and progress photos, if you use them, with their dates.'" : "says nothing about photos or measurements") + " (" + copy.slice(0, 400) + ")");
+      ok(!m.errors.length, "kept-data line, " + what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
   }

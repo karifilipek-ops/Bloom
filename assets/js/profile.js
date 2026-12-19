@@ -180,6 +180,8 @@
   var data = { rows: [] }, prof = null, state = "loading", hl = null;
   // saved_results holds at most 1,000 rows per account (the database's cap), read in one request
   var SAVED_CAP = 1000, SAVED_CAP_NOTE = "Showing your latest 1,000 saved results.";
+  // the newest SAVED_CAP saved results; a full window (data.full) means older ones may exist beyond it
+  function readSaved(c) { return c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).range(0, SAVED_CAP - 1); }
   function load() {
     var uid = A.user() && A.user().id;
     // members beta: invite-only (the database refuses anyone else's reads and writes; this picks the screen)
@@ -189,13 +191,13 @@
     }).then(function (c) {
       return Promise.all([
         // one page: the database keeps at most SAVED_CAP saved results per account, so this is all of them
-        c.from("saved_results").select("id, calculator, inputs, results, calculated_at").order("calculated_at", { ascending: false }).range(0, SAVED_CAP - 1),
+        readSaved(c),
         P.loadProfile(A), S.open(A)
       ]);
     }).then(function (res) {
       if (res[0].error) throw res[0].error;
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
-      data = { rows: res[0].data || [] }; prof = res[1]; state = "ready";
+      data = { rows: res[0].data || [] }; data.full = data.rows.length >= SAVED_CAP; prof = res[1]; state = "ready";
       if (data.rows.length < SAVED_CAP && A.unblockQueue) A.unblockQueue("limit");   // there is room: saves held back for space go now
       if (!prof.preferred_unit && S.settings && S.settings.preferred_unit) prof.preferred_unit = S.settings.preferred_unit;   // read with the weight store's settings
     });
@@ -433,6 +435,7 @@
         var ids = Array.prototype.map.call(sheet.querySelectorAll("li[data-id]"), function (x) { return x.dataset.id; }), at = ids.indexOf(id);
         if (A.unblockQueue) A.unblockQueue("limit");        // space was made: a save held back for it goes now
         confirmId = null; render(); drawHistory(); A.toast("Deleted.");
+        if (id.slice(0, 1) === "r" && data.full) refillSaved();   // a full window of saved results: refill it (see refillSaved)
         // after a delete: the next entry's delete button (the last one if it was last), or the heading
         if (!sheet.open) return;
         var dels = sheet.querySelectorAll(".pf-del"), t = dels[Math.min(at, dels.length - 1)] || sheet.querySelector("#pf-sheet-title");
@@ -488,8 +491,8 @@
     var vs = views().filter(function (v) { return filter === "all" || CALC[v.key].group === filter; }), h = '<h1 class="mb-title">Saved results</h1>';
     h += '<div class="mb-seg" role="group" aria-label="Show">' + [["all", "All"], ["nutrition", "Nutrition"], ["training", "Training"]].map(function (f) {
       return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
-    // only while the list is at the cap (after a delete, what is left is everything there is)
-    if (data.rows.length >= SAVED_CAP) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
+    // while the last read came back full: more may exist beyond it (a delete refills the window, see refillSaved)
+    if (data.full) h += '<p class="mb-note pf-capnote" style="margin-top:14px">' + esc(SAVED_CAP_NOTE) + "</p>";
     h += blockedNotes();
     var month = null, open = false;
     vs.forEach(function (v) {
@@ -530,9 +533,21 @@
       A.client().then(function (c) { return c.from("saved_results").delete().eq("id", id); }).then(function (res) {
         if (res.error) throw res.error;
         data.rows = data.rows.filter(function (x) { return x.id !== id; }); sh.close(); render(); A.toast("Deleted.");
+        if (data.full) refillSaved();   // the window was full: read it again, so older results move up and the note stays only while more exist
         if (A.unblockQueue) A.unblockQueue("limit");
       }).catch(function () { b.disabled = false; b.textContent = "Couldn't delete it. Try again."; });
     });
+  }
+
+  // After a delete from a full window: read the newest SAVED_CAP again (the latest answer wins; on failure the list keeps what it had)
+  var refillSeq = 0;
+  function refillSaved() {
+    var uid = A.user() && A.user().id, seq = ++refillSeq;
+    A.client().then(readSaved).then(function (res) {
+      if (res.error || seq !== refillSeq || !A.user() || A.user().id !== uid) return;
+      data.rows = res.data || []; data.full = data.rows.length >= SAVED_CAP; render();
+      if (sheet && sheet.open) P.keepFocus(sheet, drawHistory);   // an open History sheet shows the refilled list too
+    }).catch(function () {});
   }
 
   // ---------- Settings (43) and Privacy & support (44) ----------
@@ -547,6 +562,8 @@
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
+      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.ICON.lock + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
@@ -563,7 +580,7 @@
   // What the account keeps, as the code stores it today (interim: X6 rewrites this from docs/data-inventory.md).
   function keptCopy() {
     return "Your account keeps your saved results (the numbers you entered, the result and its date), weigh-ins with their notes and tags, your goals and weight units, and your name and character." +
-      (A.photos ? " With progress photos on, it also keeps your photos and body measurements." : "") +
+      (A.photos ? " Measurements and progress photos, if you use them, with their dates." : "") +
       " If you use Habits, it keeps your habits, check-ins and XP.";
   }
   function privacyView() {
@@ -586,7 +603,7 @@
   var measureLoad = null;
   function openMeasure() {
     if (!A.staging) return;
-    measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
+    measureLoad = measureLoad || loadScript("/assets/js/body-data.js", "measure_library").then(function () { return loadScript("/assets/js/measure-panel.js", "measure_library"); });
     measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
 
@@ -686,6 +703,7 @@
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
     if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
+    if (act === "photo-withdraw" && window.BMPhotos && typeof window.BMPhotos.withdrawConsent === "function") { e.preventDefault(); window.BMPhotos.withdrawConsent(A); }
   });
   // Sign out (this device only): the message is carried to the home page; nothing changes when a step cancels it
   // (e.g. a save still on its way), and when the session couldn't be removed it says so and the button comes back.
@@ -726,7 +744,8 @@
     if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
   }
 
-  function loadScript(src) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
+  // a script loaded on demand; its own onerror means monitor.js stays quiet, so a failure is reported here as `report`
+  function loadScript(src, report) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = function (e) { if (report) window.BMReport && window.BMReport(report, { stage: "load" }); rej(e); }; document.head.appendChild(x); }); }
 
   var lastUser = null;
   function start2() {
