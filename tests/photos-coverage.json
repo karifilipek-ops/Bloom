@@ -1358,6 +1358,210 @@
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
       }
+    ],
+    "F9.3": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: with a right reading today, the left field shows the left side's last reading, not 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the same side on the same date says 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: without a reload, History lists both of today's readings"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the detail chart uses the selected side only"
+      }
+    ],
+    "F9.4": [
+      {
+        "suite": "photos-measure",
+        "name": "consent: a save refused with consent_required opens the health sheet"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: nothing is written and the typed value stays in the input"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'Not now' writes nothing"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: after 'I agree' the same save is retried automatically"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: the waist row exists with the typed value"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent: no profiles row was created or changed"
+      }
+    ],
+    "F9.5": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      }
+    ],
+    "F9.6": [
+      {
+        "suite": "photos-measure",
+        "name": "paging: waist 'Last' is the newest reading"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: History counts every reading taken the same way"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: the arm detail lists all 433 arm readings, both sides"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: BMFetchAll keyset pages (order=measured_on.asc,id.asc, then an or= cursor): 4 requests"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: no request uses offset or a Range header"
+      }
+    ],
+    "F9.7": [
+      {
+        "suite": "photos-measure",
+        "name": "focus: after the 'cm' unit toggle, focus stays on the cm button (aria-pressed=true)"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: the waist help toggle keeps focus when it opens"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: after Edit > Save, focus returns to that row's Edit button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Delete > Keep returns focus to that row's Delete button"
+      }
+    ],
+    "F9.8": [
+      {
+        "suite": "photos-measure",
+        "name": "CSV: History has a 'Download CSV' button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the file is named bodymath-measurements-YYYY-MM-DD.csv"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the header row is date, measurement, side, method, value, unit"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the rows equal the seeded readings, oldest first"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a cell starting with '=' is written with a leading apostrophe"
+      }
+    ],
+    "F11.6": [
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line ▲ clicked 3 times lowers the stored guide eye value by 0.03"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line is drawn where it is stored"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: keyboard only, the knee line ▼ moves it down 0.01 per press and keeps focus"
+      }
+    ],
+    "F11.7": [
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: focus moves inside the camera when it opens"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: with the camera running, focus is on the shutter"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: 30 Tab presses never leave the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: the page behind (main) is inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: A.toast('x') while open: the .bm-toast element has no inert ancestor"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, inert is removed from every element"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, focus returns to the control that opened it (Add photos)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: Close also removes every inert and gives focus back"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, focus is on Close camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, Tab still stays inside"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: nothing is left inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be focused"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be activated (Enter closes the sheet)"
+      }
     ]
   }
 }
