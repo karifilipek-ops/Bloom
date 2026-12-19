@@ -89,37 +89,58 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.leng
     ok((await p.getAttribute("[data-scrub]", "max")) === "1204", "scale: the scrubber's max is 1204");
     ok(bodies.length > 0 && bodies.every((x) => x.length <= 100), "scale: every createSignedUrls request asks for 100 paths or fewer [" + bodies.map((x) => x.length).join(",") + "]");
 
-    // perf: 10 ArrowRight presses on the scrubber at 4x CPU throttling
+    // perf: 10 presses on the scrubber at 4x CPU throttling, timed to the frame: from the input event to a
+    // requestAnimationFrame callback asked for once the update is in the page, so it runs on the next frame, after
+    // the browser has done the style, layout and paint work the update caused
     const cdp = await ctx.newCDPSession(p);
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-    await p.focus("[data-scrub]");
-    await p.keyboard.press("Home"); await sleep(800);
     await p.evaluate(() => {
       window.__scrub = [];
       let t0 = 0, waiting = false;
+      const inFrame = (n) => n.nodeType === 1 && (n.classList.contains("pp-frame") || !!n.querySelector(".pp-frame") || !!(n.closest && n.closest(".pp-frame")));
       document.addEventListener("input", (e) => { if (e.target.hasAttribute("data-scrub")) { t0 = performance.now(); waiting = true; } }, true);
       new MutationObserver((list) => {
         if (!waiting) return;
-        if (list.some((m) => (m.type === "attributes" && m.target.closest && m.target.closest(".pp-frame")) || (m.type === "childList" && [].some.call(m.addedNodes, (n) => n.classList && n.classList.contains("pp-frame"))))) {
-          waiting = false; window.__scrub.push({ ms: performance.now() - t0, alt: (document.querySelector(".pp-viewer .pp-frame .pp-img") || {}).alt || "" });
+        if (list.some((m) => (m.type === "attributes" && inFrame(m.target)) || (m.type === "childList" && [].some.call(m.addedNodes, inFrame)))) {
+          waiting = false;
+          const start = t0;
+          requestAnimationFrame(() => { window.__scrub.push({ ms: performance.now() - start, alt: [].map.call(document.querySelectorAll(".pp-viewer .pp-frame .pp-img"), (i) => i.alt).join(" | ") }); });
         }
       }).observe(document.getElementById("photos"), { subtree: true, attributes: true, attributeFilter: ["src", "alt"], childList: true });
     });
-    let focusKept = true;
-    for (let i = 0; i < 10; i++) {
-      await p.keyboard.press("ArrowRight");
-      await p.waitForFunction((n) => window.__scrub.length > n, i, { timeout: 5000 }).catch(() => {});
-      await sleep(60);
-      focusKept = focusKept && await p.evaluate(() => document.activeElement.hasAttribute("data-scrub"));
+    async function scrub(key) {
+      await p.evaluate(() => { window.__scrub = []; });
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      let kept = true;
+      for (let i = 0; i < 10; i++) {
+        await p.keyboard.press(key);
+        await p.waitForFunction((n) => window.__scrub.length > n, i, { timeout: 5000 }).catch(() => {});
+        await sleep(60);
+        kept = kept && await p.evaluate(() => document.activeElement.hasAttribute("data-scrub"));
+      }
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+      const res = await p.evaluate(() => window.__scrub);
+      return { res, ms: res.map((x) => x.ms), alts: new Set(res.map((x) => x.alt)), kept };
     }
-    const res = await p.evaluate(() => window.__scrub);
-    const ms = res.map((x) => x.ms), alts = new Set(res.map((x) => x.alt));
-    ok(res.length === 10 && alts.size === 10, "perf: each of 10 ArrowRight presses updates the frame (10 different photos) [" + res.length + ", " + alts.size + "]");
-    ok(res.length === 10 && median(ms) < 50, "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median) [" + ms.map((x) => x.toFixed(1)).join(", ") + "]");
-    ok(focusKept, "perf: focus stays on the scrubber the whole time");
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    await p.focus("[data-scrub]");
+    await p.keyboard.press("Home"); await sleep(800);
+    const view = await scrub("ArrowRight");
+    ok(view.res.length === 10 && view.alts.size === 10, "perf: each of 10 ArrowRight presses updates the frame (10 different photos) [" + view.res.length + ", " + view.alts.size + "]");
+    ok(view.res.length === 10 && median(view.ms) < 50, "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + view.ms.map((x) => x.toFixed(1)).join(", ") + "]");
+    ok(view.kept, "perf: focus stays on the scrubber the whole time");
     const v = await p.$eval("[data-scrub]", (r) => +r.value);
     ok(v === 10 && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s1194", "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)");
+
+    // compare: the same, scrubbing the later date (oldest on the left, newest on the right)
+    await p.click('[data-act="compare"]'); await sleep(1200);
+    await p.focus("[data-scrub]"); await sleep(300);
+    const cmp = await scrub("ArrowLeft");
+    console.log("  compare scrubbing at 4x CPU throttling, ms per step to the next frame: " + cmp.ms.map((x) => x.toFixed(1)).join(", ") + " (median " + (cmp.ms.length ? median(cmp.ms).toFixed(1) : "-") + ")");
+    ok(cmp.res.length === 10 && cmp.alts.size === 10, "perf: compare: each of 10 presses updates the later photo (10 different dates) [" + cmp.res.length + ", " + cmp.alts.size + "]");
+    ok(cmp.res.length === 10 && median(cmp.ms) < 50, "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame [" + cmp.ms.map((x) => x.toFixed(1)).join(", ") + "]");
+    ok(cmp.kept, "perf: compare: focus stays on the scrubber the whole time");
+    const cs = await p.evaluate(() => { const c = window.BMPhotos.state().cmp; return { a: c.a, b: c.b }; });
+    const cv = await p.$eval("[data-scrub]", (r) => +r.value);
+    ok(cv === 1194 && cs.b === "s10" && cs.a === "s1204" && (await p.$eval('.pp-th[aria-pressed="true"]', (x) => x.dataset.id)) === "s10", "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back) [" + cv + ", " + JSON.stringify(cs) + "]");
     ok(!errors.length, "scale: no page errors " + JSON.stringify(errors));
     await ctx.close();
   }

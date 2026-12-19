@@ -778,7 +778,7 @@
       },
       {
         "suite": "photos-scale",
-        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
       },
       {
         "suite": "photos-scale",
@@ -787,6 +787,22 @@
       {
         "suite": "photos-scale",
         "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
     "F6.1": [
@@ -920,7 +936,7 @@
       },
       {
         "suite": "photos-scale",
-        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
       },
       {
         "suite": "photos-scale",
@@ -929,6 +945,22 @@
       {
         "suite": "photos-scale",
         "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
     "F7.1": [
