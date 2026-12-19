@@ -11,6 +11,7 @@
 //   4. Habits launch (BM_XP_ON) vs /habits and /habits/demo (H7/H4 fill this in)
 //   5. Tracker noindex and sitemap vs ACCOUNTS_LIVE (W6 fills this in)
 //   6. The public launch (P10, P8): vercel.json parses; the alias 308 (D2-A) is the first rule for every path
+//   7. ACCOUNTS_LIVE vs the published privacy page: switched on, privacy/index.html must be the signed-off policy
 // Run: node tests/launch-switch.test.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -244,6 +245,25 @@ console.log("6. The public launch (P10, P8): vercel.json parses; the alias 308 (
     const r = firstRedirect(ALIAS, p);
     ok(r !== null && r.index === 0 && r.status === 308 && r.dest === "https://www.bodymath.io" + p,
       `${ALIAS}${p} -> 308 https://www.bodymath.io${p} by the first rule` + (r ? (r.index === 0 ? "" : ` (rule ${r.index})`) : " (served)"));
+  }
+}
+
+console.log("7. ACCOUNTS_LIVE vs the published privacy page (X4, X6; runbook Phase 0 step 6 and Phase 7 step 1)");
+{
+  // The launch PR flips ACCOUNTS_LIVE in layout.js; that same PR must publish the signed-off privacy page, which
+  // describes the error reports monitor.js sends (data-inv="error-reports") and progress photos (id="photos").
+  // ACCOUNTS_LIVE=true in the environment turns the check on with the switch still off (it can never turn it off).
+  const inRepo = layoutSwitch("ACCOUNTS_LIVE") === true, forced = process.env.ACCOUNTS_LIVE === "true";
+  if (!inRepo && !forced) {
+    ok(true, "ACCOUNTS_LIVE is off in layout.js: privacy/index.html may still be the early page");
+  } else {
+    const why = inRepo ? "ACCOUNTS_LIVE = true in layout.js" : "ACCOUNTS_LIVE=true in the environment";
+    let priv = "";
+    try { priv = read("privacy/index.html"); } catch (e) { priv = ""; }
+    ok(/\bdata-inv="error-reports"/.test(priv) && /short technical report/.test(priv),
+      why + ": privacy/index.html has the error-reports paragraph (data-inv=\"error-reports\", 'short technical report')");
+    ok(/\bid="photos"/.test(priv), why + ": privacy/index.html has the Progress photos section (id=\"photos\")");
+    ok(priv !== "" && !/TONY:/.test(priv), why + ": privacy/index.html has no TONY: placeholder left");
   }
 }
 

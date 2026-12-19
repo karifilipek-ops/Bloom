@@ -24,10 +24,12 @@ const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SHARDS = {
-  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight.browser.js", "tests/weight-perf.browser.js"],
+  // members.browser.js alone takes 12 to 14 minutes, so its shard keeps only shorter suites beside it (the longest CI
+  // job sets the run's wall time); weight.browser.js (about 8 minutes) runs in flows.
+  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
-    "tests/signin.browser.js"],
+    "tests/signin.browser.js", "tests/weight.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
     "tests/photos-focus.browser.js",
@@ -66,17 +68,17 @@ const SERIAL = new Set([
   "tests/photos-scale.browser.js",  // a scrub step paints in under 50 ms (median) at 4x CPU throttling
   "tests/photos-delete.browser.js", // the 'Deleted.' toast comes in under 900 ms
 ]);
-// Seconds each suite took in CI (run 50483745704), only to start the longest first when BROWSER_JOBS is above 1.
+// Seconds each suite took in CI (run 50541394420), only to start the longest first when BROWSER_JOBS is above 1.
 // A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
 const SECS = {
-  members: 718, "a11y-members": 220, "members-access": 143,
-  signin: 287, "members-saves": 280, "save-consistency": 89, "weight-prefill": 82, "room-first-visit": 41, "members-replace": 10, "members-start": 10,
-  body: 345, "site-trips": 272, "photos-delete": 75, "staging-site": 69, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
-  "photos-scale": 38, "photos-viewer": 38, "photos-sync": 37, "photos-export": 31, "photos-measure": 30, "photos-usage": 20, "photos-loaders": 19,
-  "accounts-switch": 19, "photos-reports": 17, "photos-focus": 7,
-  "habits-member": 328, "habits-browser": 67, "habits-a11y": 56, "habits-paging": 4,
-  "photos-a11y": 285, "legal-links": 178, consent: 130, "page-weight": 121, "production-mode": 106, "photos-consent": 89, "analytics-scope": 86,
-  "photos-access": 79, "photos-csp": 52, monitor: 45, privacy: 1,
+  members: 833, "a11y-members": 236, "members-access": 143, "weight-perf": 18,
+  weight: 503, signin: 305, "members-saves": 293, "weight-prefill": 99, "save-consistency": 90, "room-first-visit": 42, "members-replace": 10, "members-start": 10,
+  body: 347, "site-trips": 266, "photos-delete": 74, "staging-site": 73, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
+  "photos-scale": 39, "photos-viewer": 39, "photos-sync": 37, "photos-measure": 34, "photos-export": 31, "accounts-switch": 28, "photos-loaders": 19,
+  "photos-usage": 18, "photos-reports": 17, "photos-focus": 6,
+  "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4,
+  "photos-a11y": 348, "legal-links": 178, "production-mode": 150, consent: 129, "page-weight": 118, "analytics-scope": 100, "photos-consent": 89,
+  "photos-access": 83, monitor: 81, "photos-csp": 52, "no-network": 2, privacy: 1,
 };
 const SECS_DEFAULT = 60;
 
