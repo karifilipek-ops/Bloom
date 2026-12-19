@@ -78,7 +78,7 @@ async function setup(b, o = {}) {
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
     route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) });
   });
-  await ctx.addInitScript(({ s, signed, stale }) => {
+  await ctx.addInitScript(({ s, signed, stale, shell, uid }) => {
     window.__BM_ANALYTICS_TEST = true;
     if (stale && !sessionStorage.getItem("staleSeeded")) { localStorage.setItem("bm.accounts", "1"); sessionStorage.setItem("staleSeeded", "1"); }
     if (signed && !sessionStorage.getItem("seeded")) {
@@ -86,7 +86,11 @@ async function setup(b, o = {}) {
       localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s));
       sessionStorage.setItem("seeded", "1");
     }
-  }, { s: session, signed: o.signedIn !== false, stale: !!o.stale });
+    // o.shell: this tab was just on a member screen (members.js's bm.mbShell, for the signed-in account), on every page
+    if (shell) sessionStorage.setItem("bm.mbShell", JSON.stringify({ uid, n: 3 }));
+    // <html>'s classes in the page's first frame
+    requestAnimationFrame(() => { window.__firstClasses = document.documentElement.className; });
+  }, { s: session, signed: o.signedIn !== false, stale: !!o.stale, shell: !!o.shell, uid: UID });
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, reqs, errors, stgDb, prodDb, envAsked };
 }
@@ -139,23 +143,50 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
     ok(!!(await page.$(".nav-menu a")) && !(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), label + ": the open Calculators menu has no tracker link");
   }
-  { const { ctx, page, reqs, errors } = await setup(b, { env: false });
+  // The same tab still holding a member shell (layout.js puts the member classes on from the first frame): once
+  // bm:auth-ready says accounts are off they are gone. The tracker is the page where only layout.js takes them back.
+  async function shellTakenBack(page, label) {
+    for (const p of ["/trending-weight-tracker/", "/"]) {
+      await page.goto(BASE + p); await sleep(600);
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+      await sleep(500);
+      const st = await page.evaluate(() => ({ first: window.__firstClasses || "", now: document.documentElement.className }));
+      ok(/\bmb-pre\b/.test(st.first), `${label} ${p}: the member shell put mb-pre on the first frame (${st.first || "none"})`);
+      ok(!/\bmb-(on|pre)\b/.test(st.now), `${label} ${p}: after bm:auth-ready <html> has neither mb-on nor mb-pre (${st.now || "none"})`);
+    }
+  }
+  { const { ctx, page, reqs, errors } = await setup(b, { env: false, shell: true });
     await page.goto(BASE + "/profile/");
     const st = await offState(page);
     ok(st.on === false, "a preview without the staging database: accounts off");
     ok(!reqs.some((r) => r.includes(STG) || r.includes(PROD)), "…zero requests to either project" + (reqs.length ? " (" + reqs[0] + ")" : ""));
     ok(!st.google && !st.save, "…no Continue with Google button and no .bm-save card");
+    await shellTakenBack(page, "…a tab with a member shell,");
     await homeHidesTracker(page, "…home");
     ok(!reqs.length, "…still no Supabase request after the home page");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
-  { const { ctx, page, reqs, errors } = await setup(b, { env: 404 });
+  { const { ctx, page, reqs, errors } = await setup(b, { env: 404, shell: true });
     await page.goto(BASE + "/profile/");
     const st = await offState(page);
     ok(st.on === false, "localhost with /api/habits/env answering 404: accounts off");
     ok(!reqs.some((r) => r.includes(PROD)), "…zero requests to the production project");
     ok(!reqs.length, "…zero Supabase requests at all");
+    await shellTakenBack(page, "…a tab with a member shell,");
     await homeHidesTracker(page, "…home");
+    ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { const { ctx, page, errors } = await setup(b, { shell: true });   // the staging database: the member shell stays
+    await page.goto(BASE + "/trending-weight-tracker/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(1500);
+    const cls = await page.evaluate(() => document.documentElement.className);
+    ok(/\bmb-on\b/.test(cls) && await page.isVisible("nav.mb-tabs"), "staging, a tab with a member shell: the tracker keeps the member chrome (" + cls + ")");
+    await page.goto(BASE + "/privacy/"); await sleep(600);
+    await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
+    await sleep(500);
+    await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+    ok(!!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]')), "staging, signed in: the Calculators menu keeps the tracker link");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
   { const { ctx, page, reqs, errors } = await setup(b, { signedIn: false });   // signed out: the public home grid
