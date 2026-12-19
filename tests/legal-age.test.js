@@ -84,6 +84,8 @@ const AGE_RX = new RegExp(
 const LITERAL = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 const STARTS_AGE = /^\s*(?:or older|years? (?:old|or older|and (?:over|older|up)|of age)|\+\s*(?:only\b|to (?:sign|create|use|join)\b))/i;
 const ENDS_AGE = /\b(?:at least|aged|must be)\s*$/i;
+// after an 'at least' literal: + <one expression> + a literal that starts with a unit (so not an age)
+const UNIT_AFTER = /^\s*\+\s*[\w.$]+(?:\([^()"'`]*\))?\s*\+\s*["'`](?:\\u00a0|\s)*(?:%|kg|lb|g\b|g\/|mg|cal|kcal|calories|cm|in\b|min|reps|sets|days|weeks)/i;
 function ageScan(f, t, isJs) {
   const bad = [], found = [];
   for (const m of t.matchAll(AGE_RX)) {
@@ -99,6 +101,8 @@ function ageScan(f, t, isJs) {
   if (isJs) for (const m of t.matchAll(LITERAL)) {
     const body = m[0].slice(1, -1), after = t.slice(m.index + m[0].length, m.index + m[0].length + 4);
     if (!STARTS_AGE.test(body) && !(ENDS_AGE.test(body) && /^\s*\+/.test(after))) continue;
+    // "At least " + g(x) + "\u00a0g/day": the value is followed by a unit literal (grams, calories...), not an age
+    if (!STARTS_AGE.test(body) && UNIT_AFTER.test(t.slice(m.index + m[0].length, m.index + m[0].length + 80))) continue;
     const near = t.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
     if (!/BMLegal\.(MIN_AGE|PHOTOS_MIN_AGE)/.test(near)) bad.push(f + ": an age phrase built without BMLegal: " + m[0].slice(0, 60));
   }
@@ -141,6 +145,7 @@ function ageScan(f, t, isJs) {
     ["page", "Train for over 10 years; 5+ days a week."],
     ["script", 'var line = "By continuing you confirm you\'re " + BMLegal.MIN_AGE + " or older";'],
     ["script", "for (var i = 0; i < n; i++) total = total + 1; x = 2 + y;"],
+    ["script", 'el.textContent = p.collapsed ? "At least " + g(p.low) + "\\u00a0g/day" : "";'],
   ];
   const flagged = fine.filter(([k, t]) => ageScan("sample", t, k === "script").bad.length).map(([, t]) => t + " -> " + ageScan("sample", t, k === "script").bad.join(", "));
   ok(!flagged.length, "the right ages, BMLegal-built phrases and non-age numbers pass (" + fine.length + " samples)" + list(flagged));
