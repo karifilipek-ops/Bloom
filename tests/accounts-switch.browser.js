@@ -129,6 +129,26 @@ async function offCase(b, label, start, second) {
       ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
       await ctx.close();
     }
+    // The staging settings must never point a test host at the production project (auth.js refuses that URL as
+    // staging). The browser holds a production sign-in (setup), so using that project would show up as requests.
+    console.log("a test host whose /api/habits/env names the production project (members branch)");
+    {
+      const { ctx, page, sb, errors } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"' + PROD + '",supabaseKey:"k"};' }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      let s = await state(page);
+      ok(s.on === false && s.enabled === false, "accounts are off");
+      ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
+      for (const [where, url] of [["localhost", BASE + "/profile/"], ["a preview link", HOSTS.preview + "/profile/"]]) {
+        await page.goto(url, { waitUntil: "load" });
+        s = await state(page);
+        ok(s.on === false && s.enabled === false && !s.acct && !s.save && !s.google, "still off on /profile/ (" + where + ")");
+      }
+      ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb.slice(0, 3).join(", ") + ")" : ""));
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
   } finally {
     await b.close();
   }
