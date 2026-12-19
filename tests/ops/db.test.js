@@ -26,6 +26,9 @@ const drop = (d) => { try { asPg(["dropdb", d]); } catch (e) {} };
 const OPS = "supabase/migrations/20261220000100_ops.sql";
 const ENABLE = read("supabase/ops/ops_cron_enable.sql"), DISABLE = read("supabase/ops/ops_cron_disable.sql");
 const CRON = read("tests/lib/cron-stub.sql");
+// the production shape without the Habits migrations (20261220000500-0900): the cases below that put stand-ins for
+// Habits objects (habit_dispatch, habit_cleanup) in place use it; the full shape is shapes.production()
+const noHabits = () => shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_habits(_[a-z_]+)?\.sql$/.test(f)));
 const MARK = (name) => `insert into bm_private.environment values (true, '${name}');`;
 const jobs = (db) => q1(db, "select coalesce(string_agg(jobname || ' ' || schedule, ', ' order by jobname), '') from cron.job");
 const opsShape = (db) => q1(db, "select string_agg(c.relname || ':' || c.relkind::text, ',' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'ops'") + "|" +
@@ -40,7 +43,7 @@ console.log("(a) migrations");
     psql(d, "set client_min_messages = warning;\n" + shapes.join(shapes.migrationFiles()));
     report(q1(d, "select to_regnamespace('ops') is not null and to_regprocedure('ops.ops_check()') is not null and to_regprocedure('public.ops_health()') is not null") === "t",
       "(a) supabase/migrations applies on the stub (no pg_cron, no pg_net): ops schema and entry points present");
-    report(q1(d, "select to_regclass('public.habit_dispatch') is null") === "t", "(a) built before any production Habits migration (no habit_dispatch)");
+    report(q1(d, "select to_regclass('public.habit_dispatch') is not null and to_regnamespace('cron') is null") === "t", "(a) the Habits migrations are in the folder too and need no pg_cron (habit_dispatch present, no cron schema)");
     const once = opsShape(d);
     psql(d, "set client_min_messages = warning;\n" + read(OPS));
     report(opsShape(d) === once, "(a) the ops migration applies a second time and changes nothing (tables, functions, grants)");
@@ -58,7 +61,7 @@ console.log("(a) migrations");
 // ===== (b)-(e) tests/ops/db.test.sql =====
 console.log("(b)-(e) db.test.sql");
 {
-  const d = fresh("sql", shapes.production() + "\n" + MARK("staging"));
+  const d = fresh("sql", noHabits() + "\n" + MARK("staging"));
   try {
     const out = psql(d, read("tests/ops/db.test.sql") + "\nselect 'R|' || (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;");
     const rows = out.trim().split("\n").filter((l) => l.startsWith("R|"));
@@ -96,7 +99,7 @@ console.log("(f) ops cron scripts");
   } catch (e) { report(false, "(f) error: " + String(e.stderr || e.message).slice(0, 400)); } finally { drop(d); }
 }
 {
-  const d = fresh("f4", shapes.production() + "\n" + CRON + "\n" + MARK("staging"));
+  const d = fresh("f4", noHabits() + "\n" + CRON + "\n" + MARK("staging"));
   try {
     psql(d, "select cron.schedule('habits-dispatch', '* * * * *', 'select 1');");   // the push scheduler's job is never touched
     const out = both(d, "set client_min_messages = notice;\n" + ENABLE);
@@ -120,7 +123,7 @@ console.log("(f) ops cron scripts");
   const d = fresh("f5", shapes.production() + "\n" + CRON + "\n" + MARK("production"));
   try {
     psql(d, ENABLE);
-    report(jobs(d) === "ops-check */5 * * * *, ops-retention 41 3 * * *", "(f) marker 'production' (Track A, no habits-dispatch): enable runs and schedules the ops jobs");
+    report(jobs(d) === "habits-cleanup 17 4 * * *, ops-check */5 * * * *, ops-retention 41 3 * * *", "(f) marker 'production' (Track A, no habits-dispatch): enable schedules exactly the C7 production set: ops-check, ops-retention, habits-cleanup (" + jobs(d) + ")");
   } catch (e) { report(false, "(f) error: " + String(e.stderr || e.message).slice(0, 400)); } finally { drop(d); }
 }
 

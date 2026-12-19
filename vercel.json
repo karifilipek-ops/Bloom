@@ -307,6 +307,28 @@
       "permanent": false
     },
     {
+      "source": "/habits/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/habits/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/demo/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/habits/",
+      "permanent": false
+    },
+    {
       "source": "/habits",
       "has": [
         {

@@ -8,7 +8,7 @@
 -- An existing project must be marked 'staging' first (supabase/staging/README.md); only a brand-new, empty project
 -- is marked here.
 --
--- Contents, in order: 001_habits.sql, 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220001000_delete_my_account_v3.sql, 005_xp.sql, 006_xp_rewards.sql, 010_staging_gate.sql
+-- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 010_staging_gate.sql
 -- ============================================================================================================
 do $guard$
 begin
@@ -25,855 +25,12 @@ begin
   elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
     raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
   end if;
-  -- second check (the old rule): a project with profiles but no Habits tables is production
-  if to_regclass('public.profiles') is not null and to_regclass('public.habits') is null then
-    raise exception 'This looks like the PRODUCTION database (it has profiles but no Habits). Stopped: nothing was changed. Run this only on the staging project.';
+  -- second check: a project with profiles but no member_invites (a staging-only table; production never has it, and
+  -- every staging project has it since the members beta) is production, whatever its marker says
+  if to_regclass('public.profiles') is not null and to_regclass('public.member_invites') is null then
+    raise exception 'This looks like the PRODUCTION database (it has profiles but not the staging member_invites table). Stopped: nothing was changed. Run this only on the staging project.';
   end if;
 end $guard$;
-
--- ============================================================================================================
--- supabase/staging/habits/001_habits.sql
--- ============================================================================================================
--- Bodymath Habits: PRIVATE TEST VERSION.
---
--- TARGET: the separate Bodymath STAGING Supabase project only (see supabase/staging/habits/README.md).
--- DO NOT run this against the production project (ibuoklisbfeomrtjedui). It is deliberately kept out of
--- supabase/migrations/ so `supabase db push` on the production project never picks it up.
---
--- Access model
---   * habit_testers is the allowlist, keyed by verified auth user id. Empty = nobody has access.
---     Only an administrator (SQL editor / service role) can add or remove rows; clients can't read or write it.
---   * Clients (the publishable key + a signed-in session) can only SELECT their own rows, and only while they
---     are on the allowlist. Every write goes through the security-definer functions below, which check the
---     session user, the allowlist and ownership themselves.
---   * Push subscriptions, the dispatch outbox, receipts and the allowlist are invisible to clients. The Vercel
---     functions reach them with the service role key and call the service-only functions, which re-check the
---     allowlist (the service role bypasses RLS, so the checks live in the functions).
---
--- Weekdays are a 7-bit mask: Monday = 1, Tuesday = 2, ... Sunday = 64 (bit = isodow - 1). All days = 127.
--- Safe to run more than once.
-
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
-
-create extension if not exists pgcrypto;
-
--- =============================================================================================================
--- Helpers
--- =============================================================================================================
-
-create or replace function public.habit_valid_tz(tz text) returns boolean
-language plpgsql stable set search_path = pg_catalog as $$
-begin
-  -- IANA region names only ("America/Los_Angeles", "Europe/London") plus UTC. Never a bare offset.
-  if tz is null or tz !~ '^(UTC|[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2})$' then return false; end if;
-  perform now() at time zone tz;
-  return true;
-exception when others then
-  return false;
-end $$;
-
-create or replace function public.habit_day_bit(d date) returns int
-language sql immutable as $$ select 1 << (extract(isodow from d)::int - 1) $$;
-
-create or replace function public.habit_week_start(d date) returns date
-language sql immutable as $$ select d - (extract(isodow from d)::int - 1) $$;
-
--- Local wall time -> instant, with the daylight-saving rules the app promises:
---   * a time that doesn't exist (clocks spring forward) moves forward by the gap (02:30 -> 03:30);
---   * a time that happens twice (clocks fall back) uses the FIRST occurrence.
--- (Postgres's own "AT TIME ZONE" picks the second occurrence for repeated times, so it isn't used directly.)
-create or replace function public.habit_local_to_utc(ts timestamp, tz text) returns timestamptz
-language plpgsql stable set search_path = pg_catalog as $$
-declare
-  o1 interval; o2 interval; c1 timestamptz; c2 timestamptz; v1 boolean; v2 boolean;
-begin
-  -- the zone's UTC offset a day before and a day after (at most one transition in between)
-  o1 := ((ts - interval '1 day') at time zone 'UTC' at time zone tz) - (ts - interval '1 day');
-  o2 := ((ts + interval '1 day') at time zone 'UTC' at time zone tz) - (ts + interval '1 day');
-  c1 := (ts - o1) at time zone 'UTC';
-  c2 := (ts - o2) at time zone 'UTC';
-  v1 := (c1 at time zone tz) = ts;
-  v2 := (c2 at time zone tz) = ts;
-  if v1 and v2 then return least(c1, c2); end if;   -- repeated: first occurrence
-  if v1 then return c1; end if;
-  if v2 then return c2; end if;
-  return c1;                                         -- in the gap: the old offset == shifted forward by the gap
-end $$;
-
--- =============================================================================================================
--- Tables
--- =============================================================================================================
-
--- ---------- allowlist ----------
-create table if not exists public.habit_testers (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  added_at timestamptz not null default now(),
-  note text check (note is null or char_length(note) <= 200)
-);
-
--- ---------- per-account settings ----------
-create table if not exists public.habit_settings (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  time_zone text not null check (public.habit_valid_tz(time_zone)),
-  reminders_paused boolean not null default false,
-  show_names boolean not null default false,          -- habit names on the Lock Screen
-  updated_at timestamptz not null default now()
-);
-
--- ---------- habits ----------
-create table if not exists public.habits (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users (id) on delete cascade,
-  name text not null check (char_length(btrim(name)) between 1 and 60),
-  template text check (template is null or template ~ '^[a-z][a-z0-9_]{0,23}$'),
-  icon text not null default 'check' check (icon ~ '^[a-z][a-z0-9-]{0,23}$'),
-  color text not null default 'lavender' check (color in ('lavender', 'mint', 'peach', 'sky', 'sand', 'rose')),
-  kind text not null check (kind in ('binary', 'amount')),
-  unit text check (unit is null or char_length(btrim(unit)) between 1 and 16),
-  quick_add int check (quick_add is null or quick_add between 1 and 100000),
-  cadence text not null check (cadence in ('daily', 'weekly')),  -- daily: every day or chosen weekdays
-  start_date date not null,                           -- local date the habit begins
-  archived_at timestamptz,                            -- archived: hidden from Today, no reminders
-  archived_on date,                                   -- first local date no longer tracked (history kept)
-  reminder_enabled boolean not null default false,
-  reminder_time time,                                 -- local wall time in the account's time zone
-  reminder_days smallint check (reminder_days is null or reminder_days between 1 and 127),  -- weekly only
-  reminder_paused boolean not null default false,     -- notifications only; tracking unchanged
-  sort_order int not null default 0,
-  version int not null default 1,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint habits_amount_fields check (kind = 'binary' or (unit is not null and quick_add is not null)),
-  constraint habits_weekly_binary check (cadence = 'daily' or kind = 'binary'),
-  constraint habits_weekly_days check ((cadence = 'weekly') = (reminder_days is not null)),
-  constraint habits_reminder_time check (not reminder_enabled or reminder_time is not null),
-  constraint habits_reminder_minute check (reminder_time is null or extract(second from reminder_time) = 0)
-);
-create index if not exists habits_user_idx on public.habits (user_id);
-create index if not exists habits_reminder_idx on public.habits (reminder_time) where reminder_enabled and archived_at is null;
-
--- ---------- schedule / target history ----------
--- One row per change, with the local date it starts to apply. Daily edits start the next local day, weekly
--- target edits the next Monday, so past days and weeks keep the target and schedule they had.
-create table if not exists public.habit_revisions (
-  habit_id uuid not null references public.habits (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  effective_from date not null,
-  target int not null check (target between 1 and 100000),  -- binary daily: 1; amount: daily target; weekly: sessions 1-7
-  days smallint not null check (days between 1 and 127),    -- daily: scheduled weekdays; weekly: 127 (any day)
-  created_at timestamptz not null default now(),
-  primary key (habit_id, effective_from)
-);
-
--- ---------- what happened on each local date ----------
-create table if not exists public.habit_entries (
-  habit_id uuid not null references public.habits (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  local_date date not null,
-  value int not null default 0 check (value between 0 and 1000000),  -- binary/weekly: 0 or 1; amount: total
-  skipped boolean not null default false,             -- daily habits: excused, not a completion
-  version int not null default 1,
-  updated_at timestamptz not null default now(),
-  primary key (habit_id, local_date)
-);
-create index if not exists habit_entries_user_idx on public.habit_entries (user_id, local_date);
-
--- ---------- weekly goals: "Pause this week" ----------
-create table if not exists public.habit_week_pauses (
-  habit_id uuid not null references public.habits (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  week_start date not null check (extract(isodow from week_start) = 1),
-  created_at timestamptz not null default now(),
-  primary key (habit_id, week_start)
-);
-
--- ---------- idempotency receipts (quick-add retries, habit creation) ----------
-create table if not exists public.habit_receipts (
-  request_id uuid primary key,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  result jsonb not null,
-  created_at timestamptz not null default now()
-);
-
--- ---------- push subscriptions (one per installation) ----------
-create table if not exists public.habit_devices (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users (id) on delete cascade,
-  installation_id uuid not null,
-  endpoint text not null unique check (char_length(endpoint) <= 1000),
-  endpoint_hash text not null,                         -- sha256 hex, so the page can compare without the endpoint
-  p256dh text not null check (char_length(p256dh) <= 200),
-  auth_secret text not null check (char_length(auth_secret) <= 100),
-  label text check (label is null or char_length(label) <= 60),
-  enabled boolean not null default true,
-  disabled_reason text,
-  failures int not null default 0,
-  last_success_at timestamptz,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  unique (user_id, installation_id)
-);
-
--- ---------- outbox: one row per reminder occurrence per device ----------
-create table if not exists public.habit_dispatch (
-  id bigint generated always as identity primary key,
-  kind text not null check (kind in ('reminder', 'test')),
-  user_id uuid not null references auth.users (id) on delete cascade,
-  habit_id uuid references public.habits (id) on delete cascade,
-  device_id uuid references public.habit_devices (id) on delete cascade,
-  local_date date,
-  slot smallint not null default 1,                   -- v1: one reminder per habit per day
-  due_at timestamptz not null,
-  expires_at timestamptz not null,
-  status text not null default 'pending' check (status in ('pending', 'claimed', 'sent', 'cancelled', 'expired', 'failed')),
-  reason text,
-  attempts smallint not null default 0,
-  lease_until timestamptz,
-  last_error text,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  sent_at timestamptz,
-  constraint habit_dispatch_once unique (habit_id, local_date, slot, device_id)
-);
-create index if not exists habit_dispatch_due_idx on public.habit_dispatch (due_at) where status in ('pending', 'claimed');
-create index if not exists habit_dispatch_tests_idx on public.habit_dispatch (user_id, created_at) where kind = 'test';
-
--- =============================================================================================================
--- Row level security: clients may only read their own rows, and only while on the allowlist
--- =============================================================================================================
-
-create or replace function public.habit_am_i_tester() returns boolean
-language sql stable security definer set search_path = public as $$
-  select auth.uid() is not null and exists (select 1 from public.habit_testers t where t.user_id = auth.uid())
-$$;
-
-alter table public.habit_testers enable row level security;
-alter table public.habit_settings enable row level security;
-alter table public.habits enable row level security;
-alter table public.habit_revisions enable row level security;
-alter table public.habit_entries enable row level security;
-alter table public.habit_week_pauses enable row level security;
-alter table public.habit_receipts enable row level security;
-alter table public.habit_devices enable row level security;
-alter table public.habit_dispatch enable row level security;
-
-drop policy if exists "habit_settings: own, testers" on public.habit_settings;
-create policy "habit_settings: own, testers" on public.habit_settings for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habits: own, testers" on public.habits;
-create policy "habits: own, testers" on public.habits for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_revisions: own, testers" on public.habit_revisions;
-create policy "habit_revisions: own, testers" on public.habit_revisions for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_entries: own, testers" on public.habit_entries;
-create policy "habit_entries: own, testers" on public.habit_entries for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_week_pauses: own, testers" on public.habit_week_pauses;
-create policy "habit_week_pauses: own, testers" on public.habit_week_pauses for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
--- habit_testers, habit_receipts, habit_devices, habit_dispatch: no policies = no client access at all.
-
--- Table privileges: clients read only (writes go through the functions); no anonymous access.
-revoke all on public.habit_testers, public.habit_settings, public.habits, public.habit_revisions, public.habit_entries,
-  public.habit_week_pauses, public.habit_receipts, public.habit_devices, public.habit_dispatch from anon, authenticated;
-grant select on public.habit_settings, public.habits, public.habit_revisions, public.habit_entries, public.habit_week_pauses to authenticated;
-
--- =============================================================================================================
--- Shared internal helpers (not callable by clients)
--- =============================================================================================================
-
-create or replace function public.habit_is_tester_id(p_user uuid) returns boolean
-language sql stable security definer set search_path = public as $$
-  select p_user is not null and exists (select 1 from public.habit_testers t where t.user_id = p_user)
-$$;
-
--- the current session user, who must be on the allowlist
-create or replace function public.habit_require_tester() returns uuid
-language plpgsql stable security definer set search_path = public as $$
-declare u uuid := auth.uid();
-begin
-  if u is null then raise exception 'not signed in' using errcode = '28000'; end if;
-  if not public.habit_is_tester_id(u) then raise exception 'not an approved tester' using errcode = '42501'; end if;
-  return u;
-end $$;
-
-create or replace function public.habit_today_for(p_user uuid) returns date
-language plpgsql stable security definer set search_path = public as $$
-declare tz text;
-begin
-  select time_zone into tz from public.habit_settings where user_id = p_user;
-  if tz is null then raise exception 'time zone not set' using errcode = '22023'; end if;
-  return (now() at time zone tz)::date;
-end $$;
-
-create or replace function public.habit_revision_at(p_habit uuid, p_date date) returns public.habit_revisions
-language sql stable security definer set search_path = public as $$
-  select r.* from public.habit_revisions r
-   where r.habit_id = p_habit and r.effective_from <= p_date
-   order by r.effective_from desc limit 1
-$$;
-
--- an owned habit, locked, that the session user may change
-create or replace function public.habit_owned(p_user uuid, p_habit uuid) returns public.habits
-language plpgsql security definer set search_path = public as $$
-declare h public.habits;
-begin
-  select * into h from public.habits where id = p_habit and user_id = p_user for update;
-  if not found then raise exception 'habit not found' using errcode = 'P0002'; end if;
-  return h;
-end $$;
-
--- a date that may be logged: not in the future, not before the habit began, not after it was archived
-create or replace function public.habit_check_log_date(h public.habits, p_date date, p_today date) returns void
-language plpgsql stable as $$
-begin
-  if p_date is null or p_date > p_today then raise exception 'future dates can''t be logged yet' using errcode = '22023'; end if;
-  if p_date < h.start_date then raise exception 'before this habit started' using errcode = '22023'; end if;
-  if h.archived_on is not null and p_date >= h.archived_on then raise exception 'habit is archived' using errcode = '22023'; end if;
-  if p_date < p_today - 400 then raise exception 'too far back' using errcode = '22023'; end if;
-end $$;
-
-create or replace function public.habit_entry_json(p_habit uuid, p_date date) returns jsonb
-language sql stable security definer set search_path = public as $$
-  select coalesce(
-    (select jsonb_build_object('habit_id', e.habit_id, 'local_date', e.local_date, 'value', e.value, 'skipped', e.skipped, 'version', e.version)
-       from public.habit_entries e where e.habit_id = p_habit and e.local_date = p_date),
-    jsonb_build_object('habit_id', p_habit, 'local_date', p_date, 'value', 0, 'skipped', false, 'version', 0))
-$$;
-
--- =============================================================================================================
--- Client functions (signed-in approved testers only)
--- =============================================================================================================
-
--- What the page asks first. Never raises: tells a signed-out or unapproved visitor only that they have no access.
-create or replace function public.habit_me() returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-declare u uuid := auth.uid(); s public.habit_settings;
-begin
-  if u is null then return jsonb_build_object('signed_in', false, 'tester', false); end if;
-  if not public.habit_is_tester_id(u) then return jsonb_build_object('signed_in', true, 'tester', false); end if;
-  select * into s from public.habit_settings where user_id = u;
-  return jsonb_build_object('signed_in', true, 'tester', true,
-    'settings', case when s.user_id is null then null else jsonb_build_object(
-      'time_zone', s.time_zone, 'reminders_paused', s.reminders_paused, 'show_names', s.show_names) end,
-    'today', case when s.user_id is null then null else (now() at time zone s.time_zone)::date end);
-end $$;
-
-create or replace function public.habit_save_settings(p_time_zone text, p_show_names boolean default null, p_reminders_paused boolean default null)
-returns jsonb language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester();
-begin
-  if not public.habit_valid_tz(p_time_zone) then raise exception 'invalid time zone' using errcode = '22023'; end if;
-  insert into public.habit_settings as s (user_id, time_zone, show_names, reminders_paused)
-  values (u, p_time_zone, coalesce(p_show_names, false), coalesce(p_reminders_paused, false))
-  on conflict (user_id) do update set
-    time_zone = excluded.time_zone,
-    show_names = coalesce(p_show_names, s.show_names),
-    reminders_paused = coalesce(p_reminders_paused, s.reminders_paused),
-    updated_at = now();
-  return public.habit_me();
-end $$;
-
--- p: {name, template, icon, color, kind, unit, target, quick_add, cadence, days, reminder_enabled,
---     reminder_time "HH:MM", reminder_days, request_id}
-create or replace function public.habit_create(p jsonb) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  today date := public.habit_today_for(u);
-  rid uuid := nullif(p->>'request_id', '')::uuid;
-  prior jsonb; h public.habits; target int; days int; cadence text := p->>'cadence';
-begin
-  if rid is not null then
-    select result into prior from public.habit_receipts where request_id = rid and user_id = u;
-    if found then return prior; end if;
-  end if;
-  if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
-    raise exception 'too many habits' using errcode = '54000';
-  end if;
-  target := coalesce((p->>'target')::int, 1);
-  days := case when cadence = 'weekly' then 127 else coalesce((p->>'days')::int, 127) end;
-  if cadence = 'weekly' and target not between 1 and 7 then raise exception 'weekly target must be 1-7' using errcode = '22023'; end if;
-  if (p->>'kind') = 'binary' and cadence = 'daily' then target := 1; end if;
-
-  insert into public.habits (user_id, name, template, icon, color, kind, unit, quick_add, cadence, start_date,
-    reminder_enabled, reminder_time, reminder_days, sort_order)
-  values (u, btrim(p->>'name'), nullif(p->>'template', ''), coalesce(nullif(p->>'icon', ''), 'check'),
-    coalesce(nullif(p->>'color', ''), 'lavender'), p->>'kind',
-    case when p->>'kind' = 'amount' then btrim(p->>'unit') end,
-    case when p->>'kind' = 'amount' then (p->>'quick_add')::int end,
-    cadence, today,
-    coalesce((p->>'reminder_enabled')::boolean, false), nullif(p->>'reminder_time', '')::time,
-    case when cadence = 'weekly' then coalesce((p->>'reminder_days')::int, 127) end,
-    coalesce((select max(sort_order) + 1 from public.habits where user_id = u), 0))
-  returning * into h;
-  insert into public.habit_revisions (habit_id, user_id, effective_from, target, days)
-  values (h.id, u, case when cadence = 'weekly' then least(today, public.habit_week_start(today)) else today end, target, days);
-
-  prior := jsonb_build_object('id', h.id, 'start_date', h.start_date);
-  if rid is not null then insert into public.habit_receipts (request_id, user_id, result) values (rid, u, prior); end if;
-  return prior;
-end $$;
-
--- Change a habit. Name, look, unit, quick add and reminder settings apply now. Target and schedule apply from
--- the next local day (daily) or the next Monday (weekly); the earlier history keeps what it had.
-create or replace function public.habit_update(p_habit uuid, p jsonb, p_expected_version int default null) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  today date := public.habit_today_for(u);
-  h public.habits := public.habit_owned(u, p_habit);
-  cur public.habit_revisions; eff date; new_target int; new_days int;
-begin
-  if p_expected_version is not null and h.version <> p_expected_version then
-    raise exception 'habit changed elsewhere; reload' using errcode = '40001';
-  end if;
-  if h.archived_at is not null then raise exception 'habit is archived' using errcode = '22023'; end if;
-
-  update public.habits set
-    name = coalesce(btrim(p->>'name'), name),
-    icon = coalesce(nullif(p->>'icon', ''), icon),
-    color = coalesce(nullif(p->>'color', ''), color),
-    unit = case when kind = 'amount' then coalesce(btrim(p->>'unit'), unit) end,
-    quick_add = case when kind = 'amount' then coalesce((p->>'quick_add')::int, quick_add) end,
-    reminder_enabled = coalesce((p->>'reminder_enabled')::boolean, reminder_enabled),
-    reminder_time = case when p ? 'reminder_time' then nullif(p->>'reminder_time', '')::time else reminder_time end,
-    reminder_days = case when cadence = 'weekly' then coalesce((p->>'reminder_days')::int, reminder_days) end,
-    reminder_paused = coalesce((p->>'reminder_paused')::boolean, reminder_paused),
-    version = version + 1, updated_at = now()
-  where id = h.id;
-
-  if p ? 'target' or p ? 'days' then
-    eff := case when h.cadence = 'weekly' then public.habit_week_start(today) + 7 else today + 1 end;
-    cur := public.habit_revision_at(h.id, eff);
-    new_target := coalesce((p->>'target')::int, cur.target);
-    new_days := case when h.cadence = 'weekly' then 127 else coalesce((p->>'days')::int, cur.days) end;
-    if h.kind = 'binary' and h.cadence = 'daily' then new_target := 1; end if;
-    if h.cadence = 'weekly' and new_target not between 1 and 7 then raise exception 'weekly target must be 1-7' using errcode = '22023'; end if;
-    if new_target <> cur.target or new_days <> cur.days then
-      delete from public.habit_revisions where habit_id = h.id and effective_from > eff;
-      insert into public.habit_revisions (habit_id, user_id, effective_from, target, days)
-      values (h.id, u, eff, new_target, new_days)
-      on conflict (habit_id, effective_from) do update set target = excluded.target, days = excluded.days, created_at = now();
-    end if;
-  end if;
-  return jsonb_build_object('id', h.id, 'version', h.version + 1);
-end $$;
-
--- Archive: stops reminders now and tracking from tomorrow; history stays.
-create or replace function public.habit_archive(p_habit uuid) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester(); h public.habits := public.habit_owned(u, p_habit); today date := public.habit_today_for(u);
-begin
-  update public.habits set archived_at = coalesce(archived_at, now()), archived_on = coalesce(archived_on, today + 1),
-    reminder_enabled = false, version = version + 1, updated_at = now() where id = h.id;
-  return jsonb_build_object('id', h.id, 'archived_on', coalesce(h.archived_on, today + 1));
-end $$;
-
--- Binary and weekly habits: set the desired state explicitly (never a blind toggle). A stale version only
--- conflicts if the stored value differs from what was asked for.
-create or replace function public.habit_set_done(p_habit uuid, p_date date, p_done boolean, p_expected_version int default null) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  h public.habits := public.habit_owned(u, p_habit);
-  e public.habit_entries; want int := case when p_done then 1 else 0 end;
-begin
-  if h.kind <> 'binary' then raise exception 'use amounts for this habit' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
-  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
-  if found then
-    if e.value = want then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
-    if p_expected_version is not null and e.version <> p_expected_version then
-      return public.habit_entry_json(h.id, p_date) || '{"conflict": true}';
-    end if;
-    update public.habit_entries set value = want, skipped = case when p_done then false else skipped end,
-      version = version + 1, updated_at = now() where habit_id = h.id and local_date = p_date;
-  elsif p_done then
-    insert into public.habit_entries (habit_id, user_id, local_date, value) values (h.id, u, p_date, 1);
-  end if;
-  return public.habit_entry_json(h.id, p_date) || '{"changed": true}';
-end $$;
-
--- Amount habits: add (quick add). The request id makes a retried request count once.
-create or replace function public.habit_add_amount(p_habit uuid, p_date date, p_delta int, p_request uuid) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  prior jsonb; h public.habits; res jsonb;
-begin
-  if p_request is null then raise exception 'request id required' using errcode = '22023'; end if;
-  h := public.habit_owned(u, p_habit);                -- row lock: requests for one habit run one at a time
-  select result into prior from public.habit_receipts where request_id = p_request and user_id = u;
-  if found then return prior || '{"replayed": true}'; end if;
-  if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
-  if p_delta is null or p_delta = 0 or abs(p_delta) > 100000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
-  insert into public.habit_entries as e (habit_id, user_id, local_date, value)
-  values (h.id, u, p_date, greatest(0, p_delta))
-  on conflict (habit_id, local_date) do update
-    set value = least(1000000, greatest(0, e.value + p_delta)), version = e.version + 1, updated_at = now();
-  res := public.habit_entry_json(h.id, p_date);
-  begin
-    insert into public.habit_receipts (request_id, user_id, result) values (p_request, u, res);
-  exception when unique_violation then
-    -- the same request raced itself: undo this second application and report the first
-    update public.habit_entries set value = greatest(0, value - p_delta), version = version + 1 where habit_id = h.id and local_date = p_date;
-    select result into prior from public.habit_receipts where request_id = p_request;
-    return prior || '{"replayed": true}';
-  end;
-  return res;
-end $$;
-
--- Amount habits: set an exact amount (editing a mistake).
-create or replace function public.habit_set_amount(p_habit uuid, p_date date, p_value int, p_expected_version int default null) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  h public.habits := public.habit_owned(u, p_habit);
-  e public.habit_entries;
-begin
-  if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
-  if p_value is null or p_value < 0 or p_value > 1000000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
-  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
-  if found then
-    if e.value = p_value then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
-    if p_expected_version is not null and e.version <> p_expected_version then
-      return public.habit_entry_json(h.id, p_date) || '{"conflict": true}';
-    end if;
-    update public.habit_entries set value = p_value, version = version + 1, updated_at = now() where habit_id = h.id and local_date = p_date;
-  else
-    insert into public.habit_entries (habit_id, user_id, local_date, value) values (h.id, u, p_date, p_value);
-  end if;
-  return public.habit_entry_json(h.id, p_date) || '{"changed": true}';
-end $$;
-
--- Daily habits: skip a day (today or a past day). Excused, not completed; no reminder.
-create or replace function public.habit_set_skip(p_habit uuid, p_date date, p_skip boolean) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  h public.habits := public.habit_owned(u, p_habit);
-  r public.habit_revisions; e public.habit_entries;
-begin
-  if h.cadence <> 'daily' then raise exception 'weekly goals use Pause this week' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
-  r := public.habit_revision_at(h.id, p_date);
-  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
-  if p_skip and found and e.value >= r.target then raise exception 'already complete; undo it first' using errcode = '22023'; end if;
-  insert into public.habit_entries as x (habit_id, user_id, local_date, skipped) values (h.id, u, p_date, p_skip)
-  on conflict (habit_id, local_date) do update set skipped = p_skip, version = x.version + 1, updated_at = now()
-    where x.skipped is distinct from p_skip;
-  return public.habit_entry_json(h.id, p_date);
-end $$;
-
--- Weekly goals: pause (or un-pause) a week; the week is left out of the success rate and gets no reminders.
-create or replace function public.habit_set_week_pause(p_habit uuid, p_week_start date, p_paused boolean) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  u uuid := public.habit_require_tester();
-  h public.habits := public.habit_owned(u, p_habit);
-  today date := public.habit_today_for(u);
-begin
-  if h.cadence <> 'weekly' then raise exception 'only weekly goals can pause a week' using errcode = '22023'; end if;
-  if extract(isodow from p_week_start) <> 1 then raise exception 'weeks start on Monday' using errcode = '22023'; end if;
-  if p_week_start > public.habit_week_start(today) then raise exception 'future weeks can''t be paused yet' using errcode = '22023'; end if;
-  if p_week_start < public.habit_week_start(h.start_date) then raise exception 'before this habit started' using errcode = '22023'; end if;
-  if p_paused then
-    insert into public.habit_week_pauses (habit_id, user_id, week_start) values (h.id, u, p_week_start) on conflict do nothing;
-  else
-    delete from public.habit_week_pauses where habit_id = h.id and week_start = p_week_start;
-  end if;
-  return jsonb_build_object('habit_id', h.id, 'week_start', p_week_start, 'paused', p_paused);
-end $$;
-
--- Is this installation connected? Compares a hash of the browser's live subscription, so the endpoint itself
--- never has to come back to the page.
-create or replace function public.habit_device_status(p_installation uuid, p_endpoint_hash text default null) returns jsonb
-language plpgsql stable security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester(); d public.habit_devices; others int;
-begin
-  select * into d from public.habit_devices where user_id = u and installation_id = p_installation;
-  select count(*) into others from public.habit_devices where user_id = u and enabled and installation_id is distinct from p_installation;
-  return jsonb_build_object(
-    'here', case when d.id is null then 'none'
-                 when not d.enabled then 'disabled'
-                 when p_endpoint_hash is not null and d.endpoint_hash <> p_endpoint_hash then 'mismatch'
-                 else 'connected' end,
-    'disabled_reason', d.disabled_reason,
-    'elsewhere', others);
-end $$;
-
--- =============================================================================================================
--- Server-only functions (service role: the Vercel functions, or an administrator in the SQL editor)
--- =============================================================================================================
-
--- Administrator enrollment by email. The account must exist and its email must be verified (sign in once first).
-create or replace function public.habit_enroll_tester(p_email text, p_note text default null) returns uuid
-language plpgsql security definer set search_path = public, auth as $$
-declare uid uuid;
-begin
-  select id into uid from auth.users where lower(email) = lower(btrim(p_email)) and email_confirmed_at is not null;
-  if uid is null then raise exception 'no verified account with that email; sign in to the staging site once first'; end if;
-  insert into public.habit_testers (user_id, note) values (uid, p_note) on conflict (user_id) do nothing;
-  return uid;
-end $$;
-
--- Removal: no access, and no more reminders (pending ones are cancelled; future ones are never queued).
-create or replace function public.habit_remove_tester(p_email text) returns int
-language plpgsql security definer set search_path = public, auth as $$
-declare n int;
-begin
-  with gone as (
-    delete from public.habit_testers t using auth.users a
-     where a.id = t.user_id and lower(a.email) = lower(btrim(p_email)) returning t.user_id)
-  update public.habit_dispatch d set status = 'cancelled', reason = 'not_tester', updated_at = now()
-    from gone where d.user_id = gone.user_id and d.status in ('pending', 'claimed');
-  get diagnostics n = row_count;
-  return n;
-end $$;
-
--- Save this installation's subscription for a verified tester. The newest owner of an endpoint wins, so a
--- browser that switches accounts stops receiving the previous account's reminders.
-create or replace function public.habit_device_register(p_user uuid, p_installation uuid, p_endpoint text,
-  p_p256dh text, p_auth text, p_label text default null) returns jsonb
-language plpgsql security definer set search_path = public, extensions as $$
-declare d public.habit_devices; h text := encode(digest(p_endpoint, 'sha256'), 'hex');
-begin
-  if not public.habit_is_tester_id(p_user) then raise exception 'not an approved tester' using errcode = '42501'; end if;
-  delete from public.habit_devices where endpoint = p_endpoint and (user_id <> p_user or installation_id <> p_installation);
-  delete from public.habit_devices where installation_id = p_installation and user_id <> p_user;
-  insert into public.habit_devices as x (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret, label)
-  values (p_user, p_installation, p_endpoint, h, p_p256dh, p_auth, left(p_label, 60))
-  on conflict (user_id, installation_id) do update set endpoint = excluded.endpoint, endpoint_hash = excluded.endpoint_hash,
-    p256dh = excluded.p256dh, auth_secret = excluded.auth_secret, label = excluded.label,
-    enabled = true, disabled_reason = null, failures = 0, updated_at = now()
-  returning * into d;
-  -- at most 10 devices per account: drop the oldest
-  delete from public.habit_devices where id in (
-    select id from public.habit_devices where user_id = p_user order by updated_at desc offset 10);
-  return jsonb_build_object('device_id', d.id, 'endpoint_hash', h);
-end $$;
-
--- Turn this installation off (Turn off on this device), or forget it entirely (sign-out / account switch).
-create or replace function public.habit_device_remove(p_user uuid, p_installation uuid, p_forget boolean default false) returns int
-language plpgsql security definer set search_path = public as $$
-declare n int;
-begin
-  if p_forget then
-    delete from public.habit_devices where installation_id = p_installation and user_id = p_user;
-  else
-    update public.habit_devices set enabled = false, disabled_reason = 'turned_off', updated_at = now()
-     where installation_id = p_installation and user_id = p_user;
-  end if;
-  get diagnostics n = row_count;
-  return n;
-end $$;
-
--- Why a reminder should NOT go out now (null = send it). Checked again right before every send.
-create or replace function public.habit_reminder_block(p_habit uuid, p_date date, p_device uuid) returns text
-language plpgsql stable security definer set search_path = public as $$
-declare
-  h public.habits; s public.habit_settings; dv public.habit_devices; r public.habit_revisions;
-  e public.habit_entries; wk date; sessions int;
-begin
-  select * into h from public.habits where id = p_habit;
-  if not found then return 'gone'; end if;
-  if not public.habit_is_tester_id(h.user_id) then return 'not_tester'; end if;
-  if h.archived_at is not null or p_date < h.start_date or (h.archived_on is not null and p_date >= h.archived_on) then return 'inactive'; end if;
-  if not h.reminder_enabled or h.reminder_time is null then return 'reminder_off'; end if;
-  if h.reminder_paused then return 'habit_paused'; end if;
-  select * into s from public.habit_settings where user_id = h.user_id;
-  if not found then return 'no_settings'; end if;
-  if s.reminders_paused then return 'all_paused'; end if;
-  select * into dv from public.habit_devices where id = p_device;
-  if not found or not dv.enabled or dv.user_id <> h.user_id then return 'device_off'; end if;
-  r := public.habit_revision_at(h.id, p_date);
-  if r.habit_id is null then return 'unscheduled'; end if;
-  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date;
-  if h.cadence = 'daily' then
-    if (r.days & public.habit_day_bit(p_date)) = 0 then return 'unscheduled'; end if;
-    if e.skipped then return 'skipped'; end if;
-    if coalesce(e.value, 0) >= r.target then return 'done'; end if;
-  else
-    if (h.reminder_days & public.habit_day_bit(p_date)) = 0 then return 'unscheduled'; end if;
-    wk := public.habit_week_start(p_date);
-    if exists (select 1 from public.habit_week_pauses where habit_id = h.id and week_start = wk) then return 'week_paused'; end if;
-    if coalesce(e.value, 0) >= 1 then return 'logged_today'; end if;
-    select count(*) into sessions from public.habit_entries
-     where habit_id = h.id and local_date between wk and wk + 6 and value >= 1;
-    if sessions >= r.target then return 'goal_met'; end if;
-  end if;
-  return null;
-end $$;
-
--- The scheduler: queue reminders that are due now, expire late ones, then claim a bounded batch with a lease.
--- Overlapping runs are safe: the unique constraint stops double queuing and SKIP LOCKED stops double claiming.
--- A worker that dies mid-batch leaves claimed rows whose lease runs out; they are claimed again (a send that
--- had already gone out can then repeat once, so delivery is at-least-once within the 30-minute window).
-create or replace function public.habit_dispatch_claim(p_now timestamptz default now(), p_limit int default 50, p_lease_seconds int default 120)
-returns table (dispatch_id bigint, kind text, endpoint text, p256dh text, auth_secret text, title text, body text, url text, tag text, ttl int)
-language plpgsql security definer set search_path = public as $$
-#variable_conflict use_column
-declare x record; why text; h public.habits; s public.habit_settings;
-begin
-  -- 1. queue what is due: one row per habit, local date and enabled device (tests excluded)
-  insert into public.habit_dispatch (kind, user_id, habit_id, device_id, local_date, due_at, expires_at)
-  select 'reminder', hb.user_id, hb.id, dv.id, q.d, q.due,
-         least(q.due + interval '30 minutes', public.habit_local_to_utc((q.d + 1)::timestamp, st.time_zone))
-    from public.habits hb
-    join public.habit_testers t on t.user_id = hb.user_id
-    join public.habit_settings st on st.user_id = hb.user_id
-    join public.habit_devices dv on dv.user_id = hb.user_id and dv.enabled
-    cross join lateral (select (p_now at time zone st.time_zone)::date as d) dd
-    cross join lateral (select dd.d, public.habit_local_to_utc(dd.d + hb.reminder_time, st.time_zone) as due) q
-   where hb.reminder_enabled and hb.archived_at is null and hb.reminder_time is not null
-     and hb.start_date <= q.d
-     and q.due <= p_now
-     and p_now < least(q.due + interval '30 minutes', public.habit_local_to_utc((q.d + 1)::timestamp, st.time_zone))
-     and (case when hb.cadence = 'weekly' then hb.reminder_days
-               else (public.habit_revision_at(hb.id, q.d)).days end & public.habit_day_bit(q.d)) <> 0
-  on conflict on constraint habit_dispatch_once do nothing;
-
-  -- 2. too late: more than 30 minutes, or the local day ended
-  update public.habit_dispatch set status = 'expired', lease_until = null, updated_at = now()
-   where status in ('pending', 'claimed') and expires_at <= p_now and (status = 'pending' or lease_until < p_now);
-
-  -- 3. claim, re-checking every condition right before the send
-  for x in
-    select d.* from public.habit_dispatch d
-     where d.due_at <= p_now and d.expires_at > p_now
-       and (d.status = 'pending' or (d.status = 'claimed' and d.lease_until < p_now))
-     order by d.due_at
-     limit greatest(1, least(p_limit, 500))
-     for update skip locked
-  loop
-    if x.kind = 'test' then
-      why := case when not public.habit_is_tester_id(x.user_id) then 'not_tester' end;
-    else
-      why := public.habit_reminder_block(x.habit_id, x.local_date, x.device_id);
-    end if;
-    if why is not null then
-      update public.habit_dispatch set status = 'cancelled', reason = why, lease_until = null, updated_at = now() where id = x.id;
-      continue;
-    end if;
-    if x.attempts >= 3 then
-      update public.habit_dispatch set status = 'failed', reason = 'too_many_attempts', lease_until = null, updated_at = now() where id = x.id;
-      continue;
-    end if;
-    update public.habit_dispatch set status = 'claimed', attempts = attempts + 1,
-      lease_until = p_now + make_interval(secs => p_lease_seconds), updated_at = now() where id = x.id;
-    select * into h from public.habits where id = x.habit_id;
-    select * into s from public.habit_settings where user_id = x.user_id;
-    return query
-      select x.id, x.kind, dv.endpoint, dv.p256dh, dv.auth_secret,
-             'Bodymath Test'::text,
-             case when x.kind = 'test' then 'Test notification. Reminders on this device are working.'
-                  when s.show_names then h.name
-                  else 'Your habit reminder is ready.' end,
-             case when x.kind = 'test' then '/habits/?view=reminders'
-                  else '/habits/?habit=' || x.habit_id || '&date=' || x.local_date end,
-             case when x.kind = 'test' then 'bm-test' else 'bm-' || left(x.habit_id::text, 8) || '-' || x.local_date end,
-             greatest(60, least(1800, extract(epoch from (x.expires_at - p_now))::int))
-        from public.habit_devices dv where dv.id = x.device_id;
-  end loop;
-end $$;
-
--- Record what the push service said. 'sent' = accepted by the push service (not proof the phone showed it).
-drop function if exists public.habit_dispatch_result(bigint, text, text);
-create or replace function public.habit_dispatch_result(p_id bigint, p_outcome text, p_error text default null, p_now timestamptz default now()) returns text
-language plpgsql security definer set search_path = public as $$
-declare d public.habit_dispatch;
-begin
-  select * into d from public.habit_dispatch where id = p_id for update;
-  if not found or d.status <> 'claimed' then return 'ignored'; end if;
-  if p_outcome = 'sent' then
-    update public.habit_dispatch set status = 'sent', sent_at = now(), lease_until = null, last_error = null, updated_at = now() where id = p_id;
-    update public.habit_devices set last_success_at = now(), failures = 0 where id = d.device_id;
-  elsif p_outcome = 'gone' then                      -- 404/410: the subscription no longer exists
-    update public.habit_dispatch set status = 'failed', reason = 'subscription_gone', last_error = left(p_error, 300), lease_until = null, updated_at = now() where id = p_id;
-    update public.habit_devices set enabled = false, disabled_reason = 'subscription_expired', updated_at = now() where id = d.device_id;
-  elsif p_outcome = 'retry' and d.attempts < 3 and d.expires_at > p_now then
-    update public.habit_dispatch set status = 'pending', lease_until = null, last_error = left(p_error, 300), updated_at = now() where id = p_id;
-    update public.habit_devices set failures = failures + 1 where id = d.device_id;
-  else                                               -- permanent/configuration error, or out of retries
-    update public.habit_dispatch set status = 'failed', reason = coalesce(nullif(p_outcome, 'retry'), 'retries_exhausted'),
-      last_error = left(p_error, 300), lease_until = null, updated_at = now() where id = p_id;
-    update public.habit_devices set failures = failures + 1 where id = d.device_id;
-  end if;
-  return 'ok';
-end $$;
-
--- A test notification for one installation: rate limited (5 per 10 minutes per account), queued and claimed
--- at once so it goes through the same sender and the same result handling as real reminders.
-create or replace function public.habit_test_claim(p_user uuid, p_installation uuid)
-returns table (dispatch_id bigint, kind text, endpoint text, p256dh text, auth_secret text, title text, body text, url text, tag text, ttl int)
-language plpgsql security definer set search_path = public as $$
-#variable_conflict use_column
-declare dv public.habit_devices; recent int; new_id bigint;
-begin
-  if not public.habit_is_tester_id(p_user) then raise exception 'not an approved tester' using errcode = '42501'; end if;
-  select * into dv from public.habit_devices where user_id = p_user and installation_id = p_installation and enabled;
-  if not found then raise exception 'this device is not connected' using errcode = 'P0002'; end if;
-  select count(*) into recent from public.habit_dispatch t where t.user_id = p_user and t.kind = 'test' and t.created_at > now() - interval '10 minutes';
-  if recent >= 5 then raise exception 'too many test notifications; wait a few minutes' using errcode = '54000'; end if;
-  insert into public.habit_dispatch (kind, user_id, device_id, due_at, expires_at, status, attempts, lease_until)
-  values ('test', p_user, dv.id, now(), now() + interval '10 minutes', 'claimed', 1, now() + interval '60 seconds')
-  returning id into new_id;
-  return query select new_id, 'test'::text, dv.endpoint, dv.p256dh, dv.auth_secret, 'Bodymath Test'::text,
-    'Test notification. Reminders on this device are working.'::text, '/habits/?view=reminders'::text, 'bm-test'::text, 600;
-end $$;
-
--- Housekeeping, run daily by the scheduler.
-create or replace function public.habit_cleanup() returns void
-language sql security definer set search_path = public as $$
-  delete from public.habit_dispatch where created_at < now() - interval '30 days';
-  delete from public.habit_receipts where created_at < now() - interval '3 days';
-$$;
-
--- =============================================================================================================
--- Function privileges
--- =============================================================================================================
-do $$
-declare f text;
-begin
-  -- everything starts closed
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-            where n.nspname = 'public' and p.proname like 'habit\_%' loop
-    execute format('revoke all on function %s from public, anon, authenticated', f);
-    execute format('grant execute on function %s to service_role', f);
-  end loop;
-end $$;
-
--- signed-in clients (each one checks the allowlist itself)
-grant execute on function public.habit_am_i_tester() to authenticated;
-grant execute on function public.habit_me() to authenticated;
-grant execute on function public.habit_save_settings(text, boolean, boolean) to authenticated;
-grant execute on function public.habit_create(jsonb) to authenticated;
-grant execute on function public.habit_update(uuid, jsonb, int) to authenticated;
-grant execute on function public.habit_archive(uuid) to authenticated;
-grant execute on function public.habit_set_done(uuid, date, boolean, int) to authenticated;
-grant execute on function public.habit_add_amount(uuid, date, int, uuid) to authenticated;
-grant execute on function public.habit_set_amount(uuid, date, int, int) to authenticated;
-grant execute on function public.habit_set_skip(uuid, date, boolean) to authenticated;
-grant execute on function public.habit_set_week_pause(uuid, date, boolean) to authenticated;
-grant execute on function public.habit_device_status(uuid, text) to authenticated;
--- needed inside RLS policies and check constraints
-grant execute on function public.habit_valid_tz(text) to authenticated;
-
 
 -- ============================================================================================================
 -- supabase/migrations/20261202000000_saved_results.sql
@@ -2145,55 +1302,1167 @@ do $$ begin if to_regprocedure('bm_private.attach_health_consent()') is not null
 
 
 -- ============================================================================================================
--- supabase/migrations/20261220001000_delete_my_account_v3.sql
+-- supabase/migrations/20261220000500_habits_access.sql
 -- ============================================================================================================
--- bodymath.io: delete_my_account() v3, the only definition (it replaces the versions in 20261203000000 and
--- 20261203120000). Called with the signed-in person's own session: by POST /api/account/delete (api/account/delete.mjs),
--- which first removes their progress photo files from Storage, then calls this with the caller's token.
+-- bodymath.io Habits, file 1 of 5: who may use Habits.
 --
---   1. Not signed in: refused (42501).
---   2. Photos first: while any file is still in the progress-photos bucket under the caller's folder (<uid>/...),
---      this refuses with 'photos remain' (55000) and deletes nothing. The endpoint removes the files, then calls again.
---      Checked only where Storage exists (storage.objects); security definer, so it sees the files whatever the
---      caller's own Storage policies allow.
---   3. delete from auth.users: every user table references auth.users on delete cascade, so this removes the
---      account and every row that belongs to it in one statement.
--- A second call with the same token finds no account and changes nothing (a successful no-op).
--- Safe to run more than once.
+-- * public.habit_config: one row, the switch. mode is 'off' (nobody), 'testers' (habit_testers only), 'members'
+--   (public.is_member_id: on production every account, on staging the invite allowlist) or 'everyone' (every
+--   account). This file inserts the row with mode 'off' and push off; it never changes an existing row. The kill
+--   switch is `update public.habit_config set mode = 'off';` (no deploy). updated_at stays null until the row is
+--   first changed (a trigger sets it), so the staging overlay can tell the untouched first row from a hand change.
+-- * public.habit_testers: the testers list (mode 'testers'), keyed by account. RLS on, no policies, no client
+--   privileges. Administrators use habit_enroll_tester / habit_remove_tester (service role, SQL editor).
+-- * habit_access_ok_id(p_user): may this account use Habits now? Service role only (clients can't ask about others).
+--   habit_access_ok(): the same for the signed-in caller (the Habits RLS policies call it).
+--   habit_status(): {mode}, nothing else; the only Habits function a signed-out visitor may call.
+-- is_member_id() comes from 20261220000300_members.sql. Safe to run more than once.
 
-create or replace function public.delete_my_account()
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  uid uuid := auth.uid();
+create table if not exists public.habit_config (
+  id           boolean primary key default true check (id),                  -- at most one row
+  mode         text not null default 'off' check (mode in ('off', 'testers', 'members', 'everyone')),
+  push_enabled boolean not null default false,
+  push_title   text not null default 'Bodymath' check (char_length(btrim(push_title)) between 1 and 40),
+  updated_at   timestamptz                                                     -- null until the row is first changed
+);
+alter table public.habit_config enable row level security;                    -- no policies: no client access
+revoke all on table public.habit_config from public, anon, authenticated;
+grant select, insert, update, delete on table public.habit_config to service_role;
+insert into public.habit_config (id) values (true) on conflict (id) do nothing;
+
+create or replace function public.habit_config_touch() returns trigger
+language plpgsql set search_path = '' as $$
 begin
-  if uid is null then
-    raise exception 'Not signed in' using errcode = '42501';
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists habit_config_touch on public.habit_config;
+create trigger habit_config_touch before update on public.habit_config
+  for each row execute function public.habit_config_touch();
+
+create table if not exists public.habit_testers (
+  user_id  uuid primary key references auth.users (id) on delete cascade,
+  added_at timestamptz not null default now(),
+  note     text check (note is null or char_length(note) <= 200)
+);
+alter table public.habit_testers enable row level security;                   -- no policies: no client access
+revoke all on table public.habit_testers from public, anon, authenticated;
+grant select, insert, update, delete on table public.habit_testers to service_role;
+
+-- Administrator enrollment by email. The account must exist and its email must be verified (sign in once first).
+create or replace function public.habit_enroll_tester(p_email text, p_note text default null) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid;
+begin
+  select id into uid from auth.users where lower(email) = lower(btrim(p_email)) and email_confirmed_at is not null;
+  if uid is null then raise exception 'no verified account with that email; sign in on the site once first'; end if;
+  insert into public.habit_testers (user_id, note) values (uid, p_note) on conflict (user_id) do nothing;
+  return uid;
+end $$;
+
+-- Removal: no access (in mode 'testers'), and no more reminders (pending ones are cancelled).
+create or replace function public.habit_remove_tester(p_email text) returns int
+language plpgsql security definer set search_path = '' as $$
+declare n int := 0; gone uuid[];
+begin
+  with d as (
+    delete from public.habit_testers t using auth.users a
+     where a.id = t.user_id and lower(a.email) = lower(btrim(p_email)) returning t.user_id)
+  select coalesce(array_agg(user_id), '{}') into gone from d;
+  if to_regclass('public.habit_dispatch') is not null and cardinality(gone) > 0 then
+    execute $q$update public.habit_dispatch set status = 'cancelled', reason = 'not_tester', updated_at = now()
+               where user_id = any($1) and status in ('pending', 'claimed')
+                 and not public.habit_access_ok_id(user_id)$q$ using gone;
+    get diagnostics n = row_count;
   end if;
-  if to_regclass('storage.objects') is not null then
-    if exists (select 1 from storage.objects o
-                where o.bucket_id = 'progress-photos' and (storage.foldername(o.name))[1] = uid::text) then
-      raise exception 'photos remain' using errcode = '55000';
-    end if;
-  end if;
-  delete from auth.users where id = uid;
-end;
+  return n;
+end $$;
+
+-- May this account use Habits now? (service role only)
+create or replace function public.habit_access_ok_id(p_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select p_user is not null and case coalesce((select c.mode from public.habit_config c), 'off')
+    when 'everyone' then exists (select 1 from auth.users u where u.id = p_user)
+    when 'members'  then coalesce(public.is_member_id(p_user), false)
+    when 'testers'  then exists (select 1 from public.habit_testers t where t.user_id = p_user)
+    else false end
 $$;
 
-comment on function public.delete_my_account() is
-  'Deletes the signed-in account and everything in it (cascade). Refuses with photos remain (55000) while progress photo files are left in Storage.';
+-- The signed-in caller (RLS policies and client functions)
+create or replace function public.habit_access_ok() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select public.habit_access_ok_id(auth.uid())
+$$;
 
-revoke all on function public.delete_my_account() from public, anon, authenticated, service_role;
-grant execute on function public.delete_my_account() to authenticated;
+-- What a signed-out visitor may know: the mode, nothing else
+create or replace function public.habit_status() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('mode', coalesce((select c.mode from public.habit_config c), 'off'))
+$$;
+
+-- privileges (20261220000900_habits_ops.sql closes every habit_ function again at the end)
+revoke all on function public.habit_config_touch(), public.habit_enroll_tester(text, text), public.habit_remove_tester(text),
+  public.habit_access_ok_id(uuid), public.habit_access_ok(), public.habit_status() from public, anon, authenticated;
+grant execute on function public.habit_config_touch(), public.habit_enroll_tester(text, text), public.habit_remove_tester(text),
+  public.habit_access_ok_id(uuid), public.habit_access_ok(), public.habit_status() to service_role;
+grant execute on function public.habit_access_ok() to authenticated;
+grant execute on function public.habit_status() to anon, authenticated;
 
 
 -- ============================================================================================================
--- supabase/staging/habits/005_xp.sql
+-- supabase/migrations/20261220000600_habits.sql
 -- ============================================================================================================
--- Bodymath Habits: XP and levels, policy version 1. STAGING ONLY (see README). Run after 001_habits.sql.
+-- bodymath.io Habits, file 2 of 5: habits, check-ins, reminders.
+--
+-- Access model (20261220000500_habits_access.sql decides who: habit_access_ok / habit_access_ok_id)
+--   * Clients (the publishable key + a signed-in session) can only SELECT their own rows, and only while Habits is
+--     open to their account. Every write goes through the security-definer functions below, which check the session
+--     user, access and ownership themselves; an account Habits isn't open to gets 'habits unavailable' (42501).
+--   * Push subscriptions, the dispatch outbox and receipts are invisible to clients. The Vercel functions reach them
+--     with the service role key and call the service-only functions, which re-check access for the row's account
+--     (the service role bypasses RLS, so the checks live in the functions).
+--
+-- Weekdays are a 7-bit mask: Monday = 1, Tuesday = 2, ... Sunday = 64 (bit = isodow - 1). All days = 127.
+-- Safe to run more than once.
+
+create extension if not exists pgcrypto;
+
+-- =============================================================================================================
+-- Helpers
+-- =============================================================================================================
+
+create or replace function public.habit_valid_tz(tz text) returns boolean
+language plpgsql stable set search_path = pg_catalog as $$
+begin
+  -- IANA region names only ("America/Los_Angeles", "Europe/London") plus UTC. Never a bare offset.
+  if tz is null or tz !~ '^(UTC|[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2})$' then return false; end if;
+  perform now() at time zone tz;
+  return true;
+exception when others then
+  return false;
+end $$;
+
+create or replace function public.habit_day_bit(d date) returns int
+language sql immutable as $$ select 1 << (extract(isodow from d)::int - 1) $$;
+
+create or replace function public.habit_week_start(d date) returns date
+language sql immutable as $$ select d - (extract(isodow from d)::int - 1) $$;
+
+-- Local wall time -> instant, with the daylight-saving rules the app promises:
+--   * a time that doesn't exist (clocks spring forward) moves forward by the gap (02:30 -> 03:30);
+--   * a time that happens twice (clocks fall back) uses the FIRST occurrence.
+-- (Postgres's own "AT TIME ZONE" picks the second occurrence for repeated times, so it isn't used directly.)
+create or replace function public.habit_local_to_utc(ts timestamp, tz text) returns timestamptz
+language plpgsql stable set search_path = pg_catalog as $$
+declare
+  o1 interval; o2 interval; c1 timestamptz; c2 timestamptz; v1 boolean; v2 boolean;
+begin
+  -- the zone's UTC offset a day before and a day after (at most one transition in between)
+  o1 := ((ts - interval '1 day') at time zone 'UTC' at time zone tz) - (ts - interval '1 day');
+  o2 := ((ts + interval '1 day') at time zone 'UTC' at time zone tz) - (ts + interval '1 day');
+  c1 := (ts - o1) at time zone 'UTC';
+  c2 := (ts - o2) at time zone 'UTC';
+  v1 := (c1 at time zone tz) = ts;
+  v2 := (c2 at time zone tz) = ts;
+  if v1 and v2 then return least(c1, c2); end if;   -- repeated: first occurrence
+  if v1 then return c1; end if;
+  if v2 then return c2; end if;
+  return c1;                                         -- in the gap: the old offset == shifted forward by the gap
+end $$;
+
+-- =============================================================================================================
+-- Tables
+-- =============================================================================================================
+
+-- ---------- per-account settings ----------
+create table if not exists public.habit_settings (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  time_zone text not null check (public.habit_valid_tz(time_zone)),
+  reminders_paused boolean not null default false,
+  show_names boolean not null default false,          -- habit names on the Lock Screen
+  updated_at timestamptz not null default now()
+);
+-- Time zone changes (habit_save_settings): when the zone last changed (a change waits 12 hours after the last one), and
+-- the zone whose local date caps logging for 26 hours after a change (habit_log_max_for), so moving to a zone that is
+-- already on tomorrow can't open tomorrow early. Through a chain of changes it keeps the zone with the earliest clock.
+alter table public.habit_settings add column if not exists prev_time_zone text check (prev_time_zone is null or public.habit_valid_tz(prev_time_zone));
+alter table public.habit_settings add column if not exists tz_changed_at timestamptz;
+
+-- ---------- habits ----------
+create table if not exists public.habits (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 60),
+  template text check (template is null or template ~ '^[a-z][a-z0-9_]{0,23}$'),
+  icon text not null default 'check' check (icon ~ '^[a-z][a-z0-9-]{0,23}$'),
+  color text not null default 'lavender' check (color in ('lavender', 'mint', 'peach', 'sky', 'sand', 'rose')),
+  kind text not null check (kind in ('binary', 'amount')),
+  unit text check (unit is null or char_length(btrim(unit)) between 1 and 16),
+  quick_add int check (quick_add is null or quick_add between 1 and 100000),
+  cadence text not null check (cadence in ('daily', 'weekly')),  -- daily: every day or chosen weekdays
+  start_date date not null,                           -- local date the habit begins
+  archived_at timestamptz,                            -- archived: hidden from Today, no reminders
+  archived_on date,                                   -- first local date no longer tracked (history kept)
+  reminder_enabled boolean not null default false,
+  reminder_time time,                                 -- local wall time in the account's time zone
+  reminder_days smallint check (reminder_days is null or reminder_days between 1 and 127),  -- weekly only
+  reminder_paused boolean not null default false,     -- notifications only; tracking unchanged
+  sort_order int not null default 0,
+  version int not null default 1,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint habits_amount_fields check (kind = 'binary' or (unit is not null and quick_add is not null)),
+  constraint habits_weekly_binary check (cadence = 'daily' or kind = 'binary'),
+  constraint habits_weekly_days check ((cadence = 'weekly') = (reminder_days is not null)),
+  constraint habits_reminder_time check (not reminder_enabled or reminder_time is not null),
+  constraint habits_reminder_minute check (reminder_time is null or extract(second from reminder_time) = 0)
+);
+create index if not exists habits_user_idx on public.habits (user_id);
+create index if not exists habits_reminder_idx on public.habits (reminder_time) where reminder_enabled and archived_at is null;
+
+-- ---------- schedule / target history ----------
+-- One row per change, with the local date it starts to apply. Daily edits start the next local day, weekly
+-- target edits the next Monday, so past days and weeks keep the target and schedule they had.
+create table if not exists public.habit_revisions (
+  habit_id uuid not null references public.habits (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  effective_from date not null,
+  target int not null check (target between 1 and 100000),  -- binary daily: 1; amount: daily target; weekly: sessions 1-7
+  days smallint not null check (days between 1 and 127),    -- daily: scheduled weekdays; weekly: 127 (any day)
+  created_at timestamptz not null default now(),
+  primary key (habit_id, effective_from)
+);
+
+-- ---------- what happened on each local date ----------
+create table if not exists public.habit_entries (
+  habit_id uuid not null references public.habits (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  local_date date not null,
+  value int not null default 0 check (value between 0 and 1000000),  -- binary/weekly: 0 or 1; amount: total
+  skipped boolean not null default false,             -- daily habits: excused, not a completion
+  version int not null default 1,
+  updated_at timestamptz not null default now(),
+  primary key (habit_id, local_date)
+);
+create index if not exists habit_entries_user_idx on public.habit_entries (user_id, local_date);
+
+-- ---------- weekly goals: "Pause this week" ----------
+create table if not exists public.habit_week_pauses (
+  habit_id uuid not null references public.habits (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  week_start date not null check (extract(isodow from week_start) = 1),
+  created_at timestamptz not null default now(),
+  primary key (habit_id, week_start)
+);
+
+-- ---------- idempotency receipts (quick-add retries, habit creation) ----------
+create table if not exists public.habit_receipts (
+  request_id uuid primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  result jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+-- ---------- push subscriptions (one per installation) ----------
+create table if not exists public.habit_devices (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  installation_id uuid not null,
+  endpoint text not null unique check (char_length(endpoint) <= 1000),
+  endpoint_hash text not null,                         -- sha256 hex, so the page can compare without the endpoint
+  p256dh text not null check (char_length(p256dh) <= 200),
+  auth_secret text not null check (char_length(auth_secret) <= 100),
+  label text check (label is null or char_length(label) <= 60),
+  enabled boolean not null default true,
+  disabled_reason text,
+  failures int not null default 0,
+  last_success_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (user_id, installation_id)
+);
+
+-- ---------- outbox: one row per reminder occurrence per device ----------
+create table if not exists public.habit_dispatch (
+  id bigint generated always as identity primary key,
+  kind text not null check (kind in ('reminder', 'test')),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  habit_id uuid references public.habits (id) on delete cascade,
+  device_id uuid references public.habit_devices (id) on delete cascade,
+  local_date date,
+  slot smallint not null default 1,                   -- v1: one reminder per habit per day
+  due_at timestamptz not null,
+  expires_at timestamptz not null,
+  status text not null default 'pending' check (status in ('pending', 'claimed', 'sent', 'cancelled', 'expired', 'failed')),
+  reason text,
+  attempts smallint not null default 0,
+  lease_until timestamptz,
+  last_error text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  sent_at timestamptz,
+  constraint habit_dispatch_once unique (habit_id, local_date, slot, device_id)
+);
+create index if not exists habit_dispatch_due_idx on public.habit_dispatch (due_at) where status in ('pending', 'claimed');
+create index if not exists habit_dispatch_tests_idx on public.habit_dispatch (user_id, created_at) where kind = 'test';
+
+-- =============================================================================================================
+-- Row level security: clients may only read their own rows, and only while Habits is open to them
+-- =============================================================================================================
+
+-- (one release) the old name of habit_access_ok(), for pages that still ask it
+create or replace function public.habit_am_i_tester() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select public.habit_access_ok()
+$$;
+
+alter table public.habit_settings enable row level security;
+alter table public.habits enable row level security;
+alter table public.habit_revisions enable row level security;
+alter table public.habit_entries enable row level security;
+alter table public.habit_week_pauses enable row level security;
+alter table public.habit_receipts enable row level security;
+alter table public.habit_devices enable row level security;
+alter table public.habit_dispatch enable row level security;
+
+-- own rows, and only while Habits is open to the account (habit_access_ok, 20261220000500_habits_access.sql)
+do $$
+declare t text;
+begin
+  foreach t in array array['habit_settings', 'habits', 'habit_revisions', 'habit_entries', 'habit_week_pauses'] loop
+    execute format('drop policy if exists "%1$s: own, testers" on public.%1$I', t);       -- the staging build's old name
+    execute format('drop policy if exists "%1$s: own, with access" on public.%1$I', t);
+    execute format('create policy "%1$s: own, with access" on public.%1$I for select to authenticated using (user_id = (select auth.uid()) and (select public.habit_access_ok()))', t);
+  end loop;
+end $$;
+-- habit_receipts, habit_devices, habit_dispatch: no policies = no client access at all.
+
+-- Table privileges: clients read only (writes go through the functions); no anonymous access.
+revoke all on public.habit_settings, public.habits, public.habit_revisions, public.habit_entries,
+  public.habit_week_pauses, public.habit_receipts, public.habit_devices, public.habit_dispatch from anon, authenticated;
+grant select on public.habit_settings, public.habits, public.habit_revisions, public.habit_entries, public.habit_week_pauses to authenticated;
+
+-- =============================================================================================================
+-- Per-account limits, kept in the database (the API's own limits are per server instance; these are the ones that
+-- count). habit_rate(p_user, p_bucket, p_max, p_window) raises 'too many requests' (errcode 54000) when the account
+-- already has p_max hits in that bucket within p_window; otherwise it records one. Called by the functions below:
+-- 'create' 50 a day (habit_create), 'writes' 200 a minute (habit_set_done, habit_add_amount, habit_set_amount,
+-- habit_set_skip), 'device' 10 an hour (habit_device_register). Service role and the Habits functions only: no client
+-- can fill a bucket. habit_cleanup() prunes hits after 2 days.
+-- =============================================================================================================
+create table if not exists public.habit_rate_hits (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  bucket  text not null check (char_length(bucket) between 1 and 40),
+  at      timestamptz not null default now()
+);
+create index if not exists habit_rate_hits_idx on public.habit_rate_hits (user_id, bucket, at);
+alter table public.habit_rate_hits enable row level security;                 -- no policies: no client access
+revoke all on table public.habit_rate_hits from public, anon, authenticated;
+grant select, insert, update, delete on table public.habit_rate_hits to service_role;
+
+create or replace function public.habit_rate(p_user uuid, p_bucket text, p_max int, p_window interval) returns void
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if p_user is null or p_bucket is null or p_max is null or p_window is null then return; end if;
+  -- one count-and-record per account and bucket at a time, so simultaneous requests can't all slip under the limit
+  perform pg_advisory_xact_lock(hashtextextended('habit_rate:' || p_user::text || ':' || p_bucket, 0));
+  select count(*) into n from public.habit_rate_hits h
+   where h.user_id = p_user and h.bucket = p_bucket and h.at > now() - p_window;
+  if n >= p_max then raise exception 'too many requests' using errcode = '54000'; end if;
+  insert into public.habit_rate_hits (user_id, bucket) values (p_user, p_bucket);
+end $$;
+
+-- =============================================================================================================
+-- Shared internal helpers (not callable by clients)
+-- =============================================================================================================
+
+-- (the staging build's old helper; access is habit_access_ok_id now)
+drop function if exists public.habit_is_tester_id(uuid);
+
+-- the current session user, who must have access to Habits now
+create or replace function public.habit_require_user() returns uuid
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := auth.uid();
+begin
+  if u is null then raise exception 'not signed in' using errcode = '28000'; end if;
+  if not public.habit_access_ok_id(u) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  return u;
+end $$;
+
+-- (one release) the old name of habit_require_user()
+create or replace function public.habit_require_tester() returns uuid
+language sql stable security definer set search_path = public as $$
+  select public.habit_require_user()
+$$;
+
+create or replace function public.habit_today_for(p_user uuid) returns date
+language plpgsql stable security definer set search_path = public as $$
+declare tz text;
+begin
+  select time_zone into tz from public.habit_settings where user_id = p_user;
+  if tz is null then raise exception 'time zone not set' using errcode = '22023'; end if;
+  return (now() at time zone tz)::date;
+end $$;
+
+-- The latest local date that may be logged (and earn XP): today in the account's zone, but for 26 hours after a time
+-- zone change no later than today in the zone it left (prev_time_zone, the earliest clock through a chain of changes).
+create or replace function public.habit_log_max_for(p_user uuid) returns date
+language plpgsql stable security definer set search_path = public as $$
+declare s public.habit_settings; t date;
+begin
+  select * into s from public.habit_settings where user_id = p_user;
+  if s.user_id is null then raise exception 'time zone not set' using errcode = '22023'; end if;
+  t := (now() at time zone s.time_zone)::date;
+  if s.prev_time_zone is not null and s.tz_changed_at > now() - interval '26 hours' then
+    t := least(t, (now() at time zone s.prev_time_zone)::date);
+  end if;
+  return t;
+end $$;
+
+create or replace function public.habit_revision_at(p_habit uuid, p_date date) returns public.habit_revisions
+language sql stable security definer set search_path = public as $$
+  select r.* from public.habit_revisions r
+   where r.habit_id = p_habit and r.effective_from <= p_date
+   order by r.effective_from desc limit 1
+$$;
+
+-- an owned habit, locked, that the session user may change
+create or replace function public.habit_owned(p_user uuid, p_habit uuid) returns public.habits
+language plpgsql security definer set search_path = public as $$
+declare h public.habits;
+begin
+  select * into h from public.habits where id = p_habit and user_id = p_user for update;
+  if not found then raise exception 'habit not found' using errcode = 'P0002'; end if;
+  return h;
+end $$;
+
+-- A date that may be logged: not after p_today (the latest date that may be logged, habit_log_max_for), not before the
+-- habit began, not after it was archived, not more than 400 days back. p_zone_today is today in the account's current
+-- zone: a date already open there but above p_today (right after a time zone change) gets its own message.
+drop function if exists public.habit_check_log_date(public.habits, date, date);
+create or replace function public.habit_check_log_date(h public.habits, p_date date, p_today date, p_zone_today date default null) returns void
+language plpgsql stable as $$
+begin
+  if p_date is not null and p_date > p_today and p_zone_today is not null and p_date <= p_zone_today then
+    raise exception 'time zone changed recently: date not open yet' using errcode = '22023';
+  end if;
+  if p_date is null or p_date > p_today then raise exception 'future dates can''t be logged yet' using errcode = '22023'; end if;
+  if p_date < h.start_date then raise exception 'before this habit started' using errcode = '22023'; end if;
+  if h.archived_on is not null and p_date >= h.archived_on then raise exception 'habit is archived' using errcode = '22023'; end if;
+  if p_date < p_today - 400 then raise exception 'too far back' using errcode = '22023'; end if;
+end $$;
+
+create or replace function public.habit_entry_json(p_habit uuid, p_date date) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(
+    (select jsonb_build_object('habit_id', e.habit_id, 'local_date', e.local_date, 'value', e.value, 'skipped', e.skipped, 'version', e.version)
+       from public.habit_entries e where e.habit_id = p_habit and e.local_date = p_date),
+    jsonb_build_object('habit_id', p_habit, 'local_date', p_date, 'value', 0, 'skipped', false, 'version', 0))
+$$;
+
+-- =============================================================================================================
+-- Client functions (signed-in accounts Habits is open to)
+-- =============================================================================================================
+
+-- What the page asks first. Never raises: a signed-out visitor, or an account Habits isn't open to, learns only that
+-- it has no access (and the mode, which habit_status tells anyone). 'tester' is the old name of 'access' (one release).
+-- log_max is the latest local date that may be logged (habit_log_max_for: today, or earlier for 26 hours after a time
+-- zone change), tz_locked_until when the time zone may change again (null when it may change now).
+create or replace function public.habit_me() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := auth.uid(); s public.habit_settings; c public.habit_config; ok boolean; today date;
+begin
+  select * into c from public.habit_config;
+  if u is null then
+    return jsonb_build_object('signed_in', false, 'access', false, 'tester', false, 'mode', coalesce(c.mode, 'off'));
+  end if;
+  ok := public.habit_access_ok_id(u);
+  if not ok then
+    return jsonb_build_object('signed_in', true, 'access', false, 'tester', false, 'mode', coalesce(c.mode, 'off'));
+  end if;
+  select * into s from public.habit_settings where user_id = u;
+  today := case when s.user_id is null then null else (now() at time zone s.time_zone)::date end;
+  return jsonb_build_object('signed_in', true, 'access', true, 'tester', true, 'mode', c.mode,
+    'push_enabled', coalesce(c.push_enabled, false),
+    'rewards_enabled', exists (select 1 from pg_trigger where tgname = 'weight_log_xp' and not tgisinternal),
+    'settings', case when s.user_id is null then null else jsonb_build_object(
+      'time_zone', s.time_zone, 'reminders_paused', s.reminders_paused, 'show_names', s.show_names) end,
+    'today', today,
+    'log_max', case when s.user_id is null then null else public.habit_log_max_for(u) end,
+    'tz_locked_until', case when s.tz_changed_at > now() - interval '12 hours' then s.tz_changed_at + interval '12 hours' end);
+end $$;
+
+-- Save the account's settings. The first save sets the time zone freely. After that a time zone change waits 12 hours
+-- after the previous one ('time zone changed recently'), and for 26 hours after a change the dates that may be logged stop
+-- at today in the zone with the earliest clock among the zones involved (prev_time_zone; habit_log_max_for), so a chain
+-- of changes can never open a date early.
+create or replace function public.habit_save_settings(p_time_zone text, p_show_names boolean default null, p_reminders_paused boolean default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); s public.habit_settings; ceiling text;
+begin
+  if not public.habit_valid_tz(p_time_zone) then raise exception 'invalid time zone' using errcode = '22023'; end if;
+  insert into public.habit_settings (user_id, time_zone, show_names, reminders_paused)
+  values (u, p_time_zone, coalesce(p_show_names, false), coalesce(p_reminders_paused, false))
+  on conflict (user_id) do nothing;
+  if found then return public.habit_me(); end if;                -- the first save
+  select * into s from public.habit_settings where user_id = u for update;
+  if s.time_zone is distinct from p_time_zone then
+    if s.tz_changed_at > now() - interval '12 hours' then
+      raise exception 'time zone changed recently' using errcode = '22023';
+    end if;
+    -- the zone whose date caps logging: while a cap is still on, whichever of it and the zone being left has the
+    -- earlier wall clock now (a tie keeps the current cap); otherwise the zone being left
+    if s.prev_time_zone is not null and s.tz_changed_at > now() - interval '26 hours' then
+      ceiling := case when (now() at time zone s.time_zone) < (now() at time zone s.prev_time_zone) then s.time_zone else s.prev_time_zone end;
+    else
+      ceiling := s.time_zone;
+    end if;
+    update public.habit_settings set time_zone = p_time_zone, prev_time_zone = ceiling, tz_changed_at = now() where user_id = u;
+  end if;
+  update public.habit_settings set
+    show_names = coalesce(p_show_names, show_names),
+    reminders_paused = coalesce(p_reminders_paused, reminders_paused),
+    updated_at = now()
+  where user_id = u;
+  return public.habit_me();
+end $$;
+
+-- p: {name, template, icon, color, kind, unit, target, quick_add, cadence, days, reminder_enabled,
+--     reminder_time "HH:MM", reminder_days, request_id}
+create or replace function public.habit_create(p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  today date := public.habit_today_for(u);
+  rid uuid := nullif(p->>'request_id', '')::uuid;
+  prior jsonb; h public.habits; target int; days int; cadence text := p->>'cadence';
+begin
+  if rid is not null then
+    select result into prior from public.habit_receipts where request_id = rid and user_id = u;
+    if found then return prior; end if;
+  end if;
+  perform public.habit_rate(u, 'create', 50, '1 day');
+  if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
+    raise exception 'too many habits' using errcode = '54000';
+  end if;
+  -- archived habits count too: at most 100 habits per account in all
+  if (select count(*) from public.habits where user_id = u) >= 100 then
+    raise exception 'too many habits in total' using errcode = '54000';
+  end if;
+  target := coalesce((p->>'target')::int, 1);
+  days := case when cadence = 'weekly' then 127 else coalesce((p->>'days')::int, 127) end;
+  if cadence = 'weekly' and target not between 1 and 7 then raise exception 'weekly target must be 1-7' using errcode = '22023'; end if;
+  if (p->>'kind') = 'binary' and cadence = 'daily' then target := 1; end if;
+
+  insert into public.habits (user_id, name, template, icon, color, kind, unit, quick_add, cadence, start_date,
+    reminder_enabled, reminder_time, reminder_days, sort_order)
+  values (u, btrim(p->>'name'), nullif(p->>'template', ''), coalesce(nullif(p->>'icon', ''), 'check'),
+    coalesce(nullif(p->>'color', ''), 'lavender'), p->>'kind',
+    case when p->>'kind' = 'amount' then btrim(p->>'unit') end,
+    case when p->>'kind' = 'amount' then (p->>'quick_add')::int end,
+    cadence, today,
+    coalesce((p->>'reminder_enabled')::boolean, false), nullif(p->>'reminder_time', '')::time,
+    case when cadence = 'weekly' then coalesce((p->>'reminder_days')::int, 127) end,
+    coalesce((select max(sort_order) + 1 from public.habits where user_id = u), 0))
+  returning * into h;
+  insert into public.habit_revisions (habit_id, user_id, effective_from, target, days)
+  values (h.id, u, case when cadence = 'weekly' then least(today, public.habit_week_start(today)) else today end, target, days);
+
+  prior := jsonb_build_object('id', h.id, 'start_date', h.start_date);
+  if rid is not null then insert into public.habit_receipts (request_id, user_id, result) values (rid, u, prior); end if;
+  return prior;
+end $$;
+
+-- Change a habit. Name, look, unit, quick add and reminder settings apply now. Target and schedule apply from
+-- the next local day (daily) or the next Monday (weekly); the earlier history keeps what it had.
+create or replace function public.habit_update(p_habit uuid, p jsonb, p_expected_version int default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  today date := public.habit_today_for(u);
+  h public.habits := public.habit_owned(u, p_habit);
+  cur public.habit_revisions; eff date; new_target int; new_days int;
+begin
+  if p_expected_version is not null and h.version <> p_expected_version then
+    raise exception 'habit changed elsewhere; reload' using errcode = '40001';
+  end if;
+  if h.archived_at is not null then raise exception 'habit is archived' using errcode = '22023'; end if;
+
+  update public.habits set
+    name = coalesce(btrim(p->>'name'), name),
+    icon = coalesce(nullif(p->>'icon', ''), icon),
+    color = coalesce(nullif(p->>'color', ''), color),
+    unit = case when kind = 'amount' then coalesce(btrim(p->>'unit'), unit) end,
+    quick_add = case when kind = 'amount' then coalesce((p->>'quick_add')::int, quick_add) end,
+    reminder_enabled = coalesce((p->>'reminder_enabled')::boolean, reminder_enabled),
+    reminder_time = case when p ? 'reminder_time' then nullif(p->>'reminder_time', '')::time else reminder_time end,
+    reminder_days = case when cadence = 'weekly' then coalesce((p->>'reminder_days')::int, reminder_days) end,
+    reminder_paused = coalesce((p->>'reminder_paused')::boolean, reminder_paused),
+    version = version + 1, updated_at = now()
+  where id = h.id;
+
+  if p ? 'target' or p ? 'days' then
+    eff := case when h.cadence = 'weekly' then public.habit_week_start(today) + 7 else today + 1 end;
+    cur := public.habit_revision_at(h.id, eff);
+    new_target := coalesce((p->>'target')::int, cur.target);
+    new_days := case when h.cadence = 'weekly' then 127 else coalesce((p->>'days')::int, cur.days) end;
+    if h.kind = 'binary' and h.cadence = 'daily' then new_target := 1; end if;
+    if h.cadence = 'weekly' and new_target not between 1 and 7 then raise exception 'weekly target must be 1-7' using errcode = '22023'; end if;
+    if new_target <> cur.target or new_days <> cur.days then
+      delete from public.habit_revisions where habit_id = h.id and effective_from > eff;
+      insert into public.habit_revisions (habit_id, user_id, effective_from, target, days)
+      values (h.id, u, eff, new_target, new_days)
+      on conflict (habit_id, effective_from) do update set target = excluded.target, days = excluded.days, created_at = now();
+    end if;
+  end if;
+  return jsonb_build_object('id', h.id, 'version', h.version + 1);
+end $$;
+
+-- Archive: stops reminders now and tracking from tomorrow; history stays.
+create or replace function public.habit_archive(p_habit uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); h public.habits := public.habit_owned(u, p_habit); today date := public.habit_today_for(u);
+begin
+  update public.habits set archived_at = coalesce(archived_at, now()), archived_on = coalesce(archived_on, today + 1),
+    reminder_enabled = false, version = version + 1, updated_at = now() where id = h.id;
+  return jsonb_build_object('id', h.id, 'archived_on', coalesce(h.archived_on, today + 1));
+end $$;
+
+-- Delete a habit and all of its history (revisions, check-ins, paused weeks, reminders and the XP it earned). The dates
+-- it earned XP on, and the weeks it was the weekly goal for, are read first (its awards go with it), then each is
+-- recalculated: another habit done that day can take the freed slot, and a week whose goal it was picks a goal again.
+-- (A habit's own rows removed with it recalculate nothing by themselves: see the XP triggers in 20261220000700_habits_xp.sql.)
+create or replace function public.habit_delete(p_habit uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); h public.habits; dts date[]; wks date[]; d date;
+begin
+  perform public.habit_xp_lock(u);
+  h := public.habit_owned(u, p_habit);
+  select coalesce(array_agg(distinct local_date), '{}') into dts from public.habit_xp_awards where habit_id = h.id;
+  select coalesce(array_agg(week_start), '{}') into wks from public.habit_xp_weeks where user_id = u and goal_habit = h.id;
+  delete from public.habit_xp_weeks where user_id = u and goal_habit = h.id;
+  delete from public.habits where id = h.id;
+  foreach d in array dts loop perform public.habit_xp_sync(u, d); end loop;
+  foreach d in array wks loop perform public.habit_xp_sync(u, d); end loop;
+  return jsonb_build_object('id', h.id, 'deleted', true, 'xp', public.habit_xp_state_for(u));
+end $$;
+
+-- Undo an archive, on the day it was made only (archived_on is still tomorrow, so no day was ever left untracked).
+-- Reminders stay off. An older archive can't be undone: start the habit again as a new one (habit_create).
+create or replace function public.habit_unarchive(p_habit uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); h public.habits; today date;
+begin
+  perform public.habit_xp_lock(u);
+  h := public.habit_owned(u, p_habit);
+  today := public.habit_today_for(u);
+  if h.archived_at is null and h.archived_on is null then            -- not archived (a repeated Undo): nothing to do
+    return jsonb_build_object('id', h.id, 'archived_on', null, 'version', h.version, 'xp', public.habit_xp_state_for(u));
+  end if;
+  if h.archived_on is distinct from today + 1 then raise exception 'can only undo today' using errcode = '22023'; end if;
+  if (select count(*) from public.habits where user_id = u and archived_at is null) >= 30 then
+    raise exception 'too many habits' using errcode = '54000';
+  end if;
+  update public.habits set archived_at = null, archived_on = null, reminder_enabled = false,
+    version = version + 1, updated_at = now() where id = h.id;
+  perform public.habit_xp_sync(u, today);
+  return jsonb_build_object('id', h.id, 'archived_on', null, 'version', h.version + 1, 'xp', public.habit_xp_state_for(u));
+end $$;
+
+-- ---------- lifetime stats: what Progress shows for the history before the window the page loads ----------
+-- The group each built-in habit belongs to (logic.js TEMPLATES, including the Mobility focus options). Generated from
+-- logic.js; tests/habits/db.test.js checks it equals tests/habits/fixtures/template-groups.json, which
+-- tests/habits/logic.test.js checks against TEMPLATES. Custom and unknown templates have no group.
+create or replace function public.habit_template_groups() returns table (template text, grp text)
+language sql immutable set search_path = '' as $$
+  values ('steps', 'Move'), ('train', 'Move'), ('cardio', 'Move'), ('mobility', 'Move'), ('mobility_hips', 'Move'),
+    ('mobility_upper_back', 'Move'), ('mobility_shoulders', 'Move'), ('mobility_ankles', 'Move'), ('mobility_full', 'Move'),
+    ('calorie_target', 'Fuel'), ('protein_goal', 'Fuel'), ('fiber', 'Fuel'), ('water', 'Fuel'), ('fruit_veg', 'Fuel'),
+    ('creatine', 'Fuel'), ('meal_prep', 'Fuel'), ('read', 'Focus'), ('meditate', 'Focus'), ('journal', 'Focus'),
+    ('screen_time', 'Focus'), ('weigh_in', 'Focus'), ('measure', 'Focus'), ('skill', 'Focus')
+$$;
+create or replace function public.habit_template_group(p_template text) returns text
+language sql immutable set search_path = '' as $$
+  select g.grp from public.habit_template_groups() g where g.template = p_template
+$$;
+
+-- The page's Progress rules (player() in assets/js/habits/app.js; logic.js lifetimeStats) over the days before p_before
+-- (daily habits) and the weeks starting before it (weekly goals), with p_today as today. p_before is a Monday, so no
+-- day or week is split between this part and the window the page counts itself.
+--   checks: daily habits done + weekly sessions; perfect_days: days with 2+ daily habits due and all done;
+--   week_met: a closed weekly goal week met; rounded_week: a week with a Move, a Fuel and a Focus habit all done.
+create or replace function public.habit_lifetime_stats_for(p_user uuid, p_before date, p_today date) returns jsonb
+language sql stable security definer set search_path = public as $$
+  with
+  dd as (                                    -- daily habits: each day from the start, before p_before, up to today
+    select h.id, h.template, g.d::date as d, h.start_date
+      from public.habits h
+      cross join lateral generate_series(h.start_date, least(p_before - 1, p_today, coalesce(h.archived_on - 1, p_today)), interval '1 day') g(d)
+     where h.user_id = p_user and h.cadence = 'daily'),
+  ds as (
+    select dd.id, dd.template, dd.d,
+           case when r.target is null or (r.days & public.habit_day_bit(dd.d)) = 0 then null      -- inactive or off
+                when coalesce(e.value, 0) >= r.target then 'done'
+                when coalesce(e.skipped, false) then 'skipped'
+                when dd.d = p_today then 'pending'
+                else 'open' end as st
+      from dd
+      left join lateral (select x.target, x.days from public.habit_revisions x
+                          where x.habit_id = dd.id and x.effective_from <= dd.d order by x.effective_from desc limit 1) r on true
+      left join public.habit_entries e on e.habit_id = dd.id and e.local_date = dd.d),
+  ww as (                                    -- weekly goals: each week from the start week, starting before p_before
+    select h.id, h.template, h.start_date, h.archived_on, g.ws::date as ws
+      from public.habits h
+      cross join lateral generate_series(public.habit_week_start(h.start_date), least(p_before - 1, p_today), interval '7 days') g(ws)
+     where h.user_id = p_user and h.cadence = 'weekly' and (h.archived_on is null or g.ws::date < h.archived_on)),
+  wk as (
+    select ww.id, ww.template, ww.ws,
+           (select count(*) from public.habit_entries e
+             where e.habit_id = ww.id and e.local_date between ww.ws and ww.ws + 6 and e.value >= 1
+               and e.local_date >= ww.start_date and (ww.archived_on is null or e.local_date < ww.archived_on)
+               and e.local_date <= p_today)::int as sessions,
+           p_today > ww.ws + 6
+             and not exists (select 1 from public.habit_week_pauses p where p.habit_id = ww.id and p.week_start = ww.ws)
+             and ww.start_date <= ww.ws
+             and (select count(*) from public.habit_entries e
+                   where e.habit_id = ww.id and e.local_date between ww.ws and ww.ws + 6 and e.value >= 1
+                     and e.local_date >= ww.start_date and (ww.archived_on is null or e.local_date < ww.archived_on))
+                 >= coalesce((public.habit_revision_at(ww.id, ww.ws)).target, (public.habit_revision_at(ww.id, ww.start_date)).target, 1) as met
+      from ww),
+  marks as (                                 -- (week, group) pairs with something done
+    select public.habit_week_start(d) as ws, coalesce(public.habit_template_group(template), 'Other') as grp from ds where st = 'done'
+    union
+    select ws, coalesce(public.habit_template_group(template), 'Other') from wk where sessions > 0)
+  select jsonb_build_object(
+    'before', p_before,
+    'checks', (select count(*) from ds where st = 'done') + (select coalesce(sum(sessions), 0) from wk),
+    'perfect_days', (select count(*) from (select d from ds where st in ('done', 'open', 'pending') group by d
+                                             having count(*) >= 2 and bool_and(st = 'done')) p),
+    'week_met', exists (select 1 from wk where met),
+    'rounded_week', exists (select 1 from marks group by ws having count(*) filter (where grp in ('Move', 'Fuel', 'Focus')) = 3))
+$$;
+
+-- The signed-in account's lifetime stats before p_before (a Monday; the page passes the first day of its loaded window).
+create or replace function public.habit_lifetime_stats(p_before date) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.habit_require_user();
+begin
+  if p_before is null or extract(isodow from p_before) <> 1 then
+    raise exception 'lifetime stats start on a Monday' using errcode = '22023';
+  end if;
+  return public.habit_lifetime_stats_for(u, p_before, public.habit_today_for(u));
+end $$;
+
+-- Binary and weekly habits: set the desired state explicitly (never a blind toggle). A stale version only
+-- conflicts if the stored value differs from what was asked for.
+create or replace function public.habit_set_done(p_habit uuid, p_date date, p_done boolean, p_expected_version int default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  h public.habits := public.habit_owned(u, p_habit);
+  e public.habit_entries; want int := case when p_done then 1 else 0 end;
+begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
+  if h.kind <> 'binary' then raise exception 'use amounts for this habit' using errcode = '22023'; end if;
+  -- Unchecking only lowers an entry, so it isn't held to the upper date bound: after a move to a zone further west, a
+  -- check-in dated the old zone's today is "tomorrow" here and must still be undoable (and its XP taken back). The
+  -- lower bounds (start, archive, 400 days) still apply; checking off is held to log_max as before.
+  perform public.habit_check_log_date(h, p_date,
+    case when not p_done then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
+  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
+  if found then
+    if e.value = want then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
+    if p_expected_version is not null and e.version <> p_expected_version then
+      return public.habit_entry_json(h.id, p_date) || '{"conflict": true}';
+    end if;
+    update public.habit_entries set value = want, skipped = case when p_done then false else skipped end,
+      version = version + 1, updated_at = now() where habit_id = h.id and local_date = p_date;
+  elsif p_done then
+    insert into public.habit_entries (habit_id, user_id, local_date, value) values (h.id, u, p_date, 1);
+  end if;
+  return public.habit_entry_json(h.id, p_date) || '{"changed": true}';
+end $$;
+
+-- Amount habits: add (quick add). The request id makes a retried request count once.
+create or replace function public.habit_add_amount(p_habit uuid, p_date date, p_delta int, p_request uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  prior jsonb; h public.habits; res jsonb;
+begin
+  if p_request is null then raise exception 'request id required' using errcode = '22023'; end if;
+  h := public.habit_owned(u, p_habit);                -- row lock: requests for one habit run one at a time
+  select result into prior from public.habit_receipts where request_id = p_request and user_id = u;
+  if found then return prior || '{"replayed": true}'; end if;
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
+  if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
+  if p_delta is null or p_delta = 0 or abs(p_delta) > 100000 then raise exception 'invalid amount' using errcode = '22023'; end if;
+  -- a negative amount on an existing entry only lowers it: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when p_delta < 0 and exists (select 1 from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
+  insert into public.habit_entries as e (habit_id, user_id, local_date, value)
+  values (h.id, u, p_date, greatest(0, p_delta))
+  on conflict (habit_id, local_date) do update
+    set value = least(1000000, greatest(0, e.value + p_delta)), version = e.version + 1, updated_at = now();
+  res := public.habit_entry_json(h.id, p_date);
+  begin
+    insert into public.habit_receipts (request_id, user_id, result) values (p_request, u, res);
+  exception when unique_violation then
+    -- the same request raced itself: undo this second application and report the first
+    update public.habit_entries set value = greatest(0, value - p_delta), version = version + 1 where habit_id = h.id and local_date = p_date;
+    select result into prior from public.habit_receipts where request_id = p_request;
+    return prior || '{"replayed": true}';
+  end;
+  return res;
+end $$;
+
+-- Amount habits: set an exact amount (editing a mistake).
+create or replace function public.habit_set_amount(p_habit uuid, p_date date, p_value int, p_expected_version int default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  h public.habits := public.habit_owned(u, p_habit);
+  e public.habit_entries;
+begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
+  if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
+  if p_value is null or p_value < 0 or p_value > 1000000 then raise exception 'invalid amount' using errcode = '22023'; end if;
+  -- a smaller value only lowers an entry: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when p_value < coalesce((select x.value from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date), 0)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
+  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
+  if found then
+    if e.value = p_value then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
+    if p_expected_version is not null and e.version <> p_expected_version then
+      return public.habit_entry_json(h.id, p_date) || '{"conflict": true}';
+    end if;
+    update public.habit_entries set value = p_value, version = version + 1, updated_at = now() where habit_id = h.id and local_date = p_date;
+  else
+    insert into public.habit_entries (habit_id, user_id, local_date, value) values (h.id, u, p_date, p_value);
+  end if;
+  return public.habit_entry_json(h.id, p_date) || '{"changed": true}';
+end $$;
+
+-- Daily habits: skip a day (today or a past day). Excused, not completed; no reminder.
+create or replace function public.habit_set_skip(p_habit uuid, p_date date, p_skip boolean) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  h public.habits := public.habit_owned(u, p_habit);
+  r public.habit_revisions; e public.habit_entries;
+begin
+  perform public.habit_rate(u, 'writes', 200, '1 minute');
+  if h.cadence <> 'daily' then raise exception 'weekly goals use Pause this week' using errcode = '22023'; end if;
+  -- un-skipping an existing entry only lowers it: not held to the upper date bound (see habit_set_done)
+  perform public.habit_check_log_date(h, p_date,
+    case when not p_skip and exists (select 1 from public.habit_entries x where x.habit_id = h.id and x.local_date = p_date)
+         then greatest(public.habit_log_max_for(u), p_date) else public.habit_log_max_for(u) end,
+    public.habit_today_for(u));
+  r := public.habit_revision_at(h.id, p_date);
+  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
+  if p_skip and found and e.value >= r.target then raise exception 'already complete; undo it first' using errcode = '22023'; end if;
+  insert into public.habit_entries as x (habit_id, user_id, local_date, skipped) values (h.id, u, p_date, p_skip)
+  on conflict (habit_id, local_date) do update set skipped = p_skip, version = x.version + 1, updated_at = now()
+    where x.skipped is distinct from p_skip;
+  return public.habit_entry_json(h.id, p_date);
+end $$;
+
+-- Weekly goals: pause (or un-pause) a week; the week is left out of the success rate and gets no reminders.
+create or replace function public.habit_set_week_pause(p_habit uuid, p_week_start date, p_paused boolean) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  u uuid := public.habit_require_user();
+  h public.habits := public.habit_owned(u, p_habit);
+  today date := public.habit_today_for(u);
+begin
+  if h.cadence <> 'weekly' then raise exception 'only weekly goals can pause a week' using errcode = '22023'; end if;
+  if extract(isodow from p_week_start) <> 1 then raise exception 'weeks start on Monday' using errcode = '22023'; end if;
+  if p_week_start > public.habit_week_start(today) then raise exception 'future weeks can''t be paused yet' using errcode = '22023'; end if;
+  if p_week_start < public.habit_week_start(h.start_date) then raise exception 'before this habit started' using errcode = '22023'; end if;
+  if p_paused then
+    insert into public.habit_week_pauses (habit_id, user_id, week_start) values (h.id, u, p_week_start) on conflict do nothing;
+  else
+    delete from public.habit_week_pauses where habit_id = h.id and week_start = p_week_start;
+  end if;
+  return jsonb_build_object('habit_id', h.id, 'week_start', p_week_start, 'paused', p_paused);
+end $$;
+
+-- Is this installation connected? Compares a hash of the browser's live subscription, so the endpoint itself
+-- never has to come back to the page.
+create or replace function public.habit_device_status(p_installation uuid, p_endpoint_hash text default null) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.habit_require_user(); d public.habit_devices; others int;
+begin
+  select * into d from public.habit_devices where user_id = u and installation_id = p_installation;
+  select count(*) into others from public.habit_devices where user_id = u and enabled and installation_id is distinct from p_installation;
+  return jsonb_build_object(
+    'here', case when d.id is null then 'none'
+                 when not d.enabled then 'disabled'
+                 when p_endpoint_hash is not null and d.endpoint_hash <> p_endpoint_hash then 'mismatch'
+                 else 'connected' end,
+    'disabled_reason', d.disabled_reason,
+    'elsewhere', others);
+end $$;
+
+-- =============================================================================================================
+-- Server-only functions (service role: the Vercel functions, or an administrator in the SQL editor)
+-- =============================================================================================================
+
+-- Save this installation's subscription for an account Habits is open to, while push is on (habit_config.push_enabled;
+-- off: 'push disabled'). The newest owner of an endpoint wins, so a browser that switches accounts stops receiving the
+-- previous account's reminders.
+create or replace function public.habit_device_register(p_user uuid, p_installation uuid, p_endpoint text,
+  p_p256dh text, p_auth text, p_label text default null) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare d public.habit_devices; h text := encode(digest(p_endpoint, 'sha256'), 'hex');
+begin
+  if not public.habit_access_ok_id(p_user) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then raise exception 'push disabled' using errcode = '42501'; end if;
+  perform public.habit_rate(p_user, 'device', 10, '1 hour');
+  delete from public.habit_devices where endpoint = p_endpoint and (user_id <> p_user or installation_id <> p_installation);
+  delete from public.habit_devices where installation_id = p_installation and user_id <> p_user;
+  insert into public.habit_devices as x (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret, label)
+  values (p_user, p_installation, p_endpoint, h, p_p256dh, p_auth, left(p_label, 60))
+  on conflict (user_id, installation_id) do update set endpoint = excluded.endpoint, endpoint_hash = excluded.endpoint_hash,
+    p256dh = excluded.p256dh, auth_secret = excluded.auth_secret, label = excluded.label,
+    enabled = true, disabled_reason = null, failures = 0, updated_at = now()
+  returning * into d;
+  -- at most 10 devices per account: drop the oldest
+  delete from public.habit_devices where id in (
+    select id from public.habit_devices where user_id = p_user order by updated_at desc offset 10);
+  return jsonb_build_object('device_id', d.id, 'endpoint_hash', h);
+end $$;
+
+-- Turn this installation off (Turn off on this device), or forget it entirely (sign-out / account switch).
+create or replace function public.habit_device_remove(p_user uuid, p_installation uuid, p_forget boolean default false) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if p_forget then
+    delete from public.habit_devices where installation_id = p_installation and user_id = p_user;
+  else
+    update public.habit_devices set enabled = false, disabled_reason = 'turned_off', updated_at = now()
+     where installation_id = p_installation and user_id = p_user;
+  end if;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- Why a reminder should NOT go out now (null = send it). Checked again right before every send.
+create or replace function public.habit_reminder_block(p_habit uuid, p_date date, p_device uuid) returns text
+language plpgsql stable security definer set search_path = public as $$
+declare
+  h public.habits; s public.habit_settings; dv public.habit_devices; r public.habit_revisions;
+  e public.habit_entries; wk date; sessions int;
+begin
+  select * into h from public.habits where id = p_habit;
+  if not found then return 'gone'; end if;
+  if not public.habit_access_ok_id(h.user_id) then return 'not_tester'; end if;
+  if h.archived_at is not null or p_date < h.start_date or (h.archived_on is not null and p_date >= h.archived_on) then return 'inactive'; end if;
+  if not h.reminder_enabled or h.reminder_time is null then return 'reminder_off'; end if;
+  if h.reminder_paused then return 'habit_paused'; end if;
+  select * into s from public.habit_settings where user_id = h.user_id;
+  if not found then return 'no_settings'; end if;
+  if s.reminders_paused then return 'all_paused'; end if;
+  select * into dv from public.habit_devices where id = p_device;
+  if not found or not dv.enabled or dv.user_id <> h.user_id then return 'device_off'; end if;
+  r := public.habit_revision_at(h.id, p_date);
+  if r.habit_id is null then return 'unscheduled'; end if;
+  select * into e from public.habit_entries where habit_id = h.id and local_date = p_date;
+  if h.cadence = 'daily' then
+    if (r.days & public.habit_day_bit(p_date)) = 0 then return 'unscheduled'; end if;
+    if e.skipped then return 'skipped'; end if;
+    if coalesce(e.value, 0) >= r.target then return 'done'; end if;
+  else
+    if (h.reminder_days & public.habit_day_bit(p_date)) = 0 then return 'unscheduled'; end if;
+    wk := public.habit_week_start(p_date);
+    if exists (select 1 from public.habit_week_pauses where habit_id = h.id and week_start = wk) then return 'week_paused'; end if;
+    if coalesce(e.value, 0) >= 1 then return 'logged_today'; end if;
+    select count(*) into sessions from public.habit_entries
+     where habit_id = h.id and local_date between wk and wk + 6 and value >= 1;
+    if sessions >= r.target then return 'goal_met'; end if;
+  end if;
+  return null;
+end $$;
+
+-- The scheduler: queue reminders that are due now, expire late ones, then claim a bounded batch with a lease. While push
+-- is off (habit_config.push_enabled) it queues and claims nothing, whatever reminder settings and devices are stored.
+-- Overlapping runs are safe: the unique constraint stops double queuing and SKIP LOCKED stops double claiming.
+-- A worker that dies mid-batch leaves claimed rows whose lease runs out; they are claimed again (a send that
+-- had already gone out can then repeat once, so delivery is at-least-once within the 30-minute window).
+create or replace function public.habit_dispatch_claim(p_now timestamptz default now(), p_limit int default 50, p_lease_seconds int default 120)
+returns table (dispatch_id bigint, kind text, endpoint text, p256dh text, auth_secret text, title text, body text, url text, tag text, ttl int)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+declare x record; why text; h public.habits; s public.habit_settings;
+begin
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then return; end if;
+  -- 1. queue what is due: one row per habit, local date and enabled device (tests excluded)
+  insert into public.habit_dispatch (kind, user_id, habit_id, device_id, local_date, due_at, expires_at)
+  select 'reminder', hb.user_id, hb.id, dv.id, q.d, q.due,
+         least(q.due + interval '30 minutes', public.habit_local_to_utc((q.d + 1)::timestamp, st.time_zone))
+    from public.habits hb
+    join public.habit_settings st on st.user_id = hb.user_id
+    join public.habit_devices dv on dv.user_id = hb.user_id and dv.enabled
+    cross join lateral (select (p_now at time zone st.time_zone)::date as d) dd
+    cross join lateral (select dd.d, public.habit_local_to_utc(dd.d + hb.reminder_time, st.time_zone) as due) q
+   where hb.reminder_enabled and hb.archived_at is null and hb.reminder_time is not null
+     and public.habit_access_ok_id(hb.user_id)
+     and hb.start_date <= q.d
+     and q.due <= p_now
+     and p_now < least(q.due + interval '30 minutes', public.habit_local_to_utc((q.d + 1)::timestamp, st.time_zone))
+     and (case when hb.cadence = 'weekly' then hb.reminder_days
+               else (public.habit_revision_at(hb.id, q.d)).days end & public.habit_day_bit(q.d)) <> 0
+  on conflict on constraint habit_dispatch_once do nothing;
+
+  -- 2. too late: more than 30 minutes, or the local day ended
+  update public.habit_dispatch set status = 'expired', lease_until = null, updated_at = now()
+   where status in ('pending', 'claimed') and expires_at <= p_now and (status = 'pending' or lease_until < p_now);
+
+  -- 3. claim, re-checking every condition right before the send
+  for x in
+    select d.* from public.habit_dispatch d
+     where d.due_at <= p_now and d.expires_at > p_now
+       and (d.status = 'pending' or (d.status = 'claimed' and d.lease_until < p_now))
+     order by d.due_at
+     limit greatest(1, least(p_limit, 500))
+     for update skip locked
+  loop
+    if x.kind = 'test' then
+      why := case when not public.habit_access_ok_id(x.user_id) then 'not_tester' end;
+    else
+      why := public.habit_reminder_block(x.habit_id, x.local_date, x.device_id);
+    end if;
+    if why is not null then
+      update public.habit_dispatch set status = 'cancelled', reason = why, lease_until = null, updated_at = now() where id = x.id;
+      continue;
+    end if;
+    if x.attempts >= 3 then
+      update public.habit_dispatch set status = 'failed', reason = 'too_many_attempts', lease_until = null, updated_at = now() where id = x.id;
+      continue;
+    end if;
+    update public.habit_dispatch set status = 'claimed', attempts = attempts + 1,
+      lease_until = p_now + make_interval(secs => p_lease_seconds), updated_at = now() where id = x.id;
+    select * into h from public.habits where id = x.habit_id;
+    select * into s from public.habit_settings where user_id = x.user_id;
+    return query
+      select x.id, x.kind, dv.endpoint, dv.p256dh, dv.auth_secret,
+             coalesce((select c.push_title from public.habit_config c), 'Bodymath'),
+             case when x.kind = 'test' then 'Test notification. Reminders on this device are working.'
+                  when s.show_names then h.name
+                  else 'Your habit reminder is ready.' end,
+             case when x.kind = 'test' then '/habits/?view=reminders'
+                  else '/habits/?habit=' || x.habit_id || '&date=' || x.local_date end,
+             case when x.kind = 'test' then 'bm-test' else 'bm-' || left(x.habit_id::text, 8) || '-' || x.local_date end,
+             greatest(60, least(1800, extract(epoch from (x.expires_at - p_now))::int))
+        from public.habit_devices dv where dv.id = x.device_id;
+  end loop;
+end $$;
+
+-- Record what the push service said. 'sent' = accepted by the push service (not proof the phone showed it).
+drop function if exists public.habit_dispatch_result(bigint, text, text);
+create or replace function public.habit_dispatch_result(p_id bigint, p_outcome text, p_error text default null, p_now timestamptz default now()) returns text
+language plpgsql security definer set search_path = public as $$
+declare d public.habit_dispatch;
+begin
+  select * into d from public.habit_dispatch where id = p_id for update;
+  if not found or d.status <> 'claimed' then return 'ignored'; end if;
+  if p_outcome = 'sent' then
+    update public.habit_dispatch set status = 'sent', sent_at = now(), lease_until = null, last_error = null, updated_at = now() where id = p_id;
+    update public.habit_devices set last_success_at = now(), failures = 0 where id = d.device_id;
+  elsif p_outcome = 'gone' then                      -- 404/410: the subscription no longer exists
+    update public.habit_dispatch set status = 'failed', reason = 'subscription_gone', last_error = left(p_error, 300), lease_until = null, updated_at = now() where id = p_id;
+    update public.habit_devices set enabled = false, disabled_reason = 'subscription_expired', updated_at = now() where id = d.device_id;
+  elsif p_outcome = 'retry' and d.attempts < 3 and d.expires_at > p_now then
+    update public.habit_dispatch set status = 'pending', lease_until = null, last_error = left(p_error, 300), updated_at = now() where id = p_id;
+    update public.habit_devices set failures = failures + 1 where id = d.device_id;
+  else                                               -- permanent/configuration error, or out of retries
+    update public.habit_dispatch set status = 'failed', reason = coalesce(nullif(p_outcome, 'retry'), 'retries_exhausted'),
+      last_error = left(p_error, 300), lease_until = null, updated_at = now() where id = p_id;
+    update public.habit_devices set failures = failures + 1 where id = d.device_id;
+  end if;
+  return 'ok';
+end $$;
+
+-- A test notification for one installation, while push is on ('push disabled' otherwise): rate limited (5 per 10
+-- minutes per account), queued and claimed at once so it goes through the same sender and result handling as reminders.
+create or replace function public.habit_test_claim(p_user uuid, p_installation uuid)
+returns table (dispatch_id bigint, kind text, endpoint text, p256dh text, auth_secret text, title text, body text, url text, tag text, ttl int)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+declare dv public.habit_devices; recent int; new_id bigint;
+begin
+  if not public.habit_access_ok_id(p_user) then raise exception 'habits unavailable' using errcode = '42501'; end if;
+  if not coalesce((select c.push_enabled from public.habit_config c), false) then raise exception 'push disabled' using errcode = '42501'; end if;
+  select * into dv from public.habit_devices where user_id = p_user and installation_id = p_installation and enabled;
+  if not found then raise exception 'this device is not connected' using errcode = 'P0002'; end if;
+  select count(*) into recent from public.habit_dispatch t where t.user_id = p_user and t.kind = 'test' and t.created_at > now() - interval '10 minutes';
+  if recent >= 5 then raise exception 'too many test notifications; wait a few minutes' using errcode = '54000'; end if;
+  insert into public.habit_dispatch (kind, user_id, device_id, due_at, expires_at, status, attempts, lease_until)
+  values ('test', p_user, dv.id, now(), now() + interval '10 minutes', 'claimed', 1, now() + interval '60 seconds')
+  returning id into new_id;
+  return query select new_id, 'test'::text, dv.endpoint, dv.p256dh, dv.auth_secret, coalesce((select c.push_title from public.habit_config c), 'Bodymath'),
+    'Test notification. Reminders on this device are working.'::text, '/habits/?view=reminders'::text, 'bm-test'::text, 600;
+end $$;
+
+-- Housekeeping, run daily (supabase/ops/ops_cron_enable.sql schedules it, whether or not push is on).
+create or replace function public.habit_cleanup() returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.habit_dispatch where created_at < now() - interval '30 days';
+  delete from public.habit_receipts where created_at < now() - interval '3 days';
+  delete from public.habit_rate_hits where at < now() - interval '2 days';
+end $$;
+
+-- =============================================================================================================
+-- Function privileges (20261220000900_habits_ops.sql closes every habit_ function again at the end)
+-- =============================================================================================================
+do $$
+declare f text;
+begin
+  -- everything starts closed
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.proname like 'habit\_%' loop
+    execute format('revoke all on function %s from public, anon, authenticated', f);
+    execute format('grant execute on function %s to service_role', f);
+  end loop;
+end $$;
+
+-- signed-in clients (each one checks access itself)
+grant execute on function public.habit_status() to anon, authenticated;
+grant execute on function public.habit_access_ok() to authenticated;
+grant execute on function public.habit_am_i_tester() to authenticated;
+grant execute on function public.habit_me() to authenticated;
+grant execute on function public.habit_save_settings(text, boolean, boolean) to authenticated;
+grant execute on function public.habit_create(jsonb) to authenticated;
+grant execute on function public.habit_update(uuid, jsonb, int) to authenticated;
+grant execute on function public.habit_archive(uuid) to authenticated;
+grant execute on function public.habit_delete(uuid) to authenticated;
+grant execute on function public.habit_unarchive(uuid) to authenticated;
+grant execute on function public.habit_lifetime_stats(date) to authenticated;
+grant execute on function public.habit_set_done(uuid, date, boolean, int) to authenticated;
+grant execute on function public.habit_add_amount(uuid, date, int, uuid) to authenticated;
+grant execute on function public.habit_set_amount(uuid, date, int, int) to authenticated;
+grant execute on function public.habit_set_skip(uuid, date, boolean) to authenticated;
+grant execute on function public.habit_set_week_pause(uuid, date, boolean) to authenticated;
+grant execute on function public.habit_device_status(uuid, text) to authenticated;
+-- needed inside check constraints
+grant execute on function public.habit_valid_tz(text) to authenticated;
+
+-- last: the health-consent trigger on habits (when the consent migration is installed)
+do $$ begin if to_regprocedure('bm_private.attach_health_consent()') is not null then perform bm_private.attach_health_consent(); end if; end $$;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220000700_habits_xp.sql
+-- ============================================================================================================
+-- bodymath.io Habits, file 3 of 5: XP and levels, policy version 1. Runs after 20261220000600_habits.sql.
 -- Safe to run more than once: tables and functions are created or replaced, and the one-time cutover for
 -- existing accounts runs only the first time (when policy version 1 is first installed).
 --
@@ -2207,6 +2476,10 @@ grant execute on function public.delete_my_account() to authenticated;
 --   * Undo is a correction: a day's rewards are recalculated from what is completed (four done and one undone still
 --     leaves three: 105), and a week that drops below its target loses its 45 until it qualifies again.
 --   * Nothing for time passing, logging in, or missing a day. No XP for future dates (they can't be logged).
+--   * Back-dating earns for 7 days: a check-in earns XP on its date or up to 6 days later (dates from log_max - 6 to
+--     log_max, habit_log_max_for), and a weekly bonus is created or earned only for a week ending in that window.
+--     Undoing is never limited: unchecking a check-in of any age takes its XP back, and a week that drops below its
+--     target loses its bonus.
 --
 -- How: every change to habit_entries (and week pauses) recalculates that date and that week, in the same
 -- transaction, under a per-account advisory lock, so retries and simultaneous requests can't pay twice or get past
@@ -2214,20 +2487,8 @@ grant execute on function public.delete_my_account() to authenticated;
 -- to is stored, so a time-zone change never moves or repeats one. The client never sends an XP amount.
 --
 -- Levels (titles and thresholds) are display: they live in assets/js/habits/logic.js (LEVELS), computed from the
--- total this database returns.
-
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
+-- total this database returns. Thresholds (level 1-10): 0, 300, 1,200, 2,100, 3,000, 3,900, 4,800, 5,800, 6,900, 8,100 XP;
+-- the steps between levels never shrink (300, then 900 five times, then 1,000, 1,100, 1,200).
 
 -- ---------- the reward amounts, by policy version (a grant keeps the amount it was given with) ----------
 create table if not exists public.habit_xp_policy (
@@ -2281,12 +2542,15 @@ alter table public.habit_xp_policy enable row level security;
 alter table public.habit_xp_accounts enable row level security;
 alter table public.habit_xp_awards enable row level security;
 alter table public.habit_xp_weeks enable row level security;
-drop policy if exists "habit_xp_awards: own, testers" on public.habit_xp_awards;
-create policy "habit_xp_awards: own, testers" on public.habit_xp_awards for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
-drop policy if exists "habit_xp_weeks: own, testers" on public.habit_xp_weeks;
-create policy "habit_xp_weeks: own, testers" on public.habit_xp_weeks for select to authenticated
-  using (user_id = (select auth.uid()) and (select public.habit_am_i_tester()));
+do $$
+declare t text;
+begin
+  foreach t in array array['habit_xp_awards', 'habit_xp_weeks'] loop
+    execute format('drop policy if exists "%1$s: own, testers" on public.%1$I', t);       -- the staging build's old name
+    execute format('drop policy if exists "%1$s: own, with access" on public.%1$I', t);
+    execute format('create policy "%1$s: own, with access" on public.%1$I for select to authenticated using (user_id = (select auth.uid()) and (select public.habit_access_ok()))', t);
+  end loop;
+end $$;
 revoke all on public.habit_xp_policy, public.habit_xp_accounts, public.habit_xp_awards, public.habit_xp_weeks from anon, authenticated;
 grant select on public.habit_xp_awards, public.habit_xp_weeks to authenticated;
 
@@ -2301,7 +2565,7 @@ language sql security definer set search_path = public as $$
   select pg_advisory_xact_lock(hashtextextended('habit_xp:' || p_user::text, 0))
 $$;
 
--- (replaces 001's version: same behavior, plus the account's XP lock first)
+-- (replaces 20261220000600_habits.sql's version: same behavior, plus the account's XP lock first)
 create or replace function public.habit_owned(p_user uuid, p_habit uuid) returns public.habits
 language plpgsql security definer set search_path = public as $$
 declare h public.habits;
@@ -2348,6 +2612,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Recalculate one date's habit rewards and that week's bonus. Idempotent: the same data gives the same rewards.
+-- 'today' here is the latest date that may be logged (habit_log_max_for). Rewards no longer earned are removed for any
+-- date; free slots are filled only for dates from today - 6 to today; a week's bonus row is created, or earned, only
+-- for a week ending on or after today - 6 (losing it is always allowed).
 create or replace function public.habit_xp_sync(p_user uuid, p_date date) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -2366,13 +2633,14 @@ begin
     insert into public.habit_xp_accounts (user_id, xp_from) values (p_user, date '1900-01-01') on conflict do nothing;
     select a.xp_from into from_d from public.habit_xp_accounts a where a.user_id = p_user;
   end if;
-  begin today := public.habit_today_for(p_user); exception when others then return; end;
+  begin today := public.habit_log_max_for(p_user); exception when others then return; end;
 
-  -- 1. the day: keep rewards still earned, drop ones undone, then fill free slots in completion order
-  if p_date >= from_d and p_date <= today then
-    delete from public.habit_xp_awards a
-     where a.user_id = p_user and a.local_date = p_date
-       and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  -- 1. the day: drop rewards no longer earned (any date: an undo always takes its XP back), then fill free slots in
+  --    completion order (only within the 7-day window)
+  delete from public.habit_xp_awards a
+   where a.user_id = p_user and a.local_date = p_date
+     and a.habit_id not in (select x.habit_id from public.habit_xp_eligible(p_user, p_date) x);
+  if p_date >= from_d and p_date <= today and p_date >= today - 6 then
     select count(*) into n from public.habit_xp_awards a where a.user_id = p_user and a.local_date = p_date;
     if n < pol.daily_rewards then
       insert into public.habit_xp_awards (user_id, habit_id, local_date, xp, policy)
@@ -2390,6 +2658,7 @@ begin
   if ws + 6 >= from_d and ws <= today then
     select * into w from public.habit_xp_weeks where user_id = p_user and week_start = ws for update;
     if not found then
+      if ws + 6 < today - 6 then return; end if;     -- outside the window: no new bonus row
       goal := public.habit_xp_pick_goal(p_user, ws);
       if goal is null or public.habit_xp_sessions(goal, greatest(ws, from_d), least(ws + 6, today)) = 0 then return; end if;
       tgt := coalesce((public.habit_revision_at(goal, ws)).target,
@@ -2402,6 +2671,7 @@ begin
     if w.goal_habit is null then return; end if;
     ok := public.habit_xp_sessions(w.goal_habit, greatest(ws, from_d), least(ws + 6, today)) >= w.target
           and not exists (select 1 from public.habit_week_pauses p where p.habit_id = w.goal_habit and p.week_start = ws);
+    if ok and not w.earned and ws + 6 < today - 6 then ok := false; end if;   -- earned again only inside the window
     if ok is distinct from w.earned then
       update public.habit_xp_weeks set earned = ok, first_earned_at = case when ok then coalesce(first_earned_at, now()) else first_earned_at end
        where user_id = p_user and week_start = ws;
@@ -2492,12 +2762,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- =============================================================================================================
--- Client functions (signed-in approved testers only)
+-- Client functions (signed-in accounts Habits is open to)
 -- =============================================================================================================
 
 create or replace function public.habit_xp_state() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester();
+declare u uuid := public.habit_require_user();
 begin
   return public.habit_xp_state_for(u);
 end $$;
@@ -2506,7 +2776,7 @@ end $$;
 -- was already snapshotted keeps it).
 create or replace function public.habit_set_xp_goal(p_habit uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_tester(); h public.habits := public.habit_owned(u, p_habit);
+declare u uuid := public.habit_require_user(); h public.habits := public.habit_owned(u, p_habit);
 begin
   if h.cadence <> 'weekly' then raise exception 'only a weekly goal can earn the weekly bonus' using errcode = '22023'; end if;
   if h.archived_at is not null then raise exception 'habit is archived' using errcode = '22023'; end if;
@@ -2539,12 +2809,16 @@ end $$;
 
 
 -- ============================================================================================================
--- supabase/staging/habits/006_xp_rewards.sql
+-- supabase/migrations/20261220000800_habits_xp_rewards.sql
 -- ============================================================================================================
--- Bodymath Habits: more ways to earn XP (policy version 2). STAGING / TEST ONLY (see README). Never run on production.
--- Run after 001_habits.sql, 005_xp.sql and the main site's account tables (supabase/migrations/*.sql: profiles,
--- weight_log, saved_results) in the SAME project. Safe to run more than once: the one-time grants for existing
--- accounts happen only the first time (when policy 2 is first installed).
+-- bodymath.io Habits, file 4 of 5: more ways to earn XP (policy version 2). Runs after 20261220000700_habits_xp.sql
+-- and the main site's account tables (profiles, weight_log, saved_results; body_measurements when its migration is
+-- installed). Safe to run more than once: the one-time grants for existing accounts happen only the first time
+-- (when policy 2 is first installed).
+--
+-- Nothing is stored for an account Habits isn't open to (habit_access_ok_id, 20261220000500_habits_access.sql):
+-- every trigger on the account tables returns at once for such an account, and the one-time grants at install
+-- cover only accounts Habits is open to at that moment (on production, where the mode starts 'off': nobody).
 --
 -- New rewards, all OUTSIDE the daily habit cap (habits stay 35 each, 3 a day = 105; weekly goal 45):
 --   * Log your weight             +10 once per local date (the entry's date), whatever the weight did
@@ -2556,7 +2830,8 @@ end $$;
 --   * Each reward is a row keyed by (account, kind, period): a repeat save, an edit, a refresh, or deleting and
 --     re-creating the entry can't pay twice. Deleting an entry doesn't take its reward back (and re-creating it can't
 --     earn again).
---   * Weight and measurements only earn for an entry dated today or in the 6 days before (the account's time zone),
+--   * Weight and measurements only earn for an entry dated today or in the 6 days before (the account's time zone;
+--     'today' is the latest date Habits may log, habit_log_max_for, so a recent time zone change can't open tomorrow),
 --     so importing a history (CSV, Apple Health) doesn't pay out years of rewards.
 --   * Linked habits ("Log my weight", "Take body measurements"): saving the entry checks the habit off for that date.
 --     Only the larger reward counts: the habit's 35 replaces the 10 or 20 (if the smaller one was already credited,
@@ -2565,50 +2840,11 @@ end $$;
 --     exists. Weight and measurement history is not paid out.
 --   * The time zone is the one saved for Habits; accounts without one use UTC.
 
--- X5a guard: runs only on a project marked 'staging' (see supabase/staging/README.md). Anything else: nothing changes.
-do $x5a$
-begin
-  if to_regclass('bm_private.environment') is null then
-    if to_regclass('public.profiles') is not null then
-      raise exception 'UNMARKED existing database: run the marker step first (see supabase/staging/README.md). Nothing changed.';
-    end if;
-    raise exception 'Run setup-all.sql on a brand-new project first. Nothing changed.';
-  elsif coalesce((select name from bm_private.environment), 'unknown') <> 'staging' then
-    raise exception 'STAGING ONLY: this database is not marked staging. Nothing changed.';
-  end if;
-end $x5a$;
-
 -- ---------- the amounts (a new policy row; grants keep the policy they were given under) ----------
 alter table public.habit_xp_policy add column if not exists weight_xp int check (weight_xp > 0);
 alter table public.habit_xp_policy add column if not exists measure_xp int check (measure_xp > 0);
 alter table public.habit_xp_policy add column if not exists profile_xp int check (profile_xp > 0);
 alter table public.habit_xp_policy add column if not exists result_xp int check (result_xp > 0);
-
--- ---------- body measurements: one dated value per type per day (the site has no page for these yet) ----------
-create table if not exists public.body_measurements (
-  id          uuid primary key default gen_random_uuid(),
-  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  kind        text not null check (kind in ('waist', 'hips', 'chest', 'neck', 'arm', 'forearm', 'thigh', 'calf', 'shoulders')),
-  measured_on date not null check (measured_on >= date '2000-01-01'),
-  value       numeric(5, 1) not null check (value > 0 and value < 500),
-  unit        text not null check (unit in ('in', 'cm')),
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now(),
-  constraint body_measurements_one_per_day unique (user_id, kind, measured_on)
-);
-alter table public.body_measurements enable row level security;
-drop policy if exists "Users can read their own measurements" on public.body_measurements;
-create policy "Users can read their own measurements" on public.body_measurements for select to authenticated using ((select auth.uid()) = user_id);
-drop policy if exists "Users can add their own measurements" on public.body_measurements;
-create policy "Users can add their own measurements" on public.body_measurements for insert to authenticated with check ((select auth.uid()) = user_id);
-drop policy if exists "Users can change their own measurements" on public.body_measurements;
-create policy "Users can change their own measurements" on public.body_measurements for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
-drop policy if exists "Users can delete their own measurements" on public.body_measurements;
-create policy "Users can delete their own measurements" on public.body_measurements for delete to authenticated using ((select auth.uid()) = user_id);
-revoke all on table public.body_measurements from anon, authenticated;
-grant select, insert, update, delete on table public.body_measurements to authenticated;
-grant select, insert, update, delete on table public.body_measurements to service_role;
 
 -- ---------- the reward ledger ----------
 create table if not exists public.habit_xp_rewards (
@@ -2625,8 +2861,10 @@ create table if not exists public.habit_xp_rewards (
 );
 create index if not exists habit_xp_rewards_date_idx on public.habit_xp_rewards (user_id, local_date);
 alter table public.habit_xp_rewards enable row level security;
-drop policy if exists "habit_xp_rewards: own" on public.habit_xp_rewards;
-create policy "habit_xp_rewards: own" on public.habit_xp_rewards for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "habit_xp_rewards: own" on public.habit_xp_rewards;                      -- the staging build's old name
+drop policy if exists "habit_xp_rewards: own, with access" on public.habit_xp_rewards;
+create policy "habit_xp_rewards: own, with access" on public.habit_xp_rewards for select to authenticated
+  using (user_id = (select auth.uid()) and (select public.habit_access_ok()));
 revoke all on public.habit_xp_rewards from anon, authenticated;
 grant select on public.habit_xp_rewards to authenticated;
 
@@ -2638,6 +2876,14 @@ grant select on public.habit_xp_rewards to authenticated;
 create or replace function public.habit_xp_today(p_user uuid) returns date
 language sql stable security definer set search_path = public as $$
   select (now() at time zone coalesce((select time_zone from public.habit_settings where user_id = p_user), 'UTC'))::date
+$$;
+
+-- the latest date that may earn: habit_log_max_for (today, or earlier right after a time zone change); accounts
+-- without Habits settings use today in UTC
+create or replace function public.habit_xp_log_max(p_user uuid) returns date
+language sql stable security definer set search_path = public as $$
+  select case when exists (select 1 from public.habit_settings where user_id = p_user) then public.habit_log_max_for(p_user)
+              else public.habit_xp_today(p_user) end
 $$;
 
 -- the account's first XP date (a row is added the first time; accounts that existed at install got their today)
@@ -2687,6 +2933,7 @@ create or replace function public.habit_xp_check_linked(p_user uuid, p_template 
 language plpgsql security definer set search_path = public as $$
 declare h public.habits; r public.habit_revisions;
 begin
+  if p_date is null or p_date > public.habit_xp_log_max(p_user) then return; end if;
   for h in select * from public.habits where user_id = p_user and template = p_template
              and start_date <= p_date and (archived_on is null or p_date < archived_on) order by sort_order, created_at loop
     if h.cadence = 'daily' then
@@ -2702,7 +2949,7 @@ end $$;
 -- an entry dated today or in the 6 days before (and not before the account's first XP date) can earn
 create or replace function public.habit_xp_recent(p_user uuid, p_date date) returns boolean
 language plpgsql security definer set search_path = public as $$
-declare t date := public.habit_xp_today(p_user);
+declare t date := public.habit_xp_log_max(p_user);
 begin
   return p_date is not null and p_date <= t and p_date >= greatest(t - 6, public.habit_xp_from(p_user));
 end $$;
@@ -2711,6 +2958,7 @@ end $$;
 create or replace function public.habit_xp_on_weight() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   if new.weight is null or new.weight <= 0 or not public.habit_xp_recent(new.user_id, new.logged_on) then return null; end if;
   perform public.habit_xp_grant(new.user_id, 'weight', new.logged_on::text, new.logged_on, new.id);
@@ -2721,6 +2969,7 @@ end $$;
 create or replace function public.habit_xp_on_measure() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   if new.value is null or new.value <= 0 or not public.habit_xp_recent(new.user_id, new.measured_on) then return null; end if;
   perform public.habit_xp_grant(new.user_id, 'measure', to_char(new.measured_on, 'YYYY-MM'), new.measured_on, new.id);
@@ -2731,6 +2980,7 @@ end $$;
 create or replace function public.habit_xp_on_profile() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   perform public.habit_xp_grant(new.user_id, 'profile', 'once', null, null);
   return null;
@@ -2739,6 +2989,7 @@ end $$;
 create or replace function public.habit_xp_on_result() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.habit_access_ok_id(new.user_id) then return null; end if;
   perform public.habit_xp_lock(new.user_id);
   perform public.habit_xp_grant(new.user_id, 'first_result', 'once', null, new.id);
   return null;
@@ -2756,12 +3007,14 @@ drop trigger if exists habit_xp_awards_link on public.habit_xp_awards;
 create trigger habit_xp_awards_link after insert or delete on public.habit_xp_awards
   for each row execute function public.habit_xp_on_award();
 
-drop trigger if exists body_measurements_xp on public.body_measurements;
-create trigger body_measurements_xp after insert on public.body_measurements
-  for each row execute function public.habit_xp_on_measure();
-
+-- body_measurements comes from the progress photos and measurements migration: attached when it is installed
+-- (this file runs after it on production; a staging build that creates it later attaches the trigger itself)
 do $$
 begin
+  if to_regclass('public.body_measurements') is not null then
+    execute 'drop trigger if exists body_measurements_xp on public.body_measurements';
+    execute 'create trigger body_measurements_xp after insert on public.body_measurements for each row execute function public.habit_xp_on_measure()';
+  end if;
   if to_regclass('public.weight_log') is not null then
     execute 'drop trigger if exists weight_log_xp on public.weight_log';
     execute 'create trigger weight_log_xp after insert or update of weight, logged_on, unit on public.weight_log for each row execute function public.habit_xp_on_weight()';
@@ -2776,7 +3029,7 @@ begin
   else raise warning 'saved_results not found: run the main site migrations on this project, then this file again'; end if;
 end $$;
 
--- ---------- XP state: now with the other rewards (replaces 005's version) ----------
+-- ---------- XP state: now with the other rewards (replaces 20261220000700_habits_xp.sql's version) ----------
 create or replace function public.habit_xp_state_for(p_user uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare
@@ -2817,14 +3070,14 @@ begin
     'rewards', rw);
 end $$;
 
-revoke all on function public.habit_xp_today(uuid), public.habit_xp_from(uuid), public.habit_xp_link_sync(uuid, date),
+revoke all on function public.habit_xp_today(uuid), public.habit_xp_log_max(uuid), public.habit_xp_from(uuid), public.habit_xp_link_sync(uuid, date),
   public.habit_xp_grant(uuid, text, text, date, uuid), public.habit_xp_check_linked(uuid, text, date), public.habit_xp_recent(uuid, date),
   public.habit_xp_on_weight(), public.habit_xp_on_measure(), public.habit_xp_on_profile(), public.habit_xp_on_result(),
   public.habit_xp_on_award(), public.habit_xp_state_for(uuid) from public, anon, authenticated;
 
 -- =============================================================================================================
--- Install policy 2, once: same habit amounts, plus the new rewards. Existing accounts get the one-time rewards for a
--- profile / saved result they already have; no weight or measurement history is paid out (accounts that existed
+-- Install policy 2, once: same habit amounts, plus the new rewards. Existing accounts Habits is open to get the one-time
+-- rewards for a profile / saved result they already have; no weight or measurement history is paid out (accounts that existed
 -- start earning those from today).
 -- =============================================================================================================
 do $$
@@ -2834,19 +3087,208 @@ begin
   insert into public.habit_xp_policy (version, habit_xp, daily_rewards, weekly_xp, weight_xp, measure_xp, profile_xp, result_xp)
   values (2, 35, 3, 45, 10, 20, 20, 20);
   insert into public.habit_xp_accounts (user_id, xp_from)
-  select u.id, public.habit_xp_today(u.id) from auth.users u
+  select u.id, public.habit_xp_today(u.id) from auth.users u where public.habit_access_ok_id(u.id)
   on conflict (user_id) do nothing;
   if to_regclass('public.profiles') is not null then
-    for r in execute 'select user_id from public.profiles' loop
+    for r in execute 'select user_id from public.profiles where public.habit_access_ok_id(user_id)' loop
       perform public.habit_xp_grant(r.user_id, 'profile', 'once', null, null);
     end loop;
   end if;
   if to_regclass('public.saved_results') is not null then
-    for r in execute 'select distinct on (user_id) user_id, id from public.saved_results order by user_id, saved_at, id' loop
+    for r in execute 'select distinct on (user_id) user_id, id from public.saved_results where public.habit_access_ok_id(user_id) order by user_id, saved_at, id' loop
       perform public.habit_xp_grant(r.user_id, 'first_result', 'once', null, r.id);
     end loop;
   end if;
 end $$;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220000900_habits_ops.sql
+-- ============================================================================================================
+-- bodymath.io Habits, file 5 of 5: the status the health check reads, launch numbers, and the closing grants.
+-- (The per-account limits, habit_rate and habit_rate_hits, are in 20261220000600_habits.sql, next to the functions
+-- that call them.)
+-- * habit_ops_status(): what /api/health reports about Habits (service role only). Which database answered
+--   (bm_private.environment), the mode, counts and table sizes, whether the daily cleanup is scheduled and ran, and
+--   when push is on the sender's backlog and failures. 'reasons' lists what is wrong; empty means healthy.
+-- * habit_launch_stats: a read-only view of adoption numbers by day (no personal data), service role only.
+-- * Last: every habit_ function (and is_member_id) is closed to clients, then exactly the client list is opened.
+-- No pg_cron here: the cleanup is scheduled by supabase/ops/ops_cron_enable.sql. Safe to run more than once.
+
+create or replace function public.habit_ops_status() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  env text; c public.habit_config; reasons text[] := '{}';
+  accounts bigint; checkins bigint; rows jsonb;
+  job boolean := false; last_ok timestamptz; last_run timestamptz;
+  push jsonb := null; backlog bigint; failed24 bigint; total24 bigint; expired24 bigint; last_sent timestamptz;
+  disp_job boolean := false; last_disp timestamptz; net_bad bigint;
+begin
+  -- which database this is (the marker); missing or empty: unmarked
+  if to_regclass('bm_private.environment') is not null then
+    execute 'select name from bm_private.environment' into env;
+  end if;
+  if env is null then reasons := array_append(reasons, 'environment_unmarked'); end if;
+  select * into c from public.habit_config;
+
+  select count(distinct user_id) into accounts from public.habits;
+  select count(*) into checkins from public.habit_entries where updated_at > now() - interval '24 hours';
+  rows := jsonb_build_object(
+    'habit_entries', (select count(*) from public.habit_entries),
+    'habit_dispatch', (select count(*) from public.habit_dispatch),
+    'habit_receipts', (select count(*) from public.habit_receipts),
+    'habit_rate_hits', (select count(*) from public.habit_rate_hits));
+  if (rows->>'habit_receipts')::bigint > 1000000 then reasons := array_append(reasons, 'receipts'); end if;
+
+  -- the daily cleanup (pg_cron), whatever push does
+  if to_regclass('cron.job') is not null then
+    execute $q$select exists (select 1 from cron.job where jobname = 'habits-cleanup')$q$ into job;
+    execute $q$select exists (select 1 from cron.job where jobname = 'habits-dispatch')$q$ into disp_job;
+    if to_regclass('cron.job_run_details') is not null then
+      execute $q$select max(d.end_time) filter (where d.status = 'succeeded'), max(d.start_time)
+                   from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'habits-cleanup'$q$
+        into last_ok, last_run;
+      execute $q$select max(d.start_time) from cron.job_run_details d join cron.job j on j.jobid = d.jobid
+                  where j.jobname = 'habits-dispatch'$q$ into last_disp;
+    end if;
+  end if;
+  if not job then reasons := array_append(reasons, 'cleanup_not_scheduled');
+  elsif last_ok is null or last_ok < now() - interval '26 hours' then reasons := array_append(reasons, 'cleanup'); end if;
+
+  -- reminders, only when push is on
+  if coalesce(c.push_enabled, false) then
+    select count(*) into backlog from public.habit_dispatch where status in ('pending', 'claimed') and due_at < now() - interval '2 minutes';
+    select count(*) filter (where status = 'failed'), count(*) filter (where status in ('sent', 'failed')), count(*) filter (where status = 'expired')
+      into failed24, total24, expired24 from public.habit_dispatch where created_at > now() - interval '24 hours';
+    select max(sent_at) into last_sent from public.habit_dispatch;
+    if to_regclass('net._http_response') is not null then
+      execute $q$select count(*) from net._http_response where created > now() - interval '1 hour' and (status_code is null or status_code not between 200 and 299)$q$ into net_bad;
+    end if;
+    if backlog > 200 then reasons := array_append(reasons, 'backlog'); end if;
+    if total24 > 0 and failed24 * 20 > total24 then reasons := array_append(reasons, 'failures'); end if;
+    if last_disp is null or last_disp < now() - interval '10 minutes' then reasons := array_append(reasons, 'dispatch'); end if;
+    push := jsonb_build_object('backlog', backlog, 'failed_24h', failed24, 'expired_24h', expired24, 'last_sent', last_sent,
+      'dispatch_scheduled', disp_job, 'last_dispatch_run', last_disp, 'net_errors_1h', net_bad);
+  end if;
+
+  return jsonb_build_object(
+    'environment', env,
+    'mode', coalesce(c.mode, 'off'),
+    'push_enabled', coalesce(c.push_enabled, false),
+    'accounts_with_habits', accounts,
+    'check_ins_24h', checkins,
+    'table_rows', rows,
+    'cleanup', jsonb_build_object('scheduled', job, 'last_run', last_run, 'last_success', last_ok),
+    'push', push,
+    'reasons', to_jsonb(reasons),
+    'ok', cardinality(reasons) = 0);
+end $$;
+
+-- adoption by day, last 28 days: no personal data leaves the database
+create or replace view public.habit_launch_stats as
+  select g.day::date as day,
+         (select count(distinct h.user_id) from public.habits h where h.created_at < g.day::date + 1) as accounts_with_habit,
+         (select count(distinct e.user_id) from public.habit_entries e
+           where e.local_date between g.day::date - 6 and g.day::date and e.value > 0) as weekly_active_loggers,
+         (select count(*) from public.habit_entries e where e.local_date = g.day::date and e.value > 0) as check_ins
+    from generate_series(current_date - 27, current_date, interval '1 day') g(day);
+revoke all on table public.habit_launch_stats from public, anon, authenticated;
+grant select on table public.habit_launch_stats to service_role;
+
+-- =============================================================================================================
+-- Closing grants: the LAST block of the last Habits file. Any later Habits migration ends with a copy of it.
+-- Every public habit_ function and public.is_member_id(uuid): closed to public, anon and authenticated, open to
+-- service_role. Then anon gets exactly habit_status(), and authenticated exactly the client list below. A listed
+-- function that doesn't exist stops the migration (a renamed function can't silently lose its grant).
+-- =============================================================================================================
+do $grants$
+declare
+  f text;
+  anon_list text[] := array['public.habit_status()'];
+  -- BEGIN client_functions
+  client_list text[] := array[
+    'public.habit_status()',
+    'public.habit_am_i_tester()',
+    'public.habit_access_ok()',
+    'public.habit_me()',
+    'public.habit_save_settings(text, boolean, boolean)',
+    'public.habit_create(jsonb)',
+    'public.habit_update(uuid, jsonb, integer)',
+    'public.habit_archive(uuid)',
+    'public.habit_delete(uuid)',
+    'public.habit_unarchive(uuid)',
+    'public.habit_lifetime_stats(date)',
+    'public.habit_set_done(uuid, date, boolean, integer)',
+    'public.habit_add_amount(uuid, date, integer, uuid)',
+    'public.habit_set_amount(uuid, date, integer, integer)',
+    'public.habit_set_skip(uuid, date, boolean)',
+    'public.habit_set_week_pause(uuid, date, boolean)',
+    'public.habit_device_status(uuid, text)',
+    'public.habit_valid_tz(text)',
+    'public.habit_xp_state()',
+    'public.habit_set_xp_goal(uuid)'];
+  -- END client_functions
+begin
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and (p.proname like 'habit\_%' or p.oid = 'public.is_member_id(uuid)'::regprocedure) loop
+    execute format('revoke all on function %s from public, anon, authenticated', f);
+    execute format('grant execute on function %s to service_role', f);
+  end loop;
+  foreach f in array anon_list loop
+    if to_regprocedure(f) is null then raise exception 'closing grants: % does not exist', f; end if;
+    execute format('grant execute on function %s to anon', f);
+  end loop;
+  foreach f in array client_list loop
+    if to_regprocedure(f) is null then raise exception 'closing grants: % does not exist', f; end if;
+    execute format('grant execute on function %s to authenticated', f);
+  end loop;
+end $grants$;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261220001000_delete_my_account_v3.sql
+-- ============================================================================================================
+-- bodymath.io: delete_my_account() v3, the only definition (it replaces the versions in 20261203000000 and
+-- 20261203120000). Called with the signed-in person's own session: by POST /api/account/delete (api/account/delete.mjs),
+-- which first removes their progress photo files from Storage, then calls this with the caller's token.
+--
+--   1. Not signed in: refused (42501).
+--   2. Photos first: while any file is still in the progress-photos bucket under the caller's folder (<uid>/...),
+--      this refuses with 'photos remain' (55000) and deletes nothing. The endpoint removes the files, then calls again.
+--      Checked only where Storage exists (storage.objects); security definer, so it sees the files whatever the
+--      caller's own Storage policies allow.
+--   3. delete from auth.users: every user table references auth.users on delete cascade, so this removes the
+--      account and every row that belongs to it in one statement.
+-- A second call with the same token finds no account and changes nothing (a successful no-op).
+-- Safe to run more than once.
+
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+begin
+  if uid is null then
+    raise exception 'Not signed in' using errcode = '42501';
+  end if;
+  if to_regclass('storage.objects') is not null then
+    if exists (select 1 from storage.objects o
+                where o.bucket_id = 'progress-photos' and (storage.foldername(o.name))[1] = uid::text) then
+      raise exception 'photos remain' using errcode = '55000';
+    end if;
+  end if;
+  delete from auth.users where id = uid;
+end;
+$$;
+
+comment on function public.delete_my_account() is
+  'Deletes the signed-in account and everything in it (cascade). Refuses with photos remain (55000) while progress photo files are left in Storage.';
+
+revoke all on function public.delete_my_account() from public, anon, authenticated, service_role;
+grant execute on function public.delete_my_account() to authenticated;
 
 
 -- ============================================================================================================
@@ -2914,14 +3356,14 @@ begin
     ['public', 'body_measurements', 'Users can delete their own measurements', 'kept'],
     ['public', 'body_measurements', 'Users can read their own measurements', 'kept'],
     ['public', 'body_measurements', 'members only', 'kept'],
-    ['public', 'habit_entries', 'habit_entries: own, testers', 'kept'],
-    ['public', 'habit_revisions', 'habit_revisions: own, testers', 'kept'],
-    ['public', 'habit_settings', 'habit_settings: own, testers', 'kept'],
-    ['public', 'habit_week_pauses', 'habit_week_pauses: own, testers', 'kept'],
-    ['public', 'habit_xp_awards', 'habit_xp_awards: own, testers', 'kept'],
-    ['public', 'habit_xp_rewards', 'habit_xp_rewards: own', 'kept'],
-    ['public', 'habit_xp_weeks', 'habit_xp_weeks: own, testers', 'kept'],
-    ['public', 'habits', 'habits: own, testers', 'kept'],
+    ['public', 'habit_entries', 'habit_entries: own, testers', 'drop'],
+    ['public', 'habit_revisions', 'habit_revisions: own, testers', 'drop'],
+    ['public', 'habit_settings', 'habit_settings: own, testers', 'drop'],
+    ['public', 'habit_week_pauses', 'habit_week_pauses: own, testers', 'drop'],
+    ['public', 'habit_xp_awards', 'habit_xp_awards: own, testers', 'drop'],
+    ['public', 'habit_xp_rewards', 'habit_xp_rewards: own', 'drop'],
+    ['public', 'habit_xp_weeks', 'habit_xp_weeks: own, testers', 'drop'],
+    ['public', 'habits', 'habits: own, testers', 'drop'],
     ['public', 'profiles', 'Users can create their own profile', 'kept'],
     ['public', 'profiles', 'Users can delete their own profile', 'kept'],
     ['public', 'profiles', 'Users can read their own profile', 'kept'],
@@ -3068,11 +3510,16 @@ begin
   end if;
 end $$;
 
--- staging Habits configuration: testers only, reminders on (kept if it is already set, so it can be changed by hand)
+-- staging Habits configuration: testers only, reminders on, notifications titled 'Bodymath Test'. The Habits access
+-- migration creates the row with mode 'off' and updated_at null; this sets the staging values only while the row is
+-- untouched (updated_at null), so a change made by hand (the kill switch, or another mode) is kept when this file
+-- runs again.
 do $$
 begin
   if to_regclass('public.habit_config') is not null then
-    execute $q$insert into public.habit_config (mode, push_enabled) values ('testers', true) on conflict do nothing$q$;
+    execute $q$insert into public.habit_config (id, mode, push_enabled, push_title) values (true, 'testers', true, 'Bodymath Test')
+               on conflict (id) do update set mode = 'testers', push_enabled = true, push_title = 'Bodymath Test'
+               where public.habit_config.updated_at is null$q$;
   end if;
 end $$;
 

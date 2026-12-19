@@ -37,7 +37,10 @@ delete process.env.PHOTOS_SUPABASE_URL; delete process.env.PHOTOS_SUPABASE_SECRE
 
 pg(["createdb", DB]);
 try {
-  psql("set client_min_messages = warning;\n" + shapes.production() + "\n" + readFileSync(new URL("../lib/cron-stub.sql", import.meta.url), "utf8") +
+  // the production shape without the Habits migrations (20261220000500-0900): this suite tests the ops side; Habits'
+  // own server parts are tested in tests/habits/api.test.mjs and tests/habits/health.test.mjs
+  const noHabits = shapes.stub() + shapes.join(shapes.migrationFiles().filter((f) => !/_habits(_[a-z_]+)?\.sql$/.test(f)));
+  psql("set client_min_messages = warning;\n" + noHabits + "\n" + readFileSync(new URL("../lib/cron-stub.sql", import.meta.url), "utf8") +
     "\ninsert into bm_private.environment values (true, 'staging');");
 
   const opsLib = await import("../../api/_lib/ops.mjs");
@@ -46,6 +49,9 @@ try {
   const csp = await import("../../api/monitor/csp.mjs");
   const health = await import("../../api/health.mjs");
   const dispatch = await import("../../api/habits/dispatch.mjs");
+  // Habits' module (api/_lib/habits-health.mjs) is on this branch; the ops cases below run as if it were not installed,
+  // and the cases further down plug in their own stand-ins for it
+  health.deps.loadHabitsHealth = async () => null;
 
   const rpc = pgrstRpc({ psql, secret: SECRET });
   const fetchFake = async (url, init) => (await rpc(url, init)) || new Response("not found", { status: 404 });

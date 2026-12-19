@@ -6,7 +6,10 @@ Rules for every file:
 - a unique 14-digit version prefix, then `_name.sql` (lower case, digits and underscores);
 - idempotent (safe to run again) and applied in one transaction (the Supabase CLI wraps each file in one);
 - never refuses by environment, has no invite gate and never calls `cron.schedule` (schedulers live outside migrations);
-- a file that creates a health table ends with the guarded consent attach block.
+- a file that creates a health table ends with the guarded consent attach block;
+- a Habits file that adds a function ends with a copy of the closing grants block from `20261220000900_habits_ops.sql`
+  (with the function added to its client list if pages call it). Rollback of the Habits files:
+  `supabase/rollback/habits_down.sql`.
 
 The table lists the files in version order. It is the manifest: the sorted file list must equal it.
 
@@ -21,10 +24,14 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261220000100 | 20261220000100_ops.sql | X4 | ops schema (client errors, heartbeats, refused calls, alerts), ops.ops_check/ops.ops_retention, and the four service-role entry points public.ops_report/ops_heartbeat/ops_unauth_hit/ops_health |
 | 20261220000300 | 20261220000300_members.sql | P2 / X5b | Production is_member_id(uuid) and is_member() (every account is a member) |
 | 20261220000400 | 20261220000400_progress_photos_measurements.sql | F1 (F4, F5, F7, F8, F9, F10) | body_measurements, progress photo dates and photos, photo_consents, the private progress-photos bucket (4 MB, JPEG/PNG) with owner-folder rules, per-account limits and future-date guards, save/delete/usage/withdraw and photo_orphans functions, guarded consent attach |
+| 20261220000500 | 20261220000500_habits_access.sql | H7 | Who may use Habits: habit_config (mode off/testers/members/everyone, starts off), habit_testers, habit_access_ok_id/habit_access_ok, habit_status |
+| 20261220000600 | 20261220000600_habits.sql | H7 (H1, H3, H4, H5) | Habits tables, own-rows-with-access policies, client and service functions, habit_require_user, the per-account limits (habit_rate, habit_rate_hits) they call, habit_cleanup |
+| 20261220000700 | 20261220000700_habits_xp.sql | H7 (H4, H10) | XP and levels (policy 1): awards, weekly bonus, the recalculation triggers |
+| 20261220000800 | 20261220000800_habits_xp_rewards.sql | H7 | XP for weight, measurements, profile and first result (policy 2): triggers only, nothing stored outside the Habits mode |
+| 20261220000900 | 20261220000900_habits_ops.sql | H7 (H6, H11) | habit_ops_status (reads the marker), habit_launch_stats, and last the closing grants for every habit_ function |
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 
 Later files take the versions the manifest reserves for them, even when they land in a different order:
 20261218000000 (limits), 20261220000100 (ops), 20261220000200 (consent),
-20261220000500 to 20261220000900 (Habits: access, habits, XP,
-XP rewards, ops). A file not in the manifest takes the next free version
+A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.
