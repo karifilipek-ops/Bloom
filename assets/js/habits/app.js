@@ -45,6 +45,9 @@
   function habitById(id) { for (var i = 0; i < S.habits.length; i++) if (S.habits[i].id === id) return S.habits[i]; return null; }
   function active() { return S.habits.filter(function (h) { return !h.archived_at; }); }
   function reindex() { S.ix = L.index(S.entries); }
+  // a day that is open in the account's time zone but above the database's log_max (H4: for a while after a time zone
+  // change): treated like a future day, with its own line
+  function notOpen(d) { return !!(S.logMax && d && d > S.logMax && d <= S.today); }
   function putEntry(e) {
     if (!e || !e.habit_id) return;
     S.entries = S.entries.filter(function (x) { return !(x.habit_id === e.habit_id && x.local_date === e.local_date); });
@@ -240,15 +243,15 @@
 
   // ---------- Today ----------
   function rowControls(h, s, date) {
-    var k = h.id + "|" + date, busy = S.busy[k] ? " hb-busy" : "", future = date > S.today, label = L.relDay(date, S.today).toLowerCase();
+    var k = h.id + "|" + date, busy = S.busy[k] ? " hb-busy" : "", future = date > S.today, label = L.relDay(date, S.today).toLowerCase(), shut = notOpen(date) ? ' aria-disabled="true"' : "";
     var e = L.entryOf(S.ix, h.id, date);
     if (h.kind === "binary") {
       var on = s.status === "done";
-      return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' +
+      return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' + shut +
         (future ? ' disabled aria-label="' + esc(h.name) + ': can&rsquo;t be completed early"' : ' aria-label="' + (on ? "Undo " + esc(h.name) + " for " + label : "Mark " + esc(h.name) + " done for " + label) + '"') + ">" +
         (on ? icon("check", 24) : "") + "</button></div>";
     }
-    return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-plus" data-act="add" data-h="' + h.id + '" data-d="' + date + '"' +
+    return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-plus" data-act="add" data-h="' + h.id + '" data-d="' + date + '"' + shut +
       (future ? " disabled" : "") + ' aria-label="Add ' + h.quick_add + " " + esc(h.unit) + " to " + esc(h.name) + (future ? " (can&rsquo;t log early)" : "") + '">+' + fmtN(h.quick_add) + "</button></div>";
   }
   function row(h, s, date) {
@@ -768,7 +771,7 @@
   // More ways to earn XP, apart from habits (on top of the daily cap): what each is worth and whether it's earned
   function rewardsCard() {
     var x = S.xp, rw = x && x.rewards;
-    if (!rw) return "";
+    if (!rw || !S.rewardsOn) return "";                  // no reward triggers on this database: nothing to promise
     var demo = !!D.demoReward;
     var when = { weight: "today", measure: "this month", profile: "", first_result: "" };
     return '<section class="hb-card hb-rewards"><div class="hb-sec" style="margin-top:0"><h2>More ways to earn XP</h2><span>On top of the daily cap</span></div><ul class="hb-rwlist">' +
@@ -901,7 +904,9 @@
     }
     main += "</section>";
     main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
-      '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. A missed day never costs XP; undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>';
+      '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. ' +
+      (S.rewardsOn ? "Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. " : "") +
+      "A missed day never costs XP. Check-ins count for XP on the day or up to 6 days later. Undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>";
     shell("progress", main, null);
     mountChar(!!S.member);
     levelFx(pl);
@@ -1316,6 +1321,7 @@
     if (act === "done" || act === "undo" || act === "add" || act === "session" || act === "skip" || act === "unskip") {
       var was = S.today;                                 // past midnight: the day moves on first, and a tap on the old
       if (rollover() && d === was && !q().date) return;  // day's row (still on screen) is not logged to that date
+      if (notOpen(d)) { toast(COPY_NOT_OPEN); return; }  // just after a time zone change: like a future day, nothing sent
     }
     if (b.dataset.seg) { onSeg(b.dataset.seg, b.dataset.v); return; }
     if (b.dataset.tpl != null) { var keepId = S.form && S.form.request_id; S.form = draftFrom(L.TEMPLATES[+b.dataset.tpl]); if (keepId) S.form.request_id = keepId; if (S.member) { S.form.picked = true; S.renaming = false; } S.formErrors = {}; saveDraft(); render(); window.scrollTo(0, 0); return; }
@@ -1393,6 +1399,7 @@
       var was = S.today;                                 // past midnight: an edit of the old day's row is not saved to it
       if (rollover() && d === was && !q().date) { S.editAmt = null; return; }
       S.editAmt = null;
+      if (notOpen(d)) { toast(COPY_NOT_OPEN); render(); return; }
       setAmount(h, d, +v);                               // sent with the version of the last answer, after any add on its way
     }
     if (kind === "otp-email") {

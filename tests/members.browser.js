@@ -795,6 +795,30 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     }
   }
 
+  console.log("XP toasts on the live site (H4): layout.js's XP switch (BM_XP_ON) on, the database decides who earns");
+  for (const habitsUser of [true, false]) {
+    // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
+    // whose habit_xp_state answers 'habits unavailable'
+    const m = await member(b, { live: true, xpOn: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const sw = await p.evaluate(() => window.BM_XP_ON);
+    const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
+    await p.evaluate(() => { new MutationObserver(() => { const t = document.querySelector(".bm-toast.on"); if (t) window.__xpSeen(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); });
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2500);
+    const xpRpc = m.log.filter((x) => x.path === "/rest/v1/rpc/habit_xp_state").length, saved = rowsFor(m.db, today()).length;
+    if (habitsUser) ok(sw === true && saved === 1 && seen.some((t) => /\+10 XP · Weight logged/.test(t)), "live, XP switch on, a Habits user: the weigh-in shows '+10 XP · Weight logged' (" + JSON.stringify(seen) + ")");
+    else ok(sw === true && saved === 1 && xpRpc > 0 && !seen.some((t) => /XP/.test(t)), "live, XP switch on, 'habits unavailable': saved, asked, and no XP toast (" + JSON.stringify(seen) + ")");
+    await m.ctx.close();
+  }
+  {
+    // the switch off (the default): the live site never asks for XP
+    const m = await member(b, { live: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
+    ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

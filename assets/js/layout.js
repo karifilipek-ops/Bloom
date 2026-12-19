@@ -17,6 +17,10 @@
   // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
   // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
   window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
+  // XP toasts after a save on the weight, profile and calculator pages ("+10 XP · Weight logged"): false keeps them off
+  // on the live site; the test site always has them. Flipped to true in the Habits launch deploy. No URL override.
+  var XP_LIVE = false;
+  window.BM_XP_ON = XP_LIVE || !window.BM_PUBLIC_HOST;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they

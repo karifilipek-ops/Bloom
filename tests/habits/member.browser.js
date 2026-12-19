@@ -524,6 +524,36 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
+  console.log("11. XP (H4): the time zone ceiling, rewards on this database, the XP copy, a level-up once");
+  {
+    // log_max = yesterday (just after a time zone change): ticking today says why and sends nothing
+    const m = await open(b, { sample: false, logMax: L.addDays(utcDay(Date.now()), -1) }); const p = m.page;
+    await tap(p, row(p, "Read").locator(".hb-check")); await sleep(800);
+    const t = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
+    ok(/You changed time zone recently\. You can check this day off in a few hours\./.test(t) && !calls(m, "habit_set_done").length, "log_max yesterday: ticking today shows the time zone line and sends no write (" + calls(m, "habit_set_done").length + ")");
+    await tap(p, row(p, "Steps").locator(".hb-plus")); await sleep(800);
+    ok(!calls(m, "habit_add_amount").length, "a quick add on that day sends nothing either");
+    await m.ctx.close();
+  }
+  for (const on of [false, true]) {
+    const m = await open(b, { sample: false, rewardsEnabled: on, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+    await sleep(500);
+    const t = await p.textContent("#habits"), card = await p.locator(".hb-rewards").count();
+    ok(on ? card === 1 && /Logging your weight/.test(t) : card === 0 && !/Logging your weight|More ways to earn XP|body measurement/.test(t), "rewards_enabled " + on + ": the rewards card and reward lines are " + (on ? "shown" : "absent"));
+    ok(/Check-ins count for XP on the day or up to 6 days later\. Undoing a check-in takes its XP back\./.test(t), "How XP works says the 7-day window (rewards_enabled " + on + ")");
+    await m.ctx.close();
+  }
+  {
+    // the level table moved someone up (Option A): the level-up shows once, then never again
+    const m = await member(b, { tester: true, reduced: true, seed: seedFor(utcDay(Date.now())) });
+    await m.page.addInitScript((id) => { if (!sessionStorage.getItem("__lv")) { localStorage.setItem("bm.habits.lv." + id, JSON.stringify({ lvl: 2, fill: 0.5 })); sessionStorage.setItem("__lv", "1"); } }, m.sb.uid);
+    const toasts = async () => { await m.page.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(700); return m.page.locator(".hb-toast:not([hidden])").textContent({ timeout: 1000 }).catch(() => ""); };
+    await m.page.goto(m.BASE + "/habits/?view=progress"); const t1 = await toasts();
+    await m.page.reload(); const t2 = await toasts();
+    ok(/Level up! You.re Locked In now\./.test(t1) && !/Level up/.test(t2), "a level-up from the new table shows once (" + JSON.stringify(t1) + "), not after a reload (" + JSON.stringify(t2) + ")");
+    await m.ctx.close();
+  }
+
   console.log("12. Reminders off (H5 Track A): no reminder UI, route, service worker or reminder fields");
   {
     const today = utcDay(Date.now());
