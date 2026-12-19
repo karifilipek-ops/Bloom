@@ -911,6 +911,8 @@
     finally { bw.setting = false; }
   }
   function bwHeld(el) { return !!bw.filled && !bw.touched && el.value === bw.filled.value; }   // still exactly the weigh-in
+  var BW_MAX_AGE_DAYS = 30;   // D34 default
+  function bwDays(iso) { return (Date.parse(localToday()) - Date.parse(iso)) / 864e5; }   // both UTC midnight
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;
@@ -921,6 +923,7 @@
       var e = r && !r.error && r.data && r.data[0], el = bwField(), results = document.getElementById("results");
       if (!e || !(+e.weight > 0) || (e.unit !== "lb" && e.unit !== "kg") || !el) return;
       if (bw.touched || el.value !== "" || document.activeElement === el || resumedCid || (results && !results.hidden)) return;
+      if (!(bwDays(e.logged_on) <= BW_MAX_AGE_DAYS)) return;
       var entry = { weight: +e.weight, unit: e.unit }, v = bwText(entry, bwUnit());
       bwSet(el, v);
       bw.filled = { value: v, entry: entry, uid: uid };

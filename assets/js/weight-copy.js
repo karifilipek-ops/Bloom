@@ -169,7 +169,7 @@ window.BM_WEIGHT_COPY = {
   lastWeighinAgo: function (n) { return "Your last weigh-in was " + n + " days ago."; },
   rateStale: "Log a weigh-in to update your pace.",
   predictStale: "Predictions pick up again after your next weigh-in.",
-  almost: "Almost there",
+  almost: "Almost there",   // approved by Tony 2026-12-19 (A7 batch 1)
   gapAbove: function (gap) { return gap + " above your trend."; },
   gapBelow: function (gap) { return gap + " below your trend."; },
   gapOn: "Right on your trend.",
@@ -203,7 +203,7 @@ window.BM_WEIGHT_COPY = {
   targetMismatch: "Your calorie goal now points the other way from your target. Set a new target.",
   rangeBad: "The first number should be lower than the second.",
   weightRange: function (u) { return u === "kg" ? "Enter a weight between 20 and 700 kg." : "Enter a weight between 44 and 1,499 lb."; },   // = BMWeightValidate.BOUNDS
-  stepBad: "Enter a milestone step between 0.5 and 100.",    // NEW, not in the plans: waiting for Tony's OK (W1 goal form)
+  stepBad: "Enter a milestone step between 0.5 and 100.",    // approved by Tony 2026-12-19 (A7 batch 1)
 
   // progress card
   progressTitle: { lose: "Weight loss progress", gain: "Weight gain progress", maintain: "Staying in range" },
@@ -275,6 +275,15 @@ window.BM_WEIGHT_COPY = {
   predictNote: "Days to get there at your current pace. An estimate, not a promise.",
   predictNoteNoGoal: "Where your trend would be at your current pace. An estimate, not a promise. Set a goal to see milestones.",
 
+  // the charts' text alternatives (aria-label), and the link from the local chart to the logbook
+  // W3 (plan wording, A8)
+  chartSummary: function (span, from, to, u, change, latest, latestDay) {
+    return "Weight trend, last " + span + (span === 1 ? " day" : " days") + ": " + from + " to " + to + " " + u + ", " + change + ". Latest weigh-in " + latest + " on " + latestDay + ".";
+  },
+  // W3 (plan wording, A8)
+  predictSummary: function (rate, in7, in30) { return "At " + rate + " a week: " + in7 + " in 7 days, " + in30 + " in 30 days."; },
+  // W3 (plan wording, A8)
+  seeAllWeighins: "See all weigh-ins",
   // export
   exportCsv: "Export CSV",
   exportEmpty: "Nothing to export yet.",

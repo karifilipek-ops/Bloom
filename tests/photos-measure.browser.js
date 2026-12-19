@@ -84,6 +84,31 @@ async function healthSheet(p) {
     ok(!errors.length, "both sides: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
+  console.log("Same side, another method, same date (F9.3)");
+  { const ms = [{ kind: "arm", method: "flexed", side: "right", measured_on: iso(0), value: 16, unit: "in" }, { kind: "arm", method: "mid_relaxed", side: "left", measured_on: iso(4), value: 14.1, unit: "in" }];
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    const lt = await H.text(p, '[data-last="arm"]');
+    ok(/^This date already has an? upper arm reading .*\. Saving replaces it\.$/.test(lt), "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side (" + lt + ")");
+    await p.click('[data-act="choose"]'); await p.check('input[name="ms-side"][value="left"]'); await p.click('.ms-sheet button.pf-log[data-act="back"]');
+    await until(async () => /^Last: /.test(await H.text(p, '[data-last="arm"]')));
+    ok(await H.text(p, '[data-last="arm"]') === "Last: 14.1 in · " + await dayOf(p, iso(4)), "another method: the left side shows its own last reading, not the right side's (" + await H.text(p, '[data-last="arm"]') + ")");
+    await p.click('[data-act="choose"]'); await p.check('input[name="ms-side"][value="right"]'); await p.click('.ms-sheet button.pf-log[data-act="back"]');
+    await p.fill("#ms-in-arm", "15.5"); await p.click(".ms-save"); await until(async () => /^Saved /.test(await H.text(p, ".ms-status")));
+    const right = db.tables.body_measurements.filter((r) => r.kind === "arm" && r.side === "right" && r.measured_on === iso(0));
+    ok(right.length === 1 && right[0].method === "mid_relaxed" && +right[0].value === 15.5, "another method: saving the right arm replaces that reading (one right arm row today, mid_relaxed, 15.5)");
+    ok(!errors.length, "another method: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("Settings > Your data: Measurements & export (F9.8)");
+  { const ms = [{ kind: "waist", method: "navel", measured_on: iso(9), value: 34.4, unit: "in" }];
+    const { ctx, p, errors } = await H.open(b, { ms, path: "/profile/?view=settings", init: INTRO, wait: 300 });
+    const row = '#profile button.mb-row[data-act="measure"]';
+    ok(await until(async () => (await H.text(p, row + " .mb-rl")) === "Measurements & export"), "Settings: Your data has a 'Measurements & export' row");
+    await p.click(row).catch(() => {});
+    ok(await until(async () => await p.isVisible("dialog.ms-sheet[open] .ms-csv")), "Settings: 'Measurements & export' opens the measurements History, with Download CSV");
+    ok(errors.length === 0, "Settings: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
   console.log("Health consent refused, then given");
   { const { ctx, p, db, errors } = await H.open(b, Object.assign({ dbOpts: { consent: false } }, OPEN));
     await healthSheet(p);
@@ -91,13 +116,14 @@ async function healthSheet(p) {
     await p.fill("#ms-in-waist", "33.3"); await p.click(".ms-save");
     ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet");
     ok(!db.tables.body_measurements.length && await p.inputValue("#ms-in-waist") === "33.3", "consent, with a stand-in health sheet: nothing is written and the typed value stays in the input");
-    await p.click('dialog.hc-test [data-x="no"]'); await sleep(300);
-    ok(await H.text(p, ".ms-status") === "Saving measurements to your account needs your OK first." && await p.inputValue("#ms-in-waist") === "33.3", "consent, with a stand-in health sheet: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'");
-    ok(!db.tables.body_measurements.length && !db.tables.health_consents.length, "consent, with a stand-in health sheet: 'Not now' writes nothing");
+    const tappedNo = await p.click('dialog.hc-test [data-x="no"]', { timeout: 2000 }).then(() => true, () => false);
+    await until(async () => (await H.text(p, ".ms-status")) === "Saving measurements to your account needs your OK first.", 3000);
+    ok(tappedNo && await H.text(p, ".ms-status") === "Saving measurements to your account needs your OK first." && await p.inputValue("#ms-in-waist") === "33.3", "consent, with a stand-in health sheet: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'");
+    ok(tappedNo && !db.tables.body_measurements.length && !db.tables.health_consents.length, "consent, with a stand-in health sheet: 'Not now' writes nothing");
     await p.click(".ms-save");
     ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent, with a stand-in health sheet: saving again asks again");
-    await p.click('dialog.hc-test [data-x="yes"]');
-    ok(await until(async () => db.tables.body_measurements.length === 1), "consent, with a stand-in health sheet: after 'I agree' the same save is retried automatically");
+    const tappedYes = await p.click('dialog.hc-test [data-x="yes"]', { timeout: 2000 }).then(() => true, () => false);
+    ok(tappedYes && await until(async () => db.tables.body_measurements.length === 1), "consent, with a stand-in health sheet: after 'I agree' the same save is retried automatically");
     const hc = db.tables.health_consents, w = db.tables.body_measurements[0];
     const ver = await p.evaluate(() => window.BMLegal.POLICY_VERSION);
     ok(hc.length === 1 && hc[0].version === ver && hc[0].user_id === H.UID, "consent, with a stand-in health sheet: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION (" + ver + ")");

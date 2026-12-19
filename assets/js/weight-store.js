@@ -16,6 +16,8 @@
   // refused value from a lost connection
   function sbErr(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
+  // this browser's weigh-ins as stored now (another tab may have saved since this one read them)
+  function localEntries() { return readLocal(LOCAL, []).filter(function (e) { return e && e.date && e.weight > 0; }).sort(byDate); }
   function fromRow(r) {
     return { id: r.id, date: r.logged_on, weight: +r.weight, unit: r.unit, note: r.note || "", tags: r.tags || [], edited: r.updated_at };
   }
@@ -31,7 +33,7 @@
     var signedIn = !!(A && A.enabled && A.user && A.user());
     S.mode = signedIn ? "account" : "local";
     if (!signedIn) {
-      S.entries = readLocal(LOCAL, []).filter(function (e) { return e && e.date && e.weight > 0; }).sort(byDate);
+      S.entries = localEntries();
       S.settings = readLocal(LOCAL_SET, {});
       S.calorieGoal = null;
       return Promise.resolve(S);
@@ -72,10 +74,12 @@
     }
     function merge(saved) { S.entries = combine(S.entries, saved); return saved; }
     function progress(n) { if (opts.onProgress) { try { opts.onProgress(n, list.length); } catch (e) {} } }
-    if (S.mode === "local") {
-      if (!writeLocal(LOCAL, combine(S.entries, list))) return Promise.reject(new Error("storage"));
+    if (S.mode === "local") {                              // combined with what is stored now, never this tab's older copy
+      var next = combine(localEntries(), list);
+      if (!writeLocal(LOCAL, next)) return Promise.reject(new Error("storage"));
+      S.entries = next;
       progress(list.length);
-      return Promise.resolve(merge(list));
+      return Promise.resolve(list);
     }
     var uid = S.A.user().id;
     var rows = list.map(function (e) { return { user_id: uid, logged_on: e.date, weight: e.weight, unit: e.unit, note: e.note || null, tags: e.tags }; });
@@ -102,14 +106,14 @@
   };
 
   S.remove = function (date) {
+    if (S.mode === "local") {                              // from what is stored now, so another tab's saves stay
+      var next = localEntries().filter(function (x) { return x.date !== date; });
+      if (!writeLocal(LOCAL, next)) return Promise.reject(new Error("storage"));
+      S.entries = next; return Promise.resolve();
+    }
     var e = S.find(date);
     if (!e) return Promise.resolve();
     function drop() { S.entries = S.entries.filter(function (x) { return x.date !== date; }); }
-    if (S.mode === "local") {
-      var next = S.entries.filter(function (x) { return x.date !== date; });
-      if (!writeLocal(LOCAL, next)) return Promise.reject(new Error("storage"));
-      drop(); return Promise.resolve();
-    }
     return S.A.client().then(function (c) { return c.from("weight_log").delete().eq("logged_on", date); }).then(function (r) {
       if (r.error) throw sbErr(r); drop();
     });
@@ -123,6 +127,16 @@
     }
     return window.BMProfile.saveProfile(S.A, patch);
   };
+
+  // Another tab of this browser saved (signed out): read the weigh-ins and the goal again, then tell the page
+  // (S.onChange; the tracker redraws softly, keeping what is typed). The only storage listener for these keys.
+  // e.key null: the other tab cleared this site's storage.
+  window.addEventListener("storage", function (e) {
+    if (S.mode !== "local" || (e.key !== LOCAL && e.key !== LOCAL_SET && e.key !== null)) return;
+    S.entries = localEntries();
+    S.settings = readLocal(LOCAL_SET, {});
+    if (S.onChange) S.onChange();
+  });
 
   S.LOCAL_KEYS = [LOCAL, LOCAL_SET];
   window.BMWeightStore = S;

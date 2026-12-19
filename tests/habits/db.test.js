@@ -806,7 +806,11 @@ commit;`);
       const bad = conflicts.filter((l) => !/: ok$/.test(l) && !(name === "production" && /: absent$/.test(l)) && !(!consentLanded && / health_consents \(user_id\): absent$/.test(l)));
       out += (conflicts.length === UPSERTS.length && !bad.length && conflicts.some((l) => /^\S+ body_measurements .*: ok$/.test(l)) ? "t" : "f")
         + "|" + name + ": client upserts: every onConflict target in assets/js is a unique key of its table" + (bad.length ? " [" + bad.join("; ") + "]" : "") + "\n";
-      out += tag(name, asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], PH_TEST));
+      // a statement that stops the file is a named failure; the lines it printed before stopping (the catalog checks)
+      // are still counted, and the cases below still run
+      const ran = psqlAll(db, PH_TEST);
+      out += tag(name, ran.out);
+      out += (ran.code === 0 ? "t" : "f") + "|" + name + ": photos.test.sql runs to the end" + (ran.code === 0 ? "" : " [" + ran.out.split("\n").filter((l) => /ERROR/.test(l)).slice(0, 2).join(" / ") + "]") + "\n";
       // with the test's files and photo rows in place: the sweep's query joins the tables once (no per-file subquery)
       const plan = psqlAll(db, PLAN_SQL);
       const nested = plan.out.split(/NOTICE:\s+duration:/).filter((p) => /storage\.objects/.test(p));
@@ -985,6 +989,44 @@ let pass = 0, fail = 0;
     return { holding, waited, r1, r2, rows, U };
   })();
 })();
+// Photos, two connections at the date limit (F5): the limit is 2 and the account has 1 date. Connection 1 adds a
+// 2nd date and holds its transaction open; connection 2 adds a 3rd date and has to wait for the per-account lock in
+// the date guard; connection 1 commits; connection 2 then counts 2 dates and ends with photo_session_limit. Without
+// the lock both would count 1 and the account would end with 3 dates, over its limit.
+(function photoLimitRace() {
+  const db5 = DB + "_plimit";
+  const U = "a1000000-0000-0000-0000-000000000001";
+  asPg(["createdb", db5]);
+  asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", db5], shapes.production() + `insert into auth.users (id, email, email_confirmed_at) values ('${U}', 'a@example.test', now());
+    update public.photo_limits set sessions = 2;
+    insert into public.progress_photo_sessions (user_id, taken_on) values ('${U}', '2026-11-01');`);
+  const { spawn } = require("child_process");
+  const root0 = process.getuid && process.getuid() === 0;
+  const run = (sql) => new Promise((res) => {
+    const p = root0 ? spawn("su", ["postgres", "-c", "psql -q -X -v ON_ERROR_STOP=1 " + db5]) : spawn("psql", ["-q", "-X", "-v", "ON_ERROR_STOP=1", db5]);
+    let err = ""; p.stderr.on("data", (d) => (err += d)); p.stdout.on("data", () => {});
+    p.on("close", (code) => res({ code, err }));
+    p.stdin.end(sql);
+  });
+  const q1Async = (sql) => new Promise((res) => {
+    const args = ["psql", "-tAX", db5, "-c", sql];
+    const p = root0 ? spawn("su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]) : spawn(args[0], args.slice(1));
+    let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", () => {});
+    p.on("close", () => res(o.trim()));
+  });
+  const until = async (sql, ms) => { for (const t0 = Date.now(); Date.now() - t0 < ms;) { if ((await q1Async(sql)) === "1") return true; await new Promise((r) => setTimeout(r, 50)); } return false; };
+  const as = `set role authenticated; select set_config('request.jwt.claim.sub', '${U}', false);\n`;
+  global.__photoLimitRace = (async () => {
+    const c1 = run(as + "begin;\ninsert into progress_photo_sessions (taken_on) values ('2026-11-02');\nselect pg_sleep(3);\ncommit;\n");
+    const holding = await until(`select count(*) from pg_stat_activity where datname = '${db5}' and pid <> pg_backend_pid() and query like '%pg_sleep(3)%' and state = 'active'`, 10000);
+    const c2 = run(as + "insert into progress_photo_sessions (taken_on) values ('2026-11-03');\n");
+    const waited = await until(`select count(*) from pg_stat_activity where datname = '${db5}' and pid <> pg_backend_pid() and query like '%2026-11-03%' and wait_event_type = 'Lock'`, 2500);
+    const [r1, r2] = await Promise.all([c1, c2]);
+    const rows = asPg(["psql", "-tAX", db5, "-c", "select string_agg(taken_on::text, ',' order by taken_on) from progress_photo_sessions"]).trim();
+    asPg(["dropdb", db5]);
+    return { holding, waited, r1, r2, rows };
+  })();
+})();
 // notes (n|...) are printed, not counted
 out.split("\n").filter((l) => /^n\|/.test(l)).forEach((l) => console.log("  note " + l.slice(2)));
 out.split("\n").filter((l) => /^[tf]\|/.test(l)).forEach((l) => {
@@ -1006,6 +1048,12 @@ global.__concurrent.then(({ v, errors }) => {
   const ok = holding && waited && r1.code === 0 && r2.code !== 0 && /photo_exists/.test(r2.err) && rows === `1|1|${U}/conn1.jpg`;
   if (ok) pass++; else fail++;
   console.log((ok ? "  ok   " : "  FAIL ") + `photos race, two connections: the second save of the same date and angle waits for the first, then ends with photo_exists; one photo, the first one's (${rows})`
+    + (ok ? "" : ` [holding ${holding}, waited ${waited}, conn1 ${r1.code} ${r1.err.split("\n")[0]}, conn2 ${r2.code} ${r2.err.replace(/\s+/g, " ").slice(0, 200)}]`));
+  return global.__photoLimitRace;
+}).then(({ holding, waited, r1, r2, rows }) => {
+  const ok = holding && waited && r1.code === 0 && r2.code !== 0 && /photo_session_limit/.test(r2.err) && rows === "2026-11-01,2026-11-02";
+  if (ok) pass++; else fail++;
+  console.log((ok ? "  ok   " : "  FAIL ") + `photos limit race, two connections: a new date added while another new date is uncommitted waits for it, then is refused with photo_session_limit; the account keeps 2 dates, its limit (${rows})`
     + (ok ? "" : ` [holding ${holding}, waited ${waited}, conn1 ${r1.code} ${r1.err.split("\n")[0]}, conn2 ${r2.code} ${r2.err.replace(/\s+/g, " ").slice(0, 200)}]`));
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail || !pass ? 1 : 0);

@@ -1,5 +1,5 @@
 // The Trending Weight Tracker page (/trending-weight-tracker/). Behind the same launch switch as accounts.
-// Data: BMWeightStore (browser or account). Math: BMTrend (recomputed from the weigh-ins every time, never stored).
+// Data: BMWeightStore (browser or account). Math: BMTrend (recomputed whenever the weigh-ins or the day change, never stored).
 // Charts: BMWeightChart. Words: BM_WEIGHT_COPY (weight-copy.js).
 // Rules: colour only ever follows the trend's direction against the goal (mint toward it, coral away; in gain mode up
 // is the good direction; no goal = neutral). Single weigh-ins are never judged. No streaks, no BMI. The character
@@ -13,7 +13,7 @@
   var LB = T.KG_PER_LB, A = null, unit = "lb", res = null, av = null, walker = null, charSpec = null, profName = "";
   // members beta: signed in, the tracker is the Weight tab (BMMembers shell). ?view=logbook | goal are its inner screens.
   var M = window.BMMembers, VIEW = new URLSearchParams(location.search).get("view") || "";
-  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false, pred: "current",
+  var ui = { range: "30", demo: "trend", editDate: null, goalEdit: false, confirmDel: null, openRow: null, logLimit: 14, pastRows: 3, imp: null, notice: false,
              impReadId: 0, reading: false, busy: null, impStop: false };
   var RANGES = { "7": 7, "30": 30, "90": 91, "365": 365 };
   var UA = navigator.userAgent || "", IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_/i.test(UA);
@@ -59,8 +59,15 @@
   function rateTxt(kgPerWeek) { return arrow(kgPerWeek) + fmt(Math.abs(fromKg(kgPerWeek) - fromKg(0))); }
 
   // ---------- compute ----------
+  // The trend is worked out again only when the weigh-ins or the day change. Every store write puts a new array in
+  // S.entries, so the same array on the same day means the same answer: a range tap or a unit switch redraws without
+  // recomputing ten years of days. The landing's example (res = demoDays()) clears the key.
+  var resKey = null;
   function recompute() {
-    res = S.entries.length ? T.compute(S.entries.map(function (e) { return { date: e.date, kg: toKg(e.weight, e.unit) }; }), { today: today() }) : null;
+    var t = today();
+    if (resKey && resKey.entries === S.entries && resKey.today === t) return;
+    res = S.entries.length ? T.compute(S.entries.map(function (e) { return { date: e.date, kg: toKg(e.weight, e.unit) }; }), { today: t }) : null;
+    resKey = { entries: S.entries, today: t };
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
@@ -73,11 +80,12 @@
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + "</p></div>";   // the header's "Back to all tools" is the way back
       return;
     }
+    shownDay = today();                                  // the day this screen was drawn for (midnight rollover)
     LAND = S.mode === "local" && !S.entries.length;
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
     root.classList.toggle("wt-landing-m", LAND && !!M);
-    if (LAND) { res = demoDays(); root.innerHTML = landing(); afterRender(); return; }
+    if (LAND) { res = demoDays(); resKey = null; root.innerHTML = landing(); afterRender(); return; }
     recompute();
     var n = S.entries.length, h = "";
     h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
@@ -101,7 +109,7 @@
     var ask = !here ? "" : ui.localAsk === "remove"
       // Skip, second step: nothing is removed until this explicit tap; Keep them is the default focus
       ? '<section class="mb-card mb-main mb-import" aria-labelledby="mb-importq"><h2 class="mb-k" id="mb-importq" style="text-transform:none;letter-spacing:.04em">' + esc(C.localRemoveQ(here)) + "</h2>" +
-        '<button type="button" class="mb-btn" data-act="local-remove" style="background:#fdecee;box-shadow:0 4px 0 #efb3bb">' + esc(C.localRemoveYes) + "</button>" +
+        '<button type="button" class="mb-btn wt-btn-danger" data-act="local-remove">' + esc(C.localRemoveYes) + "</button>" +
         '<button type="button" class="mb-btn mb-ghost" data-act="local-keep">' + esc(C.localKeep) + "</button>" +
         '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="local-export">' + esc(C.localExport) + "</button></p></section>"
       : '<section class="mb-card mb-main mb-import"><h2 class="mb-k" style="text-transform:none;letter-spacing:.04em">' + here + " weigh-in" + (here === 1 ? "" : "s") + " saved on this device</h2>" +
@@ -261,8 +269,8 @@
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
       '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
       '<div class="wt-unitseg" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
-      '<input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
-      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></div></div>' +
+      '<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-weight" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '"></div></div>' +
       '<label class="wt-f wt-notes"><span>' + esc(C.notes) + '</span><textarea id="wt-notetext" rows="2" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '">' + esc(note) + "</textarea></label>" +
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
@@ -320,7 +328,7 @@
   // c. past weigh-ins + CSV import
   function pastCard() {
     var rows = "";
-    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
+    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" data-draft="past-d' + i + '" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" data-draft="past-w' + i + '" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + '</button></div><p class="pf-err" role="alert" hidden></p></form>' +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
@@ -364,9 +372,16 @@
       '<p class="wt-legend"><span class="wt-li"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '</span><span class="wt-li"><span class="wt-l-branch"></span>' + esc(C.legendDaily) +
       '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
       '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
-      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div></section>";
+      Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div>" +
+      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</section>";
   }
   function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
+  // the trend chart's text alternative: the range, the first and last trend values, the direction, the latest weigh-in
+  function chartLabel(days) {
+    var from = fromKg(days[0].smoothed), to = fromKg(days[days.length - 1].smoothed), v = Math.round(to * 10) / 10 - Math.round(from * 10) / 10, u = C.units[unit];
+    var change = Math.abs(v) < 0.05 ? C.noChange : (v < 0 ? C.down : C.up) + " " + fmt(Math.abs(v)) + " " + u;
+    return C.chartSummary(Math.min(+ui.range || days.length, days.length), fmt(from), fmt(to), u, change, fmtW(fromKg(res.latest.kg)), dayLabel(res.latest.date));
+  }
 
   // d2. goal / next milestone
   function goalNumbers() {
@@ -446,17 +461,17 @@
   function goalForm(g, lock, trend) {
     var mode = ui.formMode || lock || g.mode || "lose";
     var h = '<section class="pf-box wt-goal"><div class="pf-box-h"><h2>' + esc(C.goalTitle) + '</h2></div><form data-form="goal" novalidate>' +
-      '<div class="pf-label wt-lbl">' + esc(C.modeLabel) + '</div><div class="seg" role="group">' +
+      '<div class="pf-label wt-lbl">' + esc(C.modeLabel) + '</div><div class="seg" role="group" aria-label="' + esc(C.modeLabel) + '">' +
       ["lose", "gain", "maintain"].map(function (m) {
         return '<button type="button" data-mode="' + m + '" aria-pressed="' + (mode === m) + '"' + (lock && lock !== m ? " disabled" : "") + ">" + esc(C.modes[m]) + "</button>";
       }).join("") + "</div>" + (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "");
     var v = function (x) { return x != null ? esc(+x.toFixed(1)) : ""; };
     if (mode === "maintain") {
-      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.rangeLow) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-lo" value="' + v(g.lo != null ? g.lo : trend - 2) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.rangeLow) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-lo" value="' + v(g.lo != null ? g.lo : trend - 2) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
     } else {
-      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-target" value="' + v(g.target) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-target" value="' + v(g.target) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
     }
     return h + '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">' + esc(C.save) + '</button><button type="button" class="pf-mini" data-act="goal-cancel">' + esc(C.cancel) + "</button>" +
       (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
@@ -466,7 +481,7 @@
   function logbookCard() {
     var list = S.entries.slice().reverse().slice(0, ui.logLimit), months = [], cur = null;
     list.forEach(function (e) { var k = e.date.slice(0, 7); if (!cur || cur.k !== k) { cur = { k: k, rows: [] }; months.push(cur); } cur.rows.push(e); });
-    var h = '<section class="pf-box wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
+    var h = '<section class="pf-box wt-logbook" id="wt-logbook"><div class="pf-box-h"><h2>' + esc(C.logbookTitle) + "</h2></div>", firstRow = true;
     months.forEach(function (m) {
       var label = new Date(m.k + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
       h += '<h3 class="wt-month">' + esc(label) + '</h3><table class="wt-table"><thead><tr><th>' + esc(C.colDate) + "</th><th>" + esc(C.colWeighin) + "</th><th>" + esc(C.colTrend) + "</th></tr></thead><tbody>";
@@ -499,7 +514,11 @@
     if (res.stale) return h + '<p class="wt-prednote">' + esc(C.predictStale) + "</p></section>";   // no projection from old data
     if (rate == null) return h + '<p class="wt-prednote">' + esc(C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p></section>";
     var perWeek = fromKg(rate) - fromKg(0), g = goalNumbers(), rows = [], t0 = T.dayNum(today()), head = "", away = false;
-    var daysTo = function (v) { var w = (v - trend) / perWeek; return w > 0 && w < 520 ? Math.max(1, Math.round(w * 7)) : null; };
+    // the trend and the pace are the model at the last weigh-in, ds days ago: a value d days from today is ds + d
+    // model days on from it, and a crossing on or before today is no row at all (never 0 or a negative count)
+    var ds = res.daysSince || 0, perDay = perWeek / 7;
+    var valAt = function (d) { return trend + perDay * (ds + d); };
+    var daysTo = function (v) { var m = (v - trend) / perDay; if (!(m > 0) || m / 7 >= 520) return null; var d = Math.round(m) - ds; return d >= 1 ? d : null; };
     var dateIn = function (d) { return dayLabel(T.dateStr(t0 + d), d > 300); };
     if ((g.mode === "lose" || g.mode === "gain") && g.target != null) {
       var p = progress(g, trend);
@@ -512,11 +531,12 @@
         head = gd != null ? C.predictHead(fmtW(g.target), C.howLong(gd)) : "";
       }
     } else {
-      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(trend + perWeek * d / 7), null]); });
+      [7, 30].forEach(function (d) { rows.push([C.inDays(d), fmtW(valAt(d)), null]); });
     }
     // the chart: the last two weeks, then 7 and 30 days ahead at this pace (one time scale)
-    ui.proj = { perDay: perWeek / 7, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
-      marks: [7, 30].map(function (d) { return { v: trend + perWeek * d / 7, days: d, label: fmtW(trend + perWeek * d / 7) }; }) };
+    ui.proj = { perDay: perDay, away: away, horizon: 30, noGoal: !(g.mode === "lose" || g.mode === "gain") || g.target == null,
+      from: valAt(0),   // the model's value today (the chart still ends at today, so its projection starts from there)
+      marks: [7, 30].map(function (d) { return { v: valAt(d), days: d, label: fmtW(valAt(d)) }; }) };
     if (head) h += '<p class="wt-predhead">' + esc(head) + "</p>";
     h += '<div class="wt-chart wt-projchart" id="wt-proj"></div>';
     if (away) return h + '<p class="wt-predaway">' + esc(C.notToward) + "</p></section>";
@@ -540,7 +560,7 @@
       var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
       var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22, no scroll growth
       // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: C.trendTitle, fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
         height: compact ? (LAND ? 150 : 160) : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
         unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
@@ -548,9 +568,9 @@
     if (pj && res && ui.proj) {
       var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
       var pastDays = res.days.slice(-back).map(function (x) { return Object.assign({}, x, { smoothed: x.filtered }); });
-      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictTitle,
+      CH.drawTrend(pj, Object.assign({}, base, { days: pastDays, height: 230, unitLabel: C.units[unit], startLabel: "", label: C.predictSummary(signedNum(res.weeklyRate) + " " + C.units[unit], ui.proj.marks[0].label, ui.proj.marks[1].label),
         goodBelow: m2 === "lose" ? true : m2 === "gain" ? false : null,
-        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, away: ui.proj.away, todayLabel: C.todayLabel,
+        future: { perDay: ui.proj.perDay, horizon: F, marks: ui.proj.marks, from: ui.proj.from, away: ui.proj.away, todayLabel: C.todayLabel,
           endLabel: dayLabel(T.dateStr(T.dayNum(today()) + F), F > 300) } }));
     }
     var wk = root.querySelector("#wt-walker");
@@ -652,10 +672,12 @@
     var l = []; try { l = JSON.parse(localStorage.getItem("bm.weighins") || "[]"); } catch (e) {}
     return (Array.isArray(l) ? l : []).filter(function (e) { return e && typeof e === "object"; }).slice().sort(function (a, b2) { return String(a.date) < String(b2.date) ? -1 : String(a.date) > String(b2.date) ? 1 : 0; });
   }
+  // The CSV: one line per weigh-in. Cells go through WI.csvCell (a note or tag starting with = + - @ tab or CR is
+  // written as text, with a leading apostrophe).
   function exportCsv(list) {                             // list: other weigh-ins to export (this device's, no trend); default the shown ones
     var own = !list; list = list || S.entries;
     if (!list.length) return A.toast(C.exportEmpty);
-    var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var q = WI.csvCell;
     var lines = ["date,weight,unit,trend_" + unit + ",note,tags"].concat(list.map(function (e) {
       var d = own ? dayOf(e.date) : null;
       return [q(e.date), q(e.weight), q(e.unit), d ? fmt(fromKg(d.filtered)).replace(/,/g, "") : "", q(e.note), q((Array.isArray(e.tags) ? e.tags : []).join(";"))].join(",");
@@ -743,10 +765,9 @@
   root.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button"); if (!b || !A) return;
     var act = b.dataset.act;
-    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); render(); return; }
+    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); render(); restoreDrafts(); return; }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
-    if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
     if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { if (!impLocked()) { ui.imp.unit = b.dataset.impunit; render(); } return; }
@@ -787,7 +808,7 @@
     if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
     if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
-    if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
+    if (act === "addrow") { keepDrafts(); ui.pastRows++; ui.pastOpen = true; render(); restoreDrafts(); }
     if (act === "parse" && !impLocked()) { var txt = root.querySelector("#wt-paste").value; ui.imp = WI.parseCsv(txt, unit); ui.impMsg = null; ui.impNote = null; render(); }
     if (act === "import-cancel") {
       if (ui.busy) { ui.impStop = true; b.disabled = true; return; }   // stops after the part being sent now
@@ -807,9 +828,52 @@
     if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });
-  var pastKeep = [];
-  function keepPast() { pastKeep = Array.prototype.map.call(root.querySelectorAll(".wt-pastrow"), function (r) { return [r.children[0].value, r.children[1].value]; }); }
-  function restorePast() { root.querySelectorAll(".wt-pastrow").forEach(function (r, i) { if (pastKeep[i]) { r.children[0].value = pastKeep[i][0]; r.children[1].value = pastKeep[i][1]; } }); }
+  // ---------- typed values survive a re-render ----------
+  // keepDrafts: every field in the page (an id or a data-draft key) whose value differs from what was rendered,
+  // focused or not, plus the focused field and its caret. restoreDrafts writes them back after render(). Date rule
+  // for the log form: a new weigh-in (the weight field was rendered empty) whose date wasn't touched moves to the new
+  // today; an edit of an existing day (the weight was rendered filled) keeps its day.
+  var shownDay = null, composing = false;
+  function draftKey(el) { return el.getAttribute("data-draft") || el.id || ""; }
+  function keepDrafts() {
+    var d = { vals: {}, focus: null, sel: null, open: null };
+    root.querySelectorAll("input, textarea, select").forEach(function (el) {
+      var k = draftKey(el); if (!k || el.type === "file" || el.type === "button" || el.type === "submit") return;
+      if (el.tagName === "SELECT" ? el.selectedIndex !== [].findIndex.call(el.options, function (o) { return o.defaultSelected; }) : el.value !== el.defaultValue) d.vals[k] = el.value;
+    });
+    var dEl = root.querySelector("#wt-date"), wEl = root.querySelector("#wt-weight"), nEl = root.querySelector("#wt-notetext");
+    var typed = (wEl && "wt-weight" in d.vals) || (nEl && "wt-notetext" in d.vals);
+    if (dEl && wEl && typed && wEl.defaultValue !== "" && !("wt-date" in d.vals)) ui.editDate = dEl.value;   // editing that day: it stays that day
+    var a = document.activeElement;
+    if (a && root.contains(a) && draftKey(a)) {
+      d.focus = draftKey(a);
+      try { if (typeof a.selectionStart === "number") d.sel = [a.selectionStart, a.selectionEnd]; } catch (e) {}
+    }
+    var det = root.querySelector("details.wt-past"); if (det) d.open = det.open;
+    ui.draft = d;
+  }
+  function restoreDrafts() {
+    var d = ui.draft; ui.draft = null; if (!d) return;
+    var find = function (k) { return root.querySelector('[data-draft="' + k + '"]') || document.getElementById(k); };
+    Object.keys(d.vals).forEach(function (k) { var el = find(k); if (el && root.contains(el)) el.value = d.vals[k]; });
+    var det = root.querySelector("details.wt-past"); if (det && d.open) det.open = true;
+    if (d.focus) {
+      var f = find(d.focus);
+      if (f && root.contains(f)) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } if (d.sel) { try { f.setSelectionRange(d.sel[0], d.sel[1]); } catch (e) {} } }
+    }
+  }
+  root.addEventListener("compositionstart", function () { composing = true; });
+  root.addEventListener("compositionend", function () { composing = false; });
+  // Every automatic render (midnight, the quiet refresh, another tab's save) comes through here: never while a sheet
+  // is open, an import is on screen or a word is being composed (it waits for the next chance), and typed values stay.
+  var softWaiting = false;
+  function softRender() {
+    if (!loaded || !A) return false;
+    if (document.querySelector("dialog.mb-sheet[open]") || ui.imp || ui.busy || ui.reading || composing) { softWaiting = true; return false; }
+    softWaiting = false;
+    keepDrafts(); render(); restoreDrafts();
+    return true;
+  }
   root.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target.dataset.form;
@@ -846,13 +910,28 @@
       rd.readAsText(file);
     }
   });
+  root.addEventListener("input", function (e) {
+    // a field marked invalid (the log form, past rows, the goal form) is unmarked as soon as it is changed
+    if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby"); }
+  });
   var lastW = 0;
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
   // ---------- start ----------
   var lastUser, loaded = false;
   document.addEventListener("bm:hk", function () { if (loaded) hkApply(); });   // weigh-ins arrived while the page was open
-  function load() {
+  // opts.quiet: a background refresh of a screen already showing (account mode). It skips the membership check, never
+  // shows the loading or failure screens, and ends through softRender(); a failure leaves the screen as it was.
+  function load(opts) {
+    var quiet = !!(opts && opts.quiet);
+    if (quiet) {
+      if (!loaded || S.mode !== "account") return Promise.resolve(false);
+      var qid = A.user() ? A.user().id : null;
+      return S.open(A).then(function () {
+        if ((A.user() ? A.user().id : null) !== qid) return false;
+        softWaiting = true; softRender(); return true;
+      });
+    }
     loaded = false;
     var uid = A.user() ? A.user().id : null, same = function () { return (A.user() ? A.user().id : null) === uid; };
     var wait = A.uploadingWeighins && A.uploadingWeighins();
@@ -868,8 +947,39 @@
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) { if (e && e.stale) return; root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) {
+      if (e && e.stale) return;                          // a quiet refresh never comes here
+      root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>";
+    });
   }
+  // ---------- coming back to an open page ----------
+  // A new day since the last render: redraw (softly). Back after more than 5 minutes hidden, signed in: fetch the
+  // weigh-ins again in the background; if that fails, the screen stays and the next return tries again.
+  // hiddenAt is the start of the current absence only (cleared on every return); quietDue stays set until a quiet
+  // load succeeds, so a failed one is tried again on the next return, however short that absence was.
+  var hiddenAt = 0, quietDue = false, quietBusy = false, QUIET_AFTER = 5 * 60 * 1000;
+  function onReturn() {
+    if (!loaded || !A || document.visibilityState === "hidden") return;
+    if (S.mode === "account" && quietDue) {
+      if (quietBusy) return;
+      quietBusy = true;
+      load({ quiet: true }).then(function () { quietBusy = false; quietDue = false; }, function () { quietBusy = false; if (today() !== shownDay) softRender(); });
+      return;
+    }
+    if (today() !== shownDay || softWaiting) softRender();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { if (!hiddenAt) hiddenAt = Date.now(); return; }
+    var away = hiddenAt ? Date.now() - hiddenAt : 0;
+    hiddenAt = 0;
+    if (S.mode === "account" && away > QUIET_AFTER) quietDue = true;
+    onReturn();
+  });
+  window.addEventListener("pageshow", onReturn);
+  window.addEventListener("focus", onReturn);
+  // another tab of this browser saved weigh-ins (signed out): the store has read them again (its storage listener);
+  // redraw softly, so what is typed here stays
+  S.onChange = function () { if (!loaded || !A || S.mode !== "local") return; softWaiting = true; softRender(); };
   function onAuth() {
     if (!A.known()) return;
     var u = A.user(), uid = u ? u.id : null;
