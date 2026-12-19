@@ -4372,6 +4372,42 @@
       {
         "suite": "fake-supabase",
         "name": "a read returns only the caller's own rows, even when it filters on another account (RLS)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain insert of a left and a right reading of one kind and day stores both (side is part of the key)"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert whose on_conflict names no unique key (user_id,kind,measured_on: side left out) answers 400 42P10 like Postgres, and writes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain second health_consents insert for the same account is 409"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a consent upsert on a column that isn't its key answers 42P10 and changes nothing"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "saved_results is unique on (user_id, client_id), like its table"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: BMFetchAll keyset pages"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: waist 'Last' is the newest reading"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "after Continue the rows hold POLICY_VERSION, one row per account"
       }
     ],
     "F12.3": [
@@ -4382,6 +4418,14 @@
       {
         "suite": "fake-supabase",
         "name": "batch signing gives fresh tokens too, and another account's path is not found"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: after 8 minutes every image's link was renewed in place (newer tokens)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: 11 minutes in, every img[data-path], timeline included, has a fresh token"
       }
     ],
     "F12.4": [
@@ -4460,6 +4504,18 @@
       {
         "suite": "fake-supabase",
         "name": "members mode: with the files gone, delete_my_account clears the account's rows (204) and the account is gone"
+      },
+      {
+        "suite": "photos-access",
+        "name": "uninvited: the card says progress photos are invite-only"
+      },
+      {
+        "suite": "photos-access",
+        "name": "member_me 503: the 'couldn't check' invite variant shows"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (date change matched no rows): the invite screen shows"
       }
     ],
     "F12.5": [
@@ -4486,6 +4542,14 @@
       {
         "suite": "fake-supabase",
         "name": "consent:false: a profiles update or upsert that sets a weight-goal column is refused (C9)"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "the save call answers consent_required and the sheet opens"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet"
       }
     ],
     "F12.6": [
@@ -4504,6 +4568,14 @@
       {
         "suite": "fake-supabase",
         "name": "failNext on a table name answers 500 XX000"
+      },
+      {
+        "suite": "photos-access",
+        "name": "revoked (delete refused 403): the invite screen shows"
+      },
+      {
+        "suite": "photos-sync",
+        "name": "a save refused with hint measure_future_date: 'Pick a date up to today.', and the reading stays in the field"
       }
     ],
     "F12.7": [
@@ -4522,6 +4594,14 @@
       {
         "suite": "fake-supabase",
         "name": "delay 'commit-then-respond': the rpc is committed before the answer"
+      },
+      {
+        "suite": "body",
+        "name": "the timed-out attempt's file, stored after the browser gave up, was removed"
+      },
+      {
+        "suite": "body",
+        "name": "the save call sent but no answer: 'Checking whether it saved…', then Retry"
       }
     ],
     "F12.8": [
@@ -4532,6 +4612,10 @@
       {
         "suite": "fake-supabase",
         "name": "without usageSeq photo_usage counts the caller's own sessions, files and bytes, with the limits"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "files at 85%, dates at 50%: 'You’re using 8,500 of 10,000 photo files.'"
       }
     ],
     "F12.9": [
@@ -4590,6 +4674,10 @@
       {
         "suite": "fake-supabase",
         "name": "a request without a token is 401 and doesn't use up the planned failure (the token is checked first)"
+      },
+      {
+        "suite": "body",
+        "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
       }
     ],
     "F12.10": "DEFERRED: F12-A4 (Tony step listed by the lead: the licence-cleared person photo; until it lands body.browser.js still fetches the sample photo and prints a NOTE, not an ok, when it can't)",
@@ -4837,6 +4925,42 @@
       {
         "suite": "photos-a11y",
         "name": "measurements log @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "no-network",
+        "name": "a fetch and an image from another host are aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "...and the suite's network check fails, naming the host"
+      },
+      {
+        "suite": "no-network",
+        "name": "each photo browser suite uses the harness (and t.done) or calls NN.guard and NN.report itself"
+      },
+      {
+        "suite": "no-network",
+        "name": "no photo suite or helper passes a request on to the network with route.continue()"
+      },
+      {
+        "suite": "body",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-access",
+        "name": "network: no request left this machine"
+      },
+      {
+        "suite": "photos-consent",
+        "name": "network: no request left this machine"
       }
     ],
     "F12.16": [
@@ -4857,6 +4981,22 @@
       {
         "suite": "photos-coverage",
         "name": "the coverage step runs only when no needed job failed or was cancelled"
+      },
+      {
+        "suite": "no-network",
+        "name": "a fetch and an image from another host are aborted and recorded"
+      },
+      {
+        "suite": "no-network",
+        "name": "...and the suite's network check fails, naming the host"
+      },
+      {
+        "suite": "no-network",
+        "name": "each photo browser suite uses the harness (and t.done) or calls NN.guard and NN.report itself"
+      },
+      {
+        "suite": "no-network",
+        "name": "no photo suite or helper passes a request on to the network with route.continue()"
       }
     ]
   },
