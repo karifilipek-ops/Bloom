@@ -845,20 +845,21 @@
     toast(xpGainText(prev, next));
   }
   // What a gain was made of: the habits' part ("+70 XP" for two), each reward that became earned with its own amount
-  // ("+10 XP · Weight logged"), then the weekly bonus. Parts are joined with ", ".
+  // ("+10 XP · Weight logged"; a reward that counts through its linked habit names the habits' part instead), then
+  // the weekly bonus. Parts are joined with ", ".
   function xpGainText(prev, next) {
     var gain = next.total - prev.total, wk = 0, parts = [], rw = [];
     if (prev.week && next.week && prev.week.start === next.week.start && !prev.week.earned && next.week.earned) wk = next.week.bonus;
-    var pr = prev.rewards || {}, nr = next.rewards || {}, rwXp = 0;
+    var pr = prev.rewards || {}, nr = next.rewards || {}, rwXp = 0, via = "";
     REWARDS.forEach(function (r) {                    // a reward that became earned is named with what it added
       var a = pr[r[0]], b = nr[r[0]];
       if (b && b.earned && !(a && a.earned) && (r[0] !== "weight" || !a || a.date === b.date) && (r[0] !== "measure" || !a || a.month === b.month)) {
         var x = Math.max(0, Math.min(+b.xp || 0, gain - wk - rwXp)); rwXp += x;
-        if (x > 0) rw.push("+" + fmtN(x) + " XP · " + r[4]);
+        if (x > 0) rw.push("+" + fmtN(x) + " XP · " + r[4]); else via = via || r[4];   // 0: counted in the linked habit
       }
     });
     var rest = gain - wk - rwXp;
-    if (rest > 0) parts.push("+" + fmtN(rest) + " XP");
+    if (rest > 0) parts.push("+" + fmtN(rest) + " XP" + (via ? " · " + via : ""));
     parts = parts.concat(rw);
     if (wk) parts.push("Weekly goal complete! +" + fmtN(wk) + " XP");
     return parts.join(", ");

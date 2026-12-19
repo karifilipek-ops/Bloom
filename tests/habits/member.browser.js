@@ -906,9 +906,10 @@ function contrast(fg, bg) {
       const x = await p.evaluate(() => {
         const st = (total, w, weekEarned) => ({ total, week: { start: "2026-12-14", earned: !!weekEarned, bonus: 45 }, rewards: { weight: w ? { earned: true, xp: 10, date: "2026-12-19" } : { earned: false, xp: 0, date: "2026-12-19" }, measure: { earned: false, xp: 0 } } });
         const f = window.__habits.xpGainText;
-        return [f(st(1000), st(1070)), f(st(1000), st(1045, true)), f(st(1000), st(1010, true)), f(st(1000), st(1080, false, true))];
+        const linked = st(1035, true); linked.rewards.weight.xp = 0;     // the weigh-in counted through its linked habit
+        return [f(st(1000), st(1070)), f(st(1000), st(1045, true)), f(st(1000), st(1010, true)), f(st(1000), st(1080, false, true)), f(st(1000), linked)];
       });
-      ok(JSON.stringify(x) === JSON.stringify(["+70 XP", "+35 XP, +10 XP · Weight logged", "+10 XP · Weight logged", "+35 XP, Weekly goal complete! +45 XP"]), "XP toasts: two habits, a habit and a weigh-in, a weigh-in alone, a habit and the weekly bonus: " + JSON.stringify(x));
+      ok(JSON.stringify(x) === JSON.stringify(["+70 XP", "+35 XP, +10 XP · Weight logged", "+10 XP · Weight logged", "+35 XP, Weekly goal complete! +45 XP", "+35 XP · Weight logged"]), "XP toasts: two habits, a habit and a weigh-in, a weigh-in alone, a habit and the weekly bonus, a weigh-in through its linked habit: " + JSON.stringify(x));
       noErrors(m, "conflict and XP copy");
       await m.ctx.close();
     }
