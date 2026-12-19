@@ -155,12 +155,11 @@ async function noNavigation(p, ms, fn) {
   { const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,5; iOS 17_0)";
     const { ctx, p } = await H.open(b, Object.assign({}, SEED, { signedOut: true, ctxOpts: { userAgent: UA }, wait: 2500 }));
     const tx = await text(p, "#photos");
-    ok(/Open this page in Safari or Chrome/.test(tx), "Instagram, signed out: 'Open this page in Safari or Chrome'");
-    ok(await p.isVisible('#photos .pf-signin [data-act="copy"]') && (await text(p, '#photos [data-act="copy"]')) === "Copy link", "Instagram, signed out: a Copy link button");
+    // C28: the shared sign-in component (BMAuth.mountSignIn) renders here, with the email-code form already open
+    ok(await p.evaluate(() => typeof (window.BMAuth && window.BMAuth.mountSignIn)) === "function", "Instagram, signed out: the sign-in comes from BMAuth.mountSignIn (C28)");
+    ok(/Continue with email|We sent|Send code/i.test(tx) && await p.isVisible('#photos .pf-signin .bm-signin input[type=email]'), "Instagram, signed out: the email-code form is open in /progress-photos/'s sign-in panel");
+    ok(await p.isVisible('#photos .pf-signin [data-si="copy"]') && (await text(p, '#photos [data-si="copy"]')) === "Copy link", "Instagram, signed out: a Copy link button (secondary)");
     ok(!(await p.$("#photos .bm-google")), "Instagram, signed out: no Google button");
-    // C28's BMAuth.mountSignIn ('Continue with email') isn't on this branch: record what renders
-    const mount = await p.evaluate(() => typeof (window.BMAuth && window.BMAuth.mountSignIn));
-    console.log("  note: BMAuth.mountSignIn is " + mount + "; 'Continue with email' " + (/Continue with email/.test(tx) ? "shows" : "is not rendered (P1 not landed)"));
     await ctx.close(); }
 
   await b.close();
