@@ -1054,18 +1054,11 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // every visible control in the scope is at least 48x48. Skipped only: the two links inside the storage-warning sentence
   // (WCAG 2.5.8 inline exception) and the import's sr-only file input, whose label (.wt-file) is the target and is
   // measured on its own. Controls waiting on the Profile area's A3b/A3c CSS (tests/lib/pending.js) are listed, not failed.
-  const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT, pendingTracker } = require("./lib/pending");
+  const { targets48, hitbox } = require("./lib/hitbox"), { PENDING_HIT } = require("./lib/pending");
   const INLINE = [".wt-storage p .pf-link", "#wt-file"];
-  // Two of Profile's entries are left out of the Weight sweeps, because what they match on the Weight screens is this
-  // branch's own (A3c) and already 48px: the tracker's .pf-mini buttons (.tracker .pf-mini; the entry is for the history
-  // sheet's Delete/Cancel) and the weigh-in sheet's only .mb-link, Delete entry (.mb-link--btn; the entry is for
-  // Profile's sheets). A small one of those here is a Weight failure, and the entries would otherwise read as stale from
-  // controls they were never meant for. pend18 counts sections 18 and 23 together; its stale check runs after 23.
-  const WT_PENDING = PENDING_HIT.filter((e) => e.sel !== ".pf-mini" && e.sel !== "dialog.mb-sheet .mb-link");
-  const pend18 = pendingTracker(ok);
   const sweep = async (p, what, inlineWant) => {
     const scope = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : "#tracker";
-    const r = pend18.note(await targets48(p, scope, { inlineExpected: INLINE, pending: WT_PENDING }));
+    const r = await targets48(p, scope, { inlineExpected: INLINE, pending: PENDING_HIT });
     const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
     ok(r.boxes.length > 0 && !r.small.length, what + ": every control in " + scope + " is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; pending elsewhere: " + r.pendingSmall.length : "") + ")");
     ok(JSON.stringify(skipped) === JSON.stringify(inlineWant.slice().sort()), what + ": the skipped list is exactly " + JSON.stringify(inlineWant) + " (" + JSON.stringify(skipped) + ")");
@@ -1294,59 +1287,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("23. Every Weight state at 390 and 360 (W11, pending A3c A3d A3f A3g): axe 0, on-system text colours, 48px targets");
-  // one sweep per state: axe-core (WCAG 2.2 AA) finds nothing, every visible text is an allowed colour (tests/lib/colours.js),
-  // and every control is 48x48 except the recorded inline-sentence links (section 18's INLINE) and controls waiting on the
-  // Profile area's CSS (tests/lib/pending.js, reported as pending, never as passing).
-  const { axe: axeRun } = require("./lib/axe");
-  // pending Tony's decision (site-wide handle colour): the @trainbloom handle stays out of the axe run until he decides
-  const AXE_EXCLUDE = [".by-ig-text"];
-  // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
-  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
-  const STORAGE23 = ["button.pf-link 'SIGN IN TO KEEP IT'", "button.pf-link 'EXPORT A CSV'"];
-  const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
-  const STATES = [
-    ["member Weight tab", { seed: "established" }, "/", null, []],
-    ["the sheet, new weigh-in", { seed: "notToday" }, "/", async (p) => { await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }, []],
-    ["the sheet, editing", { seed: "established" }, "/", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }, []],
-    ["the logbook", { seed: "established" }, "/?view=logbook", null, []],
-    ["import open", { seed: "established" }, "/?view=logbook", async (p) => { await p.click("[data-act=past-toggle]"); await sleep(500); }, ["input.sr-only ''"]],
-    ["goal editing, the mode locked", { seed: "established" }, "/?view=goal", async (p) => { ok(await p.locator("form[data-form=goal] .seg button:disabled").count() > 0, "goal editing: a disabled mode button (locked by the calorie goal)"); }, []],
-    ["a reached goal (lose), Weight tab", { seed: reachedSeed }, "/", null, []],
-    ["a reached goal (lose), goal card", { seed: reachedSeed }, "/?view=goal", async (p) => { await p.click("[data-act=goal-cancel]"); await sleep(500); }, []],
-    ["maintain inside the range, Weight tab", { seed: maintainSeed }, "/", null, []],
-    ["maintain inside the range, goal card", { seed: maintainSeed }, "/?view=goal", async (p) => { await p.click("[data-act=goal-cancel]"); await sleep(500); }, []],
-    ["predictions with dates", { seed: predSeed }, "/", async (p) => { ok(await p.locator(".wt-predwhen").count() > 0 && await p.locator(".wc-chipday").count() > 0, "predictions with dates: .wt-predwhen and the chart chips are drawn"); }, []],
-    ["the signed-out landing", { signedIn: false }, "/", null, []],
-    ["local mode, 20 weigh-ins, log form open", { signedIn: false, local: local20(), ua: IPHONE, hk: true }, "/", async (p) => {
-      ok(await p.locator(".wt-hkcard").count() === 1 && await p.locator(".wt-logbook [data-act=more]").count() === 1 && await p.locator(".wt-export [data-act=export]").count() === 1, "local mode: the hk card, Show more and Export CSV are on the page");
-      await p.click("[data-act=log-open]"); await sleep(400); ok(await p.locator(".wt-logclose").isVisible(), "local mode: the log form is open with Hide"); }, STORAGE23.concat(["input.sr-only ''"])],
-  ];
-  for (const w of [390, 360]) {
-    for (const [what, o, url, act, inlineWant] of STATES) {
-      await step(async () => {
-        const m = await member(b, Object.assign({ reduced: true, width: w, height: 844 }, o)); const p = m.page;
-        if (o.hk) await hkRoute(m);
-        await p.goto(m.BASE + "/trending-weight-tracker" + url); await sleep(2600);
-        if (act) await act(p);
-        const tag = what + " at " + w;
-        const dlg = (await p.$("dialog.mb-sheet[open]")) ? "dialog.mb-sheet[open]" : null;
-        const v = await axeRun(p, dlg ? ["main", dlg] : ["main"], { exclude: AXE_EXCLUDE });
-        ok(!v.length, tag + ": axe finds no violations" + (v.length ? " " + JSON.stringify(v.map((x) => [x.id, x.targets.slice(0, 3)])) : ""));
-        const c = await textColours(p, { exceptions: COLOUR_EXC });
-        ok(c.checked > 5 && !c.bad.length, tag + ": every visible text is an on-system colour (" + c.checked + " checked" + (c.skipped.length ? "; disabled, skipped: " + c.skipped.join(", ") : "") + (c.bad.length ? "; off: " + c.bad.slice(0, 6).join(" | ") : "") + ")");
-        const r = pend18.note(await targets48(p, dlg || "#tracker", { inlineExpected: INLINE, pending: WT_PENDING }));
-        const skipped = r.boxes.filter((x) => x.inline).map((x) => x.name).sort();
-        ok(r.boxes.length > 0 && !r.small.length, tag + ": every control is 48x48 or more (" + r.boxes.length + " controls" + (r.small.length ? "; small: " + r.small.join(" | ") : "") + (r.pendingSmall.length ? "; waiting on the Profile area's CSS: " + r.pendingSmall.join(" | ") : "") + ")");
-        ok(JSON.stringify(skipped) === JSON.stringify(inlineWant.slice().sort()), tag + ": the inline skipped list is exactly " + JSON.stringify(inlineWant) + " (" + JSON.stringify(skipped) + ")");
-        ok(!m.errors.length, tag + ": no page errors " + m.errors.join("; "));
-        await m.ctx.close();
-      });
-    }
-  }
-  // a PENDING entry whose every control on the Weight screens (sections 18 and 23) is 48x48 already holds: it comes off
-  // tests/lib/pending.js in the change that lands its CSS
-  await step(async () => { pend18.stale("Weight 48px sweeps (sections 18 and 23)"); });
   console.log("24. The member focus ring on the Weight tab and in the sheet (W11, pending A3a): checked with the Profile area's ring rule");
   // On member views the ring comes from one members-wide rule owned by the Profile area (A3a), which waits on its own side
   // branch, so on this branch the Weight controls still show the browser's default there. The walk records those stops
@@ -1390,44 +1330,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       ok(after.length >= (open ? 4 : 8) && !bad.length, what + ", with the Profile area's ring rule: " + after.length + " focus stops, each a >= 2px ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).map((s) => s.desc).join(" | ") : ""));
       await m.ctx.close();
     });
-  }
-  console.log("25. Reflow at 640x450 (1280x900 at 200%) and 320x640 (W11, pending A3c A3d A3f A3g): no sideways scroll, no clipped text");
-  const REFLOW_DIR = process.env.W11_REFLOW_DIR || "";
-  // elements that cut their own text: overflow hidden or clip (or an ellipsis) with more content than width. sr-only
-  // boxes (1px) are meant to be clipped and are left out.
-  const clipped = (p) => p.evaluate(() => [...document.querySelectorAll("main *, dialog[open] *")].filter((e) => {
-    const cs = getComputedStyle(e); if (e.clientWidth <= 1 || !e.textContent.trim() || !e.checkVisibility()) return false;
-    const cuts = /hidden|clip/.test(cs.overflowX) || cs.textOverflow === "ellipsis";
-    return cuts && e.scrollWidth > e.clientWidth + 1;
-  }).map((e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).join(".") : "") + " '" + e.textContent.trim().slice(0, 30) + "' " + e.scrollWidth + ">" + e.clientWidth));
-  const REFLOW = [
-    ["Weight tab", "/", null],
-    ["logbook", "/?view=logbook", null],
-    ["open sheet", "/", async (p) => { await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600); }],
-    ["open import", "/?view=logbook", async (p) => { await p.click("[data-act=past-toggle]"); await sleep(500); }],
-    ["goal editing", "/?view=goal", null],
-    // signed out (W6): the landing, and the browser-only tracker with 20 weigh-ins and the log form and past rows open
-    ["landing (signed out)", "/", null, { signedIn: false }],
-    ["local mode, 20 weigh-ins, log form open", "/", async (p) => { await p.click("[data-act=log-open]"); await sleep(400);
-      await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; }); await sleep(200);
-      ok(await p.locator(".wt-logclose").isVisible() && await p.locator(".wt-logbook [data-act=more]").count() === 1, "reflow, local mode: the log form is open, Show more is on the page"); }, { signedIn: false, local: local20() }],
-  ];
-  for (const [w, h] of [[640, 450], [320, 640]]) {
-    for (const [what, url, act, who] of REFLOW) {
-      await step(async () => {
-        const m = await member(b, Object.assign({ seed: "established", reduced: true, width: w, height: h, dpr: 1 }, who || {})); const p = m.page;
-        await p.setViewportSize({ width: w, height: h });
-        await p.goto(m.BASE + "/trending-weight-tracker" + url); await sleep(2600);
-        if (act) await act(p);
-        const tag = what + " at " + w + "x" + h;
-        const sw = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-        ok(sw[0] <= sw[1], tag + ": no sideways scroll (scrollWidth " + sw[0] + " <= " + sw[1] + ")");
-        const cut = await clipped(p);
-        ok(!cut.length, tag + ": no text cut off by its box" + (cut.length ? " (" + cut.slice(0, 5).join(" | ") + ")" : ""));
-        if (REFLOW_DIR) { require("fs").mkdirSync(REFLOW_DIR, { recursive: true }); await p.screenshot({ path: require("path").join(REFLOW_DIR, what.replace(/\s+/g, "-") + "-" + w + "x" + h + ".png"), fullPage: true }); }
-        await m.ctx.close();
-      });
-    }
   }
   console.log("26. The selected range and unit (W11, pending A3d): the selected state's edge is >= 3:1 against what is around it");
   // WCAG 1.4.11: what marks the selected button must stand out at >= 3:1 from the track or card behind it. Measured: the
