@@ -818,6 +818,120 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!m.errors.length, "markup in stored fields: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  console.log("13. Settings and sign-out (P6): this device only, honest results, analytics reset, units, email, legal rows, sizes");
+  {
+    const { targets48 } = require("./lib/hitbox");
+    const KEY = "sb-bmreview-auth-token";
+    const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
+    const phKeys = (p) => p.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Object.keys(s)).filter((k) => /^ph_/.test(k)));
+    const logouts = (p) => { const out = []; p.on("request", (r) => { if (/\/auth\/v1\/logout/.test(r.url())) out.push(r.url()); }); return out; };
+    const toastText = (p) => p.evaluate(() => { const t = document.querySelector(".bm-toast"); return t && t.classList.contains("on") ? t.textContent : ""; });
+    // a) Settings, no connection at sign-out: the session still leaves this browser, the page goes home signed out and
+    //    says so there (the message is carried over the page change). Analytics never loads on Settings (D21-A).
+    {
+      const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = logouts(p);
+      await p.addInitScript(() => {
+        if (/^\/profile/.test(location.pathname)) { let v; Object.defineProperty(window, "posthog", { configurable: true, get: () => v, set: (x) => { v = x; sessionStorage.setItem("__phSeen", location.pathname); } }); }
+        if (!sessionStorage.getItem("__hk")) { sessionStorage.setItem("__hk", "1"); localStorage.setItem("bm.habits.draft", "{}"); sessionStorage.setItem("bm.habitsOk.x", "1"); }
+      });
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.route("**/auth/v1/logout**", (r) => r.abort("internetdisconnected"));
+      const before = await p.evaluate(() => typeof window.posthog);
+      await p.click(".mb-btn[data-act=out]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(700);
+      const toast = await toastText(p);
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0, "Settings sign-out offline: on / with no session token left (" + p.url() + ")");
+      ok(toast === "Signed out on this device.", "Settings sign-out: the message is shown after the page change ('" + toast + "')");
+      ok(await p.evaluate(() => !!window.BMAuth && !BMAuth.user()) && (await p.locator(".bm-acct.in").count()) === 0, "Settings sign-out: home is in the signed-out state");
+      ok(calls.length === 1 && /scope=local/.test(calls[0]), "Settings sign-out: one request, this device only (" + (calls[0] || "none").replace(/^.*\/auth/, "/auth") + ")");
+      const hk = await p.evaluate(() => ({ l: Object.keys(localStorage).filter((k) => /^bm\.habits/.test(k)), s: Object.keys(sessionStorage).filter((k) => /^bm\.habitsOk\./.test(k)) }));
+      ok(!hk.l.length && !hk.s.length, "Settings sign-out: no Habits keys left (" + hk.l.concat(hk.s).join(",") + ")");
+      ok(before === "undefined" && !(await p.evaluate(() => sessionStorage.getItem("__phSeen"))) && !(await phKeys(p)).length, "Settings (D21-A): no analytics on the page at any point, and no ph_ keys after sign-out");
+      ok(!m.errors.length, "Settings sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // b) Settings: the session can't be removed from this browser: no false 'signed out', the button comes back
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.route("**/auth/v1/logout**", (r) => r.abort("internetdisconnected"));
+      await p.evaluate((k) => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function (x) { if (x === k) return; return rm.call(this, x); }; }, KEY);
+      await p.click(".mb-btn[data-act=out]"); await sleep(1500);
+      const toast = await toastText(p);
+      ok(new URL(p.url()).pathname === "/profile/" && toast === "Couldn't sign out. Try again." && await p.locator(".mb-btn[data-act=out]").isEnabled(),
+        "Settings: when the session stays in this browser, it says so ('" + toast + "') and Sign out works again");
+      const still = await p.evaluate((k) => ({ token: !!localStorage.getItem(k), carried: sessionStorage.getItem("bm.toast"), view: !!document.querySelector(".mb-btn[data-act=out]") }), KEY);
+      ok(still.token && still.view && !still.carried, "Settings: the session is still here and nothing claims success (Settings stays, no carried message) " + JSON.stringify(still));
+      await m.ctx.close();
+    }
+    // c) the header account menu on a calculator, where analytics loads: one reset(), the message in place, no ph_ keys
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; const calls = logouts(p);
+      await p.route("**/ingest/**", (r) => r.fulfill({ contentType: "application/javascript", body: "window.__phReset=0;window.posthog={init(){},register(){},capture(){},reset(){window.__phReset++},get_distinct_id(){return 'anon'}};" }));
+      await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(2600);
+      const loaded = await p.evaluate(() => typeof window.__phReset === "number");
+      // a hook that cancels: nothing happens (no request, no message, still signed in)
+      await p.evaluate(() => { window.__cancel = true; BMAuth.beforeSignOut(() => (window.__cancel ? { cancel: true } : null)); });
+      await p.click(".bm-acct-btn"); await sleep(300); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1000);
+      ok(calls.length === 0 && (await tokenKeys(p)).length === 1 && (await toastText(p)) === "" && await p.evaluate(() => window.__phReset === 0),
+        "menu: a cancelling hook leaves the session, sends nothing and shows no message");
+      await p.evaluate(() => { window.__cancel = false; });
+      await p.click(".bm-acct-btn"); await sleep(300); await p.click(".bm-acct-menu [data-act=out]"); await sleep(1200);
+      const toast = await toastText(p);
+      ok(loaded && await p.evaluate(() => window.__phReset) === 1, "menu sign-out on a calculator: analytics identity reset once (" + (await p.evaluate(() => window.__phReset)) + ")");
+      ok(toast === "Signed out on this device." && (await tokenKeys(p)).length === 0 && new URL(p.url()).pathname === "/calorie-calculator-tdee/", "menu sign-out: '" + toast + "' in place, no session left");
+      ok(calls.length === 1 && /scope=local/.test(calls[0]) && !(await phKeys(p)).length, "menu sign-out: this device only, no ph_ storage keys");
+      ok(!m.errors.length, "menu sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // d) the units switch: disabled while saving, focus stays, an honest revert when the save fails
+    {
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      m.setSlow(1200); m.setFail({ "profiles:POST": 1, "profiles:PATCH": 1 });
+      await p.focus("[data-unit=kg]"); await p.keyboard.press("Enter"); await sleep(250);
+      const mid = await p.evaluate(() => ({ dis: [...document.querySelectorAll("[data-unit]")].map((x) => x.getAttribute("aria-disabled")), kg: document.querySelector("[data-unit=kg]").getAttribute("aria-pressed") }));
+      await p.evaluate(() => document.querySelector("[data-unit=lb]").click());   // a second tap while saving (focus stays on kg)
+      await sleep(1800); m.setSlow(0);
+      const after = await p.evaluate(() => ({ lb: document.querySelector("[data-unit=lb]").getAttribute("aria-pressed"), kg: document.querySelector("[data-unit=kg]").getAttribute("aria-pressed"), act: document.activeElement && document.activeElement.dataset.unit, dis: [...document.querySelectorAll("[data-unit]")].map((x) => x.getAttribute("aria-disabled")) }));
+      ok(mid.dis.join() === "true,true" && mid.kg === "true", "units: both buttons disabled while saving (" + mid.dis.join() + ")");
+      ok(after.lb === "true" && after.kg === "false", "units: a failed save goes back to lb (lb " + after.lb + ", kg " + after.kg + ")");
+      ok((await toastText(p)) === "Couldn't change units. Check your connection and try again.", "units: the failure message ('" + (await toastText(p)) + "')");
+      ok(after.act === "kg" && after.dis.every((x) => x !== "true"), "units: focus stays on the units button (" + after.act + ") and the switch works again");
+      const posts = m.log.filter((x) => x.path === "/rest/v1/profiles" && (x.m === "POST" || x.m === "PATCH")).length;
+      ok(posts === 1, "units: a tap while saving sends nothing more (" + posts + " write)");
+      await p.keyboard.press("Enter"); await sleep(900);
+      ok(await p.getAttribute("[data-unit=kg]", "aria-pressed") === "true" && m.db.profiles[0].preferred_unit === "kg" && /Weights will show in kg/.test(await toastText(p)), "units: trying again saves kg");
+      ok(!m.errors.length, "units: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    // e) who is signed in, as text (an address with markup in it stays text)
+    for (const [prov, how] of [["google", "Signed in with Google"], ["email", "Signed in with email"]]) {
+      const m = await member(b, { seed: "established", reduced: true, provider: prov, email: "<b>x</b>@example.com" }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const t = await p.evaluate(() => { const e = document.querySelector("#pf-signedin"); return e ? { text: e.textContent, b: e.querySelectorAll("b").length } : null; });
+      ok(t && t.text === how + " \u00b7 <b>x</b>@example.com" && t.b === 0, "Settings shows '" + how + " · <email>' as text (" + (t && t.text) + ")");
+      await m.ctx.close();
+    }
+    // f) 48px targets on Settings and Privacy & support; the legal rows link the agreed pages, which exist
+    for (const w of [390, 1280]) {
+      const m = await member(b, { seed: "established", reduced: true, width: w, dpr: 1 }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const v = await targets48(p, "#profile", { inlineExpected: [".mb-foot a"] });
+      ok(!v.small.length, w + "px Privacy & support: every row at least 48x48 " + v.small.join("; "));
+      if (w === 390) {
+        const L = await p.evaluate(() => ({ want: [BMLegal.PRIVACY_URL, BMLegal.HEALTH_DATA_URL, BMLegal.TERMS_URL], got: [...document.querySelectorAll("#profile a[data-legal]")].map((a) => a.getAttribute("href")) }));
+        ok(L.got.join() === L.want.join() && L.want.join() === "/privacy/,/consumer-health-data/,/terms/", "Privacy & support links exactly the legal pages from BMLegal (" + L.got.join(", ") + ")");
+        const codes = []; for (const u of L.got) codes.push((await p.request.get(m.BASE + u)).status());
+        ok(codes.length === 3 && codes.every((c) => c === 200), "each legal page answers 200 (" + codes.join(",") + ")");
+        const rows = await p.$$eval("#profile .mb-list .mb-row", (els) => els.map((e) => e.textContent.trim()));
+        ok(rows.indexOf("Download my data") >= 0 && rows.indexOf("Privacy policy") > rows.indexOf("Download my data"), "the legal rows sit with Download my data (" + rows.join(" | ") + ")");
+        const copy = await p.textContent("#profile .mb-card");
+        ok(/saved results/i.test(copy) && /weigh-ins with their notes and tags/i.test(copy) && /goals/i.test(copy) && /name and character/i.test(copy), "Privacy & support lists what the account keeps (results, weigh-ins with notes and tags, goals, name and character)");
+      }
+      ok(!m.errors.length, w + "px: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

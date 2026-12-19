@@ -483,9 +483,9 @@
 
   // ---------- Settings (43) and Privacy & support (44) ----------
   function settingsView() {
-    var u = A.user(), how = (u.app_metadata && u.app_metadata.provider) === "google" ? "Signed in with Google" : "Signed in with email", wu = prof.preferred_unit || weightUnit();
+    var how = (A.provider && A.provider() === "google" ? "Signed in with Google" : "Signed in with email") + (A.email() ? " \u00b7 " + A.email() : ""), wu = prof.preferred_unit || weightUnit();
     return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
-      '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" style="margin:2px 0 0;font-size:18px">' + how + "</div></div></div>" +
+      '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" id="pf-signedin" style="margin:2px 0 0;font-size:18px;overflow-wrap:anywhere">' + esc(how) + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
       '<a class="mb-row" href="/profile/character/">' + PEN_IC + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=goals">' + GOAL_IC + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
@@ -501,16 +501,28 @@
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
     try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 88, expression: "neutral" }); } catch (e) {}   // 88: Tiny's art height, so it is drawn at a whole-pixel scale on every screen (64 gave 88 px on 1x screens, 44 px on 2x)
   }
+  // The legal pages, from assets/js/legal.js (members don't see the site footer, so they are here). Under the
+  // Download my data row; X6 adds the health-data consent row to the same list.
+  var LEGAL_ROWS = [["PRIVACY_URL", "Privacy policy"], ["HEALTH_DATA_URL", "Health data policy"], ["TERMS_URL", "Terms"]];
+  var LEGAL_DEFAULT = { PRIVACY_URL: "/privacy/", HEALTH_DATA_URL: "/consumer-health-data/", TERMS_URL: "/terms/" };   // if legal.js didn't load
+  function legal() { return window.BMLegal || LEGAL_DEFAULT; }
+  // What the account keeps, as the code stores it today (interim: X6 rewrites this from docs/data-inventory.md).
+  function keptCopy() {
+    return "Your account keeps your saved results (the numbers you entered, the result and its date), weigh-ins with their notes and tags, your goals and weight units, and your name and character." +
+      (A.photos ? " With progress photos on, it also keeps your photos and body measurements." : "") +
+      " If you use Habits, it keeps your habits, check-ins and XP.";
+  }
   function privacyView() {
     return '<h1 class="mb-title">Privacy &amp; support</h1><section class="mb-card mb-main"><h2 class="mb-k">What gets saved?</h2>' +
-      '<p class="mb-note" style="color:var(--mb-ink)">Your saved results include the numbers you entered, the result and its date. Weight history includes entries, dates and any notes you add.</p>' +
+      '<p class="mb-note" style="color:var(--mb-ink)">' + keptCopy() + "</p>" +
       '<hr style="border:0;border-top:1px solid var(--mb-edge);margin:18px 0"><h2 class="mb-k">Your choices</h2>' +
       '<p class="mb-note" style="color:var(--mb-ink)">You can use every calculator without an account. In your profile, you can review saved results, export weigh-ins and manage your account.</p>' +
-      '<p style="margin:14px 0 0"><a class="mb-link" href="/privacy/">Read the full privacy policy</a></p></section>' +
+      "</section>" +
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
-      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button></div>" +
+      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
+      LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.ICON.lock + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
@@ -603,11 +615,7 @@
     if (t.dataset.hist) return openHistory(t.dataset.hist);
     if (t.dataset.res) return openResult(t.dataset.res);
     if (t.dataset.filter) { filter = t.dataset.filter; render(); return; }
-    if (t.dataset.unit) {
-      var u = t.dataset.unit; prof.preferred_unit = u; render();
-      S.saveSettings({ preferred_unit: u }).then(function () { A.toast("Weights will show in " + u + "."); }, function () { A.toast("Couldn't save that. Try again."); });
-      return;
-    }
+    if (t.dataset.unit) return setUnit(t);
     var act = t.dataset.act;
     if (act === "reload") { state = "loading"; render(); start2(); }
     if (act === "log") {
@@ -619,10 +627,44 @@
         },
         onDeleted: function () { render(); } });
     }
-    if (act === "out") { t.disabled = true; A.signOut().then(function (r) { if (r && r.cancelled) { t.disabled = false; return; } A.toast("Signed out."); location.href = "/"; }); }
+    if (act === "out") signOut(t);
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
     if (act === "export") { e.preventDefault(); exportData(t); }
   });
+  // Sign out (this device only): the message is carried to the home page; nothing changes when a step cancels it
+  // (e.g. a save still on its way), and when the session couldn't be removed it says so and the button comes back.
+  var leaving = false;
+  function signOut(btn) {
+    var copy = A.signOutCopy || { done: "Signed out on this device.", failed: "Couldn't sign out. Try again." };
+    btn.disabled = true; leaving = true;
+    A.signOut().then(function (r) {
+      if (r && r.ok) { try { sessionStorage.setItem("bm.toast", copy.done); } catch (e) {} location.href = "/"; return; }
+      leaving = false; btn.disabled = false;
+      if (!(r && r.cancelled)) A.toast(copy.failed);
+    }, function () { leaving = false; btn.disabled = false; A.toast(copy.failed); });
+  }
+  // Weight units: the switch is changed in place (focus stays on the button pressed), is disabled while saving, and
+  // goes back to the old unit when the save fails. (In place, so it needs no focus restore; P.keepFocus, C25, if
+  // this view is ever redrawn while saving.)
+  var unitSaving = false;
+  function unitButtons(u, busy) {
+    root.querySelectorAll("[data-unit]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.unit === u));
+      if (busy) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+    });
+  }
+  function setUnit(b) {
+    var u = b.dataset.unit, was = prof.preferred_unit, shown = was || weightUnit();
+    if (unitSaving || u === shown) return;
+    unitSaving = true; prof.preferred_unit = u; unitButtons(u, true);
+    S.saveSettings({ preferred_unit: u }).then(function () {
+      unitSaving = false; unitButtons(u, false); A.toast("Weights will show in " + u + ".");
+    }, function () {
+      unitSaving = false; prof.preferred_unit = was;
+      if (S.settings) S.settings.preferred_unit = was;
+      unitButtons(shown, false); A.toast("Couldn't change units. Check your connection and try again.");
+    });
+  }
   function afterLog() {                                   // keep the profile's "seen" list in step (no surprise faces)
     var seen = prof.seen_stats || [];
     if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
@@ -651,6 +693,7 @@
   function onAuth() {
     var u = A.user(), uid = u && u.id;
     if (uid && uid !== lastUser) { state = "loading"; hl = null; render(); start2(); }
+    if (!uid && leaving) return;                          // signing out from Settings: the home page is next
     if (!uid) { state = "loading"; if (sheet && sheet.open) sheet.close(); }
     lastUser = uid;
     if (!uid || state !== "loading") render();
