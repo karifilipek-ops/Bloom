@@ -46,30 +46,37 @@ The rehearsal runs the whole production path on a NEW project named `bodymath-re
 launch PR's code on a Preview environment scoped to the release branch. Record every result in the Rehearsal results
 table below.
 
-1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 18. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
+1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 19. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
 2. **[S17]** Owner: session. The normalised production schema fixture `tests/fixtures/prod-schema.sql` is committed (made from Tony's S17 dump with `tools/normalize-prod-schema.mjs`; the raw dump never enters the repo) and the migrations test restores it. Pass: `grep -c '^CREATE SCHEMA public;' tests/fixtures/prod-schema.sql` prints 0, `grep -cE '^\\(un)?restrict' tests/fixtures/prod-schema.sql` prints 0, `grep -c 'COMMENT ON SCHEMA public' tests/fixtures/prod-schema.sql` prints 0, and `db (15)` and `db (17)` are green.
 3. **[L5]** Owner: Tony. Create the project `bodymath-rehearsal` in the same region as production. Pass: its project ref is neither `ibuoklisbfeomrtjedui` nor `ybhxqpeylfomfprdbkud`.
 4. **[L5]** Owner: Tony. `[terminal]` Restore ONLY the committed public-schema fixture. The auth and storage schemas are never restored (the new project already has them, owned by Supabase roles), and the Phase 3 backups are never used here. Pass: the command below exits 0, and `psql "$REHEARSAL_DB_URL" -tAc 'select count(*) from public.profiles'` prints 0. Without a terminal: paste the whole fixture into the rehearsal SQL Editor; pass = "Success" and the same count query returns 0.
    ```
    psql "$REHEARSAL_DB_URL" -v ON_ERROR_STOP=1 -f tests/fixtures/prod-schema.sql
    ```
-5. **[L5]** Owner: Tony. Practice the preflight on the rehearsal project. Pass: `psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/ops/preflight_production.sql` exits 0, its `transaction_read_only` row reads `on`, and its environment marker row reads `(table absent)`.
-6. **[L5]** Owner: Tony. Marker bootstrap with `production`, BEFORE any migration (the same SQL as Phase 3 step 5), so the staging guards are tested against a production-marked database for real. Pass: `select name from bm_private.environment` returns `production`.
-7. **[L5]** Owner: Tony. `[terminal]` Exercise the migration repair path, exactly as Phase 3 step 7 will on production: `supabase link --project-ref <rehearsal ref>`, then, because the restored fixture brings the four existing migrations' objects but no `supabase_migrations.schema_migrations` rows (the preflight in step 5 shows no versions), `supabase migration repair --status applied 20261202000000 20261203000000 20261203120000 20261204000000`. Without this step, the push in step 8 would simply re-apply those four files (they are idempotent), and the repair path would first be exercised on production. Pass: `supabase migration list` shows those four versions as applied on the remote and every newer version as local only.
-8. **[L5]** Owner: Tony. `[terminal]` Apply the migrations: `supabase db push`. Pass: `supabase db push` lists only versions newer than 20261204000000 (none of the four repaired ones), `select version from supabase_migrations.schema_migrations order by 1` equals the versions in `supabase/migrations/README.md`, and `select mode from habit_config` returns `off`.
-9. **[L5]** Owner: Tony. Database > Extensions: enable pg_cron and pg_net (as in Phase 3 step 6: step 17's verify checks both), then run `supabase/ops/ops_cron_enable.sql`. Do NOT run `scheduler_enable.sql` (Track A, D10-A). Pass: `select jobname from cron.job order by 1` lists exactly habits-cleanup, ops-check and ops-retention.
-10. **[L5]** Owner: Tony. Staging guard proof: paste `supabase/staging/setup-all.sql` into the rehearsal SQL Editor and Run. Pass: it stops with "STAGING ONLY" and a second preflight run shows the same tables and row counts as before it.
-11. **[L5]** Owner: Tony. Configure Auth on the rehearsal project exactly as Phase 4 will configure production (SMTP, templates, rate limits, Google, URLs with the rehearsal Preview host). Pass: `https://<rehearsal ref>.supabase.co/auth/v1/settings?apikey=<rehearsal publishable key>` shows `"google": true` and `"email": true`.
-12. **[L5]** Owner: Tony. Vercel > Settings > Environment Variables > Preview, **branch = the release branch only**: the rehearsal project's `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` plus the production-style switches from the Environment variables table (Track A). Deploy the launch PR's code there with `ACCOUNTS_LIVE` true. Pass: the release-branch preview's `/api/habits/env` names the rehearsal project, and the staging host's `/api/habits/env` still returns the staging URL (`ybhxqpeylfomfprdbkud`).
-13. **[L5]** Owner: session. Header order on the release-branch Preview URL from step 12 (where the launch PR's code and its vercel.json are deployed; the staging host still runs older code). Pass: `curl -sI <release-branch preview URL>/habits/` shows `Referrer-Policy: same-origin` and `curl -sI <release-branch preview URL>/` shows `Referrer-Policy: strict-origin-when-cross-origin`, `Reporting-Endpoints: csp="/api/monitor/csp"` and `Content-Security-Policy-Report-Only`; both outputs pasted into the Rehearsal results table.
-14. **[T7]** Owner: Tony. Device checks on the rehearsal Preview URL: Google sign-in on desktop, iPhone and Android; email code from the Instagram and TikTok in-app browsers; every journey by hand (save a result, profile, weight, photos, measurements, habits tick and Undo, export, delete account). Pass: every T7 row in the Rehearsal results table reads PASS.
-15. **[L5]** Owner: Tony with the session. Seed a 1,500-row weight log and 1,200 habit entries for one rehearsal test account. Pass: the Weight tab and Habits show the newest entries.
-16. **[L5]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against the rehearsal project (publishable key and two throwaway accounts). Pass: every line PASS and the last line says both accounts are cleaned up.
-17. **[L5]** Owner: Tony. `[terminal]` `supabase/ops/verify_production.sql` on the rehearsal project, plus the Track A checks: no reminder UI appears, and `POST <rehearsal preview>/api/habits/device` returns 404. Pass: the command below prints nothing and exits 0 (every row ok = true; habits-dispatch absent while `push_enabled` is false), and both Track A checks hold.
+5. **[L5]** Owner: Tony. `[terminal]` Re-run the four existing migration files on the restored schema, in version order, each in one transaction. Why: a schema-only restore gives the restored tables the new project's default table privileges, and these files set the intended ones, as they did on production. They are idempotent and record no versions, so the repair in step 8 is still needed. Pass: the block below exits 0, and `psql "$REHEARSAL_DB_URL" -tAc "select count(*) from information_schema.role_table_grants where grantee = 'anon' and table_schema = 'public'"` prints 0. Without a terminal: paste each of the four files into the rehearsal SQL Editor, in this order, and Run each; pass = "Success" each time and the same count query returns 0.
+   ```
+   psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/20261202000000_saved_results.sql && \
+   psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/20261203000000_delete_my_account.sql && \
+   psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/20261203120000_profiles_weight_log.sql && \
+   psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/20261204000000_weight_tracker.sql
+   ```
+6. **[L5]** Owner: Tony. Practice the preflight on the rehearsal project. Pass: `psql "$REHEARSAL_DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/ops/preflight_production.sql` exits 0, its `transaction_read_only` row reads `on`, and its environment marker row reads `(table absent)`.
+7. **[L5]** Owner: Tony. Marker bootstrap with `production`, BEFORE any migration (the same SQL as Phase 3 step 5), so the staging guards are tested against a production-marked database for real. Pass: `select name from bm_private.environment` returns `production`.
+8. **[L5]** Owner: Tony. `[terminal]` Exercise the migration repair path, exactly as Phase 3 step 7 will on production: `supabase link --project-ref <rehearsal ref>`, then, because the restored fixture brings the four existing migrations' objects but no `supabase_migrations.schema_migrations` rows (the preflight in step 6 shows no versions), `supabase migration repair --status applied 20261202000000 20261203000000 20261203120000 20261204000000`. Without this step, the push in step 9 would simply re-apply those four files (they are idempotent), and the repair path would first be exercised on production. Pass: `supabase migration list` shows those four versions as applied on the remote and every newer version as local only.
+9. **[L5]** Owner: Tony. `[terminal]` Apply the migrations: `supabase db push`. Pass: `supabase db push` lists only versions newer than 20261204000000 (none of the four repaired ones), `select version from supabase_migrations.schema_migrations order by 1` equals the versions in `supabase/migrations/README.md`, and `select mode from habit_config` returns `off`.
+10. **[L5]** Owner: Tony. Database > Extensions: enable pg_cron and pg_net (as in Phase 3 step 6: step 18's verify checks both), then run `supabase/ops/ops_cron_enable.sql`. Do NOT run `scheduler_enable.sql` (Track A, D10-A). Pass: `select jobname from cron.job order by 1` lists exactly habits-cleanup, ops-check and ops-retention.
+11. **[L5]** Owner: Tony. Staging guard proof: paste `supabase/staging/setup-all.sql` into the rehearsal SQL Editor and Run. Pass: it stops with "STAGING ONLY" and a second preflight run shows the same tables and row counts as before it.
+12. **[L5]** Owner: Tony. Configure Auth on the rehearsal project exactly as Phase 4 will configure production (SMTP, templates, rate limits, Google, URLs with the rehearsal Preview host). Pass: `https://<rehearsal ref>.supabase.co/auth/v1/settings?apikey=<rehearsal publishable key>` shows `"google": true` and `"email": true`.
+13. **[L5]** Owner: Tony. Vercel > Settings > Environment Variables > Preview, **branch = the release branch only**: the rehearsal project's `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` plus the production-style switches from the Environment variables table (Track A). Deploy the launch PR's code there with `ACCOUNTS_LIVE` true. Pass: the release-branch preview's `/api/habits/env` names the rehearsal project, and the staging host's `/api/habits/env` still returns the staging URL (`ybhxqpeylfomfprdbkud`).
+14. **[L5]** Owner: session. Header order on the release-branch Preview URL from step 13 (where the launch PR's code and its vercel.json are deployed; the staging host still runs older code). Pass: `curl -sI <release-branch preview URL>/habits/` shows `Referrer-Policy: same-origin` and `curl -sI <release-branch preview URL>/` shows `Referrer-Policy: strict-origin-when-cross-origin`, `Reporting-Endpoints: csp="/api/monitor/csp"` and `Content-Security-Policy-Report-Only`; both outputs pasted into the Rehearsal results table.
+15. **[T7]** Owner: Tony. Device checks on the rehearsal Preview URL: Google sign-in on desktop, iPhone and Android; email code from the Instagram and TikTok in-app browsers; every journey by hand (save a result, profile, weight, photos, measurements, habits tick and Undo, export, delete account). Pass: every T7 row in the Rehearsal results table reads PASS.
+16. **[L5]** Owner: Tony with the session. Seed a 1,500-row weight log and 1,200 habit entries for one rehearsal test account. Pass: the Weight tab and Habits show the newest entries.
+17. **[L5]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against the rehearsal project (publishable key and two throwaway accounts). Pass: every line PASS and the last line says both accounts are cleaned up.
+18. **[L5]** Owner: Tony. `[terminal]` `supabase/ops/verify_production.sql` on the rehearsal project, plus the Track A checks: no reminder UI appears, and `POST <rehearsal preview>/api/habits/device` returns 404. Pass: the command below prints nothing and exits 0 (every row ok = true; habits-dispatch absent while `push_enabled` is false), and both Track A checks hold.
    ```
    psql "$REHEARSAL_DB_URL" -X -q -A -t -F '|' -v ON_ERROR_STOP=1 -f supabase/ops/verify_production.sql | cut -d'|' -f1-3 | diff - supabase/ops/verify_production.platform.expected
    ```
-18. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
+19. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
 
 ## Phase 3: Production database
 
@@ -311,6 +318,25 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 | Vercel plan | | | |
 | Security Advisor WARN findings noted | | | |
 
+## Local rehearsal (session)
+
+The session's run of the database path on local Postgres 16 (throwaway databases, stub roles, auth and storage from `tests/habits/supabase-stub.sql`); it does not replace Phase 2, and until the S17 dump lands its stand-in fixture is the four pre-launch migrations, dumped with `pg_dump --schema-only --no-owner --schema=public` and normalised.
+
+| # | Check | Date | Who | Result |
+|---|---|---|---|---|
+| 1 | Normaliser on the stand-in dump: rules print create-schema-public 1, comment-schema-public 1, restrict-lines 2, supabase-roles 0; the output has 0 `CREATE SCHEMA public;`, 0 `\restrict`/`\unrestrict`, 0 `COMMENT ON SCHEMA public` | 2026-12-19 | Claude | PASS |
+| 2 | Public-schema-only restore on a fresh stub with `psql -v ON_ERROR_STOP=1 -f`: exit 0; `select count(*) from public.profiles` returns 0 | 2026-12-19 | Claude | PASS |
+| 3 | `preflight_production.sql`: exit 0, `transaction_read_only` on, marker `(table absent)` | 2026-12-19 | Claude | PASS |
+| 4 | Marker bootstrap (Phase 3 step 5 SQL) before the migrations: `production`, 1 row | 2026-12-19 | Claude | PASS |
+| 5 | Repair path: the four existing versions recorded, then each newer file in one transaction with ON_ERROR_STOP and its version recorded; versions equal the README manifest (19); habit_config mode `off` | 2026-12-19 | Claude | PASS |
+| 6 | Every migration applied again, each in one transaction: all 19 exit 0, full dump (schema and data) identical | 2026-12-19 | Claude | PASS |
+| 7 | `ops_cron_enable.sql`: cron.job lists exactly habits-cleanup, ops-check, ops-retention | 2026-12-19 | Claude | N/A: pg_cron is not installed locally (with the tests' cron stand-in the list is exactly those three) |
+| 8 | `setup-all.sql` on the production-marked database stops with STAGING ONLY (psql exit 3); preflight before and after identical (25 tables, same counts) | 2026-12-19 | Claude | PASS |
+| 9 | `verify_production.sql` (runbook command), non-platform rows diffed against `verify_production.ci.expected`: no diff (40 rows) | 2026-12-19 | Claude | PASS |
+| 9b | Verify straight after the repair path, with the new step (fresh databases: restore, Phase 2 step 5, preflight, marker, repair record, the 15 newer files): non-platform rows equal `verify_production.ci.expected`, no re-run of all 19 | 2026-12-19 | Claude | PASS: anon table grants in public 21 after the restore, 0 after step 5. Without the step, the three anon-access rows and the public grants row read not ok |
+| 10 | Upgrade from the old staging shape (`tests/fixtures/staging-993ecb1.sql` plus rows in 21 tables), the staging marker, then `setup-all.sql` (every migration plus the overlay): exit 0, row counts unchanged, verify (staging) 40 non-platform rows ok; also `tests/migrations.test.js` case (7) | 2026-12-19 | Claude | PASS |
+| 11 | Suites: migrations 100 passed, 1 pending (case 2 waits on S17); migration-names 11 passed, 1 pending (same); launch-runbook 69 passed | 2026-12-19 | Claude | PASS |
+
 ## Rehearsal results
 
 Filled in during Phase 2. Every row must read PASS before Phase 3.
@@ -319,31 +345,32 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 |---|---|---|---|---|
 | 1 | Project count: third project possible (Pro, or staging paused) | | | |
 | 2 | Fixture restore exits 0; `select count(*) from public.profiles` returns 0 | | | |
-| 3 | Preflight on rehearsal exits 0, read only, marker absent | | | |
-| 4 | Marker bootstrap reads production before the migrations | | | |
-| 5 | Migration repair: the four existing versions applied on the remote, newer ones local only | | | |
-| 6 | Migration versions equal the README manifest; habit_config mode off | | | |
-| 7 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
-| 8 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
-| 9 | Auth settings: google true, email true | | | |
-| 10 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
-| 11 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
-| 12 | T7: Google sign-in, desktop | | | |
-| 13 | T7: Google sign-in, iPhone | | | |
-| 14 | T7: Google sign-in, Android | | | |
-| 15 | T7: email code, Instagram in-app browser | | | |
-| 16 | T7: email code, TikTok in-app browser | | | |
-| 17 | T7: save a result and see it on the profile | | | |
-| 18 | T7: weight log, add, edit, delete | | | |
-| 19 | T7: photos upload and compare; measurements | | | |
-| 20 | T7: habits tick and Undo | | | |
-| 21 | T7: export | | | |
-| 22 | T7: delete account; Storage has no folder for that user | | | |
-| 23 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
-| 24 | tools/rls-probe.mjs all PASS, cleaned up | | | |
-| 25 | verify_production.sql every row ok | | | |
-| 26 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
-| 27 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
+| 3 | Existing four migration files re-run on the restore, each in one transaction: exit 0; anon table grants in public count 0 | | | |
+| 4 | Preflight on rehearsal exits 0, read only, marker absent | | | |
+| 5 | Marker bootstrap reads production before the migrations | | | |
+| 6 | Migration repair: the four existing versions applied on the remote, newer ones local only | | | |
+| 7 | Migration versions equal the README manifest; habit_config mode off | | | |
+| 8 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
+| 9 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
+| 10 | Auth settings: google true, email true | | | |
+| 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
+| 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
+| 13 | T7: Google sign-in, desktop | | | |
+| 14 | T7: Google sign-in, iPhone | | | |
+| 15 | T7: Google sign-in, Android | | | |
+| 16 | T7: email code, Instagram in-app browser | | | |
+| 17 | T7: email code, TikTok in-app browser | | | |
+| 18 | T7: save a result and see it on the profile | | | |
+| 19 | T7: weight log, add, edit, delete | | | |
+| 20 | T7: photos upload and compare; measurements | | | |
+| 21 | T7: habits tick and Undo | | | |
+| 22 | T7: export | | | |
+| 23 | T7: delete account; Storage has no folder for that user | | | |
+| 24 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
+| 25 | tools/rls-probe.mjs all PASS, cleaned up | | | |
+| 26 | verify_production.sql every row ok | | | |
+| 27 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
+| 28 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
 
 ## Production check log
 

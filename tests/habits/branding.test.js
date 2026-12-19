@@ -76,5 +76,22 @@ const mem = read("assets/js/members.js");
 ok(/<span class="mb-testchip" hidden>Test<\/span>/.test(mem) && /chip\.hidden = !\(A && A\.staging\)/.test(mem), "members.js: the shared header's Test chip starts hidden and shell() shows it only when A.staging");
 ok(/<span class="hb-test">Demo<\/span>/.test(read("habits/demo/index.html")), "the demo page keeps its Demo label");
 
+console.log("privacy");
+{
+  // X6 / H10: the privacy draft covers Habits, and while push is off (Track A) it says reminders aren't on yet.
+  const html = read("docs/drafts/privacy.html");
+  const text = html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"')
+    .replace(/&amp;/g, "&").replace(/&gt;/g, ">").replace(/&rarr;/g, "\u2192").replace(/&hellip;/g, "\u2026").replace(/\s+/g, " ");
+  for (const t of ["Habits", "check", "time zone", "bm.habits.owner"]) ok(text.includes(t), "privacy draft mentions '" + t + "'");
+  ok(/whether reminders are paused, and whether habit names may show on your Lock Screen/.test(text), "privacy draft keeps the reminders_paused / show_names inventory line");
+  const pushShips = false;   // Track B (D10-B) flips this and rewords the four lines below
+  ok(pushShips || [
+    "Reminders aren\u2019t switched on yet. When they are, and you turn them on for a device:",
+    "push services , only once reminders are switched on",
+    "(a random id for this device, once reminders are on)",
+    "Reminder delivery log: 30 days (once reminders are on)."
+  ].every((t) => text.includes(t)), "privacy draft says reminders aren't switched on yet, and qualifies the push services, installation id and delivery log");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
