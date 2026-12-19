@@ -74,11 +74,16 @@ jobs:
           sudo apt-get install -y postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-client-${{ matrix.pg }}
+          echo "/usr/lib/postgresql/${{ matrix.pg }}/bin" >> "$GITHUB_PATH"
       - run: bash tests/ci/db.sh
 
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      # As in ci.yml: two suites of the shard at a time, each on its own server; the timing-sensitive ones (SERIAL in
+      # tests/run-browser.js) still run alone. Runners have 4 cores.
+      BROWSER_JOBS: 2
     strategy:
       fail-fast: false
       matrix:
