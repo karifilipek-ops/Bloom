@@ -85,7 +85,24 @@ async function layout(p, scope) {
   console.log("1. Measurements: where they open");
   { const { ctx, p, errors } = await open(b);
     // members beta: measurements and photos are kept out of the profile's screens; the old link still opens the sheet
-    ok(!/Log measurements|Progress photos/.test(await text(p, "#profile")), "members beta: no measurement or photo buttons on the profile");
+    // A9a: the test site shows the profile's photo and measurement entry (body-entry.js); its taps are checked there
+    ok(/Progress photos|Photos/.test(await text(p, "#profile")) && !!(await p.$('#profile [data-act="measure"]')), "test site: the profile shows the Progress photos and Measurements entry");
+    // A9a direction 2 (Tony, 2026-12-19): two check-in keys right after the weight card, each at least 48px tall;
+    // the other two directions and the ?a9a= switch are gone
+    const keys = await p.evaluate(() => {
+      const g = document.querySelector("#profile .a9a-2"); if (!g) return null;
+      const prev = g.previousElementSibling;
+      return { n: document.querySelectorAll("#profile [data-a9a]").length, after: !!prev && !prev.matches(".mb-hero"),
+        labels: [...g.children].map((k) => k.textContent.trim()).join(","), h: [...g.children].map((k) => Math.round(k.getBoundingClientRect().height)),
+        others: !!document.querySelector("#profile .a9a-1, #profile .a9a-3") };
+    });
+    ok(keys && keys.n === 1 && keys.after && keys.labels === "Photos,Measure" && keys.h.every((x) => x >= 48) && !keys.others,
+      "A9a: the Photos and Measure keys sit under the weight card, 48px or taller, and no other direction shows" + (keys ? " (" + JSON.stringify(keys) + ")" : ""));
+    await p.click('#profile .a9a-2 [data-act="measure"]'); await sleep(600);
+    ok(await p.isVisible("dialog.ms-sheet[open]"), "A9a: one tap on the profile's Measure key opens the measurements sheet");
+    await p.keyboard.press("Escape"); await sleep(300);
+    await p.goto(BASE + "/profile/?a9a=1"); await sleep(2500);
+    ok(!!(await p.$("#profile .a9a-2")) && !(await p.$("#profile .a9a-1")), "A9a: ?a9a=1 no longer switches direction");
     await p.goto(BASE + "/profile/?open=measurements"); await sleep(2500);
     ok(await p.isVisible("dialog.ms-sheet[open]") && /How to take measurements/.test(await text(p, ".ms-sheet")), "the sheet opens with a How to take measurements note the first time");
     const box = await p.$eval("dialog.ms-sheet", (d) => { const r = d.getBoundingClientRect(); return { bottom: Math.round(innerHeight - r.bottom), w: Math.round(r.width), vw: innerWidth }; });
@@ -359,7 +376,7 @@ async function layout(p, scope) {
       await p.click('[data-a="flip"]'); await sleep(1500);
       ok(!(await p.$eval(".cam-sil", (c) => c.classList.contains("mirror"))), "rear camera: not mirrored");
       await p.click('[data-a="flip"]'); await sleep(1200);
-    } else ok(true, "silhouette checks skipped (no person photo yet: tests/fixtures/photos/person.jpg, F12)");
+    } else console.log("NOTE silhouette checks not run: no person photo (tests/fixtures/photos/person.jpg, F12-A4 Tony step)");
     // guides: move the eye line, remembered per angle
     await p.click('[data-a="guides"]'); await p.click('[data-a="g-move"]'); await sleep(100);
     await p.focus('.cam-hd[data-line="eye"]'); for (let i = 0; i < 5; i++) await p.keyboard.press("ArrowDown");
@@ -687,6 +704,7 @@ async function layout(p, scope) {
     const tries = [
       ["413 from Storage", () => { db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } }; }, /^Didn’t upload\. This photo is too large to save\.$/],
       ["the date limit (photo_session_limit)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "You have reached the limit of photo dates", hint: "photo_session_limit" } }; }, /^Didn’t upload\. You’ve reached the limit of 1,100 photo dates\. Delete some older dates to add new ones\.$/],
+      ["the storage limit (photo_storage_limit)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "Photo storage is full", hint: "photo_storage_limit" } }; }, /^Didn’t upload\. Your photo storage is full\. Delete some photos to add new ones\.$/],
       ["a future date (photo_future_date)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "That date is in the future", hint: "photo_future_date" } }; }, /^Didn’t upload\. Pick a date up to today\.$/],
       ["an unknown server error", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 500, body: { code: "XX000", message: "Simulated failure" } }; }, /^Didn’t upload\. Couldn’t save this photo\. Try again\.$/],
     ];
@@ -993,8 +1011,10 @@ async function layout(p, scope) {
     await ctx.close(); }
 
   { // agreeing doesn't help (the database still says consent_required): asked once, then it stops, never a loop of uploads
-    const db = F.makeDb({ consent: false, tables: { profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    // (consent is current when the page loads, so F10's check before Upload passes; it's withdrawn before the save)
+    const db = F.makeDb({ consent: false, tables: { photo_consents: [{ user_id: UID, version: F.POLICY_VERSION }], health_consents: [{ user_id: UID, version: F.POLICY_VERSION }], profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
     const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    db.tables.health_consents = [];
     await p.evaluate(() => { window.__asked = 0; window.BMAuth.photoConsent = () => { window.__asked++; return Promise.resolve(true); }; });
     await openUpload(p); await pick(p, [EXIF()]);
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 10000);

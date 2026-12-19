@@ -36,7 +36,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 - Visitors usually arrive one-handed on a phone, from a reel, a link-in-bio or a search result. They want an answer within seconds.
 - Every calculator page goes: inputs → result (answer first) → what the result means → "Next up" card to a related calculator → FAQ. The FAQ answers also feed search structured data, so the visible FAQ is what Google reads.
-- After launch, signed-in users can save results to their profile, see their character and track weight trends over time.
+- After launch, signed-in users can save results to their profile, see their character and track weight trends over time. Members who have Habits can also track their daily habits.
 - Tony's reels are where people learn the ideas; the site is where they apply them to their own numbers.
 
 ## Capabilities and Constraints
@@ -48,19 +48,27 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 - The profile, with a chosen character in the observatory room
 - The Trending Weight Tracker
 
+**Built, rolled out by its mode: Habits** (`/habits/`; the app is named "Bodymath Habits", the member tab "Habits"). A habit tracker for signed-in members:
+- Daily habits on chosen weekdays, either done/not done or an amount toward a daily target, and weekly goals (sessions per week, with "Pause this week"). A day can be skipped.
+- XP and levels for habits done on their day, badges and lifetime stats on Progress, archiving a habit, and a CSV download of your habit data.
+- "Today" is the account's own day, from its time zone. It can be added to the Home Screen.
+- Who may use it is set in the database (`habit_config.mode`: off, testers, members or everyone). Production is installed with mode off, and until the launch deploy www.bodymath.io sends `/habits/` to the home page. The steps are the "Habits rollout" section of `docs/launch-runbook.md`. It stays noindex.
+- Push reminders are built but off (Track A). How to turn them on is in the README.
+
 **Private preview:** Supplement Check (`/supplement-check/`). It shows what independent testing evidence exists for a supplement. It is unlinked and noindex until launch (`supplement-check/docs/launch.md`). Its wording is deliberately hedged: being tested doesn't mean safe, and having no listing doesn't mean untested. It says it isn't affiliated with any certifier. Keep that hedging.
 
 **Unlinked:** the Workout tracker (`/workout-tracker/`), which saves on the device. Whether it is part of the public product is undecided.
 
 **Stack:**
 - Plain HTML, CSS and JS with no build step, on Vercel. The functions in `/api` are the only server code.
-- Supabase stores accounts and saved results.
+- Supabase stores accounts, saved results and Habits data.
 - PostHog analytics goes through `/ingest`.
 - `/lab/` holds test versions of the home page. `tools/` isn't deployed.
 
 **Privacy commitments** (stated on `/privacy/`; must stay true):
 - No cookies.
 - Analytics never receives the numbers people enter or their results.
+- Habit names and check-ins never go to analytics (analytics isn't loaded on `/habits/` or the other member pages).
 - Data is never sold.
 - Using a calculator never requires an account.
 
@@ -69,6 +77,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 **Terminology:**
 - Calories: TDEE, BMR, NEAT, TEF, EAT, LBM (lean body mass).
 - Page parts: "Next up" (related-calculator card), "Built by Tony" (footer credit).
+- Habits: "Bodymath Habits" (the app's name), "Habits" (the member tab), Today, Progress, check-in, XP and levels, weekly goal.
 - Supplement Check result levels: "Independently certified", "Independent lab report verified", "Previously certified", "Manufacturer claims testing", "No verified testing found", "Verification unavailable".
 
 ## Brand Commitments

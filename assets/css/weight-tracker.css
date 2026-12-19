@@ -18,7 +18,7 @@
 .wt-logrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wt-f { display: grid; gap: 4px; }
 .wt-f span { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
-.tracker input[type="number"], .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
+.tracker input[type="number"], .tracker input.bm-num, .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
   width: 100%; box-sizing: border-box; min-width: 0; font-family: var(--vt); font-size: 22px; padding: 8px 10px; color: var(--text);
   background: var(--paper, #fff); border: 2px solid var(--text); border-radius: 10px; box-shadow: none; height: auto; }
 .tracker textarea { font-size: 18px; resize: vertical; }
@@ -41,6 +41,11 @@
 .wt-pastrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .wt-h3 { font-family: var(--pixel); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 0; }
 .wt-file { display: inline-block; margin-top: 8px; }
+.wt-file:focus-within { outline: 3px solid #1d1b2e; outline-offset: 2px; }   /* the file input is sr-only, so its label shows the focus */
+.wt-file:has(input:disabled) { opacity: .45; cursor: not-allowed; }   /* like .pf-mini:disabled, while a file is read or an import saves */
+.wt-readcancel { margin: 4px 0 0 -8px; }                                /* the button's 8px padding: its text lines up with the status above */
+.wt-hkprev { margin-top: 14px; }
+.wt-hkprev tr:first-child td { border-top: 0; }                          /* the sheet header already draws the line */
 .wt-preview { display: grid; gap: 8px; margin-top: 12px; }
 .wt-lbl { margin: 6px 0 0; }
 
@@ -192,9 +197,6 @@
 .wt-fullnote { margin: 0 0 8px; color: var(--ink-soft); }
 
 /* predictions */
-.wt-predtabs button { display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 8px 4px; }
-.wt-predtabs span { font-size: 16px; }
-.wt-predtabs b { font-family: var(--pixel); font-weight: 400; font-size: 20px; }
 .wt-predlead { margin: 12px 0 6px; font-family: var(--vt); font-size: 19px; color: var(--text); }
 .wt-predaway { margin: 12px 0 0; font-family: var(--vt); font-size: 19px; color: var(--wt-bad); }
 .wt-predtable { width: 100%; border-collapse: collapse; }
@@ -272,10 +274,6 @@
 /* predictions: small */
 .wt-predict { padding-top: 16px; padding-bottom: 14px; }
 .wt-predict .wt-th { margin-bottom: 8px; }
-.wt-predtabs { display: inline-flex; gap: 6px; }
-.wt-predtabs button { font-family: var(--vt); font-size: 18px; line-height: 1; padding: 6px 10px 5px; min-height: 34px; cursor: pointer; color: var(--text);
-  background: var(--paper, #fff); border: 1.5px solid #cfc6ee; border-radius: 9px; display: inline-block; }
-.wt-predtabs button[aria-pressed="true"] { background: #a58ae0; border-color: #a58ae0; color: #fff; }
 .wt-predrate { margin: 0 0 4px; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
 .wt-predlist { list-style: none; margin: 0; padding: 0; }
 .wt-predlist li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-family: var(--vt); font-size: 20px; color: var(--ink-soft); }
@@ -427,7 +425,10 @@
 /* ===== Type & spacing system (site.css tokens): Trending Weight Tracker ===== */
 html body .wt-head h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
 html body .wt-intro, html body .wt-hero .wt-intro { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); }
-html body .wt-trend .wt-ranges button, html body .wt-ranges button, html body .wt-predtabs button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
+html body .wt-trend .wt-ranges button, html body .wt-ranges button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
 html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
 html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 32px; }
-html body .tracker input[type="number"] { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
+html body .tracker input[type="number"], html body .tracker input.bm-num { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
+
+/* the Skip confirmation's "remove them" button (W7): the soft error fill day.css uses for warnings, not the action blue */
+.mb-btn.wt-btn-danger { background: #fdecee; box-shadow: 0 4px 0 #efb3bb; }
