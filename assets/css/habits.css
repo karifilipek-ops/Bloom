@@ -675,3 +675,5 @@ html body .hb-sec h2 { font-family: var(--f-type); font-size: var(--t-section-h)
 .hb-tzcard { margin: 0 0 16px; }
 .hb-tzcard p { margin: 0; font-size: 19px; }
 .hb-toast button { min-height: 48px; padding: 0 14px; }   /* the toast's Undo (and Retry): a 48 px target */
+/* the export's open-in-browser line (H10, approval A10), above Copy link: DESIGN spacing step-2 */
+.hb-exportline { margin: 16px 0 0; }

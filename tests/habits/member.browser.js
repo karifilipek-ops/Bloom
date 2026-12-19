@@ -1200,6 +1200,8 @@ function contrast(fg, bg) {
       await p.locator("[data-act=export]").scrollIntoViewIfNeeded(); await p.click("[data-act=export]"); await sleep(2500);
       const t = await p.textContent("#habits"), cp = await p.locator("[data-act=export-copy]").boundingBox().catch(() => null);
       ok(/Downloads don\u2019t work inside Instagram or TikTok\. Open this page in Safari or Chrome to download\./.test(t) && cp && cp.height >= 48 && dl === 0, "Instagram: the open-in-browser line, a Copy link button (" + (cp && Math.round(cp.height)) + " px) and no download (" + dl + ")");
+      const line = await p.locator("[role=status]", { hasText: "Downloads don" }).evaluate((e) => ({ inline: e.getAttribute("style"), cls: e.className, mt: getComputedStyle(e).marginTop })).catch(() => null);
+      ok(line && line.inline === null && /\bhb-exportline\b/.test(line.cls) && line.mt === "16px", "the open-in-browser line is styled by a class on the spacing scale, not inline (" + JSON.stringify(line) + ")");
       noErrors(m, "export in Instagram");
       await m.ctx.close();
     }
