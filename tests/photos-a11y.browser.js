@@ -33,9 +33,26 @@ const KNOWN_AXE = [{ rule: "target-size", related: ".ms-log .ms-save" }];
 const list = (a) => (a.length ? " (" + a.join("; ") + ")" : "");
 
 // the two checks every state gets
+// Controls whose 48px change waits on a screenshots-first approval (A3c: the photo and measurement controls; A11c:
+// the consent sheet's links). On this tree they are still their old size: each one under 48px prints a NOTE, and every
+// other control must be 48x48. An entry no tested control ever measures under 48px is stale and fails (end of run), so
+// the list goes when the approved change lands.
+const PENDING_48 = [
+  ...[".pp-foot a", ".pp-seg button", ".pp-more", ".pp-scrub input", ".pp-div", ".pp-sl input",
+    ".cam-b.sm", ".cam-pill", ".cam-hd", ".cam-link", ".pp-retry",
+    ".ms-back", ".ms-link", ".ms-sheet .pf-x", ".ms-f input", ".ms-f select", ".ms-seg button", ".ms-inwrap input", ".ms-q",
+    ".ms-radio", ".ms-editform input"].map((sel) => ({ sel, tag: "A3c" })),
+  { sel: ".pp-consent .ms-note a", tag: "A11c" },
+];
+const pendingSeen = new Map();          // selector -> { under, total } across every state and width
 async function check(p, label, o = {}) {
   await sleep(250);
-  if (!o.noTargets) { const small = await H.targets48(p, o.scope || SCOPE); ok(!small.length, label + ": every control is at least 48x48" + list(small)); }
+  if (!o.noTargets) {
+    const r = await H.targets48(p, o.scope || SCOPE, 48, PENDING_48);
+    ok(!r.small.length, label + ": every control not waiting on A3c/A11c is at least 48x48" + list(r.small));
+    if (r.pending.length) console.log("NOTE " + label + ": waiting on A3c/A11c (old size): " + r.pending.join("; "));
+    for (const x of r.seen) { const c = pendingSeen.get(x.sel) || { under: 0, total: 0 }; c.total++; if (x.under) c.under++; pendingSeen.set(x.sel, c); }
+  }
   const v = await H.axe(p, { include: [["html"]], exclude: KNOWN_GAPS.map((x) => [x]) }, { known: KNOWN_AXE }); ok(!v.length, label + ": axe-core finds 0 WCAG 2.2 AA violations" + list(v));
   if (v.known.length) console.log("NOTE " + label + ": known gap (a row under the sticky Save): " + v.known.join("; "));
 }
@@ -197,5 +214,8 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await ctx.close(); }
 
   await b.close();
+  // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
+  const stale = PENDING_48.filter((x) => !(pendingSeen.get(x.sel) || {}).under).map((x) => x.tag + " " + x.sel + (pendingSeen.has(x.sel) ? " (all " + pendingSeen.get(x.sel).total + " at 48px or more)" : " (never seen)"));
+  ok(!stale.length, "PENDING_48 has no stale entry: each still matches a control under 48px" + list(stale));
   t.done();
 })().catch((e) => { console.error(e); process.exit(1); });

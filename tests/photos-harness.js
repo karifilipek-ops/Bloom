@@ -72,8 +72,11 @@ async function open(b, o = {}) {
 // box united with absolutely placed ::before/::after boxes; for a checkbox or radio, its label's box; a hidden file
 // input is skipped, its visible label is measured instead). Controls inside an inert subtree are not reachable and are
 // skipped. Returns the list of controls under min px, as "description WxH".
-async function targets48(p, scopes, min = 48) {
-  return p.evaluate(([scopes, min]) => {
+// pending (optional): [{ sel, tag }] controls whose 48px change waits on a screenshots-first approval. An under-48
+// control matching one is returned in .pending (not .small); every control matching one is listed in .seen with its
+// size, so a caller can tell when an entry is stale. With pending given, the result is { small, pending, seen }.
+async function targets48(p, scopes, min = 48, pending) {
+  return p.evaluate(([scopes, min, pending]) => {
     const vis = (e) => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && !e.closest("[inert], [hidden], .sr-only, [aria-hidden=true]"); };
     const pseudo = (e, r, which) => {
       const cs = getComputedStyle(e, which); if (!cs || cs.content === "none" || cs.content === "normal" || cs.position !== "absolute") return null;
@@ -88,18 +91,20 @@ async function targets48(p, scopes, min = 48) {
       return { w: b.right - b.left, h: b.bottom - b.top };
     };
     const SEL = "button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=slider], [tabindex]:not([tabindex='-1'])";
-    const seen = new Set(), small = [];
+    const seen = new Set(), small = [], pend = [], seenP = [];
     for (const sc of scopes) for (const root of document.querySelectorAll(sc)) for (const e of [root, ...root.querySelectorAll(SEL)]) {
       if (!e.matches(SEL) || seen.has(e)) continue; seen.add(e);
       let t = e;
       if (e.matches("input[type=checkbox], input[type=radio]")) t = e.closest("label") || (e.id && document.querySelector('label[for="' + e.id + '"]')) || e;
       else if (e.matches("input[type=file]")) { t = e.closest("label"); if (!t) continue; }
       if (!vis(t)) continue;
-      const h = hit(t);
-      if (h.w < min - 0.5 || h.h < min - 0.5) small.push((t.getAttribute("aria-label") || (t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24) || t.tagName.toLowerCase()) + " [" + (typeof t.className === "string" ? t.className : t.tagName) + "] " + Math.round(h.w) + "x" + Math.round(h.h));
+      const h = hit(t), under = h.w < min - 0.5 || h.h < min - 0.5;
+      const pe = pending && pending.find((x) => t.matches(x.sel) || e.matches(x.sel));
+      if (pe) { seenP.push({ sel: pe.sel, under }); if (under) pend.push(pe.tag + " " + pe.sel + ": " + (t.getAttribute("aria-label") || (t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24) || t.tagName.toLowerCase()) + " " + Math.round(h.w) + "x" + Math.round(h.h)); continue; }
+      if (under) small.push((t.getAttribute("aria-label") || (t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24) || t.tagName.toLowerCase()) + " [" + (typeof t.className === "string" ? t.className : t.tagName) + "] " + Math.round(h.w) + "x" + Math.round(h.h));
     }
-    return small;
-  }, [[].concat(scopes), min]);
+    return pending ? { small, pending: pend, seen: seenP } : small;
+  }, [[].concat(scopes), min, pending || null]);
 }
 
 // axe-core (C18: the pinned devDependency, loaded with require.resolve) with the WCAG 2.2 AA tags. Returns the
