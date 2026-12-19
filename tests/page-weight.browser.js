@@ -1,6 +1,7 @@
 // Browser test: what the home page and the calculators cost on the public site, and the members beta code kept off it.
 // assets/js/layout.js loads members.css and members.js only where accounts can be on (BM_ACCOUNTS_ON), and only on
-// pages whose layout.js tag says data-members.
+// pages whose layout.js tag says data-members. Where accounts are off it loads the small assets/js/auth-off.js in place
+// of auth.js (tests/accounts-switch.browser.js checks which file each host gets).
 //   1. The public hosts (www.bodymath.io, bodymath.io, trainbloom-calculators.vercel.app), served from the local copy,
 //      with accounts off: home and every calculator make no request for members.css or members.js, even in a browser
 //      that holds a member's sign-in and member shell; and each page stays within its budget against main (below).
@@ -33,8 +34,9 @@ const MAIN = {
   "/creatine-calculator/": [19, 416564], "/how-long-should-i-diet-calculator/": [15, 405996],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
-// the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of auth.js (+29,026 B), layout.js
-// (about +8.5 KB) and analytics.js (+996 B), 47.7 KB in all on 2026-12-19; the allowance leaves about 8 KB of room.
+// the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and
+// analytics.js (+996 B). Since 2026-12-19 these pages load auth-off.js (under 2 KB) in place of auth.js (main's: 37,495 B),
+// so they weigh less than main's; auth.js (over 90 KB) coming back here breaks the byte limit.
 // members.css (48.6 KB) or members.js (53.7 KB) coming back breaks both limits.
 const EXTRA_REQUESTS = 1, EXTRA_BYTES = 56 * 1024;
 
