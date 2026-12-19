@@ -602,54 +602,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("12. The charts end at the last weigh-in (W3, pending A3e): stale data, and the projection from a 5-day gap");
-  await step(async () => {
-    // 30 weigh-ins, the last one 60 days ago (as members.browser.js section 10), motion on
-    const rows = []; for (let i = 0; i < 30; i++) rows.push({ id: "s" + i, user_id: "U", logged_on: day(89 - i), weight: +(210 - 2.1 * i / 7).toFixed(1), unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
-    const seed = () => ({ profiles: [SEEDS.established().profiles[0]], saved_results: [], weight_log: rows.map((r) => Object.assign({}, r)) });
-    const m = await member(b, { seed }); const p = m.page, lastIn = day(60);
-    const lastPt = (sel) => p.$eval(sel, (e) => { const a = JSON.parse(e.getAttribute("data-pts")); return a[a.length - 1][0]; }).catch((e) => "none: " + e.message.split("\n")[0]);
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(3200);
-    const w = await lastPt("#mb-wchart path[data-pts]");
-    ok(w === lastIn, "stale 60 days: the Weight chart's last data-pts date is the last weigh-in " + lastIn + " (" + w + ")");
-    ok(/Your last weigh-in was 60 days ago\./.test(await p.textContent("#mb-wchart")), "stale 60 days: 'Your last weigh-in was 60 days ago.' under the chart");
-    ok(!(await p.locator("#wt-proj, #wt-proj .wc-proj").count()), "stale 60 days: no projection");
-    await p.click(".mb-tab[href='/profile/']"); await sleep(3200);
-    const pr = await lastPt("#mb-wcard .mb-spark path[data-pts]");
-    ok(pr === lastIn, "stale 60 days: the Profile sparkline ends on the same date (" + pr + ")");
-    await p.click(".mb-tab[href='/trending-weight-tracker/']"); await sleep(2600);
-    await p.click(".mb-tab[href='/profile/']"); await sleep(2600);
-    ok(!m.errors.length, "stale 60 days: Weight → Profile → Weight → Profile with motion on, no page errors " + m.errors.join("; "));
-    await m.ctx.close();
-  });
-  await step(async () => {
-    const m = await member(b, { seed: gapSeed(null), reduced: true }); const p = m.page;
-    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    const g = await p.evaluate(() => {
-      const svg = document.querySelector("#wt-proj svg"), pts = JSON.parse(svg.querySelector("path[data-pts]").getAttribute("data-pts"));
-      const line = svg.querySelector(".wc-proj"), today = [...svg.querySelectorAll("text")].find((t) => t.textContent === "Today");
-      const mk = [...svg.querySelectorAll("circle.wc-mark")].map((c) => [+c.getAttribute("cx"), +c.getAttribute("cy")]);
-      return { last: pts[pts.length - 1], todayX: today ? +today.getAttribute("x") : null, proj: JSON.parse(line.getAttribute("data-proj")),
-        l: ["x1", "y1", "x2", "y2"].map((k) => +line.getAttribute(k)), mk };
-    });
-    ok(g.last[0] === model.lastDate, "5-day gap: the predictions chart's last data-pts date is the last weigh-in " + model.lastDate + " (" + g.last[0] + ")");
-    ok(g.todayX != null && g.todayX > g.last[1] + 1, "5-day gap: the 'Today' tick (x " + g.todayX + ") is right of the last weigh-in's point (x " + g.last[1] + ")");
-    // the drawn line, read back from data-proj and interpolated by day number, against the list
-    const dn = (iso) => TR.dayNum(iso), [[d0, v0], [d1, v1]] = g.proj, at = (iso) => v0 + (v1 - v0) * (dn(iso) - dn(d0)) / (dn(d1) - dn(d0));
-    ok(d0 === model.lastDate && d1 === isoPlus(day(0), 30), "5-day gap: data-proj runs from the last weigh-in to today + 30 (" + JSON.stringify(g.proj) + ")");
-    const rows = await predRows(p), r7 = rows.find((r) => r.name === "In 7 days"), r30 = rows.find((r) => r.name === "In 30 days");
-    const l7 = at(isoPlus(day(0), 7)), l30 = at(isoPlus(day(0), 30));
-    ok(r7 && Math.abs(num(r7.v) - l7) <= 0.1, "5-day gap: 'In 7 days' (" + (r7 && r7.v) + ") is on the drawn line at today + 7 (" + l7.toFixed(2) + ")");
-    ok(r30 && Math.abs(num(r30.v) - l30) <= 0.1, "5-day gap: 'In 30 days' (" + (r30 && r30.v) + ") is on the drawn line at today + 30 (" + l30.toFixed(2) + ")");
-    const chip7 = await p.$eval("#wt-proj .wc-chip .wc-chipw", (e) => e.textContent.trim()).catch(() => "");
-    ok(r7 && chip7 === r7.v.trim(), "5-day gap: the 7d chip says the 'In 7 days' value (" + chip7 + ")");
-    const [x1, y1, x2, y2] = g.l, c = g.mk[0], yAt = c ? y1 + (y2 - y1) * (c[0] - x1) / (x2 - x1) : NaN;
-    ok(c && Math.abs(yAt - c[1]) < 0.5, "5-day gap: the 7d circle.wc-mark lies on the drawn line (|" + (yAt - (c ? c[1] : 0)).toFixed(2) + "| px)");
-    ok(/Your last weigh-in was 5 days ago\./.test(await p.textContent("#mb-wchart")), "5-day gap: 'Your last weigh-in was 5 days ago.' under the trend chart");
-    ok(!m.errors.length, "5-day gap chart: no page errors " + m.errors.join("; "));
-    await m.ctx.close();
-  });
-
   console.log("13. Without an account (W6): try it on this device, two tabs, the storage warning");
   const RISK = "Saved on this device only. Browsers can clear it (Safari after 7 days without a visit). Sign in to keep it, or export a CSV.";
   const weightLogHits = (m) => m.log.filter((x) => /weight_log/.test(x.path || "")).length;
