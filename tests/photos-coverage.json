@@ -1520,6 +1520,22 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: limits: the 4th date is refused with photo_session_limit (not permission denied)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "photos limit race, two connections: a new date added while another new date is uncommitted waits for it, then is refused with photo_session_limit; the account keeps 2 dates, its limit"
       }
     ],
     "F5.4": [
@@ -1632,6 +1648,18 @@
       {
         "suite": "habits-db",
         "name": "production: limits: signed-in users can't call photo_limit"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: photos.test.sql runs to the end"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: photos.test.sql runs to the end"
+      },
+      {
+        "suite": "habits-db",
+        "name": "upgraded staging: photos.test.sql runs to the end"
       }
     ],
     "F5.8": [
@@ -1686,6 +1714,22 @@
       {
         "suite": "photos-usage",
         "name": "storage at 82%: 'You’re using 4.1 GB of 5 GB of photo storage.'"
+      },
+      {
+        "suite": "body",
+        "name": "the storage limit (photo_storage_limit): 'Didn’t upload. Your photo storage is full. Delete some photos to add new ones.', nothing left in Storage"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "dates at 82% and files at 91%: the closer one: 'You’re using 9,100 of 10,000 photo files.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "dates at 95% and files at 85%: the closer one: 'You’re using 1,045 of 1,100 photo dates.'"
+      },
+      {
+        "suite": "photos-usage",
+        "name": "storage at 92% and files at 85%: the closer one: 'You’re using 4.6 GB of 5 GB of photo storage.'"
       }
     ],
     "F5.9": [
@@ -1766,6 +1810,14 @@
       {
         "suite": "photos-scale",
         "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: with no IntersectionObserver all 150 thumbnails are signed and shown"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: with no IntersectionObserver the 150 thumbnails go in requests of 100 paths or fewer"
       }
     ],
     "F5.11": [
@@ -1800,6 +1852,18 @@
       {
         "suite": "photos-scale",
         "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scale: a full draw at 1,205 dates reads the photo list at most 4 times over (the per-date index), not once per date"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the scrubber, the timeline and the viewer are updated in place, not drawn again"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: compare: the scrubber, the timeline and the viewer are updated in place, not drawn again"
       }
     ],
     "F5.12": [
