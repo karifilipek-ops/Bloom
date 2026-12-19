@@ -1381,7 +1381,8 @@
       var n = document.createElement("nav");
       n.className = cls;
       n.setAttribute("aria-label", "Legal");
-      n.innerHTML = legalHTML;
+      // Parsed in a <template>, not nav.innerHTML: in Chrome 153 that innerHTML ended the #sky-ready hold on home
+      var t = document.createElement("template"); t.innerHTML = legalHTML; n.appendChild(t.content);
       return n;
     };
     var legalFooter = document.querySelector("body > footer.site-footer");
