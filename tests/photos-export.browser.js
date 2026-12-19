@@ -25,6 +25,24 @@ function seeded(n) {
   return db;
 }
 const today = () => iso(0);
+
+// In-app browsers (Instagram, TikTok) ignore a[download] on a blob. INAPP_INIT fakes one: it records every anchor click
+// that would download (a[download]), and, by mode, removes navigator.share ("none"), or stubs it to resolve ("ok") or
+// reject with an AbortError ("abort"), recording each file it was given.
+const IG_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0 (iPhone14,5; iOS 17_0)";
+const IN_APP_LINE = "Open this page in Safari or Chrome to download.";
+const INAPP_INIT = (mode) => `(() => {
+  window.__aclicks = []; window.__shared = [];
+  const click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () { if (this.hasAttribute("download")) window.__aclicks.push(this.download); return click.apply(this, arguments); };
+  try { delete Navigator.prototype.share; delete Navigator.prototype.canShare; } catch (e) {}
+  if (${JSON.stringify(mode)} === "none") return;
+  Navigator.prototype.canShare = function (d) { return !!(d && d.files && d.files.length); };
+  Navigator.prototype.share = function (d) {
+    window.__shared.push((d && d.files || []).map((f) => ({ name: f.name, type: f.type, size: f.size })));
+    return ${JSON.stringify(mode)} === "abort" ? Promise.reject(new DOMException("Share canceled", "AbortError")) : Promise.resolve();
+  };
+})()`;
 // what the page sends to the signing endpoint, and every status-line text it shows
 function watch(p) {
   const signs = [];
@@ -124,6 +142,35 @@ async function check(b, n, label) {
       const e = await H.open(b, { path: "/progress-photos/", wait: 2600 });
       ok((await e.p.locator("[data-act=zip]").count()) === 0, "no photos: no 'Download all photos' button");
       await e.ctx.close();
+    }
+    console.log("5. In an in-app browser (Instagram): the zip is shared, or the page says to open it in Safari or Chrome");
+    for (const mode of ["none", "ok", "abort"]) {
+      const label = { none: "Instagram, no navigator.share", ok: "Instagram, share resolves", abort: "Instagram, share cancelled (AbortError)" }[mode];
+      const db = seeded(2);
+      const { ctx, p, errors } = await H.open(b, { db, path: "/progress-photos/", init: STATUS + ";" + INAPP_INIT(mode), wait: 2600, ctxOpts: { userAgent: IG_UA } });
+      let downloads = 0; p.on("download", () => downloads++);
+      await p.click(".pp-foot [data-act=zip]");
+      await H.sleep(2500);
+      const st = await p.evaluate(() => window.__st), line = await text(p, ".pp-zipst");
+      const shared = await p.evaluate(() => window.__shared), clicks = await p.evaluate(() => window.__aclicks);
+      ok(!downloads && !clicks.length, label + ": no a[download] click and no download (" + clicks.length + " clicks, " + downloads + " downloads)");
+      if (mode === "none") {
+        ok(line === IN_APP_LINE, label + ": the status line says '" + IN_APP_LINE + "' (" + line + ")");
+        ok(!st.some((x) => /is ready/.test(x)), label + ": the status line never says the zip is ready (" + st.slice(-2).join(" | ") + ")");
+      }
+      if (mode === "ok") {
+        const f = shared[0] && shared[0][0];
+        ok(shared.length === 1 && shared[0].length === 1 && f.name === "bodymath-progress-photos-" + today() + ".zip" && f.type === "application/zip" && f.size > 0,
+          label + ": navigator.share is called once with one file, bodymath-progress-photos-<today>.zip, application/zip (" + JSON.stringify(shared) + ")");
+        ok(line !== IN_APP_LINE && !(await p.locator(".pp-zipbox .pf-err").count()), label + ": no fallback line and no error after a share that went through (" + line + ")");
+      }
+      if (mode === "abort") {
+        ok(shared.length === 1, label + ": navigator.share was called (" + shared.length + ")");
+        ok(!st.some((x) => /is ready/.test(x)) && line !== IN_APP_LINE, label + ": the status line never says the zip is ready, nor the fallback line (" + (line || "empty") + ")");
+      }
+      ok((await p.getAttribute(".pp-foot [data-act=zip]", "aria-disabled")) === null, label + ": the button is usable again");
+      ok(!errors.length, label + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
     }
   } catch (e) { ok(false, "suite crashed: " + (e && e.stack || e)); }
   await b.close();

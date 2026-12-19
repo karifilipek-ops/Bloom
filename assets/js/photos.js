@@ -31,7 +31,8 @@
     checking: "Checking whether it saved…",
     stop: "Stop uploading? The photo being saved now will be cancelled.",
     zipDone: function (n) { return n === 1 ? "Your zip with 1 photo is ready." : "Your zip with " + n + " photos is ready."; },
-    zipFail: "Couldn’t prepare your photos. Check your connection and try again."
+    zipFail: "Couldn’t prepare your photos. Check your connection and try again.",
+    inAppDownload: "Open this page in Safari or Chrome to download."
   };
   function shortDay(iso) {
     var p = String(iso || "").split("-");
@@ -1118,6 +1119,14 @@
     if (e) { if (ZIP.err) e.textContent = ZIP.err; else e.remove(); }
     var b = box.querySelector("[data-act=zip]"); if (ZIP.busy) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
   }
+  // a file through the share sheet, as profile.js's data export does: "shared", "cancelled" (the person closed the
+  // sheet: AbortError) or "unavailable" (no file sharing here, or it failed)
+  function shareFile(blob, name, type) {
+    var file = null; try { file = new File([blob], name, { type: type }); } catch (e) {}
+    if (!file || !navigator.share || (navigator.canShare && !navigator.canShare({ files: [file] }))) return Promise.resolve("unavailable");
+    return new Promise(function (res) { res(navigator.share({ files: [file], title: name })); })
+      .then(function () { return "shared"; }, function (e) { return e && e.name === "AbortError" ? "cancelled" : "unavailable"; });
+  }
   function exportAll() {
     if (ZIP.busy) return;
     var items = [];
@@ -1170,9 +1179,17 @@
     }
     one(0).then(function () {
       z.finish();
-      var blob = new Blob(parts, { type: "application/zip" }), u = URL.createObjectURL(blob), a = document.createElement("a");
+      var name = "bodymath-progress-photos-" + today() + ".zip", blob = new Blob(parts, { type: "application/zip" });
       parts = [];
-      a.href = u; a.download = "bodymath-progress-photos-" + today() + ".zip"; document.body.appendChild(a); a.click(); a.remove();
+      if (A.inApp) {
+        // in-app browsers (Instagram, TikTok) ignore a[download] on a blob: share the zip, or say where it can be
+        // downloaded. 'Ready' only when the share went through; a cancelled share says nothing.
+        return shareFile(blob, name, "application/zip").then(function (r) {
+          ZIP.busy = false; zipLine(r === "shared" ? COPY.zipDone(items.length) : r === "cancelled" ? "" : COPY.inAppDownload);
+        });
+      }
+      var u = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
       ZIP.busy = false; zipLine(COPY.zipDone(items.length));
     }).catch(function () {
