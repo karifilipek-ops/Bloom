@@ -1168,6 +1168,17 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, "withdraw row, " + what + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // i) (P6, Photos hook) What gets saved? names measurements and progress photos with their dates, only when Photos is on
+    for (const [what, opt, want] of [["Photos on", {}, true], ["live site, Photos off", { live: true }, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const copy = ((await p.textContent("#profile .mb-card").catch(() => "")) || "").replace(/\s+/g, " ");
+      const has = copy.includes("Measurements and progress photos, if you use them, with their dates.");
+      ok(want ? has && !/With progress photos on/.test(copy) : !has && !/photos|measurements/i.test(copy),
+        "What gets saved?, " + what + ": " + (want ? "says 'Measurements and progress photos, if you use them, with their dates.'" : "says nothing about photos or measurements") + " (" + copy.slice(0, 400) + ")");
+      ok(!m.errors.length, "kept-data line, " + what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");

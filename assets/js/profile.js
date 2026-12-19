@@ -580,7 +580,7 @@
   // What the account keeps, as the code stores it today (interim: X6 rewrites this from docs/data-inventory.md).
   function keptCopy() {
     return "Your account keeps your saved results (the numbers you entered, the result and its date), weigh-ins with their notes and tags, your goals and weight units, and your name and character." +
-      (A.photos ? " With progress photos on, it also keeps your photos and body measurements." : "") +
+      (A.photos ? " Measurements and progress photos, if you use them, with their dates." : "") +
       " If you use Habits, it keeps your habits, check-ins and XP.";
   }
   function privacyView() {
