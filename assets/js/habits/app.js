@@ -1779,7 +1779,8 @@
       if (S.member) { window.BMMembers.shell(window.BMAuth, { tab: "habits" }); document.body.classList.add("hb-member"); }
       applyMe(me);
       return P.claimOwner(u.id).then(function (switched) {
-        if (switched) { clearDrafts(); toast("This device was disconnected from the previous account."); }
+        // drafts always go; the message is about reminders, so only while push is on
+        if (switched) { clearDrafts(); if (pushOn()) toast("This device was disconnected from the previous account."); }
         if (!me.settings) return firstSettings().then(function (m2) { applyMe(m2); });
       }).then(refresh).then(function () {
         booting = false;

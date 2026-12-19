@@ -635,6 +635,25 @@ function contrast(fg, bg) {
     await m.ctx.close();
   }
 
+  {
+    // another account signs in on this browser: drafts are always cleared; the "device disconnected" toast is about
+    // reminders, so it shows only while push is on
+    const B = "bbbbbbbb-2222-3333-4444-555555555555";
+    const toasts = () => { window.__ts = []; document.addEventListener("DOMContentLoaded", () => { new MutationObserver(() => { const t = document.querySelector(".hb-toast");
+      if (t && !t.hidden && window.__ts[window.__ts.length - 1] !== t.textContent) window.__ts.push(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); }); };
+    for (const push of [false, true]) {
+      const m = await open(b, { sample: false, init: toasts, pushReady: push, pushEnabled: push }); const p = m.page;
+      await p.evaluate(() => localStorage.setItem("bm.habits.draft.someone-else", JSON.stringify({ at: Date.now(), form: { name: "Their habit" } })));
+      await m.signInAs(B, "b@example.com"); m.addTester(B);
+      await p.goto(m.BASE + "/habits/?view=new"); await p.waitForSelector(".mb-tpl, .mb-hbform", { timeout: 15000 }); await sleep(800);
+      const st = await p.evaluate(() => ({ owner: localStorage.getItem("bm.habits.owner"), drafts: Object.keys(localStorage).filter((k) => /^bm\.habits\.draft\./.test(k)), ts: window.__ts }));
+      const said = st.ts.some((t) => /disconnected from the previous account/.test(t));
+      ok(st.owner === B && !st.drafts.length, "push " + (push ? "on" : "off") + ", another account signs in: drafts cleared and this browser now belongs to it " + JSON.stringify({ owner: st.owner === B, drafts: st.drafts }));
+      ok(said === push, "push " + (push ? "on: the 'device disconnected' toast shows" : "off: no 'device disconnected' toast") + " " + JSON.stringify(st.ts));
+      await m.ctx.close();
+    }
+  }
+
   console.log("11. XP (H4): the time zone ceiling, rewards on this database, the XP copy, a level-up once");
   {
     // log_max = yesterday (just after a time zone change): ticking today says why and sends nothing
