@@ -88,14 +88,8 @@
     // and what members.js drew from the first frame (the tab bar, the settings button), with this tab's member shell
     if (window.BMMembers && window.BMMembers.unshell) window.BMMembers.unshell();
   }, { once: true });
-  // Legal constants (window.BMLegal: policy version, ages, legal page links) for the sign-in and consent sheets.
-  // Pages that already include assets/js/legal.js keep theirs; otherwise it is loaded once, before auth.js.
-  if (!window.BMLegal && !document.querySelector('script[src="/assets/js/legal.js"]')) {
-    var lg = document.createElement("script");
-    lg.src = "/assets/js/legal.js";
-    lg.async = false;
-    document.head.appendChild(lg);
-  }
+  // Legal constants (window.BMLegal, assets/js/legal.js) are not loaded here: the footer links are literals, and
+  // auth.js's consent code (assets/js/consent.js) loads legal.js when a consent check needs it.
   function loadAuth() {
     var au = document.createElement("script");
     au.src = "/assets/js/auth.js";
