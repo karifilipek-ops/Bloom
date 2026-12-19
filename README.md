@@ -145,6 +145,24 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
 - **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
   http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 
+## Habits
+
+### Push reminders: built but off
+
+Push reminders are built but off: on production nothing can register a device or send a reminder. Track A (the
+default, D10-A) launches Habits this way. Turning them on is Track B (D10-B) and needs all of these, in this order:
+
+1. The Track B steps: the one-off device reset, the Vault secrets and `supabase/ops/scheduler_enable.sql` (the
+   `habits-dispatch` job), as listed in `docs/launch-runbook.md`, Phase 8 step **[L9]**.
+2. Vercel Production: `HABITS_PUSH_ENABLED=1`, with `HABITS_VAPID_PUBLIC_KEY`, `HABITS_VAPID_PRIVATE_KEY`,
+   `HABITS_VAPID_SUBJECT`, `HABITS_DISPATCH_SECRET` and `HABITS_DISPATCH_ENABLED=1`. Unless `HABITS_PUSH_ENABLED` is
+   exactly `1`, `/api/habits/device` and `/api/habits/test` answer 404.
+3. SQL, on the production database: `update habit_config set push_enabled = true;` (`habit_config.push_enabled=true`).
+   While it is false the database refuses device registration and test sends and queues no reminder.
+
+Pass: `GET /api/habits/env` on bodymath.io returns `pushReady: true`. Turning them off again is the runbook's
+Rollback plan (Trigger 4).
+
 ## Tiny (character artwork & animation)
 
 `tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
