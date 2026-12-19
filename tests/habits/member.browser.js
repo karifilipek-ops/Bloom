@@ -1237,7 +1237,7 @@ const PM_SPY = () => {
     await m.ctx.close();
   }
 
-  console.log("16. The Undo bar and toasts (H2, pending A3c): no overlap, rows kept clear of the bar");
+  console.log("16. The Undo bar and toasts (H2, A3c): no overlap, rows kept clear of the bar");
   {
     const nine = (today) => () => { const s = SEEDS.notToday(), st = L.addDays(today, -30);
       s.habits = Array.from({ length: 9 }, (_, i) => ({ id: "h" + i, user_id: "U", name: "Habit " + (i + 1), template: null, icon: "check", color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: "daily",
@@ -1269,7 +1269,7 @@ const PM_SPY = () => {
     }
   }
 
-  console.log("17. Download my habit data (H10, pending A10): two CSV files, complete and injection-safe, and in-app browsers");
+  console.log("17. Download my habit data (H10, A10): two CSV files, complete and injection-safe, and in-app browsers");
   {
     const today = utcDay(Date.now());
     const exportSeed = () => { const s = SEEDS.notToday(), st = L.addDays(today, -299);
@@ -1506,7 +1506,7 @@ const PM_SPY = () => {
     ok(!calls(m, "habit_archive").length && m.db.habits.find((h) => h.id === "h2").archived_on === null && await p.locator("[data-act=archive]").count() === 1, "Archive, then Cancel: nothing sent, the habit stays active");
     await p.click("[data-act=archive]"); await sleep(200);
     await p.click("[data-act=archive-yes]");
-    // ('Archived. Its history is kept.' here; 'Archived.' with an Undo button once A10's Undo archive lands)
+    // (the toast is 'Archived.' with an Undo button; section 15 checks the Undo)
     const said = await toastSaid(p, /^Archived\./); await settle(m, 400);
     const h2 = m.db.habits.find((h) => h.id === "h2");
     ok(said && calls(m, "habit_archive").length === 1 && h2.archived_on === L.addDays(today, 1) && m.db.habit_entries.some((e) => e.habit_id === "h2" && e.value === 1) && new URL(p.url()).searchParams.get("view") === "progress",
