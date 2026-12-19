@@ -110,7 +110,8 @@
 .ms-sheet[open]:has(> .ms-bar) { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; padding-left: 0; padding-right: 0; }
 .ms-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px 4px; }
 .ms-bar { flex: none; padding: 12px 18px 0; border-top: 1px solid var(--line, #e1e4f3); }
-.ms-bar .pf-err, .ms-bar .ms-status { margin: 0 0 8px; }
+.ms-bar .pf-err, .ms-bar .ms-status { margin: 0 0 8px; line-height: 1.2; }   /* a two-line message keeps the bar short */
+.ms-bar .btn:focus-visible { outline: 3px solid var(--accent-edge, #aa9ff0); outline-offset: 2px; }   /* Save's focus ring, as on the sheet's other controls */
 .ms-bar .ms-save { margin-top: 0; }
 .ms-log .ms-bar { position: sticky; bottom: 0; z-index: 1; margin: 16px -18px 0; padding-bottom: 18px; background: var(--paper, #fff); }
 .ms-log + .ms-foot { margin-top: 0; }
