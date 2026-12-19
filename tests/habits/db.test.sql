@@ -25,6 +25,7 @@ insert into auth.users (id, email, email_confirmed_at) values
   ('22222222-2222-2222-2222-222222222222', 'ordinary@example.test', now()),
   ('33333333-3333-3333-3333-333333333333', 'unverified@example.test', null),
   ('44444444-4444-4444-4444-444444444444', 'second-tester@example.test', now());
+select t_consent(id) from auth.users;  -- health-data consent for the test accounts (tests/lib/consent-helper.sql)
 
 -- ============ the Supabase stand-in ============
 -- real Storage keeps each object's size and type in storage.objects.metadata (the F5 storage limit policy sums it)

@@ -8,7 +8,7 @@ const shapes = require("../lib/schema-shapes.js");
 const asPg = (args, input) => { const cmd = process.getuid && process.getuid() === 0 ? ["su", ["postgres", "-c", args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(" ")]] : [args[0], args.slice(1)]; return execFileSync(cmd[0], cmd[1], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }); };
 try { asPg(["psql", "-tAc", "select 1"]); } catch (e) { if (process.env.CI || process.env.REQUIRE_PG || process.env.REQUIRE_DB) { console.log("FAIL: Postgres required"); process.exit(1); } console.log("SKIP: no local Postgres"); process.exit(0); }
 let pass = 0, fail = 0; const report = (ok, m) => { if (ok) pass++; else fail++; console.log((ok ? "  ok   " : "  FAIL ") + m); };
-const TEST = shapes.read("tests/members/prod.test.sql");
+const TEST = shapes.read("tests/lib/consent-helper.sql") + shapes.read("tests/members/prod.test.sql");   // t_consent(uid) first
 for (const [tag, shape, want] of [["p", shapes.production() + "\ninsert into bm_private.environment values (true, 'production');", 11], ["s", shapes.staging(), 17]]) {
   const DB = "bm_members_prod_" + tag + "_" + process.pid;
   try {

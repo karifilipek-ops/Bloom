@@ -22,7 +22,11 @@
 //                       habits, progress_photo_sessions and progress_photos, save_progress_photo, and a profiles
 //                       insert or update that sets weight_goal, goal_range_low or goal_range_high, answer 400 P0001
 //                       consent_required while the account has no health_consents row (photo writes also need a
-//                       photo_consents row). Default: consent given, nothing is checked.
+//                       photo_consents row). Inserts and edits (PATCH) both count, as the trigger's BEFORE INSERT OR
+//                       UPDATE; a profiles write passes when its goal values are unchanged or cleared, and a saved
+//                       result already stored (same client_id) passes. Default: consent given, nothing is checked,
+//                       and the signed-in account gets a health_consents row at the current policy version
+//                       (POLICY_VERSION, assets/js/legal.js) on its first table request (once: a withdrawal stays).
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -77,10 +81,26 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
-// profiles is gated only when a write sets a weight-goal column (C9)
-const GOAL_COLUMNS = ["weight_goal", "goal_range_low", "goal_range_high"];
+// profiles is gated only when a write sets a weight-goal column to a new non-null value (C9; the trigger's goal_cols)
+const GOAL_COLUMNS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
 const BUCKET = "progress-photos";
+// the policy version consent writes store (assets/js/legal.js)
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "assets/js/legal.js"), "utf8"))[1];
+// The consent trigger's rule, in small (supabase/migrations/20261220000200_consent.sql): does writing these rows need
+// consent? Health tables: every insert and every edit (PATCH), except an insert into saved_results of a client_id
+// this account already has (an idempotent retry). profiles: only a weight-goal column set to a new non-null value
+// (an unchanged value or clearing passes). rows: the table's current rows; uid: the caller.
+function needsConsent(t, method, list, rows, uid) {
+  const same = (a, b) => (a == null || b == null ? a == b : (isFinite(a) && isFinite(b) ? +a === +b : String(a) === String(b)));
+  if (t === "profiles") {
+    const cur = (rows || []).find((r) => r.user_id === uid) || {};
+    return list.some((x) => x && GOAL_COLUMNS.some((k) => x[k] != null && !same(x[k], cur[k])));
+  }
+  if (!CONSENTED.includes(t)) return false;
+  if (method === "POST" && t === "saved_results") return list.some((x) => !(x && x.client_id && (rows || []).some((r) => r.user_id === uid && r.client_id === x.client_id)));
+  return true;
+}
 let seq = 0;
 // an upload body: raw bytes, or (what supabase-js sends for a Blob) multipart form data with the file in one part
 function fileFrom(ct, buf) {
@@ -167,7 +187,6 @@ function consentRefusal(db, uid, photos) {
   if (has(db, "health_consents", uid) && (!photos || has(db, "photo_consents", uid))) return null;
   return pgErr(400, "P0001", "consent_required", "consent_required");
 }
-const setsGoal = (row) => !!row && GOAL_COLUMNS.some((c) => row[c] != null);
 // every file path a photo row names
 const pathsOf = (ph) => [ph.path, ph.thumb_path, ph.mask_path].filter(Boolean);
 function dropSessions(db, uid, ids) {
@@ -359,25 +378,28 @@ async function route(db, uid, r) {
   // members mode: reads, updates and deletes see no rows (the restrictive policy's USING), inserts fail its WITH CHECK
   const hidden = denied && MEMBERS_ONLY.includes(t);
   if (hidden && m === "POST") return rls(t);
+  if (db.consent !== false && !db.consentSeeded) {       // consent given by default (once: a withdrawal stays withdrawn)
+    db.consentSeeded = true;
+    if (!db.tables.health_consents.some((x) => x.user_id === uid)) db.tables.health_consents.push({ id: "hc-" + uid, user_id: uid, version: POLICY_VERSION, consented_at: new Date().toISOString() });
+  }
   let body = raw;
+  // the consent trigger, in small (consent: false): a write that needsConsent() answers 400 P0001 consent_required
+  // while the account has no health_consents row (photo rows: also no photo_consents row); null: it may go ahead
+  const refuses = (list) => (needsConsent(t, m, list, db.tables[t], uid) ? consentRefusal(db, uid, PHOTO_TABLES.includes(t)) : null);
+  if (m === "PATCH" && !hidden) {                         // members mode: the update matches no rows, so no trigger fires
+    let patch; try { patch = JSON.parse(text() || "{}"); } catch (e) { patch = null; }
+    const refused = patch && refuses([patch]); if (refused) return refused;
+  }
   if (m === "POST") {
     // the policies, in small: a row is written for the signed-in account (user_id defaults to it), never for another
-    let rows; try { rows = [].concat(JSON.parse(text() || "[]")); } catch (e) { rows = null; }
-    if (rows) {
-      for (const x of rows) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
-      // the consent trigger fires on insert; a saved result that is already stored (same client_id) passes, like a retry
-      if (CONSENTED.includes(t) && !(t === "saved_results" && rows.every((x) => x && x.client_id != null && db.tables[t].some((s) => s.user_id === uid && s.client_id === x.client_id)))) {
-        const refused = consentRefusal(db, uid, PHOTO_TABLES.includes(t)); if (refused) return refused;
-      }
-      if (t === "profiles" && rows.some(setsGoal)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
-      body = JSON.stringify(rows.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
+    let list; try { list = [].concat(JSON.parse(text() || "[]")); } catch (e) { list = null; }
+    if (list) {
+      for (const x of list) { if (x && x.user_id != null && x.user_id !== uid) return json(403, { message: "new row violates row-level security policy", code: "42501" }); }
+      const refused = refuses(list); if (refused) return refused;
+      body = JSON.stringify(list.map((x) => Object.assign({}, x, { user_id: (x && x.user_id) || uid })));
       // a body that named columns must name user_id too, now that every row has it
       if (url.searchParams.has("columns") && !/(^|,)"?user_id"?(,|$)/.test(url.searchParams.get("columns"))) url.searchParams.set("columns", url.searchParams.get("columns") + ',"user_id"');
     }
-  }
-  if (m === "PATCH" && t === "profiles") {
-    let patch; try { patch = JSON.parse(text() || "null"); } catch (e) { patch = null; }
-    if (patch && setsGoal(patch)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
   }
   const now = () => new Date().toISOString();
   const out = PG.handle({ method: m, url, headers, body }, db.tables[t], {
@@ -431,4 +453,4 @@ async function install(ctx, host, db, uid, opts = {}) {
     env: { SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: "sb_secret_test_fake", PHOTOS_LIVE: db.photosLive === false ? "" : "1" },
     project: (req) => handle(db, uid, req) });
 }
-module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS };
+module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };

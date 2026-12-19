@@ -15,16 +15,7 @@ grant usage, select on sequence t_results_n_seq to authenticated, anon, service_
 create function t_ok(c boolean, m text) returns void language sql as $$ insert into t_results (ok, msg) values (coalesce(c, false), m) $$;
 create function as_user(u uuid) returns void language plpgsql as $$ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-  if to_regclass('public.photo_consents') is not null then
-    -- version is required (20261220000400: the policy version the client showed)
-    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;
-  end if;
-end $$;
+-- t_consent(uid) (health and photo consent for a test user) comes from tests/lib/consent-helper.sql, loaded in front of this file
 -- runs q as role r with request.jwt.claim.sub = u; returns '' or '<sqlstate> <message>'
 create function t_try(r text, u uuid, q text) returns text language plpgsql as $$
 begin

@@ -155,6 +155,7 @@
     if (was && (!user || user.id !== was.id)) leaveWeight();   // their weigh-in never stays for the next person
     if (user && (!was || was.id !== user.id)) {
       emit("bm:signed-in", { id: user.id });
+      legal().catch(function () {});                     // the policy version, for the health-data consent check
       if (!HABITS) {                                     // Habits pages don't carry saved results or weigh-ins
         dropOthers(user.id);                             // a pending save from another account never goes into this one
         claimQueue(user.id);                             // one saved while signed out is this account's from now on
@@ -205,12 +206,12 @@
   var W_LOCAL = "bm.weighins", W_SET = "bm.weightSettings";
   var W_SETTING_KEYS = ["weight_goal", "weight_goal_unit", "goal_mode", "goal_start", "milestone_step", "goal_range_low", "goal_range_high", "preferred_unit"];
   var weighinUpload = null;
-  function uploadWeighins() {
+  function uploadWeighins(tapped) {
     var local = [], settings = null;
     try { local = JSON.parse(get(W_LOCAL) || "[]"); settings = JSON.parse(get(W_SET) || "null"); } catch (e) {}
     if (!Array.isArray(local)) local = [];
     if (!user || (!local.length && !settings) || weighinUpload) return weighinUpload;
-    weighinUpload = client().then(function (c) {
+    weighinUpload = consentRetry(function () { return client().then(function (c) {   // health data: asks for consent first
       var dates = local.map(function (e) { return e.date; });
       var existing = dates.length ? c.from("weight_log").select("logged_on, updated_at").in("logged_on", dates) : Promise.resolve({ data: [] });
       return Promise.resolve(existing).then(function (r) {
@@ -240,19 +241,37 @@
         if (n) toast(copy ? copy.uploaded(n) : n + " weigh-ins from this device are now in your profile.");
         emit("bm:weighins-uploaded", { count: n });
       });
-    }).catch(function () { /* the browser copy stays; tried again on the next sign-in */ })
+    }); }, { auto: !tapped }).catch(function () { /* the browser copy stays; tried again on the next sign-in */ })
       .then(function () { weighinUpload = null; });
     return weighinUpload;
   }
 
   // ---------- uploading saved results ----------
-  var uploading = null, failed = {};
+  var uploading = null, failed = {}, blocked = {};
+  function mine() { return queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); }); }
+  function toSend(extra, q) {                            // one row per save
+    var seen = {};
+    return (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });
+  }
+  // Saved results are health data: the account needs a current health-data consent first (the database refuses
+  // them without one). Until the person agrees, every unsent save stays queued on this device; after "I agree" the
+  // upload runs again by itself. `extra` (a save tapped just now) asks again even after an earlier "Not now".
   function upload(extra) {
+    var ids = user ? toSend(extra, mine()).map(function (r) { return r.client_id; }) : [];
+    if (!ids.length) return uploadOnce(extra);
+    return consentRetry(function () { return uploadOnce(extra); }, { auto: !extra, quiet: true, before: function () {
+      if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);   // never lost while asking
+    } }).catch(function (e) {
+      if (isConsentError(e)) { ids.forEach(function (id) { blocked[id] = true; }); setTimeout(refreshCards, 0); }
+      throw e;
+    });
+  }
+  function uploadOnce(extra) {
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
-    if (uploading) return uploading.then(function () { return upload(extra); });
-    var q = queue().filter(function (r) { return !r.owner || (user && r.owner === user.id); });
-    var seen = {}, rows = (extra ? [extra] : []).concat(q).filter(function (r) { if (!r || !r.client_id || seen[r.client_id] || !NAME_OK.test(r.calculator || "")) return false; seen[r.client_id] = 1; return true; });   // one row per save
+    if (uploading) return uploading.then(function () { return uploadOnce(extra); });
+    var q = mine();
+    var rows = toSend(extra, q);
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
     var sent = rows.map(function (r) { return r.client_id; });
     var body = rows.map(function (r) {
@@ -270,13 +289,15 @@
       var onPage = function (id) { return (pendingResume && pendingResume.cid === id) || resumedCid === id || cards.some(function (c) { return c.isConnected && c.dataset.cid === id; }); };
       var fromQueue = q.filter(function (x) { return sent.indexOf(x.client_id) >= 0 && !(BETA && onPage(x.client_id)); }).length;   // the card itself says it's saved
       if (fromQueue) toast(fromQueue === 1 ? "Your saved result is now in your profile." : fromQueue + " saved results are now in your profile.");
-      sent.forEach(function (id) { done[id] = true; });
+      sent.forEach(function (id) { done[id] = true; delete blocked[id]; });
       refreshCards();
       xpCheck("Result saved");                           // test site: the first saved result earns XP
       return { saved: rows.length };
     }).catch(function (err) {
-      window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
-      sent.forEach(function (id) { failed[id] = true; });
+      if (!isConsentError(err)) {                        // consent: upload() asks, then tries again (not a failure to report)
+        window.BMReport && window.BMReport("saved_results_upload", { stage: "upload", status: err && err.status, code: err && err.code });
+        sent.forEach(function (id) { failed[id] = true; });
+      }
       setTimeout(refreshCards, 0);
       // Keep the local copy. Nothing is lost; the next sign-in or page load tries again.
       if (extra && queue().every(function (x) { return x.client_id !== extra.client_id; })) enqueue(extra);
@@ -303,6 +324,201 @@
     q.push(row);
     if (q.length > MAX_QUEUE) q = q.slice(q.length - MAX_QUEUE);   // keep the newest
     return set(QUEUE_KEY, JSON.stringify(q));
+  }
+
+  // ---------- health-data consent (saved results, weigh-ins and goals, measurements, photos, habits) ----------
+  // One record per account (public.health_consents: user_id, version, consented_at), written here directly, never
+  // through profiles. It counts only for the current policy version (BMLegal.POLICY_VERSION, assets/js/legal.js);
+  // after a material policy change the sheet asks again. The database refuses health rows without a record
+  // (consent_required), so every write path keeps its unsent data and runs again after "I agree".
+  //   hasHealthConsent()      -> Promise<boolean>  current record (read once per page, then cached)
+  //   healthConsent(opts)     -> Promise<boolean>  the health sheet; one sheet for all callers at the same time
+  //   recordHealthConsent()   -> Promise<true>     the write alone (the photo sheet records it with its own tap)
+  //   withdrawHealthConsent() -> Promise<true>     deletes the record (Settings)
+  //   consentRetry(fn, opts)  -> fn's result; asks first when needed, and once more if the database says no
+  //   healthParagraphHTML()   -> the health paragraph, for the photo sheet
+  var HC_TITLE = "Your health info";
+  var HC_TEXT = "Bodymath stores the results, weigh-ins, measurements and habits you save so these tools can work. " +
+    "This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.";
+  var HC_DECLINED = "Saving to your account needs your OK to store health info.";   // after "Not now"
+  var HC_LATER = "bm.hcLater";                           // sessionStorage: this account said "Not now" in this tab
+  var legalP = null;
+  function legal() {                                     // window.BMLegal, loading assets/js/legal.js if the page hasn't
+    if (window.BMLegal) return Promise.resolve(window.BMLegal);
+    if (!legalP) legalP = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = "/assets/js/legal.js";
+      s.onload = function () { if (window.BMLegal) res(window.BMLegal); else { legalP = null; rej(new Error("legal.js")); } };
+      s.onerror = function () { legalP = null; rej(new Error("legal.js")); };
+      document.head.appendChild(s);
+    });
+    return legalP;
+  }
+  // consent_required from the database: one classifier, BMErrors.kind (assets/js/sb-errors.js, C27)
+  function isConsentError(e) {
+    return !!(window.BMErrors && BMErrors.kind(e) === "consent");
+  }
+  // the error a write gets after "Not now": BMErrors kind 'consent', flagged consentDeclined so the area's own
+  // error copy stays quiet (the toast below, or the save card, is the one message)
+  function declined(e) { e = e || Object.assign(new Error("consent_required"), { code: "P0001", hint: "consent_required" }); e.consentDeclined = true; return e; }
+  var hc = { uid: null };
+  function hcFor(uid) { if (hc.uid !== uid) hc = { uid: uid, state: null, read: null, open: null, declined: false }; return hc; }
+  function saidLater(uid) { try { return sessionStorage.getItem(HC_LATER) === uid; } catch (e) { return false; } }
+  function setLater(uid, on) {
+    try { if (on) sessionStorage.setItem(HC_LATER, uid); else if (saidLater(uid)) sessionStorage.removeItem(HC_LATER); } catch (e) {}
+  }
+  function consentState() {                              // "yes" | "no" | "stale" (an older version) | "unknown" (couldn't read)
+    if (!user) return Promise.resolve("no");
+    var uid = user.id, h = hcFor(uid);
+    if (h.state) return Promise.resolve(h.state);
+    if (!h.read) h.read = Promise.all([legal(), client()]).then(function (v) {
+      return v[1].from("health_consents").select("version").eq("user_id", uid).maybeSingle().then(function (r) {
+        if (r.error) return "unknown";
+        var st = !r.data ? "no" : r.data.version === v[0].POLICY_VERSION ? "yes" : "stale";
+        if (hc === h) h.state = st;
+        return st;
+      });
+    }).catch(function () { return "unknown"; }).then(function (st) { h.read = null; return st; });
+    return h.read;
+  }
+  function hasHealthConsent() { return consentState().then(function (st) { return st === "yes"; }); }
+  function recordHealthConsent() {
+    if (!user) return Promise.reject(new Error("signed out"));
+    var uid = user.id;
+    return Promise.all([legal(), client()]).then(function (v) {
+      return v[1].from("health_consents").upsert({ user_id: uid, version: v[0].POLICY_VERSION, consented_at: new Date().toISOString() }, { onConflict: "user_id" });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var h = hcFor(uid); h.state = "yes"; h.declined = false; setLater(uid, false);
+      emit("bm:health-consent", { on: true });
+      return true;
+    });
+  }
+  function withdrawHealthConsent() {
+    if (!user) return Promise.reject(new Error("signed out"));
+    var uid = user.id;
+    return client().then(function (c) { return c.from("health_consents").delete().eq("user_id", uid); }).then(function (r) {
+      if (r.error) throw r.error;
+      var h = hcFor(uid); h.state = "no"; h.declined = false;
+      emit("bm:health-consent", { on: false });
+      return true;
+    });
+  }
+  // opts.auto: not from a tap (a sign-in upload); then it stays closed after "Not now" in this tab. Otherwise the sheet
+  // opens at most once per page unless opts.again (the person tapped Save again).
+  function healthConsent(opts) {
+    opts = opts || {};
+    if (!user) return Promise.resolve(false);
+    var uid = user.id, h = hcFor(uid);
+    if (h.open) return h.open;
+    if (h.state === "yes") return Promise.resolve(true);
+    if (h.declined && !opts.again) return Promise.resolve(false);
+    if (opts.auto && saidLater(uid)) return Promise.resolve(false);
+    h.open = legal().then(healthSheet, function () { return false; }).then(function (ok) {
+      h.open = null;
+      if (!ok) { h.declined = true; setLater(uid, true); }
+      return ok;
+    });
+    return h.open;
+  }
+  // The same bottom sheet as the save and weigh-in sheets (BMMembers.sheet), with a plain fallback on pages without it.
+  function openSheet(html, o) {
+    if (window.BMMembers && window.BMMembers.sheet) return window.BMMembers.sheet(html, o);
+    var d = document.createElement("dialog"), opener = document.activeElement, closed = false;
+    d.className = "mb-sheet ph-no-capture " + o.cls;
+    d.setAttribute("aria-labelledby", "bm-hc-h");
+    d.innerHTML = '<div class="mb-sheethead"><h2 id="bm-hc-h">' + esc(o.title) + "</h2></div>" + html;
+    document.body.appendChild(d);
+    function close(val) {
+      if (closed) return; closed = true;
+      d.close(); d.remove();
+      if (opener && opener.focus && document.contains(opener)) opener.focus();
+      if (o.onClose) o.onClose(val);
+    }
+    d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+    d.showModal();
+    return { el: d, close: close };
+  }
+  function healthSheet(L) {
+    return new Promise(function (resolve) {
+      var body = '<p class="mb-body" id="bm-hc-text">' + esc(HC_TEXT) + "</p>" +
+        '<p class="mb-err" data-hc="err" role="alert" hidden></p>' +
+        '<button type="button" class="mb-btn" data-hc="agree">I agree</button>' +
+        '<button type="button" class="mb-btn mb-ghost" data-hc="later">Not now</button>' +
+        '<p class="mb-foot bm-hc-foot"><a class="mb-link" href="' + esc(L.HEALTH_DATA_URL) + '" target="_blank" rel="noopener">Health data policy</a></p>';
+      var agreed = false, busy = false, opener = document.activeElement;
+      var sh = openSheet(body, { title: HC_TITLE, cls: "bm-hc", onClose: function () {
+        resolve(agreed);
+        // focus goes back to what opened it, once the caller has re-enabled it (a save button is disabled while saving)
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (opener && opener.focus && document.contains(opener) && (!a || a === document.body)) opener.focus({ preventScroll: true });
+        }, 0);
+      } }), d = sh.el;
+      d.setAttribute("aria-describedby", "bm-hc-text");
+      d.setAttribute("data-health-sheet", "");
+      var err = d.querySelector('[data-hc="err"]'), yes = d.querySelector('[data-hc="agree"]');
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-hc]"); if (!b || busy) return;
+        if (b.dataset.hc === "later") sh.close();
+        if (b.dataset.hc !== "agree") return;
+        busy = true; yes.disabled = true; err.hidden = true;
+        recordHealthConsent().then(function () { agreed = true; sh.close(); }, function () {
+          busy = false; yes.disabled = false;
+          err.textContent = "Couldn\u2019t save that just now. Check your connection and try again."; err.hidden = false;
+        });
+      });
+      d.addEventListener("keydown", function (e) {        // Tab stays inside the sheet (Escape is "Not now": the dialog's cancel)
+        if (e.key !== "Tab") return;
+        var f = Array.prototype.filter.call(d.querySelectorAll("button, a[href]"), function (x) { return !x.disabled && !x.hidden && x.getClientRects().length; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !d.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !d.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      });
+    });
+  }
+  function healthParagraphHTML() {
+    var url = window.BMLegal && window.BMLegal.HEALTH_DATA_URL;
+    return '<p class="mb-body bm-hc-p" data-health-paragraph><strong>' + esc(HC_TITLE) + ".</strong> " + esc(HC_TEXT) +
+      (url ? ' <a class="mb-link" href="' + esc(url) + '" target="_blank" rel="noopener">Health data policy</a>' : "") + "</p>";
+  }
+  // Runs fn (a health write: returns a promise, or a Supabase result whose .error may be consent_required). Asks for
+  // consent first when there's no current record, and once more if the database still says consent_required; after
+  // "I agree" fn runs again. On "Not now" it rejects with the consent error (BMErrors kind 'consent', flagged
+  // e.consentDeclined, so the caller shows no generic error of its own) and fn's unsent data stays with the caller.
+  // opts: auto (not from a tap), quiet (no toast; the caller explains), before() (keep the unsent data before the
+  // sheet opens).
+  function consentRetry(fn, opts) {
+    opts = opts || {};
+    var asked = false;
+    if (!user) return Promise.resolve().then(fn);
+    function ask() {
+      asked = true;
+      if (opts.before) opts.before();
+      return healthConsent(opts.auto ? { auto: true } : { again: true });
+    }
+    function no(r, e) {
+      if (!opts.quiet) toast(HC_DECLINED);
+      throw declined((r && r.error) || e);
+    }
+    function again(r, e) {
+      if (asked) return no(r, e);                        // asked already and the database still says no
+      if (user) hcFor(user.id).state = null;
+      return ask().then(function (ok) { return ok ? Promise.resolve().then(fn) : no(r, e); });
+    }
+    function run() {
+      return Promise.resolve().then(fn).then(function (r) {
+        return r && r.error && isConsentError(r.error) ? again(r) : r;
+      }, function (e) {
+        if (!isConsentError(e)) throw e;
+        return again(undefined, e);
+      });
+    }
+    return consentState().then(function (st) {
+      if (st === "yes" || st === "unknown") return run();   // unknown: the database decides, and we ask if it says no
+      return ask().then(function (ok) { return ok ? run() : no(); });
+    });
   }
 
   // ---------- reading a calculation off the page ----------
@@ -553,6 +769,7 @@
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
       if (gh) { card.innerHTML = gh; return; }
     }
+    else if (st === "saving" && blocked[cid]) st = card.dataset.state = "consent";
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     else if (st === "saving" && !user && !signingIn) st = card.dataset.state = "local";   // sign-in didn't happen: offer it again
     var html;
@@ -571,6 +788,9 @@
     } else if (st === "nolocal") {
       html = '<div class="bm-save-k">Sign in to save this</div><p>This browser isn&rsquo;t letting the page keep a copy on this device, so sign in to save it to your profile.</p>' +
         (IN_APP ? '' : '<div class="bm-save-row"><button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button></div>');
+    } else if (st === "consent") {
+      html = '<div class="bm-save-k">Kept on this device</div><p>' + CONSENT_NOTE + '</p>' +
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
     } else if (st === "error") {
       var kept = queue().some(function (x) { return x.client_id === cid; });
       html = '<div class="bm-save-k">Couldn&rsquo;t save just now</div><p>' + (kept ? "It&rsquo;s kept on this device and will upload next time. You can also try again." : "Nothing was saved. Check your connection and try again.") + '</p>' +
@@ -586,6 +806,7 @@
     var st = card.dataset.state, cid = card.dataset.cid, w = words();
     card.classList.add("bm-beta");
     if (done[cid] && st !== "changed" && st !== "stale") st = card.dataset.state = "saved";
+    if (st === "saving" && blocked[cid]) st = card.dataset.state = "consent";
     if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
     if (st === "saving" && !user && !signingIn) st = card.dataset.state = "idle";
     if (st === "saved") { justSaved(cid); if (GOAL_CARD && !card.dataset.key && !resuming) card.dataset.key = keyFor(card); }
@@ -604,12 +825,15 @@
     else if (st === "saving") html = '<button type="button" class="mb-btn bm-savebtn" disabled>Saving&hellip;</button>';
     else if (st === "saved") html = '<p class="bm-saved">&#10003; ' + esc(w[3]) + '</p><a class="mb-btn bm-savebtn mb-ghost" href="/profile/" data-view="1">View in your profile</a>';
     else if (st === "changed") html = '<p class="bm-save-free">Your profile still has the goal you saved before.</p>' + btn("Update my calorie goal", "update");
+    else if (st === "consent") html = '<p class="bm-save-k">Kept on this device</p><p class="bm-save-free">' + CONSENT_NOTE + "</p>" + btn(w[0], "save");
     else if (st === "error") html = '<p class="bm-save-k">Couldn&rsquo;t save just now</p><p class="bm-save-free">' + (queue().some(function (x) { return x.client_id === cid; }) ? "It&rsquo;s kept on this device and will upload next time." : "Nothing was saved. Check your connection and try again.") + "</p>" + btn("Try again", "save");
     else if (st === "nolocal" || st === "local") html = btn(w[0], "save") + '<p class="bm-save-free">Sign in to finish saving. It&rsquo;s free.</p>';
     else html = btn(w[0], "save") + (user ? "" : '<p class="bm-save-free">Free with a Bodymath account</p>');
     card.innerHTML = html;
   }
 
+  // after "Not now" on the health sheet: the result stays queued here, and saving it to the account needs consent
+  var CONSENT_NOTE = "Saving it to your account needs your OK to store health info.";
   function refreshCards() { cards.forEach(function (c) { if (c.isConnected) drawCard(c); }); }
 
   function save(card) {
@@ -621,14 +845,20 @@
     emit("bm:save-clicked", { calculator: calculator, signed_in: !!user });
     if (user) {
       card.dataset.state = "saving"; drawCard(card);
-      delete failed[row.client_id];
+      delete failed[row.client_id]; delete blocked[row.client_id];
       upload(row).then(function () {
         done[row.client_id] = true; card.dataset.state = "saved";
         if (GOAL_CARD) card.dataset.key = rowKey(row);
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
-        function () { card.dataset.state = "error"; drawCard(card); });
+        function (e) {
+          card.dataset.state = isConsentError(e) ? "consent" : "error"; drawCard(card);
+          if (isConsentError(e)) setTimeout(function () {          // the tapped button was redrawn: focus its replacement
+            var a = document.activeElement, again = card.querySelector("[data-act=save]");
+            if (again && (!a || a === document.body)) again.focus({ preventScroll: true });
+          }, 0);
+        });
       return;
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
@@ -1033,12 +1263,20 @@
     forget: function () { del(QUEUE_KEY); del(RESUME_KEY); del(W_LOCAL); del(W_SET); },
     uploadingWeighins: function () { return weighinUpload; },
     localWeighins: function () { try { var l = JSON.parse(get(W_LOCAL) || "[]"); return Array.isArray(l) ? l.length : 0; } catch (e) { return 0; } },
-    importWeighins: function () { return uploadWeighins() || Promise.resolve(); },
+    importWeighins: function () { return uploadWeighins(true) || Promise.resolve(); },
     skipWeighins: function () { del(W_LOCAL); del(W_SET); },   // after deleting the account: nothing of theirs left in this browser
     enabled: true,
     inApp: IN_APP,
     queue: queue,
-    calculator: calculator
+    calculator: calculator,
+    // health-data consent (see "health-data consent" above)
+    hasHealthConsent: hasHealthConsent,
+    healthConsent: healthConsent,
+    recordHealthConsent: recordHealthConsent,
+    withdrawHealthConsent: withdrawHealthConsent,
+    consentRetry: consentRetry,
+    isConsentError: isConsentError,
+    healthParagraphHTML: healthParagraphHTML
   };
   emit("bm:auth-ready", {});
 })();

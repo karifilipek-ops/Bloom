@@ -21,6 +21,8 @@ const STAGING = shapes.staging();
 // the staging shape up to (not including) the first --list part matching re, and that part
 const before = (re) => shapes.stub() + shapes.markStaging() + shapes.join(FILES.slice(0, shapes.partIndex(re)));
 const part = (re) => read(FILES[shapes.partIndex(re)]);
+// t_consent(uid): health-data consent for test users (tests/lib/consent-helper.sql), loaded in front of each test file
+const CONSENT = read("tests/lib/consent-helper.sql");
 const XP = /_xp\.sql$/, XP_REWARDS = /_xp_rewards\.sql$/;
 const PHOTO_MIGRATION = "supabase/migrations/20261220000400_progress_photos_measurements.sql";
 // the lines only in a, and only in b (for a failing schema comparison)
@@ -32,13 +34,13 @@ let out = "";
 try {
   asPg(["createdb", DB]);
   // the staging shape, twice (every part must run again safely), then the Habits checks
-  const sql = STAGING + shapes.join(FILES) + read("tests/habits/db.test.sql");
+  const sql = STAGING + shapes.join(FILES) + CONSENT + read("tests/habits/db.test.sql");
   out = asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DB], sql);
   // XP: an account with history before XP existed (xp.pre.sql), then the XP part twice (it must run safely again), then xp.test.sql
   const XDB = DB + "_xp";
   asPg(["createdb", XDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", XDB], before(XP) + CONSENT + read("tests/habits/xp.pre.sql") + part(XP) + part(XP) + read("tests/habits/xp.test.sql"));
   } finally { asPg(["dropdb", XDB]); }
   // the one-file setup (supabase/staging/setup-all.sql): up to date, marks and sets up a brand-new project, runs twice
   execFileSync(process.execPath, [path.join(root, "tools/build-staging-setup.mjs"), "--check"], { stdio: "pipe" });
@@ -110,7 +112,7 @@ try {
     const DDB = DB + tag;
     asPg(["createdb", DDB]);
     try {
-      out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DDB], shape + read("tests/habits/delete.test.sql"));
+      out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", DDB], shape + CONSENT + read("tests/habits/delete.test.sql"));
     } finally { asPg(["dropdb", DDB]); }
   }
   // progress photos and body measurements (supabase/migrations/20261220000400_progress_photos_measurements.sql), with a
@@ -118,7 +120,7 @@ try {
   // (setup-all's parts, twice) and "upgraded staging", the existing staging project upgraded (the frozen 993ecb1 build,
   // tests/fixtures/staging-993ecb1.sql, which holds the retired staging 007 and 008, then today's parts, twice).
   // tests/habits/photos.test.sql runs on each; its lines get the database's name in front.
-  const PH = read(PHOTO_MIGRATION), PH_TEST = read("tests/habits/photos.test.sql");
+  const PH = read(PHOTO_MIGRATION), PH_TEST = CONSENT + read("tests/habits/photos.test.sql");
   const tag = (name, text) => text.split("\n").filter((l) => /^[tf]\|/.test(l)).map((l) => l.slice(0, 2) + name + ": " + l.slice(2)).join("\n") + "\n";
   out += (shapes.migrationFiles().includes(PHOTO_MIGRATION) && FILES.includes(PHOTO_MIGRATION) && !FILES.some((f) => /007_photos_measurements/.test(f))
     && !fs.existsSync(path.join(root, "supabase/staging/habits/007_photos_measurements.sql")) ? "t" : "f")
@@ -253,7 +255,7 @@ try {
   const RDB = DB + "_xr";
   asPg(["createdb", RDB]);
   try {
-    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
+    out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + CONSENT + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);

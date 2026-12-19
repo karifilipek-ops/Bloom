@@ -73,6 +73,22 @@
     document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
     document.documentElement.classList.remove("mb-on", "mb-pre");
   }, { once: true });
+  // Legal constants (window.BMLegal: policy version, ages, legal page links) for the sign-in and consent sheets.
+  // Pages that already include assets/js/legal.js keep theirs; otherwise it is loaded once, before auth.js.
+  if (!window.BMLegal && !document.querySelector('script[src="/assets/js/legal.js"]')) {
+    var lg = document.createElement("script");
+    lg.src = "/assets/js/legal.js";
+    lg.async = false;
+    document.head.appendChild(lg);
+  }
+  // One error classifier (window.BMErrors, assets/js/sb-errors.js): auth.js tells the consent refusal apart with it.
+  // Member pages include it before their area scripts; elsewhere (calculator save card) it is loaded once, before auth.js.
+  if (!window.BMErrors && !document.querySelector('script[src="/assets/js/sb-errors.js"]')) {
+    var se = document.createElement("script");
+    se.src = "/assets/js/sb-errors.js";
+    se.async = false;
+    document.head.appendChild(se);
+  }
   function loadAuth() {
     var au = document.createElement("script");
     au.src = "/assets/js/auth.js";
@@ -1310,6 +1326,23 @@
     })();
   }
   // END Bodymath Tiny V4 calculators
+
+  // Legal links in the footer (X6, A11a): Privacy, Health data and Terms, appended inside the shared footer.
+  // FOOTER_LEGAL picks the placement, and switching is this one line:
+  //   "A": pixel links right under the "Built by Tony / @trainbloom" credit (site.css .bm-legal)
+  //   "B": a quiet strip with a hairline at the bottom of the footer (site.css .bm-legal-b)
+  // The hrefs are the same literals as BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (tests/legal-links.browser.js).
+  // Added after the Tiny V4 block (kept byte for byte), so his scenes and the pop-up are untouched.
+  var FOOTER_LEGAL = "A";
+  var siteFooter = document.querySelector("body > footer.site-footer");
+  if (siteFooter && !siteFooter.querySelector(".bm-legal")) {
+    var legal = document.createElement("nav");
+    legal.className = FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal";
+    legal.setAttribute("aria-label", "Legal");
+    legal.innerHTML = '<a href="/privacy/">Privacy</a><span aria-hidden="true">\u00b7</span><a href="/consumer-health-data/">Health data</a>' +
+      '<span aria-hidden="true">\u00b7</span><a href="/terms/">Terms</a>';
+    siteFooter.appendChild(legal);
+  }
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.

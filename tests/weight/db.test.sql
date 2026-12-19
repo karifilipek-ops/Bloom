@@ -22,16 +22,7 @@ create function t_rows(q text) returns bigint language plpgsql as $$ declare n b
 grant execute on function t_ok(boolean, text), t_err(text, text, text, text), t_rows(text) to authenticated, anon, service_role;
 create function as_user(u uuid) returns void language plpgsql as $$ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 grant execute on function as_user(uuid) to authenticated, anon, service_role;
--- health consent for a test user, once the consent migration (X6) exists; before that there is nothing to record
-create function t_consent(u uuid) returns void language plpgsql as $$
-begin
-  if to_regclass('public.health_consents') is not null then
-    execute 'insert into public.health_consents (user_id) values ($1) on conflict do nothing' using u;
-  end if;
-  if to_regclass('public.photo_consents') is not null then
-    execute 'insert into public.photo_consents (user_id, version) values ($1, ''test'') on conflict do nothing' using u;   -- version is required (the client writes BMLegal.POLICY_VERSION)
-  end if;
-end $$;
+-- t_consent(uid) (health consent for a test user) comes from tests/lib/consent-helper.sql, loaded in front of this file
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'weigher-a@example.test', now()),
