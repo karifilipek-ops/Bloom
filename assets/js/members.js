@@ -881,7 +881,9 @@
         .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b && typeof b === "object" ? b : {}, json: !!b && typeof b === "object" }; }, function () { return { status: r.status, body: {}, json: false }; }); });
     }
     function again(res) { return !res ? navigator.onLine !== false : res.status >= 500 || (!res.json && res.status < 400); }
-    function lost(res) { return !res || ((res.status >= 500 || !res.json) && !res.body.error); }   // says nothing about the account
+    // an answer that says nothing about the account: none, or a 5xx or non-JSON reply (not a 4xx: those are definite)
+    // without an error
+    function lost(res) { return !res || ((res.status >= 500 || (!res.json && res.status < 400)) && !res.body.error); }
     var unknownFirst = false;                             // the first answer said nothing we can trust about what it removed
     return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
       if (!tok) return { status: 401, body: {} };
