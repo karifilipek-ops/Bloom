@@ -483,6 +483,13 @@
       });
       sheet.addEventListener("change", onSheetChange);
       sheet.addEventListener("input", function (e) { if (e.target.dataset.adj) onAdjustInput(e.target); });
+      // Adjust is not modal, so the browser sends it no 'cancel' on Escape: Escape in it, or on the photo page behind
+      // it, closes it like Close does (unsaved changes are dropped)
+      var onEsc = function (e) {
+        if (e.key !== "Escape" || e.defaultPrevented || S.sheet !== "adjust" || !sheet.open || sheet.matches(":modal")) return;
+        e.preventDefault(); closeSheet();
+      };
+      sheet.addEventListener("keydown", onEsc); root.addEventListener("keydown", onEsc);
     }
     renderSheet();
     // Adjust stays out of the way (not modal) so the photo behind it can be dragged
@@ -496,11 +503,26 @@
     if (!force && S.sheet === "upload" && uploadBusy(S.sd)) { S.sd.stop = true; S.sd.ask = false; renderSheet(); return; }
     if (!force && S.sheet === "upload" && (S.sd.items || []).some(function (i) { return i.state === "ready" || i.state === "failed"; }) && !S.sd.ask) { S.sd.ask = true; renderSheet(); return; }
     if (S.sheet === "upload") dropItems(S.sd);
+    var had = sheet.contains(document.activeElement);
     if (S.sheet === "adjust") { S.adjust = null; render(); }
     S.sheet = null; sheet.close();
+    if (had) backToPage();
   }
-  // fb: the heading is where focus goes when the control that had it is gone after a re-render (BMProfile.keepFocus)
-  function sheetHead(t, fb) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t"' + (fb ? ' tabindex="-1" data-focus-fallback' : "") + ">" + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
+  // Focus was in the sheet that just closed. The dialog gives it back to the control that had it before it opened; when
+  // that control is gone (redrawn, or the sheet was opened from another sheet, as Adjust is from the menu), it goes to
+  // the photo's menu button, else the view's fallback. Never called when focus is elsewhere, so it can't steal focus.
+  function backToPage() {
+    var a = document.activeElement;
+    if (a && a !== document.body && a.isConnected && !sheet.contains(a)) return;
+    var el = root.querySelector('[data-act="menu"]') || root.querySelector("[data-focus-fallback]") || root.querySelector("h1");
+    if (!el) return;
+    if (el.tagName === "H1" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+  // Every sheet's heading is where focus goes when the control that had it is gone after a re-render (BMProfile.keepFocus
+  // makes it focusable then), such as the menu's 'Edit date' once the menu becomes the date sheet: focus never drops to
+  // the page. fb: focusable from the start (tabindex=-1), so the dialog puts focus on it when it opens (the upload sheet).
+  function sheetHead(t, fb) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t"' + (fb ? ' tabindex="-1"' : "") + ' data-focus-fallback>' + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
 
   // focus inside the sheet stays on the same control across a re-render (BMProfile.keepFocus, C25)
   function renderSheet() { P.keepFocus(sheet, drawSheet); }
@@ -532,6 +554,7 @@
         (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
         '<div class="pp-addopts"><button type="button" class="btn pf-log" data-act="del-yes"' + (d.busy ? " disabled" : "") + ">" + (d.busy ? "Deleting&hellip;" : "Delete") + '</button><button type="button" class="btn pp-sec" data-act="sclose">Keep</button></div>';
     }
+    if (S.sheet === "add-replace") h = replaceHTML();
     if (S.sheet === "withdraw") {
       h = sheetHead(CONSENT.wTitle) + '<p class="ms-note">' + esc(CONSENT.wBody) + "</p>" + (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
         '<div class="pp-addopts"><button type="button" class="btn pf-log" data-act="w-yes"' + (d.busy ? " disabled" : "") + ">" + (d.busy ? "Deleting&hellip;" : esc(CONSENT.wYes)) + '</button><button type="button" class="btn pp-sec" data-act="sclose">Keep</button></div>';
@@ -562,8 +585,8 @@
     var d = S.sd, items = d.items || [];
     var h = sheetHead(d.adding ? "Add " + NAME[d.replace.angle].toLowerCase() + " photo" : d.replace ? "Replace " + NAME[d.replace.angle].toLowerCase() + " photo" : "Upload photos", true);
     if (d.adding) h += '<p class="ms-note">For ' + esc(day(d.replace.date)) + ".</p>";
-    if (d.stop) h += '<div class="ms-ask" role="alert"><p>' + esc(COPY.stop) + '</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-stop">Stop</button><button type="button" class="ms-link" data-act="up-go">Keep uploading</button></div></div>';
-    else if (d.ask) h += '<div class="ms-ask" role="alert"><p>Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
+    if (d.stop) h += '<div class="ms-ask"><p role="alert">' + esc(COPY.stop) + '</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-stop">Stop</button><button type="button" class="ms-link" data-act="up-go">Keep uploading</button></div></div>';
+    else if (d.ask) h += '<div class="ms-ask"><p role="alert">Close without saving these photos?</p><div class="ms-askb"><button type="button" class="btn pf-btn" data-act="up-keep">Keep</button><button type="button" class="ms-link" data-act="up-discard">Close</button></div></div>';
     if (!uploadBusy(d)) h += '<label class="btn pp-sec pp-pick">' + (items.length ? "Choose different photos" : "Choose photos") + '<input type="file" accept="image/*"' + (d.replace ? "" : " multiple") + ' class="sr-only" data-files></label>';
     if (d.note) h += '<p class="ms-note" role="status">' + esc(d.note) + "</p>";
     if (!items.length) return h + '<p class="ms-note">' + esc(COPY.pickNote) + (d.replace ? "" : " Pick up to 3: front, side and back.") + "</p>";
@@ -1346,7 +1369,7 @@
       case "adj-reset": S.adjust.x = S.adjust.y = S.adjust.r = 0; S.adjust.s = 1; applyAdjust(); renderSheet(); return;
       case "m-download": download(); return;
       case "zip": exportAll(); return;
-      case "m-replace": closeSheet(true); openSheet("add-replace"); replaceChoice(); return;
+      case "m-replace": closeSheet(true); openSheet("add-replace"); return;
       case "m-del-photo": openSheet("delete", { what: "photo" }); return;
       case "m-del-session": openSheet("delete", { what: "session" }); return;
       case "del-yes": doDelete(); return;
@@ -1354,9 +1377,10 @@
       case "rep-upload": { var s3 = sessionById(S.sel); gate(function () { openSheet("upload", { replace: { angle: S.angle, date: s3.taken_on } }); }); return; }
     }
   }
-  function replaceChoice() {
+  // the menu's Replace: drawn before the sheet opens, so the dialog puts focus on its first button (not on itself)
+  function replaceHTML() {
     var s = sessionById(S.sel), isToday = s.taken_on === today();
-    sheet.innerHTML = sheetHead("Replace " + NAME[S.angle].toLowerCase() + " photo") + '<p class="ms-note">The new photo takes its place for ' + esc(day(s.taken_on)) + ". The old one is deleted when the new one is saved.</p>" +
+    return sheetHead("Replace " + NAME[S.angle].toLowerCase() + " photo") + '<p class="ms-note">The new photo takes its place for ' + esc(day(s.taken_on)) + ". The old one is deleted when the new one is saved.</p>" +
       '<div class="pp-addopts">' + (isToday ? '<button type="button" class="btn pf-log" data-act="rep-camera">Take photo</button>' : "") + '<button type="button" class="btn ' + (isToday ? "pp-sec" : "pf-log") + '" data-act="rep-upload">Upload photo</button></div>';
   }
 

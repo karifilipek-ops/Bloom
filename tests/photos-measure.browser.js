@@ -170,6 +170,104 @@ async function healthSheet(p) {
     ok(!errors.length, "focus: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
+  console.log("Focus walk: never BODY, the load never takes it, and closing gives it back to the page (F11)");
+  { const ms = [[14, 34.4], [7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    const act = () => p.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, act: a.getAttribute("data-act") || "", id: a.id, inDialog: !!a.closest("dialog[open]") }; });
+    const lost = [];
+    const step = async (name, sel, want) => {
+      await p.focus(sel); await p.keyboard.press("Enter"); await sleep(350);
+      const a = await act(); if (a.tag === "BODY" || !want(a)) lost.push(name + " -> " + a.tag + " " + a.act + " " + a.id);
+    };
+    const heading = (a) => a.tag === "H2" && a.id === "ms-title" && a.inDialog;
+    await step("Choose measurements", '[data-act="choose"]', heading);
+    await step("Back", '.ms-sheet [data-act="back"]', heading);
+    await step("History", '[data-act="history"]', heading);
+    await step("a measurement", '[data-act="detail"][data-k="waist"]', heading);
+    await step("Delete", '.ms-ent [data-act="del"]', (a) => a.act === "del-yes");
+    await step("Delete > yes", '[data-act="del-yes"]', (a) => a.inDialog);
+    await step("Back to History", '.ms-sheet [data-act="back"]', (a) => a.inDialog);
+    await step("Back to the log", '.ms-sheet [data-act="back"]', heading);
+    await p.fill("#ms-in-waist", "33.1");
+    await step("Save", ".ms-save", (a) => a.inDialog);
+    await until(async () => /^Saved /.test(await H.text(p, ".ms-status"))); await sleep(150);
+    const saved = await act(); if (saved.tag === "BODY" || !saved.inDialog) lost.push("after saving -> " + saved.tag);
+    ok(!lost.length, "focus walk: every action in the measurements sheet (Choose, Back, History, a measurement, Delete, Save) leaves focus in the sheet, never BODY " + JSON.stringify(lost));
+    await p.keyboard.press("Escape"); await sleep(300);
+    const closed = await act();
+    ok(!(await p.$("dialog.ms-sheet[open]")) && closed.tag === "BUTTON" && closed.act === "measure", "focus walk: opened from a link, closing the sheet puts focus on the page's Measurements button, not BODY (" + closed.tag + " " + closed.act + ")");
+    await p.focus('[data-act="measure"]'); await p.keyboard.press("Enter");
+    await until(() => p.isVisible("dialog.ms-sheet[open] #ms-in-waist")); await sleep(200);
+    await p.focus('.ms-sheet [data-act="close"]'); await p.keyboard.press("Enter"); await sleep(300);
+    const back = await act();
+    ok(!(await p.$("dialog.ms-sheet[open]")) && back.act === "measure", "focus walk: opened from the Measurements button, Close gives focus back to it (" + back.tag + " " + back.act + ")");
+    ok(!errors.length, "focus walk: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // a slow load: the person moves to Close while it loads, and the load doesn't pull focus to the first field
+    const ms = [[7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const db = H.seed({ ms }); db.delay["body_measurements"] = { ms: 2500, count: 1 };
+    const { ctx, p, errors } = await H.open(b, Object.assign({ db, ms }, OPEN, { wait: 800 }));
+    const loading = await p.evaluate(() => !document.querySelector("dialog.ms-sheet[open] #ms-in-waist"));
+    await p.focus('.ms-sheet [data-act="close"]');
+    await until(() => p.isVisible("dialog.ms-sheet[open] #ms-in-waist"), 6000); await sleep(200);
+    const a = await p.evaluate(() => document.activeElement.getAttribute("data-act"));
+    ok(loading && a === "close", "focus: a slow load doesn't take focus from Close, where the person moved while it loaded (still loading: " + loading + ", focus on " + a + ")");
+    ok(!errors.length, "focus (slow load): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+  { // a normal load (nothing moved): focus goes to the first field
+    const ms = [[7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const db = H.seed({ ms }); db.delay["body_measurements"] = { ms: 1500, count: 1 };
+    const { ctx, p } = await H.open(b, Object.assign({ db, ms }, OPEN, { wait: 3200 }));
+    ok(await p.evaluate(() => document.activeElement.id === "ms-in-waist"), "focus: once loaded (nothing moved meanwhile), focus is on the first field");
+    await ctx.close(); }
+
+  console.log("The on-screen keyboard (iOS covers the page without resizing it): Save stays above it");
+  { // a fake window.visualViewport that the test sizes: __vv({ height, offsetTop, scale }) fires its resize event
+    const FAKE_VV = () => {
+      const et = new EventTarget(), st = { height: null, offsetTop: 0, scale: 1 };
+      const vv = { get height() { return st.height == null ? innerHeight : st.height; }, get width() { return innerWidth; }, get offsetTop() { return st.offsetTop; }, offsetLeft: 0, pageLeft: 0,
+        get pageTop() { return scrollY + st.offsetTop; }, get scale() { return st.scale; }, onresize: null, onscroll: null,
+        addEventListener: et.addEventListener.bind(et), removeEventListener: et.removeEventListener.bind(et), dispatchEvent: et.dispatchEvent.bind(et) };
+      Object.defineProperty(window, "visualViewport", { configurable: true, get: () => vv });
+      window.__vv = (o) => { Object.assign(st, o); et.dispatchEvent(new Event("resize")); };
+    };
+    const NO_VV = () => { Object.defineProperty(window, "visualViewport", { configurable: true, get: () => undefined }); };
+    const ms = [[7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const V = { viewport: { width: 390, height: 844 } };
+    // where Save is against the part of the screen the visual viewport shows, and the sheet's bottom edge
+    const geo = (p) => p.evaluate(() => {
+      const d = document.querySelector("dialog.ms-sheet[open]"), s = d && d.querySelector(".ms-save"); if (!s) return null;
+      const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, bottom = vv ? vv.offsetTop + vv.height : innerHeight;
+      const r = s.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { kb: d.style.getPropertyValue("--ms-kb"), sheetBottom: Math.round(d.getBoundingClientRect().bottom), sheetTop: Math.round(d.getBoundingClientRect().top), save: [Math.round(r.top), Math.round(r.bottom)], shown: [top, bottom],
+        inView: r.top >= top && r.bottom <= bottom && (h === s || s.contains(h)) };
+    });
+    const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN, V, { init: "(" + FAKE_VV + ")(); (" + INTRO + ")();" }));
+    const g0 = await geo(p);
+    ok(g0 && g0.kb === "" && g0.sheetBottom === 844 && g0.inView, "keyboard: with the visual viewport the same as the layout viewport, nothing is set and the sheet sits on the screen's bottom edge [" + JSON.stringify(g0) + "]");
+    await p.focus("#ms-in-waist");
+    await p.evaluate(() => window.__vv({ height: 844 - 336 }));  await sleep(150);
+    const g1 = await geo(p);
+    ok(g1 && g1.kb === "336px" && g1.sheetBottom === 508 && g1.inView, "keyboard: a keyboard covering the bottom 336px lifts the sheet onto it and Save is fully in view and takes taps [" + JSON.stringify(g1) + "]");
+    ok(g1 && g1.sheetTop >= 0, "keyboard: the lifted sheet still starts on screen (top " + (g1 && g1.sheetTop) + ")");
+    await p.evaluate(() => window.__vv({ height: 844 - 336 - 40, offsetTop: 40 })); await sleep(150);
+    const g2 = await geo(p);
+    ok(g2 && g2.kb === "336px" && g2.inView, "keyboard: with the visual viewport scrolled down 40px, the inset stays the keyboard's and Save stays in view [" + JSON.stringify(g2) + "]");
+    await p.evaluate(() => window.__vv({ height: 422, offsetTop: 100, scale: 2 })); await sleep(150);
+    ok((await geo(p)).kb === "", "keyboard: pinch-zoomed (scale 2), nothing is set");
+    await p.evaluate(() => window.__vv({ height: 844, offsetTop: 0, scale: 1 })); await sleep(150);
+    const g3 = await geo(p);
+    ok(g3 && g3.kb === "" && g3.sheetBottom === 844, "keyboard: once it goes away, the inset is removed and the sheet is back on the bottom edge [" + JSON.stringify(g3) + "]");
+    await p.evaluate(() => window.__vv({ height: 500 })); await sleep(100);
+    await p.keyboard.press("Escape"); await sleep(300);
+    ok(await p.evaluate(() => document.querySelector("dialog.ms-sheet").style.getPropertyValue("--ms-kb") === ""), "keyboard: closing the sheet clears the inset");
+    ok(!errors.length, "keyboard: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close();
+    const o2 = await H.open(b, Object.assign({ ms }, OPEN, V, { init: "(" + NO_VV + ")(); (" + INTRO + ")();" }));
+    const g4 = await geo(o2.p);
+    ok(g4 && g4.kb === "" && g4.sheetBottom === 844 && g4.inView && !o2.errors.length, "keyboard: without window.visualViewport nothing is set, the sheet is where it was and nothing fails [" + JSON.stringify(g4) + "]" + (o2.errors.length ? " " + o2.errors.join("; ") : ""));
+    await o2.ctx.close(); }
+
   console.log("Focus on name-only controls (side, choices, From/To, date)");
   { const ms = [[21, 34.6], [14, 34.4], [7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
     const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));

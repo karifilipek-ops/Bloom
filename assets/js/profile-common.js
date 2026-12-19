@@ -36,7 +36,7 @@
   // ---------- keeping keyboard focus across a redraw (CONTRACTS C25) ----------
   // keepFocus(container, fn): fn replaces the container's HTML. If focus was inside the container (not the container
   // itself), the control with the same key gets it back afterwards (no scroll); if that control is gone, disabled or
-  // hidden, the container's [data-focus-fallback], else its h1 (made focusable with tabindex=-1). Focus elsewhere
+  // hidden, the container's [data-focus-fallback], else its h1 (either made focusable with tabindex=-1 when it isn't already). Focus elsewhere
   // (a dialog, the camera, the page) is left alone. The one shared helper (the Habits app has its own).
   // Keys, always with the tag name: data-act, then data-opt/data-slot plus data-val, else the first FOCUS_KEYS present
   // (C25); else the id; else (beyond C25's list) the name, plus the value for a radio or checkbox. When the control
@@ -68,7 +68,7 @@
   }
   function focusFallback(container) {
     var f = container.querySelector("[data-focus-fallback]") || container.querySelector("h1");
-    if (f && f.tagName === "H1" && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
+    if (f && f.tabIndex < 0 && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");   // a fallback or h1 not focusable by itself
     return f;
   }
   // usable: enabled and rendered (the hidden attribute, or display:none on it or an ancestor, leaves no box to focus)

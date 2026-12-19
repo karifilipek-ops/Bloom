@@ -33,11 +33,11 @@
               side: p.side === "left" ? "left" : "right", unit: p.unit === "cm" ? "cm" : p.unit === "in" ? "in" : null, intro: !!p.intro } };
     if (!dlg) build();
     render();
-    dlg.showModal();
+    dlg.showModal(); fitKeyboard();
     Promise.all([B.loadMeasurements(A), B.loadWeights(A)]).then(function (res) {
       S.rows = res[0]; S.weights = res[1]; S.wi = B.weightIndex(S.weights, today());
       if (!S.pref.unit) { S.pref.unit = S.wi.unit === "kg" ? "cm" : "in"; }
-      S.loading = false; render(); focusFirst();
+      S.loading = false; render(); focusFirstIfIdle();
       if (opts && opts.view === "history") { S.view = "history"; render(); }
     }, function () { S.loading = false; S.err = "Couldn't load your measurements. Close this and try again."; render(); });
   }
@@ -48,6 +48,8 @@
     dlg.setAttribute("aria-labelledby", "ms-title");
     document.body.appendChild(dlg);
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); tryClose(); });          // Esc
+    dlg.addEventListener("close", function () { dlg.style.removeProperty("--ms-kb"); backToPage(); });
+    if (window.visualViewport) { window.visualViewport.addEventListener("resize", fitKeyboard); window.visualViewport.addEventListener("scroll", fitKeyboard); }
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg) return tryClose();                                                // tap outside
       var b = e.target.closest && e.target.closest("button, [data-act]"); if (!b) return;
@@ -76,7 +78,33 @@
       if (e.target.classList.contains("ms-editform")) saveEdit();
     });
   }
+  // After loading: the first field, unless the person has already moved to a control in the sheet (Close, Back) while
+  // it loaded, so the load never takes focus away from them.
   function focusFirst() { var i = dlg.querySelector(".ms-log input[data-kind]"); if (i) i.focus({ preventScroll: true }); }
+  function focusFirstIfIdle() {
+    var a = document.activeElement;
+    if (a && a !== dlg && a !== document.body && dlg.contains(a) && !a.hasAttribute("data-focus-fallback")) return;
+    focusFirst();
+  }
+  // iOS shows the on-screen keyboard over the page without resizing it, so a bottom sheet's Save bar can end up under
+  // it. While the sheet is open, --ms-kb is the height of the layout viewport's bottom that the visual viewport doesn't
+  // show (measure.css lifts the phone sheet by it). Nothing is set without visualViewport, when it covers the whole
+  // layout viewport, or while zoomed in (a pinch-zoom shrinks the visual viewport too, with no keyboard).
+  function fitKeyboard() {
+    var vv = window.visualViewport; if (!dlg) return;
+    var kb = vv && dlg.open && Math.abs(vv.scale - 1) < 0.01 ? Math.round(window.innerHeight - (vv.offsetTop + vv.height)) : 0;
+    if (kb > 0) dlg.style.setProperty("--ms-kb", kb + "px"); else dlg.style.removeProperty("--ms-kb");
+  }
+  // The dialog gives focus back to the control that opened it. Opened from a link (?open=measurements) there is none,
+  // so focus would drop to the page: it goes to the page's Measurements button, else the page's heading.
+  function backToPage() {
+    var a = document.activeElement;                       // (some browsers leave it on a control in the closed sheet)
+    if (a && a !== document.body && a.isConnected && !dlg.contains(a)) return;
+    var el = [].filter.call(document.querySelectorAll('[data-act="measure"]'), function (x) { return x.getClientRects().length; })[0] || document.querySelector("main h1");
+    if (!el) return;
+    if (el.tagName === "H1" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
   function dirty() {
     return Object.keys(S.draft).some(function (k) { return String(S.draft[k] || "").trim() !== ""; }) || !!(S.edit && String(S.edit.value) !== String(S.edit.orig));
   }

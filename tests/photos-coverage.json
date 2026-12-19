@@ -3870,8 +3870,398 @@
       }
     ],
     "F10.10": "DEFERRED: profile.js belongs to the Profile session (C34/C23); the exact line was sent to the lead in report 3, for Tony's G3 review of in-app privacy copy",
-    "F11.1": "DEFERRED: A3c (screenshots first; the 48px change is on claude/youthful-hopper-2u9hml-pending-A3c-photos, tracked by PENDING_48 in photos-a11y)",
-    "F11.2": "DEFERRED: A3c and A11c (screenshots first; on the -pending-A3c-photos and -pending-A11c side branches, tracked by PENDING_48)",
+    "F11.1": [
+      {
+        "suite": "photos-a11y",
+        "name": "empty @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A3c footer @360: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A3c footer @390: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A3c footer @1280: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust @320: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust @360: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust @390: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust @1280: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      }
+    ],
+    "F11.2": [
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: every control not waiting on A3c/A11c is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A11c consent sheet @360: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A11c consent sheet @390: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "A11c consent sheet @1280: each link takes taps 1px inside every edge of a 48x48 box around it"
+      },
+      {
+        "suite": "body",
+        "name": "Remove is at least 48px"
+      },
+      {
+        "suite": "body",
+        "name": "/profile/: the invite card has 'Delete my account and data', 48px tall"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: with the visual viewport the same as the layout viewport, nothing is set and the sheet sits on the screen's bottom edge"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: a keyboard covering the bottom 336px lifts the sheet onto it and Save is fully in view and takes taps"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: with the visual viewport scrolled down 40px, the inset stays the keyboard's and Save stays in view"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: pinch-zoomed (scale 2), nothing is set"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: once it goes away, the inset is removed and the sheet is back on the bottom edge"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: closing the sheet clears the inset"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "keyboard: without window.visualViewport nothing is set, the sheet is where it was and nothing fails"
+      }
+    ],
     "F11.3": [
       {
         "suite": "photos-focus",
@@ -3892,6 +4282,58 @@
       {
         "suite": "photos-focus",
         "name": "upload sheet: its heading is the focus fallback (tabindex=-1, data-focus-fallback)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: every action in the viewer, its menu sheets and Compare leaves focus on its control or the defined fallback, never BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Save date closes the sheet with focus on the photo's menu button, and a status says 'Date changed.'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Delete closes the sheet with focus on the photo's menu button, and a status says 'Deleted.'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Save date and Delete never drop focus to BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: Escape in the sheet closes it and drops the unsaved steps"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: after Escape focus is on the photo's menu button, never BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: Escape with focus on the page behind it closes it too, and focus stays where it was"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a control that comes back disabled hands focus to the fallback (a heading made focusable with tabindex=-1), never BODY"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus walk: every action in the measurements sheet (Choose, Back, History, a measurement, Delete, Save) leaves focus in the sheet, never BODY"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus walk: opened from a link, closing the sheet puts focus on the page's Measurements button, not BODY"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus walk: opened from the Measurements button, Close gives focus back to it"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: a slow load doesn't take focus from Close, where the person moved while it loaded"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: once loaded (nothing moved meanwhile), focus is on the first field"
       }
     ],
     "F11.4": [
@@ -3922,6 +4364,10 @@
       {
         "suite": "photos-viewer",
         "name": "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons)"
       }
     ],
     "F11.5": [
@@ -3940,6 +4386,14 @@
       {
         "suite": "photos-viewer",
         "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "drag alternative: one tap at the scrubber's start (no drag) picks the earliest date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "drag alternative: one tap on the comparison (no drag) moves the divider to that point"
       }
     ],
     "F11.6": [
@@ -4080,6 +4534,18 @@
       {
         "suite": "photos-camera",
         "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: the toast is announced while the camera is open (role=status, not hidden from assistive tech)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera live: the discard question is announced from its message alone (role=alert on the <p>, not the box with Keep and Discard)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus safety: three renders of the page behind and a timeline scroll leave focus on the shutter inside .cam"
       }
     ],
     "F11.8": [
@@ -4320,6 +4786,170 @@
       {
         "suite": "photos-a11y",
         "name": "PENDING_48 has no stale entry: each still matches a control under 48px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, 3 items @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera guides menu @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera with a kept photo @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet, no health paragraph @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "withdraw confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet, detail: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust sheet: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "consent sheet: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet, detail: at 320px nothing in it is cut off or scrolls sideways"
       }
     ],
     "F12.1": [

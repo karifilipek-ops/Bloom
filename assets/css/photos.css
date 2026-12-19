@@ -110,8 +110,9 @@
 /* Adjust: the Position buttons (moving without dragging) */
 .pp-pos { display: grid; gap: 4px; margin: 10px 0; font-family: var(--pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .pp-pos-b { display: flex; gap: 8px; }
-.pp-pos-b .btn { flex: 1; }
-.pp-adjsheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; z-index: 50; }
+.pp-pos-b .btn { flex: 1; min-width: 48px; padding-left: 0; padding-right: 0; }   /* four in a row fit at 320px wide */
+/* above the members tab bar (z-index 60): otherwise the bar covers the sheet's last row (Reset) */
+.pp-adjsheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; z-index: 61; }
 .pp-viewer .pp-frame:has(.pp-img) { touch-action: pan-y; }
 body:has(.pp-adjsheet[open]) .pp-viewer .pp-frame { touch-action: none; cursor: move; outline: 3px dashed var(--accent-lip, #8c80dc); outline-offset: 3px; }
 
