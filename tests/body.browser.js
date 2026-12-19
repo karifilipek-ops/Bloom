@@ -704,6 +704,7 @@ async function layout(p, scope) {
     const tries = [
       ["413 from Storage", () => { db.failNext["storage-upload"] = { count: 1, status: 413, body: { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" } }; }, /^Didn’t upload\. This photo is too large to save\.$/],
       ["the date limit (photo_session_limit)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "You have reached the limit of photo dates", hint: "photo_session_limit" } }; }, /^Didn’t upload\. You’ve reached the limit of 1,100 photo dates\. Delete some older dates to add new ones\.$/],
+      ["the storage limit (photo_storage_limit)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "Photo storage is full", hint: "photo_storage_limit" } }; }, /^Didn’t upload\. Your photo storage is full\. Delete some photos to add new ones\.$/],
       ["a future date (photo_future_date)", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 400, body: { code: "P0001", message: "That date is in the future", hint: "photo_future_date" } }; }, /^Didn’t upload\. Pick a date up to today\.$/],
       ["an unknown server error", () => { db.failNext["rpc/save_progress_photo"] = { count: 1, status: 500, body: { code: "XX000", message: "Simulated failure" } }; }, /^Didn’t upload\. Couldn’t save this photo\. Try again\.$/],
     ];

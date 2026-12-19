@@ -405,38 +405,50 @@
     return fallback;
   }
   // a typed weight: BMWeightValidate.parseWeight (dot or comma) where the page loads weight-validate.js
-  function readWeight(s) { var V = window.BMWeightValidate; return V ? V.parseWeight(s) : parseFloat(s); }
+  function readWeight(s) {
+    var V = window.BMWeightValidate; if (V) return V.parseWeight(s);
+    var t = String(s == null ? "" : s).trim();                // the same rule inline: digits with one "." or ","
+    return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(t) ? +t.replace(",", ".") : NaN;
+  }
 
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
+  // Midnight: a new weigh-in opened yesterday and saved today (date untouched) lands on today; an edit keeps its day.
+  // Edit mode: Delete is for the entry the sheet opened on (or the picked date's own entry) and never reports a delete
+  // that didn't happen.
   function logWeight(o) {
     var openedBy = o.A && o.A.user && o.A.user() ? o.A.user().id : null;   // the account this sheet belongs to
     var P = window.BMProfile, S = o.S, date = o.date || P.todayISO(), existing = S.find(date), unit = (existing && existing.unit) || o.unit || "lb";
+    var C = window.BM_WEIGHT_COPY || {};
     var last = S.entries.length ? S.entries[S.entries.length - 1] : null;
     var start = existing ? existing.weight : last ? (last.unit === unit ? last.weight : P.toUnit(last.weight, last.unit, unit)) : "";
     var mode = existing ? "edit" : o.mode || "log";
+    var openedDay = P.todayISO(), openedDate = date, dateTouched = false;
     var title = mode === "edit" ? "Edit weigh-in" : mode === "first" ? "Your first weigh-in" : "Log weight";
     function dayWords(iso) {
       var d = new Date(iso + "T12:00:00"), t = P.todayISO(), lab = P.day(d);
       return iso === t ? "Today, " + lab : lab;
     }
+    function dayShort(iso) { return P.day(new Date(iso + "T12:00:00")); }
     var html = '<form class="mb-logform" novalidate>' +
       '<label class="mb-daterow">' + ICON.cal + '<span>Date</span><span class="mb-dv"><span class="mb-dtext">' + esc(dayWords(date)) + "</span>" + ICON.chev + "</span>" +
       '<input type="date" name="date" value="' + esc(date) + '" max="' + esc(P.todayISO()) + '" aria-label="Date"></label>' +
       '<div class="mb-wl"><span id="mb-wlab">Weight</span><div class="mb-seg" role="group" aria-label="Units">' +
       '<button type="button" data-u="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-u="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
-      '<div class="mb-step"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><label><input name="w" type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-labelledby="mb-wlab" value="' +
+      '<div class="mb-step"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><label><input name="w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" aria-labelledby="mb-wlab" value="' +
       (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '" placeholder="0.0"><span class="mb-u">' + unit + '</span></label><button type="button" data-step="1" aria-label="Increase">+</button></div>' +
       '<div class="mb-nl"><label for="mb-note">Note</label><small>Optional</small></div>' +
       '<input id="mb-note" class="mb-note-in" name="note" maxlength="280" autocomplete="off" placeholder="Add a note…" value="' + esc(existing ? existing.note || "" : "") + '">' +
       '<p class="mb-err" id="mb-logerr" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
-      (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(P.day(new Date(date + "T12:00:00"))) + ".</p>" : "") +
-      '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(P.day(new Date(date + "T12:00:00"))) + " weigh-in" : "Save weigh-in") + "</button>" +
+      (mode === "edit" ? '<p class="mb-foot mb-upd">This updates your existing entry for ' + esc(dayShort(date)) + ".</p>" : "") +
+      '<button type="submit" class="mb-btn">' + (mode === "edit" ? "Update " + esc(dayShort(date)) + " weigh-in" : "Save weigh-in") + "</button>" +
       (mode === "edit" ? '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del">Delete entry</button></p>' :
         '<p class="mb-foot mb-keep">Adds this entry to ' + (o.name ? esc(o.name) + "&rsquo;s" : "your") + " logbook</p>") + "</form>";
     var sh = sheet(html, { title: title, cls: "mb-logsheet" }), d = sh.el, f = d.querySelector("form"), busy = false;
-    var w = f.querySelector('input[name="w"]');
+    var w = f.querySelector('input[name="w"]'), dIn = f.querySelector('input[name="date"]');
+    var err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]'), delBtn = f.querySelector("[data-act=del]");
     if (!reduced) setTimeout(function () { w.focus({ preventScroll: true }); }, 380);
+    function label() { return S.find(date) ? "Update " + dayShort(date) + " weigh-in" : "Save weigh-in"; }
     function setUnit(u) {
       if (u === unit) return;
       var v = readWeight(w.value); if (v > 0) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
@@ -446,9 +458,10 @@
     function refreshForDate(iso) {
       date = iso; f.querySelector(".mb-dtext").textContent = dayWords(iso);
       var e = S.find(iso);
-      var btn = f.querySelector('button[type="submit"]');
-      if (e) { w.value = (+e.weight).toFixed(1); setUnit(e.unit); f.note.value = e.note || ""; btn.textContent = "Update " + P.day(new Date(iso + "T12:00:00")) + " weigh-in"; }
-      else btn.textContent = "Save weigh-in";
+      if (e) { w.value = (+e.weight).toFixed(1); setUnit(e.unit); f.note.value = e.note || ""; }
+      btn.textContent = label();
+      // a Delete half-confirmed for the date before asks again (its target may have changed)
+      if (delBtn) { delBtn.dataset.sure = ""; delBtn.textContent = "Delete entry"; }
     }
     f.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
@@ -458,21 +471,40 @@
         w.value = Math.max(1, Math.round((v + 0.1 * +b.dataset.step) * 10) / 10).toFixed(1);
       }
       if (b.dataset.act === "del") {
-        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + P.day(new Date(date + "T12:00:00")); return; }
+        // the entry this sheet opened on, unless the date picked since has its own entry
+        var target = S.find(date) ? date : openedDate;
+        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + dayShort(target); return; }
         b.disabled = true;
-        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
-        S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
-          function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = errText(er, "That entry wasn’t deleted. Check your connection and try again."); });
+        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
+        if (!S.find(target)) { sh.close(); return; }       // nothing there to delete: no "Entry deleted."
+        S.remove(target).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(target); if (o.A) o.A.toast("Entry deleted."); },
+          function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; err.hidden = false; err.textContent = errText(er, "That entry wasn’t deleted. Check your connection and try again."); });
       }
     });
-    f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
+    w.addEventListener("input", function () { w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby"); });   // changed: no longer marked invalid
+    // the date picker's latest day is today, also when the sheet was opened yesterday
+    function freshMax() { dIn.max = P.todayISO(); }
+    dIn.addEventListener("focus", freshMax); dIn.addEventListener("pointerdown", freshMax);
+    f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) { dateTouched = true; refreshForDate(e.target.value); } });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (busy) return;                                  // one write per tap
-      var V = window.BMWeightValidate, C = window.BM_WEIGHT_COPY || {}, today = P.todayISO();
-      var v = readWeight(w.value), err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]');
+      var V = window.BMWeightValidate, today = P.todayISO();
+      var v = readWeight(w.value);
       function bad(msg) { w.setAttribute("aria-invalid", "true"); w.setAttribute("aria-describedby", "mb-logerr"); w.focus(); err.hidden = false; err.textContent = msg; }
       w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby");
+      // opened before midnight, saved after: a new weigh-in on the untouched default day moves to today (an edit, or a
+      // date picked on purpose, keeps its day). Today may already have an entry: say so and let the next tap replace it.
+      if (mode !== "edit" && !dateTouched && date === openedDay && openedDay !== today) {
+        openedDay = today; dIn.value = today; freshMax();
+        date = today; f.querySelector(".mb-dtext").textContent = dayWords(today);
+        var had = S.find(today);
+        if (had) {
+          btn.textContent = label(); err.hidden = false;
+          err.textContent = C.replaces ? C.replaces((+had.weight).toFixed(1) + " " + had.unit) : "You already have " + (+had.weight).toFixed(1) + " " + had.unit + " for this date. Saving replaces it.";
+          return;
+        }
+      }
       // the one weight rule (weight-validate.js, through BMAuth where that file isn't loaded): lb 44-1,499.9, kg 20-700
       var okW = V ? V.validWeight(v, unit) : !!(o.A && o.A.okWeight && o.A.okWeight(v, unit));
       if (!okW) return bad(!String(w.value).trim() || !C.weightRange ? "Enter your weight." : C.weightRange(unit));
@@ -491,7 +523,7 @@
         window.BMReport && window.BMReport("weight_save", { stage: "save", status: er && er.status, code: er && er.code });
         err.hidden = false; err.textContent = errText(er, "This weigh-in hasn’t been saved. Check your connection and try again.");
         var k = errKind(er);
-        if (k === "future" || k === "validation") return;     // the same values would be refused again: fix, don't retry
+        if (k === "future" || k === "validation") { btn.textContent = label(); return; }   // the same values would be refused again: fix, don't retry
         btn.textContent = "Try again";
         var keep = f.querySelector(".mb-keep"); if (keep) keep.textContent = "Your entry is still here while this form is open.";
       });
@@ -572,10 +604,11 @@
   }
   function hideLine(el) { el.querySelectorAll(".mb-spark .l, .mb-spark .f, .mb-sparkdot, .wc-trend2, .wc-under, .wc-end").forEach(function (x) { x.style.visibility = "hidden"; }); }
   // The layer has to exist before the page's first frame to be its own layer in the page transition, so it's made as
-  // soon as a grow is on its way (early()), and filled when the card is there.
+  // soon as a grow is on its way (early()), and filled when the card is there. It shows the card's numbers, so it is
+  // kept out of session replay like the sheets and the tab bar (ph-no-capture).
   function growLayer() {
     var l = document.querySelector(".mb-growlayer");
-    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
+    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer ph-no-capture"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
     return l;
   }
   function growPending() {

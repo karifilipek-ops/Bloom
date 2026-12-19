@@ -264,6 +264,7 @@
       S.state = "ready";
       var uid = A.user() && A.user().id;
       if (uid) flushRemoves(cRef, uid).then(function () { return reconcile(cRef, uid); }).catch(noop);
+      if (uid && !S.usageAsked) loadUsage(cRef);
       // only what the first screen shows is signed now: the selected photo and the thumbnails of the dates around it
       // (10 each side); the rest are signed as the timeline scrolls them into view (see watchThumbs)
       S.center = true;
@@ -687,6 +688,17 @@
   function stopUploads() {
     var d = S.sd; d.stopped = true; d.running = false; d.queue = [];
     (d.items || []).forEach(function (it) { if (it.t) cancel(it.t, "stop"); });
+  }
+  // Storage bytes are known only to the server: ask photo_usage once per page view, after the list has loaded and
+  // without holding it up, so the usage line can name storage too. Redraw only if the line changes.
+  function loadUsage(c) {
+    S.usageAsked = true;
+    var before = usageLine();
+    within(timeoutMs(), function (sig) { return c.rpc("photo_usage").abortSignal(sig); }).then(function (r) {
+      if (!r || r.error || !r.data || !r.data.limits) return;
+      S.usage = r.data;
+      if (S.state === "ready" && usageLine() !== before) render();
+    }, noop);
   }
   // Before the first upload of a batch: would it go past a limit? (the limits themselves are enforced by the database)
   // A preflight that doesn't answer in time stops the batch with the timeout copy (Retry asks again).

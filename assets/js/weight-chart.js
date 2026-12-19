@@ -126,7 +126,8 @@
     }
     return d;
   }
-  // opts.future (optional, the predictions chart): { perDay, horizon, marks: [{v, days, goal}], away, todayLabel, endLabel }
+  // opts.future (optional, the predictions chart): { perDay, horizon, marks: [{v, days, goal}], away, todayLabel, endLabel,
+  //   from }: from is the projection's value at Today (display unit); without it the projection starts at the last point
   // in display units; the x axis then runs past today and the trend continues as a dashed line.
   function drawTrend(host, o) {
     host.innerHTML = "";
@@ -142,7 +143,8 @@
     var vals = [];
     days.forEach(function (d) { vals.push(conv(d.smoothed)); if (d.weighin != null) vals.push(conv(d.weighin)); });
     if (tl) vals.push(nowV + tl.perDay * TT);
-    if (fu) { vals.push(nowV + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
+    var pv = fu && fu.from != null ? fu.from : nowV;
+    if (fu) { vals.push(pv, pv + fu.perDay * F); (fu.marks || []).forEach(function (m) { if (m.days <= F) vals.push(m.v); }); }
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (hi - lo < 2) { var mid = (hi + lo) / 2; lo = mid - 1; hi = mid + 1; }
     var pad = (hi - lo) * (fu ? 0.2 : 0.06); lo -= pad; hi += pad;          // headroom for the labels
@@ -241,7 +243,7 @@
     // matches this line point by point (members.js)
     el("path", { d: curve, class: "wc-trend2", "data-pts": JSON.stringify(days.map(function (d, i) { return [d.date, +X(i).toFixed(1), +Y(conv(d.smoothed)).toFixed(1)]; })), "data-base": H - padB }, pl);
     if (fu) {                                            // the trend carried forward at the current pace
-      el("line", { x1: X(n - 1), y1: Y(nowV), x2: X(last), y2: Y(nowV + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, pl);
+      el("line", { x1: X(n - 1), y1: Y(pv), x2: X(last), y2: Y(pv + fu.perDay * F), class: "wc-proj" + (fu.away ? " wc-away" : "") }, pl);
       (fu.marks || []).forEach(function (m) {
         if (m.days > F) return;
         var x = X(n - 1 + m.days), y = Y(m.v);

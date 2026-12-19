@@ -88,6 +88,9 @@ select t_ok((select file_size_limit = 4194304 and allowed_mime_types = array['im
   'storage: 4 MB at most, JPEG and PNG only');
 select t_ok((select sessions = 1100 and files = 10000 and bytes = 5368709120 from photo_limits) and (select count(*) from photo_limits) = 1,
   'limits: one row, 1,100 dates, 10,000 files, 5 GB');
+-- the catalog results so far, printed now: if a later statement stops the file, db.test.js still counts these
+select (case when ok then 't' else 'f' end) || '|' || msg from t_results order by n;
+delete from t_results;
 
 -- =============================================================================================================
 -- A's photos, direct table access
@@ -294,6 +297,11 @@ select t_does($q$ select save_progress_photo('2026-02-03', 'side', 'd4000000-000
 select t_does($q$ select save_progress_photo('2026-02-03', 'front', 'd4000000-0000-0000-0000-000000000004/3b.jpg', 'd4000000-0000-0000-0000-000000000004/3b_t.jpg', 9, 9, 'upload', null, true) $q$,
   'limits: at the date limit, replacing a photo on an existing date is accepted');
 select t_ok((select count(*) from progress_photo_sessions) = 3 and (select count(*) from progress_photos) = 4, 'limits: still 3 dates, now 4 photos');
+-- an insert for a date the account already has passes the guard and is left to ON CONFLICT (two saves of one new date
+-- racing: the second one's insert finds the first one's row), even at the limit
+select t_does($q$ insert into progress_photo_sessions (taken_on) values ('2026-02-03') on conflict (user_id, taken_on) do nothing $q$,
+  'limits: at the date limit, an insert for a date the account already has (on conflict do nothing) is not refused');
+select t_ok((select count(*) from progress_photo_sessions) = 3, 'limits: still 3 dates after it');
 select as_user('e5000000-0000-0000-0000-000000000005');
 select t_does($q$ insert into progress_photo_sessions (taken_on) values ('2026-01-01') $q$, 'limits: another account still adds its first date while the others are at the limit');
 -- files and bytes

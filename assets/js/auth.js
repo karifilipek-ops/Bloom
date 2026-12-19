@@ -401,7 +401,7 @@
   function weightMod() {
     if (!weightP) weightP = lazy("/assets/js/auth-weight.js", "BMAuthWeight", { client: client, sbErr: sbErr, del: del, get: get, xpCheck: xpCheck,
       toast: toast, emit: emit, editedAt: editedAt, W_LOCAL: W_LOCAL, W_SET: W_SET, TOKEN_KEY: TOKEN_KEY, bw: bw, bwField: bwField,
-      user: function () { return user; }, memberState: function () { return memberState; }, resumedCid: function () { return resumedCid; } })
+      user: function () { return user; }, memberState: function () { return memberState; }, resumedCid: function () { return resumedCid; }, localToday: localToday })
       .then(function (w) { weightOn = w; return w; }, function (e) { weightP = null; throw e; });
     return weightP;
   }

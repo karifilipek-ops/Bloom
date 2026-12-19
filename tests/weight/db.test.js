@@ -55,6 +55,9 @@ for (const [name, build, DB] of SHAPES) {
     // Habits open here (staging's test accounts can use it), so the seed's weigh-ins earn XP and the Undo check below has XP to remove
     psql(S, "update public.habit_config set mode = 'everyone'");
     psql(S, "insert into auth.users (id, email, email_confirmed_at) values ('cccccccc-0000-0000-0000-00000000000c', 'seed@example.test', now()), ('dddddddd-0000-0000-0000-00000000000d', 'other@example.test', now()); insert into public.weight_log (user_id, logged_on, weight, unit) values ('dddddddd-0000-0000-0000-00000000000d', date '2026-01-01', 150, 'lb');");
+    // staging runs Habits in testers mode: only a Habits tester's weigh-ins earn XP, so the seeded accounts are testers
+    const tester = (uid) => psql(S, "insert into public.habit_testers (user_id) values ('" + uid + "') on conflict do nothing");
+    tester("cccccccc-0000-0000-0000-00000000000c");
     report(/No account with the email/.test(errOf(() => psql(S, SEED))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses until the EMAIL line names an account, nothing changed");
     report(/already has its own weigh-ins/.test(errOf(() => psql(S, named("other@example.test")))) && q1(S, "select count(*) from public.weight_log") === "1", "seed-1200: refuses an account that has its own weigh-ins");
     psql(S, named("seed@example.test")); psql(S, named("seed@example.test"));
@@ -63,6 +66,7 @@ for (const [name, build, DB] of SHAPES) {
     // the TODAY line: a run with a local date set ends on that date (an empty throwaway account)
     const today = (email, d) => named(email).replace(/v_local_today date := null;(\s+-- TODAY)/, "v_local_today date := date '" + d + "';$1");
     psql(S, "insert into auth.users (id, email, email_confirmed_at) values ('eeeeeeee-0000-0000-0000-00000000000e', 'local@example.test', now())");
+    tester("eeeeeeee-0000-0000-0000-00000000000e");
     const local = q1(S, "select ((now() at time zone 'utc')::date - 1)::text");
     psql(S, today("local@example.test", local));
     const got2 = q1(S, "select count(*) || '|' || max(logged_on) || '|' || min(logged_on) from public.weight_log where user_id = 'eeeeeeee-0000-0000-0000-00000000000e'");

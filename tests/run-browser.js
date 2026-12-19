@@ -4,13 +4,17 @@
 //   node tests/run-browser.js --list      prints the shard table as JSON (tests/ci/list-tests.js reads it)
 //   node tests/run-browser.js --files a,b only these registered suites, in shard order (package.json "test:photos")
 // Env: PORT (default 8765) is where the repo is served; each suite gets BASE=http://localhost:$PORT.
+//      BROWSER_JOBS (default 1) runs that many suites of a shard at a time, each worker with its own server on
+//      PORT, PORT+10, PORT+20, ... (a suite may start its own servers just above its PORT: photos-csp uses PORT+1);
+//      the SERIAL suites still run alone, after the others (see SERIAL). CI sets it in ci.yml.
 //
 // Before running, it checks that every tests/**/*.browser.js file and tests/habits/browser.test.js is in exactly one
 // shard (NOT_SHARDED lists the exceptions), and that every registered file exists (a suite on the expected-fail list may not exist yet). Any problem
 // exits 1 and names the file. If node_modules/playwright, axe-core or posthog-js is missing it runs
 // `npm ci --no-audit --no-fund` first; it never installs browsers.
 //
-// Each suite's output is streamed and written to test-output/<suite>.log. A suite counts as failed when it exits
+// Each suite's output is streamed (with BROWSER_JOBS above 1, held and printed whole when the suite ends) and written
+// to test-output/<suite>.log. A suite counts as failed when it exits
 // non-zero, prints a line starting with FAIL, reports a non-zero "failed" count, or reports 0 passes. A suite on the
 // expected-fail list that fails is shown as XFAIL and does not fail the run; one that passes is shown as XPASS and
 // fails the run, so it gets taken off the list. Only the 'launch' shard may be empty.
@@ -20,7 +24,7 @@ const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SHARDS = {
-  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js"],
+  members: ["tests/members.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight.browser.js", "tests/weight-perf.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
     "tests/signin.browser.js"],
@@ -53,6 +57,28 @@ const MAY_BE_EMPTY = new Set(["launch"]);
 // Browser suites deliberately in no shard: the live smoke test talks to the real site (package.json "test:live").
 const NOT_SHARDED = new Set(["tests/live-smoke.browser.js"]);
 
+// With BROWSER_JOBS above 1, these suites run alone, once the rest of their shard has finished, because they assert
+// timings that another suite running beside them could stretch:
+const SERIAL = new Set([
+  "tests/page-weight.browser.js",   // the first frame's stylesheets and fonts, and byte budgets per page
+  "tests/site-trips.browser.js",    // bm-a-in arrives within IN_MS (300 ms) of the page starting
+  "tests/photos-scale.browser.js",  // a scrub step paints in under 50 ms (median) at 4x CPU throttling
+  "tests/photos-delete.browser.js", // the 'Deleted.' toast comes in under 900 ms
+]);
+// Seconds each suite took in CI (run 50483745704), only to start the longest first when BROWSER_JOBS is above 1.
+// A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
+const SECS = {
+  members: 718, "a11y-members": 220, "members-access": 143,
+  signin: 287, "members-saves": 280, "save-consistency": 89, "weight-prefill": 82, "room-first-visit": 41, "members-replace": 10, "members-start": 10,
+  body: 345, "site-trips": 272, "photos-delete": 75, "staging-site": 69, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
+  "photos-scale": 38, "photos-viewer": 38, "photos-sync": 37, "photos-export": 31, "photos-measure": 30, "photos-usage": 20, "photos-loaders": 19,
+  "accounts-switch": 19, "photos-reports": 17, "photos-focus": 7,
+  "habits-member": 328, "habits-browser": 67, "habits-a11y": 56, "habits-paging": 4,
+  "photos-a11y": 285, "legal-links": 178, consent: 130, "page-weight": 121, "production-mode": 106, "photos-consent": 89, "analytics-scope": 86,
+  "photos-access": 79, "photos-csp": 52, monitor: 45, privacy: 1,
+};
+const SECS_DEFAULT = 60;
+
 // --- self-check: every browser suite in exactly one shard, every registered suite present ---
 function walk(dir, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -75,6 +101,7 @@ function selfCheck() {
     if (!fs.existsSync(path.join(ROOT, f)) && !EXPECTED_FAIL[f]) problems.push(`missing: ${f} is registered but does not exist`);
   }
   for (const f of Object.keys(EXPECTED_FAIL)) if (!where[f]) problems.push(`expected-fail: ${f} is on the expected-fail list but in no shard`);
+  for (const f of SERIAL) if (!where[f]) problems.push(`serial: ${f} is in SERIAL but in no shard`);
   for (const [shard, files] of Object.entries(SHARDS)) if (!files.length && !MAY_BE_EMPTY.has(shard)) problems.push(`empty: shard '${shard}' has no suites`);
   return problems;
 }
@@ -111,7 +138,10 @@ if (["playwright", "axe-core", "posthog-js"].some((d) => !fs.existsSync(path.joi
 }
 
 const PORT = +(process.env.PORT || 8765);
-const BASE = `http://localhost:${PORT}`;
+const JOBS_RAW = String(process.env.BROWSER_JOBS || "1").trim();
+if (!/^[1-9]\d*$/.test(JOBS_RAW)) { console.log(`FAIL: BROWSER_JOBS must be a whole number of 1 or more (got '${JOBS_RAW}')`); process.exit(2); }
+const JOBS = +JOBS_RAW;
+const PORT_STRIDE = 10; // worker i serves on PORT + i * PORT_STRIDE, leaving the ports in between to its suites
 const OUT = path.join(ROOT, "test-output");
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -131,38 +161,48 @@ function status(url) {
   });
 }
 
-let server = null;
-function stopServer() { if (server && server.exitCode === null) { try { server.kill("SIGTERM"); } catch (e) {} } }
-process.on("exit", stopServer);
-for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { stopServer(); process.exit(130); });
+// One static server per worker: worker i serves the repo on PORT + i * PORT_STRIDE, and its suites get that BASE and
+// PORT. The gap matters: photos-csp starts tests/serve-vercel.js on PORT+1.
+const servers = [];
+function stopServers() { for (const s of servers) if (s.proc && s.proc.exitCode === null) { try { s.proc.kill("SIGTERM"); } catch (e) {} } }
+process.on("exit", stopServers);
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { stopServers(); process.exit(130); });
 
-async function startServer() {
-  if (await portInUse(PORT)) throw new Error(`port ${PORT} is already in use; set PORT to a free port`);
-  server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: ROOT, stdio: ["ignore", "ignore", "pipe"] });
+async function startServer(port) {
+  const base = `http://localhost:${port}`;
+  if (await portInUse(port)) throw new Error(`port ${port} is already in use; set PORT to a free port` + (JOBS > 1 ? ` (BROWSER_JOBS=${JOBS} uses ports ${Array.from({ length: JOBS }, (_, i) => PORT + i * PORT_STRIDE).join(", ")})` : ""));
+  const proc = spawn("python3", ["-m", "http.server", String(port)], { cwd: ROOT, stdio: ["ignore", "ignore", "pipe"] });
+  const srv = { port, base, proc };
+  servers.push(srv);
   let err = "";
-  server.stderr.on("data", (d) => { err += d; });
+  proc.stderr.on("data", (d) => { err += d; });
   for (let i = 0; i < 60; i++) {
-    if (server.exitCode !== null) throw new Error(`the static server exited (${server.exitCode}): ${err.trim().split("\n").pop() || ""}`);
-    if ((await status(BASE + "/")) === 200) return;
+    if (proc.exitCode !== null) throw new Error(`the static server exited (${proc.exitCode}): ${err.trim().split("\n").pop() || ""}`);
+    if ((await status(base + "/")) === 200) return srv;
     await sleep(250);
   }
-  throw new Error(`the static server did not answer 200 on ${BASE}/`);
+  throw new Error(`the static server did not answer 200 on ${base}/`);
 }
 
 const suiteName = (f) => f.replace(/^tests\//, "").replace(/\.(browser|test)\.js$/, "").replace(/\//g, "-");
 
-function runSuite(file) {
+// buffered: with more than one worker, a suite's output is held and printed whole when it ends, so suites that run
+// at the same time never interleave; the log file is written as it comes either way.
+function runSuite(file, srv, buffered) {
   return new Promise((resolve) => {
     const name = suiteName(file), started = Date.now();
     const log = fs.createWriteStream(path.join(OUT, name + ".log"));
+    const head = `\n=== ${name} (${file}) BASE=${srv.base}`;
     let text = "";
-    console.log(`\n=== ${name} (${file}) BASE=${BASE}`);
-    const child = spawn(process.execPath, [file], { cwd: ROOT, env: { ...process.env, BASE, PORT: String(PORT) }, stdio: ["ignore", "pipe", "pipe"] });
-    const onData = (stream) => (d) => { stream.write(d); log.write(d); text += d; };
+    if (!buffered) console.log(head);
+    const child = spawn(process.execPath, [file], { cwd: ROOT, env: { ...process.env, BASE: srv.base, PORT: String(srv.port) }, stdio: ["ignore", "pipe", "pipe"] });
+    const onData = (stream) => (d) => { if (!buffered) stream.write(d); log.write(d); text += d; };
     child.stdout.on("data", onData(process.stdout));
     child.stderr.on("data", onData(process.stderr));
     child.on("close", (code, signal) => {
       log.end();
+      const secs = ((Date.now() - started) / 1000).toFixed(1);
+      if (buffered) process.stdout.write(head + `  (${secs}s; output held until it ended)\n` + text + (text.endsWith("\n") || !text ? "" : "\n"));
       const sums = [...text.matchAll(/(\d+)\s+passed,\s*(\d+)\s+failed/g)];
       const last = sums[sums.length - 1];
       const passed = last ? +last[1] : (text.match(/^\s*ok\b/gm) || []).length;
@@ -171,41 +211,65 @@ function runSuite(file) {
       const exit = code === null ? `signal ${signal}` : code;
       const ok = code === 0 && !failLine && failed === 0 && passed > 0;
       const why = ok ? "" : [code !== 0 ? `exit ${exit}` : "", failLine ? "FAIL line" : "", failed ? `${failed} failed` : "", passed === 0 ? "0 passes" : ""].filter(Boolean).join(", ");
-      resolve({ file, name, ok, passed, failed, exit, why, secs: ((Date.now() - started) / 1000).toFixed(1) });
+      resolve({ file, name, ok, passed, failed, exit, why, secs });
     });
   });
+}
+
+// One suite to a result row (expected-fail and not-written-yet handled as before).
+async function runOne(shard, file, srv, buffered) {
+  const xf = EXPECTED_FAIL[file];
+  if (!fs.existsSync(path.join(ROOT, file))) {
+    return { shard, file, name: suiteName(file), status: "XFAIL", passed: "-", failed: "-", exit: "-", secs: "0.0", note: `not written yet (expected-fail until ${xf})` };
+  }
+  const r = await runSuite(file, srv, buffered);
+  let st = r.ok ? "PASS" : "FAIL", note = r.why;
+  if (xf) {
+    if (r.ok) { st = "XPASS"; note = `passes now: take it off the expected-fail list in tests/run-browser.js (${xf})`; }
+    else { st = "XFAIL"; note = `expected-fail until ${xf}` + (r.why ? ` (${r.why})` : ""); }
+  }
+  return { shard, ...r, status: st, note };
+}
+
+// A shard's suites. BROWSER_JOBS=1: one after another in table order, output streamed (as before). More: a pool of
+// BROWSER_JOBS workers takes the suites not in SERIAL, longest first (SECS); once the pool has drained, the SERIAL
+// suites run one at a time with nothing else running. Results come back in table order either way.
+async function runShard(shard, files) {
+  if (JOBS === 1) {
+    const out = [];
+    for (const f of files) out.push(await runOne(shard, f, servers[0], false));
+    return out;
+  }
+  const est = (f) => (SECS[suiteName(f)] != null ? SECS[suiteName(f)] : SECS_DEFAULT);
+  const longestFirst = (a, b) => est(b) - est(a) || files.indexOf(a) - files.indexOf(b);
+  const queue = files.filter((f) => !SERIAL.has(f)).sort(longestFirst), solo = files.filter((f) => SERIAL.has(f)).sort(longestFirst);
+  const done = new Map();
+  await Promise.all(servers.slice(0, Math.max(1, Math.min(JOBS, queue.length))).map(async (srv) => {
+    while (queue.length) { const f = queue.shift(); done.set(f, await runOne(shard, f, srv, true)); }
+  }));
+  if (solo.length) console.log(`\n--- ${shard}: the pool has drained; ${solo.map(suiteName).join(", ")} run${solo.length === 1 ? "s" : ""} alone (SERIAL)`);
+  for (const f of solo) done.set(f, await runOne(shard, f, servers[0], false));
+  return files.map((f) => done.get(f));
 }
 
 (async () => {
   const shards = arg === "all" ? Object.keys(SHARDS) : only ? Object.keys(SHARDS).filter((sh) => SHARDS[sh].some((f) => only.includes(f))) : [arg];
   const results = [];
   try {
-    await startServer();
-    console.log(`serving ${ROOT} on ${BASE}`);
+    const most = Math.max(1, ...shards.map((sh) => SHARDS[sh].filter((f) => (!only || only.includes(f)) && !SERIAL.has(f)).length));
+    for (let i = 0; i < Math.min(JOBS, most); i++) await startServer(PORT + i * PORT_STRIDE);
+    console.log(`serving ${ROOT} on ${servers.map((s) => s.base).join(", ")}` + (JOBS > 1 ? ` (BROWSER_JOBS=${JOBS}: up to ${servers.length} suites at a time; SERIAL suites alone)` : ""));
     for (const shard of shards) {
       if (!SHARDS[shard].length) { console.log(`\nshard '${shard}' has no suites yet`); continue; }
-      for (const file of SHARDS[shard]) {
-        if (only && !only.includes(file)) continue;
-        const xf = EXPECTED_FAIL[file];
-        if (!fs.existsSync(path.join(ROOT, file))) {
-          results.push({ shard, file, name: suiteName(file), status: "XFAIL", passed: "-", failed: "-", exit: "-", secs: "0.0", note: `not written yet (expected-fail until ${xf})` });
-          continue;
-        }
-        const r = await runSuite(file);
-        let st = r.ok ? "PASS" : "FAIL", note = r.why;
-        if (xf) {
-          if (r.ok) { st = "XPASS"; note = `passes now: take it off the expected-fail list in tests/run-browser.js (${xf})`; }
-          else { st = "XFAIL"; note = `expected-fail until ${xf}` + (r.why ? ` (${r.why})` : ""); }
-        }
-        results.push({ shard, ...r, status: st, note });
-      }
+      const files = SHARDS[shard].filter((f) => !only || only.includes(f));
+      results.push(...(await runShard(shard, files)));
     }
   } catch (e) {
     console.log(`FAIL: ${e.message}`);
-    stopServer();
+    stopServers();
     process.exit(1);
   }
-  stopServer();
+  stopServers();
 
   const rows = [["shard", "suite", "result", "passed", "failed", "exit", "secs", "note"]].concat(
     results.map((r) => [r.shard, r.name, r.status, String(r.passed), String(r.failed), String(r.exit), r.secs, r.note || ""]));

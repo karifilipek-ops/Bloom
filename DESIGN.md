@@ -300,7 +300,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Flare Red** (#c42b3c), with **Flare Wash** (#fdecee), **Flare Edge** (#efb3bb) and **Flare Field** (#fff8f9): [Default] functional feedback. Used for form errors and the warm tint on the "Try moving more first" callout.
 - **Supplement Check status set** (`status-*` tokens: certified green, lab blue, previous amber, claim violet, none slate, n/a grey): [Default] the meaning of each level is legal and editorial, so these stay on Supplement Check.
 - **Character palettes** (Tiny, Oobi, the footer scenes, customization swatches in `assets/js/characters.js`): [Principle] these belong to the art and are never repurposed as UI colors.
-- **Comet Violet** (#6f69d4): [Legacy] light-purple text on the @trainbloom footer handle and the VO2 "How to do the test" toggle. It measures 3.79:1 on the sky and fails AA (see Accessibility).
+- **Comet Violet** (#6f69d4): [Legacy] light-purple text on the VO2 "How to do the test" toggle. It measures 3.79:1 on the sky and fails AA (see Accessibility). The @trainbloom footer handle no longer uses it: it is Midnight Ink, underlined on hover (A4, fixed).
 
 ### Neutral
 - **Daylight Sky** (#e7ebf8): [Principle] the page background and the starfield base.
@@ -502,7 +502,7 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
 - axe found no issues other than color contrast.
 
 **Known gaps** (recorded, not fixed; fixing them changes existing interfaces, so it needs approval):
-1. **Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.
+1. ~~**Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.~~ Fixed (A4, approved by Tony): the handle is Midnight Ink on every page.
 2. **Haze text off Paper/Island:**
    - home typing tagline 4.04:1
    - home inactive tabs on Orbit Track 3.87:1
