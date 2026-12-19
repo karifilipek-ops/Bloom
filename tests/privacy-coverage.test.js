@@ -1,7 +1,9 @@
 // Privacy coverage: the privacy page describes everything in docs/data-inventory.md, every public database table
 // and every third-party host the site's code talks to, so a new table or host without policy text fails CI.
 // Also: the health-table list agrees in three places, the policy version and effective date, the required sections,
-// the one health-data URL and no "One Tap". Run: node tests/privacy-coverage.test.js   (no installs needed)
+// the one health-data URL and no "One Tap" (sections 1-7, X6); then the profile-area checks (sections 8-15, P9):
+// deletion steps, sign-in, retention, export, sign-out, limits, error reports, browser keys, the save-queue size.
+// One file for contract C23. Run: node tests/privacy-coverage.test.js   (no installs needed)
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const { execFileSync } = require("child_process");
@@ -155,6 +157,118 @@ console.log("7. One health-data URL, no One Tap");
   const tapJs = js.filter((f) => /One\s*Tap|ONE_TAP/.test(read(f)) && !allowed.includes(f));
   ok(!tapJs.length, "no script in assets/js mentions One Tap" + (oneTapCode ? " (except auth.js and layout.js until P1 removes the One Tap code)" : "") + list(tapJs));
 }
+
+
+// ---------- P9 (profile area): the live page and the full policy ----------
+// The full policy is privacy/index.html once it carries data-policy-version, PRIVACY_PAGE (the draft) until then;
+// the deletion-step check runs on both.
+const pText = (h) => decode(String(h).replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")).replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
+const h2section = (html, id) => { const m = String(html).match(new RegExp('<h2 id="' + id + '"[\\s\\S]*?(?=<h2[ >]|</article>)')); return m ? m[0] : ""; };
+const invText = (html, slug) => { const m = String(html).match(new RegExp('<(\\w+)[^>]*data-inv="' + slug + '"[^>]*>([\\s\\S]*?)</\\1>')); return m ? pText(m[2]) : ""; };
+const bySlug = Object.fromEntries(rows.map((r) => [r.slug, r]));
+const live = read("privacy/index.html");
+const full = /data-policy-version/.test(live) ? live : priv;
+const fullText = pText(full);
+console.log("8. Deleting your data (full policy: " + (full === live ? "privacy/index.html" : PRIVACY_PAGE) + ")");
+{
+  for (const [name, html] of [["privacy/index.html", live], ["full policy", full]]) {
+    const t = pText(html);
+    ok(!/on your profile page, tap Delete my account/i.test(t), name + ": no 'on your profile page, tap Delete my account'");
+    ok(/Settings[^.]{0,60}Delete account/.test(t), name + ": deleting everything starts in Settings ('Settings ... Delete account')");
+  }
+  const rights = pText(h2section(full, "rights"));
+  ok(/Settings \(the gear, top right\) > Delete account/.test(rights), "rights: 'Settings (the gear, top right) > Delete account'");
+  ok(/type DELETE/.test(rights) && /Delete my account/.test(rights), "rights: the confirm step (type DELETE, Delete my account)");
+  ok(/photo files are removed first|photos?[^.]{0,40}removed first/i.test(rights), "rights: photo files are removed first");
+  ok(/again[^.]{0,60}(finish|safe)/i.test(rights), "rights: a failed deletion can be retried to finish");
+  ok(!/immediately and permanently/i.test(fullText), "no 'immediately and permanently' (backups and analytics are kept for a time)");
+}
+
+console.log("9. Sign-in");
+{
+  const codes = invText(full, "email-codes");
+  ok(/6-digit code/.test(codes) && /never a link/.test(codes), "email-code sign-in: a 6-digit code, never a link");
+  ok(/Supabase/.test(codes), "email-code sign-in: Supabase sends it");
+  const prov = (bySlug["email-codes"] || {}).processor || "";
+  const provName = prov.split(";").map((s) => s.trim()).filter((s) => !/^Supabase/.test(s))[0] || "";
+  ok(!!provName && codes.includes(provName) && pText(h2section(full, "processors")).includes(provName),
+    "the email provider named in the inventory ('" + provName + "') is named in the email-code item and under processors");
+  ok(!/One Tap|magic link|sign-in link/i.test(fullText.replace(/never a link/g, "")), "no One Tap or sign-in links described");
+}
+
+console.log("10. Retention: backups and analytics (D21-A, D22-A, D23-A)");
+{
+  const ret = pText(h2section(full, "retention"));
+  ok(/backups?[^.]*(\d+ days|TONY \(S15\))/i.test(ret), "retention: the backup sentence (N days, or the S15 placeholder)");
+  ok(/without cookies/.test(fullText) && /cookieless/.test(fullText), "analytics: cookieless, no cookies (D22-A)");
+  ok(/doesn't run at all on your profile, Progress photos, Body measurements or Habits/.test(fullText) && /Trending Weight Tracker once you're signed in/.test(fullText),
+    "analytics: not on member pages, and on the tracker only signed out (D21-A)");
+  ok(/Global Privacy Control/.test(fullText), "analytics: Global Privacy Control honoured");
+  ok(/isn't deleted with (it|your account)/.test(ret) && /PostHog keeps it for/.test(ret), "retention: analytics data is kept, and says so (D23-A)");
+  ok(!/analytics keeps a random ID|gets a random account ID|only knows a random account ID/i.test(fullText), "no claim that analytics keeps or gets a random ID");
+}
+
+console.log("11. Export, sign-out, limits, error reports");
+{
+  const rights = pText(h2section(full, "rights"));
+  ok(/Settings \(the gear, top right\) > Privacy & support > Download my data/.test(rights), "rights: export route 'Settings ... > Privacy & support > Download my data'");
+  ok(/Download all photos/.test(rights) && /CSV/.test(rights), "rights: the photo zip and the weigh-in CSV");
+  // Habits has its own export (Habits batch 4, H10: habit history CSV, habits CSV and the XP list). The rights section
+  // describes it without naming the button, whose label waits on A10.
+  ok(/Habits has its own data export/.test(rights) && /habit history/.test(rights) && /your habits/.test(rights) && /XP/.test(rights),
+    "rights: the Habits data export is described (habit history, habits, XP)");
+  ok(!/Download my habit data/.test(fullText), "rights: the Habits export button isn't named yet (A10)");
+  ok(/sign(s|ing)? (you )?out[^.]{0,80}this (browser|device) only/i.test(pText(h2section(full, "storage"))), "storage: signing out is this device only (D16)");
+  ok(/1,000 saved results/.test(fullText), "the 1,000 saved-results limit");
+  const er = invText(full, "error-reports");
+  ok(/30 days/.test(er) && /never includes your account/.test(er) && /signed in \(yes or no\)/.test(er), "error reports: 30 days, no account, signed in yes or no");
+}
+
+console.log("12. The save-queue size follows MAX_QUEUE in assets/js/auth.js");
+{
+  const mq = (read("assets/js/auth.js").match(/\bvar MAX_QUEUE\s*=\s*(\d+)\s*;/) || [])[1];
+  ok(!!mq, "assets/js/auth.js defines MAX_QUEUE (" + mq + ")");
+  const pageN = ((pText((full.match(/<code data-inv="results-waiting-to-save">[\s\S]*?<\/li>/) || [""])[0]).match(/up to ([\d,]+) results/) || [])[1]);
+  ok(pageN === mq, "privacy page: bm.saveQueue holds 'up to " + pageN + " results' = MAX_QUEUE (" + mq + ")");
+  const row = bySlug["results-waiting-to-save"] || {};
+  const invN = (String(row.table_or_place).match(/up to ([\d,]+) results/) || [])[1];
+  ok(invN === mq, "inventory: Results waiting to save says 'up to " + invN + " results' = MAX_QUEUE (" + mq + ")");
+}
+
+console.log("13. Every inventory row is described");
+{
+  const inv = new Set([...full.matchAll(/data-inv="([^"]+)"/g)].map((m) => m[1]));
+  let b = rows.filter((r) => !inv.has(r.slug)).map((r) => r.slug);
+  ok(!b.length, "every inventory row has a data-inv element" + list(b));
+  b = [...inv].filter((s) => !bySlug[s]);
+  ok(!b.length, "every data-inv names an inventory row" + list(b));
+  b = rows.filter((r) => !fullText.toLowerCase().includes(r.privacy_keyword.toLowerCase())).map((r) => r.slug + " (" + r.privacy_keyword + ")");
+  ok(!b.length, "every row's privacy_keyword is on the page" + list(b));
+  const firstName = (cell) => (String(cell).match(/\b(Supabase|Vercel|PostHog|Google|Apple|Mozilla|Microsoft|GitHub|NIH|jsDelivr|OpenStax)\b/) || [])[1];
+  b = rows.filter((r) => firstName(r.processor) && !fullText.includes(firstName(r.processor))).map((r) => r.slug);
+  ok(!b.length, "every row's processor is named on the page" + list(b));
+  b = rows.filter((r) => r.live === "yes" && (!r.retention || !r.delete)).map((r) => r.slug);
+  ok(!b.length, "every live row has a retention and a delete route" + list(b));
+}
+
+console.log("14. Every profile-area browser key is in the inventory");
+{
+  const SRC = ["assets/js/auth.js", "assets/js/members.js", "assets/js/profile.js", "assets/js/profile-common.js", "assets/js/character-edit.js"];
+  const keys = new Set(["-auth-token", "-auth-token-code-verifier", "bm.notrack"]);
+  SRC.forEach((f) => { for (const m of read(f).matchAll(/["'](bm\.[A-Za-z]+(?:\.[A-Za-z]+)*[.:]?)["']/g)) keys.add(m[1]); });
+  const places = rows.map((r) => r.table_or_place).join("\n");
+  const b = [...keys].filter((k) => !places.includes(k));
+  ok(!b.length, "every browser key the profile area uses is in the inventory (" + keys.size + " keys)" + (b.length ? ": missing " + b.join(", ") : ""));
+  // bm.charDraft. arrives with Profile's character-edit change; until its code is on this branch the scan can't find
+  // it, and the check is that its inventory row is already there.
+  for (const k of ["bm.saveQueue", "bm.resume", "bm.pendingDelete", "bm.unblockAt.", "bm.oauth", "bm.toast", "bm.charDraft."]) {
+    if (k === "bm.charDraft." && !keys.has(k)) ok(places.includes(k), "the inventory has " + k + " (its code comes with Profile's character draft)");
+    else ok(keys.has(k), "the scan finds " + k);
+  }
+}
+
+console.log("15. No /privacy/health-data/ link on the legal pages");
+for (const f of ["privacy/index.html", PRIVACY_PAGE, "terms/index.html", HEALTH_PAGE]) ok(!/privacy\/health-data/.test(read(f)), f + ": no /privacy/health-data/ link");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
