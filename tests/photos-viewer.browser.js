@@ -130,6 +130,24 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     await ctx.close();
   }
 
+  // ---------- slow links: a quick second scrub step never shows a false failure ----------
+  // Each full photo fails only on its own link's result or its own load error, never because an earlier date's
+  // (slower) link came back while its own is still being signed.
+  {
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ desktop: true }, PAGE));
+    db.delay["storage-sign"] = 400;
+    await p.focus("[data-scrub]");
+    await p.keyboard.press("ArrowLeft"); await sleep(150); await p.keyboard.press("ArrowLeft");
+    let falseFail = false;
+    for (let i = 0; i < 12; i++) { await sleep(100); falseFail = falseFail || await p.evaluate(() => !!document.querySelector(".pp-fullerr, .pp-frame img[data-failed]")); }
+    await db.idle(); await sleep(300);
+    const now = await p.$eval(".pp-viewer .pp-frame .pp-img", (i) => ({ src: i.getAttribute("src") || "", failed: i.hasAttribute("data-failed"), path: i.dataset.path }));
+    ok(!falseFail && (await p.$(".pp-fullerr")) === null && !now.failed, "slow links: two quick scrub steps with 400 ms links show no 'Couldn’t load the full photo.' and mark nothing failed");
+    ok(/\/s1_front\.jpg\?token=\d+$/.test(now.src) && now.path === H.UID + "/s1_front.jpg", "slow links: the full photo of the date scrubbed to ends up in src [" + now.src.replace(/^.*\//, "") + "]");
+    ok(!errors.length, "slow links: no page errors " + JSON.stringify(errors));
+    await ctx.close();
+  }
+
   // ---------- compare: picking the other side's date swaps them ----------
   {
     const { ctx, p } = await H.open(b, Object.assign({ desktop: true }, PAGE));

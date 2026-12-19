@@ -1229,11 +1229,20 @@
     });
   }
   function frameImgs() { return [].slice.call(root.querySelectorAll(".pp-frame img[data-path]")); }
-  // the full-size photos on screen: signed now; one that can't be signed keeps its thumbnail and offers Retry
+  // the full-size photos on screen: signed now; one that can't be signed keeps its thumbnail and offers Retry. Each
+  // image is judged only on the result of its own link (the path it showed when asked), so an earlier date's link that
+  // comes back late never fails the photo shown now while its own link is still on its way.
   function signShown() {
-    var ims = frameImgs(); if (!ims.length) return;
-    var check = function () { frameImgs().forEach(function (im) { if (!im.dataset.failed && !url(im.dataset.path)) fullFail(im); }); };
-    signed(ims.map(pathOf)).then(function () { fill(); check(); }, check);
+    var asked = frameImgs().map(function (im) { return { im: im, p: pathOf(im) }; });
+    if (!asked.length) return;
+    var check = function () {
+      asked.forEach(function (a) {
+        var im = a.im;
+        if (!im.isConnected || im.dataset.failed || pathOf(im) !== a.p) return;   // moved on to another photo since
+        if (!url(a.p)) fullFail(im);
+      });
+    };
+    signed(asked.map(function (a) { return a.p; })).then(function () { fill(); check(); }, check);
   }
   function fullFail(im) {
     if (!im.isConnected) return;

@@ -855,6 +855,14 @@
       {
         "suite": "photos-viewer",
         "name": "full photo: after Retry focus isn't lost to BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: two quick scrub steps with 400 ms links show no 'Couldn’t load the full photo.' and mark nothing failed"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: the full photo of the date scrubbed to ends up in src"
       }
     ],
     "F6.7": [
