@@ -169,12 +169,31 @@ section("(4) verify_production.sql on the production-only build", () => {
   report(statements.length === 5 && statements.slice(1, 3).every((s) => /^set local /i.test(s)) && /^with /i.test(statements[3]), "(4) in between: two set local and one select (one result set)");
   const writeWord = code.match(/\b(insert|update|delete|merge|create|drop|alter|grant|revoke|truncate|copy|commit|vacuum|call|do|lock|refresh|nextval|setval|set_config|dblink)\b/i);
   report(!writeWord, "(4) no statement or function that writes appears outside comments and strings" + (writeWord ? " (found '" + writeWord[1] + "')" : ""));
-  const sync = errOf(() => execFileSync(process.execPath, [path.join(root, "tools/sync-verify-allowlist.mjs"), "--check"], { stdio: "pipe" }));
-  report(!sync, "(4) the allowlist in the file is generated from the Habits closing grants block (tools/sync-verify-allowlist.mjs --check)" + (sync ? ": " + sync.split("\n")[0] : ""));
+  const sync = (() => { try { execFileSync(process.execPath, [path.join(root, "tools/sync-verify-allowlist.mjs"), "--check"], { encoding: "utf8", stdio: "pipe" }); return ""; } catch (e) { return (String(e.stdout || "") + String(e.stderr || "")).trim() || "error"; } })();
+  report(!sync, "(4) the allowlist in the file is generated from the Habits closing grants block (tools/sync-verify-allowlist.mjs --check)" + (sync ? ": " + sync.split("\n").join(" | ") : ""));
   const lists = JSON.parse(execFileSync(process.execPath, [path.join(root, "tools/sync-verify-allowlist.mjs"), "--json"], { encoding: "utf8" }));
-  const block = (read("supabase/migrations/20261220000900_habits_ops.sql").match(/-- BEGIN client_functions([\s\S]*?)-- END client_functions/) || [, ""])[1];
-  report(lists.client.length >= 10 && lists.client.join(",") === [...block.matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/\s+/g, " ").replace(/\s*([(),])\s*/g, "$1").replace(/,/g, ", ").trim()).join(","),
-    `(4) the generated client list is the Habits BEGIN/END client_functions block, in order (${lists.client.length} functions)`);
+  // drift: the lists and bodies as verify_production.sql holds them, parsed out of the file HERE (not by the tool),
+  // against what the tool generates from the sources (--json): a block edited by hand, or a source changed without
+  // regenerating, differs
+  const fileBlocks = (text) => {
+    const block = (name) => { const m = new RegExp("^-- BEGIN " + name + "\\n([\\s\\S]*?)^-- END " + name + "$", "m").exec(text); return m ? m[1] : null; };
+    const lines = (b) => b == null ? null : b.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("--"));
+    const bodies = {};
+    for (const m of (block("is_member_id_bodies") || "").matchAll(/\('(\w+)', \$is_member_id_body\$([\s\S]*?)\$is_member_id_body\$\)/g)) bodies[m[1]] = m[2];
+    return { client_functions: lines(block("client_functions")), anon_functions: lines(block("anon_functions")), staging_functions: lines(block("staging_functions")), bodies };
+  };
+  const drift = (fb) => ["client_functions", "anon_functions", "staging_functions"].filter((k) => JSON.stringify(fb[k]) !== JSON.stringify(lists.blocks[k]))
+    .concat(["production", "staging"].filter((t) => fb.bodies[t] !== lists.bodies[t]).map((t) => "is_member_id body (" + t + ")"));
+  const fb0 = fileBlocks(VERIFY), d0 = drift(fb0);
+  report(lists.blocks.client_functions.length >= 20 && !d0.length, `(4) the lists parsed out of verify_production.sql equal tools/sync-verify-allowlist.mjs --json: client_functions (${(fb0.client_functions || []).length}), anon_functions (${(fb0.anon_functions || []).length}), staging_functions (${(fb0.staging_functions || []).length}), both is_member_id bodies` + (d0.length ? " (differ: " + d0.join(", ") + ")" : ""));
+  report(JSON.stringify(fb0.anon_functions) === JSON.stringify(["public.habit_status()"]), "(4) decision: the anon list in the file is exactly public.habit_status() (" + JSON.stringify(fb0.anon_functions) + ")");
+  report(lists.client.every((f) => (fb0.client_functions || []).includes(f)) && lists.other.every((f) => (fb0.client_functions || []).includes(f)) && (fb0.client_functions || []).length === new Set(lists.client.concat(lists.other)).size,
+    `(4) the file's client_functions block is the Habits client list (${lists.client.length}) plus the other authenticated grants (${lists.other.length}), nothing else`);
+  // and the drift check is not vacuous: a copy with a signature dropped from each list and the production body changed
+  const mutated = VERIFY.replace(/(^-- BEGIN client_functions\n)[^\n]*\n/m, "$1").replace(/(^-- BEGIN anon_functions\n)[^\n]*\n/m, "$1")
+    .replace(/(^-- BEGIN staging_functions\n)[^\n]*\n/m, "$1").replace("exists (select 1 from auth.users where id = p_user)", "true");
+  const d1 = drift(fileBlocks(mutated));
+  report(d1.join(",") === "client_functions,anon_functions,staging_functions,is_member_id body (production)", "(4) a copy of the file with each block edited by hand is reported as drift (" + d1.join(", ") + ")");
 
   const rows = verify(P1);
   const nonPlatform = rows.filter((r) => !r.platform).map((r) => r.line.split("|").slice(0, 3).join("|")).join("\n");
