@@ -12,7 +12,9 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fai
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
 // md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
-const TINY_V4_MD5 = "8eee9a939740385a91fb521b4103c31e";
+// Main changed the block in 6fc57b4 (2026-12-18, the Fiber Calculator joins the list and reuses the protein scene);
+// before that it was 8eee9a939740385a91fb521b4103c31e.
+const TINY_V4_MD5 = "cb7ed71bc61516756a3abb10dcbecb0e";
 // git blob id of assets/icons/weight.png (decision D5: keep this one).
 const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
@@ -57,12 +59,23 @@ Object.keys(TEST_PINS).forEach((d) => {
   ok(((lock.packages || {})["node_modules/" + d] || {}).version === TEST_PINS[d], `the lock resolves ${d} ${TEST_PINS[d]}`);
   ok((((lock.packages || {})[""] || {}).devDependencies || {})[d] === TEST_PINS[d], `the lock's root entry agrees on ${d}`);
 });
+// "test" keeps the members branch's own suite order; the suites the Habits merges added run after all of them.
+const LEAD_SUITES = ["trend", "sb-errors", "muscle-map", "hosts", "merge-guard", "habits-logic", "fake-supabase-max-rows", "data-inventory", "teasers", "fiber",
+  "fetch-all", "launch-config", "ops-env", "ops-config", "monitor-order", "ops-watch", "photos-api", "profile-static", "headers", "launch-runbook",
+  "fake-supabase", "photos-coverage", "photos-unit", "redirects", "launch-switch"];
+const HABITS_SUITES = ["habits-branding", "habits-vercel-config", "habits-launch-doc", "habits-errors", "habits-rls-probe", "habits-health", "deploy-ignore"];
+const suites = [...String((pkg.scripts || {}).test || "").matchAll(/run-suite\.mjs (\S+)/g)].map((m) => m[1]);
+const firstHabits = suites.findIndex((x) => HABITS_SUITES.includes(x));
+ok(firstHabits >= 0 && suites.slice(firstHabits).every((x) => HABITS_SUITES.includes(x)) && HABITS_SUITES.every((x) => suites.includes(x)),
+  "package.json \"test\": the Habits-added suites (" + HABITS_SUITES.join(", ") + ") all run, after every other suite");
+const leadSeen = suites.filter((x) => LEAD_SUITES.includes(x));
+ok(leadSeen.join() === LEAD_SUITES.join(), "package.json \"test\": the branch's own suites keep their order (" + leadSeen.join(", ") + ")");
 Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["node_modules/" + d], `the lock has the dependency ${d}`));
 
 console.log("- vercel.json");
 const v = JSON.parse(read("vercel.json"));
 const r0 = (v.redirects || [])[0] || {};
-ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+ok(r0.source === "/:path(.*)" && r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true &&
   JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: "trainbloom-calculators.vercel.app" }]), "the first redirect sends the old alias to www.bodymath.io");
 const memberRules = [].concat(v.redirects || [], v.rewrites || [], v.headers || []).filter((x) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(x.source) && (x.has || []).some((h) => h.type === "host"));
 ok(memberRules.length === 8, `the 8 profile and tracker host rules are there (${memberRules.length})`);

@@ -62,6 +62,11 @@
       return Array.prototype.map.call(new Uint8Array(buf), function (x) { return (x + 256).toString(16).slice(1); }).join("");
     });
   }
+  function existingSub() {
+    if (swReg) return currentSub();
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.getRegistration) return Promise.resolve(null);
+    return navigator.serviceWorker.getRegistration("/habits/").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; }).catch(function () { return null; });
+  }
   function currentSub() { return swReg && swReg.pushManager ? swReg.pushManager.getSubscription().catch(function () { return null; }) : Promise.resolve(null); }
 
   var last = { state: "unknown", elsewhere: 0 };
@@ -88,7 +93,7 @@
         if (!x.sub) return done("no_subscription");
         if (x.st.here === "connected") return done("connected");
         // granted + live subscription, but the server has none, an old one, or an expired one: save it again
-        return save(x.sub).then(function () { return done("connected"); }, function (e) { return done("save_failed", { error: e }); });
+        return save(x.sub).then(function () { return done("connected"); }, function (e) { window.BMReport && window.BMReport("push_device", { stage: "resave", status: e && e.status }); return done("save_failed", { error: e }); });
       });
     }).catch(function (e) { return done(e && e.offline ? "offline" : "save_failed", { error: e }); });
   }
@@ -111,7 +116,7 @@
         });
       }).then(function (sub) {
         return save(sub).then(function () { last = Object.assign({}, last, { state: "connected" }); return last; },
-          function (e) { last = Object.assign({}, last, { state: "save_failed", error: e }); return last; });
+          function (e) { window.BMReport && window.BMReport("push_device", { stage: "register", status: e && e.status }); last = Object.assign({}, last, { state: "save_failed", error: e }); return last; });
       });
     });
   }
@@ -123,7 +128,8 @@
   // With a session: tell the server. Always: drop the browser's subscription, so the old endpoint stops working.
   function detach(withServer) {
     var p = withServer ? D().deviceForget(installation()).catch(function () {}) : Promise.resolve();
-    return p.then(registerWorker).then(function () { return currentSub(); }).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
+    // only a service worker that is already there: detaching never installs one (push may be off on this site)
+    return p.then(existingSub).then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
       .then(function () { try { localStorage.removeItem(OWNER); } catch (e) {} });
   }
   // Called once the signed-in user is known. Returns true if a previous account's connection was removed.

@@ -1,7 +1,7 @@
 // Bodymath Habits: everything the page asks of the server, in one place.
-//   * Reads: the account's own rows (Supabase RLS also requires an approved tester).
+//   * Reads: the account's own rows (Supabase RLS also requires access under the database's Habits mode).
 //   * Writes: only the database functions (habit_create, habit_set_done, ...), which check the session user,
-//     the allowlist and ownership themselves.
+//     access and ownership themselves.
 //   * Devices / test sends: the /api/habits/* functions, with the session's access token.
 // Nothing is changed in this browser unless the server said it was saved (no offline queue): a failed save is
 // reported as not saved, with Retry.
@@ -13,11 +13,15 @@
   var A = function () { return root.BMAuth; };
   function c() { return A().client(); }
   function unwrap(r) {
-    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status; e.offline = isOffline(r.error); throw e; }
+    if (r.error) { var e = new Error(r.error.message || "Couldn't save"); e.code = r.error.code; e.status = r.status || r.error.status; e.offline = isOffline(r.error); throw e; }
     return r.data;
   }
   function isOffline(err) { return !navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err))); }
+  // the session token the last call used, kept for flush() (a page that is unloading can't wait for a lookup)
+  var lastToken = null;
+  function keepToken() { try { var a = A(); if (a && a.accessToken) a.accessToken().then(function (t) { if (t) lastToken = t; }, function () {}); } catch (e) {} }
   function rpc(fn, args) {
+    keepToken();
     return c().then(function (cl) { return cl.rpc(fn, args || {}); }).then(unwrap, function (e) { e.offline = isOffline(e); throw e; });
   }
   // Shown when the history needs more than HISTORY_MAX_PAGES requests (or the pager can't finish).
@@ -54,7 +58,7 @@
   }
 
   root.HabitData = {
-    // ---------- auth (the site's account system, on the staging project) ----------
+    // ---------- auth (the site's account system: the staging project on the test site, production on live) ----------
     auth: {
       enabled: function () { return !!(A() && A().enabled); },
       known: function () { return A().known ? A().known() : true; },
@@ -70,15 +74,50 @@
     },
     HISTORY_TOO_LARGE: HISTORY_TOO_LARGE,
     me: function () { return rpc("habit_me"); },
+    // the Habits mode, {mode: off|testers|members|everyone}: anyone may ask (signed out it goes as anon, with the
+    // publishable key only)
+    status: function () { return rpc("habit_status"); },
     saveSettings: function (tz, showNames, paused) { return rpc("habit_save_settings", { p_time_zone: tz, p_show_names: showNames, p_reminders_paused: paused }); },
-    // everything the page draws, for a window of days
+    // everything the page draws: every habit and revision, and the check-ins and paused weeks from `since` (a Monday,
+    // the history window; null: all of them, for the export). Older days are counted by lifetime() below.
     load: function (since) {
       return Promise.all([
         selectAll("habits", "*", ["id"]),
         selectAll("habit_revisions", "habit_id, effective_from, target, days", ["habit_id", "effective_from"]),
-        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], function (b) { return b.gte("local_date", since); }),
-        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"])
+        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], since ? function (b) { return b.gte("local_date", since); } : null),
+        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"], since ? function (b) { return b.gte("week_start", since); } : null)
       ]).then(function (r) { return { habits: r[0].sort(bySortOrder), revisions: r[1], entries: r[2], pauses: r[3] }; });
+    },
+    // Progress's counts for the days and weeks before `before` (a Monday): {before, checks, perfect_days, week_met,
+    // rounded_week}, with the page's own rules (habit_lifetime_stats)
+    lifetime: function (before) { return rpc("habit_lifetime_stats", { p_before: before }); },
+    // The export: the whole history (no window) and the XP ledger. A ledger table this database doesn't have (404) is
+    // left out; any other failure fails the export.
+    exportData: function () {
+      var opt = function (p) { return p.catch(function (e) { if (e && (e.status === 404 || e.code === "42P01" || e.code === "PGRST205")) return null; throw e; }); };
+      return Promise.all([
+        root.HabitData.load(null),
+        opt(selectAll("habit_xp_awards", "habit_id, local_date, xp", ["habit_id", "local_date"])),
+        opt(selectAll("habit_xp_weeks", "week_start, bonus, earned", ["week_start"])),
+        opt(selectAll("habit_xp_rewards", "kind, period, local_date, xp", ["kind", "period"]))
+      ]).then(function (r) { return { data: r[0], awards: r[1], weeks: r[2], rewards: r[3] }; });
+    },
+    // Writes still waiting when the page is left (pagehide, or the tab hidden): sent with fetch keepalive, which the
+    // browser finishes after the page is gone. calls: [{fn, args}]; one promise per call (the answer, when the page is
+    // still here to read it). The token is the one the last write used (no async lookup while the page unloads).
+    flush: function (calls) {
+      var a = A(), url = a && a.supabaseUrl, key = a && a.publishableKey;
+      return calls.map(function (x) {
+        if (!url || !key || !lastToken) return Promise.reject(Object.assign(new Error("Not saved. Check your connection."), { offline: true }));
+        return fetch(url + "/rest/v1/rpc/" + x.fn, { method: "POST", keepalive: true, credentials: "omit",
+          headers: { apikey: key, authorization: "Bearer " + lastToken, "content-type": "application/json" }, body: JSON.stringify(x.args) })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (b) {
+              if (!r.ok) { var e = new Error((b && b.message) || "Couldn't save"); e.code = b && b.code; e.status = r.status; throw e; }
+              return b;
+            });
+          }, function (e) { e.offline = isOffline(e); throw e; });
+      });
     },
     // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
     // "Meet my calorie target" and "Hit my protein goal" habits. Null when there's none, or the project has no
@@ -106,12 +145,15 @@
     create: function (p) { return rpc("habit_create", { p: p }); },
     update: function (id, p, version) { return rpc("habit_update", { p_habit: id, p: p, p_expected_version: version }); },
     archive: function (id) { return rpc("habit_archive", { p_habit: id }); },
+    // same-day undo of an archive (archived_on is still tomorrow), and deleting a habit with all of its history
+    unarchive: function (id) { return rpc("habit_unarchive", { p_habit: id }); },
+    remove: function (id) { return rpc("habit_delete", { p_habit: id }); },
     setDone: function (id, date, done, version) { return rpc("habit_set_done", { p_habit: id, p_date: date, p_done: done, p_expected_version: version }); },
     addAmount: function (id, date, delta, requestId) { return rpc("habit_add_amount", { p_habit: id, p_date: date, p_delta: delta, p_request: requestId }); },
     setAmount: function (id, date, value, version) { return rpc("habit_set_amount", { p_habit: id, p_date: date, p_value: value, p_expected_version: version }); },
     setSkip: function (id, date, skip) { return rpc("habit_set_skip", { p_habit: id, p_date: date, p_skip: skip }); },
     setWeekPause: function (id, weekStart, paused) { return rpc("habit_set_week_pause", { p_habit: id, p_week_start: weekStart, p_paused: paused }); },
-    // XP: decided by the database (005_xp.sql) from check-ins; the page only reads it. Every check-in above also
+    // XP: decided by the database (20261220000700_habits_xp.sql) from check-ins; the page only reads it. Every check-in above also
     // returns the account's XP after the change (as .xp).
     xp: function () { return rpc("habit_xp_state"); },
     setXpGoal: function (id) { return rpc("habit_set_xp_goal", { p_habit: id }); },

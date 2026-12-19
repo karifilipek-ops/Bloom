@@ -17,6 +17,10 @@
   // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
   // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
   window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
+  // XP toasts after a save on the weight, profile and calculator pages ("+10 XP · Weight logged"): false keeps them off
+  // on the live site; the test site always has them. Flipped to true in the Habits launch deploy. No URL override.
+  var XP_LIVE = false;
+  window.BM_XP_ON = XP_LIVE || !window.BM_PUBLIC_HOST;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
@@ -125,6 +129,7 @@
   var CALCULATORS = [
     ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],
+    ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/strength-standards-calculator/", "Strength Standards"],
@@ -201,7 +206,7 @@
   }
 
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
@@ -1118,7 +1123,8 @@
     var calculatorFooter = document.createElement('footer');
     calculatorFooter.className = 'site-footer';
     document.body.appendChild(calculatorFooter);
-    window.BodymathTiny.mount(calculatorFooter, location.pathname);
+    // Fiber has no V4 scene of its own: it reuses the approved protein scene, passed in here so the V4 runtime stays unchanged.
+    window.BodymathTiny.mount(calculatorFooter, location.pathname, /^\/fiber-calculator\/?(?:index\.html)?$/.test(location.pathname) ? { key: "protein" } : undefined);
   } else {
     var footer = document.createElement("footer");
     footer.className = "site-footer";

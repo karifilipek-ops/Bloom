@@ -17,8 +17,8 @@ step npm-test-utc 'TZ=UTC RUN_SUITE_TAG=utc npm test'
 step npm-test-los-angeles 'TZ=America/Los_Angeles RUN_SUITE_TAG=los-angeles npm test'
 step npm-test-auckland 'TZ=Pacific/Auckland RUN_SUITE_TAG=auckland npm test'
 
-# Syntax of every first-party browser script and serverless function.
-step node-check 'set -e; n=0; for f in $(git ls-files "assets/js/*.js" "api/*.js" "api/*.mjs" ":!assets/js/vendor/*"); do node --check "$f"; n=$((n+1)); done; echo "node --check: $n files"; test "$n" -gt 0'
+# Syntax of every first-party script (every tracked .js, .mjs and .cjs file outside vendor/ folders).
+step node-check 'bash tests/ci/node-check.sh'
 
 # JSON config files parse.
 step json-parse 'node -e "for (const f of [\"vercel.json\", \"habits/manifest.webmanifest\"]) { JSON.parse(require(\"fs\").readFileSync(f, \"utf8\")); console.log(\"ok   \" + f); }"'
@@ -32,22 +32,22 @@ step design-json 'bash tests/ci/design-json-check.sh'
 # supabase/staging/setup-all.sql is up to date with its parts.
 step staging-setup 'node tools/build-staging-setup.mjs --check'
 
-# No secrets in tracked files. Test fixtures may only use sb_secret_test_ literals.
-step secrets 'set -o pipefail
-if git grep -nE "sb_secret_[A-Za-z0-9_-]{20,}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|VAPID_PRIVATE_KEY=[A-Za-z0-9_-]{30,}" -- ":!tests/**" ":!assets/js/vendor/**"; then echo "FAIL: secret-like value above"; exit 1; fi
-bad=$(git grep -noE "sb_secret_[A-Za-z0-9_-]+" -- "tests/**" | grep -vE ":sb_secret_test_[A-Za-z0-9_-]*$" || true)
-if [ -n "$bad" ]; then echo "$bad"; echo "FAIL: an sb_secret_ literal under tests/ does not start with sb_secret_test_"; exit 1; fi
-echo "no secrets"'
+# No secrets in tracked files, tests/ included: test fixtures may only use sb_secret_test_ literals, and a fake private
+# key only in a tests/fixtures/ file listed in tests/ci/secret-allow.txt.
+step secrets 'bash tests/ci/secrets.sh'
 
-# Every test file is run by some CI job; ci.yml is the only test workflow.
+# Every test file is run by some CI job; ci.yml is the only test workflow; the CI guards themselves go red when the
+# thing they guard is broken.
 step list-tests 'node tests/ci/list-tests.js'
 step one-ci 'node tests/ci/one-ci.test.js'
+step ci-guards 'node tests/ci/guards.test.js'
 
 # docs/ (when it exists) is kept out of deploys.
 step vercelignore-docs 'if [ -d docs ] && ! grep -qxE "/?docs/?" .vercelignore; then echo "FAIL: docs/ exists but is not listed in .vercelignore"; exit 1; fi; echo "ok"'
 
-# Only the Supplement Check workflow may write to the repo.
-step workflow-permissions 'bad=0; for f in .github/workflows/*.yml .github/workflows/*.yaml; do [ -e "$f" ] || continue; [ "$(basename "$f")" = supplement-check.yml ] && continue; if grep -nE "contents:[[:space:]]*write" "$f"; then echo "FAIL: $f requests contents: write"; bad=1; fi; done; exit $bad'
+# Every workflow has a top-level permissions block and no write-all; only the Supplement Check workflow may write to the
+# repo (contents), and only ops-watch and the members nightly may open issues.
+step workflow-permissions 'bash tests/ci/workflow-permissions.sh'
 
 echo
 if [ ${#FAILED[@]} -gt 0 ]; then echo "static-unit: FAIL (${FAILED[*]})"; exit 1; fi

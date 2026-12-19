@@ -7,9 +7,12 @@ const limit = limiter(10, 10 * 60 * 1000);
 
 export async function POST(request) {
   const c = cfg();
+  // push off (HABITS_PUSH_ENABLED is not '1'): the endpoint doesn't exist, in every HABITS_MODE, before the body or
+  // the session is read
+  if (!c.pushEnabled) return json(404, { error: "Not found." });
   if (!hostAllowed(request, c)) return json(404, { error: "Not found." });
   if (missing(c, ["url", "publishable", "secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length) {
-    return json(503, { error: "Reminders aren't set up on this test site yet.", code: "not_configured" });
+    return json(503, { error: "Reminders aren't set up yet.", code: "not_configured" });
   }
   if (!originAllowed(request, c)) return json(403, { error: "Forbidden." });
   let body;

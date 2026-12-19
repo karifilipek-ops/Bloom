@@ -1,4 +1,4 @@
-// Bodymath Test (private Habits test): service worker, scope /habits/ only. It never touches the rest of the
+// Bodymath Habits: service worker, scope /habits/ only. It never touches the rest of the
 // site and has no fetch handler, so nothing private is cached.
 //
 // Every push that arrives is shown (Safari requires it, and the server already decided it was needed).
@@ -8,7 +8,7 @@
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 
-var FALLBACK = { title: "Bodymath Test", body: "Your habit reminder is ready.", url: "/habits/", tag: "bm-reminder" };
+var FALLBACK = { title: "Bodymath", body: "Your habit reminder is ready.", url: "/habits/", tag: "bm-reminder" };
 
 self.addEventListener("push", function (e) {
   var d = FALLBACK;

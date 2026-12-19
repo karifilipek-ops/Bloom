@@ -47,6 +47,9 @@ Tony's reviewed V4 preview and arrive as a new handoff.
 The 1-rep max page keeps its original deadlift sprite footer: Tony chose it over the V4 scene, so it is left out of
 the V4 route list (the installer's --verify reports that list as customized; that is expected).
 
+The Fiber calculator has no V4 scene of its own. It is in the V4 route list and reuses the approved protein scene
+unchanged: `layout.js` passes `{ key: "protein" }` to `BodymathTiny.mount` for that route only.
+
 Every other page keeps the original pop-up footer (Tony reverted Tiny there: his version read as his head popping
 off and an odd wave). `assets/js/tiny/` (TINY_DATA, the v1.1 runtime and `tiny-site.js`, copied from the lab) is no
 longer loaded by any page; `assets/js/characters.js` keeps its own split of the same front-view artwork.

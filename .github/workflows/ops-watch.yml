@@ -1,0 +1,383 @@
+name: ops-watch
+
+# Watches the live site and staging, and turns a failing check into a GitHub issue labelled 'incident' plus the
+# target (GitHub then emails whoever watches the repo's issues). docs/ops.md (arrives with the members launch) is the
+# runbook for every alert.
+#
+#  - checks (every 15 minutes, on the daily digest run and on every manual run), one job per target:
+#      production: https://www.bodymath.io/ (200 and 'bodymath' in the page), one calculator page, /api/health with
+#        the OPS_HEALTH_SECRET bearer, and the production Supabase auth health URL with the publishable key read
+#        from assets/js/auth.js at run time (without ?apikey= the gateway answers 401).
+#      staging: the same against secrets.OPS_STAGING_URL with OPS_STAGING_HEALTH_SECRET, sending
+#        x-vercel-protection-bypass when VERCEL_BYPASS_SECRET is set. The staging Supabase URL and publishable key
+#        come from the staging host's /api/habits/env. With OPS_STAGING_URL unset the staging job is skipped
+#        cleanly (no incident).
+#    Pre-launch rule: until the repository variable OPS_PRODUCTION_LIVE is 'true', a failing production
+#    /api/health is reported in the run summary but is not an incident (the production env does not exist yet).
+#    OPS_PRODUCTION_LIVE is read once per step, normalised to PRODUCTION_LIVE='true' or ''.
+#    Manual input simulate=true makes the production target call /api/health?simulate=fail and always counts it,
+#    so an incident opens (TONY-CHECKLIST S26); a later manual run with simulate=false closes it as recovered.
+#    A failure with no open issue for that target creates one; an open issue gets a comment only when the set of
+#    failing checks changes. When every check passes, an open issue gets a 'recovered' comment and is closed.
+#  - digest (14:37 UTC daily, or manual input digest=true): posts the /api/health detail (numbers, reasons, top
+#    error fingerprints, open alerts; never personal data) as a comment on the pinned 'Ops digest' issue. The daily
+#    run posts only when at least one target returned health detail beyond {ok} (so nothing is posted before
+#    launch); a manual digest=true run always posts, saying why when there is no detail.
+#  - smoke (manual input smoke=true, or a push to main): the read-only live smoke suite in Playwright. On a push it
+#    first waits for the commit's 'Vercel' status to be success (every 20 s, at most 15 minutes); if Vercel reports
+#    failure or error, or never finishes, the smoke is skipped with a note in the run summary (no incident).
+#    Vercel creates no GitHub Deployments, so no deployment event ever fires; the commit status is the signal. The live smoke decides
+#    pre- or post-launch mode from the live site; OPS_PRODUCTION_LIVE=true forces post-launch mode. Repository
+#    variables LIVE_EXPECT_HEADERS=1 (once the X5 security headers ship) and LIVE_EXPECT_HOTFIX=1 (once the X1
+#    hotfix ships) turn on its stricter assertions. A failure opens an issue labelled 'incident' and 'smoke'; the
+#    next passing smoke run closes it.
+#  A push to main runs only the smoke job; checks and digest run on the schedules and manual runs.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+    - cron: '37 14 * * *'
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Post the ops digest now
+        type: boolean
+        default: false
+      simulate:
+        description: Production health check calls /api/health?simulate=fail (opens an incident; run again with false to recover)
+        type: boolean
+        default: false
+      smoke:
+        description: Run the live smoke suite against https://www.bodymath.io
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  checks:
+    name: checks (${{ matrix.target }})
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [production, staging]
+    concurrency:
+      group: ops-watch-checks-${{ matrix.target }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: assets/js/auth.js
+          sparse-checkout-cone-mode: false
+
+      - name: Probe ${{ matrix.target }}
+        id: probe
+        env:
+          TARGET: ${{ matrix.target }}
+          SIMULATE: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate && 'true' || 'false' }}
+          PRODUCTION_LIVE: ${{ vars.OPS_PRODUCTION_LIVE == 'true' && 'true' || '' }}
+          OPS_HEALTH_SECRET: ${{ secrets.OPS_HEALTH_SECRET }}
+          OPS_STAGING_HEALTH_SECRET: ${{ secrets.OPS_STAGING_HEALTH_SECRET }}
+          OPS_STAGING_URL: ${{ secrets.OPS_STAGING_URL }}
+          VERCEL_BYPASS_SECRET: ${{ secrets.VERCEL_BYPASS_SECRET }}
+        run: |
+          # Actions runs this under bash -e -o pipefail: every command substitution below that may fail ends in
+          # '|| true' or '|| echo ...', so the step always writes its status.
+          set -uo pipefail
+          REPORT="$RUNNER_TEMP/report.md"; : > "$REPORT"
+          FAILED=()
+          note() { echo "- $*" >> "$REPORT"; echo "$*"; }
+          fail() { FAILED+=("$1"); shift; note "FAIL $*"; }
+          EXTRA=()
+          if [ "$TARGET" = production ]; then
+            # OPS_WATCH_PRODUCTION_BASE and OPS_WATCH_PRODUCTION_SUPABASE are never set here: they let
+            # tests/ops/watch.test.js (arrives with the members launch) point this script at a local fake.
+            BASE="${OPS_WATCH_PRODUCTION_BASE:-https://www.bodymath.io}"; SECRET="$OPS_HEALTH_SECRET"
+          else
+            if [ -z "$OPS_STAGING_URL" ]; then
+              echo "OPS_STAGING_URL is not set: staging is skipped (no incident)." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "status=skip" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            BASE="${OPS_STAGING_URL%/}"; case "$BASE" in http://*|https://*) ;; *) BASE="https://$BASE" ;; esac
+            SECRET="$OPS_STAGING_HEALTH_SECRET"
+            if [ -n "$VERCEL_BYPASS_SECRET" ]; then EXTRA=(-H "x-vercel-protection-bypass: $VERCEL_BYPASS_SECRET"); fi
+          fi
+          # get <url> <outfile> [curl args...]: prints the HTTP status (000 when the request failed).
+          get() { local u="$1" o="$2"; shift 2; rm -f "$o"; curl -sS -o "$o" -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 5 "$@" "$u" 2>>"$RUNNER_TEMP/curl.err" || true; }
+
+          # 1. Home page.
+          code=$(get "$BASE/" "$RUNNER_TEMP/home.html" -L "${EXTRA[@]}")
+          if [ "$code" = 200 ] && grep -qi bodymath "$RUNNER_TEMP/home.html"; then note "ok   home $code"
+          else fail home "home: HTTP $code (expected 200 with 'bodymath' in the page)"; fi
+
+          # 2. One calculator page.
+          code=$(get "$BASE/protein-calculator-1/" "$RUNNER_TEMP/calc.html" -L "${EXTRA[@]}")
+          if [ "$code" = 200 ]; then note "ok   calculator $code"; else fail calculator "calculator /protein-calculator-1/: HTTP $code (expected 200)"; fi
+
+          # 3. /api/health (detail JSON with the bearer; only {ok} without it).
+          HURL="$BASE/api/health"
+          if [ "$TARGET" = production ] && [ "$SIMULATE" = true ]; then HURL="$HURL?simulate=fail"; fi
+          AUTH=(); if [ -n "$SECRET" ]; then AUTH=(-H "Authorization: Bearer $SECRET"); else note "note: no health secret set for $TARGET, so only {ok} is checked"; fi
+          code=$(get "$HURL" "$RUNNER_TEMP/health.json" "${EXTRA[@]}" "${AUTH[@]}")
+          hok=$(jq -r 'if type == "object" then (.ok | tostring) else "no-json" end' "$RUNNER_TEMP/health.json" 2>/dev/null || echo no-json)
+          reasons=$(jq -r 'if type == "object" and (.reasons | type) == "array" then (.reasons | map(tostring) | join(", ")) else "" end' "$RUNNER_TEMP/health.json" 2>/dev/null || true)
+          envname=$(jq -r 'if type == "object" and (.environment | type) == "string" then .environment else "" end' "$RUNNER_TEMP/health.json" 2>/dev/null || true)
+          onlyok=$(jq -r 'if type == "object" and (keys == ["ok"]) then "yes" else "" end' "$RUNNER_TEMP/health.json" 2>/dev/null || true)
+          if [ -n "$SECRET" ] && [ "$onlyok" = yes ]; then
+            note "note: a health secret was sent but no 'environment' came back (only {ok}): the bearer was not accepted, or the health secret is not set on the deployment"
+          fi
+          if [ "$code" = 200 ] && [ "$hok" = true ]; then
+            note "ok   health $code"
+            if [ -n "$envname" ] && [ "$envname" != "$TARGET" ]; then fail health "health: environment is '$envname', expected '$TARGET'"; fi
+          else
+            msg="health: HTTP $code, ok=$hok${reasons:+, reasons: $reasons}"
+            if [ "$TARGET" = production ] && [ "$PRODUCTION_LIVE" != true ] && [ "$SIMULATE" != true ]; then
+              note "pre-launch (OPS_PRODUCTION_LIVE is not 'true'), not an incident: $msg"
+            else
+              fail health "$msg"
+            fi
+          fi
+
+          # 4. Supabase auth health (needs ?apikey=, which free monitors can also use).
+          if [ "$TARGET" = production ]; then
+            SBURL="${OPS_WATCH_PRODUCTION_SUPABASE:-https://ibuoklisbfeomrtjedui.supabase.co}"
+            KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' assets/js/auth.js | head -1 || true)
+          else
+            get "$BASE/api/habits/env" "$RUNNER_TEMP/env.js" "${EXTRA[@]}" > /dev/null
+            sed -e 's/^window\.BM_HABITS_ENV = //' -e 's/;[[:space:]]*$//' "$RUNNER_TEMP/env.js" > "$RUNNER_TEMP/env.json" 2>/dev/null || true
+            SBURL=$(jq -r '.supabaseUrl // empty' "$RUNNER_TEMP/env.json" 2>/dev/null || true)
+            KEY=$(jq -r '.supabaseKey // empty' "$RUNNER_TEMP/env.json" 2>/dev/null || true)
+          fi
+          if [ -z "$SBURL" ] || [ -z "$KEY" ]; then
+            fail supabase "supabase: could not read the project URL and publishable key"
+          else
+            code=$(get "${SBURL%/}/auth/v1/health?apikey=$KEY" "$RUNNER_TEMP/sb.json")
+            if [ "$code" = 200 ]; then note "ok   supabase auth health $code"; else fail supabase "supabase auth health: HTTP $code (expected 200)"; fi
+          fi
+
+          {
+            echo "### ops-watch: $TARGET"; echo; cat "$REPORT"; echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ ${#FAILED[@]} -gt 0 ]; then
+            echo "status=fail" >> "$GITHUB_OUTPUT"
+            echo "checks=$(IFS=,; echo "${FAILED[*]}")" >> "$GITHUB_OUTPUT"
+          else
+            echo "status=ok" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open, update or close the ${{ matrix.target }} incident
+        if: steps.probe.outputs.status == 'ok' || steps.probe.outputs.status == 'fail'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ matrix.target }}
+          STATUS: ${{ steps.probe.outputs.status }}
+          CHECKS: ${{ steps.probe.outputs.checks }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create incident --color B60205 --description "ops-watch: a live check is failing (see docs/ops.md, arrives with the members launch)" --force > /dev/null
+          gh label create "$TARGET" --color 0E8A16 --description "ops-watch target" --force > /dev/null
+          num=$(gh issue list --label incident --label "$TARGET" --state open --json number --jq '.[0].number // empty')
+          MARK="<!-- ops-watch checks: $CHECKS -->"
+          BODY="$RUNNER_TEMP/body.md"
+          { echo "$MARK"; echo "ops-watch run: $RUN_URL"; echo; cat "$RUNNER_TEMP/report.md"; echo; echo "First steps for each check: docs/ops.md (arrives with the members launch)."; } > "$BODY"
+          if [ "$STATUS" = fail ]; then
+            if [ -z "$num" ]; then
+              gh issue create --title "Bodymath $TARGET incident: $CHECKS" --label incident --label "$TARGET" --body-file "$BODY"
+            else
+              # Only the issue body and comments by github-actions count: a visitor's comment cannot forge a marker.
+              last=$(gh issue view "$num" --json body,comments --jq '[.body] + [.comments[] | select(.author.login | test("^github-actions")) | .body] | map(select(test("<!-- ops-watch checks: "))) | last // ""')
+              if printf '%s' "$last" | grep -qF "$MARK"; then echo "issue #$num is open and the failing checks are unchanged ($CHECKS)"
+              else gh issue comment "$num" --body-file "$BODY"; fi
+            fi
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "recovered: every $TARGET check passed in $RUN_URL"
+            gh issue close "$num"
+          else
+            echo "all $TARGET checks passed; no open incident"
+          fi
+
+  digest:
+    if: github.event.schedule == '37 14 * * *' || inputs.digest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the health detail
+        env:
+          OPS_HEALTH_SECRET: ${{ secrets.OPS_HEALTH_SECRET }}
+          OPS_STAGING_HEALTH_SECRET: ${{ secrets.OPS_STAGING_HEALTH_SECRET }}
+          OPS_STAGING_URL: ${{ secrets.OPS_STAGING_URL }}
+          VERCEL_BYPASS_SECRET: ${{ secrets.VERCEL_BYPASS_SECRET }}
+        run: |
+          set -uo pipefail
+          fetch() {  # fetch <name> <base> <secret> [curl args...]
+            local name="$1" base="$2" secret="$3"; shift 3
+            if [ -z "$secret" ]; then echo '{"_note":"no health secret set"}' > "$RUNNER_TEMP/$name.json"; return; fi
+            # curl's errors name the host: they go to a file, never to the public log.
+            curl -sS -o "$RUNNER_TEMP/$name.json" --max-time 20 --retry 2 -H "Authorization: Bearer $secret" "$@" "${base%/}/api/health" 2>>"$RUNNER_TEMP/curl.err" || echo '{"_note":"request failed"}' > "$RUNNER_TEMP/$name.json"
+          }
+          fetch production https://www.bodymath.io "$OPS_HEALTH_SECRET"
+          if [ -n "$OPS_STAGING_URL" ]; then
+            base="$OPS_STAGING_URL"; case "$base" in http://*|https://*) ;; *) base="https://$base" ;; esac
+            if [ -n "$VERCEL_BYPASS_SECRET" ]; then fetch staging "$base" "$OPS_STAGING_HEALTH_SECRET" -H "x-vercel-protection-bypass: $VERCEL_BYPASS_SECRET"
+            else fetch staging "$base" "$OPS_STAGING_HEALTH_SECRET"; fi
+          fi
+
+      - name: Write the digest
+        id: digest
+        env:
+          PRODUCTION_LIVE: ${{ vars.OPS_PRODUCTION_LIVE == 'true' && 'true' || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node - <<'EOF'
+          // Renders numbers, reason codes, alert keys and the (already scrubbed) top error fingerprints. Any string
+          // containing '@' is dropped, and no key, secret or URL other than the site's own is printed.
+          const fs = require("fs"), dir = process.env.RUNNER_TEMP;
+          const safe = (v) => typeof v === "string" ? (v.includes("@") ? "[dropped]" : v.replace(/\s+/g, " ").slice(0, 120)) : v;
+          const fmt = (v) => v === null || v === undefined ? "n/a" : typeof v === "object" ? "`" + JSON.stringify(v, (k, x) => safe(x)).slice(0, 300) + "`" : String(safe(v));
+          // Visitor-controlled text (error messages and paths, CSP directive keys) goes in one inert code span: no
+          // backtick or pipe (which would end the span or the table cell), no line break, at most 200 characters.
+          const code = (v) => v === null || v === undefined ? "n/a" : "`" + String(safe(v)).replace(/[\r\n]+/g, " ").replace(/[`|]/g, "'").slice(0, 200) + "`";
+          // The keys public.ops_health() returns through /api/health (tests/ops/fixtures/ops-health.json, arriving
+          // with the members launch, is a real one).
+          const KNOWN = ["environment", "reasons", "scheduler_age_s", "dispatch_backlog", "failed_sends_1h", "net_http_errors_1h",
+            "client_errors_1h", "client_errors_hourly_median_7d", "csp_reports_24h", "signups_24h", "db_size", "storage_bytes", "storage_pct",
+            "dispatch_job_active", "ops_check_job", "habits_cleanup_job"];
+          const SKIP = new Set(["ok", "open_alerts", "top_errors", "csp_by_directive", "habits", "projectRef"]);
+          const out = [`Ops digest, ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Run: ${process.env.RUN_URL}`, ""];
+          let hasData = false;
+          for (const name of ["production", "staging"]) {
+            const f = `${dir}/${name}.json`;
+            if (!fs.existsSync(f)) continue;
+            out.push(`### ${name}`, "");
+            let d; try { d = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { d = { _note: "no JSON (endpoint missing or down)" }; }
+            if (d && d._note) { out.push(`- ${d._note}` + (name === "production" && process.env.PRODUCTION_LIVE !== "true" ? " (pre-launch: expected)" : ""), ""); continue; }
+            if (!d || typeof d !== "object" || Array.isArray(d) || !("ok" in d)) { out.push("- no health detail (pre-launch or the endpoint is down)", ""); continue; }
+            if (Object.keys(d).length === 1) { out.push(`- ok: ${fmt(d.ok)}`, "- only {ok} returned: the bearer was not accepted (or the health secret is not set)", ""); continue; }
+            hasData = true;
+            out.push(`- ok: ${d.ok}`);
+            for (const k of KNOWN) if (k in d) out.push(`- ${k}: ${fmt(d[k])}`);
+            for (const [k, v] of Object.entries(d)) if (!KNOWN.includes(k) && !SKIP.has(k) && (v === null || typeof v !== "object")) out.push(`- ${k}: ${fmt(v)}`);
+            const alerts = Array.isArray(d.open_alerts) ? d.open_alerts : [];
+            out.push(`- open alerts: ${alerts.length ? alerts.map((a) => fmt(a && (a.key || a))).join(", ") : "none"}`);
+            const top = Array.isArray(d.top_errors) ? d.top_errors.slice(0, 5) : [];
+            if (top.length) {
+              out.push("", "Top errors (last 24 h):", "", "| count | kind | message | path |", "|---|---|---|---|");
+              for (const e of top) out.push(`| ${fmt(e.count)} | ${fmt(e.kind)} | ${code(e.message)} | ${code(e.path)} |`);
+            }
+            const csp = d.csp_by_directive && typeof d.csp_by_directive === "object" ? Object.entries(d.csp_by_directive) : [];
+            out.push("", "CSP reports by directive and origin (last 24 h): " + (csp.length ? csp.map(([m, n]) => `${code(m)} ${fmt(n)}`).join("; ") : "none"));
+            if (d.habits && typeof d.habits === "object") {
+              const h = Object.entries(d.habits).filter(([, v]) => v === null || typeof v !== "object" || Array.isArray(v));
+              out.push("", "Habits: " + (h.length ? h.map(([k, v]) => `${k} ${fmt(v)}`).join("; ") : "n/a"));
+            }
+            out.push("");
+          }
+          if (!hasData) out.splice(2, 0, "No target returned health detail beyond {ok}, so there are no numbers to report (each target's reason is below). The daily run posts nothing in this state; this comment exists because the digest was asked for by hand.", "");
+          out.push("Alert meanings and first steps: docs/ops.md (arrives with the members launch).");
+          fs.writeFileSync(`${dir}/digest.md`, out.join("\n") + "\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `has_data=${hasData}\n`);
+          console.log(out.join("\n"));
+          EOF
+          cat "$RUNNER_TEMP/digest.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post it on the pinned 'Ops digest' issue
+        if: steps.digest.outputs.has_data == 'true' || inputs.digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh label create ops-digest --color 1D76DB --description "ops-watch daily digest" --force > /dev/null
+          num=$(gh issue list --label ops-digest --state open --json number --jq '.[0].number // empty')
+          if [ -z "$num" ]; then
+            url=$(gh issue create --title "Ops digest" --label ops-digest --body "The ops-watch workflow posts a daily digest here (14:37 UTC) whenever there is health detail to report. See docs/ops.md (arrives with the members launch).")
+            num="${url##*/}"
+            gh issue pin "$num" || echo "could not pin issue #$num; pin it by hand"
+          fi
+          gh issue comment "$num" --body-file "$RUNNER_TEMP/digest.md"
+
+  smoke:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: ops-watch-smoke
+      cancel-in-progress: false
+    steps:
+      - name: Wait for the Vercel production deployment
+        id: vercel
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Vercel reports each commit's deployment as a commit status with the context 'Vercel'. Poll it every 20 s
+          # for at most 15 minutes. Failure, error or no answer ends this step neutral: the smoke is skipped, with a
+          # note in the run summary, and no incident opens. OPS_WATCH_POLL_INTERVAL_S and OPS_WATCH_POLL_MAX_S are
+          # never set here: they let tests/ops/watch.test.js (arrives with the members launch) run this quickly.
+          set -uo pipefail
+          interval="${OPS_WATCH_POLL_INTERVAL_S:-20}"; deadline=$((SECONDS + ${OPS_WATCH_POLL_MAX_S:-900}))
+          skip() { echo "ready=false" >> "$GITHUB_OUTPUT"; echo "Live smoke skipped: $1 (no incident)." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          while :; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '[.statuses[] | select(.context == "Vercel")][0].state // "missing"' 2>/dev/null || echo unknown)
+            echo "Vercel status for $GITHUB_SHA: $state"
+            case "$state" in
+              success) echo "ready=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              failure|error) skip "the Vercel deployment of $GITHUB_SHA reported '$state'" ;;
+            esac
+            if [ "$SECONDS" -ge "$deadline" ]; then skip "the Vercel deployment of $GITHUB_SHA was not ready within the wait (last status: $state)"; fi
+            sleep "$interval"
+          done
+      - uses: actions/checkout@v4
+        if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
+      - name: Install Chromium for Playwright
+        if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Live smoke
+        id: smoke
+        if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
+        env:
+          PRODUCTION_LIVE: ${{ vars.OPS_PRODUCTION_LIVE == 'true' && 'true' || '' }}
+          LIVE_EXPECT_HEADERS: ${{ vars.LIVE_EXPECT_HEADERS }}
+          LIVE_EXPECT_HOTFIX: ${{ vars.LIVE_EXPECT_HOTFIX }}
+        run: |
+          # Without LIVE_LAUNCHED the smoke reads pre- or post-launch mode from the live site itself.
+          if [ "$PRODUCTION_LIVE" = true ]; then export LIVE_LAUNCHED=1; fi
+          node tests/live-smoke.browser.js
+      - name: Open or close the smoke incident
+        if: always() && (steps.smoke.outcome == 'success' || steps.smoke.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.smoke.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create incident --color B60205 --description "ops-watch: a live check is failing (see docs/ops.md, arrives with the members launch)" --force > /dev/null
+          gh label create smoke --color FBCA04 --description "ops-watch live smoke" --force > /dev/null
+          num=$(gh issue list --label incident --label smoke --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = failure ]; then
+            if [ -z "$num" ]; then gh issue create --title "Bodymath production incident: live smoke" --label incident --label smoke --body "The live smoke suite failed: $RUN_URL (its log names each failing check). See docs/ops.md (arrives with the members launch)."
+            else gh issue comment "$num" --body "Live smoke failed again: $RUN_URL"; fi
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "recovered: the live smoke suite passed in $RUN_URL"
+            gh issue close "$num"
+          fi

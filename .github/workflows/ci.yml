@@ -1,11 +1,14 @@
 name: CI
 
 # The one workflow that runs the test suites. Each job runs a script in tests/ci/, so the same steps can be run
-# locally (see README, "Running the tests"). main-checks is the gate: it fails if any other job failed or was
-# cancelled.
+# locally (see README, "Running the tests"). The last job is the gate: it fails if any other job failed or was
+# cancelled. Only a pull_request run into main reports it as 'main-checks', the check the main ruleset requires;
+# every other run reports it under another name (see the job). tests/ci/one-ci.test.js locks both.
 
 on:
   pull_request:
+    # labeled: adding a label starts a run, so labelling a PR 'launch' runs behind-main without waiting for a push.
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main, 'claude/**']
   workflow_dispatch:
@@ -151,7 +154,11 @@ jobs:
           fi
 
   main-checks:
-    name: main-checks
+    # The required check 'main-checks' comes only from a pull_request run into main, which always runs behind-main.
+    # A push or manual run on the same commit reports 'main-checks (push)' or 'main-checks (workflow_dispatch)', and
+    # a pull request into another branch 'main-checks (into <branch>)', so none of them can stand in for a red
+    # pull_request run.
+    name: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && 'main-checks' || github.event_name == 'pull_request' && format('main-checks (into {0})', github.base_ref) || format('main-checks ({0})', github.event_name) }}
     if: always()
     needs: [static-unit, db, browser, behind-main]
     runs-on: ubuntu-24.04

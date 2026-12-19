@@ -361,10 +361,42 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     const out = await member(b, { signedIn: false }); await out.page.goto(out.BASE + "/profile/"); await sleep(2200);
     ok(!(await out.page.locator(".mb-tabs").count()) && /Sign in|Continue with Google/i.test(await out.page.textContent("#profile")), "signed out: sign-in, no member tabs");
     await out.ctx.close();
-    const three = await member(b, { seed: "established" }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
+    const three = await member(b, { seed: "established", mode: "testers", tester: false }); await three.page.goto(three.BASE + "/habits/"); await sleep(2400);
     const t3 = await three.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
-    ok(/No access/.test(await three.page.textContent("#habits")) && !/Habits/.test(t3), "signed in, not on the Habits list: /habits/ says No access; tabs " + (t3 || "none"));
+    ok(/No access/.test(await three.page.textContent("#habits")) && /Habits isn.t on for this account yet\. It.s open to a small group of testers right now\./.test(await three.page.textContent("#habits")) && !/Habits/.test(t3),
+      "mode testers, signed in, not on the testers list: /habits/ says No access with the testers line; tabs " + (t3 || "none"));
     await three.ctx.close();
+  }
+  {
+    // f2) the kill switch (H7): habit_config.mode flipped from everyone to off. A yes is remembered in the tab for at most
+    // 5 minutes ({ok, at}), a no never: any page load more than 5 minutes later, or in a new tab, shows no Habits tab
+    const tabsOf = async (p) => p.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
+    const m = await member(b, { seed: "established", mode: "everyone" }); const p = m.page;
+    const key = "bm.habitsOk." + m.sb.uid;
+    const t0 = Date.now();
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const cached = await p.evaluate((k) => sessionStorage.getItem(k), key);
+    let c = null; try { c = JSON.parse(cached); } catch (e) {}
+    ok(/Habits/.test(await tabsOf(p)) && c && c.ok === true && Math.abs(c.at - t0) < 60000 && Object.keys(c).sort().join() === "at,ok", "mode everyone: the Habits tab, and the yes is remembered as {ok, at} " + cached);
+    m.setMode("off");
+    await m.ctx.clock.setSystemTime(t0 + 60 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode off, the same tab 60 s later: the tab may still show (the remembered yes is under 5 minutes old)");
+    await m.ctx.clock.setSystemTime(t0 + 301 * 1000);
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    const t301 = await tabsOf(p);
+    ok(!/Habits/.test(t301) && t301.length > 0 && await p.evaluate((k) => sessionStorage.getItem(k), key) === null, "mode off, the same tab 301 s later: no Habits tab, and the no isn't remembered (tabs " + t301 + ")");
+    await p.goto(m.BASE + "/habits/"); await sleep(2400);
+    ok(/Habits isn.t available right now\./.test(await p.textContent("#habits")) && !(await p.$(".mb-hbday")), "/habits/ on its next load: 'Habits isn’t available right now.'");
+    m.setMode("everyone");
+    await p.goto(m.BASE + "/profile/"); await sleep(2400);
+    ok(/Habits/.test(await tabsOf(p)), "mode back to everyone: the very next page load shows the tab again (a no was never cached)");
+    await m.ctx.close();
+    const fresh = await member(b, { seed: "established", mode: "off" });
+    await fresh.page.goto(fresh.BASE + "/profile/"); await sleep(2400);
+    const tf = await tabsOf(fresh.page);
+    ok(!/Habits/.test(tf) && tf.length > 0, "mode off, a new tab: no Habits tab (tabs " + tf + ")");
+    await fresh.ctx.close();
   }
   {
     // g) Habits for an existing tester: today first, instant check-off that moves into Done once, Undo, progress grid first
@@ -470,6 +502,323 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, "delete at the cap: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+  }
+
+  console.log("11. Account deletion (one flow for Settings and the invite card), signing out, and Download my data");
+  {
+    // the contact address in the copy: the one members.js falls back to when the legal module isn't on the page
+    const MAIL = (require("fs").readFileSync(require("path").join(__dirname, "../assets/js/members.js"), "utf8").match(/CONTACT_EMAIL\) \|\| "([^"]+)"/) || [])[1];
+    const COPY = {
+      nothing: "Couldn't delete your account just now. Nothing was removed. Try again, or email " + MAIL + ".",
+      somePhotos: "Some of your photos were removed, but your account wasn't deleted. Try again, or email " + MAIL + ".",
+      photosOnly: "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + MAIL + ".",
+      signIn: "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + MAIL + ".",
+      offline: "You're offline. Check your connection and try again.",
+    };
+    ok(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(MAIL || ""), "the deletion copy has a contact address");
+    const tokenKeys = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.*-auth-token/.test(k)));
+    const reports = (p) => p.evaluate(() => window.__rep || []);
+    // what the page itself sends to Supabase (the endpoint's own calls never pass through the browser)
+    const pageCalls = (p) => { const out = []; p.on("request", (r) => { const u = new URL(r.url()); if (/supabase\.co$/.test(u.hostname)) out.push(r.method() + " " + u.pathname); }); return out; };
+    const report = (ctx) => ctx.addInitScript(() => { window.__rep = []; window.BMReport = (n, d) => window.__rep.push([n, d]); });
+    async function openSheet(p, from) {
+      if (from === "settings") { await p.goto(BASE + "/profile/?view=settings"); await sleep(2400); await p.click("[data-act=delete]"); }
+      else { await p.click("[data-act=acct-delete]"); }
+      await p.waitForSelector("dialog.mb-sheet[open] #pf-confirm", { timeout: 6000 }); await sleep(500);
+    }
+    async function confirm(p) {
+      const yes = p.locator("dialog.mb-sheet[open] [data-act=acct-yes]");
+      const before = await yes.isDisabled();
+      await p.fill("dialog.mb-sheet[open] #pf-confirm", "delete");
+      return { before, after: await yes.isDisabled() };
+    }
+    async function tryOnce(p) {
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(900);
+      return { text: ((await p.textContent("dialog.mb-sheet[open] .mb-err").catch(() => "")) || "").trim(), shown: await p.locator("dialog.mb-sheet[open] .mb-err").isVisible().catch(() => false),
+        enabled: await p.locator("dialog.mb-sheet[open] [data-act=acct-yes]").isEnabled().catch(() => false), label: ((await p.textContent("dialog.mb-sheet[open] [data-act=acct-yes]").catch(() => "")) || "").trim() };
+    }
+
+    // a) Settings, an existing tester on the test site: the sheet says exactly what goes, from the one builder
+    {
+      const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page;
+      await openSheet(p, "settings");
+      const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+      const built = await p.evaluate(() => BMMembers.deleteWarning(BMAuth).then((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; }));
+      ok(body === built + " Download your data first.", "Settings: the delete sheet is deleteWarning(A) + 'Download your data first.' (" + body + ")");
+      ok(body === "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, habits, check-ins and XP and your name and character. It can\u2019t be undone. Download your data first.",
+        "Settings: test site + Habits tester: the list names photos, measurements, and habits, check-ins and XP, in order");
+      ok(await p.getAttribute("dialog.mb-sheet[open] .pf-zap a.mb-link", "href") === "/profile/?view=privacy", "Settings: 'Download your data first' goes to Privacy & support");
+      const c = await confirm(p);
+      ok(c.before && !c.after, "the Delete button wakes only once DELETE is typed (case-insensitive)");
+      ok(!m.errors.length, "Settings sheet: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      const m = await member(b, { seed: "established", noHabits: true, reduced: true }); const p = m.page;
+      await openSheet(p, "settings");
+      const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+      ok(!/habits/i.test(body) && /progress photos/.test(body), "Settings, no Habits for this account: the list leaves Habits out (" + body.slice(64, 170) + ")");
+      await m.ctx.close();
+    }
+    {
+      // habit_me never answers: after 2 s the warning is ready anyway, and lists Habits (never leaves anything out)
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.route("**/rest/v1/rpc/habit_me", () => {});   // the request never gets an answer
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(1500);
+      const t0 = Date.now(); const html = await p.evaluate(() => BMMembers.deleteWarning(BMAuth)); const took = Date.now() - t0;
+      ok(/habits, check-ins and XP/.test(html) && took >= 1500 && took < 3500, "deleteWarning: no Habits answer within 2 s lists Habits anyway (" + took + " ms)");
+      await m.ctx.close();
+    }
+
+    // b) every failure says what is true, re-enables the button and reports the stage; trying again finishes the job
+    {
+      const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = pageCalls(p);
+      await report(m.ctx);
+      // a Habits tester with check-ins and XP (habit_xp_rewards included), so "every row is gone" covers those tables
+      (m.db.habits = m.db.habits || []).push({ id: "hdel1", user_id: m.sb.uid, name: "Walk", kind: "binary", cadence: "daily", archived_at: null });
+      (m.db.habit_entries = m.db.habit_entries || []).push({ habit_id: "hdel1", user_id: m.sb.uid, local_date: "2026-12-01", value: 1, skipped: false, version: 1 });
+      (m.db.habit_xp_rewards = m.db.habit_xp_rewards || []).push({ user_id: m.sb.uid, kind: "weight", period: "2026-12-01", local_date: "2026-12-01", base: 10, xp: 10, policy: 1 });
+      (m.db.habit_xp_awards = m.db.habit_xp_awards || []).push({ user_id: m.sb.uid, habit_id: "hdel1", local_date: "2026-12-01", xp: 35, policy: 1 });
+      ok(["habits", "habit_entries", "habit_xp_rewards", "habit_xp_awards"].every((t) => (m.db[t] || []).some((r) => r.user_id === m.sb.uid)), "deletion fixture: the account has habits, check-ins and XP rows");
+      await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
+        localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
+      await openSheet(p, "settings"); await confirm(p);
+      const steps = [
+        [{ status: 502, body: { error: "wipe_failed", removed: 0 } }, COPY.nothing, "wipe_failed, nothing removed"],
+        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.nothing, "delete_failed, nothing removed"],
+        [{ abort: true }, COPY.offline, "no answer (offline)"],
+        [{ status: 502, body: { error: "wipe_failed", removed: 3 } }, COPY.somePhotos, "wipe_failed after removing 3 files"],
+        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.photosOnly, "delete_failed, with 3 files removed by the try before"],
+        [{ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, COPY.signIn, "auth_delete_failed"],
+      ];
+      for (const [answer, want, what] of steps) {
+        m.api.plan.push(answer);
+        const r = await tryOnce(p);
+        ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account", what + ": '" + r.text + "', the button is back");
+      }
+      const rep = await reports(p);
+      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:network:0", "account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:auth_delete_failed:502"]),
+        "every failure calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(m.db.weight_log.length > 0 && !m.sb.deleted.has(m.sb.uid) && (await tokenKeys(p)).length === 1, "after the failures nothing local or remote was cleared (still signed in, rows still there)");
+      // the real endpoint now: the account and its rows go, the page lands on the home page with the toast
+      const before = m.api.log.length;
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+      await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+      const sent = m.api.log.slice(before);
+      ok(new URL(p.url()).pathname === "/" && sent.length === 1 && sent[0].path === "/api/account/delete" && sent[0].status === 200 && /^Bearer ey/.test(sent[0].auth || ""), "trying again: one POST /api/account/delete with the session's token, 200, then the home page");
+      ok(!m.log.some((x) => /\/storage\/v1\//.test(x.path)), "Photos off on the server (PHOTOS_LIVE unset): the deletion never touched Storage");
+      const leftIn = Object.keys(m.db).filter((t) => Array.isArray(m.db[t]) && m.db[t].some((r) => r.user_id === m.sb.uid));
+      ok(m.sb.deleted.has(m.sb.uid) && !leftIn.length, "the account and every row of it are gone, in every table (left: " + (leftIn.join(", ") || "none") + ")");
+      ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")), "the home page says 'Your account and all your data were deleted.'");
+      const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage), q: localStorage.getItem("bm.saveQueue") }));
+      ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.unblockAt\.|^bm\.resume$|^bm\.pendingDelete$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "nothing of the account is left in this browser (" + left.keys.join(",") + " | " + left.ss.join(",") + ")");
+      ok(left.q === null || JSON.parse(left.q).every((x) => x.owner !== m.sb.uid), "unsent saves of the account are gone (" + left.q + ")");
+      ok(!calls.some((c) => /delete_my_account|\/storage\/v1\/|admin\/users/.test(c)), "the page itself never calls delete_my_account, Storage or the admin API (" + calls.filter((c) => /rpc|storage|admin/.test(c)).join(", ") + ")");
+      ok(!m.errors.length, "deletion with failures: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // after "couldn't finish closing your sign-in" the account is already gone: the next try's 401 means done
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } });
+      const r = await tryOnce(p);
+      ok(r.text === COPY.signIn, "auth_delete_failed: the sign-in copy");
+      m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(700);
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0, "the try after it answers 401: treated as finished, signed out, home page");
+      await m.ctx.close();
+    }
+    {
+      // a plain 401 without the earlier sign-in failure is a failure (nothing removed), not a success
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
+      const r = await tryOnce(p);
+      ok(r.text === COPY.nothing && new URL(p.url()).pathname === "/profile/" && (await tokenKeys(p)).length === 1, "401 on a first try: 'Nothing was removed', still here and signed in");
+      await m.ctx.close();
+    }
+
+    // c) the invite card (signed in, not in the beta): it can delete the account too, with the same flow
+    {
+      const m = await member(b, { seed: "established", member: false, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      const btn = p.locator(".mb-invite [data-act=acct-delete]");
+      const box = await btn.boundingBox().catch(() => null);
+      ok((await btn.count()) === 1 && (await btn.textContent()).trim() === "Delete my account and data" && box && box.height >= 48, "invite card: 'Delete my account and data', " + (box ? Math.round(box.height) : 0) + "px tall");
+      await openSheet(p, "invite");
+      const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
+      ok(/^This permanently deletes your account and everything in it: /.test(body) && !/Download your data first/.test(body), "invite card: the same warning, without the download link (" + body.slice(0, 80) + "...)");
+      await confirm(p);
+      const before = m.api.log.length;
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(800);
+      ok(m.api.log.length - before === 1 && m.api.log[before].status === 200 && m.sb.deleted.has(m.sb.uid) && !m.db.weight_log.some((r) => r.user_id === m.sb.uid), "invite card: one POST /api/account/delete removes the account and its rows");
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0, "invite card: signed out, on the home page");
+      ok(!m.errors.length, "invite card deletion: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      const m = await member(b, { seed: "established", memberDown: true, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/"); await sleep(2400);
+      ok(/couldn.t check your account/i.test(await p.textContent("body")) && (await p.locator("[data-act=acct-delete]").count()) === 0, "the 'couldn't check your account' card has no delete button");
+      await m.ctx.close();
+    }
+
+    // d) signing out: hooks first (any may cancel), this device only, then nothing of the account stays in this browser
+    {
+      const m = await member(b, { seed: "established", tester: true, reduced: true }); const p = m.page; const calls = [];
+      p.on("request", (r) => { if (/\/auth\/v1\/logout/.test(r.url())) calls.push(r.url()); });
+      await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); sessionStorage.setItem("bm.habitsOk." + u, "1");
+        localStorage.setItem("bm.weighins", JSON.stringify([{ date: "2026-01-01", weight: 180, unit: "lb" }])); localStorage.setItem("bm.weightSettings", "{}"); localStorage.setItem("bm.resume", "{}"); } }, m.sb.uid);
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.evaluate(() => { window.__order = []; window.BMHabitsBeforeSignOut = () => { __order.push("habits"); };
+        BMAuth.beforeSignOut(() => { __order.push("one"); }); BMAuth.beforeSignOut(() => { __order.push("two"); return { cancel: true }; }); BMAuth.beforeSignOut(() => { __order.push("three"); }); });
+      await p.click(".mb-btn[data-act=out]"); await sleep(1000);
+      const o1 = await p.evaluate(() => __order.slice());
+      ok(o1.join(",") === "habits,one,two" && calls.length === 0 && (await tokenKeys(p)).length === 1 && await p.locator(".mb-btn[data-act=out]").isEnabled() && new URL(p.url()).pathname === "/profile/",
+        "a before-sign-out hook that cancels: hooks ran in order (" + o1.join(",") + "), still signed in, no sign-out request, the button is back");
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.evaluate(() => { window.__order = []; window.BMHabitsBeforeSignOut = () => { __order.push("habits"); }; BMAuth.beforeSignOut(() => { __order.push("one"); }); });
+      await p.click(".mb-btn[data-act=out]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(800);
+      ok(calls.length === 1 && /scope=local/.test(calls[0]), "Sign out: one sign-out request for this device only (" + (calls[0] || "none").replace(/^.*\/auth/, "/auth") + ")");
+      const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage) }));
+      ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits|^bm\.resume$/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)), "after sign-out: no session, Habits keys or resume note left (" + left.keys.join(",") + ")");
+      ok(left.keys.includes("bm.weighins") && left.keys.includes("bm.weightSettings"), "after sign-out: this device's own weigh-ins and weight settings stay");
+      ok(!m.errors.length, "sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // Supabase can't be reached at sign-out: this browser still forgets the session
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      await p.route("**/auth/v1/logout**", (r) => r.abort("internetdisconnected"));
+      const r = await p.evaluate(() => BMAuth.signOut());
+      ok(r && r.ok === true && (await tokenKeys(p)).length === 0, "sign-out with no connection: the session is removed from this browser anyway " + JSON.stringify(r));
+      await m.ctx.close();
+    }
+    {
+      // the Habits page's own Sign out (its "No access" screen) goes through the same sign-out: nothing of Habits stays
+      // (testers mode, and this account is not a tester, so /habits/ shows the No access screen)
+      const m = await member(b, { seed: "established", reduced: true, mode: "testers", tester: false }); const p = m.page;
+      await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habits.lv." + u, "x");
+        sessionStorage.setItem("bm.habitsOk." + u, "0"); localStorage.setItem("bm.weighins", "[]"); } }, m.sb.uid);
+      await p.goto(m.BASE + "/habits/"); await sleep(3000);
+      await p.click("[data-act=signout]"); await sleep(2500);
+      const left = await p.evaluate(() => ({ keys: Object.keys(localStorage), ss: Object.keys(sessionStorage) }));
+      ok(!left.keys.some((k) => /^sb-.*-auth-token|^bm\.habits/.test(k)) && !left.ss.some((k) => /^bm\.habitsOk\./.test(k)) && left.keys.includes("bm.weighins"),
+        "Habits page Sign out: no session or Habits keys left, this device's weigh-ins stay (" + left.keys.join(",") + " | " + left.ss.join(",") + ")");
+      ok(!m.errors.length, "Habits sign-out: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+
+    // e) Download my data: every row of every table, past 1,000 per table, as one JSON file
+    {
+      const many = () => { const s = SEEDS.established(); s.saved_results = []; for (let i = 0; i < 1500; i++) s.saved_results.push(Object.assign(R.tdee(i % 300), { id: "r-" + String(i).padStart(5, "0"), calculated_at: new Date(Date.now() - i * 3600000).toISOString() }));
+        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() }); return s; };
+      const m = await member(b, { seed: many, tester: true, maxRows: 1000, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const row = p.locator("[data-act=export]"); const box = await row.boundingBox().catch(() => null);
+      ok((await row.textContent()).trim() === "Download my data" && box && box.height >= 48, "Privacy & support: 'Download my data', " + (box ? Math.round(box.height) : 0) + "px tall");
+      const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), row.click()]);
+      const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
+      ok(dl && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), "the file is bodymath-data-<date>.json (" + (dl && dl.suggestedFilename()) + ")");
+      ok((file.saved_results || []).length === 1500 && new Set(file.saved_results.map((x) => x.id)).size === 1500, "all 1,500 saved results are in it (" + (file.saved_results || []).length + ")");
+      ok((file.weight_log || []).length === 1200 && file.weight_log.some((w) => w.note === "after holiday" && w.tags[0] === "travel"), "all 1,200 weigh-ins, with notes and tags (" + (file.weight_log || []).length + ")");
+      ok(file.format === "bodymath-export-1" && file.profile && file.profile.user_id === m.sb.uid && file.account && file.account.email === "member@example.com", "it has the profile and the account (email)");
+      ok(Array.isArray(file.body_measurements) && Array.isArray(file.progress_photos) && Array.isArray(file.habits) && Array.isArray(file.habit_entries), "with Photos and Habits on: measurements, photo details, habits and check-ins are in it");
+      const reads = m.log.filter((x) => x.m === "GET" && (x.path === "/rest/v1/saved_results" || x.path === "/rest/v1/weight_log") && /limit=1000/.test(x.q));
+      ok(reads.length >= 4, "read in pages of 1,000 (" + reads.length + " page reads)");
+      ok((await p.textContent("#pf-export-status")).trim() === "Your data is downloading.", "the status line says 'Your data is downloading.'");
+      ok(!JSON.stringify(file).includes("sb_publishable") && !JSON.stringify(file).includes("access_token"), "no keys or tokens in the file");
+      ok(!m.errors.length, "export: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // a read fails (a 500: supabase-js itself retries a 503): an error line, a report, and the next try works
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; await report(m.ctx);
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      m.setFail({ "weight_log:GET": { fail: 1, status: 500 } });
+      await p.click("[data-act=export]"); await sleep(1500);
+      const err = await p.locator("#pf-export-err").isVisible() ? (await p.textContent("#pf-export-err")).trim() : "";
+      ok(err === "Couldn't prepare your data. Check your connection and try again." && (await reports(p)).some((x) => x[0] === "export"), "export fails: '" + err + "', reported");
+      const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }).catch(() => null), p.click("[data-act=export]")]);
+      ok(!!dl && !(await p.locator("#pf-export-err").isVisible()), "export: the next try downloads, the error line goes");
+      await m.ctx.close();
+    }
+    {
+      // in-app browsers (Instagram): no download link they would block; the file opens in a tab, and the page says how to save it
+      const m = await member(b, { seed: "established", reduced: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0" }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const popup = m.ctx.waitForEvent("page", { timeout: 6000 }).catch(() => null);
+      let downloaded = false; p.on("download", () => { downloaded = true; });
+      await p.click("[data-act=export]"); const tab = await popup; await sleep(800);
+      ok((await p.textContent("#pf-export-status")).trim() === "Open this page in Safari or Chrome to download your data." && !downloaded && !!tab, "Instagram's browser: the file opens in a tab, the page says to open it in Safari or Chrome");
+      ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // a keyboard works it like any button: Space as well as Enter, and the address doesn't change
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const tag = await p.evaluate(() => { const r = document.querySelector("[data-act=export]"); return r ? r.tagName + ":" + (r.getAttribute("role") || "") : ""; });
+      await p.focus("[data-act=export]");
+      const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }).catch(() => null), p.keyboard.press(" ")]);
+      ok(tag === "BUTTON:" && !!dl && !/#/.test(p.url()), "'Download my data' is a real button: Space downloads, the address stays (" + tag + ", " + p.url().replace(m.BASE, "") + ")");
+      await m.ctx.close();
+    }
+    {
+      // every Habits and XP table the account can read is in the file: settings, schedule changes, paused weeks and the
+      // weekly bonuses too. An account outside the Habits mode has no Habits or XP rows at all (H7: the XP reward
+      // triggers store nothing for it, and every habit_* table answers only inside the mode)
+      const seed = () => ({ profiles: [], saved_results: [], weight_log: [],
+        habits: [{ id: "h1", user_id: "U", name: "Walk" }], habit_revisions: [{ habit_id: "h1", user_id: "U", effective_from: "2026-01-01", target: 1 }],
+        habit_entries: [{ habit_id: "h1", user_id: "U", local_date: "2026-12-01", value: 1 }],
+        habit_settings: [{ user_id: "U", time_zone: "Europe/London" }], habit_week_pauses: [{ habit_id: "h1", user_id: "U", week_start: "2026-11-30" }],
+        habit_xp_accounts: [{ user_id: "U", xp_from: "2026-01-01" }], habit_xp_awards: [{ user_id: "U", habit_id: "h1", local_date: "2026-12-01", xp: 35, policy: 1 }],
+        habit_xp_weeks: [{ user_id: "U", week_start: "2026-11-30", target: 3, bonus: 45, earned: true, policy: 1 }],
+        habit_xp_rewards: [{ user_id: "U", kind: "weight", period: "2026-12-01", local_date: "2026-12-01", base: 10, xp: 10, policy: 1 }] });
+      for (const tester of [true, false]) {
+        const m = await member(b, { seed, tester, noHabits: !tester, reduced: true }); const p = m.page;
+        await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+        const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), p.click("[data-act=export]")]);
+        const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
+        const want = tester ? ["habit_settings", "habits", "habit_revisions", "habit_entries", "habit_week_pauses", "habit_xp_accounts", "habit_xp_awards", "habit_xp_weeks", "habit_xp_rewards"] : [];
+        const missing = want.filter((k) => !(Array.isArray(file[k]) ? file[k].length : file[k]));
+        ok(!!dl && !missing.length && (tester || (!("habits" in file) && !Object.keys(file).some((k) => /^habit/.test(k) && (Array.isArray(file[k]) ? file[k].length : file[k])))), (tester ? "Habits tester" : "no Habits") + ": the file has " + (want.join(", ") || "no 'habits' key and no Habits or XP rows") + (missing.length ? " (missing " + missing.join(", ") + ")" : ""));
+        if (tester) ok(file.habit_settings && file.habit_settings.time_zone === "Europe/London" && file.habit_xp_rewards[0].kind === "weight", "the Habits settings row and the weigh-in XP are the account's own");
+        await m.ctx.close();
+      }
+    }
+    {
+      const m = await member(b, { seed: "established", signedIn: false, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      ok((await p.locator("[data-act=export]").count()) === 0, "signed out: no 'Download my data' control");
+      await m.ctx.close();
+    }
+  }
+
+  console.log("XP toasts on the live site (H4): layout.js's XP switch (BM_XP_ON) on, the database decides who earns");
+  for (const habitsUser of [true, false]) {
+    // a weigh-in on www.bodymath.io with the switch on: '+10 XP · Weight logged' for a Habits user; nothing for an account
+    // whose habit_xp_state answers 'habits unavailable'
+    const m = await member(b, { live: true, xpOn: true, weightXp: true, seed: "notToday", mode: "testers", tester: habitsUser, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const sw = await p.evaluate(() => window.BM_XP_ON);
+    const seen = []; await p.exposeFunction("__xpSeen", (t) => seen.push(t));
+    await p.evaluate(() => { new MutationObserver(() => { const t = document.querySelector(".bm-toast.on"); if (t) window.__xpSeen(t.textContent); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true }); });
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2500);
+    const xpRpc = m.log.filter((x) => x.path === "/rest/v1/rpc/habit_xp_state").length, saved = rowsFor(m.db, today()).length;
+    if (habitsUser) ok(sw === true && saved === 1 && seen.some((t) => /\+10 XP · Weight logged/.test(t)), "live, XP switch on, a Habits user: the weigh-in shows '+10 XP · Weight logged' (" + JSON.stringify(seen) + ")");
+    else ok(sw === true && saved === 1 && xpRpc > 0 && !seen.some((t) => /XP/.test(t)), "live, XP switch on, 'habits unavailable': saved, asked, and no XP toast (" + JSON.stringify(seen) + ")");
+    await m.ctx.close();
+  }
+  {
+    // the switch off (the default): the live site never asks for XP
+    const m = await member(b, { live: true, weightXp: true, seed: "notToday", mode: "testers", tester: true, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openLog(p); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.4"); await submitLog(p); await sleep(2000);
+    ok(await p.evaluate(() => window.BM_XP_ON) === false && rowsFor(m.db, today()).length === 1 && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_xp_state"), "live, XP switch off: saved, and habit_xp_state is never asked");
+    await m.ctx.close();
   }
 
   await b.close();

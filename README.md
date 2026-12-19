@@ -14,6 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
+fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -46,13 +47,17 @@ npm ci
 ```
 
 - `npm test`: the Node unit tests (no database, no browser). CI runs them in three time zones (UTC, America/Los_Angeles, Pacific/Auckland).
-- `npm run test:db`: the suites that need a real local Postgres (`psql` and `createdb` on the PATH, or the local `postgres` user when run as root; the usual `PGHOST`, `PGUSER`, `PGPASSWORD` apply). Each suite creates and drops its own throwaway database. Without Postgres they skip, unless `CI`, `REQUIRE_PG` or `REQUIRE_DB` is set: then they fail with "FAIL: Postgres required".
-- `node tests/run-browser.js <shard>`: the Playwright suites of one shard (`members`, `flows`, `tools`, `habits`, `launch`), or `all`. It serves the repo with `python3 -m http.server` on `PORT` (default 8765) and passes `BASE=http://localhost:$PORT` to each suite. `node tests/run-browser.js --list` prints the shards. A single suite can also be run by hand against a server you started: `npm run serve`, then `BASE=http://localhost:8765 node tests/<suite>.browser.js`.
+- `npm run test:db`: the suites that need a real local Postgres (`psql` and `createdb` on the PATH, or the local `postgres` user when run as root; the usual `PGHOST`, `PGUSER`, `PGPASSWORD` apply). Each suite creates and drops its own throwaway database. Without Postgres they skip, unless `CI`, `REQUIRE_PG` or `REQUIRE_DB` is set: then they fail with "FAIL: Postgres required". static-unit checks that every suite `test:db` runs keeps that guard, and that every SKIP exit under `tests/` comes right after it.
+- `node tests/run-browser.js <shard>`: the Playwright suites of one shard (`members`, `flows`, `tools`, `habits`, `launch`), or `all`. It serves the repo with `python3 -m http.server` on `PORT` (default 8765) and passes `BASE=http://localhost:$PORT` to each suite. `node tests/run-browser.js --list` prints the shards. A single suite can also be run by hand against a server you started: `npm run serve`, then `BASE=http://localhost:8765 node tests/<suite>.browser.js`. No suite hard-codes a port or starts its own server (static-unit checks this), so parallel runs on different ports don't collide.
 - Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
 - The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
 - Logs go to `test-output/` (git-ignored), one file per suite.
 
-CI (`.github/workflows/ci.yml`) is the gate: it runs static-unit, db on Postgres 15 and 17, the five browser shards and behind-main, and the `main-checks` job fails if any of them failed. A new test file must be added to `npm test`, `test:db` or one browser shard in the same change, or static-unit fails naming it.
+CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when a label is added, so labelling a pull request `launch` starts a run) and on pushes to `main` and `claude/**`: static-unit, db on Postgres 15 and 17, the five browser shards and, on pull requests into `main` or labelled `launch`, behind-main. Its last job fails if any of them failed or was cancelled. Only a pull request run into `main` reports that job as `main-checks`, the check the `main` ruleset requires; other runs report it as `main-checks (push)`, `main-checks (workflow_dispatch)` or `main-checks (into <branch>)`, so a green push run can never stand in for a red pull request run on the same commit.
+
+Every test file must be run by CI, or static-unit fails naming it (`tests/ci/list-tests.js`). A `tests/**/*.test.js`, `*.test.mjs` or `*.browser.js` file counts as run only when a CI command starts it with `node`: the `test` script (static-unit), the `test:db` script (db), `tests/ci/static.sh` or `tests/ci/db.sh` themselves, or a shard in `tests/run-browser.js` that ci.yml's browser matrix runs. Other scripts (`test:habits`, `test:photos`, `test:live`) and comments don't count, so add a new test file to `test`, `test:db` or one shard in the same change. The one exception is `tests/live-smoke.browser.js`, which checks the live site: `.github/workflows/ops-watch.yml` runs it, and the guard checks that it does. `node tests/ci/guards.test.js` (also in static-unit) proves each CI guard goes red when the thing it guards is broken.
+
+static-unit also runs `node --check` on every tracked `.js`, `.mjs` and `.cjs` file outside `vendor/` folders (`tests/ci/node-check.sh`), scans every tracked file outside `vendor/` folders, `tests/` included, for private keys and VAPID private keys (`tests/ci/secrets.sh`: a deliberate fake key may only live in a `tests/fixtures/` file listed in `tests/ci/secret-allow.txt`), and fails a workflow that has no top-level `permissions` block, asks for `write-all` or asks for a write scope it is not allowed (`tests/ci/workflow-permissions.sh`).
 
 ## Deploy
 
@@ -79,6 +84,55 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
 
+## Fiber Calculator
+
+`/fiber-calculator/` gives a daily fiber target from calories (typed in, or estimated with Mifflin-St Jeor and one
+activity level) and a ranked list of 40 high-fiber foods. It is built on the Protein page's shell and reuses the
+site's components (sections, segmented buttons, weight stepper and unit tab, result hero, gauge, FAQ).
+
+| File | What it does |
+|---|---|
+| `fiber-calculator/index.html` | The page: form, results, High Fiber Foods block, FAQ, head tags |
+| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), exactly as supplied in Bodymath-Fiber-v2 |
+| `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion (`window.BloomFiber`, or `require` in Node) |
+| `assets/js/fiber.js` | The form and results |
+| `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
+| `assets/js/tiny-trail.js`, `assets/css/tiny-trail.css` | Tiny's Trail, the activity picker in Estimate mode |
+| `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
+| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
+| `tests/fiber.test.js` | Every check from the handoff's verifier, plus the food list against the real `foods.csv` |
+
+Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny
+V4 footer gate in `layout.js` (Fiber reuses the approved protein scene, passed as `{ key: "protein" }`; the runtime
+is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
+
+- **Math.** Target = round(max(25, kcal x rate / 1000)) for 12, 14 and 16 g per 1,000 calories (halves round up).
+  Estimate = (10 kg + 6.25 cm - 5 age + 5 or -161) x 1.2 / 1.375 / 1.55 / 1.725, rounded half up.
+- **Privacy.** Inputs stay in page memory: no storage, no URL changes, never sent anywhere. The page is in `analytics.js`'s
+  calculator list as `fiber`, so it sends `calculator_used` and `calculator_error` with the calculator's name only,
+  never what was entered or the result.
+- **Updating the food data.** Edit `fiber-calculator/foods.csv` only (columns `food, serving_size, calories,
+  fiber_g, fiber_g_per_100_cal`). The page shows the values as written and never recalculates them; it only drops
+  trailing zeros (`15.0` shows as 15) and shows 1/2, 1/4 and 1 1/2 as fraction glyphs in the serving line.
+  "Per serving" ranks by `fiber_g`, "Per 100 cal" by `fiber_g_per_100_cal`, most first, with ties in file order;
+  bars are each value over the largest. If you add or remove foods, update the "40" in the panel title, the
+  page's meta descriptions and the expected first/last foods in `tests/fiber.test.js`, then run `npm test`.
+- **Food list motion ("01 Glide", Bodymath-Glide v1.0).** Switching Per serving / Per 100 cal slides the selected
+  fill (a knob behind the two buttons), glides rows under 205 px to their new rank, cross-fades longer jumps, tweens
+  the bars and settles the values, all on `cubic-bezier(.22,.72,.2,1)` with the Web Animations API. It lives in
+  `glide()` in `fiber-foods.js` plus the "01 Glide" block in `fiber-foods.css`; settled states are pixel-identical to
+  the static list. Reduced motion or no Web Animations support: the list just re-sorts. To revert, revert its commit.
+- **Tiny's Trail (activity picker).** Ported from Tony's approved handoff (`component/tiny-trail.mjs` and
+  `.css`, Fiber Calculator v2) as a classic script, with the pixel art, scene, timing and easing unchanged. Every
+  site-specific change is marked `Bodymath:` in the file: it starts on Light (position 1), the title is the form's label, and the site's own VT323 Native face is used. `fiber.js` mounts it
+  and maps positions 0-3 to `sedentary`, `light`, `moderate`, `very`; the multipliers stay in `fiber-math.js`.
+  To tune motion, change the numbers in `travel()` (trip lengths), `step()` (74 ms stride) or `ease()`; to tune
+  the look, edit `tiny-trail.css`. To revert, remove the two `tiny-trail` includes from
+  `fiber-calculator/index.html`, put back the old `#activity` buttons and the `picker("activity")` line in
+  `fiber.js`, and restore the `#activity` rules in `fiber.css` (all in the commit that added the trail).
+- **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
+  http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
+
 ## Tiny (character artwork & animation)
 
 `tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
@@ -103,7 +157,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 
 ## SEO
 
-- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The `trainbloom-calculators.vercel.app` address is marked noindex (vercel.json) so it never competes with the real domain.
+- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The old `trainbloom-calculators.vercel.app` address permanently redirects (308) to the same page on `https://www.bodymath.io` (the first entry in vercel.json's `redirects`), so it never competes with the real domain.
 - Each calculator has its own title, description, share image (`assets/img/og/<page>.png`, 1200x630) and WebApplication + breadcrumb structured data in `<head>`.
 - Pages with an FAQ section (`section.faq`) get FAQPage structured data built from the visible questions by `assets/js/seo-faq.js`, so it always matches the page.
 - Every calculator's results end with a "Next up" card linking to a related calculator.

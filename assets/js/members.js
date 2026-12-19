@@ -2,7 +2,7 @@
 //   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
 //   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
 //   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
-//   BMMembers.habitsAllowed(A)         true only for an existing allowlisted Habits tester on the test database
+//   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
   // loaded before the page's other scripts (it draws the member chrome before the first frame), so the profile helpers
@@ -28,20 +28,6 @@
     pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
   };
 
-  // ---------- who may see Habits: an existing allowlisted tester, on the test database only ----------
-  var habitsAsk = null;
-  function habitsAllowed(A) {
-    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
-    var key = "bm.habitsOk." + A.user().id;
-    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
-    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
-      var ok = !!(r && !r.error && r.data && r.data.tester === true);
-      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
-      return ok;
-    }, function () { return false; });
-    return habitsAsk;
-  }
-
   // ---------- header + tab bar ----------
   // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
   // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
@@ -58,7 +44,7 @@
     var head = document.querySelector(".site-header");
     if (!head && document.querySelector(".hb-top")) {     // Habits draws its own app header: members get the shared one
       head = document.createElement("header"); head.className = "site-header mb-header";
-      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip">Test</span>';
+      head.innerHTML = '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a><span class="mb-testchip" hidden>Test</span>';   // shown by shell() on the test site only
       document.body.insertBefore(head, document.body.firstChild);
     }
     if (head && !head.querySelector(".mb-gear")) {
@@ -103,17 +89,28 @@
     if (growPending()) growStart();
     if (!early.done) { early.done = 1; restore(s.uid); }
   }
-  var habitsAsk = null;
+  // ---------- who may see Habits: whoever the database's Habits mode lets in (habit_me.access) ----------
+  // A yes is remembered in this tab for at most 5 minutes ({ok, at} in sessionStorage), so turning Habits off
+  // (habit_config.mode = 'off') takes the tab away on any page load more than 5 minutes later, or in a new tab.
+  // A no (or no answer) is never remembered: the next page load asks again.
+  var HABITS_OK_MS = 5 * 60 * 1000, habitsAsk = {};
   function habitsAllowed(A) {
-    if (!A || !A.staging || !A.user || !A.user()) return Promise.resolve(false);
-    var key = "bm.habitsOk." + A.user().id;
-    try { var c = sessionStorage.getItem(key); if (c === "1" || c === "0") return Promise.resolve(c === "1"); } catch (e) {}
-    habitsAsk = habitsAsk || A.client().then(function (c) { return c.rpc("habit_me"); }).then(function (r) {
-      var ok = !!(r && !r.error && r.data && r.data.tester === true);
-      try { sessionStorage.setItem(key, ok ? "1" : "0"); } catch (e) {}
+    if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
+    var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (c && c.ok === true && typeof c.at === "number" && t >= c.at && t - c.at < HABITS_OK_MS) return Promise.resolve(true);
+      if (c) sessionStorage.removeItem(key);
+    } catch (e) { try { sessionStorage.removeItem(key); } catch (e2) {} }
+    var mem = habitsAsk[uid];
+    if (mem && t - mem.at < HABITS_OK_MS) return mem.p;
+    var p = A.client().then(function (cl) { return cl.rpc("habit_me"); }).then(function (r) {
+      var ok = !!(r && !r.error && r.data && r.data.access === true);
+      try { if (ok) sessionStorage.setItem(key, JSON.stringify({ ok: true, at: Date.now() })); else sessionStorage.removeItem(key); } catch (e) {}
       return ok;
     }, function () { return false; });
-    return habitsAsk;
+    habitsAsk[uid] = { p: p, at: t };
+    return p;
   }
   // ---------- who may use Profile and Weight: an invited member (or an existing Habits tester) ----------
   // Asked on every page load (the database enforces it on every request anyway, so a revoked account loses access at
@@ -136,13 +133,19 @@
     memberAsk[uid].then(function (m) { if (m.error) delete memberAsk[uid]; });
     return memberAsk[uid];
   }
-  // the screen an account that isn't (or is no longer) in the beta sees: the calculators stay free
-  function inviteOnly(root, error) {
+  // the screen an account that isn't (or is no longer) in the beta sees: the calculators stay free. It can still
+  // delete itself and everything in it (the server does that with its own key, whatever the members-only rules say);
+  // not on the "couldn't check" variant, where we don't know yet.
+  function inviteOnly(root, error, A) {
     unshell();
     root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
       '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Profiles and the weight tracker are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
       (error ? '<button type="button" class="mb-btn" onclick="location.reload()">Try again</button>' : "") +
-      '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a><p class="mb-foot">The calculators are free for everyone.</p></section></div>';
+      '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
+      (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="acct-delete" style="min-height:48px">' + INVITE_DELETE + "</button></p>") +
+      '<p class="mb-foot">The calculators are free for everyone.</p></section></div>';
+    var del = root.querySelector('[data-act="acct-delete"]');
+    if (del) del.addEventListener("click", function () { openDelete(A || window.BMAuth); });
   }
 
   var bar = null;
@@ -154,6 +157,8 @@
     if (was && was.uid !== uid) { forget(); was = null; }  // someone else signed in on this tab: nothing of theirs stays
     de.classList.add("mb-on"); de.classList.remove("mb-pre");
     var head = header();
+    var chip = head && head.querySelector(".mb-testchip");
+    if (chip) chip.hidden = !(A && A.staging);           // the Test marker: the test site (staging database) only
     var back = head && head.querySelector(".mb-back");
     if (o.back && head && !back) { back = document.createElement("a"); back.className = "mb-hbtn mb-back"; back.innerHTML = ICON.back; back.setAttribute("aria-label", "Back"); head.appendChild(back); }
     if (back) {
@@ -371,7 +376,7 @@
         b.disabled = true;
         if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
         S.remove(date).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(date); if (o.A) o.A.toast("Entry deleted."); },
-          function () { b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
+          function (e) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: e && e.status }); b.disabled = false; f.querySelector(".mb-err").hidden = false; f.querySelector(".mb-err").textContent = "That entry wasn’t deleted. Check your connection and try again."; });
       }
     });
     f.addEventListener("change", function (e) { if (e.target.name === "date" && e.target.value) refreshForDate(e.target.value); });
@@ -388,7 +393,8 @@
       S.upsert(entry).then(function (saved) {
         sh.close();
         if (o.onSaved) o.onSaved((saved && saved[0]) || entry);
-      }, function () {
+      }, function (e) {
+        window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code });
         busy = false; btn.disabled = false;
         err.hidden = false; err.textContent = "This weigh-in hasn’t been saved. Check your connection and try again.";
         btn.textContent = "Try again";
@@ -616,6 +622,96 @@
     document.addEventListener("bm:auth-change", onA);
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
+  // ---------- deleting the account: one flow, used by Settings (profile.js) and the invite card above ----------
+  // The server does it (POST /api/account/delete, api/account/delete.mjs): photos first, then the account, then the
+  // sign-in. Each answer says how many photo files were removed, so the message is always true; this page adds them up
+  // across tries. Every failure re-enables the button: trying again runs the same steps and finishes what's left.
+  var INVITE_DELETE = "Delete my account and data";
+  function contact() { return (window.BMLegal && window.BMLegal.CONTACT_EMAIL) || "anthony@trainbloom.com"; }
+  var DELETE_COPY = {
+    nothing: function (m) { return "Couldn't delete your account just now. Nothing was removed. Try again, or email " + m + "."; },
+    somePhotos: function (m) { return "Some of your photos were removed, but your account wasn't deleted. Try again, or email " + m + "."; },
+    photosOnly: function (m) { return "Your photos were removed, but your account wasn't deleted. Try again to finish, or email " + m + "."; },
+    signIn: function (m) { return "Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email " + m + "."; },
+    offline: function () { return "You're offline. Check your connection and try again."; },
+    done: "Your account and all your data were deleted."
+  };
+  // D10: reminders on members' phones ship only with Track B; then the reminder devices are listed too
+  var REMINDERS_LIVE = false;
+  function listWords(items) { return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1]; }
+  // What deleting removes, built from what this account and site actually have (async: asks whether Habits is on, at
+  // most 2 s; with no answer Habits is listed, so the list never leaves anything out). Resolves the sheet's HTML.
+  function deleteWarning(A) {
+    var habits = new Promise(function (res) {
+      var t = setTimeout(function () { res(true); }, 2000);
+      habitsAllowed(A).then(function (ok) { clearTimeout(t); res(!!ok); }, function () { clearTimeout(t); res(true); });
+    });
+    return habits.then(function (h) {
+      var items = ["saved results", "weigh-ins with their notes and tags", "your goals"];
+      if (A && A.photos) items.push("body measurements", "progress photos");
+      if (h) items.push("habits, check-ins and XP");
+      if (REMINDERS_LIVE) items.push("reminder devices");
+      if (A && typeof A.hasHealthConsent === "function") items.push("your consent records");   // the consent records exist (X6)
+      items.push("your name and character");
+      return "<b>This permanently deletes your account and everything in it:</b> " + esc(listWords(items)) + ". It can&rsquo;t be undone.";
+    });
+  }
+  var deleteState = { uid: null, removed: 0, signInLeft: false };
+  function deleteAccount(A, o) {
+    o = o || {};
+    var btn = o.btn, box = o.sheet, msg = box && box.querySelector(".mb-err"), label = btn ? btn.textContent : "";
+    var uid = A && A.user && A.user() ? A.user().id : null;
+    if (deleteState.uid !== uid) deleteState = { uid: uid, removed: 0, signInLeft: false };
+    if (btn) { btn.disabled = true; btn.textContent = "Deleting\u2026"; }
+    if (msg) msg.hidden = true;
+    function failed(stage, status, text) {
+      if (window.BMReport) { try { window.BMReport("account_delete", { stage: stage, status: status }); } catch (e) {} }
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (msg) { msg.hidden = false; msg.textContent = text; }
+      return { ok: false, stage: stage, status: status };
+    }
+    function done() {
+      A.forget();
+      if (A.clearHabitsLocal) A.clearHabitsLocal();
+      try { sessionStorage.setItem("bm.toast", DELETE_COPY.done); } catch (e) {}
+      forget();
+      return Promise.resolve().then(function () { return A.signOut({ skipHooks: true }); }).catch(function () {})
+        .then(function () { location.replace("/"); return { ok: true }; });
+    }
+    return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
+      if (!tok) return { status: 401, body: {} };
+      return fetch("/api/account/delete", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (b) { return { status: r.status, body: b || {} }; }); });
+    }).then(function (res) {
+      var b = res.body, m = contact();
+      if (res.status === 200 && b.deleted === true) return done();
+      // a try after "couldn't finish closing your sign-in": the account is already gone, so its token is refused
+      if (res.status === 401 && deleteState.signInLeft) return done();
+      deleteState.removed += Math.max(0, +b.removed || 0);
+      if (b.error === "auth_delete_failed") { deleteState.signInLeft = true; return failed(b.error, res.status, DELETE_COPY.signIn(m)); }
+      var stage = b.error || "http";
+      if (deleteState.removed > 0) return failed(stage, res.status, b.error === "wipe_failed" ? DELETE_COPY.somePhotos(m) : DELETE_COPY.photosOnly(m));
+      return failed(stage, res.status, DELETE_COPY.nothing(m));
+    }, function () {
+      return failed("network", 0, DELETE_COPY.offline());   // no answer: we can't say what happened, only how to go on
+    });
+  }
+  // The confirm sheet: what will be deleted, then type DELETE. From Settings it also offers the data download first.
+  function openDelete(A, o) {
+    o = o || {};
+    return deleteWarning(A).then(function (warn) {
+      var sh = sheet('<div class="pf-zap"><p class="mb-body">' + warn + (o.settings ? ' <a class="mb-link" href="/profile/?view=privacy">Download your data first</a>.' : "") + "</p>" +
+        '<label class="mb-nl" for="pf-confirm" style="display:block">Type DELETE to confirm</label>' +
+        '<input id="pf-confirm" class="mb-note-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">' +
+        '<button type="button" class="mb-btn" data-act="acct-yes" disabled style="background:#f3d6dc;box-shadow:0 4px 0 #d9a3ae">Delete my account</button>' +
+        '<p class="mb-err" role="alert" hidden></p></div>', { title: "Delete my account" });
+      var d = sh.el;
+      d.addEventListener("input", function (e) { if (e.target.id === "pf-confirm") d.querySelector("[data-act=acct-yes]").disabled = e.target.value.trim().toUpperCase() !== "DELETE"; });
+      d.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-act=acct-yes]"); if (b && !b.disabled) deleteAccount(A, { btn: b, sheet: d }); });
+      return sh;
+    });
+  }
+
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON };
   early();
 })();
