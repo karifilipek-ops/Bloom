@@ -9,7 +9,8 @@ const OPEN = { path: "/profile/?open=measurements", init: INTRO, wait: 3000 };
 const gets = (db) => db.log.filter((l) => l.startsWith("GET /rest/v1/body_measurements?"));
 const dayOf = (p, d) => p.evaluate((x) => window.BMProfile.day(window.BMBody.parseDay(x)), d);
 const until = async (fn, ms) => { const end = Date.now() + (ms || 5000); while (Date.now() < end) { if (await fn()) return true; await sleep(100); } return false; };
-// a stand-in for X6's health sheet (BMAuth.healthConsent is X6's; this suite checks how the sheet's answer is used)
+// a stand-in for X6's health sheet (BMAuth.healthConsent is X6's, not in auth.js yet; this suite checks how the sheet's answer
+// is used, and its check names say "with a stand-in health sheet" until the consent tests can use the real one)
 async function healthSheet(p) {
   await p.addScriptTag({ url: H.BASE + "/assets/js/legal.js" });
   await p.evaluate(() => {
@@ -88,22 +89,22 @@ async function healthSheet(p) {
     await healthSheet(p);
     const prof0 = db.tables.profiles.length;
     await p.fill("#ms-in-waist", "33.3"); await p.click(".ms-save");
-    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent: a save refused with consent_required opens the health sheet");
-    ok(!db.tables.body_measurements.length && await p.inputValue("#ms-in-waist") === "33.3", "consent: nothing is written and the typed value stays in the input");
+    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet");
+    ok(!db.tables.body_measurements.length && await p.inputValue("#ms-in-waist") === "33.3", "consent, with a stand-in health sheet: nothing is written and the typed value stays in the input");
     await p.click('dialog.hc-test [data-x="no"]'); await sleep(300);
-    ok(await H.text(p, ".ms-status") === "Saving measurements to your account needs your OK first." && await p.inputValue("#ms-in-waist") === "33.3", "consent: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'");
-    ok(!db.tables.body_measurements.length && !db.tables.health_consents.length, "consent: 'Not now' writes nothing");
+    ok(await H.text(p, ".ms-status") === "Saving measurements to your account needs your OK first." && await p.inputValue("#ms-in-waist") === "33.3", "consent, with a stand-in health sheet: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'");
+    ok(!db.tables.body_measurements.length && !db.tables.health_consents.length, "consent, with a stand-in health sheet: 'Not now' writes nothing");
     await p.click(".ms-save");
-    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent: saving again asks again");
+    ok(await until(() => p.isVisible("dialog.hc-test[open]")), "consent, with a stand-in health sheet: saving again asks again");
     await p.click('dialog.hc-test [data-x="yes"]');
-    ok(await until(async () => db.tables.body_measurements.length === 1), "consent: after 'I agree' the same save is retried automatically");
+    ok(await until(async () => db.tables.body_measurements.length === 1), "consent, with a stand-in health sheet: after 'I agree' the same save is retried automatically");
     const hc = db.tables.health_consents, w = db.tables.body_measurements[0];
     const ver = await p.evaluate(() => window.BMLegal.POLICY_VERSION);
-    ok(hc.length === 1 && hc[0].version === ver && hc[0].user_id === H.UID, "consent: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION (" + ver + ")");
-    ok(w && w.kind === "waist" && +w.value === 33.3 && w.measured_on === iso(0), "consent: the waist row exists with the typed value");
-    ok(db.tables.profiles.length === prof0 && !db.log.some((l) => /^(POST|PATCH) \/rest\/v1\/profiles/.test(l)), "consent: no profiles row was created or changed");
-    ok(await p.evaluate(() => window.__hc) === 2 && /^Saved waist for /.test(await H.text(p, ".ms-status")), "consent: the sheet was asked once per save, and the save reports success");
-    ok(!errors.length, "consent: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    ok(hc.length === 1 && hc[0].version === ver && hc[0].user_id === H.UID, "consent, with a stand-in health sheet: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION (" + ver + ")");
+    ok(w && w.kind === "waist" && +w.value === 33.3 && w.measured_on === iso(0), "consent, with a stand-in health sheet: the waist row exists with the typed value");
+    ok(db.tables.profiles.length === prof0 && !db.log.some((l) => /^(POST|PATCH) \/rest\/v1\/profiles/.test(l)), "consent, with a stand-in health sheet: no profiles row was created or changed");
+    ok(await p.evaluate(() => window.__hc) === 2 && /^Saved waist for /.test(await H.text(p, ".ms-status")), "consent, with a stand-in health sheet: the sheet was asked once per save, and the save reports success");
+    ok(!errors.length, "consent, with a stand-in health sheet: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
   console.log("CSV export");
@@ -141,6 +142,49 @@ async function healthSheet(p) {
     await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await sleep(100);
     ok(await p.evaluate((x) => document.activeElement.matches('[data-act="del"][data-id="' + x + '"]'), id), "focus: Delete > Keep returns focus to that row's Delete button");
     ok(!errors.length, "focus: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("Focus on name-only controls (side, choices, From/To, date)");
+  { const ms = [[21, 34.6], [14, 34.4], [7, 34.1]].map(([o, value]) => ({ kind: "waist", method: "navel", measured_on: iso(o), value, unit: "in" }));
+    const { ctx, p, db, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    const at = (sel) => p.evaluate((x) => document.activeElement.matches(x), sel);
+    const what = () => p.evaluate(() => { const a = document.activeElement; return a.tagName + (a.name ? "[" + a.name + "=" + a.value + "]" : a.id ? "#" + a.id : ""); });
+    // the date input: Enter submits the form, the save re-renders the sheet, focus stays on the date
+    await p.fill("#ms-in-waist", "33.9"); await p.focus('input[name="ms-date"]'); await p.keyboard.press("Enter");
+    await until(async () => /^Saved /.test(await H.text(p, ".ms-status"))); await sleep(100);
+    ok(await at('input[name="ms-date"]'), "focus: Enter in the date field saves, and focus stays on the date field (" + await what() + ")");
+    await p.click('[data-act="choose"]'); await sleep(150);
+    await p.focus('input[name="ms-side"][value="right"]'); await p.keyboard.press("ArrowUp"); await sleep(150);
+    ok(await at('input[name="ms-side"]:checked') && await at('input[name="ms-side"][value="left"]'), "focus: Choose view, ArrowUp from the 'right' side radio: focus is on the newly checked side radio (" + await what() + ")");
+    await p.keyboard.press("ArrowDown"); await sleep(150);
+    ok(await at('input[name="ms-side"][value="right"]:checked'), "focus: ArrowDown back: focus follows to the 'right' radio (" + await what() + ")");
+    await p.focus('input[name="ms-pick"][value="hips"]'); const was = await p.isChecked('input[name="ms-pick"][value="hips"]');
+    await p.keyboard.press("Space"); await sleep(150);
+    ok(await at('input[name="ms-pick"][value="hips"]') && await p.isChecked('input[name="ms-pick"][value="hips"]') === !was, "focus: Space on a measurement checkbox toggles it and focus stays on it (" + await what() + ")");
+    await p.click('.ms-sheet button.pf-log[data-act="back"]'); await sleep(150);
+    await p.click('[data-act="history"]'); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(200);
+    await p.focus('select[name="ms-from"]'); await p.selectOption('select[name="ms-from"]', iso(14)); await sleep(150);
+    ok(await at('select[name="ms-from"]') && await p.inputValue('select[name="ms-from"]') === iso(14), "focus: changing From keeps focus on the From select (" + await what() + ")");
+    await p.focus('select[name="ms-to"]'); await p.selectOption('select[name="ms-to"]', iso(7)); await sleep(150);
+    ok(await at('select[name="ms-to"]'), "focus: changing To keeps focus on the To select (" + await what() + ")");
+    ok(db.tables.body_measurements.some((r) => r.measured_on === iso(0) && +r.value === 33.9), "focus: (the date-field save was written)");
+    ok(!errors.length, "focus (name-only controls): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
+  console.log("CSV: every formula prefix");
+  { const ms = [{ kind: "waist", method: "+SUM(1,1)", measured_on: iso(6), value: 34, unit: "in" },
+      { kind: "hips", method: "-1+2", measured_on: iso(5), value: 40, unit: "in" },
+      { kind: "chest", method: "@cmd", measured_on: iso(4), value: 41, unit: "in" },
+      { kind: "thigh", method: "mid_relaxed", side: "right", measured_on: iso(3), value: "-15", unit: "in" }];
+    const { ctx, p, errors } = await H.open(b, Object.assign({ ms }, OPEN));
+    await p.click('[data-act="history"]'); await sleep(200);
+    const [dl] = await Promise.all([p.waitForEvent("download"), p.click(".ms-csv")]);
+    const lines = require("fs").readFileSync(await dl.path(), "utf8").split(/\r\n/).filter(Boolean);
+    ok(lines[1] === iso(6) + ",waist,,\"'+SUM(1,1)\",34,in", "CSV: a method cell starting with '+' gets a leading apostrophe (" + lines[1] + ")");
+    ok(lines[2] === iso(5) + ",hips,,'-1+2,40,in", "CSV: a method cell starting with '-' gets a leading apostrophe (" + lines[2] + ")");
+    ok(lines[3] === iso(4) + ",chest,,'@cmd,41,in", "CSV: a method cell starting with '@' gets a leading apostrophe (" + lines[3] + ")");
+    ok(lines[4] === iso(3) + ",thigh,right,mid_relaxed,'-15,in", "CSV: a value cell starting with '-' gets a leading apostrophe (" + lines[4] + ")");
+    ok(!errors.length, "CSV (formula prefixes): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
   await b.close();
