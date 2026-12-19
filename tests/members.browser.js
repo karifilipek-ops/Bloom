@@ -1054,6 +1054,11 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     // f) 48px targets on Settings and Privacy & support; the legal rows link the agreed pages, which exist
     for (const w of [390, 1280]) {
       const m = await member(b, { seed: "established", reduced: true, width: w, dpr: 1 }); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=settings"); await sleep(2400);
+      const s = await targets48(p, "#profile");
+      const named = s.boxes.filter((x) => /lb'|kg'|sign out|delete account/i.test(x.name)).length;
+      const unitOverlap = s.overlaps.filter((o) => o.some((n) => /'(lb|kg)'/.test(n)));
+      ok(!s.small.length && named >= 4 && !unitOverlap.length, w + "px Settings: every control at least 48x48 (units, Sign out, Delete account) " + s.small.join("; "));
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
       const v = await targets48(p, "#profile", { inlineExpected: [".mb-foot a"] });
       ok(!v.small.length, w + "px Privacy & support: every row at least 48x48 " + v.small.join("; "));

@@ -101,6 +101,12 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-seg button[aria-pressed="true"] { background: #fff; color: var(--mb-ink); box-shadow: 0 2px 0 #c9cbe6; }
 .mb-seg button[aria-disabled="true"] { cursor: progress; }   /* saving: the switch waits for the answer */
 .mb-seg.mb-small button { min-height: 40px; font-size: 18px; padding: 0 12px; }
+/* 48px tap areas with the same look: an invisible box around the small lb/kg switch (lb reaches left, kg right, so they
+   never overlap) and around 'Delete account' / 'Delete this result' */
+.mb-seg.mb-small button, .mb-link.mb-danger { position: relative; }
+.mb-seg.mb-small button::before, .mb-link.mb-danger::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
+.mb-seg.mb-small button:first-child::before { left: auto; right: 0; transform: translateY(-50%); }
+.mb-seg.mb-small button:last-child::before { left: 0; transform: translateY(-50%); }
 
 /* ---------- Profile: the room and name, then the original Current goals and Your stats boxes ---------- */
 .mb-hero { position: relative; text-align: center; margin: 0 0 12px; }
