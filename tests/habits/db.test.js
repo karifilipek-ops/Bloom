@@ -61,9 +61,50 @@ select t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p
 `;
 const UID = { T: "b1111111-1111-1111-1111-111111111111", M: "b2222222-2222-2222-2222-222222222222", O: "b3333333-3333-3333-3333-333333333333" };
 const WHO = { T: "the tester", M: "a member", O: "an account neither tester nor invited" };
+// each account's own push installation (made directly in the matrix set-up), e.g. f1111111-... for T
+const INST = Object.fromEntries(Object.entries(UID).map(([k, u]) => [k, "f" + u.slice(1)]));
 // who may use Habits: 'members' is every account on production, the invite allowlist (plus testers) on staging
 const allowed = (build, mode, who) => mode === "everyone" || (mode === "testers" && who === "T") || (mode === "members" && (build === "production" || who !== "O"));
-const matrixSql = (build) => ["off", "testers", "members", "everyone"].map((mode) => `reset role;\nupdate habit_config set mode = '${mode}';\n` +
+// Every client function, and what the matrix calls for it. Outside the mode each one raises 'habits unavailable',
+// except the few that only answer questions about access (they return the no-access answer and nothing else):
+// habit_status (the mode, for anyone), habit_access_ok / habit_am_i_tester (false), habit_me (access false) and
+// habit_valid_tz (a pure time zone check that reads no data).
+const CLIENT_CALLS = {
+  "public.habit_status()": { call: "habit_status()", answers: (ok, mode) => `habit_status() = '{"mode":"${mode}"}'::jsonb` },
+  "public.habit_access_ok()": { call: "habit_access_ok()", answers: (ok) => `habit_access_ok() = ${ok}` },
+  "public.habit_am_i_tester()": { call: "habit_am_i_tester()", answers: (ok) => `habit_am_i_tester() = ${ok}` },
+  "public.habit_me()": { call: "habit_me()", answers: (ok, mode) => `(habit_me()->>'access')::boolean = ${ok} and habit_me()->>'mode' = '${mode}'` },
+  "public.habit_valid_tz(text)": { call: "habit_valid_tz('UTC')", answers: () => `habit_valid_tz('UTC') and not habit_valid_tz('+05:00')` },
+  "public.habit_save_settings(text, boolean, boolean)": { call: "habit_save_settings('UTC')" },
+  "public.habit_create(jsonb)": { call: `habit_create('{"name":"x","kind":"binary","cadence":"daily"}')` },
+  "public.habit_update(uuid, jsonb, integer)": { call: `habit_update(gen_random_uuid(), '{"name":"y"}'::jsonb, null)` },
+  "public.habit_archive(uuid)": { call: "habit_archive(gen_random_uuid())" },
+  "public.habit_set_done(uuid, date, boolean, integer)": { call: "habit_set_done(gen_random_uuid(), current_date, true, null)" },
+  "public.habit_add_amount(uuid, date, integer, uuid)": { call: "habit_add_amount(gen_random_uuid(), current_date, 1, gen_random_uuid())" },
+  "public.habit_set_amount(uuid, date, integer, integer)": { call: "habit_set_amount(gen_random_uuid(), current_date, 1, null)" },
+  "public.habit_set_skip(uuid, date, boolean)": { call: "habit_set_skip(gen_random_uuid(), current_date, true)" },
+  "public.habit_set_week_pause(uuid, date, boolean)": { call: "habit_set_week_pause(gen_random_uuid(), current_date, true)" },
+  "public.habit_device_status(uuid, text)": { call: "habit_device_status(gen_random_uuid(), null)" },
+  "public.habit_xp_state()": { call: "habit_xp_state()" },
+  "public.habit_set_xp_goal(uuid)": { call: "habit_set_xp_goal(gen_random_uuid())" },
+};
+// the service functions that must use habit_access_ok_id, and that the matrix calls for every mode and account
+const SERVICE_CALLED = ["public.habit_access_ok_id(uuid)", "public.habit_device_register(uuid, uuid, text, text, text, text)",
+  "public.habit_dispatch_claim(timestamp with time zone, integer, integer)", "public.habit_test_claim(uuid, uuid)",
+  "public.habit_reminder_block(uuid, date, uuid)"];
+const MATRIX_CALLED = [...Object.keys(CLIENT_CALLS), ...SERVICE_CALLED];
+// set-up for the matrix: each account's Walk habit reminds at 11:55 UTC and each account has one enabled device;
+// the scheduler runs as if it were 12:00 UTC today (t_now)
+const matrixSetup = () => `reset role;
+update habits set reminder_enabled = true, reminder_time = '11:55' where name = 'Walk' and user_id in (${Object.values(UID).map((u) => `'${u}'`).join(", ")});
+insert into habit_devices (user_id, installation_id, endpoint, endpoint_hash, p256dh, auth_secret) values
+${Object.keys(UID).map((k) => `  ('${UID[k]}', '${INST[k]}', 'https://web.push.apple.com/matrix-${k}', md5('matrix-${k}'), 'p', 'a')`).join(",\n")};
+create table t_now as select (((now() at time zone 'UTC')::date + time '12:00') at time zone 'UTC') as at;
+grant select on t_now to authenticated, anon, service_role;
+`;
+const matrixSql = (build) => matrixSetup() + ["off", "testers", "members", "everyone"].map((mode) => `reset role;\nupdate habit_config set mode = '${mode}';\n` +
+  // the scheduler, once per mode, on an empty outbox: which accounts' due reminders does it queue?
+  `delete from habit_dispatch;\nset role service_role;\nselect count(*) from habit_dispatch_claim((select at from t_now));\nreset role;\n` +
   Object.keys(UID).map((who) => {
     const ok = allowed(build, mode, who), u = UID[who], tag = `mode ${mode}, ${WHO[who]}`;
     return `set role authenticated;\nselect as_user('${u}');\n` +
@@ -71,15 +112,30 @@ const matrixSql = (build) => ["off", "testers", "members", "everyone"].map((mode
       `select t_ok((habit_me()->>'access')::boolean = ${ok} and (habit_me()->>'tester')::boolean = ${ok} and habit_me()->>'mode' = '${mode}', '${tag}: client habit_me() says access ${ok}, mode ${mode}');\n` +
       `select t_ok(((select count(*) from habits) > 0) = ${ok} and (select count(*) from habit_settings) = ${ok ? 1 : 0}, '${tag}: client sees ${ok ? "its own rows" : "no rows (RLS)"}');\n` +
       (ok ? `select t_ok(habit_save_settings('UTC') is not null and habit_create('{"name":"x","kind":"binary","cadence":"daily"}') is not null, '${tag}: client RPCs work');\n`
-          : `select t_err($q$ select habit_save_settings('UTC') $q$, '${tag}: client habit_save_settings raises habits unavailable', '^habits unavailable$');\n` +
-            `select t_err($q$ select habit_create('{"name":"x","kind":"binary","cadence":"daily"}') $q$, '${tag}: client habit_create raises habits unavailable', '^habits unavailable$');\n` +
-            `select t_err($q$ select habit_xp_state() $q$, '${tag}: client habit_xp_state raises habits unavailable', '^habits unavailable$');\n`) +
+          : Object.entries(CLIENT_CALLS).map(([f, c]) => c.answers
+            ? `select t_ok(${c.answers(false, mode)}, '${tag}: client ${f.replace("public.", "")} gives only the no-access answer');\n`
+            : `select t_err($q$ select ${c.call} $q$, '${tag}: client ${f.replace("public.", "")} raises habits unavailable', '^habits unavailable$');\n`).join("")) +
       `reset role;\nset role service_role;\n` +
       `select t_ok(habit_access_ok_id('${u}') = ${ok}, '${tag}: service habit_access_ok_id is ${ok}');\n` +
+      `select t_ok(exists (select 1 from habit_dispatch where user_id = '${u}' and kind = 'reminder') = ${ok}, '${tag}: service habit_dispatch_claim ${ok ? "queues" : "does not queue"} the due reminder');\n` +
+      `select t_ok(habit_reminder_block((select id from habits where user_id = '${u}' and name = 'Walk'), (select (at at time zone 'UTC')::date from t_now), (select id from habit_devices where installation_id = '${INST[who]}')) ${ok ? "is null" : "= 'not_tester'"}, '${tag}: service habit_reminder_block says ${ok ? "send (null)" : "not_tester"}');\n` +
+      (ok ? `select t_ok((select count(*) from habit_test_claim('${u}', '${INST[who]}')) = 1, '${tag}: service habit_test_claim queues a test notification');\n`
+          : `select t_err($q$ select * from habit_test_claim('${u}', '${INST[who]}') $q$, '${tag}: service habit_test_claim raises habits unavailable', '^habits unavailable$');\n`) +
       (ok ? `select t_ok(habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') ? 'device_id', '${tag}: service may register a device');\n`
           : `select t_err($q$ select habit_device_register('${u}', gen_random_uuid(), 'https://web.push.apple.com/${mode}-${who}', 'p', 'a') $q$, '${tag}: service refuses to register a device (habits unavailable)', '^habits unavailable$');\n`) +
       `reset role;\n`;
-  }).join("")).join("") + "reset role;\nupdate habit_config set mode = 'testers';\n";
+  }).join("") +
+  (mode === "members" ? (build === "production"
+    ? `select t_ok(exists (select 1 from habit_dispatch where user_id = '${UID.O}' and kind = 'reminder'), 'mode members on production: an account that is not invited still gets its reminder');\n`
+    : `select t_ok(not exists (select 1 from habit_dispatch where user_id = '${UID.O}' and kind = 'reminder') and exists (select 1 from habit_dispatch where user_id = '${UID.M}' and kind = 'reminder'), 'mode members on staging: the invited member gets its reminder, the account that is not invited does not');\n`) : "")
+).join("") +
+  "reset role;\nupdate habit_config set mode = 'testers';\n";
+// coverage (after grantsSql, which defines t_norm): every Habits function a client role can execute is called by the matrix
+const coverageSql = () => `reset role;\nselect t_ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
+  and not (p.oid::regprocedure::text = any (t_norm(${sqlArr(MATRIX_CALLED)})))),
+  'coverage: every Habits function anon or authenticated can execute is called by the mode matrix (not covered: ' || coalesce((select string_agg(p.oid::regprocedure::text, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'habit\\_%' or p.proname = 'is_member_id')
+  and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) and not (p.oid::regprocedure::text = any (t_norm(${sqlArr(MATRIX_CALLED)})))), 'none') || ')');\n`;
 const psqlT = (db, sql) => asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", db], sql);
 const sorted = (s) => s.split("\n").sort().join("\n");
 const one = (db, q) => asPg(["psql", "-tAX", db, "-c", q]).trim();
@@ -106,6 +162,9 @@ function habitsAccessCases() {
   // the client list in the closing grants block is the same list this test expects
   const block = (read("supabase/migrations/20261220000900_habits_ops.sql").match(/-- BEGIN client_functions([\s\S]*?)-- END client_functions/) || [, ""])[1];
   const fromBlock = [...block.matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/\s+/g, "")).sort().join(",");
+  const callKeys = Object.entries(CLIENT_CALLS).filter(([f, c]) => c.call.startsWith(f.replace(/^public\./, "").replace(/\(.*$/, "") + "(")).map(([f]) => f).sort().join(","),
+    clientKeys = [...CLIENT_FUNCTIONS].sort().join(",");
+  o += (callKeys === clientKeys ? "t" : "f") + "|coverage: the mode matrix has a call for every client function, each raising habits unavailable outside the mode unless it only answers about access" + (callKeys === clientKeys ? "" : " (" + callKeys + " vs " + clientKeys + ")") + "\n";
   o += (fromBlock === CLIENT_FUNCTIONS.map((f) => f.replace(/\s+/g, "")).sort().join(",") ? "t" : "f") + "|grants: the closing grants block's client list equals the test's expected list\n";
   // (1) twice on a fresh unmarked stub, on one marked production and on one marked staging: the second run changes nothing
   const twice = [
@@ -127,12 +186,13 @@ function habitsAccessCases() {
     } finally { asPg(["dropdb", T2]); }
   });
   // (2) the access matrix, grants and fixed checks, on the production build and on the staging build
-  [["production", shapes.production() + MIG], ["staging", STAGING]].forEach(([build, schema]) => {
+  // one pass of the migrations each (a second pass would re-close and re-grant, hiding a missing closing block)
+  [["production", shapes.production()], ["staging", STAGING]].forEach(([build, schema]) => {
     const A = DB + "_ac_" + build;
     asPg(["createdb", A]);
     try {
       asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", A], schema);
-      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() +
+      o += psqlT(A, read("tests/habits/access.test.sql").replace(/:'build'/g, `'${build}'`) + matrixSql(build) + grantsSql() + coverageSql() +
         "select case when ok then 't' else 'f' end || '|' || msg from t_results order by n;");
     } finally { asPg(["dropdb", A]); }
   });
@@ -160,6 +220,135 @@ function habitsAccessCases() {
       o += (!e3 && back === expectBack ? "t" : "f") + `|[${build}] after a rollback the migrations install Habits again, empty (${back})${e3 ? " " + e3.split("\n")[0] : ""}\n`;
     } finally { asPg(["dropdb", R]); }
   });
+  return o;
+}
+
+// ================= ops: habit_ops_status, habit_cleanup and the per-account limits (production build) =================
+// tests/habits/ops.test.sql on the production build marked 'production'; its "-- @cron-stub" line becomes
+// tests/lib/cron-stub.sql, so the first checks run without a cron schema.
+function opsCases() {
+  const O = DB + "_ops";
+  asPg(["createdb", O]);
+  try {
+    const sql = shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" +
+      read("tests/habits/ops.test.sql").replace(/^-- @cron-stub$/m, () => read("tests/lib/cron-stub.sql")) +
+      "\nselect case when ok then 't' else 'f' end || '|' || msg from t_results order by n;";
+    return psqlT(O, sql);
+  } finally { asPg(["dropdb", O]); }
+}
+
+// ================= supabase/ops/ops_cron_enable.sql and ops_cron_disable.sql (with tests/lib/cron-stub.sql) =================
+// psql with stdout, stderr (NOTICEs) and exit status, whatever happens
+const pgRun = (db, sql) => {
+  const { spawnSync } = require("child_process");
+  const args = ["psql", "-q", "-X", "-tA", "-v", "ON_ERROR_STOP=1", db];
+  const r = process.getuid && process.getuid() === 0 ? spawnSync("su", ["postgres", "-c", args.map((a) => `'${a}'`).join(" ")], { input: sql, encoding: "utf8" })
+    : spawnSync(args[0], args.slice(1), { input: sql, encoding: "utf8" });
+  return { status: r.status, out: r.stdout || "", err: r.stderr || "" };
+};
+function opsCronCases() {
+  let o = "";
+  const ENABLE = read("supabase/ops/ops_cron_enable.sql"), DISABLE = read("supabase/ops/ops_cron_disable.sql"), CRON = read("tests/lib/cron-stub.sql");
+  const JOBS = "select coalesce(string_agg(jobname || ' ' || schedule || ' ' || command, '; ' order by jobname, jobid), '') from cron.job";
+  const count = (db, name) => one(db, `select count(*) from cron.job where jobname = '${name}'`);
+  // stand-ins for the X4 ops functions (that track owns the real ones)
+  const OPS_STANDINS = "create schema if not exists ops;\ncreate or replace function ops.ops_check() returns void language sql as 'select';\ncreate or replace function ops.ops_retention() returns void language sql as 'select';\n";
+  const cases = [
+    ["production", shapes.production() + "\ninsert into bm_private.environment values (true, 'production');\n" + CRON, false],
+    ["staging", shapes.staging() + CRON + OPS_STANDINS +
+      "insert into cron.job (jobname, schedule, command) values ('habits-dispatch', '* * * * *', 'select 1');\n", true]];
+  cases.forEach(([label, schema, withOps], i) => {
+    const C = DB + "_cron" + i;
+    asPg(["createdb", C]);
+    try {
+      asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", C], schema);
+      const reasons = () => { const r = pgRun(C, "set role service_role;\nselect habit_ops_status()->'reasons';"); return r.status === 0 ? r.out.trim() : "ERROR " + r.err.split("\n")[0]; };
+      const st0 = reasons();
+      const r1 = pgRun(C, ENABLE), r2 = pgRun(C, ENABLE);
+      const jobs = one(C, JOBS);
+      o += (r1.status === 0 && r2.status === 0 && count(C, "habits-cleanup") === "1" &&
+        one(C, "select schedule || '|' || command from cron.job where jobname = 'habits-cleanup'") === "17 4 * * *|select public.habit_cleanup()" ? "t" : "f") +
+        `|ops_cron_enable.sql on a database marked ${label}, run twice: exactly one habits-cleanup job, 17 4 * * *, select public.habit_cleanup() (${jobs})${r1.status || r2.status ? " " + (r1.err + r2.err).split("\n").find((l) => /ERROR/.test(l)) : ""}\n`;
+      o += (withOps ? count(C, "ops-check") === "1" && count(C, "ops-retention") === "1" &&
+          one(C, "select string_agg(schedule || '|' || command, ';' order by jobname) from cron.job where jobname in ('ops-check', 'ops-retention')") === "*/5 * * * *|select ops.ops_check();41 3 * * *|select ops.ops_retention()"
+        : count(C, "ops-check") === "0" && count(C, "ops-retention") === "0" && /NOTICE:.*ops\.ops_check\(\) does not exist/.test(r1.err) && /NOTICE:.*ops\.ops_retention\(\) does not exist/.test(r1.err) ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): ${withOps ? "ops.ops_check() and ops.ops_retention() exist, so ops-check */5 * * * * and ops-retention 41 3 * * * are scheduled once each" : "no ops.ops_check()/ops_retention() yet: those jobs are skipped with a NOTICE"}\n`;
+      o += (count(C, "habits-dispatch") === (withOps ? "1" : "0") ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): schedules no habits-dispatch job (${withOps ? "the one already there is left alone" : "none exists"})\n`;
+      const st = reasons();
+      o += (/cleanup_not_scheduled/.test(st0) && /^\[/.test(st) && !/cleanup_not_scheduled/.test(st) ? "t" : "f") +
+        `|ops_cron_enable.sql (${label}): habit_ops_status reported cleanup_not_scheduled before it and no longer does after (${st0} -> ${st})\n`;
+      const d1 = pgRun(C, DISABLE), d2 = pgRun(C, DISABLE);
+      o += (d1.status === 0 && d2.status === 0 && one(C, "select count(*) from cron.job where jobname in ('ops-check', 'ops-retention', 'habits-cleanup')") === "0" &&
+        count(C, "habits-dispatch") === (withOps ? "1" : "0") ? "t" : "f") +
+        `|ops_cron_disable.sql (${label}), run twice: removes ops-check, ops-retention and habits-cleanup, leaves habits-dispatch alone (${one(C, JOBS)})\n`;
+    } finally { asPg(["dropdb", C]); }
+  });
+  // refusals: an unmarked database, a database with an empty marker table, and a marked one without pg_cron
+  const U = DB + "_cronu";
+  asPg(["createdb", U]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], shapes.production() + "\ndrop schema bm_private cascade;\n" + CRON);
+    const e = pgRun(U, ENABLE);
+    o += (e.status !== 0 && /UNMARKED/.test(e.err) && one(U, "select count(*) from cron.job") === "0" ? "t" : "f") + "|ops_cron_enable.sql refuses an unmarked database (UNMARKED), no job scheduled\n";
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], "create schema bm_private; create table bm_private.environment(id boolean primary key default true check (id), name text not null check (name in ('production','staging')));");
+    const e2 = pgRun(U, ENABLE), e3 = pgRun(U, DISABLE);
+    o += (e2.status !== 0 && /UNMARKED/.test(e2.err) && e3.status !== 0 && one(U, "select count(*) from cron.job") === "0" ? "t" : "f") + "|ops_cron_enable.sql and ops_cron_disable.sql refuse a database with an empty marker table, no job scheduled\n";
+  } finally { asPg(["dropdb", U]); }
+  const N = DB + "_cronn";
+  asPg(["createdb", N]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", N], shapes.production() + "\ninsert into bm_private.environment values (true, 'staging');\n");
+    const d0 = dump(N);
+    const e = pgRun(N, ENABLE);
+    o += (e.status !== 0 && /Database -> Extensions -> pg_cron/.test(e.err) && dump(N) === d0 ? "t" : "f") + "|ops_cron_enable.sql without pg_cron: refuses, naming Database -> Extensions -> pg_cron, nothing changed\n";
+  } finally { asPg(["dropdb", N]); }
+  // a marked database without the Habits files: habits-cleanup is skipped with a NOTICE
+  const H = DB + "_cronh";
+  asPg(["createdb", H]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", H], shapes.stub() + read("supabase/migrations/20261220000000_environment.sql") +
+      "\ninsert into bm_private.environment values (true, 'production');\n" + CRON);
+    const e = pgRun(H, ENABLE);
+    o += (e.status === 0 && /NOTICE:.*habit_cleanup\(\) does not exist/.test(e.err) && one(H, "select count(*) from cron.job") === "0" ? "t" : "f") +
+      "|ops_cron_enable.sql on a marked database without the Habits migrations: habits-cleanup skipped with a NOTICE, no error\n";
+  } finally { asPg(["dropdb", H]); }
+  return o;
+}
+
+// ================= upgrade path: the existing staging project (frozen fixture, tests/fixtures/staging-993ecb1.sql) =================
+// stub + the fixture + a tester with habits rows + the staging marker, then today's setup-all.sql (C3 case 7)
+function upgradeCase() {
+  let o = "";
+  const lst = FILES.filter((f) => /supabase\/staging\/habits\/(001_habits|005_xp|006_xp_rewards)\.sql$/.test(f));
+  o += (!lst.length ? "t" : "f") + "|upgrade: `node tools/build-staging-setup.mjs --list` has no staging 001_habits.sql, 005_xp.sql or 006_xp_rewards.sql" + (lst.length ? " (" + lst.join(", ") + ")" : "") + "\n";
+  const T = "a7111111-1111-1111-1111-111111111111", H = "a7222222-2222-2222-2222-222222222222";
+  const U = DB + "_up";
+  asPg(["createdb", U]);
+  try {
+    asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], shapes.stub() + read("tests/fixtures/staging-993ecb1.sql") + `
+insert into auth.users (id, email, email_confirmed_at) values ('${T}', 'tester@upgrade.test', now());
+select habit_enroll_tester('tester@upgrade.test');
+insert into habit_settings (user_id, time_zone) values ('${T}', 'UTC');
+insert into habits (id, user_id, name, kind, cadence, start_date) values ('${H}', '${T}', 'Walk', 'binary', 'daily', current_date - 3);
+insert into habit_revisions values ('${H}', '${T}', current_date - 3, 1, 127);
+insert into habit_entries (habit_id, user_id, local_date, value) values ('${H}', '${T}', current_date - 1, 1), ('${H}', '${T}', current_date, 1);
+` + shapes.markStaging());
+    const before = one(U, "select (select count(*) from habits) || ':' || (select count(*) from habit_entries) || ':' || (select count(*) from habit_settings)");
+    const e = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", U], read("supabase/staging/setup-all.sql")));
+    o += (!e ? "t" : "f") + "|upgrade: today's setup-all.sql applies cleanly on the existing staging project (frozen 993ecb1 fixture, marked staging)" + (e ? " " + e.split("\n").find((l) => /ERROR/.test(l)) : "") + "\n";
+    if (!e) {
+      const kept = one(U, `select (select string_agg(user_id::text, ',') from habit_testers) || '|' || (select count(*) from habits where id = '${H}') || ':' || (select count(*) from habit_entries where habit_id = '${H}') || ':' || (select count(*) from habit_settings where user_id = '${T}') || '|' || habit_access_ok_id('${T}')`);
+      o += (kept === `${T}|1:2:1|true` && before === "1:2:1" ? "t" : "f") + `|upgrade: the tester stays on the testers list and keeps access, and the existing habits rows stay (${kept})\n`;
+      const mode = one(U, "select count(*) || ':' || min(mode) from habit_config");
+      o += (mode === "1:testers" ? "t" : "f") + `|upgrade: habit_config ends with one row, mode 'testers' (${mode})\n`;
+      const pol = one(U, `select count(*) || '#' || count(*) filter (where coalesce(qual, '') || coalesce(with_check, '') like '%habit_access_ok()%' and coalesce(qual, '') || coalesce(with_check, '') not like '%habit_testers%')
+        || '#' || coalesce(string_agg(tablename || '.' || policyname, ', ') filter (where not (coalesce(qual, '') || coalesce(with_check, '') like '%habit_access_ok()%') or coalesce(qual, '') || coalesce(with_check, '') like '%habit_testers%'), '')
+        from pg_policies where schemaname = 'public' and (tablename like 'habit\\_%' or tablename = 'habits')`);
+      const [n, good, bad] = pol.split("#");
+      o += (+n > 0 && n === good ? "t" : "f") + `|upgrade: every habits policy (${n}) uses habit_access_ok() and none names habit_testers${bad ? " (not: " + bad + ")" : ""}\n`;
+    }
+  } finally { asPg(["dropdb", U]); }
   return o;
 }
 
@@ -259,6 +448,9 @@ try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
+  out += opsCases();
+  out += opsCronCases();
+  out += upgradeCase();
 } catch (e) {
   console.log(e.stdout || ""); console.log(e.stderr || e.message);
   try { asPg(["dropdb", DB]); } catch (_) {}

@@ -18,8 +18,10 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 
 The staging files in step 2 and 4 leave the list as their production migrations arrive; in the end staging is the
 production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
-are run by hand and are never part of `setup-all.sql`. The reminder scheduler moved to `supabase/ops/`
-(`scheduler_enable.sql`, `scheduler_disable.sql`).
+are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
+hand too: `ops_cron_enable.sql` / `ops_cron_disable.sql` (the always-on jobs: ops-check, ops-retention and the daily
+habits-cleanup; needs pg_cron, Database -> Extensions -> pg_cron) and `scheduler_enable.sql` /
+`scheduler_disable.sql` (the reminder scheduler, habits-dispatch).
 
 ## Which project is which: the environment marker
 Every project has a one-row table `bm_private.environment` that says `production` or `staging`. The production
@@ -68,6 +70,11 @@ marked. Do this once.
    or an error; screenshot it and send it to Claude. Nothing else needs to change.
 6. Then `habits/004_check.sql` works as before, and the existing testers still sign in and see their habits on the
    staging host.
+7. New query: paste ALL of `supabase/ops/ops_cron_enable.sql`, **Run**. It replaces the old daily cleanup schedule
+   with one `habits-cleanup` job (and adds `ops-check` and `ops-retention` once their functions exist; until then it
+   says so in a notice, which is fine). Expected: a table with a `habits-cleanup` row, `17 4 * * *`. If it says
+   pg_cron is not enabled: Database -> Extensions -> pg_cron, enable it, run the file again. Reminders
+   (`supabase/ops/scheduler_enable.sql`) are a separate switch and stay as they are.
 
 Undo of step 3 (only if Claude asks): `drop table bm_private.environment;` (the project then refuses every staging
 file again until it is marked).

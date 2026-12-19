@@ -99,8 +99,22 @@ begin
     execute 'insert into public.body_measurements (user_id, kind, measured_on, value, unit) values ($1, ''waist'', $2, 34, ''in'')' using u, d;
   end if;
 end $$;
+-- the outsider also has a weigh-in habit (made directly, as the service would): a weigh-in must not check it off,
+-- start an XP account or store a reward for them
+insert into habits (id, user_id, name, template, kind, cadence, start_date)
+values ('b3000000-0000-0000-0000-00000000000e', 'b3333333-3333-3333-3333-333333333333', 'Weigh in', 'weigh_in', 'binary', 'daily', current_date - 3);
+insert into habit_revisions values ('b3000000-0000-0000-0000-00000000000e', 'b3333333-3333-3333-3333-333333333333', current_date - 3, 1, 127);
+-- (inserting habits directly recalculates their XP day, which starts an XP account: start from none)
+delete from habit_xp_accounts where user_id = 'b3333333-3333-3333-3333-333333333333';
 update habit_config set mode = 'testers';
 select t_write_all('b3333333-3333-3333-3333-333333333333', current_date);
+select t_ok((select count(*) from habit_xp_rewards where user_id = 'b3333333-3333-3333-3333-333333333333') = 0
+  and (select count(*) from habit_xp_accounts where user_id = 'b3333333-3333-3333-3333-333333333333') = 0
+  and (select count(*) from habit_entries where user_id = 'b3333333-3333-3333-3333-333333333333') = 0,
+  'mode testers: a non-tester''s weigh-in, with a weigh-in habit, stores no XP reward, no XP account and checks nothing off (' ||
+  (select count(*) from habit_xp_rewards where user_id = 'b3333333-3333-3333-3333-333333333333') || ' rewards, ' ||
+  (select count(*) from habit_xp_accounts where user_id = 'b3333333-3333-3333-3333-333333333333') || ' accounts, ' ||
+  (select count(*) from habit_entries where user_id = 'b3333333-3333-3333-3333-333333333333') || ' entries)');
 select t_write_all('b2222222-2222-2222-2222-222222222222', current_date);
 select t_write_all('b1111111-1111-1111-1111-111111111111', current_date);
 select t_ok(t_rewards('b3333333-3333-3333-3333-333333333333') = 0,
