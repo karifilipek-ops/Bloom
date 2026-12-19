@@ -1,6 +1,7 @@
 // Analytics scope (D21-A, D22-A): where PostHog loads, what it stores in the browser, and who it identifies.
 //   - never on /profile/ (and /profile/character/), /progress-photos/, /body-measurements/, /habits/ (and /habits/demo/):
 //     no /ingest request, no analytics.js, window.posthog undefined, signed in or out
+//   - the member Weight views (the Weight tab, ?view=logbook, the open log sheet, the Profile → Weight grow): none (W10)
 //   - /trending-weight-tracker/: only for signed-out visitors (one page view); never with a session or a Google return;
 //     signing in on the page after it loaded sends nothing more, and identify() is never called
 //   - still on home and the calculators; ?notrack=1 and Global Privacy Control turn it off
@@ -231,6 +232,24 @@ async function waitFor(fn, ms) { const end = Date.now() + ms; while (Date.now() 
     await g.page.goto(BASE + "/calorie-calculator-tdee/"); await sleep(1500);
     ok(!(await phStorage(g.ctx)).bad.length, "with Global Privacy Control on: the old ph_* key is removed too");
     await g.ctx.close();
+  }
+
+  console.log("10. Member Weight views (W10): the Weight tab, the logbook, the log sheet, the Profile → Weight grow");
+  {
+    const m = await member(b, { seed: "established" });           // motion on, so the grow runs
+    const rec = await ingest(m.ctx), p = m.page;
+    const none = async (what) => { const st = await posthogState(p); ok(!rec.all.length && !rec.scripts.length && !st.defined, what + ": no /ingest request, no analytics.js, window.posthog undefined"); };
+    await p.goto(BASE + "/trending-weight-tracker/"); await sleep(2500); await none("the Weight tab");
+    await p.goto(BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2500); await none("?view=logbook");
+    await p.goto(BASE + "/trending-weight-tracker/"); await sleep(2500);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 4000 }).catch(() => {}); await sleep(800);
+    ok(await p.locator("dialog.mb-sheet[open]").count() === 1, "the log sheet is open"); await none("the open log sheet");
+    await p.goto(BASE + "/profile/"); await sleep(2500);
+    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    const grew = await p.waitForSelector(".mb-growlayer .mb-grow", { state: "attached", timeout: 4000 }).then(() => true, () => false);
+    await sleep(2500);
+    ok(grew, "the Profile → Weight grow ran"); await none("after the Profile → Weight grow");
+    await m.ctx.close();
   }
 
   await b.close();

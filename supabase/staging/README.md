@@ -13,8 +13,9 @@ only. Never run any of it on production (`ibuoklisbfeomrtjedui`).
 3. the staging overlay, `overlay/*.sql` (today `010_staging_gate.sql`: the invite-only members beta, see
    `overlay/README.md`; it also sets the staging Habits mode, 'testers' with reminders on).
 
-Every staging schema file has left the list: staging is the production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands) and `habits/004_check.sql`
-are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
+Every staging schema file has left the list: staging is the production migrations plus the overlay. `habits/admin.sql` (tester list and mode commands), `habits/004_check.sql`
+and `habits/seed_1500.sql` / `habits/cleanup_1500.sql` (1,500 check-ins for one test account's Progress check, and their
+removal; edit the email line marked EDIT in each) are run by hand and are never part of `setup-all.sql`. The database jobs live in `supabase/ops/` and are run by
 hand too: `ops_cron_enable.sql` / `ops_cron_disable.sql` (the always-on jobs: ops-check, ops-retention and the daily
 habits-cleanup; needs pg_cron, Database -> Extensions -> pg_cron) and `scheduler_enable.sql` /
 `scheduler_disable.sql` (the reminder scheduler, habits-dispatch).

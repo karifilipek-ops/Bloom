@@ -55,6 +55,11 @@ ok(title("habits/index.html") === "Habits | Bodymath.io", "habits/index.html tit
 ok(title("habits/demo/index.html") === "Habits demo | Bodymath.io", "habits/demo/index.html title: " + title("habits/demo/index.html"));
 const man = JSON.parse(read("habits/manifest.webmanifest"));
 ok(man.name === "Bodymath Habits" && man.short_name === "Habits" && man.description === "Track your fitness habits with Bodymath.", "manifest: name 'Bodymath Habits', short_name 'Habits', description '" + man.description + "'");
+// D45-A: the installed app's scope is the whole site, so the member tabs (Profile, Weight, Home) stay inside it; the
+// service worker itself stays scoped to /habits/ (sw.js is served from /habits/).
+ok(man.scope === "/" && man.start_url === "/habits/?source=home-screen" && man.id === "/habits/",
+  "manifest: scope '/', start_url '/habits/?source=home-screen', id '/habits/' (" + [man.scope, man.start_url, man.id].join(", ") + ")");
+ok(!/test/i.test(man.name) && !/test/i.test(man.short_name), "manifest name and short_name have no 'Test'");
 const apple = (read("habits/index.html").match(/<meta name="apple-mobile-web-app-title" content="([^"]*)">/) || [])[1];
 ok(apple === "Habits", "apple-mobile-web-app-title: " + apple);
 ok(/<meta name="robots" content="noindex, nofollow">/.test(read("habits/index.html")) && /<meta name="robots" content="noindex, nofollow">/.test(read("habits/demo/index.html")), "both pages stay noindex");

@@ -61,6 +61,8 @@ is({ message: "this device is not connected", code: "P0002" }, null, "This devic
 const SIGNIN = "You’re signed out. Sign in again to keep going.";
 is({ message: "not signed in", code: "28000" }, null, SIGNIN, "not signed in -> the sign-in-again copy");
 
+is({ code: "history_too_large", message: "Couldn’t load all of your history. Try again." }, null, "Couldn’t load all of your history. Try again.", "data.js's history_too_large (its own copy, not the generic line)");
+
 console.log("Status, network and everything else");
 const CONN = "Couldn’t save. Check your connection and try again.";
 is({ status: 503, message: "upstream down" }, null, CONN, "503 'upstream down' -> the connection copy");
