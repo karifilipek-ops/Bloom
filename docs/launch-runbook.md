@@ -183,7 +183,7 @@ names; two names for the same value with different values are a config error (he
 | PHOTOS_SUPABASE_* | never set | never set | (legacy alias only) |
 | HABITS_MODE (off/staging/live) | staging | live (L8) | H7 |
 | HABITS_ALLOWED_HOSTS | the staging host | not set | H7 |
-| HABITS_PUSH_ENABLED | 1 | unset (D10-A); 1 only with D10-B (L9) | H5 |
+| HABITS_PUSH_ENABLED | 1 (testers' push on staging) | never set while D10-A holds; 1 only with D10-B (L9). Unless it is exactly `1`, `/api/habits/device` and `/api/habits/test` answer 404 in every HABITS_MODE | H5 |
 | HABITS_VAPID_PUBLIC_KEY / _PRIVATE_KEY / _SUBJECT, HABITS_DISPATCH_SECRET, HABITS_DISPATCH_ENABLED | set (staging keys) | only with D10-B (new production keys) | H5 |
 | PHOTOS_LIVE (server switch, value '1') | 1 | set right before the L11 merge, together with the client PHOTOS_LIVE flip | F1 / P7 |
 | CRON_SECRET | set | set (L8) | F8 |
@@ -403,7 +403,9 @@ Who may use Habits is decided by the database, `habit_config.mode`: `off` (nobod
 `habit_testers`), `members`, `everyone`. Signed-out visitors learn only the mode, through `habit_status()`. The server
 switch `HABITS_MODE` (Vercel env: `off`, `staging`, `live`) only says the server side is configured; it never opens
 Habits on its own. Decided defaults: testers for about a week, then everyone (D9-A); push reminders built but off on
-production (D10-A, Track A: never set `HABITS_PUSH_ENABLED`, VAPID or dispatch variables); the app is named
+production (D10-A, Track A: never set `HABITS_PUSH_ENABLED`, VAPID or dispatch variables on Production; without
+`HABITS_PUSH_ENABLED=1` the device and test endpoints answer 404 whatever `HABITS_MODE` says, and Preview staging sets
+it to `1` for testers); the app is named
 "Bodymath Habits" / "Habits" and stays noindex (D44).
 
 Run the steps in this order. Each one has a pass check; stop at the first one that fails.

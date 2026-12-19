@@ -52,7 +52,10 @@ export function cfg() {
     vapidPrivate: e.HABITS_VAPID_PRIVATE_KEY || "",
     vapidSubject: e.HABITS_VAPID_SUBJECT || "",
     dispatchSecret: e.HABITS_DISPATCH_SECRET || "",
-    dispatchEnabled: e.HABITS_DISPATCH_ENABLED === "1"
+    dispatchEnabled: e.HABITS_DISPATCH_ENABLED === "1",
+    // push reminders (device registration, test notifications) exist only where this is exactly '1': Preview
+    // (staging, for testers). Never set on Production while Track A (D10-A) holds.
+    pushEnabled: e.HABITS_PUSH_ENABLED === "1"
   };
 }
 // which of the settings are missing, by name (never values)
