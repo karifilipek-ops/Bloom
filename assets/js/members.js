@@ -655,6 +655,7 @@
     });
   }
   var deleteState = { uid: null, removed: 0, signInLeft: false };
+  var DELETE_RETRY_MS = 1200;                             // the pause before the one automatic second try
   function deleteAccount(A, o) {
     o = o || {};
     var btn = o.btn, box = o.sheet, msg = box && box.querySelector(".mb-err"), label = btn ? btn.textContent : "";
@@ -676,10 +677,23 @@
       return Promise.resolve().then(function () { return A.signOut({ skipHooks: true }); }).catch(function () {})
         .then(function () { location.replace("/"); return { ok: true }; });
     }
+    // One automatic second try, only when the answer can't be trusted to mean "not deleted": no answer although the
+    // device is online (the request may have arrived), a 5xx, or a reply that isn't JSON (a gateway's timeout page).
+    // Never for a 4xx: those are definite. The server makes a repeat safe (it answers already:true once it's done).
+    function send(tok) {
+      return fetch("/api/account/delete", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b && typeof b === "object" ? b : {}, json: !!b && typeof b === "object" }; }, function () { return { status: r.status, body: {}, json: false }; }); });
+    }
+    function again(res) { return !res ? navigator.onLine !== false : res.status >= 500 || (!res.json && res.status < 400); }
     return Promise.resolve().then(function () { return uid ? A.accessToken() : null; }).then(function (tok) {
       if (!tok) return { status: 401, body: {} };
-      return fetch("/api/account/delete", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" })
-        .then(function (r) { return r.json().catch(function () { return null; }).then(function (b) { return { status: r.status, body: b || {} }; }); });
+      return send(tok).then(null, function () { return null; }).then(function (first) {
+        if (!again(first)) { if (!first) throw new Error("offline"); return first; }
+        if (first) deleteState.removed += Math.max(0, +first.body.removed || 0);   // files the first try removed still count
+        if (first && first.body.error === "auth_delete_failed") deleteState.signInLeft = true;
+        if (window.BMReport) { try { window.BMReport("account_delete", { stage: "retry", status: first ? first.status : 0 }); } catch (e) {} }
+        return new Promise(function (r) { setTimeout(r, DELETE_RETRY_MS); }).then(function () { return send(tok); });
+      });
     }).then(function (res) {
       var b = res.body, m = contact();
       if (res.status === 200 && b.deleted === true) return done();

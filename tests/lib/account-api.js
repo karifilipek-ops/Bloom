@@ -4,7 +4,8 @@
 //   route(ctx, { project, env, plan, log })
 //     project(req) -> { status, contentType?, headers?, body }   answers the endpoint's own Supabase calls
 //     env          the endpoint's environment (SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, PHOTOS_LIVE)
-//     plan         optional queue: { path?, status, body } answers given instead of running the module (failure copy tests)
+//     plan         optional queue: { path?, status, body } answers given instead of running the module (failure copy tests);
+//                  { text, contentType } instead of body answers raw text (a gateway's HTML timeout page); { abort: true } no answer
 //     log          array: one { path, status, body, auth } per call, in order
 "use strict";
 const path = require("path");
@@ -17,7 +18,7 @@ const load = async () => mods || (mods = {
 let chain = Promise.resolve();   // one call at a time: the modules read process.env and share one fetch stand-in
 async function run(o, which, req) {
   const m = await load();
-  const keep = {}; const names = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "PHOTOS_LIVE", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY"];
+  const keep = {}; const names = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "SUPABASE_JWT_SECRET", "PHOTOS_LIVE", "HABITS_SUPABASE_URL", "HABITS_SUPABASE_PUBLISHABLE_KEY", "HABITS_SUPABASE_SECRET_KEY"];
   names.forEach((k) => { keep[k] = process.env[k]; delete process.env[k]; });
   Object.assign(process.env, o.env || {});
   const fetch0 = m.lib.deps.fetch, log0 = console.log;
@@ -44,13 +45,13 @@ async function route(ctx, o) {
       const go = chain.then(async () => {
         if (req.method() !== "POST") return { status: 405, body: '{"error":"method_not_allowed"}' };
         const i = (o.plan || []).findIndex((x) => !x.path || x.path === p);
-        if (i >= 0) { const x = o.plan.splice(i, 1)[0]; if (x.abort) return { abort: true }; return { status: x.status, body: JSON.stringify(x.body || {}) }; }
+        if (i >= 0) { const x = o.plan.splice(i, 1)[0]; if (x.abort) return { abort: true }; return { status: x.status, body: x.text != null ? x.text : JSON.stringify(x.body || {}), contentType: x.contentType }; }
         return run(o, which, req);
       });
       chain = go.catch(() => {});
       return go.then((r) => {
         o.log.push({ path: p, status: r.abort ? 0 : r.status, body: r.body || "", auth: req.headers().authorization || null });
-        return r.abort ? rt.abort("internetdisconnected") : rt.fulfill({ status: r.status, contentType: "application/json", body: r.body });
+        return r.abort ? rt.abort("internetdisconnected") : rt.fulfill({ status: r.status, contentType: r.contentType || "application/json", body: r.body });
       }, (e) => { o.log.push({ path: p, status: 500, error: String(e) }); return rt.fulfill({ status: 500, contentType: "application/json", body: '{"error":"test_harness"}' }); });
     });
   }

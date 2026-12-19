@@ -500,8 +500,10 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.fill("dialog.mb-sheet[open] #pf-confirm", "delete");
       return { before, after: await yes.isDisabled() };
     }
+    // one tap: waits until the flow has finished (the button is back, or the sheet is gone), the automatic second try included
     async function tryOnce(p) {
-      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(900);
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await sleep(300);
+      await p.waitForFunction(() => { const y = document.querySelector("dialog.mb-sheet[open] [data-act=acct-yes]"); return !y || !y.disabled; }, null, { timeout: 8000 }).catch(() => {}); await sleep(300);
       return { text: ((await p.textContent("dialog.mb-sheet[open] .mb-err").catch(() => "")) || "").trim(), shown: await p.locator("dialog.mb-sheet[open] .mb-err").isVisible().catch(() => false),
         enabled: await p.locator("dialog.mb-sheet[open] [data-act=acct-yes]").isEnabled().catch(() => false), label: ((await p.textContent("dialog.mb-sheet[open] [data-act=acct-yes]").catch(() => "")) || "").trim() };
     }
@@ -545,22 +547,28 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.addInitScript((u) => { if (!sessionStorage.getItem("__lk")) { sessionStorage.setItem("__lk", "1"); localStorage.setItem("bm.habits.draft", "{}"); localStorage.setItem("bm.habitsView", "today"); sessionStorage.setItem("bm.habitsOk." + u, "1");
         localStorage.setItem("bm.saveQueue", JSON.stringify([{ owner: u, calculator: "tdee" }, { owner: "someone-else", calculator: "bmi" }])); localStorage.setItem("bm.unblockAt." + u, "1"); } }, m.sb.uid);
       await openSheet(p, "settings"); await confirm(p);
+      // every answer here is a 5xx or no answer while online, so the page tries once more by itself: each tap sends two
+      // requests, and the second answer is the one the copy describes (files removed by both tries are added up)
       const steps = [
-        [{ status: 502, body: { error: "wipe_failed", removed: 0 } }, COPY.nothing, "wipe_failed, nothing removed"],
-        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.nothing, "delete_failed, nothing removed"],
-        [{ abort: true }, COPY.offline, "no answer (offline)"],
-        [{ status: 502, body: { error: "wipe_failed", removed: 3 } }, COPY.somePhotos, "wipe_failed after removing 3 files"],
-        [{ status: 502, body: { error: "delete_failed", removed: 0 } }, COPY.photosOnly, "delete_failed, with 3 files removed by the try before"],
-        [{ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, COPY.signIn, "auth_delete_failed"],
+        [[{ status: 502, body: { error: "wipe_failed", removed: 0 } }, { status: 502, body: { error: "wipe_failed", removed: 0 } }], COPY.nothing, "wipe_failed twice, nothing removed"],
+        [[{ status: 502, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } }], COPY.nothing, "delete_failed twice, nothing removed"],
+        [[{ abort: true }, { abort: true }], COPY.offline, "no answer twice (connection lost)"],
+        [[{ status: 502, body: { error: "wipe_failed", removed: 1 } }, { status: 502, body: { error: "wipe_failed", removed: 2 } }], COPY.somePhotos, "wipe_failed after removing 1, then 2 files"],
+        [[{ status: 502, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } }], COPY.photosOnly, "delete_failed, with 3 files removed by the taps before"],
+        [[{ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 502, body: { error: "auth_delete_failed", removed: 0 } }], COPY.signIn, "auth_delete_failed"],
       ];
-      for (const [answer, want, what] of steps) {
-        m.api.plan.push(answer);
+      for (const [answers, want, what] of steps) {
+        const sent0 = m.api.log.length;
+        m.api.plan.push(...answers);
         const r = await tryOnce(p);
-        ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account", what + ": '" + r.text + "', the button is back");
+        ok(r.shown && r.text === want && r.enabled && r.label === "Delete my account" && m.api.log.length - sent0 === 2 && !m.api.plan.length, what + ": '" + r.text + "', the button is back (" + (m.api.log.length - sent0) + " requests)");
       }
       const rep = await reports(p);
-      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:network:0", "account_delete:wipe_failed:502", "account_delete:delete_failed:502", "account_delete:auth_delete_failed:502"]),
-        "every failure calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(JSON.stringify(rep.map((x) => x[0] + ":" + x[1].stage + ":" + x[1].status)) === JSON.stringify(["account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:0", "account_delete:network:0",
+        "account_delete:retry:502", "account_delete:wipe_failed:502", "account_delete:retry:502", "account_delete:delete_failed:502", "account_delete:retry:502", "account_delete:auth_delete_failed:502"]),
+        "every failure, the first try's included, calls BMReport('account_delete', {stage, status}) " + JSON.stringify(rep.map((x) => x[1])));
+      ok(rep.every((x) => JSON.stringify(Object.keys(x[1]).sort()) === '["stage","status"]' && typeof x[1].stage === "string" && typeof x[1].status === "number") && !JSON.stringify(rep).includes(m.sb.uid) && !/@|Bearer|ey[A-Za-z0-9_-]{10}/.test(JSON.stringify(rep)),
+        "the reports carry the stage and status only: no account id, email or token");
       ok(m.db.weight_log.length > 0 && !m.sb.deleted.has(m.sb.uid) && (await tokenKeys(p)).length === 1, "after the failures nothing local or remote was cleared (still signed in, rows still there)");
       // the real endpoint now: the account and its rows go, the page lands on the home page with the toast
       const before = m.api.log.length;
@@ -582,7 +590,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       // after "couldn't finish closing your sign-in" the account is already gone: the next try's 401 means done
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await openSheet(p, "settings"); await confirm(p);
-      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } });
+      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 502, body: { error: "auth_delete_failed", removed: 0 } });   // the automatic second try too
       const r = await tryOnce(p);
       ok(r.text === COPY.signIn, "auth_delete_failed: the sign-in copy");
       m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
@@ -591,12 +599,70 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await m.ctx.close();
     }
     {
-      // a plain 401 without the earlier sign-in failure is a failure (nothing removed), not a success
+      // the same within one tap: auth_delete_failed, then the automatic second try answers 401 (a server without the
+      // local token check): the account is gone, so that is finished too
       const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
       await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 502, body: { error: "auth_delete_failed", removed: 0 } }, { status: 401, body: { error: "unauthorized" } });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]"); await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(700);
+      ok(new URL(p.url()).pathname === "/" && (await tokenKeys(p)).length === 0 && !m.api.plan.length, "auth_delete_failed then 401 on the automatic second try: finished, signed out, home page");
+      await m.ctx.close();
+    }
+    {
+      // a plain 401 without the earlier sign-in failure is a failure (nothing removed), not a success, and is never
+      // tried again by itself; nor is any other 4xx, even one that isn't JSON
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await openSheet(p, "settings"); await confirm(p);
+      let sent0 = m.api.log.length;
       m.api.plan.push({ status: 401, body: { error: "unauthorized" } });
       const r = await tryOnce(p);
       ok(r.text === COPY.nothing && new URL(p.url()).pathname === "/profile/" && (await tokenKeys(p)).length === 1, "401 on a first try: 'Nothing was removed', still here and signed in");
+      ok(m.api.log.length - sent0 === 1, "a 401 is not tried again automatically (" + (m.api.log.length - sent0) + " request)");
+      sent0 = m.api.log.length;
+      m.api.plan.push({ status: 403, text: "<html><body>Forbidden</body></html>", contentType: "text/html" });
+      const r2 = await tryOnce(p);
+      ok(r2.text === COPY.nothing && m.api.log.length - sent0 === 1 && !m.sb.deleted.has(m.sb.uid), "a 403 HTML page: 'Nothing was removed', not tried again (" + (m.api.log.length - sent0) + " request)");
+      await m.ctx.close();
+    }
+    {
+      // the first answer is a gateway's HTML timeout page (504): the page tries once more by itself, the server says
+      // it's done (already:true, the first try had finished the job), and the deletion completes with the usual toast
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; const seen = [];
+      await m.ctx.exposeFunction("__repNode", (n, d) => { seen.push([n, d]); });
+      await m.ctx.addInitScript(() => { window.BMReport = (n, d) => window.__repNode(n, d); });
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ status: 504, text: "<!doctype html><html><body>An error occurred with your deployment. FUNCTION_INVOCATION_TIMEOUT</body></html>", contentType: "text/html" },
+        { status: 200, body: { deleted: true, removed: 0, already: true } });
+      await p.click("dialog.mb-sheet[open] [data-act=acct-yes]");
+      await p.waitForURL(m.BASE + "/", { timeout: 8000 }).catch(() => {}); await sleep(900);
+      ok(new URL(p.url()).pathname === "/" && m.api.log.length - sent0 === 2 && m.api.log[sent0].status === 504 && m.api.log[sent0 + 1].status === 200, "504 HTML, then {deleted:true}: two requests, then the home page (" + m.api.log.slice(sent0).map((x) => x.status).join(",") + ")");
+      ok(/Your account and all your data were deleted\./.test(await p.textContent(".bm-toast").catch(() => "")) && (await tokenKeys(p)).length === 0, "  the success toast, and signed out");
+      ok(JSON.stringify(seen) === '[["account_delete",{"stage":"retry","status":504}]]', "  the timed-out first try is reported once, as {stage:'retry', status:504} (" + JSON.stringify(seen) + ")");
+      await m.ctx.close();
+    }
+    {
+      // the device says it is offline (navigator.onLine false) and the request gets no answer: not tried again, the
+      // offline copy shows (Playwright still routes requests while offline, so the one try is scripted to get no answer)
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page; await report(m.ctx);
+      await openSheet(p, "settings"); await confirm(p);
+      const sent0 = m.api.log.length;
+      m.api.plan.push({ abort: true }, { status: 200, body: { deleted: true, removed: 0 } });   // the second answer must never be asked for
+      await m.ctx.setOffline(true);
+      const r = await tryOnce(p);
+      const rep = await reports(p);
+      await m.ctx.setOffline(false);
+      ok(r.text === COPY.offline && r.enabled && m.api.log.length - sent0 === 1 && m.api.plan.length === 1 && JSON.stringify(rep.map((x) => x[1].stage)) === '["network"]', "offline: the offline copy, one request, no second try (" + JSON.stringify(rep.map((x) => x[1])) + ", " + (m.api.log.length - sent0) + " request)");
+      await m.ctx.close();
+    }
+    {
+      // window.BMReport throwing never breaks the flow: the copy still shows and the page has no errors
+      const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+      await m.ctx.addInitScript(() => { window.BMReport = () => { throw new Error("monitor down"); }; });
+      await openSheet(p, "settings"); await confirm(p);
+      m.api.plan.push({ status: 503, body: { error: "delete_failed", removed: 0 } }, { status: 502, body: { error: "delete_failed", removed: 0 } });
+      const r = await tryOnce(p);
+      ok(r.text === COPY.nothing && r.enabled && !m.errors.length, "a BMReport that throws: the copy still shows, no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
 
@@ -674,17 +740,19 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     // e) Download my data: every row of every table, past 1,000 per table, as one JSON file
     {
       const many = () => { const s = SEEDS.established(); s.saved_results = []; for (let i = 0; i < 1500; i++) s.saved_results.push(Object.assign(R.tdee(i % 300), { id: "r-" + String(i).padStart(5, "0"), calculated_at: new Date(Date.now() - i * 3600000).toISOString() }));
-        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() }); return s; };
+        s.weight_log = []; for (let k = 0; k < 1200; k++) s.weight_log.push({ id: "w" + k, user_id: "U", logged_on: day(k), weight: 180 + (k % 7), unit: "lb", note: k === 5 ? "after holiday" : null, tags: k === 5 ? ["travel"] : [], updated_at: new Date().toISOString() });
+        s.health_consents = [{ user_id: "U", version: 1, agreed_at: "2026-12-01T10:00:00.000Z" }]; return s; };
       const m = await member(b, { seed: many, tester: true, maxRows: 1000, reduced: true }); const p = m.page;
       await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
-      const row = p.locator("[data-act=export]"); const box = await row.boundingBox().catch(() => null);
-      ok((await row.textContent()).trim() === "Download my data" && box && box.height >= 48, "Privacy & support: 'Download my data', " + (box ? Math.round(box.height) : 0) + "px tall");
+      const row = p.locator("[data-act=export]"); const box = await require("./lib/hitbox").hitbox(p, "[data-act=export]").catch(() => null);
+      ok((await row.textContent()).trim() === "Download my data" && box && box.h >= 48 && box.w >= 48, "Privacy & support: 'Download my data', hit box " + (box ? Math.round(box.w) + "x" + Math.round(box.h) : "none") + " (at least 48x48)");
       const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }).catch(() => null), row.click()]);
       const file = dl ? JSON.parse(require("fs").readFileSync(await dl.path(), "utf8")) : {};
       ok(dl && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), "the file is bodymath-data-<date>.json (" + (dl && dl.suggestedFilename()) + ")");
       ok((file.saved_results || []).length === 1500 && new Set(file.saved_results.map((x) => x.id)).size === 1500, "all 1,500 saved results are in it (" + (file.saved_results || []).length + ")");
       ok((file.weight_log || []).length === 1200 && file.weight_log.some((w) => w.note === "after holiday" && w.tags[0] === "travel"), "all 1,200 weigh-ins, with notes and tags (" + (file.weight_log || []).length + ")");
       ok(file.format === "bodymath-export-1" && file.profile && file.profile.user_id === m.sb.uid && file.account && file.account.email === "member@example.com", "it has the profile and the account (email)");
+      ok(Array.isArray(file.health_consents) && file.health_consents.length === 1 && file.health_consents[0].agreed_at === "2026-12-01T10:00:00.000Z", "the seeded health consent record is in it (" + JSON.stringify(file.health_consents) + ")");
       ok(Array.isArray(file.body_measurements) && Array.isArray(file.progress_photos) && Array.isArray(file.habits) && Array.isArray(file.habit_entries), "with Photos and Habits on: measurements, photo details, habits and check-ins are in it");
       const reads = m.log.filter((x) => x.m === "GET" && (x.path === "/rest/v1/saved_results" || x.path === "/rest/v1/weight_log") && /limit=1000/.test(x.q));
       ok(reads.length >= 4, "read in pages of 1,000 (" + reads.length + " page reads)");
@@ -714,6 +782,18 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.click("[data-act=export]"); const tab = await popup; await sleep(800);
       ok((await p.textContent("#pf-export-status")).trim() === "Open this page in Safari or Chrome to download your data." && !downloaded && !!tab, "Instagram's browser: the file opens in a tab, the page says to open it in Safari or Chrome");
       ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
+    {
+      // in-app browsers that can share files: the JSON goes to the share sheet (navigator.share({files})), no tab opens
+      const m = await member(b, { seed: "established", reduced: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0.0" }); const p = m.page;
+      await m.ctx.addInitScript(() => { window.__shared = []; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { window.__shared.push(d.files.map((f) => f.name + ":" + f.type + ":" + f.size)); return Promise.resolve(); }; });
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      let tabs = 0; m.ctx.on("page", () => { tabs++; }); let downloaded = false; p.on("download", () => { downloaded = true; });
+      await p.click("[data-act=export]"); await sleep(1500);
+      const shared = await p.evaluate(() => window.__shared);
+      ok(shared.length === 1 && /^bodymath-data-\d{4}-\d{2}-\d{2}\.json:application\/json:\d+$/.test(shared[0][0]) && !tabs && !downloaded, "Instagram's browser with file sharing: the JSON goes to navigator.share, no tab, no download (" + JSON.stringify(shared) + ")");
+      ok(!m.errors.length, "in-app share export: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
     {
