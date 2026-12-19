@@ -41,13 +41,15 @@ It prints one line per attempt, then a single verdict line:
 
 | Last line | Exit | Meaning |
 |---|---|---|
-| `ALL DENIED` | 0 | Pass. Every attempt returned 0 rows or permission denied ('habit not found' for B's habit), and `habit_status()` returned only `{mode}`. |
+| `ALL DENIED` | 0 | Pass. Every attempt returned permission denied ('habit not found' for B's habit) or, on the tables clients may read, 0 rows; and `habit_status()` returned only `{mode}`. |
 | `LEAK <attempt> ...` | 1 | Fail. Something was readable or callable that shouldn't be. Stop and report the full output. |
 | `unknown function <name>: the probe is out of date` | 2 | Not a pass. A function was renamed or isn't on this project; the probe needs updating. |
-| `probe not run: ...` | 2 | Setup problem (missing variable, expired token, B has no habits). Fix it and run again. |
+| `probe not run: ...` | 2 | Setup problem (missing variable, expired token, B has no habits, A has no Habits access). Fix it and run again. |
 
 What it tries, as A and with no token: every `habit_*` table filtered to B's rows, every client function that takes a
-habit id called with B's habit, and the internal functions (`habit_rate`, `habit_access_ok_id`, `is_member_id`,
-`habit_log_max_for`, `habit_ops_status`, `habit_xp_sync`), which no client may call. B's own `habit_devices` select
-must be denied too (devices have no client access). `tests/habits/rls-probe.test.mjs` checks the probe against a
+habit id called with B's habit, and the internal functions (every server-side function that takes a user id, such as
+`habit_rate`, `habit_access_ok_id`, `habit_log_max_for`, `habit_xp_sync` and `habit_xp_log_max`, plus
+`habit_ops_status`), which no client may call. Tables clients have no access to at all (devices, the dispatch queue,
+receipts, rate counters, config, the tester list, the XP policy and accounts, and the launch-stats view) must refuse
+the request outright; 0 rows is not enough there. B's own `habit_devices` select must be refused too. `tests/habits/rls-probe.test.mjs` checks the probe against a
 fake, and checks every function name and argument it uses against `supabase/migrations/`.

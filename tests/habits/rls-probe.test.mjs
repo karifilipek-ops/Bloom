@@ -101,6 +101,24 @@ console.log("probe behaviour");
   ok(r.code === 1 && /^LEAK TOKEN_B select habit_devices/.test(last(r)), "B able to read its own habit_devices: LEAK, exit 1");
 }
 {
+  const r = await run((q) => q.as === "B" && q.path === "/rest/v1/habit_devices" ? { status: 200, json: [] } : null);
+  ok(r.code === 1 && /^LEAK TOKEN_B select habit_devices/.test(last(r)), "B's habit_devices select answering 200 [] is a LEAK (no client grant: only 401/403/42501 is denied)");
+}
+{
+  const r = await run((q) => q.as === "A" && q.path === "/rest/v1/habit_xp_accounts" ? { status: 200, json: [] } : null);
+  ok(r.code === 1 && /^LEAK TOKEN_A select habit_xp_accounts/.test(last(r)), "a no-grant table (habit_xp_accounts) answering A with 200 [] is a LEAK");
+  const r2 = await run((q) => q.as === "anon" && q.path === "/rest/v1/habit_launch_stats" ? { status: 200, json: [] } : null);
+  ok(r2.code === 1 && /LEAK no token select habit_launch_stats/.test(last(r2)), "the habit_launch_stats view answering a signed-out visitor with 200 [] is a LEAK");
+  const r3 = await run((q) => q.as === "A" && q.path === "/rest/v1/habit_entries" && q.query.get("user_id") === "eq." + B ? { status: 200, json: [] } : null);
+  ok(r3.code === 0, "a client table (habit_entries) answering A with 200 [] for B's rows is still denied (row-level security)");
+}
+{
+  const r = await run((q) => q.as === "A" && q.path.endsWith("/habit_xp_log_max") ? { status: 200, json: "2026-12-16" } : null);
+  ok(r.code === 1 && /^LEAK TOKEN_A rpc habit_xp_log_max/.test(last(r)), "habit_xp_log_max is probed: a result for A is a LEAK");
+  const r2 = await run((q) => q.as === "anon" && q.path.endsWith("/habit_lifetime_stats_for") ? { status: 200, json: {} } : null);
+  ok(r2.code === 1 && /LEAK no token rpc habit_lifetime_stats_for/.test(last(r2)), "habit_lifetime_stats_for is probed: a result with no token is a LEAK");
+}
+{
   const r = await run((q) => q.as === "A" && q.path.endsWith("/habit_set_skip") ? { status: 200, json: { ok: true } } : null);
   ok(r.code === 1 && /^LEAK TOKEN_A rpc habit_set_skip/.test(last(r)), "an RPC that succeeds on B's habit: LEAK, exit 1");
 }
@@ -213,7 +231,9 @@ function parseMigrations() {
       const parts = []; let d = 0, cur = "";
       for (const ch of inner) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && d === 0) { parts.push(cur); cur = ""; } else cur += ch; }
       if (cur.trim()) parts.push(cur);
-      defs.set(m[2], { file: f, args: parts.map((p) => p.trim().split(/\s+/)[0].toLowerCase()) });
+      const head = sql.slice(i, sql.indexOf("$$", i));
+      defs.set(m[2], { file: f, args: parts.map((p) => p.trim().split(/\s+/)[0].toLowerCase()),
+        types: parts.map((p) => (p.trim().split(/\s+/)[1] || "").toLowerCase()), definer: /security\s+definer/i.test(head) });
     }
   }
   return defs;
@@ -245,14 +265,37 @@ ok(INTERNAL_RPCS.every((n) => !clientNames.includes(n) && !anonBlock.includes(`p
 ok(!HABIT_RPCS.includes("habit_save_settings") && !("habit_save_settings" in RPC_SIGNATURES), "habit_save_settings is not in the probe's lists");
 ok(anonBlock.trim() === "'public.habit_status()'", "anon may call exactly habit_status() (the probe's anon expectations)");
 
-// Every habit_* table in the migrations is probed.
+// Every security-definer function that takes a user id and isn't client-callable is probed as an internal function.
+const userKeyed = [...defs].filter(([n, d]) => d.definer && d.args.some((a, i) => /^(p_)?(user|user_id|u)$/.test(a) && d.types[i] === "uuid") &&
+  !clientNames.includes(n) && !anonBlock.includes(`public.${n}(`)).map(([n]) => n);
+ok(userKeyed.length >= 20 && userKeyed.includes("habit_lifetime_stats_for") && userKeyed.includes("habit_xp_log_max"), `found ${userKeyed.length} security-definer functions taking a user id`);
+const unprobed = userKeyed.filter((n) => !INTERNAL_RPCS.includes(n));
+ok(!unprobed.length, `every security-definer function taking a user id is in INTERNAL_RPCS (missing: ${unprobed.join(", ") || "none"})`);
+
+// Every habit_* table and view in the migrations is probed.
 const tablesInMigrations = new Set();
-for (const f of readdirSync(path.join(ROOT, "supabase", "migrations")).filter((n) => n.endsWith(".sql"))) {
-  for (const m of readFileSync(path.join(ROOT, "supabase", "migrations", f), "utf8").matchAll(/create table if not exists public\.(habits|habit_\w+)\s*\(/g)) tablesInMigrations.add(m[1]);
-}
+const allSql = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((n) => n.endsWith(".sql")).sort()
+  .map((f) => readFileSync(path.join(ROOT, "supabase", "migrations", f), "utf8").replace(/--[^\n]*/g, "")).join("\n");
+for (const m of allSql.matchAll(/create (?:table if not exists|or replace view) public\.(habits|habit_\w+)\s*(?:\(|as\b)/g)) tablesInMigrations.add(m[1]);
 const probed = new Set(TABLES.map((t) => t.name));
 ok(tablesInMigrations.size >= 15 && [...tablesInMigrations].every((t) => probed.has(t)), `every habit table in supabase/migrations is probed (${[...tablesInMigrations].filter((t) => !probed.has(t)).join(", ") || "none missing"})`);
 ok([...probed].every((t) => tablesInMigrations.has(t)), "every table the probe selects exists in supabase/migrations");
+
+// noClient matches the grants: a table flagged noClient has no grant to anon or authenticated and is revoked from both
+// (Supabase's default privileges would otherwise give clients everything); every other table is granted select.
+const names = (list) => [...list.matchAll(/public\.(\w+)/g)].map((m) => m[1]);
+const granted = new Set(), revoked = new Set();
+for (const m of allSql.matchAll(/\bgrant\s+([\w\s,]+?)\s+on\s+(?!function\b)(?:table\s+)?([^;]*?)\s+to\s+([^;]*);/gi)) {
+  if (/\b(anon|authenticated|public)\b/i.test(m[3])) names(m[2]).forEach((n) => granted.add(n));
+}
+for (const m of allSql.matchAll(/\brevoke\s+[\w\s,]+?\s+on\s+(?!function\b)(?:table\s+)?([^;]*?)\s+from\s+([^;]*);/gi)) {
+  if (/\banon\b/i.test(m[2]) && /\bauthenticated\b/i.test(m[2])) names(m[1]).forEach((n) => revoked.add(n));
+}
+for (const t of TABLES) {
+  if (t.noClient) ok(!granted.has(t.name) && revoked.has(t.name), `${t.name} is flagged noClient: no client grant in supabase/migrations, and revoked from anon and authenticated`);
+  else ok(granted.has(t.name), `${t.name} is not flagged noClient: it has a client select grant in supabase/migrations`);
+}
+ok(TABLES.filter((t) => t.noClient).length >= 9, "the tables with no client grant are flagged (" + TABLES.filter((t) => t.noClient).map((t) => t.name).join(", ") + ")");
 
 console.log(`\nrls-probe: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

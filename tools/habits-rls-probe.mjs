@@ -13,9 +13,10 @@
 //   setup   with TOKEN_B: B's own habit ids and entry keys (habits, habit_entries). B's habit_devices select is an
 //           attempt, not a setup step: devices have no client access, so it must be denied.
 //   then, with TOKEN_A and with no token:
-//     1. every habit_* table, filtered to B's user id and habit ids: 0 rows or permission denied
+//     1. every habit_* table, filtered to B's user id and habit ids: 0 rows or permission denied (tables with no
+//        client grant: permission denied only)
 //     2. every client RPC that takes a habit id, called with B's habit id: permission denied or 'habit not found'
-//     3. the internal functions (never client-callable): 401/403/42501
+//     3. the internal functions (never client-callable; every security-definer function taking a user id): 401/403/42501
 //     4. (no token) every habit_* table unfiltered, and habit_status(), whose body must be exactly {mode}
 // It prints one line per attempt, then a single verdict line:
 //   ALL DENIED                                   exit 0
@@ -48,6 +49,23 @@ export const RPC_SIGNATURES = Object.freeze({
   habit_log_max_for: ["p_user"],
   habit_ops_status: [],
   habit_xp_sync: ["p_user", "p_date"],
+  habit_today_for: ["p_user"],
+  habit_owned: ["p_user", "p_habit"],
+  habit_lifetime_stats_for: ["p_user", "p_before", "p_today"],
+  habit_device_register: ["p_user", "p_installation", "p_endpoint", "p_p256dh", "p_auth", "p_label"],
+  habit_device_remove: ["p_user", "p_installation", "p_forget"],
+  habit_test_claim: ["p_user", "p_installation"],
+  habit_xp_lock: ["p_user"],
+  habit_xp_eligible: ["p_user", "p_date"],
+  habit_xp_pick_goal: ["p_user", "p_week"],
+  habit_xp_state_for: ["p_user"],
+  habit_xp_today: ["p_user"],
+  habit_xp_log_max: ["p_user"],
+  habit_xp_from: ["p_user"],
+  habit_xp_link_sync: ["p_user", "p_date"],
+  habit_xp_grant: ["p_user", "p_kind", "p_period", "p_date", "p_source"],
+  habit_xp_check_linked: ["p_user", "p_template", "p_date"],
+  habit_xp_recent: ["p_user", "p_date"],
   // the setup check that Habits is open to A (otherwise every A call stops at the access gate and proves nothing)
   habit_access_ok: [],
   // the one function a signed-out visitor may call
@@ -57,27 +75,36 @@ export const RPC_SIGNATURES = Object.freeze({
 // Called with B's habit id, in this order (habit_delete last, so the others see B's habit as it was).
 export const HABIT_RPCS = Object.freeze(["habit_set_done", "habit_add_amount", "habit_set_amount", "habit_set_skip", "habit_update",
   "habit_set_week_pause", "habit_set_xp_goal", "habit_archive", "habit_unarchive", "habit_delete"]);
-export const INTERNAL_RPCS = Object.freeze(["habit_rate", "habit_access_ok_id", "is_member_id", "habit_log_max_for", "habit_ops_status", "habit_xp_sync"]);
+// Every security-definer function that takes a user id (tests/habits/rls-probe.test.mjs keeps this list complete), plus
+// habit_ops_status.
+export const INTERNAL_RPCS = Object.freeze(["habit_rate", "habit_access_ok_id", "is_member_id", "habit_log_max_for", "habit_ops_status", "habit_xp_sync",
+  "habit_today_for", "habit_owned", "habit_lifetime_stats_for", "habit_device_register", "habit_device_remove", "habit_test_claim",
+  "habit_xp_lock", "habit_xp_eligible", "habit_xp_pick_goal", "habit_xp_state_for", "habit_xp_today", "habit_xp_log_max", "habit_xp_from",
+  "habit_xp_link_sync", "habit_xp_grant", "habit_xp_check_linked", "habit_xp_recent"]);
 
-// Every habit_* table (and habits). user: has user_id; habit: the column holding a habit id, if any.
+// Every habit_* table and view (and habits). user: has user_id; habit: the column holding a habit id, if any;
+// noClient: no select grant to anon or authenticated at all, so a select must be refused (401/403/42501), never 0 rows
+// (tests/habits/rls-probe.test.mjs checks this flag against the grants in supabase/migrations).
 export const TABLES = Object.freeze([
-  { name: "habit_config" },
-  { name: "habit_testers", user: true },
+  { name: "habit_config", noClient: true },
+  { name: "habit_testers", user: true, noClient: true },
   { name: "habit_settings", user: true },
   { name: "habits", user: true, habit: "id" },
   { name: "habit_revisions", user: true, habit: "habit_id" },
   { name: "habit_entries", user: true, habit: "habit_id" },
   { name: "habit_week_pauses", user: true, habit: "habit_id" },
-  { name: "habit_receipts", user: true },
-  { name: "habit_devices", user: true },
-  { name: "habit_dispatch", user: true, habit: "habit_id" },
-  { name: "habit_rate_hits", user: true },
-  { name: "habit_xp_policy" },
-  { name: "habit_xp_accounts", user: true },
+  { name: "habit_receipts", user: true, noClient: true },
+  { name: "habit_devices", user: true, noClient: true },
+  { name: "habit_dispatch", user: true, habit: "habit_id", noClient: true },
+  { name: "habit_rate_hits", user: true, noClient: true },
+  { name: "habit_xp_policy", noClient: true },
+  { name: "habit_xp_accounts", user: true, noClient: true },
   { name: "habit_xp_awards", user: true, habit: "habit_id" },
   { name: "habit_xp_weeks", user: true },
-  { name: "habit_xp_rewards", user: true }
+  { name: "habit_xp_rewards", user: true },
+  { name: "habit_launch_stats", noClient: true, view: true }
 ]);
+const NO_CLIENT = new Set(TABLES.filter((t) => t.noClient).map((t) => t.name));
 
 class OutOfDate extends Error {}
 class SetupError extends Error {}
@@ -95,7 +122,10 @@ function rpcArgs(name, ctx) {
   const values = {
     p_habit: ctx.habit, p_date: ctx.date, p_done: true, p_expected_version: null, p_delta: 1, p_request: randomUUID(),
     p_value: 1, p_skip: true, p: {}, p_week_start: mondayOf(ctx.date), p_paused: true,
-    p_user: ctx.userB, p_bucket: "rls-probe", p_max: 1, p_window: "1 minute"
+    p_user: ctx.userB, p_bucket: "rls-probe", p_max: 1, p_window: "1 minute",
+    p_before: ctx.date, p_today: ctx.date, p_week: mondayOf(ctx.date), p_installation: randomUUID(),
+    p_endpoint: "https://rls-probe.invalid/push", p_p256dh: "rls-probe", p_auth: "rls-probe", p_label: null, p_forget: false,
+    p_kind: "rls-probe", p_period: "rls-probe", p_source: null, p_template: "rls-probe"
   };
   const args = {};
   for (const k of RPC_SIGNATURES[name]) {
@@ -140,12 +170,15 @@ export async function runProbe({ env = process.env, fetch: fetchImpl = globalThi
     if (as !== "anon" && isJwtError(r.code)) throw new SetupError(`TOKEN_${as} was rejected (${r.code}); it has probably expired, copy a fresh one`);
   };
 
-  // A table select: denied when it returns 0 rows, or 401/403/42501.
+  // A table select: denied when it returns 401/403/42501, or (only for a table clients may select, where row-level
+  // security filters) 0 rows. A table with no client grant at all must be refused outright: '200 []' there would mean
+  // the grant is back and only an empty table hid it.
   async function select(as, table, query, label) {
     const r = await call(as, "GET", `/rest/v1/${table}?${query}`);
     tokenCheck(as, r);
     if (r.status === 404 && r.code === "PGRST205") throw new OutOfDate(`unknown table ${table}: the probe is out of date`);
-    const denied = (r.status === 200 && Array.isArray(r.json) && r.json.length === 0) || DENIED_STATUS.has(r.status) || r.code === "42501";
+    const refused = DENIED_STATUS.has(r.status) || r.code === "42501";
+    const denied = refused || (!NO_CLIENT.has(table) && r.status === 200 && Array.isArray(r.json) && r.json.length === 0);
     record(label, denied, describe(r));
   }
   // An RPC: denied when it returns 401/403 or one of the allowed error codes. Anything else (a success, or an
