@@ -188,3 +188,10 @@ html body a.btn.pf-btn, html body button.btn.pf-btn, html body .pf-custom { font
 html body .pf-log { box-sizing: border-box; max-width: 100%; min-width: 0; }
 @media (max-width: 340px) { html body .pf-log { letter-spacing: 0; padding-left: 12px; padding-right: 12px; } }   /* 320px screens: tighter letters so it fits its card (it ran 12px off screen) */
 html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is the screen's width at most (on 320px screens something inside held it at 316px) */
+
+/* 48px hit areas in the history sheet (A3b; DESIGN.md gap 5): a transparent ::after, nothing on screen changes */
+.pf-x, .pf-del, .pf-mini { position: relative; }
+.pf-x::after, .pf-del::after, .pf-mini::after {
+  content: ""; position: absolute;
+  top: min(0px, calc(50% - 24px)); bottom: min(0px, calc(50% - 24px)); left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px));
+}

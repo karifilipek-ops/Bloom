@@ -11,6 +11,8 @@ const BASE = process.env.BASE || "http://localhost:8765";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// ONLY=2,4 runs those sections (a local convenience; CI runs them all)
+const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null, want = (n) => !ONLY || ONLY.includes(String(n));
 const VIEWS = ["", "goals", "results", "settings", "privacy"];
 const TITLE = { "": "Your profile", goals: "Current goals", results: "Saved results", settings: "Settings", privacy: "Privacy & support" };
 const url = (v) => "/profile/" + (v ? "?view=" + v : "");
@@ -64,6 +66,7 @@ async function tabWalk(p, label, max) {
 (async () => {
   const b = await chromium.launch();
 
+  if (want(1)) {
   console.log("1. hitbox.js self-test");
   {
     const ctx = await b.newContext({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
@@ -80,6 +83,8 @@ async function tabWalk(p, label, max) {
     await ctx.close();
   }
 
+  }
+  if (want(2)) {
   console.log("2. Hit boxes on every profile view and sheet (390, 360, 1280)");
   for (const width of [390, 360, 1280]) {
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
@@ -113,6 +118,8 @@ async function tabWalk(p, label, max) {
     await s.ctx.close();
   }
 
+  }
+  if (want(3)) {
   console.log("3. Focus rings, tab order, live regions");
   {
     const m = await member(b, { seed: "notToday", reduced: true }); const p = m.page;
@@ -137,6 +144,8 @@ async function tabWalk(p, label, max) {
     await m.ctx.close();
   }
 
+  }
+  if (want(4)) {
   console.log("4. Focus kept across redraws; named dialogs; label in name");
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -172,6 +181,8 @@ async function tabWalk(p, label, max) {
     await m.ctx.close();
   }
 
+  }
+  if (want(5)) {
   console.log("5. One h1 and its own title in every state");
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -206,6 +217,8 @@ async function tabWalk(p, label, max) {
     await ctx.close();
   }
 
+  }
+  if (want(6)) {
   console.log("6. The units preference on Profile");
   {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
@@ -228,6 +241,8 @@ async function tabWalk(p, label, max) {
     await m.ctx.close();
   }
 
+  }
+  if (want(7)) {
   console.log("7. Scoped axe on every view and sheet (390, 1280); full page only known gaps");
   for (const width of [390, 1280]) {
     const m = await member(b, { seed: "established", width, reduced: true }); const p = m.page;
@@ -262,6 +277,7 @@ async function tabWalk(p, label, max) {
     await s.ctx.close();
   }
 
+  }
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
