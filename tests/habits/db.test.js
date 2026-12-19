@@ -33,7 +33,8 @@ let out = "";
 const CLIENT_FUNCTIONS = [
   "public.habit_status()", "public.habit_am_i_tester()", "public.habit_access_ok()", "public.habit_me()",
   "public.habit_save_settings(text, boolean, boolean)", "public.habit_create(jsonb)", "public.habit_update(uuid, jsonb, integer)",
-  "public.habit_archive(uuid)", "public.habit_set_done(uuid, date, boolean, integer)", "public.habit_add_amount(uuid, date, integer, uuid)",
+  "public.habit_archive(uuid)",
+  "public.habit_set_done(uuid, date, boolean, integer)", "public.habit_add_amount(uuid, date, integer, uuid)",
   "public.habit_set_amount(uuid, date, integer, integer)", "public.habit_set_skip(uuid, date, boolean)",
   "public.habit_set_week_pause(uuid, date, boolean)", "public.habit_device_status(uuid, text)", "public.habit_valid_tz(text)",
   "public.habit_xp_state()", "public.habit_set_xp_goal(uuid)"];
@@ -42,7 +43,8 @@ const ANON_FUNCTIONS = ["public.habit_status()"];
 const NEVER_CLIENT = ["public.habit_access_ok_id(uuid)", "public.is_member_id(uuid)", "public.habit_rate(uuid, text, integer, interval)",
   "public.habit_ops_status()", "public.habit_xp_sync(uuid, date)", "public.habit_enroll_tester(text, text)", "public.habit_remove_tester(text)",
   "public.habit_device_register(uuid, uuid, text, text, text, text)", "public.habit_dispatch_claim(timestamp with time zone, integer, integer)",
-  "public.habit_cleanup()"];
+  "public.habit_cleanup()", "public.habit_log_max_for(uuid)", "public.habit_check_log_date(habits, date, date, date)",
+  "public.habit_test_claim(uuid, uuid)"];
 const sqlArr = (a) => "array[" + a.map((f) => `'${f}'`).join(", ") + "]::text[]";
 const grantsSql = () => `
 create function t_callable(r text) returns text[] language sql as $$
@@ -235,6 +237,16 @@ function opsCases() {
       "\nselect case when ok then 't' else 'f' end || '|' || msg from t_results order by n;";
     return psqlT(O, sql);
   } finally { asPg(["dropdb", O]); }
+}
+
+// ================= rules (production build): delete, undo archive, the 100-habit total, the time zone cooldown and
+// ceiling, push off, the lifetime-stats Monday rule (tests/habits/rules.test.sql) =================
+function rulesCases() {
+  const D = DB + "_rules";
+  asPg(["createdb", D]);
+  try {
+    return psqlT(D, shapes.production() + read("tests/habits/rules.test.sql")).split("\n").filter((l) => /^[tf]\|/.test(l)).join("\n") + "\n";
+  } finally { asPg(["dropdb", D]); }
 }
 
 // ================= supabase/ops/ops_cron_enable.sql and ops_cron_disable.sql (with tests/lib/cron-stub.sql) =================
@@ -448,6 +460,7 @@ try {
     out += asPg(["psql", "-q", "-X", "-tA", "-F", "|", "-v", "ON_ERROR_STOP=1", RDB], before(XP_REWARDS) + read("tests/habits/xp2.pre.sql") + part(XP_REWARDS) + part(XP_REWARDS) + read("tests/habits/xp2.test.sql"));
   } finally { asPg(["dropdb", RDB]); }
   out += habitsAccessCases();
+  out += rulesCases();
   out += opsCases();
   out += opsCronCases();
   out += upgradeCase();

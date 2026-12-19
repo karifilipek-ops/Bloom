@@ -170,10 +170,11 @@ console.log("XP and levels");
     const revs = hs.map((h) => ({ habit_id: h.id, effective_from: "2026-11-01", target: h.id === "s" ? 8000 : h.id === "g" ? 3 : h.id === "g2" ? 2 : 1, days: 127 }));
     return { habits: hs, revs, entries: [], pauses: [], xp: { from: "1900-01-01", goal: null, awards: {}, weeks: {} }, n: 0 };
   };
-  const set = (st, id, d, v) => {
+  // today: the latest date that may be logged when the change is made (T unless a case simulates another day)
+  const set = (st, id, d, v, today = T) => {
     let e = st.entries.find((x) => x.habit_id === id && x.local_date === d);
     if (!e) st.entries.push(e = { habit_id: id, local_date: d, value: 0 });
-    e.value = v; e.at = ++st.n; L.xpSync(st, d, T, st.n);
+    e.value = v; e.at = ++st.n; L.xpSync(st, d, today, st.n);
   };
   const total = (st) => L.xpState(st, T).total;
   const day = (st, d) => Object.keys(st.xp.awards).filter((k) => k.endsWith("|" + d)).length * 35;
@@ -192,22 +193,40 @@ console.log("XP and levels");
   set(st, "s", Y, 12000); eq(day(st, Y), 35, "numeric: over the target earns nothing extra");
   ok(!(() => { try { set(st, "a", "2026-12-12", 1); return day(st, "2026-12-12"); } catch (e) { return 1; } })(), "future: tomorrow earns nothing");
 
-  // a perfect week (Mon 2026-11-23 .. Sun 11-29): 3 habits × 7 days + the weekly goal 3× = 780
+  // a perfect week (Mon 2026-11-23 .. Sun 11-29): 3 habits × 7 days + the weekly goal 3× = 780, logged as if it were
+  // that Sunday (check-ins earn on their date or up to 6 days later), then the next week as if it were its Tuesday
   st = mk();
-  const W = "2026-11-23";
-  for (let i = 0; i < 7; i++) ["a", "b", "c"].forEach((id) => set(st, id, L.addDays(W, i), 1));
+  const W = "2026-11-23", WS = L.addDays(W, 6), WT = L.addDays(W, 8);
+  for (let i = 0; i < 7; i++) ["a", "b", "c"].forEach((id) => set(st, id, L.addDays(W, i), 1, WS));
   eq(total(st), 735, "week: 3 habits × 7 days = 735");
-  set(st, "g", W, 1); ok(st.xp.weeks[W] && st.xp.weeks[W].target === 3 && !st.xp.weeks[W].earned, "week: first session snapshots the goal and target");
-  set(st, "g", L.addDays(W, 2), 1); set(st, "g", L.addDays(W, 6), 1);
+  set(st, "g", W, 1, WS); ok(st.xp.weeks[W] && st.xp.weeks[W].target === 3 && !st.xp.weeks[W].earned, "week: first session snapshots the goal and target");
+  set(st, "g", L.addDays(W, 2), 1, WS); set(st, "g", L.addDays(W, 6), 1, WS);
   eq(total(st), 780, "week: a perfect week is 780 (Sunday counts for its week)");
-  set(st, "g", L.addDays(W, 4), 1); eq(total(st), 780, "week: a 4th session doesn't pay again");
-  st.xp.goal = "g2"; set(st, "g2", L.addDays(W, 1), 1); set(st, "g2", L.addDays(W, 3), 1);
+  set(st, "g", L.addDays(W, 4), 1, WS); eq(total(st), 780, "week: a 4th session doesn't pay again");
+  st.xp.goal = "g2"; set(st, "g2", L.addDays(W, 1), 1, WS); set(st, "g2", L.addDays(W, 3), 1, WS);
   eq(total(st), 780, "week: switching goals mid-week doesn't pay a second bonus");
-  set(st, "g", L.addDays(W, 4), 0); set(st, "g", L.addDays(W, 6), 0); eq(total(st), 735, "week undo: below target takes the 45 back");
+  set(st, "g", L.addDays(W, 4), 0, WS); set(st, "g", L.addDays(W, 6), 0, WS); eq(total(st), 735, "week undo: below target takes the 45 back");
   const first = st.xp.weeks[W].first;
-  set(st, "g", L.addDays(W, 6), 1); ok(total(st) === 780 && st.xp.weeks[W].first === first, "week recheck: the same 45 comes back");
-  set(st, "g2", L.addDays(W, 7), 1); set(st, "g2", L.addDays(W, 8), 1);
+  set(st, "g", L.addDays(W, 6), 1, WS); ok(total(st) === 780 && st.xp.weeks[W].first === first, "week recheck: the same 45 comes back");
+  set(st, "g2", L.addDays(W, 7), 1, WT); set(st, "g2", L.addDays(W, 8), 1, WT);
   ok(st.xp.weeks[L.addDays(W, 7)].goal === "g2" && st.xp.weeks[L.addDays(W, 7)].earned, "week: the new choice applies from the next Monday");
+
+  // back-dating earns for 7 days (today - 6 to today); undoing always takes XP back (the same cases as xp.test.sql)
+  st = mk();
+  set(st, "a", L.addDays(T, -7), 1); eq(day(st, L.addDays(T, -7)), 0, "window: a check-in dated today - 7 earns nothing");
+  set(st, "a", L.addDays(T, -6), 1); eq(day(st, L.addDays(T, -6)), 35, "window: today - 6 earns 35");
+  set(st, "b", L.addDays(T, -2), 1); eq(day(st, L.addDays(T, -2)), 35, "window: today - 2 earns 35");
+  set(st, "b", L.addDays(T, -2), 0, L.addDays(T, 8)); eq(day(st, L.addDays(T, -2)), 0, "window: unchecking it 8 days later (now 10 days back) still takes the XP back");
+  const OLDW = L.weekStart(L.addDays(T, -16));
+  st.revs.find((r) => r.habit_id === "g").target = 1;
+  set(st, "g", L.addDays(OLDW, 2), 1); ok(!(st.xp.weeks[OLDW] && st.xp.weeks[OLDW].earned), "window: a back-dated session in a week that ended 10 or more days ago earns no weekly bonus");
+  set(st, "g", T, 1); ok(st.xp.weeks[L.weekStart(T)] && st.xp.weeks[L.weekStart(T)].earned, "window: a session this week earns the bonus");
+  // an earned week loses its bonus on an undo of any age, and can't earn it again once it is out of the window
+  st = mk(); st.revs.find((r) => r.habit_id === "g").target = 1;
+  const LW = L.weekStart(L.addDays(T, -3));
+  set(st, "g", LW, 1, L.addDays(LW, 6)); ok(st.xp.weeks[LW].earned, "window: a week earned in time");
+  set(st, "g", LW, 0); set(st, "g", LW, 1, L.addDays(LW, 30));
+  ok(!st.xp.weeks[LW].earned, "window: undone, then re-checked weeks later: the bonus stays lost (earned only inside the window)");
   // the other rewards (policy 2): amounts match 006, limits, outside the cap, linked habits
   const sql2 = require("fs").readFileSync(require("path").join(__dirname, "../../supabase/migrations/20261220000800_habits_xp_rewards.sql"), "utf8");
   const m2 = sql2.match(/values \(2, (\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\);/);

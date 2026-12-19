@@ -68,6 +68,11 @@ create table if not exists public.habit_settings (
   show_names boolean not null default false,          -- habit names on the Lock Screen
   updated_at timestamptz not null default now()
 );
+-- Time zone changes (habit_save_settings): when the zone last changed (a change waits 12 hours after the last one), and
+-- the zone whose local date caps logging for 26 hours after a change (habit_log_max_for), so moving to a zone that is
+-- already on tomorrow can't open tomorrow early. Through a chain of changes it keeps the zone with the earliest clock.
+alter table public.habit_settings add column if not exists prev_time_zone text check (prev_time_zone is null or public.habit_valid_tz(prev_time_zone));
+alter table public.habit_settings add column if not exists tz_changed_at timestamptz;
 
 -- ---------- habits ----------
 create table if not exists public.habits (
@@ -286,6 +291,21 @@ begin
   return (now() at time zone tz)::date;
 end $$;
 
+-- The latest local date that may be logged (and earn XP): today in the account's zone, but for 26 hours after a time
+-- zone change no later than today in the zone it left (prev_time_zone, the earliest clock through a chain of changes).
+create or replace function public.habit_log_max_for(p_user uuid) returns date
+language plpgsql stable security definer set search_path = public as $$
+declare s public.habit_settings; t date;
+begin
+  select * into s from public.habit_settings where user_id = p_user;
+  if s.user_id is null then raise exception 'time zone not set' using errcode = '22023'; end if;
+  t := (now() at time zone s.time_zone)::date;
+  if s.prev_time_zone is not null and s.tz_changed_at > now() - interval '26 hours' then
+    t := least(t, (now() at time zone s.prev_time_zone)::date);
+  end if;
+  return t;
+end $$;
+
 create or replace function public.habit_revision_at(p_habit uuid, p_date date) returns public.habit_revisions
 language sql stable security definer set search_path = public as $$
   select r.* from public.habit_revisions r
@@ -303,10 +323,16 @@ begin
   return h;
 end $$;
 
--- a date that may be logged: not in the future, not before the habit began, not after it was archived
-create or replace function public.habit_check_log_date(h public.habits, p_date date, p_today date) returns void
+-- A date that may be logged: not after p_today (the latest date that may be logged, habit_log_max_for), not before the
+-- habit began, not after it was archived, not more than 400 days back. p_zone_today is today in the account's current
+-- zone: a date already open there but above p_today (right after a time zone change) gets its own message.
+drop function if exists public.habit_check_log_date(public.habits, date, date);
+create or replace function public.habit_check_log_date(h public.habits, p_date date, p_today date, p_zone_today date default null) returns void
 language plpgsql stable as $$
 begin
+  if p_date is not null and p_date > p_today and p_zone_today is not null and p_date <= p_zone_today then
+    raise exception 'time zone changed recently: date not open yet' using errcode = '22023';
+  end if;
   if p_date is null or p_date > p_today then raise exception 'future dates can''t be logged yet' using errcode = '22023'; end if;
   if p_date < h.start_date then raise exception 'before this habit started' using errcode = '22023'; end if;
   if h.archived_on is not null and p_date >= h.archived_on then raise exception 'habit is archived' using errcode = '22023'; end if;
@@ -327,7 +353,8 @@ $$;
 
 -- What the page asks first. Never raises: a signed-out visitor, or an account Habits isn't open to, learns only that
 -- it has no access (and the mode, which habit_status tells anyone). 'tester' is the old name of 'access' (one release).
--- log_max is the latest local date that may be logged (today), tz_locked_until when the time zone may change again.
+-- log_max is the latest local date that may be logged (habit_log_max_for: today, or earlier for 26 hours after a time
+-- zone change), tz_locked_until when the time zone may change again (null when it may change now).
 create or replace function public.habit_me() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare u uuid := auth.uid(); s public.habit_settings; c public.habit_config; ok boolean; today date;
@@ -348,22 +375,42 @@ begin
     'settings', case when s.user_id is null then null else jsonb_build_object(
       'time_zone', s.time_zone, 'reminders_paused', s.reminders_paused, 'show_names', s.show_names) end,
     'today', today,
-    'log_max', today,
-    'tz_locked_until', null);
+    'log_max', case when s.user_id is null then null else public.habit_log_max_for(u) end,
+    'tz_locked_until', case when s.tz_changed_at > now() - interval '12 hours' then s.tz_changed_at + interval '12 hours' end);
 end $$;
 
+-- Save the account's settings. The first save sets the time zone freely. After that a time zone change waits 12 hours
+-- after the previous one ('time zone changed recently'), and for 26 hours after a change the dates that may be logged stop
+-- at today in the zone with the earliest clock among the zones involved (prev_time_zone; habit_log_max_for), so a chain
+-- of changes can never open a date early.
 create or replace function public.habit_save_settings(p_time_zone text, p_show_names boolean default null, p_reminders_paused boolean default null)
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare u uuid := public.habit_require_user();
+declare u uuid := public.habit_require_user(); s public.habit_settings; ceiling text;
 begin
   if not public.habit_valid_tz(p_time_zone) then raise exception 'invalid time zone' using errcode = '22023'; end if;
-  insert into public.habit_settings as s (user_id, time_zone, show_names, reminders_paused)
+  insert into public.habit_settings (user_id, time_zone, show_names, reminders_paused)
   values (u, p_time_zone, coalesce(p_show_names, false), coalesce(p_reminders_paused, false))
-  on conflict (user_id) do update set
-    time_zone = excluded.time_zone,
-    show_names = coalesce(p_show_names, s.show_names),
-    reminders_paused = coalesce(p_reminders_paused, s.reminders_paused),
-    updated_at = now();
+  on conflict (user_id) do nothing;
+  if found then return public.habit_me(); end if;                -- the first save
+  select * into s from public.habit_settings where user_id = u for update;
+  if s.time_zone is distinct from p_time_zone then
+    if s.tz_changed_at > now() - interval '12 hours' then
+      raise exception 'time zone changed recently' using errcode = '22023';
+    end if;
+    -- the zone whose date caps logging: while a cap is still on, whichever of it and the zone being left has the
+    -- earlier wall clock now (a tie keeps the current cap); otherwise the zone being left
+    if s.prev_time_zone is not null and s.tz_changed_at > now() - interval '26 hours' then
+      ceiling := case when (now() at time zone s.time_zone) < (now() at time zone s.prev_time_zone) then s.time_zone else s.prev_time_zone end;
+    else
+      ceiling := s.time_zone;
+    end if;
+    update public.habit_settings set time_zone = p_time_zone, prev_time_zone = ceiling, tz_changed_at = now() where user_id = u;
+  end if;
+  update public.habit_settings set
+    show_names = coalesce(p_show_names, show_names),
+    reminders_paused = coalesce(p_reminders_paused, reminders_paused),
+    updated_at = now()
+  where user_id = u;
   return public.habit_me();
 end $$;
 
@@ -475,7 +522,7 @@ declare
 begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'binary' then raise exception 'use amounts for this habit' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
+  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if found then
     if e.value = want then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
@@ -504,7 +551,7 @@ begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_delta is null or p_delta = 0 or abs(p_delta) > 100000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
+  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
   insert into public.habit_entries as e (habit_id, user_id, local_date, value)
   values (h.id, u, p_date, greatest(0, p_delta))
   on conflict (habit_id, local_date) do update
@@ -532,7 +579,7 @@ begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.kind <> 'amount' then raise exception 'not an amount habit' using errcode = '22023'; end if;
   if p_value is null or p_value < 0 or p_value > 1000000 then raise exception 'invalid amount' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
+  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if found then
     if e.value = p_value then return public.habit_entry_json(h.id, p_date) || '{"changed": false}'; end if;
@@ -556,7 +603,7 @@ declare
 begin
   perform public.habit_rate(u, 'writes', 200, '1 minute');
   if h.cadence <> 'daily' then raise exception 'weekly goals use Pause this week' using errcode = '22023'; end if;
-  perform public.habit_check_log_date(h, p_date, public.habit_today_for(u));
+  perform public.habit_check_log_date(h, p_date, public.habit_log_max_for(u), public.habit_today_for(u));
   r := public.habit_revision_at(h.id, p_date);
   select * into e from public.habit_entries where habit_id = h.id and local_date = p_date for update;
   if p_skip and found and e.value >= r.target then raise exception 'already complete; undo it first' using errcode = '22023'; end if;

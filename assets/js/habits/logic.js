@@ -287,6 +287,9 @@
 
   // The XP ledger rules, as pure functions over a store like the database's (used by the demo backend, and tested
   // against the same cases as the database). store = { habits, revs, entries, pauses, xp: { from, goal, awards, weeks } }
+  // Back-dating earns for 7 days: xpSync's `today` is the latest date that may be logged (the database's log_max);
+  // free slots fill only for dates from today - 6 to today, a week's bonus is created or earned only for a week ending on
+  // or after today - 6, and a reward no longer earned is always removed (an undo of any age takes its XP back).
   // awards: { "habitId|date": { xp, policy, at } }, weeks: { weekStart: { goal, target, bonus, earned, first, policy } }
   function xpEligible(st, date) {
     var out = [];
@@ -310,14 +313,14 @@
     return st.entries.filter(function (e) { return e.habit_id === id && e.local_date >= from && e.local_date <= to && e.value >= 1 && h && e.local_date >= h.start_date && (!h.archived_on || e.local_date < h.archived_on); }).length;
   }
   function xpSync(st, date, today, now) {
-    var x = st.xp, at = now || Date.now();
-    if (date >= x.from && date <= today) {
-      var elig = xpEligible(st, date), keep = {}, n = 0;
-      elig.forEach(function (id) { keep[id] = 1; });
-      Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+    var x = st.xp, at = now || Date.now(), first = addDays(today, -6);
+    var elig = xpEligible(st, date), keep = {}, n = 0;
+    elig.forEach(function (id) { keep[id] = 1; });
+    Object.keys(x.awards).forEach(function (k) { var p = k.split("|"); if (p[1] === date) { if (!keep[p[0]]) delete x.awards[k]; else n++; } });
+    if (date >= x.from && date <= today && date >= first) {
       elig.forEach(function (id) { if (n < XP.daily && !x.awards[id + "|" + date]) { x.awards[id + "|" + date] = { xp: XP.habit, policy: XP.version, at: at }; n++; } });
-      xpLinkSync(st, date);
     }
+    xpLinkSync(st, date);
     var ws = weekStart(date), from = ws > x.from ? ws : x.from, to = addDays(ws, 6) < today ? addDays(ws, 6) : today;
     if (addDays(ws, 6) < x.from || ws > today) return;
     var w = x.weeks[ws];
@@ -330,6 +333,7 @@
     }
     var paused = st.pauses.some(function (p) { return p.habit_id === w.goal && p.week_start === ws; });
     var ok = !!w.goal && xpSessions(st, w.goal, from, to) >= w.target && !paused;
+    if (ok && !w.earned && addDays(ws, 6) < first) ok = false;   // earned again only inside the window
     if (ok && !w.first) w.first = at;
     w.earned = ok;
   }

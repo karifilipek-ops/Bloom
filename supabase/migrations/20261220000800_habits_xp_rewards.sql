@@ -17,7 +17,8 @@
 --   * Each reward is a row keyed by (account, kind, period): a repeat save, an edit, a refresh, or deleting and
 --     re-creating the entry can't pay twice. Deleting an entry doesn't take its reward back (and re-creating it can't
 --     earn again).
---   * Weight and measurements only earn for an entry dated today or in the 6 days before (the account's time zone),
+--   * Weight and measurements only earn for an entry dated today or in the 6 days before (the account's time zone;
+--     'today' is the latest date Habits may log, habit_log_max_for, so a recent time zone change can't open tomorrow),
 --     so importing a history (CSV, Apple Health) doesn't pay out years of rewards.
 --   * Linked habits ("Log my weight", "Take body measurements"): saving the entry checks the habit off for that date.
 --     Only the larger reward counts: the habit's 35 replaces the 10 or 20 (if the smaller one was already credited,
@@ -62,6 +63,14 @@ grant select on public.habit_xp_rewards to authenticated;
 create or replace function public.habit_xp_today(p_user uuid) returns date
 language sql stable security definer set search_path = public as $$
   select (now() at time zone coalesce((select time_zone from public.habit_settings where user_id = p_user), 'UTC'))::date
+$$;
+
+-- the latest date that may earn: habit_log_max_for (today, or earlier right after a time zone change); accounts
+-- without Habits settings use today in UTC
+create or replace function public.habit_xp_log_max(p_user uuid) returns date
+language sql stable security definer set search_path = public as $$
+  select case when exists (select 1 from public.habit_settings where user_id = p_user) then public.habit_log_max_for(p_user)
+              else public.habit_xp_today(p_user) end
 $$;
 
 -- the account's first XP date (a row is added the first time; accounts that existed at install got their today)
@@ -111,6 +120,7 @@ create or replace function public.habit_xp_check_linked(p_user uuid, p_template 
 language plpgsql security definer set search_path = public as $$
 declare h public.habits; r public.habit_revisions;
 begin
+  if p_date is null or p_date > public.habit_xp_log_max(p_user) then return; end if;
   for h in select * from public.habits where user_id = p_user and template = p_template
              and start_date <= p_date and (archived_on is null or p_date < archived_on) order by sort_order, created_at loop
     if h.cadence = 'daily' then
@@ -126,7 +136,7 @@ end $$;
 -- an entry dated today or in the 6 days before (and not before the account's first XP date) can earn
 create or replace function public.habit_xp_recent(p_user uuid, p_date date) returns boolean
 language plpgsql security definer set search_path = public as $$
-declare t date := public.habit_xp_today(p_user);
+declare t date := public.habit_xp_log_max(p_user);
 begin
   return p_date is not null and p_date <= t and p_date >= greatest(t - 6, public.habit_xp_from(p_user));
 end $$;
@@ -247,7 +257,7 @@ begin
     'rewards', rw);
 end $$;
 
-revoke all on function public.habit_xp_today(uuid), public.habit_xp_from(uuid), public.habit_xp_link_sync(uuid, date),
+revoke all on function public.habit_xp_today(uuid), public.habit_xp_log_max(uuid), public.habit_xp_from(uuid), public.habit_xp_link_sync(uuid, date),
   public.habit_xp_grant(uuid, text, text, date, uuid), public.habit_xp_check_linked(uuid, text, date), public.habit_xp_recent(uuid, date),
   public.habit_xp_on_weight(), public.habit_xp_on_measure(), public.habit_xp_on_profile(), public.habit_xp_on_result(),
   public.habit_xp_on_award(), public.habit_xp_state_for(uuid) from public, anon, authenticated;
