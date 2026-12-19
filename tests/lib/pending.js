@@ -1,7 +1,6 @@
 // Controls whose 48px hit box waits on one of Tony's approvals (DESIGN.md gap 5). The CSS that gives them 48px lives on
-// side branches until it is approved:
-//   A3b  invisible hit areas      claude/youthful-hopper-2u9hml-pending-A3b
-//   A3c  taller / wider controls  claude/youthful-hopper-2u9hml-pending-A3c-profile
+// a side branch until it is approved. A3b (invisible hit areas) and A3c-profile (taller / wider controls) are approved
+// and merged, so their entries are gone; the list is empty until a new batch waits on approval.
 // A 48px scan passes `{ pending: PENDING_HIT }` to targets48 (tests/lib/hitbox.js): a small control matching an entry is
 // reported in `pendingSmall`, not `small`. Every other control is still checked in full, and overlaps are checked for
 // every control, pending or not.
@@ -15,9 +14,6 @@
 //   "a11y-members" (tests/a11y-members.browser.js), "members" (members.browser.js), "signin" (signin.browser.js).
 "use strict";
 const PENDING_HIT = [
-  // A3c (95d7e7b): the character editor's colour and clothing chips and the name field
-  { id: "A3c chips", batch: "A3c", sel: ".pf-chip", owner: ["members"] },
-  { id: "A3c name field", batch: "A3c", sel: ".pf-text", owner: ["members"] },
 ];
 
 // const t = pendingTracker(ok, "suite"); const r = await targets48(p, scope, { pending: t.list }); t.note(r); ... t.stale("label")

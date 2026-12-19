@@ -616,6 +616,8 @@ svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .mb-setrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
 .mb-setav { flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; }
 .mb-setav canvas { display: block; }
+/* Settings: the lb / kg buttons are at least 48px wide (A3c: was 40) */
+#profile .mb-seg.mb-small button { min-width: 48px; }
 
 /* ---------- focus ring (A3a; DESIGN.md gap 3): Midnight Ink, 3px, 2px out, on every member control ----------
    16.8:1 on white and about 15:1 on the sky, replacing the lavender ring (1.9:1) and the browser's thin default.
