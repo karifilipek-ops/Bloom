@@ -320,7 +320,8 @@
           S.status = "Saving measurements to your account needs your OK first."; render();
         });
       }
-      S.err = "Couldn't save just now. Nothing was saved. Try again."; render();
+      // the database's future-date guard (F5: hint measure_future_date, e.g. a device clock ahead of the server)
+      S.err = e && e.hint === "measure_future_date" ? "Pick a date up to today." : "Couldn't save just now. Nothing was saved. Try again."; render();
     });
   }
   // the health-consent sheet (BMAuth.healthConsent, X6); resolves true once agreed

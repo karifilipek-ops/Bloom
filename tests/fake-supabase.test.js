@@ -244,6 +244,11 @@ async function storage() {
   r = await upload(small, U + "/b.jpg");
   ok(r.status === 400 && /exists/.test(r.json.message), "an upload over an existing object without x-upsert is refused");
   ok(small.files[U + "/b.jpg"] && Date.now() - Date.parse(small.files[U + "/b.jpg"].created_at) < 60000, "an uploaded object is stamped with created_at now");
+  const hd = F.makeDb({});
+  await upload(hd, U + "/h.jpg", 10, { headers: { "content-type": "image/jpeg", "cache-control": "max-age=300", "x-upsert": "false" } });
+  await upload(hd, B + "/refused.jpg", 10, { headers: { "content-type": "image/jpeg", "cache-control": "max-age=300" } });
+  ok(hd.uploads.length === 1 && hd.uploads[0].path === U + "/h.jpg" && hd.uploads[0].cacheControl === "max-age=300" && hd.uploads[0].upsert === "false" && hd.uploads[0].contentType === "image/jpeg",
+    "db.uploads records each stored upload's cache-control, x-upsert and content-type (a refused one is not recorded)");
 }
 
 async function failures() {
