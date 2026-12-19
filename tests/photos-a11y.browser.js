@@ -208,9 +208,9 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await noSideScroll(p, "measurements sheet, detail");
     await ctx.close(); }
 
-  // A19: Save sits outside the scrolling area. In the measurements log no row control is ever under Save
-  // (elementFromPoint at each visible row control's centre is that control) wherever the rows are scrolled, and axe's
-  // target-size rule finds nothing at any of those places.
+  // A19: Save sits outside the scrolling area. In the upload sheet (3 photos) it is fully in view without scrolling; in
+  // the measurements log no row control is ever under Save (elementFromPoint at each visible row control's centre is
+  // that control) wherever the rows are scrolled, and axe's target-size rule finds nothing at any of those places.
   console.log("A19: Save outside the scrolling area");
   const saveInView = (s) => { const e = document.querySelector(s), d = e && e.closest("dialog[open]"); if (!d) return { ok: false, why: "no Save in an open sheet" };
     const r = e.getBoundingClientRect(), dr = d.getBoundingClientRect(), cs = getComputedStyle(d);
@@ -223,6 +223,14 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     return { ok: inVp && inDlg && inClip && (top === e || e.contains(top)), why: "Save " + r.top.toFixed(0) + "-" + r.bottom.toFixed(0) + ", sheet " + vis.t.toFixed(0) + "-" + vis.b.toFixed(0) + ", viewport 0-" + innerHeight + (inClip ? "" : ", clipped by a scrolling area") }; };
   for (const vw of [390, 360]) {
     const V = { viewport: VIEWS[vw] }, at = " @" + vw + "x" + VIEWS[vw].height;
+    { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, V));
+      await p.click('[data-act="add"]'); await sleep(200); await p.click('[data-act="upload"]'); await sleep(200);
+      await p.setInputFiles("input[data-files]", [file("fig0.jpg"), file("fig1.jpg"), file("fig2.jpg")]);
+      await p.waitForFunction(() => document.querySelectorAll(".pp-ui").length === 3 && ![...document.querySelectorAll(".pp-ui")].some((li) => li.classList.contains("reading")), null, { timeout: 8000 });
+      await sleep(300);
+      const r = await p.evaluate(saveInView, '[data-act="up-save"]');
+      ok(r.ok, "A19 upload sheet, 3 photos" + at + ": Save is fully in view inside the sheet without scrolling (" + r.why + ")");
+      await ctx.close(); }
     { const { ctx, p } = await H.open(b, Object.assign({ ms: MS }, V));
       await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
       await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
