@@ -24,7 +24,7 @@ const SHARDS = {
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
-    "tests/photos-delete.browser.js"],
+    "tests/photos-delete.browser.js", "tests/photos-export.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
   launch: ["tests/analytics-scope.browser.js"],
 };

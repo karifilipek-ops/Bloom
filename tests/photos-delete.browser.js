@@ -160,6 +160,20 @@ async function toastWithin(p, ms) {
       ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
       await ctx.close();
     }
+
+    console.log("6. The account-delete sheet lists exactly the enabled categories (one builder, BMMembers.deleteWarning)");
+    {
+      const { ctx, p, errors } = await H.open(b, SEED);
+      const sheetText = (photos) => p.evaluate((ph) => {
+        const A = Object.create(window.BMAuth); if (ph === false) Object.defineProperty(A, "photos", { value: false });
+        return window.BMMembers.openDelete(A).then((sh) => { const t = sh.el.querySelector(".mb-body").textContent.replace(/\s+/g, " ").trim(); sh.el.close(); sh.el.remove(); return t; });
+      }, photos);
+      const on = await sheetText(true), off = await sheetText(false);
+      ok(/, body measurements, progress photos(,| and) /.test(on) && /^This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, /.test(on), "with Photos on the delete sheet lists 'body measurements' and 'progress photos' after the goals (" + on + ")");
+      ok(!/measurements|photos/.test(off) && /your name and character\. It can.t be undone\.$/.test(off), "with Photos off the delete sheet names neither (" + off + ")");
+      ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+      await ctx.close();
+    }
   } catch (e) { ok(false, "suite crashed: " + (e && e.stack || e)); }
   await b.close();
   t.done();

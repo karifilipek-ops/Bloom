@@ -28,7 +28,9 @@
     tooMany: function (n) { return "You picked " + n + " photos. Only the first 3 were added: one front, one side and one back per date."; },
     pickNote: "JPEG or PNG from your camera roll. On iPhone, HEIC photos are converted automatically.",
     checking: "Checking whether it saved…",
-    stop: "Stop uploading? The photo being saved now will be cancelled."
+    stop: "Stop uploading? The photo being saved now will be cancelled.",
+    zipDone: function (n) { return n === 1 ? "Your zip with 1 photo is ready." : "Your zip with " + n + " photos is ready."; },
+    zipFail: "Couldn’t prepare your photos. Check your connection and try again."
   };
   function shortDay(iso) {
     var p = String(iso || "").split("-");
@@ -301,7 +303,11 @@
       '<button type="button" class="btn pf-log" data-act="add">Add photos</button></section>' + note();
   }
   function head() { return '<header class="pp-head"><p class="ms-eyebrow">Your body</p><h1 class="pp-h1">Progress photos</h1></header>'; }
-  function note() { return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>'; }
+  function note() {
+    return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+      '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
+      '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "");
+  }
 
   function viewViewer() {
     var sess = sessionById(S.sel), p = sess && photo(sess.id, S.angle);
@@ -777,6 +783,63 @@
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000); closeSheet(true);
     }).catch(function () { S.sd.err = "Couldn’t download it. Try again."; renderSheet(); });
   }
+  // 'Download all photos' (F8, D26): every full photo (never the thumbnails or outline masks), oldest date first, in
+  // one zip (assets/js/zip-store.js: stored, not compressed, as JPEGs already are). Files are fetched one at a time
+  // through fresh signed links, 100 paths per signing call; each one goes into a Blob as soon as it's added, so the
+  // photos aren't held twice in memory. Progress is in a role=status line; a failure says so and the button works again.
+  var ZIP = { busy: false, msg: "", err: "" };
+  function zipLine(msg, err) {
+    ZIP.msg = msg; ZIP.err = err || "";
+    var box = root.querySelector(".pp-zipbox"); if (!box) return;
+    box.querySelector(".pp-zipst").textContent = msg;
+    var e = box.querySelector(".pf-err");
+    if (ZIP.err && !e) { e = document.createElement("p"); e.className = "pf-err"; e.setAttribute("role", "alert"); box.appendChild(e); }
+    if (e) { if (ZIP.err) e.textContent = ZIP.err; else e.remove(); }
+    var b = box.querySelector("[data-act=zip]"); if (ZIP.busy) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+  }
+  function exportAll() {
+    if (ZIP.busy) return;
+    var items = [];
+    S.sessions.forEach(function (sess) {
+      ANGLES.forEach(function (a) { var p = photo(sess.id, a[0]); if (p && p.path) items.push({ path: p.path, name: "progress-" + sess.taken_on + "-" + a[0] + ".jpg", day: sess.taken_on }); });
+    });
+    if (!items.length) return;
+    if (!window.BMZip || typeof Blob !== "function") { zipLine("", COPY.zipFail); return; }
+    ZIP.busy = true; zipLine("Preparing 1 of " + items.length + "\u2026");
+    var parts = [], z = window.BMZip.writer(function (u8) { parts.push(new Blob([u8])); });
+    var links = {};
+    function sign(from) {
+      var batch = items.slice(from, from + 100).map(function (it) { return it.path; });
+      return client().then(function (c) { return bucket(c).createSignedUrls(batch, 600); }).then(function (r) {
+        if (r.error) throw r.error;
+        (r.data || []).forEach(function (x) { if (x.signedUrl) links[x.path] = x.signedUrl; });
+      });
+    }
+    function one(i) {
+      if (i >= items.length) return Promise.resolve();
+      var it = items[i];
+      zipLine("Preparing " + (i + 1) + " of " + items.length + "\u2026");
+      return (i % 100 === 0 ? sign(i) : Promise.resolve()).then(function () {
+        if (!links[it.path]) throw new Error("no link");
+        return fetch(links[it.path]);
+      }).then(function (r) { if (!r.ok) throw new Error("fetch " + r.status); return r.arrayBuffer(); }).then(function (buf) {
+        var d = it.day.split("-");
+        z.add(it.name, new Uint8Array(buf), new Date(+d[0], +d[1] - 1, +d[2], 12, 0, 0));
+        links[it.path] = null;
+        return one(i + 1);
+      });
+    }
+    one(0).then(function () {
+      z.finish();
+      var blob = new Blob(parts, { type: "application/zip" }), u = URL.createObjectURL(blob), a = document.createElement("a");
+      parts = [];
+      a.href = u; a.download = "bodymath-progress-photos-" + today() + ".zip"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      ZIP.busy = false; zipLine(COPY.zipDone(items.length));
+    }).catch(function () {
+      parts = []; ZIP.busy = false; zipLine("", COPY.zipFail);
+    });
+  }
   function saveDate() {
     var d = S.sd, sess = sessionById(S.sel), nd = d.date || sess.taken_on;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nd) || nd > today() || nd < "2000-01-01") { d.err = "Pick a date up to today."; renderSheet(); return; }
@@ -933,6 +996,7 @@
       case "adj-save": saveAdjust(); return;
       case "adj-reset": S.adjust.x = S.adjust.y = S.adjust.r = 0; S.adjust.s = 1; applyAdjust(); renderSheet(); return;
       case "m-download": download(); return;
+      case "zip": exportAll(); return;
       case "m-replace": closeSheet(true); openSheet("add-replace"); replaceChoice(); return;
       case "m-del-photo": openSheet("delete", { what: "photo" }); return;
       case "m-del-session": openSheet("delete", { what: "session" }); return;
