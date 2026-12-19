@@ -274,6 +274,16 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     ok(envHits >= 1, "the calculator page asked for /api/habits/env and the request was aborted (" + envHits + ")");
     ok(s.got.length === 0, "the optional /api/habits/env failure sent no beacon (" + s.got.map((g) => g.body.kind + ":" + g.body.message).join(", ") + ")");
     await s.ctx.close();
+    // PostHog's /ingest/static/array.js is optional too: a content blocker stopping it must not reach client_errors.
+    const q = await plainCtx(b);
+    await q.ctx.addInitScript(() => { window.__BM_ANALYTICS_TEST = true; });   // analytics.js loads on localhost only in tests
+    let phHits = 0;
+    await q.ctx.route("**/ingest/static/array.js", (route) => { phHits++; return route.abort(); });
+    await q.page.goto(BASE + "/calorie-calculator-tdee/"); await sleep(2500);
+    leaks.push(...q.got);
+    ok(phHits >= 1, "the calculator page asked for /ingest/static/array.js and the request was aborted (" + phHits + ")");
+    ok(q.got.length === 0, "a blocked PostHog library sent no beacon (" + q.got.map((g) => g.body.kind + ":" + g.body.message).join(", ") + ")");
+    await q.ctx.close();
   }
 
   console.log("9. No beacon carries the account id, the email or anything typed");
