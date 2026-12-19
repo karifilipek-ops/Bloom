@@ -1067,8 +1067,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // and every control is 48x48 except the recorded inline-sentence links (section 18's INLINE) and controls waiting on the
   // Profile area's CSS (tests/lib/pending.js, reported as pending, never as passing).
   const { axe: axeRun } = require("./lib/axe");
-  // pending Tony's decision (site-wide handle colour): the @trainbloom handle stays out of the axe run until he decides
-  const AXE_EXCLUDE = [".by-ig-text"];
+  const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
   const STORAGE23 = ["button.pf-link 'SIGN IN TO KEEP IT.'"];
