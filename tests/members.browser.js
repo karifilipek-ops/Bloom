@@ -1075,6 +1075,22 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       ok(!m.errors.length, w + "px: no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
+    // g) 'Download all photos' (the photo zip on /progress-photos/) sits right after Download my data, only when Photos
+    //    is on: the test site (staging, BMAuth.photos true) has it; the live site with accounts on and Photos off doesn't
+    for (const [what, opt, want] of [["test site, Photos on", {}, true], ["live site, accounts on, Photos off", { live: true }, false]]) {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, opt)); const p = m.page;
+      await p.goto(m.BASE + "/profile/?view=privacy"); await sleep(2400);
+      const r = await p.evaluate(() => {
+        const rows = [...document.querySelectorAll("#profile .mb-list .mb-row")];
+        const i = rows.findIndex((e) => e.textContent.trim() === "Download all photos");
+        const d = rows.findIndex((e) => e.textContent.trim() === "Download my data");
+        return { photos: !!(window.BMAuth && BMAuth.photos), i, d, href: i >= 0 ? rows[i].getAttribute("href") : null, n: document.querySelectorAll("#profile .mb-row").length };
+      });
+      ok(r.photos === want && r.d >= 0 && (want ? r.i === r.d + 1 && r.href === "/progress-photos/#pp-zip" : r.i === -1),
+        "Privacy & support, " + what + ": 'Download all photos' " + (want ? "right after Download my data, linking /progress-photos/#pp-zip" : "is not shown") + " " + JSON.stringify(r));
+      ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   console.log("14. Editing your profile (P4): keyboard, in-place choices, leave guard, draft, name rules");
