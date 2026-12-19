@@ -974,6 +974,82 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("17. On-system colours on the Weight screens (W11, pending A3d): ink text, Lavender selected buttons, Haze edges >= 3:1");
+  // computed colours as #rrggbb; contrast by WCAG relative luminance
+  const hex = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // every element matching sel: the computed property, as hex (a set, so one stray rule shows up)
+  const cols = (p, sel, prop) => p.$$eval(sel, (els, pr) => [...new Set(els.map((e) => getComputedStyle(e)[pr]))], prop).then((l) => l.map(hex));
+  const is = async (p, sel, prop, want, what) => { const got = await cols(p, sel, prop); ok(got.length > 0 && got.every((c) => c === want), what + ": " + sel + " " + prop + " " + want + " (" + (got.join(", ") || "none on the page") + ")"); };
+  // the first opaque background behind an element (its own, then its ancestors')
+  const bgOf = (p, sel) => p.$eval(sel, (e) => { for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && !/rgba\(.*, 0\)$/.test(c) && c !== "transparent") return c; } return "rgb(255, 255, 255)"; }).then(hex);
+  const edge = async (p, sel, what, prop = "borderTopColor") => { const [c] = await cols(p, sel, prop), bg = await bgOf(p, sel), r = c ? ratio(c, bg) : 0;
+    ok(r >= 3, what + ": " + sel + " edge " + c + " on " + bg + " is " + r.toFixed(2) + ":1 (>= 3:1)"); };
+  // a rule whose markup only some states draw (the plain landing's tag, an older CTA link, the chart's day marks):
+  // the rule is checked on an element added for the check inside the tracker
+  const probe = (p, html, sel, prop) => p.evaluate(([h, s, pr]) => { const d = document.createElement("div"); d.innerHTML = h; document.querySelector("#tracker").appendChild(d);
+    const v = getComputedStyle(d.querySelector(s))[pr]; d.remove(); return v; }, [html, sel, prop]).then(hex);
+  const DUSK = "#4d5170", INK = "#1d1b2e", LAV = "#bcb2f6";
+  await step(async () => {
+    const m = await member(b, { seed: predSeed, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    ok(await p.locator(".wt-predwhen").count() > 0, "predictions with dates on the member Weight tab");
+    await is(p, ".wt-predlist li > b", "color", DUSK, "prediction days and dates (was purple #8467d4)");
+    await is(p, ".wt-predwhen small", "color", "#6c7090", "the dates under them stay Haze on white");
+    await is(p, ".wt-trend .wc-label", "fill", DUSK, "trend chart labels (was #6d6787)");
+    await is(p, ".wt-predict .wc-label", "fill", DUSK, "predictions chart labels (was #6d6787)");
+    await is(p, ".wc-chipday", "fill", DUSK, "the 7d / 30d chip days (was #6d6787)");
+    await is(p, "html.mb-on .wt-member .mb-wtcard .wt-st:first-child b", "color", INK, "the big Trend number (was #6e5eae)");
+    ok(await probe(p, '<svg class="wt-predict"><text class="wc-markday">7d</text><text class="wp-label">Today</text></svg>', ".wc-markday", "fill") === DUSK, "the 7- and 30-day point labels: .wc-markday fill " + DUSK);
+    ok(await probe(p, '<svg><text class="wp-label">Today</text></svg>', ".wp-label", "fill") === DUSK, "the projection chart's labels: .wp-label fill " + DUSK);
+    await m.ctx.close();
+  });
+  await step(async () => {
+    for (const [name, seed] of [["a reached goal (lose)", reachedSeed], ["maintain, inside the range", maintainSeed]]) {
+      const m = await member(b, { seed, reduced: true }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+      await p.click("[data-act=goal-cancel]"); await sleep(500);
+      await is(p, ".wt-goalbig.wt-toward", "color", INK, name + " (was #8c80dc)");
+      await m.ctx.close();
+    }
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await is(p, ".mb-book .mb-tr", "color", INK, "member logbook trend column (was #6e5eae)");
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(500);
+    await edge(p, "dialog.mb-sheet[open] .mb-step", "the sheet's weight field");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await is(p, ".wt-hero .wt-hook:not(.wt-caption)", "color", INK, "landing hook (was purple #8467d4)");
+    await is(p, ".wt-caption", "color", INK, "landing caption (was purple #8467d4)");
+    await is(p, ".wt-example .wt-st:first-child b", "color", INK, "landing example's Trend number (was #6e5eae)");
+    await is(p, ".wt-example .wc-label", "fill", DUSK, "landing chart labels");
+    const sel = ".wt-trend .wt-ranges button[aria-pressed='true']";
+    await is(p, sel, "backgroundColor", LAV, "selected range (was #a58ae0)"); await is(p, sel, "borderTopColor", INK, "selected range edge (an Ink edge, section 26; was Lavender)"); await is(p, sel, "color", INK, "selected range text (was white)");
+    await edge(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "an unselected range button");
+    ok(await probe(p, '<p class="wt-extag">Example</p>', ".wt-extag", "color") === INK, "the plain landing's example tag: .wt-extag " + INK + " (was #8467d4)");
+    ok(await probe(p, '<p class="wt-ctanote"><button class="pf-link">Sign in</button></p>', ".wt-ctanote .pf-link", "color") === INK, "the CTA note link: .wt-ctanote .pf-link " + INK + " (was #8467d4)");
+    ok(await probe(p, '<p class="wt-toward">x</p>', ".wt-toward", "color") === INK, ".wt-toward text is ink (was #8c80dc)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await is(p, ".wt-logbook .wt-trendcell", "color", DUSK, "local logbook trend cells (was #8467d4)");
+    await openLocalLog(p);
+    const u = ".wt-unitseg button[aria-pressed='true']";
+    await is(p, u, "backgroundColor", LAV, "selected unit (was #a58ae0)"); await is(p, u, "color", INK, "selected unit text (was white)");
+    await edge(p, ".wt-unitseg", "the unit toggle");
+    await edge(p, "#wt-weight", "the weight field (#wt-weight)");
+    await m.ctx.close();
+  });
+
   console.log("21. The on-system text colour check itself (W11, tests/lib/colours.js): one page with good and bad colours");
   // the helper every colour sweep below leans on: it must catch each kind of off-system text, and pass the rest
   const { textColours } = require("./lib/colours");
@@ -995,6 +1071,48 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!r.bad.some((x) => /ok-recorded/.test(x)), "self-test: a recorded exception passes");
     ok(r.skipped.length === 1 && /button/.test(r.skipped[0]) && /Gain/.test(r.skipped[0]), "self-test: the disabled button is skipped and listed (" + JSON.stringify(r.skipped) + ")");
     await ctx.close();
+  });
+
+  console.log("26. The selected range and unit (W11, pending A3d): the selected state's edge is >= 3:1 against what is around it");
+  // WCAG 1.4.11: what marks the selected button must stand out at >= 3:1 from the track or card behind it. Measured: the
+  // selected button's visible edge (an inset box-shadow ring, else its border when it has one, else its fill) against
+  // the first opaque background behind the button. Member Weight tab, the landing's example chart, the local unit toggle.
+  const selEdge = (p, sel) => p.$eval(sel, (e) => {
+    const cs = getComputedStyle(e), ring = (cs.boxShadow.match(/^(rgba?\([^)]*\)) 0px 0px 0px [\d.]+px inset$/) || [])[1];
+    const edge = ring || (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" ? cs.borderTopColor : cs.backgroundColor);
+    let bg = "rgb(255, 255, 255)";
+    for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
+    return { edge, bg, fill: cs.backgroundColor, text: cs.color };
+  });
+  // its own colour maths, so this A3d section stands without section 20 (A3a)
+  const hex26 = (c) => { const m = String(c).match(/[\d.]+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; };
+  const lum26 = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const cr26 = (a, b) => { const x = lum26(a), y = lum26(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const selOk = async (p, sel, what) => {
+    const x = await selEdge(p, sel), e = hex26(x.edge), g = hex26(x.bg), r = cr26(e, g);
+    ok(r >= 3 && hex26(x.fill) === "#bcb2f6" && hex26(x.text) === "#1d1b2e", what + ": Starlight Lavender with Midnight Ink text, its edge " + e + " on " + g + " at " + r.toFixed(2) + ":1 (>= 3:1)");
+  };
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, the selected range (was a white pill on #e7e8f6, 1.22:1)");
+    await p.click("html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']"); await sleep(400);
+    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, another range picked");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, ".wt-trend .wt-ranges button[aria-pressed='true']", "local mode, the selected range (was a Lavender border on white, 1.94:1)");
+    await openLocalLog(p);
+    await selOk(p, ".wt-unitseg button[aria-pressed='true']", "local mode, the selected unit (was a Lavender fill beside white, 1.94:1)");
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await selOk(p, ".wt-example .wt-ranges button[aria-pressed='true']", "signed-out landing, the selected range");
+    await m.ctx.close();
   });
 
   await b.close();
