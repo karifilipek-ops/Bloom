@@ -37,7 +37,7 @@ const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
   "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
 // pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
-// [pending A11a] the Supplement Research Index and the coming-soon pages carry the links as static markup
+// The Supplement Research Index and the coming-soon pages carry the links as static markup
 const STATIC_NAV = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
 const OWN_NAV = ["/workout-tracker/"].concat(STATIC_NAV);
 const PAGES = ["/"].concat(CALCS, ["/privacy/", "/terms/", "/consumer-health-data/", "/workout-tracker/"], STATIC_NAV);
@@ -161,7 +161,7 @@ async function tabReaches(page) {
     }
   }
 
-  console.log("1a. [pending A11a] The static legal navs carry exactly layout.js's three links");
+  console.log("1a. The static legal navs carry exactly layout.js's three links");
   for (const p of STATIC_NAV) {
     const html = fs.readFileSync(path.join(ROOT, p.replace(/^\//, ""), "index.html"), "utf8");
     const navs = html.match(/<nav class="bm-legal"[^>]*>[\s\S]*?<\/nav>/g) || [];
