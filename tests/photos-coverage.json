@@ -7,7 +7,10 @@
     "fixCounts is how many fixes each part's Fixes list has; the check fails if any id in those ranges is missing from \"fixes\" (or an id falls outside them).",
     "F10.9: the deletion copy is covered; the Terms link waits until /terms/ leaves DRAFT (G3).",
     "F4.10 and F12.10 wait on the person photo fixture (F12-A4); the silhouette library is self-hosted and tested (F4.2).",
-    "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3)."
+    "F10.1, F3.4 and F8.17 are checked against the privacy draft (docs/drafts/privacy.html) until /privacy/ has the #photos section; Tony and legal sign the text off (G3).",
+    "F8.16: 'Download all photos' is on the photos page (tested); its Settings > Privacy & support entry is a profile.js hook owned by Profile (C31), not yet built.",
+    "F8.8: 'your consent records' joins the delete sheet once X6's consent check (BMAuth.hasHealthConsent) is on the branch (C31); until then no check claims it.",
+    "F9.2: the database check that a measurement insert without a health_consents row raises consent_required (and succeeds after t_consent) waits for X6's consent migration (supabase/migrations/20261220000200_consent.sql); until it lands F9.2 counts no consent check, because the guarded-attach checks (listed under F1.9) cannot fail on missing enforcement."
   ],
   "fixes": {
     "F1.1": [
@@ -2402,6 +2405,30 @@
       {
         "suite": "rls-probe",
         "name": "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: the endpoint answers 502 {error:'wipe_failed', removed:0}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed after removing 3 files: the endpoint answers 502 {error:'wipe_failed', removed:3}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "delete_failed after removing 3 files: the endpoint answers 502 {error:'delete_failed', removed:3}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "auth_delete_failed: the endpoint answers 502 {error:'auth_delete_failed', removed:3}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: one POST /api/account/delete: the files, then delete_my_account, then the sign-in"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: one POST /api/account/delete: the files, then delete_my_account, then the sign-in"
       }
     ],
     "F8.5": "DEFERRED: D25 = A (the D25-B path is not built)",
@@ -2433,6 +2460,18 @@
       {
         "suite": "body",
         "name": "the page itself sends exactly one POST /api/account/delete (D25-A) and nothing to Storage or the RPC"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: signed out, on / with 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: signed out, on / with 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast"
       }
     ],
     "F8.7": [
@@ -2471,6 +2510,70 @@
       {
         "suite": "members",
         "name": "the try after it answers 401: treated as finished, signed out, home page"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back, still signed in on /profile/"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: and that is true: all 3 files and every row are still there"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed after removing 3 files: 'Some of your photos were removed, but your account wasn't deleted. Try again, or email anthony@trainbloom.com.', the button is back, still signed in on /profile/"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed after removing 3 files: and that is true: the 3 files are gone, every row is still there"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed after removing 3 files: trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "delete_failed after removing 3 files: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back, still signed in on /profile/"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "delete_failed after removing 3 files: and that is true: no file is left, every row is still there"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "delete_failed after removing 3 files: trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "auth_delete_failed: 'Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email anthony@trainbloom.com.', the button is back, still signed in on /profile/"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "auth_delete_failed: and that is true: no file and no row is left"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "auth_delete_failed: trying again completes (200): 0 files, 0 rows, the account gone, signed out on / with the toast"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed, nothing removed: the endpoint answers 502 {error:'wipe_failed', removed:0}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "wipe_failed after removing 3 files: the endpoint answers 502 {error:'wipe_failed', removed:3}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "delete_failed after removing 3 files: the endpoint answers 502 {error:'delete_failed', removed:3}"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "auth_delete_failed: the endpoint answers 502 {error:'auth_delete_failed', removed:3}"
       }
     ],
     "F8.8": [
@@ -2493,6 +2596,22 @@
       {
         "suite": "photos-delete",
         "name": "with Photos off the delete sheet names neither"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "test site (Photos on): the Settings sheet lists 'body measurements' and 'progress photos'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "bodymath.io, ACCOUNTS_LIVE on, PHOTOS_LIVE off: BMAuth.photos is false on the production site"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "bodymath.io, ACCOUNTS_LIVE on, PHOTOS_LIVE off: the Settings sheet names neither 'body measurements' nor 'progress photos'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "bodymath.io, ACCOUNTS_LIVE on, PHOTOS_LIVE on: the Settings sheet lists 'body measurements' and 'progress photos'"
       }
     ],
     "F8.9": [
@@ -2527,6 +2646,66 @@
       {
         "suite": "profile-static",
         "name": "the invite card has 'Delete my account and data' (data-act=acct-delete)"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: the invite card has 'Delete my account and data', at least 48x48"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: the confirm sheet shows deleteWarning(A)"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: 0 files and 0 rows are left for the account, and it is deleted"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: one POST /api/account/delete: the files, then delete_my_account, then the sign-in"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: signed out, on / with 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/progress-photos/: member_me failing (503): the 'couldn't check your account' card has no delete button"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: the invite card has 'Delete my account and data', at least 48x48"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: the confirm sheet shows deleteWarning(A)"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: 0 files and 0 rows are left for the account, and it is deleted"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: one POST /api/account/delete: the files, then delete_my_account, then the sign-in"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: signed out, on / with 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "photos-account-delete",
+        "name": "/profile/: member_me failing (503): the 'couldn't check your account' card has no delete button"
+      },
+      {
+        "suite": "members-prod",
+        "name": "staging build: the revoked account with a file left: 55000 photos remain, nothing changed"
+      },
+      {
+        "suite": "members-prod",
+        "name": "staging build: the revoked account, its files gone, deletes itself"
+      },
+      {
+        "suite": "members-prod",
+        "name": "staging build: ... 0 rows in every user table, no auth user, no invitation"
       }
     ],
     "F8.10": [
@@ -2765,6 +2944,22 @@
       {
         "suite": "body",
         "name": "the removal failed: the attempt's two planned paths are queued in bm.photos.pendingRemove.<uid>"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "whole date: 3 remove attempts, then all 4 paths of the date are queued"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "whole date: the next load removes them and clears the queue"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "mask: removing the unnamed mask was tried 3 times, then its path is queued"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "mask: the next load removes it and clears the queue"
       }
     ],
     "F8.15": [
@@ -2775,6 +2970,14 @@
       {
         "suite": "photos-delete",
         "name": "when the update works the mask stays and the row names it"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "mask: removing the unnamed mask was tried 3 times, then its path is queued"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "mask: the next load removes it and clears the queue"
       }
     ],
     "F8.16": [
@@ -2863,6 +3066,18 @@
       {
         "suite": "privacy",
         "name": "withdraw: the page names the photos-page button (not a Settings entry), which photos.js draws"
+      },
+      {
+        "suite": "privacy",
+        "name": "deleting one photo or date: the page says how (··· then Delete) and the timing, and photos.js has that menu item"
+      },
+      {
+        "suite": "privacy",
+        "name": "deleting everything: the page says Delete my account also deletes measurements and progress photos"
+      },
+      {
+        "suite": "privacy",
+        "name": "not in the members beta: the page names the invite screen's Delete my account and data, which members.js draws"
       }
     ],
     "F8.18": [
@@ -2903,6 +3118,30 @@
       {
         "suite": "staging-site",
         "name": "the old measurements address opens the sheet on the profile"
+      },
+      {
+        "suite": "body",
+        "name": "test site: the profile shows the Progress photos and Measurements entry"
+      },
+      {
+        "suite": "body",
+        "name": "A9a: one tap on the profile's Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the profile shows the Measure key"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: one tap on the Measure key opens the measurements sheet"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: a waist reading saves to the production project"
+      },
+      {
+        "suite": "photos-access",
+        "name": "bodymath.io, both switches on: the measurements sheet asks only the production project"
       }
     ],
     "F9.2": [
@@ -2957,6 +3196,22 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: the same side twice on one day is refused"
+      },
+      {
+        "suite": "habits-db",
+        "name": "staging: measurement: a kind without a side twice on one day is refused (nulls not distinct)"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: an upsert on (user_id, kind, side, measured_on) updates that side"
+      },
+      {
+        "suite": "habits-db",
+        "name": "production: measurement: and leaves the other side alone"
       }
     ],
     "F9.3": [
@@ -2983,6 +3238,18 @@
       {
         "suite": "photos-measure",
         "name": "both sides: the detail chart uses the selected side only"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: a right arm reading taken another way today still says 'Saving replaces it' on the right side"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: the left side shows its own last reading, not the right side's"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "another method: saving the right arm replaces that reading (one right arm row today, mid_relaxed, 15.5)"
       }
     ],
     "F9.4": [
@@ -3027,6 +3294,22 @@
       {
         "suite": "photos-measure",
         "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "an upsert on (user_id, kind, side, measured_on) keeps the left and right readings of one day"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "the same side again updates its reading"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a null side is one value (nulls not distinct): the second waist reading of the day updates the first"
+      },
+      {
+        "suite": "fake-supabase",
+        "name": "a plain insert of a second null-side waist reading that day is 409 23505"
       }
     ],
     "F9.6": [
@@ -3129,6 +3412,14 @@
       {
         "suite": "photos-measure",
         "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: Your data has a 'Measurements & export' row"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "Settings: 'Measurements & export' opens the measurements History, with Download CSV"
       }
     ],
     "F9.9": "DEFERRED: A3c (screenshots first; the measurement controls' 48px change is on -pending-A3c-photos, tracked by PENDING_48)",
