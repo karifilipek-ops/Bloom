@@ -202,7 +202,8 @@ console.log("6. docs/ops.md matches the code");
   ok(missing.length === 0, "every reason has a row in the thresholds table" + (missing.length ? " (missing: " + missing.join(", ") + ")" : ""));
   ok(sec.includes("ibuoklisbfeomrtjedui") && /`habits\.environment` \| `production`/.test(sec), "production projectRef and environment are documented");
   ok(sec.includes("supabase/ops/ops_cron_enable.sql") && sec.includes("simulate = true") && sec.includes("disabled_reason = 'push_off'"), "runbook: cleanup schedule file, alert test, push one-off step");
-  ok(/260 KB/.test(sec) && /pending H3 client work/.test(sec), "egress budget line (measurement pending H3)");
+  const measured = (sec.match(/Measured: \*\*(\d+) KB\*\*/) || [])[1];
+  ok(/260 KB/.test(sec) && measured && +measured <= 260 && !/pending H3 client work/.test(sec), "egress budget line and the measured cold open (" + measured + " KB, within 260 KB)");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -56,7 +56,30 @@
   }
 
   // ---------- revisions and entries ----------
+  // Test-only counters (the page's performance guard): when window.__habits.stats is an object, dayStatus and
+  // revisionAt count their calls in it. Nothing reads them otherwise.
+  function counted(k) { var h = root.__habits, c = h && h.stats; if (c && typeof c === "object") c[k] = (c[k] || 0) + 1; }
+  // Revisions by habit, newest first, built once per revisions array (and again if its length changes), so a lookup
+  // is a short walk of one habit's list instead of a scan of every revision.
+  var revIndex = typeof WeakMap === "function" ? new WeakMap() : null;
+  function revsOf(revs, habitId) {
+    if (!revIndex || !Array.isArray(revs)) return null;
+    var c = revIndex.get(revs);
+    if (!c || c.n !== revs.length) {
+      var by = {};
+      for (var i = 0; i < revs.length; i++) { var r = revs[i]; (by[r.habit_id] = by[r.habit_id] || []).push(r); }
+      Object.keys(by).forEach(function (k) {
+        // newest first; equal dates keep their order in the array (the first one wins, as in the plain scan)
+        by[k] = by[k].map(function (r, j) { return [r, j]; }).sort(function (a, b) { return a[0].effective_from < b[0].effective_from ? 1 : a[0].effective_from > b[0].effective_from ? -1 : a[1] - b[1]; }).map(function (x) { return x[0]; });
+      });
+      c = { n: revs.length, by: by }; revIndex.set(revs, c);
+    }
+    return c.by[habitId] || [];
+  }
   function revisionAt(revs, habitId, date) {
+    counted("revisionAt");
+    var list = revsOf(revs, habitId);
+    if (list) { for (var j = 0; j < list.length; j++) if (list[j].effective_from <= date) return list[j]; return null; }
     var best = null;
     for (var i = 0; i < revs.length; i++) {
       var r = revs[i];
@@ -77,6 +100,7 @@
   // daily: done | partial | missed | skipped | pending (today, not finished) | future | off (not scheduled) | inactive
   // weekly: session | none | future | inactive   (weekly goals never fail on a single day)
   function dayStatus(h, revs, ix, date, today) {
+    counted("dayStatus");
     if (!activeOn(h, date)) return { status: "inactive" };
     var r = revisionAt(revs, h.id, date), e = entryOf(ix, h.id, date), v = e ? e.value : 0;
     if (!r) return { status: "inactive" };

@@ -74,15 +74,19 @@
     // publishable key only)
     status: function () { return rpc("habit_status"); },
     saveSettings: function (tz, showNames, paused) { return rpc("habit_save_settings", { p_time_zone: tz, p_show_names: showNames, p_reminders_paused: paused }); },
-    // everything the page draws, for a window of days
+    // everything the page draws: every habit and revision, and the check-ins and paused weeks from `since` (a Monday,
+    // the history window; null: all of them, for the export). Older days are counted by lifetime() below.
     load: function (since) {
       return Promise.all([
         selectAll("habits", "*", ["id"]),
         selectAll("habit_revisions", "habit_id, effective_from, target, days", ["habit_id", "effective_from"]),
-        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], function (b) { return b.gte("local_date", since); }),
-        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"])
+        selectAll("habit_entries", "habit_id, local_date, value, skipped, version", ["habit_id", "local_date"], since ? function (b) { return b.gte("local_date", since); } : null),
+        selectAll("habit_week_pauses", "habit_id, week_start", ["habit_id", "week_start"], since ? function (b) { return b.gte("week_start", since); } : null)
       ]).then(function (r) { return { habits: r[0].sort(bySortOrder), revisions: r[1], entries: r[2], pauses: r[3] }; });
     },
+    // Progress's counts for the days and weeks before `before` (a Monday): {before, checks, perfect_days, week_met,
+    // rounded_week}, with the page's own rules (habit_lifetime_stats)
+    lifetime: function (before) { return rpc("habit_lifetime_stats", { p_before: before }); },
     // The calorie and protein goals saved on the person's profile (TDEE and protein calculators), for the
     // "Meet my calorie target" and "Hit my protein goal" habits. Null when there's none, or the project has no
     // saved results (the staging test project doesn't): the habits then use a number the person types.

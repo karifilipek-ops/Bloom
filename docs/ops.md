@@ -85,7 +85,9 @@ Habits is a static page plus Supabase. Costs grow with active members, not page 
   check-ins, plus a few small requests.
   - Budget: at most **260 KB** of uncompressed JSON on a cold open for 5 habits x 400 days, and a second open within
     60 seconds adds no `habit_entries` request.
-  - Measured: **pending H3 client work** (record the number here once the member browser test measures it).
+  - Measured: **166 KB** (169,517 bytes, of which habit_entries 166,004) on a cold open with 5 habits x 400 days in
+    the member browser test (tests/habits/member.browser.js, section 13g), with no `habit_entries` request on a
+    second open within 60 seconds.
 - **Vercel invocations:** with push off (Track A) Habits calls only `GET /api/habits/env` once per page load plus the
   health checks. With push on (Track B) add one `POST /api/habits/dispatch` per scheduler run (every minute while
   enabled) and one call per device registration or test.

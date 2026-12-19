@@ -8,6 +8,8 @@
 // ceiling, rewards, XP copy, level-up once) and H5 Track A (no reminder UI, route or service worker while push is off).
 // H2 Ticking off and Undo: the write queue (check, Undo and keyboard repeats end on the last intent), real conflicts
 // only, rapid quick adds, refresh during a write, XP order across habits, failed saves, midnight, the Undo bar.
+// H3 History: the 400-day window with the database's counts before it, navigation, the reload throttle, memoization
+// and the cold-open egress budget (H11).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
@@ -307,13 +309,16 @@ function contrast(fg, bg) {
 
   console.log("4. A background refresh during a write never flips the row back");
   {
-    const m = await open(b); const p = m.page;
+    const m = await open(b, { clockAt: Date.now() }); const p = m.page;
+    await m.advance(61000);                                       // (the page reloads on focus only after 60 s, H3)
     m.setLatency("habit_set_done", { before: 600 });              // the write lands late: a reload in between doesn't have it yet
     await tap(p, row(p, "Take creatine").locator(".hb-check"));
     await p.evaluate(() => { window.__seen.watch = "Take creatine"; window.__seen.pressed = []; });
     await sleep(100);
+    const loads = m.log.filter((x) => x.path === "/rest/v1/habit_entries").length;
     await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await settle(m, 1500);
+    ok(m.log.filter((x) => x.path === "/rest/v1/habit_entries").length > loads, "the visibility change reloaded the history while the write was on its way");
     const s = await seen(p);
     ok(s.pressed.length > 20 && !s.pressed.includes("false"), "sampled every 25 ms: the check never went back to not done (" + s.pressed.length + " samples, " + (s.pressed.filter((x) => x === "false").length) + " false)");
     ok(entry(m, "h1").value === 1, "the database ends done");
@@ -696,6 +701,136 @@ function contrast(fg, bg) {
     ok(up.length === 1 && !Object.keys(up[0].p).some((k) => /^reminder/.test(k)) && m.db.habits.find((h) => h.id === "h2").name === "Read more", "habit_update sends no reminder_* fields " + JSON.stringify(Object.keys((up[0] || {}).p || {})));
     noErrors(m, "push off: create and edit");
     await m.ctx.close();
+  }
+
+  console.log("13. History (H3): the 400-day window, the database's counts before it, navigation, throttle, memoization");
+  {
+    // n daily habits (Move, Fuel, Focus, then custom ones) started `startAgo` days before today, each done on the last
+    // `days` days (today included)
+    const histSeed = (today, n, startAgo, days, more) => () => {
+      const s = SEEDS.notToday(), st = L.addDays(today, -startAgo), TPL = [["steps", "Steps", "steps"], ["creatine", "Take creatine", "jar"], ["journal", "Journal", "pen"]];
+      s.habits = Array.from({ length: n }, (_, i) => ({ id: "hh" + i, user_id: "U", name: TPL[i] ? TPL[i][1] : "Habit " + (i + 1), template: TPL[i] ? TPL[i][0] : null, icon: TPL[i] ? TPL[i][2] : "check", color: "lavender",
+        kind: "binary", unit: null, quick_add: null, cadence: "daily", start_date: st, archived_at: null, archived_on: null, reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: i, version: 1 }));
+      s.habit_revisions = s.habits.map((h) => ({ habit_id: h.id, user_id: "U", effective_from: st, target: 1, days: 127 }));
+      s.habit_entries = [];
+      for (let k = 0; k < days; k++) s.habits.forEach((h) => s.habit_entries.push({ habit_id: h.id, user_id: "U", local_date: L.addDays(today, -k), value: 1, skipped: false, version: 1 }));
+      (more || []).forEach((e) => s.habit_entries.push(Object.assign({ user_id: "U", skipped: false, version: 1 }, e)));
+      s.habit_week_pauses = [];
+      return s;
+    };
+    const today = utcDay(Date.now());
+    const entriesReqs = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries").length;
+    // one load of habit_entries: its first page (the pager's later pages carry a keyset cursor, or=(...))
+    const entriesLoads = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries" && !/[?&]or=/.test(x.q)).length;
+    const toProgress = async (p) => { await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts", { timeout: 10000 }); await sleep(300); };
+    const checkins = async (p) => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, "-1"])[1].replace(/,/g, "");
+    const badge = async (p, name) => p.locator(".hb-badge", { hasText: name }).evaluate((e) => e.classList.contains("on")).catch(() => null);
+
+    // (a) 5 habits x 300 days = 1,500 check-ins, behind the stand-in's 1,000-row cap
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 5, 299, 300) }); const p = m.page;
+      await toProgress(p);
+      ok(await checkins(p) === 1500 && await badge(p, "Century") === true, "1,500 check-ins behind max-rows 1,000: Progress says " + await checkins(p) + " and Century is unlocked");
+      const ws = L.addDays(L.weekStart(today), -21), want = L.diffDays(today, ws) + 1, grids = [];
+      for (let i = 0; i < 5; i++) { grids.push(await p.locator(".mb-pcgrid .mb-pc.done").count()); await p.click(".mb-pcpick"); await sleep(150); }
+      ok(grids.every((g) => g === want), "every habit's 28-day grid has a done cell for each day so far (" + want + "): " + grids.join(", "));
+      ok(m.log.filter((x) => x.path === "/rest/v1/habit_entries").length >= 2, "habit_entries came in pages (" + entriesReqs(m) + " requests)");
+      noErrors(m, "1,500 check-ins");
+      await m.ctx.close();
+    }
+    // (b) a fresh account: create a habit, tick it, open Progress with no reload and no refetch
+    {
+      const m = await open(b, { sample: false, wait: ".mb-addbtn", seed: histSeed(today, 0, 0, 0) }); const p = m.page;
+      await p.click(".mb-addbtn"); await sleep(500);
+      await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
+      await p.click(".mb-hbform button[type=submit]"); await p.waitForSelector(".hb-row:has-text('screen time')", { timeout: 8000 }).catch(() => {}); await settle(m, 400);
+      const mark = m.log.length;
+      await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+      await toProgress(p);
+      const c1 = await checkins(p), b1 = await badge(p, "First step");
+      await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+      await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
+      await toProgress(p);
+      const c0 = await checkins(p), b0 = await badge(p, "First step");
+      const after = m.log.slice(mark).filter((x) => /\/rest\/v1\/(habit_entries|rpc\/habit_lifetime_stats)$/.test(x.path));
+      ok(c1 === 1 && b1 === true && c0 === 0 && b0 === false, "a fresh account's tick shows in Progress at once (Check-ins " + c1 + ", First step " + b1 + "), and its Undo (" + c0 + ", " + b0 + ")");
+      ok(!after.length, "no habit_entries or habit_lifetime_stats request after the tick (" + after.map((x) => x.path).join(", ") + ")");
+      noErrors(m, "fresh account tick");
+      await m.ctx.close();
+    }
+    // (c) one habit done every day for 501 days: the database's part before the window plus the page's part add up
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 1, 500, 501) }); const p = m.page;
+      await toProgress(p);
+      const st = await p.evaluate(() => { const S = window.__habits.state(); return { from: S.histFrom, life: S.life, oldest: S.entries.reduce((a, e) => (e.local_date < a ? e.local_date : a), "9999") }; });
+      ok(await checkins(p) === 501, "501 check-ins across the window's Monday (" + st.from + "): Progress says " + await checkins(p) + " (database " + (st.life && st.life.checks) + " + window)");
+      ok(st.from === L.weekStart(L.addDays(today, -400)) && st.oldest >= st.from && L.isoDow(st.from) === 1, "check-ins are loaded only from the Monday on or before today - 400 (" + st.from + ", oldest loaded " + st.oldest + ")");
+      noErrors(m, "501 check-ins");
+      await m.ctx.close();
+    }
+    // (d) coming back to the page reloads only after 60 s
+    {
+      const m = await open(b, { sample: false, clockAt: Date.now(), seed: histSeed(today, 3, 20, 20) }); const p = m.page;
+      const vis = () => p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      const n0 = entriesLoads(m);
+      await vis(); await sleep(800);
+      const n1 = entriesLoads(m);
+      await m.advance(61000); await vis(); await sleep(800); await m.advance(5000); await vis(); await sleep(800);
+      const n2 = entriesLoads(m);
+      await m.advance(61000); await vis(); await sleep(800);
+      const n3 = entriesLoads(m);
+      ok(n1 === n0, "back on the page within 60 s of loading: no reload (" + n0 + " -> " + n1 + " loads of habit_entries)");
+      ok(n2 === n1 + 1, "61 s later, twice within 10 s: one reload (" + n1 + " -> " + n2 + ")");
+      ok(n3 === n2 + 1, "another 61 s later: it reloads again (" + n2 + " -> " + n3 + ")");
+      noErrors(m, "visibility throttle");
+      await m.ctx.close();
+    }
+    // (e) a ?date= older than the window: the oldest day that can still be changed
+    {
+      const far = L.addDays(today, -420), edge = L.addDays(today, -400);
+      const m = await open(b, { sample: false, qs: "?date=" + far, seed: histSeed(today, 2, 450, 0, [{ habit_id: "hh0", local_date: edge, value: 1 }]) }); const p = m.page;
+      const url = new URL(p.url()), t = await p.textContent("#habits");
+      ok(url.searchParams.get("date") === edge, "?date=" + far + " is replaced with " + edge + " (" + p.url() + ")");
+      ok(!(await p.locator(".mb-hbnav [data-act=day]", { hasText: /Earlier|Yesterday/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      ok(await p.locator(`.hb-row:has-text("Steps") .hb-check[data-d="${edge}"]`).getAttribute("aria-pressed") === "true", "the check-in seeded on " + edge + " shows as done");
+      await p.goto(m.BASE + "/habits/?date=" + L.addDays(today, -399)); await p.waitForSelector(".mb-hbday"); await sleep(400);
+      ok(await p.locator(".mb-hbnav [data-act=day]").first().getAttribute("data-d") === edge, "a day later, Earlier goes to " + edge);
+      noErrors(m, "date clamp");
+      await m.ctx.close();
+    }
+    // (f) memoization: 30 habits, 600 days old, 400 days of check-ins
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 30, 599, 400) }); const p = m.page;
+      m.setLatency("habit_set_done", 400);
+      await tapIn(p, p.locator(".hb-check").first()); await settle(m, 1200);
+      const r = await p.evaluate(() => {
+        const H = window.__habits, out = {};
+        H.stats = { dayStatus: 0, revisionAt: 0 }; H.player(); out.first = H.stats.dayStatus;
+        H.stats = { dayStatus: 0, revisionAt: 0 }; H.player(); out.again = H.stats.dayStatus;
+        H.stats = { dayStatus: 0 }; H.render(); out.today = H.stats.dayStatus;
+        H.stats = null; return out;
+      });
+      ok(r.first > 0 && r.first <= 30 * 407, "after a check-off, Progress's counts walk only the window: " + r.first + " day checks (at most " + 30 * 407 + ")");
+      ok(r.again === 0, "the same counts again with no change: 0 day checks (" + r.again + ")");
+      ok(r.today <= 30 * 3, "a redraw of Today checks only today's rows (" + r.today + ")");
+      await toProgress(p);
+      const pr = await p.evaluate(() => { const H = window.__habits; H.stats = { dayStatus: 0 }; H.render(); const n = H.stats.dayStatus; H.stats = null; return n; });
+      ok(pr <= 28 * 3, "a redraw of Progress with no change re-walks nothing but the open habit's grids (" + pr + " day checks)");
+      noErrors(m, "memoization");
+      await m.ctx.close();
+    }
+    // (g) egress (H11): a cold open with 5 habits x 400 days, and a second open within 60 s
+    {
+      const m = await open(b, { sample: false, seed: histSeed(today, 5, 399, 400) }); const p = m.page;
+      await sleep(800);
+      const cold = m.bytes.total, n0 = entriesReqs(m);
+      await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(800);
+      console.log("       (cold open: " + cold + " bytes of JSON, " + (cold / 1024).toFixed(1) + " KB; habit_entries " + (m.bytes.byPath["/rest/v1/habit_entries"] || 0) + " bytes)");
+      ok(cold <= 260 * 1024, "a cold open reads " + (cold / 1024).toFixed(1) + " KB of uncompressed JSON (budget 260 KB)");
+      ok(entriesReqs(m) === n0, "opening the page again within 60 s reads no habit_entries (" + n0 + " -> " + entriesReqs(m) + ")");
+      noErrors(m, "egress");
+      await m.ctx.close();
+    }
   }
 
   await b.close();

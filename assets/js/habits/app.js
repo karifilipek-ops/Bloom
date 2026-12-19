@@ -16,12 +16,16 @@
     loaded: false, busy: {}, errors: {}, device: { state: "unknown", elsewhere: 0 }, test: null, form: null, formErrors: {}, edit: null,
     progressHabit: null, progressRange: 28, archiveAsk: false, gateMsg: "", otp: { step: "email", email: "" }, xp: null,
     q: {}, known: {}, mut: {}, xpSeq: 0, xpApplied: 0, xpStale: false,
-    pushEnabled: false, logMax: null, tzLockedUntil: null, rewardsOn: true, tzEdit: false, delAsk: false };
+    pushEnabled: false, logMax: null, tzLockedUntil: null, rewardsOn: true, tzEdit: false, delAsk: false,
+    // H3: check-ins and paused weeks are loaded from histFrom (the Monday on or before today - 400); life is the
+    // database's count of everything before it (habit_lifetime_stats); dataRev changes whenever the loaded data does
+    histFrom: null, life: null, lifeKeep: null, dataRev: 0, memo: {}, lastLoad: 0 };
   // copy shown by the check-off queue and the midnight rollover
   var COPY_NOT_SAVED = "Not saved. Check your connection.";
   var COPY_NEW_DAY = "It\u2019s a new day. Here\u2019s today\u2019s list.";
   var COPY_CONFLICT = "Changed on another device. Showing the latest.";
   var COPY_NOT_OPEN = "You changed time zone recently. You can check this day off in a few hours.";
+  var COPY_OLDER = "Older days are in Progress.";
 
   // Push reminders: only when this environment can send them (ENV.pushReady) AND the database has them on
   // (habit_config.push_enabled, from habit_me). While off there is no reminder UI, route, service worker or device check.
@@ -45,7 +49,21 @@
   }
   function habitById(id) { for (var i = 0; i < S.habits.length; i++) if (S.habits[i].id === id) return S.habits[i]; return null; }
   function active() { return S.habits.filter(function (h) { return !h.archived_at; }); }
-  function reindex() { S.ix = L.index(S.entries); }
+  function reindex() { S.ix = L.index(S.entries); S.dataRev++; }
+  // the oldest day that can still be changed (the database refuses older ones: 'too far back')
+  function editFrom() { return L.addDays(S.today, -400); }
+  // the history window: a Monday, so no week is split between the database's part and the page's (null: the backend
+  // has no lifetime counts, so everything is loaded, as on the demo page)
+  function windowFrom() { return D.lifetime ? L.weekStart(editFrom()) : null; }
+  // test-only counters (window.__habits.stats, set and reset by the tests)
+  function counted(k) { var c = window.__habits && window.__habits.stats; if (c && typeof c === "object") c[k] = (c[k] || 0) + 1; }
+  // one result per (data, day): the same render twice does no work the second time
+  function memo(name, key, fn) {
+    var full = S.dataRev + "|" + S.today + "|" + key, m = S.memo[name] || (S.memo[name] = {});
+    if (m.rev !== S.dataRev + "|" + S.today) { S.memo[name] = m = { rev: S.dataRev + "|" + S.today, v: {} }; }
+    if (!(full in m.v)) m.v[full] = fn();
+    return m.v[full];
+  }
   // a day that is open in the account's time zone but above the database's log_max (H4: for a while after a time zone
   // change): treated like a future day, with its own line
   function notOpen(d) { return !!(S.logMax && d && d > S.logMax && d <= S.today); }
@@ -345,7 +363,7 @@
       shell("today", main + '<p class="hb-tagline">One check-in at a time.</p>', pushOn() ? nextReminderCard() : null);
       return;
     }
-    var pl = player();
+    var pl = level();
     if (S.member) return renderTodayMember(date, sum, pending, notDone, done, skipped, pl);
     main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
@@ -353,7 +371,7 @@
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
-      '<div class="hb-weeknav"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + ' Earlier</button>' +
+      '<div class="hb-weeknav">' + (!S.histFrom || L.addDays(ws, -7) >= S.histFrom ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
       (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
       (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
@@ -386,9 +404,10 @@
       '<div class="mb-hbdaytxt"><p class="mb-hbdate"><span class="mb-dlong">' + esc(L.longDate(date)) + '</span><span class="mb-dshort">' + esc(L.dayDate(date)) + '</span></p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
       '<p class="mb-hblvl">Level ' + pl.lvl + "</p>" +
       '<span class="mb-hbsegs" aria-hidden="true">' + segs + "</span></section>" +
-      '<nav class="mb-hbnav" aria-label="Choose a day"><button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, -1) + '">' + icon("back", 16) + " " + esc(L.relDay(L.addDays(date, -1), S.today) === "Yesterday" ? "Yesterday" : "Earlier") + "</button>" +
+      '<nav class="mb-hbnav" aria-label="Choose a day">' + (date > editFrom() ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, -1) + '">' + icon("back", 16) + " " + esc(L.relDay(L.addDays(date, -1), S.today) === "Yesterday" ? "Yesterday" : "Earlier") + "</button>" : "<span></span>") +
       (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Today</button>') +
       (date < L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, 1) + '">' + esc(L.addDays(date, 1) === S.today ? "Today" : "Later") + " " + icon("next", 16) + "</button>" : "<span></span>") + "</nav>";
+    if (date <= editFrom()) main += '<p class="hb-small">' + esc(COPY_OLDER) + "</p>";   // the oldest day that can be changed
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
     if (past) main += '<p class="hb-banner"><span>You&rsquo;re editing ' + esc(rel === "Yesterday" ? "yesterday" : L.longDate(date)) + ".</span></p>";
     function list(title, right, items) {
@@ -864,35 +883,32 @@
     D.xp().then(function (x) { if (x) { applyXp(x, seq); render(); } }, function () {});
   }
   function groupOf(h) { var t = L.templateOf(h.template); return t && t.group ? t.group : "Other"; }
-  function player() {
-    var checks = 0, perfect = 0, days = {}, weeks = {}, weekMet = false;
-    var mark = function (ws, g) { (weeks[ws] = weeks[ws] || {})[g] = 1; };
-    S.habits.forEach(function (h) {
-      var g = groupOf(h), start = h.start_date;
-      if (h.cadence === "weekly") {
-        for (var ws = L.weekStart(start); ws <= S.today; ws = L.addDays(ws, 7)) {
-          var w = L.weekStatus(h, S.revs, S.ix, S.pauses, ws, S.today);
-          if (w.state === "inactive" || w.state === "future") continue;
-          checks += w.sessions;
-          if (w.sessions) mark(ws, g);
-          if (w.state === "met") weekMet = true;
-        }
-        return;
-      }
-      for (var d = start; d <= S.today; d = L.addDays(d, 1)) {
-        var st = L.dayStatus(h, S.revs, S.ix, d, S.today).status;
-        if (st === "done") { checks++; mark(L.weekStart(d), g); }
-        if (st === "done" || st === "missed" || st === "partial" || st === "pending") { var o = days[d] = days[d] || { n: 0, done: 0 }; o.n++; if (st === "done") o.done++; }
-      }
+  // the level only (Today): from the XP total the database gives
+  function level() { return Object.assign(L.levelInfo(S.xp ? S.xp.total : 0), { known: !!S.xp }); }
+  // Progress's check-ins, perfect days, weekly goal met and rounded week (H3): the database's part for everything
+  // before the window (S.life) plus the page's rules over the loaded window (L.lifetimeStats), so a check-off or its
+  // Undo shows at once with no refetch. Until the database's part for this window has arrived (or if it failed), the
+  // window's numbers are shown without going below the last complete figures, with an 'Updating…' note.
+  function lifetime() {
+    return memo("life", (S.histFrom || "") + "|" + (S.life ? S.life.before : ""), function () {
+      counted("player");
+      var win = L.lifetimeStats(S.habits, S.revs, S.ix, S.pauses, S.histFrom, S.today);
+      if (!S.histFrom) { win.updating = false; return win; }
+      if (S.life && S.life.before === S.histFrom) { var v = L.combineLifetime(S.life, win); v.updating = false; S.lifeKeep = v; return v; }
+      var k = S.lifeKeep || { checks: 0, perfect: 0, weekMet: false, rounded: false };
+      return { checks: Math.max(k.checks, win.checks), perfect: Math.max(k.perfect, win.perfect), weekMet: k.weekMet || win.weekMet, rounded: k.rounded || win.rounded, updating: true };
     });
-    Object.keys(days).forEach(function (d) { if (days[d].n >= 2 && days[d].done === days[d].n) perfect++; });
-    var rounded = Object.keys(weeks).some(function (ws) { return weeks[ws].Move && weeks[ws].Fuel && weeks[ws].Focus; });
-    return Object.assign(L.levelInfo(S.xp ? S.xp.total : 0), { known: !!S.xp, checks: checks, perfect: perfect, weekMet: weekMet, rounded: rounded });
+  }
+  function player() {
+    var x = lifetime();
+    return Object.assign(level(), { checks: x.checks, perfect: x.perfect, weekMet: x.weekMet, rounded: x.rounded, updating: !!x.updating });
   }
   function questRate(h) {
-    if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, L.addDays(S.today, -83), S.today, S.today); return { rate: w.rate, text: w.met + " of " + w.eligible + " weeks" }; }
-    var r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today);
-    return { rate: r.rate, text: r.done + " of " + r.eligible + " days" };
+    return memo("quest", h.id, function () {
+      if (h.cadence === "weekly") { var w = L.weeklyRate(h, S.revs, S.ix, S.pauses, L.addDays(S.today, -83), S.today, S.today); return { rate: w.rate, text: w.met + " of " + w.eligible + " weeks" }; }
+      var r = L.dailyRate(h, S.revs, S.ix, L.addDays(S.today, -27), S.today, S.today);
+      return { rate: r.rate, text: r.done + " of " + r.eligible + " days" };
+    });
   }
   function blocks(rate, cls) {
     // XP bars only show a block once it's fully earned (1,490 / 1,500 isn't a full bar); rates round
@@ -900,7 +916,8 @@
     for (var i = 0; i < 10; i++) h += '<i class="' + (i < on ? "on" : "") + '"></i>';
     return h + "</span>";
   }
-  function statRows() {
+  function statRows() { return memo("stats", "", statRowsNow); }
+  function statRowsNow() {
     var from = L.addDays(S.today, -27), acc = {};
     active().forEach(function (h) {
       var g = groupOf(h), x = acc[g] = acc[g] || { done: 0, n: 0, habits: 0, names: [] };
@@ -968,7 +985,7 @@
         '<p class="hb-help" style="margin-top:14px">Weekly success counts full Monday–Sunday weeks that have ended, by the week&rsquo;s Sunday. Paused weeks and the practice week are left out. This is separate from daily completion rates.</p>';
     }
     main += "</section>";
-    main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked</span></div>" + bd.html + "</section>" +
+    main += '<section class="hb-card hb-badgecard"><div class="hb-sec" style="margin-top:0"><h2>Badges</h2><span>' + bd.got + " of " + bd.total + " unlocked" + (pl.updating ? " · Updating\u2026" : "") + "</span></div>" + bd.html + "</section>" +
       '<p class="hb-help" style="margin-top:14px">How XP works: each habit you complete earns 35 XP, for up to 3 different habits a day (105 XP). Hitting your weekly goal earns 45 more, once a week. ' +
       (S.rewardsOn ? "Logging your weight (+10 a day), a body measurement (+20 a month), creating your profile (+20) and your first saved calculator result (+20) count on top. " : "") +
       "A missed day never costs XP. Check-ins count for XP on the day or up to 6 days later. Undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>";
@@ -1187,6 +1204,10 @@
   function draw(focus) {
     var p = q(), view = p.view || (p.habit ? "habit" : "today");
     if ((view === "reminders" || view === "setup") && !pushOn()) { history.replaceState(null, "", href({})); view = "today"; }   // push off: no such pages
+    // no screen shows a day outside the loaded history (H3): an older ?date= becomes the oldest day that can be changed
+    if ((view === "today" || view === "habit") && S.today && L.isDate(p.date || "") && p.date < editFrom()) {
+      var o = { view: p.view, habit: p.habit, date: editFrom() }; history.replaceState(null, "", href(o)); p = q();
+    }
     if (view === "habit") renderHabit();
     else if (view === "new" || view === "edit") renderForm();
     else if (view === "progress") renderProgress();
@@ -1421,7 +1442,7 @@
       case "skip": case "unskip": if (h) mutate(h.id + "|" + d, function () { return D.setSkip(h.id, d, act === "skip"); }); return;
       case "session": if (h) setDone(h, d, b.dataset.on === "1"); return;
       case "weekpause": if (h) { var w = b.dataset.w, on = b.dataset.on === "1"; mutate(h.id + "|" + w + "|pause", function () { return D.setWeekPause(h.id, w, on); }, function () {
-        S.pauses = S.pauses.filter(function (x) { return !(x.habit_id === h.id && x.week_start === w); }); if (on) S.pauses.push({ habit_id: h.id, week_start: w });
+        S.pauses = S.pauses.filter(function (x) { return !(x.habit_id === h.id && x.week_start === w); }); if (on) S.pauses.push({ habit_id: h.id, week_start: w }); S.dataRev++;
         toast(on ? "This week is paused. It won't count either way." : "This week counts again."); }); } return;
       case "retry": var er = S.errors[b.dataset.k]; if (er && er.retry) er.retry(); return;
       case "toggle-remind": S.form.reminder_enabled = !S.form.reminder_enabled; saveDraft(); render(); return;
@@ -1547,15 +1568,22 @@
     S.logMax = me.log_max || null; S.tzLockedUntil = me.tz_locked_until || null;
     S.rewardsOn = me.rewards_enabled !== false; S.pushEnabled = !!me.push_enabled;
   }
+  // Everything the page draws: every habit and revision, the check-ins and paused weeks from the window's Monday
+  // (H3), and the database's counts before it (habit_lifetime_stats, fetched again whenever the window moves: a new
+  // day, a time zone change, or after a delete or an undone archive, which all come through here).
   function refresh() {
     var goals = D.goals ? D.goals().catch(function () { return null; }) : Promise.resolve(null);
     var chr = D.character ? D.character().catch(function () { return null; }) : Promise.resolve(null);
     var xp = D.xp ? D.xp().catch(function () { return null; }) : Promise.resolve(null), xs = ++S.xpSeq;
-    return Promise.all([D.load(L.addDays(S.today, -3660)), goals, chr, xp]).then(function (res) {   // all-time history (stats and badges)
+    var from = windowFrom();
+    var life = from ? D.lifetime(from).catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([D.load(from || "0000-01-01"), goals, chr, xp, life]).then(function (res) {
       var d = res[0]; S.character = res[2] || null;
       if (res[3]) { if (xs > S.xpApplied) { S.xpApplied = xs; S.xp = res[3]; } else S.xpStale = true; }
       S.habits = d.habits || []; S.revs = d.revisions || []; S.entries = d.entries || []; S.pauses = d.pauses || []; S.goals = res[1] || {};
-      mergeLocal(); reindex(); S.loaded = true;
+      S.histFrom = from;
+      if (res[4] && res[4].before === from) S.life = res[4];   // (a failed or stale answer: the window's numbers, 'Updating…')
+      mergeLocal(); reindex(); S.loaded = true; S.lastLoad = Date.now();
       return syncGoals();
     });
   }
@@ -1633,12 +1661,15 @@
 
   window.addEventListener("popstate", function () { S.test = null; render(true); });
   function onlineBar() { var b = document.querySelector(".hb-offline"); if (b) b.hidden = navigator.onLine; }
-  window.addEventListener("online", function () { onlineBar(); if (S.loaded) refresh().then(function () { render(); checkDevice(); }); });
+  // Coming back to the page (focus, or back online) reloads only when the last load is more than 60 s old or the day
+  // has moved on; otherwise it just redraws (H3): Progress's window part is worked out from what is already here.
+  function stale() { return Date.now() - S.lastLoad > 60000; }
+  window.addEventListener("online", function () { onlineBar(); if (S.loaded) { if (stale()) refresh().then(function () { render(); checkDevice(); }); else render(); } });
   window.addEventListener("offline", onlineBar);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-act=retry-online]")) { if (navigator.onLine) { onlineBar(); boot(); } } });
   document.addEventListener("visibilitychange", function () {
     rollTimer();
-    if (document.visibilityState === "visible" && S.loaded) { if (rollover()) checkDevice(); else refresh().then(function () { render(); checkDevice(); }); }
+    if (document.visibilityState === "visible" && S.loaded) { if (rollover()) checkDevice(); else if (stale()) refresh().then(function () { render(); checkDevice(); }); else render(); }
   });
   rollTimer();
   // the account system (auth.js) tells us when sign-in state is known or changes
@@ -1656,5 +1687,5 @@
   if (window.BMAuth) onAuth();
   // if the account system never loads (blocked script), say so rather than spin forever
   setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
-  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render });   // tests only (errors.js adds errText)
+  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); } });   // tests only (errors.js adds errText)
 })();

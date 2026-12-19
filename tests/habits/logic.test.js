@@ -302,5 +302,24 @@ console.log("Lifetime stats (Progress)");
   ok((() => { try { L.lifetimeStats(hs, rv, en, [], "2026-12-08", T2); return false; } catch (e) { return true; } })(), "a window that doesn't start on a Monday is refused");
 }
 
+console.log("Revision lookups (H3: indexed once per revisions array)");
+{
+  // the plain scan, as revisionAt was before the index
+  const scan = (revs, id, d) => { let best = null; revs.forEach((r) => { if (r.habit_id === id && r.effective_from <= d && (!best || r.effective_from > best.effective_from)) best = r; }); return best; };
+  const revs = [], ids = ["a", "b", "c"];
+  let seed = 7; const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  for (let i = 0; i < 60; i++) revs.push({ habit_id: ids[rnd(3)], effective_from: L.addDays("2025-01-01", rnd(500)), target: i + 1, days: 127 });
+  let same = true;
+  for (let i = 0; i < 400 && same; i++) { const id = ids[rnd(3)], d = L.addDays("2024-12-01", rnd(600)); same = scan(revs, id, d) === L.revisionAt(revs, id, d); }
+  ok(same, "400 random lookups give the same revision as a plain scan (equal dates: the first one in the array)");
+  revs.push({ habit_id: "a", effective_from: "2027-01-01", target: 999, days: 127 });
+  eq(L.revisionAt(revs, "a", "2027-02-01").target, 999, "a revision pushed onto the same array is found (the index is rebuilt)");
+  eq(L.revisionAt(revs, "zz", "2027-02-01"), null, "a habit with no revisions: null");
+  global.__habits = { stats: { dayStatus: 0, revisionAt: 0 } };
+  L.dayStatus({ id: "a", cadence: "daily", start_date: "2025-01-01" }, revs, {}, "2026-06-01", "2026-06-02");
+  const st = global.__habits.stats; delete global.__habits;
+  ok(st.dayStatus === 1 && st.revisionAt === 1, "window.__habits.stats counts dayStatus and revisionAt calls when a test sets it (" + JSON.stringify(st) + ")");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
