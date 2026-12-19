@@ -1,13 +1,14 @@
 // The Habits block of GET /api/health (api/_lib/habits-health.mjs), with a fake fetch standing in for PostgREST
-// (nothing leaves this machine). api/health.mjs (X4) mounts createHealthHandler; this file tests the module directly.
+// (nothing leaves this machine). api/health.mjs (X4) calls habitsHealth(cfg) and puts the result in its authenticated
+// detail; this file tests habitsHealth directly (tests/ops/api.test.mjs tests it through api/health.mjs on a real
+// database).
 //   node tests/habits/health.test.mjs
-const { habitsHealth, createHealthHandler, projectRefOf, bearerMatches } = await import("../../api/_lib/habits-health.mjs");
+const { habitsHealth, projectRefOf } = await import("../../api/_lib/habits-health.mjs");
 
 const SECRET = "sb_secret_test_health_service_key_value";
-const HEALTH = "ops-health-test-secret-0123456789";
 const REF = "abcdefghij0123456789";
 const URL0 = "https://" + REF + ".supabase.co";
-const ENV = { SUPABASE_URL: URL0, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: SECRET, OPS_HEALTH_SECRET: HEALTH };
+const ENV = { SUPABASE_URL: URL0, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: SECRET };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 
@@ -31,8 +32,7 @@ function fake(status = 200, body = healthy()) {
   fn.calls = calls;
   return fn;
 }
-const req = (path = "/api/health", bearer) => new Request("https://www.bodymath.io" + path, { headers: bearer ? { authorization: "Bearer " + bearer } : {} });
-const run = async (opts, path, bearer) => { const r = await createHealthHandler(opts)(req(path, bearer)); const text = await r.text(); return { status: r.status, text, body: JSON.parse(text) }; };
+const H = (opts) => habitsHealth(opts);
 
 console.log("1. projectRef from the configured URL");
 {
@@ -54,8 +54,6 @@ console.log("1. projectRef from the configured URL");
     ok(h.ok === true && !h.reasons.includes("environment_mismatch"), "production ref with environment 'production': healthy");
     h = await habitsHealth({ env: ENV, fetch: fake(200, { ...healthy(), environment: "staging" }) });
     ok(h.ok === true && h.habits.environment === "staging", "another project marked 'staging': no mismatch");
-    const r = await run({ env: { ...ENV, SUPABASE_URL: PROD }, fetch: fake(200, { ...healthy(), environment: "staging" }) });
-    ok(r.status === 503 && r.text === '{"ok":false}', "the mismatch makes the unauthenticated answer 503 {ok:false}");
   }
   const f = fake();
   const h = await habitsHealth({ env: ENV, fetch: f });
@@ -77,22 +75,20 @@ console.log("1. projectRef from the configured URL");
 console.log("2. reasons from habit_ops_status make it unhealthy");
 {
   const unmarked = { ...healthy(), environment: null, reasons: ["environment_unmarked"], ok: false };
-  let r = await run({ env: ENV, fetch: fake(200, unmarked) }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.ok === false && r.body.habits.environment === null && r.body.habits.reasons.includes("environment_unmarked"), "environment null + environment_unmarked -> 503");
-  r = await run({ env: ENV, fetch: fake(200, { ...healthy(), environment: null, reasons: [] }) }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.habits.reasons.includes("environment_unmarked"), "environment null without the reason still -> 503 environment_unmarked");
+  let r = await H({ env: ENV, fetch: fake(200, unmarked) });
+  ok(r.ok === false && r.habits.environment === null && r.habits.reasons.includes("environment_unmarked"), "environment null + environment_unmarked -> not ok");
+  r = await H({ env: ENV, fetch: fake(200, { ...healthy(), environment: null, reasons: [] }) });
+  ok(r.ok === false && r.habits.reasons.includes("environment_unmarked"), "environment null without the reason still -> environment_unmarked");
   const backlog = { ...healthy(), push_enabled: true, push: { backlog: 300, failed_24h: 0, expired_24h: 0 }, reasons: ["backlog"], ok: false };
-  r = await run({ env: ENV, fetch: fake(200, backlog) }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.habits.reasons.includes("backlog") && r.body.habits.push.backlog === 300 && r.body.habits.push_enabled === true, "300 overdue dispatch rows with push on -> 503 'backlog'");
+  r = await H({ env: ENV, fetch: fake(200, backlog) });
+  ok(r.ok === false && r.habits.reasons.includes("backlog") && r.habits.push.backlog === 300 && r.habits.push_enabled === true, "300 overdue dispatch rows with push on -> 'backlog'");
   const old = new Date(Date.now() - 27 * 3600e3).toISOString();
   const cleanup = { ...healthy(), cleanup: { scheduled: true, last_run: old, last_success: old }, reasons: ["cleanup"], ok: false };
-  r = await run({ env: ENV, fetch: fake(200, cleanup) }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.reasons.includes("cleanup"), "cleanup last run older than 26 h -> 503 'cleanup'");
+  r = await H({ env: ENV, fetch: fake(200, cleanup) });
+  ok(r.ok === false && r.reasons.includes("cleanup"), "cleanup last run older than 26 h -> 'cleanup'");
   const nojob = { ...healthy(), cleanup: { scheduled: false, last_run: null, last_success: null }, reasons: ["cleanup_not_scheduled"], ok: false };
-  r = await run({ env: ENV, fetch: fake(200, nojob) }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.reasons.includes("cleanup_not_scheduled"), "missing job -> 503 'cleanup_not_scheduled'");
-  r = await run({ env: ENV, fetch: fake(200, nojob) });
-  ok(r.status === 503 && r.text === '{"ok":false}', "unhealthy without the bearer: 503 and exactly {ok:false}");
+  r = await H({ env: ENV, fetch: fake(200, nojob) });
+  ok(r.ok === false && r.reasons.includes("cleanup_not_scheduled"), "missing job -> 'cleanup_not_scheduled'");
 }
 
 console.log("3. unreachable database");
@@ -103,86 +99,26 @@ console.log("3. unreachable database");
   ok(h.ok === false && h.reasons.includes("unreachable"), "5xx -> 'unreachable'");
   h = await habitsHealth({ env: ENV, fetch: fake(0, () => new Response("<html>", { status: 200 })) });
   ok(h.ok === false && h.reasons.includes("unreachable"), "non-JSON answer -> 'unreachable'");
-  const r = await run({ env: ENV, fetch: fake(502, {}) });
-  ok(r.status === 503 && r.text === '{"ok":false}', "endpoint: 503 {ok:false}");
 }
 
-console.log("4. the endpoint: bearer, simulate, body shape");
+console.log("4. the block api/health.mjs puts under 'habits'");
 {
-  let r = await run({ env: ENV, fetch: fake() });
-  ok(r.status === 200 && r.text === '{"ok":true}' && Object.keys(r.body).length === 1, "no bearer: 200 and exactly {ok:true}, no habits block");
-  r = await run({ env: ENV, fetch: fake() }, "/api/health", "wrong-secret");
-  ok(r.status === 200 && r.text === '{"ok":true}', "wrong bearer: only {ok}");
-  r = await run({ env: { ...ENV, OPS_HEALTH_SECRET: "" }, fetch: fake() }, "/api/health", "");
-  ok(r.text === '{"ok":true}', "OPS_HEALTH_SECRET unset: never the detail");
-  r = await run({ env: ENV, fetch: fake() }, "/api/health", HEALTH);
-  ok(r.status === 200 && r.body.ok === true && r.body.habits.projectRef === REF && r.body.habits.environment === "production" && r.body.habits.mode === "off", "bearer: 200 with habits.projectRef, environment, mode");
-  ok(Array.isArray(r.body.habits.reasons) && r.body.habits.reasons.length === 0 && r.body.habits.push_enabled === false && r.body.habits.table_rows.habit_entries === 40, "bearer: reasons, push_enabled and the status counts");
-  const f = fake();
-  r = await run({ env: ENV, fetch: f }, "/api/health?simulate=fail", HEALTH);
-  ok(r.status === 503 && r.body.ok === false && JSON.stringify(r.body.reasons) === '["simulated"]', "?simulate=fail with the bearer -> 503 'simulated'");
-  r = await run({ env: ENV, fetch: f }, "/api/health?simulate=fail");
-  ok(r.status === 503 && r.text === '{"ok":false,"reasons":["simulated"]}', "?simulate=fail without the bearer -> 503 {ok:false, reasons:['simulated']} (C14)");
-  ok(f.calls.length === 0, "simulate never calls the database");
-  r = await run({ env: ENV, fetch: fake() }, "/api/health?simulate=yes");
-  ok(r.status === 200, "any other simulate value is ignored");
-  const checksBad = async () => ({ ok: false, reasons: ["ops_stale"], detail: { stale: ["ops-check"] } });
-  r = await run({ env: ENV, fetch: fake(), checks: checksBad }, "/api/health", HEALTH);
-  ok(r.status === 503 && r.body.reasons.includes("ops_stale") && r.body.ops_health.stale[0] === "ops-check" && r.body.habits.reasons.length === 0, "another check failing (X4) -> 503, its detail next to habits");
-  r = await run({ env: ENV, fetch: fake(), checks: async () => { throw new Error("boom"); } });
-  ok(r.status === 503 && r.text === '{"ok":false}', "a check that throws counts as failing");
-  r = await run({ env: ENV, fetch: fake(), checks: async () => ({ ok: true }) });
-  ok(r.status === 200 && r.text === '{"ok":true}', "all checks healthy -> 200 {ok:true}");
-  const t0 = 1e12; let now = t0; const h = createHealthHandler({ env: ENV, fetch: fake(), now: () => now, limit: 3, windowMs: 60000 });
-  const codes = []; for (let i = 0; i < 4; i++) codes.push((await h(req())).status);
-  now = t0 + 60000; codes.push((await h(req())).status);
-  ok(JSON.stringify(codes) === "[200,200,200,429,200]", "per-instance limit: 429 past the limit, reset after the window (" + codes + ")");
-  {
-    // authenticated requests have their own bucket: 60 anonymous hits never lock out the monitor
-    let t = 1e12; const f = fake(); const hh = createHealthHandler({ env: ENV, fetch: f, now: () => t });
-    const anon = []; for (let i = 0; i < 61; i++) anon.push((await hh(req())).status);
-    ok(anon.slice(0, 60).every((c) => c === 200) && anon[60] === 429, "61 anonymous requests in a minute: the 61st gets 429");
-    const authed = await hh(req("/api/health", HEALTH));
-    const ab = await authed.json();
-    ok(authed.status === 200 && ab.habits && ab.habits.projectRef === REF, `an authenticated request after 60 anonymous ones gets 200 with the detail (got ${authed.status})`);
-    ok(f.calls.length === 2, `the anonymous burst made 1 database call (cached) and the authenticated request 1 more (got ${f.calls.length})`);
-    const wrong = await hh(req("/api/health", "wrong-secret"));
-    ok(wrong.status === 429, "a wrong bearer counts as anonymous (still 429)");
-  }
-  {
-    // N anonymous hits inside the cache window make exactly one RPC call; after the window, one more
-    let t = 1e12; const f = fake(); const hh = createHealthHandler({ env: ENV, fetch: f, now: () => t, limit: 1000 });
-    const res = await Promise.all(Array.from({ length: 10 }, () => hh(req())));
-    for (let i = 0; i < 15; i++) { t += 1000; await hh(req()); }
-    ok(res.every((x) => x.status === 200) && f.calls.length === 1, `25 anonymous hits within 30 s (10 at once): exactly 1 RPC call (got ${f.calls.length})`);
-    const body = await (await hh(req())).text();
-    ok(body === '{"ok":true}', "the cached answer is still exactly {ok}");
-    t += 16000; await hh(req());
-    ok(f.calls.length === 2, `after 30 s the next anonymous hit asks the database again (got ${f.calls.length})`);
-    await hh(req("/api/health", HEALTH)); await hh(req("/api/health", HEALTH));
-    ok(f.calls.length === 4, "authenticated requests always ask the database (never the cache)");
-    // a failure is cached for anonymous callers too, and an authenticated call refreshes it
-    let up = false; const f2 = fake(0, () => up ? new Response(JSON.stringify(healthy()), { status: 200 }) : new Response("{}", { status: 502 }));
-    const h2 = createHealthHandler({ env: ENV, fetch: f2, now: () => t });
-    ok((await h2(req())).status === 503, "database down: anonymous 503");
-    up = true;
-    ok((await h2(req())).status === 503, "back up inside the window: anonymous still served from the cache (503)");
-    ok((await h2(req("/api/health", HEALTH))).status === 200 && (await h2(req())).status === 200, "an authenticated call refreshes the cache for anonymous callers");
-  }
-  ok(bearerMatches("Bearer " + HEALTH, HEALTH) && bearerMatches("bearer " + HEALTH, HEALTH) && !bearerMatches("Bearer " + HEALTH + "x", HEALTH) && !bearerMatches(HEALTH, HEALTH) && !bearerMatches("Bearer x", ""), "bearer compare: exact secret only");
+  const r = await H({ env: ENV, fetch: fake() });
+  ok(r.ok === true && r.habits.projectRef === REF && r.habits.environment === "production" && r.habits.mode === "off", "habits.projectRef, environment, mode");
+  ok(Array.isArray(r.habits.reasons) && r.habits.reasons.length === 0 && r.habits.push_enabled === false && r.habits.table_rows.habit_entries === 40, "reasons, push_enabled and the status counts");
 }
 
 console.log("5. nothing private in any body");
 {
   const bodies = [];
-  for (const [path, bearer] of [["/api/health", HEALTH], ["/api/health", null], ["/api/health?simulate=fail", HEALTH]]) bodies.push((await run({ env: ENV, fetch: fake() }, path, bearer)).text);
-  bodies.push((await run({ env: { ...ENV, SUPABASE_URL: "not a url" }, fetch: fake() }, "/api/health", HEALTH)).text);
-  bodies.push((await run({ env: ENV, fetch: fake(0, () => { throw new Error("connect " + URL0 + " " + SECRET); }) }, "/api/health", HEALTH)).text);
+  bodies.push(JSON.stringify(await H({ env: ENV, fetch: fake() })));
+  bodies.push(JSON.stringify(await H({ env: { ...ENV, SUPABASE_URL: "not a url" }, fetch: fake() })));
+  bodies.push(JSON.stringify(await H({ env: ENV, fetch: fake(0, () => { throw new Error("connect " + URL0 + " " + SECRET); }) })));
   const all = bodies.join("\n");
   ok(!all.includes("@"), "no '@' (no email)");
   ok(!/endpoint/i.test(all), "no 'endpoint'");
   ok(!all.includes("supabase.co") && !all.includes(URL0), "no 'supabase.co' (no full URL)");
-  ok(![SECRET, HEALTH, "sb_secret", "sb_publishable"].some((s) => all.includes(s)), "no key material");
+  ok(![SECRET, "sb_secret", "sb_publishable"].some((s) => all.includes(s)), "no key material");
   ok(!/Drink water|habit:/i.test(all) && !all.includes("debug"), "no habit name; unknown status fields dropped");
 }
 
@@ -218,6 +154,8 @@ console.log("6. docs/ops.md matches the code");
   ok(sec.includes("ibuoklisbfeomrtjedui") && /`habits\.environment` \| `production`/.test(sec), "production projectRef and environment are documented");
   ok(sec.includes("supabase/ops/ops_cron_enable.sql") && sec.includes("simulate = true") && sec.includes("disabled_reason = 'push_off'"), "runbook: cleanup schedule file, alert test, push one-off step");
   ok(/260 KB/.test(sec) && /pending H3 client work/.test(sec), "egress budget line (measurement pending H3)");
+  ok(!/createHealthHandler|60 unauthenticated|30 seconds old|\{"ok":false,"reasons":\["simulated"\]\} with or without/.test(sec) && /authenticated detail/.test(sec),
+    "the Habits section describes only the habits block inside api/health.mjs's authenticated detail (no handler of its own: no rate limit, cache or simulate)");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
