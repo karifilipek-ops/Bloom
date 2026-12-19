@@ -678,7 +678,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
-  console.log("14. The CSV export (W4): formula-like notes and tags are written as text");
+  console.log("14. The CSV export (W4): formula-like notes and tags are written as text; in an app's browser, Copy as text");
   const WI = require("../assets/js/weight-import.js");
   const IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0";
   const COPY_INAPP = "Downloads don’t work inside Instagram or TikTok. Copy your weigh-ins as text, or open this page in Safari or Chrome to download a file.";
@@ -711,6 +711,116 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!m.errors.length, "CSV cells: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
+  await step(async () => {
+    // Instagram's browser, signed in: Export opens the sheet; Copy as text puts the whole CSV on the clipboard
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    ok(await noDownload(p, "[data-act=export]"), "Instagram: Export starts no download within 3 s");
+    const sh = p.locator("dialog.mb-sheet[open].wt-exportsheet");
+    ok(await sh.count() === 1 && (await sh.locator(".mb-body").textContent()).trim() === COPY_INAPP, "it opens the in-app export sheet, word for word");
+    ok(await sh.locator("[data-act=copy-csv]").textContent() === "Copy as text" && await sh.locator("[data-act=copy]").textContent() === "Copy link", "the sheet has 'Copy as text' (primary) and 'Copy link'");
+    await sh.locator("[data-act=copy-csv]").click(); await sleep(700);
+    const n = m.db.weight_log.length, text = await clip(p), lines = text.replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === n + 1 && lines.slice(1).every((l) => /^\d{4}-\d{2}-\d{2},/.test(l)), "Copy as text: the clipboard holds the header and " + n + " rows (" + (lines.length - 1) + ")");
+    ok(await toastText(p) === "Copied " + n + " weigh-ins.", "the toast says 'Copied " + n + " weigh-ins.' ('" + await toastText(p) + "')");
+    await sleep(700);
+    ok(!(await p.locator("dialog.mb-sheet[open]").count()), "and the sheet closes");
+    ok(!m.errors.length, "in-app export: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  // The hidden-textarea copy, under three clipboards. Headless Chromium shares one clipboard between contexts, so each
+  // check first writes a sentinel with the real writeText (kept as window.__realWrite before it is replaced) and the
+  // result must replace it. execCommand is wrapped to record where the textarea sits when it copies, and can be made
+  // to fail.
+  //   mode "refused":  writeText rejects, execCommand works
+  //   mode "missing":  no writeText at all, execCommand works (the copy runs inside the click)
+  //   mode "fails":    writeText rejects and execCommand copies nothing
+  const SENTINEL = "SENTINEL-" + Date.now();
+  async function textareaCopy(mode) {
+    const m = await member(b, { seed: "established", reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await m.ctx.addInitScript((mode) => {
+      try {
+        const real = Clipboard.prototype.writeText;
+        window.__realWrite = (t) => real.call(navigator.clipboard, t);
+        if (mode === "missing") Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: undefined });
+        else Object.defineProperty(Clipboard.prototype, "writeText", { configurable: true, value: () => Promise.reject(new Error("blocked")) });
+        const exec = Document.prototype.execCommand; window.__copies = [];
+        Document.prototype.execCommand = function (cmd) {
+          if (cmd !== "copy") return exec.apply(this, arguments);
+          const a = document.activeElement;
+          window.__copies.push({ tag: a && a.tagName, inDialog: !!(a && a.closest && a.closest("dialog.mb-sheet[open]")), len: a && a.value ? a.value.length : 0 });
+          return mode === "fails" ? false : exec.apply(this, arguments);
+        };
+      } catch (e) {}
+    }, mode);
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2400);
+    await p.evaluate((s) => window.__realWrite(s), SENTINEL);
+    const before = await clip(p);
+    await p.click("[data-act=export]"); await sleep(500);
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const r = { m, p, before, n: m.db.weight_log.length, text: await clip(p), copies: await p.evaluate(() => window.__copies) };
+    r.lines = r.text.replace(/\n$/, "").split("\n");
+    return r;
+  }
+  for (const mode of ["refused", "missing"]) {
+    await step(async () => {
+      const { m, p, before, n, text, lines, copies } = await textareaCopy(mode);
+      const what = mode === "refused" ? "writeText refused" : "no writeText";
+      ok(before === SENTINEL, what + ": the clipboard held the sentinel before the click ('" + before.slice(0, 30) + "')");
+      ok(text !== SENTINEL && lines[0] === HEAD() && lines.length === n + 1, what + ": the textarea copy replaces it with the header and " + n + " rows (" + (lines.length - 1) + ")");
+      ok(copies.length === 1 && copies[0].tag === "TEXTAREA" && copies[0].inDialog && copies[0].len === text.length,
+        what + ": execCommand('copy') ran once, from a textarea inside the open sheet, holding the whole CSV (" + JSON.stringify(copies) + ")");
+      ok(await toastText(p) === "Copied " + n + " weigh-ins." && !(await p.locator("dialog.mb-sheet[open] textarea").count()), what + ": the same toast, and no textarea is left behind");
+      if (mode === "missing") {
+        // element.click() runs the listeners before it returns, and no promise callback can run until this script ends,
+        // so a copy counted right after it was made inside the click itself (where Safari still counts the tap)
+        await sleep(700); await p.click("[data-act=export]"); await sleep(500);
+        const now = await p.evaluate(() => { const k = window.__copies.length; document.querySelector("dialog.mb-sheet[open] [data-act=copy-csv]").click(); return window.__copies.length - k; });
+        ok(now === 1, "no writeText: the textarea copy runs inside the click itself, not after a promise (" + now + " copy before the click returned)");
+      }
+      ok(!m.errors.length, what + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    });
+  }
+  await step(async () => {
+    // both ways refused: an alert under the button, focus back on it, the sheet stays open, the clipboard untouched
+    const { m, p, text, copies } = await textareaCopy("fails");
+    const st = await p.evaluate(() => {
+      const sh = document.querySelector("dialog.mb-sheet[open].wt-exportsheet"), btn = sh && sh.querySelector("[data-act=copy-csv]");
+      const er = sh && sh.querySelector(".mb-err");
+      return { open: !!sh, err: er ? er.textContent : null, role: er && er.getAttribute("role"), after: !!(btn && btn.nextElementSibling === er),
+        focus: document.activeElement && document.activeElement.dataset.act, disabled: btn ? btn.disabled : null, want: window.BM_WEIGHT_COPY.copyFailed,
+        textarea: sh ? sh.querySelectorAll("textarea").length : -1, n: sh ? sh.querySelectorAll(".mb-err").length : -1 };
+    });
+    ok(copies.length === 1, "copy fails: the textarea copy was tried (" + JSON.stringify(copies) + ")");
+    ok(st.open && st.err === st.want && st.role === "alert" && st.after, "copy fails: the sheet stays open with .mb-err[role=alert] '" + st.want + "' right after the button (" + JSON.stringify(st) + ")");
+    ok(st.focus === "copy-csv" && st.disabled === false, "copy fails: focus is back on 'Copy as text', which can be pressed again");
+    ok(text === SENTINEL && await toastText(p) === "" && st.textarea === 0, "copy fails: no toast, the clipboard is untouched, no textarea left behind");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    ok(await p.locator("dialog.mb-sheet[open] .mb-err[role=alert]").count() === 1, "a second failed try still shows one alert, not two");
+    ok(!m.errors.length, "copy fails: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the Skip confirmation's 'Export them first' (W7), in Instagram's browser: the same sheet, this device's weigh-ins
+    const local = [lw(3, 210), Object.assign(lw(2, 209.5), { note: "=2+2" })];
+    const m = await member(b, { seed: "empty", local, reduced: true, ua: IG }); const p = m.page;
+    await m.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: m.BASE });
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await p.click("[data-act=local-skip]"); await sleep(500);
+    ok(await noDownload(p, "[data-act=local-export]"), "Instagram, Export them first: no download within 3 s");
+    ok(await p.locator("dialog.mb-sheet[open].wt-exportsheet").count() === 1, "it opens the in-app export sheet");
+    await p.click("dialog.mb-sheet[open] [data-act=copy-csv]"); await sleep(700);
+    const lines = (await clip(p)).replace(/\n$/, "").split("\n");
+    ok(lines[0] === HEAD() && lines.length === 3 && lines[1].startsWith(day(3) + ",210,lb") && lines[2].includes(",'=2+2,"), "Copy as text: the header and this device's 2 weigh-ins, the formula-like note as text (" + JSON.stringify(lines) + ")");
+    ok(await toastText(p) === "Copied 2 weigh-ins.", "the toast says 'Copied 2 weigh-ins.'");
+    ok((await stored(p)).length === 2 && !m.db.weight_log.length, "the weigh-ins stay on this device, nothing uploaded");
+    ok(!m.errors.length, "in-app Export them first: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   console.log("15. Nothing personal outside a ph-no-capture region (W10): the Profile → Weight grow, the help and log sheets");
   // every text node outside #tracker that shows a weight (182.4 lb, 80 kg) or the display name, and every filled
   // field there, that has no ph-no-capture ancestor
