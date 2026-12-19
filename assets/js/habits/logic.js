@@ -451,11 +451,58 @@
       weekMet: !!rpc.week_met || win.weekMet, rounded: !!rpc.rounded_week || win.rounded };
   }
 
+  // ---------- the export (H10): two CSV files, built from the whole history ----------
+  // Every field is quoted, inner quotes doubled, and a field that starts with = + - @ a tab or a carriage return gets a
+  // leading apostrophe, so a spreadsheet never runs it as a formula. Lines end with CRLF (RFC 4180).
+  function csvCell(v) {
+    var t = v == null ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function csvLine(cells) { return cells.map(csvCell).join(","); }
+  var CSV_ENTRIES = ["date", "habit", "category", "kind", "value", "target", "unit", "status", "skipped"];
+  var CSV_HABITS = ["habit", "kind", "unit", "cadence", "schedule", "start_date", "archived_on"];
+  var XP_FOR = { weight: "Weight logged", measure: "Measurement recorded", profile: "Profile created", first_result: "First result saved" };
+  // data: {habits, revisions, entries, pauses} (no date window); o: {today, awards, weeks, rewards (null when the
+  // database has no such table), xpTotal (the account's total from habit_xp_state, when known)}.
+  // Returns {entries: text, habits: text}: one row per stored check-in, oldest first; one row per habit; then the XP
+  // total and one row per XP award (habits, earned weekly bonuses, other rewards), by date.
+  function habitCsv(data, o) {
+    o = o || {};
+    var hs = (data && data.habits) || [], revs = (data && data.revisions) || [], ents = (data && data.entries) || [], today = o.today;
+    var ix = index(ents), groups = templateGroups(), byId = {}, order = {};
+    hs.forEach(function (h, i) { byId[h.id] = h; order[h.id] = i; });
+    var rows = ents.filter(function (e) { return byId[e.habit_id]; }).slice().sort(function (a, b) {
+      return a.local_date < b.local_date ? -1 : a.local_date > b.local_date ? 1 : order[a.habit_id] - order[b.habit_id];
+    }).map(function (e) {
+      var h = byId[e.habit_id], r = revisionAt(revs, h.id, e.local_date) || revisionAt(revs, h.id, h.start_date) || { target: 1 };
+      var st = dayStatus(h, revs, ix, e.local_date, today || e.local_date).status;
+      return csvLine([e.local_date, h.name, groups[h.template] || "Own", h.kind, e.value, r.target, h.kind === "amount" ? h.unit || "" : "", st, e.skipped ? "true" : "false"]);
+    });
+    var entries = [csvLine(CSV_ENTRIES)].concat(rows).join("\r\n") + "\r\n";
+    var hl = [csvLine(CSV_HABITS)].concat(hs.map(function (h) {
+      var at = h.archived_on ? addDays(h.archived_on, -1) : today || h.start_date;
+      var r = revisionAt(revs, h.id, at < h.start_date ? h.start_date : at) || { target: 1, days: 127 };
+      var sched = h.cadence === "weekly" ? r.target + (r.target === 1 ? " session" : " sessions") + " a week" : daysLabel(r.days);
+      return csvLine([h.name, h.kind, h.kind === "amount" ? h.unit || "" : "", h.cadence, sched, h.start_date, h.archived_on || ""]);
+    }));
+    var xp = [], sum = 0, any = false;
+    (o.awards || []).forEach(function (a) { any = true; sum += +a.xp || 0; xp.push([a.local_date, +a.xp || 0, byId[a.habit_id] ? byId[a.habit_id].name : "A deleted habit"]); });
+    (o.weeks || []).forEach(function (w) { any = true; if (w.earned) { sum += +w.bonus || 0; xp.push([w.week_start, +w.bonus || 0, "Weekly goal"]); } });
+    (o.rewards || []).forEach(function (r) { any = true; if (+r.xp > 0) { sum += +r.xp; xp.push([r.local_date || "", +r.xp, XP_FOR[r.kind] || r.kind]); } });
+    if (any || o.xpTotal != null) {
+      hl.push("", csvLine(["XP total", o.xpTotal != null ? o.xpTotal : sum]));
+      if (xp.length) hl.push(csvLine(["date", "xp", "for"]));
+      xp.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).forEach(function (x) { hl.push(csvLine(x)); });
+    }
+    return { entries: entries, habits: hl.join("\r\n") + "\r\n" };
+  }
+
   var API = { XP: XP, LEVELS: LEVELS, levelInfo: levelInfo, xpEligible: xpEligible, xpSync: xpSync, xpState: xpState, xpRecent: xpRecent, xpGrant: xpGrant, REWARD_LINK: REWARD_LINK, addDays: addDays, diffDays: diffDays, isoDow: isoDow, dayBit: dayBit, weekStart: weekStart, isDate: isDate,
     todayIn: todayIn, validTz: validTz, deviceTz: deviceTz, tzLabel: tzLabel, longDate: longDate, dayDate: dayDate, shortDate: shortDate, relDay: relDay,
     timeLabel: timeLabel, daysLabel: daysLabel, DOW: DOW, revisionAt: revisionAt, index: index, entryOf: entryOf, activeOn: activeOn,
     dayStatus: dayStatus, weekStatus: weekStatus, dailyRate: dailyRate, weeklyRate: weeklyRate, grid: grid,
     daySummary: daySummary, TEMPLATES: TEMPLATES, templateOf: templateOf, templateGroups: templateGroups,
-    lifetimeStats: lifetimeStats, combineLifetime: combineLifetime, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
+    lifetimeStats: lifetimeStats, combineLifetime: combineLifetime, csvCell: csvCell, habitCsv: habitCsv, validateHabit: validateHabit, editEffective: editEffective, nextReminder: nextReminder };
   if (typeof module === "object" && module.exports) module.exports = API; else root.HabitLogic = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -321,5 +321,38 @@ console.log("Revision lookups (H3: indexed once per revisions array)");
   ok(st.dayStatus === 1 && st.revisionAt === 1, "window.__habits.stats counts dayStatus and revisionAt calls when a test sets it (" + JSON.stringify(st) + ")");
 }
 
+console.log("The CSV export (H10)");
+{
+  eq(L.csvCell('=HYPERLINK("x")'), `"'=HYPERLINK(""x"")"`, "a formula is defused and its quotes doubled");
+  eq(["+1", "-2", "@a", "\tx", "\rx", "plain", "a,b", 'say "hi"', "", null, 5].map(L.csvCell),
+    [`"'+1"`, `"'-2"`, `"'@a"`, `"'\tx"`, `"'\rx"`, `"plain"`, `"a,b"`, `"say ""hi"""`, `""`, `""`, `"5"`], "+ - @ tab and CR get an apostrophe; every field is quoted");
+  const habits = [
+    { id: "a", name: "Steps", template: "steps", kind: "amount", unit: "steps", cadence: "daily", start_date: "2026-12-01", archived_on: null },
+    { id: "b", name: '=HYPERLINK("x")', template: null, kind: "binary", unit: null, cadence: "daily", start_date: "2026-12-01", archived_on: "2026-12-05" },
+    { id: "w", name: "Gym", template: null, kind: "binary", unit: null, cadence: "weekly", start_date: "2026-12-01", archived_on: null }];
+  const revisions = [{ habit_id: "a", effective_from: "2026-12-01", target: 8000, days: 127 }, { habit_id: "b", effective_from: "2026-12-01", target: 1, days: 31 }, { habit_id: "w", effective_from: "2026-11-30", target: 3, days: 127 }];
+  const entries = [{ habit_id: "a", local_date: "2026-12-02", value: 9000, skipped: false }, { habit_id: "b", local_date: "2026-12-01", value: 1, skipped: false },
+    { habit_id: "a", local_date: "2026-12-01", value: 4000, skipped: false }, { habit_id: "b", local_date: "2026-12-02", value: 0, skipped: true }, { habit_id: "w", local_date: "2026-12-03", value: 1, skipped: false }];
+  const out = L.habitCsv({ habits, revisions, entries, pauses: [] }, { today: "2026-12-09", xpTotal: 1500,
+    awards: [{ habit_id: "a", local_date: "2026-12-02", xp: 35 }, { habit_id: "gone", local_date: "2026-12-01", xp: 35 }], weeks: [{ week_start: "2026-11-30", bonus: 45, earned: true }, { week_start: "2026-12-07", bonus: 45, earned: false }],
+    rewards: [{ kind: "weight", period: "2026-12-03", local_date: "2026-12-03", xp: 10 }, { kind: "profile", period: "once", local_date: null, xp: 0 }] });
+  const lines = out.entries.split("\r\n");
+  eq(lines[0], '"date","habit","category","kind","value","target","unit","status","skipped"', "habit-data header");
+  eq(lines.slice(1, 6), [
+    '"2026-12-01","Steps","Move","amount","4000","8000","steps","partial","false"',
+    `"2026-12-01","'=HYPERLINK(""x"")","Own","binary","1","1","","done","false"`,
+    '"2026-12-02","Steps","Move","amount","9000","8000","steps","done","false"',
+    `"2026-12-02","'=HYPERLINK(""x"")","Own","binary","0","1","","skipped","true"`,
+    '"2026-12-03","Gym","Own","binary","1","3","","session","false"'], "one row per check-in, by date then habit order, with status, target and unit");
+  eq(lines.length, 7, "and a final CRLF");
+  const hl = out.habits.split("\r\n");
+  eq(hl.slice(0, 4), ['"habit","kind","unit","cadence","schedule","start_date","archived_on"', '"Steps","amount","steps","daily","Every day","2026-12-01",""',
+    `"'=HYPERLINK(""x"")","binary","","daily","Weekdays","2026-12-01","2026-12-05"`, '"Gym","binary","","weekly","3 sessions a week","2026-12-01",""'], "habits file: one row per habit");
+  eq(hl.slice(4), ["", '"XP total","1500"', '"date","xp","for"', '"2026-11-30","45","Weekly goal"', '"2026-12-01","35","A deleted habit"', '"2026-12-02","35","Steps"', '"2026-12-03","10","Weight logged"', ""],
+    "then the XP total and one row per award, by date (an unearned week and a 0-XP reward are left out)");
+  const none = L.habitCsv({ habits: [], revisions: [], entries: [], pauses: [] }, { today: "2026-12-09" });
+  eq(none.habits, '"habit","kind","unit","cadence","schedule","start_date","archived_on"\r\n', "no habits and no XP ledger: just the header");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

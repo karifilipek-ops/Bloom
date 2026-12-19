@@ -1004,6 +1004,41 @@
     mountChar(!!S.member);
     levelFx(pl);
   }
+  // ---------- the export (H10): 'Download my habit data (CSV)' on Progress ----------
+  // The whole history (no date window, paged by BMFetchAll) and the XP ledger, as two CSV files built here
+  // (L.habitCsv). Inside Instagram's or TikTok's browser a download doesn't arrive: the files go to the share sheet when
+  // it takes files, else the page says to open it in Safari or Chrome, with Copy link.
+  var COPY_INAPP_DOWNLOAD = "Downloads don\u2019t work inside Instagram or TikTok. Open this page in Safari or Chrome to download.";
+  function exportFiles(x) {
+    var c = L.habitCsv(x.data, { today: S.today, awards: x.awards, weeks: x.weeks, rewards: x.rewards, xpTotal: S.xp ? S.xp.total : null });
+    return [{ name: "habit-data-" + S.today + ".csv", text: c.entries }, { name: "habits-" + S.today + ".csv", text: c.habits }];
+  }
+  function downloadFile(f) {
+    var blob = new Blob([f.text], { type: "text/csv" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function exportHabits() {
+    if (S.exporting || !D.exportData) return;
+    S.exporting = true; S.exportMsg = null; render();
+    D.exportData().then(function (x) {
+      var files = exportFiles(x), A = window.BMAuth;
+      S.exporting = false;
+      if (A && A.inApp) return shareOrExplain(files);
+      try { files.forEach(downloadFile); S.exportMsg = { ok: true }; } catch (e) { S.exportMsg = { inApp: true }; }
+      render();
+    }).catch(function (e) { S.exporting = false; S.exportMsg = { err: errText(e) }; render(); });
+  }
+  function shareOrExplain(files) {
+    var fl = null;
+    try { if (typeof File === "function") fl = files.map(function (f) { return new File([f.text], f.name, { type: "text/csv" }); }); } catch (e) { fl = null; }
+    if (fl && navigator.canShare && navigator.share && navigator.canShare({ files: fl })) {
+      return navigator.share({ files: fl, title: "My habit data" }).then(function () { S.exportMsg = { ok: true }; render(); },
+        function (e) { S.exportMsg = e && e.name === "AbortError" ? null : { inApp: true }; render(); });
+    }
+    S.exportMsg = { inApp: true }; render();
+  }
+
   // ---------- the light under the character and the level-up ----------
   // "Soft uplight": the platform and a beam of light under the character get brighter as the XP bar fills
   // (--glow 0..1 on the stage). "Soft ripple": when the level went up since this device last showed it, the old
@@ -1544,6 +1579,8 @@
       case "delete-yes": { var dh = habitById(b.dataset.h || (S.edit && S.edit.id)); if (dh) deleteHabit(dh); } return;
       case "unarchive": { var uh2 = habitById(b.dataset.h); if (uh2) unarchiveHabit(uh2); } return;
       case "restart": { var rh = habitById(b.dataset.h); if (rh) restartHabit(rh); } return;
+      case "export": exportHabits(); return;
+      case "export-copy": if (window.BMAuth && window.BMAuth.copyLink) window.BMAuth.copyLink(b); return;
       case "tz-change": S.tzEdit = true; render(); var ts = document.getElementById("hb-tz"); if (ts) ts.focus(); return;
       case "tz-cancel": S.tzEdit = false; render(); return;
       case "tz-save": { var sel = document.getElementById("hb-tz"), nz = sel && sel.value; if (!nz || nz === S.tz) { S.tzEdit = false; render(); return; }

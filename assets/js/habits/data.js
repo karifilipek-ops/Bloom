@@ -91,6 +91,17 @@
     // Progress's counts for the days and weeks before `before` (a Monday): {before, checks, perfect_days, week_met,
     // rounded_week}, with the page's own rules (habit_lifetime_stats)
     lifetime: function (before) { return rpc("habit_lifetime_stats", { p_before: before }); },
+    // The export: the whole history (no window) and the XP ledger. A ledger table this database doesn't have (404) is
+    // left out; any other failure fails the export.
+    exportData: function () {
+      var opt = function (p) { return p.catch(function (e) { if (e && (e.status === 404 || e.code === "42P01" || e.code === "PGRST205")) return null; throw e; }); };
+      return Promise.all([
+        root.HabitData.load(null),
+        opt(selectAll("habit_xp_awards", "habit_id, local_date, xp", ["habit_id", "local_date"])),
+        opt(selectAll("habit_xp_weeks", "week_start, bonus, earned", ["week_start"])),
+        opt(selectAll("habit_xp_rewards", "kind, period, local_date, xp", ["kind", "period"]))
+      ]).then(function (r) { return { data: r[0], awards: r[1], weeks: r[2], rewards: r[3] }; });
+    },
     // Writes still waiting when the page is left (pagehide, or the tab hidden): sent with fetch keepalive, which the
     // browser finishes after the page is gone. calls: [{fn, args}]; one promise per call (the answer, when the page is
     // still here to read it). The token is the one the last write used (no async lookup while the page unloads).
