@@ -61,7 +61,7 @@ for (const [name, build, DB] of SHAPES) {
     const present = q1(DB, PRESENT), attached = q1(DB, ATTACHED);
     report(present.length > 0 && attached === present, name + ": the consent trigger is on every existing health table (" + attached + ")");
     if (name === "staging") report(attached === HEALTH.slice().sort().join(","), name + ": the staging build has all seven health tables, every one with the trigger");
-    else report(!attached.split(",").includes("habits") && !attached.split(",").includes("progress_photos"), name + ": tables this build doesn't have yet are skipped by attach (no error)");
+    else report(!attached.split(",").includes("habits") && attached.split(",").includes("progress_photos"), name + ": tables this build doesn't have yet (habits) are skipped by attach (no error); the photo tables (20261220000400) have the trigger");
     psql(DB, read(MIG) + "\n" + read(MIG));
     report(q1(DB, ATTACHED) === present && q1(DB, "select count(*) from pg_trigger where tgname = 'bm_10_health_consent'") === String(present.split(",").length),
       name + ": the migration runs twice more safely, still one trigger per table");

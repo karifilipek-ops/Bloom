@@ -50,7 +50,8 @@ insert into public.profiles (user_id) values ('aaaaaaaa-0000-0000-0000-000000000
 insert into public.weight_log (user_id, logged_on, weight, unit) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', date '2026-01-01', 80, 'kg'), ('aaaaaaaa-0000-0000-0000-00000000000a', date '2026-01-02', 79.5, 'kg'),
   ('bbbbbbbb-0000-0000-0000-00000000000b', date '2026-01-01', 150, 'lb');
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('progress-photos', 'progress-photos', false, 4194304, '{image/jpeg,image/png}');
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('progress-photos', 'progress-photos', false, 4194304, '{image/jpeg,image/png}')
+  on conflict (id) do nothing;   -- the photos migration (20261220000400) creates the same bucket
 insert into storage.objects (bucket_id, name) values ('progress-photos', 'aaaaaaaa-0000-0000-0000-00000000000a/1.jpg'), ('progress-photos', 'aaaaaaaa-0000-0000-0000-00000000000a/2.jpg');
 -- a stand-in for pg_cron's job table (the shape the file reads: jobname, active)
 create schema cron;
