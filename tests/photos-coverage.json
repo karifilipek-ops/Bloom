@@ -1902,6 +1902,202 @@
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
       }
     ],
+    "F11.1": [
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet: no horizontal scroll at 320px"
+      }
+    ],
+    "F11.2": [
+      {
+        "suite": "photos-a11y",
+        "name": "empty @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @1280: every control is at least 48x48"
+      }
+    ],
     "F11.3": [
       {
         "suite": "photos-focus",
@@ -2110,6 +2306,224 @@
       {
         "suite": "photos-camera",
         "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
+      }
+    ],
+    "F11.9": [
+      {
+        "suite": "photos-a11y",
+        "name": "empty @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
       }
     ],
     "F12.2": [
