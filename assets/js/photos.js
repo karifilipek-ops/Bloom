@@ -102,22 +102,45 @@
   function failed(r) { return window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }); }
   function sessionById(id) { return S.sessions.filter(function (s) { return s.id === id; })[0] || null; }
   function sessionByDate(d) { return S.sessions.filter(function (s) { return s.taken_on === d; })[0] || null; }
-  function photo(sid, angle) { return S.photos.filter(function (p) { return p.session_id === sid && p.angle === angle; })[0] || null; }
-  function photosOf(sid) { return S.photos.filter(function (p) { return p.session_id === sid; }); }
+  // S.byS = { sessionId: { front, side, back } }: rebuilt by reindex() whenever S.photos changes (load, saves,
+  // deletes, a date read back), so photo() and photosOf() are O(1) however many dates there are (F5)
+  function reindex() {
+    var by = {};
+    S.photos.forEach(function (p) { (by[p.session_id] = by[p.session_id] || {})[p.angle] = p; });
+    S.byS = by;
+  }
+  function photo(sid, angle) { var o = S.byS && S.byS[sid]; return (o && o[angle]) || null; }
+  function photosOf(sid) { var o = S.byS && S.byS[sid]; return o ? ORDER.filter(function (a) { return o[a]; }).map(function (a) { return o[a]; }) : []; }
   function sortSessions() { S.sessions.sort(function (a, b) { return a.taken_on < b.taken_on ? -1 : a.taken_on > b.taken_on ? 1 : 0; }); }
   function client() { return A.client(); }
   function bucket(c) { return c.storage.from(BUCKET); }
 
-  // signed links for private files (cached until shortly before they expire)
-  function signed(paths) {
-    var now = Date.now(), need = paths.filter(function (p) { return p && !(urls[p] && urls[p].exp > now + 60000); });
-    if (!need.length) return Promise.resolve();
-    return client().then(function (c) { return bucket(c).createSignedUrls(need, 3600); }).then(function (r) {
-      if (r.error) throw r.error;
-      (r.data || []).forEach(function (x) { if (x.signedUrl) urls[x.path] = { url: x.signedUrl, exp: now + 3600 * 1000 }; });
+  // Signed links for private files (F4, C36): they live TTL seconds and are used until a minute before they expire;
+  // url() gives "" for a missing or expired link, so an expired link is never put on screen. At most 100 paths per
+  // request (F5); a path already being signed isn't asked for twice. minLeft (ms): also re-sign links that expire
+  // sooner than that (the in-place refresh).
+  var TTL = 600, REFRESH_MS = 8 * 60 * 1000, signing = {};
+  function signed(paths, minLeft) {
+    var now = Date.now(), seen = {}, wait = [], need = [];
+    (paths || []).forEach(function (p) {
+      if (!p || seen[p]) return; seen[p] = 1;
+      if (urls[p] && urls[p].exp > now + (minLeft || 0)) return;
+      if (signing[p]) wait.push(signing[p]); else need.push(p);
     });
+    var gen = urls;
+    for (var i = 0; i < need.length; i += 100) (function (batch) {
+      var pr = client().then(function (c) { return bucket(c).createSignedUrls(batch, TTL); }).then(function (r) {
+        if (r.error) throw r.error;
+        (r.data || []).forEach(function (x) { if (x.signedUrl && gen === urls) urls[x.path] = { url: x.signedUrl, exp: now + (TTL - 60) * 1000 }; });
+      });
+      var done = function () { batch.forEach(function (p) { if (signing[p] === pr) delete signing[p]; }); };
+      pr.then(done, done);
+      batch.forEach(function (p) { signing[p] = pr; });
+      wait.push(pr);
+    })(need.slice(i, i + 100));
+    return Promise.all(wait).then(noop);
   }
-  function url(p) { return p && urls[p] ? urls[p].url : ""; }
+  function url(p) { var u = p && urls[p]; return u && u.exp > Date.now() ? u.url : ""; }
 
   // ---------- files to remove, kept until Storage confirms (the F8 retry queue) ----------
   // The page removes only (a) the paths save_progress_photo returned as replaced ('old'), the paths
@@ -188,7 +211,7 @@
       var has = {}; res[1].forEach(function (p) { has[p.session_id] = 1; });
       var empty = res[0].filter(function (s) { return !has[s.id]; });
       S.sessions = res[0].filter(function (s) { return has[s.id]; }); S.photos = res[1]; S.ms = res[2]; S.weights = res[3];
-      dropEmpty(cRef, empty);
+      reindex(); dropEmpty(cRef, empty);
       sortSessions(); S.wi = B.weightIndex(S.weights, today());
       var last = S.sessions[S.sessions.length - 1];
       if (!S.sel || !sessionById(S.sel)) S.sel = last ? last.id : null;
@@ -196,7 +219,13 @@
       S.state = "ready";
       var uid = A.user() && A.user().id;
       if (uid) flushRemoves(cRef, uid).then(function () { return reconcile(cRef, uid); }).catch(noop);
-      return signed(S.photos.map(function (p) { return p.thumb_path; }));
+      // only what the first screen shows is signed now: the selected photo and the thumbnails of the dates around it
+      // (10 each side); the rest are signed as the timeline scrolls them into view (see watchThumbs)
+      S.center = true;
+      var at = Math.max(0, S.sessions.map(function (s) { return s.id; }).indexOf(S.sel)), paths = [];
+      S.sessions.slice(Math.max(0, at - 10), at + 11).forEach(function (s) { var p = shownThumb(s); if (p) paths.push(p.thumb_path); });
+      var cur = S.sel && photo(S.sel, S.angle); if (cur) paths.push(cur.path);
+      return signed(paths).catch(noop);
     });
   }
   function dropEmpty(c, empty) {
@@ -222,6 +251,7 @@
     if (!got.session) return;
     if (!sessionById(got.session.id)) { S.sessions = S.sessions.filter(function (s) { return s.taken_on !== got.session.taken_on; }).concat([got.session]); sortSessions(); }
     S.photos = S.photos.filter(function (p) { return p.session_id !== got.session.id; }).concat(got.photos);
+    reindex();
   }
   // Client reconcile (F5), at most once a day per account on this device and never while a save is in flight: files
   // in the account's folder that no photo row names and that are over an hour old (a save whose call never committed)
@@ -262,38 +292,61 @@
       return '<button type="button" data-act="' + act + '" data-v="' + a[0] + '" aria-pressed="' + (a[0] === cur) + '">' + a[1] + "</button>";
     }).join("") + "</div>";
   }
-  function weightLine(d) {
+  // [label, value] for the weight line
+  function weightParts(d) {
     var w = S.wi && S.wi.at(d);
-    if (!w) return '<span class="pp-w">No weight for this date</span>';
-    return '<span class="pp-w">' + (w.kind === "trend" ? "Trend weight " : "Scale weight ") + "<b>" + esc(B.fmt(w.value) + " " + w.unit) + "</b></span>";
+    return w ? [w.kind === "trend" ? "Trend weight " : "Scale weight ", B.fmt(w.value) + " " + w.unit] : ["No weight for this date", ""];
   }
-  function msLine(d) {
-    var rows = S.ms.filter(function (r) { return r.measured_on === d && B.BY[r.kind]; });
-    if (!rows.length) return "";
-    var unit = rows[0].unit;
-    return '<p class="pp-ms">' + rows.map(function (r) { return esc(B.BY[r.kind].label + " " + B.fmt(B.toUnit(+r.value, r.unit, unit)) + " " + unit); }).join(" · ") + "</p>";
+  function weightLine(d) { var w = weightParts(d); return '<span class="pp-w">' + esc(w[0]) + (w[1] ? "<b>" + esc(w[1]) + "</b>" : "") + "</span>"; }
+  // the measurements panel's own preferences (assets/js/measure-panel.js, 'bm.measure.v1'): the side measured, and
+  // the unit (when none is chosen yet, the weight unit decides: lb -> in, kg -> cm)
+  function msPrefs() {
+    var p = {}; try { p = JSON.parse(localStorage.getItem("bm.measure.v1") || "null") || {}; } catch (e) {}
+    var wu = (S.wi && S.wi.unit) || "lb";
+    return { side: p.side === "left" ? "left" : "right", unit: p.unit === "cm" || p.unit === "in" ? p.unit : wu === "kg" ? "cm" : "in" };
   }
+  // that date's readings taken the panel's way (same method, and for limbs the person's side), in their unit
+  function msText(d) {
+    var pr = msPrefs(), out = [];
+    B.FIELDS.forEach(function (f) {
+      var r = S.ms.filter(function (x) { return x.measured_on === d && B.sameWay(x, f.kind, pr.side); }).pop();
+      if (r) out.push((f.sided ? f.label + " (" + pr.side + ")" : f.label) + " " + B.fmt(B.toUnit(+r.value, r.unit, pr.unit)) + " " + pr.unit);
+    });
+    return out.join(" · ");
+  }
+  // always present (hidden when empty), so scrubbing only changes its text
+  function msLine(d) { var t = msText(d); return '<p class="pp-ms"' + (t ? "" : " hidden") + ">" + (t ? esc(t) : " ") + "</p>"; }
   function adjustStyle(p) {
     var a = (p && p.adjust) || {}, x = +a.x || 0, y = +a.y || 0, s = +a.s || 1, r = +a.r || 0;
     return "transform:translate(" + (x * 100).toFixed(2) + "%," + (y * 100).toFixed(2) + "%) rotate(" + r.toFixed(1) + "deg) scale(" + s.toFixed(3) + ")";
   }
-  function img(p, full, cls) {
-    var src = full ? (url(p.path) || url(p.thumb_path)) : url(p.thumb_path);
-    return '<img class="' + (cls || "pp-img") + '" src="' + esc(src) + '" alt="" style="' + adjustStyle(p) + '" draggable="false" data-path="' + esc(full ? p.path : p.thumb_path) + '">';
+  function fullDay(iso) { return P.day(B.parseDay(iso), true); }
+  function shownThumb(s) { return photo(s.id, S.angle) || photosOf(s.id)[0] || null; }
+  // a full-size photo: data-path is its file, data-thumb the thumbnail shown until the full link is ready (or when the
+  // full photo can't be loaded), data-cur the file whose link is in src. No src at all while no link is ready.
+  function img(p, label) {
+    var cur = url(p.path) ? p.path : url(p.thumb_path) ? p.thumb_path : "";
+    return '<img class="pp-img"' + (cur ? ' src="' + esc(url(cur)) + '" data-cur="' + esc(cur) + '"' : "") + ' alt="' + esc(label) + '" style="' + adjustStyle(p) + '" draggable="false" data-path="' + esc(p.path) + '" data-thumb="' + esc(p.thumb_path) + '">';
   }
+  function photoLabel(angle, iso) { return NAME[angle] + " photo, " + fullDay(iso); }
   function frame(sess, angle) {
     var p = sess && photo(sess.id, angle);
     if (!p) return '<div class="pp-frame pp-missing"><p>No ' + NAME[angle].toLowerCase() + " photo" + (sess ? " on " + esc(day(sess.taken_on)) : "") + ".</p>" +
       (sess ? '<button type="button" class="btn pf-btn pp-sec" data-act="add-angle">Add ' + NAME[angle].toLowerCase() + " photo</button>" : "") + "</div>";
-    return '<div class="pp-frame">' + img(p, true) + "</div>";
+    return '<div class="pp-frame">' + img(p, photoLabel(angle, sess.taken_on)) + "</div>";
+  }
+  // thumbnails load lazily: only a signed link goes in src, and links are signed as the timeline shows them
+  function thumbImg(p) {
+    var u = url(p.thumb_path);
+    return '<img' + (u ? ' src="' + esc(u) + '" data-cur="' + esc(p.thumb_path) + '"' : "") + ' alt="" loading="lazy" decoding="async" width="60" height="80" draggable="false" data-path="' + esc(p.thumb_path) + '">';
   }
   function timeline(selId, act) {
     if (!S.sessions.length) return "";
     var i = Math.max(0, S.sessions.map(function (s) { return s.id; }).indexOf(selId));
     return '<div class="pp-tl"><ul class="pp-thumbs" aria-label="Photo dates">' + S.sessions.map(function (s) {
-      var p = photo(s.id, S.angle) || photosOf(s.id)[0], same = p && p.angle === S.angle;
+      var p = shownThumb(s), same = p && p.angle === S.angle;
       return '<li><button type="button" class="pp-th' + (same ? "" : " other") + '" data-act="' + act + '" data-id="' + s.id + '" aria-pressed="' + (s.id === selId) + '" aria-label="' + esc(day(s.taken_on) + (same ? "" : ", no " + NAME[S.angle].toLowerCase() + " photo")) + '">' +
-        (p && url(p.thumb_path) ? '<img src="' + esc(url(p.thumb_path)) + '" alt="" draggable="false">' : "<span></span>") + "<small>" + esc(day(s.taken_on)) + "</small></button></li>";
+        (p ? thumbImg(p) : "<span></span>") + "<small>" + esc(day(s.taken_on)) + "</small></button></li>";
     }).join("") + "</ul>" +
       (S.sessions.length > 1 ? '<label class="pp-scrub"><span class="sr-only">Scrub through dates</span><input type="range" min="0" max="' + (S.sessions.length - 1) + '" step="1" value="' + i + '" data-scrub="' + act + '" aria-valuetext="' + esc(day(S.sessions[i].taken_on)) + '"></label>' : "") + "</div>";
   }
@@ -335,12 +388,12 @@
     var a = sessionById(S.cmp.a), b = sessionById(S.cmp.b);
     if (a && b && a.taken_on > b.taken_on) { var t = a; a = b; b = t; }   // earlier on the left
     var pa = a && photo(a.id, S.angle), pb = b && photo(b.id, S.angle), x = S.cmp.x;
-    var h = '<header class="pp-head pp-chead"><button type="button" class="ms-back" data-act="view">&lsaquo; Photos</button><h1 class="pp-h1">Compare</h1></header>';
+    var h = '<header class="pp-head pp-chead"><button type="button" class="ms-back" data-act="view">&lsaquo; Photos</button><h1 class="pp-h1" tabindex="-1" data-focus-fallback>Compare</h1></header>';
     h += '<section class="pp-viewer">' + angleSeg(S.angle, "cangle");
     h += '<div class="pp-clabels">' + cmpLabel(a, "l") + cmpLabel(b, "r") + "</div>";
     h += '<div class="pp-frame pp-wipe" style="--x:' + x + '%">' +
-      (pb ? '<div class="pp-layer">' + img(pb, true) + "</div>" : '<div class="pp-layer pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(b ? day(b.taken_on) : "this date") + "</p></div>") +
-      (pa ? '<div class="pp-layer pp-top">' + img(pa, true) + "</div>" : '<div class="pp-layer pp-top pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(a ? day(a.taken_on) : "this date") + "</p></div>") +
+      (pb ? '<div class="pp-layer">' + img(pb, "Later: " + NAME[S.angle].toLowerCase() + " photo, " + fullDay(b.taken_on)) + "</div>" : '<div class="pp-layer pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(b ? day(b.taken_on) : "this date") + "</p></div>") +
+      (pa ? '<div class="pp-layer pp-top">' + img(pa, "Earlier: " + NAME[S.angle].toLowerCase() + " photo, " + fullDay(a.taken_on)) + "</div>" : '<div class="pp-layer pp-top pp-none"><p>No ' + NAME[S.angle].toLowerCase() + " photo on " + esc(a ? day(a.taken_on) : "this date") + "</p></div>") +
       '<div class="pp-div" role="slider" tabindex="0" aria-label="Divider between ' + esc(a ? day(a.taken_on) : "") + " and " + esc(b ? day(b.taken_on) : "") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(x) + '" aria-valuetext="' + Math.round(x) + '% earlier photo"><span class="pp-handle" aria-hidden="true">&lsaquo;&rsaquo;</span></div></div>';
     h += '<div class="pp-pin"><span id="pp-pin-l">Timeline changes</span><div class="pp-seg" role="group" aria-labelledby="pp-pin-l">' +
       '<button type="button" data-act="cslot" data-v="a" aria-pressed="' + (S.cmp.active === "a") + '">' + esc(a ? day(a.taken_on) : "Earlier") + "</button>" +
@@ -382,7 +435,9 @@
   }
   function sheetHead(t) { return '<div class="pf-sheet-h ms-h"><h2 id="pp-sheet-t">' + esc(t) + '</h2><button type="button" class="pf-x" data-act="sclose" aria-label="Close">&times;</button></div>'; }
 
-  function renderSheet() {
+  // focus inside the sheet stays on the same control across a re-render (BMProfile.keepFocus, C25)
+  function renderSheet() { P.keepFocus(sheet, drawSheet); }
+  function drawSheet() {
     var d = S.sd, h = "";
     if (S.sheet === "add") {
       h = sheetHead("Add photos") + '<p class="ms-note">Front, side and back are all optional. Add any of them now, and the rest later.</p>' +
@@ -413,6 +468,11 @@
     if (S.sheet === "adjust") {
       var a = S.adjust;
       h = sheetHead("Adjust") + '<p class="ms-note">Drag the photo to move it. Your original photo isn’t changed.</p>' +
+        // moving without dragging (WCAG 2.5.7): one step is 1% of the frame
+        '<div class="pp-pos" role="group" aria-labelledby="pp-pos-l"><span id="pp-pos-l">Position</span><div class="pp-pos-b">' +
+        [["up", "&#9652;"], ["down", "&#9662;"], ["left", "&#9666;"], ["right", "&#9656;"]].map(function (m) {
+          return '<button type="button" class="btn pp-sec" data-act="adj-move" data-v="' + m[0] + '" aria-label="Move photo ' + m[0] + '"><span aria-hidden="true">' + m[1] + "</span></button>";
+        }).join("") + "</div></div>" +
         '<label class="pp-sl"><span>Size</span><input type="range" min="0.8" max="1.6" step="0.01" value="' + a.s + '" data-adj="s"></label>' +
         '<label class="pp-sl"><span>Rotate</span><input type="range" min="-10" max="10" step="0.5" value="' + a.r + '" data-adj="r"></label>' +
         (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
@@ -767,7 +827,7 @@
       var sess = res.session, ph = res.photo;
       if (!sessionById(sess.id)) { S.sessions = S.sessions.filter(function (s) { return s.taken_on !== sess.taken_on; }).concat([{ id: sess.id, taken_on: sess.taken_on }]); sortSessions(); }
       S.photos = S.photos.filter(function (p) { return !(p.session_id === sess.id && p.angle === ph.angle); }).concat([ph]);
-      S.sel = sess.id; S.angle = ph.angle;
+      reindex(); S.sel = sess.id; S.angle = ph.angle;
       urls[ph.path] = urls[ph.thumb_path] = null;
     } catch (x) { x.savedLocally = true; throw x; }
     if (res.old && res.old.length) removeFiles(c, uid, res.old);
@@ -881,6 +941,7 @@
       });
     }).then(function () {
       S.photos = S.photos.filter(function (p) { return !(p.session_id === sess.id && (whole || p.angle === S.angle)); });
+      reindex();
       if (whole || !photosOf(sess.id).length) { S.sessions = S.sessions.filter(function (s) { return s.id !== sess.id; }); var l = S.sessions[S.sessions.length - 1]; S.sel = l ? l.id : null; }
       closeSheet(true); render(); A.toast("Deleted.");
     }).catch(function () { d.busy = false; d.err = "Couldn’t delete just now. Nothing was removed. Try again."; renderSheet(); });
@@ -897,6 +958,13 @@
     el.style.transform = adjustStyle({ adjust: S.adjust }).replace("transform:", "");
   }
   function onAdjustInput(t) { S.adjust[t.dataset.adj] = +t.value; applyAdjust(); }
+  // the Position buttons: 0.01 a step, kept within half the frame either way
+  function moveAdjust(dir) {
+    var a = S.adjust; if (!a) return;
+    var k = dir === "left" || dir === "right" ? "x" : "y", step = dir === "left" || dir === "up" ? -0.01 : 0.01;
+    a[k] = Math.max(-0.5, Math.min(0.5, Math.round((a[k] + step) * 10000) / 10000));
+    applyAdjust();
+  }
   function saveAdjust() {
     var a = S.adjust, val = { x: +a.x.toFixed(4), y: +a.y.toFixed(4), s: +a.s.toFixed(3), r: +a.r.toFixed(1) };
     S.sd.busy = true; renderSheet();
@@ -981,13 +1049,16 @@
   // ---------- events ----------
   function act(a, b) {
     switch (a) {
-      case "angle": S.angle = b.dataset.v; render(); return;
-      case "cangle": S.angle = b.dataset.v; render(); return;
-      case "pick": S.sel = b.dataset.id; render(); keepThumb(); return;
-      case "cpick": S.cmp[S.cmp.active] = b.dataset.id; render(); keepThumb(); return;
+      case "angle": S.angle = b.dataset.v; render(); announce(selText()); return;
+      case "cangle": S.angle = b.dataset.v; render(); announce(cmpText()); return;
+      case "pick": S.sel = b.dataset.id; render(); keepThumb(); announceSoon(selText); return;
+      case "cpick": { var how = cmpPick(b.dataset.id); render(); keepThumb(); if (how === "swap") announce("Swapped dates"); else announceSoon(cmpText); return; }
       case "cslot": S.cmp.active = b.dataset.v; render(); return;
-      case "compare": S.mode = "compare"; cmpDefaults(); render(); return;
-      case "view": S.mode = "view"; render(); return;
+      // a change of view moves focus on purpose, and only here (never in a render that follows async work)
+      case "compare": { S.mode = "compare"; cmpDefaults(); render(); var h1 = root.querySelector(".pp-chead h1"); if (h1) h1.focus(); announce(cmpText()); return; }
+      case "view": { S.mode = "view"; render(); var cb = root.querySelector('[data-act="compare"]'); if (cb) cb.focus(); return; }
+      case "reload-full": retryFull(b); return;
+      case "adj-move": moveAdjust(b.dataset.v); return;
       case "add": openSheet("add"); return;
       // a date without this angle: 'Add <angle> photo', which never replaces anything
       case "add-angle": { var s = sessionById(S.sel); openSheet("upload", { replace: { angle: S.angle, date: s.taken_on }, adding: true }); return; }
@@ -1032,12 +1103,86 @@
   function keepThumb() { var t = root.querySelector('.pp-th[aria-pressed="true"]'); if (t) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" }); }
 
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && root.contains(b) && b.dataset.act) act(b.dataset.act, b); });
+  // the timeline without scrolling the page (the first screen, and scrubbing)
+  function centerThumb() {
+    var list = root.querySelector(".pp-thumbs"), th = list && list.querySelector('.pp-th[aria-pressed="true"]');
+    if (!th) return;
+    var lr = list.getBoundingClientRect(), tr = th.getBoundingClientRect();
+    list.scrollLeft += (tr.left + tr.width / 2) - (lr.left + lr.width / 2);
+  }
+
+  // ---------- what a screen reader hears (#pp-live, outside #photos) ----------
+  var live = document.getElementById("pp-live"), liveRaf = 0, liveT = 0;
+  if (live && !live.firstChild) live.appendChild(document.createTextNode(""));
+  function announce(msg) {
+    if (!live || !msg) return;
+    clearTimeout(liveT); if (liveRaf) cancelAnimationFrame(liveRaf);
+    setText(live, "");
+    liveRaf = requestAnimationFrame(function () { liveRaf = 0; setText(live, msg); });
+  }
+  function announceSoon(fn) { clearTimeout(liveT); liveT = setTimeout(function () { announce(fn()); }, 300); }
+  function selText() {
+    var sess = sessionById(S.sel); if (!sess) return "";
+    return photo(sess.id, S.angle) ? photoLabel(S.angle, sess.taken_on) : "No " + NAME[S.angle].toLowerCase() + " photo on " + day(sess.taken_on);
+  }
+  function cmpText() {
+    var a = sessionById(S.cmp.a), b = sessionById(S.cmp.b); if (!a || !b) return "";
+    if (a.taken_on > b.taken_on) { var t = a; a = b; b = t; }
+    return "Comparing " + day(a.taken_on) + " and " + day(b.taken_on) + ", " + S.angle;
+  }
+  // Compare: picking the date the other side already shows swaps the two, so one date is never on both sides
+  function cmpPick(id) {
+    var me = S.cmp.active, other = me === "a" ? "b" : "a";
+    if (id === S.cmp[me]) return "";
+    if (id === S.cmp[other]) { S.cmp[other] = S.cmp[me]; S.cmp[me] = id; return "swap"; }
+    S.cmp[me] = id; return "set";
+  }
+
+  // ---------- scrubbing (F5): no full render; one update per frame, focus stays on the range ----------
+  var scrubRaf = 0;
   root.addEventListener("input", function (e) {
     var t = e.target; if (!t.dataset.scrub) return;
     var s = S.sessions[+t.value]; if (!s) return;
-    if (t.dataset.scrub === "pick") S.sel = s.id; else S.cmp[S.cmp.active] = s.id;
-    render(); var r = root.querySelector("[data-scrub]"); if (r) r.focus(); keepThumb();
+    if (t.dataset.scrub === "pick") { S.sel = s.id; t.setAttribute("aria-valuetext", day(s.taken_on)); announceSoon(selText); }
+    else if (cmpPick(s.id) === "swap") announce("Swapped dates"); else announceSoon(cmpText);
+    if (!scrubRaf) scrubRaf = requestAnimationFrame(function () { scrubRaf = 0; if (S.mode === "view") paintSel(); else render(); centerThumb(); });
   });
+  function setText(el, t) {
+    if (!el) return;
+    if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) el.textContent = t;
+    else if (el.firstChild.data !== t) el.firstChild.data = t;
+  }
+  // the viewer, moved to S.sel in place: the photo, the date and weight, the measurements and the pressed thumbnail
+  function paintSel() {
+    var sess = sessionById(S.sel), v = root.querySelector(".pp-viewer"), fr = v && v.querySelector(".pp-frame");
+    if (!sess || !fr) return render();
+    var p = photo(sess.id, S.angle), im = fr.querySelector(".pp-img");
+    if (p && im) {
+      var cur = url(p.path) ? p.path : url(p.thumb_path) ? p.thumb_path : "";
+      if (cur) { im.src = url(cur); im.dataset.cur = cur; } else { im.removeAttribute("src"); delete im.dataset.cur; }
+      im.alt = photoLabel(S.angle, sess.taken_on); im.dataset.path = p.path; im.dataset.thumb = p.thumb_path;
+      delete im.dataset.failed; delete im.dataset.retried;
+      im.style.transform = adjustStyle(p).replace("transform:", "");
+    } else fr.outerHTML = frame(sess, S.angle);
+    var err = v.querySelector(".pp-fullerr"); if (err) err.remove();
+    var rd = v.querySelector(".pp-read > div");
+    // only text and attributes change here: adding or removing elements makes the browser recheck the styles of the
+    // whole page (the site's :has() rules), too slow to do on every step at 1,000+ dates
+    setText(v.querySelector(".pp-date"), fullDay(sess.taken_on));
+    var wp = weightParts(sess.taken_on), ws = v.querySelector(".pp-w");
+    if (ws) {
+      if (!ws.firstChild || ws.firstChild.nodeType !== 3) ws.insertBefore(document.createTextNode(""), ws.firstChild);
+      ws.firstChild.data = wp[0];
+      var wb = ws.querySelector("b"); if (!wb) { wb = document.createElement("b"); ws.appendChild(wb); }
+      setText(wb, wp[1]);
+    }
+    var ms = v.querySelector(".pp-ms"), mt = msText(sess.taken_on);
+    if (ms) { setText(ms, mt || " "); if (ms.hidden !== !mt) ms.hidden = !mt; }
+    var was = v.querySelector('.pp-th[aria-pressed="true"]'), now = v.querySelector('.pp-th[data-id="' + sess.id + '"]');
+    if (was && was !== now) was.setAttribute("aria-pressed", "false");
+    if (now) now.setAttribute("aria-pressed", "true");
+    signShown();
+  }
 
   // the comparison divider: drag (touch, mouse) or keys; dragging never scrolls the page or changes dates
   var drag = null;
@@ -1071,7 +1216,111 @@
   });
 
 
-  function render() {
+  // ---------- private links on screen (F4): signed when shown, refreshed in place, retried once ----------
+  // the file an image should show: its thumbnail once the full photo has failed
+  function pathOf(im) { return im.dataset.failed ? im.dataset.thumb : im.dataset.path; }
+  // put fresh links on the images already on screen, in place (never a render, so focus never moves)
+  function fill() {
+    root.querySelectorAll("img[data-path]").forEach(function (im) {
+      if (im.dataset.gone) return;
+      var p = pathOf(im), u = url(p);
+      if (!u && im.dataset.thumb && !im.getAttribute("src")) { p = im.dataset.thumb; u = url(p); }   // the thumbnail meanwhile
+      if (u && im.getAttribute("src") !== u) { im.src = u; im.dataset.cur = p; }
+    });
+  }
+  function frameImgs() { return [].slice.call(root.querySelectorAll(".pp-frame img[data-path]")); }
+  // the full-size photos on screen: signed now; one that can't be signed keeps its thumbnail and offers Retry
+  function signShown() {
+    var ims = frameImgs(); if (!ims.length) return;
+    var check = function () { frameImgs().forEach(function (im) { if (!im.dataset.failed && !url(im.dataset.path)) fullFail(im); }); };
+    signed(ims.map(pathOf)).then(function () { fill(); check(); }, check);
+  }
+  function fullFail(im) {
+    if (!im.isConnected) return;
+    im.dataset.failed = "1";
+    var t = url(im.dataset.thumb);
+    if (t) { if (im.getAttribute("src") !== t) im.src = t; im.dataset.cur = im.dataset.thumb; }
+    else signed([im.dataset.thumb]).then(fill, noop);
+    var fr = im.closest(".pp-frame"), nx = fr && fr.nextElementSibling;
+    if (fr && !(nx && nx.classList.contains("pp-fullerr"))) {
+      fr.insertAdjacentHTML("afterend", '<div class="pp-fullerr"><p class="pp-err">Couldn’t load the full photo.</p><button type="button" data-act="reload-full" class="btn pp-sec">Retry</button></div>');
+    }
+  }
+  // Retry: new links for the full photos that failed; the message goes once they've loaded
+  function retryFull(btn) {
+    var box = btn.closest(".pp-fullerr"), fr = box && box.previousElementSibling;
+    var drop = function () { if (box.isConnected && !(fr && fr.querySelector("img[data-failed]"))) P.keepFocus(root, function () { box.remove(); }); };
+    var ims = fr ? [].slice.call(fr.querySelectorAll("img[data-failed]")) : [];
+    if (!ims.length) return drop();
+    ims.forEach(function (im) { delete urls[im.dataset.path]; });
+    signed(ims.map(function (im) { return im.dataset.path; })).then(function () {
+      ims.forEach(function (im) {
+        var u = url(im.dataset.path); if (!u || !im.isConnected) return;
+        delete im.dataset.failed; delete im.dataset.retried;
+        im.addEventListener("load", drop, { once: true });
+        im.src = u; im.dataset.cur = im.dataset.path;
+      });
+    }, noop);
+  }
+  // an image whose link fails (expired, or a passing error): a new link once; after that, the full photo falls back to
+  // its thumbnail with Retry, and a thumbnail to the empty placeholder
+  root.addEventListener("error", function (e) {
+    var im = e.target; if (!im || im.tagName !== "IMG" || !im.dataset.path || im.dataset.gone) return;
+    var p = im.dataset.cur || pathOf(im);
+    var giveUp = function () {
+      if (!im.isConnected) return;
+      if (im.dataset.thumb) { if (p === im.dataset.path) fullFail(im); else if (im.dataset.cur === p) im.removeAttribute("src"); return; }
+      im.removeAttribute("src"); im.dataset.gone = "1";
+    };
+    if (im.dataset.retried === p) return giveUp();
+    im.dataset.retried = p; delete urls[p];
+    signed([p]).then(function () {
+      var u = url(p); if (!u) throw new Error("unsigned");
+      if (im.isConnected && (im.dataset.cur || pathOf(im)) === p) im.src = u;
+    }).catch(giveUp);
+  }, true);
+  // thumbnails are signed as they scroll into the timeline's view (F5)
+  var io = null, vis = typeof Set === "function" ? new Set() : null;
+  function watchThumbs() {
+    if (io) io.disconnect();
+    io = null; if (vis) vis.clear();
+    var list = root.querySelector(".pp-thumbs"); if (!list) return;
+    var ims = [].slice.call(list.querySelectorAll("img[data-path]"));
+    if (!window.IntersectionObserver || !vis) { signed(ims.map(pathOf)).then(fill, noop); return; }
+    io = new IntersectionObserver(function (entries) {
+      var need = [];
+      entries.forEach(function (en) {
+        var im = en.target;
+        if (!en.isIntersecting) { vis.delete(im); return; }
+        vis.add(im);
+        if (!im.dataset.gone && !url(pathOf(im))) need.push(pathOf(im));
+      });
+      if (need.length) signed(need).then(fill, noop);
+    }, { root: list, rootMargin: "0px 120px" });
+    ims.forEach(function (im) { io.observe(im); });
+  }
+  // while the page is visible, the links of the images on screen are renewed every 8 minutes, before they expire
+  function refreshLinks() {
+    var need = [];
+    root.querySelectorAll("img[data-path]").forEach(function (im) {
+      if (im.dataset.gone || !im.getAttribute("src")) return;
+      if (io && im.closest(".pp-thumbs") && !vis.has(im)) return;
+      need.push(pathOf(im)); if (im.dataset.cur) need.push(im.dataset.cur);
+    });
+    if (need.length) signed(need, REFRESH_MS + 60000).then(fill, noop);
+  }
+  var refreshT = 0;
+  function startRefresh() { stopRefresh(); refreshT = setInterval(refreshLinks, REFRESH_MS); }
+  function stopRefresh() { if (refreshT) clearInterval(refreshT); refreshT = 0; }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") stopRefresh(); else { refreshLinks(); startRefresh(); }
+  });
+  if (document.visibilityState !== "hidden") startRefresh();
+
+  // Every render keeps focus where it was when it was inside #photos, and leaves it alone otherwise (in a sheet, the
+  // camera, or nowhere yet): BMProfile.keepFocus (C25)
+  function render() { P.keepFocus(root, draw); }
+  function draw() {
     if (!A || !A.enabled || !A.staging) { root.innerHTML = '<div class="pf-box pf-center"><p>Progress photos aren&rsquo;t available yet.</p><p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
     if (!A.known()) return P.loading(root);
     if (!A.user()) return P.signInPanel(root, A, "Sign in to see your progress photos");
@@ -1080,10 +1329,9 @@
     if (S.state === "error") { root.innerHTML = '<div class="pf-box pf-center"><p>Couldn&rsquo;t load your photos.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>'; return; }
     root.innerHTML = !S.sessions.length ? viewEmpty() : S.mode === "compare" ? viewCompare() : viewViewer();
     // full-size photos: shown as the thumbnail first, swapped for the full image once its private link is ready
-    var need = []; root.querySelectorAll("img[data-path]").forEach(function (i) { if (i.getAttribute("src") !== url(i.dataset.path)) need.push(i.dataset.path); });
-    if (need.length) signed(need).then(function () {
-      root.querySelectorAll("img[data-path]").forEach(function (i) { var u = url(i.dataset.path); if (u && i.getAttribute("src") !== u) i.src = u; });
-    }).catch(function () {});
+    signShown();
+    if (S.center) { S.center = false; centerThumb(); }
+    watchThumbs();
     if (S.adjust) applyAdjust();
   }
   root.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('[data-act="reload"]'); if (b) { S.state = "loading"; render(); load().then(render, fail); } });
@@ -1096,8 +1344,8 @@
 
   function onAuth() {
     var u = A.user(), uid = u && u.id;
-    if (uid && uid !== S.lastUser) { urls = {}; S.state = "loading"; render(); load().then(function () { render(); toZip(); }, fail); }
-    if (!uid) { urls = {}; S.sessions = []; S.photos = []; S.state = "loading"; }            // account-scoped data never outlives the account
+    if (uid && uid !== S.lastUser) { urls = {}; signing = {}; S.state = "loading"; render(); load().then(function () { render(); toZip(); }, fail); }
+    if (!uid) { urls = {}; signing = {}; S.sessions = []; S.photos = []; reindex(); S.state = "loading"; }            // account-scoped data never outlives the account
     S.lastUser = uid;
     if (!uid || S.state !== "loading") render();
   }

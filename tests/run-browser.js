@@ -26,7 +26,9 @@ const SHARDS = {
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
     "tests/photos-focus.browser.js",
     "tests/photos-delete.browser.js",
-    "tests/photos-export.browser.js"],
+    "tests/photos-export.browser.js",
+    "tests/photos-viewer.browser.js",
+    "tests/photos-scale.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
   launch: ["tests/analytics-scope.browser.js"],
 };

@@ -489,6 +489,36 @@
         "name": "after the sheet closes every object URL is revoked"
       }
     ],
+    "F4.1": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every image the page renders carries data-path (so its link can be renewed)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: every image on screen (photo and 3 thumbnails) shows a signed link after load"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: after 8 minutes every image's link was renewed in place (newer tokens)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: the in-place refresh doesn't move focus (the same Side button keeps it)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: 11 minutes in, every img[data-path], timeline included, has a fresh token"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "retry: a thumbnail whose link fails (404) is signed again exactly once (2 sign requests name it in all)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "retry: when the new link fails too, the thumbnail falls back to the empty placeholder (no src)"
+      }
+    ],
     "F5.1": [
       {
         "suite": "habits-db",
@@ -681,6 +711,188 @@
       {
         "suite": "habits-db",
         "name": "production: limits: signed-in users can't call photo_limit"
+      }
+    ],
+    "F5.10": [
+      {
+        "suite": "photos-scale",
+        "name": "signing: with 150 dates the first load signs 21 thumbnails or fewer"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: every createSignedUrls request asks for 100 paths or fewer"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: every thumbnail in the timeline's view has its link"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: scrolling to the oldest dates signs their thumbnails as they come into view"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scale: every createSignedUrls request asks for 100 paths or fewer"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "signing: no createSignedUrls request asks for more than 100 paths"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      }
+    ],
+    "F5.11": [
+      {
+        "suite": "photos-scale",
+        "name": "perf: each of 10 ArrowRight presses updates the frame (10 different photos)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      }
+    ],
+    "F6.1": [
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Enter on 'Side' keeps focus on the Side button, now aria-pressed=true"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: arrow keys on the scrubber change the date and keep focus on the range"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: after the first load focus is on nothing (BODY), never pulled onto the page"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "focus safety: nothing is focused after the load (BODY)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "focus safety: with the menu sheet open, the refresh and an async render leave focus inside the dialog"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      }
+    ],
+    "F6.2": [
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Enter on Compare moves focus to the Compare view's h1"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Back (from compare) returns focus to the Compare button"
+      }
+    ],
+    "F6.3": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #photos is not a live region (no aria-live attribute)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #pp-live (sr-only, aria-live polite) sits beside #photos, outside it"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: an angle change announces 'Side photo, <date>'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: entering compare announces 'Comparing <date> and <date>, side'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: scrubbing announces the date once it settles (debounced)"
+      }
+    ],
+    "F6.4": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: the main photo's alt names the angle and the full date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date"
+      }
+    ],
+    "F6.5": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every image the page renders carries data-path (so its link can be renewed)"
+      }
+    ],
+    "F6.6": [
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: a 500 on the full-size file shows 'Couldn’t load the full photo.' with a Retry button"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: the thumbnail stays in the frame meanwhile"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: Retry signs again and loads the full photo, and the message goes"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: after Retry focus isn't lost to BODY"
+      }
+    ],
+    "F6.7": [
+      {
+        "suite": "photos-viewer",
+        "name": "compare: picking the date the other side shows swaps the two instead of showing one date twice"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: the swap announces 'Swapped dates'"
+      }
+    ],
+    "F6.8": [
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with side left and unit in, only the left arm shows, labelled 'Upper arm (left)', in inches; another method is left out"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with no unit chosen, a pound weight log means inches; side right shows the right arm"
+      }
+    ],
+    "F6.9": [
+      {
+        "suite": "photos-scale",
+        "name": "perf: each of 10 ArrowRight presses updates the frame (10 different photos)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
       }
     ],
     "F7.1": [
@@ -1259,6 +1471,54 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
+      }
+    ],
+    "F11.4": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #photos is not a live region (no aria-live attribute)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #pp-live (sr-only, aria-live polite) sits beside #photos, outside it"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: an angle change announces 'Side photo, <date>'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: entering compare announces 'Comparing <date> and <date>, side'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: scrubbing announces the date once it settles (debounced)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: the main photo's alt names the angle and the full date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date"
+      }
+    ],
+    "F11.5": [
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: a Position group with 'Move photo up/down/left/right' buttons"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: each press moves the photo 1% at once"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: 5 x 'Move photo right' then Save saves adjust.x 0.05 higher"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
       }
     ],
     "F12.2": [

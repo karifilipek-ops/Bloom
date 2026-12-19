@@ -46,12 +46,14 @@ function seed(o = {}) {
 }
 
 // A signed-in page. o.desktop: 1280x900 (else iPhone 13); o.viewport overrides; o.path (default /profile/);
-// o.wait ms after load (default 2200); o.init: an init script; o.ctxOpts: extra context options.
+// o.wait ms after load (default 2200); o.init: an init script; o.ctxOpts: extra context options; o.before(ctx, db): an
+// async hook run before the page opens (routes, ctx.clock.install).
 async function open(b, o = {}) {
   const db = o.db || seed(o);
   const view = o.viewport ? { viewport: o.viewport, deviceScaleFactor: 1, isMobile: false, hasTouch: false } : o.desktop ? { viewport: { width: 1280, height: 900 } } : devices["iPhone 13"];
   const ctx = await b.newContext(Object.assign({}, view, { reducedMotion: "reduce", acceptDownloads: true, permissions: o.noCam ? [] : ["camera"] }, o.ctxOpts || {}));
   await F.install(ctx, STG, db, UID, o.installOpts || {});
+  if (o.before) await o.before(ctx, db);          // routes or a clock that must be in place before the page loads
   if (o.init) await ctx.addInitScript(o.init);
   await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: o.envOff ? 'window.BM_HABITS_ENV={"enabled":false};' : `window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"${STG}","supabaseKey":"k"};` }));
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));

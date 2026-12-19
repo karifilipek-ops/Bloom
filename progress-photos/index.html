@@ -25,9 +25,11 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <!-- Filled in by /assets/js/photos.js. Private: kept out of analytics clicks and replays. -->
-    <div id="photos" class="profile pp ph-no-capture" aria-live="polite">
+    <div id="photos" class="profile pp ph-no-capture">
       <p class="pf-loading"><span class="sr-only">Loading</span></p>
     </div>
+    <!-- short announcements (angle, date, compare): the page itself is not a live region -->
+    <p id="pp-live" class="sr-only" aria-live="polite"></p>
   </main>
   <script src="/assets/js/sb-errors.js"></script><!-- one error classifier (BMErrors) before every area script -->
   <script src="/assets/js/members.js"></script>
