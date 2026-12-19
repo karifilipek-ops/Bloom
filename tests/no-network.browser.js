@@ -57,7 +57,7 @@ const get = (p, url) => p.evaluate((u) => fetch(u).then((r) => "ok " + r.status,
     ok(/privacy/i.test(await p.title()) && NN.blocked.length === 0, "a host --host-resolver-rules maps to 127.0.0.1 loads from the local server and is not blocked");
     ok((await get(p, OFF)) === "error" && NN.blocked.length === 1, "...while other hosts are still stopped in that browser");
     await lb.close(); reset();
-    ok(NN.mappedHosts(["--host-resolver-rules=MAP a.test 127.0.0.1:1, MAP b.test 10.0.0.5:80"]).has("a.test") && !NN.mappedHosts(["--host-resolver-rules=MAP b.test 10.0.0.5:80"]).has("b.test"),
+    ok(NN.mappedHosts(["--host-resolver-rules=MAP a.test 127.0.0.1:" + PORT + ", MAP b.test 10.0.0.5:80"]).has("a.test") && !NN.mappedHosts(["--host-resolver-rules=MAP b.test 10.0.0.5:80"]).has("b.test"),
       "only hosts mapped to a loopback address count as local");
 
     console.log("4. Every photo browser suite runs under the guard");
