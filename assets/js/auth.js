@@ -21,9 +21,10 @@
   var LIB = "/assets/js/vendor/supabase-js-2.119.0.js";
   var TOKEN_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
 
-  // The private Habits test (/habits/) signs in to its own STAGING Supabase project, never the production one.
-  // Its settings come from /api/habits/env (window.BM_HABITS_ENV), loaded by that page before this file.
-  // Without them (live site, unlisted host, not configured) this file does nothing on those pages.
+  // Habits (/habits/) reads /api/habits/env (window.BM_HABITS_ENV), loaded by that page before this file. On the
+  // test site it names the STAGING project; on the live site (HABITS_MODE=live) it says {live: true} and the page uses
+  // the production project below, with accounts following the ACCOUNTS_LIVE switch (layout.js) like every other page.
+  // Without either (Habits off, unlisted host, not configured) this file does nothing on those pages.
   // The whole TEST SITE (preview links) uses that staging project too when its host is set up for it (layout.js loads
   // /api/habits/env first there), so the weight tracker, profile, calculators and Habits share one account and XP.
   // The live site (bodymath.io) never does: it always uses the production project above.
@@ -31,7 +32,7 @@
   var HENV = window.BM_HABITS_ENV;
   var LIVE_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);   // the public hosts (see layout.js)
   var STAGING = !LIVE_HOST && !!(HENV && HENV.enabled && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(HENV.supabaseUrl || "") && HENV.supabaseUrl !== SUPABASE_URL);
-  if (HABITS && !STAGING) {
+  if (HABITS && !STAGING && !(HENV && HENV.live)) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
     return;
@@ -83,7 +84,7 @@
   // The launch switch lives in layout.js (ACCOUNTS_LIVE), which runs first and sets window.BM_ACCOUNTS_ON.
   var accountsOn = window.BM_ACCOUNTS_ON;
   if (accountsOn === undefined) accountsOn = !LIVE_HOST;   // a page without layout.js (the same rule as layout.js)
-  if (HABITS) accountsOn = true;                       // already checked above: staging settings are present
+  if (HABITS && STAGING) accountsOn = true;            // the test site's Habits: staging settings are present (checked above)
   if (!accountsOn) {
     window.BMAuth = { enabled: false, user: function () { return null; } };
     document.dispatchEvent(new CustomEvent("bm:auth-ready"));
@@ -699,7 +700,7 @@
     return IN_APP
       ? '<p class="bm-acct-note">Google sign-in doesn&rsquo;t work inside ' + APP_NAME + '&rsquo;s browser. Open this page in Safari or Chrome to sign in.</p>' +
         '<button type="button" class="bm-acct-out" data-act="copy">Copy link</button>'
-      : '<p class="bm-acct-note">' + (HABITS ? "Sign in to use the Habits test." : "Sign in to see and save results to your profile.") + '</p>' +
+      : '<p class="bm-acct-note">' + (HABITS ? "Sign in to use Habits." : "Sign in to see and save results to your profile.") + '</p>' +
         '<button type="button" class="bm-google" data-act="google">' + G_LOGO + '<span>Continue with Google</span></button>';
   }
   function renderAccount() {

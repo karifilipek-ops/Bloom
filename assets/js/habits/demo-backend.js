@@ -75,7 +75,7 @@
     if (h.archived_on && d >= h.archived_on) return "habit is archived";
     return null;
   }
-  function guard(id, d) { if (!tester()) return "not an approved tester"; var h = habit(id); if (!h) return "habit not found"; return d ? checkDate(h, d) : null; }
+  function guard(id, d) { if (!tester()) return "habits unavailable"; var h = habit(id); if (!h) return "habit not found"; return d ? checkDate(h, d) : null; }
 
   var API = {
     auth: {
@@ -85,13 +85,13 @@
       emailCode: function () { return ok({}); }, verifyCode: function () { user = USERS.tester; conf.user = "tester"; setTimeout(function () { document.dispatchEvent(new CustomEvent("bm:auth-change")); }, 10); return ok({}); },
       signOut: function () { user = null; conf.user = null; return ok({}); }
     },
-    me: function () { ensure(); if (!user) return ok({ signed_in: false, tester: false }); if (!tester()) return ok({ signed_in: true, tester: false }); return ok({ signed_in: true, tester: true, settings: db.settings, today: db.settings ? today() : null }); },
-    saveSettings: function (tz, names, paused) { if (!tester()) return no("not an approved tester"); if (!logic().validTz(tz)) return no("invalid time zone"); db.settings = { time_zone: tz, show_names: !!names, reminders_paused: !!paused }; return API.me(); },
+    me: function () { ensure(); if (!user) return ok({ signed_in: false, access: false, tester: false, mode: "testers" }); if (!tester()) return ok({ signed_in: true, access: false, tester: false, mode: "testers" }); return ok({ signed_in: true, access: true, tester: true, mode: "testers", settings: db.settings, today: db.settings ? today() : null }); },
+    saveSettings: function (tz, names, paused) { if (!tester()) return no("habits unavailable"); if (!logic().validTz(tz)) return no("invalid time zone"); db.settings = { time_zone: tz, show_names: !!names, reminders_paused: !!paused }; return API.me(); },
     load: function (since) { if (!tester()) return ok({ habits: [], revisions: [], entries: [], pauses: [] }); return ok({ habits: db.habits, revisions: db.revs, entries: db.entries.filter(function (e) { return e.local_date >= since; }), pauses: db.pauses }); },
     goals: function () { return ok({ calories: 2233, protein: 168 }); },   // the demo profile's saved goals
     character: function () { return ok({ id: "kiki", options: { hair: "brunette" } }); },
     create: function (p) {
-      if (!tester()) return no("not an approved tester");
+      if (!tester()) return no("habits unavailable");
       if (p.request_id && db.receipts[p.request_id]) return ok(db.receipts[p.request_id]);
       var t = today(), weekly = p.cadence === "weekly";
       var h = { id: uid(), user_id: user.id, name: String(p.name).trim(), template: p.template || null, icon: p.icon || "check", color: p.color || "lavender", kind: weekly ? "binary" : p.kind, unit: p.kind === "amount" && !weekly ? p.unit : null,
@@ -164,7 +164,7 @@
     // Demo only: what saving on the other pages does (like the 20261220000800_habits_xp_rewards.sql triggers): log a weight, record a
     // measurement, create a profile, save a first calculator result. The real page never has these.
     demoReward: function (kind) {
-      if (!tester()) return no("not an approved tester");
+      if (!tester()) return no("habits unavailable");
       ensure(); var t = today(), L = logic();
       if (kind === "weight" || kind === "measure") {
         if (L.xpRecent(xs(), t, t)) L.xpGrant(xs(), kind, kind === "measure" ? t.slice(0, 7) : t, t);
@@ -182,15 +182,15 @@
       return ok(withXp({ kind: kind }));
     },
     // XP (like habit_xp_state / habit_set_xp_goal)
-    xp: function () { if (!tester()) return no("not an approved tester"); ensure(); return ok(xpNow()); },
+    xp: function () { if (!tester()) return no("habits unavailable"); ensure(); return ok(xpNow()); },
     setXpGoal: function (id) {
       var g = guard(id); if (g) return no(g); var h = habit(id);
       if (h.cadence !== "weekly") return no("only a weekly goal can earn the weekly bonus");
       if (h.archived_at) return no("habit is archived");
       db.xp.goal = id; return ok(xpNow());
     },
-    deviceStatus: function (inst) { if (!tester()) return no("not an approved tester"); var d = db.devices[inst]; return ok({ here: d ? (d.enabled ? "connected" : "disabled") : "none", disabled_reason: d && d.reason, elsewhere: 0 }); },
-    deviceRegister: function (inst) { if (!tester()) return no("not an approved tester"); db.devices[inst] = { enabled: true }; return ok({ ok: true }); },
+    deviceStatus: function (inst) { if (!tester()) return no("habits unavailable"); var d = db.devices[inst]; return ok({ here: d ? (d.enabled ? "connected" : "disabled") : "none", disabled_reason: d && d.reason, elsewhere: 0 }); },
+    deviceRegister: function (inst) { if (!tester()) return no("habits unavailable"); db.devices[inst] = { enabled: true }; return ok({ ok: true }); },
     deviceOff: function (inst) { if (db.devices[inst]) { db.devices[inst].enabled = false; db.devices[inst].reason = "turned_off"; } return ok({ ok: true }); },
     deviceForget: function (inst) { delete db.devices[inst]; return ok({ ok: true }); },
     sendTest: function () { db.tests++; if (db.tests > 5) return no("Too many test notifications. Wait a few minutes and try again."); return ok({ accepted: true }); }

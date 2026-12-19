@@ -181,7 +181,7 @@ export function limiter(max, windowMs) {
 // Map a database error to a status the page can act on (messages are written for people).
 export function dbError(e) {
   const m = String(e && e.message || "");
-  if (/not an approved tester|habits unavailable/.test(m)) return json(403, { error: "This account doesn't have access to Habits." });
+  if (/not an approved|habits unavailable/.test(m)) return json(403, { error: "This account doesn't have access to Habits." });
   if (/not signed in/.test(m)) return json(401, { error: "Sign in again." });
   if (/not connected/.test(m)) return json(409, { error: "This device isn't connected yet.", code: "not_connected" });
   if (/too many/.test(m)) return json(429, { error: "Too many test notifications. Wait a few minutes and try again." });
