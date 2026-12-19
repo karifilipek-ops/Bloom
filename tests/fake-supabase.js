@@ -22,7 +22,10 @@
 //                       habits, progress_photo_sessions and progress_photos, save_progress_photo, and a profiles
 //                       insert or update that sets weight_goal, goal_range_low or goal_range_high, answer 400 P0001
 //                       consent_required while the account has no health_consents row (photo writes also need a
-//                       photo_consents row). Default: consent given, nothing is checked.
+//                       photo_consents row). Default: consent given, nothing is checked, and a read of
+//                       health_consents or photo_consents for an account without a row answers one current row
+//                       ({ user_id, version: BMLegal.POLICY_VERSION from assets/js/legal.js }, not stored in db.tables),
+//                       so the photos page's consent check (F10) sees consent given too.
 //   failNext            { key: n | { count, status, body } | { skip, fail, status, body } }. Keys: a table name,
 //                       'rpc/<name>' (every rpc, member_me included: it answers 503 by default), 'storage' (any
 //                       Storage request), 'storage-upload', 'storage-delete', 'storage-list', 'storage-sign',
@@ -77,6 +80,11 @@ const UNIQUE = { body_measurements: { columns: ["user_id", "kind", "side", "meas
 const MEMBERS_ONLY = ["profiles", "weight_log", "saved_results", "body_measurements", "progress_photo_sessions", "progress_photos", "photo_consents"];
 const CONSENTED = ["body_measurements", "weight_log", "saved_results", "habits", "progress_photo_sessions", "progress_photos"];
 const PHOTO_TABLES = ["progress_photo_sessions", "progress_photos"];
+// the consent records (C9, C29) and the policy version they must carry, read from the one source (assets/js/legal.js)
+const CONSENT_TABLES = ["health_consents", "photo_consents"];
+const POLICY_VERSION = (() => {
+  try { return /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/legal.js"), "utf8"))[1]; } catch (e) { return null; }
+})();
 // profiles is gated only when a write sets a weight-goal column (C9)
 const GOAL_COLUMNS = ["weight_goal", "goal_range_low", "goal_range_high"];
 const LIMITS = { sessions: 1100, files: 10000, bytes: 5368709120 };
@@ -380,13 +388,16 @@ async function route(db, uid, r) {
     if (patch && setsGoal(patch)) { const refused = consentRefusal(db, uid, false); if (refused) return refused; }
   }
   const now = () => new Date().toISOString();
-  const out = PG.handle({ method: m, url, headers, body }, db.tables[t], {
+  // consent given (the default): an account without a consent row reads one current row, never stored
+  const given = m === "GET" && CONSENT_TABLES.includes(t) && db.consent !== false && !hidden && !has(db, t, uid);
+  const rowsIn = given ? db.tables[t].concat([{ user_id: uid, version: POLICY_VERSION, consented_at: "2026-01-01T00:00:00.000Z" }]) : db.tables[t];
+  const out = PG.handle({ method: m, url, headers, body }, rowsIn, {
     table: t, maxRows: db.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints: db.constraints,
     visible: (row) => !hidden && row.user_id === uid,   // own rows only, for reads too (RLS)
     insertDefaults: () => ({ id: "r" + (++seq) + "-" + t, created_at: now(), updated_at: now() }),
     updateDefaults: () => ({ updated_at: now() }),
   });
-  db.tables[t] = out.rows;
+  if (!given) db.tables[t] = out.rows;
   if (m === "DELETE" && out.status < 300 && t === "progress_photo_sessions") { const ids = new Set(db.tables[t].map((s) => s.id)); db.tables.progress_photos = db.tables.progress_photos.filter((ph) => ids.has(ph.session_id)); }
   return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
 }
@@ -431,4 +442,4 @@ async function install(ctx, host, db, uid, opts = {}) {
     env: { SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", SUPABASE_SECRET_KEY: "sb_secret_test_fake", PHOTOS_LIVE: db.photosLive === false ? "" : "1" },
     project: (req) => handle(db, uid, req) });
 }
-module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS };
+module.exports = { session, makeDb, install, handle, UNIQUE, MEMBERS_ONLY, CONSENTED, LIMITS, POLICY_VERSION };
