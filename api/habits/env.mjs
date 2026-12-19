@@ -22,7 +22,7 @@ export function GET(request) {
   const need = missing(c, ["url", "publishable"]);
   if (need.length) return script({ enabled: false, reason: "config", missing: need });
   const vapidPublicKey = c.vapidPublic || null;            // null = reminders can't be set up yet (page says so)
-  const pushReady = !missing(c, ["secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length;
+  const pushReady = c.pushEnabled && !missing(c, ["secret", "vapidPublic", "vapidPrivate", "vapidSubject"]).length;
   if (c.mode === "live") return script({ enabled: true, live: true, vapidPublicKey, pushReady });
   return script({
     enabled: true,

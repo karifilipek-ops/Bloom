@@ -2,12 +2,17 @@
 -- data is kept. The daily habits-cleanup job stays (supabase/ops/ops_cron_disable.sql removes it).
 
 -- the project must be marked (bm_private.environment): 'production' or 'staging'. Anything else: nothing changes.
+-- (the marker is read with execute, so a database without the table gets the UNMARKED message, not a parse error)
 do $guard$
+declare v_env text;
 begin
-  if to_regclass('bm_private.environment') is null or (select name from bm_private.environment) is null then
+  if to_regclass('bm_private.environment') is not null then
+    execute 'select (select name from bm_private.environment)' into v_env;
+  end if;
+  if v_env is null then
     raise exception 'UNMARKED database: mark it production or staging first (bm_private.environment). Nothing changed.';
   end if;
-  if (select name from bm_private.environment) not in ('production', 'staging') then
+  if v_env not in ('production', 'staging') then
     raise exception 'Unknown environment marker. Nothing changed.';
   end if;
 end $guard$;

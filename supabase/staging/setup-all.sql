@@ -1443,10 +1443,10 @@ exception when others then
 end $$;
 
 create or replace function public.habit_day_bit(d date) returns int
-language sql immutable as $$ select 1 << (extract(isodow from d)::int - 1) $$;
+language sql immutable set search_path = pg_catalog as $$ select 1 << (extract(isodow from d)::int - 1) $$;
 
 create or replace function public.habit_week_start(d date) returns date
-language sql immutable as $$ select d - (extract(isodow from d)::int - 1) $$;
+language sql immutable set search_path = pg_catalog as $$ select d - (extract(isodow from d)::int - 1) $$;
 
 -- Local wall time -> instant, with the daylight-saving rules the app promises:
 --   * a time that doesn't exist (clocks spring forward) moves forward by the gap (02:30 -> 03:30);
@@ -1742,7 +1742,7 @@ end $$;
 -- zone: a date already open there but above p_today (right after a time zone change) gets its own message.
 drop function if exists public.habit_check_log_date(public.habits, date, date);
 create or replace function public.habit_check_log_date(h public.habits, p_date date, p_today date, p_zone_today date default null) returns void
-language plpgsql stable as $$
+language plpgsql stable set search_path = pg_catalog as $$
 begin
   if p_date is not null and p_date > p_today and p_zone_today is not null and p_date <= p_zone_today then
     raise exception 'time zone changed recently: date not open yet' using errcode = '22023';
