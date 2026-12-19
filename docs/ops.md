@@ -139,6 +139,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 |---|---|---|---|---|
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
 | `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
+| `signin-email.js` (the email-code form of the sign-in component) | `auth.js` `emailForm()`, the first time the form opens ('Continue with email', or at once in an in-app browser) | yes | required (email sign-in) | `signin` report, stage `load` (`tests/signin.browser.js` §15); the component shows the network line, and opening the form again retries |
 | `body-data.js`, `measure-panel.js` | `profile.js` `loadScript`, called from `openMeasure()` (measurements, test site) | yes | required (measurements) | `measure_library` report (`tests/monitor.browser.js` 8c) |
 | `/api/habits/env` | `layout.js:141` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
 | `members.js` (with `members.css`) on home and the calculators | `layout.js:108-136`, only where accounts can be on (`data-members` on the page's layout.js tag) | no (`load`/`error` listeners: sign-in starts either way) | required for the members beta (member chrome, Save card) | `monitor.js`: "script failed to load" |

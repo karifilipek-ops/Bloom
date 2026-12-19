@@ -858,19 +858,15 @@
   // Codes only: never a link (a link opens in Safari, without this tab's pending save or sign-in verifier).
   var SI = {
     inApp: function () { return "Google sign-in doesn\u2019t work inside " + APP_NAME + "\u2019s browser. Sign in with your email instead: we\u2019ll send you a 6-digit code."; },
-    badCode: "That code didn\u2019t work or has expired. Check it, or send a new one.",
-    tooMany: "Too many tries. Wait a minute, then send a new code.",
     paused: "New sign-ups are paused right now. The calculators are still free, and your result is kept on this device.",
     network: "Couldn\u2019t reach Bodymath. Check your connection and try again.",
     other: "Sign-in didn\u2019t finish. Try again.",
-    noEmail: "Enter your email address.",
-    noCode: "Enter the 6-digit code from the email.",
     cancelled: "Sign-in was cancelled.",
     oauthOther: "Sign-in didn\u2019t finish. Try again, or sign in with your email."
   };
-  var SEND_WAIT = 60000;                                  // Supabase's per-address wait between two codes
+  // the email state, shared by every surface (assets/js/signin-email.js reads and writes it; it keeps none of its own)
   var em = { step: 1, email: "", draft: "", code: "", open: IN_APP, busy: false, error: "", cool: {}, announce: "" };
-  var mounts = [], siSeq = 0, siTick = 0;
+  var mounts = [], siSeq = 0;
   // never the email or the code; the monitor keeps only stage, status and code, so the step also goes as the stage
   function report(d) { try { if (window.BMReport) window.BMReport("signin", Object.assign({ stage: d.step }, d)); } catch (e) {} }
   // The legal line's age and links come only from assets/js/legal.js (loaded here when the page doesn't have it).
@@ -895,22 +891,31 @@
     return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "email" }); })
       .then(function (r) { if (r && r.error) throw sbErr({ error: r.error, status: r.error.status }); return r && r.data; });   // auth errors carry their own status
   }
-  // OTP errors -> copy. Supabase answers disabled sign-ups with 422 signup_disabled / otp_disabled or the message
-  // "Signups not allowed for otp". Failures that aren't the person's (429, 5xx, network, the library not loading) are reported.
-  function otpError(e, step) {
-    var st = +(e && e.status) || 0, code = String(e && (e.code || e.error_code) || ""), msg = String(e && (e.message || e.msg) || "");
-    var kind = null;
-    try { kind = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(e) : null; } catch (x) {}
-    if ((st === 422 && (code === "signup_disabled" || code === "otp_disabled")) || /signups? not allowed/i.test(msg)) return SI.paused;
-    var rep = function () { report({ method: "email", step: step === "verify" ? "otp_verify" : "otp_send", status: st }); };
-    if (st === 429 || /rate_limit/.test(code)) { rep(); return SI.tooMany; }
-    if (!st || (e && e.load) || kind === "offline") { rep(); return SI.network; }
-    if (st >= 500) { rep(); return SI.other; }
-    if (step === "verify") return SI.badCode;            // otp_expired, an invalid code: the person's, not reported
-    return SI.other;
+  // The email form (fields, Send code / Verify, the 60 s wait, OTP error copy) is assets/js/signin-email.js, fetched when
+  // a sign-in component first mounts on the page, so pages that never draw one (accounts off, signed in) never pay for
+  // it. If the form is opened before it arrives, its place stays empty and focus waits for it. If it can't load, the
+  // open form says so with the network line (reported once per page); opening the form again retries.
+  var EMAIL_JS = "/assets/js/signin-email.js", siEmail = null, siLoad = null, siReported = false;   // siLoad: "loading" | "failed" | null
+  function emailForm() {
+    if (siEmail || siLoad) return;                       // loading, or failed (opening the form again clears it)
+    if (window.BMSignInEmail) { siEmail = startEmail(); return; }
+    siLoad = "loading";
+    var old = document.querySelector('script[data-bm-signin-email]');
+    if (old) old.parentNode.removeChild(old);
+    var s = document.createElement("script");
+    s.src = EMAIL_JS; s.async = true; s.setAttribute("data-bm-signin-email", "1");
+    s.onload = function () { siLoad = null; if (window.BMSignInEmail) siEmail = startEmail(); else siLoad = "failed"; siAll(); };
+    s.onerror = function () {
+      siLoad = "failed";
+      if (!siReported) { siReported = true; report({ method: "email", step: "load", status: 0 }); }
+      siAll();
+    };
+    document.head.appendChild(s);
   }
-  function coolLeft(email) { var t = em.cool[String(email || "").trim().toLowerCase()]; return t ? Math.max(0, t - Date.now()) : 0; }
-  function mmss(ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function startEmail() {
+    return window.BMSignInEmail({ em: em, SI: SI, IN_APP: IN_APP, esc: esc, report: report, emailCode: emailCode, verifyCode: verifyCode,
+      mounts: function () { return mounts; }, siAll: siAll, markSigningIn: function () { if (!user) signingIn = true; } });
+  }
   function siHTML(m) {
     var id = "bm-si-" + m.id, h = "", open = IN_APP || em.open || em.step === 2;
     if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
@@ -918,44 +923,20 @@
     if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
       '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
     if (open) {
-      var err = em.error ? ' aria-invalid="true"' : "";
-      h += '<div class="bm-si-form" id="' + id + '-f" role="group" aria-label="Sign in with email">';
-      if (em.step === 1) {
-        h += '<label class="bm-si-label" for="' + id + '-e">Email</label>' +
-          '<input class="bm-si-input" id="' + id + '-e" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.draft) + '">' +
-          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
-          '<button type="button" class="bm-si-go" data-si="send"' + (em.busy ? ' aria-disabled="true"' : "") + ">Send code</button>";
-      } else {
-        h += '<p class="bm-si-sent">We sent a 6-digit code to <b>' + esc(em.email) + "</b>.</p>" +
-          '<label class="bm-si-label" for="' + id + '-c">Code</label>' +
-          '<input class="bm-si-input bm-si-code" id="' + id + '-c" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" enterkeyhint="go" required aria-describedby="' + id + '-err"' + err + ' value="' + esc(em.code) + '">' +
-          '<p class="bm-si-err" id="' + id + '-err" role="alert">' + esc(em.error) + "</p>" +
-          '<button type="button" class="bm-si-go" data-si="verify"' + (em.busy ? ' aria-disabled="true"' : "") + ">" + (em.busy ? "Checking&hellip;" : "Verify") + "</button>" +
-          '<div class="bm-si-more"><button type="button" class="bm-si-link" data-si="change">Use a different email</button>' +
-          '<button type="button" class="bm-si-link" data-si="resend">Send a new code</button></div>';
-      }
-      h += "</div>";
+      if (!siEmail) emailForm();
+      h += '<div class="bm-si-form" id="' + id + '-f" role="group" aria-label="Sign in with email">' +
+        (siEmail ? siEmail.form(id) : siLoad === "failed" ? '<p class="bm-si-err" role="alert">' + esc(SI.network) + "</p>" : "") + "</div>";
     }
     if (IN_APP) h += '<p class="bm-si-copy"><button type="button" class="bm-si-link" data-si="copy">Copy link</button></p>';
     return h + legalHTML();
-  }
-  // the send buttons' wait, updated in place every second (no redraw, so typing and focus are never disturbed)
-  function siTimers() {
-    mounts.forEach(function (m) {
-      var go = m.body.querySelector('[data-si="send"]'), rs = m.body.querySelector('[data-si="resend"]'), left;
-      if (go) { left = coolLeft(em.draft); go.disabled = left > 0; go.innerHTML = em.busy ? "Sending&hellip;" : left ? "Send code (" + mmss(left) + ")" : "Send code"; }
-      if (rs) { left = coolLeft(em.email); rs.disabled = left > 0 || em.busy; rs.textContent = left ? "Send a new code (" + mmss(left) + ")" : "Send a new code"; }
-    });
-    var now = Date.now(), any = mounts.length && Object.keys(em.cool).some(function (k) { return em.cool[k] > now; });
-    if (any && !siTick) siTick = setInterval(siTimers, 1000);
-    if (!any && siTick) { clearInterval(siTick); siTick = 0; }
   }
   function siRender(m) {
     var a = document.activeElement, key = null, sel = null;
     if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
     m.body.innerHTML = siHTML(m);
-    siTimers();
-    var want = m.focus || key; m.focus = null;
+    if (siEmail) siEmail.timers();
+    var want = m.focus || key;
+    if (siEmail || siLoad === "failed" || !m.body.querySelector(".bm-si-form")) m.focus = null;   // else it waits for the form
     if (!want) return;
     var t = m.body.querySelector('[data-si="' + want + '"], [name="' + want + '"]');
     if (!t || t.disabled) t = m.body.querySelector(".bm-si-input");
@@ -967,38 +948,6 @@
     mounts = mounts.filter(function (m) { return m.root.isConnected; });
     mounts.forEach(siRender);
     if (em.announce) { var say = em.announce; em.announce = ""; mounts.forEach(function (m) { m.status.textContent = say; }); }
-  }
-  function siSend(m, email) {
-    email = String(email || "").trim();
-    if (em.busy) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { em.error = SI.noEmail; m.focus = "email"; siAll(); return; }
-    if (coolLeft(email) > 0) return;
-    em.busy = true; em.error = ""; siAll();
-    emailCode(email).then(function () {
-      em.busy = false; em.step = 2; em.email = email; em.code = ""; em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;
-      em.announce = "Code sent. Enter the 6-digit code from the email.";
-      m.focus = "code"; siAll();
-      if (m.o.onStart) m.o.onStart("email");
-    }, function (e) {
-      em.busy = false; em.error = otpError(e, "send");
-      if (+(e && e.status) > 0) em.cool[email.toLowerCase()] = Date.now() + SEND_WAIT;   // the server saw it: its per-address wait applies
-      siAll();
-    });
-  }
-  function siVerify(m) {
-    var code = String(em.code || "").replace(/\D/g, "");
-    if (em.busy) return;
-    if (code.length < 6) { em.error = SI.noCode; m.focus = "code"; siAll(); return; }
-    em.busy = true; em.error = ""; siAll();
-    verifyCode(em.email, code).then(function () {
-      if (!user) signingIn = true;                        // the session is saved; onAuth picks it up in a moment
-      em.busy = false; em.step = 1; em.email = ""; em.code = ""; em.draft = ""; em.open = IN_APP; em.error = "";
-      em.announce = "Signed in.";
-      siAll();
-      if (m.o.onDone) m.o.onDone();
-    }, function (e) {
-      em.busy = false; em.error = otpError(e, "verify"); m.focus = "code"; siAll();
-    });
   }
   function mountSignIn(container, o) {
     var m = { id: ++siSeq, o: o || {}, root: el("div", "bm-signin ph-no-capture"), focus: null };
@@ -1013,33 +962,18 @@
       var act = b.getAttribute("data-si");
       if (b.getAttribute("aria-disabled") === "true") return;
       if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
-      if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; siAll(); }
-      if (act === "send") siSend(m, em.draft);
-      if (act === "verify") siVerify(m);
-      if (act === "resend") { m.focus = "code"; siSend(m, em.email); }
-      if (act === "change") { em.step = 1; em.draft = em.email; em.code = ""; em.error = ""; m.focus = "email"; siAll(); }
-      if (act === "copy") copyLink(b);
+      else if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; if (em.open && siLoad === "failed") siLoad = null; siAll(); }
+      else if (act === "copy") copyLink(b);
+      else if (siEmail) siEmail.act(m, act);
     });
-    m.root.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t.name === "email") em.draft = t.value;
-      else if (t.name === "code") { var d = t.value.replace(/\D/g, "").slice(0, 10); if (d !== t.value) t.value = d; em.code = d; }
-      else return;
-      if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
-      siTimers();
-    });
-    m.root.addEventListener("keydown", function (e) {
-      if (e.key !== "Enter" || !e.target.name) return;
-      e.preventDefault();                                 // never submits the page's own form
-      if (e.target.name === "email") siSend(m, em.draft);
-      if (e.target.name === "code") siVerify(m);
-    });
+    m.root.addEventListener("input", function (e) { if (siEmail) siEmail.input(e); });
+    m.root.addEventListener("keydown", function (e) { if (siEmail) siEmail.key(m, e); });
     mounts.push(m);
     legalReady();
+    emailForm();
     siRender(m);
-    return { el: m.root, destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); siTimers(); } };
+    return { el: m.root, destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); if (siEmail) siEmail.timers(); } };
   }
-
   // ---------- top right: "sign in" when signed out, their initial when signed in ----------
   // Redrawn only when the signed-in account actually changes, so an auth event never resets the open menu.
   var acct = null, authKnown = !get(TOKEN_KEY), acctShown = null, acctSignIn = null;   // with a stored session, wait to hear if it's still valid
