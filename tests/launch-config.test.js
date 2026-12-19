@@ -127,19 +127,34 @@ const TABLES = ["weight_log", "body_measurements", "progress_photo_sessions", "p
     "assets/js/profile.js: saved results (capped at 1,000 by the database) are read with .range(0, 999)");
 }
 
-console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMErrors) is loaded before the scripts that use it");
+console.log("5. The shared error classifier (assets/js/sb-errors.js, window.BMErrors, C27): one file, a plain synchronous script before the area scripts on every member page and before every script that uses it");
 {
+  const ERR = "/assets/js/sb-errors.js";
+  const MEMBER_PAGES = ["profile/index.html", "profile/character/index.html", "trending-weight-tracker/index.html", "progress-photos/index.html", "habits/index.html", "habits/demo/index.html"];
+  // every first-party script on a member page counts as an area script here (the env script from /api is not one)
+  MEMBER_PAGES.forEach((f) => {
+    const list = scripts(read(f)).filter((s) => s.src);
+    const at = list.findIndex((s) => s.src === ERR);
+    ok(at >= 0 && list.filter((s) => s.src === ERR).length === 1, f + " loads " + ERR + " once");
+    if (at < 0) return;
+    ok(!/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[at].attrs), f + ": sb-errors.js is a plain synchronous script");
+    const firstArea = list.findIndex((s) => /^\/assets\/js\//.test(s.src) && s.src !== ERR);
+    ok(firstArea > at, f + ": sb-errors.js comes before the first area script (" + (list[firstArea] || {}).src + ")");
+  });
+  // wherever a script that uses BMErrors is loaded, the classifier comes first
   const users = js.filter((f) => f !== "assets/js/sb-errors.js" && /\bBMErrors\b/.test(read(f)));
   ok(users.includes("assets/js/photos.js"), "assets/js/photos.js classifies errors through BMErrors");
   users.forEach((u) => {
     const loader = "/" + u;
     files(/\.html$/).filter((f) => scripts(read(f)).some((s) => s.src === loader)).forEach((f) => {
-      const list = scripts(read(f)), at = list.findIndex((s) => s.src === loader), cls = list.findIndex((s) => s.src === "/assets/js/sb-errors.js");
+      const list = scripts(read(f)), at = list.findIndex((s) => s.src === loader), cls = list.findIndex((s) => s.src === ERR);
       ok(cls >= 0 && cls < at && !/\b(async|defer)\b|type\s*=\s*["']module["']/i.test(list[cls].attrs), f + ": sb-errors.js is a plain synchronous script before " + loader);
     });
   });
+  // one classifier
   const kinds = js.filter((f) => /\bBMErrors\s*=|root\.BMErrors\s*=/.test(read(f)));
   ok(kinds.length === 1 && kinds[0] === "assets/js/sb-errors.js", "BMErrors is defined only in assets/js/sb-errors.js (found: " + (kinds.join(", ") || "none") + ")");
+  ok(files(/^assets\/js\/.*\.js$/).filter((f) => /\bkind\s*:\s*kind\b/.test(read(f)) && /\bwithStatus\b/.test(read(f))).join() === "assets/js/sb-errors.js", "one classifier: only sb-errors.js defines kind + withStatus");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
