@@ -242,6 +242,21 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A3c footer @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
     await ctx.close();
   }
+  for (const vw of [360, 390]) {
+    const { ctx, p } = await H.open(b, { ms: MS, viewport: VIEWS[vw] });
+    await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
+    await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
+    const r = await p.evaluate(() => [...document.querySelectorAll("dialog[open] .ms-last")].map((e) => {
+      const n = e.firstChild, t = n ? n.textContent : "", m = /(\d+(?:\.\d+)?)(\s)(in|cm)\b/.exec(t);
+      if (!m) return { t, skip: true };
+      const at = (i, j) => { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, j); return g.getClientRects()[0].top; };
+      const v = at(m.index, m.index + m[1].length), u = at(m.index + m[1].length + 1, m.index + m[0].length);
+      return { t, same: Math.abs(v - u) < 1 };
+    }));
+    const vals = r.filter((x) => !x.skip);
+    ok(vals.length > 0 && vals.every((x) => x.same), "A3c measurements log @" + vw + ": each value and its unit sit on one line (" + vals.map((x) => JSON.stringify(x.t) + (x.same ? "" : " BREAKS")).join("; ") + ")");
+    await ctx.close();
+  }
   await b.close();
   // stale entries: every PENDING_48 selector must still match a control that measures under 48px somewhere
   const stale = PENDING_48.filter((x) => !(pendingSeen.get(x.sel) || {}).under).map((x) => x.tag + " " + x.sel + (pendingSeen.has(x.sel) ? " (all " + pendingSeen.get(x.sel).total + " at 48px or more)" : " (never seen)"));
