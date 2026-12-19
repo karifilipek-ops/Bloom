@@ -986,11 +986,11 @@
       },
       {
         "suite": "photos-loaders",
-        "name": "camera script aborted: exactly one BMReport call, kind photos_library, src /assets/js/photo-camera.js"
+        "name": "camera script aborted: monitor.js sends exactly one photos_library report, stage load, code photo-camera"
       },
       {
         "suite": "photos-loaders",
-        "name": "library aborted: exactly one BMReport call (kind photos_library, what segmenter) after 4 tries"
+        "name": "library aborted: monitor.js sends exactly one photos_library report (stage load, code segmenter) after 4 tries"
       },
       {
         "suite": "photos-loaders",

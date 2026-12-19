@@ -1266,12 +1266,14 @@
 
   // ---------- camera ----------
   var camLoad = null, camPrior = typeof WeakMap === "function" ? new WeakMap() : null;   // a shot -> paths of its earlier attempts
-  // the camera's own scripts: a failed load has its own onerror (so monitor.js leaves it alone), which reports it once
+  // the camera's own scripts: a failed load has its own onerror (so monitor.js leaves it alone), which reports it once.
+  // monitor.js keeps only stage, status and code, so the code names the script from a fixed list, never its URL.
+  var LOADER_CODES = { "/assets/js/photo-silhouette.js": "photo-silhouette", "/assets/js/photo-camera.js": "photo-camera" };
   function loadScript(src) {
     return new Promise(function (res, rej) {
       var s = document.createElement("script"); s.src = src; s.onload = res;
       s.onerror = function (e) {
-        if (window.BMReport) { try { window.BMReport("photos_library", { src: src.split(/[?#]/)[0] }); } catch (x) {} }
+        if (window.BMReport) { try { window.BMReport("photos_library", { stage: "load", code: LOADER_CODES[src.split(/[?#]/)[0]] || "other" }); } catch (x) {} }
         rej(e);
       };
       document.head.appendChild(s);

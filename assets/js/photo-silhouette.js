@@ -22,7 +22,7 @@
     seg.catch(function () {
       seg = null;
       // a library or model that won't load is reported once per page (monitor.js), however often it's retried
-      if (!reported) { reported = true; if (window.BMReport) { try { window.BMReport("photos_library", { what: "segmenter" }); } catch (e) {} } }
+      if (!reported) { reported = true; if (window.BMReport) { try { window.BMReport("photos_library", { stage: "load", code: "segmenter" }); } catch (e) {} } }
     });
     return seg;
   }

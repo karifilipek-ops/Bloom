@@ -138,7 +138,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | Script | Loaded by | Own `onerror` | Required? | How a failure is reported |
 |---|---|---|---|---|
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
-| `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
+| `photo-silhouette.js`, `photo-camera.js` | `photos.js` `loadScript` (camera) | yes | required (the camera) | `photos_library` report, `{ stage: 'load', code: 'photo-silhouette' \| 'photo-camera' }` |
 | `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
 | Google One Tap (`accounts.google.com/gsi/client`) | `auth.js:679` `oneTap()` | yes | optional (the normal Google button still works) | none |
 | `/api/habits/env` | `layout.js:124` | yes (`env.onerror = authReady`) | optional (no staging database on this host) | none |
@@ -147,7 +147,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
 | Static `<script src>` tags (`legal.js` on the legal pages, `/api/habits/env` on `/habits/`, page scripts; the Habits app has no loader of its own) | the HTML | no | — | `monitor.js`: "script failed to load" |
 
-The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is not reported.
+The MediaPipe library in `photo-silhouette.js` is a dynamic `import()`, not a script element: a failure shows in the camera's own message, and is reported once per page as `photos_library` with `{ stage: 'load', code: 'segmenter' }`. `tests/photos-loaders.browser.js` checks both photos reports through the real `monitor.js`.
 
 ## 8. The ops cron jobs (`supabase/ops/`)
 
