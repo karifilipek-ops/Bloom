@@ -1,6 +1,6 @@
 // The Habits part of GET /api/health (the site's only health endpoint, mounted by api/health.mjs).
 //
-// habitsHealth({ env, fetch }) asks the database for public.habit_ops_status() with the service key and reports:
+// habitsHealth(cfg) or habitsHealth({ env, fetch }) asks the database for public.habit_ops_status() with the service key and reports:
 //   { ok, reasons, habits: { projectRef, environment, mode, push_enabled, reasons, ...counts } }
 // projectRef comes from the configured Supabase URL (which project this server reads); environment comes from
 // bm_private.environment inside that database (which database answered). Production must read
@@ -35,8 +35,14 @@ export function projectRefOf(url) {
 
 const uniq = (a) => [...new Set(a)];
 
-export async function habitsHealth({ env = process.env, fetch = globalThis.fetch } = {}) {
-  const c = projectConfig(env);
+// Two call shapes: habitsHealth(cfg) with the projectConfig() result that api/health.mjs already holds (X4 calls it
+// this way), or habitsHealth({ env, fetch }) (the handler below and the tests). An optional second argument
+// { fetch } overrides fetch for the first shape.
+export async function habitsHealth(arg = {}, opts = {}) {
+  const isCfg = arg && typeof arg === "object" && ("url" in arg || "secret" in arg);
+  const env = isCfg ? process.env : arg.env || process.env;
+  const fetch = (isCfg ? opts.fetch : arg.fetch) || globalThis.fetch;
+  const c = isCfg ? arg : projectConfig(env);
   const projectRef = projectRefOf(c.url);
   const habits = { projectRef, environment: null, mode: null, push_enabled: null, reasons: [] };
   const fail = (reason) => {

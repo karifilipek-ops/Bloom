@@ -440,13 +440,13 @@ Run the steps in this order. Each one has a pass check; stop at the first one th
    `/habits/demo` redirects and the `/habits` no-store and noindex headers, and sets `window.BM_XP_ON = true`. Needs
    deploy approval.
    Pass, checked BOTH signed out (a private window) AND signed in as a member:
-   - https://bodymath.io/habits/ returns 200 and shows "Habits isn’t available right now." (signed out: no sign-in
+   - https://www.bodymath.io/habits/ returns 200 and shows "Habits isn’t available right now." (signed out: no sign-in
      form);
-   - https://bodymath.io/habits/demo/ redirects to /habits/;
+   - https://www.bodymath.io/habits/demo/ redirects to /habits/;
    - the signed-in member sees no Habits tab.
 
-7. **Production API checks (L12).** `GET https://bodymath.io/api/habits/env` returns `enabled:true, live:true` and no
-   project URL or key. `curl -H 'Authorization: Bearer <OPS_HEALTH_SECRET>' https://www.bodymath.io/api/health`
+7. **Production API checks (L12).** `GET https://www.bodymath.io/api/habits/env` returns `enabled:true, live:true` and no
+   project URL or key. the health check from Phase 6 (`read -rs OPS_HEALTH_SECRET`, then `curl` with that variable as the bearer, never typed inline)
    returns `habits.projectRef` `ibuoklisbfeomrtjedui`, `habits.environment` `production` and `habits.mode` `off`; then
    run the ops-watch simulate alert test (`/api/health?simulate=fail` answers 503).
    Pass: all three answers match.

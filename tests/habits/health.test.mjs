@@ -186,6 +186,20 @@ console.log("5. nothing private in any body");
   ok(!/Drink water|habit:/i.test(all) && !all.includes("debug"), "no habit name; unknown status fields dropped");
 }
 
+console.log("5b. called the way api/health.mjs calls it: habitsHealth(projectConfig())");
+{
+  const { projectConfig } = await import("../../api/_lib/env.mjs");
+  const f = fake();
+  const saved = { ...process.env };
+  for (const k of Object.keys(process.env)) if (/SUPABASE_/.test(k)) delete process.env[k];   // nothing to read from env
+  try {
+    const cfg = projectConfig(ENV);
+    const r = await habitsHealth(cfg, { fetch: f });
+    ok(f.calls.length === 1 && f.calls[0].url.startsWith(URL0 + "/rest/v1/rpc/habit_ops_status") && r.habits.projectRef === REF && r.ok === true && Array.isArray(r.reasons),
+      "habitsHealth(cfg): uses the config's URL and key, returns { ok, reasons, habits } with the project ref (" + JSON.stringify(f.calls.map((c) => c.url)) + ")");
+    ok(!!f.calls[0] && JSON.stringify(f.calls[0].init.headers || {}).includes(SECRET), "habitsHealth(cfg): authenticates with the config's secret key");
+  } finally { Object.assign(process.env, saved); }
+}
 console.log("6. docs/ops.md matches the code");
 {
   const fs = await import("node:fs");
