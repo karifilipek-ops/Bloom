@@ -183,13 +183,14 @@
     refreshCards();
   }
 
-  // ---------- XP (test site only) ----------
-  // The staging database awards XP when something is saved (a weigh-in, a measurement, a profile, a first saved
-  // result). After a save, the page asks for the account's XP total and, if it went up, says by how much. Nothing is
-  // shown on the live site, on Habits pages (they show their own), or for accounts the database won't tell.
+  // ---------- XP (the test site, and the live site once layout.js's XP switch is on: window.BM_XP_ON) ----------
+  // The database awards XP when something is saved (a weigh-in, a measurement, a profile, a first saved result).
+  // After a save, the page asks for the account's XP total and, if it went up, says by how much. Nothing is shown
+  // while the switch is off on the live site, on Habits pages (they show their own), or for accounts the database
+  // won't tell (outside the Habits mode habit_xp_state answers 'habits unavailable').
   var xpTotal = null, xpChain = Promise.resolve();
   function xpCheck(label) {
-    if (!STAGING || HABITS || !user) return Promise.resolve(null);
+    if (!(STAGING || window.BM_XP_ON === true) || HABITS || !user) return Promise.resolve(null);
     var uid = user.id;
     xpChain = xpChain.then(function () {
       return client().then(function (c) { return c.rpc("habit_xp_state"); }).then(function (r) {

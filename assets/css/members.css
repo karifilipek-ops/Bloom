@@ -535,6 +535,8 @@ html.mb-gin .mb-page > * { opacity: 0; }
 .mb-hbundo-x { flex: none; margin-left: auto; color: #c9c3ef; }
 .mb-hbundo button { flex: none; margin-left: 4px; }
 .mb-hbundo-d + button { margin-left: auto; }
+/* the page's own `body.habits button { color: inherit }` would turn the label white on lavender: ink, and a 48 px target */
+body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 @media (min-width: 720px) { .mb-hbundo { left: 50%; right: auto; transform: translateX(-50%); width: 520px; } }
 @media (max-width: 360px) {
   .mb-row { font-size: 19px; gap: 10px; }

@@ -85,7 +85,8 @@
       emailCode: function () { return ok({}); }, verifyCode: function () { user = USERS.tester; conf.user = "tester"; setTimeout(function () { document.dispatchEvent(new CustomEvent("bm:auth-change")); }, 10); return ok({}); },
       signOut: function () { user = null; conf.user = null; return ok({}); }
     },
-    me: function () { ensure(); if (!user) return ok({ signed_in: false, access: false, tester: false, mode: "testers" }); if (!tester()) return ok({ signed_in: true, access: false, tester: false, mode: "testers" }); return ok({ signed_in: true, access: true, tester: true, mode: "testers", settings: db.settings, today: db.settings ? today() : null }); },
+    me: function () { ensure(); if (!user) return ok({ signed_in: false, access: false, tester: false, mode: "testers" }); if (!tester()) return ok({ signed_in: true, access: false, tester: false, mode: "testers" }); return ok({ signed_in: true, access: true, tester: true, mode: "testers", settings: db.settings, today: db.settings ? today() : null,
+      log_max: db.settings ? today() : null, tz_locked_until: null, push_enabled: true, rewards_enabled: true }); },   // the demo shows reminders (push on)
     saveSettings: function (tz, names, paused) { if (!tester()) return no("habits unavailable"); if (!logic().validTz(tz)) return no("invalid time zone"); db.settings = { time_zone: tz, show_names: !!names, reminders_paused: !!paused }; return API.me(); },
     load: function (since) { if (!tester()) return ok({ habits: [], revisions: [], entries: [], pauses: [] }); return ok({ habits: db.habits, revisions: db.revs, entries: db.entries.filter(function (e) { return e.local_date >= since; }), pauses: db.pauses }); },
     goals: function () { return ok({ calories: 2233, protein: 168 }); },   // the demo profile's saved goals
@@ -115,7 +116,22 @@
       h.version++; if (p.target != null || p.days != null) sync(logic().editEffective(h, today()));
       return ok({ id: id, version: h.version });
     },
-    archive: function (id) { var g = guard(id); if (g) return no(g); var h = habit(id); h.archived_at = new Date().toISOString(); h.archived_on = logic().addDays(today(), 1); h.reminder_enabled = false; h.version++; return ok({ id: id }); },
+    archive: function (id) { var g = guard(id); if (g) return no(g); var h = habit(id); h.archived_at = new Date().toISOString(); h.archived_on = logic().addDays(today(), 1); h.reminder_enabled = false; h.version++; return ok({ id: id, archived_on: h.archived_on }); },
+    unarchive: function (id) {
+      if (!tester()) return no("habits unavailable"); var h = habit(id); if (!h) return no("habit not found");
+      if (!h.archived_at || h.archived_on !== logic().addDays(today(), 1)) return no("can only undo today");
+      if (db.habits.filter(function (x) { return !x.archived_at; }).length >= 30) return no("too many habits");
+      h.archived_at = null; h.archived_on = null; h.reminder_enabled = false; h.version++; sync(today());
+      return ok({ id: id, version: h.version, xp: xpNow() });
+    },
+    remove: function (id) {
+      if (!tester()) return no("habits unavailable"); var h = habit(id); if (!h) return no("habit not found");
+      var gone = function (x) { return x.habit_id !== id; }, dates = db.entries.filter(function (x) { return x.habit_id === id; }).map(function (x) { return x.local_date; });
+      db.habits = db.habits.filter(function (x) { return x.id !== id; }); db.revs = db.revs.filter(gone); db.entries = db.entries.filter(gone); db.pauses = db.pauses.filter(gone);
+      if (db.xp && db.xp.awards) Object.keys(db.xp.awards).forEach(function (k) { if (k.split("|")[0] === id) delete db.xp.awards[k]; });
+      dates.forEach(function (d) { sync(d); });
+      return ok({ id: id, deleted: true, xp: xpNow() });
+    },
     setDone: function (id, d, done, version) {
       var g = guard(id, d); if (g) return no(g);
       var e = entry(id, d), want = done ? 1 : 0;
