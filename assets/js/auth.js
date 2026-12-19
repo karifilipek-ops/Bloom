@@ -404,7 +404,7 @@
     return Promise.all([legal(), client()]).then(function (v) {
       return v[1].from("health_consents").upsert({ user_id: uid, version: v[0].POLICY_VERSION, consented_at: new Date().toISOString() }, { onConflict: "user_id" });
     }).then(function (r) {
-      if (r.error) throw r.error;
+      if (r.error) { if (r.error.status == null && typeof r.error === "object") r.error.status = r.status; throw r.error; }
       var h = hcFor(uid); h.state = "yes"; h.declined = false; setLater(uid, false);
       emit("bm:health-consent", { on: true });
       return true;
@@ -479,7 +479,8 @@
         if (b.dataset.hc === "later") sh.close();
         if (b.dataset.hc !== "agree") return;
         busy = true; yes.disabled = true; err.hidden = true;
-        recordHealthConsent().then(function () { agreed = true; sh.close(); }, function () {
+        recordHealthConsent().then(function () { agreed = true; sh.close(); }, function (e) {
+          if (window.BMReport) { try { window.BMReport("health_consent", { stage: "record", status: (e && e.status) || 0, code: (e && e.code) || "" }); } catch (x) {} }
           busy = false; yes.disabled = false;
           err.textContent = "Couldn\u2019t save that just now. Check your connection and try again."; err.hidden = false;
         });
@@ -501,25 +502,32 @@
   }
   // Runs fn (a health write: returns a promise, or a Supabase result whose .error may be consent_required). Asks for
   // consent first when there's no current record, and once more if the database still says consent_required; after
-  // "I agree" fn runs again. On "Not now" it rejects with the consent error (BMErrors kind 'consent', flagged
+  // "I agree" fn runs again. On "Not now" (or Escape) it rejects with the consent error (BMErrors kind 'consent', flagged
   // e.consentDeclined, so the caller shows no generic error of its own) and fn's unsent data stays with the caller.
+  // If the person agreed and the database still answers consent_required, it is reported (health_consent,
+  // still_refused) and fn's own result or error goes back unflagged, so the caller shows its normal failure.
   // opts: auto (not from a tap), quiet (no toast; the caller explains), before() (keep the unsent data before the
   // sheet opens).
   function consentRetry(fn, opts) {
     opts = opts || {};
-    var asked = false;
+    var asked = false, agreed = false;
     if (!user) return Promise.resolve().then(fn);
     function ask() {
       asked = true;
       if (opts.before) opts.before();
-      return healthConsent(opts.auto ? { auto: true } : { again: true });
+      return healthConsent(opts.auto ? { auto: true } : { again: true }).then(function (ok) { if (ok) agreed = true; return ok; });
     }
     function no(r, e) {
       if (!opts.quiet) toast(HC_DECLINED);
       throw declined((r && r.error) || e);
     }
     function again(r, e) {
-      if (asked) return no(r, e);                        // asked already and the database still says no
+      if (asked && agreed) {                             // they agreed, and the database still says no: a failure, not a "Not now"
+        if (window.BMReport) { try { window.BMReport("health_consent", { stage: "still_refused" }); } catch (x) {} }
+        if (r) return r;
+        throw e;
+      }
+      if (asked) return no(r, e);                        // asked already and they said "Not now"
       if (user) hcFor(user.id).state = null;
       return ask().then(function (ok) { return ok ? Promise.resolve().then(fn) : no(r, e); });
     }

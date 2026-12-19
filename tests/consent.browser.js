@@ -291,6 +291,53 @@ async function tdeeResult(p, m) {
       "fake-supabase: the same rule (retry passes, new result refused, unchanged goal passes, new goal value refused, PATCH refused: " + [f1, f2, f3, f4, f5].map((x) => x.status).join(", ") + ")");
   }
 
+  console.log("11. Agreed but still refused: reported, not treated as Not now; a failed consent write is reported");
+  {
+    const m = await member(b, { consent: false, seed: noProfile, fail: { "health_consents:POST": 1 } }); const p = m.page;
+    const got = [];
+    await m.ctx.route("**/api/monitor/report", (route) => {
+      let body = null; try { body = JSON.parse(route.request().postData() || "null"); } catch (e) {}
+      got.push(body); return route.fulfill({ status: 204, body: "" });
+    });
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(2000);
+    const refused = { error: { code: "P0001", message: "consent_required", hint: "consent_required", details: null } };
+    await p.evaluate((r) => { window.__cr = BMAuth.consentRetry(() => Promise.resolve(r)).then((v) => ({ v }), (e) => ({ declined: e.consentDeclined, msg: e.message })); }, refused);
+    await sleep(900);
+    await p.click(SHEET + " [data-hc=agree]"); await sleep(1000);
+    const rec = got.filter((x) => x && x.message === "health_consent" && x.detail && x.detail.stage === "record");
+    ok(rec.length === 1 && rec[0].detail.status === 503 && await p.locator(SHEET).count() === 1,
+      "the consent write failing is reported once (health_consent, stage record, status 503) and the sheet stays open (" + JSON.stringify(rec) + ")");
+    await p.click(SHEET + " [data-hc=agree]"); await sleep(1500);
+    const cr = await p.evaluate(() => window.__cr);
+    // (monitor.js sends one beacon per name and page, so each case below runs on a fresh page load)
+    ok(m.db.health_consents.length === 1 && cr.v && cr.v.error && cr.v.error.message === "consent_required" && cr.declined === undefined,
+      "agreed, and the database still says consent_required: fn's own result comes back, not flagged consentDeclined (" + JSON.stringify(cr) + ")");
+    ok(!(await toastText(p)).includes(DECLINED), "no 'needs your OK' line after agreeing");
+    await p.evaluate(() => BMAuth.withdrawHealthConsent()); await sleep(300);
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(2000);
+    await p.evaluate((r) => { window.__cr = BMAuth.consentRetry(() => Promise.resolve(r)).then((v) => ({ v }), (e) => ({ declined: e.consentDeclined, msg: e.message })); }, refused);
+    await sleep(900); await p.click(SHEET + " [data-hc=agree]"); await sleep(1500);
+    const crb = await p.evaluate(() => window.__cr);
+    const still = got.filter((x) => x && x.message === "health_consent" && x.detail && x.detail.stage === "still_refused");
+    ok(still.length === 1 && crb.v && crb.declined === undefined, "and it is reported (health_consent, stage still_refused) (" + still.length + ", " + JSON.stringify(crb) + ")");
+    // a thrown consent error after agreeing: rethrown as it was, unflagged
+    await p.evaluate(() => BMAuth.withdrawHealthConsent()); await sleep(300);
+    await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(2000);
+    await p.evaluate(() => { window.__cr2 = BMAuth.consentRetry(() => Promise.reject(Object.assign(new Error("consent_required"), { code: "P0001", hint: "consent_required" }))).then((v) => ({ v }), (e) => ({ declined: e.consentDeclined, msg: e.message })); });
+    await sleep(900); await p.click(SHEET + " [data-hc=agree]"); await sleep(1500);
+    const cr2 = await p.evaluate(() => window.__cr2);
+    ok(cr2.msg === "consent_required" && cr2.declined === undefined && got.filter((x) => x && x.detail && x.detail.stage === "still_refused").length === 2,
+      "a thrown consent_required after agreeing is rethrown unflagged and reported (" + JSON.stringify(cr2) + ")");
+    // Not now still flags it
+    await p.evaluate(() => { BMAuth.withdrawHealthConsent(); });
+    await sleep(500);
+    await p.evaluate(() => { window.__cr3 = BMAuth.consentRetry(() => Promise.resolve("ran")).then((v) => ({ v }), (e) => ({ declined: e.consentDeclined })); });
+    await sleep(900); await p.click(SHEET + " [data-hc=later]"); await sleep(600);
+    ok((await p.evaluate(() => window.__cr3)).declined === true, "Not now: still flagged consentDeclined");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
