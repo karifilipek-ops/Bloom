@@ -405,6 +405,8 @@ function contrast(fg, bg) {
   {
     const m = await open(b, { sample: false }); const p = m.page;
     const checkins = async () => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, -1])[1];
+    // Progress renders after the view switch; wait (up to 5 s) for the count to reach the expected value, then read it
+    const checkinsWhen = async (want) => { await p.waitForSelector(".mb-pcounts"); for (let i = 0; i < 25 && await checkins() !== want; i++) await sleep(200); return checkins(); };
     await p.click(".mb-addbtn"); await sleep(600);
     await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
     await p.click(".mb-hbform button[type=submit]");
@@ -417,12 +419,12 @@ function contrast(fg, bg) {
     ok(e1 && e1.value === 1 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "true", "tick: saved done and shown done");
     await tapIn(p, p.locator(".mb-hbundo button")); await settle(m, 500);
     ok(e1 && e1.value === 0 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo: back to not done in the database and on screen");
-    await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(900);
-    const c0 = await checkins();
+    await p.click(".mb-hbseg a[data-nav=progress]");
+    const c0 = await checkinsWhen(0);
     await p.click(".mb-hbseg a[data-nav=today]").catch(() => p.goto(m.BASE + "/habits/")); await p.waitForSelector(".mb-hbday"); await sleep(400);
     await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
-    await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(900);
-    const c1 = await checkins();
+    await p.click(".mb-hbseg a[data-nav=progress]");
+    const c1 = await checkinsWhen(1);
     ok(c0 === 0 && c1 === 1, "Progress counts the check-in: " + c0 + " after Undo, " + c1 + " after ticking again");
     noErrors(m, "member smoke (and no unmodelled RPCs)");
     await m.ctx.close();
