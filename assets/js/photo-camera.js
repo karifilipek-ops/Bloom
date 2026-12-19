@@ -276,8 +276,8 @@
     }
     if (st.count) ov += '<div class="cam-count"><span class="cam-n" aria-live="assertive">' + st.count + '</span><button type="button" class="cam-cancel" data-a="cancel">Cancel</button></div>';
     if (st.review) ov += '<img class="cam-shot" src="' + esc(st.review.url) + '" alt="The photo you just took">';
-    if (st.msg) ov += '<div class="cam-msg" role="alert"><p>' + esc(msgs[st.msg]) + '</p><div class="cam-msgb">' + (st.msg === "error" ? '<button type="button" class="cam-btn" data-a="retry">Try again</button>' : "") + '<button type="button" class="cam-btn" data-a="upload">Upload photos</button></div></div>';
-    if (st.ask) ov += '<div class="cam-msg" role="alert"><p>Discard ' + st.shots.length + (st.shots.length === 1 ? " photo" : " photos") + ' you haven’t saved?</p><div class="cam-msgb"><button type="button" class="cam-btn" data-a="keep">Keep</button><button type="button" class="cam-btn ghost" data-a="discard">Discard</button></div></div>';
+    if (st.msg) ov += '<div class="cam-msg"><p role="alert">' + esc(msgs[st.msg]) + '</p><div class="cam-msgb">' + (st.msg === "error" ? '<button type="button" class="cam-btn" data-a="retry">Try again</button>' : "") + '<button type="button" class="cam-btn" data-a="upload">Upload photos</button></div></div>';
+    if (st.ask) ov += '<div class="cam-msg"><p role="alert">Discard ' + st.shots.length + (st.shots.length === 1 ? " photo" : " photos") + ' you haven’t saved?</p><div class="cam-msgb"><button type="button" class="cam-btn" data-a="keep">Keep</button><button type="button" class="cam-btn ghost" data-a="discard">Discard</button></div></div>';
     var rest = "";
     if (st.sil && silTxt) rest += '<p class="cam-note" role="status">' + esc(silTxt) + "</p>";
     if (st.moving) rest += '<p class="cam-note">Drag the Eyes and Knees lines into place. <button type="button" class="cam-link" data-a="g-reset">Reset</button> <button type="button" class="cam-link" data-a="g-done">Done</button></p>';
