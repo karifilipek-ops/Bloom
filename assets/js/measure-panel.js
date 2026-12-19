@@ -133,12 +133,13 @@
     var sided = field(kind) && field(kind).sided;
     return S.rows.filter(function (r) { return r.kind === kind && r.measured_on === date && (!sided || (r.side || null) === (side || null)); })[0] || null;
   }
+  // a value and its unit never break apart (\u00a0, a no-break space)
   function lastText(f) {
     var same = onDate(f.kind, S.date, f.sided ? S.pref.side : null);
-    if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + " " + S.pref.unit + ". Saving replaces it.";
+    if (same && B.sameWay(same, f.kind, S.pref.side)) return "Saved for this date: " + B.fmt(shown(same)) + "\u00a0" + S.pref.unit + ". Saving replaces it.";
     if (same) return "This date already has a " + f.label.toLowerCase() + " reading taken " + (B.wayLabel(same) || "another way") + ". Saving replaces it.";
     var l = last(f.kind);
-    return l ? "Last: " + B.fmt(shown(l)) + " " + S.pref.unit + " · " + day(l.measured_on) : "No reading yet";
+    return l ? "Last: " + B.fmt(shown(l)) + "\u00a0" + S.pref.unit + " · " + day(l.measured_on) : "No reading yet";
   }
   function refreshLast() {
     S.pref.fields.forEach(function (k) { var el = dlg.querySelector('[data-last="' + k + '"]'); if (el) el.textContent = lastText(field(k)); });

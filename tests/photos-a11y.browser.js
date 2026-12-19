@@ -33,15 +33,11 @@ const KNOWN_AXE = [{ rule: "target-size", related: ".ms-log .ms-save" }];
 const list = (a) => (a.length ? " (" + a.join("; ") + ")" : "");
 
 // the two checks every state gets
-// Controls whose 48px change waits on a screenshots-first approval (A3c: the photo and measurement controls; A11c:
-// the consent sheet's links). On this tree they are still their old size: each one under 48px prints a NOTE, and every
-// other control must be 48x48. An entry no tested control ever measures under 48px is stale and fails (end of run), so
-// the list goes when the approved change lands.
+// Controls whose 48px change waits on a screenshots-first approval (A11c: the consent sheet's links; the A3c photo and
+// measurement controls are 48px on this branch). On this tree they are still their old size: each one under 48px
+// prints a NOTE, and every other control must be 48x48. An entry no tested control ever measures under 48px is stale
+// and fails (end of run), so the list goes when the approved change lands.
 const PENDING_48 = [
-  ...[".pp-foot a", ".pp-seg button", ".pp-more", ".pp-scrub input", ".pp-div", ".pp-sl input",
-    ".cam-b.sm", ".cam-pill", ".cam-hd", ".cam-link", ".pp-retry",
-    ".ms-back", ".ms-link", ".ms-sheet .pf-x", ".ms-f input", ".ms-f select", ".ms-seg button", ".ms-inwrap input", ".ms-q",
-    ".ms-radio", ".ms-editform input"].map((sel) => ({ sel, tag: "A3c" })),
   { sel: ".pp-consent .ms-note a", tag: "A11c" },
 ];
 const pendingSeen = new Map();          // selector -> { under, total } across every state and width
@@ -211,6 +207,99 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await noSideScroll(p, "measurements sheet");
     await p.click('[data-act="history"]'); await sleep(300); await p.click('[data-act="detail"][data-k="waist"]'); await sleep(300);
     await noSideScroll(p, "measurements sheet, detail");
+    await ctx.close(); }
+
+  // A3c: the 48px change keeps the layout. (1) The footer links' hit area grows, their line doesn't: p.pp-foot is as
+  // tall as with plain inline links (measured at runtime with the link rule overridden), and points 1px inside each
+  // edge of a 48x48 box (at least the link's width) centred on each link hit that link. (2) A value and its unit in the
+  // measurements log never break apart. (3) The camera preview keeps its size at 1280x900 (the 44px controls' layout,
+  // measured on ae7b2cb).
+  // the controls whose area (a 4px grid of points over the whole box, 1px in from its edges) any of the given link hit
+  // boxes covers: elementFromPoint returns one of those links (not the control itself) somewhere in it
+  const coveredBy = (linkSel, ctlSel) => {
+    const links = [...document.querySelectorAll(linkSel)], out = [];
+    for (const c of document.querySelectorAll(ctlSel)) {
+      const q0 = c.getBoundingClientRect(); if (!q0.width || !q0.height) continue;
+      c.scrollIntoView({ block: "center" }); const q = c.getBoundingClientRect(); let hit = null;
+      for (let y = q.top + 1; y <= q.bottom - 1 && !hit; y += Math.min(4, Math.max(1, q.height - 2))) for (let x = q.left + 1; x <= q.right - 1 && !hit; x += 4) {
+        if (y < 0 || y >= innerHeight || x < 0 || x >= innerWidth) continue;
+        const e = document.elementFromPoint(x, y), a = links.find((l) => l !== c && (e === l || l.contains(e)));
+        if (a && !c.contains(a)) hit = a.textContent.trim() + " at " + Math.round(x) + "," + Math.round(y);
+      }
+      if (hit) out.push((c.textContent || c.tagName).trim().slice(0, 24) + " (" + hit + ")");
+    }
+    return out;
+  };
+  console.log("A3c: layout kept");
+  for (const vw of [360, 390, 1280]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[vw] }));
+    const r = await p.evaluate(() => {
+      const foot = document.querySelector("p.pp-foot"), links = [...foot.querySelectorAll("a")];
+      const now = { h: foot.getBoundingClientRect().height, lh: getComputedStyle(foot).lineHeight };
+      const s = document.createElement("style");
+      s.textContent = ".pp-foot a { display: inline !important; position: static !important; min-height: 0 !important; white-space: normal !important; } .pp-foot a::before { content: none !important; }";
+      document.head.appendChild(s);
+      const plain = { h: foot.getBoundingClientRect().height, lh: getComputedStyle(foot).lineHeight };
+      s.remove();
+      const hits = links.map((a) => {
+        a.scrollIntoView({ block: "center" });
+        const rc = a.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2, w = Math.max(48, rc.width);
+        const box = { l: cx - w / 2, r: cx + w / 2, t: cy - 24, b: cy + 24 };
+        const miss = [["left", box.l + 1, cy], ["right", box.r - 1, cy], ["top", cx, box.t + 1], ["bottom", cx, box.b - 1]].filter(([, x, y]) => { const e = document.elementFromPoint(x, y); return !(e && (e === a || a.contains(e))); }).map((x) => x[0]);
+        return a.textContent + (miss.length ? " misses " + miss.join("/") : "");
+      });
+      return { now, plain, hits };
+    });
+    ok(Math.abs(r.now.h - r.plain.h) < 0.5 && r.now.lh === r.plain.lh, "A3c footer @" + vw + ": p.pp-foot keeps its height and line height with 48px link targets (" + r.now.h.toFixed(1) + "px / " + r.now.lh + "; plain links " + r.plain.h.toFixed(1) + "px / " + r.plain.lh + ")");
+    ok(r.hits.length === 2 && r.hits.every((x) => !/misses/.test(x)), "A3c footer @" + vw + ": each link takes taps 1px inside every edge of a 48x48 box around it (" + r.hits.join("; ") + ")");
+    const cov = await p.evaluate(coveredBy, ["p.pp-foot a", "#photos button, #photos a[href], #photos input, #photos label, .site-footer a[href]"]);
+    ok(!cov.length, "A3c footer @" + vw + ": no footer link's 48px box covers a neighbouring control (the other link included)" + list(cov));
+    await ctx.close();
+  }
+  // 320x568 with WCAG 1.4.12 text spacing, and with the footer at 125%: the links wrap instead of running off screen
+  for (const [label, css] of [["WCAG 1.4.12 text spacing", "* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }"], ["the footer at 125%", "p.pp-foot { font-size: 125% !important; }"]]) {
+    const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: { width: 320, height: 568 } }));
+    await p.addStyleTag({ content: css }); await sleep(200);
+    const r = await p.evaluate(() => {
+      const foot = document.querySelector("p.pp-foot"), fr = foot.getBoundingClientRect();
+      const bad = [...foot.querySelectorAll("a")].map((a) => { const q = a.getBoundingClientRect(); return { t: a.textContent, l: q.left, r: q.right, frags: a.getClientRects().length }; })
+        .filter((x) => x.l < 0 || x.r > innerWidth || x.l < fr.left - 0.5 || x.r > fr.right + 0.5 || x.frags !== 1).map((x) => x.t + " " + Math.round(x.l) + "-" + Math.round(x.r));
+      return { bad, w: innerWidth, sw: document.documentElement.scrollWidth };
+    });
+    ok(!r.bad.length && r.sw <= r.w, "A3c footer @320 with " + label + ": every link is whole and inside the screen and the paragraph, nothing clipped (scrollWidth " + r.sw + ")" + list(r.bad));
+    await ctx.close();
+  }
+  for (const vw of [360, 390]) {
+    const { ctx, p } = await H.open(b, { ms: MS, viewport: VIEWS[vw] });
+    await p.evaluate(() => localStorage.setItem("bm.measure.v1", JSON.stringify({ intro: true })));
+    await p.goto(H.BASE + "/profile/?open=measurements"); await sleep(2600);
+    const r = await p.evaluate(() => [...document.querySelectorAll("dialog[open] .ms-last")].map((e) => {
+      const n = e.firstChild, t = n ? n.textContent : "", m = /(\d+(?:\.\d+)?)(\s)(in|cm)\b/.exec(t);
+      if (!m) return { t, skip: true };
+      const at = (i, j) => { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, j); return g.getClientRects()[0].top; };
+      const v = at(m.index, m.index + m[1].length), u = at(m.index + m[1].length + 1, m.index + m[0].length);
+      return { t, same: Math.abs(v - u) < 1 };
+    }));
+    const vals = r.filter((x) => !x.skip);
+    ok(vals.length > 0 && vals.every((x) => x.same), "A3c measurements log @" + vw + ": each value and its unit sit on one line (" + vals.map((x) => JSON.stringify(x.t) + (x.same ? "" : " BREAKS")).join("; ") + ")");
+    await ctx.close();
+  }
+  { const { ctx, p } = await H.open(b, Object.assign({}, PHOTOS, { viewport: VIEWS[1280] }));
+    const box = () => p.evaluate(() => { const r = document.querySelector(".cam-stage").getBoundingClientRect(); return { w: r.width, h: r.height }; });
+    const same = (got, w, h, label) => ok(Math.abs(got.w - w) < 0.5 && Math.abs(got.h - h) < 0.5, "A3c camera @1280: the preview keeps its size, " + label + " (" + got.w.toFixed(1) + "x" + got.h.toFixed(1) + ", on ae7b2cb " + w + "x" + h + ")");
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
+    await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
+    same(await box(), 540, 720, "running");
+    await p.click('[data-a="guides"]'); await sleep(200);
+    same(await box(), 499.5, 666, "guides menu open");
+    await p.click('[data-a="g-move"]'); await sleep(300);
+    same(await box(), 498, 664, "moving the lines");
+    await p.click('[data-a="g-done"]'); await sleep(200);
+    while (!/Timer off/.test(await H.text(p, '[data-a="timer"]'))) await p.click('[data-a="timer"]');
+    await p.click('[data-a="shutter"]'); await until(() => p.isVisible(".cam-shot"), 5000);
+    same(await box(), 574.5, 766, "review");
+    await p.click('[data-a="use"]'); await sleep(500);
+    same(await box(), 435, 580, "with a kept photo");
     await ctx.close(); }
 
   await b.close();
