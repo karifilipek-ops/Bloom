@@ -1,10 +1,11 @@
 // Weight tracker (W2): logging and editing weigh-ins on a page left open. Midnight rollover, typed values that
 // survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the first-load
-// failure card, the local form's unit toggle and the past-rows form.
+// failure card, the local form's unit toggle and the past-rows form; the sheet across midnight, the plausibility
+// prompt, decimal commas, the per-unit range words and the edit-date hint.
 // Synthetic data on the in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/weight.browser.js
 const { chromium } = require("playwright");
-const { member, day, BASE } = require("./members-harness");
+const { member, day, SEEDS, BASE } = require("./members-harness");
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 // a block that throws (a timeout, a missing element) counts as one failure and the run goes on
@@ -199,6 +200,8 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(/Couldn.t load your weigh-ins\. Check your connection and try again\./.test(txt) && !/Couldn.t save/.test(txt), "load failure: 'Couldn't load your weigh-ins…', not the save words");
     const btn = p.locator("#tracker .mb-btn[data-act=reload]");
     ok(await btn.count() === 1 && (await btn.textContent()).trim() === "Try again", "load failure: a Try again button");
+    const look = await btn.evaluate((x) => ({ shell: document.documentElement.classList.contains("mb-on"), bg: getComputedStyle(x).backgroundColor, card: getComputedStyle(x.closest(".mb-card")).backgroundColor }));
+    ok(look.shell && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.bg) && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.card), "load failure: drawn in the Weight tab's frame, a filled button on a card (" + JSON.stringify(look) + ")");
     await btn.click(); await sleep(2400);
     ok(await p.locator("#mb-wchart").count() === 1 && /logged today/.test(await p.textContent("#tracker")), "Try again: the Weight tab renders with the data");
     ok(!m.errors.length, "load failure: no page errors " + m.errors.join("; "));
@@ -214,6 +217,9 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.click("[data-unit=kg]"); await sleep(300);
     const s = await state(p);
     ok(s.w === "182.4" && s.note === "after run" && s.d === day(1) && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true", "182.4 typed, tap kg: the unit changes, the number, note and date stay (" + JSON.stringify(s) + ")");
+    await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+    // 182.4 kg against a 184.2 lb weigh-in reads like a unit mix-up: asked once, the second tap saves it as typed
+    ok(/Did you mean 182\.4 lb\?/.test(await p.textContent("form[data-form=log] .pf-err")), "182.4 kg against 184.2 lb: 'Did you mean 182.4 lb?' first");
     await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
     const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
     ok(l.some((e) => e.date === day(1) && e.weight === 182.4 && e.unit === "kg"), "saved as typed: 182.4 kg on " + day(1));
@@ -233,6 +239,242 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const toast = (await p.textContent(".bm-toast")).trim();
     ok(toast === "2 weigh-ins saved.", "past rows fixed: the toast gives the number saved ('" + toast + "')");
     ok(!m.errors.length, "local forms: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  // ---------- builder B: the sheet across midnight, plausibility, decimal commas, ranges, the edit-date hint ----------
+  const SH = "dialog.mb-sheet[open]";
+  const posts = (m) => m.log.filter((x) => x.m === "POST" && x.path === "/rest/v1/weight_log");
+  const postBody = (m, i) => { const x = posts(m)[i == null ? posts(m).length - 1 : i]; try { const d = JSON.parse(x.body); return Array.isArray(d) ? d[0] : d; } catch (e) { return null; } };
+  const sheetErr = async (p) => ((await p.locator(SH + " .mb-err:not([hidden])").count()) ? (await p.textContent(SH + " .mb-err")).trim() : "");
+  const typeW = async (p, sel, s) => { await p.fill(sel, ""); await p.locator(sel).pressSequentially(s); };
+  const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("bm.weighins") || "[]"));
+  const flat = (lb) => () => { const w = []; for (let k = 20; k >= 1; k--) w.push({ id: "f" + k, user_id: "U", logged_on: day(k), weight: lb, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
+    const s = SEEDS.empty(); s.weight_log = w; return s; };
+  const openFirst = async (p) => { await p.click(".mb-logfirst[data-act=sheet]"); await p.waitForSelector(SH + " form"); await sleep(450); };
+
+  console.log("6. The weigh-in sheet across midnight");
+  await step(async () => {
+    // a new weigh-in: the sheet opened at 23:58, saved after midnight with the date untouched -> the new day
+    const m = await member(b, { seed: "notToday", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    const before = JSON.stringify(rowsFor(m.db, day(1)));
+    await openFirst(p);
+    ok((await p.inputValue(SH + " input[name=date]")) === YESTERDAY, "sheet opened at 23:58 on " + YESTERDAY);
+    await crossMidnight(m);
+    await p.locator(SH + " input[name=date]").focus();
+    ok((await p.getAttribute(SH + " input[name=date]", "max")) === TOMORROW, "after midnight, focusing the date resets its latest day to the new today (" + TOMORROW + ")");
+    await typeW(p, SH + " input[name=w]", "204.6"); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    const t = rowsFor(m.db, TOMORROW), y = rowsFor(m.db, YESTERDAY);
+    ok(t.length === 1 && +t[0].weight === 204.6 && !y.length, "submitted after midnight: saved under the new day " + TOMORROW + " (" + JSON.stringify(posts(m).map((x) => JSON.parse(x.body)).flat().map((r) => r.logged_on)) + ")");
+    ok(JSON.stringify(rowsFor(m.db, day(1))) === before, "the day before is unchanged");
+    ok(!m.errors.length, "sheet across midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a date picked on purpose keeps its day, and an edit-mode sheet keeps its day (yesterday's row is replaced, not moved)
+    const m = await member(b, { seed: "notToday", tokenTtl: TTL, reduced: true }); const p = m.page;
+    await m.clock(lateTonight());
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    await p.click(".mb-btn[data-act=sheet]"); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", YESTERDAY);        // picked (the same day, but on purpose)
+    await crossMidnight(m);
+    await typeW(p, SH + " input[name=w]", "204.2"); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    ok(rowsFor(m.db, YESTERDAY).length === 1 && +rowsFor(m.db, YESTERDAY)[0].weight === 204.2 && !rowsFor(m.db, TOMORROW).length, "a date picked before midnight keeps its day after it");
+    const d1 = day(1), want = +(+rowsFor(m.db, d1)[0].weight + 0.4).toFixed(1);
+    await p.locator(`.mb-pen[data-date="${d1}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await crossMidnight(m);
+    await typeW(p, SH + " input[name=w]", want.toFixed(1)); await p.click(SH + " button[type=submit]"); await sleep(1400);
+    ok(rowsFor(m.db, d1).length === 1 && +rowsFor(m.db, d1)[0].weight === want && !rowsFor(m.db, TOMORROW).filter((r) => +r.weight === want).length, "an edit-mode sheet keeps its date across midnight (" + d1 + ")");
+    ok(!m.errors.length, "picked date and edit across midnight: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("7. Plausibility: far from the trend, or a likely lb/kg mix-up, asks first");
+  await step(async () => {
+    const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    const e1 = await sheetErr(p);
+    ok(/^That.s 20\.0 lb above your trend \(200\.0 lb\)\. Save anyway\?$/.test(e1), "220 lb on a flat 200 lb trend: '" + e1 + "'");
+    ok((await p.getAttribute(SH + " .mb-err", "role")) === "alert" && (await p.textContent(SH + " button[type=submit]")).trim() === "Save anyway" && !posts(m).length, "the prompt is an alert, the button says 'Save anyway', nothing was sent");
+    await typeW(p, SH + " input[name=w]", "221");
+    ok(!(await sheetErr(p)) && (await p.textContent(SH + " button[type=submit]")).trim() === "Save weigh-in", "changing the value clears the prompt");
+    await typeW(p, SH + " input[name=w]", "220"); await p.click(SH + " button[type=submit]"); await sleep(400);
+    ok(!posts(m).length && /Save anyway/.test(await p.textContent(SH + " button[type=submit]")), "220 again: asked again, still nothing sent");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 220 && postBody(m).unit === "lb", "the second tap sends 220 lb (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "plausibility (sheet, jump): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a unit mix-up: 90.7 typed in lb against a 200 lb (90.7 kg) trend
+    const m = await member(b, { seed: flat(200), reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    await typeW(p, SH + " input[name=w]", "90.7"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    const e2 = await sheetErr(p), ub = p.locator(SH + " .mb-useu:not([hidden]) button");
+    ok(e2 === "Did you mean 90.7 kg?" && await ub.count() === 1 && (await ub.textContent()).trim() === "Use kg" && !posts(m).length, "90.7 lb: 'Did you mean 90.7 kg?' with a 'Use kg' button, nothing sent ('" + e2 + "')");
+    await ub.click(); await sleep(200);
+    ok((await p.inputValue(SH + " input[name=w]")) === "90.7" && (await p.textContent(SH + " .mb-u")).trim() === "kg" && (await p.getAttribute(SH + " [data-u=kg]", "aria-pressed")) === "true" && !(await sheetErr(p)), "Use kg: the unit label is kg, the number stays 90.7, the prompt is gone");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && +postBody(m).weight === 90.7 && postBody(m).unit === "kg", "saving after Use kg sends 90.7 kg (" + JSON.stringify(postBody(m)) + ")");
+    ok(!m.errors.length, "plausibility (sheet): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // the same in the local log form (signed out): localStorage instead of a POST
+    const local = []; for (let k = 15; k >= 1; k--) local.push(lw(k, 200));
+    const m = await member(b, { signedIn: false, local, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+    await openLocalLog(p);
+    const err = async () => ((await p.locator("form[data-form=log] .pf-err:not([hidden])").count()) ? (await p.textContent("form[data-form=log] .pf-err")).trim() : "");
+    const btn = "form[data-form=log] button[type=submit]";
+    await typeW(p, "#wt-weight", "220"); await p.click(btn); await sleep(400);
+    ok(/^That.s 20\.0 lb above your trend \(200\.0 lb\)\. Save anyway\?$/.test(await err()) && (await p.textContent(btn)).trim() === "Save anyway" && !(await stored(p)).some((e) => e.date === day(0)), "local form, 220 lb: the prompt, 'Save anyway', nothing stored ('" + (await err()) + "')");
+    await p.click(btn); await sleep(500);
+    ok((await stored(p)).some((e) => e.date === day(0) && e.weight === 220 && e.unit === "lb"), "local form: the second tap stores 220 lb");
+    await openLocalLog(p);
+    await p.fill("#wt-date", day(0));
+    await typeW(p, "#wt-weight", "90.7"); await p.click(btn); await sleep(400);
+    const ub = p.locator("form[data-form=log] .wt-useu:not([hidden]) button");
+    ok((await err()) === "Did you mean 90.7 kg?" && await ub.count() === 1 && (await ub.textContent()).trim() === "Use kg", "local form, 90.7 lb: 'Did you mean 90.7 kg?' with 'Use kg' ('" + (await err()) + "')");
+    await typeW(p, "#wt-notetext", "new scale");
+    await ub.click(); await sleep(300);
+    ok((await p.inputValue("#wt-weight")) === "90.7" && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true" && (await p.inputValue("#wt-notetext")) === "new scale" && !(await err()), "Use kg: kg selected, 90.7 and the note stay, the prompt is gone");
+    await p.click(btn); await sleep(500);
+    const t = (await stored(p)).find((e) => e.date === day(0));
+    ok(t && t.weight === 90.7 && t.unit === "kg", "local form: saved as 90.7 kg (" + JSON.stringify(t) + ")");
+    // the import preview flags a row far from the trend
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.click("[data-unit=lb]"); await sleep(300);
+    await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+    await p.fill("#wt-paste", day(30) + ", 300\n" + day(31) + ", 200.4"); await p.click("[data-act=parse]"); await sleep(400);
+    const cells = await p.$$eval(".wt-preview .wt-table tr", (rs) => rs.map((r) => r.textContent));
+    ok(cells.length === 2 && cells.filter((c) => /check/.test(c)).length === 1 && cells.some((c) => /300\.0 lb/.test(c) && /check/.test(c)), "import preview: the 300 lb row is marked 'check', the 200.4 lb row isn't (" + JSON.stringify(cells) + ")");
+    ok(!m.errors.length, "plausibility (local): no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  for (const locale of [null, "de-DE"]) {
+    const tag = locale ? " (locale de-DE)" : " (default locale)";
+    console.log("8. Decimal comma" + tag);
+    await step(async () => {
+      const m = await member(b, Object.assign({ seed: "empty", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p);
+      await p.locator(SH + " input[name=w]").fill(""); await p.locator(SH + " input[name=w]").pressSequentially("80,5");
+      ok((await p.inputValue(SH + " input[name=w]")) === "80,5", "sheet: '80,5' stays as typed" + tag);
+      await p.click(SH + " button[type=submit]"); await sleep(1300);
+      ok(posts(m).length === 1 && postBody(m).weight === 80.5, "sheet, first weigh-in '80,5': POST weight 80.5" + tag + " (" + JSON.stringify(postBody(m)) + ")");
+      await m.ctx.close();
+    });
+    await step(async () => {
+      // '805' on an empty log is a valid first weigh-in and is sent as is: a dropped comma would be saved, so commas must parse
+      const m = await member(b, Object.assign({ seed: "empty", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p);
+      await typeW(p, SH + " input[name=w]", "805"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+      ok(posts(m).length === 1 && postBody(m).weight === 805 && postBody(m).unit === "lb", "empty log, '805' lb: POST 805 with no prompt" + tag);
+      await m.ctx.close();
+    });
+    await step(async () => {
+      // the local log form and past rows (one kg weigh-in on this device, so 80,5 kg is near it and no prompt applies)
+      const m = await member(b, Object.assign({ signedIn: false, local: [{ date: day(3), weight: 80.2, unit: "kg", note: "", tags: [], edited: new Date().toISOString() }], reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
+      await openLocalLog(p);
+      await typeW(p, "#wt-weight", "80,5"); await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
+      const t = (await stored(p)).find((e) => e.date === day(0));
+      ok(t && t.weight === 80.5 && t.unit === "kg", "local form '80,5': stored 80.5" + tag + " (" + JSON.stringify(t) + ")");
+      await p.evaluate(() => { const d = document.querySelector("details.wt-past"); if (d) d.open = true; });
+      const row = p.locator("form[data-form=past] .wt-pastrow").first();
+      await row.locator("input[type=date]").fill(day(5)); await row.locator("input").nth(1).pressSequentially("80,5");
+      await p.click("form[data-form=past] button[type=submit]"); await sleep(500);
+      const r = (await stored(p)).find((e) => e.date === day(5));
+      ok(r && r.weight === 80.5, "past rows '80,5': stored 80.5" + tag + " (" + JSON.stringify(r) + ")");
+      await m.ctx.close();
+    });
+    await step(async () => {
+      const m = await member(b, Object.assign({ seed: "established", reduced: true }, locale ? { locale } : {})); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/?view=goal"); await sleep(2600);
+      await typeW(p, "#wt-target", "75,5"); await typeW(p, "#wt-step", "2,5"); await p.click("form[data-form=goal] button[type=submit]"); await sleep(1200);
+      const pr = m.db.profiles[0];
+      ok(pr.weight_goal === 75.5 && pr.milestone_step === 2.5, "goal target '75,5' and step '2,5': weight_goal 75.5, milestone_step 2.5" + tag + " (" + pr.weight_goal + ", " + pr.milestone_step + ")");
+      ok(!m.errors.length, "decimal comma: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    });
+  }
+
+  console.log("9. The one weight rule in the sheet, and the database's refusals in words");
+  await step(async () => {
+    const m = await member(b, { seed: "empty", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+    await openFirst(p);
+    await typeW(p, SH + " input[name=w]", "1499.96"); await p.click(SH + " button[type=submit]"); await sleep(500);
+    ok((await sheetErr(p)) === "Enter a weight between 44 and 1,499 lb." && (await p.getAttribute(SH + " input[name=w]", "aria-invalid")) === "true" && (await p.getAttribute(SH + " input[name=w]", "aria-describedby")) === "mb-logerr" && !posts(m).length, "1499.96 lb: the lb range words, aria-invalid, described by the message, no POST");
+    await p.click(SH + " [data-u=kg]"); await typeW(p, SH + " input[name=w]", "19,9"); await p.click(SH + " button[type=submit]"); await sleep(400);
+    ok((await sheetErr(p)) === "Enter a weight between 20 and 700 kg." && !posts(m).length, "19,9 kg: the kg range words, no POST");
+    await p.click(SH + " [data-u=lb]"); await typeW(p, SH + " input[name=w]", "44.0"); await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(posts(m).length === 1 && postBody(m).weight === 44 && postBody(m).unit === "lb", "44.0 lb on an empty log: POST 44");
+    await m.ctx.close();
+  });
+  for (const [body, want, label] of [
+    [{ code: "23514", message: "violates check constraint", details: null, hint: null }, "That weight or date can’t be saved. Check it and try again.", "400 23514"],
+    [{ code: "23514", message: "future", details: null, hint: "logged_on_future" }, "That date is in the future. Pick today or earlier.", "400 hint logged_on_future"]]) {
+    await step(async () => {
+      const m = await member(b, { seed: "empty", reduced: true, failNext: { "weight_log:POST": { count: 1, status: 400, body } } }); const p = m.page;
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
+      await openFirst(p); await typeW(p, SH + " input[name=w]", "180"); await p.click(SH + " button[type=submit]"); await sleep(1200);
+      ok((await sheetErr(p)) === want, "forced " + label + ": '" + (await sheetErr(p)) + "'");
+      await m.ctx.close();
+    });
+  }
+
+  console.log("10. Edit mode, another date: the hint, and Delete bound to the entry");
+  await step(async () => {
+    // established: day(4) has no weigh-in (the seed skips it); day(3) and day(5) have one
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    const d3 = day(3), d4 = day(4), d5 = day(5), lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    ok(!rowsFor(m.db, d4).length && rowsFor(m.db, d3).length === 1 && rowsFor(m.db, d5).length === 1, "seed: " + d4 + " empty, " + d3 + " and " + d5 + " logged");
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(200);
+    const foot = (await p.textContent(SH + " .mb-upd")).trim();
+    ok(foot === "This adds a new entry for " + lab(d4) + ". Your " + lab(d3) + " entry stays.", "edit " + d3 + ", pick empty " + d4 + ": '" + foot + "'");
+    ok(!(await p.locator(SH + " [data-act=del]").isVisible()), "Delete entry is hidden for a date with no entry");
+    await p.fill(SH + " input[name=date]", d5); await sleep(200);
+    ok(/This updates your existing entry for/.test(await p.textContent(SH + " .mb-upd")) && await p.locator(SH + " [data-act=del]").isVisible(), "pick " + d5 + " (logged): the update line and Delete are back");
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!rowsFor(m.db, d5).length && rowsFor(m.db, d3).length === 1, "Delete removes " + d5 + "'s entry (the picked date's own), " + d3 + " stays");
+    ok(/Entry deleted/.test(await p.textContent("body")), "and says 'Entry deleted.'");
+    // back on d3: pick an empty date, then the opened date again: Delete deletes the opened entry
+    await sleep(3500);
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(150); await p.fill(SH + " input[name=date]", d3); await sleep(150);
+    ok(await p.locator(SH + " [data-act=del]").isVisible(), "back on the opened date: Delete is shown");
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!rowsFor(m.db, d3).length && !rowsFor(m.db, d4).length, "Delete removes the opened entry " + d3);
+    // edit, pick an empty date and save: a new entry, the opened one stays
+    const d2 = day(2), w2 = rowsFor(m.db, d2)[0].weight;
+    await p.locator(`.mb-pen[data-date="${d2}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.fill(SH + " input[name=date]", d4); await sleep(150);
+    ok(/Save weigh-in/.test(await p.textContent(SH + " button[type=submit]")), "the button says Save weigh-in for the new date");
+    await p.click(SH + " button[type=submit]"); await sleep(1300);
+    ok(rowsFor(m.db, d4).length === 1 && rowsFor(m.db, d2).length === 1 && rowsFor(m.db, d2)[0].weight === w2, "saved a new entry for " + d4 + "; " + d2 + " unchanged");
+    ok(!m.errors.length, "edit-date hint: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // no 'Entry deleted.' for an entry that isn't there (it went away in another tab after the sheet opened)
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
+    const d3 = day(3);
+    await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
+    await p.evaluate((d) => { const S = window.BMWeightStore; S.entries = S.entries.filter((e) => e.date !== d); }, d3);
+    await p.click(SH + " [data-act=del]"); await p.click(SH + " [data-act=del]"); await sleep(1200);
+    ok(!/Entry deleted/.test(await p.textContent("body")) && !m.log.some((x) => x.m === "DELETE"), "a Delete with no entry behind it: no 'Entry deleted.' and no DELETE sent");
     await m.ctx.close();
   });
 

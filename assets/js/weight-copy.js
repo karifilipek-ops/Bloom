@@ -99,6 +99,14 @@ window.BM_WEIGHT_COPY = {
   // the first load of the tracker failed (offline, a server error); a background refresh never shows this
   loadFailed: "Couldn’t load your weigh-ins. Check your connection and try again.",   // W2 (plan wording, A8)
   tryAgain: "Try again",   // W2 (plan wording, A8)
+  // a weigh-in far from the trend, or a likely lb/kg mix-up: asked once, a second tap saves (amounts arrive formatted
+  // with their unit, e.g. "20.0 lb"; up: above the trend, else below)
+  plausJump: function (amt, ref, up) { return "That’s " + amt + (up ? " above" : " below") + " your trend (" + ref + "). Save anyway?"; },   // W2 (plan wording, A8); "below" is the same sentence the other way
+  plausUnit: function (w) { return "Did you mean " + w + "?"; },   // W2 (plan wording, A8)
+  useUnit: function (u) { return "Use " + u; },   // W2 (plan wording, A8)
+  saveAnyway: "Save anyway",   // W2 (plan wording, A8)
+  // the weigh-in sheet in edit mode, another date picked that has no entry yet (days arrive formatted, e.g. "Dec 5")
+  editNewDate: function (newDay, oldDay) { return "This adds a new entry for " + newDay + ". Your " + oldDay + " entry stays."; },   // W2 (plan wording, A8)
   notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
 
   // tags (keys are stored; labels can change freely)
@@ -127,6 +135,7 @@ window.BM_WEIGHT_COPY = {
   importOr: "or paste it here",
   importPreview: "Check before saving",
   importNew: "new",
+  importCheck: "check",   // W2 (plan wording, A8): a row far from the trend, or a likely lb/kg mix-up
   importReplaces: "replaces",
   importUnit: "These weights are in",
   importAmbiguous: "Some dates could be read two ways. Which comes first?",

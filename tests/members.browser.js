@@ -634,7 +634,10 @@ const dbRules = { weight_log: (row, op) => {
     ok(!posts(m).length && /between 44 and 1,499 lb/.test(await sheetErr(p)), "sheet, 43.9 lb: range words, no POST");
     await p.click("dialog.mb-sheet[open] [data-u=kg]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "700.1"); await submitLog(p); await sleep(500);
     ok(!posts(m).length && (await sheetErr(p)) === "Enter a weight between 20 and 700 kg.", "sheet, 700.1 kg: the kg range words, no POST");
-    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(1200);
+    await p.click("dialog.mb-sheet[open] [data-u=lb]"); await p.fill("dialog.mb-sheet[open] input[name=w]", "44.0"); await submitLog(p); await sleep(500);
+    // 44.0 lb is far below this account's trend (about 205 lb): the plausibility prompt asks once, the second tap saves
+    ok(!posts(m).length && /Save anyway/.test(await p.textContent("dialog.mb-sheet[open] button[type=submit]")), "sheet, 44.0 lb against a 205 lb trend: 'Save anyway' first, no POST yet");
+    await submitLog(p); await sleep(1200);
     const row = rowsFor(m.db, today())[0];
     ok(posts(m).length === 1 && row && +row.weight === 44 && row.unit === "lb", "sheet, 44.0 lb: saved as 44 lb (" + JSON.stringify(row && { w: row.weight, u: row.unit }) + ")");
     ok(!m.errors.length, "range checks: no page errors " + m.errors.join("; "));

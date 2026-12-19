@@ -331,7 +331,7 @@ a { color: inherit; }
 .row { display: flex; gap: 8px; }
 .row > * { flex: 1; min-width: 0; }
 
-input[type="number"], input[type="date"], select {
+input[type="number"], input.bm-num, input[type="date"], select {
   width: 100%; font: inherit; font-family: var(--mono); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--text);
   padding: 11px 14px; border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--paper);
   appearance: none; -webkit-appearance: none; -moz-appearance: textfield;

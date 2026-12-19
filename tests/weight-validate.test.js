@@ -106,5 +106,31 @@ console.log("6. auth.js's localRowOk: the same rule, inline where weight-validat
   ok(JSON.stringify(a) === JSON.stringify(c) && JSON.stringify(b) === JSON.stringify(c), "inline, handed-over and BMWeightValidate.rowOk agree on " + rows.length + " rows (" + c.map(Number).join("") + ")");
 }
 
+console.log("7. Every weight and goal input takes a decimal comma: text inputs read with parseWeight (W2)");
+{
+  const read = (f) => fs.readFileSync(path.join(__dirname, "../assets/js/" + f), "utf8");
+  const src = { "members.js": read("members.js"), "weight-tracker.js": read("weight-tracker.js") };
+  Object.keys(src).forEach((f) => ok(!/type="number"/.test(src[f]), f + ": no type=\"number\" input left"));
+  // the weight inputs: the sheet's w, the log form's #wt-weight, past rows, the goal form's target, step and range
+  const WANT = { "members.js": ['name="w"'], "weight-tracker.js": ['id="wt-weight"', 'data-draft="past-w', 'id="wt-lo"', 'id="wt-hi"', 'id="wt-target"', 'id="wt-step"'] };
+  Object.keys(WANT).forEach((f) => WANT[f].forEach((key) => {
+    const tags = (src[f].match(/<input\b[^>]*/g) || []).filter((t) => t.includes(key));
+    const t = tags[0] || "";
+    ok(tags.length === 1 && /type="text"/.test(t) && /inputmode="decimal"/.test(t) && /class="bm-num"/.test(t) && /autocomplete="off"/.test(t) && /spellcheck="false"/.test(t) && !/\s(min|max|step)="/.test(t),
+      f + " " + key + ": type=text, inputmode=decimal, class bm-num, autocomplete off, spellcheck false, no min/max/step");
+  }));
+  // no parseFloat reads a typed value: the only parseFloat left is the chart's stroke width in members.js
+  const pf = Object.keys(src).map((f) => (src[f].match(/parseFloat\([^)]*\)/g) || []).map((x) => f + ": " + x)).flat();
+  ok(pf.length === 1 && pf[0] === "members.js: parseFloat(cs.strokeWidth)", "no parseFloat reads a weight input (" + JSON.stringify(pf) + ")");
+  // the range words on screen are the bounds validWeight checks
+  const win = {}; new Function("window", read("weight-copy.js"))(win);
+  const C = win.BM_WEIGHT_COPY;
+  ok(C.weightRange("lb") === "Enter a weight between 44 and 1,499 lb." && C.weightRange("kg") === "Enter a weight between 20 and 700 kg.", "range words per unit");
+  ok(V.BOUNDS.lb.min === 44 && Math.floor(V.BOUNDS.lb.max) === 1499 && V.BOUNDS.kg.min === 20 && V.BOUNDS.kg.max === 700 && V.validWeight(44, "lb") && !V.validWeight(43.9, "lb") && V.validWeight(1499.9, "lb") && !V.validWeight(1499.96, "lb") && V.validWeight(20, "kg") && V.validWeight(700, "kg") && !V.validWeight(700.1, "kg"),
+    "the range words match validWeight's bounds (44-1,499.9 lb, 20-700 kg)");
+  ok(C.plausJump("20.0 lb", "200.0 lb", true) === "That’s 20.0 lb above your trend (200.0 lb). Save anyway?" && C.plausUnit("90.7 kg") === "Did you mean 90.7 kg?" && C.useUnit("kg") === "Use kg" && C.saveAnyway === "Save anyway",
+    "plausibility words (plan wording)");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

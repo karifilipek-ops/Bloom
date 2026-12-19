@@ -18,7 +18,7 @@
 .wt-logrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wt-f { display: grid; gap: 4px; }
 .wt-f span { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
-.tracker input[type="number"], .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
+.tracker input[type="number"], .tracker input.bm-num, .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
   width: 100%; box-sizing: border-box; min-width: 0; font-family: var(--vt); font-size: 22px; padding: 8px 10px; color: var(--text);
   background: var(--paper, #fff); border: 2px solid var(--text); border-radius: 10px; box-shadow: none; height: auto; }
 .tracker textarea { font-size: 18px; resize: vertical; }
@@ -435,4 +435,4 @@ html body .wt-intro, html body .wt-hero .wt-intro { font-family: var(--f-type); 
 html body .wt-trend .wt-ranges button, html body .wt-ranges button, html body .wt-predtabs button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
 html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
 html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 32px; }
-html body .tracker input[type="number"] { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
+html body .tracker input[type="number"], html body .tracker input.bm-num { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }

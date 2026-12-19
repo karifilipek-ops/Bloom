@@ -74,6 +74,7 @@
       return;
     }
     shownDay = today();                                  // the day this screen was drawn for (midnight rollover)
+    ui.warned = null;                                    // a redraw drops the plausibility prompt (the next Save asks again)
     LAND = S.mode === "local" && !S.entries.length;
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
@@ -262,12 +263,13 @@
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
       '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
       '<div class="wt-unitseg" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
-      '<input type="number" id="wt-weight" inputmode="decimal" step="0.1" min="1" max="1499" value="' +
-      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '" autocomplete="off"></div></div>' +
+      '<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-weight" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '"></div></div>' +
       '<label class="wt-f wt-notes"><span>' + esc(C.notes) + '</span><textarea id="wt-notetext" rows="2" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '">' + esc(note) + "</textarea></label>" +
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
-      '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p></form>' + pastCard() + "</section>";
+      '<button type="submit" class="btn pf-log">' + esc(C.save) + '</button><p class="pf-err" role="alert" hidden></p>' +
+      '<p class="wt-useu" hidden><button type="button" class="pf-link mb-link--btn" data-act="use-unit"></button></p></form>' + pastCard() + "</section>";
   }
 
   var HEART = '<svg class="wt-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.4h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>';
@@ -321,7 +323,7 @@
   // c. past weigh-ins + CSV import
   function pastCard() {
     var rows = "";
-    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" data-draft="past-d' + i + '" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" data-draft="past-w' + i + '" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
+    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" data-draft="past-d' + i + '" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" data-draft="past-w' + i + '" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + '</button></div><p class="pf-err" role="alert" hidden></p></form>' +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
@@ -453,11 +455,11 @@
       }).join("") + "</div>" + (lock ? '<p class="pf-note">' + esc(C.modeLocked(C.calorieGoalNames[S.calorieGoal])) + "</p>" : "");
     var v = function (x) { return x != null ? esc(+x.toFixed(1)) : ""; };
     if (mode === "maintain") {
-      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.rangeLow) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-lo" value="' + v(g.lo != null ? g.lo : trend - 2) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.rangeLow) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-lo" value="' + v(g.lo != null ? g.lo : trend - 2) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.rangeHigh) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-hi" value="' + v(g.hi != null ? g.hi : trend + 2) + '"></label></div>';
     } else {
-      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.1" id="wt-target" value="' + v(g.target) + '"></label>' +
-        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="number" inputmode="decimal" step="0.5" min="0.5" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
+      h += '<div class="wt-logrow"><label class="wt-f"><span>' + esc(C.target) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-target" value="' + v(g.target) + '"></label>' +
+        '<label class="wt-f"><span>' + esc(C.step) + " (" + C.units[unit] + ')</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-step" placeholder="' + esc(C.auto) + '" value="' + v(g.step) + '"></label></div>';
     }
     return h + '<div class="pf-btns"><button type="submit" class="pf-mini pf-primary">' + esc(C.save) + '</button><button type="button" class="pf-mini" data-act="goal-cancel">' + esc(C.cancel) + "</button>" +
       (g.mode ? '<button type="button" class="pf-mini" data-act="goal-clear">' + esc(C.removeGoal) + "</button>" : "") + '</div><p class="pf-err" role="alert" hidden></p></form></section>';
@@ -580,6 +582,17 @@
     if (V.validDate(date) && date > today()) return setErr(form, C.futureDate);
     if (!V.okDate(date, today())) return setErr(form, C.errValidation);
     w = V.round1(w);
+    // far from the trend, or the number reads right in the other unit: ask once; a second tap on the same value saves
+    var key = unit + "|" + w + "|" + date, btn0 = form.querySelector("button[type=submit]"), useu = form.querySelector(".wt-useu");
+    if (ui.warned !== key && M && M.weightRef) {
+      var ref = M.weightRef(S, date), pl = ref ? V.plausible(toKg(w, unit), ref.kg, ref.swing, unit) : null;
+      if (pl) {
+        ui.warned = key; setErr(form, M.plausText(pl, w, unit, ref.kg)); btn0.textContent = C.saveAnyway;
+        if (useu) { var ub = useu.querySelector("button"); useu.hidden = pl.kind !== "unit"; if (pl.kind === "unit") { ub.dataset.useunit = pl.suggestUnit; ub.textContent = C.useUnit(pl.suggestUnit); } }
+        return;
+      }
+    }
+    if (useu) useu.hidden = true;
     var tags = (S.find(date) || {}).tags || [];             // tags from before notes were plain text: kept as they were
     var note = (form.querySelector("#wt-notetext") || {}).value || "";
     var existed = !!S.find(date), hasNote = !!(note.trim() || tags.length);
@@ -591,6 +604,14 @@
       render(); if (av) av.happy();
       A.toast(existed ? C.updated : C.saved);
     }).catch(function (e) { window.BMReport && window.BMReport("weight_save", { stage: "save", status: e && e.status, code: e && e.code }); btn.disabled = false; btn.textContent = C.save; if (av) av.effort(false); setErr(form, failText(e, C.saveFailed)); });
+  }
+  // the plausibility prompt goes away when the value or the date changes (the next Save asks again)
+  function clearWarn() {
+    if (!ui.warned) return;
+    ui.warned = null;
+    var form = root.querySelector("form[data-form=log]"); if (!form) return;
+    setErr(form, ""); form.querySelector("button[type=submit]").textContent = C.save;
+    var u = form.querySelector(".wt-useu"); if (u) u.hidden = true;
   }
   function savePast(form) {
     // every filled row must pass the weight rule and the date bound; one that doesn't stops the save and is named,
@@ -695,6 +716,11 @@
     });
   }
   function importEntries() { return WI.importEntries(ui.imp, today()); }
+  // a preview row worth a second look: far from the trend on its date, or a likely lb/kg mix-up (the sheet's rule)
+  function importCheck(e) {
+    var ref = M && M.weightRef ? M.weightRef(S, e.date) : null;
+    return !!(ref && V.plausible(toKg(e.weight, e.unit), ref.kg, ref.swing, e.unit));
+  }
   function importPreview() {
     if (!ui.imp) return "";
     var got = importEntries(), list = got.list, imp = ui.imp, lock = impLocked() ? " disabled" : "";
@@ -706,7 +732,7 @@
     var h = '<div class="wt-preview">' + '<div class="pf-label wt-lbl" id="wt-implbl">' + esc(C.importUnit) + '</div><div class="seg" role="group" aria-labelledby="wt-implbl"><button type="button" data-impunit="lb" aria-pressed="' + (imp.unit === "lb") + '"' + lock + '>lb</button><button type="button" data-impunit="kg" aria-pressed="' + (imp.unit === "kg") + '"' + lock + ">kg</button></div>";
     if (imp.ambiguous) h += '<div class="pf-label wt-lbl">' + esc(C.importAmbiguous) + '</div><div class="seg" role="group" aria-label="' + esc(C.dateOrder) + '"><button type="button" data-order="md" aria-pressed="' + (imp.order === "md") + '"' + lock + ">" + esc(C.monthFirst) + '</button><button type="button" data-order="dm" aria-pressed="' + (imp.order === "dm") + '"' + lock + ">" + esc(C.dayFirst) + "</button></div>";
     h += '<table class="wt-table"><tbody>' + list.slice(0, 8).map(function (e) {
-      return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + "</td></tr>";
+      return "<tr><td>" + esc(dayLabel(e.date, true)) + "</td><td>" + esc(fmt(e.weight) + " " + e.unit) + "</td><td>" + esc(S.find(e.date) ? C.importReplaces : C.importNew) + (importCheck(e) ? " · " + esc(C.importCheck) : "") + "</td></tr>";
     }).join("") + (list.length > 8 ? '<tr><td colspan="3">… +' + (list.length - 8) + "</td></tr>" : "") + "</tbody></table>";
     h += left;
     if (ui.busy) h += '<p class="pf-note wt-impprog" role="status">' + esc(C.importProgress(ui.busy.saved, ui.busy.total)) + "</p>";
@@ -745,6 +771,10 @@
     var b = e.target.closest && e.target.closest("button"); if (!b || !A) return;
     var act = b.dataset.act;
     if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); render(); restoreDrafts(); return; }
+    if (act === "use-unit" && b.dataset.useunit) {        // "Use kg": the unit label changes, the typed number stays
+      unit = b.dataset.useunit; S.saveSettings({ preferred_unit: unit }).catch(function () {});
+      keepDrafts(); render(); restoreDrafts(); var wu = root.querySelector("#wt-weight"); if (wu) wu.focus(); return;
+    }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
     if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
@@ -865,7 +895,7 @@
   root.addEventListener("change", function (e) {
     if (e.target.id === "wt-date") {                       // picking a date that has an entry: load it for editing
       var d = e.target.value, hint = root.querySelector("#wt-hint");
-      ui.editDate = d;
+      ui.editDate = d; clearWarn();
       if (S.find(d)) render();                             // shows that day's weigh-in, note and tags
       else if (hint) hint.textContent = "";                // a new date: keep whatever was typed
     }
@@ -891,6 +921,7 @@
       rd.readAsText(file);
     }
   });
+  root.addEventListener("input", function (e) { if (e.target.id === "wt-weight") clearWarn(); });
   var lastW = 0;
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
@@ -914,10 +945,11 @@
     var wait = A.uploadingWeighins && A.uploadingWeighins();
     if (wait) wait = wait.catch(function () {});           // a failed Add says so on its own prompt; the page still loads
     // members beta: a signed-in account that isn't in the beta gets the invite-only screen (signed out: the example)
-    var gate = M && uid ? M.memberAllowed(A) : Promise.resolve({ member: true });
+    var gate = M && uid ? M.memberAllowed(A) : Promise.resolve({ member: true }), inBeta = false;
     return gate.then(function (m) {
       if (!same()) throw { stale: true };
       if (!m.member) { M.inviteOnly(root, m.error); throw { stale: true }; }
+      inBeta = !!(M && uid);
       return wait;
     }).then(function () { return S.open(A); }).then(function () {
       if (!same()) throw { stale: true };                // answered after a sign-out or switch: dropped
@@ -926,8 +958,10 @@
       charSpec = null;
     }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) {
       if (e && e.stale) return;
-      // couldn't load: say so, with a way to try again (a quiet refresh never comes here)
-      root.innerHTML = M ? '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">' + esc(C.loadFailed) + '</p><button type="button" class="mb-btn" data-act="reload">' + esc(C.tryAgain) + "</button></div></div>"
+      // couldn't load: say so, with a way to try again (a quiet refresh never comes here). A member gets the Weight
+      // tab's frame (its card and button styles live under the members shell); anyone else the tracker's own box.
+      if (inBeta) M.shell(A, { tab: "weight" });
+      root.innerHTML = inBeta ? '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">' + esc(C.loadFailed) + '</p><button type="button" class="mb-btn" data-act="reload">' + esc(C.tryAgain) + "</button></div></div>"
         : '<div class="pf-box pf-center"><p>' + esc(C.loadFailed) + '</p><p><button type="button" class="btn pf-btn" data-act="reload">' + esc(C.tryAgain) + "</button></p></div>";
     });
   }
