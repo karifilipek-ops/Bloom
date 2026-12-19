@@ -2,7 +2,7 @@
 // survive every automatic redraw (midnight, another tab's save, the quiet background refresh), the first-load
 // failure card, the local form's unit toggle and the past-rows form; the sheet across midnight, the plausibility
 // prompt, decimal commas, the per-unit range words and the edit-date hint. The CSV export's cells and its in-app
-// Copy as text (W4).
+// Copy as text (W4); no weight, note or name outside a ph-no-capture region during the grow or in a sheet (W10).
 // Synthetic data on the in-memory stand-in for the staging database (tests/members-harness.js). Never contacts a real project.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/weight.browser.js
 const { chromium } = require("playwright");
@@ -790,6 +790,58 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(await toastText(p) === "Copied 2 weigh-ins.", "the toast says 'Copied 2 weigh-ins.'");
     ok((await stored(p)).length === 2 && !m.db.weight_log.length, "the weigh-ins stay on this device, nothing uploaded");
     ok(!m.errors.length, "in-app Export them first: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("15. Nothing personal outside a ph-no-capture region (W10): the Profile → Weight grow, the help and log sheets");
+  // every text node outside #tracker that shows a weight (182.4 lb, 80 kg) or the display name, and every filled
+  // field there, that has no ph-no-capture ancestor
+  const exposed = (p) => p.evaluate(() => {
+    const out = [], seen = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const el = n.parentElement, t = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (!el || !t || el.closest("script, style, template, noscript, #tracker")) continue;
+      if (!/\d+(\.\d)? ?(lb|kg)/.test(t) && !/Alex/.test(t)) continue;
+      seen.push(t);
+      if (!el.closest(".ph-no-capture")) out.push(t.slice(0, 40) + " <" + el.tagName.toLowerCase() + "." + [...el.classList].join(".") + ">");
+    }
+    // typed values too (the sheet's weight and note): any filled field outside #tracker
+    document.querySelectorAll("input, textarea").forEach((f) => {
+      if (f.closest("#tracker") || /^(hidden|button|submit|radio|checkbox|date)$/.test(f.type) || !f.value) return;
+      seen.push(f.value);
+      if (!f.closest(".ph-no-capture")) out.push("field " + (f.name || f.id) + "=" + f.value.slice(0, 20));
+    });
+    return { out, seen: seen.length, inGrow: !!document.querySelector(".mb-growlayer .mb-grow") };
+  });
+  await step(async () => {
+    const m = await member(b, { seed: "established" }); const p = m.page;            // motion on
+    await p.goto(m.BASE + "/profile/"); await sleep(2600);
+    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    await p.waitForSelector(".mb-growlayer .mb-grow", { state: "attached", timeout: 4000 }).catch(() => {});
+    await sleep(300);
+    const g = await exposed(p);
+    ok(g.inGrow && g.seen > 0, "the snapshot is taken during the grow, with weights on screen (" + g.seen + " weight or name texts)");
+    ok(!g.out.length, "Profile → Weight grow, ~300 ms in: every weight and name outside #tracker has a ph-no-capture ancestor" + (g.out.length ? " (" + g.out.slice(0, 4).join(" | ") + ")" : ""));
+    ok(await p.evaluate(() => { const l = document.querySelector(".mb-growlayer"); return !!l && l.classList.contains("ph-no-capture"); }), "the grow layer has class ph-no-capture");
+    await sleep(2500);
+    await p.click("[data-act=help]"); await sleep(900);
+    const h = await exposed(p);
+    ok(await p.locator("dialog.mb-sheet[open]").count() === 1 && h.seen > 0 && !h.out.length, "the help sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + h.seen + " checked" + (h.out.length ? "; " + h.out.slice(0, 4).join(" | ") : "") + ")");
+    await p.keyboard.press("Escape"); await sleep(900);
+    await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(900);
+    const s = await exposed(p);
+    ok(s.seen > 0 && !s.out.length, "the log sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + s.seen + " checked" + (s.out.length ? "; " + s.out.slice(0, 4).join(" | ") : "") + ")");
+    ok(!m.errors.length, "grow and sheets: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // where analytics loads (a calculator): the recorded init config masks the grow layer and the sheets too
+    const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(2500);
+    const init = await p.evaluate(() => (window.__ph || []).find((c) => c[0] === "init") || null);
+    const mask = init && init[2] && init[2].session_recording ? init[2].session_recording.maskTextSelector || "" : "";
+    const parts = mask.split(",").map((x) => x.trim());
+    ok(parts.includes(".mb-growlayer") && parts.includes(".mb-sheet") && parts.includes("#tracker"), "PostHog init: session_recording.maskTextSelector includes .mb-growlayer and .mb-sheet ('" + mask + "')");
     await m.ctx.close();
   });
 

@@ -588,10 +588,11 @@
   }
   function hideLine(el) { el.querySelectorAll(".mb-spark .l, .mb-spark .f, .mb-sparkdot, .wc-trend2, .wc-under, .wc-end").forEach(function (x) { x.style.visibility = "hidden"; }); }
   // The layer has to exist before the page's first frame to be its own layer in the page transition, so it's made as
-  // soon as a grow is on its way (early()), and filled when the card is there.
+  // soon as a grow is on its way (early()), and filled when the card is there. It shows the card's numbers, so it is
+  // kept out of session replay like the sheets and the tab bar (ph-no-capture).
   function growLayer() {
     var l = document.querySelector(".mb-growlayer");
-    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
+    if (!l) { l = document.createElement("div"); l.className = "mb-growlayer ph-no-capture"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
     return l;
   }
   function growPending() {
