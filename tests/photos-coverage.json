@@ -847,6 +847,386 @@
         "name": "no aborts: zero BMReport calls"
       }
     ],
+    "F4.3": [
+      {
+        "suite": "photos-headers",
+        "name": "one header spec owns /progress-photos: one rule for /progress-photos and one for /progress-photos/(.*) (or one pattern for both), with no has/missing conditions"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the /progress-photos and /progress-photos/(.*) rules send exactly the same headers"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules come after every site-wide '/(.*)' rule, so their values win"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules never set Content-Security-Policy-Report-Only (the site-wide report-only policy stays as it is)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: /progress-photos/ still resolves to Referrer-Policy same-origin, one Permissions-Policy and one enforced CSP"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      }
+    ],
+    "F4.4": [
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: an injected inline script is blocked and the watcher records the violation"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: through report-uri, the browser POSTs the violation report to /api/monitor/csp and serve-vercel logs it"
+      }
+    ],
+    "F4.8": [
+      {
+        "suite": "photos-csp",
+        "name": "viewer: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: every request went to the page origin or the fake project"
+      }
+    ],
+    "F4.9": [
+      {
+        "suite": "rls-probe",
+        "name": "refuses the production ref (https://ibuoklisbfeo...): exit 2, says production, no request made"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses the production ref even when it is passed to --allow-host"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "the Email provider being off FAILs clearly before any account is created"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a denying project: every check PASSes, exit 0, last line 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "prints PASS for every check in the plan: B's file and row attempts, no-token RPCs, and revoked B's own rows and files"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "calls admin create twice, member_invite twice, the checks, member_revoke, then file removal and admin delete for both accounts, in that order"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "throwaway accounts: probe-a-/probe-b-<random>@example.invalid, email_confirm true, distinct random 32-character passwords"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "each account writes its own health and photo consent with BMLegal.POLICY_VERSION"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project yields FAIL lines and exit code 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "when a check throws midway, cleanup still runs, exit 1, and the last line is 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a failed account delete prints 'CLEANUP FAILED: <user id>' and exits 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "no printed line holds the secret key, a token or a password (denying project)"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "no printed line holds the secret key, a token or a password (leaky project)"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "an error message carrying the secret key or a token is printed with them hidden"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "every RPC the probe calls exists with exactly the argument names it sends"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a signed-out caller answered 403 28000 'sign in first' FAILs every 'no token can't execute' check: only 42501 proves the grant is revoked"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 502 HTML on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 503 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a leaky project answering 429 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a network error on a denial route FAILs that check as inconclusive (network error), and the run goes on"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses a disguised production URL"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "refuses a disguised production host passed to --allow-host"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check refuses a production site as PREVIEW_URL"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "an account whose admin-create response was lost (B) is found in the admin users list by email and deleted: no account left, 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a 2xx create without an id, when the users list can't be read: 'CLEANUP FAILED: <email>' and exit 1"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "a sign route broken for everyone FAILs A's own-file control and stops as inconclusive; 'B can't sign A's file' never PASSes"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "B's own list failing before the revoke FAILs B's control and 'revoked B can't list its own files' never PASSes"
+      }
+    ],
     "F4.10": [
       {
         "suite": "vendor-hashes",
@@ -1505,6 +1885,28 @@
       {
         "suite": "body",
         "name": "Edit date refused by the database's future-date guard: 'Pick a date up to today.'"
+      }
+    ],
+    "F8.4": [
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check against a stub preview: PASS 'removed 4 files', 'no rows for C', 'auth user gone', then 'cleaned up'"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: one invited account C, 4 uploads and 2 saves, then POST /api/account/delete with C's token and the bypass header"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check prints no key, token, password or bypass secret"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: a preview that deletes nothing gets FAIL lines, and C is still cleaned up"
+      },
+      {
+        "suite": "rls-probe",
+        "name": "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up"
       }
     ],
     "F8.7": [
@@ -2333,6 +2735,202 @@
         "name": "the measurements sheet says 'Private to your account. Never used for analytics or ads.' under its links"
       }
     ],
+    "F11.1": [
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements edit form @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet: no horizontal scroll at 320px"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements sheet: no horizontal scroll at 320px"
+      }
+    ],
+    "F11.2": [
+      {
+        "suite": "photos-a11y",
+        "name": "empty @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera moving lines @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @360: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @390: every control is at least 48x48"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @1280: every control is at least 48x48"
+      }
+    ],
     "F11.3": [
       {
         "suite": "photos-focus",
@@ -2541,6 +3139,224 @@
       {
         "suite": "photos-camera",
         "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
+      }
+    ],
+    "F11.9": [
+      {
+        "suite": "photos-a11y",
+        "name": "empty @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "empty @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "viewer @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "compare @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "add sheet @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "upload sheet, failed and checking @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "menu @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "edit date @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "adjust @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera review @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements log @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements choose @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements history @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "measurements detail @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "download all in progress @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite screen @1280: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @360: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @390: axe-core finds 0 WCAG 2.2 AA violations"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "invite delete confirm @1280: axe-core finds 0 WCAG 2.2 AA violations"
       }
     ],
     "F12.2": [
@@ -2845,408 +3661,6 @@
       {
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
-      }
-    ],
-    "F4.3": [
-      {
-        "suite": "photos-headers",
-        "name": "one header spec owns /progress-photos: one rule for /progress-photos and one for /progress-photos/(.*) (or one pattern for both), with no has/missing conditions"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "the /progress-photos and /progress-photos/(.*) rules send exactly the same headers"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "the photo rules come after every site-wide '/(.*)' rule, so their values win"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "the photo rules never set Content-Security-Policy-Report-Only (the site-wide report-only policy stays as it is)"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: every script hash in the CSP matches an inline script on the page (none stale)"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: every script hash in the CSP matches an inline script on the page (none stale)"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "with a site-wide '/(.*)' block first: /progress-photos/ still resolves to Referrer-Policy same-origin, one Permissions-Policy and one enforced CSP"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "viewer: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: 0 CSP violations"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "viewer: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
-      }
-    ],
-    "F4.4": [
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: exactly one Content-Security-Policy, enforced"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: exactly one Content-Security-Policy, enforced"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
-      },
-      {
-        "suite": "photos-headers",
-        "name": "/progress-photos/: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "viewer: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "viewer: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: no report reached /api/monitor/csp"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "control: an injected inline script is blocked and the watcher records the violation"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "control: through report-uri, the browser POSTs the violation report to /api/monitor/csp and serve-vercel logs it"
-      }
-    ],
-    "F4.8": [
-      {
-        "suite": "photos-csp",
-        "name": "viewer: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: D21-A: no /ingest request and window.posthog is undefined"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "viewer: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "compare: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "upload: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "camera: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "invite error and Retry: every request went to the page origin or the fake project"
-      },
-      {
-        "suite": "photos-csp",
-        "name": "load error and Try again: every request went to the page origin or the fake project"
-      }
-    ],
-    "F4.9": [
-      {
-        "suite": "rls-probe",
-        "name": "refuses the production ref (https://ibuoklisbfeo...): exit 2, says production, no request made"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "refuses the production ref even when it is passed to --allow-host"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "the Email provider being off FAILs clearly before any account is created"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a denying project: every check PASSes, exit 0, last line 'cleaned up'"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "prints PASS for every check in the plan: B's file and row attempts, no-token RPCs, and revoked B's own rows and files"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "calls admin create twice, member_invite twice, the checks, member_revoke, then file removal and admin delete for both accounts, in that order"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "throwaway accounts: probe-a-/probe-b-<random>@example.invalid, email_confirm true, distinct random 32-character passwords"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "each account writes its own health and photo consent with BMLegal.POLICY_VERSION"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a leaky project yields FAIL lines and exit code 1"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "when a check throws midway, cleanup still runs, exit 1, and the last line is 'cleaned up'"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a failed account delete prints 'CLEANUP FAILED: <user id>' and exits 1"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "no printed line holds the secret key, a token or a password (denying project)"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "no printed line holds the secret key, a token or a password (leaky project)"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "an error message carrying the secret key or a token is printed with them hidden"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "every RPC the probe calls exists with exactly the argument names it sends"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a signed-out caller answered 403 28000 'sign in first' FAILs every 'no token can't execute' check: only 42501 proves the grant is revoked"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a leaky project answering 502 HTML on the denial routes: every denial check FAILs as inconclusive, none PASSes"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a leaky project answering 503 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a leaky project answering 429 on the denial routes: every denial check FAILs as inconclusive, none PASSes"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a network error on a denial route FAILs that check as inconclusive (network error), and the run goes on"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "refuses a disguised production URL"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "refuses a disguised production host passed to --allow-host"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check refuses a production site as PREVIEW_URL"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "an account whose admin-create response was lost (B) is found in the admin users list by email and deleted: no account left, 'cleaned up'"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a 2xx create without an id, when the users list can't be read: 'CLEANUP FAILED: <email>' and exit 1"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "a sign route broken for everyone FAILs A's own-file control and stops as inconclusive; 'B can't sign A's file' never PASSes"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "B's own list failing before the revoke FAILs B's control and 'revoked B can't list its own files' never PASSes"
-      }
-    ],
-    "F8.4": [
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check against a stub preview: PASS 'removed 4 files', 'no rows for C', 'auth user gone', then 'cleaned up'"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check: one invited account C, 4 uploads and 2 saves, then POST /api/account/delete with C's token and the bypass header"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check prints no key, token, password or bypass secret"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check: a preview that deletes nothing gets FAIL lines, and C is still cleaned up"
-      },
-      {
-        "suite": "rls-probe",
-        "name": "--delete-check: an HTML answer from the preview FAILs naming Vercel Deployment Protection, and C is cleaned up"
       }
     ]
   }

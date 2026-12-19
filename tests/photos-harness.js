@@ -67,6 +67,65 @@ async function open(b, o = {}) {
   await p.goto((o.base || BASE) + (o.path || "/profile/")); await sleep(o.wait == null ? 2200 : o.wait);
   return { ctx, p, db, errors };
 }
+// 48px target scan (F11). tests/lib/hitbox.js (C22, the Profile session's) is not on this branch, so this is a small
+// equivalent: every visible interactive control inside the scope selectors is measured by its hit box (the element's
+// box united with absolutely placed ::before/::after boxes; for a checkbox or radio, its label's box; a hidden file
+// input is skipped, its visible label is measured instead). Controls inside an inert subtree are not reachable and are
+// skipped. Returns the list of controls under min px, as "description WxH".
+async function targets48(p, scopes, min = 48) {
+  return p.evaluate(([scopes, min]) => {
+    const vis = (e) => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && !e.closest("[inert], [hidden], .sr-only, [aria-hidden=true]"); };
+    const pseudo = (e, r, which) => {
+      const cs = getComputedStyle(e, which); if (!cs || cs.content === "none" || cs.content === "normal" || cs.position !== "absolute") return null;
+      const w = parseFloat(cs.width), h = parseFloat(cs.height); if (!(w > 0 && h > 0)) return null;
+      const l = parseFloat(cs.left), t = parseFloat(cs.top); if (isNaN(l) || isNaN(t)) return null;
+      const ml = parseFloat(cs.marginLeft) || 0, mt = parseFloat(cs.marginTop) || 0;
+      return { left: r.left + l + ml, top: r.top + t + mt, right: r.left + l + ml + w, bottom: r.top + t + mt + h };
+    };
+    const hit = (e) => {
+      const r = e.getBoundingClientRect(); let b = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      for (const w of ["::before", "::after"]) { const q = pseudo(e, r, w); if (q) b = { left: Math.min(b.left, q.left), top: Math.min(b.top, q.top), right: Math.max(b.right, q.right), bottom: Math.max(b.bottom, q.bottom) }; }
+      return { w: b.right - b.left, h: b.bottom - b.top };
+    };
+    const SEL = "button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=slider], [tabindex]:not([tabindex='-1'])";
+    const seen = new Set(), small = [];
+    for (const sc of scopes) for (const root of document.querySelectorAll(sc)) for (const e of [root, ...root.querySelectorAll(SEL)]) {
+      if (!e.matches(SEL) || seen.has(e)) continue; seen.add(e);
+      let t = e;
+      if (e.matches("input[type=checkbox], input[type=radio]")) t = e.closest("label") || (e.id && document.querySelector('label[for="' + e.id + '"]')) || e;
+      else if (e.matches("input[type=file]")) { t = e.closest("label"); if (!t) continue; }
+      if (!vis(t)) continue;
+      const h = hit(t);
+      if (h.w < min - 0.5 || h.h < min - 0.5) small.push((t.getAttribute("aria-label") || (t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24) || t.tagName.toLowerCase()) + " [" + (typeof t.className === "string" ? t.className : t.tagName) + "] " + Math.round(h.w) + "x" + Math.round(h.h));
+    }
+    return small;
+  }, [[].concat(scopes), min]);
+}
+
+// axe-core (C18: the pinned devDependency, loaded with require.resolve) with the WCAG 2.2 AA tags. Returns the
+// violations as short strings ("rule-id: target, target"). Runs on the whole document unless a context is given.
+// o.known: [{ rule, related }]: a node of that rule whose related nodes all match the selector `related` is a known,
+// reported gap, returned in .known instead of the violations (the caller prints it).
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
+async function axe(p, context, o = {}) {
+  if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const r = await p.evaluate(async ([tags, context, known]) => {
+    const r = await window.axe.run(context || document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
+    const isKnown = (v, n) => known.some((k) => {
+      if (k.rule !== v.id) return false;
+      const rel = [].concat(...[].concat(n.any, n.all, n.none).map((c) => (c.relatedNodes || []).map((x) => x.target.join(" "))));
+      return rel.length > 0 && rel.every((sel) => { const e = document.querySelector(sel); return !!e && e.matches(k.related); });
+    });
+    const out = [], kn = [];
+    for (const v of r.violations) {
+      const bad = v.nodes.filter((n) => !isKnown(v, n)), ok = v.nodes.filter((n) => isKnown(v, n));
+      const fmt = (ns) => v.id + ": " + ns.slice(0, 4).map((n) => n.target.join(" ")).join(", ") + (ns.length > 4 ? " (+" + (ns.length - 4) + ")" : "");
+      if (bad.length) out.push(fmt(bad)); if (ok.length) kn.push(fmt(ok));
+    }
+    return { out, kn };
+  }, [AXE_TAGS, context || null, o.known || []]);
+  const res = r.out; res.known = r.kn; return res;
+}
 const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
 
-module.exports = { F, BASE, STG, UID, FIX, sleep, iso, D30, D60, img, counter, seed, open, text };
+module.exports = { F, BASE, STG, UID, FIX, sleep, iso, D30, D60, img, counter, seed, open, text, targets48, axe, AXE_TAGS };

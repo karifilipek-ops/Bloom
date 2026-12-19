@@ -34,7 +34,8 @@ const SHARDS = {
     "tests/photos-loaders.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
-    "tests/photos-consent.browser.js"],
+    "tests/photos-consent.browser.js",
+    "tests/photos-a11y.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js"],
   launch: ["tests/analytics-scope.browser.js", "tests/monitor.browser.js"],
 };
