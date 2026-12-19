@@ -2,7 +2,8 @@
   "about": [
     "Progress photos fix-to-test map, read by tests/photos-coverage.check.mjs (run it after the suites; it reads their test-output logs).",
     "Each fix of the photos plan is F<part>.<n>, numbered in the order of that part's Fixes list. Its value lists the named checks that prove it: suite is the log name (the run-suite name in package.json, or the run-browser suite name), name the check's text after 'ok'.",
-    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed."
+    "A fix deferred by a Tony decision maps to \"DEFERRED: <decision ref>\". Each part adds its ids in the PR that lands the fix; ids not listed yet are fixes that haven't landed.",
+    "F9.4 is proven with a stand-in health sheet in place of BMAuth.healthConsent (X6, auth.js), so its checks say so; it depends on X6 landing, and its checks should then use the real sheet."
   ],
   "fixes": {
     "F1.8": [
@@ -489,6 +490,136 @@
         "name": "after the sheet closes every object URL is revoked"
       }
     ],
+    "F4.1": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every image the page renders carries data-path (so its link can be renewed)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: every image on screen (photo and 3 thumbnails) shows a signed link after load"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: after 8 minutes every image's link was renewed in place (newer tokens)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: the in-place refresh doesn't move focus (the same Side button keeps it)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "refresh: 11 minutes in, every img[data-path], timeline included, has a fresh token"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "retry: a thumbnail whose link fails (404) is signed again exactly once (2 sign requests name it in all)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "retry: when the new link fails too, the thumbnail falls back to the empty placeholder (no src)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "signing: every sign request, the load's and the 8-minute refresh's, asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every sign request asks for a link that lives 600 seconds or less"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: no image error event fired"
+      }
+    ],
+    "F4.2": [
+      {
+        "suite": "vendor-hashes",
+        "name": "LICENSE matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/vision_bundle.mjs matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/wasm/vision_wasm_internal.wasm matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/wasm/vision_wasm_nosimd_internal.wasm matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "0.10.21/deeplab_v3.tflite matches SHA256SUMS"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "no file in 0.10.21/ that SHA256SUMS doesn't list"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "LICENSE is the Apache License 2.0 text"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "README names Apache-2.0 for the library, from the package.json license field (the tarball ships no LICENSE file)"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "README has a separate model-licence line for deeplab_v3.tflite"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "photo-silhouette.js has no cdn.jsdelivr.net or storage.googleapis.com"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": ".vercelignore doesn't exclude assets/vendor (or its file types)"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: the library, its wasm and the model load from /assets/vendor/mediapipe/0.10.21/"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: no request to jsDelivr or Google storage"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "camera script aborted: exactly one BMReport call, kind photos_library, src /assets/js/photo-camera.js"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "library aborted: exactly one BMReport call (kind photos_library, what segmenter) after 4 tries"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: zero BMReport calls"
+      }
+    ],
+    "F4.10": [
+      {
+        "suite": "vendor-hashes",
+        "name": "tests/body.browser.js has no 'npm pack' or 'tasks-vision' download"
+      },
+      {
+        "suite": "vendor-hashes",
+        "name": "tests/body.browser.js doesn't download or route the model"
+      },
+      {
+        "suite": "photos-loaders",
+        "name": "no aborts: the silhouette runs the vendored MediaPipe to a result"
+      }
+    ],
     "F5.1": [
       {
         "suite": "habits-db",
@@ -681,6 +812,236 @@
       {
         "suite": "habits-db",
         "name": "production: limits: signed-in users can't call photo_limit"
+      }
+    ],
+    "F5.10": [
+      {
+        "suite": "photos-scale",
+        "name": "signing: with 150 dates the first load signs 21 thumbnails or fewer"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: every createSignedUrls request asks for 100 paths or fewer"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: every thumbnail in the timeline's view has its link"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "signing: scrolling to the oldest dates signs their thumbnails as they come into view"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scale: every createSignedUrls request asks for 100 paths or fewer"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "signing: no createSignedUrls request asks for more than 100 paths"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: 11 minutes in, every thumbnail that comes into view shows only a link issued after the load (renewed at 8 minutes or signed after the 11), never an expired one from the load, and none is fetched"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "expiry: every thumbnail scrolled into view has its new link once it settles"
+      }
+    ],
+    "F5.11": [
+      {
+        "suite": "photos-scale",
+        "name": "perf: each of 10 ArrowRight presses updates the frame (10 different photos)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
+      }
+    ],
+    "F6.1": [
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Enter on 'Side' keeps focus on the Side button, now aria-pressed=true"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: arrow keys on the scrubber change the date and keep focus on the range"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: after the first load focus is on nothing (BODY), never pulled onto the page"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "focus safety: nothing is focused after the load (BODY)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "focus safety: with the menu sheet open, the refresh and an async render leave focus inside the dialog"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      }
+    ],
+    "F6.2": [
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Enter on Compare moves focus to the Compare view's h1"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "keyboard walk: Back (from compare) returns focus to the Compare button"
+      }
+    ],
+    "F6.3": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #photos is not a live region (no aria-live attribute)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #pp-live (sr-only, aria-live polite) sits beside #photos, outside it"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: an angle change announces 'Side photo, <date>'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: entering compare announces 'Comparing <date> and <date>, side'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: scrubbing announces the date once it settles (debounced)"
+      }
+    ],
+    "F6.4": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: the main photo's alt names the angle and the full date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date"
+      }
+    ],
+    "F6.5": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every timeline thumbnail is loading=lazy decoding=async 60x80 with data-path and alt=\"\""
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: every image the page renders carries data-path (so its link can be renewed)"
+      }
+    ],
+    "F6.6": [
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: a 500 on the full-size file shows 'Couldn’t load the full photo.' with a Retry button"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: the thumbnail stays in the frame meanwhile"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: Retry signs again and loads the full photo, and the message goes"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "full photo: after Retry focus isn't lost to BODY"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: two quick scrub steps with 400 ms links show no 'Couldn’t load the full photo.' and mark nothing failed"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "slow links: the full photo of the date scrubbed to ends up in src"
+      }
+    ],
+    "F6.7": [
+      {
+        "suite": "photos-viewer",
+        "name": "compare: picking the date the other side shows swaps the two instead of showing one date twice"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: the swap announces 'Swapped dates'"
+      }
+    ],
+    "F6.8": [
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with side left and unit in, only the left arm shows, labelled 'Upper arm (left)', in inches; another method is left out"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "measurements: with no unit chosen, a pound weight log means inches; side right shows the right arm"
+      }
+    ],
+    "F6.9": [
+      {
+        "suite": "photos-scale",
+        "name": "perf: each of 10 ArrowRight presses updates the frame (10 different photos)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "scrub: the range and the pressed thumbnail follow (index 10, the 11th oldest date)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: each of 10 presses updates the later photo (10 different dates)"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: at 4x CPU throttling the frame updates in under 50 ms per step (median), timed to the next frame"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "perf: compare: focus stays on the scrubber the whole time"
+      },
+      {
+        "suite": "photos-scale",
+        "name": "compare: the range, the later date and the pressed thumbnail follow (index 1194, 10 dates back)"
       }
     ],
     "F7.1": [
@@ -905,6 +1266,66 @@
         "name": "Edit date refused by the database's future-date guard: 'Pick a date up to today.'"
       }
     ],
+    "F8.7": [
+      {
+        "suite": "members",
+        "name": "wipe_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "delete_failed, nothing removed: 'Couldn't delete your account just now. Nothing was removed. Try again, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "no answer (offline): 'You're offline. Check your connection and try again.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "wipe_failed after removing 3 files: 'Some of your photos were removed, but your account wasn't deleted. Try again, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "delete_failed, with 3 files removed by the try before: 'Your photos were removed, but your account wasn't deleted. Try again to finish, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "auth_delete_failed: 'Your data was deleted, but we couldn't finish closing your sign-in. Try again to finish, or email anthony@trainbloom.com.', the button is back"
+      },
+      {
+        "suite": "members",
+        "name": "trying again: one POST /api/account/delete with the session's token, 200, then the home page"
+      },
+      {
+        "suite": "members",
+        "name": "the home page says 'Your account and all your data were deleted.'"
+      },
+      {
+        "suite": "members",
+        "name": "the try after it answers 401: treated as finished, signed out, home page"
+      }
+    ],
+    "F8.8": [
+      {
+        "suite": "members",
+        "name": "Settings: the delete sheet is deleteWarning(A) + 'Download your data first.'"
+      },
+      {
+        "suite": "members",
+        "name": "Settings: test site + Habits tester: the list names photos, measurements, and habits, check-ins and XP, in order"
+      },
+      {
+        "suite": "body",
+        "name": "with Photos on it lists body measurements and progress photos"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "with Photos on the delete sheet lists 'body measurements' and 'progress photos' after the goals"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "with Photos off the delete sheet names neither"
+      }
+    ],
     "F8.11": [
       {
         "suite": "habits-db",
@@ -945,6 +1366,260 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: photo_orphans reads storage.objects, the accounts and the photo rows once each, with no subquery per file"
+      }
+    ],
+    "F8.12": [
+      {
+        "suite": "photos-api",
+        "name": "api/photos/sweep.mjs answers GET and POST"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "GET with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST without a bearer: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "POST with a wrong CRON_SECRET: 401 JSON {error:'unauthorized'}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "CRON_SECRET unset: every bearer gets 401, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "no project config: 503 JSON {error:'not_configured'}, no request made"
+      },
+      {
+        "suite": "photos-api",
+        "name": "Photos off (PHOTOS_LIVE unset): 200 {removed:0, done:true, skipped:'photos_off'} with zero fetch calls"
+      },
+      {
+        "suite": "photos-api",
+        "name": "1,201 orphans: 200 {removed:1201, done:true}"
+      },
+      {
+        "suite": "photos-api",
+        "name": "two batches, then an empty one: orphans,delete,orphans,delete,orphans"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch is POST rpc/photo_orphans {p_limit:1000} with the secret key"
+      },
+      {
+        "suite": "photos-api",
+        "name": "the DELETE bodies are exactly the full names photo_orphans returned"
+      },
+      {
+        "suite": "photos-api",
+        "name": "each batch takes 3 s: it stops after the 8-second budget with {done:false, removed:3000}, 3 batches"
+      },
+      {
+        "suite": "photos-api",
+        "name": "photo_orphans fails: 502 {error:'sweep_failed', removed:0}, nothing deleted"
+      },
+      {
+        "suite": "photos-api",
+        "name": "a batch whose DELETE removes nothing: 502 after that one batch, never a loop"
+      },
+      {
+        "suite": "photos-api",
+        "name": "sweep logs: counts and codes only, no CRON_SECRET, key, account id or file name"
+      }
+    ],
+    "F8.13": [
+      {
+        "suite": "photos-api",
+        "name": "vercel.json crons calls /api/photos/sweep daily at 17 4 * * * (Vercel Cron, production)"
+      },
+      {
+        "suite": "photos-api",
+        "name": "functions: api/account/delete.mjs, api/photos/wipe.mjs and api/photos/sweep.mjs exist and have maxDuration 15 (the sweep's 8-second budget fits)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses an existing database with no marker (public.profiles, no bm_private.environment); no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a database marked 'production'; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable refuses a marker table with no row; no job is scheduled"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "enable schedules exactly one 'photos-sweep' job, daily at 17 4 * * *, active"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "running the job POSTs to https://<url>/api/photos/sweep with the CRON_SECRET bearer and the bypass header"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "a second run still leaves exactly one 'photos-sweep' job (and the other job alone)"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "disable removes the 'photos-sweep' job and leaves the other jobs alone"
+      },
+      {
+        "suite": "photos-ops",
+        "name": "neither file is in build-staging-setup --list"
+      }
+    ],
+    "F8.14": [
+      {
+        "suite": "photos-delete",
+        "name": "the toast says 'Deleted.' right away, before any retry"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "after the first failed remove, nothing is queued yet: a retry is on its way"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "exactly 3 remove attempts were made"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "bm.photos.pendingRemove.<uid> holds exactly that photo's two paths"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "the next load removes them and clears the queue"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "a reload before the retries finished: both paths are in the queue"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "3 attempts; the third removed both files"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "the queue stays empty"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "a flush that fails 3 times tries 3 times and keeps both paths"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "the next load's flush retries after 1 s, removes them and clears the queue"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "a path added to the queue while a flush runs is kept for the next load"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "the photo was replaced; removing its old files was tried 3 times"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "then exactly the two old paths are queued"
+      },
+      {
+        "suite": "body",
+        "name": "the removal failed: the attempt's two planned paths are queued in bm.photos.pendingRemove.<uid>"
+      }
+    ],
+    "F8.15": [
+      {
+        "suite": "photos-delete",
+        "name": "the update failed: the mask it had just uploaded is removed"
+      },
+      {
+        "suite": "photos-delete",
+        "name": "when the update works the mask stays and the row names it"
+      }
+    ],
+    "F8.16": [
+      {
+        "suite": "photos-export",
+        "name": "12 photos: the footer has a 'Download all photos' button"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: its target is at least 48px tall"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: one download named bodymath-progress-photos-<today>.zip"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: the zip's central directory lists 12 entries, every local header and CRC32 agreeing"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: every entry is named progress-YYYY-MM-DD-<front|side|back>.jpg"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: each entry's bytes equal the stored full photo for that date and angle"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: the outline mask isn't fetched or exported"
+      },
+      {
+        "suite": "photos-export",
+        "name": "12 photos: the status line showed 'Preparing <i> of 12…'"
+      },
+      {
+        "suite": "photos-export",
+        "name": "111 photos: every createSignedUrls call has at most 100 paths"
+      },
+      {
+        "suite": "photos-export",
+        "name": "111 photos: each entry's bytes equal the stored full photo for that date and angle"
+      },
+      {
+        "suite": "photos-export",
+        "name": "the third photo's fetch fails: 'Couldn’t prepare your photos. Check your connection and try again.', no download"
+      },
+      {
+        "suite": "photos-export",
+        "name": "the error line is role=alert and the button is usable again"
+      },
+      {
+        "suite": "photos-export",
+        "name": "trying again downloads all 6 and the error line goes"
+      },
+      {
+        "suite": "zip-store",
+        "name": "the parser accepts it: end record, central directory and local headers agree, every CRC32 matches"
+      },
+      {
+        "suite": "zip-store",
+        "name": "each entry's bytes are exactly the bytes added (empty, 5,000 binary bytes, UTF-8 text)"
+      },
+      {
+        "suite": "zip-store",
+        "name": "the UTF-8 name reads back exactly"
+      },
+      {
+        "suite": "zip-store",
+        "name": "DOS date and time fields hold the local 2026-12-19 14:37:58"
+      },
+      {
+        "suite": "zip-store",
+        "name": "crc32 equals the reference table for empty, short and 70 kB inputs"
+      },
+      {
+        "suite": "zip-store",
+        "name": "90 entries round-trip byte for byte"
       }
     ],
     "F9.2": [
@@ -1001,6 +1676,178 @@
         "name": "upgraded staging: client upserts: every onConflict target in assets/js is a unique key of its table"
       }
     ],
+    "F9.3": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: with a right reading today, the left field shows the left side's last reading, not 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the same side on the same date says 'Saving replaces it'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: without a reload, History lists both of today's readings"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the detail chart uses the selected side only"
+      }
+    ],
+    "F9.4": [
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: a save refused with consent_required opens the health sheet"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: nothing is written and the typed value stays in the input"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: 'Not now' keeps the value, with 'Saving measurements to your account needs your OK first.'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: 'Not now' writes nothing"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: after 'I agree' the same save is retried automatically"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: 'I agree' leaves one health_consents row with BMLegal.POLICY_VERSION"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: the waist row exists with the typed value"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "consent, with a stand-in health sheet: no profiles row was created or changed"
+      }
+    ],
+    "F9.5": [
+      {
+        "suite": "photos-measure",
+        "name": "both sides: the upsert's on_conflict is 'user_id,kind,side,measured_on'"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "both sides: right then left arm on the same date both exist in the database"
+      }
+    ],
+    "F9.6": [
+      {
+        "suite": "photos-measure",
+        "name": "paging: waist 'Last' is the newest reading"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: History counts every reading taken the same way"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: the arm detail lists all 433 arm readings, both sides"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: BMFetchAll keyset pages (order=measured_on.asc,id.asc, then an or= cursor): 4 requests"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "paging: no request uses offset or a Range header"
+      }
+    ],
+    "F9.7": [
+      {
+        "suite": "photos-measure",
+        "name": "focus: after the 'cm' unit toggle, focus stays on the cm button (aria-pressed=true)"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: the waist help toggle keeps focus when it opens"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: after Edit > Save, focus returns to that row's Edit button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Delete > Keep returns focus to that row's Delete button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Enter in the date field saves, and focus stays on the date field"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Choose view, ArrowUp from the 'right' side radio: focus is on the newly checked side radio"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: ArrowDown back: focus follows to the 'right' radio"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: Space on a measurement checkbox toggles it and focus stays on it"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: changing From keeps focus on the From select"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "focus: changing To keeps focus on the To select"
+      }
+    ],
+    "F9.8": [
+      {
+        "suite": "photos-measure",
+        "name": "CSV: History has a 'Download CSV' button"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the file is named bodymath-measurements-YYYY-MM-DD.csv"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the header row is date, measurement, side, method, value, unit"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: the rows equal the seeded readings, oldest first"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a cell starting with '=' is written with a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '+' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '-' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a method cell starting with '@' gets a leading apostrophe"
+      },
+      {
+        "suite": "photos-measure",
+        "name": "CSV: a value cell starting with '-' gets a leading apostrophe"
+      }
+    ],
     "F10.2": [
       {
         "suite": "habits-db",
@@ -1053,6 +1900,216 @@
       {
         "suite": "habits-db",
         "name": "upgraded staging: consent: another account can't record one for an account that has none"
+      }
+    ],
+    "F11.3": [
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a form control with only a name gets focus back by its name"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "keepFocus: a radio with only a name gets focus back by its name and value (the same radio, not the first)"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: changing a photo's date re-renders the sheet and focus stays on that date input"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: Replace ticked with Space keeps focus, also across a re-render of the sheet"
+      },
+      {
+        "suite": "photos-focus",
+        "name": "upload sheet: its heading is the focus fallback (tabindex=-1, data-focus-fallback)"
+      }
+    ],
+    "F11.4": [
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #photos is not a live region (no aria-live attribute)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: #pp-live (sr-only, aria-live polite) sits beside #photos, outside it"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: an angle change announces 'Side photo, <date>'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: entering compare announces 'Comparing <date> and <date>, side'"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "live: scrubbing announces the date once it settles (debounced)"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "viewer: the main photo's alt names the angle and the full date"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date"
+      }
+    ],
+    "F11.5": [
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: a Position group with 'Move photo up/down/left/right' buttons"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: each press moves the photo 1% at once"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: 5 x 'Move photo right' then Save saves adjust.x 0.05 higher"
+      },
+      {
+        "suite": "photos-viewer",
+        "name": "adjust: keyboard only (Tab and Enter) moves it 5 steps more and saves (adjust.x 0.1), focus staying on the button"
+      }
+    ],
+    "F11.6": [
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line ▲ clicked 3 times lowers the stored guide eye value by 0.03"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: the eye line is drawn where it is stored"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "Move lines: keyboard only, the knee line ▼ moves it down 0.01 per press and keeps focus"
+      }
+    ],
+    "F11.7": [
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: focus moves inside the camera when it opens"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: with the camera running, focus is on the shutter"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: 30 Tab presses never leave the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: the page behind (main) is inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: A.toast('x') while open: the .bm-toast element has no inert ancestor"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, inert is removed from every element"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: on close, focus returns to the control that opened it (Add photos)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: Close also removes every inert and gives focus back"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, focus is on Close camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: without a camera, Tab still stays inside"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: nothing is left inert"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be focused"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera > Upload photos: the upload sheet's first button can be activated (Enter closes the sheet)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): during the countdown, focus is on Cancel inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): during the countdown, focus is on Cancel inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): Escape during the countdown cancels it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): after the countdown is cancelled, focus is back on the shutter"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 10): a second Escape closes the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): in review, focus is on 'Use photo' inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): after 'Use photo', focus stays inside the camera, never on the page"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 0): once the camera runs again, focus is on the shutter for the next angle"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): in review, focus is on 'Use photo' inside the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): after 'Use photo', focus stays inside the camera, never on the page"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera focus (timer 3): once the camera runs again, focus is on the shutter for the next angle"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: with focus on the page, Escape still reaches the camera (it asks before discarding the photo)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: the discard question takes focus (Keep)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera keys: Keep closes the question and focus stays in the camera"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a closed <dialog> is not made inert (the page behind still is)"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a dialog opened over the camera from page script: its button can be focused"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera modal: a dialog opened over the camera from page script: its button can be clicked"
       }
     ],
     "F12.2": [
@@ -1357,6 +2414,276 @@
       {
         "suite": "photos-coverage",
         "name": "--validate: tests/photos-coverage.json is well formed and names only suites that are run"
+      }
+    ],
+    "F4.3": [
+      {
+        "suite": "photos-headers",
+        "name": "one header spec owns /progress-photos: one rule for /progress-photos and one for /progress-photos/(.*) (or one pattern for both), with no has/missing conditions"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the /progress-photos and /progress-photos/(.*) rules send exactly the same headers"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules come after every site-wide '/(.*)' rule, so their values win"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "the photo rules never set Content-Security-Policy-Report-Only (the site-wide report-only policy stays as it is)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP's script-src has the sha256 of every inline script in progress-photos/index.html"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: every script hash in the CSP matches an inline script on the page (none stale)"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: script-src is 'self', the inline hash and 'wasm-unsafe-eval' (MediaPipe), with no 'unsafe-inline', no 'unsafe-eval' and no CDN"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: default-src 'self', object-src 'none', base-uri 'none', form-action 'self'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: one Permissions-Policy, 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: X-Frame-Options DENY, Referrer-Policy same-origin, X-Content-Type-Options nosniff, X-Robots-Tag 'noindex, nofollow'"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: /progress-photos/ still resolves to Referrer-Policy same-origin, one Permissions-Policy and one enforced CSP"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "with a site-wide '/(.*)' block first: its Content-Security-Policy-Report-Only is kept on /progress-photos/, not removed or overridden"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: 0 CSP violations"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: Permissions-Policy is 'camera=(self), microphone=(), geolocation=(), payment=()'"
+      }
+    ],
+    "F4.4": [
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: exactly one Content-Security-Policy, enforced"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-headers",
+        "name": "/progress-photos/: the CSP has frame-ancestors 'none', report-uri /api/monitor/csp and report-to csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: the page's response has one enforced Content-Security-Policy with frame-ancestors 'none' and report-uri /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: no report reached /api/monitor/csp"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: an injected inline script is blocked and the watcher records the violation"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "control: through report-uri, the browser POSTs the violation report to /api/monitor/csp and serve-vercel logs it"
+      }
+    ],
+    "F4.8": [
+      {
+        "suite": "photos-csp",
+        "name": "viewer: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: D21-A: no /ingest request and window.posthog is undefined"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "viewer: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "compare: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "upload: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "camera: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "invite error and Retry: every request went to the page origin or the fake project"
+      },
+      {
+        "suite": "photos-csp",
+        "name": "load error and Try again: every request went to the page origin or the fake project"
       }
     ]
   }

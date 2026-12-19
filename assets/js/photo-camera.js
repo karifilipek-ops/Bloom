@@ -8,10 +8,18 @@
 //   - Countdown with Cancel; one capture; Retake / Use photo; then more angles or Save.
 //   - Guides, silhouette, countdown and buttons are only on screen: the saved photo is the clean camera image (3:4).
 //   - The camera stops when you leave, close, or the page goes to the background; a countdown is cancelled then.
+//   - A true modal: focus moves in (the shutter, or Close when there's no camera), Tab stays inside, the page behind is
+//     inert (except the toast and any dialog, so messages are still announced and a sheet opened from here works), and
+//     focus goes back on close. Every change of state puts focus on a control inside (the countdown: Cancel; review:
+//     Use photo; after a photo: the shutter once the camera runs again), never on the page. Escape and Tab are heard
+//     wherever focus is while the camera is open.
+//   - "Move lines" also has Up and Down buttons per line, so the lines can be moved without dragging (WCAG 2.5.7).
 (function () {
   var NAME = { front: "Front", side: "Side", back: "Back" }, ORDER = ["front", "side", "back"];
   var TIMERS = [0, 3, 5, 10], TKEY = "bm.photo.timer", GKEY = "bm.photo.guides", GDEF = { eye: 0.12, knee: 0.74 };
   var el = null, o = null, st = null;
+  var prevFocus = null, inerted = [], wantShutter = false, parked = null;
+  var LINE = { eye: "eye", knee: "knee" };                 // the lines' names in labels ("Move eye line up")
 
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -27,14 +35,51 @@
     el = document.createElement("div");
     el.className = "cam ph-no-capture";
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Camera");
+    prevFocus = document.activeElement;
     document.body.appendChild(el); document.documentElement.classList.add("cam-on");
+    makeInert();
     el.addEventListener("click", onClick);
     el.addEventListener("pointerdown", onDown);
-    el.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);           // on document: Escape and Tab work wherever focus is
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", stop);
     window.addEventListener("resize", drawSil);
+    document.addEventListener("focusin", onFocusIn);
     render(); start();
+    // focus moves in: Close for now; the shutter once the camera is running (if focus is still on Close)
+    var c = el.querySelector('[data-a="close"]'); if (c) c.focus({ preventScroll: true });
+    wantShutter = true;
+    if (st.stream || st.msg) render();
+  }
+
+  // ---------- modal: the page behind is inert while the camera is open ----------
+  // Every direct child of body except the camera, the toast (BMAuth.toast's .bm-toast) and any <dialog> (a closed one
+  // can't take focus anyway, and one opened later from here, such as a sheet, must work); only the elements set here
+  // are restored, so something inert for another reason stays inert.
+  function makeInert() {
+    inerted = [];
+    [].slice.call(document.body.children).forEach(function (n) {
+      if (n === el || n.hasAttribute("inert") || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName)) return;
+      if (n.classList.contains("bm-toast") || n.tagName === "DIALOG") return;
+      n.setAttribute("inert", ""); inerted.push(n);
+    });
+  }
+  function clearInert() { inerted.forEach(function (n) { n.removeAttribute("inert"); }); inerted = []; }
+  function focusables() {
+    return [].slice.call(el.querySelectorAll("button, [href], input, select, textarea, [tabindex]")).filter(function (n) {
+      return !n.disabled && n.tabIndex >= 0 && n.getClientRects().length && !n.closest("[aria-hidden=true]");
+    });
+  }
+  function trapTab(e) {
+    var f = focusables(), a = document.activeElement;
+    if (!f.length) { e.preventDefault(); return; }
+    var i = f.indexOf(a);
+    if (e.shiftKey ? i <= 0 : (i < 0 || i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
+  // focus that lands outside (a click on the page behind can't, it's inert) is brought back; the toast is left alone
+  function onFocusIn(e) {
+    if (!el || el.contains(e.target) || (e.target.closest && e.target.closest(".bm-toast, dialog[open]"))) return;
+    var f = focusables(); if (f.length) f[0].focus({ preventScroll: true });
   }
 
   // ---------- the camera stream ----------
@@ -55,14 +100,20 @@
     cancelCount();
     if (st && st.stream) { st.stream.getTracks().forEach(function (t) { t.stop(); }); st.stream = null; }
   }
-  function onVis() { if (!el) return; if (document.hidden) { stop(); render(); } else if (!st.review) start(); }
+  function onVis() { if (!el) return; if (document.hidden) { stop(); render(); } else if (!st.review) { wantShutter = true; start(); } }
   function close(force) {
     if (!force && st.shots.length && !st.ask) { st.ask = true; render(); return; }
     stop();
     document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", stop); window.removeEventListener("resize", drawSil);
     st.shots.forEach(function (s) { URL.revokeObjectURL(s.url); });
     if (st.review) { URL.revokeObjectURL(st.review.url); st.review = null; }
+    document.removeEventListener("focusin", onFocusIn); document.removeEventListener("keydown", onKey);
+    clearInert();                                          // first, so the control focused next can take focus
     if (el) el.remove(); el = null; document.documentElement.classList.remove("cam-on");
+    wantShutter = false; parked = null;
+    var back = prevFocus && prevFocus.isConnected && prevFocus !== document.body ? prevFocus : document.querySelector('[data-act="add"]');
+    prevFocus = null;
+    if (back && back.focus) back.focus({ preventScroll: true });
   }
 
   // ---------- timer and capture ----------
@@ -94,9 +145,9 @@
     st.shots.forEach(function (s) { if (s.angle === st.angle) URL.revokeObjectURL(s.url); });    // a new shot of an angle replaces the old one
     st.shots = st.shots.filter(function (s) { return s.angle !== st.angle; }).concat([{ angle: st.angle, blob: r.blob, url: r.url }]);
     if (!o.fixed) { var next = ORDER.filter(function (a) { return !st.shots.some(function (s) { return s.angle === a; }); })[0]; if (next) setAngle(next); }
-    start(); render();
+    wantShutter = true; start(); render();                // focus waits on Save (or Close), then the shutter once running
   }
-  function retake() { URL.revokeObjectURL(st.review.url); st.review = null; start(); render(); }
+  function retake() { URL.revokeObjectURL(st.review.url); st.review = null; wantShutter = true; start(); render(); }
   function saveAll() {
     if (st.saving || !st.shots.length) return;
     st.saving = true; st.savedMsg = ""; render();
@@ -155,13 +206,21 @@
     saveGuides(st.angle, g); placeLines();
   }
   function onUp(e) { dragLine = null; e.target.removeEventListener("pointermove", onMove); }
+  // one step of a line (the arrow keys and the Up/Down buttons): 1% of the frame, kept on screen
+  function nudge(line, d) {
+    var g = guides(st.angle); g[line] = +Math.max(0.03, Math.min(0.97, g[line] + d)).toFixed(3);
+    saveGuides(st.angle, g); placeLines();
+  }
   function placeLines() { var g = guides(st.angle); el.querySelectorAll("[data-line]").forEach(function (n) { n.style.top = (g[n.dataset.line] * 100) + "%"; }); }
   function onKey(e) {
+    if (!el || e.defaultPrevented) return;
+    // a dialog opened over the camera (it is in the top layer) handles its own keys
+    if (e.target.closest && !el.contains(e.target) && e.target.closest("dialog[open]")) return;
     var h = e.target.classList && e.target.classList.contains("cam-hd") ? e.target : null;
     if (h && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
-      e.preventDefault(); var g = guides(st.angle); g[h.dataset.line] = Math.max(0.03, Math.min(0.97, g[h.dataset.line] + (e.key === "ArrowUp" ? -0.01 : 0.01)));
-      saveGuides(st.angle, g); placeLines(); return;
+      e.preventDefault(); nudge(h.dataset.line, e.key === "ArrowUp" ? -0.01 : 0.01); return;
     }
+    if (e.key === "Tab") { trapTab(e); return; }
     if (e.key === "Escape") { e.preventDefault(); if (st.count) { cancelCount(); render(); } else if (st.menu) { st.menu = false; render(); } else close(); }
   }
 
@@ -181,11 +240,13 @@
       case "g-toggle": st.guides = !st.guides; put("bm.photo.showGuides", st.guides); if (!st.guides) st.moving = false; render(); return;
       case "g-move": st.guides = true; st.moving = !st.moving; st.menu = false; render(); return;
       case "g-done": st.moving = false; render(); return;
+      case "line-up": case "line-down": if (LINE[b.dataset.ln]) nudge(b.dataset.ln, b.dataset.a === "line-up" ? -0.01 : 0.01); return;
       case "g-reset": saveGuides(st.angle, Object.assign({}, GDEF)); render(); return;
       case "sil": st.sil = !st.sil; if (st.sil && !st.silCanvas) loadSil(); else render(); return;
       case "retake": return retake();
       case "use": return usePhoto();
       case "save": return saveAll();
+      // close first (it gives focus back to the page), then open the upload sheet, which takes focus into itself
       case "upload": close(true); o.upload(); return;
       case "retry": start(); return;
     }
@@ -208,7 +269,9 @@
       ov += '<div class="cam-guides' + (st.moving ? " moving" : "") + '" aria-hidden="' + !st.moving + '"><div class="cam-v"><span>Center</span></div>' +
         ["eye", "knee"].map(function (k) {
           return '<div class="cam-h" data-line="' + k + '" style="top:' + (g[k] * 100) + '%"><span>' + (k === "eye" ? "Eyes" : "Knees") + "</span>" +
-            (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="Move the ' + (k === "eye" ? "eye" : "knee") + ' line (arrow keys)"></button>' : "") + "</div>";
+            (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="Move the ' + (k === "eye" ? "eye" : "knee") + ' line (arrow keys)"></button>' +
+              '<div class="cam-lb"><button type="button" class="cam-b sm cam-line-b" data-a="line-up" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line up">&#9650;</button>' +
+              '<button type="button" class="cam-b sm cam-line-b" data-a="line-down" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line down">&#9660;</button></div>' : "") + "</div>";
         }).join("") + "</div>";
     }
     if (st.count) ov += '<div class="cam-count"><span class="cam-n" aria-live="assertive">' + st.count + '</span><button type="button" class="cam-cancel" data-a="cancel">Cancel</button></div>';
@@ -238,7 +301,8 @@
     if (!el.querySelector(".cam-stage")) {
       el.innerHTML = '<div class="cam-top"></div><div class="cam-stage"><video playsinline muted autoplay></video><canvas class="cam-sil" aria-hidden="true"></canvas><div class="cam-ov"></div></div><div class="cam-rest"></div>';
     }
-    var focusA = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.a : null;
+    var fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null;
+    var focusA = fa ? fa.dataset.a : null, focusLn = fa ? fa.dataset.ln : null;
     el.querySelector(".cam-top").innerHTML = top;
     el.querySelector(".cam-ov").innerHTML = ov;
     el.querySelector(".cam-rest").innerHTML = rest;
@@ -246,8 +310,31 @@
     v.classList.toggle("mirror", mirror); cv.classList.toggle("mirror", mirror); v.hidden = !!st.review;
     if (st.stream && v.srcObject !== st.stream) { v.srcObject = st.stream; v.play().catch(function () {}); }
     if (!st.stream && v.srcObject) v.srcObject = null;
-    if (focusA) { var f = el.querySelector('[data-a="' + focusA + '"]'); if (f) f.focus(); }
+    if (focusA) { var f = el.querySelector('[data-a="' + focusA + '"]' + (focusLn ? '[data-ln="' + focusLn + '"]' : "")); if (f && !f.disabled) f.focus(); }
+    // the control that had focus is gone or disabled (the shutter during the countdown, review, after Use photo), or
+    // focus was on the page: put it on the control the flow continues with, never on the page
+    var now = document.activeElement;
+    if ((fa || !now || now === document.body) && !(now && el.contains(now))) {
+      var to = fallback(); if (to) { to.focus({ preventScroll: true }); parked = to.dataset.a || null; }
+    }
+    // when the camera (re)starts, focus goes from where it waited (Close, or Save after a photo) to the shutter,
+    // unless the person has moved it
+    if (wantShutter && (st.stream || st.msg)) {
+      wantShutter = false;
+      var sh = el.querySelector(".cam-shutter"), a = document.activeElement;
+      if (st.stream && sh && !sh.disabled && (!a || a === document.body || a.dataset.a === "close" || (parked && a.dataset.a === parked))) sh.focus({ preventScroll: true });
+    }
     drawSil();
+  }
+
+  // where focus goes when the focused control is gone: the question, the countdown's Cancel, Use photo, a message's
+  // first button, the shutter, Save, else Close
+  function fallback() {
+    var sels = st.ask ? ['[data-a="keep"]'] : st.count ? ['[data-a="cancel"]'] : st.review ? ['[data-a="use"]', '[data-a="retake"]'] : [];
+    if (st.msg) sels.push(".cam-msg button");
+    sels.push(".cam-shutter", '[data-a="save"]', '[data-a="close"]');
+    for (var i = 0; i < sels.length; i++) { var n = el.querySelector(sels[i]); if (n && !n.disabled) return n; }
+    return null;
   }
 
   window.BMCamera = { open: open, close: function () { if (el) close(true); }, _state: function () { return st; } };

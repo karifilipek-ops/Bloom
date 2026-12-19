@@ -19,13 +19,20 @@ const PROD = ["bodymath.io", "www.bodymath.io", "trainbloom-calculators.vercel.a
 const OTHER = ["localhost", "trainbloom-calculators-git-x-bloom-f5b2.vercel.app", "habits-staging.example.test"];
 const HOST_RULE = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";   // C15, as vercel.json spells it
 
+// Vercel compiles redirect sources the strict way (as tests/redirects.test.js does): "/x/:path*" does not match "/x/"
+// or any path ending in "/", so the catch-all rules have to be spelled "/x/:path(.*)".
+function compile(source) {
+  const keys = [];
+  const re = pathToRegexp(source, keys, { strict: true, sensitive: true, delimiter: "/" });
+  return { re, keys };
+}
 const hostMatches = (value, host) => new RegExp("^(?:" + value + ")$").test(host);
 function firstRedirect(host, p) {
   for (const r of v.redirects || []) {
     const hostHas = (r.has || []).filter((h) => h.type === "host");
     if ((r.has || []).some((h) => h.type !== "host")) continue;           // header/query/cookie rules: not used here
     if (!hostHas.every((h) => hostMatches(h.value, host))) continue;
-    const keys = [], re = pathToRegexp(r.source, keys);
+    const { re, keys } = compile(r.source);
     const m = re.exec(p);
     if (!m) continue;
     let dest = r.destination;
@@ -51,11 +58,11 @@ const isDemo = (p) => /^\/habits\/demo(\/|$)/.test(p);
 
 console.log("/habits/demo/ is never served on a production host");
 const demoRules = (v.redirects || []).filter((r) => /^\/habits\/demo/.test(r.source));
-ok(demoRules.length === 2 && demoRules.map((r) => r.source).sort().join() === "/habits/demo,/habits/demo/:path*", "two demo redirects: /habits/demo and /habits/demo/:path*");
+ok(demoRules.length === 2 && demoRules.map((r) => r.source).sort().join() === "/habits/demo,/habits/demo/:path(.*)", "two demo redirects: /habits/demo and /habits/demo/:path(.*)");
 ok(demoRules.every((r) => r.destination === "/habits/" && r.permanent === false && r.has && r.has.length === 1 && r.has[0].type === "host" && r.has[0].value === HOST_RULE),
   "each goes to /habits/ (not permanent) on the C15 host rule");
 for (const host of PROD) {
-  for (const p of ["/habits/demo", "/habits/demo/", "/habits/demo/index.html", "/habits/demo/x/y"]) {
+  for (const p of ["/habits/demo", "/habits/demo/", "/habits/demo/index.html", "/habits/demo/x/", "/habits/demo/x/y"]) {
     const hops = chain(host, p), last = hops[hops.length - 1];
     ok(!isDemo(last.path) && hops.slice(1).some((h) => h.path === "/habits/" && h.host.endsWith("bodymath.io")) && hops.length > 1,
       host + p + " ends off the demo, through /habits/: " + where(hops));
@@ -67,7 +74,7 @@ for (const host of OTHER) {
 
 console.log("/habits/ on the production hosts: " + (LAUNCHED ? "launched (served)" : "before launch (redirected home)"));
 for (const host of PROD) {
-  for (const p of ["/habits", "/habits/", "/habits/sw.js", "/habits/manifest.webmanifest"]) {
+  for (const p of ["/habits", "/habits/", "/habits/progress/", "/habits/sw.js", "/habits/manifest.webmanifest"]) {
     const hops = chain(host, p), last = hops[hops.length - 1];
     if (LAUNCHED) ok(/^\/habits(\/|$)/.test(last.path) && !isDemo(last.path) && hops.every((h) => !(h.path === "/" && hops.length > 1)), host + p + " is served: " + where(hops));
     else ok(last.path === "/" && last.host.endsWith("bodymath.io"), host + p + " goes to the home page: " + where(hops));

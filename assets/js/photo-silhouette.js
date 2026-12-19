@@ -1,15 +1,17 @@
 // The camera's "previous photo" silhouette: the person's outline from a saved photo, made ON THE DEVICE with MediaPipe's
-// Image Segmenter (DeepLab v3; class 15 = person). Nothing is sent anywhere: the library and model are downloaded the
-// first time the silhouette is switched on (from jsDelivr and Google's model store), then the photo is processed here,
-// once. The result is a transparent mask (white where the person is) that the camera shows at low opacity.
+// Image Segmenter (DeepLab v3; class 15 = person). The library, its WebAssembly and the model are served from
+// bodymath.io (assets/vendor/mediapipe, see its README) and loaded the first time the silhouette is switched on; the
+// photo itself is processed on the device, once. The result is a transparent mask (white where the person is) that
+// the camera shows at low opacity.
 // If no person is found, or the library can't load, it says so: it never falls back to a faded photo.
 (function () {
   var VER = "0.10.21";
-  var LIB = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@" + VER + "/vision_bundle.mjs";
-  var WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@" + VER + "/wasm";
-  var MODEL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite";
+  var DIR = "/assets/vendor/mediapipe/" + VER;
+  var LIB = DIR + "/vision_bundle.mjs";
+  var WASM = DIR + "/wasm";
+  var MODEL = DIR + "/deeplab_v3.tflite";
   var PERSON = 15, H = 512;
-  var seg = null;
+  var seg = null, reported = false;
 
   function segmenter() {
     seg = seg || import(LIB).then(function (mp) {
@@ -17,7 +19,11 @@
         return mp.ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: MODEL, delegate: "CPU" }, runningMode: "IMAGE", outputCategoryMask: false, outputConfidenceMasks: true });
       });
     });
-    seg.catch(function () { seg = null; });
+    seg.catch(function () {
+      seg = null;
+      // a library or model that won't load is reported once per page (monitor.js), however often it's retried
+      if (!reported) { reported = true; if (window.BMReport) { try { window.BMReport("photos_library", { what: "segmenter" }); } catch (e) {} } }
+    });
     return seg;
   }
   function loadImage(url) {

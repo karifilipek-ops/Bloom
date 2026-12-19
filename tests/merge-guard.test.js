@@ -59,6 +59,17 @@ Object.keys(TEST_PINS).forEach((d) => {
   ok(((lock.packages || {})["node_modules/" + d] || {}).version === TEST_PINS[d], `the lock resolves ${d} ${TEST_PINS[d]}`);
   ok((((lock.packages || {})[""] || {}).devDependencies || {})[d] === TEST_PINS[d], `the lock's root entry agrees on ${d}`);
 });
+// "test" keeps the members branch's own suite order; the suites the Habits merges added run after all of them.
+const LEAD_SUITES = ["trend", "sb-errors", "muscle-map", "hosts", "merge-guard", "habits-logic", "fake-supabase-max-rows", "data-inventory", "teasers", "fiber",
+  "fetch-all", "launch-config", "ops-env", "ops-config", "monitor-order", "ops-watch", "photos-api", "profile-static", "headers", "launch-runbook",
+  "fake-supabase", "photos-coverage", "photos-unit", "redirects", "launch-switch"];
+const HABITS_SUITES = ["habits-branding", "habits-vercel-config", "habits-launch-doc", "habits-errors", "habits-rls-probe", "habits-health", "deploy-ignore"];
+const suites = [...String((pkg.scripts || {}).test || "").matchAll(/run-suite\.mjs (\S+)/g)].map((m) => m[1]);
+const firstHabits = suites.findIndex((x) => HABITS_SUITES.includes(x));
+ok(firstHabits >= 0 && suites.slice(firstHabits).every((x) => HABITS_SUITES.includes(x)) && HABITS_SUITES.every((x) => suites.includes(x)),
+  "package.json \"test\": the Habits-added suites (" + HABITS_SUITES.join(", ") + ") all run, after every other suite");
+const leadSeen = suites.filter((x) => LEAD_SUITES.includes(x));
+ok(leadSeen.join() === LEAD_SUITES.join(), "package.json \"test\": the branch's own suites keep their order (" + leadSeen.join(", ") + ")");
 Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["node_modules/" + d], `the lock has the dependency ${d}`));
 
 console.log("- vercel.json");
