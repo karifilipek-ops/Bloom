@@ -1074,7 +1074,7 @@
     if (!S.member || !D.exportData) return "";
     var m = S.exportMsg, h = '<button type="button" class="mb-btn mb-ghost' + (S.exporting ? " hb-busy" : "") + '" data-act="export"' + (S.exporting ? ' aria-busy="true"' : "") + ">" +
       (S.exporting ? "Preparing\u2026" : "Download my habit data (CSV)") + "</button>";
-    if (m && m.inApp) h += '<p class="hb-small" role="status" style="margin:14px 0 0">' + esc(COPY_INAPP_DOWNLOAD) + '</p><button type="button" class="mb-btn mb-ghost" data-act="export-copy">Copy link</button>';
+    if (m && m.inApp) h += '<p class="hb-small hb-exportline" role="status">' + esc(COPY_INAPP_DOWNLOAD) + '</p><button type="button" class="mb-btn mb-ghost" data-act="export-copy">Copy link</button>';
     if (m && m.err) h += '<p class="hb-fielderr" role="alert">' + esc(m.err) + "</p>";
     return h;
   }
