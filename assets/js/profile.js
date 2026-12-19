@@ -652,7 +652,10 @@
         if (js && js.calculator && CALC[js.calculator] && !VIEW && (!js.uid || js.uid === A.user().id)) hl = { key: HL_FOR[js.calculator] || "results", at: js.view ? null : Date.now(), reveal: !!js.view };
       } catch (e) {}
       render();
-      if (q.get("open") === "measurements" && BE.on(A)) { history.replaceState(history.state, "", location.pathname); openMeasure(); }   // kept private work: the old link still opens it
+      if (q.get("open") === "measurements") {            // the old /body-measurements/ link (and Habits' 'Log one'): never a silent dead end
+        history.replaceState(history.state, "", location.pathname);
+        if (BE.on(A)) openMeasure(); else A.toast("Measurements aren't available yet.");
+      }
       var saved = false;
       try { saved = sessionStorage.getItem("bm.characterSaved") === "1"; sessionStorage.removeItem("bm.characterSaved"); } catch (e) {}
       if (saved && room && room.happy) room.happy();

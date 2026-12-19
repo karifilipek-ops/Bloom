@@ -373,6 +373,94 @@
       "permanent": false
     },
     {
+      "source": "/progress-photos",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/body-measurements/:path+/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/habits/demo",
       "has": [
         {
@@ -502,15 +590,32 @@
     }
   ],
   "functions": {
-    "api/habits/dispatch.mjs": { "maxDuration": 30 },
-    "api/health.mjs": { "maxDuration": 10 },
-    "api/monitor/report.mjs": { "maxDuration": 10 },
-    "api/monitor/csp.mjs": { "maxDuration": 10 },
-    "api/account/delete.mjs": { "maxDuration": 15 },
-    "api/photos/wipe.mjs": { "maxDuration": 15 },
-    "api/photos/sweep.mjs": { "maxDuration": 15 }
+    "api/habits/dispatch.mjs": {
+      "maxDuration": 30
+    },
+    "api/health.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/report.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/csp.mjs": {
+      "maxDuration": 10
+    },
+    "api/account/delete.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/wipe.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/sweep.mjs": {
+      "maxDuration": 15
+    }
   },
   "crons": [
-    { "path": "/api/photos/sweep", "schedule": "17 4 * * *" }
+    {
+      "path": "/api/photos/sweep",
+      "schedule": "17 4 * * *"
+    }
   ]
 }

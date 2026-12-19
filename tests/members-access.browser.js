@@ -39,6 +39,9 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       await p.goto(m.BASE + u); await sleep(1800);
       const tx = await p.textContent("main"); ok(/invite-only/i.test(tx) && !(await p.locator(".mb-tabs").count()), u + ": invite-only screen, no member tabs" + (/invite-only/i.test(tx) ? "" : " [" + tx.replace(/\s+/g, " ").slice(0, 120) + "]"));
     }
+    await p.goto(m.BASE + "/profile/"); await sleep(1800);
+    ok((await p.textContent(".mb-invite .mb-note")).replace(/\s+/g, " ").trim() === "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn\u2019t on the list yet.",
+      "/profile/: the invite copy names the profile, weight tracker, measurements and progress photos");
     await p.goto(m.BASE + "/"); await sleep(1800);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "home: no My tools, no tabs");
     // later invited: the save kept on this device belongs to this account only
@@ -124,6 +127,11 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.goto(m.BASE + "/profile/"); await sleep(2200);
     const t = await p.textContent("main");
     ok(/couldn.t check your account/i.test(t) && !/205\.\d|Alex/.test(t) && !(await p.locator(".mb-tabs").count()) && !m.log.some((x) => x.m === "GET" && /weight_log|saved_results/.test(x.path)), "check down: Profile says it couldn't check, shows no data, no tabs, reads nothing");
+    const retry = await p.$eval(".mb-invite button.mb-btn", (x) => ({ act: x.getAttribute("data-act"), onclick: x.hasAttribute("onclick"), text: x.textContent.trim() })).catch(() => null);
+    ok(!!retry && retry.act === "mb-reload" && !retry.onclick && retry.text === "Try again", "check down: 'Try again' has data-act=mb-reload and no onclick attribute [" + JSON.stringify(retry) + "]");
+    const reloaded = p.waitForNavigation({ timeout: 5000 }).then(() => true, () => false);
+    await p.click('.mb-invite [data-act="mb-reload"]');
+    ok(await reloaded, "check down: 'Try again' reloads the page"); await sleep(2000);
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1500);
     ok(/couldn.t check your account/i.test(await p.textContent(".bm-save")) && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "check down: the calculator works, its save card says it couldn't check, nothing sent");
     m.setMemberDown(false);

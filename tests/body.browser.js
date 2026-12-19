@@ -373,7 +373,7 @@ async function layout(p, scope) {
       await p.click('[data-a="flip"]'); await sleep(1500);
       ok(!(await p.$eval(".cam-sil", (c) => c.classList.contains("mirror"))), "rear camera: not mirrored");
       await p.click('[data-a="flip"]'); await sleep(1200);
-    } else ok(true, "silhouette checks skipped (no person photo yet: tests/fixtures/photos/person.jpg, F12)");
+    } else console.log("NOTE silhouette checks not run: no person photo (tests/fixtures/photos/person.jpg, F12-A4 Tony step)");
     // guides: move the eye line, remembered per angle
     await p.click('[data-a="guides"]'); await p.click('[data-a="g-move"]'); await sleep(100);
     await p.focus('.cam-hd[data-line="eye"]'); for (let i = 0; i < 5; i++) await p.keyboard.press("ArrowDown");
@@ -1007,8 +1007,10 @@ async function layout(p, scope) {
     await ctx.close(); }
 
   { // agreeing doesn't help (the database still says consent_required): asked once, then it stops, never a loop of uploads
-    const db = F.makeDb({ consent: false, tables: { profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
+    // (consent is current when the page loads, so F10's check before Upload passes; it's withdrawn before the save)
+    const db = F.makeDb({ consent: false, tables: { photo_consents: [{ user_id: UID, version: F.POLICY_VERSION }], health_consents: [{ user_id: UID, version: F.POLICY_VERSION }], profiles: [{ user_id: UID, display_name: "Tony", character: { id: "kiki" } }] } });
     const { ctx, p } = await open(b, { db, path: "/progress-photos/" });
+    db.tables.health_consents = [];
     await p.evaluate(() => { window.__asked = 0; window.BMAuth.photoConsent = () => { window.__asked++; return Promise.resolve(true); }; });
     await openUpload(p); await pick(p, [EXIF()]);
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "failed", 10000);
