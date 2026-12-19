@@ -1,4 +1,5 @@
-// Accounts and saved results (Supabase). Loaded on every page by layout.js.
+// Accounts and saved results (Supabase). Loaded by layout.js on every page where accounts can be on (BM_ACCOUNTS_ON);
+// where they are off, layout.js loads assets/js/auth-off.js instead, which sets the same accounts-off BMAuth as stub().
 //
 // Rules this file follows:
 // - Calculators stay fully public. Nobody has to sign in to use one.
