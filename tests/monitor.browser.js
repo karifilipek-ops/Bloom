@@ -10,6 +10,7 @@
 //     the email or anything typed
 //   - a required loader with its own onerror reports itself: the Supabase SDK failing to load (auth.js) sends exactly
 //     one 'auth_library' report; the optional /api/habits/env failing to load (layout.js) sends nothing
+//   - (P11) Profile's measurements loader: body-data.js failing to load sends exactly one 'measure_library' report
 // /api/monitor/report is answered locally (204) and recorded; the stand-in database is tests/members-harness.js.
 // No network. Needs the site served on BASE (default http://localhost:8765). Run: node tests/monitor.browser.js
 "use strict";
@@ -284,6 +285,25 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     ok(phHits >= 1, "the calculator page asked for /ingest/static/array.js and the request was aborted (" + phHits + ")");
     ok(q.got.length === 0, "a blocked PostHog library sent no beacon (" + q.got.map((g) => g.body.kind + ":" + g.body.message).join(", ") + ")");
     await q.ctx.close();
+  }
+
+  console.log("8c. (P11) Profile's measurements loader: body-data.js failing to load sends one 'measure_library' report");
+  {
+    // profile.js loads body-data.js, then measure-panel.js, with its own onerror (which monitor.js ignores), when the
+    // old /profile/?open=measurements link is opened on the staging site; the handler must call BMReport itself.
+    const m = await member(b, { seed: "established", reduced: true, dpr: 1 });
+    const got = await beacons(m.ctx);
+    let blocked = 0;
+    await m.ctx.route("**/assets/js/body-data.js*", (r) => { blocked++; return r.abort(); });
+    await m.page.goto(BASE + "/profile/?open=measurements"); await sleep(3000);
+    leaks.push(...got);
+    const r = got.filter((g) => g.body.kind === "report" && g.body.message === "measure_library");
+    console.log("    beacons:", got.map((g) => JSON.stringify(g.body)).join(" "));
+    ok(blocked >= 1, "the page asked for body-data.js and the request was aborted (" + blocked + ")");
+    ok(r.length === 1 && r[0].body.detail && r[0].body.detail.stage === "load" && r[0].body.path === "/profile/", "exactly one 'measure_library' report (stage load) from /profile/ (" + r.length + ")");
+    ok(!got.some((g) => g.body.kind === "error" && /body-data/.test(g.body.source || "")), "no generic 'script failed to load' beacon for body-data.js (its loader handles the failure)");
+    ok(/Couldn't open measurements\. Check your connection and try again\./.test(await m.page.textContent("body")), "the member still sees 'Couldn't open measurements. Check your connection and try again.'");
+    await m.ctx.close();
   }
 
   console.log("9. No beacon carries the account id, the email or anything typed");

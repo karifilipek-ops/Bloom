@@ -601,7 +601,7 @@
   var measureLoad = null;
   function openMeasure() {
     if (!A.staging) return;
-    measureLoad = measureLoad || loadScript("/assets/js/body-data.js").then(function () { return loadScript("/assets/js/measure-panel.js"); });
+    measureLoad = measureLoad || loadScript("/assets/js/body-data.js", "measure_library").then(function () { return loadScript("/assets/js/measure-panel.js", "measure_library"); });
     measureLoad.then(function () { window.BMMeasurePanel.open(A); }, function () { measureLoad = null; A.toast("Couldn't open measurements. Check your connection and try again."); });
   }
 
@@ -741,7 +741,8 @@
     if (S.entries.length && seen.indexOf("weight") < 0) { prof.seen_stats = seen.concat(["weight"]); P.saveProfile(A, { seen_stats: prof.seen_stats }).catch(function () {}); }
   }
 
-  function loadScript(src) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
+  // a script loaded on demand; its own onerror means monitor.js stays quiet, so a failure is reported here as `report`
+  function loadScript(src, report) { return new Promise(function (res, rej) { var x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = function (e) { if (report) window.BMReport && window.BMReport(report, { stage: "load" }); rej(e); }; document.head.appendChild(x); }); }
 
   var lastUser = null;
   function start2() {

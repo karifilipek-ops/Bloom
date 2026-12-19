@@ -139,7 +139,7 @@ select id, key, opened_at, detail from ops.alerts where closed_at is null order 
 |---|---|---|---|---|
 | Supabase SDK (`/assets/js/vendor/supabase-js-*.js`) | `auth.js:134` `client()` | yes | required (sign-in, every save) | `auth_library` report |
 | `photo-silhouette.js`, `photo-camera.js` | `photos.js:435` `loadScript` (camera) | yes | required (the camera) | not yet: Photos session adds BMReport |
-| `body-data.js`, `measure-panel.js` | `profile.js:631` `loadScript`, called from `openMeasure()` at `profile.js:522` (measurements, test site) | yes | required (measurements) | not yet: Photos session adds BMReport |
+| `body-data.js`, `measure-panel.js` | `profile.js` `loadScript`, called from `openMeasure()` (measurements, test site) | yes | required (measurements) | `measure_library` report (`tests/monitor.browser.js` 8c) |
 | `/api/habits/env` | `layout.js:84` | yes (`env.onerror = loadAuth`) | optional (no staging database on this host) | none |
 | `auth.js`, `analytics.js`, `seo-faq.js` | `layout.js` | no | — | `monitor.js`: "script failed to load" |
 | PostHog (`/ingest/static/array.js`) | `analytics.js` | no | optional (analytics) | `monitor.js`: "script failed to load" (also when a content blocker stops it) |
