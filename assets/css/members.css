@@ -480,6 +480,7 @@ body.hb-member .mb-hbown { margin: 0 0 6px; }
 .mb-hbform .hb-remind { margin: 0 0 16px; }
 .mb-hbform .mb-btn svg { width: 20px; height: 20px; }
 .mb-testchip { left: calc(50% + 104px); top: max(6px, env(safe-area-inset-top)); font-size: 12px; line-height: 14px; padding: 0 4px; letter-spacing: .1em; }
+.mb-testchip { pointer-events: none; }   /* a label (staging and testers only): a tap on it reaches the brand link's 48px hit area under it */
 .mb-tpl { font-size: 18px; line-height: 1.15; }
 .wt-member .mb-logfirst { margin: 0 0 12px; min-height: 46px; }
 /* desktop browsers: the page keeps its width whether or not it scrolls, so moving between member screens never

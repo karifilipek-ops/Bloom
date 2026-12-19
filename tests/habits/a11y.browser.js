@@ -13,6 +13,7 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, SEEDS } = require("../members-harness");
+const { hitbox } = require("../lib/hitbox");
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -197,19 +198,22 @@ async function axe(p) {
 // every visible interactive element in #habits, the tab bar, the Undo bar, a visible toast and the page header (the
 // shared members header with its brand, Back and Settings, or Habits' own header with its brand and links, and the
 // site's account button; the skip link is measured while it has focus, as that is when it shows): its box must be at
-// least 48 x 48 (inline text links on INLINE_OK: 48 tall)
+// least 48 x 48 (inline text links on INLINE_OK: 48 tall). A control still under 48 here is measured again through
+// tests/lib/hitbox.js (CONTRACTS C22, A3b): the element's box united with its ::before and ::after as the browser lays
+// them out (transforms and auto offsets included), as every other members suite measures hit areas, again counted
+// only where taps at its corners land on the element.
 async function targets(p) {
-  return p.evaluate(({ gaps, inline }) => {
+  const out = await p.evaluate(({ gaps, inline }) => {
     const SEL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=switch], [role=tab], [role=checkbox], [role=radio], [tabindex]:not([tabindex="-1"])';
     const scopes = [...document.querySelectorAll("#habits, .mb-tabs, .mb-hbundo, .hb-toast:not([hidden]), .site-header, .hb-top, .bm-acct")];
     const seen = new Set(), out = [];
     const desc = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") +
       (el.dataset.act ? "[data-act=" + el.dataset.act + "]" : "") + ' "' + (el.getAttribute("aria-label") || el.textContent || el.value || "").trim().replace(/\s+/g, " ").slice(0, 30) + '"';
     const measure = (el) => {
-      let box = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      let box = el.getBoundingClientRect(), cs = getComputedStyle(el), at = el;
       if (cs.visibility === "hidden" || !el.getClientRects().length) return;
       // a visually hidden native input is tapped through its label
-      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); }
+      if ((el.tagName === "INPUT") && (box.width <= 2 || box.height <= 2 || +cs.opacity === 0)) { const lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); if (!lb) return; box = lb.getBoundingClientRect(); at = lb; }
       if (box.width === 0 && box.height === 0) return;
       // the tappable box includes an absolutely placed ::before / ::after (a hit area larger than the drawing), counted
       // only once a tap 2 px inside each corner of that larger box is seen to land on the element (or inside it)
@@ -236,7 +240,9 @@ async function targets(p) {
       const isInline = inline.some((s) => el.matches(s));
       const small = isInline ? h < 48 : (h < 48 || w < 48);
       if (!small) return;
-      out.push({ check: "target48", target: desc(el), size: w + "x" + h, gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
+      // measured again below through hitbox.js; a hidden input is measured through its label
+      at.dataset.a11yHit = String(out.length);
+      out.push({ check: "target48", target: desc(el), size: w + "x" + h, inline: isInline, focus: el.matches(".hb-skip"), gaps: gaps.filter((g) => g.check === "target48" && el.matches(g.selector)).map((g) => g.selector) });
     };
     for (const sc of scopes) for (const el of sc.querySelectorAll(SEL)) {
       if (seen.has(el) || el.matches(".hb-skip")) continue; seen.add(el);
@@ -250,6 +256,29 @@ async function targets(p) {
     }
     return out;
   }, { gaps: KNOWN_GAPS, inline: INLINE_OK });
+  const kept = [];
+  for (let i = 0; i < out.length; i++) {
+    const f = out[i], sel = '[data-a11y-hit="' + i + '"]';
+    // the skip link has a box only while it has focus
+    const prev = f.focus ? await p.evaluateHandle((s) => { const a = document.activeElement; document.querySelector(s).focus({ preventScroll: true }); return a; }, sel) : null;
+    let hb = await hitbox(p, sel);
+    // as above: the larger box counts only where a tap 2 px inside each of its corners lands on the element (or inside it)
+    const lands = await p.evaluate(([s, b]) => {
+      const el = document.querySelector(s), sx = scrollX, sy = scrollY, r0 = el.getBoundingClientRect();
+      el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      const r1 = el.getBoundingClientRect(), dx = r1.left - r0.left, dy = r1.top - r0.top, I = 2;
+      const hit = (x, y) => { const e = document.elementFromPoint(x + dx, y + dy); return !!(e && (e === el || el.contains(e))); };
+      const ok = hit(b.x + I, b.y + I) && hit(b.x + b.w - I, b.y + I) && hit(b.x + I, b.y + b.h - I) && hit(b.x + b.w - I, b.y + b.h - I);
+      scrollTo({ left: sx, top: sy, behavior: "instant" });
+      return ok;
+    }, [sel, hb]);
+    if (!lands) hb = { w: 0, h: 0 };
+    if (prev) await p.evaluate(([s, a]) => { if (a && a.focus && a !== document.body) a.focus({ preventScroll: true }); else document.querySelector(s).blur(); }, [sel, prev]);
+    const w = Math.round(hb.w * 10) / 10, h = Math.round(hb.h * 10) / 10;
+    if (f.inline ? h < 48 : (h < 48 || w < 48)) kept.push({ check: f.check, target: f.target, size: f.size + (lands && w + "x" + h !== f.size ? " (hit box " + w + "x" + h + ")" : ""), gaps: f.gaps });
+  }
+  await p.evaluate(() => document.querySelectorAll("[data-a11y-hit]").forEach((e) => { delete e.dataset.a11yHit; }));
+  return kept;
 }
 
 const observed = new Set();   // known gaps seen failing somewhere ("check|selector")
