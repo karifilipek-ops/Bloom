@@ -65,7 +65,50 @@
     if (err.timeout) return COPY.timeout;
     return COPY.fail;
   }
-  window.BMPhotos = Object.assign(window.BMPhotos || {}, { userMessage: userMessage, COPY: COPY });
+  // ---------- photo consent copy (F10, C34: this file owns the 'Before your first photo' sheet and withdrawing) ----------
+  // The version and the age come only from window.BMLegal (assets/js/legal.js); this file defines neither.
+  var CONSENT = {
+    title: "Before your first photo",
+    healthLead: "Your health info.",
+    health: "Bodymath stores the weigh-ins, measurements, progress photos and habits you add so these tools can work. This is health information. Only you can see it. We never sell it or use it for ads. You can download or delete it any time in Settings.",
+    healthLink: "Health data policy",
+    photos: "Your progress photos are private to your account and stored by our database provider, Supabase. Location and camera details are removed before upload. You can delete any photo, or all of them, at any time.",
+    age: function (n) { return "I'm " + n + " or older, and I agree to Bodymath storing my progress photos."; },
+    how: "How photos are stored",
+    yes: "Continue",
+    no: "Not now",
+    fail: "Couldn’t save your answer. Try again.",
+    withdraw: "Withdraw photo consent",
+    wTitle: "Withdraw photo consent?",
+    wBody: "This deletes all your progress photos and can't be undone.",
+    wYes: "Withdraw and delete photos",
+    wFail: "Couldn’t withdraw your consent just now. Nothing was removed. Try again.",
+    wDone: "Photo consent withdrawn. Your progress photos were deleted."
+  };
+
+  // ---------- withdrawing photo consent (F10): one function for this page and Settings ----------
+  // withdrawConsent(A): rpc withdraw_photo_consent() deletes every date and photo row of the account and its
+  // photo_consents row, and returns their file paths; then POST /api/photos/wipe removes every file under the account.
+  // When the wipe fails, the paths wait in the pending-remove queue (bm.photos.pendingRemove.<uid>, emptied on the
+  // next visit to the photos page) and the server sweep removes the rest. Rejects only when the rpc failed (nothing
+  // was removed then). Resolves { paths, wiped }.
+  function withdrawConsent(A) {
+    var u = A && A.user && A.user(), uid = u && u.id;
+    if (!uid) return Promise.reject(new Error("not signed in"));
+    return A.client().then(function (c) { return c.rpc("withdraw_photo_consent"); }).then(function (r) {
+      if (r.error) throw (window.BMErrors ? window.BMErrors.withStatus(r) : Object.assign(r.error, { status: r.status }));
+      var paths = (Array.isArray(r.data) ? r.data : []).filter(function (p) { return typeof p === "string" && p.indexOf(uid + "/") === 0; });
+      return Promise.resolve().then(function () { return A.accessToken(); }).then(function (tok) {
+        if (!tok) throw new Error("not signed in");
+        return fetch("/api/photos/wipe", { method: "POST", cache: "no-store", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: "{}" });
+      }).then(function (resp) { if (!resp.ok) throw new Error("wipe " + resp.status); return true; }).catch(function (e) {
+        if (paths.length) addPending(uid, paths);
+        if (window.BMReport) window.BMReport("photo_withdraw", { stage: "wipe", status: e && e.status });
+        return false;
+      }).then(function (wiped) { return { paths: paths, wiped: wiped }; });
+    });
+  }
+  window.BMPhotos = Object.assign(window.BMPhotos || {}, { userMessage: userMessage, COPY: COPY, withdrawConsent: withdrawConsent });
 
   var root = document.getElementById("photos");
   if (!root) return;
@@ -205,7 +248,8 @@
       return Promise.all([
         all(function () { return c.from("progress_photo_sessions").select("id, taken_on, created_at"); }, ["taken_on", "id"]),
         all(function () { return c.from("progress_photos").select(COLS); }, ["id"]),
-        B.loadMeasurements(A), B.loadWeights(A)
+        B.loadMeasurements(A), B.loadWeights(A),
+        readConsent(true)                                   // the two consent rows, once (never rejects)
       ]);
     }).then(function (res) {
       // a date with no photo is never shown; one left over from before saves were atomic is removed once it's an hour old
@@ -358,9 +402,11 @@
   }
   function head() { return '<header class="pp-head"><p class="ms-eyebrow">Your body</p><h1 class="pp-h1">Progress photos</h1></header>'; }
   function note() {
-    return '<p class="pf-note pp-foot">Only you can see these. <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
+    return '<p class="pf-note pp-foot">Private to your account. Never used for analytics or ads. <a href="/privacy/#photos">How photos are stored</a> · <a href="/profile/">Back to your profile</a></p>' + (S.photos.length ?
       '<div class="pp-foot pp-zipbox"><button type="button" class="ms-link pp-zip" id="pp-zip" data-act="zip"' + (ZIP.busy ? ' aria-disabled="true"' : "") + ">Download all photos</button>" +
-      '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "");
+      '<p class="pf-note pp-zipst" role="status">' + esc(ZIP.msg) + "</p>" + (ZIP.err ? '<p class="pf-err" role="alert">' + esc(ZIP.err) + "</p>" : "") + "</div>" : "") +
+      // withdrawing photo consent (F10; Settings > Your data has the same, through BMPhotos.withdrawConsent)
+      (S.photos.length || (CONS.st && CONS.st.photo) ? '<p class="pp-foot"><button type="button" class="ms-link pp-zip" data-act="withdraw">' + esc(CONSENT.withdraw) + "</button></p>" : "");
   }
 
   function viewViewer() {
@@ -467,6 +513,10 @@
         esc(d.what === "session" ? "All photos from " + day(sessionById(S.sel).taken_on) + " will be deleted. This can’t be undone." : "The " + NAME[S.angle].toLowerCase() + " photo from " + day(sessionById(S.sel).taken_on) + " will be deleted. This can’t be undone.") + "</p>" +
         (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
         '<div class="pp-addopts"><button type="button" class="btn pf-log" data-act="del-yes"' + (d.busy ? " disabled" : "") + ">" + (d.busy ? "Deleting&hellip;" : "Delete") + '</button><button type="button" class="btn pp-sec" data-act="sclose">Keep</button></div>';
+    }
+    if (S.sheet === "withdraw") {
+      h = sheetHead(CONSENT.wTitle) + '<p class="ms-note">' + esc(CONSENT.wBody) + "</p>" + (d.err ? '<p class="pf-err" role="alert">' + esc(d.err) + "</p>" : "") +
+        '<div class="pp-addopts"><button type="button" class="btn pf-log" data-act="w-yes"' + (d.busy ? " disabled" : "") + ">" + (d.busy ? "Deleting&hellip;" : esc(CONSENT.wYes)) + '</button><button type="button" class="btn pp-sec" data-act="sclose">Keep</button></div>';
     }
     if (S.sheet === "adjust") {
       var a = S.adjust;
@@ -659,6 +709,122 @@
     if (typeof ask !== "function") return Promise.resolve(false);
     return Promise.resolve().then(function () { return ask.call(A); }).then(function (y) { return y === true; }, function () { return false; });
   }
+  // ---------- photo consent (F10, C29): the 'Before your first photo' sheet ----------
+  // Before Take photo or Upload, the page needs a health_consents row and a photo_consents row, each with version ===
+  // BMLegal.POLICY_VERSION (read once with the photos, then cached). Without them it opens this sheet: X6's health
+  // paragraph first when health consent isn't current, the photo notice, the age line from BMLegal.PHOTOS_MIN_AGE, and
+  // Continue (disabled until ticked) / Not now. Continue writes the rows directly (never through P.saveProfile, so
+  // no profile row and no XP): health_consents first when needed, then photo_consents. Not now writes nothing.
+  // Installed as BMAuth.photoConsent (auth.js has none); askConsent() calls it, also after a server consent_required.
+  var CONS = { uid: null, pr: null, st: null, asking: null }, gating = false;
+  function legal() { var L = window.BMLegal; return L && L.POLICY_VERSION && L.PHOTOS_MIN_AGE ? L : null; }
+  // { health, photo } (true when current), or null when they couldn't be read (the server still enforces consent,
+  // and its consent_required opens the sheet)
+  function readConsent(force) {
+    var u = A && A.user && A.user(), uid = u && u.id, L = legal();
+    if (!force && CONS.pr && CONS.uid === uid) return CONS.pr;
+    CONS.uid = uid;
+    var pr = !uid || !L ? Promise.resolve(null) : client().then(function (c) {
+      function one(t) { return c.from(t).select("version").eq("user_id", uid).then(function (r) { if (r.error) throw failed(r); return (r.data || []).some(function (x) { return x.version === L.POLICY_VERSION; }); }); }
+      return Promise.all([one("health_consents"), one("photo_consents")]);
+    }).then(function (r) { return { health: r[0], photo: r[1] }; }, function () { return null; });
+    CONS.pr = pr;
+    return pr.then(function (st) { if (CONS.pr === pr) CONS.st = st; return st; });
+  }
+  // true when the photo may go ahead (consent current, unknown, or just given)
+  function ensureConsent() {
+    return readConsent(false).then(function (st) { return !st || (st.health && st.photo) ? true : askConsent(); });
+  }
+  function gate(next) {
+    if (gating) return;
+    gating = true;
+    ensureConsent().then(function (yes) { gating = false; if (yes) next(); }, function () { gating = false; });
+  }
+  // BMAuth.photoConsent(): the sheet, after reading both rows again; one sheet at a time (concurrent callers share it)
+  function photoConsent() {
+    if (CONS.asking) return CONS.asking;
+    if (!A || !A.user() || !legal()) return Promise.resolve(false);
+    var pr = readConsent(true).then(function (st) { return consentSheet(!(st && st.health)); });
+    CONS.asking = pr.then(function (y) { CONS.asking = null; return y === true; }, function () { CONS.asking = null; return false; });
+    return CONS.asking;
+  }
+  var cdlg = null, cs = null;               // the sheet's own dialog (it can open over the upload sheet), and its state
+  function consentSheet(needHealth) {
+    return new Promise(function (resolve) {
+      if (!cdlg) {
+        cdlg = document.createElement("dialog"); cdlg.className = "pf-sheet ms-sheet pp-sheet pp-consent ph-no-capture";
+        cdlg.setAttribute("aria-labelledby", "pp-consent-t");
+        document.body.appendChild(cdlg);
+        cdlg.addEventListener("cancel", function (e) { e.preventDefault(); consentDone(false); });
+        cdlg.addEventListener("click", function (e) {
+          if (e.target === cdlg) return consentDone(false);
+          var b = e.target.closest && e.target.closest("button"); if (!b) return;
+          if (b.dataset.act === "c-yes") consentSave(); else if (b.dataset.act === "c-no") consentDone(false);
+        });
+        cdlg.addEventListener("change", function (e) {
+          if (e.target.name !== "pp-consent-age" || !cs) return;
+          cs.ticked = e.target.checked;
+          var y = cdlg.querySelector('[data-act="c-yes"]'); if (y) y.disabled = !cs.ticked || cs.busy;
+        });
+      }
+      cs = { health: needHealth, ticked: false, busy: false, err: "", resolve: resolve, back: document.activeElement };
+      drawConsent();
+      cdlg.showModal();
+    });
+  }
+  function drawConsent() {
+    var L = legal(), h = '<div class="pf-sheet-h ms-h"><h2 id="pp-consent-t">' + esc(CONSENT.title) + '</h2><button type="button" class="pf-x" data-act="c-no" aria-label="Close">&times;</button></div>';
+    if (cs.health) h += '<p class="ms-note pp-chealth"><b>' + esc(CONSENT.healthLead) + "</b> " + esc(CONSENT.health) + ' <a href="' + esc(L.HEALTH_DATA_URL || "/consumer-health-data/") + '">' + esc(CONSENT.healthLink) + "</a></p>";
+    h += '<p class="ms-note pp-cphotos">' + esc(CONSENT.photos) + "</p>" +
+      '<label class="ms-check pp-cage"><input type="checkbox" name="pp-consent-age"' + (cs.ticked ? " checked" : "") + "><span><b>" + esc(CONSENT.age(L.PHOTOS_MIN_AGE)) + "</b></span></label>" +
+      '<p class="ms-note"><a href="/privacy/#photos">' + esc(CONSENT.how) + "</a></p>" + (cs.err ? '<p class="pf-err" role="alert">' + esc(cs.err) + "</p>" : "") +
+      '<div class="pp-addopts"><button type="button" class="btn pf-log" data-act="c-yes"' + (cs.ticked && !cs.busy ? "" : " disabled") + ">" + (cs.busy ? "Saving&hellip;" : esc(CONSENT.yes)) + "</button>" +
+      '<button type="button" class="btn pp-sec" data-act="c-no">' + esc(CONSENT.no) + "</button></div>";
+    cdlg.innerHTML = h;
+  }
+  function consentSave() {
+    var s = cs, L = legal(), u = A.user();
+    if (!s || s.busy || !s.ticked || !u || !L) return;
+    s.busy = true; s.err = ""; P.keepFocus(cdlg, drawConsent);
+    function row() { return { user_id: u.id, version: L.POLICY_VERSION, consented_at: new Date().toISOString() }; }
+    function check(r) { if (r.error) throw failed(r); }
+    client().then(function (c) {
+      var first = s.health ? c.from("health_consents").upsert(row(), { onConflict: "user_id" }).then(check) : Promise.resolve();
+      return first.then(function () { return c.from("photo_consents").upsert(row(), { onConflict: "user_id" }); }).then(check);
+    }).then(function () {
+      var st = { health: true, photo: true };
+      CONS.uid = u.id; CONS.pr = Promise.resolve(st); CONS.st = st;
+      if (cs === s) consentDone(true);
+    }, function (e) {
+      if (window.BMReport) window.BMReport("photo_consent", { stage: "save", status: e && e.status, code: e && (e.code || e.hint) });
+      if (cs !== s) return;
+      s.busy = false; s.err = window.BMErrors && window.BMErrors.kind(e) === "offline" ? COPY.offline : CONSENT.fail;
+      P.keepFocus(cdlg, drawConsent);
+    });
+  }
+  function consentDone(yes) {
+    var s = cs; if (!s || (s.busy && !yes)) return;
+    cs = null;
+    if (cdlg.open) cdlg.close();
+    if (s.back && s.back.isConnected && typeof s.back.focus === "function") s.back.focus();
+    s.resolve(yes);
+  }
+  // Withdraw photo consent, from this page's footer: every photo row and file goes, then the empty state
+  function doWithdraw() {
+    var d = S.sd; if (d.busy) return;
+    d.busy = true; d.err = ""; renderSheet();
+    withdrawConsent(A).then(function () {
+      CONS.pr = null; CONS.st = null;
+      urls = {}; signing = {}; S.sessions = []; S.photos = []; reindex(); S.sel = null; S.mode = "view";
+      closeSheet(true); render();
+      var add = root.querySelector('[data-act="add"]'); if (add) add.focus();
+      announce(CONSENT.wDone);
+    }, function (e) {
+      if (window.BMReport) window.BMReport("photo_withdraw", { stage: "rpc", status: e && e.status, code: e && e.code });
+      d.busy = false; d.err = window.BMErrors && window.BMErrors.kind(e) === "offline" ? COPY.offline : CONSENT.wFail; renderSheet();
+    });
+  }
+
   function showInvite() {
     if (sheet && sheet.open) closeSheet(true);
     if (window.BMCamera && window.BMCamera.close) window.BMCamera.close(true);
@@ -1114,11 +1280,13 @@
       case "adj-move": moveAdjust(b.dataset.v); return;
       case "add": openSheet("add"); return;
       // a date without this angle: 'Add <angle> photo', which never replaces anything
-      case "add-angle": { var s = sessionById(S.sel); openSheet("upload", { replace: { angle: S.angle, date: s.taken_on }, adding: true }); return; }
+      case "add-angle": { var s = sessionById(S.sel); gate(function () { openSheet("upload", { replace: { angle: S.angle, date: s.taken_on }, adding: true }); }); return; }
       case "menu": openSheet("menu"); return;
       case "sclose": closeSheet(); return;
-      case "camera": openCamera(); return;
-      case "upload": openSheet("upload", {}); return;
+      case "camera": gate(function () { openCamera(); }); return;
+      case "upload": gate(function () { openSheet("upload", {}); }); return;
+      case "withdraw": openSheet("withdraw"); return;
+      case "w-yes": doWithdraw(); return;
       case "up-angle": S.sd.items[+b.dataset.i].angle = b.dataset.v; S.sd.items[+b.dataset.i].rep = false; renderSheet(); return;
       case "up-save": saveUploads(); return;
       case "up-retry": {
@@ -1143,8 +1311,8 @@
       case "m-del-photo": openSheet("delete", { what: "photo" }); return;
       case "m-del-session": openSheet("delete", { what: "session" }); return;
       case "del-yes": doDelete(); return;
-      case "rep-camera": openCamera(S.angle); return;
-      case "rep-upload": { var s3 = sessionById(S.sel); openSheet("upload", { replace: { angle: S.angle, date: s3.taken_on } }); return; }
+      case "rep-camera": gate(function () { openCamera(S.angle); }); return;
+      case "rep-upload": { var s3 = sessionById(S.sel); gate(function () { openSheet("upload", { replace: { angle: S.angle, date: s3.taken_on } }); }); return; }
     }
   }
   function replaceChoice() {
@@ -1447,6 +1615,7 @@
 
   function onAuth() {
     var u = A.user(), uid = u && u.id;
+    if (uid !== S.lastUser) { CONS.pr = null; CONS.st = null; }                                                     // consent is per account
     if (uid && uid !== S.lastUser) {
       urls = {}; signing = {}; S.state = "loading"; render();
       // members beta: only an invited account reads anything (off the test site memberAllowed answers member at once)
@@ -1466,6 +1635,7 @@
   }
   P.whenAuth(function (auth) {
     A = auth; render();
+    if (A && A.enabled && typeof A.photoConsent !== "function") A.photoConsent = photoConsent;   // C29: F10's sheet
     if (A && A.enabled && A.photos) { document.addEventListener("bm:auth-change", onAuth); onAuth(); }
   });
   window.BMPhotos.state = function () { return S; };       // for tests

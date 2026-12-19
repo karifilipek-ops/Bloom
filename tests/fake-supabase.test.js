@@ -94,7 +94,15 @@ async function consents() {
   r = await req(db, "POST", "/rest/v1/photo_consents", { body: { user_id: U, version: "c" } });
   ok(r.status === 409, "a plain second photo_consents insert for the same account is 409");
 
+  db = F.makeDb();
+  const legalV = /POLICY_VERSION:\s*"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/legal.js"), "utf8"))[1];
+  r = await req(db, "GET", "/rest/v1/photo_consents?select=version&user_id=eq." + U);
+  const rh = await req(db, "GET", "/rest/v1/health_consents?select=version&user_id=eq." + U);
+  ok(r.status === 200 && r.json.length === 1 && r.json[0].version === legalV && rh.json.length === 1 && rh.json[0].version === legalV && !db.tables.photo_consents.length && !db.tables.health_consents.length,
+    "consent given (the default): each consent table reads one row with BMLegal.POLICY_VERSION, and nothing is stored");
   db = F.makeDb({ consent: false });
+  r = await req(db, "GET", "/rest/v1/photo_consents?select=version&user_id=eq." + U);
+  ok(r.status === 200 && r.json.length === 0, "consent:false: an account without a consent row reads none");
   r = await save(db, day(0), "front");
   ok(r.status === 400 && r.json.code === "P0001" && r.json.message === "consent_required" && r.json.hint === "consent_required" && !db.tables.progress_photo_sessions.length, "consent:false: save_progress_photo answers P0001 consent_required with no consent rows, and saves nothing");
   r = await req(db, "POST", "/rest/v1/body_measurements", { body: [{ kind: "waist", side: null, measured_on: day(0), value: 30, unit: "in" }] });
