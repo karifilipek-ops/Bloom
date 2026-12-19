@@ -96,6 +96,9 @@ window.BM_WEIGHT_COPY = {
   // the database refused the value or the date (BMMembers.errText picks these; a lost connection keeps the message above)
   errValidation: "That weight or date can’t be saved. Check it and try again.",
   errFuture: "That date is in the future. Pick today or earlier.",
+  // the first load of the tracker failed (offline, a server error); a background refresh never shows this
+  loadFailed: "Couldn’t load your weigh-ins. Check your connection and try again.",   // W2 (plan wording, A8)
+  tryAgain: "Try again",   // W2 (plan wording, A8)
   notesNotice: "Notes are saved to your profile. Only you can see them, and you can delete them anytime.",
 
   // tags (keys are stored; labels can change freely)

@@ -73,6 +73,7 @@
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + '</p><p><a class="btn pf-btn" href="/">' + esc(C.seeCalculators) + " &#9656;</a></p></div>";
       return;
     }
+    shownDay = today();                                  // the day this screen was drawn for (midnight rollover)
     LAND = S.mode === "local" && !S.entries.length;
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
@@ -320,7 +321,7 @@
   // c. past weigh-ins + CSV import
   function pastCard() {
     var rows = "";
-    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
+    for (var i = 0; i < ui.pastRows; i++) rows += '<div class="wt-pastrow"><input type="date" data-draft="past-d' + i + '" max="' + today() + '" aria-label="' + esc(C.date) + '"><input type="number" data-draft="past-w' + i + '" inputmode="decimal" step="0.1" min="1" max="1499" aria-label="' + esc(C.weight) + '" placeholder="' + esc(C.units[unit]) + '"></div>';
     var h = '<details class="wt-past"' + (ui.imp || ui.pastOpen ? " open" : "") + '><summary>' + esc(C.pastTitle) + "</summary>" +
       '<form data-form="past" novalidate>' + rows + '<div class="pf-btns"><button type="button" class="pf-mini" data-act="addrow">' + esc(C.addRow) + '</button><button type="submit" class="pf-mini pf-primary">' + esc(C.saveRows) + '</button></div><p class="pf-err" role="alert" hidden></p></form>' +
       '<h3 class="wt-h3">' + esc(C.importTitle) + '</h3><p class="pf-note">' + esc(C.importHelp) + "</p>" +
@@ -743,7 +744,7 @@
   root.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button"); if (!b || !A) return;
     var act = b.dataset.act;
-    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); render(); return; }
+    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); render(); restoreDrafts(); return; }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
     if (b.dataset.pred) { ui.pred = b.dataset.pred; render(); return; }
@@ -787,7 +788,8 @@
     if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
     if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
-    if (act === "addrow") { keepPast(); ui.pastRows++; ui.pastOpen = true; render(); restorePast(); }
+    if (act === "addrow") { keepDrafts(); ui.pastRows++; ui.pastOpen = true; render(); restoreDrafts(); }
+    if (act === "reload") { P.loading(root); load(); return; }
     if (act === "parse" && !impLocked()) { var txt = root.querySelector("#wt-paste").value; ui.imp = WI.parseCsv(txt, unit); ui.impMsg = null; ui.impNote = null; render(); }
     if (act === "import-cancel") {
       if (ui.busy) { ui.impStop = true; b.disabled = true; return; }   // stops after the part being sent now
@@ -807,9 +809,52 @@
     if (act === "more") { ui.logLimit += 30; render(); }
     if (act === "export") exportCsv();
   });
-  var pastKeep = [];
-  function keepPast() { pastKeep = Array.prototype.map.call(root.querySelectorAll(".wt-pastrow"), function (r) { return [r.children[0].value, r.children[1].value]; }); }
-  function restorePast() { root.querySelectorAll(".wt-pastrow").forEach(function (r, i) { if (pastKeep[i]) { r.children[0].value = pastKeep[i][0]; r.children[1].value = pastKeep[i][1]; } }); }
+  // ---------- typed values survive a re-render ----------
+  // keepDrafts: every field in the page (an id or a data-draft key) whose value differs from what was rendered,
+  // focused or not, plus the focused field and its caret. restoreDrafts writes them back after render(). Date rule
+  // for the log form: a new weigh-in (the weight field was rendered empty) whose date wasn't touched moves to the new
+  // today; an edit of an existing day (the weight was rendered filled) keeps its day.
+  var shownDay = null, composing = false;
+  function draftKey(el) { return el.getAttribute("data-draft") || el.id || ""; }
+  function keepDrafts() {
+    var d = { vals: {}, focus: null, sel: null, open: null };
+    root.querySelectorAll("input, textarea, select").forEach(function (el) {
+      var k = draftKey(el); if (!k || el.type === "file" || el.type === "button" || el.type === "submit") return;
+      if (el.tagName === "SELECT" ? el.selectedIndex !== [].findIndex.call(el.options, function (o) { return o.defaultSelected; }) : el.value !== el.defaultValue) d.vals[k] = el.value;
+    });
+    var dEl = root.querySelector("#wt-date"), wEl = root.querySelector("#wt-weight"), nEl = root.querySelector("#wt-notetext");
+    var typed = (wEl && "wt-weight" in d.vals) || (nEl && "wt-notetext" in d.vals);
+    if (dEl && wEl && typed && wEl.defaultValue !== "" && !("wt-date" in d.vals)) ui.editDate = dEl.value;   // editing that day: it stays that day
+    var a = document.activeElement;
+    if (a && root.contains(a) && draftKey(a)) {
+      d.focus = draftKey(a);
+      try { if (typeof a.selectionStart === "number") d.sel = [a.selectionStart, a.selectionEnd]; } catch (e) {}
+    }
+    var det = root.querySelector("details.wt-past"); if (det) d.open = det.open;
+    ui.draft = d;
+  }
+  function restoreDrafts() {
+    var d = ui.draft; ui.draft = null; if (!d) return;
+    var find = function (k) { return root.querySelector('[data-draft="' + k + '"]') || document.getElementById(k); };
+    Object.keys(d.vals).forEach(function (k) { var el = find(k); if (el && root.contains(el)) el.value = d.vals[k]; });
+    var det = root.querySelector("details.wt-past"); if (det && d.open) det.open = true;
+    if (d.focus) {
+      var f = find(d.focus);
+      if (f && root.contains(f)) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } if (d.sel) { try { f.setSelectionRange(d.sel[0], d.sel[1]); } catch (e) {} } }
+    }
+  }
+  root.addEventListener("compositionstart", function () { composing = true; });
+  root.addEventListener("compositionend", function () { composing = false; });
+  // Every automatic render (midnight, the quiet refresh, another tab's save) comes through here: never while a sheet
+  // is open, an import is on screen or a word is being composed (it waits for the next chance), and typed values stay.
+  var softWaiting = false;
+  function softRender() {
+    if (!loaded || !A) return false;
+    if (document.querySelector("dialog.mb-sheet[open]") || ui.imp || ui.busy || ui.reading || composing) { softWaiting = true; return false; }
+    softWaiting = false;
+    keepDrafts(); render(); restoreDrafts();
+    return true;
+  }
   root.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target.dataset.form;
@@ -852,7 +897,18 @@
   // ---------- start ----------
   var lastUser, loaded = false;
   document.addEventListener("bm:hk", function () { if (loaded) hkApply(); });   // weigh-ins arrived while the page was open
-  function load() {
+  // opts.quiet: a background refresh of a screen already showing (account mode). It skips the membership check, never
+  // shows the loading or failure screens, and ends through softRender(); a failure leaves the screen as it was.
+  function load(opts) {
+    var quiet = !!(opts && opts.quiet);
+    if (quiet) {
+      if (!loaded || S.mode !== "account") return Promise.resolve(false);
+      var qid = A.user() ? A.user().id : null;
+      return S.open(A).then(function () {
+        if ((A.user() ? A.user().id : null) !== qid) return false;
+        softWaiting = true; softRender(); return true;
+      });
+    }
     loaded = false;
     var uid = A.user() ? A.user().id : null, same = function () { return (A.user() ? A.user().id : null) === uid; };
     var wait = A.uploadingWeighins && A.uploadingWeighins();
@@ -868,8 +924,39 @@
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) { if (e && e.stale) return; root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.saveFailed) + "</p></div>"; });
+    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) {
+      if (e && e.stale) return;
+      // couldn't load: say so, with a way to try again (a quiet refresh never comes here)
+      root.innerHTML = M ? '<div class="mb-page"><div class="mb-card mb-center"><p class="mb-note">' + esc(C.loadFailed) + '</p><button type="button" class="mb-btn" data-act="reload">' + esc(C.tryAgain) + "</button></div></div>"
+        : '<div class="pf-box pf-center"><p>' + esc(C.loadFailed) + '</p><p><button type="button" class="btn pf-btn" data-act="reload">' + esc(C.tryAgain) + "</button></p></div>";
+    });
   }
+  // ---------- coming back to an open page ----------
+  // A new day since the last render: redraw (softly). Back after more than 5 minutes hidden, signed in: fetch the
+  // weigh-ins again in the background; if that fails, the screen stays and the next return tries again.
+  var hiddenAt = 0, quietBusy = false, QUIET_AFTER = 5 * 60 * 1000;
+  function onReturn() {
+    if (!loaded || !A || document.visibilityState === "hidden") return;
+    if (S.mode === "account" && hiddenAt && Date.now() - hiddenAt > QUIET_AFTER) {
+      if (quietBusy) return;
+      quietBusy = true;
+      load({ quiet: true }).then(function () { quietBusy = false; hiddenAt = 0; }, function () { quietBusy = false; if (today() !== shownDay) softRender(); });
+      return;
+    }
+    if (today() !== shownDay || softWaiting) softRender();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { if (!hiddenAt) hiddenAt = Date.now(); return; }
+    if (S.mode !== "account") hiddenAt = 0;
+    onReturn();
+  });
+  window.addEventListener("pageshow", onReturn);
+  window.addEventListener("focus", onReturn);
+  // another tab of this browser saved weigh-ins (signed out): read them again and redraw softly
+  window.addEventListener("storage", function (e) {
+    if (!loaded || !A || S.mode !== "local" || (e.key !== "bm.weighins" && e.key !== "bm.weightSettings" && e.key !== null)) return;
+    S.open(A).then(function () { softWaiting = true; softRender(); });
+  });
   function onAuth() {
     if (!A.known()) return;
     var u = A.user(), uid = u ? u.id : null;
