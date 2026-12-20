@@ -233,6 +233,13 @@ console.log("privacy");
     "(a random id for this device, once reminders are on)",
     "Reminder delivery log: 30 days (once reminders are on)."
   ].every((t) => text.includes(t)), "privacy draft says reminders aren't switched on yet, and qualifies the push services, installation id and delivery log");
+  // the consumer health data page says the same, in both places reminders come up: why the data is used, and who sees it
+  const chd = read("consumer-health-data/index.html").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&rsquo;/g, "\u2019").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const once = (chd.match(/once reminders are switched on/g) || []).length;
+  ok(pushShips || (once >= 2 && [
+    "habits back to you, and, once reminders are switched on, send them.",
+    "push services , only once reminders are switched on, deliver them."
+  ].every((t) => chd.includes(t))), "consumer health data page says 'once reminders are switched on' for the use of the data and for the push services (" + once + " times)");
 }
 
 console.log("\n" + pass + " passed, " + fail + " failed");
