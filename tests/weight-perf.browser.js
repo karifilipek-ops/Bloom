@@ -101,6 +101,8 @@ const longest = (urls) => Math.max.apply(null, urls.map((u) => Buffer.byteLength
   await step(async () => {
     const m = await member(b, { seed: "empty", maxRows: 1000 }); const p = m.page;
     const { urls } = await slowPage(m, {});
+    // weight_log writes the stand-in refused, with its answer
+    const bad = []; p.on("response", async (r) => { if (r.status() >= 400 && /\/rest\/v1\/weight_log/.test(r.url())) bad.push(r.status() + " " + (await r.text().catch(() => "")).slice(0, 200)); });
     await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook");
     await p.waitForSelector("[data-act=past-toggle]", { timeout: 20000 });
     await p.click("[data-act=past-toggle]");
@@ -112,16 +114,21 @@ const longest = (urls) => Math.max.apply(null, urls.map((u) => Buffer.byteLength
     const seen = [];
     const t0 = Date.now();
     await p.click("[data-act=import]");
-    // the progress line, read while it saves
+    // the progress line, read while it saves; a part that fails ends the import with the page's 'Saved n of N' note,
+    // so the wait stops there and the failure names what the page said and what the stand-in answered
+    let note = null;
     while (Date.now() - t0 < 20000) {
       const t = await p.evaluate(() => { const e = document.querySelector(".wt-impprog"); return e ? e.textContent.trim() : null; });
       if (t == null && m.db.weight_log.length === N) break;
+      note = await p.evaluate(() => { const e = document.querySelector(".wt-impnote"); return e ? e.textContent.trim() : null; });
+      if (t == null && note) break;
       if (t && seen[seen.length - 1] !== t) seen.push(t);
       await sleep(40);
     }
     const took = Date.now() - t0;
     report.importMs = took;
-    ok(m.db.weight_log.length === N && took < LIMIT.importMs, "3,650 rows imported in " + took + " ms (under " + LIMIT.importMs + "), " + m.db.weight_log.length + " in the database");
+    ok(m.db.weight_log.length === N && took < LIMIT.importMs, "3,650 rows imported in " + took + " ms (under " + LIMIT.importMs + "), " + m.db.weight_log.length + " in the database" +
+      (note ? "; the page said '" + note + "' after " + (bad.length ? bad.join(", ") : "no failed write") : ""));
     ok(seen.length >= 2 && seen.every((t) => /^Importing… [\d,]+ of 3,650$/.test(t)), "the progress line showed while saving (" + seen.join(" | ") + ")");
     const n = await p.evaluate(() => window.BMWeightStore.entries.length);
     ok(n === N && await p.getAttribute(".mb-book [data-act=edit][data-date]", "data-date").catch(() => null) === today(), "after the import the screen holds " + n + " and the logbook starts today");

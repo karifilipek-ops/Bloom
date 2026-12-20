@@ -488,7 +488,7 @@ function standIn(o = {}) {
     const out = PG.handle({ method: m, url: u, headers: h, body }, db[t] || [], {
       table: t, maxRows: o.maxRows === undefined ? 1000 : o.maxRows, unique: UNIQUE[t] ? [UNIQUE[t]] : [], constraints,
       visible: (row) => !own || row.user_id === who,
-      insertDefaults: () => ({ id: t[0] + Math.random().toString(36).slice(2, 8), updated_at: new Date().toISOString(), calculated_at: new Date().toISOString() }),
+      insertDefaults: () => ({ id: randomUUID(), updated_at: new Date().toISOString(), calculated_at: new Date().toISOString() }),
     });
     if (db[t] || (m !== "GET" && m !== "HEAD")) db[t] = out.rows;
     return { status: out.status, headers: Object.assign({ "access-control-expose-headers": "Content-Range" }, out.headers), body: out.body };
