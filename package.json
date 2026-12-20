@@ -6,6 +6,10 @@
     "@supabase/supabase-js": "2.119.0"
   },
   "scripts": {
-    "test": "node tests/trend.test.js && node tests/teasers.test.js"
+    "test": "node tests/trend.test.js && node tests/teasers.test.js && node tests/fiber.test.js && node tests/redirects.test.js"
+  },
+  "devDependencies": {
+    "path-to-regexp": "6.3.0",
+    "playwright": "1.63.0"
   }
 }

@@ -20,6 +20,13 @@ check("teaser tiles sit right before the Supplement Research Index, weight first
   at("/coming-soon/habit-tracker/") === at("/supplement-research-index/") - 1);
 check("the real tracker tile is still there and still for accounts only", /<a class="tile" data-c="nutrition" data-accounts hidden href="\/trending-weight-tracker\/"/.test(home));
 
+// The divider between live tools and Coming soon tiles needs every Coming soon tile marked, all of them last in the grid.
+const tileTags = [...home.matchAll(/<a class="tile[^"]*"[^>]*>/g)].map((m) => m[0]);
+const soonAt = tileTags.map((t, i) => (/\sdata-soon[\s>]/.test(t) ? i : -1)).filter((i) => i >= 0);
+check("the three Coming soon tiles (and only they) are marked data-soon, last in the grid",
+  soonAt.length === 3 && soonAt.join() === [tileTags.length - 3, tileTags.length - 2, tileTags.length - 1].join() &&
+  tileTags.slice(-3).every((t) => /coming-soon|supplement-research-index/.test(t)));
+
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];
 const habitTile = home.match(/<a [^>]*data-preview-tile="habit-tracker"[^>]*>/)[0];
 check("weight teaser: nutrition filter, guests only (testers keep the real tool)", /data-c="nutrition"/.test(weightTile) && /data-guests/.test(weightTile));
