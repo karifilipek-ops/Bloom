@@ -306,6 +306,9 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 | D15 | Default A: a custom Auth domain if the add-on cost is acceptable (Tony's call, S33); if he says no, Phase 4 step 8 records "not used" | Phase 1 step 7, Phase 4 step 8 |
 | D27 | A: emailed-deletion process | "Deletion requests by email (P7, D27-A)" |
 | D47 | A: enforced CSP on /progress-photos/ from launch | "CSP promotion" |
+| Sign-in | Google plus the 6-digit email code (Tony, 2026-12-20) | Phase 4 (Auth settings) |
+| S1 | Postmark sends the sign-in codes (Tony, 2026-12-20); account, DPA and DNS are Tony's | Phase 4 step 1 (S3); the privacy draft's SMTP placeholder at publish (Phase 0 step 6) |
+| G1, G3 | Tony signs off the privacy, terms and health-data pages himself, no lawyer review (2026-12-20) | Phase 0 step 6 |
 
 ## Facts (S15, S12)
 
@@ -316,7 +319,7 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 | Backup retention | | | |
 | GitHub integration connected (auto-deploy of migrations) | | | |
 | Max rows | | | |
-| Supabase plan | | | |
+| Supabase plan | Pro (Tony, 2026-12-20; upgrade pending) | | |
 | Vercel plan | | | |
 | Security Advisor WARN findings noted | | | |
 
