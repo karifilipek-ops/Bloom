@@ -266,6 +266,16 @@ async function standInRules() {
   ok(t.rows().some((x) => x.id === "x1") && !t.rows().some((x) => x.id === "w0000"), "members-harness: DELETE removes only the caller's rows");
   r = await t.req("POST", "", { Prefer: "return=representation" }, [{ logged_on: "2037-01-01", weight: 180 }]);
   ok(r.status === 201 && r.json[0].user_id === U, "members-harness: a new row is written for the caller");
+  // new ids are uuids like gen_random_uuid(), never a short random draw: two draws that coincide must not make
+  // a later row's insert collide with an earlier one's id (a 409 that stopped a long import part-way)
+  const rnd = Math.random; Math.random = () => 0.123456789;
+  try {
+    r = await t.req("POST", "?on_conflict=user_id,logged_on", { Prefer: "resolution=merge-duplicates,return=representation" }, [{ logged_on: "2037-02-01", weight: 180 }]);
+    const r2 = await t.req("POST", "?on_conflict=user_id,logged_on", { Prefer: "resolution=merge-duplicates,return=representation" }, [{ logged_on: "2037-02-02", weight: 181 }]);
+    const ids = [r.json && r.json[0] && r.json[0].id, r2.json && r2.json[0] && r2.json[0].id];
+    ok(r.status === 201 && r2.status === 201 && ids[0] !== ids[1] && ids.every((x) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x)),
+      "members-harness: new rows get distinct uuid ids even when Math.random repeats (" + r.status + ", " + r2.status + ", " + ids.join(", ") + ")");
+  } finally { Math.random = rnd; }
   t = await TARGETS["members-harness"]({ member: false });
   r = await t.req("GET", "");
   ok(r.status === 200 && Array.isArray(r.json) && r.json.length === 0, "members-harness: a non-member reads [] from a private table");
