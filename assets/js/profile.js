@@ -757,7 +757,8 @@
     }
     if (act === "out") signOut(t);
     if (act === "delete") M.openDelete(A, { settings: true });   // members.js: one deletion flow for every entry
-    if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent().then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
+    // an explicit tap: ask again even after "Not now" on this page (healthConsent alone answers false then, P6)
+    if (act === "consent" && typeof A.healthConsent === "function") A.healthConsent({ again: true }).then(function (ok) { if (ok && A.unblockQueue) A.unblockQueue("consent"); });
     if (act === "export") { e.preventDefault(); exportData(t); }
     if (act === "hc-withdraw" && hcSupported()) withdrawHealth(t);
     if (act === "photo-withdraw" && window.BMPhotos && typeof window.BMPhotos.withdrawConsent === "function") { e.preventDefault(); window.BMPhotos.withdrawConsent(A); }
