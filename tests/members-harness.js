@@ -1,4 +1,4 @@
-// Members test harness (tests/members.browser.js): a fake member on a stand-in staging database. No network, synthetic data only.
+// Members test harness (tests/members.browser.js and tests/members-2.browser.js): a fake member on a stand-in staging database. No network, synthetic data only.
 const PG = require("./lib/postgrest-fake"), { failurePlan } = PG;
 const { randomUUID } = require("crypto"), HL = require("../assets/js/habits/logic.js");
 const BASE = process.env.BASE || "http://localhost:8765", SB = "https://bmreview.supabase.co", STAGING_KEY = "sb-bmreview-auth-token";
