@@ -64,7 +64,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       const body = (await p.textContent("dialog.mb-sheet[open] .pf-zap .mb-body")).trim();
       const built = await p.evaluate(() => BMMembers.deleteWarning(BMAuth).then((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; }));
       ok(body === built + " Download your data first.", "Settings: the delete sheet is deleteWarning(A) + 'Download your data first.' (" + body + ")");
-      ok(body === "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, habits, check-ins and XP, your consent records and your name and character. It can\u2019t be undone. Download your data first.",
+      ok(body === "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, habits and check-ins, your XP and XP rewards, your consent records and your name and character. It can\u2019t be undone. Download your data first.",
         "Settings: test site + Habits tester: the list names photos, measurements, habits, check-ins and XP, and the consent records (X6), in order");
       ok(await p.getAttribute("dialog.mb-sheet[open] .pf-zap a.mb-link", "href") === "/profile/?view=privacy", "Settings: 'Download your data first' goes to Privacy & support");
       const c = await confirm(p);
@@ -92,7 +92,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         const errs = m.errors.slice(); await m.ctx.close(); return { body, errs };
       };
       let w = await warn({ habitMeHasData: true }, true);
-      ok(/habits, check-ins and XP/.test(w.body) && !w.errs.length, "Settings, a removed Habits tester with habit data: the list names habits, check-ins and XP (" + w.body.slice(64, 200) + ")");
+      ok(/habits and check-ins, your XP and XP rewards/.test(w.body) && !w.errs.length, "Settings, a removed Habits tester with habit data: the list names habits, check-ins and XP (" + w.body.slice(64, 200) + ")");
       w = await warn({ habitMeHasData: true }, false);
       ok(!/habits/i.test(w.body) && !w.errs.length, "Settings, an account that never had Habits: the list leaves Habits out (" + w.body.slice(64, 200) + ")");
       w = await warn({}, true);
@@ -104,7 +104,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
       await p.route("**/rest/v1/rpc/habit_me", () => {});   // the request never gets an answer
       await p.goto(m.BASE + "/profile/?view=settings"); await sleep(1500);
       const t0 = Date.now(); const html = await p.evaluate(() => BMMembers.deleteWarning(BMAuth)); const took = Date.now() - t0;
-      ok(/habits, check-ins and XP/.test(html) && took >= 1500 && took < 3500, "deleteWarning: no Habits answer within 2 s lists Habits anyway (" + took + " ms)");
+      ok(/habits and check-ins, your XP and XP rewards/.test(html) && took >= 1500 && took < 3500, "deleteWarning: no Habits answer within 2 s lists Habits anyway (" + took + " ms)");
       await m.ctx.close();
     }
     {
@@ -119,11 +119,38 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
         const errs = m.errors.slice(); await m.ctx.close(); return { html, errs };
       };
       let w = await failedMe("error");
-      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers 503: the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      ok(/habits and check-ins, your XP and XP rewards/.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers 503: the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
       w = await failedMe("abort");
-      ok(/habits, check-ins and XP/.test(w.html) && !w.errs.length, "deleteWarning: the habit_me request fails (no answer): the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
+      ok(/habits and check-ins, your XP and XP rewards/.test(w.html) && !w.errs.length, "deleteWarning: the habit_me request fails (no answer): the list names habits, check-ins and XP (" + w.html.slice(64, 220) + ")");
       w = await failedMe("none");
       ok(!/habits/i.test(w.html) && !w.errs.length, "deleteWarning: habit_me answers no access: Habits left out, as before (" + w.html.slice(64, 220) + ")");
+    }
+    {
+      // (A21a) XP is named on its own, apart from habits: XP rewards (a weigh-in, a measurement, the profile, a first
+      // result; habit_xp_rewards) are stored without any habit, so a removed tester can have XP and no habits. XP is
+      // only ever stored while Habits is open to the account, and any XP row makes habit_me's has_data true, so an
+      // account Habits was never open to has none (the line leaves it out), and every other answer names it (C31).
+      const full = (mid) => "This permanently deletes your account and everything in it: saved results, weigh-ins with their notes and tags, your goals, body measurements, progress photos, " +
+        mid + "your consent records and your name and character. It can\u2019t be undone.";
+      const XP = "habits and check-ins, your XP and XP rewards, ";
+      const warning = async (o, setup) => {
+        const m = await member(b, Object.assign({ seed: "established", reduced: true }, o)); const p = m.page;
+        const pre = setup ? await setup(m) : null;
+        await p.goto(m.BASE + "/profile/?view=settings"); await sleep(1500);
+        const text = await p.evaluate(() => BMMembers.deleteWarning(BMAuth).then((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; }));
+        const errs = m.errors.slice(); await m.ctx.close(); return { text, errs, pre };
+      };
+      let w = await warning({ noHabits: true });
+      ok(w.text === full("") && !w.errs.length, "deleteWarning, no Habits for this account: no habits and no XP named, since none can be stored ('" + w.text + "')");
+      w = await warning({ tester: true });
+      ok(w.text === full(XP) && !w.errs.length, "deleteWarning, Habits allowed: habits and check-ins, then XP and XP rewards on their own ('" + w.text + "')");
+      w = await warning({ tester: false, habitMeHasData: true }, (m) => {
+        (m.db.habit_xp_rewards = m.db.habit_xp_rewards || []).push({ user_id: m.sb.uid, kind: "weight", period: day(2), local_date: day(2), base: 10, xp: 10, policy: 2 });
+        return ["habits", "habit_entries", "habit_settings"].every((t) => !(m.db[t] || []).some((r) => r.user_id === m.sb.uid));
+      });
+      ok(w.pre === true && w.text === full(XP) && !w.errs.length, "deleteWarning, a removed tester whose only Habits data is an XP reward (has_data): XP and XP rewards are named ('" + w.text + "')");
+      w = await warning({ tester: false }, (m) => { m.setRpcFail("habit_me", 99, 503); return null; });
+      ok(w.text === full(XP) && !w.errs.length, "deleteWarning, habit_me's answer unknown (503): habits, check-ins, XP and XP rewards are all named ('" + w.text + "')");
     }
 
     // b) every failure says what is true, re-enables the button and reports the stage; trying again finishes the job
