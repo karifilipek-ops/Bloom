@@ -1,19 +1,16 @@
 // Shared header + footer. Edit the CALCULATORS list to change the nav everywhere.
 (function () {
   // ===================== LAUNCH SWITCH (accounts, profile and the Trending Weight Tracker) =====================
-  // false: all of it only shows on Vercel preview links, and on the live site for a browser that has opened any page
-  //        with ?accounts=1 (?accounts=0 undoes it).
-  // true:  it shows for everyone on the live site.
+  // false: accounts, profile and the Trending Weight Tracker are off everywhere except local development (localhost).
+  //        No URL override. Member features are tested on the members branch staging host.
+  // true:  on for everyone on the live site.
   var ACCOUNTS_LIVE = false;
   // ==============================================================================================================
+  // The public hosts: the live site and the production deployment's own alias.
+  window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
   window.BM_ACCOUNTS_ON = (function () {
-    var liveHost = /^(www\.)?bodymath\.io$/.test(location.hostname), flag = new URLSearchParams(location.search).get("accounts"), sticky = false;
-    try {
-      if (flag === "1") localStorage.setItem("bm.accounts", "1");   // sticky, so it survives page changes and the trip to Google
-      if (flag === "0") localStorage.removeItem("bm.accounts");
-      sticky = localStorage.getItem("bm.accounts") === "1";
-    } catch (e) {}
-    return ACCOUNTS_LIVE || !liveHost || sticky;
+    try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
+    return ACCOUNTS_LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   })();
 
   // Coming back from "Continue with Google": move the one-time sign-in code out of the address bar before
@@ -46,6 +43,7 @@
   var CALCULATORS = [
     ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],
+    ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/strength-standards-calculator/", "Strength Standards"],
@@ -57,6 +55,9 @@
   if (window.BM_ACCOUNTS_ON) CALCULATORS.push(["/trending-weight-tracker/", "Trending Weight Tracker"]);   // launches with accounts
   // Anything marked data-accounts (e.g. the tracker's home page tile) appears only while accounts are on.
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-accounts]"), function (el) { el.hidden = false; });
+  // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
+  // so a tester sees one entry per tool. The home filter and handoff.js apply the same two rules.
+  if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
 
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";
@@ -78,11 +79,13 @@
       '<path fill="#6e5eae" d="M3 0h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM3 6h1v1h-1z"/>' +
       '<path fill="#b9abf1" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/>' +
       '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
+    // Daylight pages: a "Back to all tools" button (the Supplement Research Index's) in place of the old menu.
+    // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
+    var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
     header.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
-        '<nav class="nav" aria-label="Calculators">' +
-        '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">calculators</button>' +
-        '<ul class="nav-menu" id="nav-menu">' + items + "</ul></nav>"
+        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
       : '<div class="bar">' +
         '<nav class="nav" aria-label="Calculators">' +
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
@@ -92,6 +95,7 @@
 
     var nav = header.querySelector(".nav");
     var toggle = header.querySelector(".nav-toggle");
+    if (toggle) {   // the old menu (pages without the sky)
     var setOpen = function (open) {
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -111,6 +115,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { setOpen(false); toggle.focus(); }
     });
+    }
   }
 
   // Legal links under the footer credit, on every page that has the site footer. Kept outside .by-wrap so the
@@ -123,7 +128,7 @@
   }
 
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
@@ -1040,7 +1045,8 @@
     var calculatorFooter = document.createElement('footer');
     calculatorFooter.className = 'site-footer';
     document.body.appendChild(calculatorFooter);
-    window.BodymathTiny.mount(calculatorFooter, location.pathname);
+    // Fiber has no V4 scene of its own: it reuses the approved protein scene, passed in here so the V4 runtime stays unchanged.
+    window.BodymathTiny.mount(calculatorFooter, location.pathname, /^\/fiber-calculator\/?(?:index\.html)?$/.test(location.pathname) ? { key: "protein" } : undefined);
   } else {
     var footer = document.createElement("footer");
     footer.className = "site-footer";

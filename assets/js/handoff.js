@@ -231,7 +231,7 @@
   function applyFilter(f) {                              // the home page's own filter (same rule as its tabs), set back before anything is measured
     if (!f || f === "all" || !document.querySelector('.tabs .tab[data-f="' + f + '"]')) return;
     [].forEach.call(document.querySelectorAll(".tabs .tab"), function (o) { o.setAttribute("aria-selected", o.getAttribute("data-f") === f ? "true" : "false"); });
-    [].forEach.call(document.querySelectorAll("main.home .tiles .tile"), function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || el.getAttribute("data-c") !== f; });
+    [].forEach.call(document.querySelectorAll("main.home .tiles .tile"), function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || (el.hasAttribute("data-guests") && !!window.BM_ACCOUNTS_ON) || el.getAttribute("data-c") !== f; });
   }
 
   // ----- leaving -----
