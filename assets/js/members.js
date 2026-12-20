@@ -838,7 +838,10 @@
     return habits.then(function (h) {
       var items = ["saved results", "weigh-ins with their notes and tags", "your goals"];
       if (A && A.photos) items.push("body measurements", "progress photos");
-      if (h) items.push("habits, check-ins and XP");
+      // XP is named on its own: XP rewards (a weigh-in, a measurement, the profile, a first result) need no habit, so a
+      // removed tester can have XP and no habits. XP is stored only while Habits is open to the account, and any XP row
+      // makes habit_me's has_data true, so h covers every account that can have XP (A21a)
+      if (h) items.push("habits and check-ins", "your XP and XP rewards");
       if (REMINDERS_LIVE) items.push("reminder devices");
       if (A && typeof A.hasHealthConsent === "function") items.push("your consent records");   // the consent records exist (X6)
       items.push("your name and character");
