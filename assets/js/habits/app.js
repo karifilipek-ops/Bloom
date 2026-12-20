@@ -779,7 +779,8 @@
   // Health-data consent (X6): creating a habit is a health write. When the database answers consent_required, the
   // shared health sheet (BMAuth.healthConsent, when the page has it) asks once; on "I agree" the SAME habit_create call
   // (same payload and request id) is sent once more, with no second tap. "Not now" (or no sheet on this page) writes
-  // nothing and the form keeps everything; the caller shows the consent line.
+  // nothing and the form keeps everything; the caller shows the consent line. Every create here comes from a tap (Save,
+  // Start again), so the sheet is asked with { again: true }: after "Not now", tapping Save again opens it again.
   function isConsent(e) {
     var k = null; try { k = window.BMErrors && window.BMErrors.kind ? window.BMErrors.kind(e) : null; } catch (x) {}
     return k === "consent" || /consent_required/.test(String(e && (e.message || "")) + " " + String(e && e.hint || ""));
@@ -789,7 +790,7 @@
       if (!isConsent(e)) throw e;
       var A = window.BMAuth;
       if (!A || typeof A.healthConsent !== "function") throw e;
-      return Promise.resolve(A.healthConsent()).then(function (agreed) { if (!agreed) throw e; return D.create(payload); });
+      return Promise.resolve(A.healthConsent({ again: true })).then(function (agreed) { if (!agreed) throw e; return D.create(payload); });
     });
   }
 
