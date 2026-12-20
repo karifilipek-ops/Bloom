@@ -66,8 +66,14 @@ async function calcAndSave(p) {
   await p.waitForSelector(".bm-save [data-act=save]", { timeout: 15000 });
   await p.evaluate(() => document.querySelector(".bm-save").scrollIntoView({ block: "center" }));
   await p.click(".bm-save [data-act=save]");
-  await p.waitForSelector("dialog.mb-sheet[open] .bm-signin", { timeout: 10000 }); await sleep(400);
+  await p.waitForSelector("dialog.mb-sheet[open] .bm-signin", { timeout: 10000 });
+  const seen = await p.evaluate(() => performance.now()); await sleep(400);
+  return seen;   // page time when the sheet was first seen: its tap guard started no later than this
 }
+// 'Maybe later' and X ignore taps for 650 ms after the save sheet opens (assets/js/signin.js guardMs, 300 with reduced
+// motion; members-saves.browser.js 7c covers it). A click must land after that, measured in page time from `seen`, or
+// it is swallowed and the sheet stays open. The sheet's 620 ms slide-in alone left a margin of about 25 ms.
+const pastSheetGuard = (p, seen) => p.waitForFunction((t) => performance.now() - t > 650, seen, { timeout: 5000 });
 // is a Google button visible inside scope? / does an email form exist there?
 const googleShown = (p, scope) => p.evaluate((s) => [...document.querySelectorAll(s + " .bm-google")].some((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(g).visibility !== "hidden"; }), scope);
 const emailField = (p, scope) => p.$(scope + ' .bm-signin input[type=email][autocomplete=email]');
@@ -268,7 +274,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   }
   {
     const m = await visit(b, { ua: UA.instagram }); const p = m.page;
-    await settle(p, BASE + CALC); await calcAndSave(p);
+    await settle(p, BASE + CALC); await pastSheetGuard(p, await calcAndSave(p));
     await p.click("dialog.mb-sheet[open] [data-act=later]");
     await p.waitForFunction(() => !document.querySelector("dialog.mb-sheet[open]"), null, { timeout: 5000 }).catch(() => {}); await sleep(300);
     ok((await queueLen(p)) === 0, "'Maybe later' at step 1 drops the queued row (as before) (bm.saveQueue length " + (await queueLen(p)) +
