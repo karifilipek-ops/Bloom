@@ -8,6 +8,7 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = () => day(0);
+const HL = require("../assets/js/habits/logic.js");
 
 async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
@@ -523,14 +524,51 @@ const dbRules = { weight_log: (row, op) => {
     ok(/^mb-pchead,mb-pcard,mb-plv,mb-pcounts/.test(pr), "Progress: the 28-day grid first, then the character and XP, then the counts");
     for (let i = 0; i < 6 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
     const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
-    const firstOn = g.findIndex((x) => x !== "inactive");
-    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && firstOn > 0 && g.slice(0, firstOn).every((x) => x === "inactive") && g.includes("future") && !g.slice(0, firstOn).includes("missed"), "a habit started midweek: days before it started are blank (not missed), days ahead marked ahead (" + g.join(",").slice(0, 120) + ")");
+    // the grid runs Monday to Sunday over four weeks, ending on this week's Sunday: today sits at 21 + its weekday, and
+    // the days after it this week are ahead (none on a Sunday). Stretch started 3 days ago (day(3) in habitsSeed), so it
+    // is computed from today's real weekday here; tests h) below pin the clock to a Wednesday, a Sunday and a Monday.
+    const firstOn = g.findIndex((x) => x !== "inactive"), dow = HL.isoDow(today()), iT = 21 + dow - 1;
+    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && g.length === 28 && firstOn === iT - 3 && g.slice(0, firstOn).every((x) => x === "inactive") && !g.slice(0, iT + 1).includes("future") &&
+      g.slice(iT + 1).length === 7 - dow && g.slice(iT + 1).every((x) => x === "future"), "a habit started 3 days ago (today a " + HL.longDate(today()).split(",")[0] + "): days before it started are blank (not missed), the " + (7 - dow) + " days ahead this week marked ahead (" + g.join(",") + ")");
     await p.click(".mb-addbtn"); await sleep(700);
     ok(await p.locator(".mb-tpl").count() >= 12 && /Move[\s\S]*Fuel[\s\S]*Focus/.test(await p.textContent("#hb-main")), "New habit: Create your own, then Move, Fuel and Focus");
     await p.locator(".mb-tpl", { hasText: "protein" }).click(); await sleep(500);
     ok(/Linked to your saved protein goal|No protein goal on your profile yet/.test(await p.textContent("#hb-main")) && /Hit .* of protein every day/.test(await p.textContent(".mb-hbpreview")), "protein habit: linked to the saved target, with a plain preview of the habit");
     ok(!m.errors.length, "Habits: no page errors " + m.errors.join("; "));
     await m.ctx.close();
+  }
+
+  {
+    // h) the 28-day grid and "This week" on a pinned clock (the harness's clock(), which moves page.clock and the stand-in's
+    //    "today" together), so the weekday never depends on when the suite runs: a Wednesday, a Sunday (the last day of a
+    //    Monday-Sunday week: no day ahead in the grid) and a Monday (the first day of a new week), each with a habit started
+    //    3 days before, and a habit started on a Sunday seen that Sunday and the Monday after
+    const CASES = [["a Wednesday (midweek)", "2026-12-16", -3], ["a Sunday", "2026-12-13", -3], ["a Sunday, the habit started that day", "2026-12-13", 0],
+      ["a Monday", "2026-12-14", -3], ["a Monday, the habit started the day before (a Sunday)", "2026-12-14", -1]];
+    for (const [label, T, off] of CASES) {
+      const start = HL.addDays(T, off), st = HL.addDays(T, -30), ws = HL.weekStart(T), dow = HL.isoDow(T), iT = 21 + dow - 1, iS = iT + off;
+      const seed = () => { const s = SEEDS.notToday(), H = (id, name, tpl, icon, cad, from, so) => ({ id, user_id: "U", name, template: tpl, icon, color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: cad, start_date: from, archived_at: null, archived_on: null, reminder_enabled: false, sort_order: so, version: 1 });
+        s.habits = [H("h1", "Stretch", "stretch", "star", "daily", start, 1), H("h2", "Train", "train", "dumbbell", "weekly", st, 2)];
+        s.habit_revisions = [{ habit_id: "h1", user_id: "U", effective_from: start, target: 1, days: 127 }, { habit_id: "h2", user_id: "U", effective_from: st, target: 3, days: 127 }];
+        s.habit_entries = []; s.habit_week_pauses = []; return s; };
+      const m = await member(b, { seed, tester: true }); const p = m.page;
+      await m.clock(Date.parse(T + "T15:00:00Z"));
+      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(1500);
+      const wk = await p.evaluate(() => { const h = [...document.querySelectorAll(".mb-hbsec")].find((x) => /This week/.test(x.textContent)); return h ? h.querySelector("span").textContent : ""; });
+      const wkWant = HL.shortDate(ws) + " – " + (+HL.addDays(ws, 6).slice(8));
+      ok(/Sunday|Monday|Wednesday/.test(HL.longDate(T)) && (await p.textContent(".mb-hbdate .mb-dlong")) === HL.longDate(T) && wk === wkWant, "pinned to " + label + ": Today shows " + HL.longDate(T) + " and This week is " + wkWant + " (" + wk + ")");
+      await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcgrid", { timeout: 5000 }); await sleep(800);
+      for (let i = 0; i < 3 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
+      const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
+      const sr = await p.$$eval(".mb-pcgrid .mb-pc .hb-sr", (e) => e.map((x) => x.textContent));
+      const range = (await p.textContent(".mb-pchead .mb-small")).trim(), rangeWant = HL.shortDate(HL.addDays(ws, -21)) + " – " + HL.shortDate(HL.addDays(ws, 6));
+      ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && g.length === 28 && range === rangeWant && sr[iT].startsWith(HL.longDate(T) + ":") && g[iT] === "pending",
+        "pinned to " + label + ": the grid runs " + rangeWant + " with today (" + HL.longDate(T) + ") in its own week's row, not done yet (" + range + ", cell " + iT + ": " + g[iT] + ")");
+      ok(g.slice(0, iS).every((x) => x === "inactive") && g.slice(iS, iT).every((x) => x === "missed") && g.slice(iT + 1).length === 7 - dow && g.slice(iT + 1).every((x) => x === "future"),
+        "pinned to " + label + ": days before " + HL.longDate(start) + " are blank (not missed), the days since are missed, and the " + (7 - dow) + " days ahead this week are ahead (" + g.join(",") + ")");
+      ok(!m.errors.length, "pinned to " + label + ": no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
   }
 
   console.log("10. Stale data: weigh-ins stopped 60 days ago (the trend holds, no pace, no predictions)");

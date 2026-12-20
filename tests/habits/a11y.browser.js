@@ -132,7 +132,7 @@ async function axe(p) {
       // a lone symbol hidden from screen readers (a cell's ✓ × ○ ·, its state read out from the hb-sr text next to it) is a
       // graphic, not text: WCAG 1.4.11's 3:1. Letters and digits stay text.
       const glyph = !!el.closest('[aria-hidden="true"]') && /^[^\p{L}\p{N}]$/u.test(el.textContent.trim());
-      out.push({ incomplete: k++, check: "axe:color-contrast", target: n.target.join(" "), html: n.html.slice(0, 120), fg: m.slice(0, 3), alpha: opacity,
+      out.push({ incomplete: k++, sel: n.target[0], check: "axe:color-contrast", target: n.target.join(" "), html: n.html.slice(0, 120), fg: m.slice(0, 3), alpha: opacity,
         large: size >= 24 || (bold && size >= 18.66), glyph, why: ((n.any[0] || {}).data || {}).messageKey || "", gaps: gapsFor("color-contrast", el) });
     }
     return out;
@@ -145,8 +145,15 @@ async function axe(p) {
       // the text's line boxes, in the viewport and not under anything else (the tab bar, a sticky footer), at the middle
       // and 1 px inside each corner, so a box cut by the tab bar's edge doesn't measure the tab bar as its background:
       // scrolled to the middle of the screen first when they aren't; a box still covered there is left out
-      const boxes = async () => p.evaluate((i) => {
-        const el = document.querySelector('[data-a11y-cc="' + i + '"]'), out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      // the node is found by its mark, or (when a render replaced it since axe ran) again by axe's own selector for it and
+      // marked again (requeried: screenshots taken before that showed its text, so they are taken afresh); when neither
+      // finds it, it left the page mid-check: { gone }, reported as a finding below
+      const boxes = async (scroll) => p.evaluate(({ i, sel, scroll }) => {
+        const mine = document.querySelector('[data-a11y-cc="' + i + '"]'), el = mine || (sel ? document.querySelector(sel) : null);
+        if (!el) return { gone: true };
+        el.setAttribute("data-a11y-cc", String(i));
+        if (scroll) el.scrollIntoView({ block: "center" });
+        const out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let hidden = false;
         for (let t; (t = tw.nextNode());) {
           if (!t.textContent.trim()) continue;
@@ -159,10 +166,12 @@ async function axe(p) {
             if (shown) out.push([b.left, b.top, b.right, b.bottom]); else hidden = true;
           }
         }
-        return { out, hidden, sy: scrollY, vw: innerWidth };
-      }, f.incomplete);
-      let b = await boxes();
-      if (b.hidden) { await p.evaluate((i) => document.querySelector('[data-a11y-cc="' + i + '"]').scrollIntoView({ block: "center" }), f.incomplete); b = await boxes(); }
+        return { out, hidden, requeried: !mine, sy: scrollY, vw: innerWidth };
+      }, { i: f.incomplete, sel: f.sel, scroll: !!scroll });
+      let b = await boxes(false);
+      if (b.hidden) b = await boxes(true);
+      if (b.gone) { f.gone = true; continue; }
+      if (b.requeried) shots.clear();
       if (!b.out.length) continue;
       if (!shots.has(b.sy)) shots.set(b.sy, decodePng(await p.screenshot({ type: "png", animations: "disabled", caret: "hide" })));
       const img = shots.get(b.sy), dpr = img.w / b.vw, list = [];
@@ -182,6 +191,13 @@ async function axe(p) {
     if (f.incomplete === undefined) { out.push(f); continue; }
     // a node axe left undecided that couldn't be measured either (its text covered everywhere, or no text on screen) is a
     // finding of its own, never on KNOWN_GAPS: the run fails and names it
+    // a node that left the page between axe's run and the measuring (removed, or replaced by a render axe's selector no
+    // longer matches) is a finding too, never skipped: the view was not held still for its check
+    if (f.gone) {
+      out.push({ check: "axe:color-contrast-gone", target: f.target, html: f.html, gaps: [],
+        summary: "axe left its contrast undecided, and the node was gone from the page before it could be measured (removed or re-rendered mid-check)" });
+      continue;
+    }
     if (f.cr === undefined) {
       out.push({ check: "axe:color-contrast-unmeasured", target: f.target, html: f.html, gaps: [],
         summary: "axe incomplete (" + (f.why || "undecided") + "), and no uncovered text of it on screen to measure" });
@@ -297,7 +313,16 @@ async function audit(p, label) {
 
 // the views that exist on this branch: [label, open options, then (page, m) -> reach the state]
 const VIEWS = [
-  ["Today with the Undo bar", {}, async (p) => { await tap(p, row(p, "Read").locator(".hb-check")); await p.waitForSelector(".mb-hbundo", { timeout: 3000 }); await sleep(150); }],
+  // the bar goes 5 s after the tap, while axe and the contrast measure can take longer: the app's tests-only handle
+  // (window.__habits.state) cancels that timer and keeps the bar up, and the check starts once the save has answered and
+  // its render has landed (the bar shows the XP that tap earned), so nothing re-renders under the measure
+  ["Today with the Undo bar", {}, async (p) => {
+    const saved = p.waitForResponse((r) => /habit_set_done/.test(r.url()), { timeout: 5000 });
+    await tap(p, row(p, "Read").locator(".hb-check")); await p.waitForSelector(".mb-hbundo", { timeout: 3000 });
+    const held = await p.evaluate(() => { const S = window.__habits.state(); if (!S.undo) return false; clearTimeout(S.undoT); S.undo.until = Infinity; return true; });
+    if (!held) throw new Error("the Undo bar was gone before it could be held for the check");
+    await saved; await p.waitForSelector(".mb-hbundo .mb-hbundo-x", { timeout: 3000 }); await sleep(150);
+  }],
   ["Progress", { qs: "?view=progress", wait: ".mb-pcounts" }],
   ["New: the template picker", { qs: "?view=new", wait: ".mb-tpl" }],
   ["New: the form", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-hbown"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
