@@ -133,6 +133,40 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
     ok(!errors.length, "camera modal (dialog over it): no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
     await ctx.close(); }
 
+  { // A21b: today's front saved from another device while the camera is open. The camera has no Replace box, so its
+    // photo_exists line says what really works there: Save again (the camera keeps the shot, re-reads the date, and its
+    // next Save sends p_replace true).
+    const { ctx, p, db, errors } = await H.open(b, PHOTOS);
+    const bodies = []; p.on("request", (r) => { if (r.url().includes("/rest/v1/rpc/save_progress_photo")) { try { bodies.push(JSON.parse(r.postData() || "{}")); } catch (e) {} } });
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2500);
+    await p.evaluate(() => { localStorage.setItem("bm.photo.timer", "0"); window.BMCamera._state().timer = 0; });
+    for (let i = 0; i < 3 && !/Front/.test(await H.text(p, '[data-a="angle"]')); i++) { await p.click('[data-a="angle"]'); await sleep(100); }
+    await p.click('[data-a="shutter"]'); await sleep(900); await p.click('[data-a="use"]'); await sleep(1200);
+    const day = await p.evaluate(() => { const d = new Date(); return { iso: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), short: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) }; });
+    const other = { path: H.UID + "/other_front.jpg", thumb: H.UID + "/other_front_t.jpg" };
+    db.tables.progress_photo_sessions.push({ id: "other", user_id: H.UID, taken_on: day.iso });
+    db.tables.progress_photos.push({ id: "ph-other", user_id: H.UID, session_id: "other", angle: "front", path: other.path, thumb_path: other.thumb, mask_path: null, width: 450, height: 600, adjust: {}, source: "upload", captured_at: null });
+    db.files[other.path] = { type: "image/jpeg", body: H.img("exif.jpg") }; db.files[other.thumb] = { type: "image/jpeg", body: H.img("exif.jpg") };
+    const want = "A front photo for " + day.short + " is already saved (maybe from another device). Tap Save again to replace it.";
+    await p.click('[data-a="save"]');
+    for (let i = 0; i < 80 && !(await p.$(".cam-note[role=alert]")); i++) await sleep(100);
+    const note = await H.text(p, ".cam-note[role=alert]");
+    ok(note === "Front: " + want && !/Tick Replace/.test(note) && await p.isVisible(".cam") && bodies.length === 1 && bodies[0].p_replace === false,
+      "camera photo_exists: the alert is exactly 'Front: A front photo for <today> is already saved (maybe from another device). Tap Save again to replace it.', never 'Tick Replace', and the shot stays (" + note + ")");
+    const tray = await H.text(p, ".cam-tray ul");
+    ok(/Front \(replaces\)/.test(tray), "camera photo_exists: the camera keeps the shot and now marks it as replacing today’s front (" + tray + ")");
+    const saveLabel = await H.text(p, '.cam [data-a="save"]');
+    ok(/^Save\b/.test(saveLabel), "camera photo_exists: the button the line names is labelled Save (" + saveLabel + ")");
+    await p.click('[data-a="save"]');
+    for (let i = 0; i < 80 && await p.$(".cam"); i++) await sleep(100);
+    await sleep(300); await db.idle();
+    const toast = await H.text(p, ".bm-toast");
+    const rows = db.tables.progress_photos.filter((x) => x.session_id === "other" && x.angle === "front"), last = bodies[bodies.length - 1] || {};
+    ok(!(await p.$(".cam")) && toast === "Photos saved." && bodies.length === 2 && last.p_replace === true && rows.length === 1 && rows[0].source === "camera" && !db.files[other.path],
+      "camera photo_exists, then Save again: save_progress_photo is sent with p_replace true, the other device's front is replaced, and the camera closes with 'Photos saved.' (" + toast + ", " + bodies.map((x) => x.p_replace).join(",") + ")");
+    ok(!errors.length, "camera photo_exists: no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close(); }
+
   { // the lines move without dragging
     const { ctx, p } = await H.open(b, PHOTOS);
     await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2000);

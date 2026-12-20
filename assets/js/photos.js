@@ -19,6 +19,8 @@
     storageFull: "Your photo storage is full. Delete some photos to add new ones.",
     futureDate: "Pick a date up to today.",
     exists: function (angle, date) { return "A " + angle + " photo for " + date + " is already saved (maybe from another device). Tick Replace to swap it."; },
+    // the camera has no Replace box: it keeps the shot, and its next Save replaces (A21b)
+    existsCamera: function (angle, date) { return "A " + angle + " photo for " + date + " is already saved (maybe from another device). Tap Save again to replace it."; },
     account: "Your account can’t save photos right now. Try again later.",
     timeout: "This is taking too long. Check your connection and retry.",
     fail: "Couldn’t save this photo. Try again.",
@@ -42,8 +44,8 @@
     var l = u && u.limits; if (!l) return false;
     return (l.files != null && +u.files >= +l.files) || (l.bytes != null && +u.bytes >= +l.bytes);
   }
-  // err: a thrown or returned error (supabase-js, Storage, or this file's own); ctx: { angle, date, storage (the
-  // failure came from a Storage upload), member (from member_me: false = not in the beta), usage (photo_usage), limits }.
+  // err: a thrown or returned error (supabase-js, Storage, or this file's own); ctx: { angle, date, camera (the save
+  // came from the camera), storage (the failure came from a Storage upload), member (from member_me: false = not in the beta), usage (photo_usage), limits }.
   // Returns the copy to show, or { action: "consent" } (open the photo consent sheet, then retry) or
   // { action: "invite" } (show the invite screen). Checked in this order; nothing shows raw server text.
   function userMessage(err, ctx) {
@@ -53,7 +55,7 @@
     var st = Number(err.status) || Number(err.statusCode) || 0;
     if (k === "offline") return COPY.offline;
     if (k === "consent") return { action: "consent" };
-    if (err.hint === "photo_exists") return COPY.exists(String(ctx.angle || "").toLowerCase(), shortDay(ctx.date));
+    if (err.hint === "photo_exists") return (ctx.camera ? COPY.existsCamera : COPY.exists)(String(ctx.angle || "").toLowerCase(), shortDay(ctx.date));
     if (st === 413 || /too large|exceeded the maximum/i.test(msg)) return COPY.tooLarge;
     if (err.hint === "photo_session_limit") return COPY.sessionLimit(ctx.usage && ctx.usage.limits && ctx.usage.limits.sessions);
     if (err.hint === "photo_storage_limit") return COPY.storageFull;
@@ -742,7 +744,7 @@
   }
   // what a failure means, asking the database what it needs to know (still a member? storage full?)
   function explain(e, it) {
-    var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, storage: !!(e && e.storage), usage: S.usage };
+    var E = window.BMErrors, k = E ? E.kind(e) : "network", ctx = { angle: it.angle, date: it.date, camera: it.source === "camera", storage: !!(e && e.storage), usage: S.usage };
     // every failed save (sheet queue and camera) passes here once; a Stop never does
     window.BMReport && window.BMReport("photo_upload", { stage: e && e.storage ? "storage" : e && e.rpc ? "save" : e && e.timeout ? "timeout" : "upload", status: e && e.status, code: e && (e.code || e.hint) });
     var pre = Promise.resolve();

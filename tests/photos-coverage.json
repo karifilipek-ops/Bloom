@@ -2195,6 +2195,30 @@
         "name": "saving today's front again from the camera sends p_replace true and replaces it (old files removed)"
       },
       {
+        "suite": "photos-camera",
+        "name": "camera photo_exists: the alert is exactly 'Front: A front photo for <today> is already saved (maybe from another device). Tap Save again to replace it.', never 'Tick Replace', and the shot stays"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera photo_exists: the camera keeps the shot and now marks it as replacing today’s front"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera photo_exists: the button the line names is labelled Save"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "camera photo_exists, then Save again: save_progress_photo is sent with p_replace true, the other device's front is replaced, and the camera closes with 'Photos saved.'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photo_exists from the camera (no Replace box): 'A front photo for Dec 3 is already saved (maybe from another device). Tap Save again to replace it.'"
+      },
+      {
+        "suite": "photos-unit",
+        "name": "photo_exists with camera false keeps the upload sheet's 'Tick Replace' copy"
+      },
+      {
         "suite": "body",
         "name": "photo_exists: 'A front photo for Nov 20 is already saved (maybe from another device). Tick Replace to swap it.', and the Replace box shows"
       },

@@ -44,6 +44,10 @@ ok(consent && typeof consent === "object" && consent.action === "consent", "cons
 ok(M(pg(400, "P0001", "A photo for this date and angle is already saved", "photo_exists"), { angle: "front", date: "2026-12-03" }) === "A front photo for Dec 3 is already saved (maybe from another device). Tick Replace to swap it.",
   "photo_exists: 'A front photo for Dec 3 is already saved (maybe from another device). Tick Replace to swap it.'");
 ok(M(pg(400, "P0001", "x", "photo_exists"), { angle: "Back", date: "2026-01-20" }) === "A back photo for Jan 20 is already saved (maybe from another device). Tick Replace to swap it.", "photo_exists names the angle (lower case) and date it was for");
+const camExists = M(pg(400, "P0001", "x", "photo_exists"), { angle: "Front", date: "2026-12-03", camera: true });
+ok(camExists === "A front photo for Dec 3 is already saved (maybe from another device). Tap Save again to replace it." && !/Tick Replace/.test(camExists),
+  "photo_exists from the camera (no Replace box): 'A front photo for Dec 3 is already saved (maybe from another device). Tap Save again to replace it.'");
+ok(M(pg(400, "P0001", "x", "photo_exists"), { angle: "front", date: "2026-12-03", camera: false }) === C.exists("front", "Dec 3"), "photo_exists with camera false keeps the upload sheet's 'Tick Replace' copy");
 ok(M({ status: 413, message: "Payload too large", storage: true }) === "This photo is too large to save.", "413: 'This photo is too large to save.'");
 ok(M({ status: 400, statusCode: "413", message: "The object exceeded the maximum allowed size", storage: true }) === C.tooLarge, "Storage's 'exceeded the maximum allowed size' (any status): too large");
 ok(M(pg(400, "P0001", "Photo date limit reached", "photo_session_limit")) === "You’ve reached the limit of 1,100 photo dates. Delete some older dates to add new ones.", "photo_session_limit: the date-limit copy with 1,100");
