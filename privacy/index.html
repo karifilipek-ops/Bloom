@@ -26,57 +26,70 @@
   <main class="wrap">
     <article class="privacy">
       <h1>Privacy</h1>
-      <p class="updated">Last updated: December 2026</p>
+      <p class="updated">Last updated: December 18, 2026</p>
 
-      <p>Bodymath.io is a set of free fitness calculators run by Bloom Training LLC. This page explains what we collect when you use the site and what we do with it.</p>
+      <p>Bodymath.io is a set of free fitness calculators run by Bloom Training LLC. This page explains what we collect when you use the site, what we do with it, how long we keep it, and how to reach us about it.</p>
 
       <h2>What we collect</h2>
       <ul>
         <li><strong>Pages and clicks:</strong> which pages you visit, which buttons and links you click, and how you got here (for example, a link from Instagram).</li>
         <li><strong>Which calculators you use:</strong> that you pressed Calculate on a calculator, and which one. Our analytics doesn't receive the numbers or options you enter, or your results.</li>
         <li><strong>Device info:</strong> browser, device type, screen size and approximate location (country/region) based on your connection.</li>
+        <li><strong>Session recordings:</strong> our analytics tool can record how a page was used (scrolling, taps, what was on screen) to help us fix confusing pages. Everything you type into a field is hidden in recordings, and so are calculator forms and results.</li>
       </ul>
-      <p>You never need an account to use the calculators, and we don't sell your data.</p>
+      <p>You never need an account to use the calculators, and we don't sell your data or use it for ads.</p>
 
-      <h2>Accounts and saved results</h2>
-      <p>Creating an account is optional. It lets you save calculator results to your profile.</p>
+      <h2>What stays on your device</h2>
       <ul>
-        <li><strong>When you sign in with Google:</strong> we receive your email address, your name and a link to your profile picture from Google. We use them only to run your account, and we never show the picture.</li>
-        <li><strong>When you sign in with an email code:</strong> we receive only your email address. We email you a 6-digit code (never a link) through Supabase, which runs sign-in for us, and its email provider (TONY: email (SMTP) provider).</li>
-        <li><strong>When you save a result:</strong> we store that calculator's inputs (for example weight, height or body fat %), its results, and when you calculated it, linked to your account.</li>
-        <li><strong>Your profile:</strong> the name you show on it (your first name from Google unless you change it), the character and colours you pick, and your weight goal if you set one.</li>
-        <li><strong>Weigh-ins:</strong> the weights you log with their dates, and any notes and tags you add to them (like &ldquo;late dinner&rdquo; or &ldquo;poor sleep&rdquo;). Your trend weight is calculated from these each time and isn&rsquo;t stored.</li>
-        <li><strong>Weigh-ins without an account:</strong> if you use the weight tracker without signing in, your weigh-ins, notes and goal are kept only in your browser&rsquo;s local storage on that device. We don&rsquo;t receive them. When you sign in, they&rsquo;re moved to your account and removed from the browser.</li>
-        <li><strong>Before you sign in:</strong> if you tap Save while signed out, the result is kept only in your browser's local storage on that device. When you sign in, it's moved to your account and removed from the browser.</li>
+        <li><strong>The workout tracker</strong> saves your workouts, routines and settings in your browser's local storage on that device. We don't receive them. Export and import are in its Settings.</li>
+        <li><strong>Calculator settings</strong> such as lb or kg are remembered in your browser's local storage.</li>
       </ul>
-      <p>Only you can see your saved results and profile. None of it is sent to our analytics, which never receives your account, name, email, weights, notes or results.</p>
 
-      <h2>Deleting your data</h2>
+      <h2>Supplement Check requests</h2>
+      <p>If you use &ldquo;Can't find your supplement?&rdquo;, we receive what you type (brand, product name, links and barcode) and, only if you add it, your email address so we can reply. Requests go into a private review queue on GitHub. To slow down spam, our server briefly keeps a scrambled (hashed) version of your connection's IP address in memory, never on disk.</p>
+
+      <h2>Accounts</h2>
+      <p>Accounts aren't open to the public yet, so the live site doesn't store account data. If you created an account while we were testing, it holds your email address, name and profile picture from Google, and anything you saved to it (calculator results, weigh-ins with their notes and tags, your goals, your display name and character). Email us from that address and we'll delete it.</p>
+
+      <h2>How long we keep it</h2>
       <ul>
-        <li><strong>One entry:</strong> on your profile page, tap a stat or goal to see its history, then tap the bin icon next to a saved result. Weigh-ins and their notes can be edited or deleted in the weight tracker&rsquo;s logbook.</li>
-        <li><strong>Everything:</strong> open <strong>Settings</strong> (the gear, top right), tap <strong>Delete account</strong>, type DELETE and tap <strong>Delete my account</strong>. This permanently removes your account and everything in it: saved results, your weigh-ins and their notes, your goals, your name and your character. Deleted data can stay in our database backups for up to TONY (S15): Supabase backup retention days. Analytics data was never linked to your account, so it isn&rsquo;t deleted with it.</li>
-        <li><strong>By email:</strong> you can also ask us to delete it at <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>, from the address you sign in with.</li>
+        <li><strong>Analytics:</strong> kept by PostHog under its standard retention for our plan. It's linked to a random ID, never to your name or email.</li>
+        <li><strong>Supplement Check requests:</strong> kept until we've reviewed them, then closed. Ask us and we'll delete yours.</li>
+        <li><strong>Server logs:</strong> kept by our host, Vercel, for a short period under its standard retention.</li>
+        <li><strong>Deleted data:</strong> copies can stay in our providers' backups for a limited time before they're overwritten. We never restore them to use them.</li>
       </ul>
 
-      <h2>Cookies</h2>
-      <p>We don't set cookies, and our analytics stores nothing in your browser. If you sign in, your sign-in session is kept in your browser's local storage; signing out removes it from this browser only. You can clear it at any time in your browser settings.</p>
+      <h2>Your choices and rights</h2>
+      <p>You can ask us to show you, correct, export or delete what we hold about you, and to stop using it. Email <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>. We'll reply within 30 days. If we turn a request down, we'll say why, and you can reply to ask us to look at it again.</p>
+      <p>To stop this browser from being counted by our analytics, visit <a href="/?notrack=1">bodymath.io/?notrack=1</a> once. To turn it back on, visit <a href="/?track=1">bodymath.io/?track=1</a>.</p>
+
+      <h2>Cookies and browser storage</h2>
+      <p>We don't set cookies. To recognize a returning visitor, our analytics keeps a random ID in your browser's local storage, and the site keeps the settings described above there too. You can clear them at any time in your browser settings.</p>
 
       <h2>Who processes the data</h2>
       <ul>
-        <li><strong>PostHog</strong> (analytics, US servers) stores the usage data described above, without cookies. It never receives your account, email or name, and it doesn't run on your profile or other member pages.</li>
-        <li><strong>Supabase</strong> stores accounts, saved results, your profile and weigh-ins, and runs sign-in, including the emails with sign-in codes.</li>
-        <li><strong>Google</strong> handles "Continue with Google" sign-in.</li>
+        <li><strong>PostHog</strong> (analytics, servers in the United States) stores the usage data and recordings described above.</li>
         <li><strong>Vercel</strong> hosts the website and keeps standard server logs.</li>
+        <li><strong>GitHub</strong> holds Supplement Check requests in a private repository.</li>
+        <li><strong>Supabase</strong> stores test accounts and their saved data.</li>
+        <li><strong>Google</strong> handles &ldquo;Continue with Google&rdquo; sign-in for test accounts.</li>
       </ul>
+      <p>These providers may process data in the United States and other countries.</p>
 
-      <h2>Opting out</h2>
-      <p>To stop this browser from being tracked, visit <a href="/?notrack=1">bodymath.io/?notrack=1</a> once. To turn it back on, visit <a href="/?track=1">bodymath.io/?track=1</a>.</p>
+      <h2>Security</h2>
+      <p>The site is served only over HTTPS. Access to the services above is limited to the people who run Bodymath, using their own accounts.</p>
+
+      <h2>Children</h2>
+      <p>Bodymath isn't meant for children under 16, and we don't knowingly collect their information. If you think a child has sent us something, email us and we'll delete it.</p>
 
       <h2>Health information</h2>
       <p>The calculators give general estimates for education and planning. They are not medical advice.</p>
 
+      <h2>Changes</h2>
+      <p>When this page changes, we update the date at the top. If a change affects data we already hold, we'll say so on the site before it takes effect.</p>
+
       <h2>Contact</h2>
-      <p>Questions or requests to delete your data: <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>.</p>
+      <p>Bloom Training LLC. Questions, requests, or to delete your data: <a href="mailto:anthony@trainbloom.com">anthony@trainbloom.com</a>.</p>
     </article>
   </main>
   <script src="/assets/js/layout.js"></script>

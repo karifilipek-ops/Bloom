@@ -1324,17 +1324,35 @@
           if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
         })();
       }
-      function land(x2, quick) {
-        clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-        if (quick) { guy.classList.add("flip"); idle(); return; }
+      // His shadow, centred under his feet: his feet sit 21px in from the left of his 44px box once he faces the text
+      // (flipped), and the shadow is 24px wide. Placed from his own spot, so the two can't drift apart.
+      function shadowAt(x) { shadow.style.right = "auto"; shadow.style.left = (snap(x, bx) + 21 - 12) + "px"; }
+      var landed = false;
+      // Where he rests: on the ground line just after the text. Worked out again when the fonts arrive or the window
+      // resizes after he has landed, since either one moves the end of the text (and with it his spot).
+      function rest() {
+        if (!landed) return;
+        geometry(); measure();
+        var x = textW() + 4;
+        pose(x, DROP); shadowAt(x);
+      }
+      window.addEventListener("resize", rest);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+      function land() {
+        clip.classList.add("free"); peek.style.opacity = 1;
+        landed = true; rest(); shadow.classList.add("on");             // (rest() also catches fonts that arrived mid-jump)
         frame(CROUCH);
         setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
         setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
         setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
         setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
       }
+      // Reduced motion: one still frame, standing at rest facing the text, from the start. No pop-up, breathing,
+      // blinking or wave.
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
+        frame(STAND); guy.classList.add("flip");
+        clip.classList.add("free"); peek.style.opacity = 1; shadow.classList.add("on");
+        landed = true; rest(); return;
       }
       function run() {
         geometry(); measure();
@@ -1355,7 +1373,7 @@
           var hf = f + LEAD;
           if (f < 0) { holeSize(holeAt[hf]); f++; setTimeout(step, TICK); return; }
           if (hf in holeAt) holeSize(holeAt[hf]);
-          if (f >= path.length) { holeSize(0); land(x2); return; }
+          if (f >= path.length) { holeSize(0); land(); return; }
           var pt = path[f++];
           peek.style.opacity = 1;
           if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground

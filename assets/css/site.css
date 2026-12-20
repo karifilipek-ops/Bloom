@@ -688,6 +688,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
   background: rgba(30,26,40,.16); transform: scaleX(0); transition: transform .2s ease-out;
 }
 .site-footer .peek-shadow.on { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .site-footer .peek-shadow { transition: none; } }
 .site-footer .by { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; margin: 0; font-family: var(--pixel); line-height: 1.15; text-align: left; }
 .site-footer .by-name { font-size: 22px; letter-spacing: .02em; color: var(--ink); }
 .site-footer .by-ig { font-size: 19px; letter-spacing: .02em; color: #1d1b2e; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
