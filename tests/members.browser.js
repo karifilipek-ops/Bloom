@@ -524,7 +524,9 @@ const dbRules = { weight_log: (row, op) => {
     for (let i = 0; i < 6 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
     const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
     const firstOn = g.findIndex((x) => x !== "inactive");
-    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && firstOn > 0 && g.slice(0, firstOn).every((x) => x === "inactive") && g.includes("future") && !g.slice(0, firstOn).includes("missed"), "a habit started midweek: days before it started are blank (not missed), days ahead marked ahead (" + g.join(",").slice(0, 120) + ")");
+    // the grid ends on Sunday (weeks run Monday to Sunday): the days after today in this week are ahead, none on a Sunday
+    const ahead = 7 - (((new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7) + 1);
+    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && firstOn > 0 && g.slice(0, firstOn).every((x) => x === "inactive") && g.length === 28 && g.filter((x) => x === "future").length === ahead && g.slice(28 - ahead).every((x) => x === "future") && !g.slice(0, firstOn).includes("missed"), "a habit started midweek: days before it started are blank (not missed), days ahead marked ahead (" + g.join(",").slice(0, 120) + ")");
     await p.click(".mb-addbtn"); await sleep(700);
     ok(await p.locator(".mb-tpl").count() >= 12 && /Move[\s\S]*Fuel[\s\S]*Focus/.test(await p.textContent("#hb-main")), "New habit: Create your own, then Move, Fuel and Focus");
     await p.locator(".mb-tpl", { hasText: "protein" }).click(); await sleep(500);
