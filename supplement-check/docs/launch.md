@@ -1,7 +1,7 @@
 # Launching Supplement Check publicly
 
 Supplement Check is live at `/supplement-check/` in **private preview**
-(https://trainbloom-calculators.vercel.app/supplement-check/; www.trainbloom.com still points to Wix, not Vercel). Anyone with the exact address can open it,
+(https://www.bodymath.io/supplement-check/; the old trainbloom-calculators.vercel.app address now redirects there). Anyone with the exact address can open it,
 but nothing on the site links to it and search engines are told not to index it. To launch:
 
 1. `assets/js/layout.js`: add `["/supplement-check/", "Supplement Check"]` to the `CALCULATORS` menu list.
