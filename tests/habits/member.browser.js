@@ -673,6 +673,26 @@ const PM_SPY = () => {
     await m.ctx.close();
   }
   {
+    // (P6) the real health sheet: 'Not now', then Create again on the same page. That tap is an explicit ask, so the
+    // sheet opens again (healthConsent({ again: true })); 'I agree' stores one consent row and creates the habit
+    const HS = "dialog[data-health-sheet][open]";
+    const m = await open(b, { sample: false, consent: false }); const p = m.page;
+    await p.click(".mb-addbtn"); await sleep(500);
+    await p.click(".mb-hbown"); await sleep(400);
+    await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1500);
+    ok(await p.locator(HS).count() === 1, "real sheet: the first Create opens the health sheet");
+    await p.click(HS + " [data-hc=later]"); await sleep(1200);
+    ok(await p.locator(HS).count() === 0 && !m.db.health_consents.length && !m.db.habits.some((h) => h.name === "Take creatine daily"), "real sheet, 'Not now': the sheet closes and nothing is written");
+    await p.click(".mb-hbform button[type=submit]"); await sleep(1500);
+    ok(await p.locator(HS).count() === 1, "real sheet: Create again after 'Not now' on the same page opens the health sheet again");
+    if (await p.locator(HS).count()) { await p.click(HS + " [data-hc=agree]"); await p.waitForSelector(".hb-row:has-text('Take creatine daily')", { timeout: 8000 }).catch(() => {}); await sleep(400); }
+    ok(m.db.health_consents.length === 1 && m.db.habits.filter((h) => h.name === "Take creatine daily").length === 1 && await row(p, "Take creatine daily").count() === 1,
+      "real sheet, 'I agree': exactly 1 health_consents row, the habit created once and on Today");
+    noErrors(m, "consent again");
+    await m.ctx.close();
+  }
+  {
     // drafts belong to one account: a name typed as one account never shows for the next on this device
     const B = "bbbbbbbb-2222-3333-4444-555555555555";
     const m = await open(b, { sample: false }); const p = m.page;

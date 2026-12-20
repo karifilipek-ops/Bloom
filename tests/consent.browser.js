@@ -388,6 +388,33 @@ async function tdeeResult(p, m) {
     await m.ctx.close();
   }
 
+  console.log("14. Give your OK on /profile/ after Not now on the same page: the sheet opens again (P6)");
+  {
+    // a result held back for consent; on Saved results, Give your OK, Not now, then Give your OK again: that tap is an
+    // explicit ask, so the real sheet opens again (healthConsent({ again: true })), and I agree sends the held result
+    const m = await member(b, { consent: false, seed: noProfile }); const p = m.page;
+    await tdeeResult(p, m);
+    await p.click(".bm-save [data-act=save]"); await sleep(900);
+    await p.click(SHEET + " [data-hc=later]"); await sleep(1100);
+    const q0 = await queued(p);
+    ok(q0.length === 1 && !m.db.health_consents.length && !m.db.saved_results.length, "set-up: one result held back on this device for consent, nothing written");
+    await p.goto(m.BASE + "/profile/?view=results"); await sleep(2400);
+    const give = p.locator("[data-blocked=consent] [data-act=consent]");
+    ok(await give.count() === 1, "Saved results: the held-back result has a Give your OK button");
+    await give.click(); await sleep(900);
+    ok(await p.locator(SHEET).count() === 1, "the first Give your OK opens the health sheet");
+    await p.click(SHEET + " [data-hc=later]"); await sleep(1100);
+    ok(await p.locator(SHEET).count() === 0 && !m.db.health_consents.length && (await queued(p)).length === 1, "Not now on /profile/: the sheet closes, nothing written, the result stays queued");
+    await p.locator("[data-blocked=consent] [data-act=consent]").click(); await sleep(900);
+    ok(await p.locator(SHEET).count() === 1, "Give your OK again after Not now on the same page: the real health sheet opens again");
+    await p.click(SHEET + " [data-hc=agree]"); await sleep(2000);
+    ok(m.db.health_consents.length === 1 && m.db.health_consents[0].version === POLICY_VERSION, "I agree: exactly 1 health_consents row (" + m.db.health_consents.length + ")");
+    ok(m.db.saved_results.length === 1 && m.db.saved_results[0].client_id === q0[0].client_id && !(await queued(p)).length, "the queue unblocks: the held result is saved and nothing is left queued (" + m.db.saved_results.length + " saved)");
+    ok(!(await p.locator("[data-blocked=consent]").count()), "the 'waiting for your OK' note is gone");
+    ok(!m.errors.length, "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -789,7 +789,8 @@
       if (!isConsent(e)) throw e;
       var A = window.BMAuth;
       if (!A || typeof A.healthConsent !== "function") throw e;
-      return Promise.resolve(A.healthConsent()).then(function (agreed) { if (!agreed) throw e; return D.create(payload); });
+      // Create is an explicit tap: ask again even after "Not now" on this page (healthConsent alone answers false, P6)
+      return Promise.resolve(A.healthConsent({ again: true })).then(function (agreed) { if (!agreed) throw e; return D.create(payload); });
     });
   }
 
