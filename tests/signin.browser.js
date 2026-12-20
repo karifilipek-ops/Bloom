@@ -271,7 +271,8 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await settle(p, BASE + CALC); await calcAndSave(p);
     await p.click("dialog.mb-sheet[open] [data-act=later]");
     await p.waitForFunction(() => !document.querySelector("dialog.mb-sheet[open]"), null, { timeout: 5000 }).catch(() => {}); await sleep(300);
-    ok((await queueLen(p)) === 0, "'Maybe later' at step 1 drops the queued row (as before)");
+    ok((await queueLen(p)) === 0, "'Maybe later' at step 1 drops the queued row (as before) (bm.saveQueue length " + (await queueLen(p)) +
+      ", sheet " + ((await p.$("dialog.mb-sheet[open]")) ? "still open" : "closed") + ", card: " + (await cardText(p)) + ")");
     await m.ctx.close();
   }
 
