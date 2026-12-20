@@ -37,6 +37,9 @@ function seedFor(today, extra, weekly) {
     return s;
   };
 }
+// counts real openings of the shared health sheet (consent.js: dialog.bm-hc) at showModal
+const HC_SPY = () => { window.__hcOpened = 0; const sm = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () { if (this.classList.contains("bm-hc")) window.__hcOpened++; return sm.apply(this, arguments); }; };
 async function open(b, o = {}) {
   const today = o.today || utcDay(o.clockAt != null ? o.clockAt : Date.now());
   const m = await member(b, Object.assign({ tester: true, reduced: true, seed: seedFor(today, o.entries, o.weekly) }, o));
@@ -650,25 +653,31 @@ const PM_SPY = () => {
     await m.ctx.close();
   }
   {
-    // with the shared health sheet (BMAuth.healthConsent): 'Not now' writes nothing; 'I agree' stores consent and sends
-    // the SAME habit_create once more (same request id), with no second tap
-    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) {
-      v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; if (window.__answer !== true) return Promise.resolve(false);
-        return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } } }); };
-    const m = await open(b, { sample: false, consent: false, init: sheet }); const p = m.page;
+    // with the REAL shared health sheet (BMAuth.healthConsent -> consent.js, dialog.bm-hc): 'Not now' writes nothing and
+    // keeps the form; Save again opens the sheet again, and 'I agree' stores consent and sends the SAME habit_create once
+    // more (same request id), with no third tap. Sheet openings are counted at showModal on dialog.bm-hc.
+    const m = await open(b, { sample: false, consent: false, init: HC_SPY }); const p = m.page;
     await p.click(".mb-addbtn"); await sleep(500);
     await p.click(".mb-hbown"); await sleep(400);
     await p.fill("#hb-name", "Take creatine daily"); await sleep(200);
-    await p.click(".mb-hbform button[type=submit]"); await sleep(1200);
-    ok(await p.evaluate(() => window.__asked) === 1 && !m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length &&
-      /Habits needs your OK/.test(await p.textContent("#habits")) && /Take creatine daily/.test(await p.textContent(".mb-hbform")), "'Not now': the sheet asked once, nothing written, the form is kept, the consent line shows");
-    await p.evaluate(() => { window.__answer = true; });
     await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector("dialog.bm-hc[open] [data-hc=later]", { timeout: 8000 }).catch(() => {});
+    ok(await p.evaluate(() => window.__hcOpened) === 1 && await p.locator("dialog.bm-hc[open]").count() === 1, "first Save: the real health sheet (dialog.bm-hc) opens, once (" + await p.evaluate(() => window.__hcOpened) + " openings)");
+    await p.click("dialog.bm-hc [data-hc=later]", { timeout: 3000 }).catch(() => {}); await sleep(1200);
+    const cr0 = calls(m, "habit_create");
+    ok(await p.evaluate(() => window.__hcOpened) === 1 && !(await p.locator("dialog.bm-hc").count()) && !m.db.habits.some((h) => h.name === "Take creatine daily") && !m.db.health_consents.length && cr0.length === 1 &&
+      /Habits needs your OK/.test(await p.textContent("#habits")) && /Take creatine daily/.test(await p.textContent(".mb-hbform")),
+      "'Not now': the sheet closed, nothing written (no health_consents row, no habit), the form keeps the name, the consent line shows");
+    await p.click(".mb-hbform button[type=submit]");
+    await p.waitForSelector("dialog.bm-hc[open] [data-hc=agree]", { timeout: 8000 }).catch(() => {});
+    ok(await p.evaluate(() => window.__hcOpened) === 2, "Save again: the real health sheet opens a second time (" + await p.evaluate(() => window.__hcOpened) + " openings)");
+    await p.click("dialog.bm-hc [data-hc=agree]", { timeout: 3000 }).catch(() => {});
     await p.waitForSelector(".hb-row:has-text('Take creatine daily')", { timeout: 8000 }).catch(() => {}); await sleep(400);
     const cr = calls(m, "habit_create");
-    ok(m.db.health_consents.length === 1 && m.db.habits.filter((h) => h.name === "Take creatine daily").length === 1 && await row(p, "Take creatine daily").count() === 1,
-      "'I agree': one health_consents row, the habit created once and on Today");
-    ok(cr.length === 3 && cr[1].p.request_id === cr[2].p.request_id && JSON.stringify(cr[1]) === JSON.stringify(cr[2]), "the retry is the same habit_create call (same payload and request id), sent once (" + cr.length + " calls)");
+    ok(m.db.health_consents.length === 1 && m.db.habits.filter((h) => h.name === "Take creatine daily").length === 1 && await row(p, "Take creatine daily").count() === 1 && await p.evaluate(() => window.__hcOpened) === 2,
+      "'I agree': one health_consents row, the habit created once and on Today, the sheet opened twice in all (" + m.db.health_consents.length + " rows)");
+    ok(cr.length === 3 && cr[0].p.request_id === cr[1].p.request_id && cr[1].p.request_id === cr[2].p.request_id && JSON.stringify(cr[1]) === JSON.stringify(cr[2]),
+      "the retry is the same habit_create call as the declined attempts (same payload and request id), sent once (" + cr.length + " calls)");
     noErrors(m, "consent retry");
     await m.ctx.close();
   }
@@ -1172,18 +1181,28 @@ const PM_SPY = () => {
     const extra = (s) => { const st = L.addDays(today, -40); s.habits.push({ id: "h9", user_id: "U", name: "Stretch", template: "stretch", icon: "stretch", color: "lavender", kind: "amount", unit: "min", quick_add: 5, cadence: "daily", start_date: st,
       archived_at: "2026-11-01T10:00:00Z", archived_on: L.addDays(today, -1), reminder_enabled: false, reminder_time: null, reminder_days: null, reminder_paused: false, sort_order: 9, version: 2 });
       s.habit_revisions.push({ habit_id: "h9", user_id: "U", effective_from: st, target: 15, days: 31 }); return s; };
-    const sheet = () => { let A; Object.defineProperty(window, "BMAuth", { configurable: true, get() { return A; }, set(v) { A = v; if (v && v.enabled !== false) v.healthConsent = function () { window.__asked = (window.__asked || 0) + 1; return v.client().then((c) => c.from("health_consents").insert({ policy_version: "test" })).then(() => true); }; } }); };
     const m = await member(b, { tester: true, reduced: true, consent: false, seed: () => extra(seedFor(today)()) });
-    await m.page.addInitScript(sheet);
+    await m.page.addInitScript(HC_SPY);
     const p = m.page;
     await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector(".hb-archcard", { timeout: 15000 }); await sleep(300);
     ok(await p.locator("[data-act=restart]").count() === 1 && !(await p.locator("[data-act=unarchive]").count()), "archived yesterday: Start again, no Undo archive");
-    await p.click("[data-act=restart]"); await p.waitForSelector(".hb-habitpanel", { timeout: 15000 }); await sleep(1500);
+    // the real health sheet: 'Not now' first (nothing written, still on the archived page), then Start again + 'I agree'
+    await p.click("[data-act=restart]");
+    await p.waitForSelector("dialog.bm-hc[open] [data-hc=later]", { timeout: 8000 }).catch(() => {});
+    ok(await p.evaluate(() => window.__hcOpened) === 1, "Start again without consent: the real health sheet (dialog.bm-hc) opens once (" + await p.evaluate(() => window.__hcOpened) + " openings)");
+    await p.click("dialog.bm-hc [data-hc=later]", { timeout: 3000 }).catch(() => {}); await sleep(1200);
+    ok(await p.evaluate(() => window.__hcOpened) === 1 && !m.db.health_consents.length && !m.db.habits.some((h) => h.name === "Stretch" && !h.archived_at) && calls(m, "habit_create").length === 1 &&
+      await p.locator(".hb-archcard [data-act=restart]").count() === 1, "'Not now': nothing written (no health_consents row, no new habit), still on the archived habit with Start again");
+    await p.click("[data-act=restart]");
+    await p.waitForSelector("dialog.bm-hc[open] [data-hc=agree]", { timeout: 8000 }).catch(() => {});
+    ok(await p.evaluate(() => window.__hcOpened) === 2, "Start again a second time: the real health sheet opens again (" + await p.evaluate(() => window.__hcOpened) + " openings)");
+    await p.click("dialog.bm-hc [data-hc=agree]", { timeout: 3000 }).catch(() => {});
+    await p.waitForSelector(".hb-habitpanel", { timeout: 15000 }).catch(() => {}); await sleep(1500);
     const made = m.db.habits.filter((h) => h.name === "Stretch" && !h.archived_at), cr = calls(m, "habit_create");
     ok(made.length === 1 && made[0].start_date === today && made[0].kind === "amount" && made[0].unit === "min" && made[0].quick_add === 5 && m.db.habit_revisions.some((r) => r.habit_id === made[0].id && r.target === 15 && r.days === 31),
       "Start again: a new active 'Stretch' from today with the same kind, unit, quick add, target and days");
-    ok(cr.length === 2 && JSON.stringify(cr[0]) === JSON.stringify(cr[1]) && await p.evaluate(() => window.__asked) === 1 && m.db.health_consents.length === 1 && !Object.keys(cr[1].p).some((k) => /^reminder/.test(k)),
-      "without consent: the health sheet asked once and the same habit_create was sent again after 'I agree' (no reminder fields)");
+    ok(cr.length === 3 && JSON.stringify(cr[0]) === JSON.stringify(cr[1]) && JSON.stringify(cr[1]) === JSON.stringify(cr[2]) && await p.evaluate(() => window.__hcOpened) === 2 && m.db.health_consents.length === 1 && !Object.keys(cr[2].p).some((k) => /^reminder/.test(k)),
+      "without consent: the real sheet opened twice, and after 'I agree' the same habit_create as the declined attempt (same request id) was sent once more (no reminder fields) (" + cr.length + " calls, " + m.db.health_consents.length + " rows)");
     ok(!!m.db.habits.find((h) => h.id === "h9" && h.archived_at), "the archived habit stays as history");
     await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
     await p.click("[data-act=delete]"); await sleep(200); await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
