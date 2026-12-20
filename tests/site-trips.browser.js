@@ -4,7 +4,7 @@
 // the first frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a*
 // class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 8 calculators that have it (Fiber with
 // the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its "choose a tool" heading and its
-// stylesheets.
+// stylesheets; and the pop-up footer Tiny's shadow sits under his feet, and holds still with reduced motion (peek).
 // At phone and desktop widths: signed out at the live site's address (https://www.bodymath.io, answered from BASE: the
 // public host, where accounts are off from the first frame and guests see the weight teaser), and, with the member
 // harness (when this tree has it), signed in on its stand-in database, where home must really be signed in (html.mb-on,
@@ -109,6 +109,7 @@ async function plainContext(browser, o) {
   await ctx.route(LIVE + "/**", async (route) => {
     const u = new URL(route.request().url());
     if (u.pathname.startsWith("/ingest/")) return route.fulfill({ contentType: "application/javascript", body: POSTHOG });
+    if (o.slowFonts && /\.woff2$/.test(u.pathname)) await new Promise((go) => setTimeout(go, o.slowFonts));   // a slow phone connection: the fonts arrive late
     await take(["document", "script", "stylesheet"].includes(route.request().resourceType()));
     try { await route.fulfill({ response: await route.fetch({ url: BASE + u.pathname + u.search }) }); }
     catch (e) { await route.abort().catch(() => {}); }
@@ -244,8 +245,43 @@ async function reduced(browser, width) {
   await ctx.close();
 }
 
+// The pop-up footer Tiny on pages without a V4 scene (layout.js, the .peek; A17). Once he has landed, his shadow is centred
+// under his feet (within 4 px), also when the fonts arrive late and reflow the text after he lands. With reduced motion he
+// holds one still frame from the start: shown, no pop-up, breathing, blinking or sliding over 2 s.
+async function peek(browser, width, o = {}) {
+  const label = `${width}px${o.reduced ? ", reduced motion" : ""}${o.slowFonts ? ", fonts arrive late" : ""}`;
+  const { ctx, page, errors, origin } = await plainContext(browser, { width, reduced: o.reduced, slowFonts: o.slowFonts });
+  await page.goto(origin + "/privacy/", { waitUntil: o.slowFonts ? "domcontentloaded" : "load" });
+  await page.locator("footer.site-footer").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(o.reduced && !o.slowFonts ? 500 : 6000);   // reduced motion: no pop-up to wait for
+  const at = () => page.evaluate(() => {
+    const g = document.querySelector("footer.site-footer .peek-guy"), s = document.querySelector("footer.site-footer .peek-shadow");
+    const gr = g.getBoundingClientRect(), sr = s.getBoundingClientRect(), cs = getComputedStyle(g.parentNode);
+    return { frame: getComputedStyle(g).backgroundPosition, flip: g.classList.contains("flip"), where: g.parentNode.style.transform,
+      shown: +cs.opacity === 1 && cs.display !== "none" && cs.visibility !== "hidden" && gr.width > 0 && gr.height > 0,
+      guy: (gr.left + gr.right) / 2, shadow: (sr.left + sr.right) / 2, shadowOn: s.classList.contains("on") };
+  });
+  if (o.reduced) {
+    const seen = [await at()];
+    for (let i = 0; i < 20; i++) { await page.waitForTimeout(100); seen.push(await at()); }
+    const frames = [...new Set(seen.map((x) => x.frame + (x.flip ? " flip" : "")))], spots = [...new Set(seen.map((x) => x.where))];
+    ok(seen.every((x) => x.shown), `${label}: the footer Tiny is shown`);
+    ok(frames.length === 1 && spots.length === 1, `${label}: the footer Tiny holds one still frame for 2 s (frames: ${frames.join(" | ")}; spots: ${spots.join(" | ")})`);
+  }
+  const s = await at(), off = s.shadow - s.guy;
+  ok(s.shadowOn && Math.abs(off) <= 4, `${label}: the footer Tiny's shadow is centred under his feet (${off.toFixed(1)} px off)`);
+  ok(errors.length === 0, `${label}: no page errors on the footer Tiny's page` + (errors.length ? " (" + errors.slice(0, 3).join(" | ") + ")" : ""));
+  await ctx.close();
+}
+
 (async () => {
   const browser = await chromium.launch();
+  for (const width of [390, 360, 1280]) {
+    await peek(browser, width);
+    await peek(browser, width, { reduced: true });
+  }
+  await peek(browser, 390, { slowFonts: 3000 });
+  await peek(browser, 390, { reduced: true, slowFonts: 3000 });
   const byGroup = (p) => (["/1-rep-max-calculator/", "/vo2-max-calculator/", "/strength-standards-calculator/", "/muscle-gain-potential-calculator/"].includes(p) ? "training" : "nutrition");
   for (const width of [390, 1280]) {
     await round(browser, { width });
