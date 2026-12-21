@@ -100,12 +100,11 @@
   }
   function unname() { var h = head(); if (h) h.style.viewTransitionName = ""; }
 
-  // A tile can carry more art than the header's icon (1RM: the barbell plus the "1RM" lettering). Only the
-  // listed parts (in the file's own pixels) lift off; the rest leaves with the tile. `ar` is the header artwork's
-  // width / height, so the part that flies always has the header's shape and is never stretched.
-  var CROPS = {
-    "1rm.png": { size: [113, 91], ar: 113 / 50, head: "1rm-bar.png", parts: [[0, 0, 113, 50]] }
-  };
+  // A tile can carry more art than the header's icon. Only the listed parts (in the file's own pixels) lift off;
+  // the rest leaves with the tile. `ar` is the header artwork's width / height, so the part that flies always has the
+  // header's shape and is never stretched. Entry shape: "file.png": { size: [w, h], ar: w / h, head: "header.png",
+  // parts: [[x, y, w, h]] }. None today: every tile shows the same icon file as its calculator's header.
+  var CROPS = {};
   function cropOf(img) { return CROPS[(img.getAttribute("src") || "").split("/").pop().split("?")[0]]; }
   var prepped = null;                                    // the tile set up for a flight: { img, part }
   function unprep() {

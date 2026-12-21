@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const BASE = process.env.BASE || "http://localhost:8765";
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/1-rep-max-calculator/", "/vo2-max-calculator/",
-  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
+  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/"];
 const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/");
 const SRI = "/supplement-research-index/";
 let pass = 0, fail = 0;

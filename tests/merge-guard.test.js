@@ -12,9 +12,11 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok   " + m); } else { fai
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
 // md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
-const TINY_V4_MD5 = "8eee9a939740385a91fb521b4103c31e";
-// git blob id of assets/icons/weight.png (decision D5: keep this one).
-const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
+// Re-pinned to main 7dae4182 (PR #9 retired the Creatine calculator, a323ccec); was 8eee9a939740385a91fb521b4103c31e.
+const TINY_V4_MD5 = "d54635d284761115d63aa867ac0e597f";
+// git blob id of the weight tile's icon. Decision D5 kept assets/icons/weight.png (blob 0e678230c25b09e16a92fc6fbcd8deb172986fc4);
+// main replaced every tool icon with the line icon set (dc490043, PR #10) and deleted the PNGs, so this pins main's weight.svg.
+const WEIGHT_ICON = "assets/icons/weight.svg", WEIGHT_ICON_BLOB = "45d98ce2904ee18a2fe3edb4cf967ce9ae381472";
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
 
 console.log("- handoff.js (Option A)");
@@ -23,7 +25,7 @@ ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research I
 ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
 ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
 ["/", "/supplement-research-index/"].concat(["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
-  "muscle-gain-potential-calculator", "creatine-calculator", "how-long-should-i-diet-calculator"].map((s) => "/" + s + "/")).forEach((p) => {
+  "muscle-gain-potential-calculator", "how-long-should-i-diet-calculator"].map((s) => "/" + s + "/")).forEach((p) => {
   const html = read(p.replace(/^\//, "") + "index.html").toString();
   ok(/<script[^>]+src="\/assets\/js\/handoff\.js[^"]*"/.test(html), `${p} loads handoff.js`);
 });
@@ -62,7 +64,8 @@ Object.keys(pkg.dependencies || {}).forEach((d) => ok(!!(lock.packages || {})["n
 console.log("- vercel.json");
 const v = JSON.parse(read("vercel.json"));
 const r0 = (v.redirects || [])[0] || {};
-ok(r0.source === "/:path*" && r0.destination === "https://www.bodymath.io/:path*" && r0.permanent === true &&
+// main's route pattern since its X1 hotfix (PR #2): "/:path(.*)" -> ".../:path" (was "/:path*" -> ".../:path*")
+ok(r0.source === "/:path(.*)" && r0.destination === "https://www.bodymath.io/:path" && r0.permanent === true &&
   JSON.stringify(r0.has) === JSON.stringify([{ type: "host", value: "trainbloom-calculators.vercel.app" }]), "the first redirect sends the old alias to www.bodymath.io");
 const memberRules = [].concat(v.redirects || [], v.rewrites || [], v.headers || []).filter((x) => /^\/(profile|trending-weight-tracker)(\/|$)/.test(x.source) && (x.has || []).some((h) => h.type === "host"));
 ok(memberRules.length === 8, `the 8 profile and tracker host rules are there (${memberRules.length})`);
@@ -74,9 +77,11 @@ const entries = ["headers", "rewrites", "redirects"].reduce((n, k) => n + (v[k] 
 ok(entries >= 38, `vercel.json keeps at least the ${38} entries it had after the merge (${entries})`);
 
 console.log("- assets");
-const png = read("assets/icons/weight.png");
-const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + png.length + "\0"), png])).digest("hex");
-ok(blob === WEIGHT_PNG_BLOB, "assets/icons/weight.png is the chosen icon");
+const wicon = read(WEIGHT_ICON);
+const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + wicon.length + "\0"), wicon])).digest("hex");
+ok(blob === WEIGHT_ICON_BLOB, WEIGHT_ICON + " is the chosen icon (main's line icon)");
+ok(/<a class="tile"[^>]*data-accounts[^>]*href="\/trending-weight-tracker\/"[^>]*>.*?<img class="ic" src="\/assets\/icons\/weight\.svg" alt="">/.test(index),
+  "home's Trending Weight Tracker tile shows " + WEIGHT_ICON);
 
 console.log("- history");
 let full = false;

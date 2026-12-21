@@ -130,7 +130,6 @@
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
-    ["/creatine-calculator/", "Creatine Calculator"],
     ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
   ];
   // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
@@ -163,11 +162,11 @@
       '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
     // Daylight pages: a "Back to all tools" button (the Supplement Research Index's) in place of the old menu.
     // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
-    var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
-      '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
+    var ARROW = '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg></span>';
     header.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
-        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
+        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + ARROW + "Back to all tools</a></nav>"
       : '<div class="bar">' +
         '<nav class="nav" aria-label="Calculators">' +
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
@@ -201,8 +200,17 @@
     }
   }
 
+  // Legal links under the footer credit, on every page that has the site footer. Kept outside .by-wrap so the
+  // footer art (Tiny V4, the pop-up and the deadlift scene) is positioned exactly as before.
+  function addLegalLinks(f) {
+    var p = document.createElement("p");
+    p.className = "by-legal";
+    p.innerHTML = '<a href="/privacy/">Privacy</a>';
+    f.appendChild(p);
+  }
+
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
@@ -1263,17 +1271,35 @@
           if (++i < seq.length) setTimeout(next, 170); else setTimeout(idle, 500);
         })();
       }
-      function land(x2, quick) {
-        clip.classList.add("free"); peek.style.opacity = 1; pose(x2, DROP); shadow.classList.add("on");
-        if (quick) { guy.classList.add("flip"); idle(); return; }
+      // His shadow, centred under his feet: his feet sit 21px in from the left of his 44px box once he faces the text
+      // (flipped), and the shadow is 24px wide. Placed from his own spot, so the two can't drift apart.
+      function shadowAt(x) { shadow.style.right = "auto"; shadow.style.left = (snap(x, bx) + 21 - 12) + "px"; }
+      var landed = false;
+      // Where he rests: on the ground line just after the text. Worked out again when the fonts arrive or the window
+      // resizes after he has landed, since either one moves the end of the text (and with it his spot).
+      function rest() {
+        if (!landed) return;
+        geometry(); measure();
+        var x = textW() + 4;
+        pose(x, DROP); shadowAt(x);
+      }
+      window.addEventListener("resize", rest);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+      function land() {
+        clip.classList.add("free"); peek.style.opacity = 1;
+        landed = true; rest(); shadow.classList.add("on");             // (rest() also catches fonts that arrived mid-jump)
         frame(CROUCH);
         setTimeout(function () { frame(BREATHE); }, TICK);                      // soak up the landing...
         setTimeout(function () { frame(STAND); }, TICK * 2);                    // ...and stand
         setTimeout(function () { guy.classList.add("flip"); }, TICK * 2 + 300); // turn to face the text
         setTimeout(wave, TICK * 2 + 1300);                                      // a second later, a little wave
       }
+      // Reduced motion: one still frame, standing at rest facing the text, from the start. No pop-up, breathing,
+      // blinking or wave.
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        frame(STAND); geometry(); measure(); land(textW() + 4, true); return;
+        frame(STAND); guy.classList.add("flip");
+        clip.classList.add("free"); peek.style.opacity = 1; shadow.classList.add("on");
+        landed = true; rest(); return;
       }
       function run() {
         geometry(); measure();
@@ -1294,7 +1320,7 @@
           var hf = f + LEAD;
           if (f < 0) { holeSize(holeAt[hf]); f++; setTimeout(step, TICK); return; }
           if (hf in holeAt) holeSize(holeAt[hf]);
-          if (f >= path.length) { holeSize(0); land(x2); return; }
+          if (f >= path.length) { holeSize(0); land(); return; }
           var pt = path[f++];
           peek.style.opacity = 1;
           if (pt[1] <= 0) clip.classList.add("free");      // fully out of the ground
@@ -1312,6 +1338,8 @@
     })();
   }
   // END Bodymath Tiny V4 calculators
+  var siteFooter = document.querySelector("body > footer.site-footer");
+  if (siteFooter) addLegalLinks(siteFooter);
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
   // small loop, a few of them sparkling.

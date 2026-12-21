@@ -12,7 +12,6 @@ vo2-max-calculator/index.html           VO2 max calculator
 1-rep-max-calculator/index.html         One-rep max calculator
 strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
-creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
@@ -95,7 +94,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
 | `assets/js/tiny-trail.js`, `assets/css/tiny-trail.css` | Tiny's Trail, the activity picker in Estimate mode |
 | `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
-| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
+| `assets/icons/fiber.svg`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
 | `tests/fiber.test.js` | Every check from the handoff's verifier, plus the food list against the real `foods.csv` |
 
 Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny
@@ -153,7 +152,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 
 ## SEO
 
-- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The `trainbloom-calculators.vercel.app` address is marked noindex (vercel.json) so it never competes with the real domain.
+- Canonical URLs, `sitemap.xml`, `robots.txt` and share tags all use `https://www.bodymath.io`. The old `trainbloom-calculators.vercel.app` address permanently redirects (308) to the same page on `https://www.bodymath.io` (the first entry in vercel.json's `redirects`), so it never competes with the real domain.
 - Each calculator has its own title, description, share image (`assets/img/og/<page>.png`, 1200x630) and WebApplication + breadcrumb structured data in `<head>`.
 - Pages with an FAQ section (`section.faq`) get FAQPage structured data built from the visible questions by `assets/js/seo-faq.js`, so it always matches the page.
 - Every calculator's results end with a "Next up" card linking to a related calculator.

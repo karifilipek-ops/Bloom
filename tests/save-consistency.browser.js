@@ -26,7 +26,6 @@ const CASES = [
   { path: "/vo2-max-calculator/", seg: { method: "resting" }, fill: { age: "30", rhr: "17" }, change: ["age", "40"], head: "#r-vo2" },
   { path: "/strength-standards-calculator/", fill: { bw: "180", "w-squat": "225", "w-bench": "185", "w-deadlift": "305" }, change: ["bw", "200"], head: "#r-overall" },
   { path: "/muscle-gain-potential-calculator/", fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }, change: ["weight", "200"], head: "#r-pct" },
-  { path: "/creatine-calculator/", fill: { weight: "180" }, change: ["weight", "200"], head: "#r-dose" },
   { path: "/how-long-should-i-diet-calculator/", fill: { weight: "180", goal: "12" }, change: ["weight", "200"], head: "#r-weeks" },
 ];
 

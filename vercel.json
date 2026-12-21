@@ -175,14 +175,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "trainbloom-calculators.vercel.app"
         }
       ],
-      "destination": "https://www.bodymath.io/:path*",
+      "destination": "https://www.bodymath.io/:path",
       "permanent": true
     },
     {
@@ -336,6 +336,26 @@
           "value": "trainbloom-calculators.vercel.app"
         }
       ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/:path+",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/:path+/",
       "destination": "/",
       "permanent": false
     },
