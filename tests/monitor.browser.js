@@ -150,12 +150,13 @@ const leaks = [];   // every beacon, to check for the account id, email and type
     await s.ctx.close();
   }
 
+  // (on the Diet length calculator since main retired the Creatine calculator, PR #9)
   console.log("4c. A URL-encoded email and a relative path's query inside a message are scrubbed");
   {
     const s = await plainCtx(b);
-    await inject(s.ctx, "/creatine-calculator/", '<script>throw new Error("Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5");</script>' +
+    await inject(s.ctx, "/how-long-should-i-diet-calculator/", '<script>throw new Error("Failed /rest/v1/profiles?email=eq.john%40x.com&id=eq.5");</script>' +
       '<script>Promise.reject(new Error("GET (/api/x#JOHN%40X.COM) failed"));</script>');
-    await s.page.goto(BASE + "/creatine-calculator/"); await sleep(2000);
+    await s.page.goto(BASE + "/how-long-should-i-diet-calculator/"); await sleep(2000);
     leaks.push(...s.got);
     const msgs = s.got.map((g) => g.body.message);
     console.log("    messages:", JSON.stringify(msgs));

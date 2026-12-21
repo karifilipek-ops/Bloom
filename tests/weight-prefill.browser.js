@@ -3,8 +3,10 @@
 // never over anything typed or restored, never written to the log, and gone when the account signs out or changes.
 const { chromium } = require("playwright"); const { member, SEEDS, day } = require("./members-harness");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+// The Creatine calculator was retired (main, PR #9, 2026-12-21): its three single-page checks below now run on the
+// Diet length calculator, another body-weight calculator.
 const LB = 2.2046226218, r1 = (x) => String(Math.round(x * 10) / 10);
-const BODY = [["/calorie-calculator-tdee/", "weight"], ["/protein-calculator-1/", "weight"], ["/creatine-calculator/", "weight"], ["/how-long-should-i-diet-calculator/", "weight"],
+const BODY = [["/calorie-calculator-tdee/", "weight"], ["/protein-calculator-1/", "weight"], ["/how-long-should-i-diet-calculator/", "weight"],
   ["/muscle-gain-potential-calculator/", "weight"], ["/strength-standards-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]];
 const latest = (db) => db.weight_log.slice().sort((a, b) => (a.logged_on < b.logged_on ? 1 : -1))[0];
 const unit = (p, v) => p.$eval('.seg[data-name="units"] button[data-value="' + v + '"]', (b) => b.click());   // the units may sit in a later step
@@ -69,7 +71,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok((await val(p, "weight")) === "188", "typed while loading: 188 stays");
   await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(400); await p.fill("#weight", "1"); await p.fill("#weight", ""); await sleep(3200);
   ok((await val(p, "weight")) === "", "typed and cleared while loading: stays empty");
-  await p.goto(m.BASE + "/creatine-calculator/"); await sleep(400); await p.focus("#weight"); await sleep(3200);
+  await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(400); await p.focus("#weight"); await sleep(3200);
   ok((await val(p, "weight")) === "", "the field in use (focused) when the weigh-in arrives: left alone");
   await p.goto(m.BASE + "/strength-standards-calculator/"); await sleep(400); await p.click('.stepper .st-b[data-dir="1"]').catch(() => {}); const stepped = await val(p, "bw"); await sleep(3200);
   ok(stepped === "" || (await val(p, "bw")) === stepped, "a stepper tap while loading is kept (" + stepped + ")");
@@ -103,7 +105,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   await p.evaluate(() => window.BMAuth.signOut()); await sleep(800);
   ok((await val(p, "weight")) === "", "signed out after calculating with it: cleared too");
   await m.signInAs("11111111-2222-3333-4444-555555555555", "member@example.com");
-  await p.goto(m.BASE + "/creatine-calculator/"); await sleep(1600); await p.fill("#weight", "190");
+  await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(1600); await p.fill("#weight", "190");
   await p.evaluate(() => window.BMAuth.signOut()); await sleep(800);
   ok((await val(p, "weight")) === "190", "a typed weight stays after signing out (as before)");
   m.invite(B_ID); await m.signInAs(B_ID, "b@example.com", seedWith([wl(0, 150.2)]));
@@ -171,7 +173,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok(writes(m).length === 0, "nothing was written to the weight log");
   ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
   m = await member(b, { seed: seedWith([wl(30, 207.0)]) }); p = m.page;
-  await p.goto(m.BASE + "/creatine-calculator/"); await sleep(1600);
+  await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(1600);
   ok((await val(p, "weight")) === "207" && (await hint(p, "weight")).text === "From your " + label(30) + " weigh-in", "exactly 30 days old still fills, with its line");
   await m.ctx.close();
 

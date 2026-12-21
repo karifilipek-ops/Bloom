@@ -83,5 +83,17 @@ for (const p of ["/", "/profile/", "/trending-weight-tracker/", "/protein-calcul
   ok(firstRedirect(PREVIEW, p) === null, `preview ${p} is served (no redirect)`);
 }
 
+console.log("5. The retired Creatine calculator sends its visitors home, on every host (archive/creatine-calculator/)");
+for (const host of LIVE.concat([PREVIEW])) {
+  for (const p of ["/creatine-calculator", "/creatine-calculator/", "/creatine-calculator/index.html", "/creatine-calculator/x/"]) {
+    const r = firstRedirect(host, p);
+    ok(r && r.status === 307 && r.dest === "/", `${host}${p} -> 307 /` + (r ? (r.dest === "/" ? "" : ` (got ${r.status} ${r.dest})`) : " (not redirected)"));
+  }
+}
+const viaAlias = firstRedirect(ALIAS, "/creatine-calculator/");
+ok(viaAlias && viaAlias.dest === "https://www.bodymath.io/creatine-calculator/" && firstRedirect("www.bodymath.io", "/creatine-calculator/").dest === "/",
+  "the old address's link goes to www first, then home");
+ok(firstRedirect("www.bodymath.io", "/creatine-calculator-2/") === null, "a look-alike path is not caught");
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
