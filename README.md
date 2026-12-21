@@ -79,7 +79,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
 | `assets/js/tiny-trail.js`, `assets/css/tiny-trail.css` | Tiny's Trail, the activity picker in Estimate mode |
 | `assets/css/fiber.css`, `assets/css/fiber-foods.css` | Page styles, every rule scoped to `body.fiber` |
-| `assets/icons/fiber.png`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
+| `assets/icons/fiber.svg`, `assets/img/og/fiber-calculator.png` | Apple tile/header icon and share image |
 | `tests/fiber.test.js` | Every check from the handoff's verifier, plus the food list against the real `foods.csv` |
 
 Also touched: the home tile (`index.html`, Nutrition, after the diet tile), the `CALCULATORS` nav list and the Tiny

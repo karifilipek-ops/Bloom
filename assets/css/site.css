@@ -65,8 +65,8 @@
   --h-num: 56px;           /* number entry row */
   --h-badge: 32px;         /* value badge, unit switch */
   --h-tab-strip: 44px;
-  --h-icon-hero: 38px;     /* the pixel icon above a page title */
-  --h-icon-card: 29px;     /* the pixel icon on a tool card */
+  --h-icon-hero: 38px;     /* the tool icon above a page title */
+  --h-icon-card: 29px;     /* the tool icon on a tool card */
 }
 /* Pixel type, set thin (Dec 2026): grayscale antialiasing (on macOS the default draws text heavier), and never a
    faux bold or slant: VT323 only has a regular weight, so the browser was thickening "bold" pixel text. */
