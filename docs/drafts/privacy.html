@@ -58,7 +58,7 @@
       <ul>
         <li data-inv="account"><strong>Sign in with Google:</strong> we receive your email address, your name and a link to your Google profile picture. Supabase keeps them with your sign-in. We use your first name as your profile name until you change it, and we never show or use the picture.</li>
         <li data-inv="email-codes"><strong>Sign in with an email code:</strong> we receive only your email address. We email you a 6-digit code (never a link), and the code works once. Supabase, which runs sign-in for us, sends it through Postmark, which receives your email address and the code.</li>
-        <li data-inv="sign-in-records"><strong>Sign-in records:</strong> Supabase, which runs sign-in for us, keeps sign-in records for security (TONY: what they contain, for example IP address, and how long they're kept).</li>
+        <li data-inv="sign-in-records"><strong>Sign-in records:</strong> Supabase, which runs sign-in for us, keeps sign-in records for security. They may include your IP address and browser, are kept for Supabase&rsquo;s log period, and aren&rsquo;t removed when you delete your account.</li>
         <li><strong>Your consent:</strong> when you agree to us storing health information or progress photos, we record the date and the version of this policy you agreed to.</li>
       </ul>
 
@@ -141,7 +141,7 @@
         <li data-inv="nih-label-links"><strong>NIH</strong> (the supplement label database Supplement Check reads from your browser).</li>
         <li><strong>GitHub</strong> (stores Supplement Check submissions as private issues).</li>
       </ul>
-      <p>TONY: confirm the Data Processing Agreements accepted with Supabase, Vercel, PostHog, Google and the email provider.</p>
+      <p>We&rsquo;ve accepted a Data Processing Agreement with each of Supabase, Vercel, PostHog, Google and Postmark.</p>
       <p data-inv="openstax-citation-links">Links to outside sources (for example OpenStax or NIH label pages) only send you there if you tap them.</p>
 
       <h2 id="storage">6. What&rsquo;s stored in your browser</h2>
@@ -164,10 +164,11 @@
         <li>Photo files: removed from storage right away when you delete a photo, and before your account is deleted.</li>
         <li>Reminder delivery log: 30 days (once reminders are on). Habit request receipts: 3 days.</li>
         <li>Analytics: what PostHog recorded is never linked to your account, so it isn&rsquo;t deleted with it. PostHog keeps it for 1 year. Before TONY: date the cookieless change went live, PostHog received a random account ID while you were signed in; that data is kept on the same terms.</li>
-        <li>Error reports: 30 days.</li>
+        <li>Error reports: deleted once the error hasn&rsquo;t happened for 30 days.</li>
         <li>Server logs: kept by Vercel for a short period under Vercel&rsquo;s standard log retention.</li>
-        <li>Sign-in records and email logs: TONY: Supabase Auth and email provider retention.</li>
-        <li>Supplement Check submissions: until we&rsquo;ve dealt with them (TONY: confirm how long issues are kept).</li>
+        <li>Sign-in records: kept for Supabase&rsquo;s log period. They aren&rsquo;t removed when you delete your account.</li>
+        <li>Email logs: TONY: Postmark log retention.</li>
+        <li>Supplement Check submissions: deleted once we&rsquo;ve dealt with them, or sooner if you ask.</li>
       </ul>
 
       <h2 id="rights">8. Your rights and how to use them</h2>
@@ -189,17 +190,16 @@
 
       <h2 id="security">9. Security</h2>
       <ul>
-        <li>The site is served over HTTPS (TONY: confirm plain HTTP redirects to HTTPS on every host).</li>
+        <li>The site is served over HTTPS, and plain HTTP redirects to it.</li>
         <li>Each account can only read and change its own rows in the database. The database enforces this on every request.</li>
         <li>Photos sit in private storage and are shown through links that expire after 10 minutes.</li>
-        <li>TONY: confirm Supabase&rsquo;s encryption at rest from its documentation before stating it here.</li>
       </ul>
 
       <h2 id="children">10. Children and age</h2>
       <p>You must be 16 or older to create an account, and 18 or older to use Progress photos. We don&rsquo;t knowingly collect data from anyone younger. If you think someone under 16 has an account, tell us and we&rsquo;ll delete it.</p>
 
       <h2 id="transfers">11. International transfers</h2>
-      <p>Bodymath is run from the United States, and our processors store data in the US. If you&rsquo;re outside the US, your data is transferred there. TONY/counsel: confirm the transfer safeguard (for example the Standard Contractual Clauses in our processors&rsquo; Data Processing Agreements).</p>
+      <p>Bodymath is run from the United States, and our processors store data in the US. If you&rsquo;re outside the US, your data is transferred there. We rely on the safeguards in our processors&rsquo; data processing agreements, such as the Standard Contractual Clauses.</p>
 
       <h2 id="changes">12. Changes to this policy</h2>
       <p>We&rsquo;ll post any change here with a new effective date. For a material change, we&rsquo;ll tell you on the site and, if you have an account, by email, 30 days before it takes effect. A material change gets a new policy version, and we ask for your consent again before saving new health information.</p>

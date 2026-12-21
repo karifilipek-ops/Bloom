@@ -20,6 +20,8 @@ in the drafts until Tony confirms the answer. "Only you know this" marks facts t
 **Only you know this:** pick one date. Cautious default: the day accounts switch on for everyone, after you've said
 yes in `docs/legal-signoff.md`, so the pages never describe features that aren't live yet.
 
+Answered 2026-12-21: yes: all three pages take effect the day accounts open to everyone (the date is filled in on that day) (Tony, sign-off page)
+
 **2. Bloom Training LLC: state of formation and postal address**
 - Where it comes from: formation documents.
 - Where: privacy sections 1 and 13; Terms section 12; consumer health data section 8.
@@ -60,6 +62,8 @@ removed with the account
 you've checked: say the records may include your IP address and browser, are kept for Supabase's log period, and
 aren't removed with the account.
 
+Answered 2026-12-21: yes: sign-in records may include IP address and browser, are kept for Supabase's log period, and aren't removed with the account (Tony, sign-off page)
+
 **7. Whether Supabase stores the Google profile picture for Google sign-ins**
 - Where it comes from: Supabase > Authentication > Users > a Google user's metadata.
 - Where: privacy section 3 (Your account).
@@ -67,12 +71,16 @@ aren't removed with the account.
 **Only you know this:** look at your own Google user's metadata for a picture link. Cautious default: keep the
 draft's wording, which already says the picture link is received and kept with your sign-in but never shown or used.
 
+Answered 2026-12-21: yes: keep the Google profile picture wording (the link is received, never shown or used) (Tony, sign-off page)
+
 **8. Supabase encryption at rest:** the documentation link that states it
 - Where it comes from: Supabase docs (security page).
 - Where: privacy section 9.
 
 **Proposed answer (Tony to confirm):** leave the encryption-at-rest sentence out until you've opened Supabase's
 security page and pasted its link here. The session couldn't open supabase.com, so this needs your check.
+
+Answered 2026-12-21: yes: leave out any encryption-at-rest claim (Tony, sign-off page)
 
 **9. Name of the email (SMTP) provider that sends sign-in codes, and how long it keeps email logs**
 - Where it comes from: Supabase > Authentication > SMTP settings; the provider's dashboard.
@@ -130,12 +138,16 @@ from launch), so for most requests there's nothing to find; say so in the reply.
 random account ID, find that person in PostHog's People screen and delete them with their events. Check those steps
 in PostHog's docs once, then write them here.
 
+Answered 2026-12-21: yes: analytics deletion requests are answered "not linked to you, nothing to delete" (Tony, sign-off page)
+
 **16. Vercel log retention on your plan, the region functions run in, and how to ask Vercel to delete logs**
 - Where it comes from: Vercel > Settings > plan details.
 - Where: inventory row Hosting and request logs; privacy sections 5 and 7.
 
 **Only you know this:** the log retention and function region on your Vercel plan (`vercel.json` doesn't set a
 region, so it's Vercel's default for the project). For deletion, the cautious answer is "we ask Vercel support".
+
+Answered 2026-12-21: yes: server log deletion: we ask Vercel support (Tony, sign-off page)
 
 **17. That plain HTTP redirects to HTTPS on every host**
 - Where it comes from: open http://bodymath.io and http://www.bodymath.io.
@@ -144,6 +156,8 @@ region, so it's Vercel's default for the project). For deletion, the cautious an
 **Proposed answer (Tony to confirm):** yes. Checked on 2026-12-20: http://bodymath.io, http://www.bodymath.io and
 http://trainbloom-calculators.vercel.app each answer with a 308 redirect to their https address. Section 9 can say
 "The site is served over HTTPS, and plain HTTP redirects to it."
+
+Answered 2026-12-21: yes: "The site is served over HTTPS, and plain HTTP redirects to it." (Tony, sign-off page)
 
 **18. Data Processing Agreements accepted with Supabase, Vercel, PostHog, Google and the email provider** (links or
 PDFs)
@@ -155,6 +169,8 @@ PDFs)
 sign its agreement separately, do that before launch. Until a provider's agreement is saved, the pages shouldn't say
 it processes data "under contract".
 
+Answered 2026-12-21: all five marked done on the sign-off page (Supabase 19:51:35, Vercel 19:52:04, PostHog 19:55:22, Google 19:56:40, Postmark 19:57:28 UTC); the saved copies are kept by Tony offline (Tony, sign-off page)
+
 **19. Supplement Check submissions:** are `SC_SUBMISSIONS_REPO` and `SC_SUBMISSIONS_TOKEN` set in Production, how
 long issues are kept, and how you delete one on request
 - Where it comes from: Vercel > Environment Variables; the private queue repository.
@@ -164,6 +180,8 @@ long issues are kept, and how you delete one on request
 issue (not just close it) once you've dealt with it, and delete it the same way when someone asks. That matches the
 draft's "until we've dealt with them".
 
+Answered 2026-12-21: yes: Supplement Check submissions are deleted once handled, and on request (Tony, sign-off page)
+
 **20. Error reports:** one sentence on what a report holds (kept 30 days), once error reporting ships
 - Where it comes from: the error-reporting change.
 - Where: privacy section 3 (Error reports).
@@ -171,6 +189,8 @@ draft's "until we've dealt with them".
 **Proposed answer (Tony to confirm):** already shipped and already written in privacy section 3. One correction for
 accuracy: the database deletes a report once that error hasn't happened for 30 days, so section 7 should say
 "Error reports: deleted once the error hasn't happened for 30 days."
+
+Answered 2026-12-21: yes: "Error reports: deleted once the error hasn't happened for 30 days." (Tony, sign-off page)
 
 **21. The wording of "Download my data" once the account download ships**
 - Where it comes from: the export change.
@@ -197,6 +217,8 @@ pages)
 anyone sending Global Privacy Control or opening a page with ?notrack=1. If you ever add cookies, session replay or
 identify, switch to asking for consent first.
 
+Answered 2026-12-21: yes: legitimate interests for analytics, no consent pop-up (Tony, sign-off page)
+
 **24. Disclaimers and limitation of liability text**
 - Where: Terms section 9.
 
@@ -205,12 +227,16 @@ keep it accurate and available, but we can't promise it's free of errors or alwa
 estimates, and we're not responsible for decisions you make from them or for indirect losses. Nothing here limits
 rights you have by law that can't be limited."
 
+Answered 2026-12-21: yes: use the text above as written (Tony, sign-off page)
+
 **25. Governing law and venue** (the state Bloom Training LLC is formed in)
 - Where: Terms section 10.
 
 **Only you know this:** your LLC's state (from question 2). Proposed text: "These terms are governed by the laws of
 [state]. Disputes are heard in the courts of [state]." Keep the existing line that nothing removes rights you have
 where you live.
+
+Answered 2026-12-21: yes: governed by California law, disputes heard in California courts (Tony, sign-off page)
 
 **26. International transfer safeguard** (for example the Standard Contractual Clauses in the processors'
 agreements)
@@ -219,6 +245,8 @@ agreements)
 **Proposed answer (Tony to confirm):** say "We rely on the safeguards in our processors' data processing
 agreements, such as the Standard Contractual Clauses." This holds only once question 18 is done and those agreements
 include the clauses; check that when you save each one.
+
+Answered 2026-12-21: yes: rely on the Standard Contractual Clauses in the processors' data processing agreements (Tony, sign-off page)
 
 **27. The processor list on the consumer health data page matches the signed agreements**
 - Where: consumer health data section 4.
@@ -229,6 +257,8 @@ launch). PostHog, Google and the email provider never receive health data. Once 
 Vercel are the two that need a saved agreement. The push services have no agreement with you, so consider moving them
 out from under the "under contract" line.
 
+Answered 2026-12-21: yes: only Supabase and Vercel are listed as handling health data under contract; the push services are moved out of that line (Tony, sign-off page)
+
 **28. Consent scope:** do saved calculator results and weight goals count as consumer health data? The drafts say
 yes. If counsel narrows it, the inventory's `health` column, the consumer health data page and the consent trigger
 change together, and the reason goes in `docs/legal-signoff.md`.
@@ -237,6 +267,8 @@ change together, and the reason goes in `docs/legal-signoff.md`.
 **Proposed answer (Tony to confirm):** yes, keep them in. It's the cautious reading of Washington's My Health My
 Data Act (weight and body measurements are health information), and it's how the site is already built: the
 database refuses to store them without consent. Nothing in the inventory, the page or the trigger changes.
+
+Answered 2026-12-21: yes: saved calculator results and weight goals count as health data behind consent (Tony, sign-off page)
 
 **29. Washington My Health My Data Act, Nevada SB 370, Connecticut consumer health data rules, GDPR and UK GDPR
 Article 9 explicit consent, whether an EU or UK representative is needed, and whether CCPA applies**
@@ -251,12 +283,16 @@ defaults: if you aim at EU or UK visitors, the representative question stays ope
 main thresholds are about revenue size and selling or sharing personal data, and the site never sells or shares,
 so it most likely doesn't apply, but the privacy page gives US visitors those rights anyway.
 
+Answered 2026-12-21: yes: describe what the site does and claim compliance with no specific law; no ads, content or pricing aimed at the EU or UK, so no EU or UK representative is needed now; yearly revenue under $25 million (Tony, sign-off page)
+
 **30. Response times stated:** one month (GDPR and UK GDPR) and 45 days (US state laws), and the appeal process
 - Where: privacy section 8; consumer health data sections 6 and 7.
 
 **Proposed answer (Tony to confirm):** keep both numbers and the appeal process as drafted (reply "appeal", answered
 within 45 days, then the state Attorney General). In practice, answer everyone within one month, the shorter of the
 two.
+
+Answered 2026-12-21: yes: reply within one month; appeal process as drafted (Tony, sign-off page)
 
 ## Still to decide (not legal text)
 
