@@ -80,11 +80,11 @@
       '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
     // Daylight pages: a "Back to all tools" button (the Supplement Research Index's) in place of the old menu.
     // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
-    var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
-      '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
+    var ARROW = '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg></span>';
     header.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
-        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
+        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + ARROW + "Back to all tools</a></nav>"
       : '<div class="bar">' +
         '<nav class="nav" aria-label="Calculators">' +
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
