@@ -123,7 +123,7 @@ The detailed Auth steps live in the "Auth steps (P1)" section below; this phase 
 5. **[S7]** Owner: Tony. Google Cloud: consent screen app name Bodymath, logo, authorized domain bodymath.io, privacy and terms URLs, publishing status **In production**; the OAuth client's redirect URI `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/callback` and JavaScript origin `https://www.bodymath.io`. Pass: the consent screen shows both links and "In production" (the non-test-user sign-in is checked in Phase 8).
 6. **[S8]** Owner: Tony. URL Configuration: Site URL `https://www.bodymath.io`; Redirect URLs exactly `https://www.bodymath.io/**` and `https://bodymath.io/**` (remove the vercel.app alias, localhost and preview wildcards). Pass: production lists only those two redirect URLs.
 7. **[L8.1]** Owner: Tony. API settings: exposed schemas = `public` only (not `ops`, not `bm_private`); Max rows 1000; pg_graphql off if unused. Pass: Settings > API shows exposed schemas `public` only and Max rows 1000.
-8. **[D15]** Owner: Tony, then the session. Only if D15 = yes: Tony sets up the custom Auth domain, with the Google redirect URI updated to it; the session then adds `https://<custom domain>` and `wss://<custom domain>` to the site CSP in vercel.json (`connect-src` and `img-src`) and switches the client's Supabase URL to the custom domain, both in the launch PR. Pass: `node tests/headers.test.js` is green on the launch PR; `curl -sI <release-branch preview URL>/` (and after the flip `curl -sI https://www.bodymath.io/`) shows the custom domain in `Content-Security-Policy-Report-Only`; the Google account chooser names bodymath.io (checked in Phase 8). With D15 = no: "not used" is recorded.
+8. **[D15]** Owner: Tony, then the session. Only if D15 = yes: Tony sets up the custom Auth domain, with the Google redirect URI updated to it; the session then adds `https://<custom domain>` and `wss://<custom domain>` to the site CSP in vercel.json (`connect-src` and `img-src`) and switches the client's Supabase URL to the custom domain, both in the launch PR. Pass: `node tests/headers.test.js` is green on the launch PR; `curl -sI <release-branch preview URL>/` (and after the flip `curl -sI https://www.bodymath.io/`) shows the custom domain in `Content-Security-Policy-Report-Only`; the Google account chooser names bodymath.io (checked in Phase 8). With D15 = no: "not used" is recorded. Recorded 2026-12-21: D15 = no, not used.
 9. **[D11]** Owner: Tony. No Sign in with Apple at launch (D11-A). Pass: the Apple provider is off.
 
 ## Phase 5: Vercel production environment
@@ -303,7 +303,7 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 | D12 | A: 1,000 emails per hour, 60 s per-address wait | Phase 4 step 3 |
 | D13 | A: rate limits first, CAPTCHA off (decided 2026-12-19) | Phase 4 step 4 |
 | D14 | A: `max-age=63072000` without includeSubDomains or preload (decided 2026-12-19; revisit only if every subdomain serves HTTPS) | Phase 7 step 6 |
-| D15 | Default A: a custom Auth domain if the add-on cost is acceptable (Tony's call, S33); if he says no, Phase 4 step 8 records "not used" | Phase 1 step 7, Phase 4 step 8 |
+| D15 | No custom Auth domain for now (Tony, 2026-12-21); Phase 4 step 8 records "not used" | Phase 1 step 7, Phase 4 step 8 |
 | D27 | A: emailed-deletion process | "Deletion requests by email (P7, D27-A)" |
 | D47 | A: enforced CSP on /progress-photos/ from launch | "CSP promotion" |
 | Sign-in | Google plus the 6-digit email code (Tony, 2026-12-20) | Phase 4 (Auth settings) |

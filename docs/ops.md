@@ -328,9 +328,9 @@ Habits is a static page plus Supabase. Costs grow with active members, not page 
 
 | fact | value | where to check |
 |---|---|---|
-| Supabase production plan and quotas | _Tony: plan name, database size and egress quotas_ | Supabase -> Settings -> Billing |
-| Does the production project auto-pause? | _Tony: yes / no_ (recommended: Pro before launch, which does not pause) | Supabase -> Settings -> Billing |
-| Vercel plan (commercial use allowed, invocation quota) | _Tony: plan name and quota_ | Vercel -> Settings -> Billing |
+| Supabase production plan and quotas | Pro (organisation bodymath.io, upgraded 2026-12-21), Spend Cap on, daily backups kept 7 days, log retention 7 days; quotas as listed under Billing -> Usage | Supabase -> Settings -> Billing |
+| Does the production project auto-pause? | No (Pro, "No project pausing", 2026-12-21) | Supabase -> Settings -> Billing |
+| Vercel plan (commercial use allowed, invocation quota) | Pro (team BLOOM, seen 2026-12-21; Pro allows commercial use); invocation quota _Tony: from Billing_ | Vercel -> Settings -> Billing |
 
 ### Runbook
 
