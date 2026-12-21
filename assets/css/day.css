@@ -174,7 +174,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 12px no-repeat;
   border: 1px solid var(--accent-edge);
 }
-.seg.hr-tiles img { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); }
+.seg.hr-tiles img { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); object-fit: contain; object-position: 50% 100%; }   /* Kiki's images sit in Tiny's 104px-tall box, feet on the floor, so the row keeps its height when the figures swap */
 .seg.hr-tiles .hr-zero { grid-column: 1 / -1; padding: 9px 8px 8px; }
 .seg.hr-tiles .hr-zero[aria-pressed="true"]::after { top: 50%; margin-top: -11px; }
 @media (max-width: 560px) {
