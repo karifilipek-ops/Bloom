@@ -314,13 +314,13 @@ Pass: for 14 days in a row the result shows only allowlisted origins (any new or
 
 | Fact | Production | Staging | Source and date |
 |---|---|---|---|
-| Region | | | |
-| Postgres version | | | |
-| Backup retention | | | |
-| GitHub integration connected (auto-deploy of migrations) | | | |
+| Region | us-east-2 (East US, Ohio) | us-east-1 (East US, N. Virginia) | Tony, Supabase dashboard, 2026-12-21 |
+| Postgres version | 17.12 | 17.12 | `select version();`, Tony, Supabase dashboard, 2026-12-21; CI db matrix covers 17 |
+| Backup retention | Daily, kept 7 days (Pro) | Daily, kept 7 days (Pro) | Tony, Supabase dashboard, 2026-12-21 |
+| GitHub integration connected (auto-deploy of migrations) | No | No | Project Settings > Integrations, Tony, Supabase dashboard, 2026-12-21 |
 | Max rows | | | |
-| Supabase plan | Pro (Tony, 2026-12-20; upgrade pending) | | |
-| Vercel plan | | | |
+| Supabase plan | Pro (organisation-wide, upgraded 2026-12-21; Spend Cap on) | Pro (same organisation) | Tony, Supabase dashboard, 2026-12-21 |
+| Vercel plan | Pro (team BLOOM) | Pro (same team) | Vercel dashboard screenshot, 2026-12-21 |
 | Security Advisor WARN findings noted | | | |
 
 ## Local rehearsal (session)
