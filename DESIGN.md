@@ -412,7 +412,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Primary (Calculate, Save):** [Default] Starlight Lavender with a Starlight Edge border, Midnight Ink caps (VT323 26px, tracking 0.14em), 12px radius, padding 11px 30px 10px, and the button lip.
   - Hover: `brightness(1.03)`.
   - Active: drops 3px onto a 1px lip.
-  - [Calculator] Full width with 48px height on phones.
+  - [Calculator] The button that ends a calculator form (Calculate, See my level) is the finish line: centred, up to 440px wide, 62px tall, 30px type and a 6px lip (pressed: drops 5px onto a 1px lip). On phones it runs full width at 58px tall (24px type on small phones).
 - **Small (Next up, Learn):** [Default] the same key cap at 20px, padding 8px 18px 7px.
 - **Sign in:** [Default] a small white tab top-right with a tab lip. Signed in, it becomes a 38px lavender circle.
 
