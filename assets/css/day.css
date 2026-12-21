@@ -196,6 +196,12 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 }
 .btn:hover { transform: none; box-shadow: 0 4px 0 var(--accent-lip); filter: brightness(1.03); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-lip); }
+/* The main button at the end of every calculator (Calculate, See my level): centred, wide and tall with a deeper
+   lip, so it reads as the finish line of the form. Same key cap, colour and type; phones run it full width below. */
+.calc .actions { justify-content: center; }
+.calc .actions .btn { flex: 0 1 440px; min-height: 62px; padding: 0 30px; font-size: 30px; box-shadow: 0 6px 0 var(--accent-lip); }
+.calc .actions .btn:hover { box-shadow: 0 6px 0 var(--accent-lip); }
+.calc .actions .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--accent-lip); }
 .next-btn, .learn-btn { font-size: 20px; padding: 8px 18px 7px; letter-spacing: 0; }
 @media (max-width: 560px) { .next-btn { font-size: 19px; letter-spacing: 0; } }
 
@@ -588,7 +594,7 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   .bf-guide { margin-top: 16px; }
   .bf-guide summary { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
   .actions { margin-top: 24px; gap: 8px; }
-  .calc .actions .btn { flex: 1 1 100%; min-height: 48px; padding-top: 0; padding-bottom: 0; }
+  .calc .actions .btn { flex: 1 1 100%; min-height: 58px; padding-top: 0; padding-bottom: 0; }
 
   /* tap targets */
   .seg button { min-height: 48px; padding: 0 4px; }
