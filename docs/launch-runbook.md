@@ -70,7 +70,7 @@ table below.
 12. **[L5]** Owner: Tony. Configure Auth on the rehearsal project exactly as Phase 4 will configure production (SMTP, templates, rate limits, Google, URLs with the rehearsal Preview host). Pass: `https://<rehearsal ref>.supabase.co/auth/v1/settings?apikey=<rehearsal publishable key>` shows `"google": true` and `"email": true`.
 13. **[L5]** Owner: Tony. Vercel > Settings > Environment Variables > Preview, **branch = the release branch only**: the rehearsal project's `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` plus the production-style switches from the Environment variables table (Track A). Deploy the launch PR's code there with `ACCOUNTS_LIVE` true. Pass: the release-branch preview's `/api/habits/env` names the rehearsal project, and the staging host's `/api/habits/env` still returns the staging URL (`ybhxqpeylfomfprdbkud`).
 14. **[L5]** Owner: session. Header order on the release-branch Preview URL from step 13 (where the launch PR's code and its vercel.json are deployed; the staging host still runs older code). Pass: `curl -sI <release-branch preview URL>/habits/` shows `Referrer-Policy: same-origin` and `curl -sI <release-branch preview URL>/` shows `Referrer-Policy: strict-origin-when-cross-origin`, `Reporting-Endpoints: csp="/api/monitor/csp"` and `Content-Security-Policy-Report-Only`; both outputs pasted into the Rehearsal results table.
-15. **[T7]** Owner: Tony. Device checks on the rehearsal Preview URL: Google sign-in on desktop, iPhone and Android; email code from the Instagram and TikTok in-app browsers; every journey by hand (save a result, profile, weight, photos, measurements, habits tick and Undo, export, delete account). Pass: every T7 row in the Rehearsal results table reads PASS.
+15. **[T7]** Owner: session, automated (Playwright, desktop + phone emulation: iPhone 13 and Pixel 7); real devices are covered by T1 to T5 on staging and T8 on production (Tony, 2026-12-21). On the rehearsal Preview URL, at each viewport: email-code sign-in, save a result and see it on the profile, a weight entry (add, edit, delete), a photo upload and view, a measurements save, a habits tick and Undo, export, then delete account. Google sign-in is n/a here (the throwaway project's callback isn't on the Google client; proven on production at T8). Pass: every T7 row in the Rehearsal results table reads PASS (Google rows n/a), the deleted account's Storage folder is empty, and step 18's verify_production.sql shows every row ok.
 16. **[L5]** Owner: Tony with the session. Seed a 1,500-row weight log and 1,200 habit entries for one rehearsal test account. Pass: the Weight tab and Habits show the newest entries.
 17. **[L5]** Owner: Tony. `[terminal]` `node tools/rls-probe.mjs` against the rehearsal project (publishable key and two throwaway accounts). Pass: every line PASS and the last line says both accounts are cleaned up.
 18. **[L5]** Owner: Tony. `[terminal]` `supabase/ops/verify_production.sql` on the rehearsal project, plus the Track A checks: no reminder UI appears, and `POST <rehearsal preview>/api/habits/device` returns 404. Pass: the command below prints nothing and exits 0 (every row ok = true; habits-dispatch absent while `push_enabled` is false), and both Track A checks hold.
@@ -360,11 +360,11 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 | 10 | Auth settings: google true, email true | | | |
 | 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
 | 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
-| 13 | T7: Google sign-in, desktop | | | |
-| 14 | T7: Google sign-in, iPhone | | | |
-| 15 | T7: Google sign-in, Android | | | |
-| 16 | T7: email code, Instagram in-app browser | | | |
-| 17 | T7: email code, TikTok in-app browser | | | |
+| 13 | T7: Google sign-in, desktop | | | n/a: proven on production at T8 |
+| 14 | T7: Google sign-in, iPhone | | | n/a: proven on production at T8 |
+| 15 | T7: Google sign-in, Android | | | n/a: proven on production at T8 |
+| 16 | T7: email-code sign-in, desktop (automated) | | | |
+| 17 | T7: email-code sign-in, phone emulation, iPhone 13 and Pixel 7 (automated; in-app browsers covered by T1 on staging) | | | |
 | 18 | T7: save a result and see it on the profile | | | |
 | 19 | T7: weight log, add, edit, delete | | | |
 | 20 | T7: photos upload and compare; measurements | | | |
