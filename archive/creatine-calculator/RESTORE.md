@@ -37,6 +37,7 @@ The last commit with the page live is `f805cac` (`git show f805cac:creatine-calc
 From the repo root:
 
 ```bash
+mkdir -p creatine-calculator
 git mv archive/creatine-calculator/page/index.html creatine-calculator/index.html
 git mv archive/creatine-calculator/assets/icons/creatine.png assets/icons/creatine.png
 git mv archive/creatine-calculator/assets/img/og/creatine-calculator.png assets/img/og/creatine-calculator.png
@@ -45,5 +46,6 @@ git mv archive/creatine-calculator/assets/img/creatine-props.png assets/img/crea
 git apply -R archive/creatine-calculator/removal.patch
 ```
 
+Rehearsed on 2026-12-21: these steps return every site file to exactly what `f805cac` had.
 If `git apply -R` refuses because those files changed since, use `git apply -R --3way`, or redo the list above by
 hand. Then decide where the protein page's "Next up" should point, run `npm test`, and check the page in Playwright.
