@@ -166,6 +166,26 @@
       "permanent": false
     },
     {
+      "source": "/creatine-calculator",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/:path+",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/creatine-calculator/:path+/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/about-tony",
       "destination": "/",
       "permanent": true

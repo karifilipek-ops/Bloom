@@ -17,7 +17,7 @@
     one_rep_max: { name: "1RM calculator", url: "/1-rep-max-calculator/" },
     strength_standards: { name: "Strength standards", url: "/strength-standards-calculator/" },
     muscle_gain: { name: "Muscle gain calculator", url: "/muscle-gain-potential-calculator/" },
-    creatine: { name: "Creatine calculator", url: "/creatine-calculator/" },
+    creatine: { name: "Creatine calculator" },   // retired 2026-12-21 (see archive/creatine-calculator/); kept so past saves keep their label
     diet_length: { name: "Diet length calculator", url: "/how-long-should-i-diet-calculator/" }
   };
   var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
@@ -96,12 +96,6 @@
   ];
   // Smaller "Estimated" rows: shown only once that calculator has been saved; tap for history.
   var EXTRAS = [
-    { key: "creatine", place: "goals", label: "Creatine", url: "/creatine-calculator/",
-      entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "creatine" && r.results && r.results.r_dose; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_dose, unit: "g / day", based: [r.results.r_scoop, inputsLine(r)].filter(Boolean).join(" · "), row: r };
-        });
-      } },
     { key: "diet", place: "goals", label: "Diet length", url: "/how-long-should-i-diet-calculator/",
       entries: function (d) {
         return d.rows.filter(function (r) { return r.calculator === "diet_length" && r.results && r.results.r_weeks; }).map(function (r) {

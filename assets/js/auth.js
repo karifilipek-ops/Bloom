@@ -33,7 +33,6 @@
     "/1-rep-max-calculator/": "one_rep_max",
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
-    "/creatine-calculator/": "creatine",
     "/how-long-should-i-diet-calculator/": "diet_length"
   };
   var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;

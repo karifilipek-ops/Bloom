@@ -41,7 +41,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 ## Capabilities and Constraints
 
-**Live calculators (8):** TDEE / Calorie, Protein, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, Creatine, How Long to Diet. Their URLs match the old Wix site and must keep working.
+**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, How Long to Diet. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`.
 
 **Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
 - Continue with Google accounts and saved results
@@ -91,7 +91,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 **Cited research is already on the pages**, in the FAQs and method explanations:
 - Named equations: Katch-McArdle, Brzycki, the Rockport walk test, age-based max heart rate.
-- Studies, for example Morton et al. 2018, a protein meta-analysis of 49 studies, plus the creatine dosing studies.
+- Studies, for example Morton et al. 2018, a protein meta-analysis of 49 studies.
 
 **Supplement Check sources:** the methodology page at `/supplement-check/methodology/` lists them (the NIH Dietary Supplement Label Database and the certifiers).
 

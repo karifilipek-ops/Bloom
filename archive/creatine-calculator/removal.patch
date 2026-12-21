@@ -1,0 +1,311 @@
+diff --git a/PRODUCT.md b/PRODUCT.md
+index ece90a0..d1e8892 100644
+--- a/PRODUCT.md
++++ b/PRODUCT.md
+@@ -41,7 +41,7 @@ Four things together that a generic calculator site (calculator.net, Legion and
+ 
+ ## Capabilities and Constraints
+ 
+-**Live calculators (8):** TDEE / Calorie, Protein, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, Creatine, How Long to Diet. Their URLs match the old Wix site and must keep working.
++**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, How Long to Diet. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`.
+ 
+ **Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
+ - Continue with Google accounts and saved results
+@@ -91,7 +91,7 @@ Four things together that a generic calculator site (calculator.net, Legion and
+ 
+ **Cited research is already on the pages**, in the FAQs and method explanations:
+ - Named equations: Katch-McArdle, Brzycki, the Rockport walk test, age-based max heart rate.
+-- Studies, for example Morton et al. 2018, a protein meta-analysis of 49 studies, plus the creatine dosing studies.
++- Studies, for example Morton et al. 2018, a protein meta-analysis of 49 studies.
+ 
+ **Supplement Check sources:** the methodology page at `/supplement-check/methodology/` lists them (the NIH Dietary Supplement Label Database and the certifiers).
+ 
+diff --git a/README.md b/README.md
+index 10b728c..151f5aa 100644
+--- a/README.md
++++ b/README.md
+@@ -12,7 +12,6 @@ vo2-max-calculator/index.html           VO2 max calculator
+ 1-rep-max-calculator/index.html         One-rep max calculator
+ strength-standards-calculator/index.html
+ muscle-gain-potential-calculator/index.html
+-creatine-calculator/index.html
+ how-long-should-i-diet-calculator/index.html
+ fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
+ workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+diff --git a/assets/css/profile.css b/assets/css/profile.css
+index b5225d4..0bf6044 100644
+--- a/assets/css/profile.css
++++ b/assets/css/profile.css
+@@ -148,7 +148,7 @@
+ .pf-inrow input[type="number"] { flex: 1 1 auto; width: auto; min-width: 0; height: auto; box-shadow: none; text-align: left; }
+ .pf-inrow select { flex: 0 0 auto; width: auto; min-width: 4.2em; height: auto; box-shadow: none; appearance: auto; }
+ 
+-/* smaller "Estimated" rows (creatine, diet length, muscle gain potential) */
++/* smaller "Estimated" rows (diet length, muscle gain potential) */
+ .pf-extras { display: grid; gap: 8px; margin-top: 12px; }
+ .pf-extra { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; cursor: pointer; text-align: left; color: var(--text);
+   background: var(--paper, #fff); border: 2px solid var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; }
+diff --git a/assets/css/site.css b/assets/css/site.css
+index f2f5e05..63238b8 100644
+--- a/assets/css/site.css
++++ b/assets/css/site.css
+@@ -706,7 +706,6 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
+ .site-footer .sp { position: absolute; right: 0; top: 0; width: 44px; height: 66px; pointer-events: none; }   /* Tiny is drawn inside (assets/js/tiny/) */
+ .site-footer .by-wrap.dn-wrap { padding-top: 50px; padding-right: 0; }
+ .site-footer .dn { position: absolute; left: 0; top: 0; width: 82px; height: 56px; background: url(/assets/img/donut-me.png) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; pointer-events: none; z-index: 2; }
+-.site-footer .by-wrap.cr-wrap { padding-top: 40px; }
+ .site-footer .by-wrap.mo-wrap { padding-top: 44px; padding-right: 22px; }
+ .site-footer .mo { position: absolute; left: 0; top: 0; width: 35px; height: 63px; background: url(/assets/img/monster-me.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; pointer-events: none; z-index: 2; }
+ /* TDEE page: me sitting on the letters eating donuts (22x38 frames, same seat as the Monster guy; layout.js scales him) */
+@@ -715,8 +714,6 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
+ .site-footer .hg, .site-footer .hg-me { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
+ .site-footer .hg { width: 13px; height: 21px; background: url(/assets/img/hourglass.png) 0 0 / 1600% 100% no-repeat; }
+ .site-footer .hg-me { width: 26px; height: 48px; }   /* Tiny is drawn inside (assets/js/tiny/) */
+-.site-footer .cr, .site-footer .cr-props { position: absolute; right: 0; top: 0; width: 83px; height: 82px; background: url(/assets/img/creatine-me.png) 0 0 / 3000% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+-.site-footer .cr-props { background-image: url(/assets/img/creatine-props.png); background-size: 500% 100%; }
+ .site-footer .rk { position: absolute; top: 0; width: 104px; height: 52px; background: url(/assets/img/rankup-me.png) 0 0 / 5900% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+ /* the strength meter: six segments that fill up lavender, flashing when maxed out */
+ .site-footer .rk-meter { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+diff --git a/assets/js/analytics.js b/assets/js/analytics.js
+index 1661062..ece9367 100644
+--- a/assets/js/analytics.js
++++ b/assets/js/analytics.js
+@@ -40,7 +40,6 @@
+     "/1-rep-max-calculator/": "one_rep_max",
+     "/strength-standards-calculator/": "strength_standards",
+     "/muscle-gain-potential-calculator/": "muscle_gain",
+-    "/creatine-calculator/": "creatine",
+     "/how-long-should-i-diet-calculator/": "diet_length",
+     "/fiber-calculator/": "fiber"
+   };
+diff --git a/assets/js/auth.js b/assets/js/auth.js
+index 698699c..ea950f9 100644
+--- a/assets/js/auth.js
++++ b/assets/js/auth.js
+@@ -33,7 +33,6 @@
+     "/1-rep-max-calculator/": "one_rep_max",
+     "/strength-standards-calculator/": "strength_standards",
+     "/muscle-gain-potential-calculator/": "muscle_gain",
+-    "/creatine-calculator/": "creatine",
+     "/how-long-should-i-diet-calculator/": "diet_length"
+   };
+   var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+diff --git a/assets/js/layout.js b/assets/js/layout.js
+index 36b8327..c09f4c1 100644
+--- a/assets/js/layout.js
++++ b/assets/js/layout.js
+@@ -48,7 +48,6 @@
+     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
+     ["/strength-standards-calculator/", "Strength Standards"],
+     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
+-    ["/creatine-calculator/", "Creatine Calculator"],
+     ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
+   ];
+   // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
+@@ -128,7 +127,7 @@
+   }
+ 
+   // BEGIN Bodymath Tiny V4 calculators
+-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
++  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+ /* Tiny • Bodymath footer animations
+    The original 22 × 27 homepage poses are the source of truth. Every scene shares
+    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
+diff --git a/assets/js/profile.js b/assets/js/profile.js
+index 62ba2e4..2b5a9dc 100644
+--- a/assets/js/profile.js
++++ b/assets/js/profile.js
+@@ -17,7 +17,7 @@
+     one_rep_max: { name: "1RM calculator", url: "/1-rep-max-calculator/" },
+     strength_standards: { name: "Strength standards", url: "/strength-standards-calculator/" },
+     muscle_gain: { name: "Muscle gain calculator", url: "/muscle-gain-potential-calculator/" },
+-    creatine: { name: "Creatine calculator", url: "/creatine-calculator/" },
++    creatine: { name: "Creatine calculator" },   // retired 2026-12-21 (see archive/creatine-calculator/); kept so past saves keep their label
+     diet_length: { name: "Diet length calculator", url: "/how-long-should-i-diet-calculator/" }
+   };
+   var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
+@@ -96,12 +96,6 @@
+   ];
+   // Smaller "Estimated" rows: shown only once that calculator has been saved; tap for history.
+   var EXTRAS = [
+-    { key: "creatine", place: "goals", label: "Creatine", url: "/creatine-calculator/",
+-      entries: function (d) {
+-        return d.rows.filter(function (r) { return r.calculator === "creatine" && r.results && r.results.r_dose; }).map(function (r) {
+-          return { date: calcDate(r), text: r.results.r_dose, unit: "g / day", based: [r.results.r_scoop, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+-        });
+-      } },
+     { key: "diet", place: "goals", label: "Diet length", url: "/how-long-should-i-diet-calculator/",
+       entries: function (d) {
+         return d.rows.filter(function (r) { return r.calculator === "diet_length" && r.results && r.results.r_weeks; }).map(function (r) {
+diff --git a/index.html b/index.html
+index 00c6e5c..f9f9df4 100644
+--- a/index.html
++++ b/index.html
+@@ -66,7 +66,6 @@
+         <a class="tile" data-c="training" href="/vo2-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/vo2.png" alt="">VO2-Max<br>Calculator</a>
+         <a class="tile" data-c="training" href="/strength-standards-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/strength.png" alt="">Strength<br>Standards</a>
+         <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
+-        <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
+         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+         <a class="tile" data-c="nutrition" href="/fiber-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/fiber.png" alt="">Fiber<br>Calculator</a>
+         <a class="tile" data-c="nutrition" data-accounts hidden href="/trending-weight-tracker/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/weight.png" alt="">Trending Weight<br>Tracker</a>
+diff --git a/lab/daylight/index.html b/lab/daylight/index.html
+index dc55b28..82e0f0f 100644
+--- a/lab/daylight/index.html
++++ b/lab/daylight/index.html
+@@ -345,7 +345,6 @@
+         <a class="tile" data-c="training" href="/vo2-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/vo2.png" alt="">VO2-Max<br>Calculator</a>
+         <a class="tile" data-c="training" href="/strength-standards-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/strength.png" alt="">Strength<br>Standards</a>
+         <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
+-        <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
+         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+       </nav>
+ 
+diff --git a/lab/space/index.html b/lab/space/index.html
+index 6222dbe..0070fa0 100644
+--- a/lab/space/index.html
++++ b/lab/space/index.html
+@@ -309,7 +309,6 @@
+         <a class="tile" data-c="training" href="/vo2-max-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/vo2.png" alt="">VO2-Max<br>Calculator</a>
+         <a class="tile" data-c="training" href="/strength-standards-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/strength.png" alt="">Strength<br>Standards</a>
+         <a class="tile" data-c="training" href="/muscle-gain-potential-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/muscle.png" alt="">Muscle Gain<br>Potential</a>
+-        <a class="tile" data-c="nutrition" href="/creatine-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/creatine.png" alt="">Creatine<br>Calculator</a>
+         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.png" alt="">How Long Should<br>You Diet?</a>
+       </nav>
+ 
+diff --git a/protein-calculator-1/index.html b/protein-calculator-1/index.html
+index 01d51af..2c0d1c9 100644
+--- a/protein-calculator-1/index.html
++++ b/protein-calculator-1/index.html
+@@ -137,11 +137,11 @@
+         </div>
+ 
+         <p class="note" id="r-basis"></p>
+-        <a class="next-card" href="/creatine-calculator/">
++        <a class="next-card" href="/fiber-calculator/">
+           <div class="next-k">Next up</div>
+-          <div class="next-h">Add the one supplement that works</div>
+-          <p>Creatine is the most proven supplement there is. Find your daily dose with my Creatine calculator.</p>
+-          <span class="btn next-btn">Get my creatine dose &#9656;</span>
++          <div class="next-h">Now set your fiber</div>
++          <p>Protein's set. Find your daily fiber target and the foods that get you there with my Fiber calculator.</p>
++          <span class="btn next-btn">Get my fiber target &#9656;</span>
+         </a>
+       </div>
+     </form>
+diff --git a/sitemap.xml b/sitemap.xml
+index 54cdcbd..38d0fba 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -7,7 +7,6 @@
+   <url><loc>https://www.bodymath.io/1-rep-max-calculator/</loc></url>
+   <url><loc>https://www.bodymath.io/strength-standards-calculator/</loc></url>
+   <url><loc>https://www.bodymath.io/muscle-gain-potential-calculator/</loc></url>
+-  <url><loc>https://www.bodymath.io/creatine-calculator/</loc></url>
+   <url><loc>https://www.bodymath.io/how-long-should-i-diet-calculator/</loc></url>
+   <url><loc>https://www.bodymath.io/fiber-calculator/</loc></url>
+   <url><loc>https://www.bodymath.io/privacy/</loc></url>
+diff --git a/tests/live-smoke.browser.js b/tests/live-smoke.browser.js
+index 35b6647..9da8a1b 100644
+--- a/tests/live-smoke.browser.js
++++ b/tests/live-smoke.browser.js
+@@ -30,7 +30,7 @@ const BASE = (process.env.BASE || "https://www.bodymath.io").replace(/\/$/, "");
+ const ALIAS = "https://trainbloom-calculators.vercel.app";
+ const EXPECT_HEADERS = process.env.LIVE_EXPECT_HEADERS === "1";
+ const EXPECT_HOTFIX = process.env.LIVE_EXPECT_HOTFIX === "1";
+-const CALCULATORS = ["/protein-calculator-1/", "/calorie-calculator-tdee/", "/1-rep-max-calculator/", "/creatine-calculator/",
++const CALCULATORS = ["/protein-calculator-1/", "/calorie-calculator-tdee/", "/1-rep-max-calculator/",
+   "/how-long-should-i-diet-calculator/", "/muscle-gain-potential-calculator/", "/strength-standards-calculator/", "/vo2-max-calculator/"];
+ const NOT_DEPLOYED = ["/docs/ops.md", "/docs/launch-runbook.md"];
+ 
+diff --git a/tests/redirects.test.js b/tests/redirects.test.js
+index 4592084..6132cfd 100644
+--- a/tests/redirects.test.js
++++ b/tests/redirects.test.js
+@@ -83,5 +83,17 @@ for (const p of ["/", "/profile/", "/trending-weight-tracker/", "/protein-calcul
+   ok(firstRedirect(PREVIEW, p) === null, `preview ${p} is served (no redirect)`);
+ }
+ 
++console.log("5. The retired Creatine calculator sends its visitors home, on every host (archive/creatine-calculator/)");
++for (const host of LIVE.concat([PREVIEW])) {
++  for (const p of ["/creatine-calculator", "/creatine-calculator/", "/creatine-calculator/index.html", "/creatine-calculator/x/"]) {
++    const r = firstRedirect(host, p);
++    ok(r && r.status === 307 && r.dest === "/", `${host}${p} -> 307 /` + (r ? (r.dest === "/" ? "" : ` (got ${r.status} ${r.dest})`) : " (not redirected)"));
++  }
++}
++const viaAlias = firstRedirect(ALIAS, "/creatine-calculator/");
++ok(viaAlias && viaAlias.dest === "https://www.bodymath.io/creatine-calculator/" && firstRedirect("www.bodymath.io", "/creatine-calculator/").dest === "/",
++  "the old address's link goes to www first, then home");
++ok(firstRedirect("www.bodymath.io", "/creatine-calculator-2/") === null, "a look-alike path is not caught");
++
+ console.log(`\n${passed} passed, ${failed} failed`);
+ process.exit(failed ? 1 : 0);
+diff --git a/tools/spacing-check.js b/tools/spacing-check.js
+index 02bd707..1b4bcbb 100644
+--- a/tools/spacing-check.js
++++ b/tools/spacing-check.js
+@@ -3,7 +3,7 @@
+ // Visible spacing, from pixels: full-page screenshot, then for each box: last ink row of the title, first ink row of
+ // question 1; and for stacked questions: bottom edge of a control to the first ink row of the next question.
+ const { chromium, devices } = require("playwright"); const { PNG } = require("pngjs");
+-const pages = ["calorie-calculator-tdee","protein-calculator-1","creatine-calculator","how-long-should-i-diet-calculator","strength-standards-calculator","muscle-gain-potential-calculator","vo2-max-calculator","1-rep-max-calculator","fiber-calculator"];
++const pages = ["calorie-calculator-tdee","protein-calculator-1","how-long-should-i-diet-calculator","strength-standards-calculator","muscle-gain-potential-calculator","vo2-max-calculator","1-rep-max-calculator","fiber-calculator"];
+ (async () => { const b = await chromium.launch(); const port = process.argv[2] || 8765;
+   for (const [dn, d] of [["p13", devices["iPhone 13"]], ["se", devices["iPhone SE"]], ["desk", { viewport: { width: 1280, height: 900 } }]]) {
+     const p = await (await b.newContext({ ...d, deviceScaleFactor: 1, reducedMotion: "reduce" })).newPage();
+diff --git a/tools/tiny/README.md b/tools/tiny/README.md
+index f63b1df..00b5cf5 100644
+--- a/tools/tiny/README.md
++++ b/tools/tiny/README.md
+@@ -37,8 +37,8 @@ Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.v
+ - `Tiny-Animation-Lab.html`: the lab, extracted unchanged from the v1.1 handoff (lines between BEGIN/END markers). Open it directly in a browser; no server needed.
+ - `tiny-master-reference-v01.webp`: master reference sheet (8 views, 6 expressions).
+ 
+-Calculator footers (Tiny V4, 2026-12-17): seven calculator footers (calorie, protein, VO2 max, strength standards,
+-muscle gain, creatine, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
++Calculator footers (Tiny V4, 2026-12-17): six calculator footers (calorie, protein, VO2 max, strength standards,
++muscle gain, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
+ `assets/js/layout.js` between `// BEGIN Bodymath Tiny V4 calculators` and `// END Bodymath Tiny V4 calculators`.
+ It draws each scene on one `canvas[data-tiny]` via `window.BodymathTiny.mount(footer, pathname)`. That code came from
+ the V4 handoff's installer and matches its approved hash: never redraw or retime it here. Artwork changes start from
+@@ -46,6 +46,9 @@ Tony's reviewed V4 preview and arrive as a new handoff.
+ 
+ The 1-rep max page keeps its original deadlift sprite footer: Tony chose it over the V4 scene, so it is left out of
+ the V4 route list (the installer's --verify reports that list as customized; that is expected).
++The Creatine calculator was retired on 2026-12-21, so `/creatine-calculator` is out of the V4 route list too. Its
++approved scene (the demon cels) is still inside the unchanged runtime, ready if the page comes back
++(see `archive/creatine-calculator/RESTORE.md`).
+ 
+ The Fiber calculator has no V4 scene of its own. It is in the V4 route list and reuses the approved protein scene
+ unchanged: `layout.js` passes `{ key: "protein" }` to `BodymathTiny.mount` for that route only.
+diff --git a/vercel.json b/vercel.json
+index e569896..a5050cf 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -165,6 +165,26 @@
+       "destination": "/",
+       "permanent": false
+     },
++    {
++      "source": "/creatine-calculator",
++      "destination": "/",
++      "permanent": false
++    },
++    {
++      "source": "/creatine-calculator/",
++      "destination": "/",
++      "permanent": false
++    },
++    {
++      "source": "/creatine-calculator/:path+",
++      "destination": "/",
++      "permanent": false
++    },
++    {
++      "source": "/creatine-calculator/:path+/",
++      "destination": "/",
++      "permanent": false
++    },
+     {
+       "source": "/about-tony",
+       "destination": "/",
