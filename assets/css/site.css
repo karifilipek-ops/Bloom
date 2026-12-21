@@ -706,7 +706,6 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .sp { position: absolute; right: 0; top: 0; width: 44px; height: 66px; pointer-events: none; }   /* Tiny is drawn inside (assets/js/tiny/) */
 .site-footer .by-wrap.dn-wrap { padding-top: 50px; padding-right: 0; }
 .site-footer .dn { position: absolute; left: 0; top: 0; width: 82px; height: 56px; background: url(/assets/img/donut-me.png) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; pointer-events: none; z-index: 2; }
-.site-footer .by-wrap.cr-wrap { padding-top: 40px; }
 .site-footer .by-wrap.mo-wrap { padding-top: 44px; padding-right: 22px; }
 .site-footer .mo { position: absolute; left: 0; top: 0; width: 35px; height: 63px; background: url(/assets/img/monster-me.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; pointer-events: none; z-index: 2; }
 /* TDEE page: me sitting on the letters eating donuts (22x38 frames, same seat as the Monster guy; layout.js scales him) */
@@ -715,8 +714,6 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .hg, .site-footer .hg-me { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
 .site-footer .hg { width: 13px; height: 21px; background: url(/assets/img/hourglass.png) 0 0 / 1600% 100% no-repeat; }
 .site-footer .hg-me { width: 26px; height: 48px; }   /* Tiny is drawn inside (assets/js/tiny/) */
-.site-footer .cr, .site-footer .cr-props { position: absolute; right: 0; top: 0; width: 83px; height: 82px; background: url(/assets/img/creatine-me.png) 0 0 / 3000% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
-.site-footer .cr-props { background-image: url(/assets/img/creatine-props.png); background-size: 500% 100%; }
 .site-footer .rk { position: absolute; top: 0; width: 104px; height: 52px; background: url(/assets/img/rankup-me.png) 0 0 / 5900% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
 /* the strength meter: six segments that fill up lavender, flashing when maxed out */
 .site-footer .rk-meter { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }

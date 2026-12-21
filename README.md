@@ -12,7 +12,6 @@ vo2-max-calculator/index.html           VO2 max calculator
 1-rep-max-calculator/index.html         One-rep max calculator
 strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
-creatine-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
