@@ -24,4 +24,4 @@ developer tools open).
 ## Licences
 
 - Library licence (`@mediapipe/tasks-vision`): Apache-2.0 (from the package.json license field of @mediapipe/tasks-vision@0.10.21; the npm tarball ships no LICENSE file). The full Apache-2.0 text is in `LICENSE` beside this file.
-- Model licence (`deeplab_v3.tflite`): to confirm from the MediaPipe model card (Tony/legal step). What is known: the model is served from Google's `mediapipe-models` storage bucket, and MediaPipe's documentation lists DeepLab-v3 among its Image Segmenter models. Its licence is not assumed to be Apache-2.0 until the model card confirms it.
+- Model licence (`deeplab_v3.tflite`): Apache-2.0, recorded by Tony on 2026-12-21 (G6). The MediaPipe Image Segmenter page (https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter, "DeepLab-v3 model") has no separate model card for it: its model-name link downloads the file, and its "DeepLab-v3" link points to the model's source project, which states "Apache-2.0 license". The model is served from Google's `mediapipe-models` storage bucket.
