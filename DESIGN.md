@@ -310,7 +310,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Dusk Ink** (#4d5170): [Default] secondary copy. It passes AA on every surface.
 - **Haze** (#6c7090): [Default] units, hints, end labels and the ".io". It passes on Paper and Island only (4.5:1 and up) and fails on Sky, Orbit Track and Nebula Wash.
 - **Far Star** (#8d91ab): [Legacy] the home "always free · no sign-up" footnote. It measures 2.60:1 on the sky. Keep it to decorative, non-essential marks.
-- **Outline Ink** (#242424): [Default] pixel icons and the outlines on meters, bars and pins.
+- **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
 - **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in tab. New informational surfaces use neutral edges.
 
@@ -343,7 +343,7 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 
 ### Hierarchy
 - **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions.
-- **Page Title** (VT323, 34px): [Calculator] centred under the calculator's pixel icon.
+- **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
 - **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads and "Next up" headings.
 - **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
@@ -401,8 +401,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **[Principle] Consistent pixel density:** one art-pixel size within an icon family or a scene. Render at whole-pixel multiples with `image-rendering: pixelated`, never smoothed, resampled or stretched.
 - **[Principle] One family per job:** icons in a set share size, weight and treatment. No mixing outlined with filled, no unnecessary outlines, no decorative clutter, no AI-looking over-rendered detail.
 - **[Principle] Established characters are fixed.** Tiny's art and motion come only from `tools/tiny/` (see its README). The per-calculator footer scenes and Oobi keep their existing specifications.
-- **[Default] Calculator icons** (`assets/icons/*.png`): near-black filled silhouettes, about 32–52px tall in use, at 0.82–0.88 opacity.
-- **[Legacy] Icon density varies.** The current icons are drawn at different art-pixel sizes (about 3px to 8px blocks), and most have soft resampled edges. Only `weight.png` sits on a clean grid. New icons should match one grid. Redrawing the existing set needs approval.
+- **[Default] Tool icons** (`assets/icons/*.svg`, approved by Tony 2026-12-21): one family of rounded line icons, near-black (#111114), with a single stroke weight and round caps. Every file is the same square box with the art centred in it, so stroke weight and optical size match across the set; size an icon by its box (29px on a home tile, the hero token above a page title, 26px on a gauge pin), never by its art. About 0.82–0.88 opacity in use. This set is the one exception to pixel art in iconography: the tile arrows, bullets, logo star and other small marks stay pixel geometry. A new tool's icon must be drawn in this family (same box, stroke and caps), and changing the set needs Tony's approval.
 
 ## Components
 
@@ -444,11 +443,11 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
 
 ### Navigation
-- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 12px radius, 4px lip, a pixel grid icon in violet, VT323 sentence case, 49px tall). It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
+- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
 - **Home grid:** [Calculator] the home page has no header bar, because the tile grid is the navigation. Future app-like areas may need persistent navigation (see Layout).
 
 ### Signature components
-- **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, pixel icon top-right, the name at the bottom. It turns lavender when tapped.
+- **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped.
 - **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in Jersey 10. Then the tagline types itself out.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.

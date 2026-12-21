@@ -19,7 +19,7 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const PAGES = ["/", "/calorie-calculator-tdee/", "/protein-calculator-1/", "/fiber-calculator/", "/vo2-max-calculator/",
-  "/1-rep-max-calculator/", "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/",
+  "/1-rep-max-calculator/", "/strength-standards-calculator/", "/muscle-gain-potential-calculator/",
   "/how-long-should-i-diet-calculator/"];
 const HOSTS = ["https://www.bodymath.io", "https://bodymath.io", "https://trainbloom-calculators.vercel.app"];
 const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
@@ -31,7 +31,7 @@ const MAIN = {
   "/": [28, 447170], "/calorie-calculator-tdee/": [19, 432019], "/protein-calculator-1/": [19, 418655],
   "/fiber-calculator/": [23, 460833], "/vo2-max-calculator/": [15, 415461], "/1-rep-max-calculator/": [16, 404309],
   "/strength-standards-calculator/": [15, 403138], "/muscle-gain-potential-calculator/": [15, 405331],
-  "/creatine-calculator/": [19, 416564], "/how-long-should-i-diet-calculator/": [15, 405996],
+  "/how-long-should-i-diet-calculator/": [15, 405996],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
 // the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and

@@ -179,7 +179,7 @@
     // x: { title, label, value, icon, goal, signedIn(), redraw(card), mount(host, o) (BMAuth.mountSignIn), drop() }
     function saveSheet(card, row, x) {
       var M = window.BMMembers;
-      var body = '<div class="bm-chip"><img src="/assets/icons/' + x.icon + '.png" alt=""><span>' + esc(x.value) + "</span><small>" + esc(x.label) + "</small></div>" +
+      var body = '<div class="bm-chip"><img src="/assets/icons/' + x.icon + '.svg" alt=""><span>' + esc(x.value) + "</span><small>" + esc(x.label) + "</small></div>" +
         '<p class="mb-body">Calculators are always free. Sign in to keep this ' + (x.goal ? "goal" : "result") + ' on all your devices.</p>' +
         '<div class="bm-si-host"></div>' +
         '<div class="bm-sheetfoot"><a class="mb-link" href="/privacy/">Privacy</a><button type="button" class="mb-link" data-act="later">Maybe later</button></div>';

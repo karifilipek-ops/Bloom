@@ -24,7 +24,7 @@ catch (e) { console.log("FAIL posthog-js is not installed (npm ci installs the p
 
 const NEVER = ["/profile/", "/profile/character/", "/progress-photos/", "/body-measurements/", "/habits/", "/habits/demo/"];
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
-  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/"];
+  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/"];
 
 // The events inside one /ingest capture request (gzip, base64 form or JSON body).
 function events(req) {

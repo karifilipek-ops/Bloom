@@ -1,8 +1,8 @@
 // The home <-> tool trips (Option A, assets/js/handoff.js) and the pieces of main that the members branch must keep:
-// every calculator tile (all 9, Fiber included), the Supplement Research Index and the two Coming soon teasers start a
+// every calculator tile (all 8, Fiber included; Creatine retired in PR #9), the Supplement Research Index and the two Coming soon teasers start a
 // trip in, with bm-a-in on <html> within 300 ms of the arriving page's start (handoff.js decides in the <head>, before
 // the first frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a*
-// class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 8 calculators that have it (Fiber with
+// class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 7 calculators that have it (Fiber with
 // the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its "choose a tool" heading and its
 // stylesheets; and the pop-up footer Tiny's shadow sits under his feet, and holds still with reduced motion (peek).
 // At phone and desktop widths: signed out at the live site's address (https://www.bodymath.io, answered from BASE: the
@@ -15,12 +15,12 @@ const fs = require("fs"), path = require("path");
 const BASE = process.env.BASE || "http://localhost:8765";
 const LIVE = "https://www.bodymath.io";
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/1-rep-max-calculator/", "/vo2-max-calculator/",
-  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/creatine-calculator/", "/how-long-should-i-diet-calculator/",
+  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/",
   "/fiber-calculator/"];
 // Tiny V4's scene on each calculator footer (layout.js, BodymathTiny routes). Fiber has no scene of its own and reuses the
 // protein one; 1RM keeps its deadlift sprite instead.
 const SCENE = { "/calorie-calculator-tdee/": "calorie", "/protein-calculator-1/": "protein", "/vo2-max-calculator/": "vo2",
-  "/strength-standards-calculator/": "strength", "/muscle-gain-potential-calculator/": "muscle", "/creatine-calculator/": "creatine",
+  "/strength-standards-calculator/": "strength", "/muscle-gain-potential-calculator/": "muscle",
   "/how-long-should-i-diet-calculator/": "diet", "/fiber-calculator/": "protein" };
 const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/");
 // The index-style pages (main[data-sri-page]): the Supplement Research Index and the Coming soon teasers. Each comes back
@@ -216,7 +216,7 @@ async function round(browser, o) {
     if (o.signedIn) await memberHome(page, label, `back from ${t.name}`);
   }
 
-  // Tiny V4 on the 8 calculators that have it (each with its own scene, Fiber with the protein one), the deadlift sprite on 1RM
+  // Tiny V4 on the 7 calculators that have it (each with its own scene, Fiber with the protein one), the deadlift sprite on 1RM
   for (const p of V4) {
     await page.goto(origin + p, { waitUntil: "load" });
     const k = await page.evaluate(() => [...document.querySelectorAll("footer.site-footer canvas[data-tiny]")].map((cv) => cv.dataset.tiny));

@@ -93,7 +93,6 @@
     "/1-rep-max-calculator/": "one_rep_max",
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
-    "/creatine-calculator/": "creatine",
     "/how-long-should-i-diet-calculator/": "diet_length"
   };
   var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -682,7 +681,7 @@
     if (calculator === "one_rep_max") return (r.r_1rm || "");
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
-  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm-bar", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", creatine: "creatine", diet_length: "diet" };
+  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", diet_length: "diet" };
   // The sign-in sheet after Save while signed out (assets/js/signin.js draws it). The result waits in bm.saveQueue.
   function saveSheet(card, row) {
     var w = words();

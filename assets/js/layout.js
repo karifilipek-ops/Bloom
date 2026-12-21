@@ -188,7 +188,6 @@
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
-    ["/creatine-calculator/", "Creatine Calculator"],
     ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
   ];
   // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
@@ -221,13 +220,13 @@
       '<path fill="#ffffff" d="M3 3h1v1h-1z"/></svg>';
     // Daylight pages: a "Back to all tools" button (the Supplement Research Index's) in place of the old menu.
     // The home page lists every tool, and going back runs the same trip in reverse (handoff.js).
-    var GRID = '<span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
-      '<path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>';
+    var ARROW = '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg></span>';
     // Parsed in a <template>, not header.innerHTML: in Chrome 153 that innerHTML ended the #sky-ready hold (the first frame came before members.css)
     var hTpl = document.createElement("template");
     hTpl.innerHTML = document.getElementById("sky")
       ? '<a class="brand-mark" href="/">' + LOGO + '<span>bodymath<span class="io">.io</span></span></a>' +
-        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + GRID + "Back to all tools</a></nav>"
+        '<nav class="nav" aria-label="Site"><a class="alltools" href="/">' + ARROW + "Back to all tools</a></nav>"
       : '<div class="bar">' +
         '<nav class="nav" aria-label="Calculators">' +
         '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Calculators</button>' +
@@ -263,7 +262,7 @@
   }
 
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/creatine-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
