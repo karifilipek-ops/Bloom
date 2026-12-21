@@ -24,6 +24,21 @@ window.Bloom = (function () {
     } catch (e) { return null; }
   }
 
+  // Workout-hour tiles: Tiny's build progression, or Kiki's when Female is picked. Each tile image carries
+  // Kiki's file and size in data-f / data-fw / data-fh; Tiny's are read from the markup the first time.
+  function buildFigures(sex) {
+    $$(".hr-tiles img[data-f]").forEach(function (img) {
+      var d = img.dataset, f = sex === "f";
+      if (!d.m) {
+        d.m = img.getAttribute("src"); d.mw = img.style.getPropertyValue("--w"); d.mh = img.style.getPropertyValue("--h");
+        new Image().src = d.f;                                  // load Kiki now, so switching shows her at once
+      }
+      img.src = f ? d.f : d.m;
+      img.style.setProperty("--w", f ? d.fw : d.mw);
+      img.style.setProperty("--h", f ? d.fh : d.mh);
+    });
+  }
+
   // Segmented button groups: <div class="seg" data-name="sex"><button data-value="m">…
   // Returns getter; calls onChange(value) on click.
   function seg(name, onChange) {
@@ -33,6 +48,7 @@ window.Bloom = (function () {
     function set(v) {
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.value === v ? "true" : "false"); });
       group.dataset.value = v;
+      if (name === "sex") buildFigures(v);
       if (group.hasAttribute("data-remember")) store("seg." + name, v);
       if (onChange) onChange(v);
     }

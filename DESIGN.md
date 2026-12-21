@@ -423,7 +423,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Picture tiles
 *Progression you can see.*
-- [Default] A grid of white tiles with a lip, each showing a character state (the four Tiny builds for workout hours).
+- [Default] A grid of white tiles with a lip, each showing a character state (the four Tiny builds for workout hours; the four Kiki builds when Female is picked, on her own 50×88 grid, with the last image padded to Tiny's 104px height so the row never changes height).
 - Selected: ring, wash, and a check badge in the top-right corner.
 
 ### Inputs
