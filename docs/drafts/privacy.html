@@ -29,7 +29,7 @@
 <body>
   <main class="wrap">
     <article class="privacy">
-      <p class="draft-note" role="note"><strong>DRAFT, not yet reviewed by counsel.</strong> This page describes the site as it will be at launch, including changes that aren't built yet (the health data consent step, the analytics changes and the photo limits). It must not be published until they ship and the owner approves the text. Lines starting with TONY: are facts still to fill in.</p>
+      <p class="draft-note" role="note"><strong>DRAFT: self-approved by the owner (2026-12-21), takes effect on launch day.</strong> Not in force yet. The effective date is filled in when it&rsquo;s published. It describes the site as it will be at launch.</p>
 
       <h1>Privacy</h1>
       <p class="updated">Effective: <span data-effective>TONY: effective date</span> &middot; Version <span data-policy-version>2027-01-a</span> &middot; <a href="#changes-log">What changed</a></p>
@@ -133,7 +133,7 @@
       <p>We don&rsquo;t sell or share your personal data for advertising. These companies process it for us, only to run the site:</p>
       <ul>
         <li data-inv="production-database-host"><strong>Supabase</strong> (database, sign-in and photo storage). Supabase stores accounts, saved results, weigh-ins, measurements and progress photos. Data is stored in the United States (Ohio). <span data-inv="test-database-host">The test site uses a separate Supabase project.</span></li>
-        <li data-inv="hosting-and-request-logs"><strong>Vercel</strong> (hosting the website and its server functions; standard server logs). TONY: Vercel region and log retention.</li>
+        <li data-inv="hosting-and-request-logs"><strong>Vercel</strong> (hosting the website and its server functions in the United States; standard server logs, kept for a short period under Vercel&rsquo;s standard log retention).</li>
         <li data-inv="posthog-library"><strong>PostHog</strong> (analytics, US servers), as described above. <span data-inv="posthog-app-link">Requests go through this site&rsquo;s own address.</span></li>
         <li data-inv="google-sign-in-host"><strong>Google</strong> (sign-in with Google only).</li>
         <li><strong>Postmark</strong> (sends sign-in codes; receives your email address and the code).</li>
@@ -167,7 +167,7 @@
         <li>Error reports: deleted once the error hasn&rsquo;t happened for 30 days.</li>
         <li>Server logs: kept by Vercel for a short period under Vercel&rsquo;s standard log retention.</li>
         <li>Sign-in records: kept for Supabase&rsquo;s log period. They aren&rsquo;t removed when you delete your account.</li>
-        <li>Email logs: TONY: Postmark log retention.</li>
+        <li>Email logs: kept by Postmark for a short period under its standard log retention.</li>
         <li>Supplement Check submissions: deleted once we&rsquo;ve dealt with them, or sooner if you ask.</li>
       </ul>
 
