@@ -423,7 +423,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Picture tiles
 *Progression you can see.*
-- [Default] A grid of white tiles with a lip, each showing a character state (the four Tiny builds for workout hours; the four Kiki builds when Female is picked: Tony's own Kiki art, used exactly as supplied, trimmed and scaled together so the first build matches Tiny's 88px; the tallest is 93px, under Tiny's 104px, so the row never changes height).
+- [Default] A grid of white tiles with a lip, each showing a character state (the four Tiny builds for workout hours; the four Kiki builds when Female is picked: Tony's own Kiki art, used exactly as supplied, trimmed and scaled together so the first build matches Tiny's 88px; the tallest is 93px, under Tiny's 104px, so the row never changes height). Switching gender swaps them with one motion: each figure sinks into its tile floor (140ms) and the other rises out of it (280ms, `cubic-bezier(.22, 1, .36, 1)`), 40ms apart left to right; the art itself is never scaled or retimed, and with reduced motion the swap is instant.
 - Selected: ring, wash, and a check badge in the top-right corner.
 
 ### Inputs
