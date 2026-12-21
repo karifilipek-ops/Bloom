@@ -247,17 +247,32 @@
       if(r<=0)return
       c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill()
     }
-    const widthOf=(str,size,track=0)=>str?str.length*size*.4+(str.length-1)*track:0
+    // VT323 is built on a grid: 400-unit letter advances and 80-unit rows and stems (1000 units per em).
+    // The stats are drawn in screen pixels, each letter starting on a whole pixel, so a letter looks the same
+    // wherever it sits (drawn at the canvas scale, the same stroke came out 2, 3 or 4 pixels wide from one
+    // letter to the next). At a multiple of 12.5px the rows and stems are whole pixels too, so that size is
+    // used when it is within 7% of the designed one; otherwise the nearest 2.5px step, which still keeps the
+    // letter spacing in whole pixels and the label / number / unit sizes in proportion.
+    const crisp=px=>{
+      const grid=Math.round(px/12.5)*12.5
+      return grid && Math.abs(grid-px)<=px*.07?grid:Math.max(2.5,Math.round(px/2.5)*2.5)
+    }
+    // Returns where the string ends, in drawing units (the unit after a value starts from there).
     function type(c,str,x,y,sz,col,tr=0){
-      if(!str)return
-      c.textAlign='left';c.textBaseline='alphabetic'
-      c.fillStyle=col
-      c.font=sz+'px "VT323 Native", monospace'
-      for(let j=0;j<str.length;j++)c.fillText(str[j],x+j*(sz*.4+tr),y)
+      const m=c.getTransform(),size=crisp(sz*m.a),track=Math.round(tr*m.a),step=size*.4+track
+      const X=Math.round(m.a*x+m.e),Y=Math.round(m.d*y+m.f)
+      if(str){
+        c.save();c.setTransform(1,0,0,1,0,0)
+        c.textAlign='left';c.textBaseline='alphabetic'
+        c.fillStyle=col
+        c.font=size+'px "VT323 Native", monospace'
+        for(let j=0;j<str.length;j++)c.fillText(str[j],X+j*step,Y)
+        c.restore()
+      }
+      return (X+(str?str.length*step-track:0)-m.e)/m.a
     }
     function value(c,row,x,y,sz,uSz,age){
       const str=row[1],unit=row[2],gap=5,track=.35
-      const w=widthOf(str,sz,track)
       const count=time(age,0,730)
       let s=str
       if(count<1){
@@ -266,8 +281,8 @@
         const fixed=(num*count).toFixed(isDecimal?1:0).replace(/\B(?=(\d{3})+(?!\d))/g,',')
         s=(fixed+(str.includes('%')?'%':'')).padStart(str.length,' ')
       }
-      type(c,s,x,y,sz,ink,track)
-      if(unit)type(c,unit,x+w+gap,y-1,uSz,muted,1)
+      const end=type(c,s,x,y,sz,ink,track)   // s is padded to the final length, so the unit never moves
+      if(unit)type(c,unit,end+gap,y-1,uSz,muted,1)
     }
     const shines=[[7],[10,16],[20,22],[7],[18]]
     function tint(c,mod,j,hot){
@@ -407,16 +422,26 @@
         draw(ctx,played,currentFocus,pulse)
       }catch(err){fallback(err)}
     }
+    // One canvas pixel per screen pixel, placed on whole screen pixels: anything else makes the browser
+    // resample the canvas on the way to the screen, which softens the type however carefully it is drawn.
+    // The canvas runs 20 drawing units above the box (334 tall for the box's 294).
     function resize(){
       if(failed)return
-      const dpr=Math.max(2,Math.min(3,window.devicePixelRatio||1))
-      const w=Math.round(box.clientWidth*dpr),h=Math.round(w*334/640)
-      if(!w || (canvas.width===w && canvas.height===h))return
+      const dpr=Math.min(3,window.devicePixelRatio||1)
+      const r=box.getBoundingClientRect(),bw=r.width
+      if(!bw)return
+      const w=Math.round(bw*dpr),h=Math.round(w*334/640)
+      const bx=r.left+scrollX,by=r.top+scrollY
+      canvas.style.left=Math.round(bx*dpr)/dpr-bx+'px'
+      canvas.style.top=Math.round((by-20*bw/640)*dpr)/dpr-by+'px'
+      canvas.style.width=w/dpr+'px';canvas.style.height=h/dpr+'px'
+      if(canvas.width===w && canvas.height===h)return
       canvas.width=w;canvas.height=h
       if(ready||settled||reduced.matches)paint()
     }
     function finish(){
       running=false;frame=0;settled=true
+      resize()   // the page may have moved under the canvas while it played in
       notify();remeasure()
     }
     function tick(now){
@@ -489,7 +514,11 @@
       canvas.addEventListener('pointerdown',inspect)
       canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')inspect(e)})
       window.addEventListener('resize',resize)
-      if(window.ResizeObserver){observer=new ResizeObserver(resize);observer.observe(box)}
+      window.addEventListener('load',resize)
+      if(window.ResizeObserver){
+        observer=new ResizeObserver(resize);observer.observe(box)
+        if(box.previousElementSibling)observer.observe(box.previousElementSibling)   // the header above can grow a fraction of a pixel and shift the box
+      }
       reduced.addEventListener?.('change',()=>{if(reduced.matches)settle()})
       window.addEventListener('pageshow',e=>{if(e.persisted)settle()})
       document.addEventListener('visibilitychange',()=>{last=0})

@@ -448,7 +448,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Signature components
 - **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped.
-- **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in Jersey 10. Then the tagline types itself out.
+- **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in VT323. Then the tagline types itself out. [Principle] Its canvas is backed at the screen's real pixel ratio and placed on whole screen pixels, and its type is drawn in screen pixels with every letter starting on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter renders identically wherever it sits. Keep this when changing the hero's type.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
 
