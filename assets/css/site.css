@@ -694,11 +694,10 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .by-ig { font-size: 19px; letter-spacing: .02em; color: var(--lav-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .site-footer .by-ig:hover { color: var(--ink); }
 .site-footer .by-arrow { font-size: 15px; }
-.site-footer .by-legal { margin: 8px 0 0; }
-/* Quiet on purpose: smaller than the credit, in Dusk Ink (secondary copy, AA on the sky), underlined only on hover and
-   focus. It stands alone under the credit, so it needs no underline to read as a link. The tap area stays 48px tall. */
-.site-footer .by-legal a { display: inline-block; min-width: 48px; padding: 12px 10px; line-height: 24px; font-family: var(--pixel); font-size: 16px; letter-spacing: .04em; color: #4d5170; text-decoration: none; text-underline-offset: 3px; }
-.site-footer .by-legal a:hover, .site-footer .by-legal a:focus-visible { color: #1d1b2e; text-decoration: underline; }
+/* Legal links under the credit: Midnight Ink, underlined, each with a 48px-tall tap area. */
+.site-footer .by-legal { margin: 4px 0 0; }
+.site-footer .by-legal a { display: inline-block; min-width: 48px; padding: 12px 10px; line-height: 24px; font-family: var(--pixel); font-size: 19px; letter-spacing: .02em; color: #1d1b2e; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .by-legal a:hover { text-decoration-thickness: 2px; }
 .site-footer .by-legal a:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; border-radius: 4px; }
 /* TDEE page: me on a treadmill to the right of the text (35x35 sprite frames at 2x) */
 .site-footer .by-wrap.tm-wrap { padding-right: 112px; }
