@@ -409,7 +409,12 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .typer .tl-cur { color: transparent; }
 .typer.caret .tl-cur { background: linear-gradient(var(--caret, var(--muted)), var(--caret, var(--muted))) 0 62% / 100% 74% no-repeat; }
 .typer.caret.idle .tl-cur { animation: tl-blink 1.05s steps(1) infinite; }
-.typer.end .tl-cur { display: inline-block; width: .5em; height: 1em; margin-right: -.5em; vertical-align: -.16em; }
+/* End-of-line block cursor: a zero-height anchor so it never grows the line box (the tagline sits at line-height 1);
+   the visible block is drawn by ::before in the same place the old 1em inline-block occupied. */
+.typer.end .tl-cur { display: inline-block; position: relative; width: .5em; height: 0; margin-right: -.5em; vertical-align: baseline; background: none; }
+.typer.end .tl-cur::before { content: ""; position: absolute; left: 0; bottom: -.16em; width: .5em; height: 1em; }
+.typer.caret.end .tl-cur::before { background: linear-gradient(var(--caret, var(--muted)), var(--caret, var(--muted))) 0 62% / 100% 74% no-repeat; }
+.typer.caret.end.idle .tl-cur::before { animation: tl-blink 1.05s steps(1) infinite; }
 .typer:not(.caret) .tl-cur { background: none; }
 @keyframes tl-blink { 50% { background-size: 0 0; } }
 
