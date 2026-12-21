@@ -443,7 +443,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
 
 ### Navigation
-- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 12px radius, 4px lip, a pixel grid icon in violet, VT323 sentence case, 49px tall). It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
+- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
 - **Home grid:** [Calculator] the home page has no header bar, because the tile grid is the navigation. Future app-like areas may need persistent navigation (see Layout).
 
 ### Signature components
