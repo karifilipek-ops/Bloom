@@ -11,7 +11,7 @@ The last commit with the page live is `f805cac` (`git show f805cac:creatine-calc
 | File | Where it lived |
 |---|---|
 | `page/index.html` | `creatine-calculator/index.html` (the whole page: form, maths, FAQ, schema) |
-| `assets/icons/creatine.png` | `assets/icons/creatine.png` (home tile and page icon) |
+| `assets/icons/creatine.svg` | `assets/icons/creatine.png` (home tile and page icon). Redrawn on 2026-12-21 in the line icon set that replaced the pixel icons; the old PNG is in git history |
 | `assets/img/og/creatine-calculator.png` | `assets/img/og/creatine-calculator.png` (social share image) |
 | `assets/img/creatine-me.png`, `assets/img/creatine-props.png` | `assets/img/` (the old pre-V4 footer sprite; nothing drew it any more) |
 | `removal.patch` | Every edit made to other files when the page came off (see below) |
@@ -39,7 +39,7 @@ From the repo root:
 ```bash
 mkdir -p creatine-calculator
 git mv archive/creatine-calculator/page/index.html creatine-calculator/index.html
-git mv archive/creatine-calculator/assets/icons/creatine.png assets/icons/creatine.png
+git mv archive/creatine-calculator/assets/icons/creatine.svg assets/icons/creatine.svg
 git mv archive/creatine-calculator/assets/img/og/creatine-calculator.png assets/img/og/creatine-calculator.png
 git mv archive/creatine-calculator/assets/img/creatine-me.png assets/img/creatine-me.png
 git mv archive/creatine-calculator/assets/img/creatine-props.png assets/img/creatine-props.png
