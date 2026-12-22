@@ -10,7 +10,7 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // needAge: the group can't be picked without an age. toward: which way the first What If goes.
+  // toward: which way the first What If goes.
   var TESTS = [
     { id: "bench_press", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
@@ -30,20 +30,18 @@
       hint: "Use a grip tester (dynamometer) reading from one or both hands.", ask: "What if I squeezed", label: "Grip strength", noun: "grip", eg: [180, 82],
       variant: { name: "How was it measured?", options: [["both", "Both hands added"], ["one", "Best one hand"]] } },
 
-    { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
-      hint: "Use a lab or fitness-test result. Watch numbers don\u2019t compare.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42],
-      variant: { name: "How was it measured?", options: [["step", "Step test"], ["treadmill", "Treadmill estimate"], ["lab", "Lab test"]] } },
+    { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max",
+      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42] },
     { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", top: "Highest", bottom: "Lowest", toward: -1,
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
     { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
-      hint: "Use your best measured mile, run flat out.", ask: "What if I ran", label: "Mile time", noun: "mile time",
-      variant: { name: "Did you run it all?", options: [["ran", "Ran it all"], ["mixed", "Walked some"]] } },
+      hint: "Use your best measured mile. Walking some of it is fine.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
     { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
-      hint: "Use your official net time from a road 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
+      hint: "Use your best 5K. Walking some of it is fine.", ask: "What if I ran", label: "5K time", noun: "5K time" },
     { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster", low: "Slowest",
-      hint: "Use your official net time from a road 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
+      hint: "Use your best 10K. Walking some of it is fine.", ask: "What if I ran", label: "10K time", noun: "10K time" },
     { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
-      hint: "Use your official net time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
+      hint: "Use your official finish time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", top: "Tallest", low: "Shortest",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
@@ -59,52 +57,26 @@
   TESTS.forEach(function (t) { BY_ID[t.id] = t; });
   var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
 
-  // The research package marks this group HOLD ("Do not launch"): one published fact about 147 recruits, with the
-  // spread borrowed from Chinese male students. Take it off the list only if the package is updated.
-  var HELD = ["pull_ups.lerecruit_pullups.female_18-plus"];
-
-  // ---------- which groups each test uses ----------
-  // One list of cohorts per answer to the test's extra question ("" = no extra question). The rest of the package's
-  // groups (worldwide lifters, Canadian grip, the 1999-2008 pulse table, Norwegian conscripts) stay unused.
-  var COHORTS = {
-    bench_press: { "": ["oplusa_bench_press"] }, squat: { "": ["oplusa_squat"] }, deadlift: { "": ["oplusa_deadlift"] }, overhead_press: { "": ["fv_ohp"] },
-    push_ups: { "": ["firefighter_pushups", "college_pushups"] }, pull_ups: { "": ["cnssch19_pullups", "lerecruit_pullups"] }, plank: { "": ["strand_plank"] },
-    grip_strength: { both: ["nhanes1114_grip_combined"], one: ["nhanes1114_grip_best"] },
-    vo2_max: { step: ["chms5_vo2"], treadmill: ["nhanes9904_vo2"], lab: ["friend15_vo2"] },
-    resting_heart_rate: { "": ["nhanes2123_pulse"] }, one_mile: { ran: ["oru_mile"], mixed: ["oru_mile"] },
-    run_5k: { "": ["cb17_5k"] }, run_10k: { "": ["mcmtt_10k"] }, marathon: { "": ["nyc19_marathon"] },
-    height: { "": ["nhanes2123_height"] }, ffmi: { "": ["nhanes1114_ffmi", "nhanes9906_ffmi"] },
-    arm_circumference: { "": ["nhanes2123_arm"] }, waist_circumference: { "": ["nhanes2123_waist"] }
-  };
-
+  // ---------- who a score is ranked against ----------
+  // Every adult in the world of the same sex: that is the one comparison the page makes. The data also holds the same
+  // people by age and, for the barbell lifts, by body weight, for "How you stack up".
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
 
-  // Every group of one sex that a test can use: `all` (the widest), and the narrower ones by age and by weight class.
+  // `all`, and the narrower groups by age and by weight class. a: { sex: "m"|"f", variant }
   function groups(test, refs, a) {
-    var cohorts = COHORTS[test.id][a.variant || ""] || COHORTS[test.id][test.variant ? test.variant.options[0][0] : ""];
-    var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) {
-      var g = r.d.group;
-      return cohorts.indexOf(r.d.cohort_id) >= 0 && g.sex === (a.sex === "m" ? "male" : "female") && (test.id !== "one_mile" || g.mode === (a.variant === "mixed" ? "ran_or_walked" : "ran"));
-    });
-    function width(r) { return (r.d.group.age_max === null ? 200 : r.d.group.age_max) - (r.d.group.age_min || 0); }
+    var how = test.variant ? test.id + "_" + (test.variant.options.some(function (o) { return o[0] === a.variant; }) ? a.variant : test.variant.options[0][0]) : test.id;
+    var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) { return r.d.protocol_id === how && r.d.group.sex === (a.sex === "m" ? "male" : "female"); });
     function top(r) { var c = r.d.group.bodyweight_class; return parseFloat(c.replace(/[^\d.]/g, "")) + (c.charAt(0) === ">" ? 0.5 : 0); }
-    // widest group first: the package's own default (18+, or 18-59 for the DXA scans), then the age bands
-    var open = list.filter(function (r) { return !r.d.group.bodyweight_class; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min || width(y) - width(x); });
-    var bandsOnly = test.id === "vo2_max" && a.variant !== "treadmill";   // these two tables have no all-ages group
-    return { all: open[0], age: bandsOnly ? open : open.slice(1), weight: list.filter(function (r) { return r.d.group.bodyweight_class; }).sort(function (x, y) { return top(x) - top(y); }) };
+    return {
+      all: list.filter(function (r) { return r.d.default; })[0],
+      age: list.filter(function (r) { return !r.d.default && !r.d.group.bodyweight_class; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min; }),
+      weight: list.filter(function (r) { return r.d.group.bodyweight_class; }).sort(function (x, y) { return top(x) - top(y); })
+    };
   }
-  // The one group a visitor is ranked in: everyone of their sex, or their age band where the test can't do without it.
-  // a: { sex: "m"|"f", age, variant }. Returns a Reference, or throws a Problem naming the field to fix.
+  // The group a visitor is ranked in. Returns a Reference, or throws a Problem naming the field to fix.
   function pickGroup(test, refs, a) {
     if (a.sex !== "m" && a.sex !== "f") throw new Problem("sex", "Choose male or female.");
-    var men = a.sex === "m", g = groups(test, refs, a), out = g.all;
-    if (test.needAge) {
-      if (!(a.age >= 0)) throw new Problem("age", "Enter your age.");
-      out = g.age.filter(function (r) { var d = r.d.group; return a.age >= d.age_min && (d.age_max === null || a.age <= d.age_max); })[0];
-      if (!out) throw new Problem("age", "This comparison covers " + (men ? "men" : "women") + " " + g.age[0].d.group.age_min + " to " + g.age[g.age.length - 1].d.group.age_max + ".");
-    }
-    if (!out || HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" || men ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
-    return out;
+    return groups(test, refs, a).all;
   }
 
   // ---------- units ----------
@@ -185,7 +157,7 @@
     var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] / step + 1e-9) * step;
     return show(test, lo, unit) + " to " + full(test, hi, unit);
   }
-  function rangeMessage(test, ref, unit) { return "Enter a " + test.noun + " from " + rangeText(test, ref, unit) + "."; }
+  function rangeMessage(test, ref, unit) { return "Enter a" + (/^[aeiou]/i.test(test.noun) ? "n " : " ") + test.noun + " from " + rangeText(test, ref, unit) + "."; }
   // Throws a Problem on a score that can't be ranked.
   function check(test, ref, score, unit) {
     if (!isFinite(score)) throw new Problem("value", { time: "Enter your time.", reps: "Enter your reps as a whole number. Zero is fine.", height: "Enter your height." }[test.kind] || "Enter your " + test.noun + ".");
@@ -253,12 +225,12 @@
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
   // The line under the chart: "Better than 65% of people". Tony wants it this plain on every test; "Data & method" says
-  // who the people are. `alone` leaves them out, for the chart's spoken description.
+  // they are all the adults in the world of that sex. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
     var n = whole(r.percentile), of = alone ? "%" : "% of people";
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
-    if (r.percentile < 0.5) return (test.than === "Faster" ? "Slowest" : test.than === "Taller" ? "Shortest" : "Lowest") + " 1" + of;
+    if (r.percentile < 0.5) return (test.low || "Lowest") + " 1" + of;
     return (test.than || "Better") + " than " + n + of;
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
@@ -273,13 +245,13 @@
   }
   // Two ranks side by side, both said the same way: "Top 2%" and "Top 1%" in the top half, "Lowest 0.7%" and "3%" near the
   // bottom (or anywhere in the bottom half where low has a name of its own), otherwise "31st" and "44th" percentile, the
-  // same as the card. Under 1% there is one decimal, if the group is big enough to know (1,000 people make 0.1% one
-  // person), rounded away from the end so it never claims more than the card does. -> { from, to, tail }
-  function standing(test, ref, now, then) {
-    var fine = ref.d.n >= 1000, high = now.percentile >= 50 && then.percentile >= 50;
+  // same as the card. Under 1% there is one digit that counts
+  // (0.4%, 0.03%), rounded away from the end, and it stops at 0.01%: past that nobody can say. -> { from, to, tail }
+  function standing(test, now, then) {
+    var high = now.percentile >= 50 && then.percentile >= 50;
     function share(p) {            // p = how much of the group they are past; the rest is level with them or further out
       var left = 100 - p;
-      return (left >= 1 ? 100 - whole(p) : fine ? Math.max(0.1, Math.ceil(left * 10 - 1e-6) / 10) : p >= 99.9 ? 0.1 : 1) + "%";
+      return (left >= 1 ? 100 - whole(p) : p < 99.9 ? Math.max(0.2, Math.ceil(left * 10 - 1e-6) / 10) : Math.max(0.01, Math.ceil(left * 100 - 1e-6) / 100)) + "%";
     }
     function past(r) { return 100 * r.betterShare; }
     var low = !high && (test.bottom ? now.percentile < 50 && then.percentile < 50 : past(now) > 90 && past(then) > 90);
@@ -290,21 +262,21 @@
   // -> { diff: "2:40 faster", from: "Top 2%", to: "Top 1%" }. `from` is empty when the rank reads the same either way.
   function change(test, ref, score, what, unit) {
     if (Math.abs(what - score) < 0.05) return { diff: "", from: "", to: "Same as your result" };
-    var s = standing(test, ref, rank(ref, score, unit), rank(ref, what, unit)), same = s.from.split(" ").pop() === s.to.split(" ").pop();
+    var s = standing(test, rank(ref, score, unit), rank(ref, what, unit)), same = s.from.split(" ").pop() === s.to.split(" ").pop();
     return { diff: difference(test, score, what, unit), from: same ? "" : s.from, to: (same ? "Still " + s.from.replace(/^[A-Z]/, function (c) { return c.toLowerCase(); }) : s.to), tail: s.tail };
   }
   function changeText(c) { return (c.diff ? c.diff + ", " : "") + (c.from ? c.from + " to " : "") + c.to + (c.tail || ""); }
 
   // ---------- the same score against each age band and weight class ----------
-  // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text, mine, estimated }.
+  // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text }.
   // Every row counts the same way round as the main result, so the numbers in a list can be compared.
   function stack(test, refs, a, ref, score, unit) {
-    var g = groups(test, refs, a), flip = !!test.smaller && rank(ref, score, unit).percentile < 50, out = {};
-    var word = flip ? test.smaller : test.than || "Better";
+    var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50, out = {};
+    var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
     ["age", "weight"].forEach(function (by) {
-      out[by] = { head: word + " than this % of people", rows: g[by].map(function (r, i) {
-        var got = rank(r, score, unit), p = flip ? 100 * got.betterShare : got.percentile;
-        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%", mine: r.id === ref.id };
+      out[by] = { head: word + " this % of people", rows: g[by].map(function (r, i) {
+        var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
+        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
       }) };
     });
     return out;
@@ -317,53 +289,34 @@
 
   // ---------- where the numbers come from ----------
   function ages(g) { return g.age_max === null ? g.age_min + "+" : g.age_min + "\u2013" + g.age_max; }
-  var SOURCES = {
-    oplusa_bench_press: "OpenPowerlifting", oplusa_squat: "OpenPowerlifting", oplusa_deadlift: "OpenPowerlifting", fv_ohp: "FitnessVolt", firefighter_pushups: "Yang et al.",
-    college_pushups: "Adams et al.", cnssch19_pullups: "CNSSCH", lerecruit_pullups: "Lockie et al.", strand_plank: "Strand et al.", chms5_vo2: "Statistics Canada", friend15_vo2: "FRIEND registry",
-    oru_mile: "ORU Field Test", cb17_5k: "Cherry Blossom 5K", mcmtt_10k: "MCM Turkey Trot", nyc19_marathon: "NYC Marathon"
-  };
-  function years(ref) {   // "2022-01 to 2026-12" -> "2022–26"
-    var y = String(ref.d.years).match(/\d{4}/g);
-    if (!y) return "undated";
-    var a = y[0], b = y[y.length - 1];
-    return a === b ? a : a + "\u2013" + (a.slice(0, 2) === b.slice(0, 2) ? b.slice(2) : b);
-  }
-  // What to know about each group before reading much into a rank, for "Data & method". The facts are the research
-  // package's; the words are for visitors.
-  var LIFTERS = "These are competitors with judged, paused or full-depth lifts, not gym members or the public.";
-  var DXA = "Measured by DXA scan, which this survey only did up to age 59. Calipers, scales and photos can read several points off.";
-  var OLDER = "Measured by DXA scan. It\u2019s the only national scan data for people over 59, and it\u2019s about twenty years old.";
-  var EXAM = "Everyone was measured in person. About one in four people invited took part, so the group may differ a little from the whole country.";
+  var SOURCE_LINE = "Worldwide estimate";
+  // How each estimate was made and how far to trust it, for "Data & method". The shares are the model's own
+  // (tools/rank/world-params.json); tests/rank-tests.test.js checks them.
+  var LIFTERS = "Nobody has tested a random sample of the world on this lift. We count about 5% of men and 2% of women as people who lift regularly. Everyone else is counted at what they\u2019d lift with little or no training, and some, mostly older people, as not able to do it at all.";
+  function runners(men, women, time) { return "Hardly anyone has an official time, so we worked these out from fitness tests, walking speeds and timed test runs. We estimate " + men + " men and " + women + " women would take longer than " + time + " or couldn\u2019t finish."; }
   var ABOUT = {
-    oplusa_bench_press: LIFTERS, oplusa_squat: LIFTERS, oplusa_deadlift: LIFTERS,
-    fv_ohp: "Lifters logged these numbers themselves online. Nobody checked the form, or whether a max was lifted or estimated, so read the rank loosely.",
-    firefighter_pushups: "Counts were published in five bands, paced by a metronome and stopped at 80. The ranks in between come from a curve fitted to those bands.",
-    college_pushups: "A small group: 72 volunteers at one college, doing push-ups on their toes.",
-    cnssch19_pullups: "A national student survey that counted real zeros. Only the 25th, 50th and 75th percentiles were published, so the rest comes from a fitted curve.",
-    strand_plank: "A small study that published every tenth percentile from the 10th to the 90th. Long holds past that are estimates.",
-    nhanes1114_grip_combined: "A national survey with a grip tester. This is the best squeeze of each hand, added together.",
-    nhanes1114_grip_best: "A national survey with a grip tester. This is the single best squeeze of either hand.",
-    chms5_vo2: "A national survey, but VO\u2082 max was estimated from a step test. Lab and watch numbers are different measurements.",
-    nhanes9904_vo2: "Estimated from heart rate on a treadmill. People with heart, lung or joint limits weren\u2019t tested, so this group was healthier than the public.",
-    friend15_vo2: "Measured in a lab with a breathing mask. A 2022 update of this registry runs 1.5 to 4.6 lower, so this version is a little tougher.",
-    nhanes2123_pulse: "Taken seated with an automatic cuff. Includes people on heart-rate drugs. " + EXAM,
-    oru_mile: "Timed by instructors at one university, with varsity athletes left out. A few runners were 17.",
-    cb17_5k: "One event, walkers included, so it\u2019s slower than a race made up only of runners.",
-    mcmtt_10k: "One yearly holiday race, everyone who finished.",
-    nyc19_marathon: "Everyone who finished one race on a hilly course. People who dropped out aren\u2019t counted.",
-    nhanes1114_ffmi: DXA,
-    nhanes9906_ffmi: OLDER,
-    nhanes2123_height: EXAM, nhanes2123_arm: "The arm hangs relaxed, not flexed. " + EXAM, nhanes2123_waist: "Pregnant women were left out. " + EXAM
+    bench_press: LIFTERS, squat: LIFTERS, deadlift: LIFTERS, overhead_press: LIFTERS,
+    push_ups: "We estimate about 3 in 10 men and 8 in 10 women can\u2019t do a full push-up. The studies are mostly of younger adults, so older ages are rougher.",
+    pull_ups: "We estimate about 7 in 10 men and 98% of women can\u2019t do a strict pull-up. The studies are mostly of younger adults, so older ages are rougher.",
+    plank: "This is one of our rougher estimates. The studies are small and mostly of younger adults.",
+    grip_strength: "This is one of our stronger estimates. Grip has been tested on millions of people in dozens of countries.",
+    vo2_max: "Based on treadmill and bike tests from richer and poorer countries. People with serious health problems are rarely tested, so we allowed for them.",
+    one_mile: runners("1 in 18", "1 in 7", "25 minutes"), run_5k: runners("1 in 12", "1 in 9", "an hour and a half"), run_10k: runners("1 in 10", "1 in 6", "3 hours"),
+    marathon: runners("88% of", "96% of", "8 hours") + " This is one of our rougher estimates.",
+    height: "This is one of our strongest estimates. Height has been measured in national surveys all over the world.",
+    ffmi: "Based on body scans from several countries and how body size differs around the world. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift.",
+    arm_circumference: "Based on tape measurements and body scans from several parts of the world, and how body size differs around the world. A bigger arm isn\u2019t always a more muscular one.",
+    waist_circumference: "Based on tape measurements from national surveys, and how body size differs around the world.",
+    resting_heart_rate: "Based on surveys that took people\u2019s pulse while they sat still. A lower resting pulse often goes with being fitter, but some medicines and health conditions lower it too."
   };
-  function about(ref) { return ABOUT[ref.d.cohort_id] || ""; }
-  function sourceLine(ref) { return (SOURCES[ref.d.cohort_id] || "NHANES") + " \u00b7 " + years(ref); }
+  function about(test) { return ABOUT[test.id]; }
 
   return {
-    TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, HELD: HELD, COHORTS: COHORTS, Problem: Problem,
+    TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
     groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
     ordinal: ordinal, whole: whole, percentileText: percentileText, phrase: phrase, caption: caption, change: change, changeText: changeText,
-    sourceLine: sourceLine, years: years, about: about, round: round
+    SOURCE_LINE: SOURCE_LINE, about: about, round: round
   };
 });

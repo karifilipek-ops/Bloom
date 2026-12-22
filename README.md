@@ -67,53 +67,61 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 
 ## Where Do You Rank?
 
-`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 18 tests, enter a result, see how
-many of them you beat on a bell curve, then try a What If. Built from Tony's two approved screens and the Bodymath
-percentile package 1.0.0.
+`/where-do-you-rank/` estimates how one result ranks against every adult of your sex on Earth. Pick one of 18 tests, enter a result, see
+how many people you beat on a bell curve, then try a What If. Built from Tony's two approved screens.
 
 | File | What it does |
 |---|---|
 | `where-do-you-rank/index.html` | The page: picker, entry, result (one at a time) and the Data & method / share sheet |
 | `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
-| `assets/js/rank-engine.js` | The scoring, ported from the package's Python engine (`window.BodymathRank`, or `require` in Node) |
+| `assets/js/rank-engine.js` | The scoring: a result in, the share of people below, level and above out (`window.BodymathRank`, or `require` in Node) |
 | `assets/js/rank-tests.js` | The 18 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share image |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
-| `tools/rank/build-data.mjs`, `tools/rank/make-golden.py` | Rebuild the data files and the test fixture from the package |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the engine against the package (with the package's worked example for each), and every group, limit and format |
+| `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
+| `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
+| `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
 `handoff.js` (the trip uses the first panel that is showing), `auth.js` and `profile.js` (below).
 
-- **Data.** `node tools/rank/build-data.mjs <package dir>` copies the package's numbers exactly and leaves its working
-  notes out, because these files are public. Then run `npm test`.
-- **Data rights: settle before launch.** The package clears OpenPowerlifting, FitnessVolt, the firefighter push-ups and all
-  NHANES tests. It does not clear women's push-ups, men's pull-ups, plank, the VO2 lab test, mile, 5K, 10K or marathon,
-  and asks for the Statistics Canada terms (VO2 step test) to be confirmed. To take a group out, add its id to `HELD`
-  in `rank-tests.js` and rebuild without it: the page then says it isn't available instead of ranking.
-- **Before launch, the package also asks** for the CDC (NHANES) files to be downloaded again from cdc.gov and its own tests
-  rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
-  and marathon "show as beta or wait".
-- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison. The package still has its numbers.
+- **Who people are ranked against: every adult on Earth of their sex** (Tony, Dec 2026), including people who never train, older
+  people and people who can't do the test. The first version ranked against each study's own people, so a 315 squat "beat 9%":
+  9% of competitive powerlifters. Never go back to ranking against a study's sample.
+- **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published
+  studies of real people, corrects for who took part, splits people by age (and into untrained, trained and advanced for strength),
+  allows for people who can't do it, and adds everyone up with the UN's count of adults by single year of age (2025).
+  Height, grip, waist, arm, pulse and FFMI rest on large surveys. The barbell lifts, push-ups, pull-ups, plank and the runs rest on
+  smaller studies plus judgement: how many people train, how strong they are, and how many can't do it at all.
+- **How it was checked.** The research was done with AI agents: a second set went back to the sources and corrected the inputs. Then 88 scores
+  were each estimated by three more agents that could not see the model. They agreed with the model on most. Where they did not (the heavy end of
+  the lifts, light squats, push-ups, pull-ups, women's overhead press and women's 5K, 10K and marathon), the inputs were moved
+  to between the two. The rarest scores can still be off by two or three times, which is why the card stops at 99.9.
+  No outside expert has reviewed the model.
+- **Changing a rank.** Edit `world-params.json`, then `python3 tools/rank/make-golden.py && node tools/rank/build-data.mjs` and `npm test`.
+- **Data rights.** The files hold the model's own numbers, not copies of anyone's dataset. The studies are cited in "Data & method"
+  for facts and summary figures. The first version's restricted tables (Chinese student fitness, the race and mile times, the VO2 lab
+  tables, women's push-ups, plank) are gone. This is not legal advice. The UN's population figures are CC BY 3.0 IGO and need the credit they have.
+  The resting pulse survey is a preprint, not yet peer reviewed; its entry says so.
+- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison.
 - **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
   (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
-- **One comparison per result.** The form never asks who to compare with: it is always everyone of that sex in the source (VO2 max is the
-  exception, because two of its tables only exist by age). "How you stack up" under the result ranks the same score inside each age band
-  and weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
+- **One comparison per result.** The form never asks who to compare with. "How you stack up" under the result ranks the same score
+  inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
 - **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick`); the real `h1` stays for screen readers.
-- **Women's pull-ups are held back.** The package marks that group "Do not launch", so the page says so instead of ranking.
-- **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell (a Box-Cox normal curve) to each group, so walkers,
-  round plates and zero reps don't leave lumps or walls. Half the bells stay within 1.6 points of the real shares, the worst
-  within 8.3. Percentiles never use it. The scale always runs until the bell is down on both sides.
+- **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
+  Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
+  shape is a wall. Percentiles never use the drawing. The scale always runs until the bell is down on both sides.
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test, with
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
 - **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
-  or "Lowest 0.7% → 3%" at the bottom, or the card's own percentiles in between. "Top 0.1%" starts exactly where the card says 99.9th.
-  Groups of 1,000 or more get one decimal under 1%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
+  or "Lowest 0.7% → 3%" at the bottom, or the card's own percentiles in between. It keeps going past the card's 99.9th ("Top 0.07% → 0.03%")
+  so strong lifters still see a change, and stops at 0.01%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** (`reveal()` in `rank.js`, `frame()` in `rank-chart.js`) runs for one second when the form is submitted, and never on an edit, the
   slider, Back or a resize. With reduced motion the finished card shows at once.

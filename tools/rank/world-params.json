@@ -1,0 +1,632 @@
+{
+ "version": "2.0.0",
+ "population": {
+  "male": [67.6, 66.6, 65.7, 65.1, 64.3, 63.8, 63.5, 63.6, 62.3, 61.8, 61.6, 61.5, 61.4, 61.2, 61, 61.1, 61.5, 63.8, 62.6, 61.5, 61.2, 59.9, 58.1, 56.7, 55.1, 55.3, 53.2, 52, 50.3, 48.5, 47.4, 47.1, 46.5, 46.7, 46.5, 46, 45.5, 45.3, 43.8, 42.9, 40.2, 39.6, 39.3, 38.4, 38.5, 34.9, 30.1, 29.4, 28.2, 28.2, 27.9, 25.9, 25, 23.5, 21.7, 20.7, 18.6, 17.5, 15.7, 14.2, 12.9, 11.4, 9.4, 8.5, 7.6, 6.8, 6, 5.3, 4.5, 3.8, 3.2, 2.6, 2.1, 1.6, 1.2, 0.9, 0.7, 0.5, 0.3, 0.2, 0.1, 0.1, 0.1],
+  "female": [63.4, 62.5, 61.8, 61.2, 60.6, 60.2, 59.9, 59.9, 58.7, 58.3, 58.1, 58.1, 58, 57.8, 57.8, 58, 58.4, 60.6, 59.7, 58.8, 58.7, 57.6, 56.1, 54.9, 53.5, 53.8, 51.9, 50.8, 49.3, 47.7, 46.8, 46.7, 46.3, 46.6, 46.6, 46.3, 46.1, 45.9, 44.7, 44.1, 41.5, 41.1, 41, 40.3, 40.7, 37.3, 32.5, 32.1, 31.1, 31.4, 31.4, 29.6, 28.9, 27.6, 25.9, 25.1, 22.8, 21.8, 19.9, 18.1, 16.7, 15, 12.7, 11.7, 10.7, 9.9, 9.2, 8.4, 7.4, 6.5, 5.7, 4.8, 4.1, 3.3, 2.7, 2.1, 1.7, 1.3, 0.9, 0.7, 0.5, 0.3, 0.5]
+ },
+ "tests": {
+  "bench_press": {
+   "model": "lift",
+   "unit": "kg",
+   "range": [2.5, 500],
+   "do": "Lower the bar to your chest, then press until your arms are straight.",
+   "no": "Bouncing it off your chest, or a spotter helping.",
+   "sources": ["bench_men", "college10rm", "bench_women", "recreational", "powerlifting", "older", "allometry", "europe", "england"],
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "untrained": {"median": 49, "spread": 0.28, "age": [1, 1, 0.94, 0.85, 0.73, 0.6, 0.45]},
+    "trained": {"median": 79, "spread": 0.29, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.075, 0.06375, 0.045, 0.02625, 0.015, 0.0075, 0.00225]},
+    "advanced": {"median": 125, "spread": 0.21, "share": [0.0024, 0.0022, 0.0013, 0.00072, 0.00048, 0.00024, 4.8e-05]},
+    "unable": [0.01, 0.01, 0.02, 0.04, 0.08, 0.17, 0.38],
+    "bodyweight": 68
+   },
+   "female": {
+    "untrained": {"median": 23, "spread": 0.27, "age": [1, 1, 0.96, 0.88, 0.77, 0.64, 0.5]},
+    "trained": {"median": 39, "spread": 0.29, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.036, 0.033, 0.024, 0.015, 0.009, 0.0048, 0.0012]},
+    "advanced": {"median": 65, "spread": 0.2, "share": [0.0007, 0.0006, 0.0003, 0.00016, 8e-05, 4e-05, 0]},
+    "unable": [0.0125, 0.0125, 0.025, 0.05, 0.1, 0.2125, 0.475],
+    "bodyweight": 60
+   }
+  },
+  "squat": {
+   "model": "lift",
+   "unit": "kg",
+   "range": [2.5, 650],
+   "do": "Go down until your hips are at least level with your knees, then stand up straight.",
+   "no": "Half squats, or a spotter helping.",
+   "sources": ["allometry", "recreational", "powerlifting", "older", "europe", "england"],
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "untrained": {"median": 61, "spread": 0.3, "age": [1, 0.99, 0.93, 0.83, 0.7, 0.56, 0.42]},
+    "trained": {"median": 97, "spread": 0.3, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.075, 0.06375, 0.045, 0.02625, 0.015, 0.0075, 0.00225]},
+    "advanced": {"median": 190, "spread": 0.18, "share": [0.0013, 0.0011, 0.00069, 0.00037, 0.00025, 0.00013, 2.5e-05]},
+    "unable": [0.02, 0.03, 0.05, 0.09, 0.17, 0.32, 0.6],
+    "bodyweight": 68
+   },
+   "female": {
+    "untrained": {"median": 36, "spread": 0.3, "age": [1, 0.99, 0.93, 0.83, 0.71, 0.57, 0.43]},
+    "trained": {"median": 62, "spread": 0.29, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.036, 0.033, 0.024, 0.015, 0.009, 0.0048, 0.0012]},
+    "advanced": {"median": 115, "spread": 0.18, "share": [0.00059, 0.00051, 0.00025, 0.00014, 6.8e-05, 3.4e-05, 0]},
+    "unable": [0.025, 0.0375, 0.0625, 0.1125, 0.2125, 0.4, 0.75],
+    "bodyweight": 60
+   }
+  },
+  "deadlift": {
+   "model": "lift",
+   "unit": "kg",
+   "range": [2.5, 650],
+   "do": "Lift the bar from the floor until you’re standing tall. Conventional or sumo is fine.",
+   "no": "Lifting from blocks or a rack.",
+   "sources": ["allometry", "recreational", "powerlifting", "older", "europe", "england"],
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "untrained": {"median": 84, "spread": 0.29, "age": [1, 0.99, 0.93, 0.83, 0.7, 0.56, 0.42]},
+    "trained": {"median": 127, "spread": 0.28, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.075, 0.06375, 0.045, 0.02625, 0.015, 0.0075, 0.00225]},
+    "advanced": {"median": 220, "spread": 0.16, "share": [0.0015, 0.0014, 0.00082, 0.00045, 0.0003, 0.00015, 3e-05]},
+    "unable": [0.01, 0.015, 0.03, 0.06, 0.11, 0.22, 0.45],
+    "bodyweight": 68
+   },
+   "female": {
+    "untrained": {"median": 51, "spread": 0.28, "age": [1, 0.99, 0.93, 0.83, 0.71, 0.57, 0.43]},
+    "trained": {"median": 80, "spread": 0.28, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.036, 0.033, 0.024, 0.015, 0.009, 0.0048, 0.0012]},
+    "advanced": {"median": 140, "spread": 0.16, "share": [0.0007, 0.0006, 0.0003, 0.00016, 8e-05, 4e-05, 0]},
+    "unable": [0.0125, 0.01875, 0.0375, 0.075, 0.1375, 0.275, 0.5625],
+    "bodyweight": 60
+   }
+  },
+  "overhead_press": {
+   "model": "lift",
+   "unit": "kg",
+   "range": [2.5, 300],
+   "do": "Stand and press the bar from your shoulders until your arms are straight.",
+   "no": "Using your legs to push it up, or pressing seated.",
+   "sources": ["college10rm", "pushing", "bench_men", "bench_women", "older", "europe", "england"],
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "untrained": {"median": 32, "spread": 0.28, "age": [1, 1, 0.94, 0.85, 0.73, 0.6, 0.45]},
+    "trained": {"median": 50, "spread": 0.27, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.075, 0.06375, 0.045, 0.02625, 0.015, 0.0075, 0.00225]},
+    "advanced": {"median": 77, "spread": 0.2, "share": [0.0018, 0.0016, 0.00099, 0.00054, 0.00036, 0.00018, 3.6e-05]},
+    "unable": [0.015, 0.02, 0.03, 0.06, 0.12, 0.24, 0.5],
+    "bodyweight": 68
+   },
+   "female": {
+    "untrained": {"median": 17, "spread": 0.25, "age": [1, 1, 0.96, 0.88, 0.77, 0.64, 0.5]},
+    "trained": {"median": 27, "spread": 0.28, "age": [1, 1, 0.96, 0.9, 0.81, 0.7, 0.55], "share": [0.036, 0.033, 0.024, 0.015, 0.009, 0.0048, 0.0012]},
+    "advanced": {"median": 44, "spread": 0.18, "share": [0.0007, 0.0006, 0.0003, 0.00016, 8e-05, 4e-05, 0]},
+    "unable": [0.01875, 0.025, 0.0375, 0.075, 0.15, 0.3, 0.625],
+    "bodyweight": 60
+   }
+  },
+  "push_ups": {
+   "model": "reps",
+   "unit": "reps",
+   "range": [0, 1000],
+   "do": "Hands and toes on the floor, chest close to the ground, then arms straight. Stop at your first real break. Zero counts.",
+   "no": "Push-ups on your knees, or half reps.",
+   "sources": ["norway", "office", "untrained", "europe", "england"],
+   "ages": [18, 25, 35, 45, 55, 65, 75, 85],
+   "male": {
+    "untrained": {"able": [0.86, 0.85, 0.79, 0.69, 0.53, 0.32, 0.13, 0.04], "median": [14, 13, 11.5, 10, 8, 6, 4, 3], "sigma": 0.58},
+    "trained": {
+     "able": [0.99, 0.99, 0.99, 0.99, 0.97, 0.9, 0.7, 0.5],
+     "median": [30, 28, 25, 21, 17, 13, 10, 7],
+     "sigma": 0.42,
+     "share": [0.18, 0.17, 0.13, 0.09, 0.06, 0.035, 0.015, 0.003]
+    }
+   },
+   "female": {
+    "untrained": {"able": [0.28, 0.26, 0.2, 0.13, 0.065, 0.024, 0.006, 0.001], "median": [5, 5, 4.5, 4, 3.5, 3, 2, 2], "sigma": 0.7},
+    "trained": {
+     "able": [0.75, 0.75, 0.65, 0.5, 0.35, 0.2, 0.08, 0.02],
+     "median": [11, 11, 9.5, 8, 7, 5, 4, 3],
+     "sigma": 0.55,
+     "share": [0.09, 0.09, 0.075, 0.055, 0.035, 0.02, 0.008, 0.002]
+    }
+   }
+  },
+  "pull_ups": {
+   "model": "reps",
+   "unit": "reps",
+   "range": [0, 300],
+   "do": "One set from a dead hang, palms away, chin over the bar. No swinging. Zero counts.",
+   "no": "Kipping, bands, or half reps.",
+   "sources": ["conscripts", "conscripts2", "students", "anhui", "tsinghua", "europe", "england"],
+   "ages": [18, 25, 35, 45, 55, 65, 75, 85],
+   "male": {
+    "untrained": {"able": [0.5, 0.4, 0.29, 0.175, 0.09, 0.03, 0.006, 0.001], "median": [4, 3.6, 3.2, 2.7, 2.2, 1.8, 1.5, 1], "sigma": 0.6},
+    "trained": {
+     "able": [0.92, 0.89, 0.82, 0.7, 0.53, 0.3, 0.1, 0.03],
+     "median": [9, 8.5, 7.5, 6, 4.7, 3.7, 3, 2],
+     "sigma": 0.43,
+     "share": [0.144, 0.136, 0.104, 0.072, 0.048, 0.028, 0.012, 0.0024]
+    }
+   },
+   "female": {
+    "untrained": {"able": [0.018, 0.015, 0.008, 0.003, 0.0006, 0.0001, 0, 0], "median": [1.6, 1.6, 1.4, 1.3, 1.1, 1, 1, 1], "sigma": 0.5},
+    "trained": {
+     "able": [0.25, 0.24, 0.16, 0.08, 0.03, 0.01, 0, 0],
+     "median": [3, 3, 2.8, 2.5, 2, 1.5, 1, 1],
+     "sigma": 0.62,
+     "share": [0.09, 0.09, 0.075, 0.055, 0.035, 0.02, 0.008, 0.002]
+    }
+   }
+  },
+  "plank": {
+   "model": "hold",
+   "unit": "s",
+   "range": [1, 43200],
+   "do": "Front plank on your forearms, body straight. Stop the clock when your hips drop.",
+   "no": "Hips up in the air, or resting.",
+   "sources": ["plank", "plank_age", "untrained", "office"],
+   "ages": [18, 25, 35, 45, 55, 65, 75, 85],
+   "male": {
+    "untrained": {"able": [0.97, 0.96, 0.94, 0.9, 0.83, 0.68, 0.4, 0.15], "median": [70, 66, 58, 50, 41, 31, 22, 14], "sigma": 0.6},
+    "trained": {
+     "able": [1, 1, 0.99, 0.99, 0.97, 0.93, 0.8, 0.6],
+     "median": [125, 125, 115, 100, 86, 67, 48, 34],
+     "sigma": 0.5,
+     "share": [0.18, 0.17, 0.13, 0.09, 0.06, 0.035, 0.015, 0.003]
+    }
+   },
+   "female": {
+    "untrained": {"able": [0.93, 0.92, 0.88, 0.82, 0.71, 0.53, 0.27, 0.08], "median": [57, 54, 47, 41, 33, 26, 18, 12], "sigma": 0.66},
+    "trained": {
+     "able": [1, 1, 0.99, 0.98, 0.95, 0.88, 0.7, 0.5],
+     "median": [108, 108, 100, 90, 78, 60, 42, 28],
+     "sigma": 0.55,
+     "share": [0.09, 0.09, 0.075, 0.055, 0.035, 0.02, 0.008, 0.002]
+    }
+   }
+  },
+  "grip_strength": {
+   "model": "table",
+   "unit": "kg",
+   "range": [2, 300],
+   "do": {
+    "one": "Stand with your arm straight and squeeze as hard as you can. Enter your single best squeeze.",
+    "both": "Stand with your arm straight and squeeze as hard as you can. Add your best right to your best left."
+   },
+   "sources": ["grip_world", "grip_pure", "grip_asia", "grip_china"],
+   "scale": "linear",
+   "ages": [18, 25, 35, 45, 55, 65, 75, 85],
+   "variants": {"one": 1, "both": 1.92},
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [14, 22, 26.5, 33.5, 40.5, 48, 54.5, 58.5, 66, 75],
+    "shape": {"median": [42, 43, 43, 39, 36, 32, 27, 22], "sd": [9.8, 9.8, 9.8, 9.8, 9.8, 9.8, 9.8, 9.8]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [8, 12.5, 15.5, 20, 24.5, 29, 33.5, 36, 41, 46],
+    "shape": {"median": [26, 26.5, 26, 24, 22, 19.5, 17, 14], "sd": [6.3, 6.3, 6.3, 6.3, 6.3, 6.3, 6.3, 6.3]}
+   }
+  },
+  "vo2_max": {
+   "model": "table",
+   "unit": "ml/kg/min",
+   "range": [8, 100],
+   "do": "A lab test is the most accurate. Fitness tests and watches give an estimate, so read those ranks loosely.",
+   "sources": ["vo2_world", "vo2_china", "vo2_us", "vo2_sweden"],
+   "scale": "linear",
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [13.5, 19, 22, 28, 34, 40.5, 46.5, 50, 56, 63, 69, 74, 79],
+    "shape": {"median": [41.5, 38, 34, 30.5, 26.5, 22, 17], "sd": [7.7, 7.4, 6.8, 6.3, 5.7, 5, 4.2]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [10, 14, 16.5, 21, 26, 31.5, 36, 39, 44, 49.5, 54, 59, 64],
+    "shape": {"median": [32, 30, 27, 23.5, 20.5, 17.5, 14], "sd": [6.2, 5.9, 5.5, 5, 4.5, 3.9, 3.3]}
+   }
+  },
+  "one_mile": {
+   "model": "table",
+   "unit": "s",
+   "range": [210, 7200],
+   "faster": true,
+   "do": "Time a measured mile from a standing start. Walking part of it is fine.",
+   "no": "Downhill miles, or a mile taken from the middle of a run.",
+   "sources": ["vo2_world", "finland", "students", "walking", "mobility"],
+   "scale": "log",
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [2400, 1560, 1230, 950, 680, 520, 437, 402, 358, 318, 288, 264, 247],
+    "shape": {
+     "points": [[[0, 510], [1.2815515655, 380], [2.326347874, 313]], [[0, 580], [1.2815515655, 425], [2.326347874, 343]], [[0, 680], [1.2815515655, 480], [2.326347874, 388]], [[0, 845], [1.2815515655, 555], [2.326347874, 443]], [[0, 1020], [1.2815515655, 670], [2.326347874, 520]], [[0, 1265], [1.2815515655, 890], [2.326347874, 650]], [[0, 2700], [1.2815515655, 1230], [2.326347874, 900]]]
+    }
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [2900, 2150, 1800, 1120, 930, 700, 585, 530, 456, 383, 345, 315, 285],
+    "shape": {
+     "points": [[[0, 705], [1.2815515655, 520], [2.326347874, 420]], [[0, 800], [1.2815515655, 570], [2.326347874, 460]], [[0, 905], [1.2815515655, 650], [2.326347874, 520]], [[0, 1010], [1.2815515655, 770], [2.326347874, 605]], [[0, 1150], [1.2815515655, 935], [2.326347874, 720]], [[0, 1420], [1.2815515655, 1140], [2.326347874, 910]], [[0, 3300], [1.2815515655, 1500], [2.326347874, 1170]]]
+    }
+   }
+  },
+  "run_5k": {
+   "model": "table",
+   "unit": "s",
+   "range": [720, 14400],
+   "faster": true,
+   "do": "Use a measured 5K. Walking part of it is fine.",
+   "sources": ["vo2_world", "finland", "races", "walking", "mobility"],
+   "scale": "log",
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [8400, 6300, 4980, 3390, 2670, 2000, 1640, 1480, 1250, 1110, 990, 900, 840],
+    "shape": {
+     "points": [[[0, 1960], [1.2815515655, 1420], [2.326347874, 1135]], [[0, 2270], [1.2815515655, 1590], [2.326347874, 1260]], [[0, 2680], [1.2815515655, 1830], [2.326347874, 1440]], [[0, 3090], [1.2815515655, 2150], [2.326347874, 1660]], [[0, 3590], [1.2815515655, 2670], [2.326347874, 1980]], [[0, 4530], [1.2815515655, 3465], [2.326347874, 2550]], [[0, 8100], [1.2815515655, 4320], [2.326347874, 3300]]]
+    }
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [9600, 7200, 5700, 3990, 3290, 2740, 2130, 1840, 1560, 1305, 1180, 1095, 1000],
+    "shape": {
+     "points": [[[0, 2760], [1.2815515655, 1970], [2.326347874, 1555]], [[0, 2985], [1.2815515655, 2195], [2.326347874, 1710]], [[0, 3220], [1.2815515655, 2540], [2.326347874, 1965]], [[0, 3520], [1.2815515655, 2930], [2.326347874, 2325]], [[0, 4040], [1.2815515655, 3330], [2.326347874, 2810]], [[0, 6900], [1.2815515655, 3990], [2.326347874, 3360]], [[0, 11400], [1.2815515655, 6900], [2.326347874, 4500]]]
+    }
+   }
+  },
+  "run_10k": {
+   "model": "table",
+   "unit": "s",
+   "range": [1500, 28800],
+   "faster": true,
+   "do": "Use a measured 10K. Walking part of it is fine.",
+   "sources": ["vo2_world", "finland", "races", "walking", "mobility"],
+   "scale": "log",
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [16200, 12900, 10800, 7800, 6250, 4780, 3800, 3380, 2780, 2340, 2070, 1875, 1750],
+    "shape": {
+     "points": [[[0, 4680], [1.2815515655, 3220], [2.326347874, 2490]], [[0, 5460], [1.2815515655, 3660], [2.326347874, 2810]], [[0, 6240], [1.2815515655, 4320], [2.326347874, 3240]], [[0, 6960], [1.2815515655, 5160], [2.326347874, 3780]], [[0, 8100], [1.2815515655, 6360], [2.326347874, 4680]], [[0, 12000], [1.2815515655, 7500], [2.326347874, 5880]], [[0, 18000], [1.2815515655, 10800], [2.326347874, 7500]]]
+    }
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [18000, 15000, 12900, 9600, 7320, 6300, 5300, 4420, 3500, 2840, 2470, 2280, 2085],
+    "shape": {
+     "points": [[[-1.2815515655, 8990], [0, 6360], [1.2815515655, 4620], [2.326347874, 3500]], [[-1.2815515655, 9500], [0, 6720], [1.2815515655, 5220], [2.326347874, 3900]], [[-1.2815515655, 10090], [0, 7140], [1.2815515655, 5940], [2.326347874, 4560]], [[-1.2815515655, 11110], [0, 7860], [1.2815515655, 6540], [2.326347874, 5460]], [[-1.2815515655, 12580], [0, 8900], [1.2815515655, 7320], [2.326347874, 6360]], [[-1.2815515655, 23960], [0, 15300], [1.2815515655, 8700], [2.326347874, 7200]], [[-1.2815515655, 39070], [0, 23400], [1.2815515655, 13800], [2.326347874, 9900]]]
+    }
+   }
+  },
+  "marathon": {
+   "model": "table",
+   "unit": "s",
+   "range": [6900, 108000],
+   "faster": true,
+   "do": "Use your official net time if you have one. Walking part of it is fine.",
+   "sources": ["vo2_world", "finland", "walking", "mobility"],
+   "scale": "log",
+   "ages": [18, 30, 40, 50, 60, 70, 80],
+   "male": {
+    "percent": [5, 25, 50, 88, 90, 95, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [68400, 50400, 39600, 28800, 27800, 25400, 20400, 14200, 11280, 9360, 8340],
+    "shape": {
+     "points": [[[-1.2815515655, 46840], [0, 34000], [0.612813, 28800], [2.326347874, 17700]], [[-1.2815515655, 50280], [0, 36500], [0.994458, 28800], [2.326347874, 21000]], [[-1.2815515655, 54420], [0, 39500], [1.405072, 28800], [2.326347874, 23700]], [[-1.2815515655, 59930], [0, 43500], [1.880794, 28800], [2.326347874, 26400]], [[-1.2815515655, 68190], [0, 49500], [2.747781, 28800], [3.5, 23400]], [[-1.2815515655, 79900], [0, 58000], [3.290527, 28800], [4, 24600]], [[-1.2815515655, 99190], [0, 72000], [3.890592, 28800], [4.5, 25200]]]
+    }
+   },
+   "female": {
+    "percent": [5, 25, 50, 95.7, 99, 99.9, 99.99, 99.999, 99.9999],
+    "score": [75600, 55800, 45000, 28800, 24300, 17300, 13300, 11100, 9480],
+    "shape": {
+     "points": [[[-1.2815515655, 49640], [0, 36500], [1.226528, 28800], [2.326347874, 24000]], [[-1.2815515655, 53040], [0, 39000], [1.554774, 28800], [2.326347874, 25200]], [[-1.2815515655, 57810], [0, 42500], [2.053749, 28800], [2.326347874, 27000]], [[-1.2815515655, 63250], [0, 46500], [2.326348, 28800], [3.1, 22800]], [[-1.2815515655, 71410], [0, 52500], [2.878162, 28800], [3.6, 24000]], [[-1.2815515655, 82970], [0, 61000], [3.540084, 28800], [4.2, 25200]], [[-1.2815515655, 102010], [0, 75000], [4.10748, 28800], [4.7, 25800]]]
+    }
+   }
+  },
+  "height": {
+   "model": "table",
+   "unit": "cm",
+   "range": [100, 275],
+   "neutral": true,
+   "do": "Measure barefoot against a wall. Most people overstate their height from memory.",
+   "sources": ["height"],
+   "scale": "linear",
+   "ages": [18, 25, 35, 45, 55, 65, 75],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [150.5, 155.5, 158.2, 162.9, 168.2, 173.9, 179.2, 182.4, 188.4, 195.1],
+    "shape": {"median": [168.2, 168.4, 168.8, 168.6, 168.1, 167.2, 165.9], "sd": [8.2, 8.2, 8.2, 8.2, 8.2, 8.2, 8.2]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [139.2, 144, 146.6, 151, 156.1, 161.3, 166.1, 169, 174.4, 180.4],
+    "shape": {"median": [156.4, 156.4, 156.5, 156.3, 156.2, 155.3, 153.7], "sd": [7.6, 7.6, 7.6, 7.6, 7.6, 7.6, 7.6]}
+   }
+  },
+  "ffmi": {
+   "model": "table",
+   "unit": "kg/m2",
+   "range": [8, 50],
+   "neutral": true,
+   "do": "",
+   "sources": ["ffmi_china", "ffmi_race", "bmi", "nhanes"],
+   "scale": "log",
+   "ages": [18, 25, 35, 45, 55, 65, 75],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [14.1, 15.3, 16, 17.2, 18.6, 20.2, 21.7, 22.7, 24.7, 27.3],
+    "shape": {"median": [18.2, 18.7, 19, 19, 18.8, 18.2, 17.4], "sd": [2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [11.7, 12.7, 13.3, 14.3, 15.6, 17, 18.5, 19.4, 21.5, 24.3],
+    "shape": {"median": [14.9, 15.4, 15.8, 16.1, 16.1, 15.7, 14.7], "sd": [2.05, 2.05, 2.05, 2.05, 2.05, 2.05, 2.05]}
+   }
+  },
+  "arm_circumference": {
+   "model": "table",
+   "unit": "cm",
+   "range": [12, 90],
+   "neutral": true,
+   "do": "Let your arm hang. Tape halfway between shoulder and elbow. Don’t flex.",
+   "sources": ["arm_china", "arm_world", "bmi", "nhanes"],
+   "scale": "log",
+   "ages": [18, 25, 35, 45, 55, 65, 75],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [20.9, 23.1, 24.3, 26.6, 29.5, 32.9, 36, 37.9, 41.6, 46.5],
+    "shape": {"median": [29, 30.1, 30.8, 30.9, 30.5, 29.5, 27.9], "sd": [4.3, 4.3, 4.3, 4.3, 4.3, 4.3, 4.3]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [19.2, 21.4, 22.7, 25.1, 28.1, 31.7, 35.1, 37.3, 42, 47.5],
+    "shape": {"median": [26.3, 27.6, 28.7, 29.5, 29.7, 29.2, 27.7], "sd": [4.8, 4.8, 4.8, 4.8, 4.8, 4.8, 4.8]}
+   }
+  },
+  "waist_circumference": {
+   "model": "table",
+   "unit": "cm",
+   "range": [40, 260],
+   "neutral": true,
+   "do": "Find the top of your hip bone, wrap the tape level there, breathe out, read it.",
+   "no": "Trouser size.",
+   "sources": ["waist_india", "bmi", "nhanes"],
+   "scale": "log",
+   "ages": [18, 25, 35, 45, 55, 65, 75],
+   "male": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [58.5, 65.5, 69.5, 77, 86, 96.4, 107, 114, 128.5, 148],
+    "shape": {"median": [75.8, 81.6, 86.5, 89.7, 91.5, 92.7, 92.9], "sd": [13.5, 13.5, 13.5, 13.5, 13.5, 13.5, 13.5]}
+   },
+   "female": {
+    "percent": [1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9],
+    "score": [55.5, 62.5, 66.7, 74.2, 83.8, 94.6, 105.2, 112, 126.7, 146],
+    "shape": {"median": [73.3, 78.3, 82.8, 86.3, 88.2, 89.2, 87.9], "sd": [14.2, 14.2, 14.2, 14.2, 14.2, 14.2, 14.2]}
+   }
+  },
+  "resting_heart_rate": {
+   "model": "table",
+   "unit": "bpm",
+   "range": [20, 200],
+   "neutral": true,
+   "step": 1,
+   "do": "Sit still for five minutes, then count your pulse or use a cuff. Overnight watch numbers run lower.",
+   "sources": ["pulse_world", "pulse_china", "nhanes"],
+   "scale": "log",
+   "ages": [18, 25, 35, 45, 55, 65, 75],
+   "male": {
+    "percent": [0.1, 1, 5, 10, 25, 50, 75, 90, 95, 99],
+    "score": [43, 50, 56, 59, 64.5, 72, 80, 88.5, 94, 106],
+    "shape": {"median": [73, 73, 73, 72, 72, 70, 70], "sd": [12, 12, 12, 12, 12, 12, 12]}
+   },
+   "female": {
+    "percent": [0.1, 1, 5, 10, 25, 50, 75, 90, 95, 99],
+    "score": [46, 54, 60, 63, 68.5, 76, 84, 92, 98, 109],
+    "shape": {"median": [79, 78, 76, 76, 75, 73, 73], "sd": [11.6, 11.6, 11.6, 11.6, 11.6, 11.6, 11.6]}
+   }
+  }
+ },
+ "sources": {
+  "wpp": {
+   "title": "World Population Prospects 2024",
+   "url": "https://population.un.org/wpp/",
+   "by": "United Nations, 2024. Adults by single year of age, mid-2025. CC BY 3.0 IGO."
+  },
+  "bench_men": {
+   "title": "Prediction of 1RM Bench Press from Repetitions to Fatigue in Untrained, Trained, and Athletic Men",
+   "url": "https://doi.org/10.1249/01.mss.0000563345.54911.ac",
+   "by": "Mayhew et al., Medicine & Science in Sports & Exercise, 2019"
+  },
+  "bench_women": {
+   "title": "Normative data for strength and flexibility of women throughout life",
+   "url": "https://doi.org/10.1007/s004210050390",
+   "by": "Brown and Miller, European Journal of Applied Physiology, 1998"
+  },
+  "college10rm": {
+   "title": "Establishing Normative Data for 10RM Strength Scores in College-Aged Males",
+   "url": "https://doi.org/10.47206/ijsc.v1i1.40",
+   "by": "Piper et al., International Journal of Strength and Conditioning, 2021"
+  },
+  "allometry": {
+   "title": "Normalization of muscle strength measures in barbell exercises by sex, age, and anthropometry",
+   "url": "https://doi.org/10.1038/s41598-026-60646-z",
+   "by": "Isenmann et al., Scientific Reports, 2026"
+  },
+  "recreational": {
+   "title": "Reference values for the squat, bench press and deadlift in recreationally trained and strength-interested individuals aged 12–79 years",
+   "url": "https://doi.org/10.1186/s13102-026-02195-6",
+   "by": "Clark et al., BMC Sports Science, Medicine and Rehabilitation, 2026"
+  },
+  "powerlifting": {
+   "title": "Normative data for the squat, bench press and deadlift exercises in powerlifting: Data from 809,986 competition entries",
+   "url": "https://doi.org/10.1016/j.jsams.2024.07.005",
+   "by": "van den Hoek et al., Journal of Science and Medicine in Sport, 2024"
+  },
+  "pushing": {
+   "title": "The load-velocity profiles of three upper-body pushing exercises in men and women",
+   "url": "https://doi.org/10.1080/14763141.2019.1597155",
+   "by": "García-Ramos et al., Sports Biomechanics, 2019"
+  },
+  "older": {
+   "title": "Leg press and chest press strength normative values by half-decades in older persons",
+   "url": "https://doi.org/10.1016/j.exger.2021.111401",
+   "by": "Parrino et al., Experimental Gerontology, 2021"
+  },
+  "europe": {
+   "title": "The epidemiology of muscle-strengthening exercise in Europe: A 28-country comparison including 280,605 adults",
+   "url": "https://doi.org/10.1371/journal.pone.0242220",
+   "by": "Bennie et al., PLoS ONE, 2020"
+  },
+  "england": {
+   "title": "Who is meeting the strengthening physical activity guidelines by definition: A cross-sectional study of 253,423 English adults",
+   "url": "https://doi.org/10.1371/journal.pone.0267277",
+   "by": "Sandercock et al., PLoS ONE, 2022"
+  },
+  "grip_world": {
+   "title": "International norms for adult handgrip strength: A systematic review of data on 2.4 million adults aged 20 to 100+ years from 69 countries and regions",
+   "url": "https://doi.org/10.1016/j.jshs.2024.101014",
+   "by": "Tomkinson et al., Journal of Sport and Health Science, 2024"
+  },
+  "grip_pure": {
+   "title": "Reference ranges of handgrip strength from 125,462 healthy adults in 21 countries",
+   "url": "https://doi.org/10.1002/jcsm.12112",
+   "by": "Leong et al., Journal of Cachexia, Sarcopenia and Muscle, 2016"
+  },
+  "grip_asia": {
+   "title": "Asian Reference Values for Handgrip Strength, Gait Speed, Five-Times-Sit-to-Stand Test, Muscle Mass and Calf Circumference",
+   "url": "https://doi.org/10.1002/jcsm.70216",
+   "by": "Grgic et al., Journal of Cachexia, Sarcopenia and Muscle, 2026"
+  },
+  "grip_china": {
+   "title": "Normative values of hand grip strength in a large unselected Chinese population",
+   "url": "https://doi.org/10.1002/jcsm.13223",
+   "by": "He et al., Journal of Cachexia, Sarcopenia and Muscle, 2023"
+  },
+  "norway": {
+   "title": "Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults",
+   "url": "https://doi.org/10.1186/s13102-016-0059-4",
+   "by": "Kjær et al., BMC Sports Science, Medicine and Rehabilitation, 2016"
+  },
+  "office": {
+   "title": "Active assessment of fitness and performance in a general population",
+   "url": "https://doi.org/10.3389/fspor.2025.1552365",
+   "by": "Winslow et al., Frontiers in Sports and Active Living, 2025"
+  },
+  "untrained": {
+   "title": "The effect of 10-week wholebody calisthenics training program on the muscular endurance of untrained collegiate students",
+   "url": "https://doi.org/10.55860/c9byhd85",
+   "by": "Masagca, Journal of Human Sport and Exercise, 2024"
+  },
+  "conscripts": {
+   "title": "Reference data on anthropometrics, aerobic fitness and muscle strength in young Norwegian men and women",
+   "url": "https://doi.org/10.1007/s00421-021-04784-4",
+   "by": "Aandstad, European Journal of Applied Physiology, 2021"
+  },
+  "conscripts2": {
+   "title": "Temporal changes in physical fitness in Norwegian male and female military conscripts between 2006 and 2020",
+   "url": "https://doi.org/10.1111/sms.14238",
+   "by": "Aandstad, Scandinavian Journal of Medicine & Science in Sports, 2022"
+  },
+  "anhui": {
+   "title": "Secular trends of physical fitness for college students in Anhui Province over the past decade",
+   "url": "https://doi.org/10.1186/s12889-025-21613-x",
+   "by": "Sun et al., BMC Public Health, 2025"
+  },
+  "tsinghua": {
+   "title": "Impact of COVID-19 on 1000 m Running and Pull-Up Performance among College Men Living in China",
+   "url": "https://doi.org/10.3390/ijerph19169930",
+   "by": "Feng et al., International Journal of Environmental Research and Public Health, 2022"
+  },
+  "plank": {"title": "Norms for an Isometric Muscle Endurance Test", "url": "https://doi.org/10.2478/hukin-2014-0011", "by": "Strand et al., Journal of Human Kinetics, 2014"},
+  "plank_age": {
+   "title": "The prone bridge test: Performance, validity, and reliability among older and younger adults",
+   "url": "https://doi.org/10.1016/j.jbmt.2017.07.005",
+   "by": "Bohannon et al., Journal of Bodywork and Movement Therapies, 2017"
+  },
+  "vo2_world": {
+   "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+   "url": "https://doi.org/10.1016/j.jshs.2025.101098",
+   "by": "Pillon et al., Journal of Sport and Health Science, 2025"
+  },
+  "vo2_china": {
+   "title": "Normal References of Peak Oxygen Uptake for Cardiorespiratory Fitness Measured with Cardiopulmonary Exercise Testing in Chinese Adults",
+   "url": "https://doi.org/10.3390/jcm11164904",
+   "by": "Wang et al., Journal of Clinical Medicine, 2022"
+  },
+  "vo2_us": {
+   "title": "Cardiorespiratory Fitness Levels Among US Adults 20-49 Years of Age: Findings From the 1999-2004 National Health and Nutrition Examination Survey",
+   "url": "https://doi.org/10.1093/aje/kwp412",
+   "by": "Wang et al., American Journal of Epidemiology, 2010"
+  },
+  "vo2_sweden": {
+   "title": "Decline in cardiorespiratory fitness in the Swedish working force between 1995 and 2017",
+   "url": "https://doi.org/10.1111/sms.13328",
+   "by": "Ekblom-Bak et al., Scandinavian Journal of Medicine & Science in Sports, 2018"
+  },
+  "finland": {
+   "title": "Physical Fitness in Young Men between 1975 and 2015 with a Focus on the Years 2005–2015",
+   "url": "https://doi.org/10.1249/mss.0000000000001436",
+   "by": "Santtila et al., Medicine & Science in Sports & Exercise, 2017"
+  },
+  "students": {
+   "title": "Secular trends in physical fitness and cardiovascular risks among Chinese college students: an analysis of five successive national surveys between 2000 and 2019",
+   "url": "https://doi.org/10.1016/j.lanwpc.2025.101560",
+   "by": "Cai et al., The Lancet Regional Health - Western Pacific, 2025"
+  },
+  "walking": {
+   "title": "Outdoor Walking Speeds of Apparently Healthy Adults: A Systematic Review and Meta-analysis",
+   "url": "https://doi.org/10.1007/s40279-020-01351-3",
+   "by": "Murtagh et al., Sports Medicine, 2020"
+  },
+  "mobility": {
+   "title": "Activity limitations, use of assistive devices, and mortality and clinical events in 25 high-income, middle-income, and low-income countries",
+   "url": "https://doi.org/10.1016/S0140-6736(24)01050-X",
+   "by": "Joundi et al., The Lancet, 2024"
+  },
+  "races": {
+   "title": "Relationship of critical speed derived from a 10-min submaximal treadmill test to 5-km and 10-km running performances",
+   "url": "https://doi.org/10.1139/apnm-2021-0374",
+   "by": "Follador et al., Applied Physiology, Nutrition, and Metabolism, 2021"
+  },
+  "height": {"title": "A century of trends in adult human height", "url": "https://doi.org/10.7554/eLife.13410", "by": "NCD Risk Factor Collaboration, eLife, 2016. CC BY 4.0."},
+  "bmi": {
+   "title": "Worldwide trends in underweight and obesity from 1990 to 2022",
+   "url": "https://doi.org/10.1016/S0140-6736(23)02750-2",
+   "by": "NCD Risk Factor Collaboration, The Lancet, 2024"
+  },
+  "waist_india": {
+   "title": "Abdominal obesity in India: analysis of the National Family Health Survey-5 (2019–2021) data",
+   "url": "https://doi.org/10.1016/j.lansea.2023.100208",
+   "by": "Chaudhary and Sharma, The Lancet Regional Health - Southeast Asia, 2023"
+  },
+  "nhanes": {
+   "title": "National Health and Nutrition Examination Survey (NHANES)",
+   "url": "https://wwwn.cdc.gov/nchs/nhanes/",
+   "by": "U.S. Centers for Disease Control and Prevention"
+  },
+  "arm_china": {
+   "title": "3D Body Scanning–Derived Normative Values of Appendicular Circumferences",
+   "url": "https://doi.org/10.1002/jcsm.70135",
+   "by": "He et al., Journal of Cachexia, Sarcopenia and Muscle, 2025"
+  },
+  "arm_world": {
+   "title": "Determining a global mid-upper arm circumference cut-off to assess underweight in adults",
+   "url": "https://doi.org/10.1017/s1368980020000397",
+   "by": "Tang et al., Public Health Nutrition, 2020"
+  },
+  "ffmi_china": {
+   "title": "Sex- and age-specific percentiles of body composition indices for Chinese adults using dual-energy X-ray absorptiometry",
+   "url": "https://doi.org/10.1007/s00394-016-1279-9",
+   "by": "Xiao et al., European Journal of Nutrition, 2016"
+  },
+  "ffmi_race": {
+   "title": "Fat-free mass index: changes and race/ethnic differences in adulthood",
+   "url": "https://doi.org/10.1038/ijo.2010.111",
+   "by": "Hull et al., International Journal of Obesity, 2010"
+  },
+  "pulse_world": {
+   "title": "Resting Heart Rate for Global Health Surveillance: Descriptive Epidemiology of 566,986 Participants from the WHO STEP Surveys and the South Asia Biobank",
+   "url": "https://doi.org/10.64898/2026.11.11.26367828",
+   "by": "Alshallal et al., medRxiv, 2026. Not yet peer reviewed."
+  },
+  "pulse_china": {
+   "title": "Resting heart rate and risk of left and right heart failure in 0.5 million Chinese adults",
+   "url": "https://doi.org/10.1136/openhrt-2022-001963",
+   "by": "Agbor et al., Open Heart, 2022"
+  }
+ }
+}

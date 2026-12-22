@@ -48,7 +48,7 @@
     var gap = Math.abs(w.x - you.x), inside = gap < 8, tight = inside || (gap < 13 && Math.abs(w.y - you.y) < 13);
     var len = text.length * CHAR, away = w.x >= you.x ? 1 : -1, best = null, bestCost = Infinity;
     [away, -away].forEach(function (dir, i) {
-      [-18.7, -30, -44, -8, -58, 6].forEach(function (dy, j) {
+      [-18.7, -30, -44, -8, -58, 6, -72].forEach(function (dy, j) {
         [21, 30, 44, Math.abs(you.x - w.x) + 12].forEach(function (reach, n) {
           var ly = w.y + dy, x0 = w.x + dir * (reach + 4.5), box = { a: dir > 0 ? x0 : x0 - len, b: dir > 0 ? x0 + len : x0, t: ly - 9, u: ly + 7 };
           var cost = i * (inside ? 30 : 3) + j * 1.2 + n * 1.1;

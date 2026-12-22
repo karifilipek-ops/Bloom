@@ -1,75 +1,143 @@
-"""Writes tests/fixtures/rank-golden.json: the package's own Python engine, run on every group the site ships.
-tests/rank-engine.test.js checks assets/js/rank-engine.js against it.
+"""Writes tests/fixtures/rank-golden.json: a second, separate version of the world model (tools/rank/world-model.mjs),
+written from its description and not from its code. tests/rank-engine.test.js checks the site's data files against it.
 
-Run (needs numpy and scipy, versions in the package's requirements.txt):
-  python3 tools/rank/make-golden.py <package dir>
+Needs nothing but Python 3. Run after a change to world-params.json, then rebuild the data:
+  python3 tools/rank/make-golden.py && node tools/rank/build-data.mjs
+
+Every group is counted person by year of age: the share of the world's adults of one sex, one age range (and one weight
+class, for the lifts) who score below a number, and the share who tie with it.
 """
-import csv, importlib.util, json, math, sys
-sys.dont_write_bytecode = True      # leave the package folder as it is
+import json
+import math
 from pathlib import Path
+from statistics import NormalDist
 
 ROOT = Path(__file__).resolve().parents[2]
-PERCENTILES = [0.01, 0.1, 1, 5, 10, 25, 50, 66, 75, 90, 95, 99, 99.9, 99.99]
-COLUMNS = ["score", "worse", "tied", "better", "percentile", "region", "method", "status", "confidence", "estimated",
-           "top_low", "top_high", "display"]
-
-if len(sys.argv) != 2: sys.exit(__doc__)
-pkg = Path(sys.argv[1]).resolve()
-spec = importlib.util.spec_from_file_location("bmrank_engine", pkg / "scripts/bmrank/engine.py")
-engine = importlib.util.module_from_spec(spec); spec.loader.exec_module(engine)
-
-shipped = {p.stem: json.loads(p.read_text("utf8")) for p in sorted((ROOT / "where-do-you-rank/data").glob("*.json"))}
-refs = engine.load_references(str(pkg / "data"))          # the package's own files, not the site's copies
-
-
-def num(v):
-    v = float(v)
-    if not math.isfinite(v): sys.exit("a value that is not finite can't go in JSON")
-    return int(v) if v == int(v) and abs(v) < 2**53 else v
+P = json.loads((ROOT / "tools/rank/world-params.json").read_text("utf8"))
+OUT = ROOT / "tests/fixtures/rank-golden.json"
+AGES = [(18, None), (18, 29), (30, 39), (40, 49), (50, 59), (60, 69), (70, None)]
+CLASSES = {"male": [59, 66, 74, 83, 93, 105, 120], "female": [47, 52, 57, 63, 69, 76, 84]}
+LIFT = [5, 20, 40, 60, 80, 100, 140, 180, 240, 320]
+SCORES = {
+    "bench_press": LIFT, "squat": LIFT, "deadlift": LIFT, "overhead_press": [5, 15, 25, 35, 45, 60, 80, 110],
+    "push_ups": [0, 1, 2, 5, 10, 20, 35, 60, 90], "pull_ups": [0, 1, 2, 5, 10, 15, 25], "plank": [5, 15, 30, 60, 90, 150, 300, 600],
+    "vo2_max": [15, 25, 32, 40, 48, 60, 75], "resting_heart_rate": [42, 55, 63, 72, 80, 95, 120],
+    "one_mile": [250, 330, 420, 540, 720, 900, 1500], "run_5k": [900, 1200, 1500, 1800, 2400, 3390, 5400], "run_10k": [1900, 2700, 3600, 5400, 7800, 11000],
+    "marathon": [8100, 12600, 16200, 21600, 28800, 43200], "height": [150, 160, 168, 175, 183, 195], "ffmi": [13, 15, 17, 19, 21, 25, 30],
+    "arm_circumference": [22, 26, 29, 33, 38, 44], "waist_circumference": [60, 72, 80, 90, 105, 125], "grip_strength": [10, 20, 28, 36, 44, 52, 64],
+}
+phi = lambda z: math.erfc(-z / math.sqrt(2)) / 2
+N = NormalDist()
 
 
-def row(ref, score):
-    """One line of COLUMNS, or [score, error text] when the engine refuses the entry."""
-    try: r = ref.score_to_rank(score)
-    except ValueError as e: return [num(score), str(e)]
-    return [num(r["score"]), *(num(r[k]) for k in ("worse_share", "tied_share", "better_share", "percentile")), r["region"], r["method"],
-            r["status"], r["confidence"], r["estimated"], *map(num, r["top_share_range"]), r["display"]]
+def band(starts, age): return max(i for i, s in enumerate(starts) if s <= age)
+
+
+def people(sex, starts, lo, hi):
+    """Millions of people in each of the test's age bands who are lo to hi years old."""
+    out = [0.0] * len(starts)
+    for i, millions in enumerate(P["population"][sex]):
+        if lo <= 18 + i <= (hi or 999): out[band(starts, 18 + i)] += millions
+    return out
+
+
+def lift(s, w, x, kg):
+    size = (kg / s["bodyweight"]) ** 0.6 if kg else 1
+    narrow = (lambda c: math.sqrt(c * c - 0.0144)) if kg else (lambda c: c)
+    def sqrt_normal(who, i):
+        median = who["median"] * who["age"][i] * size
+        return phi((math.sqrt(x) - math.sqrt(median)) / (0.5 * narrow(who["spread"]) * math.sqrt(median)))
+    total = 0
+    for i, n in enumerate(w):
+        t, a = s["trained"]["share"][i], s["advanced"]["share"][i]
+        base = s["untrained"]["median"] * s["untrained"]["age"][i] * size
+        cannot = phi(math.log(x / (0.2 * base)) / 0.5)
+        strong = phi(math.log(x / (s["advanced"]["median"] * s["trained"]["age"][i] * size)) / narrow(s["advanced"]["spread"]))
+        total += n * ((1 - t - a) * (s["unable"][i] * cannot + (1 - s["unable"][i]) * sqrt_normal(s["untrained"], i)) + t * sqrt_normal(s["trained"], i) + a * strong)
+    return total / sum(w)
+
+
+def doers(s, w, x):
+    """(share who can't do one, share who can and score under x)"""
+    no = yes = 0
+    for i, n in enumerate(w):
+        t = s["trained"]["share"][i]
+        for who, share in ((s["untrained"], 1 - t), (s["trained"], t)):
+            no += n * share * (1 - who["able"][i])
+            yes += n * share * who["able"][i] * (phi(math.log(x / who["median"][i]) / who["sigma"]) if x > 0 else 0)
+    return no / sum(w), yes / sum(w)
+
+
+def pchip(X, Y, x):
+    h = [b - a for a, b in zip(X, X[1:])]; d = [(b - a) / k for a, b, k in zip(Y, Y[1:], h)]
+    m = [d[0]] + [0 if p * q <= 0 else 3 * (g + k) / ((2 * k + g) / p + (k + 2 * g) / q) for p, q, g, k in zip(d, d[1:], h, h[1:])] + [d[-1]]
+    if x <= X[0]: return Y[0] + m[0] * (x - X[0])
+    if x >= X[-1]: return Y[-1] + m[-1] * (x - X[-1])
+    i = max(k for k in range(len(h)) if X[k] <= x); t = (x - X[i]) / h[i]
+    # cubic Bezier through the same ends and slopes
+    a, b, c, e = Y[i], Y[i] + h[i] * m[i] / 3, Y[i + 1] - h[i] * m[i + 1] / 3, Y[i + 1]
+    return (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e
+
+
+def table(t, s, w, everyone, x):
+    logs, faster = t["scale"] == "log", t.get("faster")
+    pos = math.log if logs else float
+    rows = sorted((pos(v), (-1 if faster else 1) * N.inv_cdf(p / 100)) for v, p in zip(s["score"], s["percent"]))
+    z = pchip([r[0] for r in rows], [r[1] for r in rows], pos(x))
+    if w == everyone: return phi(z)
+    shape = s["shape"]
+    def share(who, at):
+        total = 0
+        for i, n in enumerate(who):
+            if not n: continue
+            if "points" in shape:
+                q = sorted((math.log(v), -k if faster else k) for k, v in shape["points"][i])
+                j = min(max(sum(at > a for a, _ in q) - 1, 0), len(q) - 2)
+                k = q[j][1] + (q[j + 1][1] - q[j][1]) * (at - q[j][0]) / (q[j + 1][0] - q[j][0])
+            else:
+                median, sd = shape["median"][i], shape["sd"][i]
+                k = (at - math.log(median)) * median / sd if logs else (at - median) / sd
+            total += n * phi(k)
+        return total / sum(who)
+    lo, hi = (-5, 30) if logs else (-2000, 4000)
+    for _ in range(90):
+        mid = (lo + hi) / 2
+        if share(everyone, mid) < phi(z): lo = mid
+        else: hi = mid
+    return share(w, lo)
+
+
+def shares(name, t, sex, w, everyone, x, kg):
+    """(share with a smaller number than x, share with the same number)"""
+    s = t[sex]
+    if t["model"] == "lift": return lift(s, w, x, kg), 0
+    if t["model"] == "hold":
+        no, yes = doers(s, w, x)
+        return no * phi(math.log(x / 4) / 0.7) + yes, 0
+    if t["model"] == "reps":
+        no, _ = doers(s, w, 0)
+        upto = lambda k: 0 if k < 0 else no if k == 0 else no + doers(s, w, k + 0.5)[1]
+        return upto(x - 1), upto(x) - upto(x - 1)
+    step = t.get("step", 0) / 2
+    low = table(t, s, w, everyone, x - step)
+    return low, (table(t, s, w, everyone, x + step) - low if step else 0)
 
 
 groups = {}
-for doc in shipped.values():
-    for d in doc["references"]:
-        ref = refs[d["ref_id"]]
-        at = [ref.rank_to_score(p) for p in PERCENTILES]
-        extra = list(ref.d["valid_range"]) + ([0, 1, 2] if ref.kind == "count" else [])
-        rows = [row(ref, s) for s in dict.fromkeys(map(float, at + extra))]
-        groups[d["ref_id"]] = {"at": [num(s) for s in at], "rows": rows}
+for name, t in P["tests"].items():
+    for variant, factor in t.get("variants", {"": 1}).items():
+        for sex in ("male", "female"):
+            everyone = people(sex, t["ages"], 18, None)
+            limits = CLASSES[sex]
+            asks = [(f"{lo}plus" if hi is None else f"{lo}-{hi}", lo, hi, None) for lo, hi in AGES]
+            if t["model"] == "lift":
+                mids = [limits[0] * 0.92] + [(a + b) / 2 for a, b in zip(limits, limits[1:])] + [limits[-1] * 1.12]
+                asks += [(n, 18, None, kg) for n, kg in zip([f"to{c}" for c in limits] + [f"over{limits[-1]}"], mids)]
+            for tag, lo, hi, kg in asks:
+                w = people(sex, t["ages"], lo, hi)
+                rows = [[x * factor, *shares(name, t, sex, w, everyone, x, kg)] for x in SCORES[name]]
+                groups[".".join([name + ("_" + variant if variant else ""), sex, tag])] = rows
 
-with open(pkg / "worked_examples.csv", encoding="utf8", newline="") as f:
-    examples = [r for r in csv.DictReader(f) if r["metric"] in shipped]
-
-zs = [-37, -30.5, -30, -20, -12.25, -8, -5.7, -5, -3.5, -2, -1.2, -1, -0.5, -0.25, -1e-3, 0, 1e-3, 0.3, 0.9, 1.5, 2.5, 4, 6, 8, 9]
-logs = [-5000, -455, -100, -20, -5, -1, -0.7, -0.69, -0.5, -0.1, -1e-3, -1e-8, -1e-20, -1e-200]
-models = [{"family": "nbinom", "r": 0.896150097, "p": 0.154022639}, {"family": "nbinom", "r": 7.5, "p": 0.2},
-          {"family": "zinb", "r": 2.25, "p": 0.3, "pi0": 0.4},
-          {"family": "disc_bcn", "mu": 1.5, "sigma": 1.25, "lam": 0, "shift": 1.0, "p0": 0.35}]
-counts = []
-for m in models:
-    d = engine._count_dist(m)
-    counts.append({"model": m, "rows": [[k, num(d.pmf(k)), num(d.cdf(k)), num(d.sf(k))] for k in (0, 1, 2, 5, 12, 40, 100, 300)]})
-
-golden = {
-    "engine": "bmrank " + next(iter(shipped.values()))["version"], "percentiles": PERCENTILES, "columns": COLUMNS, "groups": groups,
-    "examples": examples,
-    "ndtr": [[z, num(engine.ndtr(z)), num(engine.log_ndtr(z))] for z in zs], "ndtri_exp": [[y, num(engine.ndtri_exp(y))] for y in logs], "counts": counts,
-    "format": [[x, u, engine.format_score(x, u)] for x, u in [(59.994, "s"), (59.996, "s"), (60, "s"), (60.5, "s"), (61.5, "s"), (3599.5, "s"), (3661, "s"),
-               (10800, "s"), (0.125, "s"), (0.375, "s"), (2.25, "kg"), (2.35, "kg"), (2.75, "kg"), (142.88, "kg"), (12, "reps"), (0.05, "cm"), (0.25, "cm")]],
-    "eligible": [[q, [r.d["ref_id"] for r in engine.eligible_groups(refs, *q)]] for q in [
-        ["bench_press", "male", 30, 83], ["bench_press", "male", 30, None], ["bench_press", "female", 17, 60], ["squat", "female", 45.9, 84.01], ["deadlift", "male", None, 120],
-        ["height", "female", 30, None], ["height", None, 30, None], ["one_mile", "male", 25.9, None], ["one_mile", "male", 26, None], ["vo2_max", "female", 32, None],
-        ["pull_ups", "female", 40, None], ["marathon", "male", 41, 70]]],
-    "bodyweight_class": [[s, kg, engine.bodyweight_class(s, kg)] for s, kg in [("male", 59), ("male", 59.01), ("male", 83), ("male", 120), ("male", 120.01), ("female", 46), ("female", 84), ("female", 84.5)]],
-}
-out = ROOT / "tests/fixtures/rank-golden.json"
-out.write_text(json.dumps(golden, ensure_ascii=False, separators=(",", ":")), "utf8")
-print(f"{len(groups)} groups, {sum(len(g['rows']) for g in groups.values())} rows, {len(examples)} worked examples, {out.stat().st_size} bytes")
+old = json.loads(OUT.read_text("utf8"))      # checks of the normal distribution and of number formats, from SciPy and Python; nothing here changes them
+OUT.write_text(json.dumps({"ndtr": old["ndtr"], "ndtri_exp": old["ndtri_exp"], "format": old["format"], "groups": groups}, separators=(",", ":")), "utf8")
+print(len(groups), "groups,", sum(map(len, groups.values())), "scores,", OUT.stat().st_size, "bytes")

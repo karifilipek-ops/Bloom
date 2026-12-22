@@ -1,12 +1,12 @@
 // Scoring engine for "Where Do You Rank?" (/where-do-you-rank/). No DOM and no network: the page and the Node
-// tests (tests/rank-engine.test.js) both load this one file. It is a port of bmrank/engine.py 1.0.0 from the
-// Bodymath percentile package and is checked against that engine for every group on the site.
+// tests (tests/rank-engine.test.js) both load this one file. The groups it reads are the world's adults, by sex, age
+// and body weight, estimated by tools/rank/world-model.mjs.
 //
-// One reference = one metric + protocol + named comparison group. F(x) is the share of the group with a value
+// One reference = one metric + one comparison group. F(x) is the share of the group with a value
 // of x or less, stored as a normal score z, so F(x) = ndtr(z(x)).
 //   Between the stored knots: cubic Hermite z(x).
 //   Past the outermost knots: z(x) = z0 + s * x0 * ((x/x0)^lam - 1) / lam   (lam = 0 gives s * x0 * ln(x/x0)).
-//   Rep counts: a fitted whole-number distribution that keeps the mass at each count, zero included.
+//   Rep counts: the share above each whole number, so everyone who can't do one is counted at zero.
 //
 // Percentile = 100 x the share with a strictly worse result (strictly smaller value for neutral measurements).
 // Top share = tied + better.
@@ -58,9 +58,6 @@
   }
   function fixed(x, digits) { return toEven(x, digits, x.toFixed(digits)); }
   function roundEven(x) { var f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 ? f + 1 : f; }
-  function exponent(x) { return +x.toExponential().split("e")[1]; }
-  function twoDigits(x) { return +toEven(x, 1 - exponent(x), x.toPrecision(2)); }                         // two significant digits
-  function commas(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ","); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   function formatScore(x, unit) {
@@ -125,57 +122,12 @@
     return z;
   }
 
-  // ---------- count distributions: pmf(k), cdf(k) = share at k or fewer, sf(k) = share above k ----------
-  function lgamma(x) {   // x > 0: recurrence up to 15, then Stirling
-    var shift = 1;
-    while (x < 15) { shift *= x; x += 1; }
-    var u = 1 / (x * x);
-    var series = (1 / 12 - u * (1 / 360 - u * (1 / 1260 - u * (1 / 1680 - u * (1 / 1188 - u * 691 / 360360))))) / x;
-    return (x - 0.5) * Math.log(x) - x + LOG_SQRT_2PI + series - Math.log(shift);
-  }
-  function incompleteBeta(a, b, x, y) {   // regularized I_x(a, b) with y = 1 - x, by Lentz's continued fraction
-    if (x <= 0) return 0;
-    if (y <= 0) return 1;
-    if (x > (a + 1) / (a + b + 2)) return 1 - incompleteBeta(b, a, y, x);
-    var front = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(y)) / a;
-    var c = 1, d = 1 / (1 - (a + b) * x / (a + 1)), f = d;
-    for (var m = 1; m < 10000; m++) {
-      var t = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
-      d = 1 / (1 + t * d); c = 1 + t / c; f *= d * c;
-      t = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
-      d = 1 / (1 + t * d); c = 1 + t / c; f *= d * c;
-      if (Math.abs(d * c - 1) < 1e-16) break;
-    }
-    return front * f;
-  }
-  function nbinom(r, p) {
-    return {
-      pmf: function (k) { return k < 0 ? 0 : Math.exp(lgamma(r + k) - lgamma(k + 1) - lgamma(r) + r * Math.log(p) + k * Math.log1p(-p)); },
-      cdf: function (k) { return k < 0 ? 0 : incompleteBeta(r, k + 1, p, 1 - p); },
-      sf: function (k) { return k < 0 ? 1 : incompleteBeta(k + 1, r, 1 - p, p); }
-    };
-  }
-  function zeroInflated(d, pi) {
-    return {
-      pmf: function (k) { return (1 - pi) * d.pmf(k) + (k === 0 ? pi : 0); },
-      cdf: function (k) { return k < 0 ? 0 : pi + (1 - pi) * d.cdf(k); },
-      sf: function (k) { return k < 0 ? 1 : (1 - pi) * d.sf(k); }
-    };
-  }
-  // Whole count whose hidden value (k + shift) is normal after a Box-Cox transform. p0 = optional separate zero mass.
-  function discreteBoxCox(mu, sigma, lam, shift, p0) {
-    function above(k) {
-      var y = Math.max(k + 0.5 + shift, 1e-12);
-      return ndtr(-((Math.abs(lam) < 1e-9 ? Math.log(y) : (Math.pow(y, lam) - 1) / lam) - mu) / sigma);
-    }
-    function sf(k) { return k < 0 ? 1 : p0 == null ? above(k) : above(k) * (1 - p0) / above(0); }
-    return { sf: sf, cdf: function (k) { return 1 - sf(k); }, pmf: function (k) { return k < 0 ? 0 : sf(k - 1) - sf(k); } };
-  }
+  // ---------- rep counts: pmf(k) = share at k, cdf(k) = share at k or fewer, sf(k) = share above k ----------
+  // m.more[k] = share above k, for k = 0, 1, 2... Past the end of the list each rep keeps `m.keep` of the share before it.
   function countDistribution(m) {
-    if (m.family === "nbinom") return nbinom(m.r, m.p);
-    if (m.family === "zinb") return zeroInflated(nbinom(m.r, m.p), m.pi0);
-    if (m.family === "disc_bcn") return discreteBoxCox(m.mu, m.sigma, m.lam, m.shift, m.p0);
-    throw fail("data", "unknown count family " + m.family);
+    var more = m.more, last = more.length - 1;
+    function sf(k) { return k < 0 ? 1 : k <= last ? more[k] : more[last] * Math.pow(m.keep, k - last); }
+    return { sf: sf, cdf: function (k) { return 1 - sf(k); }, pmf: function (k) { return k < 0 ? 0 : sf(k - 1) - sf(k); } };
   }
 
   // ---------- tails ----------
@@ -192,7 +144,7 @@
   // ---------- references ----------
   // d: one entry of "references" in /where-do-you-rank/data/<metric>.json.
   function Reference(d) {
-    this.d = d; this.id = d.ref_id; this.metric = d.metric; this.label = d.group_label;
+    this.d = d; this.id = d.ref_id; this.metric = d.metric;
     this.kind = d.kind; this.unit = d.unit; this.direction = d.direction; this.resolution = d.resolution || 0;
     if (d.kind === "continuous") { this.x = d.knots.x; this.z = d.knots.z; this.m = d.knots.dzdx; }
     else this.dist = countDistribution(d.model);
@@ -205,12 +157,12 @@
     return lo;
   };
 
-  // Normal score of x (continuous references). tails: optional { lower_tail, upper_tail } to use instead.
-  R.zscore = function (x, tails) {
+  // Normal score of x (continuous references).
+  R.zscore = function (x) {
     var X = this.x, Z = this.z, M = this.m, n = X.length - 1;
     if (x <= 0) return -Infinity;
-    if (x < X[0]) return Z[0] + tailRise(x, X[0], tails && tails.lower_tail || this.d.lower_tail);
-    if (x > X[n]) return Z[n] + tailRise(x, X[n], tails && tails.upper_tail || this.d.upper_tail);
+    if (x < X[0]) return Z[0] + tailRise(x, X[0], this.d.lower_tail);
+    if (x > X[n]) return Z[n] + tailRise(x, X[n], this.d.upper_tail);
     var i = this._segment(x), h = X[i + 1] - X[i], t = (x - X[i]) / h, t2 = t * t, t3 = t2 * t;
     return (2 * t3 - 3 * t2 + 1) * Z[i] + (t3 - 2 * t2 + t) * h * M[i] + (-2 * t3 + 3 * t2) * Z[i + 1] + (t3 - t2) * h * M[i + 1];
   };
@@ -224,34 +176,20 @@
   };
 
   // { smaller, equal, larger } shares by size, whatever counts as better.
-  R.shares = function (x, tails) {
+  R.shares = function (x) {
     if (this.kind === "count") {
       var k = roundEven(x);
       if (k < 0) return { smaller: 0, equal: 0, larger: 1 };
       return { smaller: k ? this.dist.cdf(k - 1) : 0, equal: this.dist.pmf(k), larger: this.dist.sf(k) };
     }
     if (this.resolution) {   // a continuous quantity reported in whole steps
-      var a = this.zscore(x - this.resolution / 2, tails), b = this.zscore(x + this.resolution / 2, tails);
+      var a = this.zscore(x - this.resolution / 2), b = this.zscore(x + this.resolution / 2);
       return { smaller: ndtr(a), equal: Math.max(between(a, b), 0), larger: ndtr(-b) };
     }
-    var z = this.zscore(x, tails);
+    var z = this.zscore(x);
     return { smaller: ndtr(z), equal: 0, larger: ndtr(-z) };
   };
   function between(a, b) { return b < 0 ? ndtr(b) - ndtr(a) : ndtr(-a) - ndtr(-b); }
-
-  // Natural logs of the smaller and larger shares (continuous references). These never reach minus infinity early.
-  R.logTail = function (x) { var z = this.zscore(x); return { smaller: logNdtr(z), larger: logNdtr(-z) }; };
-
-  R.region = function (x) {
-    var e = this.d.evidence, count = this.kind === "count";
-    var lo = count ? e.lower_anchor : this.x[0], hi = count ? e.upper_anchor : this.x[this.x.length - 1];
-    return x > hi ? "upper_tail" : x < lo ? "lower_tail" : "interior";
-  };
-  R.method = function (x) {
-    var m = this.d.methods[this.region(x)], e = this.d.evidence;
-    var outside = (e.observed_min != null && x < e.observed_min) || (e.observed_max != null && x > e.observed_max);
-    return m === "tail_model_within_data" && outside ? "extrapolated" : m;
-  };
 
   // scoreToRank(score, unit): score is a number, or text such as "6:05" for timed events. unit defaults to the
   // stored unit. Throws a RangeError (with a code) for an entry that can't be ranked.
@@ -264,47 +202,8 @@
       throw fail("range", "check the entry: " + formatScore(x, this.unit) + " is outside " + formatScore(g[0], this.unit) + " to " + formatScore(g[1], this.unit));
     }
     if (this.kind === "count" && Math.abs(x - roundEven(x)) > 1e-9) throw fail("whole", "reps must be a whole number");
-    var s = this.shares(x), lower = this.direction === "lower_better", region = this.region(x), method = this.method(x), proxy = !!this.d.proxy;
-    var worse = lower ? s.larger : s.smaller, better = lower ? s.smaller : s.larger, top = s.equal + better;
-    var out = {
-      refId: this.id, metric: this.metric, group: this.label, score: x, unit: this.unit,
-      worseShare: worse, tiedShare: s.equal, betterShare: better, topShare: top,
-      percentile: 100 * worse, oneInN: top > 0 ? 1 / top : Infinity,
-      region: region, method: method, proxy: proxy, estimated: proxy || method !== "direct",
-      confidence: this.d.confidence[region], status: this.d.status[region], topShareRange: this.plausibleRange(x)
-    };
-    out.display = this.display(out);
-    return out;
-  };
-
-  // [lowest, highest] top share across the stored alternative tails: a sensitivity range, not a confidence interval.
-  R.plausibleRange = function (x) {
-    var self = this, alts = [null].concat(this.d.sensitivity_tails || []);
-    var tops = alts.map(function (alt) {
-      if (self.kind === "count") return (alt ? countDistribution(alt) : self.dist).sf(roundEven(x) - 1);
-      var s = self.shares(x, alt);
-      return s.equal + (self.direction === "lower_better" ? s.smaller : s.larger);
-    });
-    return [Math.min.apply(null, tops), Math.max.apply(null, tops)];
-  };
-
-  R.display = function (r) {
-    var star = r.estimated ? "*" : "", p = r.percentile, top = 100 * r.topShare, p1 = +fixed(p, 1), low = 100 * (r.worseShare + r.tiedShare);
-    function tail(lead, share, rare) {   // share in percent; very small shares read better as "1 in N"
-      if (share >= 1e-3) return lead + " " + twoDigits(share) + "%" + star;
-      var n = share > 0 ? 100 / share : Infinity;
-      if (n > 1e9) return "Rarer than 1 in 1 billion" + rare + star;
-      n = twoDigits(n);
-      return "About 1 in " + (n >= 1e6 ? n / 1e6 + " million" : commas(n)) + rare + star;
-    }
-    if (this.direction === "neutral") {
-      if (p1 >= 100) return tail("Larger than all but", 100 * r.betterShare, " are larger");
-      if (p1 <= 0) return tail("Smaller than all but", low, " are smaller");
-      return "Percentile " + fixed(p, 1) + " by size" + star;
-    }
-    if (p1 >= 100 || +fixed(top, 1) <= 0) return tail("Top", top, "");
-    if (p1 <= 0) return tail("Bottom", low, " score this low");
-    return p >= 50 ? "Top " + fixed(top, 1) + "%" + star : "Percentile " + fixed(p, 1) + star;
+    var s = this.shares(x), lower = this.direction === "lower_better", worse = lower ? s.larger : s.smaller, better = lower ? s.smaller : s.larger;
+    return { score: x, unit: this.unit, worseShare: worse, tiedShare: s.equal, betterShare: better, topShare: s.equal + better, percentile: 100 * worse };
   };
 
   // Score at which `percentile` % of the group is strictly worse. Counts give the nearest count that exists.
@@ -358,75 +257,79 @@
   };
 
   // bell() -> the smooth hill the page draws for this group: { height(x), share(x), mode, edge(h) }, in stored units.
-  // The raw shape is lumpy (people pile up on round plates, walkers make a second bump in a race), so the drawing is
-  // the closest Box-Cox normal curve instead: z = a + b * t(x), with t a power of x. Growth charts use the same family.
+  // The raw shape is lumpy (walkers make a second bump on a run, lifters a long shoulder), so the drawing is the closest
+  // Box-Cox normal curve instead: z = a + b * t(x), with t a power of x. Growth charts use the same family.
   // It always has one peak and two tails that run out smoothly. The fit is least squares on the share below x.
-  // Reps get a shift as well, so a group with many zeros still rises into its peak instead of starting at a wall.
+  // Where many people score zero or close to it, that curve would start at a wall. There it is drawn with a foot a quarter
+  // as long as its tail, reaching below zero, and with its peak at zero when that is the usual score.
   // For drawing only: every rank comes from scoreToRank.
-  var SHIFTS = [0.8, 1, 1.25, 1.5, 2, 3];      // in spreads; under 0.8 the foot of the hill gets steep again
+  var FOOT = 4, SHIFTS = [0.8, 1, 1.25, 1.5, 2, 3];      // shifts are in spreads
   R.bell = function () {
     if (this._bell) return this._bell;
-    var at = [], i, k, F, best = null, count = this.kind === "count";
+    var at = [], i, k, F, best = null, count = this.kind === "count", zeros = count && this.dist.cdf(0) > 0.35;
     if (count) { for (k = 0; k < 2000 && (F = this.dist.cdf(k)) < 0.997; k++) if (F > 0.003) at.push({ x: k + 0.5, F: F }); }
     else for (i = 1; i < 50; i++) at.push({ x: this.invZ(ndtriExp(Math.log(i / 50))), F: i / 50 });
-    if (at.length < 3) throw fail("data", "too few steps to draw " + this.id);
     at.forEach(function (p) { p.z = ndtriExp(Math.log(p.F)); p.w = Math.exp(-p.z * p.z); });
-    var middle = at[at.length >> 1].x, spread = this.spread();
-    (count ? SHIFTS.map(function (f) { return f * spread; }) : [0]).forEach(function (c) {
-      for (var n = -40; n <= 50; n++) {
-        var lam = n / 10, m = middle + c, sw = 0, st = 0, sz = 0, stt = 0, stz = 0;
-        at.forEach(function (p) {
-          var u = (p.x + c) / m, t = p.t = lam ? (Math.pow(u, lam) - 1) / lam : Math.log(u);
-          sw += p.w; st += p.w * t; sz += p.w * p.z; stt += p.w * t * t; stz += p.w * t * p.z;
-        });
-        var b = (sw * stz - st * sz) / (sw * stt - st * st), a = (sz - b * st) / sw;
-        if (!(b > 0) || (lam > 0 && a - b / lam > -5) || (lam < 0 && a - b / lam < 5)) continue;      // its scale would run out before the tail does
-        var miss = 0;
-        at.forEach(function (p) { var d = ndtr(a + b * p.t) - p.F; miss += d * d; });
-        if (!best || miss < best.miss) best = { miss: miss, a: a, b: b, lam: lam, c: c, m: m };
-      }
-    });
-    function score(x) { var u = (x + best.c) / best.m; return u <= 0 ? -Infinity : best.a + best.b * (best.lam ? (Math.pow(u, best.lam) - 1) / best.lam : Math.log(u)); }
-    function back(z) { var y = (z - best.a) / best.b, g = 1 + best.lam * y; return (best.lam ? (g > 0 ? Math.pow(g, 1 / best.lam) : best.lam > 0 ? 0 : Infinity) : Math.exp(y)) * best.m - best.c; }
-    function slope(x) { var z = score(x); return isFinite(z) ? Math.exp(-z * z / 2) / SQRT_2PI * best.b * Math.pow((x + best.c) / best.m, best.lam - 1) / best.m : 0; }
-    var lo = back(-4.5), hi = back(4.5), l = lo, h = hi;
-    for (i = 0; i < 100; i++) { var p = l + (h - l) / 3, q = h - (h - l) / 3; if (slope(p) < slope(q)) l = p; else h = q; }
-    var mode = (l + h) / 2, top = slope(mode);
-    function height(x) { return slope(x) / top; }
-    function edge(tall, side) {      // where the hill has come down to `tall` of its peak, on the low (-1) or high (1) side
-      var near = mode, far = side < 0 ? lo : hi;
-      for (var n = 0; n < 60; n++) { var c = (near + far) / 2; if (height(c) > tall) near = c; else far = c; }
-      return far;
+    // peak at `mode`, down to 2% of it at `hi`: a shifted log-normal, whose sides are in the ratio exp(2.797 * sigma)
+    function footed(mode, hi) {
+      var sigma = Math.log(FOOT) / 2.797, k = (hi - mode) / (FOOT - 1);
+      best = { a: 0, b: 1 / sigma, lam: 0, c: k - mode, m: k * Math.exp(sigma * sigma) };
     }
-    this._bell = { height: height, density: slope, share: function (x) { return ndtr(score(x)); }, mode: mode, edge: edge };
+    // the same shape, placed as close to the real shares as it goes
+    function fitted() {
+      var sigma = Math.log(FOOT) / 2.797, top = at[at.length - 1].x; best = null;
+      for (var n = 1; n <= 200; n++) {
+        var c = top * n / 100, sw = 0, su = 0, miss = 0, m;
+        at.forEach(function (p) { sw += p.w; su += p.w * (Math.log(p.x + c) - sigma * p.z); });
+        m = Math.exp(su / sw);
+        at.forEach(function (p) { var d = ndtr(Math.log((p.x + c) / m) / sigma) - p.F; miss += d * d; });
+        if (!best || miss < best.miss) best = { miss: miss, a: 0, b: 1 / sigma, lam: 0, c: c, m: m };
+      }
+    }
+    if (zeros) { for (k = 8; this.dist.sf(k) > 0.005; k++); footed(0, k); }
+    else {
+      if (at.length < 3) throw fail("data", "too few steps to draw " + this.id);
+      var middle = at[at.length >> 1].x, spread = this.spread();
+      (count ? SHIFTS.map(function (f) { return f * spread; }) : [0]).forEach(function (c) {
+        for (var n = -40; n <= 50; n++) {
+          var lam = n / 10, m = middle + c, sw = 0, st = 0, sz = 0, stt = 0, stz = 0;
+          at.forEach(function (p) {
+            var u = (p.x + c) / m, t = p.t = lam ? (Math.pow(u, lam) - 1) / lam : Math.log(u);
+            sw += p.w; st += p.w * t; sz += p.w * p.z; stt += p.w * t * t; stz += p.w * t * p.z;
+          });
+          var b = (sw * stz - st * sz) / (sw * stt - st * st), a = (sz - b * st) / sw;
+          if (!(b > 0) || (lam > 0 && a - b / lam > -5) || (lam < 0 && a - b / lam < 5)) continue;      // its scale would run out before the tail does
+          var miss = 0;
+          at.forEach(function (p) { var d = ndtr(a + b * p.t) - p.F; miss += d * d; });
+          if (!best || miss < best.miss) best = { miss: miss, a: a, b: b, lam: lam, c: c, m: m };
+        }
+      });
+    }
+    this._bell = hill();
+    var peak = this._bell.mode, right = this._bell.edge(0.02, 1);
+    if (!zeros && right - peak > 6 * (peak - this._bell.edge(0.02, -1))) { fitted(); this._bell = hill(); }
     return this._bell;
+
+    function hill() {
+      function score(x) { var u = (x + best.c) / best.m; return u <= 0 ? -Infinity : best.a + best.b * (best.lam ? (Math.pow(u, best.lam) - 1) / best.lam : Math.log(u)); }
+      function back(z) { var y = (z - best.a) / best.b, g = 1 + best.lam * y; return (best.lam ? (g > 0 ? Math.pow(g, 1 / best.lam) : best.lam > 0 ? 0 : Infinity) : Math.exp(y)) * best.m - best.c; }
+      function slope(x) { var z = score(x); return isFinite(z) ? Math.exp(-z * z / 2) / SQRT_2PI * best.b * Math.pow((x + best.c) / best.m, best.lam - 1) / best.m : 0; }
+      var lo = back(-4.5), hi = back(4.5), l = lo, h = hi;
+      for (i = 0; i < 100; i++) { var p = l + (h - l) / 3, q = h - (h - l) / 3; if (slope(p) < slope(q)) l = p; else h = q; }
+      var mode = (l + h) / 2, top = slope(mode);
+      function height(x) { return slope(x) / top; }
+      function edge(tall, side) {      // where the hill has come down to `tall` of its peak, on the low (-1) or high (1) side
+        var near = mode, far = side < 0 ? lo : hi;
+        for (var n = 0; n < 60; n++) { var c = (near + far) / 2; if (height(c) > tall) near = c; else far = c; }
+        return far;
+      }
+      return { height: height, density: slope, share: function (x) { return ndtr(score(x)); }, mode: mode, edge: edge };
+    }
   };
 
   // ---------- groups ----------
   var CLASS_LIMITS = { male: [59, 66, 74, 83, 93, 105, 120], female: [47, 52, 57, 63, 69, 76, 84] };
   // A lifter exactly on a limit belongs to that class, as at a weigh-in.
-  function bodyweightClass(sex, kg) {
-    var limits = CLASS_LIMITS[sex];
-    if (!limits) throw fail("data", "no bodyweight classes for " + sex);
-    for (var i = 0; i < limits.length; i++) if (kg <= limits[i]) return "<=" + limits[i] + " kg";
-    return ">" + limits[limits.length - 1] + " kg";
-  }
-
-  // Every group the person fits, default groups first. person: { sex, age, bodyweightKg }; each one is optional,
-  // and a group that needs something missing is left out. The page shows the choice; the engine never swaps
-  // groups by score. refs: an array of References or an object of them.
-  function eligibleGroups(refs, metric, person) {
-    person = person || {};
-    var list = Array.isArray(refs) ? refs : Object.keys(refs).map(function (k) { return refs[k]; });
-    var age = person.age == null ? null : Math.floor(person.age), kg = person.bodyweightKg;
-    return list.filter(function (r) {
-      var g = r.d.group;
-      if (r.metric !== metric || !(g.sex === (person.sex || null) || g.sex === "all" || g.sex === "both" || g.sex === null)) return false;
-      if (g.age_min !== null && (age === null || age < g.age_min)) return false;
-      if (g.age_max !== null && (age === null || age > g.age_max)) return false;
-      return !g.bodyweight_class || (kg != null && bodyweightClass(person.sex, kg) === g.bodyweight_class);
-    }).sort(function (a, b) { return a.d.default !== b.d.default ? (a.d.default ? -1 : 1) : a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
-  }
 
   // load(doc): one parsed data file -> { ref_id: Reference }.
   function load(doc) {
@@ -436,7 +339,7 @@
   }
 
   return {
-    Reference: Reference, load: load, eligibleGroups: eligibleGroups, bodyweightClass: bodyweightClass, CLASS_LIMITS: CLASS_LIMITS,
+    Reference: Reference, load: load, CLASS_LIMITS: CLASS_LIMITS,
     convert: convert, parseTime: parseTime, formatScore: formatScore,
     ndtr: ndtr, logNdtr: logNdtr, ndtriExp: ndtriExp, countDistribution: countDistribution
   };
