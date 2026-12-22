@@ -685,3 +685,14 @@ html body dialog.mb-sheet .mb-step input { min-height: 48px; }
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
 .a9a-2 .mb-btn { margin: 0; min-height: 52px; }
 .a9a-2 .mb-btn:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 3px; }
+
+/* ---------- the header's top inset (P11, iPhone): one rule for the wordmark, the gear, Back and the TEST chip ----------
+   --mb-headtop is where the wordmark's line starts: max(22px, the top safe-area inset), as day.css and .mb-header set it.
+   Settings and Back sit on that line (their 44 px box on the wordmark's 42 px line), so they follow the inset
+   instead of a fixed 18 px. The TEST chip (16 px) sits just above the line, right of centre; where it shows, the line
+   moves down by the chip's height below the inset, so the chip is never under the status bar and never on the wordmark. */
+html.mb-on { --mb-headtop: max(22px, env(safe-area-inset-top, 0px)); }
+html.mb-on .site-header:has(.mb-testchip:not([hidden])) { --mb-headtop: max(22px, calc(env(safe-area-inset-top, 0px) + 18px)); }
+html.mb-on .site-header.mb-header { padding-top: var(--mb-headtop); }
+html.mb-on .site-header .mb-hbtn { top: var(--mb-headtop); }
+html.mb-on .site-header .mb-testchip { top: calc(var(--mb-headtop) - 18px); }
