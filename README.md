@@ -91,6 +91,13 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Who people are ranked against: every adult on Earth of their sex** (Tony, Dec 2026), including people who never train, older
   people and people who can't do the test. The first version ranked against each study's own people, so a 315 squat "beat 9%":
   9% of competitive powerlifters. Never go back to ranking against a study's sample.
+- **The second tab: Lifters, Runners or Marathoners** (Tony, Dec 2026). Next to everyone on Earth a 315 and a 405 squat are both "99%", so
+  tests with an obvious crowd (`crowd` in `rank-tests.js`) also rank against people who do it: the lifts, push-ups, pull-ups and Muscle Mass
+  against lifters, the mile, 5K and 10K against runners, the marathon against people who finished one that year. Every new result opens on Everyone.
+  Height, waist, arm, pulse, grip, plank and VO2 max have no second tab. For the barbell lifts, lifters are the trained part of the same world
+  model, so the two tabs can't contradict each other; the others have a `"crowd"` block in `world-params.json`. Where lifters sit was set
+  between gym members who were tested and people who log lifts online, then checked against the Strength Standards calculator's levels:
+  its intermediate lifter beats roughly 3 in 4 lifters their size (held by `tests/rank-tests.test.js`). These are estimates too.
 - **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published
   studies of real people, corrects for who took part, splits people by age (and into untrained, trained and advanced for strength),
   allows for people who can't do it, and adds everyone up with the UN's count of adults by single year of age (2025).
@@ -110,13 +117,13 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
   (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
-- **One comparison per result.** The form never asks who to compare with. "How you stack up" under the result ranks the same score
+- **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
 - **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick`); the real `h1` stays for screen readers.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale always runs until the bell is down on both sides.
-- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test, with
+- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on the second tab), with
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
 - **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),

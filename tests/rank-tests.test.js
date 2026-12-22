@@ -46,6 +46,32 @@ const beats = (id, sex, v) => T.rank(T.pickGroup(B[id], refs[id], { sex }), v, T
 // Tony, Dec 2026: "their actual rank amongst everyone on Earth". A 315 squat said 9% when the crowd was powerlifters.
 ok(beats("squat", "m", 315) > 98 && beats("deadlift", "m", 315) > 95 && beats("bench_press", "m", 225) > 97, "strong lifts beat nearly everyone");
 eq(T.SOURCE_LINE, "Worldwide estimate", "source line");
+// Among lifters, runners and marathoners: the second tab.
+{ const P = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/rank/world-params.json"))), world = (t, sex) => T.groups(t, refs[t.id], { sex }).all, crowd = (t, sex) => T.groups(t, refs[t.id], { sex, among: t.crowd }).all;
+  const share = (t, sex) => { const p = P.tests[t.id], s = p[sex], c = p.crowd && p.crowd[sex].share || s.trained.share.map((x, i) => x + s.advanced.share[i]); let a = 0, n = 0; P.population[sex].forEach((x, i) => { n += x; a += x * c[p.ages.findLastIndex((g) => g <= 18 + i)]; }); return { of: a / n, people: a * 1e6 }; };
+  eq(T.TESTS.filter((t) => t.crowd).map((t) => t.id + ":" + t.crowd).join(" "), "bench_press:lifters squat:lifters deadlift:lifters overhead_press:lifters push_ups:lifters pull_ups:lifters one_mile:runners run_5k:runners run_10k:runners marathon:marathoners ffmi:lifters", "tests with a second group");
+  for (const t of T.TESTS.filter((t) => t.crowd)) for (const sex of ["m", "f"]) {
+    const w = world(t, sex), c = crowd(t, sex), full = sex === "m" ? "male" : "female", n = share(t, full), who = t.id + " " + full, g = T.groups(t, refs[t.id], { sex, among: t.crowd });
+    eq([g.age.length, g.weight.length].join(), t.kind === "lift" ? "6,8" : "6,0", who + " crowd groups");
+    // They are some of the people in the world, so no more of them can reach a mark than people can.
+    for (let p = 1; p < 99.95; p += 0.5) { const x = c.rankToScore(p), a = c.scoreToRank(x).topShare * n.of, b = w.scoreToRank(x).topShare; ok(a <= b * 1.1, who + " at " + x.toFixed(1) + ": " + a + " of the world, but " + b + " of people"); }
+    const x = c.rankToScore(50), r = T.rank(c, x, c.unit); ok(r.percentile < T.rank(w, x, w.unit).percentile, who + " is a harder crowd");
+    ok(new RegExp(" of " + t.crowd + "$").test(T.phrase(t, r)) && T.stack(t, refs[t.id], { sex, among: t.crowd }, c, x, c.unit).age.head.endsWith(" this % of " + t.crowd), who + " words");
+    const says = T.crowdWho(t, sex), one = says.match(/about 1 in (\d+)/), pct = says.match(/about (\d+)%/), m = says.match(/about ([\d,]+) worldwide/);
+    ok(one ? Math.abs(1 / n.of - one[1]) < 1 : pct ? Math.abs(100 * n.of - pct[1]) < 0.6 : Math.abs(n.people / +m[1].replace(",", "") - 1) < 0.08, who + " says " + says + " and is " + n.of + ", " + n.people);
+    ok(T.crowdHow(t).length > 40, who + " method");
+  }
+  // Tony, Dec 2026: "people who squat 315 and people who squat 405 look exactly the same and thats just not the case".
+  const lifter = (id, sex, lb) => T.rank(crowd(B[id], sex), lb, "lb").percentile;
+  ok(lifter("squat", "m", 315) > 83 && lifter("squat", "m", 315) < 92 && lifter("squat", "m", 405) > 96, "315 and 405 are far apart among lifters");
+  // His Strength Standards levels, for lifters under 35 at its reference body weights. "an intermediate lifter there beats roughly 3 in 4"
+  const RATIOS = eval("(" + fs.readFileSync(path.join(ROOT, "strength-standards-calculator/index.html"), "utf8").match(/var RATIOS = (\{[\s\S]*?\n {6}\});/)[1] + ")");
+  for (const [sex, kg] of [["m", 80], ["f", 60]]) for (const [id, key] of [["squat", "squat"], ["bench_press", "bench"], ["deadlift", "deadlift"]]) {
+    const g = T.groups(B[id], refs[id], { sex, among: "lifters" }).weight.find((r) => r.d.group.bodyweight_class === (sex === "m" ? "<=83 kg" : "<=63 kg"));
+    const beat = RATIOS[sex][key].map((r) => g.scoreToRank(r * kg).percentile);
+    ok(beat[2] >= 65 && beat[2] <= 87, id + " " + sex + " intermediate beats " + beat[2]); ok(beat[1] < 55 && beat[3] > 85 && beat[4] > 96, id + " " + sex + " levels " + beat.map(Math.round));
+  }
+}
 // The shares "Data & method" gives in words, against the model.
 { const P = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/rank/world-params.json"))), pop = P.population, t = P.tests.bench_press;
   const lifters = (sex) => { let a = 0, n = 0; pop[sex].forEach((x, i) => { const k = t.ages.findLastIndex((g) => g <= 18 + i); n += x; a += x * (t[sex].trained.share[k] + t[sex].advanced.share[k]); }); return 100 * a / n; };

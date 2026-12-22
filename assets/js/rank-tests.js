@@ -10,19 +10,19 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // toward: which way the first What If goes.
+  // toward: which way the first What If goes. crowd: the second group a result can be ranked against, after everyone.
   var TESTS = [
-    { id: "bench_press", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
+    { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
-    { id: "squat", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
+    { id: "squat", crowd: "lifters", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
-    { id: "deadlift", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
+    { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145] },
-    { id: "overhead_press", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift",
+    { id: "overhead_press", crowd: "lifters", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift",
       hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5] },
-    { id: "push_ups", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
+    { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25] },
-    { id: "pull_ups", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
+    { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most strict pull-ups you can do in one set. Zero counts.", ask: "What if I did", eg: [6, 6] },
     { id: "plank", cat: "strength", name: "Plank", icon: "plank", kind: "time", hours: false, step: 5, cta: "Enter my time",
       hint: "Use your longest forearm plank before your hips drop.", ask: "What if I held", label: "Longest plank", noun: "plank time" },
@@ -34,18 +34,18 @@
       hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42] },
     { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", top: "Highest", bottom: "Lowest", toward: -1,
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
-    { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best measured mile. Walking some of it is fine.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
-    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best 5K. Walking some of it is fine.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "run_10k", crowd: "runners", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best 10K. Walking some of it is fine.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "marathon", crowd: "marathoners", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your official finish time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", top: "Tallest", low: "Shortest",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
+    { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
       hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
     { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", top: "Largest", low: "Smallest",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
@@ -58,14 +58,15 @@
   var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
 
   // ---------- who a score is ranked against ----------
-  // Every adult in the world of the same sex: that is the one comparison the page makes. The data also holds the same
-  // people by age and, for the barbell lifts, by body weight, for "How you stack up".
+  // Every adult in the world of the same sex: that is what a result opens on. Lifts, reps, muscle and runs can also be
+  // ranked among people who lift or run (test.crowd), one tap away. The data holds both groups by age too and, for the
+  // barbell lifts, by body weight, for "How you stack up".
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
 
-  // `all`, and the narrower groups by age and by weight class. a: { sex: "m"|"f", variant }
+  // `all`, and the narrower groups by age and by weight class. a: { sex: "m"|"f", variant, among: "" or test.crowd }
   function groups(test, refs, a) {
     var how = test.variant ? test.id + "_" + (test.variant.options.some(function (o) { return o[0] === a.variant; }) ? a.variant : test.variant.options[0][0]) : test.id;
-    var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) { return r.d.protocol_id === how && r.d.group.sex === (a.sex === "m" ? "male" : "female"); });
+    var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) { return r.d.protocol_id === how && r.d.group.sex === (a.sex === "m" ? "male" : "female") && (r.d.group.among || "") === (a.among || ""); });
     function top(r) { var c = r.d.group.bodyweight_class; return parseFloat(c.replace(/[^\d.]/g, "")) + (c.charAt(0) === ">" ? 0.5 : 0); }
     return {
       all: list.filter(function (r) { return r.d.default; })[0],
@@ -170,7 +171,9 @@
   }
   function rank(ref, score, unit) {
     var g = ref.d.valid_range, x = E.convert(score, unit, ref.unit);
-    return ref.scoreToRank(Math.min(g[1], Math.max(g[0], x)));   // the edges survive a trip through pounds
+    var r = ref.scoreToRank(Math.min(g[1], Math.max(g[0], x)));   // the edges survive a trip through pounds
+    r.among = ref.d.group.among || "";
+    return r;
   }
   // The next step up or down, landing on round numbers (279 goes to 280, not 284). dir: +1 or -1 on the number itself.
   function bump(test, ref, score, unit, dir) {
@@ -224,10 +227,10 @@
   // Never "100th": nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
-  // The line under the chart: "Better than 65% of people". Tony wants it this plain on every test; "Data & method" says
-  // they are all the adults in the world of that sex. `alone` leaves them out, for the chart's spoken description.
+  // The line under the chart: "Better than 65% of people", or "of lifters". Tony wants it this plain on every test;
+  // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
-    var n = whole(r.percentile), of = alone ? "%" : "% of people";
+    var n = whole(r.percentile), of = alone ? "%" : "% of " + (r.among || "people");
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
     if (r.percentile < 0.5) return (test.low || "Lowest") + " 1" + of;
@@ -274,7 +277,7 @@
     var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50, out = {};
     var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
     ["age", "weight"].forEach(function (by) {
-      out[by] = { head: word + " this % of people", rows: g[by].map(function (r, i) {
+      out[by] = { head: word + " this % of " + (all.among || "people"), rows: g[by].map(function (r, i) {
         var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
         return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
       }) };
@@ -292,7 +295,7 @@
   var SOURCE_LINE = "Worldwide estimate";
   // How each estimate was made and how far to trust it, for "Data & method". The shares are the model's own
   // (tools/rank/world-params.json); tests/rank-tests.test.js checks them.
-  var LIFTERS = "Nobody has tested a random sample of the world on this lift. We count about 5% of men and 2% of women as people who lift regularly. Everyone else is counted at what they\u2019d lift with little or no training, and some, mostly older people, as not able to do it at all.";
+  var LIFTERS = "Nobody has tested a random sample of the world on this lift. We count about 6% of men and 3% of women as people who lift regularly. Everyone else is counted at what they\u2019d lift with little or no training, and some, mostly older people, as not able to do it at all.";
   function runners(men, women, time) { return "Hardly anyone has an official time, so we worked these out from fitness tests, walking speeds and timed test runs. We estimate " + men + " men and " + women + " women would take longer than " + time + " or couldn\u2019t finish."; }
   var ABOUT = {
     bench_press: LIFTERS, squat: LIFTERS, deadlift: LIFTERS, overhead_press: LIFTERS,
@@ -310,6 +313,20 @@
     resting_heart_rate: "Based on surveys that took people\u2019s pulse while they sat still. A lower resting pulse often goes with being fitter, but some medicines and health conditions lower it too."
   };
   function about(test) { return ABOUT[test.id]; }
+  // The second group: who they are and how we know. The shares and counts are the model's own, checked by the same test.
+  var CROWD = {
+    lifters: { m: "Men around the world who train with weights every week, about 1 in 17 men.", f: "Women around the world who train with weights every week, about 1 in 30 women.", and: " That\u2019s every age and every level, from a few months in to competitors. People who don\u2019t lift are left out." },
+    runners: { m: "Men around the world who run every week, about 6% of men.", f: "Women around the world who run every week, about 3% of women.", and: " That\u2019s every age and every level. Most of them never race. People who don\u2019t run are left out." },
+    marathoners: { m: "Men who finish a marathon in a year, about 900,000 worldwide.", f: "Women who finish a marathon in a year, about 400,000 worldwide.", and: " People who\u2019ve never run one are left out." }
+  };
+  function crowdWho(test, sex) { var c = CROWD[test.crowd]; return c[sex] + c.and; }
+  function crowdHow(test) {
+    if (test.crowd === "marathoners") return "Based on published summaries of finish times from marathons around the world. Results are harder to find in some countries, so it\u2019s still an estimate.";
+    if (test.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
+    if (test.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small.";
+    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two." +
+      (test.id === "overhead_press" ? "" : " We also checked it against our Strength Standards calculator: an intermediate lifter there beats roughly 3 in 4 lifters their size here.");
+  }
 
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
@@ -317,6 +334,6 @@
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
     ordinal: ordinal, whole: whole, percentileText: percentileText, phrase: phrase, caption: caption, change: change, changeText: changeText,
-    SOURCE_LINE: SOURCE_LINE, about: about, round: round
+    SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

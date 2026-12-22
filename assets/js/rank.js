@@ -12,7 +12,7 @@
   // flipping lb / kg and back never changes it.
   var A = { units: B.store("seg.units") === "metric" ? "metric" : "imperial", sex: "", height: null, by: {} };
   var picked = { cat: "strength", by: { strength: "bench_press" } }, test = T.BY_ID.bench_press;
-  var shown = null;      // the result on screen: { test, ref, unit, score, estimated, now, what, axis }
+  var shown = null;      // the result on screen: { test, among, ref, unit, score, estimated, now, what, axis }
   function mine() { return A.by[test.id] || (A.by[test.id] = { variant: test.variant ? test.variant.options[0][0] : "", value: null, reps: "1", time: null }); }
 
   // ---------- reference data: one small file per test, fetched when a test is picked ----------
@@ -416,6 +416,8 @@
       var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant }), got = readEntry(ref);
       if (was && was.test === test.id) got = { score: was.score, unit: got.unit, estimated: false };
       show(ref, got);
+      if (wish && wish === test.crowd) rankAmong(wish);
+      wish = "";
       return true;
     } catch (e) {
       if (!(e instanceof T.Problem)) throw e;
@@ -471,7 +473,7 @@
   // ---------- results ----------
   function show(ref, got) {
     var score = got.score, est = got.estimated;
-    var s = { test: test, ref: ref, unit: got.unit, score: score, estimated: est };
+    var s = { test: test, among: "", ref: ref, unit: got.unit, score: score, estimated: est };
     s.axis = T.axis(test, ref, got.unit, [score]);
     s.what = T.firstWhatIf(test, ref, s.axis, score, got.unit);
     fitAxis(s); s.base = s.axis;      // typing measures the axis from here, so half-typed numbers don't stretch it
@@ -493,6 +495,32 @@
     [$("rk-score"), $("rk-what")].forEach(function (el) { el.inputMode = s.unit === "s" || t.kind === "reps" || t.kind === "bpm" ? "numeric" : t.kind === "height" && s.unit === "in" ? "text" : "decimal"; });
     $("rk-score").value = T.show(t, s.score, s.unit); $("rk-what").value = T.show(t, s.what, s.unit);
     $("rk-source").textContent = T.SOURCE_LINE;
+  }
+  // Everyone first, always. Lifts, runs and the like can then be ranked among the people who do them: same result, same
+  // What If, another group.
+  var who = $("rk-who"), wish = "";      // wish: the group a saved result was looking at, on the way back from signing in
+  function rankAmong(among) {
+    var s = shown, a = s.axis, was = (s.score - a.lo) / (a.hi - a.lo);
+    if (s.among === among) return;
+    s.among = among;
+    s.ref = T.pickGroup(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
+    s.axis = T.axis(s.test, s.ref, s.unit, [s.score]); fitAxis(s); s.base = a = s.axis;
+    s.now = T.rank(s.ref, s.score, s.unit);
+    render();
+    glideFrom(a.lo + was * (a.hi - a.lo));      // YOU slides from where it stood
+  }
+  who.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b || b.dataset.among === shown.among) return;
+    rankAmong(b.dataset.among);
+    say(T.phrase(shown.test, shown.now) + ".");
+    document.dispatchEvent(new CustomEvent("bm:result-changed"));
+  });
+  function drawWho() {
+    var s = shown, b = who.lastChild, c = s.test.crowd || "";
+    who.hidden = !c;
+    if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = c.replace(/^./, function (x) { return x.toUpperCase(); }); }
+    [who.firstChild, b].forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === s.among ? "true" : "false"); });
   }
   function called(t) { return (t.called || t.name).replace("\u2082", "2"); }
   function fitAxis(s) {            // grows to include a typed score; never shrinks while someone is exploring
@@ -550,14 +578,14 @@
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now);
     $("rk-rank").textContent = T.percentileText(s.now); drawChange(change);
-    fit($("rk-score")); fit($("rk-what")); fitCap(); drawStack();
+    fit($("rk-score")); fit($("rk-what")); fitCap(); drawWho(); drawStack();
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
     if (a.reversed) f = 1 - f;
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
     r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(change));
-    $("rk-chart").setAttribute("aria-label", "Bell curve. You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
+    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
     paintChart();
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
@@ -566,7 +594,7 @@
     var s = shown, key = [s.ref.id, s.from.entry.variant, s.score, s.unit, stackBy].join("|"), box = $("rk-stack"), tabs = $("rk-stack-tabs");
     if (key === stacked) return;             // the What If doesn't change it
     stacked = key;
-    var all = T.stack(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant }, s.ref, s.score, s.unit);
+    var all = T.stack(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant, among: s.among }, s.ref, s.score, s.unit);
     var both = all.age.rows.length > 0 && all.weight.rows.length > 0, by = both ? stackBy : all.weight.rows.length ? "weight" : "age", list = $("rk-rows"), rows = all[by].rows;
     box.hidden = !rows.length; tabs.hidden = !both;
     tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.by === by ? "true" : "false"); });
@@ -758,10 +786,10 @@
     sheetBody.textContent = "";
     var side = d.direction === "lower_better" ? "slower than you" : s.test.smaller && s.now.percentile < 50 ? "above your number" : d.direction === "neutral" ? "below your number" : "with a lower result than you";
     var canFail = ["lift", "reps", "time"].indexOf(s.test.kind) >= 0;      // a lift, a push-up, a run: not a height or a pulse
-    part("Who you\u2019re compared with", ["Every " + (men ? "man" : "woman") + " in the world aged 18 and up, about 2.9 billion people. That includes people who never train" + (canFail ? ", older people, and people who can\u2019t do this at all." : " and older people.")]);
+    part("Who you\u2019re compared with", [s.among ? T.crowdWho(s.test, s.from.sex) : "Every " + (men ? "man" : "woman") + " in the world aged 18 and up, about 2.9 billion people. That includes people who never train" + (canFail ? ", older people, and people who can\u2019t do this at all." : " and older people.")]);
     part("Where the numbers come from", [
-      "Nobody has tested the whole world, so this is our best estimate, not a count. We started with studies of real people, adjusted them for age, body size and where people live, then added everyone up using the United Nations\u2019 count of people at each age.",
-      T.about(s.test),
+      s.among ? T.crowdHow(s.test) : "Nobody has tested the whole world, so this is our best estimate, not a count. We started with studies of real people, adjusted them for age, body size and where people live, then added everyone up using the United Nations\u2019 count of people at each age.",
+      s.among ? "" : T.about(s.test),
       "Near the middle, your rank could be off by " + (canFail ? "10 points or more" : "5 to 10 points") + ". Near the top, the share of people ahead of you could be two or three times bigger or smaller."
     ]);
     part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." : p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
@@ -769,7 +797,7 @@
       s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of people who got the same result as you. Nobody got a lower one." : "Your percentage is the share of people " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " People who tied with you are not counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
-      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score against people of each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
+      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score against " + (s.among || "people") + " of each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
       "The curve is a smooth bell, so its shape is simplified. Your rank comes from the full numbers."
     ]);
     part("Main sources", doc.sources.map(function (src) {
@@ -863,10 +891,11 @@
       if (!shown) return null;
       var s = shown, f = s.from, m = f.entry, q = function (v) { return v ? v.text + " " + v.unit : ""; };
       var inputs = { test: s.test.id, units: f.units, sex: f.sex, score: s.score, score_unit: s.unit, estimated: s.estimated };
+      if (s.among) inputs.among = s.among;
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
         height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
-      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_source: T.SOURCE_LINE, r_ref: s.ref.id } };
+      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_among: s.among || "people", r_source: T.SOURCE_LINE, r_ref: s.ref.id } };
     },
     // Back from signing in: put everything back as it was. auth.js submits the form once this resolves.
     resume: function (i) {
@@ -878,6 +907,7 @@
       var m = mine(), t = String(i.time || "").split(":");
       m.variant = test.variant && i.variant || m.variant; m.reps = i.reps || "1"; m.value = q(i.value); m.fat = i.body_fat || "";
       edited = test.kind === "ffmi" && !i.estimated && +i.score > 0 ? { test: test.id, score: +i.score } : null;
+      wish = i.among || "";
       if (t.length === 3) m.time = { h: t[0], m: t[1], s: t[2] };
       return load(test.id).then(function () { go("entry"); });
     }

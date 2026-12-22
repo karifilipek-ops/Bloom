@@ -371,7 +371,7 @@ const CASES = {
       const worst = await p.evaluate(async () => {
         const T = RankTests, E = BodymathRank, s = document.getElementById("rk-cap"), room = s.parentNode.clientWidth, out = [1e9, ""]; s.style.fontSize = "20px";
         for (const test of T.TESTS) for (const ref of Object.values(E.load(await (await fetch("data/" + test.id + ".json")).json()))) for (const p of [{ percentile: 0.1, worseShare: 0.001, betterShare: 0.99 }, { percentile: 98, worseShare: 0.98, betterShare: 0.02 }]) {
-          s.textContent = T.caption(test, p); const px = Math.min(20, 20 * room / s.offsetWidth); if (px < out[0]) { out[0] = px; out[1] = s.textContent; }
+          s.textContent = T.caption(test, { ...p, among: ref.d.group.among }); const px = Math.min(20, 20 * room / s.offsetWidth); if (px < out[0]) { out[0] = px; out[1] = s.textContent; }
         } return out; });
       ok(worst[0] >= least, "smallest caption at " + width + ": " + worst.join("px "));
     }
@@ -395,6 +395,27 @@ const CASES = {
     await t.start("waist_circumference"); await p.fill("#value", "34"); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
     for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
     await t.done("wording");
+  },
+  async "everyone first, then lifters or runners on a tab"() {
+    const t = await open(), p = t.page, on = () => p.$$eval("#rk-who button", (b) => b.map((x) => x.textContent + ":" + x.getAttribute("aria-pressed")).join(" ")), pct = async () => parseFloat(await t.text("#rk-rank"));
+    const back = async () => { await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550); };
+    await t.start("squat"); await p.fill("#value", "315"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results();
+    eq(await on(), "Everyone:true Lifters:false", "opens on everyone"); const all = await pct(), path = await p.getAttribute(".rk-chart .rk-line", "d"); eq(await p.evaluate(() => BMSaveSource.snapshot().inputs.among || ""), "", "nothing extra saved");
+    await p.evaluate(() => { window.changed = 0; document.addEventListener("bm:result-changed", () => changed++); });
+    await p.click("#rk-who [data-among=lifters]"); await p.waitForTimeout(900);
+    eq(await on(), "Everyone:false Lifters:true", "switched"); const lifters = await pct(); ok(all >= 99 && lifters > 83 && lifters < 92, "315: " + all + " then " + lifters);
+    eq(await t.text("#rk-cap"), "BETTER THAN " + lifters + "% OF LIFTERS", "caption"); eq(await t.text("#rk-stack-k"), "Better than this % of lifters", "stack heading"); ok(await p.getAttribute(".rk-chart .rk-line", "d") !== path, "a curve of its own"); ok(/^Bell curve of lifters\./.test(await p.getAttribute("#rk-chart", "aria-label")), "chart name");
+    eq(await t.text("#rk-live"), "Better than " + lifters + "% of lifters.", "read out"); eq(await p.evaluate(() => changed), 1, "a saved result knows"); eq(await p.evaluate(() => [BMSaveSource.snapshot().inputs.among, BMSaveSource.snapshot().results.r_among].join()), "lifters,lifters", "saved as lifters");
+    ok(await p.evaluate(() => document.getElementById("rk-who").getBoundingClientRect().height >= 47.5), "tabs are finger-sized");
+    await p.click("#rk-method"); ok(/train with weights every week, about 1 in 17 men/.test(await t.text(".rk-sheet-body")) && !/2\.9 billion|whole world/.test(await t.text(".rk-sheet-body")), "method is about lifters"); await p.keyboard.press("Escape");
+    await p.click("#rk-score"); await p.fill("#rk-score", "405"); await p.keyboard.press("Enter"); ok(await pct() >= 96 && /of lifters/i.test(await t.text("#rk-cap")), "an edit stays among lifters: " + await pct());
+    await p.focus("#rk-who [data-among='']"); await p.keyboard.press("Enter"); eq(await on(), "Everyone:true Lifters:false", "by keyboard, and back"); ok(/OF PEOPLE$/.test(await t.text("#rk-cap")), "people again");
+    await p.click("#rk-who [data-among=lifters]"); await back();
+    await t.start("run_5k"); await p.fill("#t-m", "26"); await p.click("#rk-submit"); await t.results(); eq(await on(), "Everyone:true Runners:false", "every new result opens on everyone"); await p.click("#rk-who [data-among=runners]"); ok(/^FASTER THAN \d+% OF RUNNERS$/.test(await t.text("#rk-cap")), await t.text("#rk-cap")); await back();
+    await t.start("height"); await p.click("#rk-submit"); await t.results(); ok(!await p.isVisible("#rk-who"), "no second group for height");
+    // back from signing in: the result returns on the tab it was saved from
+    await p.evaluate(() => BMSaveSource.resume({ test: "bench_press", units: "imperial", sex: "f", value: "95 lb", reps: "1", among: "lifters" }).then(() => document.getElementById("form").requestSubmit())); await p.waitForFunction(() => document.body.dataset.view === "results" && /Bench/.test(document.getElementById("rk-title").textContent)); eq(await on(), "Everyone:false Lifters:true", "resumes among lifters"); ok(/OF LIFTERS$/.test(await t.text("#rk-cap")), "with its caption");
+    await t.done("who");
   },
   async "source links tell analytics nothing"() {
     const t = await open({ init: () => { window.__BM_ANALYTICS_TEST = true; window.sent = []; } }), p = t.page;

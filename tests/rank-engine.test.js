@@ -23,7 +23,7 @@ for (const m of METRICS) {
   const doc = JSON.parse(fs.readFileSync(path.join(dataDir, m + ".json"), "utf8"));
   ok(doc.metric === m && doc.version === P.version, m + " metric and version");
   const protocols = doc.protocols.map((p) => p.protocol_id);
-  eq(doc.sources.map((s) => s.source_id), [...P.tests[m].sources, "wpp"], m + " sources");
+  eq(doc.sources.map((s) => s.source_id), [...P.tests[m].sources, ...(P.tests[m].crowd && P.tests[m].crowd.sources || []), "wpp"], m + " sources");
   ok(doc.sources.every((s) => s.title && s.attribution && /^https:\/\/(doi\.org\/10\.|population\.un\.org|wwwn\.cdc\.gov)/.test(s.url)), m + " sources can be opened");
   for (const d of doc.references) {
     ok(d.metric === m && protocols.includes(d.protocol_id) && d.valid_range.length === 2, d.ref_id + " has its protocol and limits");

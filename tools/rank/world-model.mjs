@@ -7,6 +7,8 @@
 //   reps   people who can't do one, and a log-normal spread of reps among those who can, untrained and trained
 //   hold   the same for seconds, with "can't" spread over the first moments so the curve has no step in it
 //   table  the worldwide percentiles are given; the ages are shifted copies whose weighted average is that table
+// Lifters and runners (o.among) are the same sum over the people who lift or run: for a lift, the trained and advanced
+// parts on their own; for the rest, the test's own "crowd" numbers. `share` is how many people of each age they are.
 import { createRequire } from "node:module";
 const E = createRequire(import.meta.url)("../../assets/js/rank-engine.js");
 const up = (z) => E.ndtr(-z), down = (z) => E.ndtr(z);
@@ -54,12 +56,12 @@ function line(points) {      // straight lines through [z, score], score on a lo
   return (x) => { let i = 0; while (i < P.length - 2 && x > P[i + 1][0]) i++; return P[i][1] + (P[i + 1][1] - P[i][1]) * (x - P[i][0]) / (P[i + 1][0] - P[i][0]); };
 }
 
-function lift(t, s, who, kg) {
+function lift(t, s, who, kg, only) {
   const parts = [], size = kg ? Math.pow(kg / s.bodyweight, 0.6) : 1;
   // people of one weight class are more alike than everybody: take out the part of the spread that body size makes
   const inside = (c) => kg ? Math.sqrt(c * c - 0.12 * 0.12) : c;
   for (const [i, w] of who) {
-    const T = s.trained.share[i], A = s.advanced.share[i], U = 1 - T - A, no = s.unable[i], g = s.untrained.age[i], h = s.trained.age[i];
+    const T = s.trained.share[i], A = s.advanced.share[i], U = only ? 0 : 1 - T - A, no = s.unable[i], g = s.untrained.age[i], h = s.trained.age[i];
     parts.push([w * U * no, log(0.2 * s.untrained.median * g * size, 0.5)],
       [w * U * (1 - no), root(s.untrained.median * g * size, inside(s.untrained.spread))],
       [w * T, root(s.trained.median * h * size, inside(s.trained.spread))],
@@ -69,9 +71,9 @@ function lift(t, s, who, kg) {
 }
 function able(s, who) {
   const no = [], yes = [];
-  for (const [i, w] of who) for (const [k, share] of [["untrained", 1 - s.trained.share[i]], ["trained", s.trained.share[i]]]) {
-    no.push(w * share * (1 - s[k].able[i]));
-    yes.push([w * share * s[k].able[i], log(s[k].median[i], s[k].sigma)]);
+  for (const [i, w] of who) for (const [k, share] of s.able ? [[s, 1]] : [[s.untrained, 1 - s.trained.share[i]], [s.trained, s.trained.share[i]]]) {
+    no.push(w * share * (1 - k.able[i]));
+    yes.push([w * share * k.able[i], log(k.median[i], k.sigma)]);
   }
   const can = yes.reduce((a, p) => a + p[0], 0), cannot = no.reduce((a, b) => a + b, 0);
   return { yes, unable: cannot / (can + cannot) };
@@ -97,17 +99,19 @@ function table(t, s, who, everyone) {
   };
 }
 
-// group(params, testId, sex, { lo, hi, kg, factor }) -> { z(x) } for a measured score or { below(k), above(k) } for whole reps:
+// group(params, testId, sex, { lo, hi, kg, factor, among }) -> { z(x) } for a measured score or { below(k), above(k) } for whole reps:
 // the shares strictly under k and strictly over k.
 export function group(P, id, sex, o) {
-  const t = P.tests[id], s = t[sex], who = bands(P.population[sex], t.ages, o.lo, o.hi), f = o.factor || 1;
-  if (t.model === "table") { const z = table(t, s, who, bands(P.population[sex], t.ages, 18, 200)); return { z: (x) => z(x / f) }; }
+  const t = P.tests[id], s = o.among && t.crowd ? t.crowd[sex] : t[sex], f = o.factor || 1;
+  const only = (b) => o.among && s.share ? b.map(([i, w]) => [i, w * s.share[i]]).filter((p) => p[1] > 0) : b;
+  const who = only(bands(P.population[sex], t.ages, o.lo, o.hi));
+  if (t.model === "table") { const z = table(t, s, who, only(bands(P.population[sex], t.ages, 18, 200))); return { z: (x) => z(x / f) }; }
   if (t.model === "reps") {
     const { yes, unable } = able(s, who), m = mix(yes);      // someone who can do one but whose spread says 0.4 still did one
     return { unable, above: (k) => k < 0 ? 1 : (1 - unable) * (k === 0 ? 1 : m.above(k + 0.5)), below: (k) => k <= 0 ? 0 : unable + (1 - unable) * (k === 1 ? 0 : m.below(k - 0.5)) };
   }
   let m;
   if (t.model === "hold") { const { yes, unable } = able(s, who), n = yes.reduce((a, p) => a + p[0], 0); m = mix([...yes, [n * unable / (1 - unable), log(4, 0.7)]]); }
-  else m = lift(t, s, who, o.kg);
+  else m = lift(t, s, who, o.kg, !!o.among);
   return { z: (x) => { const lo = m.below(x); return lo < 0.5 ? E.ndtriExp(Math.log(lo)) : -E.ndtriExp(Math.log(m.above(x))); } };
 }

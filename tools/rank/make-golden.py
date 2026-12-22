@@ -41,28 +41,31 @@ def people(sex, starts, lo, hi):
     return out
 
 
-def lift(s, w, x, kg):
+def lift(s, w, x, kg, lifters_only=False):
     size = (kg / s["bodyweight"]) ** 0.6 if kg else 1
     narrow = (lambda c: math.sqrt(c * c - 0.0144)) if kg else (lambda c: c)
     def sqrt_normal(who, i):
         median = who["median"] * who["age"][i] * size
         return phi((math.sqrt(x) - math.sqrt(median)) / (0.5 * narrow(who["spread"]) * math.sqrt(median)))
-    total = 0
+    total = people = 0
     for i, n in enumerate(w):
         t, a = s["trained"]["share"][i], s["advanced"]["share"][i]
+        if lifters_only: n, t, a = n * (t + a), t / (t + a), a / (t + a)
+        people += n
         base = s["untrained"]["median"] * s["untrained"]["age"][i] * size
         cannot = phi(math.log(x / (0.2 * base)) / 0.5)
         strong = phi(math.log(x / (s["advanced"]["median"] * s["trained"]["age"][i] * size)) / narrow(s["advanced"]["spread"]))
         total += n * ((1 - t - a) * (s["unable"][i] * cannot + (1 - s["unable"][i]) * sqrt_normal(s["untrained"], i)) + t * sqrt_normal(s["trained"], i) + a * strong)
-    return total / sum(w)
+    return total / people
 
 
 def doers(s, w, x):
     """(share who can't do one, share who can and score under x)"""
     no = yes = 0
     for i, n in enumerate(w):
-        t = s["trained"]["share"][i]
-        for who, share in ((s["untrained"], 1 - t), (s["trained"], t)):
+        t = s["trained"]["share"][i] if "trained" in s else 1
+        for who, share in ((s.get("untrained"), 1 - t), (s.get("trained", s), t)):
+            if not share: continue
             no += n * share * (1 - who["able"][i])
             yes += n * share * who["able"][i] * (phi(math.log(x / who["median"][i]) / who["sigma"]) if x > 0 else 0)
     return no / sum(w), yes / sum(w)
@@ -107,10 +110,10 @@ def table(t, s, w, everyone, x):
     return share(w, lo)
 
 
-def shares(name, t, sex, w, everyone, x, kg):
+def shares(t, sex, w, everyone, x, kg, crowd):
     """(share with a smaller number than x, share with the same number)"""
     s = t[sex]
-    if t["model"] == "lift": return lift(s, w, x, kg), 0
+    if t["model"] == "lift": return lift(s, w, x, kg, bool(crowd)), 0
     if t["model"] == "hold":
         no, yes = doers(s, w, x)
         return no * phi(math.log(x / 4) / 0.7) + yes, 0
@@ -123,20 +126,26 @@ def shares(name, t, sex, w, everyone, x, kg):
     return low, (table(t, s, w, everyone, x + step) - low if step else 0)
 
 
+# The people who lift or run, ranked among themselves: only their own ages count, each by how many of them there are.
+CROWDS = {**dict.fromkeys(["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "ffmi"], "lifters"), **dict.fromkeys(["one_mile", "run_5k", "run_10k"], "runners"), "marathon": "marathoners"}
+
 groups = {}
-for name, t in P["tests"].items():
-    for variant, factor in t.get("variants", {"": 1}).items():
+for name, world in P["tests"].items():
+    for crowd in ("", CROWDS[name]) if name in CROWDS else ("",):
+      t = {**world, **world["crowd"]} if crowd and "crowd" in world else world
+      for variant, factor in t.get("variants", {"": 1}).items():
         for sex in ("male", "female"):
-            everyone = people(sex, t["ages"], 18, None)
+            only = lambda w: [n * s for n, s in zip(w, t[sex]["share"])] if crowd and "share" in t[sex] else w
+            everyone = only(people(sex, t["ages"], 18, None))
             limits = CLASSES[sex]
             asks = [(f"{lo}plus" if hi is None else f"{lo}-{hi}", lo, hi, None) for lo, hi in AGES]
             if t["model"] == "lift":
                 mids = [limits[0] * 0.92] + [(a + b) / 2 for a, b in zip(limits, limits[1:])] + [limits[-1] * 1.12]
                 asks += [(n, 18, None, kg) for n, kg in zip([f"to{c}" for c in limits] + [f"over{limits[-1]}"], mids)]
             for tag, lo, hi, kg in asks:
-                w = people(sex, t["ages"], lo, hi)
-                rows = [[x * factor, *shares(name, t, sex, w, everyone, x, kg)] for x in SCORES[name]]
-                groups[".".join([name + ("_" + variant if variant else ""), sex, tag])] = rows
+                w = only(people(sex, t["ages"], lo, hi))
+                rows = [[x * factor, *shares(t, sex, w, everyone, x, kg, crowd)] for x in SCORES[name]]
+                groups[".".join([name + ("_" + variant if variant else ""), *([crowd] if crowd else []), sex, tag])] = rows
 
 old = json.loads(OUT.read_text("utf8"))      # checks of the normal distribution and of number formats, from SciPy and Python; nothing here changes them
 OUT.write_text(json.dumps({"ndtr": old["ndtr"], "ndtri_exp": old["ndtri_exp"], "format": old["format"], "groups": groups}, separators=(",", ":")), "utf8")
