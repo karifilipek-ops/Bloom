@@ -10,15 +10,15 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // compare: which narrower groups the data has ("age", "class"). toward: which way the first What If goes.
+  // needAge: the group can't be picked without an age. toward: which way the first What If goes.
   var TESTS = [
-    { id: "bench_press", cat: "strength", name: "Bench Press", icon: "/assets/icons/1rm.svg", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
+    { id: "bench_press", cat: "strength", name: "Bench Press", icon: "/assets/icons/1rm.svg", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
-    { id: "squat", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
+    { id: "squat", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
-    { id: "deadlift", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
+    { id: "deadlift", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145] },
-    { id: "overhead_press", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift", compare: ["class"], all: "All lifters",
+    { id: "overhead_press", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift",
       hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5] },
     { id: "push_ups", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25] },
@@ -26,36 +26,36 @@
       hint: "Use the most strict pull-ups you can do in one set. Zero counts.", ask: "What if I did", eg: [6, 6] },
     { id: "plank", cat: "strength", name: "Plank", icon: "plank", kind: "time", hours: false, step: 5, cta: "Enter my time",
       hint: "Use your longest forearm plank before your hips drop.", ask: "What if I held", label: "Longest plank", noun: "plank time" },
-    { id: "grip_strength", cat: "strength", name: "Grip Strength", icon: "grip-strength", kind: "weight", steps: { imperial: 2, metric: 1 }, cta: "Enter my grip", compare: ["age"],
+    { id: "grip_strength", cat: "strength", name: "Grip Strength", icon: "grip-strength", kind: "weight", steps: { imperial: 2, metric: 1 }, cta: "Enter my grip",
       hint: "Use a grip tester (dynamometer) reading from one or both hands.", ask: "What if I squeezed", label: "Grip strength", noun: "grip", eg: [180, 82],
       variant: { name: "How was it measured?", options: [["both", "Both hands added"], ["one", "Best one hand"]] } },
 
     { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "/assets/icons/vo2.svg", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
       hint: "Use a lab or fitness-test result. Watch numbers don\u2019t compare.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42],
       variant: { name: "How was it measured?", options: [["step", "Step test"], ["treadmill", "Treadmill estimate"], ["lab", "Lab test"]] } },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", compare: ["age"], than: "Higher", smaller: "Lower", toward: -1,
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", toward: -1,
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
     { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster",
       hint: "Use your best measured mile, run flat out.", ask: "What if I ran", label: "Mile time", noun: "mile time",
       variant: { name: "Did you run it all?", options: [["ran", "Ran it all"], ["mixed", "Walked some"]] } },
-    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
+    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster",
       hint: "Use your official net time from a road 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
+    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster",
       hint: "Use your official net time from a road 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
+    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster",
       hint: "Use your official net time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", compare: ["age"], than: "Taller",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "Muscle Score", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Get my score", compare: ["age"], than: "Higher",
-      hint: "How jacked you are for your height. The science name is FFMI.", ask: "What if my score was", label: "FFMI", noun: "muscle score (FFMI)", eg: [20, 20],
+    { id: "ffmi", cat: "body", name: "How Jacked Are You?", called: "FFMI", short: "How Jacked", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find out", than: "More jacked",
+      hint: "How much muscle you carry for your height. The science name is FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)", eg: [20, 20],
       variant: { name: "What do you have?", options: [["work", "Lean mass"], ["known", "My FFMI"]] } },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", compare: ["age"], than: "Larger",
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
-    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", compare: ["age"], than: "Larger", toward: -1,
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", toward: -1,
       hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] }
   ];
-  TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; if (!t.compare) t.compare = []; });
+  TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
   var BY_ID = {};
   TESTS.forEach(function (t) { BY_ID[t.id] = t; });
   var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
@@ -80,46 +80,32 @@
 
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
 
-  // The one group a visitor is compared with. a: { sex: "m"|"f", compare: "all"|"age"|"class", age, bodyweightKg, variant }.
-  // Returns a Reference, or throws a Problem naming the field to fix.
-  function pickGroup(test, refs, a) {
-    var sex = a.sex === "m" ? "male" : a.sex === "f" ? "female" : null;
-    if (!sex) throw new Problem("sex", "Choose male or female.");
+  // Every group of one sex that a test can use: `all` (the widest), and the narrower ones by age and by weight class.
+  function groups(test, refs, a) {
     var cohorts = COHORTS[test.id][a.variant || ""] || COHORTS[test.id][test.variant ? test.variant.options[0][0] : ""];
-    var compare = test.needAge ? "age" : test.compare.indexOf(a.compare) >= 0 ? a.compare : "all";
     var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) {
       var g = r.d.group;
-      return cohorts.indexOf(r.d.cohort_id) >= 0 && g.sex === sex && (test.id !== "one_mile" || g.mode === (a.variant === "mixed" ? "ran_or_walked" : "ran"));
+      return cohorts.indexOf(r.d.cohort_id) >= 0 && g.sex === (a.sex === "m" ? "male" : "female") && (test.id !== "one_mile" || g.mode === (a.variant === "mixed" ? "ran_or_walked" : "ran"));
     });
     function width(r) { return (r.d.group.age_max === null ? 200 : r.d.group.age_max) - (r.d.group.age_min || 0); }
+    function top(r) { var c = r.d.group.bodyweight_class; return parseFloat(c.replace(/[^\d.]/g, "")) + (c.charAt(0) === ">" ? 0.5 : 0); }
     // widest group first: the package's own default (18+, or 18-59 for the DXA scans), then the age bands
     var open = list.filter(function (r) { return !r.d.group.bodyweight_class; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min || width(y) - width(x); });
-    var out;
-    if (compare === "class") {
-      if (!(a.bodyweightKg > 0)) throw new Problem("bodyweight", "Enter your body weight to find your weight class.");
-      var cls = E.bodyweightClass(sex, a.bodyweightKg);
-      out = list.filter(function (r) { return r.d.group.bodyweight_class === cls; })[0];
-      if (!out) throw new Problem("bodyweight", "There\u2019s no data for that weight class.");
-    } else if (compare === "age") {
-      if (!(a.age >= 0)) throw new Problem("age", "Enter your age.");
-      var bandsOnly = test.id === "vo2_max" && a.variant !== "treadmill";   // these two tables have no all-ages group
-      var narrow = bandsOnly ? open : open.slice(1);
-      out = narrow.filter(function (r) { var g = r.d.group; return a.age >= g.age_min && (g.age_max === null || a.age <= g.age_max); })
-        .sort(function (x, y) { return width(x) - width(y); })[0];
-      if (!out) {
-        var lo = Math.min.apply(null, narrow.map(function (r) { return r.d.group.age_min; }));
-        var hi = Math.max.apply(null, narrow.map(function (r) { return r.d.group.age_max === null ? 999 : r.d.group.age_max; }));
-        throw new Problem("age", "This comparison covers " + (sex === "male" ? "men" : "women") + " " + (hi === 999 ? lo + " and over" : lo + " to " + hi) + "." +
-          (test.needAge ? "" : " Choose \u201c" + (allLabel(test, open[0]).toLowerCase()) + "\u201d instead."));
-      }
-    } else out = open[0];
-    if (!out || HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" || sex === "male" ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
-    return out;
+    var bandsOnly = test.id === "vo2_max" && a.variant !== "treadmill";   // these two tables have no all-ages group
+    return { all: open[0], age: bandsOnly ? open : open.slice(1), weight: list.filter(function (r) { return r.d.group.bodyweight_class; }).sort(function (x, y) { return top(x) - top(y); }) };
   }
-  function allLabel(test, ref) {   // the button for the widest group
-    if (test.all) return test.all;
-    var g = ref && ref.d.group;
-    return g && g.age_max !== null ? "Ages " + g.age_min + "\u2013" + g.age_max : "All adults";
+  // The one group a visitor is ranked in: everyone of their sex, or their age band where the test can't do without it.
+  // a: { sex: "m"|"f", age, variant }. Returns a Reference, or throws a Problem naming the field to fix.
+  function pickGroup(test, refs, a) {
+    if (a.sex !== "m" && a.sex !== "f") throw new Problem("sex", "Choose male or female.");
+    var men = a.sex === "m", g = groups(test, refs, a), out = g.all;
+    if (test.needAge) {
+      if (!(a.age >= 0)) throw new Problem("age", "Enter your age.");
+      out = g.age.filter(function (r) { var d = r.d.group; return a.age >= d.age_min && (d.age_max === null || a.age <= d.age_max); })[0];
+      if (!out) throw new Problem("age", "This comparison covers " + (men ? "men" : "women") + " " + g.age[0].d.group.age_min + " to " + g.age[g.age.length - 1].d.group.age_max + ".");
+    }
+    if (!out || HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" || men ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
+    return out;
   }
 
   // ---------- units ----------
@@ -266,22 +252,19 @@
   // Never "100th": nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
-  // Who they are, as people: "male powerlifters", "U.S. women your age", "men in this race". A picture that gets shared is
-  // read by someone else, so there it says which age or class ("30-39") instead of "your age". Short enough for one line.
-  var PEOPLE = {   // cohort -> [men, women, what follows "your age"]
+  // Who they are, as people: "male powerlifters", "Canadian women your age", "men in this race". A picture that gets
+  // shared is read by someone else, so there it says which age ("30-39") instead of "your age". Short enough for one line.
+  var PEOPLE = {   // cohort -> [men, women, what follows]
     oplusa: ["male powerlifters", "female powerlifters"], fv_ohp: ["male lifters", "female lifters"],
     firefighter_pushups: ["male firefighters"], college_pushups: ["", "college women"], cnssch19_pullups: ["male students in China"], lerecruit_pullups: ["", "female police recruits"],
     strand_plank: ["college men", "college women"], oru_mile: ["college men", "college women"], chms5_vo2: ["Canadian men", "Canadian women"], friend15_vo2: ["lab-tested men", "lab-tested women"],
     cb17_5k: ["men", "women", " in this race"], mcmtt_10k: ["men", "women", " in this race"], nyc19_marathon: ["men", "women", " in this race"], nhanes: ["U.S. men", "U.S. women"]
   };
-  function people(test, ref, shared) {
-    var g = ref.d.group, id = ref.d.cohort_id, w = PEOPLE[id] || (/^oplusa_/.test(id) ? PEOPLE.oplusa : PEOPLE.nhanes);
-    var band = (test.needAge || test.compare.indexOf("age") >= 0) && (g.age_min > 18 || (g.age_max !== null && g.age_max - g.age_min < 40));
-    var who = w[g.sex === "male" ? 0 : 1], last = w[2] || "";
-    if (g.bodyweight_class) return shared ? weightClass(g.bodyweight_class).replace(" class", "") + " " + who : who.replace("power", "") + " your size";
-    if (band && !shared) return last ? (g.sex === "male" ? "male" : "female") + " racers your age" : who.replace("power", "") + " your age";      // the line above the card has the full name
-    return who + (band ? " " + ages(g) : "") + last;
+  function crowd(ref) {            // everyone of that sex in the source, whatever the band
+    var id = ref.d.cohort_id, w = PEOPLE[id] || (/^oplusa_/.test(id) ? PEOPLE.oplusa : PEOPLE.nhanes);
+    return w[ref.d.group.sex === "male" ? 0 : 1] + (w[2] || "");
   }
+  function people(test, ref, shared) { return crowd(ref) + (!test.needAge ? "" : shared ? " " + ages(ref.d.group) : " your age"); }
   // The line under the chart: "Better than 65% of male powerlifters". `alone` leaves the people out, for the What If.
   function phrase(test, r, ref, shared, alone) {
     var n = whole(r.percentile), of = alone ? "%" : "% of " + people(test, ref, shared);
@@ -298,9 +281,28 @@
     return [/^tied/.test(words) ? "You\u2019d " + (same ? "still " : "") + "be tied with " : "That\u2019s " + (same ? "still " : "") + (/est $/.test(words) && !/than/.test(words) ? "the " : "") + words, p.slice(k)];
   }
 
+  // ---------- the same score against each age band and weight class ----------
+  // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text, mine, estimated }.
+  // Every row counts the same way round as the main result, so the numbers in a list can be compared.
+  function stack(test, refs, a, ref, score, unit) {
+    var g = groups(test, refs, a), flip = !!test.smaller && rank(ref, score, unit).percentile < 50, out = {};
+    var word = flip ? test.smaller : test.than || "Better";
+    ["age", "weight"].forEach(function (by) {
+      out[by] = { head: word + " than this % of " + crowd(ref), rows: g[by].map(function (r, i) {
+        var got = rank(r, score, unit), p = flip ? 100 * got.betterShare : got.percentile;
+        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%", mine: r.id === ref.id, estimated: got.estimated };
+      }) };
+    });
+    return out;
+  }
+  // "146\u2013163 lb": the class limits (59 kg, 66 kg...) as the body weights they cover
+  function weights(list, i, unit) {
+    function edge(r) { return Math.round(E.convert(parseFloat(r.d.group.bodyweight_class.replace(/[^\d.]/g, "")), "kg", unit)); }
+    return (i === 0 ? "Up to " + edge(list[0]) : i === list.length - 1 ? edge(list[i]) + "+" : edge(list[i - 1]) + "\u2013" + edge(list[i])) + " " + unit;
+  }
+
   // ---------- who the group is, in one line, and where the numbers come from ----------
   function ages(g) { return g.age_max === null ? g.age_min + "+" : g.age_min + "\u2013" + g.age_max; }
-  function weightClass(c) { return c.charAt(0) === ">" ? c.slice(1).replace(" kg", "+ kg class") : c.replace("<=", "") + " class"; }
   var GROUPS = {   // cohort -> [men, women, last part]
     oplusa_bench_press: ["Male powerlifters", "Female powerlifters", "U.S. meets"],
     fv_ohp: ["Men", "Women", "gym lifts logged online"],
@@ -316,10 +318,8 @@
   function groupLine(ref) {
     var g = ref.d.group, w = GROUPS[ref.d.cohort_id] || GROUPS.nhanes, parts = [w[g.sex === "male" ? 0 : 1]];
     if (g.age_min !== null) parts.push(ages(g));
-    if (g.bodyweight_class) parts.push(weightClass(g.bodyweight_class));
-    if (ref.d.cohort_id === "fv_ohp" && g.bodyweight_class) parts.push("logged online");      // or it reads as men in general
-    else if (g.mode === "ran_or_walked") parts.push("ran or walked");
-    else if (w[2] && !g.bodyweight_class) parts.push(w[2]);
+    if (g.mode === "ran_or_walked") parts.push("ran or walked");
+    else if (w[2]) parts.push(w[2]);
     return parts.join(" \u00b7 ");
   }
   var SOURCES = {
@@ -365,7 +365,7 @@
 
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, HELD: HELD, COHORTS: COHORTS, Problem: Problem,
-    pickGroup: pickGroup, allLabel: allLabel, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
+    groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
     ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, phrase: phrase, caption: caption, whatIf: whatIf,

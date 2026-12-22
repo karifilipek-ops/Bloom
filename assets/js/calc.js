@@ -194,7 +194,7 @@ window.Bloom = (function () {
     function bump(dir) {
       var step = parseFloat(metric() ? st.dataset.stepKg : st.dataset.stepLb) || 1, v = parseFloat(input.value);
       if (!isFinite(v)) v = parseFloat(metric() ? input.dataset.egKg : input.dataset.egLb) || 0;
-      else v = Math.max(0, v + dir * step);
+      else v = Math.min(+st.dataset.max || Infinity, Math.max(+st.dataset.min || 0, v + dir * step));      // data-min and data-max are optional
       input.value = String(Math.round(v * 100) / 100);
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));

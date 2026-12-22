@@ -40,10 +40,33 @@ html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height:
   html body.clean.rank main .rk-tests .seg.multi button { font-size: 18.5px; }
 }
 
+/* ---------- the later steps: the test's name is a dropdown, so another test is one tap away ---------- */
+body.rank .rk-switch { position: relative; display: block; width: min(100%, 340px); margin: 0 auto; }
+html body.clean.rank main #rk-pick {
+  display: block; width: 100%; min-height: 54px; margin: 0; padding: 3px 44px 0; border: 1px solid #c1c5e3; border-radius: 13px; background: #fff; box-shadow: 0 4px 0 var(--tab-lip); color: var(--text); cursor: pointer;
+  font-family: var(--f-type); font-size: 31px; line-height: 1.1; letter-spacing: .02em; text-align: center; text-align-last: center; text-shadow: var(--px-drop); text-overflow: ellipsis;
+}
+html body.clean.rank main #rk-pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tab-lip); }
+body.rank #rk-pick option { font-size: 20px; text-shadow: none; }
+body.rank .rk-switch::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--ink-soft); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none; }
+html body.clean.rank:not([data-view="picker"]) .hero.sm { padding-inline: 0; }
+html body.clean.rank:not([data-view="picker"]) main .lede.rk-sub { margin-top: 15px; }
+@media (max-width: 359px) { html body.clean.rank main #rk-pick { font-size: 26px; padding-inline: 34px; } }
+
 /* ---------- 2. the entry step ---------- */
 html body.clean.rank main .seg.seg-tab[data-name="units"] button { text-transform: none; }
-html body.clean.rank main #rk-entry .rk-reps.seg.chips { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-html body.clean.rank main #rk-entry .rk-reps.seg.chips button { min-height: 48px; }
+/* height: the site's - value + stepper (day.css), showing 5'9" or 175 cm, as on the Fiber Calculator. Not .st-b, because
+   calc.js would treat the middle as a number input. */
+html body.clean.rank main .rk-hstep .rk-hb {
+  flex: none; width: 48px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #e3e0f4; color: var(--text); box-shadow: none;
+  font-family: var(--f-type); font-size: var(--t-step); letter-spacing: 0; line-height: 1; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+html body.clean.rank main .rk-hstep .rk-hb:hover { background: #d9d5f2; }
+html body.clean.rank main .rk-hstep .rk-hb:active { background: #cdc7ee; transform: translateY(1px); }
+html body.clean.rank main .rk-hval {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; outline: 0; cursor: default; white-space: nowrap; -webkit-user-select: none; user-select: none;
+  color: var(--text); font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num);
+}
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }
 html body.clean.rank main .rk-time input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 14px; border: 1px solid #c9cad2; border-radius: 12px; background: #fff; box-shadow: none; color: var(--text); font-family: var(--f-type); font-size: 24px; }
@@ -53,7 +76,7 @@ body.rank .rk-nw { white-space: nowrap; }
 html body.clean.rank main .rk-nounit input { padding-left: 14px; padding-right: 14px; }
 html body.clean.rank main #rk-entry .rk-how { grid-column: 1 / -1; max-width: 520px; margin: -10px auto 0; text-align: center; font-family: var(--f-type); font-size: 18px; line-height: 22px; letter-spacing: .02em; color: var(--ink-soft); text-wrap: balance; }
 html body.clean.rank main #rk-entry .field-invalid .seg:not(.seg-tab) button[aria-pressed="false"] { border: 2px solid var(--err); background: #fff8f9; }
-@media (max-width: 560px) { html body.clean.rank main #rk-entry .seg.rk-stack { display: grid; grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { html body.clean.rank main #rk-entry .seg.rk-tall { display: grid; grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 3. the result ---------- */
 html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; width: 100%; min-width: 0; max-width: 600px; margin-inline: auto; }      /* on a wide screen the result keeps the design's proportions */
@@ -61,7 +84,7 @@ html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; widt
 html body.rank[data-view="results"] .site-header { padding-top: max(18px, env(safe-area-inset-top)); }
 html body.rank[data-view="results"] .site-header .nav { margin-top: 11px; }
 html body.clean.rank[data-view="results"] .hero.sm { padding-top: 16px; }
-html body.clean.rank[data-view="results"] main .lede.rk-sub { margin: -1px auto 16px; max-width: none; font-size: 18.5px; letter-spacing: .027em; }
+html body.clean.rank[data-view="results"] main .lede.rk-sub { margin: 14px auto 14px; max-width: none; font-size: 18.5px; letter-spacing: .027em; }
 html body.clean.rank main .calc .results.calc-sec { background: none; border: 0; border-radius: 0; padding: 0; }
 html body.clean.rank .lede.rk-sub { text-wrap: balance; }
 
@@ -163,6 +186,28 @@ html body.clean.rank main .rk-est { margin: 0 3px; color: var(--ink-soft); font-
 html body.clean.rank main .rk-change { margin: 4px 0 0; text-align: center; }
 body.rank .rk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* the same score by age and by body weight, underneath it all */
+html body.clean.rank main .rk-stack { margin: 14px 0 0; padding: 17px 16px 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; }
+html body.clean.rank main .rk-stack h2 { margin: 0 0 13px; font-family: var(--f-type); font-size: var(--t-section-h); font-weight: 400; letter-spacing: var(--tr-section-h); line-height: 1; text-align: left; text-transform: uppercase; text-shadow: var(--px-drop); }
+html body.clean.rank main .rk-stack .rk-tabs { margin: 0 0 13px; }
+body.rank .rk-tab[aria-pressed="true"] { background: var(--tab); color: var(--text); box-shadow: 0 3px 0 var(--tab-lip); }
+html body.clean.rank main .rk-stack p { margin: 0; color: var(--ink-soft); font-family: var(--f-type); font-size: 18px; line-height: 21px; letter-spacing: .02em; text-align: left; }
+html body.clean.rank main .rk-stack .rk-stack-n { margin-top: 6px; font-size: 17px; }
+@media (max-width: 359px) {      /* the smallest phones: the title and its line each stay on one row */
+  html body.clean.rank main .rk-stack h2 { font-size: 20px; letter-spacing: 0; }
+  html body.clean.rank main .rk-stack h2.rk-long { font-size: 17.5px; }
+  html body.clean.rank main .rk-stack p { font-size: 15px; letter-spacing: 0; }
+}
+body.rank .rk-rows { margin: 7px 0 0; padding: 0; list-style: none; }
+body.rank .rk-rows li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 48px; align-items: center; gap: 12px; margin: 0; padding: 0; min-height: 34px; color: var(--text); font-family: var(--f-type); font-size: 20px; line-height: 1; letter-spacing: .01em; }
+body.rank .rk-rows li + li { border-top: 1px solid var(--tile-edge); }
+body.rank .rk-rows.rk-wide li { grid-template-columns: 104px minmax(0, 1fr) 48px; }
+body.rank .rk-rl { white-space: nowrap; }
+body.rank .rk-rows b { font-weight: 400; text-align: right; white-space: nowrap; }
+body.rank .rk-bar { height: 10px; border-radius: 5px; background: var(--tabs); overflow: hidden; }
+body.rank .rk-bar i { display: block; height: 100%; min-width: 3px; border-radius: 5px; background: var(--accent); }
+body.rank .rk-rows .rk-mine { margin-inline: -8px; padding-inline: 8px; border-radius: 8px; background: var(--lav-soft); }
+
 /* ---------- Data & method, and the share fallback ---------- */
 body.rank .rk-sheet { box-sizing: border-box; width: min(560px, calc(100vw - 24px)); max-width: none; max-height: min(86vh, 860px); margin: auto; padding: 0; border: 1px solid var(--panel-edge); border-radius: 16px; background: var(--panel); color: var(--text); box-shadow: 0 5px 0 var(--panel-lip); overflow: hidden; }
 body.rank .rk-sheet::backdrop { background: rgba(29, 27, 46, .55); }
@@ -184,7 +229,7 @@ body.rank .rk-shot { display: block; width: 100%; max-width: 360px; height: auto
 html body.clean.rank .rk-dl { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 0 auto; max-width: 360px; font-size: 24px; text-decoration: none; box-shadow: 0 5px 0 var(--accent-lip); }
 
 /* keyboard focus: a clear ring on everything you can press here */
-html body.clean.rank :is(.rk-tab, .seg button, .btn, .rk-actions button, .rk-link, .rk-x, .rk-source a):focus-visible { outline: 3px solid #7866d9; outline-offset: 2px; }
+html body.clean.rank :is(.rk-tab, .rk-hb, #rk-pick, .seg button, .btn, .rk-actions button, .rk-link, .rk-x, .rk-source a):focus-visible { outline: 3px solid #7866d9; outline-offset: 2px; }
 html body.clean.rank .rk-card :is(.rk-b, #rk-score):focus-visible { outline: 3px solid var(--rk-what); outline-offset: 2px; }
 body.rank #rk-title:focus { outline: 0; }              /* focus moves here on each step for screen readers; it isn't a control */
 
@@ -194,7 +239,7 @@ body.rank #rk-title:focus { outline: 0; }              /* focus moves here on ea
   @keyframes rk-step { from { opacity: 0; transform: translateY(8px); } }
 }
 
-/* Windows High Contrast drops backgrounds and shadows, which is how a chosen tab, unit or rep count is shown */
+/* Windows High Contrast drops backgrounds and shadows, which is how a chosen tab or unit is shown */
 @media (forced-colors: active) {
-  body.rank .rk-tab[aria-selected="true"], html body.clean.rank main :is(.seg.chips, .seg.seg-tab, .seg.multi) button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  body.rank .rk-tab[aria-selected="true"], html body.clean.rank main :is(.seg.seg-tab, .seg.multi, .rk-tabs) button[aria-pressed="true"], body.rank .rk-bar i { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

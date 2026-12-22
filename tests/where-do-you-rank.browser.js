@@ -43,11 +43,12 @@ async function open(opt) {
     if (page.url() !== URL_) await page.goto(URL_);
     await page.click("#rk-tab-" + await page.evaluate((x) => RankTests.BY_ID[x].cat, id));
     await page.click(`[data-test=${id}]`); await page.click("#rk-go");
-    await page.waitForFunction(() => !document.getElementById("rk-how").hidden);
+    await page.waitForFunction((x) => document.getElementById("rk-how").dataset.test === x, id);
   };
   t.bench = async (v) => { await t.start("bench_press"); await page.fill("#value", String(v || 315)); await page.click("#sex [data-value=m]"); await page.click("#rk-submit"); await t.results(); };
   return t;
 }
+const tall = async (p, want) => { for (let i = 0; i < 90; i++) { const [a, b] = [await p.textContent("#height"), want].map((x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0)); if (a === b) return; await p.click(`.rk-hb[data-dir="${a < b ? 1 : -1}"]`); } };      // 5'10"
 const pick = (g, v) => `#rk-entry .seg[data-name=${g}] [data-value="${v}"]`;
 
 const CASES = {
@@ -68,12 +69,11 @@ const CASES = {
   },
   async "back restores the category and test; shared details stay"() {
     const t = await open(), p = t.page;
-    await t.start("run_5k"); await p.fill("#t-m", "26"); await p.click("#sex [data-value=f]"); await p.click(pick("compare", "age")); await p.fill("#age", "34"); await p.click("#rk-submit"); await t.results();
-    ok(/34|3\d/.test(await t.text("#rk-sub")), "age band in the group line");
+    await t.start("run_5k"); await p.fill("#t-m", "26"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");
     eq(await p.getAttribute("#rk-tab-cardio", "aria-selected"), "true", "still on Cardio"); eq(await p.getAttribute("[data-test=run_5k]", "aria-pressed"), "true", "5K still picked");
     await p.click("[data-test=run_10k]"); await p.click("#rk-go");
-    eq(await p.getAttribute("#sex [data-value=f]", "aria-pressed"), "true", "sex carried over"); eq(await p.inputValue("#age"), "34", "age carried over");
+    eq(await p.getAttribute("#sex [data-value=f]", "aria-pressed"), "true", "sex carried over");
     await p.goBack(); eq(await t.view(), "picker", "browser Back works");
     await p.click("[data-test=run_5k]"); await p.click("#rk-go"); eq(await p.inputValue("#t-m"), "26", "each test keeps its own result");
     await t.done("back");
@@ -98,17 +98,17 @@ const CASES = {
   },
   async "entry: lifts, sets, units and mistakes"() {
     const t = await open(), p = t.page; await t.start("bench_press");
-    await p.click("#rk-submit"); ok(/Enter the weight/.test(await t.error()), "empty: " + await t.error()); eq(await t.view(), "entry", "stays on the form");
-    await p.fill("#value", "315"); await p.click("#rk-submit"); ok(/male or female/i.test(await t.error()), "sex needed");
-    await p.click("#sex [data-value=m]"); await p.fill("#value", "0"); await p.click("#rk-submit"); ok(/Enter the weight/.test(await t.error()), "zero lb: " + await t.error());
+    await p.click("#rk-submit"); ok(/male or female/i.test(await t.error()), "sex needed"); eq(await t.view(), "entry", "stays on the form");
+    await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); ok(/Enter the weight/.test(await t.error()), "empty: " + await t.error());
+    await p.fill("#value", "0"); await p.click("#rk-submit"); ok(/Enter the weight/.test(await t.error()), "zero lb: " + await t.error());
     await p.fill("#value", "9999"); await p.click("#rk-submit"); ok(/from \d/.test(await t.error()), "9999 lb");
     await p.fill("#value", "315"); await p.click(pick("units", "metric")); eq(await p.inputValue("#value"), "142.9", "lb to kg"); await p.click(pick("units", "imperial")); eq(await p.inputValue("#value"), "315", "and back unchanged");
-    eq(await p.getAttribute(pick("reps", "1"), "aria-pressed"), "true", "one rep to start"); eq(await p.locator(".rk-reps button").count(), 12, "1 to 12 reps");
-    await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "253", "225 x 5, as the 1-Rep Max calculator says it"); eq(await t.text("#rk-unit") + " " + await t.text("#rk-score-u"), "Est 1RM lb", "marked as estimated");
+    eq(await p.inputValue("#reps"), "1", "one rep to start"); await p.click('[aria-label="Fewer reps"]'); eq(await p.inputValue("#reps"), "1", "never below one"); for (let i = 0; i < 13; i++) await p.click('[aria-label="More reps"]'); eq(await p.inputValue("#reps"), "12", "or above twelve"); ok(/close to failure/.test(await t.text("#rk-how")), "a set gets its own advice");
+    for (const [v, want] of [["15", /1 to 12/], ["0", /1 to 12/], ["", /how many reps/], ["2.5", /whole reps/]]) { await p.fill("#reps", v); await p.click("#rk-submit"); ok(want.test(await t.error()), JSON.stringify(v) + " reps: " + await t.error()); }
+    await p.fill("#value", "225"); await p.fill("#reps", "5"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "253", "225 x 5, as the 1-Rep Max calculator says it"); eq(await t.text("#rk-unit") + " " + await t.text("#rk-score-u"), "Est 1RM lb", "marked as estimated");
     await p.click("#rk-change"); await p.click(pick("units", "metric")); await p.fill("#value", "100"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score") + await t.text("#rk-score-u"), "113kg", "100 kg x 5"); await p.click("#rk-change"); await p.click(pick("units", "imperial"));
-    await p.click(pick("reps", "1")); await p.fill("#value", "315"); await p.click(pick("compare", "class")); await p.click("#rk-submit"); ok(/body weight/.test(await t.error()), "class needs body weight");
-    await p.fill("#bodyweight", "203"); await p.click("#rk-submit"); await t.results(); ok(/93 kg class/.test(await t.text("#rk-sub")), "weight class");
-    await p.click("#rk-change"); await p.click(pick("compare", "age")); await p.fill("#age", "16"); await p.click("#rk-submit"); ok(/18 and over/.test(await t.error()), "adults only");
+    await p.fill("#reps", "1"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.click(".rk-back"); await p.waitForTimeout(600);
+    await t.start("vo2_max"); await p.fill("#value", "45"); await p.fill("#age", "16"); await p.click("#rk-submit"); ok(/18 and over/.test(await t.error()), "adults only");
     await t.done("entry");
   },
   async "entry: reps, times, height, pulse, FFMI"() {
@@ -119,8 +119,8 @@ const CASES = {
     await t.start("pull_ups"); await p.fill("#value", "5"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); ok(/isn\u2019t a trustworthy/.test(await t.error()), "women's pull-ups are held back"); await p.click(".rk-back");
     await t.start("marathon"); await p.fill("#t-m", "4:05:00"); eq([await p.inputValue("#t-h"), await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), "4,5,00", "a pasted time fills the boxes"); await p.fill("#t-s", "75"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); ok(/Seconds/.test(await t.error()), "75 seconds refused");
     await p.fill("#t-s", "00"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "4:05:00", "marathon"); ok(/^FASTER/.test(await t.text("#rk-cap")), "faster than"); await p.fill("#rk-what", "3:30:00"); await p.keyboard.press("Enter"); ok(/That\u2019s faster than \d+%/.test(await t.text("#rk-then")), "a faster What If says faster"); await p.click(".rk-back");
-    await t.start("height"); await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "5'10\"", "height"); ok(/taller than/.test(await t.text("#rk-then")), "height has no better or worse"); await p.click(".rk-back");
-    await t.start("ffmi"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); eq(await p.inputValue("#height-ft"), "5", "height carried over"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21.5", "FFMI worked out"); await p.click(".rk-back");
+    await t.start("height"); await tall(p, "5'10"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "5'10\"", "height"); ok(/taller than/.test(await t.text("#rk-then")), "height has no better or worse"); await p.click(".rk-back");
+    await t.start("ffmi"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); eq(await t.text("#height"), "5'10\"", "height carried over"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21.5", "FFMI worked out"); await p.click(".rk-back");
     await t.start("vo2_max"); await p.fill("#value", "45"); await p.click("#sex [data-value=m]"); await p.fill("#age", ""); await p.click("#rk-submit"); ok(/age/i.test(await t.error()), "VO2 needs an age"); await p.fill("#age", "35"); await p.click("#rk-submit"); await t.results();
     await t.done("other entries");
   },
@@ -131,7 +131,7 @@ const CASES = {
       for (const id of Object.keys(V)) {
         await t.start(id); const v = V[id]; if (id === "ffmi") await p.click(pick("variant", "known"));
         if (await p.isVisible("#t-m")) { await p.fill("#t-m", String(Math.floor(v / 60))); await p.fill("#t-s", "00"); if (await p.isVisible("#t-h")) { await p.fill("#t-h", String(Math.floor(v / 3600))); await p.fill("#t-m", String(Math.floor(v % 3600 / 60))); } }
-        else if (id === "height") { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); } else await p.fill("#value", String(v));
+        else if (id === "height") await tall(p, "5'10"); else await p.fill("#value", String(v));
         await p.click("#sex [data-value=m]"); if (await p.isVisible("#age")) await p.fill("#age", "35");
         await p.click("#rk-submit"); await t.results();
         // The card and chart: nothing sideways, nothing cut off, no labels on top of each other.
@@ -143,6 +143,8 @@ const CASES = {
           const f = document.getElementById("rk-score"); if (f.scrollWidth > f.clientWidth + 1) out.push("score cut off");
           const labels = [...document.querySelectorAll("#rk-chart text")].map((e) => [e.textContent, r(e)]);
           labels.forEach((a, i) => labels.slice(i + 1).forEach((b) => { if (a[1].left < b[1].right - 1 && b[1].left < a[1].right - 1 && a[1].top < b[1].bottom - 3 && b[1].top < a[1].bottom - 3) out.push("labels overlap: " + a[0] + " / " + b[0]); }));
+          document.querySelectorAll(".rk-stack:not([hidden]) :is(h2, p, .rk-rl, b, .rk-tab)").forEach((e) => { if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")) out.push("cut off below: " + e.textContent); });
+          const name = document.getElementById("rk-pick"), g = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(name); g.font = cs.font; if ("letterSpacing" in g) g.letterSpacing = cs.letterSpacing; if (g.measureText(name.selectedOptions[0].text).width > name.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1) out.push("name cut off in the dropdown");
           return out.join("; ");
         });
         eq(bad, "", id + " at " + width); ok(/\d%/.test(await t.text("#rk-cap")), id + " has a rank");
@@ -172,23 +174,54 @@ const CASES = {
     const r = t.db[0]; eq(r.calculator, "rank", "saved as rank"); eq(r.inputs.score + r.inputs.score_unit + r.inputs.test, "315lbbench_press", "inputs"); eq(r.results.r_percentile + r.results.r_score, "65th315 lb 1RM", "results"); ok(!("age" in r.inputs) && !("body_weight" in r.inputs), "unused details are not saved");
     await p.fill("#rk-what", "405"); await p.keyboard.press("Enter"); eq(await t.text("#rk-save"), "Saved", "What If doesn't unsave it");
     await p.click(".rk-b[data-dir='1']"); await p.waitForFunction(() => document.getElementById("rk-save").textContent === "Save"); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved"); eq(t.db.length, 2, "a second row"); eq(t.db[1].inputs.score, 320, "with the new score"); ok(t.db[0].client_id !== t.db[1].client_id, "its own id");
+    await p.click("#rk-change"); await p.fill("#value", "300"); await p.evaluate(() => { document.getElementById("rk-submit").click(); document.getElementById("rk-save").click(); }); await p.waitForTimeout(700); eq([await t.text("#rk-save"), t.db.length, t.db[2] && t.db[2].inputs.score].join(), "Saved,3,300", "Save pressed the instant a result appears still counts, once"); await p.click("#rk-change"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
     await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(/Where you rank/.test(await t.text("[data-hist='x:rank']")) && /Bench Press: \d\d(th|st|nd|rd) percentile/.test(await t.text("[data-hist='x:rank']")), "shown on the profile");
     await p.click("[data-hist='x:rank']"); await p.waitForTimeout(300); ok(/Male powerlifters/.test(await p.innerText("body")), "and in its history"); await t.done("save");
+  },
+  async "save: each result in the history keeps its own Saved"() {
+    for (const signedIn of [true, false]) {
+      const t = await open({ signedIn }), p = t.page, st = (x) => p.waitForFunction((y) => document.getElementById("rk-save").textContent === y, x), rows = async () => signedIn ? t.db : p.evaluate(() => BMAuth.queue()); await t.bench(225); if (signedIn) await p.waitForFunction(() => window.BMAuth && BMAuth.user()); else await p.waitForFunction(() => window.BMAuth); await p.waitForTimeout(100);
+      await p.click("#rk-save"); await st("Saved"); await p.selectOption("#rk-pick", "squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); eq(await t.text("#rk-save"), "Save", "Squat isn't saved yet"); await p.goBack(); await p.waitForFunction(() => document.body.dataset.view === "entry"); await p.goBack(); await t.results(); await st("Saved");
+      await p.goForward(); await p.waitForFunction(() => document.body.dataset.view === "entry"); await p.goForward(); await t.results(); await st("Save"); await p.click("#rk-save"); await st("Saved"); await p.waitForTimeout(200); eq((await rows()).map((x) => x.inputs.test + x.inputs.score).join(), "bench_press225,squat315", "both kept, neither overwritten"); await t.done("own card");
+    }
   },
   async "save: a failed upload is kept and can be retried"() {
     const t = await open({ signedIn: true }), p = t.page; await t.bench(); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); t.failSaves = true;
     await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=error]"); t.failSaves = false; await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved"); eq(t.db.length, 1, "saved once on retry"); await t.done("retry");
   },
   async "save as a guest, then sign in and come back"() {
-    const t = await open(), p = t.page; await t.start("run_5k"); await p.fill("#t-m", "26"); await p.fill("#t-s", "00"); await p.click("#sex [data-value=f]"); await p.click(pick("compare", "age")); await p.fill("#age", "34"); await p.click("#rk-submit"); await t.results();
+    const t = await open(), p = t.page; await t.start("run_5k"); await p.fill("#t-m", "26"); await p.fill("#t-s", "00"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
     await p.waitForFunction(() => window.BMAuth); await p.fill("#rk-score", "25:30"); await p.keyboard.press("Enter"); await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=local]"); eq(t.db.length, 0, "nothing sent yet");
     await p.click(".rk-b[data-dir='1']"); const now_ = await p.inputValue("#rk-score"); eq(await p.evaluate(() => BMAuth.queue().length + BMAuth.queue()[0].results.r_score), "1" + now_, "the kept copy follows the score");
     const before = [await t.text("#rk-sub"), await t.text("#rk-cap")].join(); await p.click(".bm-save [data-act=google]"); await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
     eq(await p.inputValue("#rk-score"), now_, "same score after signing in"); eq([await t.text("#rk-sub"), await t.text("#rk-cap")].join(), before, "same group and rank"); eq(t.db.length, 1, "one row"); eq(t.db[0].results.r_score, now_, "the right one"); await t.done("guest");
   },
   async "reuses what a member already told other calculators"() {
-    const t = await open({ signedIn: true, weights: [{ weight: 203, unit: "lb", logged_on: "2026-12-01" }], db: [{ id: "a", calculator: "vo2_max", inputs: { sex: "m", age: 34, units: "imperial" }, results: {}, calculated_at: "2026-12-01T00:00:00Z" }] }), p = t.page;
-    await p.goto(URL_); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.waitForTimeout(300); await t.start("bench_press"); await p.click(pick("compare", "class")); eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed"), "true", "sex"); eq(await p.inputValue("#bodyweight"), "203", "body weight"); await p.click(pick("compare", "age")); eq(await p.inputValue("#age"), "34", "age"); await t.done("reuse");
+    const t = await open({ signedIn: true, db: [{ id: "a", calculator: "vo2_max", inputs: { sex: "m", age: 34, units: "imperial" }, results: {}, calculated_at: "2026-12-01T00:00:00Z" }, { id: "b", calculator: "muscle_gain", inputs: { sex: "m", units: "imperial", "height-ft": "6", "height-in": "1" }, results: {}, calculated_at: "2026-11-01T00:00:00Z" }] }), p = t.page;
+    await p.goto(URL_); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.waitForTimeout(300); await t.start("vo2_max"); eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed"), "true", "sex"); eq(await p.inputValue("#age"), "34", "age"); await p.click(".rk-back"); await p.waitForTimeout(600); await t.start("height"); eq(await t.text("#height"), "6'1\"", "height"); await t.done("reuse");
+  },
+  async "the dropdown switches tests, on the form and on a result"() {
+    const t = await open(), p = t.page, h1 = () => t.text("#rk-title"), opts = () => p.locator("#rk-pick option").allInnerTexts().then((l) => l.length); await p.goto(URL_); ok(!await p.isVisible("#rk-pick"), "not on the picker");
+    await t.start("bench_press"); eq(await opts(), 8, "the 8 strength tests"); await p.fill("#value", "225"); await p.click("#sex [data-value=m]"); await p.selectOption("#rk-pick", "squat"); eq([await t.view(), await h1(), await p.inputValue("#value")].join(), "entry,Squat,", "a fresh form for Squat"); eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed"), "true", "sex stays"); eq(await p.evaluate(() => document.activeElement.id), "rk-pick", "the dropdown keeps the keyboard");
+    await p.selectOption("#rk-pick", "bench_press"); eq(await p.inputValue("#value"), "225", "Bench kept its weight"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-pick"), "bench_press", "named on the result"); const benched = await t.text("#rk-cap");
+    await p.selectOption("#rk-pick", "deadlift"); eq([await t.view(), await h1()].join(), "entry,Deadlift", "from a result to the next lift"); await p.fill("#value", "405"); await p.waitForFunction(() => document.getElementById("rk-how").dataset.test === "deadlift"); await p.click("#rk-submit"); await t.results(); eq(await t.text("#rk-title") + await p.inputValue("#rk-score"), "Deadlift405", "ranked");
+    await p.click("#rk-change"); await p.waitForFunction(() => document.body.dataset.view === "entry"); eq(await h1() + await p.inputValue("#value"), "Deadlift405", "change my details"); await p.goForward(); await t.results(); eq(await h1() + await p.inputValue("#rk-score"), "Deadlift405", "Forward returns to it"); await p.goBack(); await p.waitForFunction(() => document.body.dataset.view === "entry"); await p.goBack(); await t.results();
+    eq([await h1(), await p.inputValue("#rk-pick"), await p.inputValue("#rk-score"), await t.text("#rk-cap"), /benched/.test(await t.text("#rk-ask"))].join(), `Bench Press,bench_press,225,${benched},true`, "Back returns to the Bench result itself"); await p.click("#rk-change"); await p.waitForFunction(() => document.body.dataset.view === "entry"); eq(await h1() + await p.inputValue("#value"), "Bench Press225", "and its own form");
+    await p.click("#rk-submit"); await t.results(); await p.goBack(); await p.waitForFunction(() => document.body.dataset.view === "entry"); await p.selectOption("#rk-pick", "deadlift"); await p.goForward(); await t.results(); eq(await h1(), "Bench Press", "Forward after switching the form"); await p.click("#rk-change"); await p.waitForFunction(() => document.body.dataset.view === "entry"); eq(await h1() + await p.inputValue("#value"), "Bench Press225", "still opens the form of the result on screen"); await p.selectOption("#rk-pick", "deadlift");
+    for (const key of ["ArrowDown", "d"]) { await p.focus("#rk-pick"); await p.keyboard.press(key); await p.waitForTimeout(150); eq(await p.evaluate(() => [document.getElementById("rk-pick").matches(":open"), document.getElementById("rk-title").textContent].join()), "true,Deadlift", key + " opens the list instead of leaving"); await p.keyboard.press("Escape"); await p.waitForTimeout(100); }
+     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); eq(await p.getAttribute("[data-test=deadlift]", "aria-pressed"), "true", "the picker follows"); await p.waitForTimeout(600);
+    await t.start("run_5k"); eq(await opts(), 6, "the 6 cardio tests"); await p.selectOption("#rk-pick", "marathon"); ok(await p.isVisible("#t-h"), "marathon asks for hours"); await p.click(".rk-back"); await p.waitForTimeout(600); await t.start("height"); eq(await opts(), 4, "the 4 physique tests"); await t.done("dropdown");
+  },
+  async "height: one bar, from the average for the sex picked"() {
+    const t = await open(), p = t.page, h = () => t.text("#height"); await t.start("height"); await p.click("#sex [data-value=m]"); eq(await h(), "5'9\"", "men"); await p.click("#sex [data-value=f]"); eq(await h(), "5'4\"", "women"); await p.click(pick("units", "metric")); eq(await h(), "162 cm", "in cm"); await p.click(pick("units", "imperial"));
+    await p.click(".rk-hb[data-dir='1']"); eq(await h(), "5'5\"", "+ is an inch"); await p.click("#sex [data-value=m]"); eq(await h(), "5'5\"", "a height they set stays"); await p.click(pick("units", "metric")); eq(await h(), "165 cm", "converted"); await p.click(pick("units", "imperial")); eq(await h(), "5'5\"", "and back unchanged");
+    await p.focus("#height"); await p.keyboard.press("ArrowUp"); eq(await h() + await p.getAttribute("#height", "aria-valuetext"), "5'6\"5 feet 6 inches", "arrow keys"); const b = await p.locator(".rk-hb[data-dir='-1']").boundingBox(); await p.mouse.move(b.x + 20, b.y + 20); await p.mouse.down(); await p.waitForTimeout(900); await p.mouse.up(); ok(parseInt((await h()).split("'")[1]) < 5, "holding keeps going: " + await h()); await t.done("height bar");
+  },
+  async "how you stack up: by age and by body weight"() {
+    const t = await open(), p = t.page, rows = () => p.locator("#rk-rows li").evaluateAll((l) => l.map((e) => e.children[0].textContent + " " + e.children[2].textContent)); await t.bench(253);
+    eq((await rows()).join(), "18\u201329 30%,30\u201339 20%,40\u201349 22%,50\u201359 35%,60\u201369 59%,70+ 89%", "ages first"); await p.click("[data-by=weight]"); eq((await rows()).length, 8, "8 body weights"); eq((await rows())[4], "183\u2013205 lb 25%", "in lb"); eq(await p.getAttribute("[data-by=weight]", "aria-pressed"), "true", "the tab is on");
+    const before = (await rows()).join(); await p.fill("#rk-what", "405"); await p.keyboard.press("Enter"); eq((await rows()).join(), before, "a What If leaves it alone"); await p.fill("#rk-score", "315"); await p.keyboard.press("Enter"); ok((await rows()).join() !== before, "a new score moves it"); await p.click(".rk-back"); await p.waitForTimeout(600);
+    await t.start("push_ups"); await p.fill("#value", "30"); await p.click("#rk-submit"); await t.results(); ok(!await p.isVisible("#rk-stack"), "hidden where the source has no smaller groups"); await t.done("stack");
   },
   async "keyboard only, and touch"() {
     const t = await open(), p = t.page; await p.goto(URL_); await p.focus("#rk-tab-strength"); await p.keyboard.press("ArrowRight"); eq(await p.getAttribute("#rk-tab-cardio", "aria-selected"), "true", "arrows move the tabs"); await p.keyboard.press("Home");
@@ -201,7 +234,7 @@ const CASES = {
     await p.waitForFunction(() => /didn\u2019t load/.test(document.getElementById("rk-entry").textContent)); broken = false; await p.click("#rk-submit"); await t.results(); await t.done("offline");
   },
   async "FFMI: switching between the two ways in never locks the form"() {
-    const t = await open(), p = t.page; await t.start("ffmi"); eq(await p.getAttribute(pick("variant", "work"), "aria-pressed"), "true", "starts with lean mass, which needs no jargon"); await p.click(pick("variant", "known")); await p.fill("#value", "20.5"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); await p.fill("#height-ft", "5"); await p.fill("#height-in", "10");
+    const t = await open(), p = t.page; await t.start("ffmi"); eq(await p.getAttribute(pick("variant", "work"), "aria-pressed"), "true", "starts with lean mass, which needs no jargon"); await p.click(pick("variant", "known")); await p.fill("#value", "20.5"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); await tall(p, "5'10");
     await p.click("#sex [data-value=m]"); eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed"), "true", "the form still answers"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21.5", "worked out");
     await p.click("#rk-change"); await p.click(pick("variant", "known")); await p.fill("#value", "21"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21", "typed");
     await p.click(".rk-b[data-dir='1']"); await p.click("#rk-change"); await p.click(pick("variant", "work")); await p.fill("#value", "155"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "22.2", "and worked out again"); await t.done("ffmi");
@@ -220,9 +253,9 @@ const CASES = {
     await type("#rk-what", "415"); await p.keyboard.press("Enter"); const typed = await ticks(); eq(typed, first, "415 typed doesn't rescale the axis");
     await type("#rk-score", "99999"); ok(/ENTER \d+ TO/.test(await t.text("#rk-cap")), "says what fits: " + await t.text("#rk-cap")); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "too big goes back to 315"); eq(await t.text("#rk-cap"), "BETTER THAN 65% OF MALE POWERLIFTERS", "and its caption"); eq(await ticks(), first, "and its axis");
     eq(await p.evaluate(() => document.activeElement.id), "rk-score", "Enter keeps the keyboard in the field"); for (let i = 0; i < 4; i++) await p.keyboard.press("Backspace"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "315", "an emptied field goes back to 315");
-    await p.click("#rk-change"); eq(await p.inputValue("#value"), "315", "the form was never told 31"); await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results();
-    await type("#rk-score", "99999"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "253", "an estimated max comes back"); ok(/Est 1RM/.test(await t.text("#rk-unit")), "still marked as estimated"); await type("#rk-score", "253"); await p.keyboard.press("Tab"); eq(await t.text("#rk-unit"), "Est 1RM", "typing the same number again changes nothing"); await type("#rk-score", "9999"); await p.click(".rk-b[data-dir='1']"); eq(await p.inputValue("#rk-score"), "255", "+ steps from the real score, not a half-typed one"); await p.click("#rk-change"); await p.fill("#value", "850"); await p.click(pick("reps", "10")); await p.click("#rk-submit"); ok(/estimated 1-rep max of 1,133 lb\. We can rank 10 to 1100 lb/.test(await t.error()), "says why 850 x 10 is too much: " + await t.error()); await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results(); await p.click("#rk-change"); eq(await p.getAttribute(pick("reps", "5"), "aria-pressed"), "true", "still five reps in the form"); eq(await p.inputValue("#value"), "225", "with its weight");
-    await p.click(pick("units", "metric")); await p.click(pick("reps", "1")); await p.fill("#value", "100"); await p.click("#rk-submit"); await t.results(); await type("#rk-score", "142,5"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "142.5", "a decimal comma"); await t.done("typing");
+    await p.click("#rk-change"); eq(await p.inputValue("#value"), "315", "the form was never told 31"); await p.fill("#value", "225"); await p.fill("#reps", "5"); await p.click("#rk-submit"); await t.results();
+    await type("#rk-score", "99999"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "253", "an estimated max comes back"); ok(/Est 1RM/.test(await t.text("#rk-unit")), "still marked as estimated"); await type("#rk-score", "253"); await p.keyboard.press("Tab"); eq(await t.text("#rk-unit"), "Est 1RM", "typing the same number again changes nothing"); await type("#rk-score", "9999"); await p.click(".rk-b[data-dir='1']"); eq(await p.inputValue("#rk-score"), "255", "+ steps from the real score, not a half-typed one"); await p.click("#rk-change"); await p.fill("#value", "850"); await p.fill("#reps", "10"); await p.click("#rk-submit"); ok(/estimated 1-rep max of 1,133 lb\. We can rank 10 to 1100 lb/.test(await t.error()), "says why 850 x 10 is too much: " + await t.error()); await p.fill("#value", "225"); await p.fill("#reps", "5"); await p.click("#rk-submit"); await t.results(); await p.click("#rk-change"); eq(await p.inputValue("#reps"), "5", "still five reps in the form"); eq(await p.inputValue("#value"), "225", "with its weight");
+    await p.click(pick("units", "metric")); await p.fill("#reps", "1"); await p.fill("#value", "100"); await p.click("#rk-submit"); await t.results(); await type("#rk-score", "142,5"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "142.5", "a decimal comma"); await t.done("typing");
   },
   async "going back: double taps, the open sheet, and Forward after changes"() {
     const t = await open({ signedIn: true }), p = t.page;
@@ -239,10 +272,10 @@ const CASES = {
   },
   async "errors are on screen, and tied to their field"() {
     for (const [width, height] of [[375, 667], [390, 664], [320, 568], [1280, 720]]) {
-      const t = await open({ context: { viewport: { width, height } } }), p = t.page; await t.start("bench_press"); await p.click("#rk-submit");
+      const t = await open({ context: { viewport: { width, height } } }), p = t.page; await t.start("bench_press"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit");
       const e = await p.locator("#rk-error").boundingBox(); ok(e && e.y >= 0 && e.y + e.height <= height, `message visible at ${width}x${height}: ` + JSON.stringify(e)); ok(/rk-error/.test(await p.getAttribute("#value", "aria-describedby")), "described by it");
       await p.fill("#value", "315"); ok(!/rk-error/.test(await p.getAttribute("#value", "aria-describedby") || "") && !await p.getAttribute("#value", "aria-invalid"), "cleared on typing");
-      await p.focus(pick("units", "metric")); await p.keyboard.press("Enter"); ok(await p.evaluate(() => document.activeElement.closest(".seg")?.dataset.name === "units"), "units keep the keyboard"); await p.click(pick("compare", "class")); ok(/kg/.test(await t.text("#bodyweight-l")) && /82/.test(await p.getAttribute("#bodyweight", "placeholder")), "body weight says its unit"); await t.done("errors " + width);
+      await p.focus(pick("units", "metric")); await p.keyboard.press("Enter"); ok(await p.evaluate(() => document.activeElement.closest(".seg")?.dataset.name === "units"), "units keep the keyboard"); await t.done("errors " + width);
     }
   },
   async "labels never collide, from the 0.1st to the 99.9th percentile"() {
@@ -270,10 +303,10 @@ const CASES = {
   },
   async "tabs are even, the caption fits, and zero reps sits at the slider's end"() {
     const t = await open(), p = t.page; await p.goto(URL_);
-    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); ok(await p.locator(".rk-tab").evaluateAll((l) => Math.max(...l.map((b) => b.offsetWidth)) - Math.min(...l.map((b) => b.offsetWidth)) <= 1 && l.every((b) => b.scrollWidth <= b.clientWidth)), "tabs at " + width); }
+    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); ok(await p.locator(".rk-tabs[role=tablist] .rk-tab").evaluateAll((l) => Math.max(...l.map((b) => b.offsetWidth)) - Math.min(...l.map((b) => b.offsetWidth)) <= 1 && l.every((b) => b.scrollWidth <= b.clientWidth)), "tabs at " + width); }
     await p.setViewportSize({ width: 390, height: 844 }); eq(await t.text("#rk-lede"), "Find out how many people you beat.", "the pitch");
-    await t.start("run_5k"); await p.fill("#t-m", "28"); await p.click("#sex [data-value=f]"); await p.click(pick("compare", "age")); await p.fill("#age", "45"); await p.click("#rk-submit"); await t.results();
-    ok(/^FASTER THAN \d+% OF FEMALE RACERS YOUR AGE\*?$/.test(await t.text("#rk-cap")), "caption: " + await t.text("#rk-cap")); ok(await p.evaluate(() => document.querySelector(".rk-cap").offsetHeight) <= 24, "one line at 390");
+    await t.start("run_5k"); await p.fill("#t-m", "28"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
+    ok(/^FASTER THAN \d+% OF WOMEN IN THIS RACE\*?$/.test(await t.text("#rk-cap")), "caption: " + await t.text("#rk-cap")); ok(await p.evaluate(() => document.querySelector(".rk-cap").offsetHeight) <= 24, "one line at 390");
     await p.setViewportSize({ width: 320, height: 640 }); await p.waitForFunction(() => document.querySelector(".rk-chart svg").getBoundingClientRect().width < 300); ok(await p.evaluate(() => { const c = document.querySelector(".rk-cap"); return c.scrollWidth <= c.clientWidth && document.documentElement.scrollWidth <= innerWidth; }), "one line at 320"); ok(await p.evaluate(() => document.querySelector(".rk-cap").offsetHeight) <= 24, "still one"); await p.setViewportSize({ width: 390, height: 844 });
     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
     await p.click("#rk-tab-strength"); await p.click("[data-test=pull_ups]"); await p.click("#rk-go"); await p.click("#sex [data-value=m]"); await p.waitForFunction(() => !document.getElementById("rk-how").hidden, null, { timeout: 5000 });      // female was remembered and has no pull-up group: the how-to returns with male
@@ -288,7 +321,7 @@ const CASES = {
     await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 0, "zero reps beats nobody, so nothing is bright"); await p.click("#rk-method"); ok(/same result as you\. Nobody got a lower one/.test(await t.text("#rk-sheet")), "and the method says what the number means"); await p.keyboard.press("Escape");
     await p.fill("#rk-score", "5"); await p.keyboard.press("Enter"); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 1, "five does");
     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
-    await t.start("squat"); await p.fill("#value", "405"); await p.click("#sex [data-value=m]"); await p.click(pick("compare", "class")); await p.fill("#bodyweight", "300"); await p.click("#rk-submit"); await t.results(); await p.evaluate(() => { caps.length = 0; }); await p.click("#rk-share"); await p.waitForSelector(".rk-dl");
+    await t.start("vo2_max"); await p.click(pick("variant", "treadmill")); await p.fill("#value", "45"); await p.click("#sex [data-value=f]"); await p.fill("#age", "22"); await p.click("#rk-submit"); await t.results(); await p.evaluate(() => { caps.length = 0; }); await p.click("#rk-share"); await p.waitForSelector(".rk-dl");
     const c_end = (c) => c[2], caps = await p.evaluate(() => window.caps); ok(caps.length === 1 && caps[0][1] >= 38 && c_end(caps[0]) < 1080 - 48 - 30, "a long caption stays on one readable row: " + JSON.stringify(caps));
     await p.keyboard.press("Escape"); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
     await t.start("vo2_max"); await p.click(pick("variant", "lab")); await p.fill("#value", "62"); await p.click("#sex [data-value=f]"); await p.fill("#age", "45"); await p.click("#rk-submit"); await t.results();
@@ -318,7 +351,7 @@ const CASES = {
     const t = await open({ signedIn: true }), p = t.page; await p.goto(URL_);
     for (const id of ["vo2_max", "push_ups", "pull_ups", "ffmi", "bench_press"]) { await p.click("#rk-tab-" + await p.evaluate((x) => RankTests.BY_ID[x].cat, id)); await p.click(`[data-test=${id}]`); eq(await p.evaluate(() => document.getElementById("rk-hint").childNodes.length + " " + document.getElementById("rk-hint").offsetHeight), "1 76", id + " hint is one block"); }
     await t.start("one_mile"); await p.click(pick("variant", "mixed")); ok(/Walking part/.test(await t.text("#rk-how")), "walkers get their own instructions"); await p.fill("#t-m", "9"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); ok(/ran or walked/.test(await t.text("#rk-sub")), "and their own group line"); eq(await t.text("#rk-live"), "", "nothing left over for screen readers"); await p.click(".rk-back"); await p.waitForTimeout(600);
-    await t.start("overhead_press"); await p.fill("#value", "155"); await p.click(pick("compare", "class")); await p.fill("#bodyweight", "190"); await p.click("#rk-submit"); await t.results(); ok(/93 kg class \u00b7 logged online/.test(await t.text("#rk-sub")), "logged lifts say so"); ok(/Overhead Press score/.test(await p.getAttribute("#rk-score", "aria-label")), "the score field has a name"); await p.click(".rk-back"); await p.waitForTimeout(600);
+    await t.start("overhead_press"); await p.fill("#value", "155"); await p.click("#rk-submit"); await t.results(); ok(/logged online/.test(await t.text("#rk-sub")), "logged lifts say so"); eq(await t.text("#rk-stack-h"), "How you stack up by body weight", "one way to split it: no tabs"); ok(!await p.isVisible("#rk-stack-tabs"), "tabs hidden"); ok(/Overhead Press score/.test(await p.getAttribute("#rk-score", "aria-label")), "the score field has a name"); await p.click(".rk-back"); await p.waitForTimeout(600);
     await t.start("waist_circumference"); await p.fill("#value", "34"); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
     for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
     await t.done("wording");
