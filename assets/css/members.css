@@ -700,3 +700,9 @@ body.hb-member .hb-offline { position: relative; top: auto; box-sizing: border-b
   body.hb-member .hb-main { padding: 8px 0 40px; }
   body.hb-member .hb { padding-bottom: 16px; }
 }
+/* a small phone (360 px and below): the day panel steps out to 8 px gutters so each of the week strip's seven days
+   keeps a 48 px target (16 px gutters leave 320 px, and seven days need 336) */
+@media (max-width: 360px) {
+  body.hb-member .hb-daypanel { margin-left: -8px; margin-right: -8px; }
+}
+body.hb-member .hb-offline button { min-height: 48px; }   /* Retry: a 48 px target */

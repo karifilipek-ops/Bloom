@@ -129,6 +129,7 @@
     share: '<path d="M12 15V4M8 7.5l4-4 4 4M6 11v9h12v-9"/>',
     home: '<path d="M4 11l8-6.5 8 6.5M6.5 9.5V20h11V9.5"/>',
     x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    ring: '<circle cx="12" cy="12" r="5.5"/>',
     steps: '<path d="M8 3c1.7 0 2.5 1.8 2.5 4S9.5 11 8 11 5.5 9.2 5.5 7 6.3 3 8 3zM6 13.5h4V15a2 2 0 0 1-4 0zM16 8c1.7 0 2.5 1.8 2.5 4S17.5 16 16 16s-2.5-1.8-2.5-4S14.3 8 16 8zM14 18.5h4V20a2 2 0 0 1-4 0z"/>',
     heart: '<path d="M12 20s-7-4.4-8.5-9C2.4 7.6 4.6 5 7.5 5c1.9 0 3.4 1.1 4.5 2.6C13.1 6.1 14.6 5 16.5 5c2.9 0 5.1 2.6 4 6-1.5 4.6-8.5 9-8.5 9zM6 12h3l1.5-2.5 2.5 5 1.5-2.5H18"/>',
     flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1 2.8 2 3.2C11 9 11 6 12 3z"/>',
@@ -364,7 +365,8 @@
     for (var i = 0; i < 7; i++) {
       var d = L.addDays(ws, i);
       strip += '<li><button type="button" class="hb-day' + (d === S.today ? " today" : "") + (d > S.today ? " future" : "") + '" data-act="day" data-d="' + d + '"' + (d === date ? ' aria-current="date"' : "") + (S.member && d < editFrom() ? " disabled" : "") +
-        ' aria-label="' + esc(L.longDate(d)) + (d === S.today ? ", today" : "") + '"><small aria-hidden="true">' + L.DOW[i] + '</small><b aria-hidden="true">' + (+d.slice(8)) + "</b></button></li>";
+        // its name starts with the number that shows ("21 December, Monday, today": WCAG 2.5.3, label in name)
+        '><small aria-hidden="true">' + L.DOW[i] + "</small><b>" + (+d.slice(8)) + '</b><span class="hb-sr"> ' + esc(new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", timeZone: "UTC" })) + ", " + ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i] + (d === S.today ? ", today" : "") + "</span></button></li>";
     }
     var pct = sum.total ? Math.round(sum.done / sum.total * 100) : 0;
     var main = '<div class="hb-head"><div><p class="hb-eyebrow">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</p><h1 class="hb-h1">Your habits.</h1></div>' +
@@ -440,12 +442,14 @@
   var CELL = { done: "✓", session: "✓", met: "✓", missed: "×", not_met: "×", partial: "½", skipped: "–", paused: "–", pending: "○", in_progress: "○", off: "·", none: "", future: "", inactive: "", practice: "P" };
   var WORD = { done: "done", session: "session logged", met: "goal met", missed: "missed", not_met: "goal not met", partial: "partly done", skipped: "skipped", paused: "paused",
     pending: "today, not finished yet", in_progress: "this week, in progress", off: "not scheduled", none: "no session", future: "upcoming", inactive: "before the habit started", practice: "practice week" };
+  // a cell's mark: VT323 has no ✓ or ○, so those two are drawn with the line icons (no font fallback); the rest are text
+  function cellMark(k) { var c = CELL[k]; return c === "✓" ? icon("check", 18) : c === "○" ? icon("ring", 16) : c; }
   function legend(kinds) {
-    return '<p class="hb-legend2">' + kinds.map(function (k) { return '<span><i class="hb-cell ' + k + '" aria-hidden="true">' + CELL[k] + "</i>" + esc(WORD[k][0].toUpperCase() + WORD[k].slice(1)) + "</span>"; }).join("") + "</p>";
+    return '<p class="hb-legend2">' + kinds.map(function (k) { return '<span><i class="hb-cell ' + k + '" aria-hidden="true">' + cellMark(k) + "</i>" + esc(WORD[k][0].toUpperCase() + WORD[k].slice(1)) + "</span>"; }).join("") + "</p>";
   }
   function dailyGrid(h, n) {
     return '<ol class="hb-grid" aria-label="Last ' + n + ' days">' + L.grid(h, S.revs, S.ix, S.today, n).map(function (c) {
-      return '<li class="hb-cell ' + c.status + '" title="' + esc(L.shortDate(c.date)) + '"><span aria-hidden="true">' + CELL[c.status] + '</span><span class="hb-sr">' + esc(L.longDate(c.date) + ": " + WORD[c.status] + (c.status === "partial" ? " (" + c.value + " of " + c.target + ")" : "")) + "</span></li>";
+      return '<li class="hb-cell ' + c.status + '" title="' + esc(L.shortDate(c.date)) + '"><span aria-hidden="true">' + cellMark(c.status) + '</span><span class="hb-sr">' + esc(L.longDate(c.date) + ": " + WORD[c.status] + (c.status === "partial" ? " (" + c.value + " of " + c.target + ")" : "")) + "</span></li>";
     }).join("") + "</ol>";
   }
   function weeksList(h, count) {

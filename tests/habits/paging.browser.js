@@ -88,15 +88,13 @@ function reference(db, today) {
   const per = {};
   const ws = L.addDays(L.weekStart(today), -21);
   habits.forEach((h) => {
-    const lead = [];
-    for (let k = 0; k < 28; k++) { const d = L.addDays(ws, k); lead.push(d > today ? "future" : L.dayStatus(h, revs, ix, d, today).status); }
     const r28 = L.dailyRate(h, revs, ix, L.addDays(today, -27), today, today), r91 = L.dailyRate(h, revs, ix, L.addDays(today, -90), today, today);
-    per[h.id] = { name: h.name, group: group(h), lead, leadDone: lead.filter((s) => s === "done").length, grid: L.grid(h, revs, ix, today, 28).map((c) => c.status),
+    per[h.id] = { name: h.name, group: group(h), grid: L.grid(h, revs, ix, today, 28).map((c) => c.status),
       quest: r28.done + " of " + r28.eligible + " days", r28, r91 };
   });
   const groups = {};
   habits.forEach((h) => { const g = per[h.id].group, x = groups[g] = groups[g] || { done: 0, n: 0 }; x.done += per[h.id].r28.done; x.n += per[h.id].r28.eligible; });
-  return { count: sum.done + " of " + sum.total + " done", doneToday: sum.daily.filter((x) => x.s.status === "done").map((x) => x.habit.name).sort(),
+  return { count: sum.done + " / " + sum.total + " done", doneToday: sum.daily.filter((x) => x.s.status === "done").map((x) => x.habit.name).sort(),
     checks, rawDone, perfect, rounded, badges, badgeCount: Object.values(badges).filter(Boolean).length, per, groups };
 }
 
@@ -165,7 +163,7 @@ function standIn(db, today) {
   p.on("console", (msg) => { if (msg.type() === "error" && !/Failed to load resource/.test(msg.text())) errors.push("console: " + msg.text()); });
 
   await p.goto(BASE + "/habits/", { waitUntil: "load" });
-  const ready = await p.waitForFunction(() => window.__habits && window.__habits.state().loaded && document.querySelector(".mb-hbcount"), null, { timeout: 20000 }).then(() => true, () => false);
+  const ready = await p.waitForFunction(() => window.__habits && window.__habits.state().loaded && document.querySelector(".hb-daypanel .hb-count"), null, { timeout: 20000 }).then(() => true, () => false);
   ok(ready, "the member Habits page loads for a signed-in tester" + (ready ? "" : ": no Today panel after 20 s (" + clean(await p.textContent("#habits").catch(() => "")).slice(0, 160) + ")"));
   await sleep(400);
 
@@ -184,18 +182,18 @@ function standIn(db, today) {
 
   console.log("2. Today");
   if (ready) {
-    eq("Today's count", ref.count, clean(await p.textContent(".mb-hbcount")));
-    const doneNames = await p.evaluate(() => { const sec = [...document.querySelectorAll(".mb-hbsec")].find((x) => /Done today/.test(x.querySelector("h2").textContent)); const list = sec && sec.nextElementSibling; return list ? [...list.querySelectorAll(".hb-row .hb-name")].map((x) => x.textContent.trim()).sort() : []; });
+    eq("Today's count", ref.count, clean(await p.textContent(".hb-daypanel .hb-count")));
+    const doneNames = await p.evaluate(() => { const sec = [...document.querySelectorAll(".hb-sec")].find((x) => /Done today/.test(x.querySelector("h2").textContent)); const list = sec && sec.nextElementSibling; return list ? [...list.querySelectorAll(".hb-row .hb-name")].map((x) => x.textContent.trim()).sort() : []; });
     eq("habits under Done today", ref.doneToday, doneNames);
   } else { ok(false, "Today's count: expected " + ref.count + ", saw no page"); ok(false, "habits under Done today: expected " + show(ref.doneToday) + ", saw no page"); }
 
   console.log("3. Progress");
   await p.click(".mb-hbseg a[data-nav=progress], .hb-tabs a[data-nav=progress]").catch(() => {});
-  const onProgress = await p.waitForSelector(".mb-pcounts", { timeout: 8000 }).then(() => true, () => false);
+  const onProgress = await p.waitForSelector(".hb-counters", { timeout: 8000 }).then(() => true, () => false);
   ok(onProgress, "Progress opens");
-  const counts = onProgress ? await p.$$eval(".mb-pcounts > div", (ds) => Object.fromEntries(ds.map((d) => [d.querySelector("span").textContent.trim(), d.querySelector("b").textContent.trim()]))) : {};
+  const counts = onProgress ? await p.$$eval(".hb-counters > div", (ds) => Object.fromEntries(ds.map((d) => [d.querySelector("span").textContent.trim(), d.querySelector("b").textContent.trim()]))) : {};
   eq("Check-ins (all-time)", ref.checks, num(counts["Check-ins"]));
-  eq("Badges in the counts", ref.badgeCount + " / 6", clean(counts.Badges));
+  eq("Badges in the counts", ref.badgeCount + "/6", clean(counts.Badges));
   const badges = onProgress ? await p.$$eval(".hb-badgecard .hb-badge", (ls) => Object.fromEntries(ls.map((l) => [l.querySelector("b").textContent.trim(), l.classList.contains("on")]))) : {};
   eq("badges unlocked", ref.badges, badges);
   const stats = onProgress ? await p.$$eval(".hb-stats .hb-stat", (ls) => Object.fromEntries(ls.map((l) => [l.querySelector(".hb-ab span").textContent.trim(), l.querySelector(".hb-stsub").textContent.trim()]))) : {};
@@ -208,15 +206,14 @@ function standIn(db, today) {
     await sleep(250);
     if (!picked) { ok(false, r.name + ": quest not found in the Quest log"); continue; }
     const v = await p.evaluate(() => ({
-      pick: document.querySelector(".mb-pcpick") ? (document.querySelector(".mb-pcpick").getAttribute("aria-label") || "").replace(/\. Show the next habit$/, "") : "",
-      lead: [...document.querySelectorAll(".mb-pcgrid .mb-pc")].map((x) => x.className.replace(/^mb-pc\s*/, "")),
-      leadDone: document.querySelector(".mb-pctop b") ? document.querySelector(".mb-pctop b").textContent.trim() : "",
+      pick: document.querySelector("#hb-quest .hb-h2") ? document.querySelector("#hb-quest .hb-h2").textContent.trim() : "",
+      pressed: [...document.querySelectorAll(".hb-quest[aria-pressed=true]")].map((x) => x.dataset.quest),
       grid: [...document.querySelectorAll("#hb-quest .hb-grid .hb-cell")].map((x) => x.className.replace(/^hb-cell\s*/, ""))
     }));
     const quest = clean(await p.textContent('.hb-quest[data-quest="' + h.id + '"] .hb-qsub').catch(() => ""));
-    eq(r.name + ": shown in the lead grid", r.name, v.pick);
-    eq(r.name + ": 28-day lead grid (" + L.addDays(L.weekStart(today), -21) + " on)", r.lead.join(","), v.lead.join(","));
-    eq(r.name + ": days done in the lead grid", String(r.leadDone), v.leadDone);
+    eq(r.name + ": the open quest", r.name, v.pick);
+    eq(r.name + ": the one quest marked open in the Quest log", h.id, v.pressed.join(","));
+    eq(r.name + ": days done in the 28-day grid", String(r.grid.filter((x) => x === "done").length), String(v.grid.filter((x) => x === "done").length));
     eq(r.name + ": Last 28 days grid", r.grid.join(","), v.grid.join(","));
     eq(r.name + ": Quest log, last 28 days", r.quest, quest);
     await p.selectOption("#hb-pr", "91").catch(() => {});

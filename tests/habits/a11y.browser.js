@@ -65,7 +65,7 @@ async function open(b, o = {}) {
   const m = await member(b, Object.assign({ tester: true, reduced: o.reduced !== false, seed: seedFor(today) }, o));
   if (o.clockAt != null) await m.clock(o.clockAt);
   await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
-  await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
+  await m.page.waitForSelector(o.wait || ".hb-daypanel", { timeout: 15000 });
   await sleep(600);
   m.today = today;
   return m;
@@ -323,7 +323,7 @@ const VIEWS = [
     if (!held) throw new Error("the Undo bar was gone before it could be held for the check");
     await saved; await p.waitForSelector(".mb-hbundo .mb-hbundo-x", { timeout: 3000 }); await sleep(150);
   }],
-  ["Progress", { qs: "?view=progress", wait: ".mb-pcounts" }],
+  ["Progress", { qs: "?view=progress", wait: ".hb-counters" }],
   ["New: the template picker", { qs: "?view=new", wait: ".mb-tpl" }],
   ["New: the form", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-hbown"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
   ["New: the form from a template", { qs: "?view=new", wait: ".mb-tpl" }, async (p) => { await p.click(".mb-tpl"); await p.waitForSelector(".mb-hbform", { timeout: 5000 }); await sleep(300); }],
@@ -345,6 +345,9 @@ const VIEWS = [
   ["Progress: choosing a time zone", { qs: "?view=progress", wait: "[data-act=tz-change]" }, async (p) => { await p.click("[data-act=tz-change]"); await p.waitForSelector("#hb-tz", { timeout: 5000 }); await sleep(200); }],
   ["Archive, then the toast's Undo", { qs: "?view=edit&habit=h2", wait: "[data-act=archive]" }, async (p) => { await p.click("[data-act=archive]"); await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-toast:not([hidden]) button", { timeout: 5000 }); await sleep(200); }],
   ["Today: the time zone card", { timezoneId: "America/Los_Angeles", wait: ".hb-tzcard" }],
+  // H9 (Pixel aura): a past week from the strip's Earlier, and the offline line above the title row
+  ["Today: last week (Earlier)", {}, async (p) => { await p.click(".hb-weeknav [data-act=day]"); await p.waitForSelector(".hb-banner", { timeout: 5000 }); await sleep(300); }],
+  ["Today offline", {}, async (p, m) => { await m.ctx.setOffline(true); await p.waitForSelector(".hb-offline:not([hidden])", { timeout: 5000 }); await sleep(200); }],
 ];
 
 (async () => {
@@ -452,7 +455,7 @@ const VIEWS = [
     const before = await p.evaluate(() => { const r = document.activeElement.closest(".hb-row"); return r ? r.getBoundingClientRect().top : null; });
     await p.keyboard.press("Space");
     await sleep(reduced ? 300 : 900);
-    const after = await p.evaluate(() => { const a = document.activeElement; return { h: a && a.dataset.h, cls: a && a.className, pressed: a && a.getAttribute("aria-pressed"), top: a && a.closest(".hb-row") ? a.closest(".hb-row").getBoundingClientRect().top : null, inDone: !!(a && [...document.querySelectorAll(".mb-hbsec")].some((s) => /Done/.test(s.textContent) && s.nextElementSibling && s.nextElementSibling.contains(a))) }; });
+    const after = await p.evaluate(() => { const a = document.activeElement; return { h: a && a.dataset.h, cls: a && a.className, pressed: a && a.getAttribute("aria-pressed"), top: a && a.closest(".hb-row") ? a.closest(".hb-row").getBoundingClientRect().top : null, inDone: !!(a && [...document.querySelectorAll(".hb-sec")].some((s) => /Done/.test(s.textContent) && s.nextElementSibling && s.nextElementSibling.contains(a))) }; });
     ok(after.h === h && /hb-check/.test(after.cls) && after.pressed === "true", (reduced ? "reduced motion" : "motion on") + ": after Space, focus is on the same habit's check, now pressed " + JSON.stringify(after));
     ok(after.inDone && after.top !== before, (reduced ? "reduced motion" : "motion on") + ": that check is in its new place, under Done (" + before + " -> " + after.top + ")");
     if (reduced) {

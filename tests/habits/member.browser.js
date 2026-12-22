@@ -47,7 +47,7 @@ async function open(b, o = {}) {
   if (o.init) await m.page.addInitScript(o.init);
   if (o.before) await o.before(m);
   await m.page.goto(m.BASE + "/habits/" + (o.qs || ""));
-  await m.page.waitForSelector(o.wait || ".mb-hbday", { timeout: 15000 });
+  await m.page.waitForSelector(o.wait || ".hb-daypanel", { timeout: 15000 });
   await sleep(500);
   m.today = today;
   // what the page shows, sampled every 25 ms: toasts, and (when asked) a row's check state and the Daily XP figure
@@ -56,8 +56,8 @@ async function open(b, o = {}) {
     setInterval(() => {
       const t = document.querySelector(".hb-toast"); if (t && !t.hidden && S.toasts[S.toasts.length - 1] !== t.textContent) S.toasts.push(t.textContent);
       if (S.watch) { const r = [...document.querySelectorAll(".hb-row")].find((x) => x.textContent.includes(S.watch)); const c = r && r.querySelector(".hb-check"); if (c) S.pressed.push(c.getAttribute("aria-pressed")); }
-      const sec = [...document.querySelectorAll(".mb-hbsec")].find((x) => /Done today/.test(x.textContent));
-      const mt = sec && sec.textContent.match(/([\d,]+) \/ ([\d,]+) daily XP/); if (mt) S.xp.push(+mt[1].replace(/,/g, ""));
+      const dx = document.querySelector(".hb-daypanel .hb-dxp b");   // the panel's Daily XP figure, "70 / 105"
+      const mt = dx && dx.textContent.match(/([\d,]+) \/ ([\d,]+)/); if (mt) S.xp.push(+mt[1].replace(/,/g, ""));
     }, 25);
   });
   return m;
@@ -68,7 +68,13 @@ const calls = (m, fn) => m.log.filter((x) => x.path === "/rest/v1/rpc/" + fn).ma
 const seen = (p) => p.evaluate(() => window.__seen);
 // a real tap at the control's place on screen (no waiting for it to be "ready", as a finger doesn't)
 async function tapIn(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); await tap(p, loc); }   // (scrolled clear of the tab bar first)
-async function tap(p, loc) { const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); }
+// (a control off the screen, or under the tab bar, is scrolled into view first, as a finger would: the Pixel aura panel
+// is taller than the old members strip, so the lower rows start below the fold on a phone)
+async function tap(p, loc) {
+  await loc.evaluate((e) => { const r = e.getBoundingClientRect(), bar = document.querySelector(".mb-tabs"), floor = bar ? bar.getBoundingClientRect().top : innerHeight;
+    if (r.top < 0 || r.bottom > floor) e.scrollIntoView({ block: "center" }); }, null, { timeout: 30000 });
+  const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
+}
 async function settle(m, ms) { await sleep(ms || 300); await m.page.waitForFunction(() => !document.querySelector(".hb-busy, [aria-busy=true]"), null, { timeout: 10000 }).catch(() => {}); await sleep(200); }
 const conflictToast = (s) => s.toasts.some((t) => /another device/i.test(t));
 const noErrors = (m, label) => ok(!m.errors.length, label + ": no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
@@ -336,7 +342,9 @@ const PM_SPY = () => {
   {
     const m = await open(b); const p = m.page;
     m.setLatency("habit_add_amount", 600);
-    const plus = row(p, "Steps").locator(".hb-plus"), bx = await plus.boundingBox();
+    const plus = row(p, "Steps").locator(".hb-plus");
+    await plus.evaluate((e) => e.scrollIntoView({ block: "center" }));   // (below the panel on a phone: in view first, as a finger would)
+    const bx = await plus.boundingBox();
     for (let i = 0; i < 6; i++) { await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await sleep(50); }
     const mid = await row(p, "Steps").locator("[data-act=editamt]").evaluate((x) => ({ dis: x.getAttribute("aria-disabled"), t: x.textContent }));
     ok(mid.dis === "true" && /Saving/.test(mid.t), "while a quick add is on its way, Edit amount is unavailable and says Saving… (" + JSON.stringify(mid) + ")");
@@ -471,9 +479,9 @@ const PM_SPY = () => {
   console.log("8. Member-layout smoke: create, tick, Undo, Progress");
   {
     const m = await open(b, { sample: false }); const p = m.page;
-    const checkins = async () => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, -1])[1];
+    const checkins = async () => +((await p.textContent(".hb-counters")).match(/([\d,]+)\s*Check-ins/) || [0, -1])[1];
     // Progress renders after the view switch; wait (up to 5 s) for the count to reach the expected value, then read it
-    const checkinsWhen = async (want) => { await p.waitForSelector(".mb-pcounts"); for (let i = 0; i < 25 && await checkins() !== want; i++) await sleep(200); return checkins(); };
+    const checkinsWhen = async (want) => { await p.waitForSelector(".hb-counters"); for (let i = 0; i < 25 && await checkins() !== want; i++) await sleep(200); return checkins(); };
     await p.click(".mb-addbtn"); await sleep(600);
     await p.locator(".mb-tpl", { hasText: "screen time" }).click(); await sleep(400);
     await p.click(".mb-hbform button[type=submit]");
@@ -488,7 +496,7 @@ const PM_SPY = () => {
     ok(e1 && e1.value === 0 && await row(p, "screen time").locator(".hb-check").getAttribute("aria-pressed") === "false", "Undo: back to not done in the database and on screen");
     await p.click(".mb-hbseg a[data-nav=progress]");
     const c0 = await checkinsWhen(0);
-    await p.click(".mb-hbseg a[data-nav=today]").catch(() => p.goto(m.BASE + "/habits/")); await p.waitForSelector(".mb-hbday"); await sleep(400);
+    await p.click(".mb-hbseg a[data-nav=today]").catch(() => p.goto(m.BASE + "/habits/")); await p.waitForSelector(".hb-daypanel"); await sleep(400);
     await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
     await p.click(".mb-hbseg a[data-nav=progress]");
     const c1 = await checkinsWhen(1);
@@ -509,7 +517,7 @@ const PM_SPY = () => {
       const today = utcDay(Date.now());
       const m = await member(b, Object.assign({ live: true, reduced: true, seed: seedFor(today) }, o));
       await m.page.goto(m.BASE + (o.path || "/habits/"));
-      await m.page.waitForSelector(o.wait || "#habits .hb-gate, .mb-hbday", { timeout: 15000 }).catch(() => {});
+      await m.page.waitForSelector(o.wait || "#habits .hb-gate, .hb-daypanel", { timeout: 15000 }).catch(() => {});
       await sleep(900);
       m.text = (await m.page.textContent("#habits").catch(() => "")) || "";
       m.tabs = await m.page.$$eval(".mb-tab span", (e) => e.map((x) => x.textContent).join(","));
@@ -521,7 +529,7 @@ const PM_SPY = () => {
     let m = await live({ mode: "everyone" });
     const shown = await m.page.evaluate(() => ({ title: document.title, body: document.body.innerText, chip: [...document.querySelectorAll(".mb-testchip, .hb-test")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0),
       host: location.hostname, env: window.BM_HABITS_ENV, staging: window.BMAuth && window.BMAuth.staging }));
-    ok(shown.host === "www.bodymath.io" && shown.env && shown.env.live === true && shown.staging === false && !!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs),
+    ok(shown.host === "www.bodymath.io" && shown.env && shown.env.live === true && shown.staging === false && !!(await m.page.$(".hb-daypanel")) && /Habits/.test(m.tabs),
       "live (env {enabled, live}), mode everyone: a member sees Today and the Habits tab (tabs " + m.tabs + ")");
     ok(shown.title === "Habits | Bodymath.io" && !/\(test\)/i.test(shown.title), "live: the title is '" + shown.title + "'");
     ok(!FORBIDDEN.test(shown.body) && !shown.chip, "live: no test branding on screen and no Test marker");
@@ -530,7 +538,7 @@ const PM_SPY = () => {
     await m.ctx.close();
 
     m = await live({ mode: "off" });
-    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !/Habits/.test(m.tabs), "live, mode off, signed in: 'Habits isn’t available right now.', no Today, no Habits tab (tabs " + (m.tabs || "none") + ")");
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".hb-daypanel")) && !/Habits/.test(m.tabs), "live, mode off, signed in: 'Habits isn’t available right now.', no Today, no Habits tab (tabs " + (m.tabs || "none") + ")");
     noErrors(m, "live, off, signed in");
     await m.ctx.close();
 
@@ -576,15 +584,15 @@ const PM_SPY = () => {
     }
 
     m = await live({ mode: "testers", tester: false });
-    ok(TESTERS_NO.test(m.text) && !/Habits/.test(m.tabs) && !(await m.page.$(".mb-hbday")), "live, mode testers, a signed-in non-tester: the testers no-access copy and no Habits tab (tabs " + (m.tabs || "none") + ")");
+    ok(TESTERS_NO.test(m.text) && !/Habits/.test(m.tabs) && !(await m.page.$(".hb-daypanel")), "live, mode testers, a signed-in non-tester: the testers no-access copy and no Habits tab (tabs " + (m.tabs || "none") + ")");
     noErrors(m, "live, testers, non-tester");
     await m.ctx.close();
     m = await live({ mode: "testers", tester: true });
-    ok(!!(await m.page.$(".mb-hbday")) && /Habits/.test(m.tabs), "live, mode testers, a tester: Today and the Habits tab");
+    ok(!!(await m.page.$(".hb-daypanel")) && /Habits/.test(m.tabs), "live, mode testers, a tester: Today and the Habits tab");
     await m.ctx.close();
 
     m = await live({ mode: "everyone", env: null });
-    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".mb-hbday")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
+    ok(UNAVAILABLE.test(m.text) && !(await m.page.$(".hb-daypanel")) && !statusCalls(m).length && !m.log.some((x) => x.path === "/rest/v1/rpc/habit_me"),
       "HABITS_MODE=off (env 404) on the live site: 'Habits isn’t available right now.' and the database isn't asked");
     await m.ctx.close();
   }
@@ -609,10 +617,10 @@ const PM_SPY = () => {
       Intl.DateTimeFormat.prototype.resolvedOptions = function () { const o = R.call(this); if (o.timeZone === dflt) o.timeZone = "+00:00"; return o; }; };
     const m = await member(b, { tester: true, reduced: true, noSettings: true, seed: seedFor(utcDay(Date.now())) });
     await m.page.addInitScript(offset);
-    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".hb-daypanel, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
     const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone);
     ok(await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone) === "+00:00", "(the device reports '+00:00')");
-    ok(!!(await m.page.$(".mb-hbday")) && JSON.stringify(sent) === '["UTC"]' && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")), "first run with '+00:00': Today, habit_save_settings sent 'UTC' once " + JSON.stringify(sent));
+    ok(!!(await m.page.$(".hb-daypanel")) && JSON.stringify(sent) === '["UTC"]' && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")), "first run with '+00:00': Today, habit_save_settings sent 'UTC' once " + JSON.stringify(sent));
     noErrors(m, "first run, offset zone");
     await m.ctx.close();
   }
@@ -620,9 +628,9 @@ const PM_SPY = () => {
     // the database refuses the device's zone anyway: one more try on UTC, then Today
     const m = await member(b, { tester: true, reduced: true, noSettings: true, timezoneId: "Europe/Berlin", seed: seedFor(utcDay(Date.now())) });
     m.setRpcFail("habit_save_settings", 1, 400, { code: "22023", message: "invalid time zone", details: null, hint: null });
-    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".mb-hbday, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".hb-daypanel, #habits .hb-gate", { timeout: 15000 }).catch(() => {}); await sleep(600);
     const sent = calls(m, "habit_save_settings").map((c) => c.p_time_zone), dev = await m.page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
-    ok(!!(await m.page.$(".mb-hbday")) && sent.length === 2 && sent[1] === "UTC" && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")),
+    ok(!!(await m.page.$(".hb-daypanel")) && sent.length === 2 && sent[1] === "UTC" && !/invalid time zone|isn.t supported/i.test(await m.page.textContent("body")),
       "first run, 'invalid time zone' for the device's zone (" + dev + "): retried once on UTC and Today shows " + JSON.stringify(sent));
     await m.ctx.close();
   }
@@ -742,12 +750,12 @@ const PM_SPY = () => {
       // push is switched off for the site (the env no longer has push keys)
       await m.ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
         body: "window.BM_HABITS_ENV=" + JSON.stringify({ enabled: true, supabaseUrl: "https://bmreview.supabase.co", supabaseKey: "sb_publishable_review", vapidPublicKey: null, pushReady: false }) + ";" }));
-      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      await p.reload(); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(500);
       ok((await p.evaluate(() => window.BM_HABITS_ENV.pushReady === false)) && (await p.evaluate(() => localStorage.getItem("__fsub"))) === made.sub,
         how + ": push is off now and the subscription is still there before the change");
       if (how === "another account signs in") {
         await m.signInAs(B, "b2@example.com"); m.addTester(B);
-        await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(800);
+        await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(800);
       } else {
         await p.evaluate(() => window.BMAuth.client().then((c) => c.auth.signOut({ scope: "local" })));
         await p.waitForFunction(() => !localStorage.getItem("bm.habits.owner"), null, { timeout: 8000 }).catch(() => {}); await sleep(500);
@@ -773,7 +781,7 @@ const PM_SPY = () => {
     await m.ctx.close();
   }
   for (const on of [false, true]) {
-    const m = await open(b, { sample: false, rewardsEnabled: on, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+    const m = await open(b, { sample: false, rewardsEnabled: on, qs: "?view=progress", wait: ".hb-counters" }); const p = m.page;
     await sleep(500);
     const t = await p.textContent("#habits"), card = await p.locator(".hb-rewards").count();
     ok(on ? card === 1 && /Logging your weight/.test(t) : card === 0 && !/Logging your weight|More ways to earn XP|body measurement/.test(t), "rewards_enabled " + on + ": the rewards card and reward lines are " + (on ? "shown" : "absent"));
@@ -784,7 +792,7 @@ const PM_SPY = () => {
     // the level table moved someone up (Option A): the level-up shows once, then never again
     const m = await member(b, { tester: true, reduced: true, seed: seedFor(utcDay(Date.now())) });
     await m.page.addInitScript((id) => { if (!sessionStorage.getItem("__lv")) { localStorage.setItem("bm.habits.lv." + id, JSON.stringify({ lvl: 2, fill: 0.5 })); sessionStorage.setItem("__lv", "1"); } }, m.sb.uid);
-    const toasts = async () => { await m.page.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(700); return m.page.locator(".hb-toast:not([hidden])").textContent({ timeout: 1000 }).catch(() => ""); };
+    const toasts = async () => { await m.page.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(700); return m.page.locator(".hb-toast:not([hidden])").textContent({ timeout: 1000 }).catch(() => ""); };
     await m.page.goto(m.BASE + "/habits/?view=progress"); const t1 = await toasts();
     await m.page.reload(); const t2 = await toasts();
     ok(/Level up! You.re Locked In now\./.test(t1) && !/Level up/.test(t2), "a level-up from the new table shows once (" + JSON.stringify(t1) + "), not after a reload (" + JSON.stringify(t2) + ")");
@@ -796,10 +804,10 @@ const PM_SPY = () => {
     const today = utcDay(Date.now());
     for (const width of [390, 1280]) {
       const m = await open(b, { sample: false, width, qs: "?view=reminders", init: PM_SPY }); const p = m.page;
-      ok(new URL(p.url()).search === "" && !!(await p.$(".mb-hbday")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
-      await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      ok(new URL(p.url()).search === "" && !!(await p.$(".hb-daypanel")), width + ": ?view=reminders ends on Today with the URL replaced (" + p.url() + ")");
+      await p.goto(m.BASE + "/habits/?view=setup"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(300);
       ok(new URL(p.url()).search === "", width + ": ?view=setup ends on Today with the URL replaced");
-      const views = [["Today", "/habits/", ".mb-hbday"], ["Progress", "/habits/?view=progress", ".mb-pcounts"], ["New", "/habits/?view=new", ".mb-tpl"],
+      const views = [["Today", "/habits/", ".hb-daypanel"], ["Progress", "/habits/?view=progress", ".hb-counters"], ["New", "/habits/?view=new", ".mb-tpl"],
         ["Edit", "/habits/?view=edit&habit=h2", "form[data-form=habit]"], ["a pending daily habit", "/habits/?view=habit&habit=h1", "[data-act=skip]"]];
       for (const [name, url, sel] of views) {
         await p.goto(m.BASE + url); await p.waitForSelector(sel, { timeout: 15000 }); await sleep(300);
@@ -818,7 +826,7 @@ const PM_SPY = () => {
         width + ": only the offline shell's service worker, no push subscription, and the page never called pushManager " + JSON.stringify(Object.assign(subs, { pm: pmCalls })));
       ok(!m.log.some((x) => /habit_device_status/.test(x.path)), width + ": this device's reminder status is never checked");
       // signing out (Habits' own before-sign-out step, then the site's) reads nothing from pushManager either
-      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(300);
       await p.evaluate(() => navigator.serviceWorker.ready);
       const out = await p.evaluate(() => { window.__pm.length = 0; window.__same = 1; return window.BMAuth.signOut().then((r) => new Promise((res) => setTimeout(() => res(r), 800))); });
       const pmOut = await p.evaluate(() => window.__same === 1 ? window.__pm.slice() : ["(the page was replaced)"]);
@@ -860,8 +868,8 @@ const PM_SPY = () => {
     const entriesReqs = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries").length;
     // one load of habit_entries: its first page (the pager's later pages carry a keyset cursor, or=(...))
     const entriesLoads = (m) => m.log.filter((x) => x.path === "/rest/v1/habit_entries" && !/[?&]or=/.test(x.q)).length;
-    const toProgress = async (p) => { await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts", { timeout: 10000 }); await sleep(300); };
-    const checkins = async (p) => +((await p.textContent(".mb-pcounts")).match(/([\d,]+)\s*Check-ins/) || [0, "-1"])[1].replace(/,/g, "");
+    const toProgress = async (p) => { await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".hb-counters", { timeout: 10000 }); await sleep(300); };
+    const checkins = async (p) => +((await p.textContent(".hb-counters")).match(/([\d,]+)\s*Check-ins/) || [0, "-1"])[1].replace(/,/g, "");
     const badge = async (p, name) => p.locator(".hb-badge", { hasText: name }).evaluate((e) => e.classList.contains("on")).catch(() => null);
 
     // (a) 5 habits x 300 days = 1,500 check-ins, behind the stand-in's 1,000-row cap
@@ -869,8 +877,8 @@ const PM_SPY = () => {
       const m = await open(b, { sample: false, seed: histSeed(today, 5, 299, 300) }); const p = m.page;
       await toProgress(p);
       ok(await checkins(p) === 1500 && await badge(p, "Century") === true, "1,500 check-ins behind max-rows 1,000: Progress says " + await checkins(p) + " and Century is unlocked");
-      const ws = L.addDays(L.weekStart(today), -21), want = L.diffDays(today, ws) + 1, grids = [];
-      for (let i = 0; i < 5; i++) { grids.push(await p.locator(".mb-pcgrid .mb-pc.done").count()); await p.click(".mb-pcpick"); await sleep(150); }
+      const want = 28, grids = [];   // the open quest's grid: the last 28 days, today included
+      for (let i = 0; i < 5; i++) { await p.locator(".hb-quest[data-quest]").nth(i).click(); await sleep(150); grids.push(await p.locator("#hb-quest .hb-grid .hb-cell.done").count()); }
       ok(grids.every((g) => g === want), "every habit's 28-day grid has a done cell for each day so far (" + want + "): " + grids.join(", "));
       ok(m.log.filter((x) => x.path === "/rest/v1/habit_entries").length >= 2, "habit_entries came in pages (" + entriesReqs(m) + " requests)");
       noErrors(m, "1,500 check-ins");
@@ -886,7 +894,7 @@ const PM_SPY = () => {
       await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
       await toProgress(p);
       const c1 = await checkins(p), b1 = await badge(p, "First step");
-      await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+      await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
       await tapIn(p, row(p, "screen time").locator(".hb-check")); await settle(m, 500);
       await toProgress(p);
       const c0 = await checkins(p), b0 = await badge(p, "First step");
@@ -929,10 +937,16 @@ const PM_SPY = () => {
       const m = await open(b, { sample: false, qs: "?date=" + far, seed: histSeed(today, 2, 450, 0, [{ habit_id: "hh0", local_date: edge, value: 1 }]) }); const p = m.page;
       const url = new URL(p.url()), t = await p.textContent("#habits");
       ok(url.searchParams.get("date") === edge, "?date=" + far + " is replaced with " + edge + " (" + p.url() + ")");
-      ok(!(await p.locator(".mb-hbnav [data-act=day]", { hasText: /Earlier|Yesterday/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      ok(!(await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      const strip = await p.$$eval(".hb-week .hb-day", (e) => e.map((x) => [x.dataset.d, x.disabled]));
+      ok(strip.every(([d, off]) => off === (d < edge)) && strip.some(([d]) => d === edge), "in the week strip, only the days before " + edge + " can't be opened: " + JSON.stringify(strip));
       ok(await p.locator(`.hb-row:has-text("Steps") .hb-check[data-d="${edge}"]`).getAttribute("aria-pressed") === "true", "the check-in seeded on " + edge + " shows as done");
-      await p.goto(m.BASE + "/habits/?date=" + L.addDays(today, -399)); await p.waitForSelector(".mb-hbday"); await sleep(400);
-      ok(await p.locator(".mb-hbnav [data-act=day]").first().getAttribute("data-d") === edge, "a day later, Earlier goes to " + edge);
+      const next = L.addDays(L.weekStart(edge), 7);   // the week after the oldest one: Earlier goes back to that week
+      await p.goto(m.BASE + "/habits/?date=" + next); await p.waitForSelector(".hb-daypanel"); await sleep(400);
+      const back = await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).getAttribute("data-d");
+      ok(back === L.weekStart(edge) && !/Older days are in Progress\./.test(await p.textContent("#habits")), "a week later, Earlier goes to the oldest week (" + back + ") and the 'older days' line is gone");
+      await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).click(); await sleep(400);
+      ok(new URL(p.url()).searchParams.get("date") >= edge, "Earlier lands on a day that can still be changed (" + p.url() + ")");
       noErrors(m, "date clamp");
       await m.ctx.close();
     }
@@ -1067,7 +1081,7 @@ const PM_SPY = () => {
     // (5) the new-day line on Progress, and the server's day around midnight
     {
       const mid = new Date(); mid.setUTCHours(0, 0, 0, 0);
-      const m = await open(b, { sample: false, clockAt: mid.getTime() - 20000, qs: "?view=progress", wait: ".mb-pcounts" }); const p = m.page;
+      const m = await open(b, { sample: false, clockAt: mid.getTime() - 20000, qs: "?view=progress", wait: ".hb-counters" }); const p = m.page;
       await p.evaluate(() => { window.__toasts = []; setInterval(() => { const t = document.querySelector(".hb-toast"); if (t && !t.hidden && window.__toasts[window.__toasts.length - 1] !== t.textContent) window.__toasts.push(t.textContent); }, 25); });
       await m.advance(40000); await sleep(1500);
       const ts = await p.evaluate(() => window.__toasts);
@@ -1114,11 +1128,11 @@ const PM_SPY = () => {
     await p.click("[data-act=delete]"); await sleep(300);
     const ask = (await p.textContent(".hb-delask")).replace(/\s+/g, " ").trim();
     ok(ask.startsWith("Delete “Read” and all of its history? Its check-ins and the XP they earned are removed. This can’t be undone.") && /Delete for good/.test(ask) && /Cancel/.test(ask) && del.height >= 48, "Edit: 'Delete habit' (" + Math.round(del.height) + " px) opens the confirm with the exact copy");
-    await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(600);
+    await p.click("[data-act=delete-yes]"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(600);
     const toast = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
     ok(/Deleted\./.test(toast) && !(await row(p, "Read").count()) && calls(m, "habit_delete").length === 1, "deleted: 'Deleted.' and the habit is gone from Today (" + JSON.stringify(toast) + ")");
     ok(!m.db.habits.some((h) => h.id === "h2") && !m.db.habit_entries.some((e) => e.habit_id === "h2") && !m.db.habit_revisions.some((r) => r.habit_id === "h2"), "the stand-in has no habit, check-in or schedule rows for it");
-    await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcounts"); await sleep(300);
+    await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".hb-counters"); await sleep(300);
     ok(!/\bRead\b/.test(await p.textContent(".hb-quests")), "and it is gone from Progress");
     noErrors(m, "delete from Edit");
     await m.ctx.close();
@@ -1129,13 +1143,13 @@ const PM_SPY = () => {
     await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]", { timeout: 15000 });
     await p.click("[data-act=archive]"); await sleep(300);
     ok(/Archive “Journal”\? It stops from tomorrow\. You can undo this today\. After that, you can start it again as a new habit\./.test(await p.textContent("#habits")), "the archive confirm says exactly what can be undone and when");
-    await p.click("[data-act=archive-yes]"); await p.waitForSelector(".mb-pcounts", { timeout: 15000 }); await sleep(400);
+    await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(400);
     const t = (await p.locator(".hb-toast").innerText({ timeout: 1000 }).catch(() => "")).replace(/\s+/g, " ").trim();
     const ub = await p.locator(".hb-toast button").boundingBox();
     ok(t === "Archived. Undo" && ub && ub.height >= 48 && m.db.habits.find((h) => h.id === "h4").archived_on === L.addDays(m.today, 1), "toast 'Archived. Undo' (button " + (ub && Math.round(ub.height)) + " px)");
     await p.click(".hb-toast button"); await sleep(1200);
     const back = m.db.habits.find((h) => h.id === "h4");
-    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
     ok(back.archived_at === null && calls(m, "habit_unarchive").length === 1 && await row(p, "Journal").count() === 1, "Undo: habit_unarchive, and Journal is back on Today");
     // archive again and open its page: Undo archive (no Start again) while archived_on is tomorrow
     await p.goto(m.BASE + "/habits/?view=edit&habit=h4"); await p.waitForSelector("[data-act=archive]"); await p.click("[data-act=archive]"); await sleep(200); await p.click("[data-act=archive-yes]"); await sleep(1200);
@@ -1205,7 +1219,7 @@ const PM_SPY = () => {
       "without consent: the real sheet opened twice, and after 'I agree' the same habit_create as the declined attempt (same request id) was sent once more (no reminder fields) (" + cr.length + " calls, " + m.db.health_consents.length + " rows)");
     ok(!!m.db.habits.find((h) => h.id === "h9" && h.archived_at), "the archived habit stays as history");
     await p.goto(m.BASE + "/habits/?view=habit&habit=h9"); await p.waitForSelector("[data-act=delete]", { timeout: 15000 });
-    await p.click("[data-act=delete]"); await sleep(200); await p.click("[data-act=delete-yes]"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    await p.click("[data-act=delete]"); await sleep(200); await p.click("[data-act=delete-yes]"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(500);
     ok(!m.db.habits.some((h) => h.id === "h9") && /Deleted\./.test(await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "")), "Delete from the archived habit's page");
     noErrors(m, "start again and delete archived");
     await m.ctx.close();
@@ -1222,7 +1236,7 @@ const PM_SPY = () => {
     m = await mk(); p = m.page;
     await p.click("[data-act=tz-keep]"); await sleep(300);
     const gone1 = !(await p.locator(".hb-tzcard").count());
-    await p.reload(); await p.waitForSelector(".mb-hbday"); await sleep(500);
+    await p.reload(); await p.waitForSelector(".hb-daypanel"); await sleep(500);
     ok(gone1 && !(await p.locator(".hb-tzcard").count()) && !calls(m, "habit_save_settings").length, "Keep hides it, saves nothing, and it stays hidden after a reload");
     await m.ctx.close();
     m = await mk({ tzLockedUntil: new Date(Date.now() + 3 * 3600e3).toISOString() }); p = m.page;
@@ -1243,7 +1257,7 @@ const PM_SPY = () => {
     await p.click("[data-act=tz-change]"); await sleep(200);
     await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1500);
     const st = await p.evaluate(() => { const S = window.__habits.state(); return { today: S.today, xp: S.xp && S.xp.today && S.xp.today.date, tz: S.tz }; });
-    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
     ok(ch.height >= 48 && st.tz === "America/Los_Angeles" && st.today === la && st.xp === la && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(la),
       "after Save, without a reload: Today is " + st.today + ", the Daily XP date " + st.xp + ", the heading " + await p.textContent(".mb-hbdate .mb-dlong") + " (Change " + Math.round(ch.height) + " px)");
     noErrors(m, "time zone change");
@@ -1254,7 +1268,7 @@ const PM_SPY = () => {
     await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-tzrow", { timeout: 15000 }); await sleep(300);
     await p.click("[data-act=tz-change]"); await sleep(200); await p.selectOption("#hb-tz", "America/Los_Angeles"); await p.click("[data-act=tz-save]"); await sleep(1200);
     const t = await p.locator(".hb-toast").textContent({ timeout: 1000 }).catch(() => "");
-    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".mb-hbday"); await sleep(300);
+    await p.click(".mb-hbseg a[data-nav=today]"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
     ok(/That time zone isn.t supported\. Your habits stay on New York time\./.test(t) && await p.textContent(".mb-hbdate .mb-dlong") === L.longDate(ny), "a refused change: '" + t.trim() + "' and the heading still shows " + L.longDate(ny));
     await m.ctx.close();
   }
@@ -1495,7 +1509,7 @@ const PM_SPY = () => {
     const up = calls(m, "habit_update"), rev = m.db.habit_revisions.filter((r) => r.habit_id === "h3");
     ok(saved && up.length === 1 && up[0].p.target === 10000 && !("days" in up[0].p) && rev.some((r) => r.effective_from === tomorrow && r.target === 10000) && rev.some((r) => r.effective_from < tomorrow && r.target === 8000),
       "Edit target to 10000: habit_update sends the target only, the database gets a revision from tomorrow and keeps 8,000 before it, 'Saved.' shows (" + JSON.stringify(rev.map((r) => [r.effective_from, r.target])) + ")");
-    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(300);
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(300);
     {
       // the amount line itself (the row's text runs the '+1,000' button straight into it: "+1,0000 / 8,000")
       const amt = ((await row(p, "Steps").locator(".hb-amt > span").first().textContent()) || "").replace(/\s+/g, " ").trim();
@@ -1552,7 +1566,7 @@ const PM_SPY = () => {
     for (const width of [390, 1280]) {
       const m = await open(b, { sample: false, width, dpr: 2, init: PM_SPY }); const p = m.page;
       const sw = await p.evaluate(() => navigator.serviceWorker.ready.then((r) => new URL(r.active.scriptURL).pathname));
-      await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+      await p.reload(); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(500);
       const ctl = await p.evaluate(() => !!navigator.serviceWorker.controller);
       ok(sw === "/habits/sw.js" && ctl, width + ": the shell's service worker is installed and controls the page after one reload (" + sw + ", controlled " + ctl + ")");
       const on = await looks(p, "h1.mb-title");
@@ -1597,7 +1611,7 @@ const PM_SPY = () => {
       p.off("requestfailed", onFail);
       await m.ctx.setOffline(false);
       await p.click("#hb-try-again");
-      const back = await p.waitForSelector(".mb-pcounts, .mb-hbday", { timeout: 15000 }).then(() => true, () => false);
+      const back = await p.waitForSelector(".hb-counters, .hb-daypanel", { timeout: 15000 }).then(() => true, () => false);
       ok(back && !(await p.$("#hb-try-again")), width + ": back online, Try again loads the app again (" + new URL(p.url()).pathname + new URL(p.url()).search + ")");
 
       // online, a shell file is fetched from the network first and the cached copy refreshed (never stale CSS)
@@ -1627,7 +1641,7 @@ const PM_SPY = () => {
     const p = m.page;
     const st = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then((r) => ({ state: r.active && r.active.state, script: new URL(r.active.scriptURL).pathname })),
       new Promise((res) => setTimeout(() => res(null), 8000))]));
-    await p.reload(); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(500);
+    await p.reload(); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(500);
     const ctl = await p.evaluate(() => navigator.serviceWorker.controller ? new URL(navigator.serviceWorker.controller.scriptURL).pathname : null);
     ok(SHELL.includes(MISSING) && hits.includes("worker") && st && st.state === "activated" && st.script === "/habits/sw.js" && ctl === "/habits/sw.js",
       "with " + MISSING + " answering 404 to the worker, it still activates and controls the page after a reload (" + JSON.stringify({ st, ctl, hits: [...new Set(hits)] }) + ")");

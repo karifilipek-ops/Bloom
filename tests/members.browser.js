@@ -80,7 +80,7 @@ const dbRules = { weight_log: (row, op) => {
     const prof4 = await m.page.evaluate(() => [...document.querySelectorAll("#profile .mb-page > :not([data-a9a])")].map((e) => e.className.split(" ")[0]).join(","));
     ok(prof4 === "mb-hero,mb-card,mb-sechead,mb-list,mb-sechead,mb-list" && !(await m.page.locator(".mb-habrow").count()), "allowlisted: Profile has the same layout as with three tabs (" + prof4 + ")");
     await m.page.click(".mb-tab:has-text('Habits')"); await sleep(2600);
-    const hday = await m.page.getAttribute(".mb-hbday", "aria-label").catch(() => "");
+    const hday = await m.page.getAttribute(".hb-daypanel", "aria-label").catch(() => "");
     ok(/1 of 2 done/.test(hday || ""), "allowlisted: Habits shows today's real count (" + hday + ")");
     // home: whoever has the Habits tab doesn't get the Habit Tracker's Coming soon teaser. Back from a member screen this
     // tab knows the four tabs, so the first frame already has the tab and not the teaser.
@@ -470,7 +470,7 @@ const dbRules = { weight_log: (row, op) => {
     const t301 = await tabsOf(p);
     ok(!/Habits/.test(t301) && t301.length > 0 && await p.evaluate((k) => sessionStorage.getItem(k), key) === null, "mode off, the same tab 301 s later: no Habits tab, and the no isn't remembered (tabs " + t301 + ")");
     await p.goto(m.BASE + "/habits/"); await sleep(2400);
-    ok(/Habits isn.t available right now\./.test(await p.textContent("#habits")) && !(await p.$(".mb-hbday")), "/habits/ on its next load: 'Habits isn’t available right now.'");
+    ok(/Habits isn.t available right now\./.test(await p.textContent("#habits")) && !(await p.$(".hb-daypanel")), "/habits/ on its next load: 'Habits isn’t available right now.'");
     m.setMode("everyone");
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     ok(/Habits/.test(await tabsOf(p)), "mode back to everyone: the very next page load shows the tab again (a no was never cached)");
@@ -482,32 +482,35 @@ const dbRules = { weight_log: (row, op) => {
     await fresh.ctx.close();
   }
   {
-    // g) Habits for an existing tester: today first, instant check-off that moves into Done once, Undo, progress grid first
+    // g) Habits for an existing tester (H9: Tony's Pixel aura in the members shell): the day panel with Tiny, level, XP
+    //    and the week strip, then the lists; instant check-off that moves into Done once, Undo, Progress's character first
     const m = await member(b, { seed: habitsSeed, tester: true, slow: 400 }); const p = m.page;
     await p.goto(m.BASE + "/habits/"); await sleep(3200);
-    const head = await p.evaluate(() => ({ panel: document.querySelector(".mb-hbday").getBoundingClientRect().height, order: [...document.querySelectorAll(".mb-hbsec h2")].map((x) => x.textContent).join(","), chip: !!document.querySelector(".mb-header .mb-testchip"), brand: !!document.querySelector(".mb-header .brand-mark") }));
-    ok(head.panel <= 110, "Today: the day panel is " + Math.round(head.panel) + " px (was 414)");
-    ok(/^Up next,This week,Done today/.test(head.order), "Today: " + head.order);
-    ok(head.chip && head.brand, "Habits: the shared header with the wordmark and the TEST marker");
+    const head = await p.evaluate(() => { const vis = (e) => !!e && getComputedStyle(e).display !== "none" && e.getClientRects().length > 0;
+      return { panel: !!document.querySelector(".hb-daypanel #hb-char") && document.querySelectorAll(".hb-daypanel .hb-week .hb-day").length === 7 && !!document.querySelector(".hb-daypanel .hb-xp") && !!document.querySelector(".hb-daypanel .hb-dxp"),
+        order: [...document.querySelectorAll("#hb-main .hb-sec h2")].map((x) => x.textContent).join(","), chip: vis(document.querySelector(".mb-titlerow .hb-titlechip")), headChip: vis(document.querySelector(".mb-header .mb-testchip")), brand: !!document.querySelector(".mb-header .brand-mark") }; });
+    ok(head.panel, "Today: the Pixel aura panel (Tiny, the XP bar, Daily XP and a seven-day week strip)");
+    ok(/^Up next,Done today/.test(head.order) && /Weekly goals/.test(head.order), "Today: " + head.order);
+    ok(head.chip && !head.headChip && head.brand, "Habits: the shared header with the wordmark; the TEST marker inline after the title, not in the header");
     const before = m.log.filter((x) => /habit_set_done/.test(x.path)).length;
     await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(60);
     const instant = await p.evaluate(() => { const r = [...document.querySelectorAll(".hb-row")].find((x) => /Take creatine/.test(x.textContent)); return { pressed: r.querySelector(".hb-check").getAttribute("aria-pressed"), inDone: /Done/.test(r.closest(".hb-list").previousElementSibling.textContent), moving: r.getAnimations().length > 0 }; });
     ok(instant.pressed === "true" && instant.inDone && instant.moving, "check-off shows at once (before the save answers) and the row moves into Done " + JSON.stringify(instant));
     await sleep(1200);
     ok(m.log.filter((x) => /habit_set_done/.test(x.path)).length - before === 1, "one tap, one save");
-    const counts = async () => p.evaluate(() => ({ c: document.querySelector(".mb-hbcount").textContent, xp: ([...document.querySelectorAll(".mb-hbsec")].find((x) => /Done today/.test(x.textContent)) || { textContent: "" }).textContent.replace(/\s+/g, " ").replace(/Done today/i, "").trim() }));
+    const counts = async () => p.evaluate(() => ({ c: document.querySelector(".hb-daypanel .hb-count").textContent.replace(/\s+/g, " ").trim(), xp: (document.querySelector(".hb-daypanel .hb-dxp b") || { textContent: "" }).textContent.trim() }));
     const c1 = await counts();
-    ok(c1.c === "2 of 5 done" && /70 \/ 105/.test(c1.xp), "after the check: 2 of 5 done, 70 / 105 daily XP (" + c1.c + ", " + c1.xp + ")");
+    ok(c1.c === "2 / 5 done" && /70 \/ 105/.test(c1.xp), "after the check: 2 of 5 done, 70 / 105 daily XP (" + c1.c + ", " + c1.xp + ")");
     ok(await p.locator(".mb-hbundo").count() === 1, "a quick Undo shows above the tabs");
     ok(/\+35 XP/.test(await p.textContent(".mb-hbundo")) && !(await p.locator(".hb-toast:not([hidden])").count()), "one confirmation: the bar shows the +35 XP that tap earned, no separate XP notice");
     await p.click(".mb-hbundo button"); await sleep(1200);
     const c2 = await counts();
-    ok(await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").getAttribute("aria-pressed") === "false" && c2.c === "1 of 5 done" && /35 \/ 105/.test(c2.xp), "Undo takes it back: " + c2.c + ", " + c2.xp);
+    ok(await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").getAttribute("aria-pressed") === "false" && c2.c === "1 / 5 done" && /35 \/ 105/.test(c2.xp), "Undo takes it back: " + c2.c + ", " + c2.xp);
     await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(1200);
     await p.reload(); await sleep(3200);
     const c3 = await counts();
-    ok(c3.c === "2 of 5 done" && /70 \/ 105/.test(c3.xp), "recheck and reload: " + c3.c + ", " + c3.xp);
-    ok(!(await p.locator(".mb-hbrem, #hb-main [data-nav=reminders]").count()), "no push reminders in the members beta");
+    ok(c3.c === "2 / 5 done" && /70 \/ 105/.test(c3.xp), "recheck and reload: " + c3.c + ", " + c3.xp);
+    ok(!(await p.locator(".hb-chip, .hb-tabs [data-nav=reminders], #hb-main [data-nav=reminders]").count()), "no push reminders in the members beta");
     // a long name: check off, Undo from the bar, check again; the bar keeps Undo whole and the reward goes with Undo
     const long = p.locator(".hb-row", { hasText: "Drink a full glass" });
     await long.locator(".hb-check").click(); await sleep(1300);
@@ -522,16 +525,15 @@ const dbRules = { weight_log: (row, op) => {
     ok(/\+35 XP/.test(await p.textContent(".mb-hbundo")) && /105 \/ 105/.test((await counts()).xp), "checked again: +35 XP once more (" + (await counts()).xp + ")");
     await p.locator(".hb-row", { hasText: "Take creatine" }).locator(".hb-check").click(); await sleep(1200);
     await p.click(".mb-hbseg a[data-nav=progress]"); await sleep(1200);
-    const pr = await p.evaluate(() => [...document.querySelectorAll("#hb-main > *")].map((x) => x.className.split(" ").find((c) => /^mb-p/.test(c)) || "").filter(Boolean).slice(0, 4).join(","));
-    ok(/^mb-pchead,mb-pcard,mb-plv,mb-pcounts/.test(pr), "Progress: the 28-day grid first, then the character and XP, then the counts");
-    for (let i = 0; i < 6 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
-    const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
-    // the grid runs Monday to Sunday over four weeks, ending on this week's Sunday: today sits at 21 + its weekday, and
-    // the days after it this week are ahead (none on a Sunday). Stretch started 3 days ago (day(3) in habitsSeed), so it
-    // is computed from today's real weekday here; tests h) below pin the clock to a Wednesday, a Sunday and a Monday.
-    const firstOn = g.findIndex((x) => x !== "inactive"), dow = HL.isoDow(today()), iT = 21 + dow - 1;
-    ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && g.length === 28 && firstOn === iT - 3 && g.slice(0, firstOn).every((x) => x === "inactive") && !g.slice(0, iT + 1).includes("future") &&
-      g.slice(iT + 1).length === 7 - dow && g.slice(iT + 1).every((x) => x === "future"), "a habit started 3 days ago (today a " + HL.longDate(today()).split(",")[0] + "): days before it started are blank (not missed), the " + (7 - dow) + " days ahead this week marked ahead (" + g.join(",") + ")");
+    const pr = await p.evaluate(() => [...document.querySelectorAll("#hb-main > *")].map((x) => /hb-pgame/.test(x.className) ? "hero" : /hb-statcard/.test(x.className) ? "stats" : /hb-quests/.test(x.className) ? "quests" : "").filter(Boolean).join(","));
+    ok(/^hero,.*stats,quests/.test(pr) && !!(await p.$(".hb-pgame #hb-char")) && !!(await p.$(".hb-pgame .hb-counters")), "Progress: the character, level and XP with the counts first, then stats and the quest log (" + pr + ")");
+    await p.click(".hb-quest[data-quest]:has-text('Stretch')"); await sleep(400);
+    const g = await p.$$eval("#hb-quest .hb-grid .hb-cell", (e) => e.map((x) => x.className.replace("hb-cell ", "")));
+    // the open quest's grid: the last 28 days, ending today (cell 27). Stretch started 3 days ago (day(3) in habitsSeed):
+    // the days before it are blank, never missed, and no day is ahead; tests h) below pin the clock to set weekdays.
+    const firstOn = g.findIndex((x) => x !== "inactive");
+    ok(/Stretch/.test(await p.textContent("#hb-quest .hb-h2")) && g.length === 28 && firstOn === 24 && g.slice(0, firstOn).every((x) => x === "inactive") && !g.includes("future"),
+      "a habit started 3 days ago: the days before it started are blank (not missed) and the grid ends today (" + g.join(",") + ")");
     await p.click(".mb-addbtn"); await sleep(700);
     ok(await p.locator(".mb-tpl").count() >= 12 && /Move[\s\S]*Fuel[\s\S]*Focus/.test(await p.textContent("#hb-main")), "New habit: Create your own, then Move, Fuel and Focus");
     await p.locator(".mb-tpl", { hasText: "protein" }).click(); await sleep(500);
@@ -548,26 +550,30 @@ const dbRules = { weight_log: (row, op) => {
     const CASES = [["a Wednesday (midweek)", "2026-12-16", -3], ["a Sunday", "2026-12-13", -3], ["a Sunday, the habit started that day", "2026-12-13", 0],
       ["a Monday", "2026-12-14", -3], ["a Monday, the habit started the day before (a Sunday)", "2026-12-14", -1]];
     for (const [label, T, off] of CASES) {
-      const start = HL.addDays(T, off), st = HL.addDays(T, -30), ws = HL.weekStart(T), dow = HL.isoDow(T), iT = 21 + dow - 1, iS = iT + off;
+      const start = HL.addDays(T, off), st = HL.addDays(T, -30), ws = HL.weekStart(T), dow = HL.isoDow(T);
       const seed = () => { const s = SEEDS.notToday(), H = (id, name, tpl, icon, cad, from, so) => ({ id, user_id: "U", name, template: tpl, icon, color: "lavender", kind: "binary", unit: null, quick_add: null, cadence: cad, start_date: from, archived_at: null, archived_on: null, reminder_enabled: false, sort_order: so, version: 1 });
         s.habits = [H("h1", "Stretch", "stretch", "star", "daily", start, 1), H("h2", "Train", "train", "dumbbell", "weekly", st, 2)];
         s.habit_revisions = [{ habit_id: "h1", user_id: "U", effective_from: start, target: 1, days: 127 }, { habit_id: "h2", user_id: "U", effective_from: st, target: 3, days: 127 }];
         s.habit_entries = []; s.habit_week_pauses = []; return s; };
       const m = await member(b, { seed, tester: true }); const p = m.page;
       await m.clock(Date.parse(T + "T15:00:00Z"));
-      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".mb-hbday", { timeout: 15000 }); await sleep(1500);
-      const wk = await p.evaluate(() => { const h = [...document.querySelectorAll(".mb-hbsec")].find((x) => /This week/.test(x.textContent)); return h ? h.querySelector("span").textContent : ""; });
-      const wkWant = HL.shortDate(ws) + " – " + (+HL.addDays(ws, 6).slice(8));
-      ok(/Sunday|Monday|Wednesday/.test(HL.longDate(T)) && (await p.textContent(".mb-hbdate .mb-dlong")) === HL.longDate(T) && wk === wkWant, "pinned to " + label + ": Today shows " + HL.longDate(T) + " and This week is " + wkWant + " (" + wk + ")");
-      await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".mb-pcgrid", { timeout: 5000 }); await sleep(800);
-      for (let i = 0; i < 3 && !/Stretch/.test(await p.textContent(".mb-pcpick")); i++) { await p.click(".mb-pcpick"); await sleep(400); }
-      const g = await p.$$eval(".mb-pcgrid .mb-pc", (e) => e.map((x) => x.className.replace("mb-pc ", "")));
-      const sr = await p.$$eval(".mb-pcgrid .mb-pc .hb-sr", (e) => e.map((x) => x.textContent));
-      const range = (await p.textContent(".mb-pchead .mb-small")).trim(), rangeWant = HL.shortDate(HL.addDays(ws, -21)) + " – " + HL.shortDate(HL.addDays(ws, 6));
-      ok(/Stretch/.test(await p.textContent(".mb-pcpick")) && g.length === 28 && range === rangeWant && sr[iT].startsWith(HL.longDate(T) + ":") && g[iT] === "pending",
-        "pinned to " + label + ": the grid runs " + rangeWant + " with today (" + HL.longDate(T) + ") in its own week's row, not done yet (" + range + ", cell " + iT + ": " + g[iT] + ")");
-      ok(g.slice(0, iS).every((x) => x === "inactive") && g.slice(iS, iT).every((x) => x === "missed") && g.slice(iT + 1).length === 7 - dow && g.slice(iT + 1).every((x) => x === "future"),
-        "pinned to " + label + ": days before " + HL.longDate(start) + " are blank (not missed), the days since are missed, and the " + (7 - dow) + " days ahead this week are ahead (" + g.join(",") + ")");
+      await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(1500);
+      // Today: the week strip runs Monday to Sunday with today in it and the days after it this week ahead (none on a Sunday)
+      const strip = await p.$$eval(".hb-daypanel .hb-week .hb-day", (e) => e.map((x) => ({ d: x.dataset.d, cur: x.getAttribute("aria-current"), today: x.classList.contains("today"), ahead: x.classList.contains("future") })));
+      const wkCard = (await p.textContent(".hb-weekly-main").catch(() => "")).replace(/\s+/g, " ");
+      ok(/Sunday|Monday|Wednesday/.test(HL.longDate(T)) && (await p.textContent(".mb-hbdate .mb-dlong")) === HL.longDate(T) && strip.length === 7 && strip[0].d === ws && strip[6].d === HL.addDays(ws, 6) &&
+        strip[dow - 1].d === T && strip[dow - 1].cur === "date" && strip[dow - 1].today && strip.filter((x) => x.ahead).length === 7 - dow && strip.slice(dow).every((x) => x.ahead) && /Train/.test(wkCard) && /0 of 3/.test(wkCard),
+        "pinned to " + label + ": Today shows " + HL.longDate(T) + ", the strip runs " + ws + " to " + HL.addDays(ws, 6) + " with " + (7 - dow) + " days ahead, and the weekly goal shows 0 of 3 (" + JSON.stringify(strip) + ")");
+      await p.click(".mb-hbseg a[data-nav=progress]"); await p.waitForSelector(".hb-quests", { timeout: 5000 }); await sleep(800);
+      await p.click(".hb-quest[data-quest]:has-text('Stretch')"); await sleep(400);
+      // Progress: the open quest's last 28 days end today (cell 27), not done yet; before the start blank, since then missed
+      const g = await p.$$eval("#hb-quest .hb-grid .hb-cell", (e) => e.map((x) => x.className.replace("hb-cell ", "")));
+      const sr = await p.$$eval("#hb-quest .hb-grid .hb-cell .hb-sr", (e) => e.map((x) => x.textContent));
+      const iT2 = 27, iS2 = iT2 + off;
+      ok(/Stretch/.test(await p.textContent("#hb-quest .hb-h2")) && g.length === 28 && sr[iT2].startsWith(HL.longDate(T) + ":") && g[iT2] === "pending" && !g.includes("future"),
+        "pinned to " + label + ": the grid's last day is today (" + HL.longDate(T) + "), not done yet (cell " + iT2 + ": " + g[iT2] + ")");
+      ok(g.slice(0, iS2).every((x) => x === "inactive") && g.slice(iS2, iT2).every((x) => x === "missed"),
+        "pinned to " + label + ": days before " + HL.longDate(start) + " are blank (not missed) and the days since are missed (" + g.join(",") + ")");
       ok(!m.errors.length, "pinned to " + label + ": no page errors " + m.errors.join("; "));
       await m.ctx.close();
     }
