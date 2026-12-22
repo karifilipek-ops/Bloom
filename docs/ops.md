@@ -28,7 +28,8 @@ The four HTTP entry points (`public.ops_report`, `ops_heartbeat`, `ops_unauth_hi
 
 ## 3. Who gets emails (S24)
 
-- **Incident and digest issues:** everyone watching the repo with Watch > Custom > **Issues** (or All activity). That means Tony. GitHub emails each new `incident` issue, each comment on it (posted only when the set of failing checks changes) and the `recovered` comment. The S31 drill (or the S26 `simulate` run) is how we check the email arrives.
+- **Incident issues:** each incident issue and its `recovered` comment mention `@trainbloom`, Tony's own GitHub account (its email is anthony@trainbloom.com). A mention emails whatever the Watch settings are; the repo-owner account's notification email is a shared inbox, so it isn't relied on (S31 finding, 2026-12-22). The handle is `ALERT_CC` in `ops-watch.yml`. Scheduled runs use `main`'s copy of the workflow, so the mention reaches scheduled incidents from launch (L7+); before that, a dispatch with `ref` set to the working branch uses it.
+- **Incident and digest issues (watchers):** everyone watching the repo with Watch > Custom > **Issues** (or All activity). That means Tony. GitHub emails each new `incident` issue, each comment on it (posted only when the set of failing checks changes) and the `recovered` comment. The S31 drill (or the S26 `simulate` run) is how we check the email arrives.
 - **Uptime monitor:** whoever the UptimeRobot or Better Stack account emails (Tony).
 - **Supabase:** organisation billing and usage emails, with the Spend Cap on (Tony turns these on).
 - **Vercel:** Spend Management alerts at 50, 80 and 100%, if the account is on Pro (Tony).

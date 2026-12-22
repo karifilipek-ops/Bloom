@@ -256,11 +256,15 @@ const VERCEL = runBlock("Wait for the Vercel");
     fs.writeFileSync(path.join(tmp, "report.md"), "- FAIL health: HTTP 503\n");
     const gh = async (env) => {
       fs.writeFileSync(ghlog, "");
-      const res = await bash(INCIDENT, { PATH: bin + ":" + process.env.PATH, GHLOG: ghlog, TARGET: "staging", RUN_URL: "https://run/1", FAKE_NUM: "", FAKE_VIEW: view(""), CHECKS: "", ...env });
+      const res = await bash(INCIDENT, { PATH: bin + ":" + process.env.PATH, GHLOG: ghlog, TARGET: "staging", ALERT_CC: "trainbloom", RUN_URL: "https://run/1", FAKE_NUM: "", FAKE_VIEW: view(""), CHECKS: "", ...env });
       return { code: res.status, calls: fs.readFileSync(ghlog, "utf8").split("\n").filter((l) => l && !l.includes("label create")) };
     };
     let g = await gh({ STATUS: "fail", CHECKS: "health" });
     ok(g.code === 0 && g.calls.some((c) => c.startsWith("gh issue create --title Bodymath staging incident: health --label incident --label staging")), "a failure with no open issue creates one labelled incident + staging");
+    {
+      const body = fs.readFileSync(path.join(tmp, "body.md"), "utf8").split("\n");
+      ok(body[0] === "<!-- ops-watch checks: health -->" && body[1] === "cc @trainbloom", `the incident body keeps the marker first and cc-mentions @trainbloom, the owner's own handle (a mention emails whatever the Watch settings are): ${JSON.stringify(body.slice(0, 2))}`);
+    }
     g = await gh({ STATUS: "fail", CHECKS: "health", FAKE_NUM: "5", FAKE_VIEW: view("<!-- ops-watch checks: health -->") });
     ok(g.code === 0 && !g.calls.some((c) => /issue (comment|create)/.test(c)), "the same failing checks on an open issue: no new comment (no email every 15 minutes)");
     g = await gh({ STATUS: "fail", CHECKS: "health", FAKE_NUM: "5", FAKE_VIEW: view("<!-- ops-watch checks: home -->", [["github-actions", "<!-- ops-watch checks: health -->\nrun"]]) });
@@ -271,6 +275,9 @@ const VERCEL = runBlock("Wait for the Vercel");
     ok(g.calls.some((c) => c.startsWith("gh issue comment 5 --body-file")), "a visitor's comment with a forged marker is ignored (the changed checks are still reported)");
     g = await gh({ STATUS: "ok", FAKE_NUM: "5" });
     ok(g.calls.some((c) => c.startsWith("gh issue comment 5 --body recovered")) && g.calls.includes("gh issue close 5"), "all checks passing: 'recovered' comment, then the issue is closed");
+    ok(g.calls.some((c) => c.startsWith("gh issue comment 5 --body recovered") && c.endsWith("(cc @trainbloom)")), "the 'recovered' comment cc-mentions @trainbloom");
+    ok(/--title "Bodymath production incident: live smoke"[^\n]*--body "cc @\$ALERT_CC /.test(WF) && /recovered: the live smoke suite passed in \$RUN_URL \(cc @\$ALERT_CC\)/.test(WF) && (WF.match(/^\s+ALERT_CC: trainbloom\b/gm) || []).length === 2,
+      "the incident steps set ALERT_CC to trainbloom, and the live smoke incident and its 'recovered' comment cc-mention it too");
     g = await gh({ STATUS: "ok" });
     ok(!g.calls.some((c) => /issue (comment|create|close)/.test(c)), "all checks passing with no open issue: nothing posted");
 
