@@ -48,8 +48,8 @@ window.Bloom = (function () {
         img.style.setProperty("--h", f ? d.fh : d.mh);
       }
       if (still) { swap(); return; }
-      var sunk = { transform: "translateY(100%)", clipPath: "inset(0 0 100% 0)" },   // below the floor, clipped at it
-          up = { transform: "translateY(0)", clipPath: "inset(0 0 0 0)" };
+      var sunk = { transform: "translateY(100%)" },   // below the floor; the .hr-fig frame around the image clips it there
+          up = { transform: "translateY(0)" };
       var out = img.animate([up, sunk], { duration: 140, delay: i * 40, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
       out.onfinish = function () {
         if (img._bmGen !== gen) return;
