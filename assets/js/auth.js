@@ -181,7 +181,7 @@
   function upload(extra) {
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
-    if (uploading) return uploading.then(function () { return upload(extra); });
+    if (uploading) { var again = function () { return upload(extra); }; return uploading.then(again, again); }   // even if that one failed: this result still has to be sent or kept
     var q = queue();
     var rows = q.concat(extra ? [extra] : []).filter(function (r) { return r && r.client_id && NAME_OK.test(r.calculator || ""); });
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });

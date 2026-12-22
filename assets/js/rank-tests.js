@@ -117,7 +117,7 @@
           (test.needAge ? "" : " Choose \u201c" + (allLabel(test, open[0]).toLowerCase()) + "\u201d instead."));
       }
     } else out = open[0];
-    if (HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
+    if (!out || HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" || sex === "male" ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
     return out;
   }
   function allLabel(test, ref) {   // the button for the widest group
@@ -184,7 +184,7 @@
   function read(test, text, unit) {   // what someone typed -> a number, or NaN
     if (unit === "s") return readClock(text);
     if (test.kind === "height" && unit === "in") return readFeet(text);
-    var t = String(text).replace(/,/g, "").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
+    var t = String(text).replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
     return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? parseFloat(t) : NaN;
   }
   // The label over the score: LB, REPS, TIME...
@@ -197,11 +197,12 @@
 
   // ---------- checking and stepping a score ----------
   function limits(ref, unit) { var g = ref.d.valid_range; return [E.convert(g[0], ref.unit, unit), E.convert(g[1], ref.unit, unit)]; }
-  function rangeMessage(test, ref, unit) {
+  function rangeText(test, ref, unit) {      // "10 to 1100 lb"
     var g = limits(ref, unit), step = unit === "s" ? 1 : test.kind === "height" ? 1 : g[1] > 100 ? 5 : 1;
     var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] / step + 1e-9) * step;
-    return "Enter a " + test.noun + " from " + show(test, lo, unit) + " to " + full(test, hi, unit) + ".";
+    return show(test, lo, unit) + " to " + full(test, hi, unit);
   }
+  function rangeMessage(test, ref, unit) { return "Enter a " + test.noun + " from " + rangeText(test, ref, unit) + "."; }
   // Throws a Problem on a score that can't be ranked.
   function check(test, ref, score, unit) {
     if (!isFinite(score)) throw new Problem("value", { time: "Enter your time.", reps: "Enter your reps as a whole number. Zero is fine.", height: "Enter your height." }[test.kind] || "Enter your " + test.noun + ".");
@@ -299,7 +300,10 @@
   function groupLine(ref) {
     var g = ref.d.group, w = GROUPS[ref.d.cohort_id] || GROUPS.nhanes, parts = [w[g.sex === "male" ? 0 : 1]];
     if (g.age_min !== null) parts.push(ages(g));
-    if (g.bodyweight_class) parts.push(weightClass(g.bodyweight_class)); else if (w[2]) parts.push(w[2]);
+    if (g.bodyweight_class) parts.push(weightClass(g.bodyweight_class));
+    if (ref.d.cohort_id === "fv_ohp" && g.bodyweight_class) parts.push("logged online");      // or it reads as men in general
+    else if (g.mode === "ran_or_walked") parts.push("ran or walked");
+    else if (w[2] && !g.bodyweight_class) parts.push(w[2]);
     return parts.join(" \u00b7 ");
   }
   var SOURCES = {
@@ -315,7 +319,7 @@
   }
   // What to know about each group before reading much into a rank, for "Data & method". The facts are the research
   // package's; the words are for visitors.
-  var LIFTERS = "These are competitors with judged, paused or full-depth lifts, not gym members or the public. A middling rank here is strong for most gyms.";
+  var LIFTERS = "These are competitors with judged, paused or full-depth lifts, not gym members or the public.";
   var DXA = "Measured by DXA scan, which this survey only did up to age 59. Calipers, scales and photos can read several points off.";
   var OLDER = "Measured by DXA scan. It\u2019s the only national scan data for people over 59, and it\u2019s about twenty years old.";
   var EXAM = "Everyone was measured in person. About one in four people invited took part, so the group may differ a little from the whole country.";
@@ -347,7 +351,7 @@
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, HELD: HELD, COHORTS: COHORTS, Problem: Problem,
     pickGroup: pickGroup, allLabel: allLabel, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
-    limits: limits, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
+    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
     ordinal: ordinal, whole: whole, percentileText: percentileText, caption: caption, whatIf: whatIf,
     groupLine: groupLine, sourceLine: sourceLine, years: years, about: about, round: round
   };

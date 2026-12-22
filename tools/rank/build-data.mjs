@@ -15,7 +15,7 @@ const REF_FIELDS = ["ref_id", "metric", "protocol_id", "cohort_id", "group_label
   "resolution", "n", "methods", "confidence", "status", "valid_range"];
 const OPTIONAL_FIELDS = ["model"];   // only on rep counts
 const EVIDENCE_FIELDS = ["kind", "observed_min", "observed_max", "lower_anchor", "upper_anchor"];
-const SOURCE_FIELDS = ["source_id", "title", "url_or_doi", "collection_years", "attribution"];
+const SOURCE_FIELDS = ["source_id", "title", "url_or_doi", "attribution"];
 const PROTOCOL_FIELDS = ["protocol_id", "metric", "setup", "range_of_motion", "equipment", "invalid_if", "user_instruction"];
 // These files are public. The package's working notes (status reasons, rights notes, source limitations) stay in the
 // package; what visitors read about each group is written in assets/js/rank-tests.js (ABOUT).
@@ -87,7 +87,9 @@ function assertCopied(small, big, where) {
   } else if (!Object.is(small, big)) die(`${where}: ${small} is not ${big}`);
 }
 
-const sources = new Map(parseCsv(fs.readFileSync(path.join(pkg, "sources.csv"), "utf8")).map((s) => [s.source_id, s]));
+// Some url cells hold the researcher's notes ("null: results site not opened"): keep the link itself, or nothing.
+const link = (cell) => /^https:\/\/\S+/.exec(cell)?.[0] ?? null;
+const sources = new Map(parseCsv(fs.readFileSync(path.join(pkg, "sources.csv"), "utf8")).map((s) => [s.source_id, { ...s, url_or_doi: link(s.url_or_doi) }]));
 const protocols = new Map(readJson("data", "protocols.json").protocols.map((p) => [p.protocol_id, p]));
 fs.mkdirSync(outDir, { recursive: true });
 

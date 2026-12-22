@@ -120,7 +120,7 @@
     if (!a) return;
     var href = a.getAttribute("href");
     var external = /^mailto:/i.test(href) || (a.hostname && a.hostname !== location.hostname);
-    if (!external) return;
+    if (!external || a.closest("#rk-sheet")) return;      // Where Do You Rank?: its source links depend on the test and sex
     track("outbound_click", {
       url: a.href,
       destination: /^mailto:/i.test(href) ? "email" : a.hostname.replace(/^www\./, ""),

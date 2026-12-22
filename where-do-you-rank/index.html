@@ -50,7 +50,7 @@
         <h2 id="sec-pick">Choose a test</h2>
         <div class="rk-tabs" role="tablist" aria-label="Test category"></div>
         <div class="rk-tests" id="rk-tests" role="tabpanel"></div>
-        <p class="rk-hint" id="rk-hint" aria-live="polite"></p>
+        <p class="rk-hint" id="rk-hint" aria-live="polite"><span></span></p>
         <div class="actions"><button class="btn" type="button" id="rk-go">Enter my lift</button></div>
       </section>
 
@@ -81,7 +81,7 @@
             <div class="seg" data-name="compare" role="group" aria-labelledby="compare-l"><button type="button" data-value="all" aria-pressed="true"></button><button type="button" data-value="age" aria-pressed="false">My age group</button><button type="button" data-value="class" aria-pressed="false">My weight class</button></div></div>
           <div class="field full" data-field="age"><label for="age">Age</label>
             <div class="unit-wrap"><input type="number" id="age" inputmode="numeric" min="18" max="120" placeholder="e.g. 30"><span class="u">yrs</span></div></div>
-          <div class="field full" data-field="bodyweight"><label for="bodyweight">Body weight</label>
+          <div class="field full" data-field="bodyweight"><label for="bodyweight" id="bodyweight-l">Body weight</label>
             <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease body weight">-</button><div class="unit-wrap"><input type="number" id="bodyweight" inputmode="decimal" min="0" step="any" data-eg-lb="180" data-eg-kg="82"><span class="u" id="bodyweight-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase body weight">+</button></div></div>
         </div>
         <div class="actions"><button class="btn" type="submit" id="rk-submit">See where I rank</button></div>

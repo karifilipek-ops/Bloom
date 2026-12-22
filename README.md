@@ -92,7 +92,10 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Data rights: settle before launch.** The package clears OpenPowerlifting, FitnessVolt, the firefighter push-ups and all
   NHANES tests. It does not clear women's push-ups, men's pull-ups, plank, the VO2 lab test, mile, 5K, 10K or marathon,
   and asks for the Statistics Canada terms (VO2 step test) to be confirmed. To take a group out, add its id to `HELD`
-  in `rank-tests.js` and delete it from the package's data before rebuilding.
+  in `rank-tests.js` and rebuild without it: the page then says it isn't available instead of ranking.
+- **Before launch, the package also asks** for the CDC (NHANES) files to be downloaded again from cdc.gov and its own tests
+  rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
+  and marathon "show as beta or wait".
 - **Women's pull-ups are held back.** The package marks that group "Do not launch", so the page says so instead of ranking.
 - **Estimated maxes** use Brzycki, the same formula as the 1-Rep Max calculator.
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own

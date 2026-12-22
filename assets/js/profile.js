@@ -309,7 +309,7 @@
         return;
       }
       var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
-      html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
+      html += '<li data-id="' + esc(id) + '"' + (sheetKey === "x:rank" ? ' class="pf-long"' : "") + '><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
         (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
         '<button type="button" class="pf-del" data-act="del" aria-label="Delete this entry">' + TRASH + "</button></div>" +
         '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || CALC[e.row.calculator].name))) + "</div></li>";

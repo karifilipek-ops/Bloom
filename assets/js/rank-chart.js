@@ -45,7 +45,12 @@
     var you = mark(m.you);
     you.label = clamp(you.x, 17, width - 17);
     out.you = you;
-    if (m.what != null) out.what = placeLabel(mark(m.what), m.whatText, you, line, width);
+    if (m.what != null) {
+      var w = out.what = placeLabel(mark(m.what), m.whatText, you, line, width), len = w.text.length * CHAR;
+      var x0 = w.anchor === "middle" ? w.textX - len / 2 : w.anchor === "end" ? w.textX - len : w.textX;
+      // two or three reps from zero there is no room for both on one row: the word YOU steps aside, its line stays
+      if (w.textY < 28 && x0 < you.label + 16 && x0 + len > you.label - 16) you.label = clamp(you.x >= w.x ? x0 + len + 18 : x0 - 18, 17, width - 17);
+    }
     return out;
   }
 
@@ -55,7 +60,7 @@
     var len = text.length * CHAR, away = w.x >= you.x ? 1 : -1, best = null, bestCost = Infinity;
     [away, -away].forEach(function (dir, i) {
       [-18.7, -30, -44, -8, -58, 6].forEach(function (dy, j) {
-        [21, 30, 44].forEach(function (reach, n) {
+        [21, 30, 44, Math.abs(you.x - w.x) + 12].forEach(function (reach, n) {
           var ly = w.y + dy, x0 = w.x + dir * (reach + 4.5), box = { a: dir > 0 ? x0 : x0 - len, b: dir > 0 ? x0 + len : x0, t: ly - 9, u: ly + 7 };
           var cost = i * 3 + j * 1.2 + n * 1.1;
           if (box.a < 5 || box.b > width - 5) cost += 200;
@@ -64,7 +69,7 @@
           if (box.a < you.label + 16 && box.b > you.label - 16 && box.t < 23) cost += 100;                     // the word YOU
           if (line.some(function (p) { return p[0] > box.a - 2 && p[0] < box.b + 2 && p[1] > box.t && p[1] < box.u; })) cost += 12;
           else if (line.some(function (p) { return p[0] > box.a && p[0] < box.b && p[1] < box.t; })) cost += 4;   // inside the hill: readable, but outside is better
-          if ((you.x - w.x) * (you.x - (w.x + dir * reach)) < 0) cost += 130;                                    // the leader would cross YOU's line
+          if ((you.x - w.x) * (you.x - (w.x + dir * reach)) < 0) cost += 40;                                     // the leader would cross YOU's line: better than the words sitting on it
           if (cost < bestCost) { bestCost = cost; best = { dir: dir, y: ly, elbow: w.x + dir * reach * 0.67, end: w.x + dir * reach, text: x0 }; }
         });
       });

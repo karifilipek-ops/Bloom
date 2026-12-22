@@ -57,7 +57,7 @@
       });
     }
     grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.test === test.id ? "true" : "false"); });
-    setName($("rk-hint"), test.hint);
+    setName($("rk-hint").firstChild, test.hint);
     setName($("rk-go"), test.cta);
   }
   // VT323 has no subscript two, so VO₂ is set with a small, lowered 2. Everything else is plain text.
@@ -93,19 +93,28 @@
   $("rk-go").addEventListener("click", function () { go("entry"); });
 
   // ---------- views: picker > entry > results, each one a step the browser's Back button understands ----------
-  var view = "picker", sub = $("rk-sub"), back = null;
+  var view = "picker", sub = $("rk-sub"), back = null, leaving = false;
   function draw(to) {
     view = to; body.dataset.view = to;
+    if (waiting && (to !== "entry" || waiting !== test.id)) stopWaiting();
     picker.hidden = to !== "picker"; entry.hidden = to !== "entry"; results.hidden = to !== "results";
     $("rk-lede").hidden = to !== "picker"; sub.hidden = to === "picker";
     setName($("rk-title"), to === "picker" ? HOME.title : test.name);
     var src = to === "picker" ? HOME.icon : test.icon;
     if ($("rk-icon").getAttribute("src") !== src) $("rk-icon").setAttribute("src", src);
     if (to === "entry") { setName(sub.firstChild, test.hint); drawEntry(); }
-    if (to === "results") sub.firstChild.textContent = T.groupLine(shown.ref);
+    if (to === "results") { setGroup(T.groupLine(shown.ref)); render(); }      // drawn once it has a width
     if (to === "picker") drawPicker();
     header(to !== "picker");
     if (window.bmSkyMeasure) window.bmSkyMeasure();
+  }
+  function setGroup(line) {        // wraps between its parts, never inside "17\u201325"
+    var box = sub.firstChild; box.textContent = "";
+    line.split(" \u00b7 ").forEach(function (part, i, all) {
+      var n = document.createElement("span"); n.className = "rk-nw"; n.textContent = part + (i < all.length - 1 ? " \u00b7" : "");
+      if (i) box.appendChild(document.createTextNode(" "));
+      box.appendChild(n);
+    });
   }
   // In the later steps the header's button goes back to the tests instead of home. It is a sibling of the site's own
   // link, not the same element: sky.js and handoff.js act on clicks on that link.
@@ -116,11 +125,14 @@
       back = document.createElement("button");
       back.type = "button"; back.className = "alltools rk-back";
       back.innerHTML = link.innerHTML.replace("Back to all tools", "Back to all tests");
-      back.addEventListener("click", function () { var d = (history.state || {}).rkDepth || 0; if (d > 0) history.go(-d); else { draw("picker"); arrive(); } });
+      back.addEventListener("click", function () { if (leaving) return; var d = (history.state || {}).rkDepth || 0; if (d > 0) leave(d); else { draw("picker"); arrive(); } });
       nav.appendChild(back);
     }
     link.hidden = inside; back.hidden = !inside;
   }
+  // Going back takes a moment, so a double tap must not go back twice, or land on the "all tools" link that takes
+  // the button's place.
+  function leave(steps) { leaving = true; setTimeout(function () { leaving = false; }, 1000); history.go(-steps); }
   function go(to) {
     var d = ((history.state || {}).rkDepth || 0) + 1;
     document.documentElement.classList.remove("nav-in");      // the page's own arrival animation has had its turn
@@ -133,7 +145,10 @@
     var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
   window.addEventListener("popstate", function (e) {
-    var s = e.state && e.state.rk || "picker";
+    var s = e.state && e.state.rk || "picker", link = document.querySelector(".site-header a.alltools:not(.rk-back)");
+    if (leaving && link) { link.style.pointerEvents = "none"; setTimeout(function () { link.style.pointerEvents = ""; }, 500); }
+    leaving = false;
+    if ($("rk-sheet").open) $("rk-sheet").close();
     if (view === "entry") keep();
     if (s === "results" && !shown) s = "picker";
     if (s === "results") test = shown.test;
@@ -209,7 +224,8 @@
     // one lb | kg (or in | cm) tab, beside whichever field needs it
     var tab = seg("units"), length = test.kind === "length" || test.kind === "height", needs = lift || length || test.kind === "weight" || work;
     tab.hidden = !needs;
-    entry.querySelector('[data-field="' + (test.kind === "height" ? "height" : "value") + '"] .unit-row').appendChild(tab);
+    var row = entry.querySelector('[data-field="' + (test.kind === "height" ? "height" : "value") + '"] .unit-row');
+    if (tab.parentNode !== row) row.appendChild(tab);      // moving it would drop keyboard focus
     tab.children[0].textContent = length ? (test.kind === "height" ? "ft" : "in") : "lb"; tab.children[1].textContent = length ? "cm" : "kg";
 
     // height, time, age, body weight
@@ -221,8 +237,9 @@
     ["h", "m", "s"].forEach(function (k, i) { $("t-" + k).value = t[k] || ""; $("t-" + k).placeholder = egs[i] === "" ? "0" : egs[i]; });
     if (test.kind === "time") $("time-l").textContent = test.label;
     $("age").value = A.age; $("bodyweight").value = textIn(A.bodyweight, weightUnit()); $("bodyweight-u").textContent = weightUnit();
+    $("bodyweight-l").textContent = "Body weight (" + weightUnit() + ")"; $("bodyweight").placeholder = "e.g. " + $("bodyweight").dataset[A.units === "metric" ? "egKg" : "egLb"];
     drawHow();
-    B.error(entry, "");
+    clearError();
   }
   function sameKind(a, b) { var w = { lb: 1, kg: 1, "in": 2, cm: 2 }; return a === b || (w[a] && w[a] === w[b]); }
 
@@ -238,10 +255,12 @@
     how.textContent = howText(p);
     how.hidden = false;
   }
+  var STEP_TEST = "An estimate from a step test. Watch numbers are a different measurement.";
   function howText(p) {
     if (test.kind === "lift" && mine().mode === "set") return "Use a set taken close to failure. We\u2019ll estimate your one-rep max from it.";
     if (test.kind === "ffmi" && mine().variant === "work") return "From a DXA scan, use lean mass plus bone (BMC). Scales, calipers and photos can be several points off.";
-    if (test.id === "vo2_max" && mine().variant === "step") return "An estimate from a step test. Watch numbers are a different measurement.";
+    if (test.id === "vo2_max" && mine().variant === "step") return STEP_TEST;
+    if (test.id === "one_mile" && mine().variant === "mixed") return "Time a measured mile from a standing start. Walking part of it is fine.";
     return p.user_instruction;
   }
 
@@ -261,7 +280,7 @@
     A.age = $("age").value;
     A.bodyweight = changed(A.bodyweight, $("bodyweight").value, weightUnit());
   }
-  function changed(q, text, unit) { return text === "" ? null : q && textIn(q, unit) === text ? q : { text: text, unit: unit }; }
+  function changed(q, text, unit) { return text === "" ? null : q && sameKind(q.unit, unit) && textIn(q, unit) === text ? q : { text: text, unit: unit }; }
 
   entry.addEventListener("click", function (e) {
     var b = e.target.closest(".seg button"); if (!b) return;
@@ -274,8 +293,14 @@
   });
   // Time boxes: pasting or typing 24:30 into one box fills them all, and a full box moves on to the next.
   ["t-h", "t-m", "t-s"].forEach(function (id) {
-    $(id).addEventListener("input", function () {
+    $(id).addEventListener("input", function (e) {
       var el = $(id), text = el.value;
+      if (e.data && /^[:.\s]$/.test(e.data)) {
+        el.value = text.replace(/\D/g, "").slice(0, 3);
+        if (id === "t-s") { if (el.value && test.hours && !$("t-h").value) { $("t-h").value = $("t-m").value; $("t-m").value = el.value; el.value = ""; } }
+        else if (el.value) $(id === "t-h" ? "t-m" : "t-s").focus();
+        return;
+      }
       if (/[:.\s]/.test(text.trim())) {
         var s = T.readClock(text);
         if (isFinite(s)) {
@@ -358,35 +383,56 @@
     var el = $(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");
-    if (el.focus) el.focus();
-    if (/^INPUT$/.test(el.tagName)) el.setAttribute("aria-invalid", "true");
+    if (el.tagName === "INPUT") el.setAttribute("aria-invalid", "true");
+    showError(el);
+  }
+  // The message sits under the button. Like the Fiber form, focus stays where it is: jumping to the field would
+  // scroll the reason off a phone's screen. It is announced (role=alert) and tied to its field.
+  function showError(el) {
+    var box = entry.querySelector(".form-error:not([hidden])"); if (!box) return;
+    box.id = "rk-error";
+    if (el) el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " rk-error").trim());
+    box.scrollIntoView({ block: "nearest" });
+  }
+  function clearError() {
+    B.error(entry, "");
+    entry.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+    entry.querySelectorAll('[aria-describedby~="rk-error"]').forEach(function (n) {
+      var rest = n.getAttribute("aria-describedby").replace(/\s*\brk-error\b/, "").trim();
+      if (rest) n.setAttribute("aria-describedby", rest); else n.removeAttribute("aria-describedby");
+    });
+    var box = $("rk-error"); if (box) box.removeAttribute("id");
   }
   seg("reps").id = "rk-reps";
-  entry.addEventListener("input", function (e) { if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); B.error(entry, ""); });
+  entry.addEventListener("input", clearError);
 
-  var waiting = false;
+  var waiting = "";       // the test whose numbers a submit is waiting for
+  function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (view === "picker") return;
+    if (view !== "entry") { e.stopImmediatePropagation(); return; }      // Enter on the What If slider submits the form too
     var f = files[test.id];
     if (!f || !f.refs) {           // the numbers are still on their way: come back when they're here
-      if (waiting) return;
-      waiting = true; $("rk-submit").setAttribute("aria-busy", "true"); $("rk-submit").textContent = "One second\u2026";
-      var done = function () { waiting = false; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; };
-      load(test.id).then(function () { done(); if (view === "entry") form.requestSubmit(); },
-        function () { done(); B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); });
+      if (waiting === test.id) return;
+      var id = waiting = test.id; $("rk-submit").setAttribute("aria-busy", "true"); $("rk-submit").textContent = "One second\u2026";
+      var done = function () { if (waiting !== id) return false; stopWaiting(); return view === "entry" && test.id === id; };
+      load(test.id).then(function () { if (done()) form.requestSubmit(); },
+        function () { if (done()) { B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); showError(); } });
       return;
     }
-    if (submitEntry()) { if (view === "results") draw("results"); else go("results"); }
+    if (submitEntry()) go("results");
   });
 
   // ---------- results ----------
   function show(ref, got) {
     var score = got.score, est = got.estimated;
+    clearTimeout(sayT); $("rk-live").textContent = "";
     shown = { test: test, ref: ref, unit: got.unit, score: score, estimated: est };
     shown.axis = T.axis(test, ref, got.unit, [score]);
     shown.what = T.firstWhatIf(test, ref, shown.axis, score, got.unit);
-    fitAxis();
+    fitAxis(); shown.base = shown.axis;      // typing measures the axis from here, so half-typed numbers don't stretch it
+    // the answers behind this result: the form may be changed again without being submitted
+    shown.from = { units: A.units, sex: A.sex, compare: A.compare, age: A.age, bodyweight: A.bodyweight, height: A.height, entry: Object.assign({}, mine()) };
     shown.now = T.rank(ref, score, got.unit);
     setName($("rk-ask"), test.ask);
     $("rk-what-u").textContent = T.suffix(test, got.unit, shown.what);
@@ -417,6 +463,7 @@
   function render() {
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), words = T.whatIf(s.ref, s.now, then), pct = T.percentileText(s.now);
     $("rk-unit").textContent = T.unitLabel(t, s.unit) + (s.estimated ? " \u00b7 est. max" : "");
+    $("rk-score").setAttribute("aria-label", "My " + t.name.replace("\u2082", "2") + " score, " + $("rk-unit").textContent);
     $("rk-rank").textContent = pct;
     $("rk-cap").textContent = T.caption(t, s.now) + (s.now.estimated ? "*" : "");
     $("rk-then").children[0].textContent = words[0]; $("rk-then").children[1].textContent = words[1];
@@ -455,14 +502,14 @@
   }
   // An edited score is their answer now, so "Change my details" shows it instead of the number they started from.
   function tell(v) {
-    var s = shown, k = s.test.kind, m = A.by[s.test.id], text = T.show(s.test, v, s.unit);
-    if (k === "time") m.time = { h: s.test.hours && v >= 3600 ? String(Math.floor(v / 3600)) : "", m: String(Math.floor((s.test.hours ? v % 3600 : v) / 60)), s: ("0" + Math.round(v % 60)).slice(-2) };
-    else if (k === "height") A.height = { text: String(v), unit: s.unit };
-    else {
+    var s = shown, k = s.test.kind, text = T.show(s.test, v, s.unit);
+    if (k === "height") A.height = s.from.height = { text: String(v), unit: s.unit };
+    else [A.by[s.test.id], s.from.entry].forEach(function (m) {
+      if (k === "time") { m.time = { h: s.test.hours && v >= 3600 ? String(Math.floor(v / 3600)) : "", m: String(Math.floor((s.test.hours ? v % 3600 : v) / 60)), s: ("0" + Math.round(v % 60)).slice(-2) }; return; }
       if (k === "lift") m.mode = "max";
       if (k === "ffmi") m.variant = "known";
       m.value = { text: text, unit: s.unit };
-    }
+    });
   }
   function setWhat(v) {
     if (v === shown.what) return;
@@ -476,12 +523,32 @@
       if ((s.test.kind === "reps" || s.test.kind === "bpm") && v !== Math.round(v)) return NaN;
       return v >= g[0] - 1e-9 && v <= g[1] + 1e-9 ? v : NaN;
     }
-    el.addEventListener("focus", function () { setTimeout(function () { if (document.activeElement === el) el.select(); }, 0); });
-    el.addEventListener("input", function () { fit(el); var v = value(); el.setAttribute("aria-invalid", isFinite(v) ? "false" : "true"); if (isFinite(v) && T.show(shown.test, get(), shown.unit) !== T.show(shown.test, v, shown.unit)) set(v); });
-    el.addEventListener("blur", function () { el.removeAttribute("aria-invalid"); el.value = T.show(shown.test, get(), shown.unit); fit(el); });
+    // Half of a number that turns out not to fit ("999" of "9999") was never an answer, so a bad entry goes back to
+    // where it started, with everything the score carries.
+    var before;
+    function start() { var s = shown; before = { v: get(), est: s.estimated, entry: Object.assign({}, A.by[s.test.id]), kept: Object.assign({}, s.from.entry), height: A.height }; }
+    function tidy() {
+      var s = shown;
+      if (!isFinite(value()) && before && get() !== before.v) {
+        s.axis = s.base; set(before.v);
+        if (get === getScore) { s.estimated = before.est; A.by[s.test.id] = before.entry; s.from.entry = before.kept; A.height = s.from.height = before.height; }
+      }
+      el.removeAttribute("aria-invalid"); el.value = T.show(s.test, get(), s.unit); render(); start();
+    }
+    el.addEventListener("focus", function () { start(); setTimeout(function () { if (document.activeElement === el) el.select(); }, 0); });
+    el.addEventListener("input", function () { fit(el); var v = value(); el.setAttribute("aria-invalid", isFinite(v) ? "false" : "true"); if (isFinite(v) && T.show(shown.test, get(), shown.unit) !== T.show(shown.test, v, shown.unit)) { shown.axis = shown.base; set(v); } else render(); if (!isFinite(v)) why(); });
+    function why() {               // too big, or not a number: say what fits, in place of the line that no longer applies
+      var s = shown, text = el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
+      if (!text || n < g[0]) return;                       // probably still typing
+      var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
+      if (get === getScore) $("rk-cap").textContent = msg.toUpperCase();
+      else { $("rk-then").children[0].textContent = msg; $("rk-then").children[1].textContent = ""; }
+      say(msg + ".");
+    }
+    el.addEventListener("blur", tidy);
     el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); el.blur(); }
-      else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(el, get, set, e.key === "ArrowUp" ? 1 : -1); }
+      if (e.key === "Enter") { e.preventDefault(); if (matchMedia("(pointer: coarse)").matches) el.blur(); else { tidy(); el.select(); } }     // a phone also puts its keyboard away
+      else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(el, get, set, e.key === "ArrowUp" ? 1 : -1); start(); }
     });
   }
   function step(el, get, set, dir) { set(T.bump(shown.test, shown.ref, get(), shown.unit, dir)); el.value = T.show(shown.test, get(), shown.unit); fit(el); }
@@ -516,7 +583,7 @@
     if (by) { e.preventDefault(); slideTo(Math.max(a.lo, Math.min(a.hi, shown.what + by * st))); }
     else if (e.key === "Home" || e.key === "End") { e.preventDefault(); slideTo((e.key === "End") !== !!a.reversed ? a.hi : a.lo); }
   });
-  $("rk-change").addEventListener("click", function () { if ((history.state || {}).rkDepth > 1) history.back(); else go("entry"); });
+  $("rk-change").addEventListener("click", function () { if (leaving) return; if ((history.state || {}).rkDepth > 1) leave(1); else go("entry"); });
 
   // ---------- Data & method ----------
   var sheet = $("rk-sheet"), sheetBody = sheet.querySelector(".rk-sheet-body");
@@ -528,7 +595,7 @@
     sheetBody.textContent = "";
     var better = d.direction === "lower_better" ? "slower than you" : d.direction === "neutral" ? "below your number" : "with a lower result than you";
     var how = [
-      "Your percentile is the share of this group " + better + ". " + (s.ref.kind === "count" || s.ref.resolution ? "People who tied with you are not counted as beaten." : ""),
+      "Your percentile is the share of this group " + better + ". " + (s.ref.kind === "count" || s.ref.resolution ? "People who tied with you are not counted as beaten." : /^oplusa_/.test(d.cohort_id) ? "Many lifters share the same round weights, so half of the people tied with you count as beaten." : ""),
       { direct: "At your score, it\u2019s read straight from the group\u2019s results.", interpolated: "At your score, it\u2019s read between the percentiles the source published.",
         tail_model_within_data: "Your score is near the edge of the group, where there are few results. A smooth tail fitted to the group\u2019s own results fills the gaps.",
         extrapolated: "Your score is past what the source reported, so the rank is an estimate from a fitted tail." }[s.now.method] || "The rank is an estimate from a curve fitted to the published numbers.",
@@ -537,11 +604,13 @@
       s.test.kind === "ffmi" ? "FFMI is fat-free mass in kilograms divided by height in meters squared. It isn\u2019t adjusted for height." : "",
       "The curve shows the same group, lightly smoothed for drawing. Ranks always use the unsmoothed numbers."
     ];
-    part("Who you\u2019re compared with", [d.group_label + ".", facts([["People", d.n ? d.n.toLocaleString("en-US") : "Not stated by the source"], ["Years", T.years(s.ref).replace(/^undated$/, "Undated")], ["Country", d.country], ["Good to know", T.about(s.ref)]])]);
-    part("How the test was done", [p.user_instruction, facts([["Setup", p.setup], ["Movement", p.range_of_motion], ["Equipment", p.equipment], ["Doesn\u2019t count", p.invalid_if]])]);
+    part("Who you\u2019re compared with", [d.group_label + ".", facts([["People", d.n ? d.n.toLocaleString("en-US") : "Not stated by the source"], [/report$/.test(d.years) ? "Published" : "Years", T.years(s.ref).replace(/^undated$/, "Undated")], ["Country", d.country === "mixed" ? "Mixed" : d.country], ["Good to know", T.about(s.ref)]])]);
+    part("How to do the test", [p.protocol_id === "mcaft_step_test_estimate" ? STEP_TEST : p.user_instruction, facts([["Setup", p.setup], ["Movement", p.range_of_motion], ["Equipment", p.equipment], ["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", how);
     part(d.source_ids.length > 1 ? "Sources" : "Source", d.source_ids.map(function (id) {
       var src = doc.sources.filter(function (x) { return x.source_id === id; })[0], box = el("div", "", "rk-source"), url = /^https:\/\/[^\s]+/.exec(src.url_or_doi || "");
+      // one package record covers both grip and body scans, and links to the grip file
+      if ((s.test.kind === "ffmi" || s.test.id === "lean_body_mass") && /^NHANES/.test(id)) url = ["https://wwwn.cdc.gov/nchs/nhanes/"];
       var a = el(url ? "a" : "strong", src.title);
       if (url) { a.href = url[0]; a.target = "_blank"; a.rel = "noopener"; }
       box.appendChild(a);
@@ -587,8 +656,11 @@
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();
-    text($("rk-cap").textContent, cx + 25.3 * zoom, cy + 730, 46, "#83e5f6", "left", "", 1.5);
-    text(T.sourceLine(s.ref) + (s.now.estimated ? "  \u00b7  * estimated" : ""), cx + 10, 1290, 44, "#4d5170", "left");
+    text(T.caption(s.test, s.now) + (s.now.estimated ? "*" : ""), cx + 25.3 * zoom, cy + 730, 46, "#83e5f6", "left", "", 1.5);
+    line = T.sourceLine(s.ref) + (s.now.estimated ? " \u00b7 * estimated" : ""); size = 44;
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+    g.font = font(size); while (g.measureText(line).width > 610 && size > 28) g.font = font(--size);      // clear of the words on the right
+    text(line, cx + 10, 1290, size, "#4d5170", "left");
     text("Where do you rank?", W - 58, 1290, 44, "#51428c", "right");
     return c;
   }
@@ -626,10 +698,10 @@
   window.BMSaveSource = {
     snapshot: function () {
       if (!shown) return null;
-      var s = shown, m = A.by[s.test.id] || {}, q = function (v) { return v ? v.text + " " + v.unit : ""; };
-      var inputs = { test: s.test.id, units: A.units, sex: A.sex, compare: A.compare, score: s.score, score_unit: s.unit, estimated: s.estimated };
+      var s = shown, f = s.from, m = f.entry, q = function (v) { return v ? v.text + " " + v.unit : ""; };
+      var inputs = { test: s.test.id, units: f.units, sex: f.sex, compare: f.compare, score: s.score, score_unit: s.unit, estimated: s.estimated };
       var more = { variant: m.variant, mode: s.test.kind === "lift" ? m.mode : "", reps: s.test.kind === "lift" && m.mode === "set" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
-        age: s.ref.d.group.age_min !== null && (s.test.needAge || A.compare === "age") ? A.age : "", body_weight: s.ref.d.group.bodyweight_class ? q(A.bodyweight) : "", height: s.test.kind === "height" || m.variant === "work" ? q(A.height) : "" };
+        age: s.ref.d.group.age_min !== null && (s.test.needAge || f.compare === "age") ? f.age : "", body_weight: s.ref.d.group.bodyweight_class ? q(f.bodyweight) : "", height: s.test.kind === "height" || m.variant === "work" ? q(f.height) : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
       return { inputs: inputs, results: { r_test: s.test.name, r_score: T.full(s.test, s.score, s.unit) + (s.estimated ? " (est. max)" : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
     },
