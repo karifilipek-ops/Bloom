@@ -86,7 +86,7 @@ html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; widt
 html body.rank[data-view="results"] .site-header { padding-top: max(18px, env(safe-area-inset-top)); }
 html body.rank[data-view="results"] .site-header .nav { margin-top: 11px; }
 html body.clean.rank[data-view="results"] .hero.sm { padding-top: 16px; }
-html body.clean.rank[data-view="results"] main .lede.rk-sub { margin: 14px auto 14px; max-width: none; font-size: 18.5px; letter-spacing: .027em; }
+html body.rank[data-view="results"] .rk-switch { margin-bottom: 24px; }      /* 20px clear of the button's lip */
 html body.clean.rank main .calc .results.calc-sec { background: none; border: 0; border-radius: 0; padding: 0; }
 html body.clean.rank .lede.rk-sub { text-wrap: balance; }
 
@@ -185,7 +185,6 @@ body.rank .rk-link {
   font: inherit; font-family: var(--f-type); font-size: 17px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
 }
 body.rank .rk-link:hover { color: #3b3270; }
-html body.clean.rank main .rk-est { margin: 0 3px; color: var(--ink-soft); font-family: var(--f-type); font-size: 17px; line-height: 21px; letter-spacing: .02em; text-align: left; }
 html body.clean.rank main .rk-change { margin: 4px 0 0; text-align: center; }
 body.rank .rk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -195,7 +194,6 @@ html body.clean.rank main .rk-stack h2 { margin: 0 0 13px; font-family: var(--f-
 html body.clean.rank main .rk-stack .rk-tabs { margin: 0 0 13px; }
 body.rank .rk-tab[aria-pressed="true"] { background: var(--tab); color: var(--text); box-shadow: 0 3px 0 var(--tab-lip); }
 html body.clean.rank main .rk-stack p { margin: 0; color: var(--ink-soft); font-family: var(--f-type); font-size: 18px; line-height: 21px; letter-spacing: .02em; text-align: left; }
-html body.clean.rank main .rk-stack .rk-stack-n { margin-top: 6px; font-size: 17px; }
 @media (max-width: 359px) {      /* the smallest phones: the title and its line each stay on one row */
   html body.clean.rank main .rk-stack h2 { font-size: 20px; letter-spacing: 0; }
   html body.clean.rank main .rk-stack h2.rk-long { font-size: 17.5px; }

@@ -108,9 +108,9 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell (a Box-Cox normal curve) to each group, so walkers,
   round plates and zero reps don't leave lumps or walls. Half the bells stay within 1.6 points of the real shares, the worst
   within 8.3. Percentiles never use it. The scale always runs until the bell is down on both sides.
-- **The line under the chart names the people** (`people()` in `rank-tests.js`): "male powerlifters", "U.S. women". Don't
-  shorten it to "people": 315 lb beats 65% of competitive lifters, not 65% of everyone. For VO2 max a shared image says "30–34", not "your age".
-  It is always one line: `fitCap()` sizes it to the card, so keep new group names short. 
+- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test, with
+  no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
+  It is always one line: `fitCap()` sizes it to the card.
 - **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
   or "Lowest 0.7% → 3%" at the bottom, or the card's own percentiles in between. "Top 0.1%" starts exactly where the card says 99.9th.
   Groups of 1,000 or more get one decimal under 1%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".

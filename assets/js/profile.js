@@ -113,7 +113,7 @@
     { key: "rank", place: "stats", label: "Where you rank", tag: "Latest", url: "/where-do-you-rank/",
       entries: function (d) {
         return d.rows.filter(function (r) { return r.calculator === "rank" && r.results && r.results.r_percentile; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_test + ": " + r.results.r_percentile, unit: "percentile", based: [r.results.r_score, r.results.r_group].filter(Boolean).join(" · "), row: r };
+          return { date: calcDate(r), text: r.results.r_test + ": " + r.results.r_percentile, unit: "percentile", based: r.results.r_score || "", row: r };
         });
       } }
   ];

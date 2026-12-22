@@ -123,25 +123,17 @@
     view = to; body.dataset.view = to;
     if (waiting && (to !== "entry" || waiting !== test.id)) stopWaiting();
     picker.hidden = to !== "picker"; entry.hidden = to !== "entry"; results.hidden = to !== "results";
-    $("rk-lede").hidden = to !== "picker"; sub.hidden = to === "picker";
+    $("rk-lede").hidden = to !== "picker"; sub.hidden = to !== "entry";
     setName($("rk-title"), to === "picker" ? HOME.title : test.name);
     $("rk-title").classList.toggle("rk-sr", to !== "picker"); $("rk-switch").hidden = to === "picker";      // the dropdown shows the name instead
     if (to !== "picker") drawSwitch();
     var src = to === "picker" ? HOME.icon : test.icon;
     if ($("rk-icon").getAttribute("src") !== src) $("rk-icon").setAttribute("src", src);
     if (to === "entry") { setName(sub.firstChild, test.hint); drawEntry(); }
-    if (to === "results") { setGroup(T.groupLine(shown.ref)); render(); }      // drawn once it has a width
+    if (to === "results") render();      // drawn once it has a width
     if (to === "picker") drawPicker();
     header(to !== "picker");
     if (window.bmSkyMeasure) window.bmSkyMeasure();
-  }
-  function setGroup(line) {        // wraps between its parts, never inside "17\u201325"
-    var box = sub.firstChild; box.textContent = "";
-    line.split(" \u00b7 ").forEach(function (part, i, all) {
-      var n = document.createElement("span"); n.className = "rk-nw"; n.textContent = part + (i < all.length - 1 ? " \u00b7" : "");
-      if (i) box.appendChild(document.createTextNode(" "));
-      box.appendChild(n);
-    });
   }
   // In the later steps the header's button goes back to the tests instead of home. It is a sibling of the site's own
   // link, not the same element: sky.js and handoff.js act on clicks on that link.
@@ -571,11 +563,8 @@
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), change = T.change(t, s.ref, s.score, s.what, s.unit);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now, s.ref) + (s.now.estimated ? "*" : "");
+    $("rk-cap").textContent = T.caption(t, s.now);
     $("rk-rank").textContent = T.percentileText(s.now); drawChange(change);
-    var est = $("rk-est");
-    est.hidden = !s.now.estimated;
-    est.textContent = s.now.estimated ? "* Estimated for this group. See Data & method." : "";
     fit($("rk-score")); fit($("rk-what")); fitCap(); drawStack();
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
@@ -583,7 +572,7 @@
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
     r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(change));
-    $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.people(t, s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, s.ref, false, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, s.ref, false, true) + ".");
+    $("rk-chart").setAttribute("aria-label", "Bell curve. You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
     paintChart();
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
@@ -604,12 +593,10 @@
     while (list.children.length < rows.length) { var li = document.createElement("li"); li.innerHTML = '<span class="rk-rl"></span><span class="rk-bar" aria-hidden="true"><i></i></span><b></b>'; list.appendChild(li); }
     rows.forEach(function (row, i) {
       var li = list.children[i];
-      li.children[0].textContent = row.label; li.children[1].firstChild.style.width = row.share + "%"; li.children[2].textContent = row.text + (row.estimated ? "*" : "");
+      li.children[0].textContent = row.label; li.children[1].firstChild.style.width = row.share + "%"; li.children[2].textContent = row.text;
       li.classList.toggle("rk-mine", row.mine);
       if (row.mine) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
     });
-    var some = rows.some(function (row) { return row.estimated; });
-    $("rk-stack-n").hidden = !some; $("rk-stack-n").textContent = some ? "* Estimated for that group." : "";
   }
   $("rk-stack-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.by !== stackBy) { stackBy = b.dataset.by; drawStack(); } });
 
@@ -683,7 +670,7 @@
     shown.score = v; shown.estimated = false;
     fitAxis(shown); shown.now = T.rank(shown.ref, v, shown.unit); render(); tell(v);
     if (shown.axis === ax) glideFrom(old);
-    say(T.phrase(shown.test, shown.now, shown.ref) + ".");
+    say(T.phrase(shown.test, shown.now) + ".");
     document.dispatchEvent(new CustomEvent("bm:result-changed"));    // auth.js: a saved result is no longer this one
   }
   // An edited score is their answer now, so "Change my details" shows it instead of the number they started from.
@@ -792,7 +779,7 @@
       { direct: "At your score, it\u2019s read straight from the group\u2019s results.", interpolated: "At your score, it\u2019s read between the percentiles the source published.",
         tail_model_within_data: "Your score is near the edge of the group, where there are few results. A smooth tail fitted to the group\u2019s own results fills the gaps.",
         extrapolated: "Your score is past what the source reported, so the rank is an estimate from a fitted tail." }[s.now.method] || "The rank is an estimate from a curve fitted to the published numbers.",
-      s.now.proxy ? "* " + d.proxy_reason : s.now.estimated ? "* " + String(d.footnote || "").replace(/^\*\s*/, "") : "",
+      s.now.proxy ? d.proxy_reason : s.now.estimated ? String(d.footnote || "").replace(/^\*\s*/, "") : "",
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "",
       $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score inside smaller groups from the same source." + (s.test.kind === "ffmi" ? " Ages 60 and up come from an older round of the survey, 1999 to 2006." : ""),
@@ -836,12 +823,9 @@
     }
     function box(x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); }
     g.font = font(92); var half = g.measureText("bodymath.io").width / 2;
-    text("bodymath", W / 2 - half, 128, 92, "#1d1b2e", "left", "#bcb2f6"); text(".io", W / 2 + half, 128, 92, "#6f7090", "right", "#bcb2f6");
-    text(s.test.name.replace("\u2082", "2"), W / 2, 262, 104, "#1d1b2e", "center", "#bcb2f6", 3);
-    var line = T.groupLine(s.ref), size = 52;
-    g.font = font(size); while (g.measureText(line).width > W - 90 && size > 34) g.font = font(--size);
-    text(line, W / 2, 330, size, "#4d5170");
-    var cx = 48, cy = 388, cw = W - 96, ch = 800;
+    text("bodymath", W / 2 - half, 146, 92, "#1d1b2e", "left", "#bcb2f6"); text(".io", W / 2 + half, 146, 92, "#6f7090", "right", "#bcb2f6");
+    text(s.test.name.replace("\u2082", "2"), W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
+    var cx = 48, cy = 372, cw = W - 96, ch = 800;
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
     text(T.unitLabel(s.test, s.unit, s.estimated).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
     text("PERCENTILE", cx + cw - 50, cy + 88, 50, "#d9d5ee", "right", "", 3);
@@ -852,18 +836,18 @@
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();
-    line = T.caption(s.test, s.now, s.ref, true) + (s.now.estimated ? "*" : ""); size = 56;
+    var line = T.caption(s.test, s.now), size = 56;
     if ("letterSpacing" in g) g.letterSpacing = "1.5px";
     g.font = font(size); while (g.measureText(line).width > cw - 25.3 * zoom - 36 && size > 28) g.font = font(--size);      // always one line
     text(line, cx + 25.3 * zoom, cy + 732, size, "#83e5f6", "left", "", 1.5);
-    line = T.sourceLine(s.ref) + (s.now.estimated ? " \u00b7 * estimated" : ""); size = 44;
+    line = T.sourceLine(s.ref); size = 44;
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     g.font = font(size); while (g.measureText(line).width > 610 && size > 28) g.font = font(--size);      // clear of the words on the right
     text(line, cx + 10, 1290, size, "#4d5170", "left");
     text("Where do you rank?", W - 58, 1290, 44, "#51428c", "right");
     return c;
   }
-  function shareText() { var s = shown; return "My " + called(s.test) + ": " + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " estimated 1RM" : " 1RM") : s.estimated ? " (estimated)" : "") + ". " + T.phrase(s.test, s.now, s.ref, true) + ". " + T.groupLine(s.ref) + "."; }
+  function shareText() { var s = shown; return "My " + called(s.test) + ": " + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " estimated 1RM" : " 1RM") : s.estimated ? " (estimated)" : "") + ". " + T.phrase(s.test, s.now) + "."; }
   function shareImage() {
     return new Promise(function (ok, no) { shareCanvas().toBlob(function (b) { if (b) ok(b); else no(new Error("no image")); }, "image/png"); });
   }
@@ -902,7 +886,7 @@
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
         age: s.test.needAge ? f.age : "", height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
-      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
+      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
     },
     // Back from signing in: put everything back as it was. auth.js submits the form once this resolves.
     resume: function (i) {

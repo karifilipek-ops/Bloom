@@ -252,28 +252,16 @@
   // Never "100th": nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
-  // Who they are, as people: "male powerlifters", "Canadian women your age", "men in this race". A picture that gets
-  // shared is read by someone else, so there it says which age ("30-39") instead of "your age". Short enough for one line.
-  var PEOPLE = {   // cohort -> [men, women, what follows]
-    oplusa: ["male powerlifters", "female powerlifters"], fv_ohp: ["male lifters", "female lifters"],
-    firefighter_pushups: ["male firefighters"], college_pushups: ["", "college women"], cnssch19_pullups: ["male students in China"], lerecruit_pullups: ["", "female police recruits"],
-    strand_plank: ["college men", "college women"], oru_mile: ["college men", "college women"], chms5_vo2: ["Canadian men", "Canadian women"], friend15_vo2: ["lab-tested men", "lab-tested women"],
-    cb17_5k: ["men", "women", " in this race"], mcmtt_10k: ["men", "women", " in this race"], nyc19_marathon: ["men", "women", " in this race"], nhanes: ["U.S. men", "U.S. women"]
-  };
-  function crowd(ref) {            // everyone of that sex in the source, whatever the band
-    var id = ref.d.cohort_id, w = PEOPLE[id] || (/^oplusa_/.test(id) ? PEOPLE.oplusa : PEOPLE.nhanes);
-    return w[ref.d.group.sex === "male" ? 0 : 1] + (w[2] || "");
-  }
-  function people(test, ref, shared) { return crowd(ref) + (!test.needAge ? "" : shared ? " " + ages(ref.d.group) : " your age"); }
-  // The line under the chart: "Better than 65% of male powerlifters". `alone` leaves the people out, for the What If.
-  function phrase(test, r, ref, shared, alone) {
-    var n = whole(r.percentile), of = alone ? "%" : "% of " + people(test, ref, shared);
+  // The line under the chart: "Better than 65% of people". Tony wants it this plain on every test; "Data & method" says
+  // who the people are. `alone` leaves them out, for the chart's spoken description.
+  function phrase(test, r, alone) {
+    var n = whole(r.percentile), of = alone ? "%" : "% of people";
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
     if (r.percentile < 0.5) return (test.than === "Faster" ? "Slowest" : test.than === "Taller" ? "Shortest" : "Lowest") + " 1" + of;
     return (test.than || "Better") + " than " + n + of;
   }
-  function caption(test, r, ref, shared) { return phrase(test, r, ref, shared).toUpperCase(); }
+  function caption(test, r) { return phrase(test, r).toUpperCase(); }
   // ---------- the What If: how much changes, and what that does to your rank ----------
   // 1560 s to 1400 s on the 5K -> "2:40 faster"
   function difference(test, from, to, unit) {
@@ -314,9 +302,9 @@
     var g = groups(test, refs, a), flip = !!test.smaller && rank(ref, score, unit).percentile < 50, out = {};
     var word = flip ? test.smaller : test.than || "Better";
     ["age", "weight"].forEach(function (by) {
-      out[by] = { head: word + " than this % of " + crowd(ref), rows: g[by].map(function (r, i) {
+      out[by] = { head: word + " than this % of people", rows: g[by].map(function (r, i) {
         var got = rank(r, score, unit), p = flip ? 100 * got.betterShare : got.percentile;
-        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%", mine: r.id === ref.id, estimated: got.estimated };
+        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%", mine: r.id === ref.id };
       }) };
     });
     return out;
@@ -327,27 +315,8 @@
     return (i === 0 ? "Up to " + edge(list[0]) : i === list.length - 1 ? edge(list[i]) + "+" : edge(list[i - 1]) + "\u2013" + edge(list[i])) + " " + unit;
   }
 
-  // ---------- who the group is, in one line, and where the numbers come from ----------
+  // ---------- where the numbers come from ----------
   function ages(g) { return g.age_max === null ? g.age_min + "+" : g.age_min + "\u2013" + g.age_max; }
-  var GROUPS = {   // cohort -> [men, women, last part]
-    oplusa_bench_press: ["Male powerlifters", "Female powerlifters", "U.S. meets"],
-    fv_ohp: ["Men", "Women", "gym lifts logged online"],
-    firefighter_pushups: ["Male firefighters", "", "Indiana"], college_pushups: ["", "College women", "one U.S. campus"],
-    cnssch19_pullups: ["Male students", "", "China"], lerecruit_pullups: ["", "Female police recruits", "California"],
-    strand_plank: ["College men", "College women", "U.S."],
-    nhanes: ["U.S. men", "U.S. women", ""],
-    chms5_vo2: ["Canadian men", "Canadian women", "step test"], nhanes9904_vo2: ["U.S. men", "U.S. women", "treadmill"], friend15_vo2: ["U.S. men", "U.S. women", "lab tested"],
-    oru_mile: ["College men", "College women", "one U.S. campus"],
-    cb17_5k: ["Men", "Women", "Cherry Blossom 5K"], mcmtt_10k: ["Men", "Women", "Turkey Trot 10K"], nyc19_marathon: ["Men", "Women", "New York City"]
-  };
-  GROUPS.oplusa_squat = GROUPS.oplusa_deadlift = GROUPS.oplusa_bench_press;
-  function groupLine(ref) {
-    var g = ref.d.group, w = GROUPS[ref.d.cohort_id] || GROUPS.nhanes, parts = [w[g.sex === "male" ? 0 : 1]];
-    if (g.age_min !== null) parts.push(ages(g));
-    if (g.mode === "ran_or_walked") parts.push("ran or walked");
-    else if (w[2]) parts.push(w[2]);
-    return parts.join(" \u00b7 ");
-  }
   var SOURCES = {
     oplusa_bench_press: "OpenPowerlifting", oplusa_squat: "OpenPowerlifting", oplusa_deadlift: "OpenPowerlifting", fv_ohp: "FitnessVolt", firefighter_pushups: "Yang et al.",
     college_pushups: "Adams et al.", cnssch19_pullups: "CNSSCH", lerecruit_pullups: "Lockie et al.", strand_plank: "Strand et al.", chms5_vo2: "Statistics Canada", friend15_vo2: "FRIEND registry",
@@ -394,7 +363,7 @@
     groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
-    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, phrase: phrase, caption: caption, change: change, changeText: changeText,
-    groupLine: groupLine, sourceLine: sourceLine, years: years, about: about, round: round
+    ordinal: ordinal, whole: whole, percentileText: percentileText, phrase: phrase, caption: caption, change: change, changeText: changeText,
+    sourceLine: sourceLine, years: years, about: about, round: round
   };
 });
