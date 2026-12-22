@@ -93,7 +93,8 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   margin: 0 auto 14px; padding: 34px 0 4px;
 }
 .hero::before, .hero::after, .hero .stars { display: none !important; }
-.hero.sm .px { filter: none; opacity: .88; height: 52px; margin: 0 auto 14px; }
+.hero.sm .px { filter: none; height: 52px; margin: 0 auto 14px; }   /* line icons carry their own Dusk Ink: no fade */
+.hero.sm .px[src$="supplement-check.svg"] { opacity: .88; }   /* the pixel Supplement Check mark keeps its fade */
 .hero.sm .px.ico-dumbbell { height: 38px; margin: 8px auto 20px; }
 .hero.sm .px.ico-bars { height: 44px; margin: 6px auto 16px; }
 .hero.sm h1 {
@@ -452,12 +453,11 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
   line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s;
 }
 .tile .ar { position: absolute; top: 12px; left: 12px; color: var(--arrow); display: block; }
-.tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; opacity: .82; }
+.tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; }
 .tile:hover { border-color: var(--tile-hover); }
 .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tile-lip); }
 .tile.hot { background: var(--accent); border-color: var(--accent-edge); box-shadow: 0 4px 0 var(--accent-lip); color: var(--accent-ink); }
 .tile.hot .ar { color: var(--accent-ink); }
-.tile.hot .ic { opacity: .9; }
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
 .tile[hidden] { display: none; }
 .tile.wide { grid-column: 1 / -1; }                                    /* Supplement Check: a tool, not a calculator, spans the row */
