@@ -8,7 +8,7 @@
 -- An existing project must be marked 'staging' first (supabase/staging/README.md); only a brand-new, empty project
 -- is marked here.
 --
--- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000200_consent.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 20261220001100_habits_me_has_data.sql, 20261220001200_anon_sequences.sql, 010_staging_gate.sql
+-- Contents, in order: 20261202000000_saved_results.sql, 20261203000000_delete_my_account.sql, 20261203120000_profiles_weight_log.sql, 20261204000000_weight_tracker.sql, 20261218000000_limits.sql, 20261219000000_weight_log_guards.sql, 20261220000000_environment.sql, 20261220000100_ops.sql, 20261220000200_consent.sql, 20261220000300_members.sql, 20261220000400_progress_photos_measurements.sql, 20261220000500_habits_access.sql, 20261220000600_habits.sql, 20261220000700_habits_xp.sql, 20261220000800_habits_xp_rewards.sql, 20261220000900_habits_ops.sql, 20261220001000_delete_my_account_v3.sql, 20261220001100_habits_me_has_data.sql, 20261220001200_anon_sequences.sql, 20261222000000_rls_auto_enable_revoke.sql, 010_staging_gate.sql
 -- ============================================================================================================
 do $guard$
 begin
@@ -3701,6 +3701,21 @@ end $grants$;
 
 revoke all on all sequences in schema public from public, anon;
 alter default privileges in schema public revoke all on sequences from public, anon;
+
+
+-- ============================================================================================================
+-- supabase/migrations/20261222000000_rls_auto_enable_revoke.sql
+-- ============================================================================================================
+-- Supabase's platform can add public.rls_auto_enable() (its "enable RLS on new tables" event-trigger function) with
+-- the default EXECUTE grant to PUBLIC, which verify_production.sql flags: anon and authenticated may call only the
+-- listed client functions. Revoke it where it exists; a no-op where it doesn't (local, CI). If a platform update
+-- grants it again, verify flags it again and the fix is the same revoke (docs/ops.md).
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end $$;
 
 
 -- ============================================================================================================

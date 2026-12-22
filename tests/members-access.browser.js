@@ -8,7 +8,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail 
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calculator-1/", { weight: "180" }], ["/1-rep-max-calculator/", { weight: "225" }],
   ["/vo2-max-calculator/", { age: "30", rhr: "17" }, { method: "resting" }], ["/strength-standards-calculator/", { bw: "180", "w-squat": "225", "w-bench": "185", "w-deadlift": "305" }],
-  ["/muscle-gain-potential-calculator/", { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }], ["/creatine-calculator/", { weight: "180" }], ["/how-long-should-i-diet-calculator/", { weight: "180", goal: "12" }]];
+  ["/muscle-gain-potential-calculator/", { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }], ["/how-long-should-i-diet-calculator/", { weight: "180", goal: "12" }]];
 (async () => {
   const b = await chromium.launch();
   console.log("1. Signed out: calculators free, the Weight example only");
@@ -21,7 +21,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       await p.click("#form button[type=submit]"); await sleep(900);
       if (await p.evaluate(() => { const e = document.querySelector("#results"); return !!e && !e.hidden && e.getBoundingClientRect().height > 50; })) n++;
     }
-    ok(n === 8, "all eight calculators give a result signed out (" + n + "/8)");
+    ok(n === 7, "all seven calculators give a result signed out (" + n + "/7)");
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(1800);
     ok(/Example/i.test(await p.textContent("#tracker")) && !m.log.some((x) => /weight_log/.test(x.path)), "Weight: the example only, nothing read from any account");
     await p.goto(m.BASE + "/profile/"); await sleep(1500);

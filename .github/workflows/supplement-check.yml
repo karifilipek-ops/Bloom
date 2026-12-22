@@ -41,7 +41,12 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
+      # The "main protection" ruleset blocks direct pushes to main. GitHub Actions can't be on a personal repo's bypass
+      # list, so the data commit is pushed with a deploy key that is (D6). Without the secret, checkout falls back to
+      # the default token, as before.
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.SUPPLEMENT_DEPLOY_KEY }}
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Restore cached NIH export

@@ -20,13 +20,18 @@ This is the one ops document (X4). It covers error reports, health checks, sched
 | `ops.ops_check()` | pg_cron job `ops-check`, every 5 minutes. It opens and closes rows in `ops.alerts` (section 4). |
 | `ops.ops_retention()` | pg_cron job `ops-retention`, at 03:41 UTC daily. It deletes client errors older than 30 days, unauth hits older than 7 days and closed alerts older than 90 days. |
 | `GET /api/health` | The only health endpoint. Without a secret it returns `{ok}` only (200 or 503). With `Authorization: Bearer <OPS_HEALTH_SECRET>` it returns the `public.ops_health()` detail plus `projectRef`. `?simulate=fail` returns 503 and changes nothing. There is no `/api/habits/health` and no `HABITS_HEALTH_SECRET`. |
-| `ops-watch.yml` | Runs the checks every 15 minutes for `production` and `staging`, posts the digest daily at 14:37 UTC (only when there is health detail to report), and runs the live smoke test after each push to `main` once Vercel reports that deployment ready (section 6). |
+| `ops-watch.yml` | Runs the checks on a 15-minute schedule for `production` and `staging` (best-effort: see the cadence note below the table), posts the digest daily at 14:37 UTC (only when there is health detail to report), and runs the live smoke test after each push to `main` once Vercel reports that deployment ready (section 6). |
+
+**Platform function note:** Supabase can add `public.rls_auto_enable()` (its "enable RLS on new tables" event-trigger function) with the default EXECUTE grant, and `verify_production.sql` then fails its anon and authenticated function-list rows. Migration `20261222000000_rls_auto_enable_revoke.sql` revokes it. If a platform update grants it again, verify flags it again, and the fix is the same revoke: `revoke execute on function public.rls_auto_enable() from public, anon, authenticated;` (never an allowlist exception).
+
+**Cadence note (X4 finding, fixed):** ops-watch scheduled runs are best-effort; GitHub often runs them 1–3 h apart (seen 2026-12-21: 18:03, 22:11, 00:29, then none before 04:47). The 5-minute UptimeRobot monitors (home, Supabase auth, `/api/health`: section 9) are the fast path; ops-watch gives the detailed checks and the incident issues.
 
 The four HTTP entry points (`public.ops_report`, `ops_heartbeat`, `ops_unauth_hit`, `ops_health`) are security definer functions with `search_path ''` that only `service_role` can execute. The `ops` schema is never exposed through the Data API (exposed schemas: `public` only).
 
 ## 3. Who gets emails (S24)
 
-- **Incident and digest issues:** everyone watching the repo with Watch > Custom > **Issues** (or All activity). That means Tony. GitHub emails each new `incident` issue, each comment on it (posted only when the set of failing checks changes) and the `recovered` comment. The S31 drill (or the S26 `simulate` run) is how we check the email arrives.
+- **Incident issues:** each incident issue and its `recovered` comment mention `@trainbloom`, Tony's own GitHub account (its email is anthony@trainbloom.com). A mention emails whatever the Watch settings are; the repo-owner account's notification email is a shared inbox, so it isn't relied on (S31 finding, 2026-12-22). The handle is `ALERT_CC` in `ops-watch.yml`. Scheduled runs use `main`'s copy of the workflow, so the mention reaches scheduled incidents from launch (L7+); before that, a dispatch with `ref` set to the working branch uses it.
+- **Incident and digest issues (watchers):** everyone watching the repo with Watch > Custom > **Issues** (or All activity). That means Tony. GitHub emails each new `incident` issue, each comment on it (posted only when the set of failing checks changes) and the `recovered` comment. The S31 drill (or the S26 `simulate` run) is how we check the email arrives.
 - **Uptime monitor:** whoever the UptimeRobot or Better Stack account emails (Tony).
 - **Supabase:** organisation billing and usage emails, with the Spend Cap on (Tony turns these on).
 - **Vercel:** Spend Management alerts at 50, 80 and 100%, if the account is on Pro (Tony).
@@ -176,13 +181,13 @@ Free UptimeRobot or Better Stack, checking every 5 minutes and emailing Tony:
 
 1. `https://www.bodymath.io/`
 2. `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/health?apikey=sb_publishable_vQnkT9sdxx17pyusUjBbCw_k59_JtcD`. The key is the publishable key that is already public in `assets/js/auth.js` (`SUPABASE_KEY`); if that file's key ever changes, update this monitor. Without `?apikey=` the gateway answers 401 and the monitor always reads Down. The query form needs no custom header, which free plans can't send.
-3. After launch: `https://www.bodymath.io/api/health` (no header needed: 200 when healthy, 503 when not).
+3. Launch day, right after the L11 merge (production doesn't serve `/api/health` until then; runbook Phase 8 step 12): a **keyword** monitor on `https://www.bodymath.io/api/health`, keyword `"ok":true`, alert when the keyword is missing, every 5 minutes. No header needed: the public body is only `{"ok":true}` or `{"ok":false}` (200 or 503), with no reasons. This is the fast path for the health detail (cleanup, dispatch, open alerts), which otherwise only ops-watch sees.
 
 The authenticated health check (with the secret) is run by ops-watch, not by the free monitor.
 
 Alert test: point monitor 3 at `https://www.bodymath.io/api/health?simulate=fail` for one check. An alert email should arrive within 10 minutes; then switch it back. Also, even with no uptime monitor: Actions > ops-watch > Run workflow with `simulate = true` should email an `incident` issue within 10 minutes, and a second run with `simulate = false` closes it with "recovered".
 
-Pass (S26): monitors 1 and 2 (and 3 after launch) show Up with HTTP 200 continuously for 24 hours (screenshots), a paused-monitor test notification reaches Tony, and the simulate test above works.
+Pass (S26): monitors 1 and 2 (and 3 from launch day) show Up with HTTP 200 continuously for 24 hours (screenshots), a paused-monitor test notification reaches Tony, and the simulate test above works.
 
 ## 10. Silencing a known issue
 
@@ -221,6 +226,8 @@ Run this after S9c (staging set up, including `ops_cron_enable.sql`), S23 (secre
    - Run that opened the incident: `<run link>`
    - Run that closed it: `<run link>`
 
+**Result (2026-12-21/22, counted as S31 by the lead once Tony confirms the email):** the drill wasn't run by hand. A real staging incident during setup did the same job. Issue #14 (`Bodymath staging incident: home,health,supabase`) was opened by the scheduled run https://github.com/karifilipek-ops/Bloom/actions/runs/50864754503 (2026-12-21 18:03 UTC). Run https://github.com/karifilipek-ops/Bloom/actions/runs/50907142686 updated it to `health: 503, reasons: cleanup, dispatch`. After the cause cleared (the 04:17 UTC `habits-cleanup` run), it was closed with `recovered` by https://github.com/karifilipek-ops/Bloom/actions/runs/50975041802 (manual dispatch, 2026-12-22 04:47 UTC), because GitHub had skipped the scheduled runs in between (see the cadence note in section 2). Email arrival: no. The repo-owner account's notification email is a shared inbox, not Tony's. Fix (2026-12-22): incident issues and `recovered` comments mention `@trainbloom`, Tony's own account (section 3). Re-test, dispatched from the area branch: https://github.com/karifilipek-ops/Bloom/actions/runs/51083715091 opened #20 (simulate=true) and https://github.com/karifilipek-ops/Bloom/actions/runs/51083952264 closed it `recovered` (simulate=false). Tony confirmed both emails reached anthony@trainbloom.com. **S31 passed (2026-12-22).**
+
 ## 13. Evidence (filled in as each is done)
 
 - Staging error capture (A criterion): an error thrown on a staging page appears in staging `ops.client_errors` within 60 seconds, scrubbed, with `release` and `env` set. Screenshot of the SQL result from section 7: `<screenshot link>`
@@ -241,7 +248,7 @@ The sentence is in the draft `docs/drafts/privacy.html` (paragraph `data-inv="er
 ## 15. Habits operations (H11)
 
 - Production follows Track A (D10 = A): Habits runs without push, so there is no `habits-dispatch` job, no dispatch heartbeat and no `dispatch_stale` check. `habits-cleanup` still runs daily, scheduled by `ops_cron_enable.sql`.
-- Staging runs push for testers: `habits-dispatch` runs every minute, and the staging drill (section 12) exercises its alarm. Until Tony re-runs `supabase/staging/setup-all.sql` on staging (S9a), staging `GET /api/health` answers 503 because `public.habit_ops_status()` is missing there (Habits reason `unreachable`); that 503 is expected, not a failure, and clears once setup-all.sql has run. Preview sets `HABITS_PUSH_ENABLED=1` for that; never set it on Production while Track A holds. Without it (exactly `1`), `/api/habits/device` and `/api/habits/test` answer 404 in every `HABITS_MODE`, before reading the request or the session.
+- Staging push is off since 2026-12-21 (`habit_config.push_enabled = false`, so no `habits-dispatch` job), like production on Track A. So there is no dispatch heartbeat on staging either, and the S9c heartbeat row reads 0: **n/a under Track A; it becomes a required check before push is turned on** (runbook L9). Before that change, staging ran push for testers with `habits-dispatch` every minute. Until Tony re-runs `supabase/staging/setup-all.sql` on staging (S9a), staging `GET /api/health` answers 503 because `public.habit_ops_status()` is missing there (Habits reason `unreachable`); that 503 is expected, not a failure, and clears once setup-all.sql has run (done 2026-12-21). Preview still sets `HABITS_PUSH_ENABLED=1` for that; never set it on Production while Track A holds. Without it (exactly `1`), `/api/habits/device` and `/api/habits/test` answer 404 in every `HABITS_MODE`, before reading the request or the session.
 - The `habits` section of the `/api/health` detail comes from Habits' own module, `api/_lib/habits-health.mjs` (`habitsHealth(cfg)` returns `{reasons, habits}`), which `api/health.mjs` loads when it exists; its reasons join the top-level `reasons`, and `habits.projectRef` is set by that module (the top-level `projectRef` is always computed by `api/health.mjs`). Without the module there is no `habits` key. `public.ops_health()` is ops only. Habits documents its own reasons in this section.
 - Switching on push for production later (D10 = B) is a runbook step: H5's device reset, Vault secrets, `scheduler_enable.sql`, `HABITS_DISPATCH_ENABLED=1` and `HABITS_PUSH_ENABLED=1`. After that, the dispatch heartbeat should be fresh within 2 minutes.
 
@@ -328,9 +335,9 @@ Habits is a static page plus Supabase. Costs grow with active members, not page 
 
 | fact | value | where to check |
 |---|---|---|
-| Supabase production plan and quotas | _Tony: plan name, database size and egress quotas_ | Supabase -> Settings -> Billing |
-| Does the production project auto-pause? | _Tony: yes / no_ (recommended: Pro before launch, which does not pause) | Supabase -> Settings -> Billing |
-| Vercel plan (commercial use allowed, invocation quota) | _Tony: plan name and quota_ | Vercel -> Settings -> Billing |
+| Supabase production plan and quotas | Pro (organisation bodymath.io, upgraded 2026-12-21), Spend Cap on, daily backups kept 7 days, log retention 7 days; quotas as listed under Billing -> Usage | Supabase -> Settings -> Billing |
+| Does the production project auto-pause? | No (Pro, "No project pausing", 2026-12-21) | Supabase -> Settings -> Billing |
+| Vercel plan (commercial use allowed, invocation quota) | Pro (team BLOOM, seen 2026-12-21; Pro allows commercial use); invocation quota _Tony: from Billing_ | Vercel -> Settings -> Billing |
 
 ### Runbook
 

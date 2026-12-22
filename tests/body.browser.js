@@ -2,8 +2,8 @@
 //   python3 -m http.server 8765 (in the repo), then node tests/body.browser.js
 // Supabase is a local fake (tests/fake-supabase.js); the camera is Chromium's fake camera. The silhouette uses the
 // real MediaPipe library and model, which the page loads from this site (assets/vendor/mediapipe, F4), and a real
-// photo of a person: tests/fixtures/photos/person.jpg once that licence-cleared fixture is committed (F12), until then
-// MediaPipe's own sample image, downloaded once into tests/.cache. A run that downloads it fails the network check
+// photo of a person: tests/fixtures/photos/person.jpg (CC0; source in tests/fixtures/README.md, F12). Without it the
+// test falls back to MediaPipe's own sample image, downloaded once into tests/.cache. A run that downloads it fails the network check
 // (the download leaves the machine); with neither photo the silhouette checks are skipped with a notice, or fail
 // when CI is set.
 const { chromium, devices } = require("playwright");

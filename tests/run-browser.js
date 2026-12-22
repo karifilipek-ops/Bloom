@@ -69,6 +69,7 @@ const SERIAL = new Set([
   "tests/site-trips.browser.js",    // bm-a-in arrives within IN_MS (300 ms) of the page starting
   "tests/photos-scale.browser.js",  // a scrub step paints in under 50 ms (median) at 4x CPU throttling
   "tests/photos-delete.browser.js", // the 'Deleted.' toast comes in under 900 ms
+  "tests/weight-perf.browser.js",   // the logbook's first row under 1,000 ms at 4x CPU throttling
 ]);
 // Seconds each suite took in CI (run 50541394420; members and members-2 split its 833 by local section times), only to start the longest first when BROWSER_JOBS is above 1.
 // A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.

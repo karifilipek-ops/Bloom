@@ -1,11 +1,11 @@
 // Guards what the members branch took from main when the two were merged, so a later merge or edit can't quietly lose
 // it: the Option A trip (incl. the way back from the Supplement Research Index and the Coming soon teasers) on home, the
-// 9 calculators, the index and both teasers, with handoff.js a plain script in each page's <head>, and the teasers' own
+// 8 calculators (9 until main retired the Creatine calculator, PR #9), the index and both teasers, with handoff.js a plain script in each page's <head>, and the teasers' own
 // trip script; the Tiny V4 calculators block (byte for byte main's: the pinned md5, and origin/main's own block where
 // this checkout has main's history) and the 1RM sprite; the home page's stylesheets and "choose a tool" heading; the
 // pinned Playwright (and the other exact test pins: axe-core, path-to-regexp); the vercel.json routes (the old-alias
 // redirect first, the widened live-host rules until the launch flip removes them, the /habits redirects or Habits'
-// launch /habits/demo ones, and 37 or 38 entries at the merge commit itself); and the weight tile icon. The page
+// launch /habits/demo ones, and 37 or 38 entries at the merge commit itself); and the weight tile icon (main's line icon). The page
 // behaviour itself is checked in tests/site-trips.browser.js. Run: node tests/merge-guard.test.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f));
@@ -18,11 +18,15 @@ const full = (git(["rev-parse", "--is-shallow-repository"]) || "").trim() === "f
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
 // md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
-// Main changed the block in 6fc57b4 (2026-12-18, the Fiber Calculator joins the list and reuses the protein scene);
-// before that it was 8eee9a939740385a91fb521b4103c31e.
-const TINY_V4_MD5 = "cb7ed71bc61516756a3abb10dcbecb0e";
-// git blob id of assets/icons/weight.png (decision D5: keep this one).
-const WEIGHT_PNG_BLOB = "0e678230c25b09e16a92fc6fbcd8deb172986fc4";
+// Main changed the block in a323ccec (PR #9, 2026-12-21: the Creatine calculator retired, so /creatine-calculator
+// left the route list); before that it was 7d815425510b22f030c4d04dd16df839. Main changed it earlier in e11ed971 (A17, PR #8, 2026-12-20: the footer Tiny holds one still frame with reduced
+// motion, and his shadow sits under his feet); before that it was cb7ed71bc61516756a3abb10dcbecb0e, and before
+// 6fc57b4 (2026-12-18, the Fiber Calculator joins the list and reuses the protein scene) 8eee9a939740385a91fb521b4103c31e.
+const TINY_V4_MD5 = "d54635d284761115d63aa867ac0e597f";
+// git blob id of the weight tile's icon. Decision D5 kept assets/icons/weight.png (blob 0e678230c25b09e16a92fc6fbcd8deb172986fc4);
+// main replaced every tool icon with the line icon set (dc490043, PR #10, 2026-12-21) and deleted the PNGs, so this now
+// pins main's assets/icons/weight.svg, and the home weight tile must use it.
+const WEIGHT_ICON = "assets/icons/weight.svg", WEIGHT_ICON_BLOB = "9bca8cf169a69e6dcb47c51f70e2e093a38fcad9"; // main PR #24 (Dusk Ink icons), 2026-12-22
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
 const HOSTS = ["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"];
 
@@ -31,11 +35,11 @@ const handoff = read("assets/js/handoff.js").toString();
 ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
 ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
 ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
-// The pages the trip runs between: home, the 9 calculators (Fiber included), the index and the two Coming soon teasers.
+// The pages the trip runs between: home, the 8 calculators (Fiber included; Creatine retired in PR #9), the index and the two Coming soon teasers.
 // handoff.js decides the trip before a page's first frame, so it must be a plain script in each page's <head>
 // (site-trips times it too: bm-a-in within 300 ms).
 const CALCS = ["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
-  "muscle-gain-potential-calculator", "creatine-calculator", "how-long-should-i-diet-calculator", "fiber-calculator"];
+  "muscle-gain-potential-calculator", "how-long-should-i-diet-calculator", "fiber-calculator"];
 const page = (p) => read(p.replace(/^\//, "") + "index.html").toString();
 ["/", "/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"].concat(CALCS.map((s) => "/" + s + "/")).forEach((p) => {
   const html = page(p), tag = (html.match(/<script\b[^>]*\bsrc="\/assets\/js\/handoff\.js[^"]*"[^>]*>/) || [])[0];
@@ -144,9 +148,11 @@ const entries = ["headers", "rewrites", "redirects"].reduce((n, k) => n + (v[k] 
 ok(entries >= least, `vercel.json keeps at least the ${least} entries it should have after the merge${accountsLive ? ", less the member rules the launch flip removed" : ""}${habitsGone ? ", less the " + habitsGone + " /habits home redirects Habits' launch removed" : ""} (${entries})`);
 
 console.log("- assets");
-const png = read("assets/icons/weight.png");
-const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + png.length + "\0"), png])).digest("hex");
-ok(blob === WEIGHT_PNG_BLOB, "assets/icons/weight.png is the chosen icon");
+const wicon = read(WEIGHT_ICON);
+const blob = crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + wicon.length + "\0"), wicon])).digest("hex");
+ok(blob === WEIGHT_ICON_BLOB, WEIGHT_ICON + " is the chosen icon (main's line icon)");
+ok(/<a class="tile"[^>]*data-accounts[^>]*href="\/trending-weight-tracker\/"[^>]*>.*?<img class="ic" src="\/assets\/icons\/weight\.svg" alt="">/.test(index),
+  "home's Trending Weight Tracker tile shows " + WEIGHT_ICON);
 
 console.log("- history");
 // The merge commit's own vercel.json: 37 entries, or 38 with the old-alias redirect as the first redirect (decision D2).

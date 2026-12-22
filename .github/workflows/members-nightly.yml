@@ -1,0 +1,137 @@
+# Nightly run of the members branch's tests. GitHub runs scheduled workflows only from the default branch, so this
+# file lives on main and checks out the branch it tests. It runs the same scripts as that branch's CI
+# (tests/ci/static.sh, tests/ci/db.sh, tests/ci/browser.sh) and opens or updates one issue labelled 'ci-nightly'
+# when a run fails. After the members launch, the default ref becomes main.
+name: Members nightly
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to test
+        required: false
+        default: claude/youthful-hopper-2u9hml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: members-nightly
+  cancel-in-progress: false
+
+env:
+  REF: ${{ inputs.ref || 'claude/youthful-hopper-2u9hml' }}
+  TZ: UTC
+  CI: "true"
+  REQUIRE_PG: "1"
+
+jobs:
+  static-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: bash tests/ci/static.sh
+
+  db:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: [15, 17]
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Postgres client ${{ matrix.pg }}
+        run: |
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-${{ matrix.pg }}
+          echo "/usr/lib/postgresql/${{ matrix.pg }}/bin" >> "$GITHUB_PATH"
+      - run: bash tests/ci/db.sh
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      # As in ci.yml: two suites of the shard at a time, each on its own server; the timing-sensitive ones (SERIAL in
+      # tests/run-browser.js) still run alone. Runners have 4 cores.
+      BROWSER_JOBS: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [members, flows, tools, habits, launch]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium and its system libraries (CI runners only)
+        run: npx playwright install --with-deps chromium
+      - name: Cache the MediaPipe model used by the body suite
+        uses: actions/cache@v4
+        with:
+          path: tests/.cache
+          key: mediapipe-0.10.21-deeplab
+      - run: bash tests/ci/browser.sh ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-nightly-${{ matrix.shard }}
+          path: test-output/
+          if-no-files-found: ignore
+
+  report:
+    if: always() && github.event_name == 'schedule'
+    needs: [static-unit, db, browser]
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the ci-nightly issue on failure
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create ci-nightly --color B60205 --description "Members nightly test failures" 2>/dev/null || true
+          n=$(gh issue list --label ci-nightly --state open --json number --jq '.[0].number')
+          body="Members nightly failed on \`$REF\`: $RUN (static-unit: ${{ needs.static-unit.result }}, db: ${{ needs.db.result }}, browser: ${{ needs.browser.result }})"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --label ci-nightly --title "Members nightly is failing" --body "$body"; fi

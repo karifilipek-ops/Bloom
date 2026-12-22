@@ -176,7 +176,13 @@ console.log("8. Deleting your data (full policy: " + (full === live ? "privacy/i
   for (const [name, html] of [["privacy/index.html", live], ["full policy", full]]) {
     const t = pText(html);
     ok(!/on your profile page, tap Delete my account/i.test(t), name + ": no 'on your profile page, tap Delete my account'");
-    ok(/Settings[^.]{0,60}Delete account/.test(t), name + ": deleting everything starts in Settings ('Settings ... Delete account')");
+    // The live stage-1a interim text (PR #3, approved; until G3 publishes the full policy) says accounts aren't open
+    // to the public and offers deletion by email only: it names no in-app deletion step at all. Any page that does
+    // name one must start it in Settings; the full policy always must.
+    const interim = html === live && html !== full && !/Delete (my )?account/.test(t);
+    if (interim) ok(/Accounts aren't open to the public yet/.test(t) && /Email us from that address and we'll delete it/.test(t) && /mailto:anthony@trainbloom\.com/.test(html),
+      name + ": the stage-1a interim text names no in-app deletion step and offers deletion by email ('Email us from that address and we'll delete it')");
+    else ok(/Settings[^.]{0,60}Delete account/.test(t), name + ": deleting everything starts in Settings ('Settings ... Delete account')");
   }
   const rights = pText(h2section(full, "rights"));
   ok(/Settings \(the gear, top right\) > Delete account/.test(rights), "rights: 'Settings (the gear, top right) > Delete account'");

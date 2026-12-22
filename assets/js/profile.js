@@ -21,9 +21,9 @@
   var CALC = {
     tdee: { name: "Calorie goal", url: "/calorie-calculator-tdee/", icon: "tdee", group: "nutrition" },
     protein: { name: "Protein goal", url: "/protein-calculator-1/", icon: "protein", group: "nutrition" },
-    creatine: { name: "Creatine dose", url: "/creatine-calculator/", icon: "creatine", group: "nutrition" },
+    creatine: { name: "Creatine dose", group: "nutrition" },   // retired 2026-12-21 (see archive/creatine-calculator/): no page or icon; kept so past saves keep their label
     diet_length: { name: "Diet length", url: "/how-long-should-i-diet-calculator/", icon: "diet", group: "nutrition" },
-    one_rep_max: { name: "1RM", url: "/1-rep-max-calculator/", icon: "1rm-bar", group: "training" },
+    one_rep_max: { name: "1RM", url: "/1-rep-max-calculator/", icon: "1rm", group: "training" },
     vo2_max: { name: "VO2 Max", url: "/vo2-max-calculator/", icon: "vo2", group: "training" },
     strength_standards: { name: "Strength level", url: "/strength-standards-calculator/", icon: "strength", group: "training" },
     muscle_gain: { name: "Muscle potential", url: "/muscle-gain-potential-calculator/", icon: "muscle", group: "training" }
@@ -140,7 +140,8 @@
     if (Math.abs(d) < 0.05) return "same";
     return (d > 0 ? "▲ " : "▼ ") + P.fmtNum(Math.abs(d), decimals(Math.abs(d))) + (e.unit === "%" ? " pts" : " " + e.unit);
   }
-  function icon(name) { return '<img src="/assets/icons/' + name + '.png" alt="">'; }
+  // the line icon set (assets/icons/*.svg); a retired calculator (Creatine) has none, so an empty slot keeps the row aligned
+  function icon(name) { return name ? '<img src="/assets/icons/' + name + '.svg" alt="">' : '<span aria-hidden="true" style="width:26px;height:26px;flex:none"></span>'; }
   function valTxt(v, long) { return v.value + (v.unit ? " " + (long && v.long ? v.long : v.unit) : ""); }
 
   // ---------- weight ----------
@@ -547,7 +548,7 @@
     var sh = M.sheet('<div class="mb-big" style="margin-top:18px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
       '<p class="mb-note">Saved ' + esc(P.day(v.date, true)) + (v.based ? " · " + esc(v.based) : "") + "</p>" +
       (inputs.length ? '<p class="mb-note">Based on ' + esc(inputs.join(" · ")) + "</p>" : "") +
-      '<a class="mb-btn" href="' + v.url + '">Open the calculator</a>' +
+      (v.url ? '<a class="mb-btn" href="' + v.url + '">Open the calculator</a>' : "") +
       '<p class="mb-center"><button type="button" class="mb-link mb-danger" data-act="del-res">Delete this result</button></p>', { title: v.label });
     sh.el.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-act='del-res']"); if (!b) return;
