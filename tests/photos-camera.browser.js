@@ -1,5 +1,6 @@
 // The progress-photos camera as a modal (F11): focus moves in and stays in, the page behind is inert (but never the
-// toast), focus goes back on close, the sheets it opens are usable; and the guide lines move without dragging.
+// toast), focus goes back on close, the sheets it opens are usable; and the guide lines move without dragging. T3: the
+// controls are 48px+, labelled with a word each, and keep out of the middle of the preview.
 // The camera is Chromium's fake camera.
 //   BASE=http://localhost:8765 node tests/photos-camera.browser.js
 const { chromium } = require("playwright");
@@ -171,8 +172,9 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
     const { ctx, p } = await H.open(b, PHOTOS);
     await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]'); await sleep(2000);
     await p.click('[data-a="guides"]'); await p.click('[data-a="g-move"]'); await sleep(100);
-    const labels = await p.$$eval(".cam-line-b", (bs) => bs.map((x) => x.getAttribute("aria-label") + "=" + x.textContent));
-    ok(labels.join("|") === "Move eye line up=▲|Move eye line down=▼|Move knee line up=▲|Move knee line down=▼", "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on (" + labels.join(", ") + ")");
+    // T3: Up and Down (a ▲ / ▼ pixel icon and the word) for each line, below the preview (they were bare ▲ / ▼ glyphs)
+    const labels = await p.$$eval(".cam-line-b", (bs) => bs.map((x) => x.getAttribute("aria-label") + "=" + x.textContent + "=" + (x.querySelector("svg.cam-i") ? "icon" : "no icon")));
+    ok(labels.join("|") === "Move eye line up=Up=icon|Move eye line down=Down=icon|Move knee line up=Up=icon|Move knee line down=Down=icon", "Move lines: Up and Down buttons for each line (an arrow icon and the word), labelled 'Move eye line up' and so on (" + labels.join(", ") + ")");
     const g0 = await p.evaluate(() => window.BMCamera._state() && (JSON.parse(localStorage.getItem("bm.photo.guides") || "{}").front || { eye: 0.12, knee: 0.74 }));
     for (let i = 0; i < 3; i++) await p.click('.cam-line-b[data-a="line-up"][data-ln="eye"]');
     const g1 = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.photo.guides")).front);
@@ -183,6 +185,101 @@ const noInert = (p) => p.evaluate(() => document.querySelectorAll("[inert]").len
     const g2 = await p.evaluate(() => JSON.parse(localStorage.getItem("bm.photo.guides")).front);
     ok(Math.abs((g2.knee - g0.knee) - 0.02) < 1e-9 && await p.evaluate(() => document.activeElement.matches('.cam-line-b[data-a="line-down"][data-ln="knee"]')), "Move lines: keyboard only, the knee line ▼ moves it down 0.01 per press and keeps focus");
     await ctx.close(); }
+
+  // T3 (Tony's iPhone test: the controls were "super tiny, not simple to understand"). At 320, 360, 390 and 1280 wide:
+  // (a) every visible control in .cam is at least 48x48 (its own box, no pseudo-elements); (b) every icon control shows
+  // a word (its visible text, letters, at least 15px) and its accessible name (Chromium's, over CDP) contains that word
+  // (WCAG 2.5.3); (c) the timer's visible text says its setting and changes on each tap (10s, off, 3s, 5s, 10s);
+  // (d) Guides and Outline show their state with aria-pressed AND a visible difference that isn't colour alone (the
+  // check badge); (e) no control overlaps the middle 50% x 50% of the preview (the person), in the default view, with
+  // the guides off, with the outline on, while moving the lines and during the countdown; (f) axe finds 0 WCAG 2.2 AA
+  // violations with the outline on and during the countdown.
+  const ICON_CTLS = ['[data-a="close"]', '[data-a="timer"]', '[data-a="guides"]', '[data-a="g-move"]', '[data-a="sil"]', '[data-a="shutter"]', '[data-a="flip"]'];
+  const MOVE_CTLS = ['.cam-hd[data-line="eye"]', '.cam-hd[data-line="knee"]', '[data-a="line-up"][data-ln="eye"]', '[data-a="line-down"][data-ln="eye"]', '[data-a="line-up"][data-ln="knee"]', '[data-a="line-down"][data-ln="knee"]'];
+  const camSizes = (p) => p.evaluate(() => [...document.querySelectorAll(".cam button, .cam a[href], .cam [tabindex]")].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden")
+    .map((e) => { const r = e.getBoundingClientRect(); return { n: (e.dataset.a || e.className) + (e.dataset.ln ? ":" + e.dataset.ln : e.dataset.line ? ":" + e.dataset.line : ""), w: r.width, h: r.height }; }));
+  const camCentre = (p) => p.evaluate(() => {
+    const s = document.querySelector(".cam-stage").getBoundingClientRect(), c = { l: s.left + s.width / 4, r: s.right - s.width / 4, t: s.top + s.height / 4, b: s.bottom - s.height / 4 };
+    const over = [...document.querySelectorAll(".cam button, .cam a[href], .cam [tabindex]")].filter((e) => e.getClientRects().length).map((e) => ({ e, q: e.getBoundingClientRect() }))
+      .filter(({ q }) => q.width && q.height && q.left < c.r - 0.5 && q.right > c.l + 0.5 && q.top < c.b - 0.5 && q.bottom > c.t + 0.5).map(({ e, q }) => (e.dataset.a || e.className) + " " + Math.round(q.left) + "," + Math.round(q.top) + " " + Math.round(q.width) + "x" + Math.round(q.height));
+    return { box: Math.round(c.r - c.l) + "x" + Math.round(c.b - c.t) + " at " + Math.round(c.l) + "," + Math.round(c.t), over };
+  });
+  // the visible word of a control and its accessible name as Chromium computes it
+  const labelOf = async (p, cdp, sel) => {
+    const v = await p.evaluate((sel) => {
+      const e = document.querySelector(".cam " + sel); if (!e || !e.getClientRects().length) return null;
+      const words = []; let px = 99;
+      const walk = (n) => { for (const c of n.childNodes) {
+        if (c.nodeType === 3) { const t = c.textContent.trim(); if (/[a-z]{2,}/i.test(t)) { const r = document.createRange(); r.selectNodeContents(c); const q = r.getBoundingClientRect(); const cs = getComputedStyle(c.parentElement);
+          if (q.width > 0 && q.height > 0 && cs.visibility !== "hidden" && +cs.opacity !== 0) { words.push(t); px = Math.min(px, parseFloat(cs.fontSize)); } } }
+        else if (c.nodeType === 1 && c.getAttribute("aria-hidden") !== "true") walk(c); } };
+      walk(e); window.__lbl = e; return { text: words.join(" "), px };
+    }, sel);
+    if (!v) return { text: "", px: 0, name: "(not shown)" };
+    const { result } = await cdp.send("Runtime.evaluate", { expression: "window.__lbl" });
+    const { node } = await cdp.send("DOM.describeNode", { objectId: result.objectId });
+    const ax = await cdp.send("Accessibility.getPartialAXTree", { backendNodeId: node.backendNodeId, fetchRelatives: false });
+    const me = ax.nodes.find((x) => x.backendDOMNodeId === node.backendNodeId) || ax.nodes[0];
+    return Object.assign(v, { name: (me && me.name && me.name.value) || "" });
+  };
+  const labelsOk = async (p, cdp, sels) => {
+    const bad = [], seen = [];
+    for (const sel of sels) {
+      const l = await labelOf(p, cdp, sel), norm = (x) => x.replace(/\s+/g, " ").trim().toLowerCase();
+      seen.push(sel.replace(/\[data-a="|"\]/g, "") + "=" + JSON.stringify(l.text) + "/" + JSON.stringify(l.name));
+      if (!l.text || l.px < 15 || !norm(l.name).includes(norm(l.text))) bad.push(sel + " shows " + JSON.stringify(l.text) + " (" + l.px + "px), named " + JSON.stringify(l.name));
+    }
+    return { bad, seen };
+  };
+  const T3V = { 320: { width: 320, height: 568 }, 360: { width: 360, height: 740 }, 390: { width: 390, height: 844 }, 1280: { width: 1280, height: 900 } };
+  for (const vw of [320, 360, 390, 1280]) {
+    const at = " @" + vw;
+    const { ctx, p, errors } = await H.open(b, Object.assign({}, PHOTOS, { viewport: T3V[vw] }));
+    const cdp = await ctx.newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("Accessibility.enable");
+    await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
+    for (let i = 0; i < 80 && !(await p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); })); i++) await sleep(100);
+    await sleep(300);
+    const sizes = [], centres = [];
+    const look = async (state) => {
+      const sz = await camSizes(p), small = sz.filter((x) => x.w < 47.5 || x.h < 47.5);
+      sizes.push({ state, n: sz.length, small: small.map((x) => state + ": " + x.n + " " + x.w.toFixed(1) + "x" + x.h.toFixed(1)) });
+      const c = await camCentre(p); centres.push({ state, box: c.box, over: c.over.map((x) => state + ": " + x) });
+    };
+    await look("default");
+    const lb = await labelsOk(p, cdp, ICON_CTLS);
+    ok(!lb.bad.length, "T3 camera labels" + at + ": every icon control shows its word (letters, 15px or more) and its accessible name contains it (" + (lb.bad.length ? lb.bad.join("; ") : lb.seen.join(", ")) + ")");
+    // the timer: its visible text says the setting, and each tap changes it (10s by default, then off, 3s, 5s, 10s)
+    const tv = () => p.evaluate(() => { const e = document.querySelector('.cam [data-a="timer"]'); return e ? e.innerText.replace(/\s+/g, " ").trim().toLowerCase() : ""; });
+    const seq = [await tv()];
+    for (let i = 0; i < 4; i++) { await p.click('[data-a="timer"]'); await sleep(80); seq.push(await tv()); }
+    const tl = await labelOf(p, cdp, '[data-a="timer"]');
+    ok(seq.join("|") === "timer 10s|timer off|timer 3s|timer 5s|timer 10s" && /^timer 10s$/i.test(tl.name.trim()), "T3 camera timer" + at + ": its visible text shows the setting and changes on each tap (" + seq.join(" > ") + "; named " + JSON.stringify(tl.name) + ")");
+    // toggles: aria-pressed and a visible state that isn't colour alone (the check badge), both ways
+    const tg = (a) => p.evaluate((a) => { const e = document.querySelector('.cam [data-a="' + a + '"]'), cs = getComputedStyle(e), af = getComputedStyle(e, "::after");
+      return { pressed: e.getAttribute("aria-pressed"), badge: af.content !== "none" && af.content !== "normal" && parseFloat(af.width) >= 12, bg: cs.backgroundColor }; }, a);
+    const g1 = await tg("guides"), s1 = await tg("sil");
+    await p.click('[data-a="guides"]'); await p.click('[data-a="sil"]'); await sleep(250);
+    const g2 = await tg("guides"), s2 = await tg("sil");
+    ok(g1.pressed === "true" && g1.badge && g2.pressed === "false" && !g2.badge && g1.bg !== g2.bg && s1.pressed === "false" && !s1.badge && s2.pressed === "true" && s2.badge && s1.bg !== s2.bg,
+      "T3 camera toggles" + at + ": Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on (guides " + JSON.stringify([g1, g2]) + ", outline " + JSON.stringify([s1, s2]) + ")");
+    await look("guides off, outline on");
+    const ax1 = await H.axe(p); ok(!ax1.length, "T3 camera" + at + ": axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on" + (ax1.length ? " (" + ax1.join("; ") + ")" : ""));
+    await p.click('[data-a="sil"]'); await p.click('[data-a="g-move"]'); await sleep(250);
+    await look("moving the lines");
+    const lm = await labelsOk(p, cdp, MOVE_CTLS.concat(['[data-a="g-reset"]', '[data-a="g-done"]']));
+    ok(!lm.bad.length, "T3 camera labels" + at + ": moving the lines, each handle and each Up and Down shows its word and its name contains it (" + (lm.bad.length ? lm.bad.join("; ") : lm.seen.join(", ")) + ")");
+    await p.click('[data-a="g-done"]'); await sleep(150);
+    await p.click('[data-a="shutter"]'); await sleep(400);
+    ok(await p.isVisible(".cam-count"), "T3 camera" + at + ": (setup) the countdown runs");
+    await look("countdown");
+    const ax2 = await H.axe(p); ok(!ax2.length, "T3 camera" + at + ": axe-core finds 0 WCAG 2.2 AA violations during the countdown" + (ax2.length ? " (" + ax2.join("; ") + ")" : ""));
+    await p.click('[data-a="cancel"]'); await sleep(200);
+    const small = sizes.flatMap((x) => x.small), over = centres.flatMap((x) => x.over);
+    ok(!small.length && sizes.every((x) => x.n >= 4), "T3 camera size" + at + ": every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown (" + (small.length ? small.join("; ") : sizes.map((x) => x.state + " " + x.n).join(", ")) + ")");
+    ok(!over.length, "T3 camera centre" + at + ": no control overlaps the middle 50% x 50% of the preview (" + centres[0].box + "), in the default view, guides off and outline on, moving the lines, and the countdown" + (over.length ? " (" + over.join("; ") + ")" : ""));
+    ok(!errors.length, "T3 camera" + at + ": no page errors" + (errors.length ? ": " + errors.join("; ") : ""));
+    await ctx.close();
+  }
 
   await b.close();
   t.done();
