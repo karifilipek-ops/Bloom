@@ -95,7 +95,7 @@
   function notAvailable(root, title) {
     setBusy(root, false);
     root.innerHTML = '<div class="pf-box pf-center">' + srH1(title) + '<p>Profiles aren&rsquo;t available yet.</p>' +
-      '<p><a class="btn pf-btn" href="/">See the calculators &#9656;</a></p></div>';
+      '<p><a class="btn pf-btn" href="/">See the calculators &gt;</a></p></div>';
   }
   // The sign-in panel (profile, character, photos): BMAuth.mountSignIn inside it. Asked again while still signed out
   // (every auth event redraws these pages), it keeps the panel already there, so the email step is never reset.

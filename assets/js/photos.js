@@ -567,8 +567,10 @@
       h = sheetHead("Adjust") + '<p class="ms-note">Drag the photo to move it. Your original photo isn’t changed.</p>' +
         // moving without dragging (WCAG 2.5.7): one step is 1% of the frame
         '<div class="pp-pos" role="group" aria-labelledby="pp-pos-l"><span id="pp-pos-l">Position</span><div class="pp-pos-b">' +
-        [["up", "&#9652;"], ["down", "&#9662;"], ["left", "&#9666;"], ["right", "&#9656;"]].map(function (m) {
-          return '<button type="button" class="btn pp-sec" data-act="adj-move" data-v="' + m[0] + '" aria-label="Move photo ' + m[0] + '"><span aria-hidden="true">' + m[1] + "</span></button>";
+        // pixel chevrons (the members nav's 8x8 px() style), not text glyphs: those fall back to a system font
+        [["up", 270], ["down", 90], ["left", 180], ["right", 0]].map(function (m) {
+          return '<button type="button" class="btn pp-sec" data-act="adj-move" data-v="' + m[0] + '" aria-label="Move photo ' + m[0] + '">' +
+            '<svg viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" transform="rotate(' + m[1] + ' 4 4)" d="M2 1h2v1h-2zM3 2h2v1h-2zM4 3h2v2h-2zM3 5h2v1h-2zM2 6h2v1h-2z"/></svg></button>';
         }).join("") + "</div></div>" +
         '<label class="pp-sl"><span>Size</span><input type="range" min="0.8" max="1.6" step="0.01" value="' + a.s + '" data-adj="s"></label>' +
         '<label class="pp-sl"><span>Rotate</span><input type="range" min="-10" max="10" step="0.5" value="' + a.r + '" data-adj="r"></label>' +
@@ -650,7 +652,9 @@
       it.preview = preview(bmp); release(bmp);
       return exifDate(f).then(function (ex) {
         it.exif = ex; it.captured = ex ? ex.at : null;
-        if (!it.date && ex) it.date = ex.date;
+        // every photo gets a date as it's opened, whenever it finishes: the date in its EXIF, else today (a HEIC
+        // photo, a screenshot, a photo saved from a chat, or EXIF with no usable date). It can always be changed.
+        if (!it.date) it.date = ex ? ex.date : today();
         it.state = "ready";
       });
     }, function () { it.state = "unsupported"; it.err = isHeic(f) ? COPY.heic : COPY.notPhoto; });
@@ -684,10 +688,26 @@
     });
   }
   function refreshUpload(d) { if (S.sd === d && S.sheet === "upload") renderSheet(); }
+  // Every photo in the sheet saved: nothing is left to do in it, so it closes onto the page, which shows the newest
+  // date saved, and the toast says so (the camera's copy). The page is drawn before the sheet closes, so focus goes to
+  // that photo's menu button (backToPage), never BODY. A failed, unopened or consent-refused photo keeps it open.
+  function uploadsDone(d) {
+    var top = null;
+    d.items.forEach(function (x) { if (!top || x.date >= top.date) top = x; });
+    var s = top && sessionByDate(top.date);
+    if (s && photo(s.id, top.angle)) { S.sel = s.id; S.angle = top.angle; S.center = true; }
+    refreshUpload(d);                                                   // its list ends on every photo 'Saved'
+    render(); closeSheet(true); backToPage();
+    A.toast("Photos saved.");
+  }
   function nextUpload(d) {
     if (d.stopped) return;
     var it = d.queue.shift();
-    if (!it) { d.running = false; refreshUpload(d); render(); return; }
+    if (!it) {
+      d.running = false;
+      if (S.sd === d && S.sheet === "upload" && d.items.length && d.items.every(function (x) { return x.state === "saved"; })) return uploadsDone(d);
+      refreshUpload(d); render(); return;
+    }
     it.state = "uploading"; it.err = ""; refreshUpload(d);
     savePhoto(it, function () { refreshUpload(d); }).then(function () {
       it.state = "saved"; it.file = null; dropItem(it);

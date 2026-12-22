@@ -489,6 +489,42 @@
       {
         "suite": "body",
         "name": "Save uploads only the photo that opened (2 files: full and thumbnail); the flagged ones send nothing"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "the test hook holds the third photo's decode: the first two are ready while it's still reading"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: the photo with an EXIF date gets that date"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: the photo with no EXIF gets today's date"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: the HEIC-typed photo that finishes last gets today's date too"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: no 'Pick the date' or other date error on any photo"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: Save is enabled without typing a date"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "3 at once: Save doesn't stop to ask for a date ('Pick the date this was taken.') on any photo"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "Save as picked: the front is saved on 2026-11-20, the side and back on today"
+      },
+      {
+        "suite": "body",
+        "name": "the date taken comes from the photo when it has one; otherwise today, under the question 'When was this taken?'"
       }
     ],
     "F2.2": [
@@ -565,6 +601,46 @@
       {
         "suite": "body",
         "name": "after a reload both show the same photo"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the sheet closes by itself, no Done to tap"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: Progress photos shows the saved dates with the newest (today) selected"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the newest saved photo (today's front) is the one on the page"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: the sheet stays open with the failed photo and the saved one"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: its Retry (and Save) are there to finish it"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: no 'Photos saved.' toast"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "Retry saves the last one: now everything saved, the sheet closes"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': upload of 2, after Retry"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': 3 photos"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': Add side photo"
       }
     ],
     "F2.6": [
@@ -801,6 +877,14 @@
       {
         "suite": "body",
         "name": "after saving over an existing photo with Replace ticked, no Replace box is left in the list"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': Replace ticked"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': the menu's Replace"
       }
     ],
     "F2.14": [
@@ -859,6 +943,22 @@
       {
         "suite": "body",
         "name": "with OffsetTimeOriginal +02:00, device in Asia/Tokyo: captured_at is the exact instant 06:15:30Z"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "EXIF date 0000:00:00 00:00:00 (zero): today's date, labelled as a question"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "an EXIF block that can't be read (the read throws): today's date"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "a valid EXIF date still wins over today"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "zero, unreadable and valid EXIF: Save is enabled without typing"
       }
     ],
     "F3.3": [
@@ -4202,15 +4302,15 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @360: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @360: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @390: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @390: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @1280: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @1280: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
@@ -4323,6 +4423,38 @@
       {
         "suite": "photos-viewer",
         "name": "adjust @1280: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @320: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @360: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @390: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @1280: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @320: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @360: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @390: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @1280: no control overlaps the middle 50% x 50% of the preview"
       }
     ],
     "F11.2": [
@@ -4543,6 +4675,14 @@
       {
         "suite": "photos-measure",
         "name": "focus: once loaded (nothing moved meanwhile), focus is on the first field"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: focus goes to the photo's menu button on the page, never BODY"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "first photo on an empty page: the sheet closes onto the photo, focus on its menu button"
       }
     ],
     "F11.4": [
@@ -4577,6 +4717,10 @@
       {
         "suite": "photos-viewer",
         "name": "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons)"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the toast says 'Photos saved.' (the camera's copy), announced as a status"
       }
     ],
     "F11.5": [
@@ -4608,7 +4752,7 @@
     "F11.6": [
       {
         "suite": "photos-camera",
-        "name": "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on"
+        "name": "Move lines: Up and Down buttons for each line (an arrow icon and the word), labelled 'Move eye line up' and so on"
       },
       {
         "suite": "photos-camera",
@@ -5002,7 +5146,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @360: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @360: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5038,7 +5182,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @390: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @390: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5074,7 +5218,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @1280: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @1280: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5159,6 +5303,114 @@
       {
         "suite": "photos-a11y",
         "name": "measurements sheet, detail: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @320: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @320: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @320: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @320: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @320: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @320: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @360: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @360: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @360: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @360: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @360: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @360: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @390: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @390: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @390: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @390: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @390: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @390: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @1280: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @1280: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @1280: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @1280: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @1280: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @1280: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: Guides turns the lines off"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: Guides turns the lines off"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: Guides turns the lines off"
       }
     ],
     "F12.1": [
