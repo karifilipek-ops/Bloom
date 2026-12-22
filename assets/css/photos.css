@@ -153,7 +153,7 @@ html.cam-on, html.cam-on body { overflow: hidden; }
 .cam-t[aria-pressed="true"]::after { content: ""; position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px #0e0d16;
   background: #bcb2f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z'/%3E%3C/svg%3E") center / 14px 12px no-repeat; }
 /* the timer: its setting (pixel numbers, data) beside the clock, the word under both */
-.cam-timer { grid-template-areas: "i v" "l l"; column-gap: 5px; }
+.cam-timer { grid-template-areas: "i v" "l l"; justify-content: center; column-gap: 6px; }
 .cam-timer .cam-i { grid-area: i; }
 .cam-timer .cam-l { grid-area: l; }
 .cam-tv { grid-area: v; font-family: var(--pixel); font-size: 22px; line-height: 22px; letter-spacing: .03em; }
