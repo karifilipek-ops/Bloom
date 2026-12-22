@@ -13,13 +13,13 @@
   // compare: which narrower groups the data has ("age", "class"). toward: which way the first What If goes.
   var TESTS = [
     { id: "bench_press", cat: "strength", name: "Bench Press", icon: "/assets/icons/1rm.svg", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
-      hint: "Use your bench press max or a recent set of up to 12 reps.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
     { id: "squat", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
-      hint: "Use your squat max or a recent set of up to 12 reps.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
     { id: "deadlift", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
-      hint: "Use your deadlift max or a recent set of up to 12 reps.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145] },
     { id: "overhead_press", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift", compare: ["class"], all: "All lifters",
-      hint: "Use your strict press max or a recent set of up to 12 reps.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5] },
+      hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5] },
     { id: "push_ups", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25] },
     { id: "pull_ups", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
@@ -48,14 +48,14 @@
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", compare: ["age"], than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
     { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Enter my FFMI", compare: ["age"], than: "Higher",
-      hint: "Your fat-free mass for your height. Use a DXA scan if you can.", ask: "What if my FFMI was", label: "FFMI", noun: "FFMI", eg: [20, 20],
+      hint: "Lean mass relative to height. Fairer for comparing tall and short people.", ask: "What if my FFMI was", label: "FFMI", noun: "FFMI", eg: [20, 20],
       variant: { name: "What do you have?", options: [["known", "My FFMI"], ["work", "Fat-free mass"]] } },
     { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", compare: ["age"], than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
     { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", compare: ["age"], than: "Larger", toward: -1,
       hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] },
     { id: "lean_body_mass", cat: "body", name: "Lean Body Mass", icon: "lean-body-mass", kind: "weight", steps: { imperial: 1, metric: 0.5 }, cta: "Enter my lean mass", compare: ["age"], than: "More lean mass",
-      hint: "Use the lean mass from a DXA scan, in pounds or kilograms.", ask: "What if I had", label: "Lean mass", noun: "lean mass", eg: [135, 61],
+      hint: "Your total weight minus fat. Taller people usually have more.", ask: "What if I had", label: "Lean mass", noun: "lean mass", eg: [135, 61],
       variant: { name: "Does it include bone?", options: [["ffm", "Bone included"], ["lst", "No bone"]] } }
   ];
   TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; if (!t.compare) t.compare = []; });
@@ -187,8 +187,9 @@
     var t = String(text).replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
     return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? parseFloat(t) : NaN;
   }
-  // The label over the score: LB, REPS, TIME...
-  function unitLabel(test, unit) {
+  // The label over the score: EST 1RM, LB, REPS, TIME...
+  function unitLabel(test, unit, estimated) {
+    if (test.kind === "lift") return estimated ? "Est 1RM" : "1RM";      // the unit sits beside the number
     return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min", "kg/m2": "kg/m\u00b2" }[unit];
   }
 
@@ -270,32 +271,35 @@
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
   // Who they are, as people: "male powerlifters", "U.S. women your age", "men in this race". A picture that gets shared is
-  // read by someone else, so there it says which age or class ("aged 30-39") instead of "your age".
+  // read by someone else, so there it says which age or class ("30-39") instead of "your age". Short enough for one line.
   var PEOPLE = {   // cohort -> [men, women, what follows "your age"]
     oplusa: ["male powerlifters", "female powerlifters"], fv_ohp: ["male lifters", "female lifters"],
     firefighter_pushups: ["male firefighters"], college_pushups: ["", "college women"], cnssch19_pullups: ["male students in China"], lerecruit_pullups: ["", "female police recruits"],
-    strand_plank: ["college men", "college women"], oru_mile: ["college men", "college women"], chms5_vo2: ["Canadian men", "Canadian women"], friend15_vo2: ["lab-tested U.S. men", "lab-tested U.S. women"],
+    strand_plank: ["college men", "college women"], oru_mile: ["college men", "college women"], chms5_vo2: ["Canadian men", "Canadian women"], friend15_vo2: ["lab-tested men", "lab-tested women"],
     cb17_5k: ["men", "women", " in this race"], mcmtt_10k: ["men", "women", " in this race"], nyc19_marathon: ["men", "women", " in this race"], nhanes: ["U.S. men", "U.S. women"]
   };
   function people(test, ref, shared) {
     var g = ref.d.group, id = ref.d.cohort_id, w = PEOPLE[id] || (/^oplusa_/.test(id) ? PEOPLE.oplusa : PEOPLE.nhanes);
     var band = (test.needAge || test.compare.indexOf("age") >= 0) && (g.age_min > 18 || (g.age_max !== null && g.age_max - g.age_min < 40));
-    return w[g.sex === "male" ? 0 : 1] + (g.bodyweight_class ? (shared ? " in the " + weightClass(g.bodyweight_class) : " your size") : band ? (shared ? " aged " + ages(g) : " your age") : "") + (w[2] || "");
+    var who = w[g.sex === "male" ? 0 : 1], last = w[2] || "";
+    if (g.bodyweight_class) return shared ? weightClass(g.bodyweight_class).replace(" class", "") + " " + who : who.replace("power", "") + " your size";
+    if (band && !shared) return last ? (g.sex === "male" ? "male" : "female") + " racers your age" : who.replace("power", "") + " your age";      // the line above the card has the full name
+    return who + (band ? " " + ages(g) : "") + last;
   }
-  // The line under the chart: "BETTER THAN 65% OF MALE POWERLIFTERS".
-  function caption(test, r, ref, shared) {
-    var n = whole(r.percentile), low = r.percentile < 0.5, of = "% of " + people(test, ref, shared), line;
-    if (r.worseShare === 0 && r.tiedShare > 0) line = "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
-    else if (test.smaller && r.percentile < 50) line = test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
-    else if (low) line = "In the " + (test.than === "Faster" ? "slowest" : test.than === "Taller" ? "shortest" : "lowest") + " 1" + of;
-    else line = (test.than || "Better") + " than " + n + of;
-    return line.toUpperCase();
+  // The line under the chart: "Better than 65% of male powerlifters". `alone` leaves the people out, for the What If.
+  function phrase(test, r, ref, shared, alone) {
+    var n = whole(r.percentile), of = alone ? "%" : "% of " + people(test, ref, shared);
+    if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
+    if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
+    if (r.percentile < 0.5) return (test.than === "Faster" ? "Slowest" : test.than === "Taller" ? "Shortest" : "Lowest") + " 1" + of;
+    return (test.than || "Better") + " than " + n + of;
   }
-  // "You'd reach the 90th percentile." -> [before, "90th percentile"]
-  function whatIf(ref, now, then) {
-    var a = whole(now.percentile), b = whole(then.percentile);
-    var verb = ref.direction === "neutral" ? (a === b ? "stay at" : "sit at") : b > a ? "reach" : b < a ? "drop to" : "stay at";
-    return ["You\u2019d " + verb + " the ", ordinal(b) + " percentile"];
+  function caption(test, r, ref, shared) { return phrase(test, r, ref, shared).toUpperCase(); }
+  // "That's better than 90%." -> [before, "90%"]
+  function whatIf(test, ref, now, then) {
+    var p = phrase(test, then, ref, false, true), k = p.search(/[\d.]+%$/), same = p === phrase(test, now, ref, false, true);
+    var words = p.slice(0, k).replace(/^./, function (c) { return c.toLowerCase(); });
+    return [/^tied/.test(words) ? "You\u2019d " + (same ? "still " : "") + "be tied with " : "That\u2019s " + (same ? "still " : "") + (/est $/.test(words) && !/than/.test(words) ? "the " : "") + words, p.slice(k)];
   }
 
   // ---------- who the group is, in one line, and where the numbers come from ----------
@@ -368,7 +372,7 @@
     pickGroup: pickGroup, allLabel: allLabel, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
-    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, caption: caption, whatIf: whatIf,
+    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, phrase: phrase, caption: caption, whatIf: whatIf,
     groupLine: groupLine, sourceLine: sourceLine, years: years, about: about, round: round
   };
 });

@@ -101,8 +101,10 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   round plates and zero reps don't leave lumps or walls. Half the bells stay within 1.6 points of the real shares, the worst
   within 8.3. Percentiles never use it. The scale always runs until the bell is down on both sides.
 - **The line under the chart names the people** (`people()` in `rank-tests.js`): "male powerlifters", "U.S. women your age". Don't
-  shorten it to "people": 315 lb beats 65% of competitive lifters, not 65% of everyone. A shared image says "aged 30-39", not "your age".
-- **Estimated maxes** use Brzycki, the same formula as the 1-Rep Max calculator.
+  shorten it to "people": 315 lb beats 65% of competitive lifters, not 65% of everyone. A shared image says "30–39", not "your age".
+  It is always one line: `fitCap()` sizes it to the card, so keep new group names short. The rank itself is only said here and in the What If, never as a percentile.
+- **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
+  More than one rep is labelled "Est 1RM"; a true single is "1RM".
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
   result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you
   rank". It appears only while accounts are on; until then Share fills the row.

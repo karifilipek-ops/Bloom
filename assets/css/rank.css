@@ -71,8 +71,6 @@ html body.clean.rank main .results:not(:has(.goal-target)) .big.main.rk-card {
 }
 body.rank .rk-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 0 17px; }
 body.rank .rk-k { display: block; margin: 0 0 9px; color: #d9d5ee; font-family: var(--f-type); font-size: 18px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-body.rank .rk-pct { flex: none; }
-body.rank .rk-pct .rk-k { text-align: right; margin-right: 1px; }
 body.rank .rk-edit { display: flex; align-items: center; gap: var(--gap, 13px); }
 body.rank .rk-b {
   position: relative; flex: none; width: 44px; height: 44px; padding: 0 0 2px; border: 0; border-radius: 8px; background: var(--rk-key); color: #f1effb;
@@ -85,14 +83,17 @@ html body.clean.rank main #rk-score {
   --n: 3; box-sizing: content-box; width: calc(var(--n) * 1ch + 4px); min-height: 0; height: 44px; margin: 0 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; box-shadow: none;
   color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; letter-spacing: 0; text-align: center; text-shadow: .05em .05em 0 #8077c4; outline-offset: 2px;
 }
-body.rank .rk-rank { color: var(--rk-cyan); font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; text-align: right; text-shadow: .05em .05em 0 #59598a; white-space: nowrap; }
+body.rank .rk-num { display: inline-flex; align-items: baseline; }
+body.rank .rk-su { color: #d9d5ee; font-family: var(--f-type); font-size: 25px; line-height: 1; }
+body.rank .rk-su:not(:empty) { margin-left: 6px; }
 body.rank .rk-chart { height: 147px; margin-top: 16px; }
 body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
-html body.clean.rank main .rk-cap { margin: 9px 25px 0; color: var(--rk-cyan); font-family: var(--f-type); font-size: 14px; line-height: 14px; letter-spacing: .027em; text-align: left; text-transform: uppercase; text-wrap: balance; }
+html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+body.rank .rk-cap span { display: inline-block; }
 
 body.rank .rk-card > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky; let the card's own gradient through and keep stars off the numbers */
 

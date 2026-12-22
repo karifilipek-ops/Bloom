@@ -60,8 +60,6 @@
         <div class="fields">
           <div class="field full" data-field="variant"><span class="label" id="variant-l"></span>
             <div class="seg" data-name="variant" role="group" aria-labelledby="variant-l"></div></div>
-          <div class="field full half-seg" data-field="mode"><span class="label" id="mode-l">What do you have?</span>
-            <div class="seg" data-name="mode" role="group" aria-labelledby="mode-l"><button type="button" data-value="max" aria-pressed="true">My max</button><button type="button" data-value="set" aria-pressed="false">A recent set</button></div></div>
           <div class="field full" data-field="value">
             <div class="unit-row"><label for="value" id="value-l">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units"><button type="button" data-value="imperial" aria-pressed="true">lb</button><button type="button" data-value="metric" aria-pressed="false">kg</button></div></div>
             <div class="stepper" id="value-st"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease">-</button><div class="unit-wrap"><input type="number" id="value" inputmode="decimal" min="0" step="any" aria-describedby="rk-how"><span class="u" id="value-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase">+</button></div>
@@ -72,8 +70,8 @@
             <div class="unit-row"><span class="label" id="height-l">Height</span></div>
             <div class="rk-time" data-sys="imperial"><div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" min="0" aria-label="Height, feet" placeholder="e.g. 5"><span class="u">ft</span></div><div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" min="0" step="any" aria-label="Height, inches" placeholder="e.g. 9"><span class="u">in</span></div></div>
             <div data-sys="metric" hidden><div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" min="0" step="any" aria-label="Height, centimeters" placeholder="e.g. 175"><span class="u">cm</span></div></div></div>
-          <div class="field full" data-field="reps"><span class="label" id="reps-l">Reps in that set</span>
-            <div class="seg chips rk-reps" data-name="reps" role="group" aria-labelledby="reps-l"><button type="button" data-value="1" aria-pressed="false">1</button><button type="button" data-value="2" aria-pressed="false">2</button><button type="button" data-value="3" aria-pressed="false">3</button><button type="button" data-value="4" aria-pressed="false">4</button><button type="button" data-value="5" aria-pressed="false">5</button><button type="button" data-value="6" aria-pressed="false">6</button><button type="button" data-value="7" aria-pressed="false">7</button><button type="button" data-value="8" aria-pressed="false">8</button><button type="button" data-value="9" aria-pressed="false">9</button><button type="button" data-value="10" aria-pressed="false">10</button><button type="button" data-value="11" aria-pressed="false">11</button><button type="button" data-value="12" aria-pressed="false">12</button></div></div>
+          <div class="field full" data-field="reps"><span class="label" id="reps-l">Reps completed</span>
+            <div class="seg chips rk-reps" data-name="reps" role="group" aria-labelledby="reps-l"><button type="button" data-value="1" aria-pressed="true">1</button><button type="button" data-value="2" aria-pressed="false">2</button><button type="button" data-value="3" aria-pressed="false">3</button><button type="button" data-value="4" aria-pressed="false">4</button><button type="button" data-value="5" aria-pressed="false">5</button><button type="button" data-value="6" aria-pressed="false">6</button><button type="button" data-value="7" aria-pressed="false">7</button><button type="button" data-value="8" aria-pressed="false">8</button><button type="button" data-value="9" aria-pressed="false">9</button><button type="button" data-value="10" aria-pressed="false">10</button><button type="button" data-value="11" aria-pressed="false">11</button><button type="button" data-value="12" aria-pressed="false">12</button></div></div>
           <p class="hint rk-how" id="rk-how"></p>
           <div class="field full half-seg" data-field="sex"><span class="label" id="sex-l">Sex</span>
             <div class="seg" data-name="sex" id="sex" role="group" aria-labelledby="sex-l"><button type="button" data-value="m" aria-pressed="false">Male</button><button type="button" data-value="f" aria-pressed="false">Female</button></div></div>
@@ -92,8 +90,7 @@
         <div class="big main rk-card">
           <div class="rk-top">
             <div class="rk-you"><label class="rk-k" for="rk-score" id="rk-unit">lb</label>
-              <div class="rk-edit"><button type="button" class="rk-b" data-dir="-1" aria-label="Lower my score">-</button><input type="text" id="rk-score" autocomplete="off" spellcheck="false"><button type="button" class="rk-b" data-dir="1" aria-label="Raise my score">+</button></div></div>
-            <div class="rk-pct"><div class="rk-k">Percentile</div><div class="rk-rank" id="rk-rank"></div></div>
+              <div class="rk-edit"><button type="button" class="rk-b" data-dir="-1" aria-label="Lower my score">-</button><span class="rk-num"><input type="text" id="rk-score" autocomplete="off" spellcheck="false"><span class="rk-su" id="rk-score-u" aria-hidden="true"></span></span><button type="button" class="rk-b" data-dir="1" aria-label="Raise my score">+</button></div></div>
           </div>
           <div class="rk-chart" id="rk-chart" role="img"></div>
           <p class="rk-cap"><span id="rk-cap"></span></p>

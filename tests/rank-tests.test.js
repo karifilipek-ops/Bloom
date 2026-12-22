@@ -83,15 +83,23 @@ ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
 // The line under the chart names the people, and a shared picture never says "your".
 const cap = (id, a, v, u, shared) => { const r = T.pickGroup(B[id], refs[id], { compare: "all", ...a }); return T.caption(B[id], T.rank(r, v, u), r, shared); };
 eq(cap("bench_press", { sex: "m" }, 315, "lb"), "BETTER THAN 65% OF MALE POWERLIFTERS", "bench");
-eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE POWERLIFTERS YOUR AGE", "by age");
-eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE POWERLIFTERS AGED 30\u201339", "by age, shared");
-eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF MALE POWERLIFTERS YOUR SIZE", "by class");
-eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF MALE POWERLIFTERS IN THE 93 KG CLASS", "by class, shared");
+eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE LIFTERS YOUR AGE", "by age");
+eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE POWERLIFTERS 30\u201339", "by age, shared");
+eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF MALE LIFTERS YOUR SIZE", "by class");
+eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF 93 KG MALE POWERLIFTERS", "by class, shared");
 eq(cap("run_5k", { sex: "f" }, 1560, "s"), "FASTER THAN 98% OF WOMEN IN THIS RACE", "5K");
 eq(cap("vo2_max", { sex: "m", age: 30, variant: "step" }, 45, "ml/kg/min").replace(/\d+%/, "N%"), "BETTER THAN N% OF CANADIAN MEN YOUR AGE", "VO2 is always by age");
 ok(/^LOWER THAN 8\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MALE STUDENTS IN CHINA", "tied at zero");
+eq(cap("run_5k", { sex: "f", compare: "age", age: 45 }, 1680, "s").replace(/\d+%/, "N%"), "FASTER THAN N% OF FEMALE RACERS YOUR AGE", "5K by age");
+// The What If answers the same way, without repeating the people.
+const wi = (id, sex, now, then, u) => { const r = T.pickGroup(B[id], refs[id], { compare: "all", sex }); return T.whatIf(B[id], r, T.rank(r, now, u), T.rank(r, then, u)).join("").replace(/\d+%/, "N%"); };
+eq(wi("bench_press", "m", 315, 365, "lb"), "That\u2019s better than N%", "what if"); eq(wi("bench_press", "m", 315, 315, "lb"), "That\u2019s still better than N%", "the same score");
+eq(wi("bench_press", "m", 315, 45, "lb"), "That\u2019s the lowest N%", "the very bottom"); eq(wi("pull_ups", "m", 5, 0, "reps"), "You\u2019d be tied with N%", "tied");
+eq(wi("resting_heart_rate", "f", 62, 54, "bpm"), "That\u2019s lower than N%", "pulse"); eq(wi("run_5k", "f", 1680, 1500, "s"), "That\u2019s faster than N%", "a race");
+// The label over the score, and the 1-Rep Max calculator's own formula.
+eq([T.unitLabel(B.squat, "kg", true), T.unitLabel(B.squat, "lb"), T.unitLabel(B.push_ups, "reps"), T.unitLabel(B.grip_strength, "lb")].join(), "Est 1RM,1RM,reps,lb", "labels"); eq(Math.round(T.oneRepMax(225, 5)), 253, "225 x 5");
 
 // The scale runs until the hill is down on both sides, whatever the units.
 for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) for (const sys of ["imperial", "metric"]) {
