@@ -262,6 +262,9 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     await p.click(".pp-more"); await sleep(250); await p.click('[data-act="m-adjust"]'); await sleep(300);
     const labels = await p.$$eval(".pp-pos button", (l) => l.map((x) => x.getAttribute("aria-label")));
     ok(JSON.stringify(labels) === JSON.stringify(["Move photo up", "Move photo down", "Move photo left", "Move photo right"]) && (await p.$('.pp-pos[role="group"]')) !== null, "adjust: a Position group with 'Move photo up/down/left/right' buttons");
+    // the arrows are pixel art, not text: a glyph outside the site's pixel font falls back to a system font
+    const arrows = await p.$$eval(".pp-pos button", (l) => l.map((x) => ({ text: x.textContent.trim(), svg: x.querySelectorAll("svg[aria-hidden='true'] path").length, crisp: (x.querySelector("svg") || { getAttribute: () => "" }).getAttribute("shape-rendering") })));
+    ok(arrows.length === 4 && arrows.every((a) => a.text === "" && a.svg === 1 && a.crisp === "crispEdges"), "adjust: the Position arrows are pixel-art icons with no text glyph " + JSON.stringify(arrows));
     const tr0 = await p.$eval(".pp-viewer .pp-frame .pp-img", (i) => i.style.transform);
     for (let i = 0; i < 5; i++) await p.click('[aria-label="Move photo right"]');
     const tr1 = await p.$eval(".pp-viewer .pp-frame .pp-img", (i) => i.style.transform);

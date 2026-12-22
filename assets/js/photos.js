@@ -567,8 +567,10 @@
       h = sheetHead("Adjust") + '<p class="ms-note">Drag the photo to move it. Your original photo isn’t changed.</p>' +
         // moving without dragging (WCAG 2.5.7): one step is 1% of the frame
         '<div class="pp-pos" role="group" aria-labelledby="pp-pos-l"><span id="pp-pos-l">Position</span><div class="pp-pos-b">' +
-        [["up", "&#9652;"], ["down", "&#9662;"], ["left", "&#9666;"], ["right", "&#9656;"]].map(function (m) {
-          return '<button type="button" class="btn pp-sec" data-act="adj-move" data-v="' + m[0] + '" aria-label="Move photo ' + m[0] + '"><span aria-hidden="true">' + m[1] + "</span></button>";
+        // pixel chevrons (the members nav's 8x8 px() style), not text glyphs: those fall back to a system font
+        [["up", 270], ["down", 90], ["left", 180], ["right", 0]].map(function (m) {
+          return '<button type="button" class="btn pp-sec" data-act="adj-move" data-v="' + m[0] + '" aria-label="Move photo ' + m[0] + '">' +
+            '<svg viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" transform="rotate(' + m[1] + ' 4 4)" d="M2 1h2v1h-2zM3 2h2v1h-2zM4 3h2v2h-2zM3 5h2v1h-2zM2 6h2v1h-2z"/></svg></button>';
         }).join("") + "</div></div>" +
         '<label class="pp-sl"><span>Size</span><input type="range" min="0.8" max="1.6" step="0.01" value="' + a.s + '" data-adj="s"></label>' +
         '<label class="pp-sl"><span>Rotate</span><input type="range" min="-10" max="10" step="0.5" value="' + a.r + '" data-adj="r"></label>' +
