@@ -533,7 +533,7 @@
   function fit(el) {
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
-    var room = $("rk-chart").clientWidth - 34 - $("rk-score-u").offsetWidth - 34, k = 1, wide = Math.max(2, el.value.length) * 0.4 * 50 + T.percentileText(shown.now).length * 0.4 * 68;
+    var room = $("rk-chart").clientWidth - 34 - $("rk-score-u").offsetWidth - 34, k = 1, wide = Math.max(2, el.value.length) * 0.4 * 50 + (T.percentileText(shown.now).length - 2 + 1.16) * 0.4 * 68;      // the raised "th" is a little over half size
     if (room <= 0) return;
     if (wide > room) k = Math.max(0.5, room / wide);
     var top = el.closest(".rk-top"), mine = top.querySelector(".rk-num"), pct = top.querySelector(".rk-pct");
@@ -577,7 +577,7 @@
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now);
-    $("rk-rank").textContent = T.percentileText(s.now); drawChange(change);
+    drawRank(); drawChange(change);
     fit($("rk-score")); fit($("rk-what")); fitCap(); drawWho(); drawStack();
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
@@ -626,31 +626,69 @@
     if (playing) showFrame();
   }
 
-  // ---------- the reveal: about a second, only when a new result arrives ----------
-  // Any change during it, or Back, goes straight to the finished picture.
+  // ---------- the reveal: 1.4 seconds, only when a new result arrives ----------
+  // The timing lives in rank-chart.js. Any change during it, or Back, goes straight to the finished picture.
   var calm = matchMedia("(prefers-reduced-motion: reduce)"), playing = null;
   function reveal() {
     if (calm.matches || !chart.clientWidth) return;
-    var run = playing = { ms: 0, from: 0 };
-    showFrame();
+    var run = playing = { ms: 0, from: 0, last: 0, waited: 0 };
+    startRoll(); showFrame();
     requestAnimationFrame(function tick(at) {
       if (playing !== run) return;
-      if (!run.from) run.from = at;
+      // A slow phone is still laying the page out: hold the first picture until frames come quickly, or half a second at most.
+      if (!run.from) {
+        if (run.last) run.waited += at - run.last;
+        if (run.waited < 500 && !(run.last && at - run.last < 34)) { run.last = at; requestAnimationFrame(tick); return; }
+        run.from = at;
+      }
       run.ms = at - run.from;
-      if (run.ms >= Chart.LONG) { stopReveal(); return; }
+      if (run.ms >= Chart.LONG || calm.matches) { stopReveal(); return; }
       showFrame(); requestAnimationFrame(tick);
     });
-    run.late = setTimeout(function () { if (playing === run) stopReveal(); }, 2500);      // a hidden tab draws no frames
+    run.late = setTimeout(function () { if (playing === run) stopReveal(); }, 3000);      // a hidden tab draws no frames
   }
   function showFrame() {
-    var at = Chart.frame(chart, drawn, playing.ms), p = T.whole(shown.now.percentile);
-    $("rk-rank").textContent = at.count < 1 ? T.ordinal(Math.max(p < 1 ? 0 : 1, Math.floor(p * at.count))) : T.percentileText(shown.now);
-    $("rk-rank").style.opacity = at.seen; $("rk-cap").style.opacity = $("rk-then").style.opacity = at.end;      // no "0th" while the curve draws
+    var at = Chart.frame(chart, drawn, playing.ms), box = $("rk-rank");
+    $("rk-cap").style.opacity = $("rk-then").style.opacity = at.cap; $("rk-cap").style.transform = "translateY(" + (2 * (1 - at.cap)).toFixed(2) + "px)";
+    box.querySelector(".rk-th").style.opacity = at.suffix;
+    if (at.landed) stopRoll(); else drawRoll(playing.ms);
   }
   function stopReveal() {
     if (!playing) return;
     clearTimeout(playing.late); playing = null;
-    $("rk-cap").style.opacity = $("rk-then").style.opacity = $("rk-rank").style.opacity = ""; $("rk-rank").textContent = T.percentileText(shown.now); paintChart();
+    ["rk-cap", "rk-then"].forEach(function (id) { $(id).style.opacity = $(id).style.transform = ""; }); drawRank(); paintChart();
+  }
+
+  // The percentile: the number, and a small raised "th". The finished text is in the page from the first frame, so its
+  // width is reserved and a screen reader only ever finds the real rank. The rolling figures are drawn on top of it
+  // (from data-n in rank.css, so they are not text).
+  function drawRank() {
+    var t = T.percentileText(shown.now);
+    $("rk-rank").innerHTML = '<span class="rk-n"><span class="rk-d">' + t.slice(0, -2) + '</span></span><span class="rk-th">' + t.slice(-2) + "</span>";
+  }
+  function startRoll() {
+    var n = $("rk-rank").querySelector(".rk-n"), text = n.textContent, all = document.createElement("span");
+    all.className = "rk-roll"; all.setAttribute("aria-hidden", "true");
+    text.split("").forEach(function (c, i) {
+      var col = document.createElement("span"), pair = c === "." ? '<i data-n="."></i>' : "<i></i><i></i>"; col.style.left = i + "ch";
+      col.innerHTML = '<span class="rk-lay rk-shadow">' + pair + '</span><span class="rk-lay rk-ink">' + pair + "</span>"; all.appendChild(col);
+    });
+    n.appendChild(all); n.classList.add("rk-rolling");
+  }
+  function stopRoll() { var n = $("rk-rank").querySelector(".rk-rolling"); if (n) { n.classList.remove("rk-rolling"); n.querySelector(".rk-roll").remove(); } }
+  function drawRoll(ms) {
+    var n = $("rk-rank").querySelector(".rk-n"), text = n.querySelector(".rk-d").textContent, count = text.replace(".", "").length, i = 0;
+    [].forEach.call(n.querySelector(".rk-roll").children, function (col, c) {
+      var dot = text[c] === ".", at = Chart.roll(ms, dot ? 0 : +text[c], i, count); if (!dot) i++;
+      col.style.opacity = at.opacity; col.firstChild.style.opacity = at.shadow;
+      if (!dot) [].forEach.call(col.children, function (lay) {
+        [0, 1].forEach(function (k) {
+          var el = lay.children[k], f = at.show[k]; el.style.visibility = f ? "" : "hidden"; if (!f) return;
+          if (el.dataset.n !== String(f.n)) el.dataset.n = f.n;
+          el.style.opacity = f.opacity; el.style.transform = "translateY(" + (f.d * 0.697).toFixed(4) + "em) scaleY(" + f.squash.toFixed(4) + ")";
+        });
+      });
+    });
   }
   // An edited result slides YOU to its new place. The numbers change at once.
   var glide = {};
@@ -837,8 +875,9 @@
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
     text(T.unitLabel(s.test, s.unit, s.estimated).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
     text("PERCENTILE", cx + cw - 50, cy + 88, 50, "#d9d5ee", "right", "", 3);
-    var mine = T.show(s.test, s.score, s.unit), pct = T.percentileText(s.now), k = Math.min(1, 700 / (mine.length * 0.4 * 156 + pct.length * 0.4 * 192 + (s.test.kind === "lift" ? 60 : 0)));
-    text(pct, cx + cw - 56, cy + 230, 192 * k, "#83e5f6", "right", "#59598a");
+    var mine = T.show(s.test, s.score, s.unit), pct = T.percentileText(s.now), k = Math.min(1, 700 / (mine.length * 0.4 * 156 + (pct.length - 2 + 1.16) * 0.4 * 192 + (s.test.kind === "lift" ? 60 : 0)));
+    text(pct.slice(-2), cx + cw - 56, cy + 230 - 192 * k * 0.268, 192 * k * 0.53, "#83e5f6", "right");
+    text(pct.slice(0, -2), cx + cw - 56 - g.measureText(pct.slice(-2)).width - 192 * k * 0.04, cy + 230, 192 * k, "#83e5f6", "right", "#8179b6");
     text(mine, cx + 50, cy + 230, 156 * k, "#ffffff", "left", "#8077c4");
     if (s.test.kind === "lift") text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 230, 78, "#d9d5ee", "left");
     if ("letterSpacing" in g) g.letterSpacing = "0px";

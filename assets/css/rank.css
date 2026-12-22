@@ -96,7 +96,22 @@ html body.clean.rank main .results:not(:has(.goal-target)) .big.main.rk-card {
 body.rank .rk-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 0 17px; }
 body.rank .rk-pct { flex: none; text-align: right; }
 body.rank .rk-pct .rk-k { margin-right: -.08em; }
-body.rank .rk-rank { display: block; color: var(--rk-cyan); font-family: var(--f-type); font-size: var(--big, 68px); line-height: 44px; white-space: nowrap; text-shadow: .05em .05em 0 #59598a; font-variant-numeric: tabular-nums; }
+body.rank .rk-rank { display: block; color: var(--rk-cyan); font-family: var(--f-type); font-size: var(--big, 68px); line-height: 44px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.rank .rk-n { position: relative; display: inline-block; text-shadow: .043em .055em 0 #8179b6; }
+body.rank .rk-th { position: relative; top: -.506em; margin-left: .075em; font-size: .53em; line-height: 0; }
+/* The rolling figures (rank.js): one column per digit, over the finished number, each in a window a little taller than a digit. */
+body.rank .rk-rolling .rk-d { opacity: 0; }
+body.rank .rk-roll { --cy: calc(30px + .0347em); position: absolute; inset: -8px 0; }
+body.rank .rk-roll > span { position: absolute; top: 0; bottom: 0; width: 1ch; }
+body.rank .rk-lay { position: absolute; inset: 0; }
+body.rank .rk-ink {
+  text-shadow: none;
+  --m: linear-gradient(#0000 calc(var(--cy) - .3485em), #000000ad calc(var(--cy) - .3032em), #000 calc(var(--cy) - .2746em), #000 calc(var(--cy) + .2746em), #000000ad calc(var(--cy) + .3032em), #0000 calc(var(--cy) + .3485em));
+  -webkit-mask: var(--m); mask: var(--m);
+}
+body.rank .rk-shadow { color: transparent; clip-path: inset(calc(var(--cy) - .3485em - 1px) -1ch calc(60px - var(--cy) - .3485em - 1px) -1ch); }
+body.rank .rk-lay i { position: absolute; left: 0; top: 8px; height: 44px; font-style: normal; transform-origin: 50% calc(var(--cy) - 8px); }
+body.rank .rk-lay i::before { content: attr(data-n); }
 body.rank .rk-k { display: block; margin: 0 0 9px; color: #d9d5ee; font-family: var(--f-type); font-size: 18px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 html body.clean.rank main #rk-score {
   --n: 3; box-sizing: content-box; width: calc(var(--n) * 1ch + 4px); min-height: 0; height: 44px; margin: 0 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; box-shadow: none;

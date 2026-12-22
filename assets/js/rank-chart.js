@@ -23,7 +23,7 @@
     if (bell.mode > a && bell.mode < b && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
-    var out = { width: width, height: HEIGHT, L: L, R: R, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
+    var out = { width: width, height: HEIGHT, L: L, R: R, line: line, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
     out.guides = [0, 1, 2, 3].map(function (i) { return TOP + i * (BASE - TOP) / 3; });
     out.ticks = ax.ticks.map(function (t) { return { x: at(t.value), label: t.label }; });
     function mark(v) { return { x: at(v), y: y(bell.height(m.unitToStored(v))) }; }
@@ -93,38 +93,84 @@
       '<pattern id="rk-dots" width="4.1" height="4.1" patternUnits="userSpaceOnUse" x="' + p.L + '" y="' + (BASE - 4.7) + '"><rect width="1.35" height="1.35" fill="' + C.curve + '" fill-opacity=".27"/></pattern>' +
       '<clipPath id="rk-area"><path d="' + p.area + '"/></clipPath></defs>';
     p.guides.forEach(function (g) { s += '<path d="M' + p.L + " " + g + "H" + p.R + '" stroke="' + C.guide + '" stroke-width="1"/>'; });
-    s += '<g clip-path="url(#rk-area)"><rect class="rk-fill" x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.beat ? "l" : "r") + ')"/>' +
-      '<g class="rk-rest"><rect x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
+    s += '<g clip-path="url(#rk-area)"><g class="rk-shade"><rect class="rk-fill" x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.beat ? "l" : "r") + ')"/>' +
+      '<rect class="rk-rest" x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
       '<rect x="0" y="' + TOP + '" width="' + p.width + '" height="' + (BASE - TOP) + '" fill="url(#rk-dots)"/></g></g>' +
-      '<path class="rk-line" pathLength="1" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
+      '<path class="rk-line" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
     p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle">' + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
-    if (p.what && p.what.r === 5 && p.what.y + 11 < BASE) s += '<path d="M' + p.what.x + " " + (p.what.y + 9) + "V" + BASE + '" stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/>';
-    s += '<path d="M' + p.you.x + " 24.7V" + BASE + '" stroke="' + C.you + '" stroke-width="2"/>' +
+    if (p.what && p.what.r === 5 && p.what.y + 11 < BASE) s += '<g class="rk-ghost">' + '<path d="M' + p.what.x + " " + (p.what.y + 9) + "V" + BASE + '" stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
+    s += '<path class="rk-stem" d="M' + p.you.x + " 24.7V" + BASE + '" stroke="' + C.you + '" stroke-width="2"/>' +
       '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
       '<text class="rk-youl" x="' + p.you.label + '" y="17.2" text-anchor="middle">YOU</text>';
     if (p.what) {
       var w = p.what, r = w.r;
-      s += '<path d="M' + w.leader.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + '" fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
+      s += '<g class="rk-ghost"><path d="M' + w.leader.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + '" fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
         (r ? '<path class="rk-dia" d="M' + w.x + " " + (w.y - r) + "l" + r + " " + r + "l" + -r + " " + r + "l" + -r + " " + -r + 'Z" fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' : "") +
-        '<text class="rk-whatl" x="' + w.textX + '" y="' + w.textY + '">' + esc(w.text) + "</text>";
+        '<text class="rk-whatl" x="' + w.textX + '" y="' + w.textY + '">' + esc(w.text) + "</text></g>";
     }
     return s + "</g></svg>";
   }
 
-  // The reveal, `ms` into it: the curve draws (0-300), the shading runs up to YOU (300-800), then the marks settle
-  // (800-1000). Sets one frame on a chart that svg() drew, and returns how far the count and the last step have got.
-  var LONG = 1000;
+  // ---------- the reveal: "Rise + Glide" with rolling digits, 1.4 seconds, from Tony's motion reference (Dec 2026) ----------
+  // One clock drives all of it:
+  //      0-600   the curve rises from its baseline
+  //   180-1300   YOU glides along the curve, with the bright side attached to it
+  //   120-1208   the first digit rolls; the last starts 92 ms after it
+  //   1000-1400  the st, nd, rd or th fades in where it stands
+  //   1125-1400  YOU's line, its label, the line under the curve and the What If settle
+  var LONG = 1400;
+  function smooth(n) { return n * n * (3 - 2 * n); }
+  function part(ms, a, b) { return clamp((ms - a) / (b - a), 0, 1); }
+  function ease(ms, a, b) { return smooth(part(ms, a, b)); }
+  // speeds up over the first 26%, slows over the last 42%, steady between
+  function glide(u) {
+    var a = 0.26, b = 0.42, norm = 1 - (a + b) / 2;
+    function ramp(x, d) { return (x - d / Math.PI * Math.sin(Math.PI * x / d)) / 2; }
+    return u < a ? ramp(u, a) / norm : u > 1 - b ? 1 - ramp(1 - u, b) / norm : (u - a / 2) / norm;
+  }
+  function heightAt(line, x) {
+    var i = 1; while (i < line.length - 1 && line[i][0] < x) i++;
+    var p = line[i - 1], q = line[i];
+    return q[0] > p[0] ? p[1] + (q[1] - p[1]) * clamp((x - p[0]) / (q[0] - p[0]), 0, 1) : p[1];
+  }
+  // How far across YOU is after a fraction of the walk. Measured along the curve, so the steep parts don't rush.
+  function walk(p, fraction) {
+    if (fraction <= 0 || fraction >= 1) return clamp(fraction, 0, 1);
+    var n = 400, i;
+    if (!p.walked) {
+      p.walked = [0];
+      for (i = 1; i <= n; i++) p.walked[i] = p.walked[i - 1] + Math.hypot((p.you.x - p.L) / n, heightAt(p.line, p.L + (p.you.x - p.L) * i / n) - heightAt(p.line, p.L + (p.you.x - p.L) * (i - 1) / n));
+    }
+    var want = fraction * p.walked[n];
+    for (i = 1; i < n && p.walked[i] < want;) i++;
+    return (i - 1 + (want - p.walked[i - 1]) / (p.walked[i] - p.walked[i - 1] || 1)) / n;
+  }
+  function path(p, lift) { return "M" + p.line.map(function (q) { return q[0].toFixed(2) + " " + (BASE - (BASE - q[1]) * lift).toFixed(2); }).join("L"); }
+
+  // Sets the chart that svg() drew to `ms` into the reveal, and says how visible the text outside it should be.
   function frame(el, p, ms) {
-    function part(a, b) { return clamp((ms - a) / (b - a), 0, 1); }
-    var draw = part(0, 300), run = part(300, 800), end = part(800, LONG);
-    draw = draw * draw * (3 - 2 * draw); run = 1 - Math.pow(1 - run, 2); end = 1 - Math.pow(1 - end, 3);
-    var line = el.querySelector(".rk-line"), marks = el.querySelector(".rk-marks");
-    line.setAttribute("stroke-dasharray", draw < 1 ? draw + " 2" : "none");
-    el.querySelector(".rk-fill").setAttribute("width", p.L + (p.you.x - p.L) * run);
-    el.querySelector(".rk-rest").setAttribute("opacity", run);
-    marks.setAttribute("opacity", end); marks.setAttribute("transform", "translate(0 " + (-6 * (1 - end)).toFixed(2) + ")");
-    return { count: run, seen: part(300, 400), end: end };
+    function set(sel, attrs) { el.querySelectorAll(sel).forEach(function (n) { for (var k in attrs) n.setAttribute(k, attrs[k]); }); }
+    var lift = 0.006 + 0.994 * (1 - Math.pow(1 - ease(ms, 0, 600), 1.45)), d = path(p, lift), tall = (BASE - TOP) * lift, shade = ease(ms, 60, 580);
+    var x = p.L + (p.you.x - p.L) * walk(p, glide(part(ms, 180, LONG - 100))), y = BASE - (BASE - (x === p.you.x ? p.you.y : heightAt(p.line, x))) * lift;
+    var mark = ease(ms, LONG - 275, LONG - 55), you = ease(ms, LONG - 190, LONG - 35);
+    set(".rk-line", { d: d, opacity: 0.32 + 0.68 * ease(ms, 0, 340) });
+    set("#rk-area path", { d: d + "L" + p.line[p.line.length - 1][0].toFixed(2) + " " + BASE + "L" + p.line[0][0].toFixed(2) + " " + BASE + "Z" });
+    set(".rk-shade", { opacity: shade });
+    set(".rk-fill", { width: x, y: BASE - tall, height: tall });
+    set(".rk-rest", { x: x, width: p.width - x, y: BASE - tall, height: tall });
+    set(".rk-stem", { d: "M" + x + " " + (y + (24.7 - y) * mark) + "V" + BASE, opacity: ease(ms, 200, 440) });
+    set(".rk-sq", { x: x - 5, y: y - 5, opacity: ease(ms, 140, 290) });
+    set(".rk-youl", { opacity: you, transform: "translate(0 " + (-3 * (1 - you)).toFixed(2) + ")" });
+    set(".rk-ghost", { opacity: ease(ms, LONG - 155, LONG) });
+    return { cap: ease(ms, LONG - 200, LONG), suffix: ease(ms, 1000, LONG), landed: ms >= LONG - 65 };
+  }
+  // The column for digit `value`, number `i` of `count`: which two figures show, and where. d is in rows, 0 is the resting place.
+  function roll(ms, value, i, count) {
+    var late = i * 92 / Math.max(1, count - 1), raw = glide(part(ms, 120 + late, LONG - 192 + late)) * value;
+    var at = Math.max(0, raw - 0.24 * Math.sin(raw * 2 * Math.PI) / (2 * Math.PI)), k = Math.min(value, Math.floor(at + 1e-9)), show = [];
+    for (var n = k; n <= Math.min(value, k + 1); n++) { var off = n - at, far = Math.min(1, Math.abs(off)); show.push({ n: n, d: off, squash: 1 - 0.18 * far, opacity: 1 - 0.7 * smooth(far) }); }
+    return { show: show, opacity: 0.48 + 0.52 * ease(ms, 100, 450), shadow: ease(ms, LONG - 390 + late, LONG - 192 + late) };
   }
 
   // The same plan on a canvas, at (0, 0) in the plan's own px. The caller scales and moves the context. font(px) gives the font string.
@@ -150,5 +196,5 @@
     g.font = font(20); g.fillText("YOU", p.you.label, 17.2);
   }
 
-  root.RankChart = { plan: plan, svg: svg, frame: frame, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
+  root.RankChart = { plan: plan, svg: svg, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
 })(window);
