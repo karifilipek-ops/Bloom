@@ -416,6 +416,19 @@ section("(7) upgrade path from the frozen 993ecb1 staging build", () => {
   drop(U7);
 });
 
+// ================= (8) the platform's rls_auto_enable() loses its default EXECUTE grant =================
+section("(8) rls_auto_enable() revoke", () => {
+  const R8 = fresh("r8");
+  // what the platform adds: an event-trigger function in public, created with the default EXECUTE grant to PUBLIC
+  psql(R8, shapes.stub() + "\ncreate function public.rls_auto_enable() returns event_trigger language plpgsql as $f$ begin end $f$;");
+  const can = () => q1(R8, "select has_function_privilege('anon', 'public.rls_auto_enable()', 'execute') || ',' || has_function_privilege('authenticated', 'public.rls_auto_enable()', 'execute')");
+  report(can() === "true,true", "(8) the stand-in starts with EXECUTE for anon and authenticated (the default grant)");
+  const e = errOf(() => psql(R8, MIG));
+  report(!e, "(8) every migration applies on top of it" + (e ? ": " + firstErr(e) : ""));
+  report(can() === "false,false", `(8) after the migrations anon and authenticated can't execute public.rls_auto_enable() (${can()})`);
+  drop(R8);
+});
+
 DBS.forEach(drop);
 const pendingNote = pending.length ? `, ${pending.length} pending (not passes): ${pending.join("; ")}` : "";
 console.log(`\n${pass} passed, ${fail} failed${pendingNote}`);

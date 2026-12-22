@@ -34,6 +34,7 @@ The table lists the files in version order. It is the manifest: the sorted file 
 | 20261220001000 | 20261220001000_delete_my_account_v3.sql | P7 / F8 / H10 | The only delete_my_account(): 42501 when signed out, 'photos remain' (55000) while the caller's progress photo files are in Storage, then delete from auth.users (cascades through every user table) |
 | 20261220001100 | 20261220001100_habits_me_has_data.sql | H7 (for P7) | habit_me() again, unchanged except that its no-access answer adds has_data: whether any Habits table still holds a row of the caller's own (the account page's delete warning); ends with the closing grants block |
 | 20261220001200 | 20261220001200_anon_sequences.sql | X5b | Tightens default privileges on public sequences |
+| 20261222000000 | 20261222000000_rls_auto_enable_revoke.sql | X4 | Revokes EXECUTE on the platform's public.rls_auto_enable() from public, anon and authenticated where it exists (a no-op elsewhere) |
 
 A file not in the manifest takes the next free version
 after the last one listed. Each file joins this table in the PR that adds it.
