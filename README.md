@@ -97,7 +97,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
   and marathon "show as beta or wait".
 - **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison. The package still has its numbers.
-- **FFMI is worked out for them** from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
+- **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
   (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **One comparison per result.** The form never asks who to compare with: it is always everyone of that sex in the source (VO2 max is the
@@ -110,7 +110,13 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   within 8.3. Percentiles never use it. The scale always runs until the bell is down on both sides.
 - **The line under the chart names the people** (`people()` in `rank-tests.js`): "male powerlifters", "U.S. women". Don't
   shorten it to "people": 315 lb beats 65% of competitive lifters, not 65% of everyone. For VO2 max a shared image says "30–34", not "your age".
-  It is always one line: `fitCap()` sizes it to the card, so keep new group names short. The rank itself is only said here and in the What If, never as a percentile.
+  It is always one line: `fitCap()` sizes it to the card, so keep new group names short. 
+- **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
+  or "Lowest 0.7% → 3%" at the bottom, or the card's own percentiles in between. "Top 0.1%" starts exactly where the card says 99.9th.
+  Groups of 1,000 or more get one decimal under 1%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
+- **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
+- **The reveal** (`reveal()` in `rank.js`, `frame()` in `rank-chart.js`) runs for one second when the form is submitted, and never on an edit, the
+  slider, Back or a resize. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own

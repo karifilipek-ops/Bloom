@@ -11,7 +11,7 @@ T.TESTS.forEach((t) => { docs[t.id] = JSON.parse(fs.readFileSync(path.join(ROOT,
 const B = T.BY_ID;
 
 // The 18 tests, in the approved order.
-eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|FFMI|Arm Circumference|Waist Circumference", "tests");
+eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|Muscle Mass|Arm Circumference|Waist Circumference", "tests");
 eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique4", "categories");
 T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
 
@@ -107,11 +107,19 @@ eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2"), "MORE MUSCULAR THAN 68% OF U.S. MEN
 ok(/^LOWER THAN 8\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MALE STUDENTS IN CHINA", "tied at zero");
-// The What If answers the same way, without repeating the people.
-const wi = (id, sex, now, then, u) => { const r = T.pickGroup(B[id], refs[id], { sex }); return T.whatIf(B[id], r, T.rank(r, now, u), T.rank(r, then, u)).join("").replace(/\d+%/, "N%"); };
-eq(wi("bench_press", "m", 315, 365, "lb"), "That\u2019s better than N%", "what if"); eq(wi("bench_press", "m", 315, 315, "lb"), "That\u2019s still better than N%", "the same score");
-eq(wi("bench_press", "m", 315, 45, "lb"), "That\u2019s the lowest N%", "the very bottom"); eq(wi("pull_ups", "m", 5, 0, "reps"), "You\u2019d be tied with N%", "tied");
-eq(wi("resting_heart_rate", "f", 62, 54, "bpm"), "That\u2019s lower than N%", "pulse"); eq(wi("run_5k", "f", 1680, 1500, "s"), "That\u2019s faster than N%", "a race");
+// The What If: the difference, then the rank before and after.
+const wi = (id, sex, now, then, u, o) => { const r = T.pickGroup(B[id], refs[id], { sex, ...o }); return T.changeText(T.change(B[id], r, now, then, u)); }, N = (x) => x.replace(/[\d.]+(%|st|nd|rd|th)/g, "N$1").replace(/N(st|nd|rd)/g, "Nth");
+eq(N(wi("bench_press", "m", 315, 365, "lb")), "50 lb more, Top N% to Top N%", "what if"); eq(wi("bench_press", "m", 315, 315, "lb"), "Same as your result", "the same score");
+eq(N(wi("run_5k", "m", 1560, 1400, "s")), "2:40 faster, Top N% to Top N%", "26:00 to 23:20"); eq(N(wi("run_5k", "m", 1400, 1445, "s")), "45 sec slower, Top N% to Top N%", "slower"); eq(N(wi("plank", "m", 60, 90, "s")), "30 sec longer, Nth to Nth percentile", "a plank is longer");
+eq(N(wi("bench_press", "m", 315, 135, "lb")), "180 lb less, Nth to Nth percentile", "across the middle"); eq(N(wi("pull_ups", "m", 5, 6, "reps")), "1 more rep, Top N% to Top N%", "one rep"); eq(N(wi("resting_heart_rate", "m", 60, 50, "bpm")), "10 bpm lower, Lowest N% to N%", "a pulse is never better"); eq(N(wi("height", "m", 72, 74, "in")), "2 in taller, Tallest N% to N%", "height"); eq(N(wi("waist_circumference", "f", 30, 28, "in")), "2 in smaller, Smallest N% to N%", "waist");
+eq(wi("bench_press", "m", 600, 660, "lb"), "60 lb more, Still top 0.1%", "nowhere left to go"); ok(/^\d+ lb more, Top 0\.\d% to Top 0\.\d%$/.test(wi("bench_press", "m", 500, 530, "lb")), "tenths under 1%: " + wi("bench_press", "m", 500, 530, "lb")); ok(!/0\.\d/.test(wi("plank", "m", 420, 540, "s")), "no tenths from 194 people: " + wi("plank", "m", 420, 540, "s"));
+ok(/^46:10 faster, Slowest 0\.\d% to 3%$/.test(wi("marathon", "f", 27910, 25140, "s")), "the slow end: " + wi("marathon", "f", 27910, 25140, "s")); ok(/^50 lb more, Lowest 0\.\d% to \d%$/.test(wi("bench_press", "m", 135, 185, "lb")), "the low end: " + wi("bench_press", "m", 135, 185, "lb"));
+// Whatever the two scores, the rank never moves the wrong way, and never says 0% or 100%.
+for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) { const u = T.unitOf(t, "imperial"), qs = [0.1, 0.6, 2, 15, 45, 55, 85, 98, 99.4, 99.9].map((q) => E.convert(r.rankToScore(q), r.unit, u));
+  for (const a of qs) for (const b of qs) { const c = T.change(t, r, a, b, u), num = (x) => parseFloat((x.match(/[\d.]+/) || [])[0]); ok(!/(^| )0%|100%|100th|NaN|undefined/.test(c.from + " " + c.to), r.id + " " + JSON.stringify(c));
+    if (c.from) { const up = T.rank(r, b, u).percentile > T.rank(r, a, u).percentile, w = c.from.split(" ")[0], grows = /^\d/.test(w) || w === (t.bottom || t.low || "Lowest"), card = [a, b].map((x) => T.percentileText(T.rank(r, x, u)));
+      if (c.tail) eq(c.from + "|" + c.to + c.tail, card[0] + "|" + card[1] + " percentile", r.id + " says what the card says"); else if (w === "Top") ok((c.from === "Top 0.1%") === (card[0] === "99.9th") && (c.to === "Top 0.1%") === (card[1] === "99.9th"), r.id + " top 0.1% is the 99.9th: " + JSON.stringify(c) + card);
+      ok((num(c.to) > num(c.from)) === (up === grows), r.id + " moves the right way: " + JSON.stringify(c)); } } }
 // The label over the score, and the 1-Rep Max calculator's own formula.
 eq([T.unitLabel(B.squat, "kg", true), T.unitLabel(B.squat, "lb"), T.unitLabel(B.push_ups, "reps"), T.unitLabel(B.grip_strength, "lb")].join(), "Est 1RM,1RM,reps,lb", "labels"); eq(Math.round(T.oneRepMax(225, 5)), 253, "225 x 5");
 

@@ -93,7 +93,8 @@
         <div class="big main rk-card">
           <div class="rk-top">
             <div class="rk-you"><label class="rk-k" for="rk-score" id="rk-unit">lb</label>
-              <div class="rk-edit"><button type="button" class="rk-b" data-dir="-1" aria-label="Lower my score">-</button><span class="rk-num"><input type="text" id="rk-score" autocomplete="off" spellcheck="false"><span class="rk-su" id="rk-score-u" aria-hidden="true"></span></span><button type="button" class="rk-b" data-dir="1" aria-label="Raise my score">+</button></div></div>
+              <label class="rk-num" for="rk-score"><input type="text" id="rk-score" autocomplete="off" spellcheck="false"><span class="rk-su" id="rk-score-u" aria-hidden="true"></span></label></div>
+            <div class="rk-pct"><span class="rk-k">Percentile</span> <span class="rk-rank" id="rk-rank"></span></div>
           </div>
           <div class="rk-chart" id="rk-chart" role="img"></div>
           <p class="rk-cap"><span id="rk-cap"></span></p>
@@ -101,7 +102,7 @@
         <div class="rk-if">
           <p class="rk-q"><label for="rk-what" id="rk-ask">What if I benched</label> <span class="rk-w"><label class="rk-field" for="rk-what"><input type="text" id="rk-what" autocomplete="off" spellcheck="false"><span class="rk-u" id="rk-what-u"></span></label><span class="rk-qm">?</span></span></p>
           <div class="rk-slider"><input type="range" id="rk-range" step="any" aria-label="What if score"></div>
-          <p class="rk-then" id="rk-then"><span></span><b></b>.</p>
+          <p class="rk-then"><span id="rk-then"></span></p>
         </div>
         <div class="rk-actions">
           <button type="button" class="rk-save" id="rk-save" data-accounts hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M2 1.6h12v14.8l-6-4.6-6 4.6z"/></svg><span>Save</span></button>

@@ -285,10 +285,10 @@
   });
   entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }); });
   // a tap is one step, holding keeps going
-  function holdable(b, tick, before) {
+  function holdable(b, tick) {
     var timer = 0, held = false;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
-    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; if (before) before(); tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
+    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
     b.addEventListener("click", function () { if (held) { held = false; return; } tick(); });      // keyboard and assistive tech
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
@@ -488,7 +488,7 @@
         function () { if (done()) { B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); showError(); } });
       return;
     }
-    if (submitEntry()) go("results");
+    if (submitEntry()) { go("results"); reveal(); }
   });
 
   // ---------- results ----------
@@ -523,28 +523,56 @@
     if (s.score >= a.lo && s.score <= a.hi && s.what >= a.lo && s.what <= a.hi) return;
     s.axis = T.axis(s.test, s.ref, s.unit, [s.score, s.what]);
   }
-  // Fields are as wide as their text. The score starts at the design's 50px and shrinks only when it wouldn't fit.
+  // Fields are as wide as their text. The percentile is the biggest number on the card; it and the score shrink together
+  // when one line can't hold both.
   function fit(el) {
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
-    var room = $("rk-chart").clientWidth - 34 - 2 * results.querySelector(".rk-b").offsetWidth - 2 * 13 - $("rk-score-u").offsetWidth - 14, size = 50;
+    var room = $("rk-chart").clientWidth - 34 - $("rk-score-u").offsetWidth - 34, k = 1, wide = Math.max(2, el.value.length) * 0.4 * 50 + T.percentileText(shown.now).length * 0.4 * 68;
     if (room <= 0) return;
-    while (Math.max(2, el.value.length) * 0.4 * size > room && size > 24) size--;
-    el.closest(".rk-top").style.setProperty("--size", size + "px");
+    if (wide > room) k = Math.max(0.5, room / wide);
+    var top = el.closest(".rk-top"), mine = top.querySelector(".rk-num"), pct = top.querySelector(".rk-pct");
+    for (;; k -= 0.04) {           // the guess, then smaller if someone's own text spacing makes it wider than that
+      top.style.setProperty("--size", (50 * k).toFixed(1) + "px"); top.style.setProperty("--big", (68 * k).toFixed(1) + "px");
+      if (k < 0.45 || mine.offsetWidth + pct.offsetWidth + 34 + 8 <= $("rk-chart").clientWidth) return;
+    }
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
-  function fitCap() {
-    var line = $("rk-cap"), room = line.parentNode.clientWidth, size = 20;
+  function fitCap() { oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize()); }
+  // The What If line keeps one size while the slider moves: the one its longest wording on this scale needs.
+  var longest = {};
+  function thenSize() {
+    var s = shown, room = $("rk-then").parentNode.clientWidth, key = [s.ref.id, s.score, s.unit, s.axis.lo, s.axis.hi, innerWidth < 360].join(), g = T.limits(s.ref, s.unit), st = T.stepOf(s.test, s.unit), small = matchMedia("(max-width: 359px)").matches;
+    if (longest.key !== key) {
+      longest = { key: key, em: 0 };
+      var lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
+      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.em = Math.max(longest.em, 0.4 * (c.diff.length + 3 + c.from.length + c.to.length + (small ? 0 : (c.tail || "").length))); }
+    }
+    return Math.max(14, Math.min(20.5, Math.floor((room - 32) / longest.em * 2) / 2));
+  }
+  function oneLine(line, size) {
+    var room = line.parentNode.clientWidth;
     if (!room) return;
     line.style.fontSize = size + "px";
     while (line.offsetWidth > room && size > 11) line.style.fontSize = (size -= 0.5) + "px";
   }
+  // "2:40 faster \u00b7 Top 2% -> Top 1%". The pixel font has no arrow, so it is drawn.
+  var ARROW = '<svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M1.5 5.5h14M11 1.2l4.5 4.3L11 9.8"/></svg><span class="rk-sr"> to </span>';
+  function drawChange(c) {
+    var line = $("rk-then"); line.textContent = c.diff ? c.diff + " \u00b7 " : "";
+    var b = document.createElement("b"); b.textContent = c.from;
+    if (c.from) b.insertAdjacentHTML("beforeend", ARROW);
+    b.appendChild(document.createTextNode(c.to));
+    if (c.tail) { var word = document.createElement("span"); word.className = "rk-tail"; word.textContent = c.tail; b.appendChild(word); }      // the smallest phones leave "percentile" to the card
+    line.appendChild(b);
+  }
   function render() {
-    var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), words = T.whatIf(t, s.ref, s.now, then);
+    stopReveal(); $("rk-rank").style.opacity = "";
+    var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), change = T.change(t, s.ref, s.score, s.what, s.unit);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now, s.ref) + (s.now.estimated ? "*" : "");
-    $("rk-then").children[0].textContent = words[0]; $("rk-then").children[1].textContent = words[1];
+    $("rk-rank").textContent = T.percentileText(s.now); drawChange(change);
     var est = $("rk-est");
     est.hidden = !s.now.estimated;
     est.textContent = s.now.estimated ? "* Estimated for this group. See Data & method." : "";
@@ -554,7 +582,7 @@
     if (a.reversed) f = 1 - f;
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
-    r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, s.ref, false, true));
+    r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(change));
     $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.people(t, s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, s.ref, false, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, s.ref, false, true) + ".");
     paintChart();
   }
@@ -592,7 +620,56 @@
     return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, beat: s.now.worseShare > 0, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
-  function paintChart() { var w = chart.clientWidth; if (w && shown) chart.innerHTML = Chart.svg(Chart.plan(model(true), w)); }
+  var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
+  function paintChart(you) {
+    var w = chart.clientWidth, m; if (!w || !shown) return;
+    m = model(true); if (you != null) m.you = you; at = m.you;
+    chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
+    if (playing) showFrame();
+  }
+
+  // ---------- the reveal: about a second, only when a new result arrives ----------
+  // Any change during it, or Back, goes straight to the finished picture.
+  var calm = matchMedia("(prefers-reduced-motion: reduce)"), playing = null;
+  function reveal() {
+    if (calm.matches || !chart.clientWidth) return;
+    var run = playing = { ms: 0, from: 0 };
+    showFrame();
+    requestAnimationFrame(function tick(at) {
+      if (playing !== run) return;
+      if (!run.from) run.from = at;
+      run.ms = at - run.from;
+      if (run.ms >= Chart.LONG) { stopReveal(); return; }
+      showFrame(); requestAnimationFrame(tick);
+    });
+    run.late = setTimeout(function () { if (playing === run) stopReveal(); }, 2500);      // a hidden tab draws no frames
+  }
+  function showFrame() {
+    var at = Chart.frame(chart, drawn, playing.ms), p = T.whole(shown.now.percentile);
+    $("rk-rank").textContent = at.count < 1 ? T.ordinal(Math.max(p < 1 ? 0 : 1, Math.floor(p * at.count))) : T.percentileText(shown.now);
+    $("rk-rank").style.opacity = at.seen; $("rk-cap").style.opacity = $("rk-then").style.opacity = at.end;      // no "0th" while the curve draws
+  }
+  function stopReveal() {
+    if (!playing) return;
+    clearTimeout(playing.late); playing = null;
+    $("rk-cap").style.opacity = $("rk-then").style.opacity = $("rk-rank").style.opacity = ""; $("rk-rank").textContent = T.percentileText(shown.now); paintChart();
+  }
+  // An edited result slides YOU to its new place. The numbers change at once.
+  var glide = {};
+  function glideFrom(old) {
+    var s = shown, ax = s.axis, to = s.score, run = glide = {}, start = 0;
+    if (calm.matches || old < ax.lo || old > ax.hi) return;
+    run.on = true;
+    paintChart(old);
+    requestAnimationFrame(function tick(now) {
+      if (run !== glide) return;
+      if (shown !== s || s.axis !== ax || s.score !== to) { run.on = false; return; }
+      start = start || now;
+      var f = Math.min(1, (now - start) / 180); f = 1 - Math.pow(1 - f, 3);
+      paintChart(f < 1 ? old + (to - old) * f : null);
+      if (f < 1) requestAnimationFrame(tick); else run.on = false;
+    });
+  }
   if (window.ResizeObserver) new ResizeObserver(function () { if (shown) { fit($("rk-score")); fitCap(); } paintChart(); }).observe(chart);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (shown) fitCap(); });
 
@@ -602,8 +679,10 @@
 
   function setScore(v) {
     if (v === shown.score) return;
+    var old = glide.on ? at : shown.score, ax = shown.axis;      // from wherever YOU is on screen
     shown.score = v; shown.estimated = false;
     fitAxis(shown); shown.now = T.rank(shown.ref, v, shown.unit); render(); tell(v);
+    if (shown.axis === ax) glideFrom(old);
     say(T.phrase(shown.test, shown.now, shown.ref) + ".");
     document.dispatchEvent(new CustomEvent("bm:result-changed"));    // auth.js: a saved result is no longer this one
   }
@@ -621,7 +700,7 @@
   function setWhat(v) {
     if (v === shown.what) return;
     shown.what = v; fitAxis(shown); render();
-    var w = T.whatIf(shown.test, shown.ref, shown.now, T.rank(shown.ref, v, shown.unit)); say(T.full(shown.test, v, shown.unit) + ": " + w.join("") + ".");
+    say(T.full(shown.test, v, shown.unit) + ": " + T.changeText(T.change(shown.test, shown.ref, shown.score, v, shown.unit)) + ".");
   }
   // Both number fields: update while typing, tidy up (or go back to the last good value) on leaving.
   function numberField(el, get, set) {
@@ -633,29 +712,46 @@
     // Half of a number that turns out not to fit ("999" of "9999") was never an answer, so a bad entry goes back to
     // where it started, with everything the score carries.
     var before;
-    function start() { var s = shown; before = { v: get(), est: s.estimated, entry: Object.assign({}, A.by[s.test.id]), kept: Object.assign({}, s.from.entry), height: A.height }; }
+    function start() { var s = shown; before = { v: get(), est: s.estimated, entry: Object.assign({}, A.by[s.test.id]), kept: Object.assign({}, s.from.entry), height: A.height, keptHeight: s.from.height }; }
+    // The card waits for a pause in the typing, so "315" doesn't pass through the ranks of 3 and 31 on the way.
+    var wait = 0;
+    function take() {
+      clearTimeout(wait); wait = 0;
+      var v = value();
+      if (isFinite(v) && T.show(shown.test, get(), shown.unit) !== T.show(shown.test, v, shown.unit)) { shown.axis = shown.base; set(v); } else render();
+      if (!isFinite(v)) why();
+    }
     function tidy() {
       var s = shown;
-      if (before && (!isFinite(value()) || get() === before.v)) {      // or the same number typed again: still the same answer
-        if (get() !== before.v) { s.axis = s.base; set(before.v); }
-        if (get === getScore) { s.estimated = before.est; A.by[s.test.id] = before.entry; s.from.entry = before.kept; A.height = s.from.height = before.height; }
-      }
+      if (wait) take();
+      if (before && (!isFinite(value()) || get() === before.v)) back();      // or the same number typed again: still the same answer
       el.removeAttribute("aria-invalid"); el.value = T.show(s.test, get(), s.unit); render(); start();
     }
+    function back() {
+      var s = shown; if (!before) return;
+      if (get() !== before.v) { s.axis = s.base; set(before.v); }
+      if (get === getScore) { s.estimated = before.est; A.by[s.test.id] = before.entry; s.from.entry = before.kept; A.height = before.height; s.from.height = before.keptHeight; }
+      start();
+    }
     el.addEventListener("focus", function () { start(); setTimeout(function () { if (document.activeElement === el) el.select(); }, 0); });
-    el.addEventListener("input", function () { fit(el); var v = value(); el.setAttribute("aria-invalid", isFinite(v) ? "false" : "true"); if (isFinite(v) && T.show(shown.test, get(), shown.unit) !== T.show(shown.test, v, shown.unit)) { shown.axis = shown.base; set(v); } else render(); if (!isFinite(v)) why(); });
+    el.addEventListener("input", function () { fit(el); var v = value(), s = shown; el.setAttribute("aria-invalid", isFinite(v) ? "false" : "true");
+      clearTimeout(wait); wait = 0;
+      if (get !== getScore) take();
+      else if (isFinite(v)) wait = setTimeout(function () { if (shown === s) take(); }, 300);
+      else { back(); render(); why(); }                   // the card goes back to the result they had
+    });
     function why() {               // too big, or not a number: say what fits, in place of the line that no longer applies
       var s = shown, text = el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
       if (!text || n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
-      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); fitCap(); }
-      else { $("rk-then").children[0].textContent = msg; $("rk-then").children[1].textContent = ""; }
+      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); fitCap(); $("rk-rank").style.opacity = 0.35; }      // no longer about this number
+      else { $("rk-then").textContent = msg; fitCap(); }
       say(msg + ".");
     }
     el.addEventListener("blur", tidy);
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); if (matchMedia("(pointer: coarse)").matches) el.blur(); else { tidy(); el.select(); } }     // a phone also puts its keyboard away
-      else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(el, get, set, e.key === "ArrowUp" ? 1 : -1); start(); }
+      else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); if (wait || !isFinite(value())) tidy(); step(el, get, set, e.key === "ArrowUp" ? 1 : -1); start(); }
     });
     return tidy;
   }
@@ -663,13 +759,8 @@
   function getScore() { return shown.score; }
   function getWhat() { return shown.what; }
   function setWhatField(v) { setWhat(v); $("rk-what-u").textContent = T.suffix(shown.test, shown.unit, v); }
-  var tidyScore = numberField($("rk-score"), getScore, setScore);
+  numberField($("rk-score"), getScore, setScore);
   numberField($("rk-what"), getWhat, setWhatField);
-
-  // - and + beside the score
-  results.querySelectorAll(".rk-b").forEach(function (b) {
-    holdable(b, function () { step($("rk-score"), getScore, setScore, +b.dataset.dir); }, function () { if (document.activeElement === $("rk-score")) tidyScore(); });
-  });
 
   // the slider moves in the test's own steps
   var range = $("rk-range");
@@ -753,8 +844,11 @@
     var cx = 48, cy = 388, cw = W - 96, ch = 800;
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
     text(T.unitLabel(s.test, s.unit, s.estimated).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
-    text(T.show(s.test, s.score, s.unit), cx + 50, cy + 222, 156, "#ffffff", "left", "#8077c4");
-    if (s.test.kind === "lift") text(s.unit, cx + 50 + g.measureText(T.show(s.test, s.score, s.unit)).width + 26, cy + 222, 78, "#d9d5ee", "left");
+    text("PERCENTILE", cx + cw - 50, cy + 88, 50, "#d9d5ee", "right", "", 3);
+    var mine = T.show(s.test, s.score, s.unit), pct = T.percentileText(s.now), k = Math.min(1, 700 / (mine.length * 0.4 * 156 + pct.length * 0.4 * 192 + (s.test.kind === "lift" ? 60 : 0)));
+    text(pct, cx + cw - 56, cy + 230, 192 * k, "#83e5f6", "right", "#59598a");
+    text(mine, cx + 50, cy + 230, 156 * k, "#ffffff", "left", "#8077c4");
+    if (s.test.kind === "lift") text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 230, 78, "#d9d5ee", "left");
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();
@@ -808,7 +902,7 @@
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
         age: s.test.needAge ? f.age : "", height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
-      return { inputs: inputs, results: { r_test: s.test.name, r_score: T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
+      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
     },
     // Back from signing in: put everything back as it was. auth.js submits the form once this resolves.
     resume: function (i) {

@@ -33,25 +33,25 @@
     { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
       hint: "Use a lab or fitness-test result. Watch numbers don\u2019t compare.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42],
       variant: { name: "How was it measured?", options: [["step", "Step test"], ["treadmill", "Treadmill estimate"], ["lab", "Lab test"]] } },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", toward: -1,
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", top: "Highest", bottom: "Lowest", toward: -1,
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
-    { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster",
+    { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best measured mile, run flat out.", ask: "What if I ran", label: "Mile time", noun: "mile time",
       variant: { name: "Did you run it all?", options: [["ran", "Ran it all"], ["mixed", "Walked some"]] } },
-    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster",
+    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your official net time from a road 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster",
+    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your official net time from a road 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster",
+    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your official net time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", top: "Tallest", low: "Shortest",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Get my FFMI", than: "More muscular",
-      hint: "How much muscle you carry for your height. Like BMI, without the fat.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger",
+    { id: "ffmi", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
+      hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", top: "Largest", low: "Smallest",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
-    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", toward: -1,
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", top: "Largest", bottom: "Smallest", toward: -1,
       hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] }
   ];
   TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
@@ -274,12 +274,38 @@
     return (test.than || "Better") + " than " + n + of;
   }
   function caption(test, r, ref, shared) { return phrase(test, r, ref, shared).toUpperCase(); }
-  // "That's better than 90%." -> [before, "90%"]
-  function whatIf(test, ref, now, then) {
-    var p = phrase(test, then, ref, false, true), k = p.search(/[\d.]+%$/), same = p === phrase(test, now, ref, false, true);
-    var words = p.slice(0, k).replace(/^./, function (c) { return c.toLowerCase(); });
-    return [/^tied/.test(words) ? "You\u2019d " + (same ? "still " : "") + "be tied with " : "That\u2019s " + (same ? "still " : "") + (/est $/.test(words) && !/than/.test(words) ? "the " : "") + words, p.slice(k)];
+  // ---------- the What If: how much changes, and what that does to your rank ----------
+  // 1560 s to 1400 s on the 5K -> "2:40 faster"
+  function difference(test, from, to, unit) {
+    var up = to > from, d = round(Math.abs(to - from), 1), k = test.kind;
+    if (k === "reps") return d + (up ? " more " : " fewer ") + (d === 1 ? "rep" : "reps");
+    if (k === "time") return (d < 60 ? Math.round(d) + " sec" : clock(d)) + (test.than === "Faster" ? (up ? " slower" : " faster") : up ? " longer" : " shorter");
+    var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
+    return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
   }
+  // Two ranks side by side, both said the same way: "Top 2%" and "Top 1%" in the top half, "Lowest 0.7%" and "3%" near the
+  // bottom (or anywhere in the bottom half where low has a name of its own), otherwise "31st" and "44th" percentile, the
+  // same as the card. Under 1% there is one decimal, if the group is big enough to know (1,000 people make 0.1% one
+  // person), rounded away from the end so it never claims more than the card does. -> { from, to, tail }
+  function standing(test, ref, now, then) {
+    var fine = ref.d.n >= 1000, high = now.percentile >= 50 && then.percentile >= 50;
+    function share(p) {            // p = how much of the group they are past; the rest is level with them or further out
+      var left = 100 - p;
+      return (left >= 1 ? 100 - whole(p) : fine ? Math.max(0.1, Math.ceil(left * 10 - 1e-6) / 10) : p >= 99.9 ? 0.1 : 1) + "%";
+    }
+    function past(r) { return 100 * r.betterShare; }
+    var low = !high && (test.bottom ? now.percentile < 50 && then.percentile < 50 : past(now) > 90 && past(then) > 90);
+    if (!low && !high) return { from: ordinal(whole(now.percentile)), to: ordinal(whole(then.percentile)), tail: " percentile" };
+    var word = low ? test.bottom || test.low || "Lowest" : test.top || "Top", a = low ? past(now) : now.percentile, b = low ? past(then) : then.percentile;
+    return { word: word, from: word + " " + share(a), to: (word === "Top" ? "Top " : "") + share(b), tail: "" };      // a longer word is said once
+  }
+  // -> { diff: "2:40 faster", from: "Top 2%", to: "Top 1%" }. `from` is empty when the rank reads the same either way.
+  function change(test, ref, score, what, unit) {
+    if (Math.abs(what - score) < 0.05) return { diff: "", from: "", to: "Same as your result" };
+    var s = standing(test, ref, rank(ref, score, unit), rank(ref, what, unit)), same = s.from.split(" ").pop() === s.to.split(" ").pop();
+    return { diff: difference(test, score, what, unit), from: same ? "" : s.from, to: (same ? "Still " + s.from.replace(/^[A-Z]/, function (c) { return c.toLowerCase(); }) : s.to), tail: s.tail };
+  }
+  function changeText(c) { return (c.diff ? c.diff + ", " : "") + (c.from ? c.from + " to " : "") + c.to + (c.tail || ""); }
 
   // ---------- the same score against each age band and weight class ----------
   // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text, mine, estimated }.
@@ -368,7 +394,7 @@
     groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
-    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, phrase: phrase, caption: caption, whatIf: whatIf,
+    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, phrase: phrase, caption: caption, change: change, changeText: changeText,
     groupLine: groupLine, sourceLine: sourceLine, years: years, about: about, round: round
   };
 });
