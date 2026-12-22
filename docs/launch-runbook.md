@@ -47,6 +47,11 @@ The rehearsal runs the whole production path on a NEW project named `bodymath-re
 launch PR's code on a Preview environment scoped to the release branch. Record every result in the Rehearsal results
 table below.
 
+**One command for the database part (S17 and steps 4 to 11 and 18):** `bash tools/rehearse.sh` from the repo root. It
+asks for the rehearsal and production connection strings without showing them, refuses production and staging as its
+target, uses production only for the read-only schema copy, stops at the first error, and prints the rows it covers in
+the Rehearsal results format. The numbered steps below stay as the reference for what it runs and for a manual re-run.
+
 1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 19. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
 2. **[S17]** Owner: session. The normalised production schema fixture `tests/fixtures/prod-schema.sql` is committed (made from Tony's S17 dump with `tools/normalize-prod-schema.mjs`; the raw dump never enters the repo) and the migrations test restores it. Pass: `grep -c '^CREATE SCHEMA public;' tests/fixtures/prod-schema.sql` prints 0, `grep -cE '^\\(un)?restrict' tests/fixtures/prod-schema.sql` prints 0, `grep -c 'COMMENT ON SCHEMA public' tests/fixtures/prod-schema.sql` prints 0, and `db (15)` and `db (17)` are green.
 3. **[L5]** Owner: Tony. Create the project `bodymath-rehearsal` in the same region as production. Pass: its project ref is neither `ibuoklisbfeomrtjedui` nor `ybhxqpeylfomfprdbkud`.
