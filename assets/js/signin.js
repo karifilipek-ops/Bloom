@@ -161,6 +161,9 @@
         else return;
         if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
         siTimers();
+        // 6 digits typed, pasted or AutoFilled: verify straight away, once (siVerify ignores a call while em.busy);
+        // the Verify button stays for longer codes and as the fallback.
+        if (t.name === "code" && em.code.length === 6 && !em.busy) siVerify(m);
       });
       m.root.addEventListener("keydown", function (e) {
         if (e.key !== "Enter" || !e.target.name) return;
