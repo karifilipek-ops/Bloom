@@ -129,6 +129,17 @@ section("(1) migrations on the stub, twice", () => {
   report(staged === "", "(1) production build: no staging-only object and no marker row (the marker is a runbook step)" + (staged ? " (" + staged + ")" : ""));
 });
 
+// ================= (1b) the rehearsal access check (supabase/ops/rehearsal_access_check.sql, run by tools/rehearse.sh) =================
+section("(1b) rehearsal access check", () => {
+  const out = errOf(() => { const o = asPg(["psql", "-X", "-q", "-tA", "-v", "ON_ERROR_STOP=1", P1], read("supabase/ops/rehearsal_access_check.sql")); if (!/^ACCESS CHECK OK$/m.test(o)) throw new Error("no OK line: " + o); });
+  report(!out, "(1b) the access check passes on the production build (anon denied, own rows only, Track A switches)" + (out ? ": " + firstErr(out) : ""));
+  report(q1(P1, "select count(*) from auth.users where email like 'rehearsal-%@example.invalid'") === "0", "(1b) the access check leaves no account behind (it rolls back)");
+  const L = fresh("p1b"); psql(L, shapes.stub() + MIG + "\ngrant select on public.weight_log to anon;\n");
+  const leak = errOf(() => asPg(["psql", "-X", "-q", "-tA", "-v", "ON_ERROR_STOP=1", L], read("supabase/ops/rehearsal_access_check.sql")));
+  report(/ACCESS CHECK FAILED: anon has a privilege on public\.weight_log/.test(leak), "(1b) the access check fails on a planted anon grant");
+  drop(L);
+});
+
 // ================= (2) the normalised production schema snapshot =================
 section("(2) production schema snapshot", () => {
   const FIX = "tests/fixtures/prod-schema.sql";

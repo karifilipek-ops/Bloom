@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# bodymath.io launch rehearsal, database part, in one command (launch runbook Phase 2: S17 and L5 steps 4 to 11 and 18).
+# bodymath.io launch rehearsal in one command (launch runbook Phase 2: S17, L5 steps 4 to 11 and 18, and the access check
+# that replaced the Preview steps 12 to 17).
 #
 #   bash tools/rehearse.sh
 #
@@ -46,6 +47,7 @@ table() {
     "5|Marker bootstrap reads production before the migrations"
     "6|Migration repair: the four existing versions applied on the remote, newer ones local only"
     "7|Migration versions equal the README manifest; habit_config mode off"
+    "AC|Access check (supabase/ops/rehearsal_access_check.sql): anon denied on every public table; authenticated sees and changes only its own rows; habit_config mode off, push off; rolled back"
     "8|cron.job lists exactly habits-cleanup, ops-check, ops-retention"
     "9|setup-all.sql refuses with STAGING ONLY; nothing changed"
     "26|verify_production.sql every row ok"
@@ -142,6 +144,12 @@ want=$(sed -nE 's/^\| ([0-9]{14}) \|.*/\1/p' supabase/migrations/README.md | sor
 have=$(R1 "select string_agg(version, ' ' order by version) from supabase_migrations.schema_migrations")
 mode=$(R1 "select mode from habit_config")
 [ "$have" = "$want" ] && [ "$mode" = "off" ] && pass 7 "versions equal the manifest ($(echo "$want" | wc -w | tr -d ' ')), habit_config off" || fail 7 "versions or mode differ (mode '$mode')"
+
+# ---- access check (replaces the Preview steps 12-17, cut 2026-12-22): anon denied, own rows only, Track A switches ----
+say "Access check: anon, own rows only, Track A switches (two throwaway accounts, rolled back)"
+out=$(R -tA -f supabase/ops/rehearsal_access_check.sql 2>&1)
+if printf '%s\n' "$out" | grep -qx 'ACCESS CHECK OK'; then pass AC "anon denied, account A sees and changes only its own rows, habit_config off / push off"
+else printf '%s\n' "$out" | grep -o 'ACCESS CHECK FAILED.*' | head -1; fail AC "access check failed (above)"; fi
 
 # ---- step 10: pg_cron and pg_net, then the ops cron jobs (never scheduler_enable.sql: Track A) ----
 say "Step 10: extensions and ops cron jobs"

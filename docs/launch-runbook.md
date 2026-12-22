@@ -47,10 +47,18 @@ The rehearsal runs the whole production path on a NEW project named `bodymath-re
 launch PR's code on a Preview environment scoped to the release branch. Record every result in the Rehearsal results
 table below.
 
-**One command for the database part (S17 and steps 4 to 11 and 18):** `bash tools/rehearse.sh` from the repo root. It
-asks for the rehearsal and production connection strings without showing them, refuses production and staging as its
-target, uses production only for the read-only schema copy, stops at the first error, and prints the rows it covers in
-the Rehearsal results format. The numbered steps below stay as the reference for what it runs and for a manual re-run.
+**One command (S17 and steps 4 to 11 and 18, plus the access check):** `bash tools/rehearse.sh` from the repo root.
+It asks for the rehearsal and production connection strings without showing them, refuses production and staging as
+its target, uses production only for the read-only schema copy, stops at the first error, and prints the rows it
+covers in the Rehearsal results format. The numbered steps below stay as the reference for what it runs and for a
+manual re-run.
+
+**Cut 2026-12-22 (lead, on Tony's time): steps 12 to 17** (rehearsal Auth, the release-branch Preview, its headers,
+T7 on the Preview, the seeded Preview and the HTTP RLS probe). Covered instead by: the Auth settings proven on staging
+and production in Sitting B; T7's flows on staging (T1 to T5) and T8 on production; the live header check at L11
+step 6; the RLS probe and the cross-user checks on staging (S11.14); and, on this production-shaped rehearsal database,
+`supabase/ops/rehearsal_access_check.sql`, which `tools/rehearse.sh` runs after step 9 (anon denied on every public
+table, a throwaway account sees and changes only its own rows, habit_config off with push off; all rolled back).
 
 1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 19. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
 2. **[S17]** Owner: session. The normalised production schema fixture `tests/fixtures/prod-schema.sql` is committed (made from Tony's S17 dump with `tools/normalize-prod-schema.mjs`; the raw dump never enters the repo) and the migrations test restores it. Pass: `grep -c '^CREATE SCHEMA public;' tests/fixtures/prod-schema.sql` prints 0, `grep -cE '^\\(un)?restrict' tests/fixtures/prod-schema.sql` prints 0, `grep -c 'COMMENT ON SCHEMA public' tests/fixtures/prod-schema.sql` prints 0, and `db (15)` and `db (17)` are green.
@@ -82,7 +90,7 @@ the Rehearsal results format. The numbered steps below stay as the reference for
    ```
    psql "$REHEARSAL_DB_URL" -X -q -A -t -F '|' -v ON_ERROR_STOP=1 -f supabase/ops/verify_production.sql | cut -d'|' -f1-3 | diff - supabase/ops/verify_production.platform.expected
    ```
-19. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
+19. **[L5]** Owner: Tony. Clean up: delete `bodymath-rehearsal` (no Preview variables were added: steps 12 to 17 are cut), unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
 
 ## Phase 3: Production database
 
@@ -363,25 +371,26 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 | 7 | Migration versions equal the README manifest; habit_config mode off | | | |
 | 8 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
 | 9 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
-| 10 | Auth settings: google true, email true | | | |
-| 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
-| 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
-| 13 | T7: Google sign-in, desktop | | | n/a: proven on production at T8 |
-| 14 | T7: Google sign-in, iPhone | | | n/a: proven on production at T8 |
-| 15 | T7: Google sign-in, Android | | | n/a: proven on production at T8 |
-| 16 | T7: email-code sign-in, desktop (automated) | | | |
-| 17 | T7: email-code sign-in, phone emulation, iPhone 13 and Pixel 7 (automated; in-app browsers covered by T1 on staging) | | | |
-| 18 | T7: save a result and see it on the profile | | | |
-| 19 | T7: weight log, add, edit, delete | | | |
-| 20 | T7: photos upload and compare; measurements | | | |
-| 21 | T7: habits tick and Undo | | | |
-| 22 | T7: export | | | |
-| 23 | T7: delete account; Storage has no folder for that user | | | |
-| 24 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
-| 25 | tools/rls-probe.mjs all PASS, cleaned up | | | |
+| 10 | Auth settings: google true, email true | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 13 | T7: Google sign-in, desktop | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 14 | T7: Google sign-in, iPhone | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 15 | T7: Google sign-in, Android | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 16 | T7: email-code sign-in, desktop (automated) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 17 | T7: email-code sign-in, phone emulation, iPhone 13 and Pixel 7 (automated; in-app browsers covered by T1 on staging) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 18 | T7: save a result and see it on the profile | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 19 | T7: weight log, add, edit, delete | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 20 | T7: photos upload and compare; measurements | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 21 | T7: habits tick and Undo | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 22 | T7: export | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 23 | T7: delete account; Storage has no folder for that user | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 24 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 25 | tools/rls-probe.mjs all PASS, cleaned up | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| AC | Access check (rehearsal_access_check.sql): anon denied; own rows only; habit_config off, push off; rolled back | | | |
 | 26 | verify_production.sql every row ok | | | |
-| 27 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
-| 28 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
+| 27 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | n/a: cut 2026-12-22 (needs the Preview); habit_config push off is in AC, and the live check runs at L12 |
+| 28 | Project bodymath-rehearsal deleted (no Preview variables were added) | | | |
 
 ## Production check log
 
