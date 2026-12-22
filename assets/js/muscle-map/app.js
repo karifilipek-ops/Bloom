@@ -5,7 +5,7 @@
   var root = document.getElementById("mm");
   if (!root) return;
   if (!window.BM_LEARN_ON) {                         // live site before launch: nothing to play (layout.js LEARN_LIVE)
-    root.innerHTML = '<div class="mm-card mm-center"><p>Muscle Map isn&rsquo;t available yet.</p><p><a class="btn" href="/">See the calculators &#9656;</a></p></div>';
+    root.innerHTML = '<div class="mm-card mm-center"><p>Muscle Map isn&rsquo;t available yet.</p><p><a class="btn" href="/">See the calculators &gt;</a></p></div>';
     return;
   }
   var E = window.MM_ENGINE, REG = window.MM_REGIONS, store = window.MM_STORE.create();

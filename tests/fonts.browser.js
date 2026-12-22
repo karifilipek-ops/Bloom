@@ -26,11 +26,10 @@ const LEGACY_OK = [".bm-google"];
 // family is approved when it starts with an approved name
 const approved = (f) => APPROVED.some((a) => f.toLowerCase().startsWith(a.toLowerCase()));
 const legacy = (f) => LEGACY.some((a) => f.toLowerCase().startsWith(a.toLowerCase()));
-// Known glyph gaps (DESIGN.md's pixel fonts have no glyph for these characters, so the browser draws only that
-// character from a system font). Listed by character so nothing else can hide behind them: a system-font entry passes
-// only when the element's text holds at least that many of these characters. Tracked as a follow-up (replace them
-// with pixel marks); remove a character from this list once it no longer appears on these pages.
-const GLYPH_GAPS = ["\u25B8", "\u2248"];   // ▸ (&#9656;) and ≈ (&asymp;)
+// Known glyph gaps: characters DESIGN.md's pixel fonts have no glyph for, which the browser draws from a system font.
+// Empty: the last two (▸ and ≈) were replaced with ">" and "~" on 2026-12-22, so any system-font glyph now fails.
+// Don't add to this list; swap the character for one the pixel fonts draw.
+const GLYPH_GAPS = [];
 const gapCount = (text) => [...text].filter((ch) => GLYPH_GAPS.includes(ch)).length;
 
 // every element that directly holds visible text gets data-fc=<n>; its text and a short selector come back

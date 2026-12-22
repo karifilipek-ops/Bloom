@@ -718,12 +718,12 @@
     if (GOAL_CARD) {
       var g = goalNow(), gh = null;
       if (st === "saved") gh = '<div class="bm-save-k">Saved &#10003;</div><p>Your calorie goal:</p>' + goalBlock(g) +
-        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
+        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &gt;</a></div>';
       else if (st === "changed") gh = '<div class="bm-save-k">Your goal changed</div>' + goalBlock(g) +
         '<p>Your profile still has the calorie goal you saved before.</p>' +
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="update">Update my calorie goal</button></div>';
       else if (st === "idle") gh = '<div class="bm-save-k">Save as your calorie goal?</div>' + goalBlock(g) +
-        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &gt;</button></div>';
       if (gh) { card.innerHTML = gh; return; }
     }
     else if (st === "saving" && failed[cid]) st = card.dataset.state = "error";
@@ -732,14 +732,14 @@
     if (bq === "consent") {                              // held back for consent: Save asks again
       card.dataset.state = bq;
       card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + CONSENT_NOTE + '</p>' +
-        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &gt;</button></div>';
       return;
     }
     if (bq) { card.dataset.state = bq; card.innerHTML = '<div class="bm-save-k">Kept on this device</div><p>' + esc(SAVE_COPY[bq]) + "</p>"; return; }
     if (st === "limit" || st === "consent") st = card.dataset.state = done[cid] ? "saved" : "saving";
     if (st === "saved") {
       html = '<div class="bm-save-k">Saved &#10003;</div><p>This result is in your profile.</p>' +
-        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &#9656;</a></div>';
+        '<div class="bm-save-row"><a class="btn bm-btn" href="/profile/">View your profile &gt;</a></div>';
     } else if (st === "saving") {
       html = '<div class="bm-save-k">Saving&hellip;</div><p>One second.</p>';
     } else if (st === "local") {
@@ -752,7 +752,7 @@
         '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Try again</button></div>';
     } else {
       html = '<div class="bm-save-k">Save this to your profile</div><p>Keep this result so you can come back to it later.</p>' +
-        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &#9656;</button></div>';
+        '<div class="bm-save-row"><button type="button" class="btn bm-btn" data-act="save">Save &gt;</button></div>';
     }
     card.innerHTML = html;
     var host = card.querySelector(".bm-si-host");
