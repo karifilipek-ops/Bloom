@@ -1564,7 +1564,7 @@
       if (opt) { if (S.form.template === opt.template) { S.form.template = base.template; S.form.name = base.name; } else { S.form.template = opt.template; S.form.name = opt.name; } saveDraft(); render(); }
       return;
     }
-    if (b.dataset.quest) { S.progressHabit = b.dataset.quest; var qh = habitById(b.dataset.quest); S.progressRange = qh && qh.cadence === "weekly" ? 84 : 28; render(); var qs = root.querySelector("#hb-quest"); if (qs && qs.scrollIntoView && !b.classList.contains("mb-pcpick")) qs.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    if (b.dataset.quest) { S.progressHabit = b.dataset.quest; var qh = habitById(b.dataset.quest); S.progressRange = qh && qh.cadence === "weekly" ? 84 : 28; render(); var qs = root.querySelector("#hb-quest"); if (qs && qs.scrollIntoView) qs.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (b.dataset.daybit) { var key = b.dataset.for === "Reminder days" ? "reminder_days" : "days"; S.form[key] ^= +b.dataset.daybit; saveDraft(); render(); return; }
     if (b.dataset.icon) { S.form.icon = b.dataset.icon; saveDraft(); render(); return; }
     if (b.dataset.color) { S.form.color = b.dataset.color; saveDraft(); render(); return; }

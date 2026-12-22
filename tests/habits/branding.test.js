@@ -120,6 +120,7 @@ const chips = idx.match(/<span class="hb-test"[^>]*>[^<]*<\/span>/g) || [];
 ok(chips.length === 1 && /\sdata-staging-only(\s|>)/.test(chips[0]) && /\shidden(\s|>)/.test(chips[0]), "habits/index.html: the Test chip starts hidden and is marked staging-only: " + chips.join(" "));
 const app = read("assets/js/habits/app.js");
 ok(/chip\.hidden = !\(window\.BMAuth && window\.BMAuth\.staging\)/.test(app), "app.js shows the Test chip only when BMAuth.staging");
+ok(/var chip = window\.BMAuth && window\.BMAuth\.staging \? '<span class="hb-test hb-titlechip">Test<\/span>' : "";/.test(app), "app.js: the Test marker after the Habits title (H9) is drawn only when BMAuth.staging");
 const mem = read("assets/js/members.js");
 ok(/<span class="mb-testchip" hidden>Test<\/span>/.test(mem) && /chip\.hidden = !\(A && A\.staging\)/.test(mem), "members.js: the shared header's Test chip starts hidden and shell() shows it only when A.staging");
 ok(/<span class="hb-test">Demo<\/span>/.test(read("habits/demo/index.html")), "the demo page keeps its Demo label");

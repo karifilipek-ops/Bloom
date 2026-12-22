@@ -527,7 +527,7 @@ const PM_SPY = () => {
     const hasForm = (p) => p.evaluate(() => !!document.querySelector("#habits input[type=email], #habits [data-act=google], #habits form"));
 
     let m = await live({ mode: "everyone" });
-    const shown = await m.page.evaluate(() => ({ title: document.title, body: document.body.innerText, chip: [...document.querySelectorAll(".mb-testchip, .hb-test")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0),
+    const shown = await m.page.evaluate(() => ({ title: document.title, body: document.body.innerText, chip: [...document.querySelectorAll(".mb-testchip, .hb-test, .hb-titlechip")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0),
       host: location.hostname, env: window.BM_HABITS_ENV, staging: window.BMAuth && window.BMAuth.staging }));
     ok(shown.host === "www.bodymath.io" && shown.env && shown.env.live === true && shown.staging === false && !!(await m.page.$(".hb-daypanel")) && /Habits/.test(m.tabs),
       "live (env {enabled, live}), mode everyone: a member sees Today and the Habits tab (tabs " + m.tabs + ")");
@@ -1653,6 +1653,54 @@ const PM_SPY = () => {
     ok(await p.waitForSelector("#hb-try-again", { timeout: 10000 }).then(() => true, () => false), "offline, the installed worker still answers with the offline page");
     await m.ctx.setOffline(false);
     noErrors(m, "a shell file missing");
+    await m.ctx.close();
+  }
+
+  console.log("21. Layout (H9): Tony's Pixel aura in the members shell, with the classic layout's checks folded in");
+  // the classic suite's section 7 (no sideways scroll, targets, no tiny text, keyboard, labels, focus, reduced motion),
+  // now on what members see, at the house's 48 px rather than 44; and the order of the screen itself
+  for (const [name, width, height] of [["360", 360, 760], ["390", 390, 844], ["640 (1280 at 200% zoom)", 640, 450], ["1280", 1280, 900]]) {
+    const m = await open(b, { sample: false, width, height, weekly: true }); const p = m.page; const bad = [];
+    for (const v of ["", "?view=progress", "?view=new"]) {
+      await p.goto(m.BASE + "/habits/" + v); await p.waitForSelector(v === "?view=new" ? ".mb-tpl" : v ? ".hb-counters" : ".hb-daypanel", { timeout: 15000 }); await sleep(400);
+      const r = await p.evaluate(() => {
+        const over = document.documentElement.scrollWidth > innerWidth + 1;
+        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && !e.disabled && b.height < 47.5 && !e.matches(".hb-row .hb-name, .hb-card h3 > button"); }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().height));
+        const tiny = [...document.querySelectorAll("#habits *")].filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map((e) => e.className);
+        return { over, small, tiny };
+      });
+      if (r.over) bad.push((v || "Today") + " overflows");
+      if (r.small.length) bad.push((v || "Today") + " small targets " + r.small.slice(0, 4).join(","));
+      if (r.tiny.length) bad.push((v || "Today") + " tiny text " + r.tiny.slice(0, 3).join(","));
+    }
+    ok(!bad.length, name + " px: no sideways scroll, targets 48 px tall, no tiny text" + (bad.length ? " (" + bad.join("; ") + ")" : ""));
+    // the screen's order: the members header, the title row (Habits, + ADD), Today | Progress, then the aura panel with
+    // Tiny, the level and XP, Daily XP, the done bar, the week strip and Earlier/Later, then the lists
+    await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
+    const order = await p.evaluate(() => {
+      const y = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top : null; };
+      const parts = [".mb-header .brand-mark", ".mb-hbtop .mb-title", ".mb-hbseg", ".hb-daypanel .hb-ministage", ".hb-daypanel .hb-xp", ".hb-daypanel .hb-dxp", ".hb-daypanel .hb-count", ".hb-daypanel .hb-week", ".hb-daypanel .hb-weeknav", "#hb-main .hb-list"];
+      const ys = parts.map(y); return { ys, inOrder: ys.every((v, i) => v != null && (i === 0 || v >= ys[i - 1] - 1)), weekly: !!document.querySelector(".hb-weekly-main .hb-card [data-act=session]") && getComputedStyle(document.querySelector(".hb-weekly-main")).display !== "none",
+        classicBits: !!document.querySelector(".hb-tabs:not([hidden])") && getComputedStyle(document.querySelector(".hb-tabs")).display !== "none" };
+    });
+    ok(order.inOrder && order.weekly && !order.classicBits, name + " px: header, title row, Today | Progress, then the panel (Tiny, XP, Daily XP, count, week strip, Earlier/Later) and the lists; weekly goals inline; no classic tab bar " + JSON.stringify(order.ys.map(Math.round)));
+    noErrors(m, name + " px layout");
+    await m.ctx.close();
+  }
+  {
+    const m = await open(b, { sample: false, width: 1280, height: 900 }); const p = m.page;
+    await p.focus(".hb-row:has-text('Take creatine') .hb-check");
+    await p.keyboard.press("Space"); await settle(m, 300);
+    ok(/1 \/ 4 done/.test(await p.textContent(".hb-daypanel .hb-count")) && await p.evaluate(() => document.activeElement.classList.contains("hb-check") && document.activeElement.dataset.h === "h1"), "keyboard: Space checks it off, focus stays on that habit's check");
+    ok(await p.$$eval(".hb-check, .hb-plus", (bs) => bs.every((x) => (x.getAttribute("aria-label") || "").length > 5)), "completion controls have descriptive labels");
+    ok(await p.evaluate(() => { const el = document.querySelector(".hb-plus"); el.focus(); return getComputedStyle(el).outlineStyle !== "none"; }), "visible focus");
+    ok(await p.evaluate(() => [...document.querySelectorAll(".hb-daypanel .hb-day")].every((d) => /^\d+ /.test(d.textContent.replace(/^\D+/, "")) && !d.hasAttribute("aria-label"))), "the week strip's days are named by the number they show first (label in name)");
+    noErrors(m, "keyboard");
+    await m.ctx.close();
+  }
+  {
+    const m = await open(b, { sample: false, width: 390, reduced: true }); const p = m.page;
+    ok(await p.evaluate(() => document.getAnimations().length === 0), "reduced motion: nothing animates on Today");
     await m.ctx.close();
   }
 

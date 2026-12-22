@@ -49,8 +49,11 @@ body.habits .bm-acct { position: fixed; top: max(11px, calc(env(safe-area-inset-
 body.habits .bm-acct-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hb-edge); font-size: 22px; color: var(--hb-primary); background: var(--hb-sel); border-color: var(--hb-edge); box-shadow: none; }
 body.habits .bm-acct:not(.in) .bm-acct-btn { font-size: 20px; letter-spacing: .06em; text-transform: uppercase; background: var(--hb-raised); }
 
-.hb-offline { position: sticky; top: 60px; z-index: 39; background: #FFF3D6; color: #5B4300; padding: 10px 16px; font-size: 18px; text-align: center; }
-.hb-offline button { margin-left: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #C8A54A; background: transparent; }
+/* H8/H9: the offline line takes its own place in the flow above the page: it pushes the content down and never covers
+   the title or + ADD (classic and members). It was sticky with top: 60px, but body.habits .hb-offline is
+   position: relative (for the sky layer), so the 60 px became an offset that drew it over the first content. */
+.hb-offline { background: #FFF3D6; color: #5B4300; padding: 8px 16px; font-size: 18px; text-align: center; }
+.hb-offline button { margin-left: 8px; min-height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid #C8A54A; background: transparent; }
 
 /* ---------- page grid ---------- */
 .hb { width: 100%; max-width: 600px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)); }

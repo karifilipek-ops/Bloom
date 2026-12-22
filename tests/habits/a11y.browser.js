@@ -493,14 +493,93 @@ const VIEWS = [
     await m.ctx.close();
   }
 
+  // H9 (Tony's iPhone test on the test site): the header row, the Test marker, the space under the list, the offline
+  // line, and every glyph in DESIGN.md's type. Geometry from getBoundingClientRect; the lip (box-shadow) isn't in a box.
+  console.log("5. H9 iPhone: the header row, the Test marker and the space under the list at 360, 390 and 1280");
+  const box = (p, sel) => p.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length && getComputedStyle(x).visibility !== "hidden");
+    if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; }, sel);
+  const hits = (a, c, pad) => !!(a && c) && a.x < c.r + (pad || 0) && c.x < a.r + (pad || 0) && a.y < c.b + (pad || 0) && c.y < a.b + (pad || 0);
+  const r0 = (o) => o && JSON.stringify(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v)])));
+  // what is under the list once the page is scrolled to its end: the free band between the last thing #habits shows
+  // and the tab bar (or the window's bottom). Fixed layers (toasts, the Undo bar) aren't content and are left out.
+  const tail = (p) => p.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    const main = document.querySelector("#habits .hb-main"); let bottom = 0;
+    for (const e of main.querySelectorAll("*")) { if (!e.getClientRects().length || e.closest(".hb-toast, .mb-hbundo")) continue; bottom = Math.max(bottom, e.getBoundingClientRect().bottom); }
+    const tabs = document.querySelector(".mb-tabs"), tt = tabs && tabs.getClientRects().length ? tabs.getBoundingClientRect().top : innerHeight;
+    const r = { scrolls: document.documentElement.scrollHeight > innerHeight + 1, gap: tt - bottom };
+    window.scrollTo(0, 0); return r;
+  });
+  const EMPTY = () => { const s = SEEDS.notToday(); s.habits = []; s.habit_revisions = []; s.habit_entries = []; s.habit_week_pauses = []; return s; };
+  for (const w of WIDTHS) for (const empty of [false, true]) {
+    const tag = w + (empty ? " (no habits yet)" : "");
+    const m = await open(b, Object.assign({ width: w, dpr: 1 }, empty ? { seed: EMPTY, wait: ".mb-hbtop" } : {})); const p = m.page; await sleep(300);
+    const t = await box(p, ".mb-hbtop .mb-title"), add = await box(p, ".mb-hbtop .mb-addbtn"), rowb = await box(p, ".mb-hbtop"), seg = await box(p, ".mb-hbseg");
+    const head = await box(p, ".hb-titlegrp") || t;
+    ok(t && add && !hits(head, add) && add.x - head.r >= 16, tag + ": the title (with its marker) and + ADD don't overlap and are 16 px apart at least (title " + r0(head) + ", ADD " + r0(add) + ")");
+    ok(add && add.w >= 48 && add.h >= 48, tag + ": + ADD is at least 48 x 48 (" + (add && Math.round(add.w) + " x " + Math.round(add.h)) + ")");
+    ok(rowb && add && rowb.h >= add.h + 16, tag + ": the header row is the ADD's height plus 8 px above and below at least (" + (rowb && Math.round(rowb.h)) + " px)");
+    ok(seg && add && seg.y - add.b >= 16, tag + ": 16 px at least from + ADD (its 4 px lip included) to Today | Progress (" + (seg && add && Math.round(seg.y - add.b)) + " px)");
+    // the Test marker (this harness is the test site, so it shows): wherever it is drawn, never on the wordmark
+    const markers = await p.evaluate(() => [...document.querySelectorAll(".mb-testchip, .hb-test")].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden").map((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; }));
+    const brand = await box(p, ".site-header .brand-mark");
+    ok(markers.length === 1 && brand && !hits(markers[0], brand, 8) && !hits(markers[0], add),
+      tag + ": one Test marker, 8 px clear of the wordmark at least and off + ADD (marker " + r0(markers[0]) + ", wordmark " + r0(brand) + ")");
+    // no dead band under the list: the page ends 36 px above the tab bar (members.css keeps 12 px, Habits one 24 px
+    // step: DESIGN.md's 36 px section gap). The bound, 48 px, is that plus 12 px for a last element's own margin
+    // (before H9 the classic layout's 104 px padding, and 40 px more under the main column on wide screens, left 116).
+    // A page shorter than the window doesn't scroll at all: the empty state stays its own size (no stretched box).
+    const tl = await tail(p);
+    if (tl.scrolls) ok(tl.gap >= 0 && tl.gap <= 48, tag + ": scrolled to the end, " + Math.round(tl.gap) + " px between the last thing on the page and the tab bar (0 to 48)");
+    else ok(true, tag + ": the page fits the window (nothing to scroll, no dead band to reach)");
+    if (empty) {
+      const e = await p.evaluate(() => { const x = document.querySelector("#habits .hb-empty"); const cs = getComputedStyle(x); let inner = 0; for (const c of x.children) inner += c.getBoundingClientRect().height + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom);
+        return { h: x.getBoundingClientRect().height, fit: inner + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) }; });
+      ok(Math.abs(e.h - e.fit) <= 2, tag + ": the empty state is sized to its content (" + Math.round(e.h) + " px for " + Math.round(e.fit) + " px of content)");
+    }
+    ok(!m.errors.length, tag + ": no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+  { // the iPhone case: a top safe-area inset (as in the installed app under the status bar) moves the wordmark down
+    const m = await member(b, { tester: true, reduced: true, width: 390, dpr: 1, seed: seedFor(utcDay(Date.now())) });
+    const cdp = await m.ctx.newCDPSession(m.page); await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 47, bottom: 34 } });
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(600);
+    const markers = await m.page.evaluate(() => [...document.querySelectorAll(".mb-testchip, .hb-test")].filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; }));
+    const brand = await box(m.page, ".site-header .brand-mark"), add = await box(m.page, ".mb-hbtop .mb-addbtn");
+    ok(brand && brand.y >= 47 && markers.length === 1 && !hits(markers[0], brand, 8) && !hits(markers[0], add),
+      "390 with a 47 px top inset (iPhone): the Test marker stays 8 px clear of the wordmark (marker " + r0(markers[0]) + ", wordmark " + r0(brand) + ")");
+    await m.ctx.close();
+  }
+
+  console.log("6. H9 offline: the offline line takes its own space above the page and never covers the title or + ADD");
+  for (const w of WIDTHS) {
+    const m = await open(b, { width: w, dpr: 1 }); const p = m.page;
+    const t0 = await box(p, ".mb-hbtop .mb-title"), a0 = await box(p, ".mb-hbtop .mb-addbtn");
+    await m.ctx.setOffline(true);
+    await p.waitForSelector(".hb-offline:not([hidden])", { timeout: 5000 }).catch(() => {}); await sleep(300);
+    const bar = await box(p, ".hb-offline"), t = await box(p, ".mb-hbtop .mb-title"), add = await box(p, ".mb-hbtop .mb-addbtn");
+    ok(!!bar, w + " offline: the line shows (" + r0(bar) + ")");
+    ok(bar && t && add && !hits(bar, t) && !hits(bar, add), w + " offline: it doesn't cover the title or + ADD (line " + r0(bar) + ", title " + r0(t) + ", ADD " + r0(add) + ")");
+    const atAdd = (p) => p.evaluate(() => { const a = document.querySelector(".mb-hbtop .mb-addbtn"), r = a.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && (e === a || a.contains(e)); });
+    ok(await atAdd(p), w + " offline: + ADD is what a tap at its centre reaches (elementFromPoint)");
+    const retry = await box(p, ".hb-offline [data-act=retry-online]");
+    ok(retry && retry.h >= 48 && retry.w >= 48, w + " offline: Retry is 48 x 48 at least (" + (retry && Math.round(retry.w) + " x " + Math.round(retry.h)) + ")");
+    await m.ctx.setOffline(false);
+    await p.waitForSelector(".hb-offline", { state: "hidden", timeout: 5000 }).catch(() => {}); await sleep(300);
+    const gone = await p.evaluate(() => document.querySelector(".hb-offline").hidden), t1 = await box(p, ".mb-hbtop .mb-title"), a1 = await box(p, ".mb-hbtop .mb-addbtn");
+    ok(gone && t1 && a1 && Math.abs(t1.y - t0.y) <= 1 && Math.abs(a1.y - a0.y) <= 1 && !hits(t1, a1) && await atAdd(p),
+      w + " back online: the line goes and the title and + ADD are back where they were (title y " + Math.round(t0.y) + " -> " + (t1 && Math.round(t1.y)) + "), ADD reachable");
+    ok(!m.errors.length, w + " offline: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+
   console.log("7. H9 fonts: every glyph on the Habits screens is VT323 (DESIGN.md), in the installed app and in a tab");
   // CDP CSS.getPlatformFontsForNode on the element holding each visible text node, header included. The approved
   // families as the platform names them: VT323 and its Bodymath cut (fonts.css), and Jersey 10. Letters, digits and
   // punctuation (the curly apostrophe too) are all in VT323, so another family on them means a control fell off the
-  // page's type (Tony's rule: no system sans, no Poppins). The one allowance: Progress's day cells draw ✓ (U+2713)
-  // and ○ (U+25CB), which VT323 has no glyph for, so the browser takes them from a system font. Allowed only on an
-  // element whose whole text is those symbols; drawing them as pixel marks instead is a visual change (Tony's call).
-  const APPROVED = /^(VT323|VT323 Bodymath|Jersey 10)$/, NO_GLYPH = /^[\u2713\u25cb\s]+$/;
+  // page's type (Tony's rule: no system sans, no Poppins). No allowances: Progress's done and pending day cells, the
+  // marks VT323 has no glyph for (✓, ○), are drawn as line icons (H9), so every text glyph on Progress is checked too.
+  const APPROVED = /^(VT323|VT323 Bodymath|Jersey 10)$/;
   const STANDALONE = () => { const mq = window.matchMedia.bind(window); window.matchMedia = (q) => /display-mode:\s*standalone/.test(q)
     ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } } : mq(q); };
   async function fontsOn(p) {
@@ -519,11 +598,13 @@ const VIEWS = [
     const tag = (standalone ? "installed app (display-mode standalone)" : "browser tab") + ", " + (signedIn ? "signed in: " + (view ? "Progress" : "Today") : "signed out: the sign-in gate") + ", 390";
     const m = await member(b, { tester: true, reduced: true, width: 390, dpr: 1, signedIn, seed: seedFor(utcDay(Date.now())) });
     if (standalone) await m.page.addInitScript(STANDALONE);
-    await m.page.goto(m.BASE + "/habits/" + (view ? "?view=" + view : "")); await m.page.waitForSelector(view ? ".mb-pcard" : signedIn ? ".mb-hbday" : "#habits .hb-gate", { timeout: 15000 }); await sleep(800);
+    await m.page.goto(m.BASE + "/habits/" + (view ? "?view=" + view : "")); await m.page.waitForSelector(view ? "#hb-quest .hb-grid" : signedIn ? ".hb-daypanel" : "#habits .hb-gate", { timeout: 15000 }); await sleep(800);
     const isSa = await m.page.evaluate(() => matchMedia("(display-mode: standalone)").matches);
-    const res = await fontsOn(m.page), off = res.filter((x) => !x.fams.length || (x.fams.some((f) => !APPROVED.test(f)) && !NO_GLYPH.test(x.text)));
+    const res = await fontsOn(m.page), off = res.filter((x) => !x.fams.length || x.fams.some((f) => !APPROVED.test(f)));
     const acct = res.find((x) => /bm-acct-btn/.test(x.what));
-    ok(isSa === standalone && res.length >= (signedIn ? 20 : 8) && !off.length, tag + ": " + res.length + " text elements, all VT323" + (res.some((x) => NO_GLYPH.test(x.text) && x.fams.some((f) => !APPROVED.test(f))) ? " but the ✓ / ○ symbols VT323 has no glyph for" : "") + (off.length ? "; NOT: " + off.map((x) => x.what + " -> " + x.fams.join("+")).join(" | ") : ""));
+    ok(isSa === standalone && res.length >= (signedIn ? 20 : 8) && !off.length, tag + ": " + res.length + " text elements, all VT323" + (off.length ? "; NOT: " + off.map((x) => x.what + " -> " + x.fams.join("+")).join(" | ") : ""));
+    if (view) { const g = await m.page.evaluate(() => ({ svg: document.querySelectorAll("#hb-quest .hb-cell svg").length, glyph: [...document.querySelectorAll(".hb-cell")].filter((c) => /[\u2713\u25cb]/.test(c.textContent)).length }));
+      ok(g.svg > 0 && g.glyph === 0, tag + ": the day cells' done and pending marks are drawn icons, no ✓ / ○ text left (" + JSON.stringify(g) + ")"); }
     if (!signedIn) ok(!!acct && acct.fams.every((f) => APPROVED.test(f)), tag + ": the header's sign-in button is VT323 (" + (acct ? acct.fams.join("+") : "not found") + ")");
     await m.ctx.close();
   }

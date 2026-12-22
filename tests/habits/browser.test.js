@@ -37,8 +37,8 @@ async function open(b, o = {}) {
   return { ctx, p, errors, reqs };
 }
 const text = (p, s) => p.textContent(s).then((t) => (t || "").replace(/\s+/g, " ").trim()).catch(() => "");
-// the count on Today: "1 / 5 done" (public and demo layout) or "1 of 5 done" (member testers, mockup 30)
-const count = async (p) => (await text(p, (await p.$(".mb-hbcount")) ? ".mb-hbcount" : ".hb-count")).replace(/ of /, " / ");
+// the count on Today: "1 / 5 done" (the same Pixel aura panel for the demo, classic and member layouts)
+const count = async (p) => (await text(p, ".hb-count")).replace(/ of /, " / ");
 async function waitIdle(p) { await p.waitForFunction(() => !document.querySelector(".hb-busy"), null, { timeout: 5000 }).catch(() => {}); await sleep(80); }
 const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
 
@@ -90,8 +90,8 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
   { const { ctx, p, errors } = await open(b);
     ok(/1 \/ 5 done/.test(await count(p)), "1 of 5 daily done; the weekly goal isn't in that count");
     const wk = await p.evaluate(() => { const S = window.__habits.state(), L = window.HabitLogic, h = S.habits.find((x) => x.cadence === "weekly"); const w = L.weekStatus(h, S.revs, S.ix, S.pauses, L.weekStart(S.today), S.today); return w.sessions + " of " + w.target; });
-    ok((await p.$(".mb-hbweek")) ? (await text(p, ".mb-hbweek")).includes(wk + " days logged") : (await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
-    ok(/Reminders on/.test(await text(p, (await p.$(".mb-hbrem")) ? ".mb-hbrem" : ".hb-sum")), "Reminders on chip only once the device is connected");
+    ok((await text(p, ".hb-weekly-main")).includes(wk + " sessions"), "weekly goal shown separately: " + wk + " sessions");
+    ok(/Reminders on/.test(await text(p, ".hb-sum")), "Reminders on chip only once the device is connected");
     const cr = rowOf(p, "Take creatine");
     await cr.locator(".hb-check").click(); await waitIdle(p);
     ok(/2 \/ 5 done/.test(await count(p)) && await rowOf(p, "Take creatine").locator(".hb-check").getAttribute("aria-pressed") === "true", "check button: done (2 of 5)");
@@ -110,7 +110,7 @@ const rowOf = (p, name) => p.locator(".hb-row", { hasText: name }).first();
     const tomorrow = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, 1); });
     const wd = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.isoDow(S.today); });
     if (wd < 7) {
-      await p.click(`:is(.hb-day, .mb-hbnav button)[data-d="${tomorrow}"]`); await sleep(200);
+      await p.click(`.hb-day[data-d="${tomorrow}"]`); await sleep(200);
       ok(/You can check these off on the day/.test(await text(p, "#habits")) && await p.$$eval(".hb-row .hb-check, .hb-row .hb-plus", (bs) => bs.every((x) => x.disabled)), "future day: plans shown, can't complete early");
     } else ok(true, "future day (skipped: today is Sunday)");
     const yday = await p.evaluate(() => { const S = window.__habits.state(); return window.HabitLogic.addDays(S.today, -1); });

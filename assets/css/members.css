@@ -671,8 +671,8 @@ html body dialog.mb-sheet .mb-step input { min-height: 48px; }
    The classic .hb-game Today and Progress, under the members header and tabs. Spacing from DESIGN.md's phone scale
    (8 / 16 / 24). No new colours: the panel, rows and strip keep habits.css's own. */
 /* the title row: the title (and the TEST marker, test site only) on the left, + ADD at least 48 x 48 on the right */
-body.hb-member .mb-hbtop { gap: 16px; margin-top: 8px; }
-body.hb-member .mb-hbtop .mb-title { margin: 8px 0; }
+body.hb-member .mb-hbtop { gap: 16px; min-height: 64px; margin: 8px 0 0; }   /* the 48 px + ADD and its lip, 8 px above and below */
+body.hb-member .mb-hbtop .mb-title { margin: 0; }
 .hb-titlegrp { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .hb-titlegrp .mb-title { min-width: 0; }
 .hb-titlechip { flex: none; white-space: nowrap; }
@@ -687,17 +687,22 @@ body.hb-member .hb-daypanel, body.hb-member .hb-pgame { margin-top: 0; }
 body.hb-member .hb-game .hb-week { margin-left: -14px; margin-right: -14px; gap: 0; padding-left: 0; padding-right: 0; }
 body.hb-member .hb-game .hb-day { min-height: 62px; }
 body.hb-member .hb-game .hb-day:disabled { opacity: .45; }
+/* the chosen day: white on the primary's own darker lip (6.0:1; the weekday letter is small text, and on the
+   primary itself it measured 4.31:1), with the lavender edge that marks it on the dark panel */
+body.hb-member .hb-game .hb-day[aria-current="date"] { background: var(--hb-primary-lip); color: #fff; border-color: #bcb2f6; }
+body.hb-member .hb-game .hb-day[aria-current="date"] small { color: #fff; }
 body.hb-member .hb-game .hb-weeknav .hb-link { min-height: 48px; display: inline-flex; align-items: center; gap: 4px; }
 .hb-older { margin: 8px 4px 0; }
 /* no dead area under the list: the body already keeps the tab bar's height clear, so the page adds one small step */
 body.hb-member .hb { padding-bottom: 16px; }
+body.hb-member:has(.mb-hbundo) .hb { padding-bottom: calc(16px + 76px); }   /* room to scroll the last row clear of the Undo bar */
 body.hb-member .hb-tagline { margin-top: 24px; }
-/* the offline line takes its own place in the page, above the title row, never over the controls */
-body.hb-member .hb-offline { position: relative; top: auto; box-sizing: border-box; max-width: 568px; margin: 8px auto 0; width: calc(100% - 32px); border-radius: 12px; border: 1px solid var(--hb-edge); }
+/* the offline line (in the flow, habits.css): in the members shell a card with the page's 16 px gutters */
+body.hb-member .hb-offline { box-sizing: border-box; max-width: 568px; margin: 8px auto 0; width: calc(100% - 32px); border-radius: 12px; border: 1px solid var(--hb-edge); }
 /* wide screens: one column, so the weekly goals stay in the list (the classic aside isn't drawn for members) */
 @media (min-width: 960px) {
   body.hb-member .hb-weekly-main { display: block; }
-  body.hb-member .hb-main { padding: 8px 0 40px; }
+  body.hb-member .hb-main { padding: 8px 0 0; }
   body.hb-member .hb { padding-bottom: 16px; }
 }
 /* a small phone (360 px and below): the day panel steps out to 8 px gutters so each of the week strip's seven days
@@ -705,4 +710,3 @@ body.hb-member .hb-offline { position: relative; top: auto; box-sizing: border-b
 @media (max-width: 360px) {
   body.hb-member .hb-daypanel { margin-left: -8px; margin-right: -8px; }
 }
-body.hb-member .hb-offline button { min-height: 48px; }   /* Retry: a 48 px target */
