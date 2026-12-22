@@ -601,6 +601,46 @@
       {
         "suite": "body",
         "name": "after a reload both show the same photo"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the sheet closes by itself, no Done to tap"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: Progress photos shows the saved dates with the newest (today) selected"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the newest saved photo (today's front) is the one on the page"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: the sheet stays open with the failed photo and the saved one"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: its Retry (and Save) are there to finish it"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "one failed: no 'Photos saved.' toast"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "Retry saves the last one: now everything saved, the sheet closes"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': upload of 2, after Retry"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': 3 photos"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': Add side photo"
       }
     ],
     "F2.6": [
@@ -837,6 +877,14 @@
       {
         "suite": "body",
         "name": "after saving over an existing photo with Replace ticked, no Replace box is left in the list"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': Replace ticked"
+      },
+      {
+        "suite": "body",
+        "name": "all saved, the sheet closes by itself with 'Photos saved.': the menu's Replace"
       }
     ],
     "F2.14": [
@@ -4595,6 +4643,14 @@
       {
         "suite": "photos-measure",
         "name": "focus: once loaded (nothing moved meanwhile), focus is on the first field"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: focus goes to the photo's menu button on the page, never BODY"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "first photo on an empty page: the sheet closes onto the photo, focus on its menu button"
       }
     ],
     "F11.4": [
@@ -4629,6 +4685,10 @@
       {
         "suite": "photos-viewer",
         "name": "live: the upload sheet's question is announced from its message alone (role=alert on the <p>, not the box with its buttons)"
+      },
+      {
+        "suite": "photos-upload",
+        "name": "all saved: the toast says 'Photos saved.' (the camera's copy), announced as a status"
       }
     ],
     "F11.5": [

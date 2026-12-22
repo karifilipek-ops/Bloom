@@ -1,7 +1,10 @@
-// Progress photos: the upload sheet's date default.
+// Progress photos: the upload sheet's date default and what Save does when it's done.
 //   1. Every picked photo gets a date as it's opened, whatever order or timing the photos finish in: the date in its
 //      EXIF, else today (no EXIF, a HEIC-typed file, EXIF with a zero date, an EXIF block that can't be read).
 //      Tony's iPhone case: 3 photos at once, the last one finishing last, and no date on it.
+//   2. Save: when every photo saved, the sheet closes on the page with the saved photos (the newest date selected),
+//      the 'Photos saved.' toast (the camera's copy), and focus on the photo's menu button. When something is left
+//      (a failed photo), the sheet stays open with it and its Retry.
 //   BASE=http://localhost:8765 node tests/photos-upload.browser.js
 const { chromium } = require("playwright");
 const H = require("./photos-harness.js");
@@ -94,6 +97,59 @@ async function settled(p) {
     ok(d[2] === "2025-06-01" && labels[2] === "Date taken (from the photo)", "a valid EXIF date still wins over today (" + d[2] + ")");
     ok(!(await p.$eval('dialog.pp-sheet [data-act="up-save"]', (x) => x.disabled)), "zero, unreadable and valid EXIF: Save is enabled without typing");
     ok(!errors.length, "EXIF edge cases: no page errors" + list(errors));
+    await ctx.close(); }
+
+  console.log("2. Save: closes when every photo saved; stays open when something is left");
+  { const { ctx, p, db, errors } = await H.open(b, { path: "/progress-photos/", sessions: [[H.D60, "s0"]], photos: [["s0", "front", "fig0.jpg"]] });
+    await openUpload(p);
+    // today's front first, then the EXIF photo (Nov 20) as the side: the last one saved is the older date
+    await p.setInputFiles("input[data-files]", [file("a.jpg", "image/jpeg", H.img("fig1.jpg")), file("b.jpg", "image/jpeg", H.img("exif.jpg"))]);
+    await settled(p);
+    await p.focus('[data-act="up-save"]'); await p.keyboard.press("Enter");
+    const closed = await until(async () => !(await sheetOpen(p)), 15000);
+    const n = db.tables.progress_photos.length;
+    ok(closed && n === 3, "all saved: the sheet closes by itself, no Done to tap (" + n + " photos in the database)");
+    const sel = await p.evaluate(() => { const th = document.querySelector('.pp-th[aria-pressed="true"]'); return th ? th.getAttribute("data-id") : null; });
+    const today = db.tables.progress_photo_sessions.find((s) => s.taken_on === TODAY);
+    ok(today && sel === today.id && (await p.$$(".pp-th")).length === 3, "all saved: Progress photos shows the saved dates with the newest (today) selected");
+    const shown = await p.evaluate(() => { const im = document.querySelector(".pp-frame img, .pp-view img"); return im ? im.getAttribute("alt") || "" : ""; });
+    ok(/^Front photo, /.test(shown) && !/Nov 20/.test(shown), "all saved: the newest saved photo (today's front) is the one on the page (" + shown + ")");
+    await until(() => p.evaluate(() => !!document.querySelector(".bm-toast.on")), 3000);
+    const toast = await p.evaluate(() => { const e = document.querySelector(".bm-toast.on"); return e ? [e.textContent, e.getAttribute("role")] : null; });
+    ok(toast && toast[0] === "Photos saved." && toast[1] === "status", "all saved: the toast says 'Photos saved.' (the camera's copy), announced as a status (" + JSON.stringify(toast) + ")");
+    const f = await p.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, act: a.getAttribute("data-act"), inSheet: !!a.closest("dialog"), on: a.isConnected }; });
+    ok(f.tag !== "BODY" && f.act === "menu" && !f.inSheet && f.on, "all saved: focus goes to the photo's menu button on the page, never BODY (" + JSON.stringify(f) + ")");
+    ok(!errors.length, "all saved: no page errors" + list(errors));
+    await ctx.close(); }
+
+  { // the first photos of an empty page: the sheet closes onto the new photo, with focus on its menu button
+    const { ctx, p, db, errors } = await H.open(b, { path: "/progress-photos/" });
+    await openUpload(p);
+    await p.setInputFiles("input[data-files]", [file("a.jpg", "image/jpeg", H.img("fig1.jpg"))]);
+    await settled(p);
+    await p.click('[data-act="up-save"]');
+    const closed = await until(async () => !(await sheetOpen(p)), 15000);
+    const f = await p.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, act: a.getAttribute("data-act") }; });
+    ok(closed && db.tables.progress_photos.length === 1 && (await p.$$(".pp-th")).length === 1 && f.act === "menu",
+      "first photo on an empty page: the sheet closes onto the photo, focus on its menu button (" + JSON.stringify(f) + ")");
+    ok(!errors.length, "first photo: no page errors" + list(errors));
+    await ctx.close(); }
+
+  { const { ctx, p, db, errors } = await H.open(b, { path: "/progress-photos/", sessions: [[H.D60, "s0"]], photos: [["s0", "front", "fig0.jpg"]] });
+    await openUpload(p);
+    await p.setInputFiles("input[data-files]", [file("a.jpg", "image/jpeg", H.img("fig1.jpg")), file("b.jpg", "image/jpeg", H.img("fig2.jpg"))]);
+    await settled(p);
+    db.failNext.storage = 1;                                                     // the first photo's upload fails
+    await p.click('[data-act="up-save"]');
+    await until(async () => { const s = await states(p); return s.length === 2 && s.every((x) => x === "saved" || x === "failed"); }, 15000); await sleep(400);
+    const st = await states(p);
+    ok((await sheetOpen(p)) && st.join() === "failed,saved", "one failed: the sheet stays open with the failed photo and the saved one (" + st.join(",") + ")");
+    ok(!!(await p.$('dialog.pp-sheet .pp-ui.failed [data-act="up-retry"]')) && !!(await p.$('dialog.pp-sheet [data-act="up-save"]')), "one failed: its Retry (and Save) are there to finish it");
+    ok(!(await p.evaluate(() => { const e = document.querySelector(".bm-toast.on"); return e && e.textContent === "Photos saved."; })), "one failed: no 'Photos saved.' toast");
+    await p.click('[data-act="up-retry"]');
+    const closed = await until(async () => !(await sheetOpen(p)), 15000);
+    ok(closed && db.tables.progress_photos.length === 3, "Retry saves the last one: now everything saved, the sheet closes");
+    ok(!errors.length, "one failed: no page errors" + list(errors));
     await ctx.close(); }
 
   await b.close();

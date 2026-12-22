@@ -278,7 +278,7 @@ async function layout(p, scope) {
     const ph = nov20 && db.tables.progress_photos.find((x) => x.session_id === nov20.id);
     ok(ph && ph.angle === "front" && ph.source === "upload" && /2026-11-20T08:15/.test(ph.captured_at || "") && db.files[ph.path] && db.files[ph.thumb_path] && ph.path.startsWith(UID + "/"),
       "saved: a session for the date taken, the photo and a thumbnail in the account's own folder, capture time kept apart from upload time");
-    await p.click('[data-act="sclose"]'); await sleep(200);
+    await closesItself(p, "upload of 2, after Retry");
     // the same date and angle again: explicit replace
     await p.click('[data-act="add"]'); await sleep(150); await p.click('[data-act="upload"]'); await sleep(150);
     await p.setInputFiles("input[data-files]", [path.join(FIX, "exif.jpg")]); await sleep(400);
@@ -288,7 +288,7 @@ async function layout(p, scope) {
     await p.check("input[name=up-rep]"); await p.click('[data-act="up-save"]'); await sleep(1800);
     const ph2 = db.tables.progress_photos.find((x) => x.session_id === nov20.id && x.angle === "front");
     ok(ph2.path !== oldPath && !db.files[oldPath] && db.files[ph2.path], "replaced: the new photo saved, the old file removed");
-    await p.click('[data-act="sclose"]'); await sleep(200);
+    await closesItself(p, "Replace ticked");
     // menu: date, adjust, download, delete
     await p.click('[data-act="pick"][data-id="' + nov20.id + '"]'); await sleep(300);
     await p.click('[data-act="angle"][data-v="front"]'); await sleep(200);
@@ -556,6 +556,13 @@ async function layout(p, scope) {
     await p.setInputFiles("input[data-files]", files);
     await p.waitForFunction(() => document.querySelectorAll(".pp-ui").length && ![...document.querySelectorAll(".pp-ui")].some((li) => li.classList.contains("reading")), null, { timeout: 8000 });
     await sleep(100);
+  }
+  // every photo saved: the sheet closes by itself (no Done to tap) and the page has the 'Photos saved.' toast
+  async function closesItself(p, label) {
+    const ms = await until(async () => !(await p.$("dialog.pp-sheet[open]")), 8000);
+    const toast = await p.evaluate(() => { const e = document.querySelector(".bm-toast.on"); return e ? e.textContent : ""; });
+    ok(ms >= 0 && toast === "Photos saved.", "all saved, the sheet closes by itself with 'Photos saved.': " + label + " (" + (ms >= 0 ? "closed" : "still open") + ", toast " + JSON.stringify(toast) + ")");
+    await sleep(150);
   }
   async function discard(p) {                                    // close the sheet without saving what's in it
     if (!(await p.$("dialog.pp-sheet[open]"))) return;
@@ -965,7 +972,7 @@ async function layout(p, scope) {
     await openUpload(p); await pick(p, [file("a.jpg", "image/jpeg", img("exif.jpg")), file("b.jpg", "image/jpeg", img("exif.jpg")), file("c.png", "image/png", base.png)]);
     await p.fill(".pp-ui:nth-child(3) input[name=up-date]", "2026-11-20"); await p.dispatchEvent(".pp-ui:nth-child(3) input[name=up-date]", "change"); await sleep(100);
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p)).every((s) => s === "saved"), 12000);
-    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(300);
+    await closesItself(p, "3 photos");
     const n = await p.evaluate(() => window.__bmSpy);
     ok(db.tables.progress_photos.length === 3 && n.close >= 3, "uploading 3 photos closes their decoded bitmaps (ImageBitmap.close called " + n.close + " times)");
     ok(!(await p.$("dialog.pp-sheet[open]")) && n.revoke >= n.create, "after the sheet closes every object URL is revoked (created " + n.create + ", revoked " + n.revoke + ")");
@@ -1056,7 +1063,7 @@ async function layout(p, scope) {
     ok((await text(p, '[data-act="up-save"]')) === "Save photo", "its button says 'Save photo'");
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
     ok(bodies.length === 1 && bodies[0].p_replace === false && bodies[0].p_angle === "side" && bodies[0].p_taken_on === iso(D30), "it saves with p_replace false (adding never replaces)");
-    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    await closesItself(p, "Add side photo");
     // the menu's Replace
     await p.click('[data-act="pick"][data-id="s3"]'); await sleep(300); await p.click('[data-act="angle"][data-v="front"]'); await sleep(200);
     const old = Object.assign({}, db.tables.progress_photos.find((x) => x.session_id === "s3" && x.angle === "front"));
@@ -1066,7 +1073,7 @@ async function layout(p, scope) {
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");
     const now = db.tables.progress_photos.find((x) => x.session_id === "s3" && x.angle === "front");
     ok(bodies.length === 2 && bodies[1].p_replace === true && now.path !== old.path && !db.files[old.path] && !db.files[old.thumb_path], "the menu's Replace sends p_replace true and replaces the photo (old files removed)");
-    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    await closesItself(p, "the menu's Replace");
     // delete through delete_progress_photos: the paths it returns are removed, even ones this page didn't know about
     const s1f = db.tables.progress_photos.find((x) => x.session_id === "s1" && x.angle === "front");
     s1f.mask_path = UID + "/s1_front_m.png"; db.files[s1f.mask_path] = { type: "image/png", body: img("fig0.jpg") };
@@ -1105,7 +1112,7 @@ async function layout(p, scope) {
         ok(s && s.h > s.w && t && t.h > t.w, "a photo encoded 40x20 with Orientation 6 is stored upright, taller than wide (" + (s ? s.w + "x" + s.h : "?") + ", thumbnail " + (t ? t.w + "x" + t.h : "?") + ")");
         ok(new Date(body.p_captured_at).toISOString() === "2026-11-20T06:15:30.000Z" && body.p_taken_on === "2026-11-20", "with OffsetTimeOriginal +02:00, captured_at is the exact instant (" + body.p_captured_at + " = 06:15:30Z) and the date is Nov 20");
       }
-      await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+      await closesItself(p, "metadata: " + label);
     }
     // the silhouette's outline (a mask) is canvas output too
     const mask = await p.evaluate(async () => {
@@ -1145,7 +1152,7 @@ async function layout(p, scope) {
     ok(body.p_captured_at && new Date(body.p_captured_at).toISOString() === want && body.p_taken_on === "2026-11-20" && date === "2026-11-20",
       "no EXIF offset, device in " + tz + ": captured_at is 08:15:30 local time as UTC (" + body.p_captured_at + "), the date taken stays Nov 20");
     // the same photo with OffsetTimeOriginal +02:00: the exact instant whatever the device's own zone
-    await p.click('.pp-sheet [data-act="sclose"]'); await sleep(200);
+    await closesItself(p, "no EXIF offset, " + tz);
     await openUpload(p); await pick(p, [file("offset.jpg", "image/jpeg", jpegWith(base.land, { offset: "+02:00", gps: false }))]);
     await p.click('[data-act="up-angle"][data-v="side"]'); await sleep(80);
     await p.click('[data-act="up-save"]'); await until(async () => (await states(p))[0] === "saved");

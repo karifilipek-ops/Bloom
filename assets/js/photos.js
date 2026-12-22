@@ -686,10 +686,26 @@
     });
   }
   function refreshUpload(d) { if (S.sd === d && S.sheet === "upload") renderSheet(); }
+  // Every photo in the sheet saved: nothing is left to do in it, so it closes onto the page, which shows the newest
+  // date saved, and the toast says so (the camera's copy). The page is drawn before the sheet closes, so focus goes to
+  // that photo's menu button (backToPage), never BODY. A failed, unopened or consent-refused photo keeps it open.
+  function uploadsDone(d) {
+    var top = null;
+    d.items.forEach(function (x) { if (!top || x.date >= top.date) top = x; });
+    var s = top && sessionByDate(top.date);
+    if (s && photo(s.id, top.angle)) { S.sel = s.id; S.angle = top.angle; S.center = true; }
+    refreshUpload(d);                                                   // its list ends on every photo 'Saved'
+    render(); closeSheet(true); backToPage();
+    A.toast("Photos saved.");
+  }
   function nextUpload(d) {
     if (d.stopped) return;
     var it = d.queue.shift();
-    if (!it) { d.running = false; refreshUpload(d); render(); return; }
+    if (!it) {
+      d.running = false;
+      if (S.sd === d && S.sheet === "upload" && d.items.length && d.items.every(function (x) { return x.state === "saved"; })) return uploadsDone(d);
+      refreshUpload(d); render(); return;
+    }
     it.state = "uploading"; it.err = ""; refreshUpload(d);
     savePhoto(it, function () { refreshUpload(d); }).then(function () {
       it.state = "saved"; it.file = null; dropItem(it);
