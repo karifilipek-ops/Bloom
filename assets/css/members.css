@@ -666,3 +666,37 @@ html body dialog.mb-sheet .mb-step input { min-height: 48px; }
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
 .a9a-2 .mb-btn { margin: 0; min-height: 52px; }
 .a9a-2 .mb-btn:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 3px; }
+
+/* ---------- H9: Pixel aura (Tony's "02 – Pixel aura") inside the members shell ----------
+   The classic .hb-game Today and Progress, under the members header and tabs. Spacing from DESIGN.md's phone scale
+   (8 / 16 / 24). No new colours: the panel, rows and strip keep habits.css's own. */
+/* the title row: the title (and the TEST marker, test site only) on the left, + ADD at least 48 x 48 on the right */
+body.hb-member .mb-hbtop { gap: 16px; margin-top: 8px; }
+body.hb-member .mb-hbtop .mb-title { margin: 8px 0; }
+.hb-titlegrp { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hb-titlegrp .mb-title { min-width: 0; }
+.hb-titlechip { flex: none; white-space: nowrap; }
+body.hb-member .mb-testchip { display: none !important; }   /* the header's own marker sat over the wordmark on phones */
+body.hb-member .mb-addbtn { flex: none; min-width: 48px; min-height: 48px; justify-content: center; }
+body.hb-member .mb-hbseg { margin: 8px 0 16px; }
+/* the panel: the date line on top (long, or short at 390 px and below), then the aura as on the classic page */
+body.hb-member .hb-daypanel, body.hb-member .hb-pgame { margin-top: 0; }
+.hb-pdate { margin: 0 0 8px; }
+.hb-daypanel .mb-hbdate { font-size: 16px; letter-spacing: .1em; color: #d9cef6; }
+/* the week strip runs border to border inside the panel so each day is as wide as it can be */
+body.hb-member .hb-game .hb-week { margin-left: -14px; margin-right: -14px; gap: 0; padding-left: 0; padding-right: 0; }
+body.hb-member .hb-game .hb-day { min-height: 62px; }
+body.hb-member .hb-game .hb-day:disabled { opacity: .45; }
+body.hb-member .hb-game .hb-weeknav .hb-link { min-height: 48px; display: inline-flex; align-items: center; gap: 4px; }
+.hb-older { margin: 8px 4px 0; }
+/* no dead area under the list: the body already keeps the tab bar's height clear, so the page adds one small step */
+body.hb-member .hb { padding-bottom: 16px; }
+body.hb-member .hb-tagline { margin-top: 24px; }
+/* the offline line takes its own place in the page, above the title row, never over the controls */
+body.hb-member .hb-offline { position: relative; top: auto; box-sizing: border-box; max-width: 568px; margin: 8px auto 0; width: calc(100% - 32px); border-radius: 12px; border: 1px solid var(--hb-edge); }
+/* wide screens: one column, so the weekly goals stay in the list (the classic aside isn't drawn for members) */
+@media (min-width: 960px) {
+  body.hb-member .hb-weekly-main { display: block; }
+  body.hb-member .hb-main { padding: 8px 0 40px; }
+  body.hb-member .hb { padding-bottom: 16px; }
+}

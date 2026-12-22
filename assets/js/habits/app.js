@@ -196,8 +196,10 @@
   function shell(view, main, aside) {
     var cur = view === "habit" || view === "new" || view === "edit" || view === "setup" ? (view === "setup" ? "reminders" : "today") : view;
     if (S.member && window.BMMembers) window.BMMembers.shell(window.BMAuth, { tab: "habits", back: view === "today" || view === "progress" ? null : href({}) });
-    if (S.member && (view === "today" || view === "progress")) {       // mockup 30: Habits, + ADD, Today | Progress
-      main = '<div class="mb-titlerow mb-hbtop"><h1 class="mb-title">Habits</h1><a class="mb-addbtn" href="' + href({ view: "new" }) + '" data-nav="new">+ Add</a></div>' +
+    if (S.member && (view === "today" || view === "progress")) {       // Pixel aura in the members shell: Habits (+ TEST), + ADD, Today | Progress
+      // the TEST marker sits inline after the title (test site only), never over the wordmark (H9, iPhone)
+      var chip = window.BMAuth && window.BMAuth.staging ? '<span class="hb-test hb-titlechip">Test</span>' : "";
+      main = '<div class="mb-titlerow mb-hbtop"><div class="hb-titlegrp"><h1 class="mb-title">Habits</h1>' + chip + '</div><a class="mb-addbtn" href="' + href({ view: "new" }) + '" data-nav="new" aria-label="Add a habit"><span aria-hidden="true">+ Add</span></a></div>' +
         '<nav class="mb-seg mb-hbseg" aria-label="Habits"><a href="' + href({}) + '" data-nav="today"' + (view === "today" ? ' aria-current="page"' : "") + ">Today</a>" +
         '<a href="' + href({ view: "progress" }) + '" data-nav="progress"' + (view === "progress" ? ' aria-current="page"' : "") + ">Progress</a></nav>" + main;
     }
@@ -361,7 +363,7 @@
     var ws = L.weekStart(date), strip = "";
     for (var i = 0; i < 7; i++) {
       var d = L.addDays(ws, i);
-      strip += '<li><button type="button" class="hb-day' + (d === S.today ? " today" : "") + (d > S.today ? " future" : "") + '" data-act="day" data-d="' + d + '"' + (d === date ? ' aria-current="date"' : "") +
+      strip += '<li><button type="button" class="hb-day' + (d === S.today ? " today" : "") + (d > S.today ? " future" : "") + '" data-act="day" data-d="' + d + '"' + (d === date ? ' aria-current="date"' : "") + (S.member && d < editFrom() ? " disabled" : "") +
         ' aria-label="' + esc(L.longDate(d)) + (d === S.today ? ", today" : "") + '"><small aria-hidden="true">' + L.DOW[i] + '</small><b aria-hidden="true">' + (+d.slice(8)) + "</b></button></li>";
     }
     var pct = sum.total ? Math.round(sum.done / sum.total * 100) : 0;
@@ -373,8 +375,11 @@
       return;
     }
     var pl = level();
-    if (S.member) return renderTodayMember(date, sum, pending, notDone, done, skipped, pl);
-    main += '<section class="hb-game hb-daypanel"><div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
+    var M = !!S.member;
+    // members: the date line sits in the panel (long, or short at 390 px and below: D46)
+    var dline = M ? '<p class="hb-lv hb-pdate mb-hbdate"><span class="mb-dlong">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</span><span class="mb-dshort">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.dayDate(date)) + "</span></p>" : "";
+    if (M) main = "";                                   // (the members title row replaces "Your habits.")
+    main += '<section class="hb-game hb-daypanel" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' + dline + '<div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
       '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" + dailyXp() +
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
@@ -383,6 +388,8 @@
       '<div class="hb-weeknav">' + (!S.histFrom || L.addDays(ws, -7) >= S.histFrom ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
       (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
       (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
+    if (M && ws <= editFrom()) main += '<p class="hb-small hb-older">' + esc(COPY_OLDER) + "</p>";   // the oldest week that can be changed
+    if (M) main += tzCard();
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
     if (past) main += '<p class="hb-banner"><span>You&rsquo;re editing ' + esc(rel === "Yesterday" ? "yesterday" : L.longDate(date)) + ".</span></p>";
     function list(title, right, items) {
@@ -397,55 +404,20 @@
     var weekly = sum.weekly.map(function (h) { return weeklyCard(h, date); }).join("");
     if (weekly) main += '<div class="hb-weekly-main"><div class="hb-sec"><h2>Weekly goals</h2><span>Separate from today&rsquo;s count</span></div>' + weekly + "</div>";
     main += '<p class="hb-tagline">One check-in at a time.</p>';
+    if (M) {
+      main += undoBar();
+      shell("today", main, null); mountChar(true); levelFx(pl); flipRow(); return;
+    }
     shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + (pushOn() ? '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>" : "") || null); mountChar(true); levelFx(pl);
   }
 
-  // ---------- members beta: Today for an allowlisted tester (mockup 30; fixes page 7) ----------
-  // A slim day panel (about 90 px: character, date, "2 of 4 done", level, one block per habit), then what's left
-  // today, this week's goals, and what's done. Day-by-day navigation sits under the panel. Checking a habit off shows
-  // at once and the row moves into Done (520 ms); its box (or Undo) takes it back.
-  function renderTodayMember(date, sum, pending, notDone, done, skipped, pl) {
-    var isToday = date === S.today, past = date < S.today, rel = L.relDay(date, S.today), segs = "";
-    for (var i = 0; i < sum.total; i++) segs += '<i class="' + (i < sum.done ? "on" : "") + '"></i>';
-    var dx = dailyXpNums();
-    var main = '<section class="hb-game mb-hbday" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' +
-      '<div class="hb-stage hb-ministage mb-hbstage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span></div>' +
-      '<div class="mb-hbdaytxt"><p class="mb-hbdate"><span class="mb-dlong">' + esc(L.longDate(date)) + '</span><span class="mb-dshort">' + esc(L.dayDate(date)) + '</span></p><p class="mb-hbcount">' + sum.done + " of " + sum.total + ' done</p></div>' +
-      '<p class="mb-hblvl">Level ' + pl.lvl + "</p>" +
-      '<span class="mb-hbsegs" aria-hidden="true">' + segs + "</span></section>" +
-      '<nav class="mb-hbnav" aria-label="Choose a day">' + (date > editFrom() ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, -1) + '">' + icon("back", 16) + " " + esc(L.relDay(L.addDays(date, -1), S.today) === "Yesterday" ? "Yesterday" : "Earlier") + "</button>" : "<span></span>") +
-      (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Today</button>') +
-      (date < L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(date, 1) + '">' + esc(L.addDays(date, 1) === S.today ? "Today" : "Later") + " " + icon("next", 16) + "</button>" : "<span></span>") + "</nav>";
-    if (date <= editFrom()) main += '<p class="hb-small">' + esc(COPY_OLDER) + "</p>";   // the oldest day that can be changed
-    if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
-    if (past) main += '<p class="hb-banner"><span>You&rsquo;re editing ' + esc(rel === "Yesterday" ? "yesterday" : L.longDate(date)) + ".</span></p>";
-    function list(title, right, items) {
-      if (!items.length) return "";
-      return '<div class="hb-sec mb-hbsec"><h2>' + title + "</h2><span>" + right + '</span></div><ul class="hb-list mb-hblist">' + items.map(function (x) { return row(x.habit, x.s, date); }).join("") + "</ul>";
-    }
-    main += tzCard();
-    var left = past ? notDone : pending;
-    main += list(date > S.today ? "Planned" : past ? "Not done" : "Up next", left.length + " habit" + (left.length === 1 ? "" : "s"), left);
-    if (!sum.daily.length) main += '<p class="hb-empty" style="margin-top:16px">No daily habits scheduled ' + (isToday ? "today" : "this day") + ".</p>";
-    if (sum.weekly.length) {
-      var ws = L.weekStart(date);
-      main += '<div class="hb-sec mb-hbsec"><h2>This week</h2><span>' + esc(L.shortDate(ws) + " – " + (+L.addDays(ws, 6).slice(8))) + '</span></div><ul class="hb-list mb-hblist">' + sum.weekly.map(function (h) {
-        var w = L.weekStatus(h, S.revs, S.ix, S.pauses, ws, S.today);
-        return '<li class="hb-row mb-hbweek">' + hIcon(h) + '<div class="hb-title"><button type="button" class="hb-name" data-act="open" data-h="' + h.id + '" data-d="' + date + '">' + esc(h.name) + '</button><span class="hb-meta">' + w.sessions + " of " + w.target + " days logged" + (w.paused ? " · paused" : "") + "</span></div>" +
-          '<button type="button" class="mb-hbgo" data-act="open" data-h="' + h.id + '" data-d="' + date + '" aria-label="Open ' + esc(h.name) + '">' + icon("next", 20) + "</button></li>";
-      }).join("") + "</ul>";
-    }
-    main += list(isToday ? "Done today" : "Done", isToday && dx ? fmtN(dx.got) + " / " + fmtN(dx.cap) + " daily XP" : "", done);
-    main += list("Skipped", "not counted", skipped);
-    // push reminders stay out of the members beta (the classic test layout keeps them)
-    if (S.undo && S.undo.until > Date.now()) {          // a quick Undo right above the tabs, without scrolling
-      var uh = habitById(S.undo.h);
-      // a screen reader hears it short: "Take creatine done. Undo." (the visible pieces are hidden from it)
-      if (uh) main += '<div class="mb-hbundo" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
-        (S.undo.xp ? '<span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
-    }
-    shell("today", main, null); mountChar(true); levelFx(pl);
-    flipRow();
+  // a quick Undo right above the tabs for five seconds after a check-off, without scrolling
+  // (a screen reader hears it short: "Take creatine done. Undo."; the visible pieces are hidden from it)
+  function undoBar() {
+    if (!(S.undo && S.undo.until > Date.now())) return "";
+    var uh = habitById(S.undo.h); if (!uh) return "";
+    return '<div class="mb-hbundo" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
+      (S.undo.xp ? '<span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
   }
   function dailyXpNums() {
     var x = S.xp && S.xp.today; if (!x) return null;
@@ -462,32 +434,6 @@
     if (Math.abs(f.dy) < 2) { S.flip = null; return; }
     var a = el.animate([{ transform: "translateY(" + f.dy + "px)", boxShadow: "0 8px 20px rgba(29,27,46,.14)" }, { transform: "none", boxShadow: "none" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
     a.currentTime = gone;
-  }
-
-  // members beta (mockup 35): the 28-day grid leads, then the character and XP, then three counts
-  function progressLead(h, pl, bd) {
-    var list = active().length ? active() : S.habits, i = list.indexOf(h), next = list[(i + 1) % list.length];
-    // done, part done and missed are clearly marked; a rest day (not scheduled), today not finished yet, days still to
-    // come and days before the habit started each look different, and none of them count as missed
-    var ws = L.addDays(L.weekStart(S.today), -21), end = L.addDays(ws, 27), cells = "", done = 0, elig = 0, MARK = { done: icon("check", 16), partial: "½", missed: "×", skipped: "–", pending: "", off: "·", future: "", inactive: "" };
-    var weekly = h.cadence === "weekly";
-    for (var k = 0; k < 28; k++) {
-      var d = L.addDays(ws, k), st = weekly ? null : d > S.today ? "future" : L.dayStatus(h, S.revs, S.ix, d, S.today).status;
-      if (weekly) { var e = L.entryOf(S.ix, h.id, d); st = d > S.today ? "future" : e && e.value >= 1 ? "done" : "off"; }
-      if (st === "done") done++;
-      if (st === "done" || st === "missed" || st === "partial") elig++;
-      cells += '<li class="mb-pc ' + st + '"><span aria-hidden="true">' + (MARK[st] != null ? MARK[st] : "") + '</span><span class="hb-sr">' + esc(L.longDate(d) + ": " + (WORD[st] || st)) + "</span></li>";
-    }
-    var pct = elig ? Math.round(done / elig * 100) : null;
-    return '<div class="mb-pchead"><button type="button" class="mb-pcpick" data-quest="' + next.id + '" aria-label="' + esc(h.name) + ". Show the next habit" + '">' + hIcon(h) + "<span>" + esc(h.name) + "</span>" + icon("next", 16) + "</button>" +
-      '<span class="mb-small">' + esc(L.shortDate(ws) + " – " + L.shortDate(end)) + "</span></div>" +
-      '<section class="hb-card mb-pcard" aria-label="' + esc(h.name) + ', 28 days"><div class="mb-pctop"><p><b>' + done + "</b> of 28 days</p><p class=\"mb-pcpct\">" + (pct == null ? "" : pct + "% complete") + "</p></div>" +
-      '<ol class="mb-pcdow" aria-hidden="true">' + L.DOW.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol><ol class="mb-pcgrid">' + cells + "</ol>" +
-      '<p class="mb-pclegend"><span><i class="mb-pc done"></i>Done</span><span><i class="mb-pc partial"></i>Partial</span><span><i class="mb-pc missed"></i>Missed</span><span><i class="mb-pc off"></i>Rest</span><span><i class="mb-pc future"></i>Ahead</span></p></section>' +
-      '<section class="hb-game mb-plv" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-stage hb-ministage mb-hbstage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div>' +
-      '<div><p class="mb-plvt">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") + '<p class="mb-plvx">' + esc(xpLeft(pl)) + "</p></div></section>" +
-      '<div class="mb-pcounts"><div><b>' + fmtN(pl.xp) + "</b><span>Total XP</span></div><div><b>" + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + bd.got + " / " + bd.total + "</b><span>Badges</span></div></div>" +
-      '<a class="mb-plain mb-ptoday" href="' + href({}) + '" data-nav="today">' + icon("cal", 20) + "<span>Today&rsquo;s habits</span>" + icon("next", 18) + "</a>";
   }
 
   // ---------- habit detail / history ----------
@@ -1018,11 +964,12 @@
   }
   function renderProgress() {
     var list = S.habits.slice();
-    if (!list.length) { shell("progress", '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1><p class="hb-empty" style="margin-top:20px">Add a habit to start earning XP.</p>', null); return; }
+    var head = S.member ? "" : '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>';
+    if (!list.length) { shell("progress", head + '<p class="hb-empty" style="margin-top:20px">Add a habit to start earning XP.</p>', null); return; }
     var h = habitById(S.progressHabit) || active()[0] || list[0]; S.progressHabit = h.id;
     var weekly = h.cadence === "weekly", n = S.progressRange, pl = player(), bd = badges(pl), fill = pl.fill;
-    var main = S.member ? progressLead(h, pl, bd) : '<p class="hb-eyebrow">Player stats</p><h1 class="hb-h1">Your character.</h1>' +
-      '<section class="hb-game" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
+    var main = head +
+      '<section class="hb-game hb-pgame" aria-label="Level ' + pl.lvl + ", " + pl.xp + ' XP"><div class="hb-hero"><div class="hb-stage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level</p><p class="hb-lvnum">' + pl.lvl + '</p><p class="hb-ttl">' + titleFor(pl.lvl) + "</p>" +
       blocks(fill, "hb-xp") + '<p class="hb-xptext">' + xpLines(pl) + "</p></div></div>" + dailyXp() +
       '<div class="hb-counters"><div><b>' + fmtN(pl.xp) + "</b><span>Total XP</span></div><div><b>" + fmtN(pl.checks) + "</b><span>Check-ins</span></div><div><b>" + pl.perfect + "</b><span>Perfect days</span></div><div><b>" + bd.got + "/" + bd.total + "</b><span>Badges</span></div></div></section>";
@@ -1061,7 +1008,7 @@
       "A missed day never costs XP. Check-ins count for XP on the day or up to 6 days later. Undoing a check-in takes its XP back. Stats are the last 28 days of your Move, Fuel and Focus habits.</p>";
     main += tzRow();
     shell("progress", main, null);
-    mountChar(!!S.member);
+    mountChar(false);
     levelFx(pl);
   }
   // ---------- the export (H10): 'Download my habit data (CSV)' on Progress ----------
@@ -1187,7 +1134,7 @@
     if (!el || !C) return;
     var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
     var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
-    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small && S.member ? (window.matchMedia && matchMedia("(max-width: 360px)").matches ? 46 : 56) : small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
     if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());
