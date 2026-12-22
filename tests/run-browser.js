@@ -44,10 +44,11 @@ const SHARDS = {
     "tests/photos-measure.browser.js",
     "tests/photos-loaders.browser.js",
     "tests/photos-sync.browser.js",
+    "tests/photos-upload.browser.js",
     "tests/photos-usage.browser.js",
     "tests/photos-reports.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
-  launch: ["tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
+  launch: ["tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
     "tests/photos-consent.browser.js",
@@ -82,7 +83,7 @@ const SECS = {
   "photos-usage": 18, "photos-reports": 17, "photos-focus": 6,
   "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4,
   "photos-a11y": 348, "legal-links": 178, "production-mode": 150, consent: 129, "page-weight": 118, "analytics-scope": 100, "photos-consent": 89,
-  "photos-access": 83, monitor: 81, "photos-csp": 52, "no-network": 2, privacy: 1,
+  "photos-access": 83, monitor: 81, fonts: 60, "photos-csp": 52, "no-network": 2, privacy: 1,
 };
 const SECS_DEFAULT = 60;
 

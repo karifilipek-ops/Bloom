@@ -44,7 +44,7 @@
   <script>
     (function () {   // before launch the live site shows nothing here (layout.js LEARN_LIVE); previews show the card
       var el = document.getElementById("learn");
-      if (!window.BM_LEARN_ON) { el.innerHTML = '<div class="mm-card mm-center"><p>Learn isn&rsquo;t available yet.</p><p><a class="btn" href="/">See the calculators &#9656;</a></p></div>'; return; }
+      if (!window.BM_LEARN_ON) { el.innerHTML = '<div class="mm-card mm-center"><p>Learn isn&rsquo;t available yet.</p><p><a class="btn" href="/">See the calculators &gt;</a></p></div>'; return; }
       var model = window.MM_STORE.create().prefs().model;   // the model you picked last time
       document.getElementById("mm-hub-front").src = "/assets/img/muscle-map/" + model + "-front.webp?v=1";
       document.getElementById("mm-hub-back").src = "/assets/img/muscle-map/" + model + "-back.webp?v=1";

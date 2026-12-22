@@ -1537,6 +1537,28 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await m.ctx.close();
   });
 
+  console.log("29. The way into the Logbook looks tappable (Tony's iPhone test): a white list card with a chevron, a 48 px target");
+  await step(async () => {
+    const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
+    await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector(".mb-booklink"); await sleep(2400);
+    const s = await p.evaluate(() => {
+      const a = document.querySelector(".mb-booklink"), card = a.parentElement, c = getComputedStyle(card), r = a.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      return { cardCls: card.className, bg: c.backgroundColor, border: c.borderTopWidth + " " + c.borderTopStyle, radius: c.borderTopLeftRadius, lip: c.boxShadow,
+        rowCls: a.className, chev: !!a.querySelector("svg.mb-chev"), name: a.textContent.trim(), href: a.getAttribute("href"), h: Math.round(r.height), w: Math.round(r.width),
+        cardBottom: Math.round(cr.bottom), tabs: Math.round(document.querySelector(".mb-tabs").getBoundingClientRect().top) };
+    });
+    ok(/\bmb-list\b/.test(s.cardCls) && s.bg === "rgb(255, 255, 255)" && s.border === "1px solid" && s.radius === "17px" && /0px 4px 0px/.test(s.lip),
+      "the Logbook link sits on the site's white list card: background, 1 px edge, 17 px corners, 4 px lip (" + JSON.stringify([s.cardCls, s.bg, s.border, s.radius, s.lip]) + ")");
+    ok(/\bmb-row\b/.test(s.rowCls) && s.chev && s.name === "Logbook" && s.href === "/trending-weight-tracker/?view=logbook",
+      "it is a list row with the chevron, named 'Logbook', going to the logbook (" + JSON.stringify([s.rowCls, s.chev, s.name, s.href]) + ")");
+    ok(s.h >= 48 && s.w >= 48 && s.cardBottom <= s.tabs, "the target is " + s.w + " x " + s.h + " px (48 or more) and the card ends above the tabs (" + s.cardBottom + " <= " + s.tabs + ")");
+    await p.focus(".mb-booklink");
+    const ring = await p.$eval(".mb-booklink", (e) => { const c = getComputedStyle(e); return c.outlineStyle + " " + c.outlineWidth + " " + c.outlineColor; });
+    ok(/^solid 3px rgb\(29, 27, 46\)$/.test(ring), "keyboard focus shows the 3 px ink ring (" + ring + ")");
+    ok(!m.errors.length, "Logbook link: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

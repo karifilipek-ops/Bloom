@@ -110,7 +110,7 @@ async function run(name, url, setup, read, calc, unit) {
     ok(!(await p.$("dialog.mb-sheet[open] .bm-google")) && !!(await p.$("dialog.mb-sheet[open] input[type=email]")), "in-app: the sheet offers the email code, not Google");
     await p.fill("dialog.mb-sheet[open] input[type=email]", "reel.viewer@example.com"); await p.click('dialog.mb-sheet[open] [data-si="send"]');
     await p.waitForSelector("dialog.mb-sheet[open] input[autocomplete=one-time-code]");
-    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456"); await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");   // 6 digits verify by themselves
     const asked = await p.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 10000 }).then(() => true, () => false);
     ok(asked, "in-app: after the code, the first save asks for health consent ([data-hc=agree])");
     if (asked) await p.click("dialog.mb-sheet[open] [data-hc=agree]");
@@ -408,9 +408,8 @@ async function p5() {
     await p.focus(".bm-save [data-act=save]"); await p.keyboard.press("Enter"); await sleep(1000);
     await p.fill("dialog.mb-sheet[open] input[type=email]", "reel.viewer@example.com"); await p.click('dialog.mb-sheet[open] [data-si="send"]');
     await p.waitForSelector("dialog.mb-sheet[open] input[autocomplete=one-time-code]");
-    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
     m.setSlow(2500);                                   // the upload is still on its way when the sheet closes: the card is 'saving'
-    await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");   // 6 digits verify by themselves
     const seen = new Set(); const t0 = Date.now();
     while (Date.now() - t0 < 5000) { seen.add(await p.evaluate(() => { const a = document.activeElement, c = document.querySelector(".bm-save"); return document.querySelector("dialog.mb-sheet[open]") ? "sheet" : !a || a === document.body ? "BODY" : c && c.contains(a) ? "card" : a.tagName; })); await sleep(50); }
     const end = [...seen].pop(); m.setSlow(0);

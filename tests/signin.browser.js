@@ -237,9 +237,9 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     ok(await p.evaluate(() => document.activeElement && document.activeElement.autocomplete === "one-time-code"), "focus moved to the code field");
     ok(!(await p.$("dialog.mb-sheet[open] .bm-si-note")), "step 2 drops the in-app explanation: the code is what matters");
     ok(m.otp.length === 1 && !/redirect/i.test(m.otp[0]) && /"create_user":true/.test(m.otp[0]), "one OTP request, shouldCreateUser, no redirect link (" + m.otp[0] + ")");
-    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
-    await p.click('dialog.mb-sheet[open] [data-si="verify"]');
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");   // no click: 6 digits verify by themselves
     const asked = await p.waitForSelector("dialog.mb-sheet[open] [data-hc=agree]", { timeout: 10000 }).then(() => true, () => false);
+    ok(m.verify.length === 1 && /"token":"123456"/.test(m.verify[0]), "6 digits in the code field verify by themselves, once, with no click on Verify (" + m.verify.length + " verify requests)");
     ok(asked, "after the code, the first save asks for health consent (the sheet's 'I agree', [data-hc=agree])");
     if (asked) await p.click("dialog.mb-sheet[open] [data-hc=agree]");
     await p.waitForFunction(() => /Protein goal saved/.test((document.querySelector(".bm-save") || {}).innerText || ""), null, { timeout: 10000 }).catch(() => {});
@@ -252,12 +252,23 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     ok(!m.errors.length, "round trip: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  // auto-verify: a pasted or AutoFilled "123 456" (one input event) and typing digit by digit each verify exactly once
+  for (const [how, enter] of [["paste '123 456'", (p, sel) => p.fill(sel, "123 456")], ["typing 6 digits one by one", (p, sel) => p.type(sel, "123456", { delay: 60 })]]) {
+    const m = await visit(b, { ua: UA.instagram }); const p = m.page;
+    await settle(p, BASE + "/profile/", ".pf-signin .bm-signin");
+    await sendCode(p, ".pf-signin", "auto@example.com");
+    const sel = ".pf-signin input[autocomplete=one-time-code]";
+    await enter(p, sel);
+    await p.waitForFunction(() => !document.querySelector(".pf-signin input[autocomplete=one-time-code]"), null, { timeout: 8000 }).catch(() => {});
+    await sleep(600);
+    ok(m.verify.length === 1 && /"token":"123456"/.test(m.verify[0]), `${how}: exactly one verify request, for 123456, with no click (${m.verify.length}: ${m.verify.map((x) => (x.match(/"token":"[^"]*"/) || [""])[0]).join(", ")})`);
+    await m.ctx.close();
+  }
   {
     const m = await visit(b, { ua: UA.instagram }); const p = m.page;
     await settle(p, BASE + CALC); await calcAndSave(p);
     await sendCode(p, "dialog.mb-sheet[open]", "quick@example.com");
-    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456");
-    await p.click('dialog.mb-sheet[open] [data-si="verify"]'); await p.keyboard.press("Escape");
+    await p.fill("dialog.mb-sheet[open] input[autocomplete=one-time-code]", "123456"); await p.keyboard.press("Escape");   // 6 digits verify by themselves
     await p.waitForFunction(() => /Protein goal saved/.test((document.querySelector(".bm-save") || {}).innerText || ""), null, { timeout: 10000 }).catch(() => {});
     ok(m.db.saved_results.length === 1, "verify, then Escape at once: saved_results still ends with 1 row (" + m.db.saved_results.length + ")");
     await m.ctx.close();
@@ -336,7 +347,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const f = await emailField(p, ".pf-signin"); await f.fill("me@x.com"); await p.click('.pf-signin [data-si="send"]');
     if (verR) {
       await p.waitForSelector(".pf-signin input[autocomplete=one-time-code]");
-      await p.fill(".pf-signin input[autocomplete=one-time-code]", "654321"); await p.click('.pf-signin [data-si="verify"]');
+      await p.fill(".pf-signin input[autocomplete=one-time-code]", "654321");   // 6 digits verify by themselves
     }
     await p.waitForFunction(() => { const e = document.querySelector(".pf-signin .bm-si-err"); return e && e.textContent.trim(); }, null, { timeout: 8000 }).catch(() => {});
     const shown = await p.evaluate(() => { const e = document.querySelector(".pf-signin .bm-si-err"); return e ? e.textContent.trim() : ""; });
@@ -422,8 +433,9 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await sendCode(p, ".bm-acct-menu", "private.person@example.com");
     await p.click(".bm-acct-menu .bm-si-sent b").catch(() => {});
     await p.click(".bm-acct-menu input[autocomplete=one-time-code]");
-    await p.fill(".bm-acct-menu input[autocomplete=one-time-code]", "987654");
-    m.verifyReply = [err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" })];
+    m.verifyReply = [err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" }), err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" })];
+    await p.fill(".bm-acct-menu input[autocomplete=one-time-code]", "987654");   // verifies by itself (fails: otp_expired), then Verify is clicked too
+    await p.waitForFunction(() => { const e = document.querySelector(".bm-acct-menu .bm-si-err"); return e && e.textContent.trim(); }, null, { timeout: 8000 }).catch(() => {});
     await p.click('.bm-acct-menu [data-si="verify"]');
     await sleep(800);
     const auto = await p.evaluate(() => JSON.stringify(window.__auto));

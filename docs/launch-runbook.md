@@ -47,6 +47,19 @@ The rehearsal runs the whole production path on a NEW project named `bodymath-re
 launch PR's code on a Preview environment scoped to the release branch. Record every result in the Rehearsal results
 table below.
 
+**One command (S17 and steps 4 to 11 and 18, plus the access check):** `bash tools/rehearse.sh` from the repo root.
+It asks for the rehearsal and production connection strings without showing them, refuses production and staging as
+its target, uses production only for the read-only schema copy, stops at the first error, and prints the rows it
+covers in the Rehearsal results format. The numbered steps below stay as the reference for what it runs and for a
+manual re-run.
+
+**Cut 2026-12-22 (lead, on Tony's time): steps 12 to 17** (rehearsal Auth, the release-branch Preview, its headers,
+T7 on the Preview, the seeded Preview and the HTTP RLS probe). Covered instead by: the Auth settings proven on staging
+and production in Sitting B; T7's flows on staging (T1 to T5) and T8 on production; the live header check at L11
+step 6; the RLS probe and the cross-user checks on staging (S11.14); and, on this production-shaped rehearsal database,
+`supabase/ops/rehearsal_access_check.sql`, which `tools/rehearse.sh` runs after step 9 (anon denied on every public
+table, a throwaway account sees and changes only its own rows, habit_config off with push off; all rolled back).
+
 1. **[S13, L5]** Owner: Tony. Project count first: Organization > Billing. On the Free plan only 2 projects can be active, and production and staging already are. Either do Phase 1 step 1 (Pro) first, or pause staging for the rehearsal and unpause it in step 19. Pass: the organization can create a third project; which option was used is noted in the Rehearsal results table.
 2. **[S17]** Owner: session. The normalised production schema fixture `tests/fixtures/prod-schema.sql` is committed (made from Tony's S17 dump with `tools/normalize-prod-schema.mjs`; the raw dump never enters the repo) and the migrations test restores it. Pass: `grep -c '^CREATE SCHEMA public;' tests/fixtures/prod-schema.sql` prints 0, `grep -cE '^\\(un)?restrict' tests/fixtures/prod-schema.sql` prints 0, `grep -c 'COMMENT ON SCHEMA public' tests/fixtures/prod-schema.sql` prints 0, and `db (15)` and `db (17)` are green.
 3. **[L5]** Owner: Tony. Create the project `bodymath-rehearsal` in the same region as production. Pass: its project ref is neither `ibuoklisbfeomrtjedui` nor `ybhxqpeylfomfprdbkud`.
@@ -77,7 +90,7 @@ table below.
    ```
    psql "$REHEARSAL_DB_URL" -X -q -A -t -F '|' -v ON_ERROR_STOP=1 -f supabase/ops/verify_production.sql | cut -d'|' -f1-3 | diff - supabase/ops/verify_production.platform.expected
    ```
-19. **[L5]** Owner: Tony. Clean up: remove the release-branch Preview variables, delete `bodymath-rehearsal`, unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
+19. **[L5]** Owner: Tony. Clean up: delete `bodymath-rehearsal` (no Preview variables were added: steps 12 to 17 are cut), unpause staging if step 1 paused it. Pass: the project is gone from the organization's list and the staging host's `/api/habits/env` still returns the staging URL.
 
 ## Phase 3: Production database
 
@@ -358,25 +371,26 @@ Filled in during Phase 2. Every row must read PASS before Phase 3.
 | 7 | Migration versions equal the README manifest; habit_config mode off | | | |
 | 8 | cron.job lists exactly habits-cleanup, ops-check, ops-retention | | | |
 | 9 | setup-all.sql refuses with STAGING ONLY; nothing changed | | | |
-| 10 | Auth settings: google true, email true | | | |
-| 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | |
-| 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | |
-| 13 | T7: Google sign-in, desktop | | | n/a: proven on production at T8 |
-| 14 | T7: Google sign-in, iPhone | | | n/a: proven on production at T8 |
-| 15 | T7: Google sign-in, Android | | | n/a: proven on production at T8 |
-| 16 | T7: email-code sign-in, desktop (automated) | | | |
-| 17 | T7: email-code sign-in, phone emulation, iPhone 13 and Pixel 7 (automated; in-app browsers covered by T1 on staging) | | | |
-| 18 | T7: save a result and see it on the profile | | | |
-| 19 | T7: weight log, add, edit, delete | | | |
-| 20 | T7: photos upload and compare; measurements | | | |
-| 21 | T7: habits tick and Undo | | | |
-| 22 | T7: export | | | |
-| 23 | T7: delete account; Storage has no folder for that user | | | |
-| 24 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | |
-| 25 | tools/rls-probe.mjs all PASS, cleaned up | | | |
+| 10 | Auth settings: google true, email true | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 11 | Release-branch preview uses rehearsal; staging host still returns the staging URL | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 12 | Release-branch preview headers: /habits/ same-origin, / strict-origin-when-cross-origin (paste output) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 13 | T7: Google sign-in, desktop | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 14 | T7: Google sign-in, iPhone | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 15 | T7: Google sign-in, Android | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 16 | T7: email-code sign-in, desktop (automated) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 17 | T7: email-code sign-in, phone emulation, iPhone 13 and Pixel 7 (automated; in-app browsers covered by T1 on staging) | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 18 | T7: save a result and see it on the profile | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 19 | T7: weight log, add, edit, delete | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 20 | T7: photos upload and compare; measurements | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 21 | T7: habits tick and Undo | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 22 | T7: export | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 23 | T7: delete account; Storage has no folder for that user | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 24 | 1,500 weigh-ins and 1,200 habit entries show the newest | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| 25 | tools/rls-probe.mjs all PASS, cleaned up | | | n/a: cut 2026-12-22 (Phase 2 steps 12 to 17) |
+| AC | Access check (rehearsal_access_check.sql): anon denied; own rows only; habit_config off, push off; rolled back | | | |
 | 26 | verify_production.sql every row ok | | | |
-| 27 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | |
-| 28 | Rehearsal variables removed, project deleted, staging unpaused if paused | | | |
+| 27 | Track A: no reminder UI; POST /api/habits/device returns 404 | | | n/a: cut 2026-12-22 (needs the Preview); habit_config push off is in AC, and the live check runs at L12 |
+| 28 | Project bodymath-rehearsal deleted (no Preview variables were added) | | | |
 
 ## Production check log
 
@@ -401,7 +415,7 @@ then 14 (T8) within 15 minutes of it.
 1. **[S1]** Owner: Tony. Choose the email provider (Postmark or Resend) on a paid plan whose daily quota is above 24 times the D12 hourly rate or the expected daily sign-ups, whichever is smaller, and accept its data processing agreement. Pass: the plan, its daily quota and its monthly cost are sent to the session for `docs/data-inventory.md`.
 2. **[S2]** Owner: Tony. Add bodymath.io and the sender `no-reply@bodymath.io` in the provider, then copy its SPF, DKIM and DMARC records into DNS. Pass: the provider shows the domain as verified, and a received code email shows `DMARC: PASS` in Gmail's "Show original".
 3. **[S3]** Owner: Tony. Supabase > Authentication > Emails > SMTP Settings, on staging AND production: custom SMTP on, sender `no-reply@bodymath.io`, sender name `Bodymath`, the provider's host, port, user and password. Pass: step 4's email test works on both projects.
-4. **[S4]** Owner: Tony. Supabase > Authentication > Emails > Templates, on staging AND production: paste `supabase/production/email-templates/confirm-signup.html` into "Confirm signup" and `supabase/production/email-templates/magic-link.html` into "Magic Link" (the subject is in each file's top comment). Both send `{{ .Token }}` only, never `{{ .ConfirmationURL }}`. Then set the email OTP expiry to 600 seconds and the OTP length 6 (6 digits). Pass: a brand-new address AND an existing address each get a 6-digit code with no link, in the inbox (not spam), within 60 seconds, at Gmail, iCloud and Outlook.
+4. **[S4]** Owner: Tony. Supabase > Authentication > Emails > Templates, on staging AND production: paste `supabase/production/email-templates/confirm-signup.html` into "Confirm signup" and `supabase/production/email-templates/magic-link.html` into "Magic Link" (the subject is in each file's top comment: "{{ .Token }} is your Bodymath sign-in code" and "{{ .Token }} is your Bodymath sign-up code", so the code shows in the notification banner and iOS can offer it to AutoFill). Both send `{{ .Token }}` only, never `{{ .ConfirmationURL }}`. Then set the email OTP expiry to 600 seconds and the OTP length 6 (6 digits). Pass: a brand-new address AND an existing address each get a 6-digit code with no link, in the inbox (not spam), within 60 seconds, at Gmail, iCloud and Outlook.
 5. **[S5, D12]** Owner: Tony. Supabase > Authentication > Rate Limits (production, the same on staging): "Rate limit for sending emails" at the D12 answer (D12-A: 1,000 per hour), keeping the 60-second wait per address; "Rate limit for token verifications" at the default or lower. Pass: the dashboard shows these values (screenshot kept with this runbook's check log).
 6. **[S6, D13]** Owner: Tony. Production Auth hardening: "Secure email change" on, JWT expiry 3600 seconds, CAPTCHA per D13 (D13-A: off). The exact rows are in "Hardening (P8)". Pass: each value matches (screenshot).
 7. **[S7]** Owner: Tony. Google Cloud Console > APIs & Services: consent screen app name **Bodymath**, the logo, authorized domain bodymath.io, privacy URL https://www.bodymath.io/privacy/ and terms URL https://www.bodymath.io/terms/; publishing status **In production**; the site's OAuth client has redirect URI `https://ibuoklisbfeomrtjedui.supabase.co/auth/v1/callback` and JavaScript origin `https://www.bodymath.io`. Submit brand verification once the early privacy page is live. Pass: after the launch, a Google account NOT on the test-user list signs in on https://www.bodymath.io and the account chooser says "Bodymath", not the supabase.co address.
@@ -411,7 +425,7 @@ then 14 (T8) within 15 minutes of it.
 11. **[S4]** Owner: Tony. Email provider in Supabase (production) enabled, so the code from step 4 can be sent. Pass: the same settings URL shows `"email": true`.
 12. **[S3, S4]** Owner: session, after Tony's staging pass. The Habits sign-in moves to the same email codes (`BMAuth.emailCode`) only after steps 3 and 4 pass on staging. Pass: steps 3 and 4 are ticked for staging before that change is made.
 13. **[T1]** Owner: Tony. Before the production flip, on a staging preview URL with steps 3 and 4 done on staging: iPhone Safari (Google), Instagram on iOS (email code), Android Chrome (Google), TikTok on Android (email code). Calculate, Save, sign in. Pass: Google is hidden inside Instagram and TikTok; the code arrives within 60 seconds; switching to Mail and back keeps the code screen; the saved result appears on /profile/; all four lines PASS with screenshots sent.
-14. **[T8]** Owner: Tony. Right after the flip (part of L12): repeat step 13 on https://www.bodymath.io with one in-app browser and one normal browser. Pass: the same checks as step 13 hold on production, and Supabase > Logs (Auth) shows no errors for those sign-ins.
+14. **[T8]** Owner: Tony. Right after the flip (part of L12): repeat step 13 on https://www.bodymath.io with one in-app browser and one normal browser. The in-app browser is **Instagram** (not tested on staging; TikTok passed there on 2026-12-22): send the link in an Instagram DM written with `https://` at the front, or Instagram shows plain text instead of a link. Android Google sign-in was not proven on a real device (same code path as the iPhone Google pass, plus Pixel 7 emulation): watch the first Android Google sign-ins in Supabase > Logs (Auth) and the error monitor during Phase 9. Pass: the same checks as step 13 hold on production, and Supabase > Logs (Auth) shows no errors for those sign-ins.
 
 ## Sign-up policy (P2)
 

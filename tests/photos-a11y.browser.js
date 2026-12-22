@@ -6,7 +6,7 @@
 //       (not a member) and its delete confirm sheet.
 //   (c) 320x568: document scrollWidth <= 320 in the viewer, compare, the upload sheet and the measurements sheet.
 // States: empty, viewer, compare, the add sheet, the upload sheet with 3 items (one failed, one checking), the menu,
-// edit date, the delete confirm, adjust, the camera (running, moving the lines, review), the measurements log,
+// edit date, the delete confirm, adjust, the camera (running, guides off, moving the lines, review), the measurements log,
 // choose, history and detail (with its edit form and delete confirm), and 'Download all photos' in progress.
 // The fake Supabase project is routed by Playwright; the camera is Chromium's fake camera.
 //   BASE=http://localhost:8765 node tests/photos-a11y.browser.js
@@ -155,8 +155,9 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
       await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
       await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
       await check(p, "camera" + at);
-      await p.click('[data-a="guides"]'); await sleep(200);
-      await check(p, "camera guides menu" + at);
+      await p.click('[data-a="guides"]'); await sleep(200);           // T3: Guides is an on/off toggle (it opened a menu)
+      ok(await p.getAttribute('[data-a="guides"]', "aria-pressed") === "false" && !(await p.$(".cam-guides")), "camera" + at + ": Guides turns the lines off");
+      await check(p, "camera guides off" + at);
       await p.click('[data-a="g-move"]'); await sleep(300);
       ok(await p.isVisible(".cam-line-b"), "camera" + at + ": moving the lines shows the line buttons");
       await check(p, "camera moving lines" + at);
@@ -255,7 +256,7 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
   // tall as with plain inline links (measured at runtime with the link rule overridden), and points 1px inside each
   // edge of a 48x48 box (at least the link's width) centred on each link hit that link. (2) A value and its unit in the
   // measurements log never break apart. (3) The camera preview keeps its size at 1280x900 (the 44px controls' layout,
-  // measured on ae7b2cb).
+  // measured on ae7b2cb; the T3 labelled controls keep it, except where T3 changed the state itself).
   // the controls whose area (a 4px grid of points over the whole box, 1px in from its edges) any of the given link hit
   // boxes covers: elementFromPoint returns one of those links (not the control itself) somewhere in it
   const coveredBy = (linkSel, ctlSel) => {
@@ -332,10 +333,12 @@ const noSideScroll = async (p, label) => { const w = await p.evaluate(() => docu
     await p.click('[data-act="add"]'); await sleep(200); await p.click('.pp-sheet [data-act="camera"]');
     await until(() => p.evaluate(() => { const v = document.querySelector(".cam video"); return !!(v && v.readyState >= 2); }), 8000);
     same(await box(), 540, 720, "running");
+    // T3: the guides menu is gone (Guides is an on/off toggle) and moving the lines puts Up and Down below the preview
+    // instead of a line of text, so those two states are measured on the T3 layout; the others keep ae7b2cb's sizes
     await p.click('[data-a="guides"]'); await sleep(200);
-    same(await box(), 499.5, 666, "guides menu open");
+    same(await box(), 540, 720, "guides off (T3; was the guides menu, 499.5x666)");
     await p.click('[data-a="g-move"]'); await sleep(300);
-    same(await box(), 498, 664, "moving the lines");
+    same(await box(), 503.25, 671, "moving the lines (T3; was 498x664)");
     await p.click('[data-a="g-done"]'); await sleep(200);
     while (!/Timer off/.test(await H.text(p, '[data-a="timer"]'))) await p.click('[data-a="timer"]');
     await p.click('[data-a="shutter"]'); await until(() => p.isVisible(".cam-shot"), 5000);

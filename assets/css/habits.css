@@ -21,7 +21,12 @@ html:has(body.habits) { background: #e7ebf8; }
 body.habits #sky { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; pointer-events: none; }
 body.habits .hb, body.habits .hb-demo, body.habits .hb-offline { position: relative; z-index: 1; }
 body.habits *, body.habits *::before, body.habits *::after { box-sizing: border-box; }
-body.habits button, body.habits input, body.habits select { font: inherit; color: inherit; }
+/* H8 fonts: every control takes the page's VT323 (a <button>, <input>, <select> or <textarea> doesn't inherit font on
+   its own; this rule also beats auth.css's .bm-acct-btn family). Inside Habits the --sans token is VT323 too, so
+   nothing here can fall back to Poppins or a system sans: the header's "sign in" did, through font-family: var(--sans)
+   on the two .bm-acct-btn rules below (now removed). DESIGN.md: VT323 only, no Poppins in new work. */
+body.habits { --sans: var(--mono); }
+body.habits button, body.habits input, body.habits select, body.habits textarea { font: inherit; color: inherit; }
 body.habits button { cursor: pointer; }
 body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offset: 2px; border-radius: 6px; }
 .hb-skip { position: absolute; left: -999px; top: 8px; background: var(--hb-surface); padding: 10px 14px; border-radius: 8px; z-index: 99; min-height: 48px; display: inline-flex; align-items: center; }
@@ -41,8 +46,8 @@ body.habits :focus-visible { outline: 3px solid var(--hb-primary); outline-offse
 .hb-topnav a { color: var(--hb-soft); text-decoration: none; font-size: 20px; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
 .hb-topnav a[aria-current] { color: var(--hb-text); font-weight: 600; }
 body.habits .bm-acct { position: fixed; top: max(11px, calc(env(safe-area-inset-top) + 1px)); right: max(16px, env(safe-area-inset-right)); z-index: 45; }
-body.habits .bm-acct-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hb-edge); font-family: var(--sans); font-size: 19px; font-weight: 600; color: var(--hb-primary); background: var(--hb-sel); border-color: var(--hb-edge); box-shadow: none; }
-body.habits .bm-acct:not(.in) .bm-acct-btn { font-family: var(--sans); font-size: 18px; background: var(--hb-raised); }
+body.habits .bm-acct-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hb-edge); font-size: 22px; color: var(--hb-primary); background: var(--hb-sel); border-color: var(--hb-edge); box-shadow: none; }
+body.habits .bm-acct:not(.in) .bm-acct-btn { font-size: 20px; letter-spacing: .06em; text-transform: uppercase; background: var(--hb-raised); }
 
 .hb-offline { position: sticky; top: 60px; z-index: 39; background: #FFF3D6; color: #5B4300; padding: 10px 16px; font-size: 18px; text-align: center; }
 .hb-offline button { margin-left: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #C8A54A; background: transparent; }
