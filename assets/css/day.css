@@ -93,7 +93,8 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   margin: 0 auto 14px; padding: 34px 0 4px;
 }
 .hero::before, .hero::after, .hero .stars { display: none !important; }
-.hero.sm .px { filter: none; opacity: .88; height: 52px; margin: 0 auto 14px; }
+.hero.sm .px { filter: none; height: 52px; margin: 0 auto 14px; }   /* line icons carry their own Dusk Ink: no fade */
+.hero.sm .px[src$="supplement-check.svg"] { opacity: .88; }   /* the pixel Supplement Check mark keeps its fade */
 .hero.sm .px.ico-dumbbell { height: 38px; margin: 8px auto 20px; }
 .hero.sm .px.ico-bars { height: 44px; margin: 6px auto 16px; }
 .hero.sm h1 {
@@ -164,7 +165,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .seg.hr-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; background: none; border-radius: 0; --px: 1px; }
 .seg.hr-tiles button {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
-  padding: 12px 4px 8px; background: var(--tile); color: var(--text); border: 1px solid var(--tile-edge); border-radius: 12px;
+  padding: 20px 4px 10px; background: var(--tile); color: var(--text); border: 1px solid var(--tile-edge); border-radius: 12px;
   box-shadow: 0 3px 0 var(--tile-lip); font-size: var(--fs-m); line-height: 1; white-space: nowrap; cursor: pointer;
 }
 .seg.hr-tiles button:hover { border-color: var(--tile-hover); }
@@ -174,7 +175,11 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 12px no-repeat;
   border: 1px solid var(--accent-edge);
 }
-.seg.hr-tiles img { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); }
+.seg.hr-tiles { --box: 104; }   /* every figure, Tiny's and Kiki's, stands in the same 104-unit box (Tiny's tallest build), feet on the floor: both rows have the same height, floor and headroom */
+/* The figure's frame: it clips the swap animation at the tile floor. A plain overflow clip on a wrapper, because
+   iOS Safari does not apply an animated clip-path together with an animated transform on the same element. */
+.seg.hr-tiles .hr-fig { display: block; overflow: hidden; }
+.seg.hr-tiles img { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--box) * var(--px)); object-fit: contain; object-position: 50% 100%; }
 .seg.hr-tiles .hr-zero { grid-column: 1 / -1; padding: 9px 8px 8px; }
 .seg.hr-tiles .hr-zero[aria-pressed="true"]::after { top: 50%; margin-top: -11px; }
 @media (max-width: 560px) {
@@ -196,6 +201,12 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 }
 .btn:hover { transform: none; box-shadow: 0 4px 0 var(--accent-lip); filter: brightness(1.03); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-lip); }
+/* The main button at the end of every calculator (Calculate, See my level): centred, wide and tall with a deeper
+   lip, so it reads as the finish line of the form. Same key cap, colour and type; phones run it full width below. */
+.calc .actions { justify-content: center; }
+.calc .actions .btn { flex: 0 1 440px; min-height: 62px; padding: 0 30px; font-size: 30px; box-shadow: 0 6px 0 var(--accent-lip); }
+.calc .actions .btn:hover { box-shadow: 0 6px 0 var(--accent-lip); }
+.calc .actions .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--accent-lip); }
 .next-btn, .learn-btn { font-size: 20px; padding: 8px 18px 7px; letter-spacing: 0; }
 @media (max-width: 560px) { .next-btn { font-size: 19px; letter-spacing: 0; } }
 
@@ -409,7 +420,12 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .typer .tl-cur { color: transparent; }
 .typer.caret .tl-cur { background: linear-gradient(var(--caret, var(--muted)), var(--caret, var(--muted))) 0 62% / 100% 74% no-repeat; }
 .typer.caret.idle .tl-cur { animation: tl-blink 1.05s steps(1) infinite; }
-.typer.end .tl-cur { display: inline-block; width: .5em; height: 1em; margin-right: -.5em; vertical-align: -.16em; }
+/* End-of-line block cursor: a zero-height anchor so it never grows the line box (the tagline sits at line-height 1);
+   the visible block is drawn by ::before in the same place the old 1em inline-block occupied. */
+.typer.end .tl-cur { display: inline-block; position: relative; width: .5em; height: 0; margin-right: -.5em; vertical-align: baseline; background: none; }
+.typer.end .tl-cur::before { content: ""; position: absolute; left: 0; bottom: -.16em; width: .5em; height: 1em; }
+.typer.caret.end .tl-cur::before { background: linear-gradient(var(--caret, var(--muted)), var(--caret, var(--muted))) 0 62% / 100% 74% no-repeat; }
+.typer.caret.end.idle .tl-cur::before { animation: tl-blink 1.05s steps(1) infinite; }
 .typer:not(.caret) .tl-cur { background: none; }
 @keyframes tl-blink { 50% { background-size: 0 0; } }
 
@@ -437,12 +453,11 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
   line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s;
 }
 .tile .ar { position: absolute; top: 12px; left: 12px; color: var(--arrow); display: block; }
-.tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; opacity: .82; }
+.tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; }
 .tile:hover { border-color: var(--tile-hover); }
 .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tile-lip); }
 .tile.hot { background: var(--accent); border-color: var(--accent-edge); box-shadow: 0 4px 0 var(--accent-lip); color: var(--accent-ink); }
 .tile.hot .ar { color: var(--accent-ink); }
-.tile.hot .ic { opacity: .9; }
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
 .tile[hidden] { display: none; }
 .tile.wide { grid-column: 1 / -1; }                                    /* Supplement Check: a tool, not a calculator, spans the row */
@@ -583,12 +598,12 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   .bf-guide { margin-top: 16px; }
   .bf-guide summary { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
   .actions { margin-top: 24px; gap: 8px; }
-  .calc .actions .btn { flex: 1 1 100%; min-height: 48px; padding-top: 0; padding-bottom: 0; }
+  .calc .actions .btn { flex: 1 1 100%; min-height: 58px; padding-top: 0; padding-bottom: 0; }
 
   /* tap targets */
   .seg button { min-height: 48px; padding: 0 4px; }
   .seg.hr-tiles { gap: 8px; }
-  .seg.hr-tiles button { padding: 8px 2px; gap: 8px; }
+  .seg.hr-tiles button { padding: 16px 2px 10px; gap: 8px; }   /* room above the figures so they never look cramped */
   .seg.hr-tiles .hr-zero { min-height: 48px; padding: 0 8px; justify-content: center; }
   input[type="number"], input.bm-num, input[type="date"], select { min-height: 48px; padding-top: 0; padding-bottom: 0; }
   .info { position: relative; width: 24px; height: 24px; }

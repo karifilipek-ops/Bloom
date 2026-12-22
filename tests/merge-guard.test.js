@@ -26,7 +26,7 @@ const TINY_V4_MD5 = "d54635d284761115d63aa867ac0e597f";
 // git blob id of the weight tile's icon. Decision D5 kept assets/icons/weight.png (blob 0e678230c25b09e16a92fc6fbcd8deb172986fc4);
 // main replaced every tool icon with the line icon set (dc490043, PR #10, 2026-12-21) and deleted the PNGs, so this now
 // pins main's assets/icons/weight.svg, and the home weight tile must use it.
-const WEIGHT_ICON = "assets/icons/weight.svg", WEIGHT_ICON_BLOB = "45d98ce2904ee18a2fe3edb4cf967ce9ae381472";
+const WEIGHT_ICON = "assets/icons/weight.svg", WEIGHT_ICON_BLOB = "9bca8cf169a69e6dcb47c51f70e2e093a38fcad9"; // main PR #24 (Dusk Ink icons), 2026-12-22
 const LIVE_HOSTS = "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)";
 const HOSTS = ["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.app"];
 
