@@ -117,7 +117,7 @@
           (test.needAge ? "" : " Choose \u201c" + (allLabel(test, open[0]).toLowerCase()) + "\u201d instead."));
       }
     } else out = open[0];
-    if (HELD.indexOf(out.id) >= 0) throw new Problem("sex", "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
+    if (HELD.indexOf(out.id) >= 0) throw new Problem("sex", test.id !== "pull_ups" ? "This comparison isn\u2019t available right now. Try another test." : "There isn\u2019t a trustworthy women\u2019s pull-up group yet, so we don\u2019t rank it. Try Push-Ups instead.");
     return out;
   }
   function allLabel(test, ref) {   // the button for the widest group

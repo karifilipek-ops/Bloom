@@ -14,6 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
+where-do-you-rank/                      Percentile rank on 19 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -63,6 +64,43 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Where Do You Rank?
+
+`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 19 tests, enter a result, see the
+percentile on that group's curve, then try a What If. Built from Tony's two approved screens and the Bodymath
+percentile package 1.0.0.
+
+| File | What it does |
+|---|---|
+| `where-do-you-rank/index.html` | The page: picker, entry, result (one at a time) and the Data & method / share sheet |
+| `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
+| `assets/js/rank-engine.js` | The scoring, ported from the package's Python engine (`window.BodymathRank`, or `require` in Node) |
+| `assets/js/rank-tests.js` | The 19 tests: which group each answer is compared with, units, limits, formats and all the wording |
+| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share image |
+| `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank` |
+| `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
+| `tools/rank/build-data.mjs`, `tools/rank/make-golden.py` | Rebuild the data files and the test fixture from the package |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the engine against the package (with all 19 worked examples), and every group, limit and format |
+| `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
+
+Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
+`handoff.js` (the trip uses the first panel that is showing), `auth.js` and `profile.js` (below).
+
+- **Data.** `node tools/rank/build-data.mjs <package dir>` copies the package's numbers exactly and leaves its working
+  notes out, because these files are public. Then run `npm test`.
+- **Data rights: settle before launch.** The package clears OpenPowerlifting, FitnessVolt, the firefighter push-ups and all
+  NHANES tests. It does not clear women's push-ups, men's pull-ups, plank, the VO2 lab test, mile, 5K, 10K or marathon,
+  and asks for the Statistics Canada terms (VO2 step test) to be confirmed. To take a group out, add its id to `HELD`
+  in `rank-tests.js` and delete it from the package's data before rebuilding.
+- **Women's pull-ups are held back.** The package marks that group "Do not launch", so the page says so instead of ranking.
+- **Estimated maxes** use Brzycki, the same formula as the 1-Rep Max calculator.
+- **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
+  result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you
+  rank". It appears only while accounts are on; until then Share fills the row.
+- **Privacy.** Entries stay in page memory. They are never in the address, title or analytics (which gets the calculator
+  name `rank` only), and leave the browser only if the visitor saves or shares.
+- **Rolling back.** Revert the commits that added it. Nothing else depends on it, and there are no database changes.
 
 ## Fiber Calculator
 

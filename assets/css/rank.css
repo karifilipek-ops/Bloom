@@ -103,6 +103,8 @@ body.rank .rk-w { display: inline-block; white-space: nowrap; }
 body.rank .rk-field {
   display: inline-flex; align-items: center; height: 35px; box-sizing: border-box; margin: 0 1px 0 2px; padding: 0 11px; border: 1px solid var(--accent-edge); border-radius: 8px; background: var(--lav-soft); position: relative; top: -2px; vertical-align: middle; cursor: text;
 }
+body.rank .rk-field::before { content: ""; position: absolute; inset: -7px -4px; }                 /* 48px to tap */
+html body.clean.rank main #rk-what, body.rank .rk-u { position: relative; }
 body.rank .rk-field:focus-within { outline: 3px solid #7866d9; outline-offset: 2px; }
 html body.clean.rank main #rk-what {
   --n: 3; box-sizing: content-box; width: calc(var(--n) * 1ch); height: 33px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; outline: 0; color: var(--text);
