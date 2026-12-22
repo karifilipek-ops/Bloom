@@ -324,13 +324,16 @@ const dbRules = { weight_log: (row, op) => {
     await m.ctx.close();
   }
   {
-    // b) the chart: one frame, the same days moving point by point, ending exactly on the real card; timing 0-400 / 450-950
+    // b) the chart: one frame, the same days moving point by point, ending exactly on the real card; timing 0-400 / 450-950.
+    //    It grows from the card's own link and back with Back; a tab bar trip is the plain cross-fade (P11,
+    //    tests/members-tabs.browser.js), so 'into Weight' taps the card and 'back to Profile' is the browser's Back.
     const m = await member(b, { seed: "established", tester: true }); const p = m.page;
+    const go = async (s) => { if (s === "/profile/") await p.goBack(); else await p.click("#mb-wcard a.mb-wtop"); };
     await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
     const real = () => { const c = document.querySelector("#mb-wcard, #mb-wchart"), path = c.querySelector("path[data-pts]"), M = path.getScreenCTM(), raw = JSON.parse(path.getAttribute("data-pts")), r = c.getBoundingClientRect(); const P = (q) => [M.a * q[1] + M.c * q[2] + M.e, M.b * q[1] + M.d * q[2] + M.f]; return { box: [r.x, r.y, r.width, r.height], a: P(raw[0]), z: P(raw[raw.length - 1]) }; };
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     for (const [name, s] of [["into Weight", "/trending-weight-tracker/"], ["back to Profile", "/profile/"]]) {
-      await p.click(`.mb-tab[href='${s}']`); await sleep(1700);
+      await go(s); await sleep(1700);
       const log = await p.evaluate(() => window.__BM_GROW_LOG), r = await p.evaluate(real), L = log[log.length - 1];
       const dl = Math.max(Math.abs(L.pts[0][1] - r.a[0]), Math.abs(L.pts[0][2] - r.a[1]), Math.abs(L.pts[1][1] - r.z[0]), Math.abs(L.pts[1][2] - r.z[1]));
       const db = Math.max(Math.abs(L.box.x - r.box[0]), Math.abs(L.box.y - r.box[1]), Math.abs(L.box.w - r.box[2]), Math.abs(L.box.h - r.box[3]));
@@ -340,18 +343,18 @@ const dbRules = { weight_log: (row, op) => {
       ok(await p.locator(".mb-grow, .mb-grow-line").count() === 0, name + ": the overlay is gone, one card left");
     }
     // another range on Weight: the lines don't cover the same days, so nothing pretends to match
-    await p.click(".mb-tab[href='/trending-weight-tracker/']"); await sleep(1700);
+    await go("/trending-weight-tracker/"); await sleep(1700);
     await p.locator(".wt-ranges button", { hasText: "90" }).click(); await sleep(600);
     await p.evaluate(() => { sessionStorage.setItem("__x", "1"); });
     await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
-    await p.click(".mb-tab[href='/profile/']"); await sleep(1700);
+    await go("/profile/"); await sleep(1700);
     const lq = await p.evaluate(() => window.__BM_GROW_LOG);
     ok(lq.length > 1 && lq.slice(1).every((x) => !x.match) && await p.locator(".mb-grow").count() === 0, "90 days on Weight: a quiet cross-fade, no line drawn between different days");
     await m.ctx.close();
     // very little history (3 days): still the same days on both
     const m2 = await member(b, { seed: () => { const s = SEEDS.empty(); s.weight_log = SEEDS.established().weight_log.slice(-3); return s; } }); const p2 = m2.page;
     await m2.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
-    await p2.goto(m2.BASE + "/profile/"); await sleep(2400); await p2.click(".mb-tab[href='/trending-weight-tracker/']", { force: true }); await sleep(1700);
+    await p2.goto(m2.BASE + "/profile/"); await sleep(2400); await p2.click("#mb-wcard a.mb-wtop", { force: true }); await sleep(1700);
     const l2 = await p2.evaluate(() => window.__BM_GROW_LOG);
     ok(l2.length && l2[l2.length - 1].match, "three days of history: the line still moves point by point");
     await m2.ctx.close();

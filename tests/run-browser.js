@@ -28,7 +28,7 @@ const SHARDS = {
   // the live XP toasts; together about 14 minutes) so that with BROWSER_JOBS=2 the halves run side by side; the shard
   // keeps only shorter suites beside them (the longest CI job sets the run's wall time); weight.browser.js (about 8
   // minutes) runs in flows.
-  members: ["tests/members.browser.js", "tests/members-2.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js"],
+  members: ["tests/members.browser.js", "tests/members-2.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js", "tests/members-tabs.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
     "tests/signin.browser.js", "tests/weight.browser.js"],
@@ -70,11 +70,12 @@ const SERIAL = new Set([
   "tests/photos-scale.browser.js",  // a scrub step paints in under 50 ms (median) at 4x CPU throttling
   "tests/photos-delete.browser.js", // the 'Deleted.' toast comes in under 900 ms
   "tests/weight-perf.browser.js",   // the logbook's first row under 1,000 ms at 4x CPU throttling
+  "tests/members-tabs.browser.js",  // tap to the next tab's header under 1,300 ms (median) at 4x CPU throttling
 ]);
 // Seconds each suite took in CI (run 50541394420; members and members-2 split its 833 by local section times), only to start the longest first when BROWSER_JOBS is above 1.
 // A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
 const SECS = {
-  members: 490, "members-2": 345, "a11y-members": 236, "members-access": 143, "weight-perf": 18,
+  members: 490, "members-2": 345, "a11y-members": 236, "members-access": 143, "weight-perf": 18, "members-tabs": 330,
   weight: 503, signin: 305, "members-saves": 293, "weight-prefill": 99, "save-consistency": 90, "room-first-visit": 42, "members-replace": 10, "members-start": 10,
   body: 347, "site-trips": 266, "photos-delete": 74, "staging-site": 73, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
   "photos-scale": 39, "photos-viewer": 39, "photos-sync": 37, "photos-measure": 34, "photos-export": 31, "accounts-switch": 28, "photos-loaders": 19,

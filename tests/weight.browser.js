@@ -892,7 +892,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   await step(async () => {
     const m = await member(b, { seed: "established" }); const p = m.page;            // motion on
     await p.goto(m.BASE + "/profile/"); await sleep(2600);
-    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    await p.click("#mb-wcard a.mb-wtop");                                            // the card's own link grows it (a tab bar trip doesn't: P11)
     await p.waitForSelector(".mb-growlayer .mb-grow", { state: "attached", timeout: 4000 }).catch(() => {});
     await sleep(300);
     const g = await exposed(p);

@@ -139,30 +139,48 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-habrow .mb-of { font-size: 20px; }
 
 /* ---------- bottom tab bar ---------- */
+/* Four equal cells, whatever the label: the tab is the whole cell (at least 48 px either way), its glyph (the tool icon
+   family, 26 px box, Dusk Ink) sits in a 56 x 32 slot over a 17 px label. The selected tab is marked by shape, not
+   colour alone: one Starlight Lavender indicator with a Midnight Ink edge (the selected range button's treatment) sits
+   behind its glyph, and its label turns Midnight Ink. A tap moves the indicator at once (180 ms), before the next page
+   is even asked for. The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
 .mb-tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: space-around; gap: 6px;
-  height: calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px)); padding: 10px 12px env(safe-area-inset-bottom, 0px);
-  background: rgba(255, 255, 255, .97); border-top: 1px solid var(--mb-edge); view-transition-name: mb-tabs;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  padding: 6px max(6px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+  background: #fff; border-top: 1px solid var(--mb-edge); view-transition-name: mb-tabs;
 }
 .mb-tab {
-  position: relative; flex: 1; max-width: 156px; height: 55px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: #4d5170; text-decoration: none; font-family: var(--vt-native); font-size: 19px; letter-spacing: .05em; border-radius: 14px; -webkit-tap-highlight-color: transparent;
+  position: relative; z-index: 1; min-width: 0; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: #4d5170; text-decoration: none; font-family: var(--vt-native); font-size: 17px; line-height: 17px; letter-spacing: .03em; white-space: nowrap;
+  border-radius: 12px; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.mb-tab svg { width: 24px; height: 24px; position: relative; z-index: 1; }
-.mb-tab span { position: relative; z-index: 1; }
+.mb-tab .mb-tslot { width: 56px; height: 32px; display: grid; place-items: center; border-radius: 10px; transition: transform 80ms ease-out; }
+.mb-tab svg.mb-tic { width: 26px; height: 26px; display: block; color: #4d5170; }   /* Dusk Ink in both states, like every tool icon */
+.mb-tab span { display: block; }
+.mb-tab i.mb-tslot { font-style: normal; }
 .mb-tab[aria-current="page"] { color: var(--mb-ink); }
-.mb-pill { position: absolute; inset: 0; border-radius: 14px; background: #e6e3fa; view-transition-name: mb-pill; }
-.mb-tabs a:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 2px; }
-@media (min-width: 720px) {
-  .mb-tabs { justify-content: center; }
-  .mb-tab { flex: 0 1 150px; }
+.mb-tabs:has(.mb-to) .mb-tab[aria-current="page"], .mb-tabs .mb-tab.mb-to { transition: color 120ms ease-out; }
+.mb-tabs:has(.mb-to) .mb-tab[aria-current="page"]:not(.mb-to) { color: #4d5170; }   /* on the way out: the tapped tab is the one */
+.mb-tabs .mb-tab.mb-to { color: var(--mb-ink); }
+.mb-tab:active .mb-tslot { transform: scale(.94); }                /* the press (80 ms) */
+.mb-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; width: 56px; height: 32px; border-radius: 10px; pointer-events: none;
+  background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
 }
-/* the tab indicator glides and crossfades to the next tab (620 ms), the bar itself stays put */
+.mb-tabs.mb-glide .mb-pill { transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
+.mb-tabs a:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: -3px; }
+@media (min-width: 720px) {
+  .mb-tabs { grid-auto-columns: minmax(0, 150px); justify-content: center; }
+}
+/* Profile and Weight now draw under the home indicator like Home and Habits (viewport-fit=cover): in landscape the
+   column keeps clear of the notch */
+@supports (padding: max(0px)) {
+  html.mb-on main.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+/* between member screens the bar is one still layer: the indicator has already moved on the page being left */
 ::view-transition-group(mb-tabs) { animation: none; z-index: 50; }
 ::view-transition-old(mb-tabs) { display: none; }
 ::view-transition-new(mb-tabs) { animation: none; }
-::view-transition-group(mb-pill) { animation-duration: 620ms; animation-timing-function: cubic-bezier(.65, 0, .35, 1); z-index: 51; }
-::view-transition-old(mb-pill), ::view-transition-new(mb-pill) { animation-duration: 15ms; }
 
 /* ---------- bottom sheets (log weight, help, details) ---------- */
 dialog.mb-sheet {
@@ -218,7 +236,8 @@ html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outl
 
 @media (prefers-reduced-motion: reduce) {
   dialog.mb-sheet.mb-in, dialog.mb-sheet.mb-out, dialog.mb-sheet.mb-in::backdrop, dialog.mb-sheet.mb-out::backdrop { animation-duration: 1ms; }
-  ::view-transition-group(mb-pill) { animation-duration: 1ms; }
+  .mb-tabs.mb-glide .mb-pill, .mb-tab .mb-tslot, .mb-tabs .mb-tab { transition: none !important; }
+  .mb-tab:active .mb-tslot { transform: none; }
 }
 @media (max-width: 360px) {
   .mb-big { font-size: 40px; }
@@ -330,7 +349,6 @@ html.mb-on .mb-wcard .mb-btn { margin-top: 10px; min-height: 46px; }
 html.mb-on .mb-wcard .mb-logged { margin-top: 10px; }
 .mb-page .mb-sec { margin: 8px 0 8px; line-height: 1.1; }
 /* the tab bar is opaque down through the home indicator; the page reserves its real height (set from the bar) */
-.mb-tabs { background: #fff; }
 html.mb-on body { padding-bottom: calc(var(--mb-tabs-real, calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px))) + 12px); }
 html.mb-on .site-footer { display: none; }                   /* member views: no public footer between screens */
 
@@ -390,16 +408,19 @@ html.mb-on body.habits .hb { padding-top: 8px; }
 /* Habits doesn't load the daylight styles: members get the same page transition and the same sky there */
 @view-transition { navigation: auto; }
 html.mb-on #sky { view-transition-name: sky; }
-/* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 220 ms
+/* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 180 ms
    while the new one (or its last view) is already there underneath; no second fade-in, no 0.9 s step-in */
 @media (prefers-reduced-motion: no-preference) {
   html.mb-on.nav-in main.wrap > *, html.mb-on.nav-in .hero.sm > * { animation: none; }
 }
-html.mb-on::view-transition-old(root) { animation: bm-fade-out .22s ease both; }
+html.mb-on::view-transition-old(root) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(root) { animation: none; }
-html.mb-on::view-transition-old(*.content) { animation: bm-fade-out .22s ease both; }
+html.mb-on::view-transition-old(*.content) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(*.content) { animation: none; }
 @keyframes bm-fade-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {                       /* Habits doesn't load day.css's rule: the swap is instant */
+  html.mb-on::view-transition-old(root), html.mb-on::view-transition-old(*.content) { animation: none; }
+}
 
 /* the member header (wordmark, settings, back) is one layer that stays put between member screens */
 html.mb-on .site-header { view-transition-name: mb-head; }
@@ -523,12 +544,10 @@ html.mb-on { scrollbar-gutter: stable; }
 .mb-tab { min-width: 0; }
 .mb-tab span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 html.mb-on, html.mb-on body { overflow-x: clip; }
-.mb-tab { flex: 1 1 auto; }
 
 /* QA pass: while the card moves in, the arriving screen's details wait (members.js reveals each piece once the
-   card has cleared it); the moving tab highlight sits behind the tab labels (it tints, never covers them) */
+   card has cleared it) */
 html.mb-gin .mb-page > * { opacity: 0; }
-::view-transition-group(mb-pill) { mix-blend-mode: multiply; }
 /* Habits grid: rest days and days still to come never look missed; days before the habit started are blank */
 .mb-pc.off { background: #f3f3fa; border-color: transparent; color: #8d8aa8; border-style: solid; }
 .mb-pc.future { background: transparent; border: 1px dashed #c9cbe6; }
