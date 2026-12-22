@@ -465,25 +465,26 @@
     $("rk-unit").textContent = T.unitLabel(t, s.unit) + (s.estimated ? " \u00b7 est. max" : "");
     $("rk-score").setAttribute("aria-label", "My " + t.name.replace("\u2082", "2") + " score, " + $("rk-unit").textContent);
     $("rk-rank").textContent = pct;
-    $("rk-cap").textContent = T.caption(t, s.now) + (s.now.estimated ? "*" : "");
+    $("rk-cap").innerHTML = (T.caption(t, s.now, s.ref) + (s.now.estimated ? "*" : "")).replace("LAB-TESTED", '<span class="rk-nw">LAB-TESTED</span>');      // our own words only, never what was typed
     $("rk-then").children[0].textContent = words[0]; $("rk-then").children[1].textContent = words[1];
     var est = $("rk-est");
     est.hidden = !s.now.estimated && !s.estimated;
     est.textContent = (s.estimated ? "Max estimated from your set. " : "") + (s.now.estimated ? "* Estimated for this group. See Data & method." : "");
     fit($("rk-score")); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
-    var r = $("rk-range"), a = s.axis, lo = Math.max(a.lo, t.kind === "reps" ? 0 : a.lo), f = (s.what - a.lo) / (a.hi - a.lo);
+    var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
     if (a.reversed) f = 1 - f;
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
     r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + words[1]);
-    r.dataset.low = lo;
-    $("rk-chart").setAttribute("aria-label", "Curve of results in this group. You: " + T.full(t, s.score, s.unit) + ", " + pct + " percentile. What if: " + T.full(t, s.what, s.unit) + ", " + words[1] + ".");
+    $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.people(t, s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + pct + " percentile. What if: " + T.full(t, s.what, s.unit) + ", " + words[1] + ".");
     paintChart();
   }
+  // What the slider covers: the chart's scale, minus any part nobody can score (the hill's foot below zero reps).
+  function span() { var a = shown.axis, g = T.limits(shown.ref, shown.unit); return { lo: Math.max(a.lo, g[0]), hi: Math.min(a.hi, g[1]), reversed: a.reversed }; }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, beat: s.now.worseShare > 0, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   function paintChart() { var w = chart.clientWidth; if (w && shown) chart.innerHTML = Chart.svg(Chart.plan(model(true), w)); }
@@ -497,7 +498,7 @@
     if (v === shown.score) return;
     shown.score = v; shown.estimated = false;
     fitAxis(); shown.now = T.rank(shown.ref, v, shown.unit); render(); tell(v);
-    say(T.percentileText(shown.now) + " percentile. " + T.caption(shown.test, shown.now).toLowerCase());
+    say(T.percentileText(shown.now) + " percentile. " + T.caption(shown.test, shown.now, shown.ref).toLowerCase());
     document.dispatchEvent(new CustomEvent("bm:result-changed"));    // auth.js: a saved result is no longer this one
   }
   // An edited score is their answer now, so "Change my details" shows it instead of the number they started from.
@@ -576,9 +577,9 @@
     return T.round(Math.max(Math.ceil(lo / st - 1e-6) * st, Math.min(Math.floor(hi / st + 1e-6) * st, Math.round(v / st) * st)), 4);
   }
   function slideTo(v) { setWhatField(snap(v)); $("rk-what").value = T.show(shown.test, shown.what, shown.unit); fit($("rk-what")); render(); }
-  range.addEventListener("input", function () { var a = shown.axis, f = +range.value; slideTo(a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo)); });
+  range.addEventListener("input", function () { var a = span(), f = +range.value; slideTo(a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo)); });
   range.addEventListener("keydown", function (e) {
-    var a = shown.axis, st = T.stepOf(shown.test, shown.unit) * (a.reversed ? -1 : 1);
+    var a = span(), st = T.stepOf(shown.test, shown.unit) * (a.reversed ? -1 : 1);
     var by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
     if (by) { e.preventDefault(); slideTo(Math.max(a.lo, Math.min(a.hi, shown.what + by * st))); }
     else if (e.key === "Home" || e.key === "End") { e.preventDefault(); slideTo((e.key === "End") !== !!a.reversed ? a.hi : a.lo); }
@@ -602,7 +603,7 @@
       s.now.proxy ? "* " + d.proxy_reason : s.now.estimated ? "* " + String(d.footnote || "").replace(/^\*\s*/, "") : "",
       s.test.kind === "lift" ? "If you enter a set, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "FFMI is fat-free mass in kilograms divided by height in meters squared. It isn\u2019t adjusted for height." : "",
-      "The curve shows the same group, lightly smoothed for drawing. Ranks always use the unsmoothed numbers."
+      "The curve is a smooth bell fitted to the same group, so its shape is simplified. Your rank always comes from the real numbers."
     ];
     part("Who you\u2019re compared with", [d.group_label + ".", facts([["People", d.n ? d.n.toLocaleString("en-US") : "Not stated by the source"], [/report$/.test(d.years) ? "Published" : "Years", T.years(s.ref).replace(/^undated$/, "Undated")], ["Country", d.country === "mixed" ? "Mixed" : d.country], ["Good to know", T.about(s.ref)]])]);
     part("How to do the test", [p.protocol_id === "mcaft_step_test_estimate" ? STEP_TEST : p.user_instruction, facts([["Setup", p.setup], ["Movement", p.range_of_motion], ["Equipment", p.equipment], ["Doesn\u2019t count", p.invalid_if]])]);
@@ -656,7 +657,17 @@
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();
-    text(T.caption(s.test, s.now) + (s.now.estimated ? "*" : ""), cx + 25.3 * zoom, cy + 730, 46, "#83e5f6", "left", "", 1.5);
+    line = T.caption(s.test, s.now, s.ref, true) + (s.now.estimated ? "*" : ""); size = 46;
+    if ("letterSpacing" in g) g.letterSpacing = "1.5px";
+    var room = cw - 2 * 25.3 * zoom, rows = [line]; g.font = font(size);
+    while (g.measureText(line).width > room && size > 40) g.font = font(--size);
+    if (g.measureText(line).width > room) {        // two even rows read better than one tiny one
+      var words = line.split(" "), wide = function (n) { return Math.max(g.measureText(words.slice(0, n).join(" ")).width, g.measureText(words.slice(n).join(" ")).width); }, cut = 1;
+      size = 44; g.font = font(size);
+      for (var n = 2; n < words.length; n++) if (wide(n) < wide(cut)) cut = n;
+      rows = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+    }
+    rows.forEach(function (row, i) { text(row, cx + 25.3 * zoom, cy + 730 + (i - (rows.length - 1) / 2) * 44, size, "#83e5f6", "left", "", 1.5); });
     line = T.sourceLine(s.ref) + (s.now.estimated ? " \u00b7 * estimated" : ""); size = 44;
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     g.font = font(size); while (g.measureText(line).width > 610 && size > 28) g.font = font(--size);      // clear of the words on the right

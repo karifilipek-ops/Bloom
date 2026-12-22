@@ -1,6 +1,6 @@
 // The curve on "Where Do You Rank?" (/where-do-you-rank/). plan() works out where everything goes; svg() draws it on
 // the page and paint() draws the same plan on a canvas (the shared image), so the two can't disagree.
-// The curve and both markers come from the group's own distribution in rank-engine.js.
+// The curve is the group's bell() in rank-engine.js, and both markers sit on it.
 (function (root) {
   "use strict";
 
@@ -10,40 +10,27 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  // The curve only changes with the group and the axis, so it is kept while markers move.
-  var kept = { key: "", points: null };
-  function points(ref, ax, toStored) {
-    var key = [ref.id, ax.lo, ax.hi].join("|");
-    if (kept.key === key) return kept.points;
-    var lo = Math.max(0, toStored(ax.lo)), hi = toStored(ax.hi), pts = ref.curve(lo, hi, 181), top = 0;
-    pts.forEach(function (p) { top = Math.max(top, p.y); });
-    kept = { key: key, points: pts.map(function (p) { return { x: p.x, y: p.y / top }; }) };
-    return kept.points;
-  }
-  function heightAt(pts, x) {
-    var n = pts.length - 1, k = clamp((x - pts[0].x) / (pts[n].x - pts[0].x) * n, 0, n), i = Math.min(n - 1, Math.floor(k));
-    return pts[i].y + (pts[i + 1].y - pts[i].y) * (k - i);
-  }
-
   // m: { ref, ax, unitToStored(v), you, what, whatText }   what may be null (the shared image shows the real result only)
   function plan(m, width) {
-    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, pts = points(m.ref, ax, m.unitToStored);
+    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 180;
     function at(v) { var f = clamp((v - ax.lo) / (ax.hi - ax.lo), 0, 1); return L + (ax.reversed ? 1 - f : f) * W; }
     var a = m.unitToStored(ax.lo), b = m.unitToStored(ax.hi);
     function atStored(x) { var f = (x - a) / (b - a); return L + (ax.reversed ? 1 - f : f) * W; }
     function y(h) { return BASE - h * (BASE - TOP); }
-    var line = pts.map(function (p) { return [atStored(p.x), y(p.y)]; });
-    if (ax.reversed) line.reverse();
+    var line = [];
+    for (var i = 0; i <= n; i++) { var x = a + (b - a) * (ax.reversed ? n - i : i) / n; line.push([atStored(x), y(bell.height(x))]); }
+    var top = atStored(bell.mode), seat = line.findIndex(function (p) { return p[0] > top; });
+    if (bell.mode > a && bell.mode < b && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
-    if (first[0] > L + 0.5) d = "M" + L + " " + BASE + "L" + first[0].toFixed(2) + " " + BASE + d.replace("M", "L");   // reps: nobody does fewer than zero
     var out = { width: width, height: HEIGHT, L: L, R: R, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
     out.guides = [0, 1, 2, 3].map(function (i) { return TOP + i * (BASE - TOP) / 3; });
     out.ticks = ax.ticks.map(function (t) { return { x: at(t.value), label: t.label }; });
-    function mark(v) { return { x: at(v), y: y(heightAt(pts, m.unitToStored(v))) }; }
+    function mark(v) { return { x: at(v), y: y(bell.height(m.unitToStored(v))) }; }
 
     var you = mark(m.you);
     you.label = clamp(you.x, 17, width - 17);
+    you.beat = m.beat === false ? 0 : 0.6;       // nobody below you: no bright side
     out.you = you;
     if (m.what != null) {
       var w = out.what = placeLabel(mark(m.what), m.whatText, you, line, width), len = w.text.length * CHAR;
@@ -75,11 +62,11 @@
       });
     });
     [-24, -32, -42, -54].forEach(function (dy, j) {        // or straight above the diamond, nudged in from the edges
-      var ly = w.y + dy, clear = you.x + away * (len / 2 + 18), c = Math.abs(w.x - you.x) < len / 2 + 18 && !(Math.abs(w.x - you.x) < 8) ? clear : w.x, box;
+      var ly = w.y + dy, near = ly + 7 < you.y - 7 || ly - 9 > you.y + 7 ? 5 : 9, clear = you.x + away * (len / 2 + 18), c = Math.abs(w.x - you.x) < len / 2 + 18 && !(Math.abs(w.x - you.x) < 8) ? clear : w.x, box;
       c = clamp(c, len / 2 + 5, width - len / 2 - 5); box = { a: c - len / 2, b: c + len / 2, t: ly - 9, u: ly + 7 };
       var cost = 5 + j * 1.5;
       if (box.t < 1) cost += 60;
-      if (box.a < you.x + 9 && box.b > you.x - 9 && box.u > 22) cost += 100;
+      if (box.a < you.x + near && box.b > you.x - near && box.u > 22) cost += 100;      // beside YOU's square it needs more air than beside the thin line
       if (box.a < you.label + 16 && box.b > you.label - 16 && box.t < 23) cost += 100;
       if (line.some(function (p) { return p[0] > box.a - 2 && p[0] < box.b + 2 && p[1] > box.t && p[1] < box.u; })) cost += 12;
       if (cost < bestCost) { bestCost = cost; best = { above: true, y: ly, text: c }; }
@@ -104,7 +91,7 @@
       '<pattern id="rk-dots" width="4.1" height="4.1" patternUnits="userSpaceOnUse" x="' + p.L + '" y="' + (BASE - 4.7) + '"><rect width="1.35" height="1.35" fill="' + C.curve + '" fill-opacity=".27"/></pattern>' +
       '<clipPath id="rk-area"><path d="' + p.area + '"/></clipPath></defs>';
     p.guides.forEach(function (g) { s += '<path d="M' + p.L + " " + g + "H" + p.R + '" stroke="' + C.guide + '" stroke-width="1"/>'; });
-    s += '<g clip-path="url(#rk-area)"><rect x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-l)"/>' +
+    s += '<g clip-path="url(#rk-area)"><rect x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.beat ? "l" : "r") + ')"/>' +
       '<rect x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
       '<rect x="0" y="' + TOP + '" width="' + p.width + '" height="' + (BASE - TOP) + '" fill="url(#rk-dots)"/></g>' +
       '<path d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
@@ -132,7 +119,7 @@
     }
     p.guides.forEach(function (y) { stroke("M" + p.L + " " + y + "H" + p.R, C.guide, 1); });
     g.save(); g.clip(new Path2D(p.area));
-    shade(0, p.you.x, 0.6, 0.07); shade(p.you.x, p.width - p.you.x, 0.19, 0.03);
+    shade(0, p.you.x, p.you.beat || 0.19, p.you.beat ? 0.07 : 0.03); shade(p.you.x, p.width - p.you.x, 0.19, 0.03);
     g.fillStyle = "rgba(131,229,246,.27)";
     for (var y = BASE - 4.7; y > TOP; y -= 4.1) for (var x = p.L; x < p.R; x += 4.1) g.fillRect(x, y, 1.35, 1.35);
     g.restore();

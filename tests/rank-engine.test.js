@@ -1,7 +1,6 @@
 // Tests for assets/js/rank-engine.js and where-do-you-rank/data/*.json. Run: node tests/rank-engine.test.js   (no installs needed)
 // tests/fixtures/rank-golden.json holds what the package's own Python engine returns for every group on the site
 // (made by tools/rank/make-golden.py). This checks that the JavaScript port gives the same answers.
-// node tests/rank-engine.test.js --peaks  also prints how many peaks each group's curve has before and after smoothing.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -159,52 +158,30 @@ for (const r of all) {
 }
 
 // ---------- the drawn curve ----------
-function windowOf(r) {   // wide enough to hold the whole group
-  if (r.kind === "count") return [0, r.rankToScore(99.99) + 12 * r.spread()];
-  let top = 5;
-  while (r.invZ(top) > r.invZ(0) + 40 * r.spread()) top -= 0.25;
-  return [Math.max(0, r.invZ(-5) - 2 * r.spread()), r.invZ(top) + 2 * r.spread()];
-}
-// Peaks that rise more than `min` of the tallest point above the dip beside them. An end of the curve can be a peak.
-function peaks(ys, min) {
-  const gap = Math.max(...ys) * Math.max(min || 0, 1e-9);
-  let n = 0, up = true, mark = 0;
-  for (const y of ys) {
-    if (up) { if (y > mark) mark = y; else if (y < mark - gap) { n++; up = false; mark = y; } }
-    else if (y < mark) mark = y; else if (y > mark + gap) { up = true; mark = y; }
-  }
-  return n + (up ? 1 : 0);
-}
-function rawHeights(r, lo, hi) {
-  const ys = [];
-  if (r.kind === "count") for (let k = 0; k <= hi; k++) ys.push(r.density(k));
-  else for (let i = 0; i <= 8000; i++) ys.push(r.density(lo + (hi - lo) * i / 8000));
-  return ys;
-}
-let worstCurve = 0;
-const many = [], manyDefault = [];
+// Every group draws as one clean bell: up once, down once, no shoulder, and close to the group's real shares.
+let worstBell = 0, misses = [];
 for (const r of all) {
-  const [lo, hi] = windowOf(r), pts = r.curve(lo, hi, 1201), ys = pts.map((p) => p.y);
-  let area = 0;
-  for (let i = 1; i < pts.length; i++) area += (pts[i].x - pts[i - 1].x) * (pts[i].y + pts[i - 1].y) / 2;
-  worstCurve = Math.max(worstCurve, Math.abs(area - 1));
-  near(area, 1, 2e-3, 1, r.id + " curve area");
-  ok(ys.every((y) => y >= 0 && isFinite(y)) && pts[0].x === lo && pts[1200].x === hi && pts.length === 1201, r.id + " curve points");
-  const after = peaks(ys);
-  if (after > 1) (r.d.default ? manyDefault : many).push(r.id);
-  if (process.argv.includes("--peaks")) {
-    const before = rawHeights(r, lo, hi);
-    console.log([r.id, r.d.default ? "default" : "", "before", peaks(before), "over 1%:", peaks(before, 0.01), "after", after, "over 1%:", peaks(ys, 0.01)].join(" "));
-  }
+  const b = r.bell(), lo = b.edge(0.02, -1), hi = b.edge(0.02, 1), ys = [], n = 600;
+  for (let i = 0; i <= n; i++) ys.push(b.height(lo + (hi - lo) * i / n));
+  let turns = 0, bends = 0, way = 0, bend = 0;
+  for (let i = 1; i <= n; i++) { const d = Math.sign(ys[i] - ys[i - 1]); if (d && way && d !== way) turns++; if (d) way = d; }
+  for (let i = 1; i < n; i++) { const c = ys[i + 1] - 2 * ys[i] + ys[i - 1], s = Math.abs(c) < 1e-7 ? 0 : Math.sign(c); if (s && bend && s !== bend) bends++; if (s) bend = s; }
+  ok(ys.every((y) => y >= 0 && y <= 1 + 1e-9) && lo < b.mode && b.mode < hi && (r.kind === "count" || lo > 0), r.id + " bell is finite and holds its peak");
+  ok(turns === 1 && bends <= 2, r.id + " is one bell: " + turns + " turns, " + bends + " bends");
+  ok(Math.abs(ys[0] - 0.02) < 1e-6 && Math.abs(ys[n] - 0.02) < 1e-6, r.id + " comes down on both sides: " + ys[0] + " " + ys[n]);
+  let miss = 0, area = 0;
+  if (r.kind === "count") for (let k = 0; k < 200; k++) miss = Math.max(miss, Math.abs(b.share(k + 0.5) - r.dist.cdf(k)));
+  else for (let q = 1; q < 100; q++) miss = Math.max(miss, Math.abs(b.share(r.rankToScore(r.direction === "lower_better" ? 100 - q : q)) - q / 100));
+  for (let i = 1; i <= n; i++) area += (b.density(lo + (hi - lo) * i / n) + b.density(lo + (hi - lo) * (i - 1) / n)) / 2 * (hi - lo) / n;
+  near(area, b.share(hi) - b.share(lo), 1e-4, 1, r.id + " height and share agree");
+  misses.push(miss); worstBell = Math.max(worstBell, miss);
+  ok(miss < 0.1, r.id + " bell is " + miss.toFixed(3) + " off the real shares");
 }
-eq(manyDefault, [], "every default group draws as one hump");
-const few = refs["pull_ups.lerecruit_pullups.female_18-plus"].curve(0, 20, 101);
-ok(few[0].x === 0 && few.every((p, i) => i === 0 || p.y <= few[i - 1].y), "a group that is mostly zeros peaks at zero");
-ok(bench.curve(50, 250, 50, { bandwidth: 0.05 }).length === 50, "bandwidth option");
-refuses(() => pull.curve(-1, 10, 50), "range", "no curve below zero");
+misses.sort((x, y) => x - y);
+ok(misses[misses.length >> 1] < 0.02, "half the bells are within 2 points everywhere: " + misses[misses.length >> 1]);
 
 console.log(rows + " scores in " + all.length + " groups (" + refused + " refused by both engines)");
 console.log("largest difference from Python: share " + worst.toExponential(1) + ", relative share " + worstRel.toExponential(1) + ", relative score " + worstScore.toExponential(1));
-console.log("largest area error: density " + worstArea.toExponential(1) + ", drawn curve " + worstCurve.toExponential(1) + "; other groups with more than one hump: " + many.length);
+console.log("largest area error: density " + worstArea.toExponential(1) + "; drawn bell against real shares: median " + misses[misses.length >> 1].toFixed(3) + ", worst " + worstBell.toFixed(3));
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

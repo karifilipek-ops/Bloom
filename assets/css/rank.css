@@ -16,8 +16,8 @@ html body.clean.rank #rk-picker { min-width: 0; padding-bottom: 24px; }
 html body.clean.rank #rk-picker > h2 { margin-bottom: 15px; }
 body.rank .rk-tabs { display: flex; padding: 4px; margin: 0 0 18px; border-radius: 12px; background: var(--tabs); }
 body.rank .rk-tab {
-  position: relative; flex: 1 1 auto; min-height: 40px; margin: 0; padding: 0 9px; border: 0; border-radius: 9px; background: transparent; color: #616585;   /* the design's grey, a touch darker: 4.5:1 on the strip */
-  font-family: var(--f-type); font-size: var(--t-tab); line-height: 1; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  position: relative; flex: 1 1 0; min-width: 0; min-height: 40px; margin: 0; padding: 0 2px; border: 0; border-radius: 9px; background: transparent; color: #616585;   /* the design's grey, a touch darker: 4.5:1 on the strip */
+  font-family: var(--f-type); font-size: var(--t-tab); line-height: 1; letter-spacing: var(--tr-tab); text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation;
 }
 body.rank .rk-tab::after { content: ""; position: absolute; inset: -4px 0; }                      /* the whole 48px strip takes the tap */
 body.rank .rk-tab:hover { color: var(--text); }
@@ -92,7 +92,7 @@ body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
-html body.clean.rank main .rk-cap { margin: 9px 25px 0; color: var(--rk-cyan); font-family: var(--f-type); font-size: 14px; line-height: 14px; letter-spacing: .027em; text-align: left; text-transform: uppercase; }
+html body.clean.rank main .rk-cap { margin: 9px 25px 0; color: var(--rk-cyan); font-family: var(--f-type); font-size: 14px; line-height: 14px; letter-spacing: .027em; text-align: left; text-transform: uppercase; text-wrap: balance; }
 
 body.rank .rk-card > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky; let the card's own gradient through and keep stars off the numbers */
 

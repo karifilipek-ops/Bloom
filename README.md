@@ -67,8 +67,8 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 
 ## Where Do You Rank?
 
-`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 19 tests, enter a result, see the
-percentile on that group's curve, then try a What If. Built from Tony's two approved screens and the Bodymath
+`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 19 tests, enter a result, see how
+many of them you beat on a bell curve, then try a What If. Built from Tony's two approved screens and the Bodymath
 percentile package 1.0.0.
 
 | File | What it does |
@@ -97,6 +97,11 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
   and marathon "show as beta or wait".
 - **Women's pull-ups are held back.** The package marks that group "Do not launch", so the page says so instead of ranking.
+- **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell (a Box-Cox normal curve) to each group, so walkers,
+  round plates and zero reps don't leave lumps or walls. Half the bells stay within 1.6 points of the real shares, the worst
+  within 8.3. Percentiles never use it. The scale always runs until the bell is down on both sides.
+- **The line under the chart names the people** (`people()` in `rank-tests.js`): "male powerlifters", "U.S. women your age". Don't
+  shorten it to "people": 315 lb beats 65% of competitive lifters, not 65% of everyone. A shared image says "aged 30-39", not "your age".
 - **Estimated maxes** use Brzycki, the same formula as the 1-Rep Max calculator.
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
   result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you

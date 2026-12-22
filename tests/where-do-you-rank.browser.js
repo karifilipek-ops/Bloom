@@ -217,7 +217,7 @@ const CASES = {
     const t = await open(), p = t.page, ticks = () => p.evaluate(() => [...document.querySelectorAll("#rk-chart .rk-tick")].map((e) => e.textContent + "@" + Math.round(e.getAttribute("x"))).join()); await t.bench(315);
     const type = async (sel, v) => { await p.click(sel); await p.waitForTimeout(50); await p.keyboard.press("Control+A"); await p.keyboard.type(v); }, first = await ticks();
     await type("#rk-what", "415"); await p.keyboard.press("Enter"); const typed = await ticks(); eq(typed, first, "415 typed doesn't rescale the axis");
-    await type("#rk-score", "99999"); ok(/ENTER \d+ TO/.test(await t.text("#rk-cap")), "says what fits: " + await t.text("#rk-cap")); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "too big goes back to 315"); eq(await t.text("#rk-rank"), "65th", "with its rank"); eq(await t.text("#rk-cap"), "BETTER THAN 65% OF THIS GROUP", "and its caption"); eq(await ticks(), first, "and its axis");
+    await type("#rk-score", "99999"); ok(/ENTER \d+ TO/.test(await t.text("#rk-cap")), "says what fits: " + await t.text("#rk-cap")); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "too big goes back to 315"); eq(await t.text("#rk-rank"), "65th", "with its rank"); eq(await t.text("#rk-cap"), "BETTER THAN 65% OF MALE POWERLIFTERS", "and its caption"); eq(await ticks(), first, "and its axis");
     eq(await p.evaluate(() => document.activeElement.id), "rk-score", "Enter keeps the keyboard in the field"); for (let i = 0; i < 4; i++) await p.keyboard.press("Backspace"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "315", "an emptied field goes back to 315");
     await p.click("#rk-change"); eq(await p.inputValue("#value"), "315", "the form was never told 31"); await p.click(pick("mode", "set")); await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results();
     await type("#rk-score", "99999"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "253.1", "an estimated max comes back"); ok(/est\. max/.test(await t.text("#rk-unit")), "still marked as estimated"); await p.click("#rk-change"); eq(await p.getAttribute(pick("mode", "set"), "aria-pressed"), "true", "still a set in the form"); eq(await p.inputValue("#value"), "225", "with its weight");
@@ -266,6 +266,33 @@ const CASES = {
       return { n, bad };
     });
     eq(out.bad.length + " of " + (out.n > 5000), "0 of true", `${out.n} label placements: ` + out.bad.slice(0, 6).join(" | ")); await t.done("labels");
+  },
+  async "tabs are even, the caption fits, and zero reps sits at the slider's end"() {
+    const t = await open(), p = t.page; await p.goto(URL_);
+    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); ok(await p.locator(".rk-tab").evaluateAll((l) => Math.max(...l.map((b) => b.offsetWidth)) - Math.min(...l.map((b) => b.offsetWidth)) <= 1 && l.every((b) => b.scrollWidth <= b.clientWidth)), "tabs at " + width); }
+    await p.setViewportSize({ width: 390, height: 844 }); eq(await t.text("#rk-lede"), "Find out how many people you beat.", "the pitch");
+    await t.start("run_5k"); await p.fill("#t-m", "28"); await p.click("#sex [data-value=f]"); await p.click(pick("compare", "age")); await p.fill("#age", "45"); await p.click("#rk-submit"); await t.results();
+    ok(/^FASTER THAN \d+% OF WOMEN YOUR AGE IN THIS RACE\*?$/.test(await t.text("#rk-cap")), "caption: " + await t.text("#rk-cap")); ok(await p.evaluate(() => document.querySelector(".rk-cap").offsetHeight) <= 15, "one line at 390");
+    await p.setViewportSize({ width: 320, height: 640 }); await p.waitForFunction(() => document.querySelector(".rk-chart svg").getBoundingClientRect().width < 300); ok(await p.evaluate(() => { const c = document.querySelector(".rk-cap"); return c.scrollWidth <= c.clientWidth && document.documentElement.scrollWidth <= innerWidth; }), "wraps at 320"); await p.setViewportSize({ width: 390, height: 844 });
+    await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
+    await p.click("#rk-tab-strength"); await p.click("[data-test=pull_ups]"); await p.click("#rk-go"); await p.click("#sex [data-value=m]"); await p.waitForFunction(() => !document.getElementById("rk-how").hidden, null, { timeout: 5000 });      // female was remembered and has no pull-up group: the how-to returns with male
+    await p.fill("#value", "4"); await p.click("#rk-submit"); await t.results(); await p.focus("#rk-range"); await p.keyboard.press("Home");
+    eq(await p.inputValue("#rk-what") + " " + await p.inputValue("#rk-range"), "0 0", "Home is zero reps, at the very left"); await p.keyboard.press("ArrowRight"); eq(await p.inputValue("#rk-what"), "1", "and one step is one rep"); await t.done("tabs and caption");
+  },
+  async "joke entries, zero reps, and long captions still draw properly"() {
+    const init = () => { const f = CanvasRenderingContext2D.prototype.fillText; window.caps = []; CanvasRenderingContext2D.prototype.fillText = function (s, x, y) { if (y > 1060 && y < 1180 && x < 200) caps.push([s, parseInt(this.font), x + this.measureText(s).width]); return f.apply(this, arguments); }; navigator.canShare = undefined; };
+    const t = await open({ init }), p = t.page; await p.goto(URL_);
+    const top = await p.evaluate(async () => { const T = RankTests, E = BodymathRank, refs = E.load(await (await fetch("data/plank.json")).json()); return Object.values(refs).map((ref) => { const v = 34200, m = RankChart.plan({ ref, ax: T.axis(T.BY_ID.plank, ref, "s", [v]), unitToStored: (x) => E.convert(x, "s", ref.unit), you: v, what: null }, 324); return Math.min(...m.curve.match(/ [\d.]+/g).map(Number)); }); });
+    ok(top.every((y) => Math.abs(y - 37.7) < 0.1), "a 9.5 hour plank keeps the hill's full height: " + top);
+    await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 0, "zero reps beats nobody, so nothing is bright");
+    await p.fill("#rk-score", "5"); await p.keyboard.press("Enter"); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 1, "five does");
+    await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
+    await t.start("squat"); await p.fill("#value", "405"); await p.click("#sex [data-value=m]"); await p.click(pick("compare", "class")); await p.fill("#bodyweight", "300"); await p.click("#rk-submit"); await t.results(); await p.evaluate(() => { caps.length = 0; }); await p.click("#rk-share"); await p.waitForSelector(".rk-dl");
+    const caps = await p.evaluate(() => window.caps); ok(caps.length === 2 && caps.every((c) => c[1] >= 40 && c[2] < 1080 - 48 - 60), "a long caption takes two readable rows: " + JSON.stringify(caps));
+    await p.keyboard.press("Escape"); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
+    await t.start("vo2_max"); await p.click(pick("variant", "lab")); await p.fill("#value", "62"); await p.click("#sex [data-value=f]"); await p.fill("#age", "45"); await p.click("#rk-submit"); await t.results();
+    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); eq(await p.locator("#rk-cap .rk-nw").evaluate((e) => e.getClientRects().length), 1, "lab-tested stays on one line at " + width); }
+    await t.done("odd drawings");
   },
   async "the share image's footer never prints over itself"() {
     const init = () => { const f = CanvasRenderingContext2D.prototype.fillText; window.words = []; CanvasRenderingContext2D.prototype.fillText = function (s, x, y) { if (y === 1290) words.push([s, this.textAlign, x, this.measureText(s).width]); return f.apply(this, arguments); }; navigator.canShare = undefined; };

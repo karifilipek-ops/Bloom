@@ -189,10 +189,6 @@
     return b > 0 ? x0 * Math.pow(b, 1 / t.lam) : t.lam > 0 ? 0 : Infinity;
   }
 
-  // Width of the smoothing kernel used for drawing, as a fraction of the group's spread. 0.26 is the smallest
-  // (in steps of 0.005) that draws every default group as one hump; the tests check that. See curve().
-  var CURVE_BANDWIDTH = 0.26;
-
   // ---------- references ----------
   // d: one entry of "references" in /where-do-you-rank/data/<metric>.json.
   function Reference(d) {
@@ -350,17 +346,6 @@
     return Math.exp(-z * z / 2) / SQRT_2PI * this.slope(x);
   };
 
-  // Share between a and b (a < b). Reps are spread evenly over [k - 1/2, k + 1/2], and zero over [0, 1/2].
-  R._mass = function (a, b) {
-    if (this.kind !== "count") return between(this.zscore(a), this.zscore(b));
-    var total = 0;
-    for (var k = Math.max(0, Math.round(a)); k - 0.5 < b; k++) {
-      var from = k ? k - 0.5 : 0, to = k + 0.5;
-      total += this.dist.pmf(k) * Math.max(0, Math.min(b, to) - Math.max(a, from)) / (to - from);
-    }
-    return total;
-  };
-
   // The group's spread: standard deviation for reps, interquartile range / 1.349 otherwise (equal for a normal curve).
   R.spread = function () {
     if (this._spread) return this._spread;
@@ -372,28 +357,49 @@
     return this._spread;
   };
 
-  // curve(lo, hi, n, opts) -> n points [{ x, y }], evenly spaced from lo to hi (stored units), for drawing.
-  // y is share per unit, never negative. It is the group's own F blurred with a Gaussian kernel, because people
-  // pile up on round plates and round numbers and the raw slope of F is jagged there. The share in each narrow
-  // cell comes from F itself, so nothing is lost; the kernel is reflected at zero, so nothing leaks below it.
-  // opts.bandwidth: kernel width as a fraction of spread() (default CURVE_BANDWIDTH). Use it for drawing only:
-  // every rank comes from scoreToRank.
-  R.curve = function (lo, hi, n, opts) {
-    if (!(lo >= 0 && hi > lo && isFinite(hi) && n >= 2)) throw fail("range", "curve needs 0 <= lo < hi and at least 2 points");
-    var h = (opts && opts.bandwidth || CURVE_BANDWIDTH) * this.spread(), reach = 7 * h;
-    var from = Math.max(0, lo - reach), cells = Math.min(20000, Math.ceil((hi + reach - from) / (h / 10))), w = (hi + reach - from) / cells;
-    var mass = [], out = [], i, j;
-    for (j = 0; j < cells; j++) mass.push(Math.max(0, this._mass(from + j * w, from + (j + 1) * w)));
-    for (i = 0; i < n; i++) {
-      var x = i === n - 1 ? hi : lo + (hi - lo) * i / (n - 1), y = 0;
-      var last = Math.min(cells - 1, Math.floor((x + reach - from) / w));
-      for (j = Math.max(0, Math.floor((x - reach - from) / w)); j <= last; j++) {
-        var u = from + (j + 0.5) * w, a = (x - u) / h, b = (x + u) / h;
-        y += mass[j] * (Math.exp(-a * a / 2) + Math.exp(-b * b / 2));
+  // bell() -> the smooth hill the page draws for this group: { height(x), share(x), mode, edge(h) }, in stored units.
+  // The raw shape is lumpy (people pile up on round plates, walkers make a second bump in a race), so the drawing is
+  // the closest Box-Cox normal curve instead: z = a + b * t(x), with t a power of x. Growth charts use the same family.
+  // It always has one peak and two tails that run out smoothly. The fit is least squares on the share below x.
+  // Reps get a shift as well, so a group with many zeros still rises into its peak instead of starting at a wall.
+  // For drawing only: every rank comes from scoreToRank.
+  var SHIFTS = [0.8, 1, 1.25, 1.5, 2, 3];      // in spreads; under 0.8 the foot of the hill gets steep again
+  R.bell = function () {
+    if (this._bell) return this._bell;
+    var at = [], i, k, F, best = null, count = this.kind === "count";
+    if (count) { for (k = 0; k < 2000 && (F = this.dist.cdf(k)) < 0.997; k++) if (F > 0.003) at.push({ x: k + 0.5, F: F }); }
+    else for (i = 1; i < 50; i++) at.push({ x: this.invZ(ndtriExp(Math.log(i / 50))), F: i / 50 });
+    if (at.length < 3) throw fail("data", "too few steps to draw " + this.id);
+    at.forEach(function (p) { p.z = ndtriExp(Math.log(p.F)); p.w = Math.exp(-p.z * p.z); });
+    var middle = at[at.length >> 1].x, spread = this.spread();
+    (count ? SHIFTS.map(function (f) { return f * spread; }) : [0]).forEach(function (c) {
+      for (var n = -40; n <= 50; n++) {
+        var lam = n / 10, m = middle + c, sw = 0, st = 0, sz = 0, stt = 0, stz = 0;
+        at.forEach(function (p) {
+          var u = (p.x + c) / m, t = p.t = lam ? (Math.pow(u, lam) - 1) / lam : Math.log(u);
+          sw += p.w; st += p.w * t; sz += p.w * p.z; stt += p.w * t * t; stz += p.w * t * p.z;
+        });
+        var b = (sw * stz - st * sz) / (sw * stt - st * st), a = (sz - b * st) / sw;
+        if (!(b > 0) || (lam > 0 && a - b / lam > -5) || (lam < 0 && a - b / lam < 5)) continue;      // its scale would run out before the tail does
+        var miss = 0;
+        at.forEach(function (p) { var d = ndtr(a + b * p.t) - p.F; miss += d * d; });
+        if (!best || miss < best.miss) best = { miss: miss, a: a, b: b, lam: lam, c: c, m: m };
       }
-      out.push({ x: x, y: y / (h * SQRT_2PI) });
+    });
+    function score(x) { var u = (x + best.c) / best.m; return u <= 0 ? -Infinity : best.a + best.b * (best.lam ? (Math.pow(u, best.lam) - 1) / best.lam : Math.log(u)); }
+    function back(z) { var y = (z - best.a) / best.b, g = 1 + best.lam * y; return (best.lam ? (g > 0 ? Math.pow(g, 1 / best.lam) : best.lam > 0 ? 0 : Infinity) : Math.exp(y)) * best.m - best.c; }
+    function slope(x) { var z = score(x); return isFinite(z) ? Math.exp(-z * z / 2) / SQRT_2PI * best.b * Math.pow((x + best.c) / best.m, best.lam - 1) / best.m : 0; }
+    var lo = back(-4.5), hi = back(4.5), l = lo, h = hi;
+    for (i = 0; i < 100; i++) { var p = l + (h - l) / 3, q = h - (h - l) / 3; if (slope(p) < slope(q)) l = p; else h = q; }
+    var mode = (l + h) / 2, top = slope(mode);
+    function height(x) { return slope(x) / top; }
+    function edge(tall, side) {      // where the hill has come down to `tall` of its peak, on the low (-1) or high (1) side
+      var near = mode, far = side < 0 ? lo : hi;
+      for (var n = 0; n < 60; n++) { var c = (near + far) / 2; if (height(c) > tall) near = c; else far = c; }
+      return far;
     }
-    return out;
+    this._bell = { height: height, density: slope, share: function (x) { return ndtr(score(x)); }, mode: mode, edge: edge };
+    return this._bell;
   };
 
   // ---------- groups ----------
@@ -431,7 +437,7 @@
 
   return {
     Reference: Reference, load: load, eligibleGroups: eligibleGroups, bodyweightClass: bodyweightClass, CLASS_LIMITS: CLASS_LIMITS,
-    convert: convert, parseTime: parseTime, formatScore: formatScore, CURVE_BANDWIDTH: CURVE_BANDWIDTH,
+    convert: convert, parseTime: parseTime, formatScore: formatScore,
     ndtr: ndtr, logNdtr: logNdtr, ndtriExp: ndtriExp, countDistribution: countDistribution
   };
 });

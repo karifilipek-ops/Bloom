@@ -12,7 +12,7 @@ const B = T.BY_ID;
 
 // The 19 tests, in the approved order.
 eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|FFMI|Arm Circumference|Waist Circumference|Lean Body Mass", "tests");
-eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Body composition5", "categories");
+eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique5", "categories");
 T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
 
 // Every group a visitor can reach: ranks, a drawable axis, a What If inside the limits, and words for all of it.
@@ -33,7 +33,7 @@ for (const t of T.TESTS) for (const sex of ["m", "f"]) for (const variant of t.v
       const u = T.unitOf(t, sys), lim = T.limits(r, u), median = E.convert(r.rankToScore(50), r.unit, u);
       for (const s of [lim[0], median, lim[1]]) {
         const k = T.rank(r, s, u), ax = T.axis(t, r, u, [s]), w = T.firstWhatIf(t, r, ax, s, u);
-        ok(k.percentile >= 0 && k.percentile <= 100 && !/100th|NaN|undefined/.test(T.percentileText(k) + T.caption(t, k)), who + " rank at " + s);
+        ok(k.percentile >= 0 && k.percentile <= 100 && !/100th|NaN|undefined/.test(T.percentileText(k) + T.caption(t, k, r) + T.caption(t, k, r, true)), who + " rank at " + s);
         ok(ax.lo <= s + 1e-9 && ax.hi >= s - 1e-9 && ax.ticks.length >= 2 && ax.ticks.length <= 8, who + " axis at " + s + " " + JSON.stringify(ax));
         ok(w >= lim[0] - 1e-6 && w <= lim[1] + 1e-6 && w !== s, who + " what if " + w + " at " + s);
         for (const d of [1, -1]) { const b = T.bump(t, r, s, u, d); ok(b >= lim[0] - 1e-6 && b <= lim[1] + 1e-6, who + " bump " + b); }
@@ -65,7 +65,7 @@ eq(T.show(B.height, 73, "in"), "6'1\"", "height"); eq(T.full(B.push_ups, 1, "rep
 // Limits: zero reps are a real score, halves and nonsense are not.
 const push = T.pickGroup(B.push_ups, refs.push_ups, { sex: "m", compare: "all" });
 eq(T.check(B.push_ups, push, 0, "reps"), 0, "zero reps");
-ok(/TIED|LOWEST|BETTER/.test(T.caption(B.push_ups, T.rank(push, 0, "reps"))), "zero reps has a caption");
+ok(/TIED|LOWEST|BETTER/.test(T.caption(B.push_ups, T.rank(push, 0, "reps"), push)), "zero reps has a caption");
 [[1.5, /whole/], [-1, /from 0/], [NaN, /Zero is fine/], [1e6, /from 0/]].forEach(([v, re]) => ok(re.test(problem(() => T.check(B.push_ups, push, v, "reps"), "reps " + v).message), "reps message " + v));
 [0, -5, 5000, NaN, Infinity].forEach((v) => problem(() => T.check(B.bench_press, men, v, "lb"), "bench " + v));
 eq(T.bump(B.bench_press, men, 279, "lb", 1), 280, "279 up"); eq(T.bump(B.bench_press, men, 279, "lb", -1), 275, "279 down"); eq(T.bump(B.push_ups, push, 0, "reps", -1), 0, "0 stays");
@@ -77,8 +77,27 @@ ok(Math.abs(T.rank(men, 315, "lb").percentile - T.rank(men, 315 * 0.45359237, "k
 eq([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 99, 99.9].map(T.ordinal).join(" "), "1st 2nd 3rd 4th 11th 12th 13th 21st 22nd 23rd 99th 99.9th", "ordinals");
 eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounded up to 100"); eq(T.whole(0.2), 1, "low end");
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m", compare: "all" });
-ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
+ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"), five)), "faster is better");
 ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
+
+// The line under the chart names the people, and a shared picture never says "your".
+const cap = (id, a, v, u, shared) => { const r = T.pickGroup(B[id], refs[id], { compare: "all", ...a }); return T.caption(B[id], T.rank(r, v, u), r, shared); };
+eq(cap("bench_press", { sex: "m" }, 315, "lb"), "BETTER THAN 65% OF MALE POWERLIFTERS", "bench");
+eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE POWERLIFTERS YOUR AGE", "by age");
+eq(cap("bench_press", { sex: "f", compare: "age", age: 35 }, 135, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF FEMALE POWERLIFTERS AGED 30\u201339", "by age, shared");
+eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb").replace(/\d+%/, "N%"), "BETTER THAN N% OF MALE POWERLIFTERS YOUR SIZE", "by class");
+eq(cap("squat", { sex: "m", compare: "class", bodyweightKg: 92 }, 405, "lb", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF MALE POWERLIFTERS IN THE 93 KG CLASS", "by class, shared");
+eq(cap("run_5k", { sex: "f" }, 1560, "s"), "FASTER THAN 98% OF WOMEN IN THIS RACE", "5K");
+eq(cap("vo2_max", { sex: "m", age: 30, variant: "step" }, 45, "ml/kg/min").replace(/\d+%/, "N%"), "BETTER THAN N% OF CANADIAN MEN YOUR AGE", "VO2 is always by age");
+ok(/^LOWER THAN 8\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
+ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
+eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MALE STUDENTS IN CHINA", "tied at zero");
+
+// The scale runs until the hill is down on both sides, whatever the units.
+for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) for (const sys of ["imperial", "metric"]) {
+  const u = T.unitOf(t, sys), ax = T.axis(t, r, u, []), h = (v) => r.bell().height(E.convert(v, u, r.unit));
+  ok(h(ax.lo) < 0.0201 && h(ax.hi) < 0.0201 && ax.ticks.length >= 3 && ax.ticks.length <= 7 && ax.ticks.every((k) => k.value >= 0 && k.value >= ax.lo && k.value <= ax.hi), r.id + " " + u + " axis: " + h(ax.lo).toFixed(3) + " " + h(ax.hi).toFixed(3) + " " + ax.ticks.map((k) => k.label).join(" "));
+}
 
 // The public data files carry no internal research notes.
 const raw = JSON.stringify(docs);

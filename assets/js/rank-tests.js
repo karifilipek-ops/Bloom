@@ -9,7 +9,7 @@
 
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
-  // hint: at most two lines at 390px. ask: the sentence before the What If field. than: the caption under the chart.
+  // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
   // compare: which narrower groups the data has ("age", "class"). toward: which way the first What If goes.
   var TESTS = [
     { id: "bench_press", cat: "strength", name: "Bench Press", icon: "/assets/icons/1rm.svg", kind: "lift", cta: "Enter my lift", compare: ["age", "class"], all: "All lifters",
@@ -33,35 +33,35 @@
     { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "/assets/icons/vo2.svg", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
       hint: "Use a lab or fitness-test result. Watch numbers don\u2019t compare.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42],
       variant: { name: "How was it measured?", options: [["step", "Step test"], ["treadmill", "Treadmill estimate"], ["lab", "Lab test"]] } },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", compare: ["age"], than: "lower-pulse", toward: -1,
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", compare: ["age"], than: "Higher", smaller: "Lower", toward: -1,
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
-    { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "FASTER THAN",
+    { id: "one_mile", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster",
       hint: "Use your best measured mile, run flat out.", ask: "What if I ran", label: "Mile time", noun: "mile time",
       variant: { name: "Did you run it all?", options: [["ran", "Ran it all"], ["mixed", "Walked some"]] } },
-    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", compare: ["age"], all: "All runners", than: "FASTER THAN",
+    { id: "run_5k", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
       hint: "Use your official net time from a road 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", compare: ["age"], all: "All runners", than: "FASTER THAN",
+    { id: "run_10k", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
       hint: "Use your official net time from a road 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", compare: ["age"], all: "All runners", than: "FASTER THAN",
+    { id: "marathon", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", compare: ["age"], all: "All runners", than: "Faster",
       hint: "Use your official net time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", compare: ["age"], than: "TALLER THAN",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", compare: ["age"], than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Enter my FFMI", compare: ["age"], than: "HIGHER THAN",
+    { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Enter my FFMI", compare: ["age"], than: "Higher",
       hint: "Your fat-free mass for your height. Use a DXA scan if you can.", ask: "What if my FFMI was", label: "FFMI", noun: "FFMI", eg: [20, 20],
       variant: { name: "What do you have?", options: [["known", "My FFMI"], ["work", "Fat-free mass"]] } },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", compare: ["age"], than: "LARGER THAN",
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", compare: ["age"], than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
-    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", compare: ["age"], than: "LARGER THAN", toward: -1,
-      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", eg: [36, 91] },
-    { id: "lean_body_mass", cat: "body", name: "Lean Body Mass", icon: "lean-body-mass", kind: "weight", steps: { imperial: 1, metric: 0.5 }, cta: "Enter my lean mass", compare: ["age"], than: "MORE LEAN MASS THAN",
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", compare: ["age"], than: "Larger", toward: -1,
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] },
+    { id: "lean_body_mass", cat: "body", name: "Lean Body Mass", icon: "lean-body-mass", kind: "weight", steps: { imperial: 1, metric: 0.5 }, cta: "Enter my lean mass", compare: ["age"], than: "More lean mass",
       hint: "Use the lean mass from a DXA scan, in pounds or kilograms.", ask: "What if I had", label: "Lean mass", noun: "lean mass", eg: [135, 61],
       variant: { name: "Does it include bone?", options: [["ffm", "Bone included"], ["lst", "No bone"]] } }
   ];
   TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; if (!t.compare) t.compare = []; });
   var BY_ID = {};
   TESTS.forEach(function (t) { BY_ID[t.id] = t; });
-  var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Body composition"]];
+  var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
 
   // The research package marks this group HOLD ("Do not launch"): one published fact about 147 recruits, with the
   // spread borrowed from Chinese male students. Take it off the list only if the package is updated.
@@ -225,25 +225,26 @@
   }
 
   // ---------- the axis, shared by the chart and the slider ----------
-  var TICKS = { plain: [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000], "in": [1, 2, 4, 6, 12, 24], s: [15, 30, 60, 120, 180, 300, 600, 900, 1800, 3600, 7200, 14400] };
-  // Covers nearly the whole group (a slow tail is cut a little earlier) and always includes the scores in `include`.
+  var TICKS = { plain: [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000], "in": [1, 2, 4, 6, 12, 24], s: [15, 30, 60, 120, 180, 300, 600, 900, 1200, 1800, 3600, 7200, 14400] };
+  // Runs until the drawn hill has come down on both sides, so no curve is ever cut off, and always includes the scores in `include`.
   function axis(test, ref, unit, include) {
-    var slowFirst = ref.direction === "lower_better", g = limits(ref, unit);
-    var at = function (p) { return E.convert(ref.rankToScore(p), ref.unit, unit); };
-    var lo = slowFirst ? at(99.5) : at(0.5), hi = slowFirst ? at(3) : at(unit === "s" ? 98.5 : 99.5), low = Infinity, high = -Infinity;
+    var slowFirst = ref.direction === "lower_better";
+    var bell = ref.bell(), end = function (side) { return E.convert(bell.edge(0.02, side), ref.unit, unit); };
+    var lo = end(-1), hi = end(1), low = Infinity, high = -Infinity;
     (include || []).forEach(function (v) { if (isFinite(v)) { low = Math.min(low, v); high = Math.max(high, v); } });
     lo = Math.min(lo, low); hi = Math.max(hi, high);
     var list = unit === "s" ? TICKS.s : unit === "in" && test.kind === "height" ? TICKS["in"] : TICKS.plain, most = unit === "s" ? 5 : 6, step, a, b;
     for (var i = 0; i < list.length; i++) {
-      step = list[i]; a = Math.round(lo / step); b = Math.round(hi / step);
-      if (b - a + 1 <= most) break;
+      step = list[i]; a = unit === "s" ? Math.ceil(lo / step) : Math.max(0, Math.round(lo / step)); b = unit === "s" ? Math.floor(hi / step) : Math.round(hi / step);
+      if (b - a + 1 <= (unit === "s" && step >= 3600 ? 7 : most)) break;      // "4h" is short, "45:00" isn't
     }
     if (b === a) b++;
     while ((a - 0.25) * step > low && a > 0) a--;
     while ((b + 0.25) * step < high) b++;
-    var from = Math.max(test.kind === "reps" ? -0.25 * step : Math.max(0, g[0]), unit === "s" ? Math.min(lo, (a - 0.25) * step) : (a - 0.25) * step), to = Math.min(g[1] + (test.kind === "reps" ? 0.25 * step : 0), (b + 0.25) * step), ticks = [];
+    var from = Math.min(lo, Math.max(0, (a - 0.25) * step)), to = Math.max(hi, (b + 0.25) * step), ticks = [];
+    if (unit === "s") { from = Math.min(lo, Math.max(0, low - (hi - lo) * 0.03)); to = Math.max(hi, high + (hi - lo) * 0.03); }      // round hours are too far apart to start and end on
     for (var k = a; k <= b; k++) if (k * step >= from - 1e-9 && k * step <= to + 1e-9) ticks.push({ value: k * step, label: tickLabel(test, k * step, unit, step) });
-    if (ticks.length > most + 1) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });
+    if (ticks.length > most + 2) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });
     return { lo: from, hi: to, ticks: ticks, reversed: slowFirst };
   }
   function tickLabel(test, v, unit, step) {
@@ -268,12 +269,27 @@
   // Never "100th": nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
   function percentileText(r) { return ordinal(whole(r.percentile)); }
-  function caption(test, r) {
-    var n = whole(r.percentile), low = r.percentile < 0.5;
-    if (test.than === "lower-pulse") return (low ? "UNDER 1%" : n + "%") + " OF THIS GROUP HAD A LOWER PULSE";
-    if (r.worseShare === 0 && r.tiedShare > 0) return "TIED WITH " + Math.max(1, Math.round(100 * r.tiedShare)) + "% OF THIS GROUP";
-    if (low) return test.than === "FASTER THAN" ? "IN THE SLOWEST 1% OF THIS GROUP" : test.than === "TALLER THAN" ? "IN THE SHORTEST 1% OF THIS GROUP" : "IN THE LOWEST 1% OF THIS GROUP";
-    return (test.than || "BETTER THAN") + " " + n + "% OF THIS GROUP";
+  // Who they are, as people: "male powerlifters", "U.S. women your age", "men in this race". A picture that gets shared is
+  // read by someone else, so there it says which age or class ("aged 30-39") instead of "your age".
+  var PEOPLE = {   // cohort -> [men, women, what follows "your age"]
+    oplusa: ["male powerlifters", "female powerlifters"], fv_ohp: ["male lifters", "female lifters"],
+    firefighter_pushups: ["male firefighters"], college_pushups: ["", "college women"], cnssch19_pullups: ["male students in China"], lerecruit_pullups: ["", "female police recruits"],
+    strand_plank: ["college men", "college women"], oru_mile: ["college men", "college women"], chms5_vo2: ["Canadian men", "Canadian women"], friend15_vo2: ["lab-tested U.S. men", "lab-tested U.S. women"],
+    cb17_5k: ["men", "women", " in this race"], mcmtt_10k: ["men", "women", " in this race"], nyc19_marathon: ["men", "women", " in this race"], nhanes: ["U.S. men", "U.S. women"]
+  };
+  function people(test, ref, shared) {
+    var g = ref.d.group, id = ref.d.cohort_id, w = PEOPLE[id] || (/^oplusa_/.test(id) ? PEOPLE.oplusa : PEOPLE.nhanes);
+    var band = (test.needAge || test.compare.indexOf("age") >= 0) && (g.age_min > 18 || (g.age_max !== null && g.age_max - g.age_min < 40));
+    return w[g.sex === "male" ? 0 : 1] + (g.bodyweight_class ? (shared ? " in the " + weightClass(g.bodyweight_class) : " your size") : band ? (shared ? " aged " + ages(g) : " your age") : "") + (w[2] || "");
+  }
+  // The line under the chart: "BETTER THAN 65% OF MALE POWERLIFTERS".
+  function caption(test, r, ref, shared) {
+    var n = whole(r.percentile), low = r.percentile < 0.5, of = "% of " + people(test, ref, shared), line;
+    if (r.worseShare === 0 && r.tiedShare > 0) line = "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
+    else if (test.smaller && r.percentile < 50) line = test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
+    else if (low) line = "In the " + (test.than === "Faster" ? "slowest" : test.than === "Taller" ? "shortest" : "lowest") + " 1" + of;
+    else line = (test.than || "Better") + " than " + n + of;
+    return line.toUpperCase();
   }
   // "You'd reach the 90th percentile." -> [before, "90th percentile"]
   function whatIf(ref, now, then) {
@@ -352,7 +368,7 @@
     pickGroup: pickGroup, allLabel: allLabel, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
-    ordinal: ordinal, whole: whole, percentileText: percentileText, caption: caption, whatIf: whatIf,
+    ordinal: ordinal, whole: whole, percentileText: percentileText, people: people, caption: caption, whatIf: whatIf,
     groupLine: groupLine, sourceLine: sourceLine, years: years, about: about, round: round
   };
 });
