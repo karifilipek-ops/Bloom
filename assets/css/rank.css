@@ -9,6 +9,7 @@ html body.clean.rank main { --rk-cyan: #83e5f6; --rk-you: #ff9385; --rk-what: #c
 
 html body.clean.rank main .lede.rk-sub { border: 0; padding: 0; }      /* it carries .results so analytics.js masks its words; it isn't a results panel */
 html body.clean.rank .hero.sm .px { height: 36px; margin: 1px auto 6px; }
+html body.clean.rank:not([data-view="picker"]) .hero.sm .px { height: 48px; margin: -5px auto 9px; }      /* Tony's test icons: more detail than the tool's own mark */
 
 /* ---------- 1. the test picker ---------- */
 html body.clean.rank[data-view="picker"] main .lede { margin-bottom: 22px; }
@@ -74,6 +75,7 @@ html body.clean.rank main .rk-time input:focus { outline: 2px solid var(--accent
 html body.clean.rank main .rk-time input[aria-invalid="true"] { border: 2px solid var(--err); background: #fff8f9; }
 body.rank .rk-nw { white-space: nowrap; }
 html body.clean.rank main .rk-nounit input { padding-left: 14px; padding-right: 14px; }
+html body.clean.rank main #rk-entry .rk-lean { margin: 12px 0 0; text-align: center; font-family: var(--f-type); font-size: 20px; line-height: 24px; letter-spacing: .02em; color: var(--ink); }
 html body.clean.rank main #rk-entry .rk-how { grid-column: 1 / -1; max-width: 520px; margin: -10px auto 0; text-align: center; font-family: var(--f-type); font-size: 18px; line-height: 22px; letter-spacing: .02em; color: var(--ink-soft); text-wrap: balance; }
 html body.clean.rank main #rk-entry .field-invalid .seg:not(.seg-tab) button[aria-pressed="false"] { border: 2px solid var(--err); background: #fff8f9; }
 @media (max-width: 560px) { html body.clean.rank main #rk-entry .seg.rk-tall { display: grid; grid-template-columns: minmax(0, 1fr); } }

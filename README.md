@@ -96,7 +96,10 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Before launch, the package also asks** for the CDC (NHANES) files to be downloaded again from cdc.gov and its own tests
   rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
   and marathon "show as beta or wait".
-- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison and is shown as "How Jacked Are You?" (the id stays `ffmi`). The package still has its numbers.
+- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison. The package still has its numbers.
+- **FFMI is worked out for them** from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
+  (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
+- **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **One comparison per result.** The form never asks who to compare with: it is always everyone of that sex in the source (VO2 max is the
   exception, because two of its tables only exist by age). "How you stack up" under the result ranks the same score inside each age band
   and weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.

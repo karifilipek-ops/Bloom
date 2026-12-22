@@ -208,19 +208,19 @@
     return q.unit === unit ? v : T.round(E.convert(E.convert(v, q.unit, unit === "lb" || unit === "kg" ? "kg" : "cm"), unit === "lb" || unit === "kg" ? "kg" : "cm", unit), 1);
   }
   function textIn(q, unit) { if (!q) return ""; if (q.unit === unit) return q.text; var v = inUnit(q, unit); return isFinite(v) ? String(v) : ""; }
-  function entryUnit() {           // the unit of the main number field; "work it out" FFMI takes a weight
-    return test.kind === "ffmi" && mine().variant === "work" ? weightUnit() : T.unitOf(test, A.units);
+  function entryUnit() {           // the unit of the main number field; FFMI is worked out from a body weight
+    return test.kind === "ffmi" ? weightUnit() : T.unitOf(test, A.units);
   }
 
   function drawEntry() {
-    var m = mine(), lift = test.kind === "lift", work = test.kind === "ffmi" && m.variant === "work", unit = entryUnit();
+    var m = mine(), lift = test.kind === "lift", work = test.kind === "ffmi", unit = entryUnit();
     var on = {
       variant: !!test.variant, reps: lift, time: test.kind === "time",
-      height: test.kind === "height" || work, value: test.kind !== "time" && test.kind !== "height",
+      height: test.kind === "height" || work, bf: work, value: test.kind !== "time" && test.kind !== "height",
       sex: true, age: !!test.needAge
     };
     entry.querySelectorAll("[data-field]").forEach(function (el) { el.hidden = !on[el.dataset.field]; });
-    $("sec-entry").textContent = lift ? "Your lift" : test.kind === "reps" ? "Your reps" : test.kind === "time" ? "Your time" : "Your result";
+    $("sec-entry").textContent = lift ? "Your lift" : test.kind === "reps" ? "Your reps" : test.kind === "time" ? "Your time" : work ? "Your body" : "Your result";
     if (test.variant) {
       $("variant-l").textContent = test.variant.name;
       if (seg("variant").dataset.test !== test.id) {
@@ -234,8 +234,8 @@
     seg("variant").classList.toggle("rk-tall", !!test.variant && test.variant.options.length > 2);
 
     // the main number
-    setName($("value-l"), lift ? "Weight lifted" : work ? "Lean mass" : test.kind === "reps" ? "Reps in one set" : test.label || "");
-    var st = $("value-st"), step = work ? [1, 0.5] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], eg = work ? [135, 61] : test.eg || [0, 0];
+    setName($("value-l"), lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
+    var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], eg = work ? [180, 82] : test.eg || [0, 0];
     st.dataset.stepLb = step[0]; st.dataset.stepKg = step[1];
     var v = $("value");
     v.dataset.egLb = eg[0]; v.dataset.egKg = eg[1]; v.placeholder = "e.g. " + eg[A.units === "metric" ? 1 : 0];
@@ -252,7 +252,7 @@
     tab.children[0].textContent = length ? (test.kind === "height" ? "ft" : "in") : "lb"; tab.children[1].textContent = length ? "cm" : "kg";
 
     // height, time, age
-    drawHeight();
+    drawHeight(); if (work) drawFat();
     $("t-h-wrap").hidden = !test.hours;
     var t = m.time || {}, egs = { plank: ["", 2, "00"], one_mile: ["", 8, "30"], run_5k: ["", 28, "00"], run_10k: ["", 58, "00"], marathon: [4, 15, "00"] }[test.id] || [];
     ["h", "m", "s"].forEach(function (k, i) { $("t-" + k).value = t[k] || ""; $("t-" + k).placeholder = egs[i] === "" ? "0" : egs[i]; });
@@ -294,6 +294,28 @@
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
 
+  // ---------- body fat, for FFMI: the slider and example pictures from calc.js, as on the Protein Calculator ----------
+  // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved.
+  var fat = B.bodyFat(), fatFor = "", drawing = false;
+  function fatNow() { return mine().fat ? +mine().fat : A.sex === "f" ? 28 : 20; }
+  function drawFat() {
+    var s = A.sex || "m";
+    drawing = true; $("bf").value = fatNow();
+    if (fatFor !== s) { fatFor = s; fat.render(s); }
+    $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
+    drawLean();
+  }
+  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawLean(); clearError(); }
+  $("bf").addEventListener("input", setFat);
+  $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
+  // What the weight and body fat come to, so nobody has to know their lean mass.
+  function drawLean() {
+    var w = parseFloat($("value").value), out = $("rk-lean");
+    out.hidden = !(w > 0);
+    if (w > 0) out.textContent = "That\u2019s about " + Math.round(w * (1 - fatNow() / 100)) + " " + weightUnit() + " of lean mass.";
+  }
+  $("value").addEventListener("input", function () { if (test.kind === "ffmi") drawLean(); });
+
   // How to do the test so the comparison is fair, in the research package's own words for that group's protocol.
   function drawHow() {
     var f = files[test.id], how = $("rk-how");
@@ -304,12 +326,12 @@
     var p = ref && f.doc.protocols.filter(function (x) { return x.protocol_id === ref.d.protocol_id; })[0];
     if (!p) return;
     how.textContent = howText(p); how.dataset.test = test.id;
-    how.hidden = how.textContent === test.hint;      // already said under the title
+    how.hidden = !how.textContent || how.textContent === test.hint;      // already said under the title
   }
   var STEP_TEST = "An estimate from a step test. Watch numbers are a different measurement.";
   function howText(p) {
     if (test.kind === "lift" && +mine().reps > 1) return "Use a set taken close to failure. We\u2019ll estimate your 1-rep max from it.";
-    if (test.kind === "ffmi" && mine().variant === "work") return "From a DXA scan, use lean mass plus bone (BMC). Scales, calipers and photos can be several points off.";
+    if (test.kind === "ffmi") return "";      // the slider and its examples say it all; "Data & method" has the rest
     if (test.id === "vo2_max" && mine().variant === "step") return STEP_TEST;
     if (test.id === "one_mile" && mine().variant === "mixed") return "Time a measured mile from a standing start. Walking part of it is fine.";
     return p.user_instruction;
@@ -372,14 +394,14 @@
       if (+s > 59) throw new T.Problem("t-s", "Seconds go up to 59.");
       if (test.hours && h !== "" && +min > 59) throw new T.Problem(field, "Minutes go up to 59 when you enter hours.");
       score = (+h || 0) * 3600 + (+min || 0) * 60 + (+s || 0);
-    } else if (test.kind === "height" || (test.kind === "ffmi" && m.variant === "work")) {
+    } else if (test.kind === "height" || test.kind === "ffmi") {
       var tall = heightNow();
       if (test.kind === "height") { field = "height"; score = tall; }
       else {
-        if (!(value > 0)) throw new T.Problem("value", "Enter your lean mass.");
+        if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
-        score = E.convert(value, weightUnit(), "kg") / (meters * meters);
-        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives a score of " + T.round(score, 1) + ". Check your lean mass and height.");
+        score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
+        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
       }
     } else score = value;
     if (test.kind === "lift") {
@@ -392,15 +414,16 @@
     }
     try { T.check(test, ref, score, unit); } catch (e) {
       if (!(e instanceof T.Problem)) throw e;
-      if (est) e.message = "That\u2019s an estimated 1-rep max of " + Math.round(score).toLocaleString("en-US") + " " + unit + ". We can rank " + T.rangeText(test, ref, unit) + ".";      // they typed a weight that does fit
+      if (est && test.kind === "lift") e.message = "That\u2019s an estimated 1-rep max of " + Math.round(score).toLocaleString("en-US") + " " + unit + ". We can rank " + T.rangeText(test, ref, unit) + ".";      // they typed a weight that does fit
       e.field = field; throw e;
     }
     return { score: score, unit: unit, estimated: est };
   }
 
+  var edited = null;               // an FFMI changed on the results page, on its way back from signing in
   function submitEntry() {         // -> true when there is a result to show
-    var refs = files[test.id].refs, m = mine();
-    keep();
+    var refs = files[test.id].refs, m = mine(), was = edited;
+    edited = null; keep();
     try {
       // checked in the order the form asks. The limits are the same for every group of a test.
       if (!A.sex) throw new T.Problem("sex", "Choose male or female.");
@@ -413,7 +436,9 @@
         if (age > 120) throw new T.Problem("age", "Enter an age from 18 to 120.");
       }
       var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant, age: A.age === "" ? NaN : +A.age });
-      show(ref, readEntry(ref));
+      var got = readEntry(ref);
+      if (was && was.test === test.id) got = { score: was.score, unit: got.unit, estimated: false };
+      show(ref, got);
       return true;
     } catch (e) {
       if (!(e instanceof T.Problem)) throw e;
@@ -586,10 +611,10 @@
   function tell(v) {
     var s = shown, k = s.test.kind, text = T.show(s.test, v, s.unit);
     if (k === "height") A.height = s.from.height = { text: String(v), unit: s.unit };
+    else if (k === "ffmi") return;                          // weight and body fat are facts about them: an edited score doesn't change those
     else [A.by[s.test.id], s.from.entry].forEach(function (m) {
       if (k === "time") { m.time = { h: s.test.hours && v >= 3600 ? String(Math.floor(v / 3600)) : "", m: String(Math.floor((s.test.hours ? v % 3600 : v) / 60)), s: ("0" + Math.round(v % 60)).slice(-2) }; return; }
       if (k === "lift") m.reps = "1";
-      if (k === "ffmi") m.variant = "known";
       m.value = { text: text, unit: s.unit };
     });
   }
@@ -678,12 +703,12 @@
         extrapolated: "Your score is past what the source reported, so the rank is an estimate from a fitted tail." }[s.now.method] || "The rank is an estimate from a curve fitted to the published numbers.",
       s.now.proxy ? "* " + d.proxy_reason : s.now.estimated ? "* " + String(d.footnote || "").replace(/^\*\s*/, "") : "",
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
-      s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index): lean mass, bone included, in kilograms divided by height in meters squared. This is the plain version, without the extra height correction some calculators add. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "",
+      s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "",
       $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score inside smaller groups from the same source." + (s.test.kind === "ffmi" ? " Ages 60 and up come from an older round of the survey, 1999 to 2006." : ""),
       "The curve is a smooth bell fitted to the same group, so its shape is simplified. Your rank always comes from the real numbers."
     ];
     part("Who you\u2019re compared with", [d.group_label + ".", facts([["People", d.n ? d.n.toLocaleString("en-US") : "Not stated by the source"], [/report$/.test(d.years) ? "Published" : "Years", T.years(s.ref).replace(/^undated$/, "Undated")], ["Country", d.country === "mixed" ? "Mixed" : d.country], ["Good to know", T.about(s.ref)]])]);
-    part("How to do the test", [p.protocol_id === "mcaft_step_test_estimate" ? STEP_TEST : p.user_instruction, facts([["Setup", p.setup], ["Movement", p.range_of_motion], ["Equipment", p.equipment], ["Doesn\u2019t count", p.invalid_if]])]);
+    part("How to do the test", [p.protocol_id === "mcaft_step_test_estimate" ? STEP_TEST : s.test.kind === "ffmi" ? "Enter your weight, height and body fat. The people here had a DXA body scan, so a scan is the closest match. A scale, calipers or a photo can be several points off." : p.user_instruction, facts([["Setup", p.setup], ["Movement", p.range_of_motion], ["Equipment", p.equipment], ["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", how);
     part(d.source_ids.length > 1 ? "Sources" : "Source", d.source_ids.map(function (id) {
       var src = doc.sources.filter(function (x) { return x.source_id === id; })[0], box = el("div", "", "rk-source"), url = /^https:\/\/[^\s]+/.exec(src.url_or_doi || "");
@@ -744,7 +769,7 @@
     text("Where do you rank?", W - 58, 1290, 44, "#51428c", "right");
     return c;
   }
-  function shareText() { var s = shown; return "My " + called(s.test) + ": " + T.full(s.test, s.score, s.unit) + (s.estimated ? " estimated 1RM" : s.test.kind === "lift" ? " 1RM" : "") + ". " + T.phrase(s.test, s.now, s.ref, true) + ". " + T.groupLine(s.ref) + "."; }
+  function shareText() { var s = shown; return "My " + called(s.test) + ": " + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " estimated 1RM" : " 1RM") : s.estimated ? " (estimated)" : "") + ". " + T.phrase(s.test, s.now, s.ref, true) + ". " + T.groupLine(s.ref) + "."; }
   function shareImage() {
     return new Promise(function (ok, no) { shareCanvas().toBlob(function (b) { if (b) ok(b); else no(new Error("no image")); }, "image/png"); });
   }
@@ -781,9 +806,9 @@
       var s = shown, f = s.from, m = f.entry, q = function (v) { return v ? v.text + " " + v.unit : ""; };
       var inputs = { test: s.test.id, units: f.units, sex: f.sex, score: s.score, score_unit: s.unit, estimated: s.estimated };
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
-        age: s.test.needAge ? f.age : "", height: s.test.kind === "height" || m.variant === "work" ? q(f.height) : "" };
+        age: s.test.needAge ? f.age : "", height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
-      return { inputs: inputs, results: { r_test: s.test.short || s.test.name, r_score: T.full(s.test, s.score, s.unit) + (s.estimated ? " est. 1RM" : s.test.kind === "lift" ? " 1RM" : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
+      return { inputs: inputs, results: { r_test: s.test.name, r_score: T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_group: T.groupLine(s.ref), r_source: T.sourceLine(s.ref), r_ref: s.ref.id } };
     },
     // Back from signing in: put everything back as it was. auth.js submits the form once this resolves.
     resume: function (i) {
@@ -793,7 +818,8 @@
       A.units = i.units === "metric" ? "metric" : "imperial"; A.sex = i.sex || ""; A.age = i.age || "";
       if (i.height) A.height = q(i.height);
       var m = mine(), t = String(i.time || "").split(":");
-      m.variant = i.variant || m.variant; m.reps = i.reps || "1"; m.value = q(i.value);
+      m.variant = i.variant || m.variant; m.reps = i.reps || "1"; m.value = q(i.value); m.fat = i.body_fat || "";
+      edited = test.kind === "ffmi" && !i.estimated && +i.score > 0 ? { test: test.id, score: +i.score } : null;
       if (t.length === 3) m.time = { h: t[0], m: t[1], s: t[2] };
       return load(test.id).then(function () { go("entry"); });
     }

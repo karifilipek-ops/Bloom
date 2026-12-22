@@ -11,7 +11,7 @@ T.TESTS.forEach((t) => { docs[t.id] = JSON.parse(fs.readFileSync(path.join(ROOT,
 const B = T.BY_ID;
 
 // The 18 tests, in the approved order.
-eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|How Jacked Are You?|Arm Circumference|Waist Circumference", "tests");
+eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|FFMI|Arm Circumference|Waist Circumference", "tests");
 eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique4", "categories");
 T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
 
@@ -103,7 +103,7 @@ eq(cap("bench_press", { sex: "m" }, 315, "lb"), "BETTER THAN 65% OF MALE POWERLI
 eq(cap("run_5k", { sex: "f" }, 1560, "s"), "FASTER THAN 98% OF WOMEN IN THIS RACE", "5K");
 eq(cap("vo2_max", { sex: "m", age: 30, variant: "step" }, 45, "ml/kg/min").replace(/\d+%/, "N%"), "BETTER THAN N% OF CANADIAN MEN YOUR AGE", "VO2 is always by age");
 eq(cap("vo2_max", { sex: "m", age: 30, variant: "step" }, 45, "ml/kg/min", true).replace(/\d+%/, "N%"), "BETTER THAN N% OF CANADIAN MEN 30\u201334", "VO2, shared");
-eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2"), "MORE JACKED THAN 68% OF U.S. MEN", "jacked");
+eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2"), "MORE MUSCULAR THAN 68% OF U.S. MEN", "FFMI");
 ok(/^LOWER THAN 8\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF U\.S\. WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MALE STUDENTS IN CHINA", "tied at zero");

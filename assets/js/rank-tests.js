@@ -12,7 +12,7 @@
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
   // needAge: the group can't be picked without an age. toward: which way the first What If goes.
   var TESTS = [
-    { id: "bench_press", cat: "strength", name: "Bench Press", icon: "/assets/icons/1rm.svg", kind: "lift", cta: "Enter my lift",
+    { id: "bench_press", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
     { id: "squat", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
@@ -30,7 +30,7 @@
       hint: "Use a grip tester (dynamometer) reading from one or both hands.", ask: "What if I squeezed", label: "Grip strength", noun: "grip", eg: [180, 82],
       variant: { name: "How was it measured?", options: [["both", "Both hands added"], ["one", "Best one hand"]] } },
 
-    { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "/assets/icons/vo2.svg", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
+    { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max", needAge: true,
       hint: "Use a lab or fitness-test result. Watch numbers don\u2019t compare.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42],
       variant: { name: "How was it measured?", options: [["step", "Step test"], ["treadmill", "Treadmill estimate"], ["lab", "Lab test"]] } },
     { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", toward: -1,
@@ -47,15 +47,14 @@
 
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "How Jacked Are You?", called: "FFMI", short: "How Jacked", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find out", than: "More jacked",
-      hint: "How much muscle you carry for your height. The science name is FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)", eg: [20, 20],
-      variant: { name: "What do you have?", options: [["work", "Lean mass"], ["known", "My FFMI"]] } },
+    { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Get my FFMI", than: "More muscular",
+      hint: "How much muscle you carry for your height. Like BMI, without the fat.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
     { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
     { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", toward: -1,
       hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] }
   ];
-  TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
+  TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
   var BY_ID = {};
   TESTS.forEach(function (t) { BY_ID[t.id] = t; });
   var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
@@ -74,7 +73,7 @@
     vo2_max: { step: ["chms5_vo2"], treadmill: ["nhanes9904_vo2"], lab: ["friend15_vo2"] },
     resting_heart_rate: { "": ["nhanes2123_pulse"] }, one_mile: { ran: ["oru_mile"], mixed: ["oru_mile"] },
     run_5k: { "": ["cb17_5k"] }, run_10k: { "": ["mcmtt_10k"] }, marathon: { "": ["nyc19_marathon"] },
-    height: { "": ["nhanes2123_height"] }, ffmi: { known: ["nhanes1114_ffmi", "nhanes9906_ffmi"], work: ["nhanes1114_ffmi", "nhanes9906_ffmi"] },
+    height: { "": ["nhanes2123_height"] }, ffmi: { "": ["nhanes1114_ffmi", "nhanes9906_ffmi"] },
     arm_circumference: { "": ["nhanes2123_arm"] }, waist_circumference: { "": ["nhanes2123_waist"] }
   };
 
@@ -172,7 +171,8 @@
   // The label over the score: EST 1RM, LB, REPS, TIME...
   function unitLabel(test, unit, estimated) {
     if (test.kind === "lift") return estimated ? "Est 1RM" : "1RM";      // the unit sits beside the number
-    return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min", "kg/m2": "FFMI" }[unit];
+    if (test.kind === "ffmi") return estimated ? "Est FFMI" : "FFMI";
+    return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min" }[unit];
   }
 
   // ---------- one-rep max: Brzycki, the same formula as the 1-Rep Max and Strength Standards calculators ----------
