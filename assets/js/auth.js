@@ -33,7 +33,8 @@
     "/1-rep-max-calculator/": "one_rep_max",
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
-    "/how-long-should-i-diet-calculator/": "diet_length"
+    "/how-long-should-i-diet-calculator/": "diet_length",
+    "/where-do-you-rank/": "rank"
   };
   var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
@@ -219,7 +220,11 @@
   }
 
   // ---------- reading a calculation off the page ----------
+  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?"):
+  // snapshot() -> { inputs, results }, and resume(inputs) -> a promise that settles once the form is refilled.
   function snapshot() {
+    var own = window.BMSaveSource && window.BMSaveSource.snapshot();
+    if (own) return { inputs: fit(own.inputs), results: fit(own.results) };
     var form = document.getElementById("form"), results = document.getElementById("results");
     var inputs = {}, out = {};
     if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();   // never save a number mid count-up
@@ -266,7 +271,8 @@
     strength_standards: ":scope > #r-lifts",    // overall level and each lift (before the standards table)
     muscle_gain: ":scope > #gauge",             // the potential number and gauge (before the tables and timeline)
     creatine: ":scope > .stats",                // the daily dose and its stats (before the loading tip)
-    diet_length: ":scope > .stats"              // weeks and stats (before the chart)
+    diet_length: ":scope > .stats",             // weeks and stats (before the chart)
+    rank: ":scope > .rk-actions"                // under the page's own Save button, which presses this card's
   };
 
   function makeCard(resume) {
@@ -331,6 +337,18 @@
   }
   function pendingDeletes() { try { var p = JSON.parse(get(DEL_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
   document.addEventListener("bm:result-changed", function () {
+    if (window.BMSaveSource) {                             // the score was edited on the results page
+      cards.forEach(function (card) {
+        if (!card.isConnected) return;
+        if (card.dataset.state === "local") {              // still only on this device: keep that copy in step
+          var now = snapshot();
+          enqueue({ client_id: card.dataset.cid, calculator: calculator, inputs: now.inputs, results: now.results, calculated_at: card.dataset.at });
+        } else if (card.dataset.state !== "idle") {        // already saved: this is a new result, not saved yet
+          card.dataset.cid = uuid(); card.dataset.at = new Date().toISOString(); card.dataset.state = "idle"; drawCard(card);
+        }
+      });
+      return;
+    }
     if (!GOAL_CARD) return;
     cards.forEach(function (card) {
       if (!card.isConnected) return;
@@ -395,12 +413,14 @@
       card.dataset.state = "saving"; drawCard(card);
       delete failed[row.client_id];
       upload(row).then(function () {
-        done[row.client_id] = true; card.dataset.state = "saved";
+        done[row.client_id] = true;
+        if (card.dataset.cid !== row.client_id) return;    // a newer result has taken this card's place
+        card.dataset.state = "saved";
         if (GOAL_CARD) card.dataset.key = goalNow().key;
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
-        function () { card.dataset.state = "error"; drawCard(card); });
+        function () { if (card.dataset.cid === row.client_id) { card.dataset.state = "error"; drawCard(card); } });
       return;
     }
     // Not signed in: keep it here until they sign in. Signed in elsewhere in this browser? Check first.
@@ -545,6 +565,10 @@
     if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) return;
     var form = document.getElementById("form");
     if (!form) return;
+    if (window.BMSaveSource) {                           // the page refills itself, then the same submit as below
+      window.BMSaveSource.resume(r.inputs).then(function () { finish(function () {}); }, function () { refreshCards(); });
+      return;
+    }
     var results = document.getElementById("results");
     var inResults = function (e) { return results && results.contains(e); };
     function apply(inside) {
@@ -567,6 +591,10 @@
     try {
       apply(false);                                    // the form: choices first, then numbers (unit switches can rewrite numbers)
       apply(false);
+      finish(function () { apply(true); });            // controls inside the result (TDEE goal and pace)
+    } catch (e) { pendingResume = null; }
+    function finish(after) {
+      var results = document.getElementById("results");
       var state = r.queued ? (signingIn || user ? "saving" : "local") : "idle";
       if (state === "saving" && !queue().some(function (x) { return x.client_id === r.cid; }) && !done[r.cid]) {
         done[r.cid] = true;                            // already uploaded (this page beat us to it)
@@ -574,14 +602,14 @@
       pendingResume = { cid: r.cid, at: r.at, state: state };
       if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       setTimeout(function () {
-        apply(true);                                   // controls inside the result (TDEE goal and pace)
+        after();
         var card = results && results.querySelector(".bm-save");
         if (card && !results.hidden) {
           if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();
           card.scrollIntoView({ block: "center" });
         }
       }, 120);
-    } catch (e) { pendingResume = null; }
+    }
   }
   var pendingResume = null;
 
@@ -632,6 +660,12 @@
     client: client,
     signInHTML: signInHTML,
     signIn: googleSignIn,
+    saveResult: function () {                            // a page's own Save button ("Where Do You Rank?")
+      var results = document.getElementById("results"), card = results && results.querySelector(".bm-save");
+      if (!card && results && !results.hidden) { makeCard(null); card = results.querySelector(".bm-save"); }
+      if (card && (card.dataset.state === "idle" || card.dataset.state === "error")) save(card);
+      return card || null;
+    },
     copyLink: copyLink,
     toast: toast,
     signOut: function () { return client().then(function (c) { return c.auth.signOut(); }); },

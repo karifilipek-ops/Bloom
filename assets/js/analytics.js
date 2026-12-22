@@ -41,7 +41,8 @@
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
     "/how-long-should-i-diet-calculator/": "diet_length",
-    "/fiber-calculator/": "fiber"
+    "/fiber-calculator/": "fiber",
+    "/where-do-you-rank/": "rank"
   };
   var page = path.replace(/index\.html$/, "");
   if (page.slice(-1) !== "/") page += "/";

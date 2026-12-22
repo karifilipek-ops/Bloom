@@ -203,7 +203,8 @@
     return true;
   }
   function calcParts(h, iconName) {
-    var sec = document.querySelector("body.clean main.wrap > form.calc.split > section.calc-sec");
+    // The first panel on screen: "Where Do You Rank?" shows one step at a time, so its first section can be hidden.
+    var sec = [].filter.call(document.querySelectorAll("body.clean main.wrap > form.calc.split > section.calc-sec"), function (s) { return s.offsetParent; })[0];
     if (!sec || !h) return false;
     nm(h, iconName);
     nm(sec, "bm-surface");

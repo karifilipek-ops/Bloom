@@ -1,0 +1,88 @@
+// "Where Do You Rank?": the 19 tests, group choice, formats, limits and wording (assets/js/rank-tests.js).
+// The scoring itself is checked against the research package in rank-engine.test.js. Run: node tests/rank-tests.test.js
+global.BodymathRank = require("../assets/js/rank-engine.js");
+const T = require("../assets/js/rank-tests.js"), E = global.BodymathRank, fs = require("fs"), path = require("path");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  FAIL", m); } };
+const eq = (a, b, m) => ok(a === b, m + ": got " + JSON.stringify(a) + ", want " + JSON.stringify(b));
+const problem = (f, m) => { try { f(); ok(false, m + ": no problem raised"); } catch (e) { ok(e instanceof T.Problem, m + ": " + e); return e; } return {}; };
+const ROOT = path.join(__dirname, ".."), refs = {}, docs = {};
+T.TESTS.forEach((t) => { docs[t.id] = JSON.parse(fs.readFileSync(path.join(ROOT, "where-do-you-rank/data", t.id + ".json"))); refs[t.id] = E.load(docs[t.id]); });
+const B = T.BY_ID;
+
+// The 19 tests, in the approved order.
+eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|FFMI|Arm Circumference|Waist Circumference|Lean Body Mass", "tests");
+eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Body composition5", "categories");
+T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
+
+// Every group a visitor can reach: ranks, a drawable axis, a What If inside the limits, and words for all of it.
+let groups = 0;
+for (const t of T.TESTS) for (const sex of ["m", "f"]) for (const variant of t.variant ? t.variant.options.map((o) => o[0]) : [""]) {
+  const asks = [{ compare: "all", age: 30 }];
+  if (t.needAge || t.compare.includes("age")) for (let age = 18; age <= 95; age++) asks.push({ compare: "age", age });
+  if (t.compare.includes("class")) for (let kg = 40; kg <= 180; kg += 5) asks.push({ compare: "class", bodyweightKg: kg });
+  for (const a of asks) {
+    let r;
+    try { r = T.pickGroup(t, refs[t.id], { sex, variant, ...a }); } catch (e) { ok(e instanceof T.Problem && e.message.length > 20, `${t.id} ${sex} ${JSON.stringify(a)}: ${e}`); continue; }
+    groups++;
+    const g = r.d.group, who = `${t.id} ${sex} ${variant} ${JSON.stringify(a)}`;
+    ok(g.sex === (sex === "m" ? "male" : "female"), who + " sex");
+    if (a.compare === "age") ok(a.age >= g.age_min && (g.age_max === null || a.age <= g.age_max), who + " age band");
+    ok(T.about(r) && T.groupLine(r) && !/undefined|null/.test(T.groupLine(r) + T.sourceLine(r)), who + " words");
+    for (const sys of ["imperial", "metric"]) {
+      const u = T.unitOf(t, sys), lim = T.limits(r, u), median = E.convert(r.rankToScore(50), r.unit, u);
+      for (const s of [lim[0], median, lim[1]]) {
+        const k = T.rank(r, s, u), ax = T.axis(t, r, u, [s]), w = T.firstWhatIf(t, r, ax, s, u);
+        ok(k.percentile >= 0 && k.percentile <= 100 && !/100th|NaN|undefined/.test(T.percentileText(k) + T.caption(t, k)), who + " rank at " + s);
+        ok(ax.lo <= s + 1e-9 && ax.hi >= s - 1e-9 && ax.ticks.length >= 2 && ax.ticks.length <= 8, who + " axis at " + s + " " + JSON.stringify(ax));
+        ok(w >= lim[0] - 1e-6 && w <= lim[1] + 1e-6 && w !== s, who + " what if " + w + " at " + s);
+        for (const d of [1, -1]) { const b = T.bump(t, r, s, u, d); ok(b >= lim[0] - 1e-6 && b <= lim[1] + 1e-6, who + " bump " + b); }
+      }
+    }
+  }
+}
+ok(groups > 1000, "reached " + groups + " groups");
+ok(/women\u2019s pull-up/.test(problem(() => T.pickGroup(B.pull_ups, refs.pull_ups, { sex: "f", compare: "all" }), "women's pull-ups are held back").message), "held message");
+
+// Bench Press from the approved result page.
+const men = T.pickGroup(B.bench_press, refs.bench_press, { sex: "m", compare: "all" });
+eq(T.percentileText(T.rank(men, 315, "lb")), "65th", "315 lb");
+eq(T.groupLine(men), "Male powerlifters \u00b7 18+ \u00b7 U.S. meets", "group line");
+eq(T.sourceLine(men), "OpenPowerlifting \u00b7 2022\u201326", "source line");
+eq(T.groupLine(T.pickGroup(B.bench_press, refs.bench_press, { sex: "m", compare: "class", bodyweightKg: 92 })).split(" \u00b7 ").pop(), "93 kg class", "weight class");
+
+// One-rep max: the 1-Rep Max calculator's own formula (Brzycki).
+const calc = fs.readFileSync(path.join(ROOT, "1-rep-max-calculator/index.html"), "utf8") + fs.readFileSync(path.join(ROOT, "assets/js/calc.js"), "utf8");
+ok(/36\s*\/\s*\(\s*37\s*-/.test(calc), "the 1RM page still uses Brzycki");
+eq(T.oneRepMax(225, 1), 225, "1 rep is the max"); eq(T.round(T.oneRepMax(225, 5), 1), 253.1, "225 x 5"); eq(T.round(T.oneRepMax(225, 12), 1), 324, "225 x 12");
+
+// Times and heights as people write them.
+[["24:30", 1470], ["1:02:03", 3723], ["2430", 1470], ["45", 45], ["4:05:00", 14700], ["40500", 14700], ["24.30", 1470], [" 7:05 ", 425], ["abc", NaN], ["", NaN], ["7:75", NaN], ["-5:00", NaN]].forEach(([t, s]) => ok(Object.is(T.readClock(t), s), "clock " + t + " -> " + T.readClock(t)));
+[["6'1", 73], ["6'1\"", 73], ["6 1", 73], ["5\u20199\u201d", 69], ["73", 73], ["5'11.5", 71.5], ["6'", 72], ["6", 72], ["5'13", NaN], ["tall", NaN]].forEach(([t, s]) => ok(Object.is(T.readFeet(t), s), "feet " + t + " -> " + T.readFeet(t)));
+eq(T.clock(14700), "4:05:00", "clock out"); eq(T.clock(65), "1:05", "clock out"); eq(T.feet(71.96), "6'0\"", "feet carries");
+eq(T.show(B.height, 73, "in"), "6'1\"", "height"); eq(T.full(B.push_ups, 1, "reps"), "1 rep", "one rep"); eq(T.full(B.bench_press, 315, "lb"), "315 lb", "lb");
+
+// Limits: zero reps are a real score, halves and nonsense are not.
+const push = T.pickGroup(B.push_ups, refs.push_ups, { sex: "m", compare: "all" });
+eq(T.check(B.push_ups, push, 0, "reps"), 0, "zero reps");
+ok(/TIED|LOWEST|BETTER/.test(T.caption(B.push_ups, T.rank(push, 0, "reps"))), "zero reps has a caption");
+[[1.5, /whole/], [-1, /from 0/], [NaN, /Zero is fine/], [1e6, /from 0/]].forEach(([v, re]) => ok(re.test(problem(() => T.check(B.push_ups, push, v, "reps"), "reps " + v).message), "reps message " + v));
+[0, -5, 5000, NaN, Infinity].forEach((v) => problem(() => T.check(B.bench_press, men, v, "lb"), "bench " + v));
+eq(T.bump(B.bench_press, men, 279, "lb", 1), 280, "279 up"); eq(T.bump(B.bench_press, men, 279, "lb", -1), 275, "279 down"); eq(T.bump(B.push_ups, push, 0, "reps", -1), 0, "0 stays");
+
+// Units: the same bar gives the same rank in pounds and kilograms.
+ok(Math.abs(T.rank(men, 315, "lb").percentile - T.rank(men, 315 * 0.45359237, "kg").percentile) < 1e-6, "lb = kg");
+
+// Words.
+eq([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 99, 99.9].map(T.ordinal).join(" "), "1st 2nd 3rd 4th 11th 12th 13th 21st 22nd 23rd 99th 99.9th", "ordinals");
+eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounded up to 100"); eq(T.whole(0.2), 1, "low end");
+const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m", compare: "all" });
+ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
+ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
+
+// The public data files carry no internal research notes.
+const raw = JSON.stringify(docs);
+["commercial_reuse", "status_reason", "small_group_note", "Do not launch", "recruitment"].forEach((w) => ok(!raw.includes(w), "public data has no " + w));
+
+console.log(`rank-tests: ${pass} passed, ${fail} failed (${groups} group choices)`);
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Do You Rank? Strength, Cardio &amp; Body Percentiles | Bodymath.io</title>
+  <meta name="description" content="Pick from 19 strength, cardio and body tests, enter your result and see your percentile on the bell curve. Then slide to see what a better score would do.">
+  <link rel="canonical" href="https://www.bodymath.io/where-do-you-rank/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bodymath.io">
+  <meta property="og:title" content="Where Do You Rank?">
+  <meta property="og:description" content="Pick from 19 strength, cardio and body tests, enter your result and see your percentile on the bell curve. Then slide to see what a better score would do.">
+  <meta property="og:url" content="https://www.bodymath.io/where-do-you-rank/">
+  <meta property="og:image" content="https://www.bodymath.io/assets/img/og/where-do-you-rank.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.bodymath.io/assets/img/og/where-do-you-rank.png">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <script src="/assets/js/handoff.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/rank.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+  <script type="application/ld+json" data-seo>
+  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Where Do You Rank?", "url": "https://www.bodymath.io/where-do-you-rank/", "description": "Pick from 19 strength, cardio and body tests, enter your result and see your percentile on the bell curve. Then slide to see what a better score would do.", "image": "https://www.bodymath.io/assets/img/og/where-do-you-rank.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Where Do You Rank?", "item": "https://www.bodymath.io/where-do-you-rank/"}]}]
+  </script>
+</head>
+<body class="clean rank" data-view="picker">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <header class="hero sm ph-no-capture">
+      <img class="px" id="rk-icon" src="/assets/icons/where-do-you-rank.svg" alt="" height="64">
+      <h1 id="rk-title">Where Do You Rank?</h1>
+    </header>
+    <p class="lede" id="rk-lede">Pick a test to find your percentile.</p>
+    <p class="lede rk-sub results ph-no-capture" id="rk-sub" hidden><span></span></p>
+    <form class="calc split" id="form" novalidate>
+      <!-- 1. Pick a test (the tabs and buttons come from rank-tests.js) -->
+      <section class="calc-sec" id="rk-picker" aria-labelledby="sec-pick">
+        <h2 id="sec-pick">Choose a test</h2>
+        <div class="rk-tabs" role="tablist" aria-label="Test category"></div>
+        <div class="rk-tests" id="rk-tests" role="tabpanel"></div>
+        <p class="rk-hint" id="rk-hint" aria-live="polite"></p>
+        <div class="actions"><button class="btn" type="button" id="rk-go">Enter my lift</button></div>
+      </section>
+
+      <!-- 2. Enter the result: rank.js shows only the fields the chosen test needs -->
+      <section class="calc-sec" id="rk-entry" aria-labelledby="sec-entry" hidden>
+        <h2 id="sec-entry">Your lift</h2>
+        <div class="fields">
+          <div class="field full" data-field="variant"><span class="label" id="variant-l"></span>
+            <div class="seg" data-name="variant" role="group" aria-labelledby="variant-l"></div></div>
+          <div class="field full half-seg" data-field="mode"><span class="label" id="mode-l">What do you have?</span>
+            <div class="seg" data-name="mode" role="group" aria-labelledby="mode-l"><button type="button" data-value="max" aria-pressed="true">My max</button><button type="button" data-value="set" aria-pressed="false">A recent set</button></div></div>
+          <div class="field full" data-field="value">
+            <div class="unit-row"><label for="value" id="value-l">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units"><button type="button" data-value="imperial" aria-pressed="true">lb</button><button type="button" data-value="metric" aria-pressed="false">kg</button></div></div>
+            <div class="stepper" id="value-st"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease">-</button><div class="unit-wrap"><input type="number" id="value" inputmode="decimal" min="0" step="any" aria-describedby="rk-how"><span class="u" id="value-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase">+</button></div>
+          </div>
+          <div class="field full" data-field="time" role="group" aria-labelledby="time-l"><span class="label" id="time-l">Time</span>
+            <div class="rk-time"><div class="unit-wrap" id="t-h-wrap"><input type="text" id="t-h" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Hours"><span class="u">hr</span></div><div class="unit-wrap"><input type="text" id="t-m" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Minutes" aria-describedby="rk-how"><span class="u">min</span></div><div class="unit-wrap"><input type="text" id="t-s" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Seconds"><span class="u">sec</span></div></div></div>
+          <div class="field full" data-field="height" role="group" aria-labelledby="height-l">
+            <div class="unit-row"><span class="label" id="height-l">Height</span></div>
+            <div class="rk-time" data-sys="imperial"><div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" min="0" aria-label="Height, feet" placeholder="e.g. 5"><span class="u">ft</span></div><div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" min="0" step="any" aria-label="Height, inches" placeholder="e.g. 9"><span class="u">in</span></div></div>
+            <div data-sys="metric" hidden><div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" min="0" step="any" aria-label="Height, centimeters" placeholder="e.g. 175"><span class="u">cm</span></div></div></div>
+          <div class="field full" data-field="reps"><span class="label" id="reps-l">Reps in that set</span>
+            <div class="seg chips rk-reps" data-name="reps" role="group" aria-labelledby="reps-l"><button type="button" data-value="1" aria-pressed="false">1</button><button type="button" data-value="2" aria-pressed="false">2</button><button type="button" data-value="3" aria-pressed="false">3</button><button type="button" data-value="4" aria-pressed="false">4</button><button type="button" data-value="5" aria-pressed="false">5</button><button type="button" data-value="6" aria-pressed="false">6</button><button type="button" data-value="7" aria-pressed="false">7</button><button type="button" data-value="8" aria-pressed="false">8</button><button type="button" data-value="9" aria-pressed="false">9</button><button type="button" data-value="10" aria-pressed="false">10</button><button type="button" data-value="11" aria-pressed="false">11</button><button type="button" data-value="12" aria-pressed="false">12</button></div></div>
+          <p class="hint rk-how" id="rk-how"></p>
+          <div class="field full half-seg" data-field="sex"><span class="label" id="sex-l">Sex</span>
+            <div class="seg" data-name="sex" id="sex" role="group" aria-labelledby="sex-l"><button type="button" data-value="m" aria-pressed="false">Male</button><button type="button" data-value="f" aria-pressed="false">Female</button></div></div>
+          <div class="field full" data-field="compare"><span class="label" id="compare-l">Compare me with</span>
+            <div class="seg" data-name="compare" role="group" aria-labelledby="compare-l"><button type="button" data-value="all" aria-pressed="true"></button><button type="button" data-value="age" aria-pressed="false">My age group</button><button type="button" data-value="class" aria-pressed="false">My weight class</button></div></div>
+          <div class="field full" data-field="age"><label for="age">Age</label>
+            <div class="unit-wrap"><input type="number" id="age" inputmode="numeric" min="18" max="120" placeholder="e.g. 30"><span class="u">yrs</span></div></div>
+          <div class="field full" data-field="bodyweight"><label for="bodyweight">Body weight</label>
+            <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease body weight">-</button><div class="unit-wrap"><input type="number" id="bodyweight" inputmode="decimal" min="0" step="any" data-eg-lb="180" data-eg-kg="82"><span class="u" id="bodyweight-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase body weight">+</button></div></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit" id="rk-submit">See where I rank</button></div>
+      </section>
+
+      <!-- 3. The result -->
+      <div class="results calc-sec" id="results" hidden>
+        <div class="big main rk-card">
+          <div class="rk-top">
+            <div class="rk-you"><label class="rk-k" for="rk-score" id="rk-unit">lb</label>
+              <div class="rk-edit"><button type="button" class="rk-b" data-dir="-1" aria-label="Lower my score">-</button><input type="text" id="rk-score" autocomplete="off" spellcheck="false"><button type="button" class="rk-b" data-dir="1" aria-label="Raise my score">+</button></div></div>
+            <div class="rk-pct"><div class="rk-k">Percentile</div><div class="rk-rank" id="rk-rank"></div></div>
+          </div>
+          <div class="rk-chart" id="rk-chart" role="img"></div>
+          <p class="rk-cap"><span id="rk-cap"></span></p>
+        </div>
+        <div class="rk-if">
+          <p class="rk-q"><label for="rk-what" id="rk-ask">What if I benched</label> <span class="rk-w"><span class="rk-field"><input type="text" id="rk-what" autocomplete="off" spellcheck="false"><span class="rk-u" id="rk-what-u"></span></span><span class="rk-qm">?</span></span></p>
+          <div class="rk-slider"><input type="range" id="rk-range" step="any" aria-label="What if score"></div>
+          <p class="rk-then" id="rk-then"><span></span><b></b>.</p>
+        </div>
+        <div class="rk-actions">
+          <button type="button" class="rk-save" id="rk-save" data-accounts hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M2 1.6h12v14.8l-6-4.6-6 4.6z"/></svg><span>Save</span></button>
+          <button type="button" class="rk-share" id="rk-share"><svg width="18" height="19" viewBox="0 0 18 19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.6 8H1.4v10h15.2V8h-3.2M9 12.6V1.4M5 5.2 9 1.3l4 3.9"/></svg><span>Share result</span></button>
+        </div>
+        <div class="rk-src"><span id="rk-source"></span><button type="button" class="rk-link" id="rk-method">Data &amp; method</button></div>
+        <p class="rk-est" id="rk-est" hidden></p>
+        <p class="rk-change"><button type="button" class="rk-link" id="rk-change">Change my details</button></p>
+        <p class="rk-sr" id="rk-live" role="status"></p>
+      </div>
+    </form>
+  </main>
+
+  <dialog class="rk-sheet results ph-no-capture" id="rk-sheet" aria-labelledby="rk-sheet-h"><div class="rk-sheet-in">
+    <div class="rk-sheet-top"><h2 id="rk-sheet-h">Data &amp; method</h2><button type="button" class="rk-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M2 2l10 10M12 2 2 12"/></svg></button></div>
+    <div class="rk-sheet-body"></div>
+  </div></dialog>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script src="/assets/js/calc.js"></script>
+  <script src="/assets/js/rank-engine.js"></script>
+  <script src="/assets/js/rank-tests.js"></script>
+  <script src="/assets/js/rank-chart.js"></script>
+  <script src="/assets/js/rank.js"></script>
+</body>
+</html>
