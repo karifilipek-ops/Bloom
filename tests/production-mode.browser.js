@@ -507,8 +507,8 @@ const PREFLIP_COPY = [
       pend("X5-photo-upload-walk", "F1 / F8", "upload a progress photo (Storage on " + PROD_REF + ") and check delete removes it, once PHOTOS_LIVE and server PHOTOS_LIVE=1 are set");
 
       // g) Habits: production starts 'off', then the rollout opens it (the kill switch is mode 'off')
-      await p.goto(LIVE + "/habits/"); await p.waitForSelector("#habits .hb-gate, .mb-hbday", { timeout: 15000 }).catch(() => {}); await sleep(900);
-      ok(/Habits isn.t available right now\./.test(await p.textContent("#habits").catch(() => "")) && !(await p.$(".mb-hbday")), "Habits, mode off (production's first setting): 'Habits isn’t available right now.'");
+      await p.goto(LIVE + "/habits/"); await p.waitForSelector("#habits .hb-gate, .hb-daypanel", { timeout: 15000 }).catch(() => {}); await sleep(900);
+      ok(/Habits isn.t available right now\./.test(await p.textContent("#habits").catch(() => "")) && !(await p.$(".hb-daypanel")), "Habits, mode off (production's first setting): 'Habits isn’t available right now.'");
       const titleOff = await p.title();
       ok(titleOff === "Habits | Bodymath.io", "the Habits title is 'Habits | Bodymath.io' (" + titleOff + ")");
       m.sb.setMode("everyone");
