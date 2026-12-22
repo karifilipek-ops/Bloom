@@ -55,6 +55,15 @@ eq(T.SOURCE_LINE, "Worldwide estimate", "source line");
     eq([g.age.length, g.weight.length].join(), t.kind === "lift" ? "6,8" : "6,0", who + " crowd groups");
     // They are some of the people in the world, so no more of them can reach a mark than people can.
     for (let p = 1; p < 99.95; p += 0.5) { const x = c.rankToScore(p), a = c.scoreToRank(x).topShare * n.of, b = w.scoreToRank(x).topShare; ok(a <= b * 1.1, who + " at " + x.toFixed(1) + ": " + a + " of the world, but " + b + " of people"); }
+    // The same, age by age, and it is never easier to be ahead of them than of everyone.
+    const W = T.groups(t, refs[t.id], { sex }).age, C = T.groups(t, refs[t.id], { sex, among: t.crowd }).age;
+    [[c, w, n.of, "all"], ...C.map((a, i) => [a, W[i], 0, a.d.group.age_min])].forEach(([a, b, of, age]) => {
+      const lo = a.d.group.age_min, hi = a.d.group.age_max || 200, p = P.tests[t.id], sh = p.crowd ? p.crowd[full].share : p[full].trained.share.map((x, i) => x + p[full].advanced.share[i]);
+      let some = 0, every = 0; P.population[full].forEach((x, i) => { const y = 18 + i; if (y >= lo && y <= hi) { every += x; some += x * sh[p.ages.findLastIndex((g) => g <= y)]; } });
+      let worst = 0, easy = ""; for (let q = 1; q < 99.95; q += 0.5) { const x = a.rankToScore(q), A = a.scoreToRank(x), B = b.scoreToRank(x); const them = A.topShare * some / every; if (them > 1e-5) worst = Math.max(worst, them / B.topShare);      // past one in 100,000 nothing on the page shows it
+         if (T.whole(A.percentile) > T.whole(B.percentile)) easy = q + ": " + A.percentile + " over " + B.percentile; }
+      ok(worst <= 1.3, who + " age " + age + ": more of them than people, " + worst.toFixed(2)); eq(easy, "", who + " age " + age + " easier than everyone");
+    });
     const x = c.rankToScore(50), r = T.rank(c, x, c.unit); ok(r.percentile < T.rank(w, x, w.unit).percentile, who + " is a harder crowd");
     ok(new RegExp(" of " + t.crowd + "$").test(T.phrase(t, r)) && T.stack(t, refs[t.id], { sex, among: t.crowd }, c, x, c.unit).age.head.endsWith(" this % of " + t.crowd), who + " words");
     const says = T.crowdWho(t, sex), one = says.match(/about 1 in (\d+)/), pct = says.match(/about (\d+)%/), m = says.match(/about ([\d,]+) worldwide/);
@@ -64,12 +73,12 @@ eq(T.SOURCE_LINE, "Worldwide estimate", "source line");
   // Tony, Dec 2026: "people who squat 315 and people who squat 405 look exactly the same and thats just not the case".
   const lifter = (id, sex, lb) => T.rank(crowd(B[id], sex), lb, "lb").percentile;
   ok(lifter("squat", "m", 315) > 83 && lifter("squat", "m", 315) < 92 && lifter("squat", "m", 405) > 96, "315 and 405 are far apart among lifters");
-  // His Strength Standards levels, for lifters under 35 at its reference body weights. "an intermediate lifter there beats roughly 3 in 4"
+  // His Strength Standards levels, for lifters under 35 at its reference body weights. "an intermediate lifter there beats roughly 8 in 10"
   const RATIOS = eval("(" + fs.readFileSync(path.join(ROOT, "strength-standards-calculator/index.html"), "utf8").match(/var RATIOS = (\{[\s\S]*?\n {6}\});/)[1] + ")");
   for (const [sex, kg] of [["m", 80], ["f", 60]]) for (const [id, key] of [["squat", "squat"], ["bench_press", "bench"], ["deadlift", "deadlift"]]) {
     const g = T.groups(B[id], refs[id], { sex, among: "lifters" }).weight.find((r) => r.d.group.bodyweight_class === (sex === "m" ? "<=83 kg" : "<=63 kg"));
     const beat = RATIOS[sex][key].map((r) => g.scoreToRank(r * kg).percentile);
-    ok(beat[2] >= 65 && beat[2] <= 87, id + " " + sex + " intermediate beats " + beat[2]); ok(beat[1] < 55 && beat[3] > 85 && beat[4] > 96, id + " " + sex + " levels " + beat.map(Math.round));
+    ok(beat[2] >= 68 && beat[2] <= 88, id + " " + sex + " intermediate beats " + beat[2]); ok(beat[1] < 55 && beat[3] > 85 && beat[4] > 96, id + " " + sex + " levels " + beat.map(Math.round));
   }
 }
 // The shares "Data & method" gives in words, against the model.

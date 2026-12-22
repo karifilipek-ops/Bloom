@@ -62,6 +62,6 @@ for (const [id, t] of Object.entries(P.tests)) {
       if (t.model === "lift") for (const c of classes(sex)) add(18, null, c);
     }
   }
-  const sources = [...t.sources, ...(t.crowd && t.crowd.sources || []), "wpp"].map((s) => ({ source_id: s, title: P.sources[s].title, url: P.sources[s].url, attribution: P.sources[s].by }));
-  fs.writeFileSync(path.join(out, id + ".json"), JSON.stringify({ version: P.version, metric: id, protocols, sources, references }) + "\n");
+  const cite = (L) => [...L, "wpp"].map((s) => ({ source_id: s, title: P.sources[s].title, url: P.sources[s].url, attribution: P.sources[s].by })), sources = cite(t.sources), crowd_sources = t.crowd ? cite(t.crowd.sources) : undefined;      // a barbell lift has one model, so one list
+  fs.writeFileSync(path.join(out, id + ".json"), JSON.stringify({ version: P.version, metric: id, protocols, sources, crowd_sources, references }) + "\n");
 }

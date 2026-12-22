@@ -97,7 +97,8 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   Height, waist, arm, pulse, grip, plank and VO2 max have no second tab. For the barbell lifts, lifters are the trained part of the same world
   model, so the two tabs can't contradict each other; the others have a `"crowd"` block in `world-params.json`. Where lifters sit was set
   between gym members who were tested and people who log lifts online, then checked against the Strength Standards calculator's levels:
-  its intermediate lifter beats roughly 3 in 4 lifters their size (held by `tests/rank-tests.test.js`). These are estimates too.
+  its intermediate lifter beats roughly 8 in 10 lifters their size (68% to 88%, by lift and sex; held by `tests/rank-tests.test.js`). These are estimates too.
+  At every age no more people reach a mark on the second tab than on Everyone, and it is never the easier crowd; the test holds both.
 - **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published
   studies of real people, corrects for who took part, splits people by age (and into untrained, trained and advanced for strength),
   allows for people who can't do it, and adds everyone up with the UN's count of adults by single year of age (2025).

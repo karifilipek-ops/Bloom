@@ -321,11 +321,11 @@
   };
   function crowdWho(test, sex) { var c = CROWD[test.crowd]; return c[sex] + c.and; }
   function crowdHow(test) {
-    if (test.crowd === "marathoners") return "Based on published summaries of finish times from marathons around the world. Results are harder to find in some countries, so it\u2019s still an estimate.";
+    if (test.crowd === "marathoners") return "Mostly based on published finish times from the world\u2019s biggest marathons. Smaller races are harder to find results for, so it\u2019s still an estimate.";
     if (test.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
     if (test.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small.";
     return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two." +
-      (test.id === "overhead_press" ? "" : " We also checked it against our Strength Standards calculator: an intermediate lifter there beats roughly 3 in 4 lifters their size here.");
+      (test.id === "overhead_press" ? "" : " We also checked it against our Strength Standards calculator: an intermediate lifter there beats roughly 8 in 10 lifters their size here.");
   }
 
   return {

@@ -416,8 +416,8 @@
       var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant }), got = readEntry(ref);
       if (was && was.test === test.id) got = { score: was.score, unit: got.unit, estimated: false };
       show(ref, got);
-      if (wish && wish === test.crowd) rankAmong(wish);
-      wish = "";
+      if (wish && wish.test === test.id && wish.among && wish.among === test.crowd) rankAmong(wish.among);
+      wish = null;
       return true;
     } catch (e) {
       if (!(e instanceof T.Problem)) throw e;
@@ -498,7 +498,7 @@
   }
   // Everyone first, always. Lifts, runs and the like can then be ranked among the people who do them: same result, same
   // What If, another group.
-  var who = $("rk-who"), wish = "";      // wish: the group a saved result was looking at, on the way back from signing in
+  var who = $("rk-who"), wish = null;      // wish: the group a saved result was looking at, on the way back from signing in
   function rankAmong(among) {
     var s = shown, a = s.axis, was = (s.score - a.lo) / (a.hi - a.lo);
     if (s.among === among) return;
@@ -664,6 +664,7 @@
   // (from data-n in rank.css, so they are not text).
   function drawRank() {
     var t = T.percentileText(shown.now);
+    $("rk-rank-sr").textContent = t;
     $("rk-rank").innerHTML = '<span class="rk-n"><span class="rk-d">' + t.slice(0, -2) + '</span></span><span class="rk-th">' + t.slice(-2) + "</span>";
   }
   function startRoll() {
@@ -820,7 +821,7 @@
   function part(title, nodes) { var s = el("section"); s.appendChild(el("h3", title)); nodes.forEach(function (n) { if (n) s.appendChild(typeof n === "string" ? el("p", n) : n); }); sheetBody.appendChild(s); }
   function facts(rows) { var d = el("dl"); rows.forEach(function (r) { if (r[1]) { d.appendChild(el("dt", r[0])); d.appendChild(el("dd", r[1])); } }); return d; }
   function openMethod() {
-    var s = shown, d = s.ref.d, doc = files[s.test.id].doc, p = doc.protocols.filter(function (x) { return x.protocol_id === d.protocol_id; })[0], men = d.group.sex === "male";
+    var s = shown, d = s.ref.d, doc = files[s.test.id].doc, p = doc.protocols.filter(function (x) { return x.protocol_id === d.protocol_id; })[0], men = d.group.sex === "male", them = s.among || "people";
     sheetBody.textContent = "";
     var side = d.direction === "lower_better" ? "slower than you" : s.test.smaller && s.now.percentile < 50 ? "above your number" : d.direction === "neutral" ? "below your number" : "with a lower result than you";
     var canFail = ["lift", "reps", "time"].indexOf(s.test.kind) >= 0;      // a lift, a push-up, a run: not a height or a pulse
@@ -832,13 +833,13 @@
     ]);
     part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." : p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", [
-      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of people who got the same result as you. Nobody got a lower one." : "Your percentage is the share of people " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " People who tied with you are not counted as beaten." : ""),
+      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "Your percentage is the share of " + them + " " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
-      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score against " + (s.among || "people") + " of each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
+      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score against " + them + " of each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
       "The curve is a smooth bell, so its shape is simplified. Your rank comes from the full numbers."
     ]);
-    part("Main sources", doc.sources.map(function (src) {
+    part("Main sources", (s.among && doc.crowd_sources || doc.sources).map(function (src) {
       var box = el("div", "", "rk-source"), a = el("a", src.title);
       a.href = src.url; a.target = "_blank"; a.rel = "noopener";
       box.appendChild(a); box.appendChild(el("p", src.attribution));
@@ -946,7 +947,7 @@
       var m = mine(), t = String(i.time || "").split(":");
       m.variant = test.variant && i.variant || m.variant; m.reps = i.reps || "1"; m.value = q(i.value); m.fat = i.body_fat || "";
       edited = test.kind === "ffmi" && !i.estimated && +i.score > 0 ? { test: test.id, score: +i.score } : null;
-      wish = i.among || "";
+      wish = { test: i.test, among: i.among };
       if (t.length === 3) m.time = { h: t[0], m: t[1], s: t[2] };
       return load(test.id).then(function () { go("entry"); });
     }
