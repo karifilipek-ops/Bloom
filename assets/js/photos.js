@@ -650,7 +650,9 @@
       it.preview = preview(bmp); release(bmp);
       return exifDate(f).then(function (ex) {
         it.exif = ex; it.captured = ex ? ex.at : null;
-        if (!it.date && ex) it.date = ex.date;
+        // every photo gets a date as it's opened, whenever it finishes: the date in its EXIF, else today (a HEIC
+        // photo, a screenshot, a photo saved from a chat, or EXIF with no usable date). It can always be changed.
+        if (!it.date) it.date = ex ? ex.date : today();
         it.state = "ready";
       });
     }, function () { it.state = "unsupported"; it.err = isHeic(f) ? COPY.heic : COPY.notPhoto; });

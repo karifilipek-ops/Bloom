@@ -259,9 +259,10 @@ async function layout(p, scope) {
     await p.click('[data-act="upload"]'); await sleep(200);
     await p.setInputFiles("input[data-files]", [path.join(FIX, "exif.jpg"), path.join(FIX, "fig0.jpg")]); await sleep(500);
     const dates = await p.$$eval("input[name=up-date]", (x) => x.map((i) => i.value));
-    ok(dates[0] === "2026-11-20" && dates[1] === "" && /from the photo/.test(await text(p, ".pp-up li:first-child")) && /When was this taken/.test(await text(p, ".pp-up li:nth-child(2)")),
-      "the date taken comes from the photo when it has one; otherwise it asks");
+    ok(dates[0] === "2026-11-20" && dates[1] === iso(0) && /from the photo/.test(await text(p, ".pp-up li:first-child")) && /When was this taken/.test(await text(p, ".pp-up li:nth-child(2)")),
+      "the date taken comes from the photo when it has one; otherwise today, under the question 'When was this taken?'");
     const nFiles = Object.keys(db.files).length;
+    await p.fill(".pp-up li:nth-child(2) input[name=up-date]", ""); await p.dispatchEvent(".pp-up li:nth-child(2) input[name=up-date]", "change"); await sleep(150);   // a date cleared by hand
     await p.click('[data-act="up-save"]'); await sleep(400);
     ok(/Pick the date/.test(await text(p, ".pp-up li:nth-child(2)")) && Object.keys(db.files).length === nFiles, "nothing is uploaded until every photo has a date");
     await p.fill(".pp-up li:nth-child(2) input[name=up-date]", iso(2)); await p.dispatchEvent(".pp-up li:nth-child(2) input[name=up-date]", "change"); await sleep(150);
