@@ -4202,15 +4202,15 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @360: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @360: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @390: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @390: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @1280: every control not waiting on A3c/A11c is at least 48x48"
+        "name": "camera guides off @1280: every control not waiting on A3c/A11c is at least 48x48"
       },
       {
         "suite": "photos-a11y",
@@ -4323,6 +4323,38 @@
       {
         "suite": "photos-viewer",
         "name": "adjust @1280: all 9 controls (Close, 4 Position, Size, Rotate, Save, Reset) are inside the sheet, nothing covers them and the sheet doesn't scroll sideways"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @320: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @360: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @390: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera size @1280: every visible .cam control is at least 48x48 by its own box, in the default view, guides off and outline on, moving the lines, and the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @320: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @360: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @390: no control overlaps the middle 50% x 50% of the preview"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera centre @1280: no control overlaps the middle 50% x 50% of the preview"
       }
     ],
     "F11.2": [
@@ -4608,7 +4640,7 @@
     "F11.6": [
       {
         "suite": "photos-camera",
-        "name": "Move lines: ▲ and ▼ buttons beside each line, labelled 'Move eye line up' and so on"
+        "name": "Move lines: Up and Down buttons for each line (an arrow icon and the word), labelled 'Move eye line up' and so on"
       },
       {
         "suite": "photos-camera",
@@ -5002,7 +5034,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @360: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @360: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5038,7 +5070,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @390: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @390: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5074,7 +5106,7 @@
       },
       {
         "suite": "photos-a11y",
-        "name": "camera guides menu @1280: axe-core finds 0 WCAG 2.2 AA violations"
+        "name": "camera guides off @1280: axe-core finds 0 WCAG 2.2 AA violations"
       },
       {
         "suite": "photos-a11y",
@@ -5159,6 +5191,114 @@
       {
         "suite": "photos-a11y",
         "name": "measurements sheet, detail: at 320px nothing in it is cut off or scrolls sideways"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @320: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @320: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @320: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @320: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @320: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @320: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @360: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @360: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @360: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @360: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @360: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @360: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @390: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @390: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @390: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @390: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @390: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @390: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @1280: every icon control shows its word (letters, 15px or more) and its accessible name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera labels @1280: moving the lines, each handle and each Up and Down shows its word and its name contains it"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera timer @1280: its visible text shows the setting and changes on each tap"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera toggles @1280: Guides and Outline show on and off with aria-pressed, a different fill and a check badge only when on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @1280: axe-core finds 0 WCAG 2.2 AA violations with the guides off and the outline on"
+      },
+      {
+        "suite": "photos-camera",
+        "name": "T3 camera @1280: axe-core finds 0 WCAG 2.2 AA violations during the countdown"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @360: Guides turns the lines off"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @390: Guides turns the lines off"
+      },
+      {
+        "suite": "photos-a11y",
+        "name": "camera @1280: Guides turns the lines off"
       }
     ],
     "F12.1": [
