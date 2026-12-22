@@ -1,10 +1,14 @@
 // The in-page camera for progress photos (loaded only when "Take photo" is tapped). Video only, never the microphone.
-//   top: Close, the angle, the timer (Off / 3s / 5s / 10s, default 10s, remembered)
-//   bottom: flip camera, a large shutter, Guides, Silhouette
+//   top: Close and the angle. Then a row of labelled tools: Timer (Off / 3s / 5s / 10s, default 10s, remembered),
+//   Guides (on/off), Move (the lines) and Outline (the silhouette). Then the shutter ("Take photo") and Flip.
+//   Every control is at least 48x48 and shows a word under or beside its icon (T3: on a real iPhone the unlabelled
+//   glyphs were too small to read); toggles show their state with aria-pressed, a pale fill and a check, never colour
+//   alone. Nothing sits over the middle of the preview, where the person stands.
 //   - Guides: thin eye-level, knee-level and centre lines (framing guides, not detected body points). Eye and knee
-//     lines can be moved ("Move lines"), remembered per angle.
-//   - Silhouette: the person from your most recent saved photo of the SAME angle, as a white outline at ~20% opacity
-//     on a transparent background, made on this device (photo-silhouette.js), then kept so it's only made once.
+//     lines can be moved ("Move"), remembered per angle. Escape while moving them ends moving.
+//   - Outline (the silhouette): the person from your most recent saved photo of the SAME angle, as a white outline at
+//     ~20% opacity on a transparent background, made on this device (photo-silhouette.js), then kept so it's only made
+//     once.
 //   - Countdown with Cancel; one capture; Retake / Use photo; then more angles or Save.
 //   - Guides, silhouette, countdown and buttons are only on screen: the saved photo is the clean camera image (3:4).
 //   - The camera stops when you leave, close, or the page goes to the background; a countdown is cancelled then.
@@ -13,13 +17,35 @@
 //     focus goes back on close. Every change of state puts focus on a control inside (the countdown: Cancel; review:
 //     Use photo; after a photo: the shutter once the camera runs again), never on the page. Escape and Tab are heard
 //     wherever focus is while the camera is open.
-//   - "Move lines" also has Up and Down buttons per line, so the lines can be moved without dragging (WCAG 2.5.7).
+//   - Moving the lines also has Up and Down buttons per line, below the preview, so the lines can be moved without
+//     dragging (WCAG 2.5.7).
 (function () {
   var NAME = { front: "Front", side: "Side", back: "Back" }, ORDER = ["front", "side", "back"];
   var TIMERS = [0, 3, 5, 10], TKEY = "bm.photo.timer", GKEY = "bm.photo.guides", GDEF = { eye: 0.12, knee: 0.74 };
   var el = null, o = null, st = null;
   var prevFocus = null, inerted = [], wantShutter = false, parked = null;
   var LINE = { eye: "eye", knee: "knee" };                 // the lines' names in labels ("Move eye line up")
+  // pixel icons, drawn on a whole-pixel grid (one art pixel = 2px), one family for every camera control
+  var ART = {
+    close: ["#.......#", ".#.....#.", "..#...#..", "...#.#...", "....#....", "...#.#...", "..#...#..", ".#.....#.", "#.......#"],
+    flip: [".......#....", ".......##...", "###########.", ".......##...", ".......#....", "....#.......", "...##.......", ".###########", "...##.......", "....#......."],
+    timer: ["...#####...", ".....#.....", "..#######..", ".##.....##.", "##...#...##", "#....#....#", "#....###..#", "#.........#", "##.......##", ".##.....##.", "..#######.."],
+    guides: ["###########", "#....#....#", "#....#....#", "###########", "#....#....#", "#....#....#", "#....#....#", "#....#....#", "###########", "#....#....#", "###########"],
+    lines: [".....#.....", "....###....", "...#####...", ".....#.....", "###########", "...........", "###########", ".....#.....", "...#####...", "....###....", ".....#....."],
+    outline: ["....###....", "...#...#...", "...#...#...", "....###....", ".#########.", "#.........#", "#.#.....#.#", "#.#.....#.#", "###.....###", "..#..#..#..", "..#..#..#..", "..###.###.."],
+    up: ["....#....", "...###...", "..#####..", ".#######.", "#########"],
+    down: ["#########", ".#######.", "..#####..", "...###...", "....#...."],
+    grip: ["...#...", "..###..", ".#####.", ".......", ".#####.", "..###..", "...#..."]
+  };
+  function icon(k) {
+    var a = ART[k], d = "";
+    a.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row[x] === "#") d += "M" + x + " " + y + "h1v1h-1z"; });
+    return '<svg class="cam-i" aria-hidden="true" focusable="false" width="' + a[0].length * 2 + '" height="' + a.length * 2 + '" viewBox="0 0 ' + a[0].length + " " + a.length + '" shape-rendering="crispEdges"><path fill="currentColor" d="' + d + '"/></svg>';
+  }
+  // a labelled tool: the icon over its word; a toggle also carries aria-pressed
+  function tool(a, ic, label, pressed, extra) {
+    return '<button type="button" class="cam-t" data-a="' + a + '"' + (pressed == null ? "" : ' aria-pressed="' + pressed + '"') + (extra || "") + ">" + icon(ic) + '<span class="cam-l">' + label + "</span></button>";
+  }
 
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -31,7 +57,7 @@
     o = opts;
     var t = get(TKEY, 10);
     st = { angle: opts.angle || "front", facing: "user", stream: null, timer: TIMERS.indexOf(t) >= 0 ? t : 10, count: 0, tick: null, review: null, shots: [],
-      guides: get("bm.photo.showGuides", true), sil: false, silState: "", silCanvas: null, silFor: null, moving: false, menu: false, ask: false, saving: false, msg: "", savedMsg: "" };
+      guides: get("bm.photo.showGuides", true), sil: false, silState: "", silCanvas: null, silFor: null, moving: false, ask: false, saving: false, msg: "", savedMsg: "" };
     el = document.createElement("div");
     el.className = "cam ph-no-capture";
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Camera");
@@ -221,7 +247,7 @@
       e.preventDefault(); nudge(h.dataset.line, e.key === "ArrowUp" ? -0.01 : 0.01); return;
     }
     if (e.key === "Tab") { trapTab(e); return; }
-    if (e.key === "Escape") { e.preventDefault(); if (st.count) { cancelCount(); render(); } else if (st.menu) { st.menu = false; render(); } else close(); }
+    if (e.key === "Escape") { e.preventDefault(); if (st.count) { cancelCount(); render(); } else if (st.moving) { st.moving = false; render(); } else close(); }
   }
 
   // ---------- events ----------
@@ -236,9 +262,8 @@
       case "shutter": return shutter();
       case "cancel": cancelCount(); render(); return;
       case "flip": st.facing = st.facing === "user" ? "environment" : "user"; start(); render(); return;
-      case "guides": st.menu = !st.menu; render(); return;
-      case "g-toggle": st.guides = !st.guides; put("bm.photo.showGuides", st.guides); if (!st.guides) st.moving = false; render(); return;
-      case "g-move": st.guides = true; st.moving = !st.moving; st.menu = false; render(); return;
+      case "guides": st.guides = !st.guides; put("bm.photo.showGuides", st.guides); if (!st.guides) st.moving = false; render(); return;
+      case "g-move": if (!st.guides) put("bm.photo.showGuides", true); st.guides = true; st.moving = !st.moving; render(); return;
       case "g-done": st.moving = false; render(); return;
       case "line-up": case "line-down": if (LINE[b.dataset.ln]) nudge(b.dataset.ln, b.dataset.a === "line-up" ? -0.01 : 0.01); return;
       case "g-reset": saveGuides(st.angle, Object.assign({}, GDEF)); render(); return;
@@ -255,40 +280,54 @@
   function render() {
     if (!el) return;
     var g = guides(st.angle), mirror = st.facing === "user";
-    var silTxt = { loading: "Making silhouette…", none: "Available after your first " + NAME[st.angle].toLowerCase() + " photo.", failed: "Silhouette unavailable", noperson: "Silhouette unavailable: no person found in your last " + NAME[st.angle].toLowerCase() + " photo." }[st.silState] || "";
+    var silTxt = { loading: "Making the outline…", none: "Available after your first " + NAME[st.angle].toLowerCase() + " photo.", failed: "Outline unavailable", noperson: "Outline unavailable: no person found in your last " + NAME[st.angle].toLowerCase() + " photo." }[st.silState] || "";
     var msgs = {
       denied: "Camera access is off. Allow the camera for this site in your browser settings, or upload photos instead.",
       nocam: "No camera was found on this device. You can upload photos instead.",
       error: "The camera couldn’t start. Try again, or upload photos instead."
     };
-    var top = '<button type="button" class="cam-b" data-a="close" aria-label="Close camera">&times;</button>' +
-      '<button type="button" class="cam-pill" data-a="angle"' + (o.fixed ? " disabled" : "") + ' aria-label="Angle: ' + NAME[st.angle] + (o.fixed ? "" : ". Tap to change") + '">' + NAME[st.angle] + (o.exists(st.angle) ? " <small>replaces today’s</small>" : "") + "</button>" +
-      '<button type="button" class="cam-pill" data-a="timer" aria-label="Timer: ' + (st.timer ? st.timer + " seconds" : "off") + '. Tap to change">' + (st.timer ? "Timer " + st.timer + "s" : "Timer off") + "</button>";
+    // the top: Close, and the angle (its word and which angle, plus whether it replaces today's)
+    var top = '<button type="button" class="cam-t cam-close" data-a="close" aria-label="Close camera">' + icon("close") + '<span class="cam-l">Close</span></button>' +
+      '<button type="button" class="cam-angle" data-a="angle"' + (o.fixed ? " disabled" : "") + '><span class="cam-k">Angle</span> <span class="cam-av">' + NAME[st.angle] + "</span>" +
+      (o.exists(st.angle) ? ' <small>replaces today’s</small>' : "") + "</button>";
     var ov = "";
     if (st.guides && !st.review) {
       ov += '<div class="cam-guides' + (st.moving ? " moving" : "") + '" aria-hidden="' + !st.moving + '"><div class="cam-v"><span>Center</span></div>' +
         ["eye", "knee"].map(function (k) {
-          return '<div class="cam-h" data-line="' + k + '" style="top:' + (g[k] * 100) + '%"><span>' + (k === "eye" ? "Eyes" : "Knees") + "</span>" +
-            (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="Move the ' + (k === "eye" ? "eye" : "knee") + ' line (arrow keys)"></button>' +
-              '<div class="cam-lb"><button type="button" class="cam-b sm cam-line-b" data-a="line-up" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line up">&#9650;</button>' +
-              '<button type="button" class="cam-b sm cam-line-b" data-a="line-down" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line down">&#9660;</button></div>' : "") + "</div>";
+          var nm = k === "eye" ? "Eyes" : "Knees";
+          // moving: a labelled handle at the right edge (outside the middle of the preview); drag it, or arrow keys
+          return '<div class="cam-h" data-line="' + k + '" style="top:' + (g[k] * 100) + '%"><span>' + nm + "</span>" +
+            (st.moving ? '<button type="button" class="cam-hd" data-line="' + k + '" aria-label="' + nm + ' line: drag, or use the arrow keys">' + icon("grip") + '<span class="cam-l">' + nm + "</span></button>" : "") + "</div>";
         }).join("") + "</div>";
     }
+    // the countdown: the number in the middle, Cancel at the bottom edge of the preview (not over the person)
     if (st.count) ov += '<div class="cam-count"><span class="cam-n" aria-live="assertive">' + st.count + '</span><button type="button" class="cam-cancel" data-a="cancel">Cancel</button></div>';
     if (st.review) ov += '<img class="cam-shot" src="' + esc(st.review.url) + '" alt="The photo you just took">';
     if (st.msg) ov += '<div class="cam-msg"><p role="alert">' + esc(msgs[st.msg]) + '</p><div class="cam-msgb">' + (st.msg === "error" ? '<button type="button" class="cam-btn" data-a="retry">Try again</button>' : "") + '<button type="button" class="cam-btn" data-a="upload">Upload photos</button></div></div>';
     if (st.ask) ov += '<div class="cam-msg"><p role="alert">Discard ' + st.shots.length + (st.shots.length === 1 ? " photo" : " photos") + ' you haven’t saved?</p><div class="cam-msgb"><button type="button" class="cam-btn" data-a="keep">Keep</button><button type="button" class="cam-btn ghost" data-a="discard">Discard</button></div></div>';
     var rest = "";
     if (st.sil && silTxt) rest += '<p class="cam-note" role="status">' + esc(silTxt) + "</p>";
-    if (st.moving) rest += '<p class="cam-note">Drag the Eyes and Knees lines into place. <button type="button" class="cam-link" data-a="g-reset">Reset</button> <button type="button" class="cam-link" data-a="g-done">Done</button></p>';
-    if (st.menu) rest += '<div class="cam-menu" role="group" aria-label="Guides"><button type="button" class="cam-btn" data-a="g-toggle" aria-pressed="' + st.guides + '">' + (st.guides ? "Hide lines" : "Show lines") + '</button><button type="button" class="cam-btn" data-a="g-move">Move lines</button></div>';
     if (st.review) {
       rest += '<div class="cam-bottom review"><button type="button" class="cam-btn ghost" data-a="retake">Retake</button><button type="button" class="cam-btn" data-a="use">Use photo</button></div>';
+    } else if (st.moving) {
+      // moving the lines: Up and Down for each line (the single-pointer way, WCAG 2.5.7), then Reset and Done; the
+      // handles on the lines say what to drag
+      rest += '<div class="cam-move"><div class="cam-mv">' + ["eye", "knee"].map(function (k) {
+        var nm = k === "eye" ? "Eyes" : "Knees";
+        return '<div class="cam-mg" role="group" aria-labelledby="cam-mg-' + k + '"><span class="cam-k" id="cam-mg-' + k + '">' + nm + "</span><div>" +
+          '<button type="button" class="cam-t cam-line-b" data-a="line-up" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line up">' + icon("up") + '<span class="cam-l">Up</span></button>' +
+          '<button type="button" class="cam-t cam-line-b" data-a="line-down" data-ln="' + k + '" aria-label="Move ' + LINE[k] + ' line down">' + icon("down") + '<span class="cam-l">Down</span></button></div></div>';
+      }).join("") + '</div><div class="cam-msgb"><button type="button" class="cam-btn ghost" data-a="g-reset">Reset</button><button type="button" class="cam-btn" data-a="g-done">Done</button></div></div>';
     } else {
-      rest += '<div class="cam-bottom"><button type="button" class="cam-b" data-a="flip" aria-label="Switch camera">&#8646;</button>' +
-        '<button type="button" class="cam-shutter" data-a="shutter" aria-label="Take ' + NAME[st.angle].toLowerCase() + ' photo' + (st.timer ? " in " + st.timer + " seconds" : "") + '"' + (st.stream && !st.count ? "" : " disabled") + "></button>" +
-        '<div class="cam-tg"><button type="button" class="cam-b sm" data-a="guides" aria-expanded="' + st.menu + '" aria-pressed="' + st.guides + '">Guides</button>' +
-        '<button type="button" class="cam-b sm" data-a="sil" aria-pressed="' + st.sil + '">Silhouette</button></div></div>';
+      // the tools (each a word under its icon), then the shutter and Flip; on a wide screen they share one row
+      var tv = st.timer ? st.timer + "s" : "off";
+      rest += '<div class="cam-bottom"><div class="cam-tools">' +
+        '<button type="button" class="cam-t cam-timer" data-a="timer">' + icon("timer") + '<span class="cam-l">Timer</span> <span class="cam-tv">' + tv + "</span></button>" +
+        tool("guides", "guides", "Guides", st.guides) +
+        tool("g-move", "lines", "Move", null, ' aria-label="Move lines"') +
+        tool("sil", "outline", "Outline", st.sil) + "</div>" +
+        '<button type="button" class="cam-shutter" data-a="shutter" aria-label="Take photo (' + NAME[st.angle].toLowerCase() + (st.timer ? ", " + st.timer + "s timer" : "") + ')"' + (st.stream && !st.count ? "" : " disabled") + '><span class="cam-dot"></span><span class="cam-l">Take photo</span></button>' +
+        '<button type="button" class="cam-t cam-flip" data-a="flip" aria-label="Flip camera">' + icon("flip") + '<span class="cam-l">Flip</span></button></div>';
     }
     if (st.shots.length && !st.review) {
       rest += '<div class="cam-tray"><ul>' + ORDER.map(function (a) {
@@ -327,10 +366,10 @@
     drawSil();
   }
 
-  // where focus goes when the focused control is gone: the question, the countdown's Cancel, Use photo, a message's
-  // first button, the shutter, Save, else Close
+  // where focus goes when the focused control is gone: the question, the countdown's Cancel, Use photo, Done (moving the
+  // lines), a message's first button, the shutter, Save, else Close
   function fallback() {
-    var sels = st.ask ? ['[data-a="keep"]'] : st.count ? ['[data-a="cancel"]'] : st.review ? ['[data-a="use"]', '[data-a="retake"]'] : [];
+    var sels = st.ask ? ['[data-a="keep"]'] : st.count ? ['[data-a="cancel"]'] : st.review ? ['[data-a="use"]', '[data-a="retake"]'] : st.moving ? ['[data-a="g-done"]'] : [];
     if (st.msg) sels.push(".cam-msg button");
     sels.push(".cam-shutter", '[data-a="save"]', '[data-a="close"]');
     for (var i = 0; i < sels.length; i++) { var n = el.querySelector(sels[i]); if (n && !n.disabled) return n; }
