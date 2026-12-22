@@ -531,7 +531,7 @@ const VIEWS = [
     // A page shorter than the window doesn't scroll at all: the empty state stays its own size (no stretched box).
     const tl = await tail(p);
     if (tl.scrolls) ok(tl.gap >= 0 && tl.gap <= 48, tag + ": scrolled to the end, " + Math.round(tl.gap) + " px between the last thing on the page and the tab bar (0 to 48)");
-    else ok(true, tag + ": the page fits the window (nothing to scroll, no dead band to reach)");
+    else ok(tl.gap >= 0, tag + ": the page fits the window, and its content ends above the tab bar's top (" + Math.round(tl.gap) + " px clear; below 0 it runs under the bar)");
     if (empty) {
       const e = await p.evaluate(() => { const x = document.querySelector("#habits .hb-empty"); const cs = getComputedStyle(x); let inner = 0; for (const c of x.children) inner += c.getBoundingClientRect().height + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom);
         return { h: x.getBoundingClientRect().height, fit: inner + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) }; });

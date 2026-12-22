@@ -72,8 +72,8 @@ async function tapIn(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ bloc
 // is taller than the old members strip, so the lower rows start below the fold on a phone)
 async function tap(p, loc) {
   await loc.evaluate((e) => { const r = e.getBoundingClientRect(), bar = document.querySelector(".mb-tabs"), floor = bar ? bar.getBoundingClientRect().top : innerHeight;
-    if (r.top < 0 || r.bottom > floor) e.scrollIntoView({ block: "center" }); }, null, { timeout: 30000 });
-  const bx = await loc.boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
+    if (r.top < 0 || r.bottom > floor) e.scrollIntoView({ block: "center" }); }, null, { timeout: 5000 });   // a missing control fails in 5 s
+  const bx = await loc.boundingBox({ timeout: 5000 }); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
 }
 async function settle(m, ms) { await sleep(ms || 300); await m.page.waitForFunction(() => !document.querySelector(".hb-busy, [aria-busy=true]"), null, { timeout: 10000 }).catch(() => {}); await sleep(200); }
 const conflictToast = (s) => s.toasts.some((t) => /another device/i.test(t));

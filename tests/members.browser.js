@@ -484,7 +484,8 @@ const dbRules = { weight_log: (row, op) => {
   {
     // g) Habits for an existing tester (H9: Tony's Pixel aura in the members shell): the day panel with Tiny, level, XP
     //    and the week strip, then the lists; instant check-off that moves into Done once, Undo, Progress's character first
-    const m = await member(b, { seed: habitsSeed, tester: true, slow: 400 }); const p = m.page;
+    // one habit has a reminder set, so "no push reminders" below proves push-off hides them (with push on, the chip shows)
+    const m = await member(b, { seed: () => { const s = habitsSeed(); Object.assign(s.habits[0], { reminder_enabled: true, reminder_time: "08:00:00", reminder_days: 127 }); return s; }, tester: true, slow: 400 }); const p = m.page;
     await p.goto(m.BASE + "/habits/"); await sleep(3200);
     const head = await p.evaluate(() => { const vis = (e) => !!e && getComputedStyle(e).display !== "none" && e.getClientRects().length > 0;
       return { panel: !!document.querySelector(".hb-daypanel #hb-char") && document.querySelectorAll(".hb-daypanel .hb-week .hb-day").length === 7 && !!document.querySelector(".hb-daypanel .hb-xp") && !!document.querySelector(".hb-daypanel .hb-dxp"),
