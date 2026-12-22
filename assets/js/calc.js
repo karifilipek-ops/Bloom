@@ -24,6 +24,46 @@ window.Bloom = (function () {
     } catch (e) { return null; }
   }
 
+  // Workout-hour tiles: Tiny's build progression, or Kiki's when Female is picked. Each tile image carries
+  // Kiki's file and size in data-f / data-fw / data-fh; Tiny's are read from the markup the first time.
+  // Swapping Tiny and Kiki: each figure sinks into its tile's floor and the other rises out of it, left to
+  // right. Exit 140ms, entrance 280ms (exits faster than entrances). Instant on page load and with reduced motion.
+  function buildFigures(sex) {
+    var f = sex === "f";
+    var still = !Element.prototype.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    $$(".hr-tiles img[data-f]").forEach(function (img, i) {
+      var d = img.dataset;
+      if (!d.m) {
+        d.m = img.getAttribute("src"); d.mw = img.style.getPropertyValue("--w"); d.mh = img.style.getPropertyValue("--h");
+        new Image().src = d.f;                                  // load Kiki now, so switching shows her at once
+        still = true;                                           // first call: the page is just setting up
+      }
+      var src = f ? d.f : d.m, gen = img._bmGen = (img._bmGen || 0) + 1;
+      var busy = img.getAnimations ? img.getAnimations() : [];
+      busy.forEach(function (a) { a.cancel(); });
+      if (img.getAttribute("src") === src) return;
+      function swap() {
+        img.src = src;
+        img.style.setProperty("--w", f ? d.fw : d.mw);
+        img.style.setProperty("--h", f ? d.fh : d.mh);
+      }
+      if (still) { swap(); return; }
+      var sunk = { transform: "translateY(100%)" },   // below the floor; the .hr-fig frame around the image clips it there
+          up = { transform: "translateY(0)" };
+      var out = img.animate([up, sunk], { duration: 140, delay: i * 40, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
+      out.onfinish = function () {
+        if (img._bmGen !== gen) return;
+        swap();
+        var rise = function () {
+          if (img._bmGen !== gen) return;
+          img.animate([sunk, up], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)" });
+          out.cancel();
+        };
+        img.decode ? img.decode().then(rise, rise) : rise();
+      };
+    });
+  }
+
   // Segmented button groups: <div class="seg" data-name="sex"><button data-value="m">…
   // Returns getter; calls onChange(value) on click.
   function seg(name, onChange) {
@@ -33,6 +73,7 @@ window.Bloom = (function () {
     function set(v) {
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.value === v ? "true" : "false"); });
       group.dataset.value = v;
+      if (name === "sex") buildFigures(v);
       if (group.hasAttribute("data-remember")) store("seg." + name, v);
       if (onChange) onChange(v);
     }
