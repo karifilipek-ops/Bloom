@@ -1,5 +1,5 @@
 <!-- Supabase > Authentication > Emails > Templates > "Magic Link".
-     Subject: Your Bodymath sign-in code
+     Subject: {{ .Token }} is your Bodymath sign-in code
      Code only: it uses {{ .Token }} and never a link (a link would open in Safari, away from the in-app browser
      that holds the visitor's pending save). Expiry 600 s, length 6 (runbook step S4). -->
 <!doctype html>

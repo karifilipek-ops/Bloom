@@ -242,7 +242,6 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-togo { font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; }
 .mb-msc .mb-track { margin: 4px 6px 0; height: 52px; }
 .mb-msends { font-family: var(--vt-native); font-size: 19px; letter-spacing: .03em; margin-top: 2px; }
-.mb-booklink { border-bottom: 0; }
 .wt-member .wt-predict { margin-top: 12px; }
 .wt-member .wt-logbook .pf-box-h { display: none; }
 .wt-member .wt-logbook { border-color: var(--mb-ink); border-radius: 17px; }
@@ -358,7 +357,10 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 48px; }
 .mb-msc .mb-kline { margin-top: 4px !important; }
 .mb-msv { font-size: 28px; }
 .mb-msends { margin-top: 0; font-size: 18px; }
-.mb-booklink { min-height: 52px; }
+/* the way into the Logbook: one row on the site's white list card, so it reads as tappable (Tony's iPhone test);
+   a 48 px row keeps the card above the tabs on a 390 x 844 phone */
+.mb-booklist { margin: 0 0 10px; }
+.mb-booklist .mb-booklink { min-height: 48px; padding: 0; }
 
 /* Signed-out example (22): title, example, caption, button and note fit in the first view at 390 x 844 */
 html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; gap: 6px; }

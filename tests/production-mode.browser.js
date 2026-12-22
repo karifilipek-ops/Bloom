@@ -359,7 +359,7 @@ const PREFLIP_COPY = [
     await qp.click(".bm-acct-btn"); await qp.waitForSelector(".bm-acct-menu:not([hidden]) .bm-signin", { timeout: 8000 });
     await qp.click('.bm-acct-menu [data-si="open"]'); await qp.fill(".bm-acct-menu input[type=email]", "new-person@example.com");
     await qp.click('.bm-acct-menu [data-si="send"]'); await qp.waitForSelector(".bm-acct-menu input[autocomplete=one-time-code]", { timeout: 8000 });
-    await qp.fill(".bm-acct-menu input[autocomplete=one-time-code]", "123456"); await qp.click('.bm-acct-menu [data-si="verify"]'); await sleep(2500);
+    await qp.fill(".bm-acct-menu input[autocomplete=one-time-code]", "123456"); await sleep(2500);   // 6 digits verify by themselves
     ok(await signedIn() && await token() && otp.length === 1 && /new-person@example\.com/.test(otp[0]) && verify.length === 1 && /"token":"123456"/.test(verify[0]), "email code: one code sent, one verify, signed in again (" + otp.length + "/" + verify.length + ")");
 
     // 7. delete the account from Settings: home with the message
