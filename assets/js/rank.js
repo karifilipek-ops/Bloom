@@ -211,7 +211,7 @@
     seg("variant").classList.toggle("rk-stack", !!test.variant && test.variant.options.length > 2);
 
     // the main number
-    setName($("value-l"), lift ? "Weight lifted" : work ? "Fat-free mass" : test.kind === "reps" ? "Reps in one set" : test.label || "");
+    setName($("value-l"), lift ? "Weight lifted" : work ? "Lean mass" : test.kind === "reps" ? "Reps in one set" : test.label || "");
     var st = $("value-st"), step = work ? [1, 0.5] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], eg = work ? [135, 61] : test.eg || [0, 0];
     st.dataset.stepLb = step[0]; st.dataset.stepKg = step[1];
     var v = $("value");
@@ -336,11 +336,11 @@
       }
       if (test.kind === "height") { field = hf; score = tall; }
       else {
-        if (!(value > 0)) throw new T.Problem("value", "Enter your fat-free mass.");
+        if (!(value > 0)) throw new T.Problem("value", "Enter your lean mass.");
         var meters = E.convert(tall, hu, "cm") / 100;
         if (!(meters >= 1 && meters <= 2.75)) throw new T.Problem(hf, isFinite(tall) ? "Check your height." : "Enter your height.");
         score = E.convert(value, weightUnit(), "kg") / (meters * meters);
-        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives an FFMI of " + T.round(score, 1) + ". Check your fat-free mass and height.");
+        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives a score of " + T.round(score, 1) + ". Check your lean mass and height.");
       }
     } else score = value;
     if (test.kind === "lift") {
@@ -348,7 +348,11 @@
       est = +m.reps > 1;
       if (est) score = Math.round(T.oneRepMax(value, +m.reps));      // whole numbers, like the 1-Rep Max calculator
     }
-    try { T.check(test, ref, score, unit); } catch (e) { if (e instanceof T.Problem) e.field = field; throw e; }
+    try { T.check(test, ref, score, unit); } catch (e) {
+      if (!(e instanceof T.Problem)) throw e;
+      if (est) e.message = "That\u2019s an estimated 1-rep max of " + Math.round(score).toLocaleString("en-US") + " " + unit + ". We can rank " + T.rangeText(test, ref, unit) + ".";      // they typed a weight that does fit
+      e.field = field; throw e;
+    }
     return { score: score, unit: unit, estimated: est };
   }
 
@@ -465,7 +469,7 @@
   function render() {
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), words = T.whatIf(t, s.ref, s.now, then);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
-    $("rk-score").setAttribute("aria-label", "My " + t.name.replace("\u2082", "2") + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
+    $("rk-score").setAttribute("aria-label", "My " + t.name.replace("\u2082", "2").replace(/ score$/i, "") + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now, s.ref) + (s.now.estimated ? "*" : "");
     $("rk-then").children[0].textContent = words[0]; $("rk-then").children[1].textContent = words[1];
     var est = $("rk-est");
@@ -532,8 +536,8 @@
     function start() { var s = shown; before = { v: get(), est: s.estimated, entry: Object.assign({}, A.by[s.test.id]), kept: Object.assign({}, s.from.entry), height: A.height }; }
     function tidy() {
       var s = shown;
-      if (!isFinite(value()) && before && get() !== before.v) {
-        s.axis = s.base; set(before.v);
+      if (before && (!isFinite(value()) || get() === before.v)) {      // or the same number typed again: still the same answer
+        if (get() !== before.v) { s.axis = s.base; set(before.v); }
         if (get === getScore) { s.estimated = before.est; A.by[s.test.id] = before.entry; s.from.entry = before.kept; A.height = s.from.height = before.height; }
       }
       el.removeAttribute("aria-invalid"); el.value = T.show(s.test, get(), s.unit); render(); start();
@@ -553,12 +557,13 @@
       if (e.key === "Enter") { e.preventDefault(); if (matchMedia("(pointer: coarse)").matches) el.blur(); else { tidy(); el.select(); } }     // a phone also puts its keyboard away
       else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(el, get, set, e.key === "ArrowUp" ? 1 : -1); start(); }
     });
+    return tidy;
   }
   function step(el, get, set, dir) { set(T.bump(shown.test, shown.ref, get(), shown.unit, dir)); el.value = T.show(shown.test, get(), shown.unit); fit(el); }
   function getScore() { return shown.score; }
   function getWhat() { return shown.what; }
   function setWhatField(v) { setWhat(v); $("rk-what-u").textContent = T.suffix(shown.test, shown.unit, v); }
-  numberField($("rk-score"), getScore, setScore);
+  var tidyScore = numberField($("rk-score"), getScore, setScore);
   numberField($("rk-what"), getWhat, setWhatField);
 
   // - and + beside the score: a tap is one step, holding keeps going
@@ -566,7 +571,7 @@
     var dir = +b.dataset.dir, timer = 0, held = false;
     function tick() { step($("rk-score"), getScore, setScore, dir); }
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
-    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
+    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; if (document.activeElement === $("rk-score")) tidyScore(); tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
     b.addEventListener("click", function () { if (held) { held = false; return; } tick(); });      // keyboard and assistive tech
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
@@ -598,13 +603,13 @@
     sheetBody.textContent = "";
     var better = d.direction === "lower_better" ? "slower than you" : s.test.smaller && s.now.percentile < 50 ? "above your number" : d.direction === "neutral" ? "below your number" : "with a lower result than you";
     var how = [
-      "Your percentage is the share of this group " + better + ". " + (s.ref.kind === "count" || s.ref.resolution ? "People who tied with you are not counted as beaten." : /^oplusa_/.test(d.cohort_id) ? "Many lifters share the same round weights, so half of the people tied with you count as beaten." : ""),
+      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of this group who got the same result as you. Nobody got a lower one." : "Your percentage is the share of this group " + better + ". " + (s.ref.kind === "count" || s.ref.resolution ? "People who tied with you are not counted as beaten." : /^oplusa_/.test(d.cohort_id) ? "Many lifters share the same round weights, so half of the people tied with you count as beaten." : ""),
       { direct: "At your score, it\u2019s read straight from the group\u2019s results.", interpolated: "At your score, it\u2019s read between the percentiles the source published.",
         tail_model_within_data: "Your score is near the edge of the group, where there are few results. A smooth tail fitted to the group\u2019s own results fills the gaps.",
         extrapolated: "Your score is past what the source reported, so the rank is an estimate from a fitted tail." }[s.now.method] || "The rank is an estimate from a curve fitted to the published numbers.",
       s.now.proxy ? "* " + d.proxy_reason : s.now.estimated ? "* " + String(d.footnote || "").replace(/^\*\s*/, "") : "",
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
-      s.test.kind === "ffmi" ? "FFMI is fat-free mass in kilograms divided by height in meters squared. This is the plain version, without the extra height correction some calculators add." : "",
+      s.test.kind === "ffmi" ? "Your Muscle Score is your FFMI (fat-free mass index): lean mass, bone included, in kilograms divided by height in meters squared. This is the plain version, without the extra height correction some calculators add." : "",
       "The curve is a smooth bell fitted to the same group, so its shape is simplified. Your rank always comes from the real numbers."
     ];
     part("Who you\u2019re compared with", [d.group_label + ".", facts([["People", d.n ? d.n.toLocaleString("en-US") : "Not stated by the source"], [/report$/.test(d.years) ? "Published" : "Years", T.years(s.ref).replace(/^undated$/, "Undated")], ["Country", d.country === "mixed" ? "Mixed" : d.country], ["Good to know", T.about(s.ref)]])]);
@@ -613,7 +618,7 @@
     part(d.source_ids.length > 1 ? "Sources" : "Source", d.source_ids.map(function (id) {
       var src = doc.sources.filter(function (x) { return x.source_id === id; })[0], box = el("div", "", "rk-source"), url = /^https:\/\/[^\s]+/.exec(src.url_or_doi || "");
       // one package record covers both grip and body scans, and links to the grip file
-      if ((s.test.kind === "ffmi" || s.test.id === "lean_body_mass") && /^NHANES/.test(id)) url = ["https://wwwn.cdc.gov/nchs/nhanes/"];
+      if (s.test.kind === "ffmi" && /^NHANES/.test(id)) url = ["https://wwwn.cdc.gov/nchs/nhanes/"];
       var a = el(url ? "a" : "strong", src.title);
       if (url) { a.href = url[0]; a.target = "_blank"; a.rel = "noopener"; }
       box.appendChild(a);

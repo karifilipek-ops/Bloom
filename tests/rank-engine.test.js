@@ -15,7 +15,7 @@ function near(a, b, abs, rel, msg) { ok(Math.abs(a - b) <= abs && Math.abs(a - b
 
 // ---------- data files ----------
 const METRICS = ["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "plank", "grip_strength", "vo2_max",
-  "resting_heart_rate", "one_mile", "run_5k", "run_10k", "marathon", "height", "ffmi", "arm_circumference", "waist_circumference", "lean_body_mass"];
+  "resting_heart_rate", "one_mile", "run_5k", "run_10k", "marathon", "height", "ffmi", "arm_circumference", "waist_circumference"];
 eq(fs.readdirSync(dataDir).sort(), METRICS.map((m) => m + ".json").sort(), "one data file per metric");
 const refs = {};
 for (const m of METRICS) {
@@ -82,8 +82,8 @@ for (const [id, g] of Object.entries(G.groups)) {
   }
 }
 
-// ---------- the 19 worked examples, as printed ----------
-eq(G.examples.length, 19, "19 worked examples");
+// ---------- the worked examples, as printed ----------
+eq(G.examples.length, 18, "18 worked examples");
 for (const x of G.examples) {
   const r = refs[x.ref_id], cut = x.example_input.lastIndexOf(" ");
   const timed = r.unit === "s";

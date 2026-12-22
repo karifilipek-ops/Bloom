@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const METRICS = ["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "plank",
   "grip_strength", "vo2_max", "resting_heart_rate", "one_mile", "run_5k", "run_10k", "marathon", "height",
-  "ffmi", "arm_circumference", "waist_circumference", "lean_body_mass"];
+  "ffmi", "arm_circumference", "waist_circumference"];
 const REF_FIELDS = ["ref_id", "metric", "protocol_id", "cohort_id", "group_label", "group", "unit", "direction",
   "years", "country", "population_type", "source_ids", "proxy", "proxy_reason", "footnote", "default", "kind",
   "resolution", "n", "methods", "confidence", "status", "valid_range"];

@@ -124,12 +124,12 @@ const CASES = {
     await t.start("vo2_max"); await p.fill("#value", "45"); await p.click("#sex [data-value=m]"); await p.fill("#age", ""); await p.click("#rk-submit"); ok(/age/i.test(await t.error()), "VO2 needs an age"); await p.fill("#age", "35"); await p.click("#rk-submit"); await t.results();
     await t.done("other entries");
   },
-  async "all 19 tests, phones 320 and 390 wide and desktop"() {
-    const V = { bench_press: 225, squat: 315, deadlift: 405, overhead_press: 135, push_ups: 30, pull_ups: 8, plank: 120, grip_strength: 110, vo2_max: 45, resting_heart_rate: 62, one_mile: 450, run_5k: 1560, run_10k: 3300, marathon: 14700, height: 70, ffmi: 20.5, arm_circumference: 14, waist_circumference: 36, lean_body_mass: 140 };
+  async "all 18 tests, phones 320 and 390 wide and desktop"() {
+    const V = { bench_press: 225, squat: 315, deadlift: 405, overhead_press: 135, push_ups: 30, pull_ups: 8, plank: 120, grip_strength: 110, vo2_max: 45, resting_heart_rate: 62, one_mile: 450, run_5k: 1560, run_10k: 3300, marathon: 14700, height: 70, ffmi: 20.5, arm_circumference: 14, waist_circumference: 36 };
     await Promise.all([[320, 640], [390, 844], [1280, 900]].map(async ([width, height]) => {
       const t = await open({ context: { viewport: { width, height } } }), p = t.page;
       for (const id of Object.keys(V)) {
-        await t.start(id); const v = V[id];
+        await t.start(id); const v = V[id]; if (id === "ffmi") await p.click(pick("variant", "known"));
         if (await p.isVisible("#t-m")) { await p.fill("#t-m", String(Math.floor(v / 60))); await p.fill("#t-s", "00"); if (await p.isVisible("#t-h")) { await p.fill("#t-h", String(Math.floor(v / 3600))); await p.fill("#t-m", String(Math.floor(v % 3600 / 60))); } }
         else if (id === "height") { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); } else await p.fill("#value", String(v));
         await p.click("#sex [data-value=m]"); if (await p.isVisible("#age")) await p.fill("#age", "35");
@@ -148,7 +148,7 @@ const CASES = {
         eq(bad, "", id + " at " + width); ok(/\d%/.test(await t.text("#rk-cap")), id + " has a rank");
         await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");
       }
-      await t.done("19 tests at " + width);
+      await t.done("18 tests at " + width);
     }));
   },
   async "Data & method"() {
@@ -201,7 +201,7 @@ const CASES = {
     await p.waitForFunction(() => /didn\u2019t load/.test(document.getElementById("rk-entry").textContent)); broken = false; await p.click("#rk-submit"); await t.results(); await t.done("offline");
   },
   async "FFMI: switching between the two ways in never locks the form"() {
-    const t = await open(), p = t.page; await t.start("ffmi"); await p.fill("#value", "20.5"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); await p.fill("#height-ft", "5"); await p.fill("#height-in", "10");
+    const t = await open(), p = t.page; await t.start("ffmi"); eq(await p.getAttribute(pick("variant", "work"), "aria-pressed"), "true", "starts with lean mass, which needs no jargon"); await p.click(pick("variant", "known")); await p.fill("#value", "20.5"); await p.click(pick("variant", "work")); await p.fill("#value", "150"); await p.fill("#height-ft", "5"); await p.fill("#height-in", "10");
     await p.click("#sex [data-value=m]"); eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed"), "true", "the form still answers"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21.5", "worked out");
     await p.click("#rk-change"); await p.click(pick("variant", "known")); await p.fill("#value", "21"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "21", "typed");
     await p.click(".rk-b[data-dir='1']"); await p.click("#rk-change"); await p.click(pick("variant", "work")); await p.fill("#value", "155"); await p.click("#rk-submit"); await t.results(); eq(await p.inputValue("#rk-score"), "22.2", "and worked out again"); await t.done("ffmi");
@@ -221,7 +221,7 @@ const CASES = {
     await type("#rk-score", "99999"); ok(/ENTER \d+ TO/.test(await t.text("#rk-cap")), "says what fits: " + await t.text("#rk-cap")); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "too big goes back to 315"); eq(await t.text("#rk-cap"), "BETTER THAN 65% OF MALE POWERLIFTERS", "and its caption"); eq(await ticks(), first, "and its axis");
     eq(await p.evaluate(() => document.activeElement.id), "rk-score", "Enter keeps the keyboard in the field"); for (let i = 0; i < 4; i++) await p.keyboard.press("Backspace"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "315", "an emptied field goes back to 315");
     await p.click("#rk-change"); eq(await p.inputValue("#value"), "315", "the form was never told 31"); await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results();
-    await type("#rk-score", "99999"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "253", "an estimated max comes back"); ok(/Est 1RM/.test(await t.text("#rk-unit")), "still marked as estimated"); await p.click("#rk-change"); eq(await p.getAttribute(pick("reps", "5"), "aria-pressed"), "true", "still five reps in the form"); eq(await p.inputValue("#value"), "225", "with its weight");
+    await type("#rk-score", "99999"); await p.keyboard.press("Tab"); eq(await p.inputValue("#rk-score"), "253", "an estimated max comes back"); ok(/Est 1RM/.test(await t.text("#rk-unit")), "still marked as estimated"); await type("#rk-score", "253"); await p.keyboard.press("Tab"); eq(await t.text("#rk-unit"), "Est 1RM", "typing the same number again changes nothing"); await type("#rk-score", "9999"); await p.click(".rk-b[data-dir='1']"); eq(await p.inputValue("#rk-score"), "255", "+ steps from the real score, not a half-typed one"); await p.click("#rk-change"); await p.fill("#value", "850"); await p.click(pick("reps", "10")); await p.click("#rk-submit"); ok(/estimated 1-rep max of 1,133 lb\. We can rank 10 to 1100 lb/.test(await t.error()), "says why 850 x 10 is too much: " + await t.error()); await p.fill("#value", "225"); await p.click(pick("reps", "5")); await p.click("#rk-submit"); await t.results(); await p.click("#rk-change"); eq(await p.getAttribute(pick("reps", "5"), "aria-pressed"), "true", "still five reps in the form"); eq(await p.inputValue("#value"), "225", "with its weight");
     await p.click(pick("units", "metric")); await p.click(pick("reps", "1")); await p.fill("#value", "100"); await p.click("#rk-submit"); await t.results(); await type("#rk-score", "142,5"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "142.5", "a decimal comma"); await t.done("typing");
   },
   async "going back: double taps, the open sheet, and Forward after changes"() {
@@ -285,7 +285,7 @@ const CASES = {
     const t = await open({ init }), p = t.page; await p.goto(URL_);
     const top = await p.evaluate(async () => { const T = RankTests, E = BodymathRank, refs = E.load(await (await fetch("data/plank.json")).json()); return Object.values(refs).map((ref) => { const v = 34200, m = RankChart.plan({ ref, ax: T.axis(T.BY_ID.plank, ref, "s", [v]), unitToStored: (x) => E.convert(x, "s", ref.unit), you: v, what: null }, 324); return Math.min(...m.curve.match(/ [\d.]+/g).map(Number)); }); });
     ok(top.every((y) => Math.abs(y - 37.7) < 0.1), "a 9.5 hour plank keeps the hill's full height: " + top);
-    await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 0, "zero reps beats nobody, so nothing is bright");
+    await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 0, "zero reps beats nobody, so nothing is bright"); await p.click("#rk-method"); ok(/same result as you\. Nobody got a lower one/.test(await t.text("#rk-sheet")), "and the method says what the number means"); await p.keyboard.press("Escape");
     await p.fill("#rk-score", "5"); await p.keyboard.press("Enter"); eq(await p.locator('.rk-chart [fill="url(#rk-l)"]').count(), 1, "five does");
     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(550);
     await t.start("squat"); await p.fill("#value", "405"); await p.click("#sex [data-value=m]"); await p.click(pick("compare", "class")); await p.fill("#bodyweight", "300"); await p.click("#rk-submit"); await t.results(); await p.evaluate(() => { caps.length = 0; }); await p.click("#rk-share"); await p.waitForSelector(".rk-dl");

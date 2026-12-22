@@ -1,4 +1,4 @@
-// The 19 tests of "Where Do You Rank?" (/where-do-you-rank/): what each one asks for, how its numbers read, and
+// The 18 tests of "Where Do You Rank?" (/where-do-you-rank/): what each one asks for, how its numbers read, and
 // the words around them. No DOM, so tests/rank-tests.test.js can load it. Percentiles come from rank-engine.js.
 (function (root, factory) {
   var api = factory(typeof module === "object" && module.exports ? require("./rank-engine.js") : root.BodymathRank);
@@ -47,16 +47,13 @@
 
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", compare: ["age"], than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", cat: "body", name: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Enter my FFMI", compare: ["age"], than: "Higher",
-      hint: "Lean mass relative to height. Fairer for comparing tall and short people.", ask: "What if my FFMI was", label: "FFMI", noun: "FFMI", eg: [20, 20],
-      variant: { name: "What do you have?", options: [["known", "My FFMI"], ["work", "Fat-free mass"]] } },
+    { id: "ffmi", cat: "body", name: "Muscle Score", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Get my score", compare: ["age"], than: "Higher",
+      hint: "How jacked you are for your height. The science name is FFMI.", ask: "What if my score was", label: "FFMI", noun: "muscle score (FFMI)", eg: [20, 20],
+      variant: { name: "What do you have?", options: [["work", "Lean mass"], ["known", "My FFMI"]] } },
     { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", compare: ["age"], than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35] },
     { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", compare: ["age"], than: "Larger", toward: -1,
-      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] },
-    { id: "lean_body_mass", cat: "body", name: "Lean Body Mass", icon: "lean-body-mass", kind: "weight", steps: { imperial: 1, metric: 0.5 }, cta: "Enter my lean mass", compare: ["age"], than: "More lean mass",
-      hint: "Your total weight minus fat. Taller people usually have more.", ask: "What if I had", label: "Lean mass", noun: "lean mass", eg: [135, 61],
-      variant: { name: "Does it include bone?", options: [["ffm", "Bone included"], ["lst", "No bone"]] } }
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91] }
   ];
   TESTS.forEach(function (t) { if (t.icon.charAt(0) !== "/") t.icon = "/assets/icons/rank/" + t.icon + ".svg"; if (!t.compare) t.compare = []; });
   var BY_ID = {};
@@ -78,8 +75,7 @@
     resting_heart_rate: { "": ["nhanes2123_pulse"] }, one_mile: { ran: ["oru_mile"], mixed: ["oru_mile"] },
     run_5k: { "": ["cb17_5k"] }, run_10k: { "": ["mcmtt_10k"] }, marathon: { "": ["nyc19_marathon"] },
     height: { "": ["nhanes2123_height"] }, ffmi: { known: ["nhanes1114_ffmi", "nhanes9906_ffmi"], work: ["nhanes1114_ffmi", "nhanes9906_ffmi"] },
-    arm_circumference: { "": ["nhanes2123_arm"] }, waist_circumference: { "": ["nhanes2123_waist"] },
-    lean_body_mass: { ffm: ["nhanes1114_ffm", "nhanes9906_ffm"], lst: ["nhanes1114_lst"] }
+    arm_circumference: { "": ["nhanes2123_arm"] }, waist_circumference: { "": ["nhanes2123_waist"] }
   };
 
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
@@ -190,7 +186,7 @@
   // The label over the score: EST 1RM, LB, REPS, TIME...
   function unitLabel(test, unit, estimated) {
     if (test.kind === "lift") return estimated ? "Est 1RM" : "1RM";      // the unit sits beside the number
-    return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min", "kg/m2": "kg/m\u00b2" }[unit];
+    return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min", "kg/m2": "FFMI" }[unit];
   }
 
   // ---------- one-rep max: Brzycki, the same formula as the 1-Rep Max and Strength Standards calculators ----------
@@ -360,8 +356,8 @@
     cb17_5k: "One event, walkers included, so it\u2019s slower than a race made up only of runners.",
     mcmtt_10k: "One yearly holiday race, everyone who finished.",
     nyc19_marathon: "Everyone who finished one race on a hilly course. People who dropped out aren\u2019t counted.",
-    nhanes1114_ffmi: DXA, nhanes1114_ffm: DXA, nhanes1114_lst: DXA,
-    nhanes9906_ffmi: OLDER, nhanes9906_ffm: OLDER,
+    nhanes1114_ffmi: DXA,
+    nhanes9906_ffmi: OLDER,
     nhanes2123_height: EXAM, nhanes2123_arm: "The arm hangs relaxed, not flexed. " + EXAM, nhanes2123_waist: "Pregnant women were left out. " + EXAM
   };
   function about(ref) { return ABOUT[ref.d.cohort_id] || ""; }

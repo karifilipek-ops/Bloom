@@ -1,4 +1,4 @@
-// "Where Do You Rank?": the 19 tests, group choice, formats, limits and wording (assets/js/rank-tests.js).
+// "Where Do You Rank?": the 18 tests, group choice, formats, limits and wording (assets/js/rank-tests.js).
 // The scoring itself is checked against the research package in rank-engine.test.js. Run: node tests/rank-tests.test.js
 global.BodymathRank = require("../assets/js/rank-engine.js");
 const T = require("../assets/js/rank-tests.js"), E = global.BodymathRank, fs = require("fs"), path = require("path");
@@ -10,9 +10,9 @@ const ROOT = path.join(__dirname, ".."), refs = {}, docs = {};
 T.TESTS.forEach((t) => { docs[t.id] = JSON.parse(fs.readFileSync(path.join(ROOT, "where-do-you-rank/data", t.id + ".json"))); refs[t.id] = E.load(docs[t.id]); });
 const B = T.BY_ID;
 
-// The 19 tests, in the approved order.
-eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|FFMI|Arm Circumference|Waist Circumference|Lean Body Mass", "tests");
-eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique5", "categories");
+// The 18 tests, in the approved order.
+eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|Muscle Score|Arm Circumference|Waist Circumference", "tests");
+eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique4", "categories");
 T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
 
 // Every group a visitor can reach: ranks, a drawable axis, a What If inside the limits, and words for all of it.

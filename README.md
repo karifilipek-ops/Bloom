@@ -14,7 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
-where-do-you-rank/                      Percentile rank on 19 tests (see "Where Do You Rank?" below)
+where-do-you-rank/                      Percentile rank on 18 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -67,7 +67,7 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 
 ## Where Do You Rank?
 
-`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 19 tests, enter a result, see how
+`/where-do-you-rank/` ranks one result against a real group of people. Pick one of 18 tests, enter a result, see how
 many of them you beat on a bell curve, then try a What If. Built from Tony's two approved screens and the Bodymath
 percentile package 1.0.0.
 
@@ -76,12 +76,12 @@ percentile package 1.0.0.
 | `where-do-you-rank/index.html` | The page: picker, entry, result (one at a time) and the Data & method / share sheet |
 | `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
 | `assets/js/rank-engine.js` | The scoring, ported from the package's Python engine (`window.BodymathRank`, or `require` in Node) |
-| `assets/js/rank-tests.js` | The 19 tests: which group each answer is compared with, units, limits, formats and all the wording |
+| `assets/js/rank-tests.js` | The 18 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share image |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/build-data.mjs`, `tools/rank/make-golden.py` | Rebuild the data files and the test fixture from the package |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the engine against the package (with all 19 worked examples), and every group, limit and format |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the engine against the package (with the package's worked example for each), and every group, limit and format |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
@@ -96,6 +96,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Before launch, the package also asks** for the CDC (NHANES) files to be downloaded again from cdc.gov and its own tests
   rerun, because it was built from public GitHub copies. It rates overhead press, push-ups, pull-ups, plank, mile, 5K, 10K
   and marathon "show as beta or wait".
+- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI (shown as "Muscle Score"; the id stays `ffmi`), which is the fairer comparison. The package still has its numbers.
 - **Women's pull-ups are held back.** The package marks that group "Do not launch", so the page says so instead of ranking.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell (a Box-Cox normal curve) to each group, so walkers,
   round plates and zero reps don't leave lumps or walls. Half the bells stay within 1.6 points of the real shares, the worst
