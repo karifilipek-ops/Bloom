@@ -245,7 +245,7 @@ async function waitFor(fn, ms) { const end = Date.now() + ms; while (Date.now() 
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 4000 }).catch(() => {}); await sleep(800);
     ok(await p.locator("dialog.mb-sheet[open]").count() === 1, "the log sheet is open"); await none("the open log sheet");
     await p.goto(BASE + "/profile/"); await sleep(2500);
-    await p.click(".mb-tab[href='/trending-weight-tracker/']");
+    await p.click("#mb-wcard a.mb-wtop");                    // the card's own link grows it (a tab bar trip doesn't: P11)
     const grew = await p.waitForSelector(".mb-growlayer .mb-grow", { state: "attached", timeout: 4000 }).then(() => true, () => false);
     await sleep(2500);
     ok(grew, "the Profile → Weight grow ran"); await none("after the Profile → Weight grow");

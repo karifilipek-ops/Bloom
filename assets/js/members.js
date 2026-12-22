@@ -28,6 +28,20 @@
     pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
   };
 
+  // Tab bar glyphs: the tool icon family (assets/icons/*.svg: rounded line icons on a 992-unit box, an 80-unit stroke
+  // with round caps and joins, art centred in the box). Weight and Habits are the tool set's weight.svg and habit.svg,
+  // path for path (tests/members-tabs.browser.js checks they still match the files); Profile and Calculators are drawn
+  // in the same family on the same box. Coloured by the tab (currentColor): Dusk Ink, like every tool icon.
+  function tline(inner) { return '<svg class="mb-tic" viewBox="0 0 992 992" aria-hidden="true">' + inner + "</svg>"; }
+  function ttrace(dd) { return tline('<path fill="currentColor" transform="translate(0,992) scale(1,-1)" d="' + dd + '"/>'); }
+  var STROKE = ' fill="none" stroke="currentColor" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"';
+  var TAB = {
+    profile: tline('<g' + STROKE + '><circle cx="496" cy="284" r="180"/><path d="M826 888v-80a180 180 0 0 0-180-180H346a180 180 0 0 0-180 180v80"/></g>'),
+    weight: ttrace("M251 924 c-19 -1 -36 -3 -47 -7 -2 0 -5 -1 -6 -1 -1 0 -4 -1 -6 -2 -4 -2 -9 -4 -14 -5 -6 -2 -15 -6 -28 -15 -7 -4 -14 -8 -15 -9 -7 -4 -29 -27 -34 -36 -1 -2 -3 -4 -4 -5 -2 -3 -6 -10 -11 -18 -1 -3 -2 -6 -3 -7 0 -1 -2 -4 -3 -7 -1 -4 -3 -10 -4 -13 -2 -4 -3 -10 -4 -13 -1 -5 -2 -13 -5 -27 -3 -14 -3 -46 -3 -274 1 -258 0 -241 5 -265 1 -4 2 -10 3 -14 1 -4 2 -8 3 -9 0 -2 1 -3 1 -4 0 -2 1 -4 2 -6 1 -2 2 -5 2 -6 0 -3 11 -24 20 -36 1 -2 3 -6 4 -7 1 -2 7 -9 12 -15 10 -10 15 -14 25 -20 3 -1 6 -3 7 -5 1 -1 3 -2 3 -2 1 0 4 -2 7 -4 5 -3 23 -11 26 -11 1 0 4 -1 7 -2 8 -4 22 -7 42 -10 18 -3 52 -3 262 -3 219 0 248 0 265 4 2 0 8 2 13 2 10 2 16 4 21 6 2 1 5 2 6 2 1 0 3 1 4 2 1 0 3 1 5 1 2 0 20 8 23 11 2 2 7 5 18 12 6 3 30 26 30 28 0 1 1 3 3 5 2 3 4 6 5 7 1 1 2 4 4 6 1 2 3 6 5 9 2 3 4 6 4 7 0 1 1 3 2 4 1 0 2 2 2 4 0 1 1 3 1 5 4 6 8 23 10 34 0 4 1 8 2 10 2 4 3 13 4 26 2 16 2 454 1 476 -1 17 -4 37 -6 46 0 2 -1 6 -2 9 -4 21 -10 37 -19 50 -2 3 -4 7 -4 7 0 0 -2 3 -4 6 -2 3 -4 7 -5 8 -4 9 -27 30 -38 36 -2 1 -4 3 -5 4 -1 1 -3 2 -4 3 -2 0 -6 3 -8 5 -3 1 -6 3 -7 3 -1 0 -3 1 -5 2 -1 1 -3 2 -5 2 -1 0 -2 0 -2 1 -1 0 -3 1 -6 2 -3 1 -7 2 -8 3 -2 1 -4 2 -6 2 -1 0 -5 1 -8 2 -3 0 -8 2 -12 2 -4 1 -7 2 -9 2 -5 3 -36 3 -261 4 -175 0 -234 -1 -248 -2z m480 -79 c10 -1 20 -2 21 -3 1 0 4 -1 8 -1 4 -1 9 -2 13 -4 3 -2 7 -3 8 -3 1 0 6 -2 11 -5 5 -4 9 -6 10 -6 2 0 13 -12 16 -16 1 -3 3 -6 5 -7 2 -4 10 -19 11 -24 2 -10 4 -15 4 -16 1 -2 4 -22 5 -33 0 -5 1 -109 1 -230 0 -227 0 -240 -4 -255 -2 -8 -3 -13 -4 -19 -1 -3 -1 -6 -2 -6 0 -1 -1 -4 -2 -7 -1 -2 -3 -8 -5 -11 -3 -4 -5 -8 -6 -10 -3 -5 -13 -15 -20 -19 -7 -5 -26 -15 -28 -15 -1 0 -3 -1 -5 -1 -1 -1 -4 -2 -6 -2 -2 0 -5 -1 -7 -1 -9 -4 -17 -4 -247 -5 -229 0 -257 0 -271 4 -4 0 -9 1 -11 1 -5 1 -21 7 -27 10 -19 10 -23 14 -31 26 -7 9 -15 25 -16 30 -8 38 -7 7 -7 282 0 192 0 245 1 248 0 2 2 7 2 12 3 15 7 27 14 37 2 4 5 9 6 10 6 12 37 30 59 35 3 0 9 1 12 2 11 2 40 3 252 3 179 0 225 0 240 -1z M465 751 c-1 0 -10 -2 -20 -3 -10 -1 -19 -3 -20 -3 -1 -1 -3 -1 -5 -1 -1 0 -4 -1 -6 -2 -4 -1 -9 -2 -19 -5 -2 -1 -6 -2 -9 -3 -2 -1 -4 -2 -5 -2 -1 0 -6 -2 -10 -4 -4 -2 -8 -4 -9 -4 -2 0 -27 -12 -37 -18 -4 -2 -10 -6 -13 -7 -3 -2 -6 -4 -8 -5 -1 -1 -2 -2 -3 -2 -1 0 -8 -4 -21 -14 -3 -2 -10 -7 -16 -11 -14 -10 -14 -11 -18 -17 -2 -3 -5 -6 -5 -8 -2 -2 -4 -11 -4 -16 0 -5 3 -16 5 -18 1 -2 3 -4 4 -7 5 -7 14 -12 24 -14 7 -1 10 -1 12 0 2 0 4 1 6 1 1 0 6 2 10 5 18 12 25 17 33 23 5 4 11 8 13 9 3 1 8 4 11 6 4 2 7 5 9 5 1 1 4 2 5 3 2 2 5 4 8 4 2 1 7 3 11 5 4 2 9 4 9 4 1 0 5 2 10 4 4 2 8 4 10 4 1 0 4 1 6 1 14 5 19 6 25 6 3 1 10 2 16 3 19 4 65 2 68 -3 1 -1 1 -3 -1 -6 -2 -2 -3 -5 -3 -6 0 -1 0 -2 -1 -3 -1 0 -2 -3 -4 -6 -1 -4 -3 -7 -4 -7 0 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -2 -4 -3 -7 -4 -7 -1 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -1 -4 -3 -7 -4 -7 0 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -2 -4 -3 -7 -4 -7 -1 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -1 -4 -3 -7 -4 -7 0 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -2 -4 -3 -7 -4 -7 -1 -1 -1 -2 -1 -3 0 -2 0 -3 -1 -4 -1 0 -2 -3 -4 -6 -1 -4 -3 -7 -4 -7 0 -1 -1 -2 -1 -3 0 -2 -1 -3 -2 -4 0 -2 -1 -3 -1 -5 0 -1 -1 -4 -1 -6 -3 -12 5 -30 18 -38 12 -8 30 -9 41 -1 1 1 4 3 6 4 4 2 8 9 16 26 3 6 7 14 9 18 2 3 7 12 10 20 4 7 8 16 10 20 2 3 7 12 10 20 4 7 8 16 10 20 2 3 7 13 11 20 13 27 15 31 16 32 2 0 10 -3 12 -6 1 -1 5 -4 9 -6 4 -2 8 -4 9 -5 1 0 2 -1 3 -1 1 0 8 -4 15 -10 3 -3 7 -6 9 -7 6 -4 11 -7 15 -11 8 -5 13 -8 15 -8 2 0 5 -1 7 -1 7 -2 19 1 27 7 7 4 16 16 16 21 0 1 1 4 1 6 3 11 -4 28 -16 38 -3 2 -7 5 -9 7 -2 2 -5 3 -6 3 0 0 -3 2 -7 5 -3 4 -6 6 -7 6 0 0 -3 2 -5 4 -4 3 -11 7 -21 12 -2 1 -4 3 -5 4 -1 0 -5 3 -8 5 -4 2 -8 4 -9 4 -1 1 -9 5 -17 9 -9 4 -18 8 -19 9 -2 0 -4 1 -5 1 -1 0 -4 1 -7 3 -6 3 -18 7 -35 11 -10 3 -21 5 -37 7 -5 1 -12 1 -15 2 -9 1 -53 1 -56 0z"),
+    habits: ttrace("M464 922 c-26 -3 -31 -3 -35 -5 -3 0 -8 -1 -11 -1 -4 0 -8 -1 -9 -2 -2 0 -4 -1 -6 -1 -1 0 -4 -1 -6 -1 -6 -2 -10 -3 -24 -7 -6 -1 -13 -3 -14 -4 -2 0 -4 -1 -5 -1 -1 0 -4 -1 -7 -2 -2 -2 -5 -3 -6 -3 -1 0 -4 -1 -7 -3 -9 -4 -20 -9 -22 -9 0 0 -4 -2 -7 -3 -4 -2 -10 -6 -13 -7 -4 -2 -8 -5 -10 -6 -1 -1 -5 -3 -8 -5 -4 -2 -9 -5 -11 -7 -15 -9 -23 -15 -31 -21 -4 -4 -11 -9 -15 -12 -7 -5 -20 -17 -28 -25 -4 -4 -5 -6 -13 -15 -2 -3 -8 -9 -12 -13 -4 -4 -7 -8 -7 -9 0 0 -2 -3 -4 -6 -3 -3 -5 -5 -5 -6 0 -1 -2 -3 -4 -6 -3 -3 -6 -7 -7 -10 -2 -2 -4 -6 -6 -8 -1 -2 -3 -5 -4 -7 -1 -3 -3 -5 -4 -6 -1 -1 -2 -3 -2 -3 0 -1 -1 -3 -2 -4 -1 -1 -2 -3 -2 -4 0 -1 -1 -3 -2 -3 -1 -1 -2 -3 -2 -4 0 -1 -1 -3 -2 -5 -5 -10 -15 -31 -15 -33 0 -1 -1 -4 -3 -8 -2 -3 -3 -6 -3 -7 0 0 -1 -4 -3 -8 -2 -3 -3 -8 -4 -10 0 -3 -1 -5 -1 -5 -2 -3 -7 -24 -9 -41 -1 -4 -2 -11 -3 -14 -1 -4 -2 -12 -3 -18 -1 -6 -2 -12 -2 -13 -1 -4 -1 -63 0 -74 1 -11 3 -22 4 -28 1 -3 1 -9 2 -13 1 -4 2 -10 2 -12 1 -3 3 -10 4 -15 3 -14 4 -18 6 -22 0 -2 1 -4 1 -5 0 -2 1 -4 2 -5 1 -2 2 -5 2 -6 0 -1 1 -4 2 -6 1 -2 2 -4 2 -5 0 -1 2 -5 4 -10 2 -4 4 -8 4 -9 0 -3 19 -41 23 -45 0 -1 1 -2 1 -3 0 0 1 -3 3 -5 2 -3 6 -8 9 -13 8 -12 25 -35 33 -43 3 -4 8 -9 11 -13 2 -3 6 -7 8 -9 2 -1 10 -8 17 -15 7 -7 16 -15 19 -17 4 -3 14 -10 21 -15 1 -2 3 -3 4 -3 1 0 3 -1 5 -3 1 -2 4 -4 6 -5 4 -2 9 -5 13 -8 8 -6 48 -26 51 -26 1 0 4 -1 7 -3 6 -3 16 -6 27 -10 4 -1 8 -2 9 -3 1 0 4 -1 7 -2 4 0 7 -2 9 -3 1 0 3 -1 5 -1 1 0 5 -1 8 -2 4 -1 9 -2 12 -3 4 0 7 -1 8 -1 2 -1 7 -1 13 -2 5 0 14 -2 20 -2 13 -2 76 -3 85 -1 3 1 12 2 19 2 8 1 17 3 20 3 3 1 8 2 11 3 4 0 7 1 9 2 1 0 4 1 6 1 1 0 3 1 5 1 1 1 2 2 3 2 1 0 5 1 8 2 4 1 11 3 16 5 4 1 10 3 12 4 2 1 5 2 7 2 1 1 5 2 8 4 3 2 6 3 8 4 4 1 24 10 28 13 3 1 6 3 7 4 1 0 3 1 4 2 1 0 2 1 3 1 1 1 4 2 6 4 2 2 7 4 10 6 2 2 7 5 11 8 3 2 7 5 9 6 4 2 14 10 30 23 10 8 44 42 44 44 0 0 4 5 9 10 4 5 8 10 8 10 0 1 1 3 2 4 1 1 3 4 5 6 4 7 9 14 12 17 2 2 4 6 6 10 2 4 4 8 5 9 3 3 22 41 22 44 0 0 2 4 4 9 2 4 4 9 5 11 1 3 1 5 2 7 0 1 1 3 2 6 0 2 3 9 5 16 3 7 6 17 7 21 0 4 2 10 2 14 3 11 4 17 7 43 2 18 3 47 2 64 -1 21 -5 51 -6 54 -1 2 -1 4 -1 6 0 3 -10 17 -14 19 -2 0 -4 2 -5 3 -5 4 -18 7 -25 5 -2 -1 -6 -2 -8 -2 -1 -1 -3 -2 -4 -3 -1 0 -3 -2 -5 -3 -3 -1 -6 -5 -9 -9 -9 -12 -9 -16 -4 -61 3 -30 0 -78 -9 -114 -3 -11 -4 -13 -7 -21 -2 -5 -3 -9 -3 -10 0 -2 0 -3 -1 -4 0 0 -2 -4 -4 -8 -1 -5 -5 -14 -9 -21 -8 -17 -12 -23 -13 -27 -1 -2 -3 -5 -5 -7 -2 -2 -3 -4 -3 -5 0 0 -2 -3 -3 -5 -2 -2 -4 -4 -4 -5 0 -1 -8 -12 -15 -20 -4 -4 -8 -10 -10 -12 -3 -5 -35 -37 -37 -37 0 0 -6 -4 -12 -9 -7 -6 -13 -10 -15 -11 -1 -1 -8 -5 -14 -9 -6 -5 -12 -8 -12 -8 -1 0 -15 -7 -27 -13 -4 -2 -8 -4 -9 -4 -1 0 -5 -2 -9 -3 -4 -2 -8 -4 -9 -4 -1 0 -14 -4 -22 -7 -9 -3 -16 -5 -18 -5 -2 0 -5 -1 -7 -1 -2 -1 -9 -2 -14 -3 -6 -1 -12 -2 -14 -2 -3 -1 -19 -1 -36 -2 -39 0 -55 1 -87 8 -11 3 -18 5 -23 7 -2 1 -4 2 -5 2 -3 0 -30 10 -35 13 -1 0 -9 4 -18 9 -9 4 -17 9 -19 10 -2 2 -4 3 -4 3 -1 0 -3 1 -5 3 -4 3 -14 9 -15 9 0 0 -2 1 -3 3 -1 1 -5 4 -7 5 -7 5 -16 13 -25 22 -4 5 -9 9 -10 10 -2 0 -5 4 -8 7 -3 4 -8 10 -12 14 -4 4 -8 9 -9 10 0 2 -3 6 -6 9 -4 7 -12 18 -18 28 -5 7 -17 33 -20 40 -1 3 -3 8 -4 10 -2 3 -3 6 -4 8 0 1 -1 4 -1 6 -3 6 -7 20 -8 25 0 2 -1 6 -2 9 -2 8 -3 14 -5 25 0 6 -2 12 -2 13 -2 5 -3 65 -1 76 1 5 3 13 3 17 1 4 1 10 2 12 1 2 2 8 2 12 3 14 5 20 6 23 1 2 2 4 2 5 0 1 1 5 3 9 1 3 2 8 3 10 0 1 2 5 4 8 2 4 3 7 3 8 0 3 15 32 18 37 2 2 4 5 4 6 1 1 2 3 3 5 2 3 7 10 10 15 1 2 3 5 5 6 1 1 4 5 6 8 19 26 61 64 89 80 4 2 9 5 11 7 2 1 7 4 12 6 4 3 12 6 18 9 18 9 35 15 48 18 6 1 13 3 18 5 2 1 8 2 12 2 3 1 9 2 13 2 31 7 90 6 125 -3 2 0 6 -1 9 -2 6 -1 22 -6 28 -8 26 -7 50 6 55 32 1 5 1 8 0 11 0 2 -1 5 -1 7 0 2 -1 4 -2 6 -2 1 -4 4 -5 6 -3 5 -14 12 -22 15 -6 2 -10 3 -28 8 -3 0 -9 2 -13 3 -4 0 -13 2 -19 4 -23 4 -79 7 -103 5z M871 902 c-2 -1 -5 -2 -6 -2 -5 0 -20 -12 -25 -21 -2 -2 -6 -7 -9 -11 -6 -7 -13 -14 -18 -22 -2 -2 -6 -7 -8 -10 -3 -3 -7 -8 -9 -10 -2 -2 -6 -8 -9 -12 -4 -4 -8 -9 -10 -11 -5 -7 -15 -19 -20 -25 -3 -3 -5 -6 -5 -6 0 -1 -3 -4 -6 -7 -3 -4 -8 -9 -10 -12 -2 -4 -7 -9 -10 -13 -3 -3 -6 -7 -6 -7 0 -1 -3 -4 -7 -9 -4 -4 -8 -8 -9 -10 -1 -1 -4 -5 -7 -8 -3 -4 -5 -7 -5 -7 0 -1 -3 -5 -7 -10 -4 -4 -8 -9 -9 -10 -1 -2 -5 -6 -8 -9 -3 -4 -7 -8 -8 -11 -2 -2 -6 -7 -9 -11 -6 -7 -13 -14 -18 -22 -2 -2 -6 -7 -8 -10 -3 -3 -7 -8 -9 -10 -2 -2 -6 -8 -9 -12 -4 -4 -8 -9 -10 -11 -5 -7 -15 -19 -20 -25 -3 -3 -5 -6 -5 -6 0 -1 -3 -4 -6 -7 -3 -4 -8 -9 -10 -12 -2 -4 -7 -9 -10 -13 -3 -3 -6 -7 -6 -7 0 -1 -3 -4 -7 -9 -4 -4 -8 -8 -9 -10 -1 -1 -4 -5 -7 -8 -3 -4 -5 -7 -5 -7 0 -1 -3 -5 -8 -10 -4 -5 -9 -11 -12 -14 -8 -11 1 -17 -79 63 -78 78 -78 77 -94 81 -5 1 -4 1 -20 -3 -2 -1 -3 -1 -3 -2 0 0 -2 -2 -5 -3 -16 -10 -20 -34 -10 -52 5 -9 181 -184 188 -188 7 -3 15 -5 20 -4 9 1 17 2 19 4 3 2 14 13 21 21 8 10 16 21 21 27 3 3 7 8 9 11 13 15 17 20 21 24 2 3 4 5 4 6 0 1 3 4 6 7 3 4 8 9 10 13 2 3 7 8 10 12 3 3 6 7 6 7 0 1 3 4 7 9 4 4 8 8 9 10 1 1 4 5 7 8 3 4 5 7 5 7 0 1 3 5 7 10 4 4 8 9 9 10 1 2 5 6 8 9 3 4 7 8 8 11 2 2 6 7 9 11 6 7 13 14 18 22 2 2 6 7 8 10 3 3 7 8 9 10 2 2 6 8 9 12 4 4 8 9 10 11 5 7 15 19 20 25 3 3 5 6 5 6 0 1 3 4 6 7 3 4 8 9 10 13 2 3 7 8 10 12 3 3 6 7 6 7 0 1 3 4 7 9 4 4 8 8 9 10 1 1 4 5 7 8 3 4 5 7 5 7 0 1 3 5 7 10 4 4 8 9 9 10 1 2 5 6 8 9 3 4 7 8 8 11 2 2 6 7 9 11 6 7 13 14 18 22 2 2 6 7 8 10 3 3 7 8 9 10 2 2 5 6 6 8 8 8 13 25 11 34 0 2 -1 5 -1 7 0 2 -1 4 -2 6 -2 1 -4 4 -5 6 -7 11 -28 19 -38 15z"),
+    calc: tline('<g' + STROKE + '><rect x="182" y="104" width="628" height="784" rx="110"/><path d="M339 268h314M339 480h.01M496 480h.01M339 690h.01M496 690h.01M653 480v210"/></g>')
+  };
+
   // ---------- header + tab bar ----------
   // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
   // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
@@ -213,26 +227,43 @@
   }
   function drawTabs(tab, habits) {
     habitsTeaser(habits);
-    var tabs = [["profile", "/profile/", "Profile", ICON.profile], ["weight", "/trending-weight-tracker/", "Weight", ICON.weight]];
-    if (habits) tabs.push(["habits", "/habits/", "Habits", ICON.habits]);
-    tabs.push(["calc", "/", "Calculators", ICON.calc]);
+    var tabs = [["profile", "/profile/", "Profile", TAB.profile], ["weight", "/trending-weight-tracker/", "Weight", TAB.weight]];
+    if (habits) tabs.push(["habits", "/habits/", "Habits", TAB.habits]);
+    tabs.push(["calc", "/", "Calculators", TAB.calc]);
     if (!bar) { bar = document.createElement("nav"); bar.className = "mb-tabs ph-no-capture"; bar.setAttribute("aria-label", "Members"); document.body.appendChild(bar); }
     if (bar.dataset.n === String(tabs.length) && bar.dataset.tab === String(tab)) return;
     bar.dataset.n = tabs.length; bar.dataset.tab = tab;
     // the page keeps the bar's real height (home indicator included) clear at the bottom, so the last row is reachable
-    var setH = function () { if (bar) document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); };
-    setHTML(bar, tabs.map(function (t) {
+    var setH = function () { if (bar) { document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); } };
+    setHTML(bar, '<i class="mb-pill" aria-hidden="true"></i>' + tabs.map(function (t) {
       var on = t[0] === tab;
-      return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + (on ? '<i class="mb-pill" aria-hidden="true"></i>' : "") + t[3] + "<span>" + t[2] + "</span></a>";
+      return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + '><i class="mb-tslot">' + t[3] + "</i><span>" + t[2] + "</span></a>";
     }).join(""));
+    bar.classList.remove("mb-glide");
     setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
-    // a tap registers once: the second tap on the way out does nothing
+    // a tap registers once: the second tap on the way out does nothing. The indicator and the label move to the tapped
+    // tab at once (the next page draws them in the same place), so the bar answers before the next page has loaded.
     bar.onclick = function (e) {
       var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
       if (a.getAttribute("aria-current") === "page" && !location.search) { e.preventDefault(); return; }
       if (bar.dataset.going) { e.preventDefault(); return; }
-      bar.dataset.going = "1";                           // the page transition glides the pill to the new tab
+      bar.dataset.going = "1";
+      // once every click handler has had its say: a trip something else cancelled leaves the bar as it was
+      setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) delete bar.dataset.going; return; } select(a); }, 0);
     };
+  }
+  // the indicator sits behind the selected tab's glyph slot (a transform, so it can glide; no layout work)
+  function pillTo(a) {
+    var pill = bar && bar.querySelector(".mb-pill"), slot = a && a.querySelector(".mb-tslot"); if (!pill) return;
+    if (!slot) { pill.style.visibility = "hidden"; return; }
+    var b = bar.getBoundingClientRect(), r = slot.getBoundingClientRect();
+    pill.style.visibility = "";
+    pill.style.setProperty("--mb-px", (r.left - b.left - bar.clientLeft) + "px"); pill.style.setProperty("--mb-py", (r.top - b.top - bar.clientTop) + "px");
+  }
+  function select(a) {
+    bar.querySelectorAll(".mb-tab").forEach(function (t) { t.classList.toggle("mb-to", t === a); });
+    if (!reduced) bar.classList.add("mb-glide");
+    pillTo(a);
   }
   window.addEventListener("pageshow", function (e) {
     if (bar) delete bar.dataset.going;
@@ -583,6 +614,7 @@
   }
 
   // ---------- the small chart grows into Weight, and back (mockup 49, fixes page 2) ----------
+  // Only from the card's own links and Back: a tab bar trip is the plain cross-fade.
   // One card frame (one background, border and shadow) moves from the card being left to the card arriving, on one
   // 860 ms clock with 6t^5-15t^4+10t^3. The 30-day trend is the same line on both screens: each day's point moves in
   // screen pixels from where it was to where it lands, with its soft fill down to the plot's floor, a stroke of fixed
@@ -642,6 +674,9 @@
     if (!first) return;
     function save() {
       var m = marked; if (!m || !m.card.isConnected) return;
+      // The tab bar is the quick way between screens: its trips are the plain short cross-fade, never the 0.9 s grow,
+      // so the next screen's header is there from its first frame. The card's own links (and Back) still grow it.
+      if (bar && bar.dataset.going) { try { sessionStorage.removeItem(GROW); } catch (e) {} return; }
       var g;
       if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
       else {
