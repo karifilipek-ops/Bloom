@@ -36,7 +36,7 @@
 /* past weigh-ins + import */
 .wt-past summary { cursor: pointer; list-style: none; min-height: 48px; }
 .wt-past summary::-webkit-details-marker { display: none; }
-.wt-past summary h2::after { content: " ▸"; }
+.wt-past summary h2::after { content: " >"; }
 .wt-past[open] summary h2::after { content: " ▾"; }
 .wt-past form { margin-top: 12px; }
 .wt-pastrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
@@ -313,7 +313,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-logclose { margin-left: auto; align-self: flex-start; font-size: 19px; }
 .wt-log .wt-past { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #e1e4f3); }
 .wt-log .wt-past summary { font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; min-height: 48px; display: flex; align-items: center; }
-.wt-log .wt-past summary::after { content: " ▸"; margin-left: 6px; text-decoration: none; }
+.wt-log .wt-past summary::after { content: " >"; margin-left: 6px; text-decoration: none; }
 .wt-log .wt-past[open] summary::after { content: " ▾"; }
 .wt-predtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--wt-lav-row, #ece6fa); border-radius: 12px; margin-bottom: 8px; }
 .wt-predtop div { padding: 10px 12px 9px; min-width: 0; }

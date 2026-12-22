@@ -490,6 +490,41 @@ const VIEWS = [
     await m.ctx.close();
   }
 
+  console.log("7. H9 fonts: every glyph on the Habits screens is VT323 (DESIGN.md), in the installed app and in a tab");
+  // CDP CSS.getPlatformFontsForNode on the element holding each visible text node, header included. The approved
+  // families as the platform names them: VT323 and its Bodymath cut (fonts.css), and Jersey 10. Letters, digits and
+  // punctuation (the curly apostrophe too) are all in VT323, so another family on them means a control fell off the
+  // page's type (Tony's rule: no system sans, no Poppins). The one allowance: Progress's day cells draw ✓ (U+2713)
+  // and ○ (U+25CB), which VT323 has no glyph for, so the browser takes them from a system font. Allowed only on an
+  // element whose whole text is those symbols; drawing them as pixel marks instead is a visual change (Tony's call).
+  const APPROVED = /^(VT323|VT323 Bodymath|Jersey 10)$/, NO_GLYPH = /^[\u2713\u25cb\s]+$/;
+  const STANDALONE = () => { const mq = window.matchMedia.bind(window); window.matchMedia = (q) => /display-mode:\s*standalone/.test(q)
+    ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } } : mq(q); };
+  async function fontsOn(p) {
+    const cdp = await p.context().newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+    const els = await p.evaluate(() => { let i = 0; const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode, e = n.parentElement; if (!n.textContent.trim() || !e || e.closest("script, style, noscript, [hidden]") || !e.getClientRects().length) continue;
+        const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.display === "none") continue;
+        if (!e.dataset.h9f) { e.dataset.h9f = String(++i); out.push({ id: i, text: e.textContent, what: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : "") + " '" + e.textContent.trim().replace(/\s+/g, " ").slice(0, 24) + "'" }); } }
+      return out; });
+    const { root } = await cdp.send("DOM.getDocument", { depth: -1 }); const res = [];
+    for (const x of els) { const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "[data-h9f='" + x.id + "']" });
+      const f = await cdp.send("CSS.getPlatformFontsForNode", { nodeId }); res.push({ what: x.what, text: x.text, fams: f.fonts.map((y) => y.familyName) }); }
+    await cdp.detach(); return res;
+  }
+  for (const [standalone, signedIn, view] of [[true, false], [true, true], [false, false], [false, true], [false, true, "progress"]]) {
+    const tag = (standalone ? "installed app (display-mode standalone)" : "browser tab") + ", " + (signedIn ? "signed in: " + (view ? "Progress" : "Today") : "signed out: the sign-in gate") + ", 390";
+    const m = await member(b, { tester: true, reduced: true, width: 390, dpr: 1, signedIn, seed: seedFor(utcDay(Date.now())) });
+    if (standalone) await m.page.addInitScript(STANDALONE);
+    await m.page.goto(m.BASE + "/habits/" + (view ? "?view=" + view : "")); await m.page.waitForSelector(view ? ".mb-pcard" : signedIn ? ".mb-hbday" : "#habits .hb-gate", { timeout: 15000 }); await sleep(800);
+    const isSa = await m.page.evaluate(() => matchMedia("(display-mode: standalone)").matches);
+    const res = await fontsOn(m.page), off = res.filter((x) => !x.fams.length || (x.fams.some((f) => !APPROVED.test(f)) && !NO_GLYPH.test(x.text)));
+    const acct = res.find((x) => /bm-acct-btn/.test(x.what));
+    ok(isSa === standalone && res.length >= (signedIn ? 20 : 8) && !off.length, tag + ": " + res.length + " text elements, all VT323" + (res.some((x) => NO_GLYPH.test(x.text) && x.fams.some((f) => !APPROVED.test(f))) ? " but the ✓ / ○ symbols VT323 has no glyph for" : "") + (off.length ? "; NOT: " + off.map((x) => x.what + " -> " + x.fams.join("+")).join(" | ") : ""));
+    if (!signedIn) ok(!!acct && acct.fams.every((f) => APPROVED.test(f)), tag + ": the header's sign-in button is VT323 (" + (acct ? acct.fams.join("+") : "not found") + ")");
+    await m.ctx.close();
+  }
+
   if (unknown.length) console.log("\nUnlisted findings:\n  " + unknown.join("\n  "));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
