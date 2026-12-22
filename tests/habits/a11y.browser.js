@@ -550,6 +550,27 @@ const VIEWS = [
       "390 with a 47 px top inset (iPhone): the Test marker stays 8 px clear of the wordmark (marker " + r0(markers[0]) + ", wordmark " + r0(brand) + ")");
     await m.ctx.close();
   }
+  // the inline TEST chip after the title (.hb-titlechip, test site only) at 360 and 390, with no top inset and with the
+  // iPhone's 47 px: shown, clear of the wordmark, the gear, the title and + ADD, and below the header band (its top at
+  // or under .mb-header's bottom), so it never rides up into the header line whatever the inset.
+  for (const inset of [0, 47]) for (const w of [360, 390]) {
+    const tag = w + " with a " + inset + " px top inset";
+    const m = await member(b, { tester: true, reduced: true, width: w, dpr: 1, seed: seedFor(utcDay(Date.now())) });
+    const cdp = await m.ctx.newCDPSession(m.page); await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: inset, bottom: inset ? 34 : 0 } });
+    await m.page.goto(m.BASE + "/habits/"); await m.page.waitForSelector(".hb-daypanel", { timeout: 15000 }); await sleep(600);
+    const p = m.page;
+    const chip = await p.evaluate(() => { const e = document.querySelector(".hb-titlechip"); if (!e) return null; const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+      const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { x: r.left, y: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height, shown: e.getClientRects().length > 0 && r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && +cs.opacity > 0 && r.bottom > 0 && r.top < innerHeight && r.left >= 0 && r.right <= innerWidth, onTop: !!at && (at === e || e.contains(at)), text: e.textContent.trim() }; });
+    ok(chip && chip.shown && chip.onTop && /^test$/i.test(chip.text), tag + ": the TEST chip after the title shows, inside the window and on top at its centre (chip " + r0(chip && { x: chip.x, y: chip.y, r: chip.r, b: chip.b }) + ")");
+    const brand = await box(p, ".mb-header .brand-mark"), gear = await box(p, ".mb-header .mb-gear"), title = await box(p, ".mb-hbtop h1.mb-title"), add = await box(p, ".mb-hbtop .mb-addbtn"), head = await box(p, ".mb-header");
+    const parts = { wordmark: brand, gear, title, "+ ADD": add }, missing = Object.keys(parts).filter((k) => !parts[k]), hit = Object.keys(parts).filter((k) => hits(chip, parts[k]));
+    ok(chip && !missing.length && !hit.length, tag + ": the TEST chip overlaps none of the wordmark, the gear, the title and + ADD" + (missing.length ? " (not found: " + missing.join(", ") + ")" : "") + (hit.length ? " (overlaps: " + hit.join(", ") + ")" : "") +
+      " (chip " + r0(chip && { x: chip.x, y: chip.y, r: chip.r, b: chip.b }) + ", wordmark " + r0(brand) + ", gear " + r0(gear) + ", title " + r0(title) + ", ADD " + r0(add) + ")");
+    ok(chip && head && chip.y >= head.b - 0.5, tag + ": the TEST chip sits below the header band (chip top " + (chip && Math.round(chip.y)) + " >= header bottom " + (head && Math.round(head.b)) + ")");
+    ok(!m.errors.length, tag + ": TEST chip check, no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
 
   console.log("6. H9 offline: the offline line takes its own space above the page and never covers the title or + ADD");
   for (const w of WIDTHS) {
