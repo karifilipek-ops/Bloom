@@ -1555,7 +1555,20 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.focus(".mb-booklink");
     const ring = await p.$eval(".mb-booklink", (e) => { const c = getComputedStyle(e); return c.outlineStyle + " " + c.outlineWidth + " " + c.outlineColor; });
     ok(/^solid 3px rgb\(29, 27, 46\)$/.test(ring), "keyboard focus shows the 3 px ink ring (" + ring + ")");
+    // the line icon family (P12): the row's icon is Profile's book.svg at the row icon size, and no pixel glyph is left
+    const ic = await p.$eval(".mb-booklink", (a) => { const i = a.querySelector("img"), r = i && i.getBoundingClientRect();
+      return { src: i && i.getAttribute("src"), alt: i && i.getAttribute("alt"), w: r && Math.round(r.width), h: r && Math.round(r.height), px: a.querySelectorAll("svg[shape-rendering]").length }; });
+    ok(ic.src === "/assets/icons/book.svg" && ic.alt === "" && ic.w === 26 && ic.h === 26 && ic.px === 0, "the Logbook row's icon is the line book.svg (alt '', 26 px) and no pixel glyph is left in it (" + JSON.stringify(ic) + ")");
+    const bookOk = await p.evaluate(() => { const i = document.querySelector(".mb-booklink img"); return !!i && i.complete && i.naturalWidth > 0; });
+    ok(bookOk, "book.svg loads");
     ok(!m.errors.length, "Logbook link: no page errors " + m.errors.join("; "));
+    // the logbook's Edit buttons: the line pen.svg, keeping each button's name; no pixel glyph in the table
+    await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await p.waitForSelector(".mb-book [data-act=edit]"); await sleep(800);
+    const pens = await p.$$eval(".mb-book [data-act=edit]", (bs) => bs.map((b) => { const i = b.querySelector("img"); return { src: i && i.getAttribute("src"), alt: i && i.getAttribute("alt"), ok: !!i && i.complete && i.naturalWidth > 0, name: b.getAttribute("aria-label") }; }));
+    const pxLeft = await p.$$eval(".mb-book svg[shape-rendering]", (s) => s.length);
+    ok(pens.length > 0 && pens.every((x) => x.src === "/assets/icons/pen.svg" && x.alt === "" && x.ok && /^Edit \w{3} \d{1,2}, \d{4}$/.test(x.name)) && pxLeft === 0,
+      "every logbook Edit button shows the line pen.svg (alt '') and keeps its name, and no pixel glyph is left in the table (" + pens.length + " buttons, " + pxLeft + " pixel glyphs; first " + JSON.stringify(pens[0]) + ")");
+    ok(!m.errors.length, "logbook pens: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 

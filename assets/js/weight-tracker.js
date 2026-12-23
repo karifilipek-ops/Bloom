@@ -149,7 +149,7 @@
       h += t ? '<div class="mb-logged mb-loggedtop">' + M.ICON.tick + "<span>" + esc(fmtW(goalUnitConv(t.weight, t.unit))) + ' logged today</span><button type="button" data-act="sheet" data-date="' + t.date + '">Edit</button></div>'
         : '<button type="button" class="mb-btn mb-logfirst" data-act="sheet">+ Log today&rsquo;s weight</button>';
       if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + milestoneCard() +
-        '<div class="mb-list mb-booklist"><a class="mb-row mb-booklink" href="/trending-weight-tracker/?view=logbook"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg><span class="mb-rl">' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a></div>" +
+        '<div class="mb-list mb-booklist"><a class="mb-row mb-booklink" href="/trending-weight-tracker/?view=logbook"><img src="/assets/icons/book.svg" alt=""><span class="mb-rl">' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a></div>" +
         predictCard();
       else h += '<section class="mb-card mb-main"><p class="mb-note" style="margin:0">Log your first weigh-in to start your trend. Daily weights bounce around; the trend shows the direction.</p></section>';
     }
@@ -161,12 +161,12 @@
     if (go === "weight-first" && !n && !VIEW) openSheet(null, "first");   // Start tracking free: signed in, straight to the first weigh-in
   }
   function memberLogbook() {                             // mockup 28: one table, newest first, a pencil on each row
-    var list = S.entries.slice().reverse().slice(0, ui.logLimit), P8 = '<svg viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
+    var list = S.entries.slice().reverse().slice(0, ui.logLimit), PEN = '<img src="/assets/icons/pen.svg" alt="">';
     var h = '<section class="mb-card mb-main mb-book"><table><thead><tr><th>' + esc(C.colDate) + "</th><th>Weight</th><th>" + esc(C.colTrend) + '</th><th><span class="sr-only">Edit</span></th></tr></thead><tbody>';
     list.forEach(function (e) {
       var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
       h += "<tr><td>" + esc(dayLabel(e.date)) + (note ? '<small>' + esc(note) + "</small>" : "") + "</td><td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="mb-tr">' + (d ? esc(fmtKg(d.filtered)) : "") +
-        '</td><td><button type="button" class="mb-pen" data-act="edit" data-date="' + e.date + '" aria-label="Edit ' + esc(dayLabel(e.date, true)) + '">' + P8 + "</button></td></tr>";
+        '</td><td><button type="button" class="mb-pen" data-act="edit" data-date="' + e.date + '" aria-label="Edit ' + esc(dayLabel(e.date, true)) + '">' + PEN + "</button></td></tr>";
     });
     return h + "</tbody></table>" + (S.entries.length > ui.logLimit ? '<p class="mb-center" style="margin:10px 0 0"><button type="button" class="mb-link mb-link--btn" data-act="more">' + esc(C.showMore) + "</button></p>" : "") + "</section>";
   }
